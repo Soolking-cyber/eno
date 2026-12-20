@@ -4,11 +4,11 @@
   "description": "What VinFast electric scooters and cars cost to rent in Ho Chi Minh City, each company's deposit, who pays for charging, and when you need a licence.",
   "h1": "Renting a VinFast in Ho Chi Minh City: real costs, deposits, charging and the licence you need",
   "eyebrow": "Getting around Saigon",
-  "intro": "Renting a VinFast in Ho Chi Minh City costs least on an electric scooter, by the day or month, while cars run from the VF 3 to the VF 9; prices here were checked on 11 November 2026. Car deposits vary several-fold between companies, so compare the total, including weekend surcharges, kilometre caps and charging. An Evo200 Lite needs no licence; the Feliz II and Evo Max do.",
+  "intro": "Renting a VinFast in Ho Chi Minh City costs least on an electric scooter, by the day or month, while cars run from the VF 3 to the VF 9; the main price lists were rechecked on 20 December 2026. Car deposits vary several-fold between companies, so compare the total, including weekend surcharges, kilometre caps and charging. At Izigo, an Evo Max Lite needs no licence; the Feliz II and Evo Max do.",
   "keyPoints": [
-    "Electric scooters: according to Izigo, as of November 2026, its general rate is {{vnd:100000-150000}} a day depending on length of hire, or {{vnd:1800000}} a month; the Feliz II and Evo Max cost {{vnd:200000}} a day.",
-    "Electric cars: according to Green Future, as of November 2026, a VF 3 costs from {{vnd:550000}} a day plus {{vnd:100000}} for each Saturday or Sunday, or {{vnd:9900000}} a month.",
-    "Car deposits range from {{vnd:5000000}} at Green Future to {{vnd:15000000-20000000}} in cash at Nhiều Xe. Izigo lists no deposit for scooters; Motogo puts typical scooter deposits at {{vnd:1000000-5000000}}.",
+    "Electric scooters: according to Izigo, as of December 2026, the Evo Max Lite, Evo Max and Feliz II cost {{vnd:200000}} a day; a month costs {{vnd:1950000}} on the Evo Max Lite or Evo Max and {{vnd:2250000}} on the Feliz II.",
+    "Electric cars: according to Green Future, as of December 2026, a VF 3 costs from {{vnd:550000}} a day plus {{vnd:100000}} for each Saturday or Sunday, or {{vnd:9900000}} a month.",
+    "Car deposits range from {{vnd:5000000}} at Green Future to {{vnd:15000000-20000000}} in cash at Nhiều Xe. Izigo asks a scooter deposit of {{vnd:2000000}}; Motogo puts typical scooter deposits at {{vnd:1000000-5000000}}.",
     "V-Green, VinFast's charging network, charges {{vnd:3858}} per kWh. Two Green Future pages promise free charging at V-Green until the end of 2027; BonbonCar has you repay the owner's charging bill when you return the car.",
     "A scooter needs no licence only if it is designed for 50 km/h or less and has a motor of 4 kW or less. The standard Evo200 and the Feliz II reach 70 km/h, so they need an A1 licence.",
     "From the 11th minute after a car finishes charging, V-Green bills for every minute it stays plugged in, up to {{vnd:1000000}} a time. Ask who pays before you set off."
@@ -19,16 +19,8 @@
       "title": "How much does it cost to rent a VinFast electric scooter in Ho Chi Minh City?",
       "blocks": [
         {
-          "type": "p",
-          "text": "Most published rates for a VinFast electric scooter in Ho Chi Minh City fall between {{vnd:100000}} and {{vnd:200000}} a day, and the daily rate drops the longer you rent. On Izigo's general rates, a monthly hire works out cheaper than paying by the day once you need the scooter for about 18 days or more."
-        },
-        {
-          "type": "p",
-          "text": "VinFast is the Vietnamese manufacturer behind the Evo, Feliz and Klara scooters and the VF car range. Its sister company **V-Green** runs the charging and battery-swap network, which serves VinFast vehicles only. Rentals come from independent shops and fleets, not from VinFast itself."
-        },
-        {
           "type": "table",
-          "caption": "Scooter rental prices as published by each company, read on 11 November 2026. Motogo's figures are reference prices for several cities from a post dated 8 September 2026.",
+          "caption": "Scooter rental prices as published by each company. Izigo read on 20 December 2026. Motogo's figures, read again on 20 December 2026, are reference prices for several cities from a post dated 8 September 2026. The eno.vn listing as shown on 20 December 2026.",
           "headers": [
             "Company / model",
             "Per day",
@@ -37,16 +29,16 @@
           ],
           "rows": [
             [
-              "[Izigo Ho Chi Minh City](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), general rate",
-              "{{vnd:150000}} (1–3 days), {{vnd:130000}} (4–7 days), {{vnd:100000}} (over 7 days)",
-              "{{vnd:1800000}}",
-              "No deposit; a photo of your ID card or passport"
+              "[Izigo Ho Chi Minh City](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/): Evo Max Lite, Evo Max",
+              "{{vnd:200000}}",
+              "{{vnd:1950000}}",
+              "{{vnd:2000000}} deposit; a photo of your ID card or passport. No driving licence asked for the Evo Max Lite; required for the Evo Max"
             ],
             [
-              "Izigo: Feliz II, Evo Max",
+              "Izigo: Feliz II",
               "{{vnd:200000}}",
-              "{{vnd:2100000}}",
-              "Driving licence required"
+              "{{vnd:2250000}}",
+              "{{vnd:2000000}} deposit; a photo of your ID card or passport; driving licence required"
             ],
             [
               "[Motogo](https://motogo.vn/gia-thue-xe-may-dien/): Ludo, Evo Lite (basic group)",
@@ -67,16 +59,28 @@
               "As above"
             ],
             [
-              "A VinFast Evo 200 in District 1 on [eno.vn's motorbike rental page](/motorbike-rental-ho-chi-minh-city)",
-              "{{vnd:150000}}",
-              "Not listed",
-              "Agreed with the owner in the app; ask whether it is the standard Evo200 or the Lite, because that decides the licence"
+              "A VinFast Klara S V1 (2021–2023) in District 2 on eno.vn's own [motorbike rental page](/motorbike-rental-ho-chi-minh-city)",
+              "{{vnd:300000}}",
+              "{{vnd:3000000}}",
+              "Agreed with the owner in eno.vn chat; ask the bike's design speed and motor power, because they decide the licence"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Izigo's general rate includes two helmets, rain gear and a charger, according to its Ho Chi Minh City page as of November 2026. Its general monthly rate of {{vnd:1800000}} and its {{vnd:2100000}} for the Feliz II and Evo Max sit side by side on the same page, so get the model, price and number of days confirmed in a message before you pay."
+          "text": "Published rates for a VinFast electric scooter in Ho Chi Minh City run from {{vnd:80000}} to {{vnd:300000}} a day depending on the model, and a monthly package costs far less than paying by the day. At Izigo, the monthly package works out cheaper than paying by the day once you need the scooter for about 10 days on an Evo Max Lite or Evo Max, or about 12 days on a Feliz II."
+        },
+        {
+          "type": "p",
+          "text": "VinFast is the Vietnamese manufacturer behind the Evo, Feliz and Klara scooters and the VF car range. Its sister company **V-Green** runs the charging and battery-swap network, which serves VinFast vehicles only. Rentals come from independent shops and fleets, not from VinFast itself."
+        },
+        {
+          "type": "p",
+          "text": "Izigo's Ho Chi Minh City rates include two helmets, a raincoat, a charger and a phone holder, according to its page as of December 2026. The same page groups the Evo Max Lite with the Evo Max in its price table but says only the Lite needs no licence, so get the model, price and number of days confirmed in a message before you pay."
+        },
+        {
+          "type": "p",
+          "text": "To compare with a shop outside the VinFast fleets, [Saigon Scooter Centre](/saigonscootercentre), an official eno.vn partner, offers motorbike rental in Ho Chi Minh City. Ask it which models it has for your dates, and whether any of them are electric, before comparing its price with the table above."
         },
         {
           "type": "h3",
@@ -85,9 +89,9 @@
         {
           "type": "ul",
           "items": [
-            "**A week on an Izigo general-rate scooter:** 7 × {{vnd:130000}} = {{vnd:910000}}.",
-            "**A month on the same rate:** {{vnd:1800000}}, against 30 × {{vnd:100000}} = {{vnd:3000000}} paid by the day.",
-            "**A week on a Feliz II or Evo Max at Izigo:** 7 × {{vnd:200000}} = {{vnd:1400000}}."
+            "**A week on an Izigo scooter:** 7 × {{vnd:200000}} = {{vnd:1400000}}.",
+            "**A month on an Evo Max Lite or Evo Max at Izigo:** {{vnd:1950000}}, against 30 × {{vnd:200000}} = {{vnd:6000000}} paid by the day.",
+            "**A month on a Feliz II at Izigo:** {{vnd:2250000}}, which beats the daily rate from about the 12th day."
           ]
         }
       ]
@@ -102,7 +106,7 @@
         },
         {
           "type": "table",
-          "caption": "Green Future self-drive prices, read on 11 November 2026. Daily prices exclude a weekend surcharge of {{vnd:100000}} a day. The main page says prices include VAT, maintenance, road fees and the battery; the District 12 page adds insurance.",
+          "caption": "Green Future self-drive prices: main page read on 20 December 2026, District 12 page read on 11 November 2026. Daily prices exclude a weekend surcharge of {{vnd:100000}} a day. The main page says prices include VAT, maintenance, road fees and the battery; the District 12 page adds insurance.",
           "headers": [
             "Model",
             "Main page: per day",
@@ -156,11 +160,11 @@
         },
         {
           "type": "p",
-          "text": "Green Future's main page also quotes a daily range up to {{vnd:2600000}} in its FAQ, above the {{vnd:2100000}} top price in its own table, so ask for a written quote for your dates."
+          "text": "Green Future's main page also lists the 7-seat Limo Green at {{vnd:21200000}} a month, with no daily price, as of December 2026. The same page quotes a daily range up to {{vnd:2600000}} in its FAQ, above the {{vnd:2100000}} top price in its own table, so ask for a written quote for your dates."
         },
         {
           "type": "table",
-          "caption": "Prices published by other companies, read on 11 November 2026. Dates in brackets are the page's publication date where shown.",
+          "caption": "Prices published by other companies: Nhiều Xe read on 20 December 2026, the others on 11 November 2026. Dates in brackets are the page's publication date where shown.",
           "headers": [
             "Company",
             "Model",
@@ -197,6 +201,10 @@
           "text": "Treat prices in blog posts as a guide only. The price that counts is the one on the booking page for the exact car you rent."
         },
         {
+          "type": "p",
+          "text": "For another quote, [KarPlus](/karplus), an official eno.vn partner, offers self-drive car rental in Ho Chi Minh City. Ask it whether it has a VinFast for your dates, and put the same questions about deposit, kilometre cap and charging to it as to the companies above."
+        },
+        {
           "type": "h3",
           "text": "Quick sums for a car"
         },
@@ -228,7 +236,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Car deposits in Ho Chi Minh City run from {{vnd:5000000}} to {{vnd:20000000}}, while scooter deposits range from nothing to {{vnd:5000000}}. Green Future asks for a deposit from {{vnd:5000000}} depending on the model, and its District 12 page gives {{vnd:5000000-10000000}}, as of November 2026."
+          "text": "Car deposits in Ho Chi Minh City run from {{vnd:5000000}} to {{vnd:20000000}}, while scooter deposits run from {{vnd:1000000}} to {{vnd:5000000}}. Green Future asks for a deposit from {{vnd:5000000}} depending on the model, according to its main page as of December 2026; its District 12 page gave {{vnd:5000000-10000000}} as of November 2026. Izigo asks {{vnd:2000000}} for a scooter, according to its Ho Chi Minh City page as of December 2026."
         },
         {
           "type": "p",
@@ -315,7 +323,7 @@
           "type": "ul",
           "items": [
             "**Public stations:** the same {{vnd:3858}} per kWh, and no fee for staying plugged in after the battery is full. V-Green says a [standard full charge takes about 4 hours](https://vgreen.net/en/tram-sac-xe-may-dien), so it suits long stops.",
-            "**Where you stay:** Izigo says its scooters come with a charger, take about 8 hours to charge fully, and can be charged at your hotel or swapped for a charged bike at its nearest branch.",
+            "**Izigo:** its scooters come with a charger, and its Ho Chi Minh City page says you can swap the battery at a VinFast station in a few minutes instead of waiting for a charge, as of December 2026.",
             "**Battery swaps:** V-Green charges {{vnd:9000}} a swap including VAT. Its 20 free swaps a month until 30 June 2028 apply only to MAX models built for swapping.",
             "**The catch:** V-Green only lets the vehicle's owner swap, with a valid battery lease and no overdue debt. Ask the rental shop whether its scooter can swap at all, on whose account, and who pays."
           ]
@@ -342,7 +350,7 @@
             [
               "Moped class: up to 50 km/h and 4 kW",
               "Age 16 or over, no licence ([Article 59](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html))",
-              "Evo200 Lite, [limited to 49 km/h](https://vietnamfinance.vn/chi-tiet-xe-may-dien-vinfast-evo200-gia-thap-nhat-chay-xa-nhat-d86691.html) according to a 2022 article; Izigo lists it as needing no licence"
+              "Evo200 Lite, [limited to 49 km/h](https://vietnamfinance.vn/chi-tiet-xe-may-dien-vinfast-evo200-gia-thap-nhat-chay-xa-nhat-d86691.html) according to a 2022 article; Izigo lists the Evo Max Lite as needing no licence"
             ],
             [
               "Electric motorcycle up to 11 kW",
@@ -441,7 +449,7 @@
             },
             {
               "title": "Check two or three sources",
-              "text": "For scooters, see [eno.vn's motorbike rental page](/motorbike-rental-ho-chi-minh-city), where you message the owner in the app to agree price, deposit and papers. For cars, see [eno.vn's car rental page](/car-rental-ho-chi-minh-city), which on 11 November 2026 listed ten self-drive cars from Mioto and BonbonCar, one of them a VinFast VF5 in Binh Thanh. Then compare with [Green Future's price list](https://greenfuture.tech/thue-xe-tu-lai)."
+              "text": "For scooters, see [eno.vn's motorbike rental page](/motorbike-rental-ho-chi-minh-city), where you message the owner in eno.vn chat to agree price, deposit and papers, or ask [Saigon Scooter Centre](/saigonscootercentre), an official eno.vn partner for motorbike rental in Ho Chi Minh City. For cars, see [eno.vn's car rental page](/car-rental-ho-chi-minh-city) or ask [KarPlus](/karplus), an official eno.vn partner for self-drive car rental in Ho Chi Minh City. Then compare with [Green Future's price list](https://greenfuture.tech/thue-xe-tu-lai)."
             },
             {
               "title": "Ask every company the same questions",
@@ -449,7 +457,7 @@
             },
             {
               "title": "Get it in writing",
-              "text": "Do not pay a deposit until a contract or message covers all of the above. eno.vn does not take bookings: for Mioto and BonbonCar cars you book, pay, sign and pay the deposit with the original company, so check its deposit, delivery fee, kilometre cap and insurance on its booking page."
+              "text": "Do not pay a deposit until a contract or message covers all of the above. Where a listing's button opens the original posting on another site, you book, pay and sign there, so check its deposit, delivery fee, kilometre cap and insurance on that page."
             }
           ]
         },
@@ -474,7 +482,7 @@
       "a": "Whether an electric scooter in Ho Chi Minh City needs a licence depends on the exact model. Under Vietnam's 2024 road traffic law, a scooter is licence-free only if its design speed is 50 km/h or less and its motor 4 kW or less, and the rider is at least 16. Full-speed VinFast scooters such as the Feliz II, at 70 km/h, are motorcycles and need an A1 licence."
     },
     {
-      "q": "What happens if a rented VinFast runs out of battery?",
+      "q": "I've rented a VinFast in Saigon and the battery is running low. What happens if it runs out?",
       "a": "If a rented VinFast runs out of charge in Ho Chi Minh City, call the rental company's support line first. Nhiều Xe says it has a support team available 24/7, but its VF 3 page does not say what a rescue costs, and Green Future's main page does not cover the situation. Ask before booking who pays for recovery, and plan charging stops on the low end of the quoted range."
     },
     {
@@ -482,12 +490,12 @@
       "a": "The sources checked for this guide do not confirm whether a rented VinFast can use each non-V-Green charging network in Ho Chi Minh City, or how payment works there. V-Green, VinFast's own charging network, serves VinFast vehicles only and publishes one price per kWh. Before relying on another network, ask the rental company whether its cars can use it and whose account pays."
     },
     {
-      "q": "Is a VinFast VF 3 good for a trip to Vung Tau?",
+      "q": "I want to drive to Vung Tau for the weekend. Is a VinFast VF 3 good enough for that trip?",
       "a": "Nhiều Xe, a Ho Chi Minh City rental company, rates the VinFast VF 3 as suitable for weekend trips near Saigon such as Vung Tau and Ho Tram, but better for city driving than long journeys. It puts the VF 3's range at about 180 to 200 km per full charge. Count the return leg, choose charging stations in advance and do not plan on the maximum range."
     },
     {
       "q": "Can I rent a VinFast VF 5 from Green Future?",
-      "a": "Green Future's self-drive price list for Ho Chi Minh City did not include the VinFast VF 5 when checked on 11 November 2026; it ran from the VF 3 to the VF 9. For a VF 5, look at Sigo, BonbonCar or eno.vn's car rental page, which on 11 November 2026 showed one VinFast VF5 in Binh Thanh."
+      "a": "Green Future's self-drive price list for Ho Chi Minh City did not include the VinFast VF 5 when checked on 20 December 2026; it ran from the VF 3 to the VF 9, plus the 7-seat Limo Green by the month. For a VF 5, look at Sigo or BonbonCar, or search eno.vn's car rental page for Ho Chi Minh City."
     }
   ],
   "sources": [
@@ -597,7 +605,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-12",
+  "lastChecked": "2026-12-20",
   "images": {
     "hero": {
       "id": "b8a1c56eab25f4a2c23b003ac96666186b683051cc2c8d7bad9cbe43522fd05e",

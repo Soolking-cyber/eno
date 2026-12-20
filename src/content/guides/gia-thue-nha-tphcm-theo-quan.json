@@ -1,354 +1,355 @@
 {
   "slug": "gia-thue-nha-tphcm-theo-quan",
-  "title": "Giá thuê nhà TP.HCM theo quận: studio, 1 và 2 phòng ngủ (2026)",
-  "description": "Giá thuê căn hộ studio, 1 và 2 phòng ngủ ở từng quận TP.HCM theo số liệu ngày 19/11/2026, kèm tiền cọc, xu hướng giá và cách kiểm tra một mức giá.",
-  "h1": "Giá thuê nhà ở TP.HCM: studio, căn hộ 1 và 2 phòng ngủ đang chào giá bao nhiêu ở từng quận",
+  "title": "Giá thuê nhà TP.HCM theo quận: giá thuê trung bình 2026",
+  "description": "Giá thuê chào trung vị căn studio, căn hộ 1 và 2 phòng ngủ ở các quận TP. Hồ Chí Minh ngày 20 tháng 12 năm 2026, kèm tiền cọc và cách kiểm tra giá.",
+  "h1": "Giá thuê nhà ở TP. Hồ Chí Minh: căn studio, 1 phòng ngủ hay 2 phòng ngủ giá bao nhiêu ở từng quận",
   "eyebrow": "Sống ở Sài Gòn",
-  "intro": "Giá thuê nhà ở TP.HCM chủ yếu phụ thuộc vào quận và diện tích: ngày 19/11/2026, giá thuê trung vị của căn hộ 1 phòng ngủ cao gấp khoảng 1,7 lần căn studio. Số liệu này lấy từ Chỉ số giá thuê TP.HCM (Rent Index) do eno.vn vận hành. Chỉ số tính giá chào thuê trung vị của các căn nhà đăng trên eno.vn, chia theo quận và loại nhà. Cũng ngày đó, Quận 2 có giá cao nhất, còn Hóc Môn và Bình Tân rẻ nhất.",
+  "intro": "Giá thuê trung bình ở TP.HCM, tính theo giá trung vị, phụ thuộc chủ yếu vào quận và diện tích: ngày 20 tháng 12 năm 2026, eno.vn Rent Index ghi nhận giá trung vị căn hộ 1 phòng ngủ cao khoảng gấp đôi căn studio. Rent Index do eno.vn vận hành, công bố giá thuê chào trung vị theo quận và loại nhà cho các căn đăng trên eno.vn. Theo số liệu ngày 20 tháng 12 năm 2026, Quận 2 có giá chào cao nhất, Hóc Môn và Bình Tân thấp nhất. Các bảng dưới đây liệt kê giá thuê nhà TP.HCM theo quận.",
   "keyPoints": [
-    "Ngày 19/11/2026, theo Chỉ số giá thuê của eno.vn, giá trung vị toàn thành phố là {{vnd:4500000}} một tháng cho căn studio, {{vnd:7800000}} cho căn 1 phòng ngủ và {{vnd:9800000}} cho căn 2 phòng ngủ.",
-    "Quận là yếu tố quyết định giá. Ngày 19/11/2026, giá chào trung vị của căn 1 phòng ngủ là {{vnd:15000000}} ở Quận 7 và {{vnd:11500000}} ở Quận 1, trong khi ở Gò Vấp chỉ {{vnd:6600000}}.",
-    "Đây là **giá chào thuê**. Trang chỉ số ghi rõ giá chốt sau khi thương lượng thường thấp hơn.",
-    "Ngoài tiền nhà còn phải đặt cọc. Theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam) (cập nhật ngày 27/9/2026), hợp đồng thuê nhà ở thường cọc 1 tháng, còn căn hộ dịch vụ hoặc căn nội thất đắt tiền thường cọc 2 tháng.",
-    "Trên cả nước, giá thuê nhà gần như đứng yên trong tháng 10/2026. Theo số liệu thống kê do VietnamPlus đưa tin ngày 3/11/2026, giá thuê nhà giảm nhẹ 0,22% so với tháng trước."
+    "Ngày 20 tháng 12 năm 2026, eno.vn Rent Index ghi nhận giá trung vị toàn thành phố là {{vnd:4500000}} mỗi tháng cho căn studio, {{vnd:9300000}} cho căn 1 phòng ngủ và {{vnd:21920000}} cho căn 2 phòng ngủ.",
+    "Quận là yếu tố quyết định nhất. Ngày 20 tháng 12 năm 2026, giá thuê chào trung vị căn 1 phòng ngủ là {{vnd:24900000}} ở Quận 2 và {{vnd:23000000}} ở Quận 1, so với {{vnd:5800000}} ở Gò Vấp.",
+    "Giá thuê không tăng gấp đôi trong một tháng. Giữa hai lần lấy số liệu ngày 19 tháng 11 và 20 tháng 12 năm 2026, tỷ lệ căn studio trong chỉ số giảm và có thêm nhiều căn hộ lớn ở Quận 1 và Quận 2 được đăng, nên giá trung vị căn 2 và 3 phòng ngủ thay đổi theo cơ cấu tin đăng đó.",
+    "Đây là giá **chào thuê**. Chỉ số lưu ý rằng giá thuê sau thương lượng thường thấp hơn.",
+    "Hãy chuẩn bị thêm tiền cọc. Theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam) (cập nhật ngày 27 tháng 9 năm 2026), hợp đồng thuê nhà ở thường cọc một tháng tiền nhà, còn căn hộ dịch vụ và căn hộ nội thất cao cấp thường cọc hai tháng.",
+    "Giá thuê nhà trên cả nước gần như đứng yên trong tháng 10 năm 2026. Cục Thống kê ghi nhận giá thuê nhà giảm 0,22% so với tháng trước."
   ],
   "sections": [
     {
-      "id": "gia-thue-nha-o-tphcm-bao-nhieu-mot-thang",
-      "title": "Giá thuê nhà ở TP.HCM bao nhiêu một tháng?",
+      "id": "how-much-is-rent-in-ho-chi-minh-city",
+      "title": "Thuê nhà ở TP. Hồ Chí Minh giá bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Theo Chỉ số giá thuê của eno.vn, ngày 19/11/2026 giá chào thuê trung vị của một căn hộ ở TP.HCM là {{vnd:4600000}} một tháng. Tính theo loại, căn studio có giá trung vị {{vnd:4500000}}, căn 1 phòng ngủ {{vnd:7800000}} và căn 2 phòng ngủ {{vnd:9800000}}. Số phòng và quận làm giá chênh nhau nhiều hơn mọi yếu tố khác."
+          "text": "Theo số liệu eno.vn Rent Index ngày 20 tháng 12 năm 2026, giá thuê chào trung vị của một căn hộ ở TP. Hồ Chí Minh là {{vnd:5500000}} mỗi tháng. Cùng ngày, giá trung vị căn studio là {{vnd:4500000}}, căn 1 phòng ngủ {{vnd:9300000}} và căn 2 phòng ngủ {{vnd:21920000}}. Diện tích căn nhà và quận ảnh hưởng đến giá nhiều hơn hẳn mọi yếu tố khác."
         },
         {
           "type": "p",
-          "text": "[Chỉ số giá thuê TP.HCM](/hcmc-rent-index) do eno.vn công bố. Chỉ số tính giá chào thuê trung vị của các căn nhà đăng cho thuê trên eno.vn, chia theo quận và loại nhà, và được tính lại thường xuyên. Ngày 19/11/2026, chỉ số dựa trên 5.149 tin đăng, phần lớn là studio: 4.541 trong số 5.133 căn hộ. Vì vậy, mức trung vị chung của căn hộ toàn thành phố rất sát với giá studio."
+          "text": "[eno.vn Rent Index](/hcmc-rent-index) do eno.vn công bố. Chỉ số đưa ra giá thuê chào trung vị của các căn đăng trên eno.vn, chia theo quận và loại nhà, và được tính lại thường xuyên. Số liệu ngày 20 tháng 12 năm 2026 gồm 5.094 căn hộ, phần lớn là căn studio: 3.561 trên 5.094 căn. Vì vậy giá trung vị căn hộ toàn thành phố nằm rất sát mức của căn studio."
+        },
+        {
+          "type": "p",
+          "text": "Theo [trang chỉ số](/hcmc-rent-index), tin đăng trong số liệu ngày 20 tháng 12 năm 2026 đến từ GoPlus (81%), Housing Saigon (10%), JHouse (6%) và Saigon Cribs (3%), đều là đối tác chính thức của eno.vn, cùng các thành viên eno.vn (dưới 1%). Trang này cũng cho biết số liệu căn studio và 1 phòng ngủ chủ yếu phản ánh tin đăng của GoPlus, còn số liệu căn 2 phòng ngủ, 3 phòng ngủ và nhà riêng phụ thuộc vào nguồn này ít hơn nhiều."
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê trung vị hằng tháng của căn hộ ở TP.HCM theo số phòng ngủ, Chỉ số giá thuê eno.vn, số liệu ngày 19/11/2026",
+          "caption": "Giá thuê chào trung vị mỗi tháng của căn hộ ở TP. Hồ Chí Minh theo số phòng ngủ, [eno.vn Rent Index](/hcmc-rent-index), số liệu ngày 20 tháng 12 năm 2026",
           "headers": [
-            "Loại căn",
-            "Giá trung vị",
-            "Nửa giữa (bách phân vị 25–75)",
+            "Loại",
+            "Giá thuê chào trung vị",
+            "Nửa ở giữa (phân vị 25–75)",
             "Trung vị mỗi m²"
           ],
           "rows": [
             [
               "Studio",
               "{{vnd:4500000}}",
-              "{{vnd:3600000-5500000}}",
-              "{{vnd:225000}}"
+              "{{vnd:3600000-5700000}}",
+              "{{vnd:240000}}"
             ],
             [
               "1 phòng ngủ",
-              "{{vnd:7800000}}",
-              "{{vnd:6200000-10800000}}",
-              "{{vnd:275000}}"
+              "{{vnd:9300000}}",
+              "{{vnd:6500000-16680000}}",
+              "{{vnd:310000}}"
             ],
             [
               "2 phòng ngủ",
-              "{{vnd:9800000}}",
-              "{{vnd:8000000-15400000}}",
-              "{{vnd:230000}}"
+              "{{vnd:21920000}}",
+              "{{vnd:10500000-32123000}}",
+              "{{vnd:301000}}"
             ],
             [
-              "Từ 3 phòng ngủ",
-              "{{vnd:28700000}}",
-              "{{vnd:23500000-41100000}}",
-              "{{vnd:269000}}"
+              "3+ phòng ngủ",
+              "{{vnd:53570000}}",
+              "{{vnd:38000000-78640000}}",
+              "{{vnd:413000}}"
             ]
           ]
         },
         {
-          "type": "p",
-          "text": "Khoảng \"nửa giữa\" cũng quan trọng như giá trung vị. Ngày 19/11/2026, một nửa số tin căn 1 phòng ngủ chào giá trong khoảng {{vnd:6200000}} đến {{vnd:10800000}} một tháng. Căn nằm trong khoảng này là mức bình thường của thành phố. Căn chào cao hơn hẳn thì phải có lý do, ví dụ tòa nhà mới, có hồ bơi và phòng gym, view sông hoặc nằm ở mặt đường trung tâm."
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giá thuê không tăng gấp đôi trong một tháng",
+          "text": "Giá trung vị căn 2 và 3 phòng ngủ cao hơn nhiều so với số liệu ngày 19 tháng 11 năm 2026, nhưng không nên hiểu đó là giá thuê tăng. Tháng 11, 4.541 trên 5.133 căn hộ trong chỉ số là căn studio. Ngày 20 tháng 12 năm 2026, con số này là 3.561 trên 5.094, và có thêm nhiều căn hộ lớn ở Quận 1 và Quận 2 được đăng. Giá trung vị căn 2 và 3 phòng ngủ thay đổi theo cơ cấu tin đăng đó, không phải theo thị trường."
         },
         {
           "type": "p",
-          "text": "Từ ngày 21/10/2026, studio được tách thành một nhóm riêng trong chỉ số. Trước ngày đó, một số studio đăng là \"1 phòng ngủ\" bị tính vào nhóm 1 phòng ngủ, nên số liệu 1 phòng ngủ trước ngày này không so sánh được với bây giờ. Nhà nguyên căn là một thị trường khác. Ngày 19/11/2026, chỉ số chỉ có 16 tin nhà nguyên căn, trung vị {{vnd:77100000}} một tháng, nên con số này chỉ để tham khảo. Cũng ngày đó, chỉ số chưa có tin phòng trọ nào nên không có giá cho loại này."
+          "text": "Khoảng nửa ở giữa cũng quan trọng không kém giá trung vị. Ngày 20 tháng 12 năm 2026, một nửa số tin đăng căn 1 phòng ngủ chào giá từ {{vnd:6500000}} đến {{vnd:16680000}} mỗi tháng. Căn hộ có giá trong khoảng này là bình thường ở thành phố. Căn hộ có giá cao hơn hẳn thì cần có lý do, chẳng hạn tòa nhà mới hơn, có hồ bơi và phòng gym, view sông hoặc nằm trên đường trung tâm."
+        },
+        {
+          "type": "p",
+          "text": "Trong chỉ số, \"studio\" gồm căn studio và phòng duplex 1 phòng ngủ, còn căn hộ dịch vụ và căn hộ mini được tính theo nhóm số phòng ngủ tương ứng. Căn studio được tách thành nhóm riêng từ ngày 21 tháng 10 năm 2026, nên số liệu căn 1 phòng ngủ trước ngày đó không so sánh được với hiện nay. Nhà riêng là một thị trường khác. Ngày 20 tháng 12 năm 2026, chỉ số chỉ có 67 căn nhà, giá trung vị {{vnd:65000000}} mỗi tháng, nên con số này chỉ mang tính tham khảo."
         }
       ]
     },
     {
-      "id": "gia-thue-nha-theo-quan-o-tphcm",
-      "title": "Giá thuê nhà theo quận ở TP.HCM",
+      "id": "rent-prices-by-district",
+      "title": "Giá thuê nhà theo quận ở TP. Hồ Chí Minh",
       "blocks": [
         {
           "type": "p",
-          "text": "Ngày 19/11/2026, khu vực có giá chào thuê căn hộ cao nhất trên Chỉ số giá thuê eno.vn là Quận 2 (thuộc TP. Thủ Đức, gồm Thảo Điền). Xếp sau là Quận 9 và Quận 4, rồi đến Quận 7 (Phú Mỹ Hưng) và Quận 1. Cũng ngày đó, rẻ nhất là Hóc Môn, Bình Tân và Nhà Bè. Studio ở các quận trung tâm như Quận 1, 3, 4 và 10 chào giá khoảng 1,5 lần studio ở Gò Vấp hay Quận 12."
+          "text": "Ngày 20 tháng 12 năm 2026, khu vực đắt nhất trên eno.vn Rent Index là Quận 2 (thuộc TP Thủ Đức, gồm cả Thảo Điền), tiếp theo là Quận 1 và toàn TP Thủ Đức, rồi đến Quận 4 và Quận 9. Cùng ngày, rẻ nhất là Hóc Môn, Bình Tân và Quận 12. Căn studio ở các quận trung tâm như Quận 1, 3, 4 và 10 có giá chào trung vị {{vnd:5500000-6500000}}, so với {{vnd:4200000}} ở Gò Vấp và {{vnd:3800000}} ở Quận 12."
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê trung vị hằng tháng theo quận, Chỉ số giá thuê eno.vn, số liệu ngày 19/11/2026 (dấu gạch ngang nghĩa là dưới 10 tin, chưa đủ ngưỡng để chỉ số công bố)",
+          "caption": "Giá thuê chào trung vị mỗi tháng theo quận, [eno.vn Rent Index](/hcmc-rent-index), ngày 20 tháng 12 năm 2026 (gạch ngang: dưới 10 tin, chưa đủ ngưỡng công bố)",
           "headers": [
             "Quận",
-            "Studio",
-            "1 phòng ngủ",
-            "Tất cả căn hộ: trung vị",
-            "Tất cả căn hộ: nửa giữa"
+            "Trung vị studio",
+            "Trung vị 1 phòng ngủ",
+            "Mọi căn hộ: trung vị",
+            "Mọi căn hộ: nửa ở giữa"
           ],
           "rows": [
             [
               "Quận 1",
-              "{{vnd:6800000}}",
-              "{{vnd:11500000}}",
-              "{{vnd:7300000}}",
-              "{{vnd:6000000-9500000}}"
+              "{{vnd:5500000}}",
+              "{{vnd:23000000}}",
+              "{{vnd:26000000}}",
+              "{{vnd:7000000-47800000}}"
             ],
             [
               "Quận 2 (Thủ Đức)",
               "—",
-              "—",
-              "{{vnd:25500000}}",
-              "{{vnd:20200000-33100000}}"
+              "{{vnd:24900000}}",
+              "{{vnd:33500000}}",
+              "{{vnd:24900000-46800000}}"
             ],
             [
               "Quận 3",
-              "{{vnd:6300000}}",
-              "{{vnd:11000000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:9000000}}",
               "{{vnd:7000000}}",
-              "{{vnd:5500000-8900000}}"
+              "{{vnd:5100000-9600000}}"
             ],
             [
               "Quận 4",
-              "{{vnd:7600000}}",
-              "—",
-              "{{vnd:8700000}}",
-              "{{vnd:7400000-9900000}}"
+              "{{vnd:6500000}}",
+              "{{vnd:13800000}}",
+              "{{vnd:20100000}}",
+              "{{vnd:8700000-23700000}}"
             ],
             [
               "Quận 7 (Phú Mỹ Hưng)",
-              "{{vnd:5800000}}",
-              "{{vnd:15000000}}",
-              "{{vnd:8500000}}",
-              "{{vnd:5700000-15000000}}"
+              "{{vnd:5700000}}",
+              "—",
+              "{{vnd:7000000}}",
+              "{{vnd:5100000-15700000}}"
             ],
             [
               "Quận 10",
+              "{{vnd:6100000}}",
+              "{{vnd:8700000}}",
               "{{vnd:6500000}}",
-              "—",
-              "{{vnd:6800000}}",
-              "{{vnd:5500000-8400000}}"
+              "{{vnd:5500000-8000000}}"
             ],
             [
               "Bình Thạnh",
-              "{{vnd:5800000}}",
-              "{{vnd:9000000}}",
-              "{{vnd:6200000}}",
-              "{{vnd:5200000-7500000}}"
+              "{{vnd:5400000}}",
+              "{{vnd:9200000}}",
+              "{{vnd:5700000}}",
+              "{{vnd:4700000-7500000}}"
             ],
             [
               "Phú Nhuận",
-              "{{vnd:5600000}}",
-              "—",
               "{{vnd:5800000}}",
-              "{{vnd:4900000-6900000}}"
+              "{{vnd:7500000}}",
+              "{{vnd:6500000}}",
+              "{{vnd:5000000-8500000}}"
             ],
             [
               "Tân Bình",
-              "{{vnd:5500000}}",
-              "{{vnd:7500000}}",
-              "{{vnd:6000000}}",
-              "{{vnd:5000000-7200000}}"
+              "{{vnd:5000000}}",
+              "{{vnd:6800000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:4500000-7000000}}"
             ],
             [
               "Gò Vấp",
-              "{{vnd:4900000}}",
-              "{{vnd:6600000}}",
-              "{{vnd:5000000}}",
-              "{{vnd:4300000-5700000}}"
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:4400000}}",
+              "{{vnd:3600000-5500000}}"
             ],
             [
-              "TP. Thủ Đức (toàn bộ)",
-              "{{vnd:4200000}}",
-              "{{vnd:12600000}}",
-              "{{vnd:4600000}}",
-              "{{vnd:3300000-8000000}}"
-            ],
-            [
-              "Tân Phú",
-              "{{vnd:4000000}}",
-              "—",
-              "{{vnd:4200000}}",
-              "{{vnd:3000000-4800000}}"
+              "TP Thủ Đức (toàn bộ)",
+              "{{vnd:4300000}}",
+              "{{vnd:23700000}}",
+              "{{vnd:26000000}}",
+              "{{vnd:12500000-40000000}}"
             ],
             [
               "Quận 12",
-              "{{vnd:4100000}}",
-              "{{vnd:5700000}}",
-              "{{vnd:4100000}}",
-              "{{vnd:3700000-4500000}}"
-            ],
-            [
-              "Nhà Bè",
-              "{{vnd:3000000}}",
+              "{{vnd:3800000}}",
               "—",
-              "{{vnd:3900000}}",
-              "{{vnd:1700000-5300000}}"
+              "{{vnd:3800000}}",
+              "{{vnd:3300000-4500000}}"
             ],
             [
               "Bình Tân",
-              "{{vnd:3500000}}",
+              "{{vnd:3600000}}",
               "—",
-              "{{vnd:3500000}}",
-              "{{vnd:2900000-4000000}}"
+              "{{vnd:3600000}}",
+              "{{vnd:2800000-4500000}}"
             ],
             [
               "Hóc Môn",
-              "{{vnd:3400000}}",
+              "{{vnd:3000000}}",
               "—",
-              "{{vnd:3400000}}",
-              "{{vnd:3200000-3500000}}"
+              "{{vnd:3000000}}",
+              "{{vnd:2900000-3200000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Cần đọc con số của Quận 2 thận trọng. Ngày 19/11/2026, chỉ số chỉ có 36 căn hộ ở Quận 2, trong đó 22 căn là 2 phòng ngủ. Mức trung vị {{vnd:25500000}} của Quận 2 vì thế phản ánh căn hộ gia đình rộng, không phải một căn studio điển hình. Quận 9 cũng tương tự: mức trung vị {{vnd:14100000}} của quận này tính từ 25 tin, phần lớn là căn 2 phòng ngủ."
+          "text": "Ở Quận 1 và Quận 2, giá trung vị mọi căn hộ cao hơn hẳn mức của căn studio. Ngày 20 tháng 12 năm 2026, cả hai quận có thêm nhiều căn hộ lớn được đăng, nên hãy so một căn ở đây với nhóm cùng số phòng ngủ, đừng so với giá trung vị mọi căn hộ."
         },
         {
           "type": "p",
-          "text": "Ngày 19/11/2026, các khu vực có nhiều tin nhất là Gò Vấp (1.264 căn hộ), Quận 12 (1.020), Bình Thạnh (467) và Tân Bình (360), nên số liệu ở đây đáng tin nhất. Căn 2 phòng ngủ có giá trung vị {{vnd:10500000}} ở Tân Bình, {{vnd:9500000}} ở Bình Thạnh và {{vnd:7900000}} ở Gò Vấp. Ngay trong một quận, giá vẫn chênh nhau theo tòa nhà và con đường. [Trang chỉ số đầy đủ](/hcmc-rent-index) có mọi quận, kể cả Quận 5, 6, 8, 11 và Bình Chánh."
+          "text": "Ngày 20 tháng 12 năm 2026, các khu vực có nhiều tin đăng nhất là Bình Thạnh (1.002 căn hộ), Gò Vấp (997) và TP Thủ Đức (692, trong đó 499 căn ở Quận 2), nên số liệu ở đây đáng tin cậy nhất. Trong mỗi khu vực, giá vẫn khác nhau tùy tòa nhà và tuyến đường. [Toàn bộ chỉ số](/hcmc-rent-index) có đủ mọi quận, gồm cả Quận 5, 6, 8, 9 và 11, Tân Phú, Bình Chánh và Nhà Bè."
         },
         {
           "type": "callout",
           "tone": "note",
           "title": "Tên quận cũ, địa chỉ mới",
-          "text": "Chỉ số giá thuê và hầu hết tin đăng vẫn dùng tên quận cũ. Theo [Nghị quyết 202/2025/QH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-202-2025-qh15-cua-quoc-hoi-ve-viec-sap-xep-don-vi-hanh-chinh-cap-tinh-402728-d1.html), TP.HCM đã sáp nhập với Bình Dương và Bà Rịa – Vũng Tàu, và chính quyền thành phố mới chính thức hoạt động từ ngày 1/7/2025. Vì vậy, hợp đồng thuê một căn quảng cáo là \"Bình Thạnh\" hay \"Quận 7\" có thể ghi tên phường mới mà bạn chưa quen."
+          "text": "Chỉ số, tin tuyển dụng và phần lớn tin đăng vẫn dùng tên quận cũ. Từ ngày 1 tháng 7 năm 2025, địa chỉ chính thức dùng tên phường thay cho quận, và TP. Hồ Chí Minh nay bao gồm cả hai tỉnh cũ Bình Dương và Bà Rịa–Vũng Tàu. Hợp đồng có thể ghi một phường bạn không nhận ra, dù căn hộ được quảng cáo là ở \"Bình Thạnh\" hay \"Quận 7\"."
         },
         {
           "type": "p",
-          "text": "Nếu muốn chọn khu theo quãng đường đi làm và nhịp sống thay vì theo giá, xem bài [nên sống ở khu nào tại TP.HCM](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher) (tiếng Anh)."
+          "text": "Nếu muốn chọn khu vực theo quãng đường đi làm và lối sống thay vì theo giá, hãy xem [nên sống ở đâu tại TP. Hồ Chí Minh](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
         }
       ]
     },
     {
-      "id": "gia-thue-nha-co-dang-tang-khong",
-      "title": "Giá thuê nhà có đang tăng không?",
+      "id": "are-rental-prices-going-up",
+      "title": "Giá thuê nhà ở Việt Nam có đang tăng không?",
       "blocks": [
         {
           "type": "p",
-          "text": "Trên cả nước, giá thuê nhà đứng yên hoặc giảm nhẹ trong tháng 10/2026. Số liệu chỉ số giá tiêu dùng tháng 10/2026, theo [VietnamPlus đưa tin ngày 3/11/2026](https://www.vietnamplus.vn/cpi-thang-muoi-tang-020-chu-yeu-do-gia-nhien-lieu-dieu-chinh-tang-len-post1145779.vnp), cho thấy giá thuê nhà giảm 0,22% so với tháng trước."
+          "text": "Giá thuê nhà ở Việt Nam đi ngang hoặc giảm nhẹ trong tháng 10 năm 2026. Theo Cục Thống kê, như [VietnamPlus đưa tin ngày 3 tháng 11 năm 2026](https://www.vietnamplus.vn/cpi-thang-muoi-tang-020-chu-yeu-do-gia-nhien-lieu-dieu-chinh-tang-len-post1145779.vnp), giá thuê nhà tháng 10 năm 2026 giảm 0,22% so với tháng trước."
         },
         {
           "type": "p",
-          "text": "Nhóm \"nhà ở, điện nước, chất đốt và vật liệu xây dựng\" lại tăng. Cũng theo bài báo đó, bình quân 10 tháng năm 2026 nhóm này tăng 6,66% so với cùng kỳ năm trước. Nhóm này gồm nhiều khoản ngoài tiền thuê nhà, nên đừng hiểu con số này là giá thuê tăng 6,66%. Các thông cáo CPI chính thức được đăng trên [trang CPI của Cục Thống kê](https://www.nso.gov.vn/cpi-vi/)."
+          "text": "Nhóm \"nhà ở, điện, nước, chất đốt và vật liệu xây dựng\" rộng hơn thì diễn biến khác. Cũng theo thông cáo đó, nhóm này tăng 6,66% so với cùng kỳ trong mười tháng đầu năm 2026, do giá gas, chi phí sửa chữa, bảo dưỡng cũng như giá thuê nhà. Các thông cáo CPI chính thức được đăng trên [trang CPI của Cục Thống kê](https://www.nso.gov.vn/cpi-vi/)."
         },
         {
           "type": "p",
-          "text": "Ở mảng căn hộ dịch vụ, Avison Young cho biết giá thuê tại TP.HCM trong quý III/2026 gần như đi ngang so với quý trước. Tỷ lệ lấp đầy khoảng 80% với hạng A và 75% với hạng B, theo [Tin nhanh chứng khoán ngày 15/10/2026](https://www.tinnhanhchungkhoan.vn/can-ho-dich-vu-tphcm-suc-song-tu-chuyen-gia-nuoc-ngoai-lao-dong-thu-nhap-cao-va-khach-quoc-te-post399294.html). Khi phần lớn căn đã có người thuê, chủ các tòa căn hộ dịch vụ vận hành tốt ít có lý do để giảm giá."
+          "text": "Với căn hộ dịch vụ, Avison Young cho biết giá thuê và công suất thuê ở TP. Hồ Chí Minh giữ ổn định trong quý thứ ba năm 2026. Công suất thuê khoảng 80% với tòa nhà hạng A và 75% với hạng B, theo [Tin nhanh chứng khoán, ngày 15 tháng 10 năm 2026](https://www.tinnhanhchungkhoan.vn/can-ho-dich-vu-tphcm-suc-song-tu-chuyen-gia-nuoc-ngoai-lao-dong-thu-nhap-cao-va-khach-quoc-te-post399294.html). Khi phần lớn căn đã có người thuê, chủ các tòa căn hộ dịch vụ vận hành tốt có ít lý do để giảm giá."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Đừng so số liệu qua các lần đổi quy tắc",
-          "text": "Chỉ Số giá thuê eno.vn đã đổi nguồn tin đăng vào ngày 16/10 và 20/10/2026, và tách nhóm studio từ ngày 21/10/2026. Chính trang chỉ số ghi rằng số liệu trước các mốc này không so sánh được với số liệu sau. Nếu con số đầu tháng 10 khác con số hôm nay, đó không phải biến động của thị trường."
+          "title": "Đừng so số liệu chỉ số qua các lần đổi quy tắc",
+          "text": "eno.vn Rent Index đã thay đổi nguồn tin đăng vào ngày 16 và 20 tháng 10 năm 2026, và thêm nhóm studio vào ngày 21 tháng 10 năm 2026. Chính trang chỉ số cho biết số liệu trước các mốc này không so sánh được. Mức giảm hay tăng giữa số liệu đầu tháng 10 và hiện nay không phải là biến động thị trường."
         }
       ]
     },
     {
-      "id": "gia-thue-nha-o-viet-nam-ngoai-tphcm",
-      "title": "Giá thuê nhà ở Việt Nam ngoài TP.HCM",
+      "id": "rent-in-vietnam-outside-ho-chi-minh-city",
+      "title": "Giá thuê nhà ở Việt Nam ngoài TP. Hồ Chí Minh",
       "blocks": [
         {
           "type": "p",
-          "text": "Chỉ số giá thuê eno.vn chỉ tính cho TP.HCM, nên không dùng được để tra giá ở Hà Nội hay Đà Nẵng. Ở Hà Nội, khu nhiều người nước ngoài thuê nhất được phân tích trong bài [thuê căn hộ Tây Hồ](/huong-dan/thue-can-ho-tay-ho), gồm giá và các tuyến phố."
+          "text": "eno.vn Rent Index chỉ bao gồm TP. Hồ Chí Minh, nên không cho biết giá ở Hà Nội hay Đà Nẵng. Với khu vực tập trung nhiều người nước ngoài nhất ở Hà Nội, bài hướng dẫn [thuê căn hộ ở Tây Hồ](/huong-dan/thue-can-ho-tay-ho) có thông tin về giá và các tuyến phố."
         },
         {
           "type": "p",
-          "text": "TP.HCM bây giờ cũng rộng hơn nhiều so với trước, vì đã gồm cả Bình Dương và Bà Rịa – Vũng Tàu cũ. Các dòng theo quận của chỉ số vẫn theo tên quận cũ của Sài Gòn như trên tin đăng. Ngày 19/11/2026 có 471 tin không ghi quận mà chỉ số nhận ra được, và các tin này chỉ được tính vào số liệu toàn thành phố."
+          "text": "Từ tháng 7 năm 2025, \"TP. Hồ Chí Minh\" rộng hơn nhiều, vì nay bao gồm cả hai tỉnh cũ Bình Dương và Bà Rịa–Vũng Tàu. Các dòng theo quận của chỉ số vẫn dùng tên quận cũ của Sài Gòn như trong tin đăng. Nhà ở các khu vực mới sáp nhập chỉ được tính vào số liệu toàn thành phố, trừ khi tin đăng ghi một quận mà chỉ số nhận diện được. Để so sánh hai thành phố lớn về công việc và cuộc sống, hãy xem [Hà Nội hay TP. Hồ Chí Minh](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)."
         }
       ]
     },
     {
-      "id": "ngoai-tien-thue-con-phai-tra-gi",
-      "title": "Ngoài tiền thuê nhà còn phải trả những gì?",
+      "id": "what-you-pay-on-top-of-the-rent",
+      "title": "Những khoản phải trả ngoài tiền thuê",
       "blocks": [
         {
           "type": "p",
-          "text": "Khi ký hợp đồng, ngoài tháng tiền nhà đầu tiên bạn thường phải đặt cọc. Theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam) (cập nhật ngày 27/9/2026), hợp đồng thuê nhà ở thường cọc 1 tháng tiền nhà. Căn hộ dịch vụ, căn có danh sách nội thất đắt tiền và hợp đồng cố định trên 1 năm thường cọc 2 tháng. Cọc trên 2 tháng là không bình thường, nên hỏi rõ bằng văn bản trước khi ký."
+          "text": "Ngoài tiền thuê tháng đầu, hãy chuẩn bị tiền cọc. Theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam) (cập nhật ngày 27 tháng 9 năm 2026), hợp đồng thuê nhà ở tại Việt Nam thường cọc một tháng tiền nhà. Căn hộ dịch vụ, căn hộ có danh sách nội thất đắt tiền và hợp đồng cố định trên một năm thường cọc hai tháng, còn cọc trên hai tháng là bất thường."
         },
         {
           "type": "ul",
           "items": [
-            "**Giá thuê đã gồm những gì** tùy từng tin. Căn hộ dịch vụ thường đã tính dọn phòng, internet và phí quản lý, còn căn hộ thường thì có thể chưa. Hãy hỏi rõ bằng văn bản trước khi so hai mức giá.",
-            "**Tiền điện** ở đa số căn hộ được tính riêng. Ở một thành phố mở máy lạnh gần như quanh năm, đây thường là khoản phát sinh lớn nhất. Hỏi chủ nhà xem bạn trả theo giá điện nhà nước trên công tơ riêng hay theo đơn giá do chủ nhà đặt.",
-            "**Có nội thất hay không** cũng làm giá chào thay đổi. Nếu thuê căn trống, hãy tính thêm tiền mua đồ: xem [sắm nội thất khi ở Việt Nam](/furnishing-a-home-in-vietnam) và [đồ nội thất cũ ở TP.HCM](/secondhand-furniture-ho-chi-minh-city).",
-            "**Nếu bạn là chủ nhà** muốn định giá căn hộ cho người nước ngoài thuê, bài [cho người nước ngoài thuê căn hộ TP.HCM](/huong-dan/cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm) nói về giá, hợp đồng và tiền cọc."
+            "**Tiền thuê bao gồm những gì** khác nhau tùy tin đăng. Căn hộ dịch vụ thường gộp phí dọn dẹp, internet và phí quản lý, còn căn hộ thông thường có thể không. Hãy yêu cầu ghi rõ các khoản bao gồm bằng văn bản trước khi so sánh hai mức giá.",
+            "**Tiền điện** ở hầu hết căn hộ được tính riêng, và ở một thành phố bật điều hòa gần như quanh năm, đây thường là khoản phát sinh lớn nhất. Hãy hỏi xem bạn trả theo giá điện nhà nước qua công tơ riêng hay theo giá chủ nhà tự đặt.",
+            "**Có nội thất hay không** làm thay đổi giá chào. Với căn hộ trống, hãy dự trù tiền mua đồ: xem [sắm nội thất cho nhà ở Việt Nam](/furnishing-a-home-in-vietnam) và [đồ nội thất cũ ở TP. Hồ Chí Minh](/secondhand-furniture-ho-chi-minh-city).",
+            "**Bản thân hợp đồng thuê**, việc xem nhà và thủ tục khai báo người ở mà chủ nhà phải làm được trình bày trong [thuê căn hộ ở Việt Nam cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
           ]
         }
       ]
     },
     {
-      "id": "cach-kiem-tra-gia-thue-co-hop-ly-khong",
+      "id": "how-to-check-a-rent-is-fair",
       "title": "Cách kiểm tra giá thuê có hợp lý không",
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy so giá chào với mức trung vị và khoảng nửa giữa của cùng quận, cùng số phòng ngủ, rồi tính giá trên mỗi mét vuông. Căn chào cao hơn khoảng nửa giữa thì phải có lý do rõ ràng. Căn nằm trong khoảng này vẫn có thể thương lượng."
+          "text": "So giá chào với giá trung vị và khoảng nửa ở giữa của cùng quận và cùng số phòng ngủ, rồi tính giá mỗi mét vuông. Căn hộ có giá cao hơn khoảng nửa ở giữa cần có lý do rõ ràng. Nếu nằm trong khoảng đó, bạn vẫn còn có thể thương lượng."
         },
         {
           "type": "steps",
           "items": [
             {
               "title": "Tìm đúng dòng",
-              "text": "Mở [Chỉ số giá thuê](/hcmc-rent-index), tìm quận ghi trên tin đăng theo tên cũ như Bình Thạnh hay Quận 7. Dùng số liệu theo số phòng ngủ, đừng dùng mức trung vị của tất cả căn hộ vì mức này bị studio kéo xuống."
+              "text": "Mở [Rent Index](/hcmc-rent-index) và tìm quận ghi trong tin đăng, theo tên cũ như Bình Thạnh hay Quận 7. Hãy dùng nhóm theo số phòng ngủ, không dùng giá trung vị mọi căn hộ vốn bị căn studio kéo xuống."
             },
             {
-              "title": "Đặt giá vào khoảng nửa giữa",
-              "text": "Nếu quận đó không có số liệu cho loại căn của bạn (dấu gạch ngang), hãy dùng khoảng của toàn thành phố. Ngày 19/11/2026, khoảng này với căn 1 phòng ngủ là {{vnd:6200000-10800000}}."
+              "title": "Đặt giá vào khoảng nửa ở giữa",
+              "text": "Nếu quận đó không có số liệu cho nhóm phòng ngủ của bạn (gạch ngang), hãy dùng khoảng của toàn thành phố. Ngày 20 tháng 12 năm 2026, khoảng này là {{vnd:6500000-16680000}} với căn 1 phòng ngủ."
             },
             {
               "title": "Tính giá mỗi mét vuông",
-              "text": "Chia tiền thuê hằng tháng cho diện tích sàn. Ngày 19/11/2026, trung vị toàn thành phố là {{vnd:275000}} mỗi m² với căn 1 phòng ngủ và {{vnd:230000}} với căn 2 phòng ngủ. Một căn rộng có thể trông đắt nhưng vẫn đáng tiền nếu tính theo diện tích."
+              "text": "Lấy tiền thuê mỗi tháng chia cho diện tích sàn. Ngày 20 tháng 12 năm 2026, giá trung vị toàn thành phố là {{vnd:310000}} mỗi m² với căn 1 phòng ngủ và {{vnd:301000}} với căn 2 phòng ngủ. Một căn rộng có thể trông đắt nhưng vẫn đáng tiền so với diện tích."
             },
             {
-              "title": "Hỏi rõ giá đã gồm gì",
-              "text": "Kiểm tra phí quản lý, dọn phòng, internet, gửi xe và cách tính tiền điện. Hai căn cùng giá thuê có thể khiến bạn tốn mỗi tháng rất khác nhau."
+              "title": "Hỏi rõ giá bao gồm những gì",
+              "text": "Kiểm tra phí quản lý, dọn dẹp, internet, gửi xe và cách tính tiền điện. Hai căn cùng giá thuê có thể tốn chi phí hằng tháng rất khác nhau."
             },
             {
               "title": "Thương lượng từ giá chào",
-              "text": "Chỉ số theo dõi giá chủ nhà chào, và trang chỉ số ghi rằng giá chốt thường thấp hơn. Ký hợp đồng dài hơn hoặc trả trước vài tháng là những điều kiện hay được đưa ra để đổi lấy giá thấp hơn."
+              "text": "Chỉ số theo dõi giá chủ nhà chào, và trang chỉ số lưu ý rằng giá thuê khi ký hợp đồng thường thấp hơn. Ký hợp đồng dài hơn hoặc trả trước vài tháng là những điều thường được đề nghị để đổi lấy giá thuê thấp hơn."
             }
           ]
         },
         {
           "type": "p",
-          "text": "Nhà cho thuê đăng trên eno.vn nằm trong mục [Cho thuê](/c/rentals), trong đó có căn hộ của GoPlus, một đối tác chính thức của eno.vn ([trang của GoPlus](/goplus)). Nếu con số trong bài có vẻ đã cũ, trang chỉ số luôn hiển thị số liệu mới nhất kèm ngày tính."
+          "text": "Nhà cho thuê đăng trên eno.vn nằm trong mục [Cho thuê](/c/rentals), gồm cả căn hộ của GoPlus, đối tác chính thức của eno.vn ([gian hàng của GoPlus](/goplus)). Nếu số liệu ở đây có vẻ đã cũ, trang chỉ số luôn có số liệu mới nhất kèm ngày lấy số liệu."
         }
       ]
     }
   ],
   "faqs": [
     {
-      "q": "Giá thuê nhà ở TPHCM bao nhiêu một tháng?",
-      "a": "Giá thuê nhà ở TP.HCM phụ thuộc vào diện tích và quận. Theo Chỉ số giá thuê eno.vn ngày 19/11/2026, giá trung vị của căn 1 phòng ngủ cao gấp khoảng 1,7 lần căn studio, còn căn 2 phòng ngủ cao hơn căn 1 phòng ngủ khoảng một phần tư. Cũng ngày đó, Quận 7, TP. Thủ Đức và Quận 1 chào giá căn 1 phòng ngủ cao nhất, còn Quận 12 và Gò Vấp thấp nhất. Mức giá cụ thể có trong các bảng của bài."
+      "q": "Thuê nhà ở TP. Hồ Chí Minh giá bao nhiêu?",
+      "a": "Giá thuê nhà ở TP. Hồ Chí Minh phụ thuộc vào diện tích và quận. Ngày 20 tháng 12 năm 2026, eno.vn Rent Index ghi nhận giá trung vị căn hộ 1 phòng ngủ cao khoảng gấp đôi căn studio, và giá trung vị căn 2 phòng ngủ cao hơn gấp đôi căn 1 phòng ngủ, một phần vì có thêm nhiều căn hộ lớn được đăng. Cùng ngày, Quận 2, TP Thủ Đức và Quận 1 có giá chào cao nhất cho căn 1 phòng ngủ, còn Gò Vấp và Nhà Bè thấp nhất. Giá trung vị cụ thể có trong các bảng trên trang này."
     },
     {
-      "q": "Quận nào ở TPHCM thuê nhà rẻ nhất?",
-      "a": "Theo Chỉ số giá thuê eno.vn ngày 19/11/2026, Hóc Môn, Bình Tân và Nhà Bè có giá thuê căn hộ trung vị thấp nhất TP.HCM, sát sau là Quận 12, Bình Chánh và Tân Phú. Với căn 1 phòng ngủ, Quận 12 và Gò Vấp rẻ nhất ngày hôm đó, thấp hơn hẳn Quận 1, Quận 3 và Quận 7."
+      "q": "Quận nào ở TP. Hồ Chí Minh có giá thuê nhà rẻ nhất?",
+      "a": "Theo số liệu eno.vn Rent Index ngày 20 tháng 12 năm 2026, Hóc Môn, Bình Tân và Quận 12 có giá thuê căn hộ trung vị thấp nhất ở TP. Hồ Chí Minh. Gò Vấp, Bình Chánh và Quận 8 theo sát phía sau. Với căn 1 phòng ngủ, Gò Vấp và Nhà Bè rẻ nhất vào ngày đó, thấp hơn nhiều so với Quận 1, Quận 3 và Quận 2."
     },
     {
-      "q": "Quận nào ở TPHCM giá thuê nhà đắt nhất?",
-      "a": "Theo Chỉ số giá thuê eno.vn ngày 19/11/2026, Quận 2 (TP. Thủ Đức, gồm Thảo Điền) có giá thuê căn hộ trung vị cao nhất TP.HCM. Phần lớn tin đăng ở Quận 2 hôm đó là căn 2 phòng ngủ cho gia đình, nên con số bị đẩy lên cao. Riêng căn 1 phòng ngủ, cũng ngày đó Quận 7 (Phú Mỹ Hưng) chào giá cao nhất, trên TP. Thủ Đức và Quận 1."
+      "q": "Quận nào ở TP. Hồ Chí Minh có giá thuê nhà đắt nhất?",
+      "a": "Theo số liệu eno.vn Rent Index ngày 20 tháng 12 năm 2026, Quận 2 (Thủ Đức, gồm cả Thảo Điền) có giá thuê căn hộ trung vị cao nhất ở TP. Hồ Chí Minh, tiếp theo là Quận 1 và toàn TP Thủ Đức. Hôm đó Quận 1 và Quận 2 có thêm nhiều căn hộ lớn được đăng, khiến số liệu của hai quận này tăng lên. Với căn 1 phòng ngủ cùng ngày, Quận 2 cũng có giá chào cao nhất, trên TP Thủ Đức và Quận 1."
     },
     {
-      "q": "Giá thuê nhà năm 2026 có tăng không?",
-      "a": "Giá thuê nhà ở Việt Nam giảm nhẹ trong tháng 10/2026. Theo số liệu chỉ số giá tiêu dùng mà VietnamPlus đưa tin ngày 3/11/2026, giá thuê nhà giảm 0,22% so với tháng 9. Nhóm nhà ở, điện nước, chất đốt và vật liệu xây dựng thì bình quân 10 tháng năm 2026 tăng 6,66% so với cùng kỳ. Nhóm này gồm nhiều khoản ngoài tiền thuê, nên không có nghĩa là giá thuê nhà tăng chừng đó."
+      "q": "Tôi thấy giá trung vị căn 2 phòng ngủ trên eno.vn Rent Index tăng vọt trong tháng 12 năm 2026. Giá thuê ở TP. Hồ Chí Minh có tăng không?",
+      "a": "Giá thuê ở TP. Hồ Chí Minh không tăng gấp đôi trong một tháng. eno.vn Rent Index công bố giá trung vị của các căn được đăng, nên số liệu thay đổi khi cơ cấu tin đăng thay đổi. Trong số liệu ngày 19 tháng 11 năm 2026, 4.541 trên 5.133 căn hộ là căn studio; ngày 20 tháng 12 năm 2026 là 3.561 trên 5.094, và có thêm nhiều căn hộ lớn ở Quận 1 và Quận 2 được đăng. Giá trung vị căn 2 và 3 phòng ngủ thay đổi theo cơ cấu đó, không phải theo thị trường."
     },
     {
-      "q": "Thuê căn hộ ở TPHCM đặt cọc mấy tháng?",
-      "a": "Tiền cọc khi thuê căn hộ ở TP.HCM thường là 1 tháng tiền nhà với hợp đồng thuê nhà ở, theo hướng dẫn về tiền cọc của eno.vn cập nhật ngày 27/9/2026. Căn hộ dịch vụ, căn có nội thất đắt tiền và hợp đồng cố định trên 1 năm thường cọc 2 tháng. Chủ nhà đòi cọc trên 2 tháng là không bình thường, nên hỏi rõ trước khi ký."
+      "q": "Giá thuê nhà ở Việt Nam có đang tăng không?",
+      "a": "Giá thuê nhà ở Việt Nam giảm nhẹ trong tháng 10 năm 2026. Cục Thống kê ghi nhận giá thuê nhà giảm 0,22% so với tháng 9, theo thông cáo CPI được đưa tin ngày 3 tháng 11 năm 2026. Nhóm nhà ở, điện, nước và vật liệu xây dựng rộng hơn cao hơn 6,66% so với cùng kỳ trong mười tháng đầu năm 2026. Mức tăng này một phần do giá gas và chi phí sửa chữa, không chỉ do tiền thuê."
     },
     {
-      "q": "Thuê nhà ở TPHCM có trả giá được không?",
-      "a": "Giá thuê nhà ở TP.HCM thường thương lượng được. Chỉ số giá thuê eno.vn theo dõi giá chào thuê, và chính trang chỉ số ghi rằng giá chốt sau thương lượng thường thấp hơn. Người thuê ký hợp đồng dài hơn hoặc trả trước vài tháng thường dễ được giảm giá nhất. Căn đã có giá nằm trong khoảng nửa giữa của quận thì ít dư địa giảm hơn căn chào cao hẳn."
+      "q": "Thuê căn hộ ở TP. Hồ Chí Minh phải đặt cọc bao nhiêu?",
+      "a": "Tiền cọc thuê nhà ở TP. Hồ Chí Minh thường là một tháng tiền thuê với hợp đồng thuê nhà ở, theo hướng dẫn về tiền cọc của eno.vn cập nhật ngày 27 tháng 9 năm 2026. Căn hộ dịch vụ, căn hộ có nội thất đắt tiền và hợp đồng cố định trên một năm thường yêu cầu cọc hai tháng. Yêu cầu cọc trên hai tháng tiền thuê là bất thường và nên được hỏi lại trước khi ký."
     },
     {
-      "q": "Chỉ số giá thuê của eno.vn có phải giá thuê thực tế không?",
-      "a": "Chỉ số giá thuê TP.HCM của eno.vn không phải giá thuê đã ký. Chỉ số này tính giá chào thuê trung vị của các căn nhà đăng trên eno.vn ở TP.HCM, chia theo quận và loại nhà, và được tính lại thường xuyên. Giá ký hợp đồng thường thấp hơn giá chào. Mỗi quận phải có ít nhất 10 tin đăng thì chỉ số mới công bố giá trung vị cho quận đó."
+      "q": "Giá thuê nhà ở TP. Hồ Chí Minh có thương lượng được không?",
+      "a": "Giá thuê nhà ở TP. Hồ Chí Minh thường thương lượng được. eno.vn Rent Index theo dõi giá chào, và chính trang chỉ số lưu ý rằng giá thuê sau thương lượng thường thấp hơn. Người thuê đề nghị ký hợp đồng dài hơn hoặc trả trước vài tháng thường có nhiều cơ hội mặc cả nhất. Giá đã nằm trong khoảng nửa ở giữa của quận sẽ khó giảm hơn giá cao hơn hẳn khoảng đó."
+    },
+    {
+      "q": "eno.vn Rent Index có giống với giá người thuê thực trả không?",
+      "a": "eno.vn Rent Index không giống với giá thuê trong hợp đồng đã ký. Chỉ số công bố giá thuê chào trung vị của các căn đăng trên eno.vn ở TP. Hồ Chí Minh, theo quận và loại nhà, và được tính lại thường xuyên. Giá trong hợp đồng đã ký thường thấp hơn giá chào. Một quận cần có ít nhất 10 tin đăng thì chỉ số mới công bố giá trung vị cho quận đó."
     }
   ],
   "sources": [
@@ -359,18 +360,13 @@
     },
     {
       "title": "Chỉ số giá tiêu dùng (CPI)",
-      "publisher": "Cục Thống kê (Bộ Tài chính)",
+      "publisher": "National Statistics Office of Vietnam (Cục Thống kê)",
       "url": "https://www.nso.gov.vn/cpi-vi/"
     },
     {
-      "title": "CPI tháng 10/2026 tăng 0,20%, chủ yếu do giá nhiên liệu điều chỉnh tăng lên",
+      "title": "CPI tháng 10/2026 tăng 0,20%, chủ yếu do giá nhiên liệu",
       "publisher": "VietnamPlus",
       "url": "https://www.vietnamplus.vn/cpi-thang-muoi-tang-020-chu-yeu-do-gia-nhien-lieu-dieu-chinh-tang-len-post1145779.vnp"
-    },
-    {
-      "title": "Nghị quyết 202/2025/QH15 của Quốc hội về việc sắp xếp đơn vị hành chính cấp tỉnh",
-      "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-202-2025-qh15-cua-quoc-hoi-ve-viec-sap-xep-don-vi-hanh-chinh-cap-tinh-402728-d1.html"
     },
     {
       "title": "Căn hộ dịch vụ TP.HCM: \"Sức sống\" từ chuyên gia nước ngoài, lao động thu nhập cao và khách quốc tế",
@@ -389,23 +385,23 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-11-20",
+  "lastChecked": "2026-12-20",
   "images": {
     "hero": {
       "id": "05721273e29cab2ca7be0dd3c730955b6e21c0c693c2f4936e08e55c33df06a4",
       "w": 1672,
       "h": 941,
-      "alt": "Ba ngôi nhà có mặt cắt với kích thước khác nhau nằm bên dòng sông xanh, cùng các tòa chung cư và biểu tượng chìa khóa.",
-      "caption": "Minh họa khái niệm về nhà cho thuê tại Thành phố Hồ Chí Minh."
+      "alt": "Ba căn nhà cắt lớp với kích thước khác nhau bên một dòng sông đô thị rợp cây xanh, cùng các tòa chung cư và biểu tượng chìa khóa.",
+      "caption": "Hình minh họa nhà cho thuê ở TP. Hồ Chí Minh."
     },
     "figures": [
       {
         "id": "238970ee7808c06b66f418ddcdbb14ed31885ce8afb9968c601f93f51bd43016",
         "w": 1448,
         "h": 1086,
-        "after": "ngoai-tien-thue-con-phai-tra-gi",
-        "alt": "Tòa chung cư và chìa khóa được bao quanh bởi biểu tượng nước, điện, internet và chỗ đỗ xe, phía trên các chồng tiền xu.",
-        "caption": "Các khoản chi phí cần cân nhắc bên cạnh tiền thuê nhà."
+        "after": "what-you-pay-on-top-of-the-rent",
+        "alt": "Một tòa chung cư và chiếc chìa khóa được bao quanh bởi biểu tượng nước, điện, internet và chỗ gửi xe, phía trên các chồng tiền xu.",
+        "caption": "Các khoản chi cần tính thêm ngoài tiền thuê."
       }
     ]
   }
