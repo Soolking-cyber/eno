@@ -45,6 +45,8 @@ vi.mock('@/lib/quick-contact', () => ({ stashQuickCompose: () => false }))
 
 import { ListingCard } from './listing-card'
 
+import { css } from '@/test/css-transform'
+
 const LISTING = {
   id: 'l1',
   title: 'Honda Wave 110',
@@ -93,7 +95,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     const { media } = renderCard()
     const strip = media.querySelector<HTMLElement>('[data-card-strip]')!
     drag(media, [190, 170])
-    expect(strip.style.transform).toBe('translateX(calc(0% + -30px))')
+    expect(strip.style.transform).toBe(css('translateX(calc(0% + -30px))'))
     expect(strip.style.transition).toBe('none')
   })
 
@@ -103,7 +105,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     drag(media, [190, 170, 140])
     end(media, 140)
     expect(strip.style.transition).toBe('')
-    expect(strip.style.transform).toBe('translateX(-100%)')
+    expect(strip.style.transform).toBe(css('translateX(-100%)'))
   })
 
   it('released short of it, it goes back to its own photo', () => {
@@ -111,7 +113,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     const strip = media.querySelector<HTMLElement>('[data-card-strip]')!
     drag(media, [190, 180])
     end(media, 180)
-    expect(strip.style.transform).toBe('translateX(-0%)')
+    expect(strip.style.transform).toBe(css('translateX(-0%)'))
   })
 
   it('before the first photo it gives (rubber band) rather than tracking the finger 1:1', () => {
@@ -129,7 +131,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     drag(media, [198, 195], 100)
     act(() => { fireEvent.touchMove(media, { touches: t(196, 160), changedTouches: t(196, 160) }) })
     expect(strip.style.transition).toBe('')
-    expect(strip.style.transform).toBe('translateX(-0%)')
+    expect(strip.style.transform).toBe(css('translateX(-0%)'))
   })
 
   it('⛔ a sideways drag that comes back is not a tap: the release does not open the listing', () => {
@@ -147,7 +149,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     act(() => { fireEvent.touchMove(media, { touches: t(198, 115), changedTouches: t(198, 115) }) }) // locks vertical
     act(() => { fireEvent.touchMove(media, { touches: t(120, 120), changedTouches: t(120, 120) }) }) // then sideways
     end(media, 120, 120)
-    expect(strip.style.transform).toBe('translateX(-0%)')
+    expect(strip.style.transform).toBe(css('translateX(-0%)'))
   })
 
   it('⛔ a drag that starts on a diagonal does not move the strip until it is clearly sideways (a thumb scroll\'s arc)', () => {
@@ -157,7 +159,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     act(() => { fireEvent.touchMove(media, { touches: t(191, 107), changedTouches: t(191, 107) }) }) // dx 9, dy 7: undecided
     expect(strip.style.transition).toBe('')
     act(() => { fireEvent.touchMove(media, { touches: t(160, 110), changedTouches: t(160, 110) }) }) // dx 40, dy 10: sideways
-    expect(strip.style.transform).toBe('translateX(calc(0% + -40px))')
+    expect(strip.style.transform).toBe(css('translateX(calc(0% + -40px))'))
   })
 
   it('a diagonal swipe that still leads horizontally locks sideways by 24px — it follows, never jumps at release', () => {
@@ -167,7 +169,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     act(() => { fireEvent.touchMove(media, { touches: t(185, 110), changedTouches: t(185, 110) }) }) // dx 15, dy 10: undecided
     expect(strip.style.transition).toBe('')
     act(() => { fireEvent.touchMove(media, { touches: t(170, 118), changedTouches: t(170, 118) }) }) // dx 30, dy 18: leads, ≥24
-    expect(strip.style.transform).toBe('translateX(calc(0% + -30px))')
+    expect(strip.style.transform).toBe(css('translateX(calc(0% + -30px))'))
   })
 
   it('⛔ a sloppy tap that slid under the tap slop still opens the listing', () => {
@@ -183,7 +185,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     const strip = media.querySelector<HTMLElement>('[data-card-strip]')!
     act(() => { fireEvent.touchStart(media, { touches: t(200), changedTouches: t(200) }) })
     end(media, 150)
-    expect(strip.style.transform).toBe('translateX(-100%)')
+    expect(strip.style.transform).toBe(css('translateX(-100%)'))
   })
 
   it('a touch the OS takes away (touchcancel) puts the strip back in its slot', () => {
@@ -191,7 +193,7 @@ describe('ListingCard — the photo strip follows the finger', () => {
     const strip = media.querySelector<HTMLElement>('[data-card-strip]')!
     drag(media, [190, 170])
     act(() => { fireEvent.touchCancel(media, { touches: [], changedTouches: t(170) }) })
-    expect(strip.style.transform).toBe('translateX(-0%)')
+    expect(strip.style.transform).toBe(css('translateX(-0%)'))
     expect(strip.style.transition).toBe('')
   })
 })

@@ -84,18 +84,26 @@ describe('PartnerStrip', () => {
   })
 
   it('⛔ the feed copy never loops, even where matchMedia is missing (jsdom): the phone band holds still (owner 2026-11-14)', async () => {
-    expect(typeof window.matchMedia).not.toBe('function')
-    const { createRoot } = await import('react-dom/client')
-    const { act } = await import('react')
-    const host = document.createElement('div')
-    document.body.append(host)
-    const root = createRoot(host)
-    await act(async () => { root.render(<PartnerStrip placement="feed" />) })
-    expect(host.querySelectorAll('li.partner-strip-item').length).toBe(stripPartners().length)
-    expect(host.querySelector('.partner-strip-track')!.hasAttribute('data-loop')).toBe(false)
-    expect(host.querySelector('.partner-strip-pause')).toBeNull()
-    await act(async () => { root.unmount() })
-    host.remove()
+    // jsdom 31 has a matchMedia of its own (jsdom 29 had none), so this test takes it away to keep covering the browser without one.
+    const own = Object.getOwnPropertyDescriptor(window, 'matchMedia')
+    Object.defineProperty(window, 'matchMedia', { value: undefined, configurable: true, writable: true })
+    try {
+      expect(typeof window.matchMedia).not.toBe('function')
+      const { createRoot } = await import('react-dom/client')
+      const { act } = await import('react')
+      const host = document.createElement('div')
+      document.body.append(host)
+      const root = createRoot(host)
+      await act(async () => { root.render(<PartnerStrip placement="feed" />) })
+      expect(host.querySelectorAll('li.partner-strip-item').length).toBe(stripPartners().length)
+      expect(host.querySelector('.partner-strip-track')!.hasAttribute('data-loop')).toBe(false)
+      expect(host.querySelector('.partner-strip-pause')).toBeNull()
+      await act(async () => { root.unmount() })
+      host.remove()
+    } finally {
+      if (own) Object.defineProperty(window, 'matchMedia', own)
+      else delete (window as { matchMedia?: unknown }).matchMedia
+    }
   })
 
   it("a blur on the still feed copy keeps the visitor's hand scroll; the looping top copy still goes back to 0", async () => {

@@ -175,6 +175,9 @@ const config: CapacitorConfig = {
       // splash, boot straight into a content skeleton"): the disk skeleton paints
       // in ~100ms, so the splash doesn't hold AT ALL — 0 releases it immediately.
       launchShowDuration: LOCAL_SHELL ? 0 : 3000,
+      // 200 ms, the fade the app has always had (Capacitor 9, 2026-12-20, changed Android's default to 0 — an instant cut;
+      // iOS keeps 200). Set here so the upgrade changes nothing a person sees when the splash goes.
+      launchFadeOutDuration: 200,
       /**
        * ⛔ THE WEB'S PAGE FLOOR, NOT WHITE (owner, 2026-09-22: "initial loading screen should be
        * similar to web"). globals.css resolves `--background` to `--home-wash-soft` = #f8fbfe, so
@@ -202,6 +205,13 @@ const config: CapacitorConfig = {
        */
       backgroundColor: '#f8fbfe',
       showSpinner: false,
+    },
+    SystemBars: {
+      // ⛔ 'css', SET ON PURPOSE (Capacitor 9, 2026-12-20). Capacitor 8 defaulted to 'css'; 9 defaults to 'native'. In 'css'
+      // Capacitor writes --safe-area-inset-* on <html>, which globals.css reads as max(env(…), var(--safe-area-inset-…, 0px))
+      // for the header, the bottom nav and the keyboard (the long note in globals.css explains both Android paths). Under
+      // 'native' those vars are never written, so the PADDED path (older WebView) would lose its only inset source.
+      insetsHandling: 'css',
     },
     Keyboard: {
       // Don't let Capacitor resize the WebView — our use-virtual-keyboard hook already models the

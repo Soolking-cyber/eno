@@ -88,16 +88,30 @@ describe('…and the web validator gives the same answer on every row of the sha
   })
 })
 
-describe('Capacitor is pinned to the release that carries the GHSA-rvm3-566m-v7fv fix', () => {
-  it('package.json pins core, ios and android to exactly 8.4.3 — no range that could float to 8.5.x', () => {
+/**
+ * GHSA-rvm3-566m-v7fv (critical, 2026-10-05): a frame navigation to the internal HTTP proxy path loaded remote content at the
+ * app's own origin. Fixed in 8.4.3 / 8.5.1; the 9.x line carries a broader guard (checked 2026-12-20 in 9.2.0's source: iOS
+ * WebViewDelegationHandler cancels any navigation where CapacitorBridge.isInternalProxyPath is true, file proxy included; Android
+ * WebViewLocalServer refuses an internal proxy path unless it is a sub-resource at the app's origin). Capacitor 9 builds the iOS
+ * runtime from the npm install (CapApp-SPM/symlinks/capacitor-ios → node_modules/@capacitor/ios), so the npm pin IS the Swift pin.
+ */
+describe('Capacitor is pinned to a release that carries the GHSA-rvm3-566m-v7fv fix', () => {
+  // The release whose source was read for the fix (2026-12-20). Moving it means reading the new release's guards first.
+  const CHECKED = '9.2.0'
+  it(`package.json pins core, ios and android to exactly ${CHECKED} — no range that could float`, () => {
     const deps = JSON.parse(read('package.json')).dependencies as Record<string, string>
-    for (const name of ['@capacitor/core', '@capacitor/ios', '@capacitor/android']) expect(deps[name], name).toBe('8.4.3')
+    for (const name of ['@capacitor/core', '@capacitor/ios', '@capacitor/android']) expect(deps[name], name).toBe(CHECKED)
   })
 
-  it('the iOS Swift package manifest and its lockfile resolve the same release', () => {
-    expect(read('ios/App/CapApp-SPM/Package.swift')).toContain('capacitor-swift-pm.git", exact: "8.4.3"')
+  it('the INSTALLED @capacitor/ios is that release — iOS compiles whatever node_modules holds', () => {
+    expect(JSON.parse(read('node_modules/@capacitor/ios/package.json')).version).toBe(CHECKED)
+  })
+
+  it('iOS builds Capacitor from that npm install, not from a git tag that could drift from it', () => {
+    const manifest = read('ios/App/CapApp-SPM/Package.swift')
+    expect(manifest).toContain('.package(name: "capacitor-ios", path: "symlinks/capacitor-ios")')
+    expect(manifest).not.toContain('capacitor-swift-pm')
     const resolved = JSON.parse(read('ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'))
-    const pin = (resolved.pins as { identity: string; state: { version?: string } }[]).find((p) => p.identity === 'capacitor-swift-pm')
-    expect(pin?.state.version).toBe('8.4.3')
+    expect((resolved.pins as { identity: string }[]).map((p) => p.identity)).not.toContain('capacitor-swift-pm')
   })
 })

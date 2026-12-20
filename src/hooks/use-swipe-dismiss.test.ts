@@ -18,6 +18,8 @@ import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { releaseVelocity, rubberBand, type SwipeDirection, useSwipeDismiss } from './use-swipe-dismiss'
 
+import { css } from '@/test/css-transform'
+
 type Pt = { x: number; y: number }
 
 function fire(el: Element, type: string, pts: Pt[]) {
@@ -116,7 +118,7 @@ describe('useSwipeDismiss — the flick', () => {
     const { el, onDismiss } = mountPanel('down')
     drag(el, ramp(0, 20, 0.8))
     expect(onDismiss).not.toHaveBeenCalled()
-    expect(el.style.transform).toBe('')
+    expect(el.style.transform).toBe(css(''))
   })
 
   it('does not treat a fast swipe that then HELD STILL as a flick', () => {
@@ -146,12 +148,12 @@ describe('useSwipeDismiss — dragging the wrong way', () => {
     fire(el, 'touchstart', [{ x: 200, y: 300 }])
     const moves: Event[] = []
     for (let i = 1; i <= 5; i++) { vi.advanceTimersByTime(16); moves.push(fire(el, 'touchmove', [{ x: 200, y: 300 - i * 10 }])) }
-    expect(el.style.transform).toBe('translate3d(0,-10px,0)')
+    expect(el.style.transform).toBe(css('translate3d(0,-10px,0)'))
     // The panel moved, so the page must not scroll under it as well.
     expect(moves[moves.length - 1].defaultPrevented).toBe(true)
     expect(el.style.transition).toBe('none')
     fire(el, 'touchend', [{ x: 200, y: 250 }])
-    expect(el.style.transform).toBe('')
+    expect(el.style.transform).toBe(css(''))
     // The transition is handed back, so the CSS eases the panel home instead of snapping it.
     expect(el.style.transition).toBe('')
     expect(onDismiss).not.toHaveBeenCalled()
@@ -176,7 +178,7 @@ describe('useSwipeDismiss — dragging the wrong way', () => {
     fire(list, 'touchstart', [{ x: 200, y: 300 }])
     let last: Event | null = null
     for (let i = 1; i <= 5; i++) { vi.advanceTimersByTime(16); last = fire(list, 'touchmove', [{ x: 200, y: 300 - i * 10 }]) }
-    expect(el.style.transform).toBe('')
+    expect(el.style.transform).toBe(css(''))
     expect(last!.defaultPrevented).toBe(false)
     fire(list, 'touchend', [{ x: 200, y: 250 }])
   })

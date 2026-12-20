@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
 /**
  * THE PLAY UPLOAD KEY — read from a file that is NEVER committed.
  *
@@ -79,7 +86,6 @@ android {
          */
         applicationId "eno.vn"
         minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
         /**
          * ⚠️ MOST RELEASES OF THIS APP ARE NOT PLAY RELEASES. Capacitor runs in remote-server mode:
          * the WebView loads https://eno.vn, so every product change ships the moment the site
@@ -165,6 +171,7 @@ android {
              * nothing here and reflection-driven plugin registration is exactly what it breaks —
              * in a way that shows up as a dead bridge on a user's phone, not as a build error.
              * Turn it on only with a signed release build installed and exercised on a device.
+             * (Capacitor 9's `cap migrate` sets it to true; put back to false on 2026-12-20 for the reason above.)
              */
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -191,12 +198,6 @@ tasks.register('verifyReleaseSigning') {
     }
 }
 
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
-    }
-}
-
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
@@ -211,7 +212,6 @@ dependencies {
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
-    implementation project(':capacitor-cordova-android-plugins')
 }
 
 apply from: 'capacitor.build.gradle'

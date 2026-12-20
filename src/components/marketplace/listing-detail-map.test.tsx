@@ -141,8 +141,9 @@ describe('ListingDetailMap look="sheet"', () => {
     expect(defPin.getAttribute('class')).not.toMatch(/translate|max-md:/)
     const left = (s: string) => Number(s.match(/left: (-?[\d.]+)px/)![1])
     const top = (s: string) => Number(s.match(/top: (-?[\d.]+)px/)![1])
-    expect(left(style) - left(defPin.getAttribute('style')!)).toBe(18)
-    expect(top(style) - top(defPin.getAttribute('style')!)).toBe(33)
+    // toBeCloseTo: jsdom 31 serialises these pixel values with float noise (32.9999 for 33); the offsets themselves are exact.
+    expect(left(style) - left(defPin.getAttribute('style')!)).toBeCloseTo(18, 3)
+    expect(top(style) - top(defPin.getAttribute('style')!)).toBeCloseTo(33, 3)
   })
 
   it('"Open map" is the card\'s 48px footer row below md, the pill bottom-right with the pop from md — and still the button\'s name', () => {

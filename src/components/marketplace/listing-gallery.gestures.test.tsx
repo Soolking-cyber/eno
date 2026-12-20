@@ -30,6 +30,8 @@ vi.mock('@/components/native/native-bootstrap', () => ({ pushBlackStatusBar: () 
 
 import { ListingGallery } from './listing-gallery'
 
+import { css } from '@/test/css-transform'
+
 const IMAGES = ['https://img.test/a.jpg', 'https://img.test/b.jpg', 'https://img.test/c.jpg']
 
 beforeEach(() => {
@@ -82,7 +84,7 @@ describe('lightbox — swipe to close', () => {
     const { dialog, frame, photo } = openLightbox()
     gesture(frame, down(36, 6), { holdMs: 150 })
     expect(closing(dialog)).toBe(false)
-    expect(photo.style.transform).toBe('')
+    expect(photo.style.transform).toBe(css(''))
   })
 
   it('does not close on a flick back toward where it started', () => {
@@ -104,9 +106,9 @@ describe('lightbox — edges give under the finger', () => {
     const { frame, photo } = openLightbox()
     act(() => { fireEvent.touchStart(frame, { touches: touch(200, 300), changedTouches: touch(200, 300) }) })
     act(() => { fireEvent.touchMove(frame, { touches: touch(300, 300), changedTouches: touch(300, 300) }) })
-    expect(photo.style.transform).toBe('translate(20px, 0px)')
+    expect(photo.style.transform).toBe(css('translate(20px, 0px)'))
     act(() => { fireEvent.touchMove(frame, { touches: touch(100, 300), changedTouches: touch(100, 300) }) })
-    expect(photo.style.transform).toBe('translate(-100px, 0px)')
+    expect(photo.style.transform).toBe(css('translate(-100px, 0px)'))
   })
 
   it('a zoomed photo pans past its edge by a fraction of the finger, and settles back to the edge on release', () => {
@@ -117,13 +119,13 @@ describe('lightbox — edges give under the finger', () => {
       act(() => { fireEvent.touchEnd(frame, { touches: [], changedTouches: touch(200, 300) }) })
       act(() => { vi.advanceTimersByTime(100) })
     }
-    expect(photo.style.transform).toBe('translate(0px, 0px) scale(2.5)')
+    expect(photo.style.transform).toBe(css('translate(0px, 0px) scale(2.5)'))
     // Bound: (2.5 - 1) × 400 / 2 = 300px. Drag 400px right: 300 + 100 × 0.2 = 320.
     act(() => { fireEvent.touchStart(frame, { touches: touch(0, 300), changedTouches: touch(0, 300) }) })
     act(() => { fireEvent.touchMove(frame, { touches: touch(400, 300), changedTouches: touch(400, 300) }) })
-    expect(photo.style.transform).toBe('translate(320px, 0px) scale(2.5)')
+    expect(photo.style.transform).toBe(css('translate(320px, 0px) scale(2.5)'))
     act(() => { fireEvent.touchEnd(frame, { touches: [], changedTouches: touch(400, 300) }) })
-    expect(photo.style.transform).toBe('translate(300px, 0px) scale(2.5)')
+    expect(photo.style.transform).toBe(css('translate(300px, 0px) scale(2.5)'))
     // …under the transition: panning cleared, so the settle eases instead of jumping.
     expect(photo.className).toContain('transition-transform')
   })
@@ -141,15 +143,15 @@ describe('lightbox — motion that follows the gesture', () => {
     const { dialog, frame, photo } = openLightbox()
     gesture(frame, down(130, 26), { holdMs: 300 })
     expect(closing(dialog)).toBe(true)
-    expect(photo.style.transform).toBe(`translate(0px, ${window.innerHeight}px)`)
+    expect(photo.style.transform).toBe(css(`translate(0px, ${window.innerHeight}px)`))
   })
 
   it('a committed swipe brings the next photo in from the right, then settles it at the centre', () => {
     const { frame, photo } = openLightbox()
     gesture(frame, left(100, 10))
-    expect(photo.style.transform).toBe('translate(300px, 0px)') // beside the old one: -100 + the 400px frame
+    expect(photo.style.transform).toBe(css('translate(300px, 0px)')) // beside the old one: -100 + the 400px frame
     act(() => { vi.advanceTimersByTime(50) }) // two frames
-    expect(photo.style.transform).toBe('')
+    expect(photo.style.transform).toBe(css(''))
   })
 
   it('a fast flick that ends before the axis lock is placed with the transition OFF (no wobble outward first)', () => {
@@ -157,36 +159,36 @@ describe('lightbox — motion that follows the gesture', () => {
     act(() => { fireEvent.touchStart(frame, { touches: touch(200, 300), changedTouches: touch(200, 300) }) })
     act(() => { vi.advanceTimersByTime(30) })
     act(() => { fireEvent.touchEnd(frame, { touches: [], changedTouches: touch(140, 300) }) }) // 60px in 30ms, no moves
-    expect(photo.style.transform).toBe('translate(340px, 0px)')
+    expect(photo.style.transform).toBe(css('translate(340px, 0px)'))
     expect(photo.className).not.toContain('transition-transform')
   })
 
   it('a touch inside the two settle frames finishes the slide at once — the old settle never lands on the new drag', () => {
     const { frame, photo } = openLightbox()
     gesture(frame, left(100, 10))
-    expect(photo.style.transform).toBe('translate(300px, 0px)')
+    expect(photo.style.transform).toBe(css('translate(300px, 0px)'))
     act(() => { fireEvent.touchStart(frame, { touches: touch(200, 300), changedTouches: touch(200, 300) }) })
-    expect(photo.style.transform).toBe('') // flushed: centred
+    expect(photo.style.transform).toBe(css('')) // flushed: centred
     act(() => { fireEvent.touchMove(frame, { touches: touch(180, 300), changedTouches: touch(180, 300) }) })
     act(() => { fireEvent.touchMove(frame, { touches: touch(160, 300), changedTouches: touch(160, 300) }) })
     act(() => { vi.advanceTimersByTime(50) }) // where the old settle would have fired
-    expect(photo.style.transform).toBe('translate(-40px, 0px)') // the new drag, untouched
+    expect(photo.style.transform).toBe(css('translate(-40px, 0px)')) // the new drag, untouched
   })
 
   it('under reduced motion the next photo simply appears (a placement with no transition would only flash)', () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {} }))
     const { frame, photo } = openLightbox()
     gesture(frame, left(100, 10))
-    expect(photo.style.transform).toBe('')
+    expect(photo.style.transform).toBe(css(''))
   })
 
   it('a zoomed photo follows the mouse — and only the mouse', () => {
     const { frame, photo } = openLightbox()
     act(() => { fireEvent.doubleClick(frame, { clientX: 200, clientY: 300 }) })
-    expect(photo.style.transform).toBe('translate(0px, 0px) scale(2.5)')
+    expect(photo.style.transform).toBe(css('translate(0px, 0px) scale(2.5)'))
     act(() => { fireEvent.pointerMove(frame, { pointerType: 'touch', clientX: 400, clientY: 300 }) })
-    expect(photo.style.transform).toBe('translate(0px, 0px) scale(2.5)')
+    expect(photo.style.transform).toBe(css('translate(0px, 0px) scale(2.5)'))
     act(() => { fireEvent.pointerMove(frame, { pointerType: 'mouse', clientX: 400, clientY: 300 }) }) // the right edge
-    expect(photo.style.transform).toBe('translate(-300px, 0px) scale(2.5)') // the photo's right edge, clamped
+    expect(photo.style.transform).toBe(css('translate(-300px, 0px) scale(2.5)')) // the photo's right edge, clamped
   })
 })

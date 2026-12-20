@@ -17,7 +17,7 @@ import { logWarn } from '@/lib/log'
 export const JSON_BODY_CAP = 64 * 1024
 
 /** The raw bytes of a body, read only up to `max`: 413 `payload_too_large` past it, by its label or as it streams in. */
-export async function readBytesCapped(req: Request, max: number): Promise<Buffer> {
+export async function readBytesCapped(req: Request, max: number): Promise<Buffer<ArrayBuffer>> {
   if (Number(req.headers.get('content-length') || 0) > max) throw new ApiError('payload_too_large', 413)
   const reader = req.body?.getReader()
   if (!reader) throw new ApiError('bad_request', 400)

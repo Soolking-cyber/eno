@@ -32,6 +32,9 @@ export default defineConfig({
      * second projects config can.
      */
     environment: 'node',
+    // ⚠️ jsdom IS HELD AT ~31.2 (package.json), NOT 31.3 (2026-12-20): 31.3 renamed lib/generated/idl/utils.js, which vitest 5.1.2 (and
+    // 5.2.0-beta.3) reach into to read a Blob's bytes, so every upload test fails "Vitest cannot read the bytes of a jsdom Blob". Lift the
+    // hold when a vitest release names the new path (webidl2js-internals.js); the use-post-media tests are the check.
     coverage: {
       // ⚠️ REPORTING ONLY, NO THRESHOLDS — deliberately. A number picked before anyone has looked
       // at the report is either so low it certifies nothing or so high it blocks the next commit,

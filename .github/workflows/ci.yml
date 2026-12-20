@@ -46,10 +46,11 @@ jobs:
           path: node_modules
           key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
 
-      # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Only on a cache miss:
-      # nothing else in this job runs Bun yet, and setup-bun downloads from GitHub when it has no cached binary.
+      # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile) and, in THIS job, runs the
+      # Typecheck step (`bun run typecheck`), so here it is set up on EVERY run. ⛔ Not only on a cache miss, as while install
+      # was its one use: a cache hit then failed `bun: command not found` (deps-major1, 2026-12-20). The E2E job below
+      # still installs it only on a miss — nothing there runs Bun.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        if: steps.node-modules-cache.outputs.cache-hit != 'true'
         with:
           bun-version: 1.5.0
 
@@ -93,11 +94,11 @@ jobs:
         run: node scripts/gen-icons.mjs
 
       - name: Typecheck
-        # The whole project, tests included, needs ~4.3 GB (measured 2026-12-09, 2bfb89520 and 9ced8e33a alike): over Node's default heap here, it died
-        # "heap out of memory" twice on 9ced8e33a. The runner has 16 GB. The box's build checks without tests (Dockerfile, 3.5 GB ceiling).
-        env:
-          NODE_OPTIONS: --max-old-space-size=6144
-        run: npx tsc --noEmit
+        # ⚠️ TYPESCRIPT 7 (the native compiler, installed as `typescript-native`), NOT `npx tsc` (2026-12-20). The whole project, tests
+        # included, in ~13 s on a loaded Mac where TypeScript 6 took ~10 min and ~4.3 GB of Node heap. `typescript` itself stays 6.0.x:
+        # typescript-eslint and eslint-config-next accept only <6.1, and `next build` checks the app graph through that package's API
+        # (useTypeScriptCli: false, next.config.ts). Both reported the same diagnostics when this changed.
+        run: bun run typecheck
 
       # ⚠️ `npm run lint`, NOT `npx eslint .` — the difference is the legal boundary.
       # package.json's lint script is `eslint . && design-lint.mjs && edition-lint.mjs`, and until

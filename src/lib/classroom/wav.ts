@@ -6,7 +6,7 @@
 export const SAMPLE_RATE = 16_000
 
 /** 16-bit PCM samples → a WAV file (44-byte header). */
-export function encodeWav(pcm: Int16Array, sampleRate = SAMPLE_RATE): Uint8Array {
+export function encodeWav(pcm: Int16Array, sampleRate = SAMPLE_RATE): Uint8Array<ArrayBuffer> {
   const data = pcm.byteLength
   const out = new Uint8Array(44 + data)
   const v = new DataView(out.buffer)

@@ -1026,11 +1026,13 @@ describe('a directed feed folds its category ladder — on a phone into ONE titl
 
   it('a desktop with the mark keeps the cold rule — nothing was reserved there, so it never folds under the reader', async () => {
     viewport.desktop = true
+    const release = holdAll() // no answer lands before the first checks, however slow the machine
     await coldLoad('/?q=phone', ['data-explorer-fold', 'data-explorer-directed'], async () => {
       // Not armed here, so the mark goes in the hydration commit itself — before any answer lands: a window narrowed to
       // phone width then keeps its rails (review r4).
       expect(document.documentElement.hasAttribute('data-explorer-fold')).toBe(false)
       expect(document.documentElement.hasAttribute('data-explorer-directed')).toBe(true)
+      release()
       await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('q') === 'phone')).toBe(true))
       await new Promise((r) => setTimeout(r, 50))
       expect(compactRow()).toBeNull()
@@ -1657,11 +1659,15 @@ describe('a cold directed deep link waits for its own answer behind the mask (E-
  */
 describe('old rows are inert while the new filters load', () => {
   const grid = () => document.querySelector('.feed-grid')!.parentElement!.parentElement!
+  /** The first rows are up AND live: the mask over a cold link's placeholders comes off one commit after the cards are in the grid. */
+  const firstRowsLive = async () => {
+    await waitFor(() => expect(cardIds()).toHaveLength(12))
+    await waitFor(() => expect(grid().hasAttribute('inert')).toBe(false))
+  }
   it('a narrower filter in the same category: inert until its own rows land', async () => {
     window.history.replaceState({}, '', '/?category=electronics')
     mount(newClient())
-    await waitFor(() => expect(cardIds()).toHaveLength(12))
-    expect(grid().hasAttribute('inert')).toBe(false)
+    await firstRowsLive()
     const release = holdAll()
     act(() => { window.history.pushState({}, '', '/?category=electronics&brand=samsung&priceMax=5000000'); window.dispatchEvent(new PopStateEvent('popstate')) })
     await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('brand') === 'samsung')).toBe(true))
@@ -1687,7 +1693,7 @@ describe('old rows are inert while the new filters load', () => {
   it('a new order of the same rows keeps them live', async () => {
     window.history.replaceState({}, '', '/?category=electronics')
     mount(newClient())
-    await waitFor(() => expect(cardIds()).toHaveLength(12))
+    await firstRowsLive()
     const release = holdAll()
     act(() => { window.history.pushState({}, '', '/?category=electronics&sort=price-low'); window.dispatchEvent(new PopStateEvent('popstate')) })
     await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('sort') === 'price-low')).toBe(true))
@@ -1698,7 +1704,7 @@ describe('old rows are inert while the new filters load', () => {
     const seed = Array.from({ length: 12 }, (_, i) => row(`r${i}`))
     window.history.replaceState({}, '', '/?category=electronics')
     const v = mount(newClient(), { initialListings: seed, initialTotal: 30 })
-    await waitFor(() => expect(cardIds()).toHaveLength(12))
+    await firstRowsLive()
     const release = holdAll()
     scrollToSentinel()
     await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('offset') === '12')).toBe(true))

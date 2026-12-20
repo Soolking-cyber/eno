@@ -17,6 +17,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
@@ -241,6 +242,10 @@ public class MainActivity extends BridgeActivity {
         // Local plugins must be registered BEFORE super.onCreate, which builds the bridge (Capacitor docs).
         registerPlugin(EnoHapticsPlugin.class);
         super.onCreate(savedInstanceState);
+        // Capacitor 9 (2026-12-20): SystemBars needs edge-to-edge on EVERY Android version, in 'css' insets mode too
+        // (capacitor.config.ts); Android 15+ enforced it already. Here, after super.onCreate, as the Capacitor 9 guide places it
+        // (`cap migrate` had pasted it into the javadoc above, where it never ran).
+        EdgeToEdge.enable(this);
         // Everything from here on is a WARM event (see the field comment).
         started = true;
 

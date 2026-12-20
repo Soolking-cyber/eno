@@ -299,8 +299,14 @@ describe('<ReportButton> — the same confirmation on every success path', () =>
     return screen.getByRole('dialog')
   }
 
-  /** The dialog as markup, with generated ids blanked: they count renders, not paths. */
-  const markup = (el: HTMLElement) => el.outerHTML.replace(/(\s(?:id|aria-labelledby|aria-describedby|aria-controls))="[^"]*"/g, '$1=""')
+  /**
+   * The dialog as markup, with generated ids blanked (they count renders, not paths) and Base UI's transition markers
+   * dropped: `data-starting-style` / `data-ending-style` exist only for the frames an open or close animates, so whether
+   * one is present depends on when the dialog was read, not on the path (CI 2026-12-20 caught one path mid-animation).
+   */
+  const markup = (el: HTMLElement) => el.outerHTML
+    .replace(/(\s(?:id|aria-labelledby|aria-describedby|aria-controls))="[^"]*"/g, '$1=""')
+    .replace(/\sdata-(?:starting|ending)-style="[^"]*"/g, '')
 
   for (const lang of ['en', 'vi'] as const) {
     for (const [surfaceName, { body, surfaceRow }] of Object.entries(SURFACES)) {

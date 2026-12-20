@@ -8,7 +8,7 @@ import { ClassroomCspGuard, loadedForAnotherPage } from './csp-guard'
  * loaded for another eno.vn page carries the site's CSP — Soniox's socket refused, the face blocked — so it reloads once.
  */
 const navigatedFrom = (url: string | null, type = 'navigate') =>
-  vi.spyOn(performance, 'getEntriesByType').mockReturnValue((url ? [{ name: url, type }] : []) as unknown as PerformanceEntryList)
+  vi.spyOn(performance, 'getEntriesByType').mockReturnValue((url ? [{ name: url, type }] : []) as never)
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); sessionStorage.clear() })
 
