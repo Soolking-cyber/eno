@@ -30,7 +30,36 @@ const log = {
 }
 
 export function createDb8(pool: Pool) {
-  return postgres({ contract: getContract(), pg: pool, log, transactionOptions: { timeout: TRANSACTION_TIMEOUT_MS } })
+  const client = postgres({ contract: getContract(), pg: pool, log, transactionOptions: { timeout: TRANSACTION_TIMEOUT_MS } })
+  guardObjectWhere(client.orm.public.Category)
+  return client
+}
+
+const GUARDED = Symbol.for('eno.db8.objectWhereGuard')
+
+/**
+ * ⛔ `.where({ key: undefined })` THROWS (2026-12-20). Prisma 8's object form DROPS a key whose value is undefined, so
+ * `.where({ profileId: undefined }).first()` reads the table's FIRST ROW (measured; Prisma 7's findUnique threw). A port
+ * would then hand one person's row to another on a bad input. scripts/prisma8-lint.mjs refuses a literal object argument,
+ * but not a variable or a ternary — so every model's collection (they share one prototype, `CollectionBase`, in the
+ * client and in its transactions) checks it here, once per process. Callbacks (`.eq()` matches nothing for undefined),
+ * where8From7 (callbacks) and `whereUnique` (refuses a missing key itself) are untouched. Pinned in pg8.semantics.test.ts.
+ */
+function guardObjectWhere(collection: object) {
+  const proto = Object.getPrototypeOf(collection) as Record<PropertyKey, unknown> & { where: (this: unknown, ...a: unknown[]) => unknown }
+  if (proto[GUARDED]) return
+  if (typeof proto.where !== 'function') throw new Error('db8: the Prisma 8 collection has no where() to guard — check the runtime version')
+  const where = proto.where
+  proto.where = function guardedWhere(this: unknown, ...args: unknown[]) {
+    const arg = args[0]
+    if (arg !== null && typeof arg === 'object' && !Array.isArray(arg)) {
+      for (const [key, value] of Object.entries(arg)) {
+        if (value === undefined) throw new Error(`db8: .where({ ${key}: undefined }) — Prisma 8 would drop the condition and read any row; filter with a callback (.eq)`)
+      }
+    }
+    return where.apply(this, args)
+  }
+  proto[GUARDED] = true
 }
 
 export type Db8 = ReturnType<typeof createDb8>
