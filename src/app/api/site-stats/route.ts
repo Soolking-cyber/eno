@@ -3,6 +3,7 @@ import { rateLimit } from '@/lib/ratelimit'
 import { clientIp } from '@/lib/client-ip'
 import { recordAndRead, HEARTBEAT_MS } from '@/lib/site-stats'
 import { isBotRequest } from '@/lib/bot-ua'
+import { isProductionHost } from '@/lib/analytics-exclude'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -55,7 +56,17 @@ export async function POST(req: NextRequest) {
   const rl = await rateLimit('site-stats', ip, PER_MINUTE, '1 m').catch(() => ({ success: true }))
   if (!rl.success) return NextResponse.json(zeros, { headers: { 'cache-control': 'no-store' } })
 
-  const stats = await recordAndRead(ip, req.headers.get('user-agent') || '')
+  /**
+   * ⛔ ONLY REAL VISITORS ARE COUNTED (owner, 2026-12-20: "here now counter count real people visiting only and not counting me
+   * or staff"). Two callers read the numbers without being recorded in them — the same two Google Analytics leaves out
+   * (src/lib/analytics-exclude.ts):
+   *  · a staff browser — the footer sends `x-eno-count: 0` from a browser an admin page has marked (StaffBrowserMark);
+   *  · a local preview — it runs the production bundle against the live database, so only the address tells it apart, and it is
+   *    checked HERE, on the server, as well: a preview's heartbeats were landing in the live "here now".
+   * The header can only take a caller OUT of the count, never put one in, so trusting it costs nothing.
+   */
+  const counted = isProductionHost(req.headers.get('host') ?? '') && req.headers.get('x-eno-count') !== '0'
+  const stats = await recordAndRead(ip, req.headers.get('user-agent') || '', { count: counted })
   return NextResponse.json(stats, {
     // ⚠️ no-store, not a short max-age. Cloudflare caching this would serve one visitor's snapshot
     // to everyone AND swallow the heartbeats behind it, so "now" would freeze at whatever the first

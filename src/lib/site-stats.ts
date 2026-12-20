@@ -181,10 +181,24 @@ async function communityCounts(): Promise<{ members: number; sellers: number }> 
 }
 
 /**
+ * The two live numbers READ, nothing written: no heartbeat in site_presence, no visit for today, no step on the all-time total.
+ * ⛔ FOR THE BROWSERS THAT MUST NOT COUNT THEMSELVES (owner, 2026-12-20: "here now counter count real people visiting only and
+ * not counting me or staff"): a staff browser and a local preview, the same two that Google Analytics leaves out
+ * (src/lib/analytics-exclude.ts). They still see the footer's numbers; they are just not in them.
+ */
+async function peek(): Promise<{ visits: number; now: number }> {
+  const rows = await db.$queryRaw<Array<{ visitors: bigint | number; now_count: bigint | number }>>`
+    select coalesce((select t.visitors from site_visit_total t where t.site = ${SITE_KEY}), 0)::bigint as visitors,
+           (select count(*) from site_presence p where p.site = ${SITE_KEY} and p.seen_at > now() - ${PRESENCE_WINDOW}::interval)::integer as now_count`
+  const r = rows[0]
+  return { visits: Number(r?.visitors ?? 0), now: Number(r?.now_count ?? 0) }
+}
+
+/**
  * ⚠️ FAILS OPEN TO ZEROS, never throws. This is decoration at the bottom of every page; a database
  * hiccup must not turn into a 500 on the page it decorates. The client renders nothing for a zero.
  */
-export async function recordAndRead(ip: string, userAgent: string): Promise<SiteStats> {
+export async function recordAndRead(ip: string, userAgent: string, { count = true }: { count?: boolean } = {}): Promise<SiteStats> {
   /**
    * ⛔ A CRAWLER IS NOT A VISITOR — AND IT WAS BEING COUNTED AS SEVERAL. Measured 2026-09-17:
    * eno.forum's footer read "5 here now" while Cloudflare's log for this exact endpoint over the
@@ -199,8 +213,8 @@ export async function recordAndRead(ip: string, userAgent: string): Promise<Site
    */
   if (isBotUserAgent(userAgent)) return { visits: 0, now: 0, members: 0, sellers: 0 }
   try {
-    const digest = await visitorDigest(ip, userAgent)
-    const [live, community] = await Promise.all([touch(digest), communityCounts()])
+    // `count: false` — a staff browser or a local preview (peek): the numbers, without this caller in them.
+    const [live, community] = await Promise.all([count ? visitorDigest(ip, userAgent).then(touch) : peek(), communityCounts()])
     return { ...live, ...community }
   } catch {
     // ⚠️ SAY SO ONCE. The whole feature depends on DDL that is applied by hand

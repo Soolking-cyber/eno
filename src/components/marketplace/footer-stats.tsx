@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '@/context/language-context'
 import { HEARTBEAT_MS, hasAnyStat } from '@/lib/site-stats-shared'
+import { analyticsExcluded } from '@/lib/analytics-exclude'
 import type { SiteStats } from '@/lib/site-stats-shared'
 
 /**
@@ -31,7 +32,9 @@ export function FooterStats() {
       // ⚠️ Never while hidden. A backgrounded tab that keeps heartbeating reports itself as a
       // person in the room, so "here now" would count everyone's abandoned tabs as an audience.
       if (document.visibilityState !== 'visible') return
-      fetch('/api/site-stats', { method: 'POST', signal: ac.signal, cache: 'no-store' })
+      // ⛔ A staff browser or a local preview reads the numbers without being counted in them (owner, 2026-12-20; the route's note).
+      const headers = analyticsExcluded() ? { 'x-eno-count': '0' } : undefined
+      fetch('/api/site-stats', { method: 'POST', signal: ac.signal, cache: 'no-store', headers })
         .then((r) => (r.ok ? r.json() : null))
         .then((d: SiteStats | null) => {
           // ⛔ AN ALL-ZERO REPLY IS "NO ANSWER", NOT "NOBODY" — AND THIS LINE IS THE ONE THAT MAKES
