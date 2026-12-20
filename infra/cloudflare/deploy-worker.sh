@@ -14,7 +14,7 @@
 # are not sent are DROPPED. Verified 2026-09-22: this worker has zero bindings and zero flags, so
 # metadata below is complete. Re-check with GET .../settings before adding one, or the next deploy
 # silently unbinds it. Since 2026-11-15: one plain_text binding (ORA_DOMAIN_ID) and the owner's secret ORA_INGEST_KEY,
-# kept by `keep_bindings`.
+# kept by `keep_bindings`. Since 2026-12-21: a second plain_text binding, EDGE_TIER (below).
 # ⚠️ Routes are NOT part of the script and survive a PUT — they are zone-level and point at the
 # script NAME (12 routes per zone, both apex and www). Do not "restore" them after deploying.
 set -euo pipefail
@@ -34,6 +34,12 @@ MODULE=worker.js
 # ⛔ `keep_bindings: ["secret_text"]` IN THE METADATA BELOW: a PUT drops every binding it does not send, so without it the
 # next deploy would silently delete the owner's key and switch the report off.
 ORA_DOMAIN_ID=1f319088-fb8c-424e-8b07-c11492785e5e
+# ⛔ THE SHARED TIER'S SWITCH (the Worker's header, speed loop round 3, 2026-12-21): OFF unless this deploy says
+# `EDGE_TIER=on infra/cloudflare/deploy-worker.sh` (gate 2026-12-21: fail-safe — a plain deploy, or a rollback to an older
+# file, turns it off and keeps it off; purge the `eno-html` tag if the tier's copies must go before TIER_TTL). Anything but
+# on/off is refused: the Worker reads only the exact "on".
+EDGE_TIER=${EDGE_TIER:-off}
+case "$EDGE_TIER" in on|off) ;; *) echo "  EDGE_TIER must be on or off, not '$EDGE_TIER'" >&2; exit 1;; esac
 SRC=${1:-"$(cd "$(dirname "$0")" && pwd)/eno-html-edge-cache.js"}
 
 CF_TOKEN_FILE=${CF_TOKEN_FILE:-/opt/eno/secrets/cf-token}
@@ -43,7 +49,7 @@ fi
 [ -n "${CF_TOKEN:-}" ] || { echo "  no CF_TOKEN and no readable $CF_TOKEN_FILE" >&2; exit 1; }
 [ -r "$SRC" ] || { echo "  cannot read $SRC" >&2; exit 1; }
 
-echo "  deploying $(basename "$SRC") ($(wc -c < "$SRC" | tr -d ' ') bytes, sha $( { shasum -a 256 "$SRC" 2>/dev/null || sha256sum "$SRC"; } | cut -c1-16 ))"
+echo "  deploying $(basename "$SRC") (EDGE_TIER=$EDGE_TIER) ($(wc -c < "$SRC" | tr -d ' ') bytes, sha $( { shasum -a 256 "$SRC" 2>/dev/null || sha256sum "$SRC"; } | cut -c1-16 ))"
 
 # `main_module` is what makes this a MODULE worker (`export default {fetch}`). Omit it and
 # Cloudflare parses the same file as a service-worker script and the upload fails on `export`.
@@ -54,7 +60,7 @@ echo "  deploying $(basename "$SRC") ($(wc -c < "$SRC" | tr -d ' ') bytes, sha $
 # `filename=$MODULE` overrides the basename curl would send (see MODULE above).
 resp=$(printf 'header = "Authorization: Bearer %s"\n' "$CF_TOKEN" | curl -sS -X PUT --config - \
   "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/workers/scripts/$NAME" \
-  -F "metadata={\"main_module\":\"$MODULE\",\"compatibility_date\":\"$COMPAT\",\"bindings\":[{\"type\":\"plain_text\",\"name\":\"ORA_DOMAIN_ID\",\"text\":\"$ORA_DOMAIN_ID\"}],\"compatibility_flags\":[],\"keep_bindings\":[\"secret_text\"]};type=application/json" \
+  -F "metadata={\"main_module\":\"$MODULE\",\"compatibility_date\":\"$COMPAT\",\"bindings\":[{\"type\":\"plain_text\",\"name\":\"ORA_DOMAIN_ID\",\"text\":\"$ORA_DOMAIN_ID\"},{\"type\":\"plain_text\",\"name\":\"EDGE_TIER\",\"text\":\"$EDGE_TIER\"}],\"compatibility_flags\":[],\"keep_bindings\":[\"secret_text\"]};type=application/json" \
   -F "$MODULE=@$SRC;filename=$MODULE;type=application/javascript+module")
 
 python3 - "$resp" <<'PY'

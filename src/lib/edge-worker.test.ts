@@ -1611,3 +1611,338 @@ describe('edge Worker — ora report (minimal)', () => {
     expect((await sentEvents())[2].path).toBe('/terms')
   })
 })
+
+/**
+ * ⛔ THE SHARED TIER (speed loop round 3, 2026-12-21 — the Worker's header). `caches.default` is one data centre's; on an
+ * anonymous document MISS the Worker also asks the zone cache through fetch() (Tiered Cache) at the key's URL + `__t=1`, and
+ * serves whichever of tier and origin is first AND usable. Pinned here: it is off without the exact binding; it never touches
+ * signed-in readers, RSC or the forum; the tier request carries the variant and no session; a tier copy is served only as a
+ * HIT, inside SWR_TTL, storable for the key; the origin's answer behind a tier serve refreshes this data centre; a gone page
+ * leaves a GONE MARK that stops the next reader here from being handed the tier's old copy; no key collides with another.
+ * The stub below is Cloudflare's behaviour as documented (cacheTtlByStatus keeps a 200; a HIT says cf-cache-status + Age) —
+ * the live check after the owner's deploy is rum_daily state TIER (see the header).
+ */
+describe('edge Worker — the shared tier (speed loop round 3)', () => {
+  const ON = { EDGE_TIER: 'on' }
+  type TierEntry = { body: string; headers: Record<string, string>; age?: string; status?: string }
+  const T = {
+    calls: [] as { url: string; headers: Headers; cf: unknown }[],
+    store: new Map<string, TierEntry>(),
+    delay: 0,
+    originDelay: 30,
+    throws: false,
+    drained: false,
+    cancelled: false,
+  }
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+  // A tier request is the one the Worker sends WITH `cf` cache settings; a reader's own `?__t=1` is just a query.
+  const isTier = (init?: { cf?: unknown }) => init?.cf !== undefined
+  /** Every waitUntil, including those started by other waitUntils, has settled. */
+  const settle = async () => {
+    for (let n = -1; n !== h.waits.length; ) {
+      n = h.waits.length
+      await Promise.allSettled(h.waits)
+    }
+  }
+  const callT = (path: string, headers: Record<string, string> = {}, env: Record<string, string> = ON, host = 'eno.vn') =>
+    worker.fetch(new Request(`https://${host}${path}`, { headers }), env, ctx) as Promise<Response>
+  const vi_ = { 'content-type': 'text/html; charset=utf-8', 'content-language': 'vi', 'cache-control': 's-maxage=21600' }
+  const tierCopy = (over: Partial<TierEntry> = {}): TierEntry => ({ body: '<html lang="vi">TIER COPY</html>', headers: { ...vi_ }, age: '120', ...over })
+
+  beforeEach(() => {
+    T.calls = []; T.store = new Map(); T.delay = 0; T.originDelay = 30; T.throws = false; T.drained = false; T.cancelled = false
+    vi.stubGlobal('fetch', async (input: Request | string, init?: { cf?: unknown }) => {
+      const req = typeof input === 'string' ? new Request(input) : input
+      if (isTier(init)) {
+        T.calls.push({ url: req.url, headers: req.headers, cf: init?.cf })
+        if (T.throws) throw new TypeError('tier down')
+        if (T.delay) await sleep(T.delay)
+        const e = T.store.get(req.url)
+        if (e) {
+          return new Response(e.body, { headers: { ...e.headers, 'cf-cache-status': e.status ?? 'HIT', ...(e.age === undefined ? {} : { age: e.age }) } })
+        }
+        // A tier MISS goes on to the origin with the TIER's headers, and keeps a 200 (cacheTtlByStatus).
+        const variant = langVariantFor(new RequestCookies(req.headers).get(LANG_COOKIE)?.value, req.headers.get('accept-language'))
+        const o = originResponse(await h.respond(req), variant)
+        const text = await o.text()
+        if (o.status === 200) T.store.set(req.url, { body: text, headers: Object.fromEntries(o.headers), age: '0' })
+        const bytes = new TextEncoder().encode(text)
+        const body = new ReadableStream<Uint8Array>({
+          pull(c) { c.enqueue(bytes); c.close(); T.drained = true },
+          cancel() { T.cancelled = true },
+        })
+        return new Response(body, { status: o.status, headers: { ...Object.fromEntries(o.headers), 'cf-cache-status': 'MISS' } })
+      }
+      h.origin.push(req)
+      if (T.originDelay) await sleep(T.originDelay)
+      const variant = langVariantFor(new RequestCookies(req.headers).get(LANG_COOKIE)?.value, req.headers.get('accept-language'))
+      return originResponse(await h.respond(req), variant)
+    })
+  })
+
+  it('is OFF without the exact binding: no tier request, the MISS is exactly what it was', async () => {
+    for (const env of [{}, { EDGE_TIER: 'yes' }, { EDGE_TIER: 'ON' }, { EDGE_TIER: 'off' }] as Record<string, string>[]) {
+      h.store.clear()
+      const r = await callT('/terms', { 'accept-language': 'vi' }, env)
+      expect(r.headers.get('x-eno-cache'), JSON.stringify(env)).toBe('MISS')
+      expect(r.headers.get('x-eno-tier'), JSON.stringify(env)).toBeNull()
+    }
+    await settle()
+    expect(T.calls).toEqual([])
+  })
+
+  it('asks the tier at the KEY plus `__t=1`, with the variant pinned, no session, nothing conditional — and the TTL and tag the deploy purge needs', async () => {
+    await callT('/c/rentals?q=x&fbclid=IwAR9&utm_source=zalo', {
+      'accept-language': 'vi-VN,vi;q=0.9', cookie: 'lang=vi; theme=dark; _ga=GA1.1', 'if-none-match': '"abc"', authorization: 'Basic x',
+    })
+    await settle()
+    expect(T.calls).toHaveLength(1)
+    const [t] = T.calls
+    expect(t.url).toBe('https://eno.vn/c/rentals?q=x&__k=vi&__t=1')
+    expect(t.headers.get('cookie')).toBe('lang=vi')
+    expect(t.headers.get('accept-language')).toBe('vi')
+    for (const name of ['if-none-match', 'if-modified-since', 'authorization', 'range', 'rsc', 'next-url']) expect(t.headers.get(name), name).toBeNull()
+    expect(t.cf).toEqual({
+      cacheEverything: true,
+      cacheTtlByStatus: { '200': 900, '201-299': -1, '300-399': -1, '400-499': -1, '500-599': -1 },
+      cacheTags: ['eno-html'],
+    })
+    // The reader's own request still reaches the origin whole, as every MISS did.
+    expect(h.origin.map((q) => q.url)).toEqual(['https://eno.vn/c/rentals?q=x&fbclid=IwAR9&utm_source=zalo'])
+  })
+
+  it('TIER_TTL is 30 min, far under SWR_TTL, and each tier keeps a copy HALF of it — two tiers never pass TIER_TTL (gate 2026-12-21)', async () => {
+    const { readFileSync } = await import('node:fs')
+    const src = readFileSync(new URL('../../infra/cloudflare/eno-html-edge-cache.js', import.meta.url), 'utf8')
+    expect(src).toMatch(/const SWR_TTL = 21600;/)
+    expect(src).toMatch(/const TIER_TTL = 1800;/)
+    expect(src).toMatch(/"200": TIER_TTL \/ 2,/)
+  })
+
+  it('an English reader (any non-vi language) is keyed and asked as English', async () => {
+    await callT('/terms', { 'accept-language': 'ko,vi' }) // ko is a live language: the variant is en
+    await settle()
+    expect(T.calls.at(-1)!.url).toBe('https://eno.vn/terms?__k=en&__t=1')
+    expect(T.calls.at(-1)!.headers.get('cookie')).toBe('lang=en')
+    expect(T.calls.at(-1)!.headers.get('accept-language')).toBe('en')
+  })
+
+  it('the tier answers first: the reader gets its copy at once, marked TIER, with the reader\'s headers — and the origin refreshes this data centre behind it', async () => {
+    T.store.set('https://eno.vn/terms?__k=vi&__t=1', tierCopy())
+    const r = await callT('/terms', { 'accept-language': 'vi' })
+    expect(r.headers.get('x-eno-cache')).toBe('TIER')
+    expect(r.headers.get('x-eno-tier')).toBe('hit')
+    expect(await r.text()).toBe('<html lang="vi">TIER COPY</html>')
+    expect(r.headers.get('server-timing')).toBe('ecache;desc="TIER"') // no origin wait to report
+    expect(r.headers.get('cache-control')).toBe('public, max-age=300, s-maxage=300')
+    for (const name of ['age', 'cf-cache-status', 'cache-tag', 'cloudflare-cdn-cache-control']) expect(r.headers.get(name), name).toBeNull()
+    expect(Number(r.headers.get('x-eno-age'))).toBeGreaterThanOrEqual(120)
+    await settle()
+    // The origin's answer (the reader's own request) is now this data centre's copy: the next reader HITs it.
+    expect(h.origin).toHaveLength(1)
+    const next = await callT('/terms', { 'accept-language': 'vi' })
+    expect(next.headers.get('x-eno-cache')).toBe('HIT')
+    expect(await next.text()).toBe('<html lang="vi">x</html>')
+    expect(T.calls).toHaveLength(1)
+  })
+
+  it('the origin answers first: the reader gets the origin\'s MISS, as before, and a tier copy that lands later is let go', async () => {
+    T.store.set('https://eno.vn/terms?__k=vi&__t=1', tierCopy())
+    T.delay = 80
+    T.originDelay = 5
+    const r = await callT('/terms', { 'accept-language': 'vi' })
+    expect(r.headers.get('x-eno-cache')).toBe('MISS')
+    expect(r.headers.get('x-eno-tier')).toBe('skip')
+    expect(await r.text()).toBe('<html lang="vi">x</html>')
+    expect(r.headers.get('server-timing')).toMatch(/origin;dur=\d+/)
+    await settle()
+  })
+
+  it('a tier MISS is read to the end behind the reader, so the tier fill completes; the reader gets the origin\'s answer', async () => {
+    T.originDelay = 30
+    const r = await callT('/terms', { 'accept-language': 'vi' })
+    expect(r.headers.get('x-eno-cache')).toBe('MISS')
+    expect(r.headers.get('x-eno-tier')).toBe('miss')
+    await settle()
+    expect(T.drained).toBe(true)
+    expect(T.cancelled).toBe(false)
+    expect(T.store.has('https://eno.vn/terms?__k=vi&__t=1')).toBe(true)
+    // …and a reader in another data centre (an empty cache here) is answered from it.
+    h.store.clear()
+    const other = await callT('/terms', { 'accept-language': 'vi' })
+    expect(other.headers.get('x-eno-cache')).toBe('TIER')
+    expect(other.headers.get('x-eno-tier')).toBe('hit')
+    await settle()
+  })
+
+  it('⛔ a tier copy that would not be allowed into this cache is never served — the reader waits for the origin', async () => {
+    const refused: [string, TierEntry, string][] = [
+      ['wrong language', tierCopy({ headers: { ...vi_, 'content-language': 'en' } }), 'stale'],
+      ['private', tierCopy({ headers: { ...vi_, 'cache-control': 'private, no-store' } }), 'stale'],
+      ['no s-maxage', tierCopy({ headers: { ...vi_, 'cache-control': 'public, max-age=60' } }), 'stale'],
+      ['not html', tierCopy({ headers: { ...vi_, 'content-type': 'text/x-component' } }), 'stale'],
+      ['sets a cookie', tierCopy({ headers: { ...vi_, 'set-cookie': 'a=1; Path=/' } }), 'stale'],
+      ['older than TIER_TTL (30 min)', tierCopy({ age: '1801' }), 'stale'],
+      ['an unreadable Age', tierCopy({ age: '1e3' }), 'stale'],
+      ['served stale by Cloudflare', tierCopy({ status: 'STALE' }), 'stale'],
+      ['revalidating', tierCopy({ status: 'UPDATING' }), 'stale'],
+      ['expired (went to the origin)', tierCopy({ status: 'EXPIRED' }), 'miss'],
+    ]
+    for (const [why, entry, state] of refused) {
+      h.store.clear()
+      T.store.set('https://eno.vn/terms?__k=vi&__t=1', entry)
+      const r = await callT('/terms', { 'accept-language': 'vi' })
+      expect(r.headers.get('x-eno-cache'), why).toBe('MISS')
+      expect(r.headers.get('x-eno-tier'), why).toBe(state)
+      expect(await r.text(), why).toBe('<html lang="vi">x</html>')
+      await settle()
+    }
+  })
+
+  it('a tier copy without an Age is served with no age claimed (stamp 0 = stale), bounded by TIER_TTL', async () => {
+    T.store.set('https://eno.vn/terms?__k=vi&__t=1', tierCopy({ age: undefined }))
+    const r = await callT('/terms', { 'accept-language': 'vi' })
+    expect(r.headers.get('x-eno-cache')).toBe('TIER')
+    expect(r.headers.get('x-eno-age')).toBeNull()
+    await settle()
+  })
+
+  it('a tier that throws costs the reader nothing', async () => {
+    T.throws = true
+    const r = await callT('/terms', { 'accept-language': 'vi' })
+    expect(r.status).toBe(200)
+    expect(r.headers.get('x-eno-cache')).toBe('MISS')
+    expect(r.headers.get('x-eno-tier')).toBe('miss')
+    await settle()
+  })
+
+  it('⛔ never for a signed-in reader, an RSC request, a markdown request or the forum zone', async () => {
+    T.store.set('https://eno.vn/terms?__k=vi&__t=1', tierCopy())
+    const pass = await callT('/terms', { 'accept-language': 'vi', cookie: 'sb-x-auth-token=abc' })
+    expect(pass.headers.get('server-timing')).toContain('ecache;desc="PASS"')
+    expect(pass.headers.get('x-eno-tier')).toBeNull()
+    await callT('/terms', { 'accept-language': 'vi', rsc: '1' })
+    await callT('/terms', { 'accept-language': 'vi', accept: 'text/markdown' })
+    const forum = await callT('/', { 'accept-language': 'vi' }, ON, 'www.eno.forum')
+    expect(forum.headers.get('x-eno-cache')).toBe('MISS')
+    await settle()
+    expect(T.calls).toEqual([])
+  })
+
+  it('⛔ a GONE page: a reader here may get the tier\'s old copy, the origin\'s 404 behind it marks it gone, and later readers here are not handed it again', async () => {
+    T.store.set('https://eno.vn/terms?__k=vi&__t=1', tierCopy())
+    h.respond = () => ({ status: 404 })
+    const first = await callT('/terms', { 'accept-language': 'vi' })
+    expect(first.headers.get('x-eno-cache')).toBe('TIER') // the accepted exposure: until the mark lands, inside TIER_TTL
+    await settle()
+    expect([...h.store.keys()]).toEqual(['https://eno.vn/terms?__k=vi&__g=1'])
+    const second = await callT('/terms', { 'accept-language': 'vi' })
+    expect(second.status).toBe(404)
+    expect(second.headers.get('x-eno-cache')).toBeNull()
+    expect(second.headers.get('x-eno-tier')).toBe('gone')
+    expect(T.calls).toHaveLength(1) // the gone mark kept the second reader away from the tier
+    await settle()
+  })
+
+  it('⛔ the origin says gone FIRST (a near data centre): the mark is still written, so the tier cannot win the next race', async () => {
+    T.store.set('https://eno.vn/terms?__k=vi&__t=1', tierCopy())
+    T.delay = 80
+    T.originDelay = 5
+    h.respond = () => ({ status: 410 })
+    expect((await callT('/terms', { 'accept-language': 'vi' })).status).toBe(410)
+    await settle()
+    expect(h.store.has('https://eno.vn/terms?__k=vi&__g=1')).toBe(true)
+    T.delay = 0
+    T.originDelay = 30
+    expect((await callT('/terms', { 'accept-language': 'vi' })).status).toBe(410)
+    expect(T.calls).toHaveLength(1)
+    await settle()
+  })
+
+  it('a page that went private is marked too (it would evict today), and so is a moved one; a 5xx, a 403 or a wrong-language 200 is not', async () => {
+    for (const [o, marked] of [
+      [{ headers: { 'cache-control': 'private, no-store' } }, true],
+      [{ status: 308, headers: { location: '/x' } }, true],
+      [{ status: 503 }, false],
+      [{ status: 403 }, false],
+    ] as [Origin, boolean][]) {
+      h.store.clear()
+      T.store.clear()
+      h.respond = () => o
+      await callT('/terms', { 'accept-language': 'vi' })
+      await settle()
+      expect(h.store.has('https://eno.vn/terms?__k=vi&__g=1'), JSON.stringify(o)).toBe(marked)
+    }
+    // The origin answering the other language describes the request, not the document: no mark.
+    h.store.clear()
+    vi.stubGlobal('fetch', async (input: Request | string, init?: { cf?: unknown }) => {
+      if (isTier(init)) return new Response('x', { status: 503, headers: { 'cf-cache-status': 'MISS' } })
+      return originResponse({}, 'en')
+    })
+    await callT('/terms', { 'accept-language': 'vi' })
+    await settle()
+    expect(h.store.has('https://eno.vn/terms?__k=vi&__g=1')).toBe(false)
+  })
+
+  it('the stale refresh that evicts a gone page also marks it — with the tier on only; off, it only deletes, as before', async () => {
+    for (const [env, marked] of [[ON, true], [{}, false]] as [Record<string, string>, boolean][]) {
+      h.store.clear()
+      T.store.clear()
+      vi.restoreAllMocks()
+      h.respond = () => ({})
+      const now = Date.now()
+      await callT('/terms', { 'accept-language': 'vi' }, env)
+      await settle()
+      expect(h.store.has('https://eno.vn/terms?__k=vi')).toBe(true)
+      vi.spyOn(Date, 'now').mockReturnValue(now + 301_000)
+      h.respond = () => ({ status: 404 })
+      expect((await callT('/terms', { 'accept-language': 'vi' }, env)).headers.get('x-eno-cache')).toBe('STALE')
+      await settle()
+      expect(h.store.has('https://eno.vn/terms?__k=vi'), JSON.stringify(env)).toBe(false)
+      expect(h.store.has('https://eno.vn/terms?__k=vi&__g=1'), JSON.stringify(env)).toBe(marked)
+    }
+  })
+
+  it('⛔ the stale refresh writes the gone mark BEFORE it deletes the copy — no moment where a reader here could race the tier unmarked', async () => {
+    const ops: string[] = []
+    vi.stubGlobal('caches', {
+      default: {
+        match: async (req: Request) => { const r = h.store.get(req.url); return r ? r.clone() : undefined },
+        put: async (req: Request, res: Response) => { ops.push(`put ${req.url}`); h.store.set(req.url, res.clone()) },
+        delete: async (req: Request) => { ops.push(`delete ${req.url}`); return h.store.delete(req.url) },
+      },
+    })
+    const now = Date.now()
+    await callT('/terms', { 'accept-language': 'vi' })
+    await settle()
+    vi.spyOn(Date, 'now').mockReturnValue(now + 301_000)
+    h.respond = () => ({ status: 404 })
+    ops.length = 0
+    expect((await callT('/terms', { 'accept-language': 'vi' })).headers.get('x-eno-cache')).toBe('STALE')
+    await settle()
+    expect(ops).toEqual(['put https://eno.vn/terms?__k=vi&__g=1', 'delete https://eno.vn/terms?__k=vi'])
+  })
+
+  it('a gone mark never answers a reader, and a page that comes back is stored again', async () => {
+    h.store.set('https://eno.vn/terms?__k=vi&__g=1', new Response(null, { headers: { 'x-eno-stored': String(Date.now()) } }))
+    const r = await callT('/terms', { 'accept-language': 'vi' })
+    expect(r.headers.get('x-eno-cache')).toBe('MISS')
+    expect(await r.text()).toBe('<html lang="vi">x</html>')
+    await settle()
+    expect(T.calls).toEqual([])
+    expect((await callT('/terms', { 'accept-language': 'vi' })).headers.get('x-eno-cache')).toBe('HIT')
+  })
+
+  it('⛔ no key collides: a reader\'s own `__t`, `__g` or `__k` stays in the query BEFORE the key\'s, so it can never name a tier URL or a gone mark', async () => {
+    for (const q of ['?__t=1', '?__g=1', '?__k=en&__t=1', '?__k=vi&__g=1']) {
+      h.store.clear()
+      T.calls = []
+      await callT(`/terms${q}`, { 'accept-language': 'vi' })
+      await settle()
+      const keys = [...h.store.keys()]
+      expect(keys, q).toHaveLength(1)
+      expect(keys[0], q).toMatch(/__k=vi$/)
+      expect(T.calls[0].url, q).toBe(`${keys[0]}&__t=1`)
+    }
+  })
+})

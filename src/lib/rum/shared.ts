@@ -38,9 +38,11 @@ export const RUM_COLOS = ['HKG', 'SIN', 'SGN', 'HAN', 'BKK', 'KUL', 'TPE', 'NRT'
  * infra/cloudflare/eno-html-edge-cache.js): HIT/STALE from the edge copy, MISS stored after an origin fetch, DYN an
  * origin page the edge may not keep, PASS a signed-in reader. ORIGIN = no Worker on this path, but nginx's timing is
  * there (every listing, teacher and search page goes straight to the box). BROWSER = the browser's own HTTP cache
- * answered (its Server-Timing is a replay, so it is ignored). NONE = no timing at all.
+ * answered (its Server-Timing is a replay, so it is ignored). NONE = no timing at all. TIER = the Worker's shared tier
+ * (Tiered Cache through fetch(), speed loop round 3, 2026-12-21) answered a MISS before the box did — no origin wait, like
+ * HIT/STALE. ⚠️ Deploy the app carrying TIER before the Worker that sends it, or those views count as NONE with no colo.
  */
-export const RUM_EDGE_STATES = ['HIT', 'STALE', 'MISS', 'DYN', 'PASS', 'ORIGIN', 'BROWSER', 'NONE'] as const
+export const RUM_EDGE_STATES = ['HIT', 'STALE', 'TIER', 'MISS', 'DYN', 'PASS', 'ORIGIN', 'BROWSER', 'NONE'] as const
 export type RumEdgeState = (typeof RUM_EDGE_STATES)[number]
 
 /** Next's own ISR state for an origin answer (`x-nextjs-cache`, relayed as Server-Timing `ncache`). */

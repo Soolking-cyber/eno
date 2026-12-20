@@ -82,6 +82,57 @@
  * ⚠️ FRESHNESS IS TRACKED BY OUR OWN STAMP, not by `Age`. The Workers Cache API does not surface a
  * reliable Age for `caches.default`, so the stored response carries `x-eno-stored` (epoch ms) and
  * freshness is computed from it. A missing stamp is treated as stale — fail toward a refresh.
+ *
+ * ⛔ THE SHARED TIER (speed loop round 3, 2026-12-21; OFF unless the binding EDGE_TIER is exactly "on" — `EDGE_TIER=on
+ * infra/cloudflare/deploy-worker.sh`).
+ * `caches.default` is ONE DATA CENTRE'S cache: Cloudflare's Cache API never replicates and Tiered Cache never consults it.
+ * Measured (rum_daily, 28 days; ~/eno-journals/google-guidelines-audit-2026-12-21/SPEED-ROUND2.md): views served outside Asia
+ * were 35–45% of all, only 30% of their Worker-route views found a copy, and a MISS there cost p75 2.44 s against 0.68 s for a
+ * stored copy — a guide read once a week from one US data centre never has a copy there, and every deploy's tag purge empties
+ * every data centre at once.
+ * ⚠️ COST: an empty tier means TWO origin renders for that MISS (the reader's and the tier's fill), once per key per TIER_TTL / 2
+ * or deploy; a tier HIT does not save the reader's own origin fetch, which still refreshes this data centre behind it.
+ * So on an anonymous document MISS the Worker now asks TWO places AT ONCE and answers with whichever is first and usable:
+ *   · the origin, with the reader's own request — exactly what a MISS did before (it is the reader's answer, it fills this
+ *     data centre's copy, and it is what the reader waits for when the tier has nothing);
+ *   · the zone cache through fetch() — Tiered Cache (Smart topology, on since 2026-09-20) — at the KEY's own URL plus `__t=1`,
+ *     with `cf.cacheTtlByStatus` (only a 200 is kept, TIER_TTL) and `cf.cacheTags: [eno-html]`. Its key is that URL, so the
+ *     language is in it the same way `__k=` is in this cache's key; a custom `cf.cacheKey` would need Enterprise. The origin
+ *     ignores both markers — measured live 2026-12-21 on /, /vi, /c/rentals, /c/rentals/d7, a guide, a /huong-dan guide and
+ *     /c/rentals?page=2, with and without `__k=vi&__t=1`: same status, canonical, hreflang, robots, X-Robots-Tag and internal
+ *     links, Next's same ISR entry, no marker in any body.
+ * A tier copy is served ONLY if Cloudflare says HIT, its Age (when sent) is within TIER_TTL, and storable() passes on it — the
+ * tests a copy has to pass to enter this cache, plus its age. Anything else is ignored and the reader gets the origin's answer, so a
+ * tier that misses, is slow, holds a refused copy, or misbehaves in a way not foreseen here costs nothing but a subrequest.
+ * ⛔ RULES THE TIER KEEPS — each is the rule above it, unchanged:
+ *   · language: the tier URL carries the resolved variant (`__k=`), its request carries `lang=<en|vi>` and a matching
+ *     Accept-Language (tierHeaders) so the origin renders exactly that variant, and Content-Language is checked on READ;
+ *   · signed-in readers, RSC payloads, markdown and the forum zone never touch it (their paths are as before);
+ *   · the fill carries no session (refreshHeaders: the `lang` cookie only) and nothing conditional;
+ *   · the reader gets forClient()'s headers (max-age=FRESH_TTL; never the tier's Age, Cache-Tag or cf-cache-status);
+ *   · the deploy's `eno-html` tag purge reaches it (cacheTags), so a deploy still empties every stored document at once;
+ *   · ⛔ FRESHNESS, PLAINLY (gate 2026-12-21): the tier cannot be refreshed or evicted from here — only TIER_TTL or the deploy's
+ *     tag purge empties it. So A PAGE CHANGED OR TAKEN DOWN AT THE ORIGIN CAN BE SERVED FROM THE TIER FOR UP TO TIER_TTL (30 min),
+ *     TO EVERY READER IN A DATA CENTRE THAT HAS NO COPY OF ITS OWN — a category grid that still shows a removed listing, say.
+ *     That is shorter than today's stale-while-revalidate worst case (SWR_TTL, 6 h, one reader per data centre per refresh), and
+ *     it is the price of the tier. Each tier keeps a copy TIER_TTL / 2, so even a lower tier that restarted the clock on an
+ *     upper tier's copy passes nothing older than TIER_TTL, and the Age test refuses anything older;
+ *   · a GONE page (404, 410, a redirect, a 200 that went private — every answer that evicts this cache's copy) also leaves a GONE
+ *     MARK here, written BEFORE the copy is deleted, and a data centre holding one never asks the tier again. It shortens the
+ *     exposure above; it does not end it: readers who arrive before the origin's answer, or after an origin error, can still be
+ *     handed the tier's copy inside TIER_TTL;
+ *   · OBSERVABLE: an anonymous MISS with the tier on carries `x-eno-tier` — hit (the tier's copy was served; x-eno-age is there
+ *     only if Cloudflare sent Age), miss (the tier had none: its answer came from the origin, or it failed), stale (it had a copy
+ *     this Worker refused: too old, a Cloudflare stale status, or not storable), skip (the origin answered before the tier), gone
+ *     (a gone mark here: the tier was not asked). To prove the override stores pages, fill `/terms?probe=<n>` from one data
+ *     centre and read it from another (the Mac lands on SIN; the box, or a phone on mobile data, on HKG): the second says hit.
+ * ⚠️ IT IS FREE AND NEEDS NO SETTING CHANGE (Tiered Cache + Smart topology are on; Free plan). How much it buys depends on
+ * where Smart Tiered Cache puts the upper tier for a Tunnel origin, which the Free plan's analytics do not show: next to the
+ * tunnel in Asia, a far tier HIT saves the tunnel + box leg (~0.55 s at p75); a regional upper tier saves nearly all of it. Read
+ * it in rum_daily family `edge`, state TIER, colo "other" (src/lib/rum/shared.ts).
+ * ⚠️ OFF BY DEFAULT, AND ROLLBACK IS STICKY: deploy-worker.sh sends EDGE_TIER=off unless the deploy says `EDGE_TIER=on`, so any
+ * plain deploy (or a rollback to an older file) turns the tier off; purge the `eno-html` tag if its copies must go before
+ * TIER_TTL. The gone marks and tier URLs are keys an older Worker never reads.
  */
 
 /**
@@ -201,6 +252,86 @@ const SWR_TTL = 21600;
  * sees the response (forClient). Renaming it breaks the deploy's purge — grep eno-deploy.sh first.
  */
 const HTML_TAG = "eno-html";
+
+/**
+ * THE SHARED TIER (see the header). TIER_TTL is the OLDEST tier copy ever served (gate 2026-12-21: 30 min, against SWR_TTL's
+ * 6 h for today's stale copy). Each tier keeps a copy HALF of it, so a lower tier that kept an upper tier's copy for its own
+ * full time still serves nothing older. Only a 200 is kept; a negative TTL tells Cloudflare not to cache at all
+ * (developers.cloudflare.com/workers/runtime-apis/request, cacheTtlByStatus). The TTL OVERRIDES the origin's headers,
+ * `Cloudflare-CDN-Cache-Control: no-store` included — which is why nothing is SERVED from the tier without passing storable()
+ * on read: a 200 the origin keeps private may sit in the tier, unused, until it expires.
+ */
+const TIER_TTL = 1800;
+const TIER_CF = {
+  cacheEverything: true,
+  cacheTtlByStatus: { "200": TIER_TTL / 2, "201-299": -1, "300-399": -1, "400-499": -1, "500-599": -1 },
+  cacheTags: [HTML_TAG],
+};
+
+/** The tier's URL for a document key: never a key of this cache (a key ends in `__k=…` or `__r=1`), never a gone mark. */
+function tierUrlFor(key) {
+  return key.url + "&__t=1";
+}
+
+/** This data centre's GONE MARK for a document key — Cache API only, never fetched, never read by an older Worker. */
+function goneKeyFor(key) {
+  return new Request(key.url + "&__g=1", { method: "GET" });
+}
+
+/** A gone mark: nothing but its age, kept as long as any tier copy can live, and purged with every stored document. */
+function goneMark(now) {
+  return new Response(null, {
+    headers: { "cache-control": `public, s-maxage=${SWR_TTL}`, "cache-tag": HTML_TAG, "x-eno-stored": String(now) },
+  });
+}
+
+/**
+ * The tier's request headers: the refresh's (no session, nothing conditional, no router headers) with the language inputs
+ * PINNED to the variant, so the origin's answer is a function of the path and the variant alone — the tier's key holds
+ * nothing else. `lang=vi` renders Vietnamese and `lang=en` English on a negotiating path (src/lib/lang-variant.ts: a supported
+ * cookie wins); a pinned path or a live folder renders its own language whatever the cookie (src/lib/lang-pinned.ts).
+ */
+function tierHeaders(request, variant) {
+  const h = refreshHeaders(request);
+  const lang = variant === "vi" ? "vi" : "en";
+  h.set("cookie", "lang=" + lang);
+  h.set("accept-language", lang);
+  return h;
+}
+
+/**
+ * What the tier's answer is (`x-eno-tier`, see the header): "hit" may be SERVED — a cache HIT, inside TIER_TTL by its Age (when
+ * it has one), storable for the key; "stale" is a copy refused (too old, a Cloudflare stale status, or not storable); "miss" is
+ * no copy (the answer came from the origin).
+ */
+function tierVerdict(res, variant) {
+  const status = (res.headers.get("cf-cache-status") || "").toUpperCase();
+  if (status === "STALE" || status === "UPDATING") return "stale";
+  if (status !== "HIT") return "miss";
+  const age = res.headers.get("age");
+  if (age !== null && !(/^\d+$/.test(age.trim()) && Number(age) <= TIER_TTL)) return "stale";
+  return storable(res, variant, false) ? "hit" : "stale";
+}
+
+/**
+ * Ask the tier. Resolves to `{ res, state }` — `res` a servable Response only when state is "hit" — and never rejects. A tier
+ * MISS went on to the origin and is FILLING the tier as its body streams, so it is read to the end behind the reader; any other
+ * unusable answer is cancelled.
+ */
+function tierLookup(request, key, variant, ctx) {
+  return (async () => {
+    let res;
+    try {
+      res = await fetch(new Request(tierUrlFor(key), { method: "GET", headers: tierHeaders(request, variant), redirect: "manual" }), { cf: TIER_CF });
+    } catch {
+      return { res: null, state: "miss" };
+    }
+    const state = tierVerdict(res, variant);
+    if (state === "hit") return { res, state };
+    ctx.waitUntil((state === "miss" && res.body ? res.arrayBuffer() : Promise.resolve(res.body && res.body.cancel())).catch(() => {}));
+    return { res: null, state };
+  })();
+}
 
 /** Mirror of src/lib/i18n/langs.ts LANGS — the drift test fails if they differ. */
 const LANGS = ["en", "vi", "zh-Hans", "zh-Hant", "ko", "ja", "ru", "km", "ms", "th", "fr", "hi", "fil", "id", "lo", "de", "pl", "ta", "es", "my", "tr", "ar", "he"];
@@ -362,6 +493,23 @@ function storable(res, variant, rsc) {
     originShareable(res, rsc) &&
     (res.headers.get("content-language") || "").toLowerCase() === variant &&
     !res.headers.has("set-cookie")
+  );
+}
+
+/**
+ * Does this origin answer say the DOCUMENT is gone, moved or no longer shareable — so a copy of it must stop being served?
+ *   · 404 / 410;
+ *   · a redirect — but 304 is "unchanged", not "moved", never a reason to drop the copy we hold;
+ *   · a 200 the origin no longer lets a shared cache hold (the page went force-dynamic): keeping the old copy would go on
+ *     serving what originShareable() just refused. A 200 refused only for its language or its Set-Cookie is NOT here (see
+ *     storable()): those describe the request, not the document.
+ * Never 5xx or another 4xx — see the refresh in handle().
+ */
+function evicts(res, rsc) {
+  return (
+    res.status === 404 || res.status === 410 ||
+    (res.status >= 300 && res.status < 400 && res.status !== 304) ||
+    (res.status === 200 && !originShareable(res, rsc))
   );
 }
 
@@ -666,7 +814,8 @@ function forClient(body, init, state, storedAt, timing, rsc) {
  * src/lib/rum/early.ts, which turns it into anonymous bucket totals (nothing per visitor is kept).
  *   edge;desc="HKG"      the data centre (unless the origin's nginx already named it, from CF-Ray)
  *   ecache;desc="HIT"    what answered: HIT · STALE · MISS (fetched, stored) · DYN (fetched, not storable) · PASS
- *                        (a signed-in reader's MISS: fetched with their cookies, never stored)
+ *                        (a signed-in reader's MISS: fetched with their cookies, never stored) · TIER (the shared tier's
+ *                        copy won the race against the origin — see the header)
  *   origin;dur=123       ONLY when THIS request waited for the origin: the Worker's wall time around fetch() — edge →
  *                        box → first byte. (Workers' Date.now() advances across I/O, which is exactly what is timed.)
  * …plus, on those same waits, the origin's own entries (nginx: `edge`, `app;dur` = the app's time at the box, `ncache`).
@@ -978,6 +1127,64 @@ function agentWantsMarkdown(request, url) {
   return AGENT_MARKDOWN_UA.test(request.headers.get("user-agent") || "");
 }
 
+/**
+ * THE TIER'S RACE (see the header). Called on an anonymous document MISS with the reader's own origin fetch already sent.
+ * Returns `{ served, state }`: `served` is the reader's response when the tier answers first with a usable copy — the origin's
+ * answer then lands behind the reader and refreshes this data centre (or marks the page gone here) exactly as a stale refresh
+ * would — else null, and the caller waits for the origin as every MISS did before; `state` is the `x-eno-tier` value either
+ * way. A data centre holding a GONE MARK for the key never asks the tier.
+ * ⚠️ A tier reader is served like a HIT or STALE reader: a Set-Cookie on the origin's answer behind it reaches nobody (no routed
+ * page sets one — see the MISS below).
+ */
+async function fromTier(request, key, variant, cache, ctx, originP) {
+  let mark;
+  try {
+    mark = await cache.match(goneKeyFor(key));
+  } catch {
+    mark = undefined;
+  }
+  if (mark) return { served: null, state: "gone" };
+  const tierP = tierLookup(request, key, variant, ctx);
+  const winner = await Promise.race([tierP, originP.then(() => null, () => null)]);
+  if (!winner || !winner.res) {
+    // The origin answered first, or the tier had nothing to serve: a tier copy that lands later is not wanted.
+    ctx.waitUntil(tierP.then((t) => t.res && t.res.body && t.res.body.cancel()).catch(() => {}));
+    return { served: null, state: winner ? winner.state : "skip" };
+  }
+  const first = winner.res;
+  ctx.waitUntil(
+    (async () => {
+      let fresh;
+      try {
+        fresh = await originP;
+      } catch {
+        return; // no answer: this data centre stays empty and the next reader races again
+      }
+      try {
+        if (storable(fresh, variant, false)) {
+          await cache.put(key, toStored(fresh, Date.now(), false));
+          return;
+        }
+        if (evicts(fresh, false)) await cache.put(goneKeyFor(key), goneMark(Date.now()));
+        if (fresh.body) await fresh.body.cancel();
+      } catch {
+        /* the next reader asks again */
+      }
+    })(),
+  );
+  // The copy's age is the tier's Age (a stamp of 0 — "unknown, treat as stale" — when Cloudflare sent none). The reader gets
+  // forClient()'s headers: never the tier's Age (a browser would add it to max-age) or its cache status.
+  const age = first.headers.get("age");
+  const storedAt = age === null ? 0 : Date.now() - Number(age) * 1000;
+  const copy = new Response(first.body, first);
+  copy.headers.delete("age");
+  copy.headers.delete("cf-cache-status");
+  const store = toStored(copy, storedAt, false);
+  const out = forClient(store.body, store, "TIER", storedAt, timingFor(request, "TIER", null, null), false);
+  out.headers.set("x-eno-tier", "hit");
+  return { served: out, state: "hit" };
+}
+
 /** The cache itself — unchanged by the ora report above, which only reads the request and the response's status. */
 async function handle(request, env, ctx, url) {
     if (!cacheablePath(url.pathname) && !contentPath(url.hostname, url.pathname)) return fetch(request);
@@ -1062,6 +1269,8 @@ async function handle(request, env, ctx, url) {
 
     const variant = variantOf(url, request);
     const key = cacheKeyFor(url, variant, rsc);
+    // The shared tier (see the header): anonymous documents on eno.vn's own hosts, and only with the binding on.
+    const tierOn = Boolean(env && env.EDGE_TIER === "on") && !rsc && PINNED_HOSTS.includes(url.hostname.replace(/\.$/, ""));
     const cache = caches.default;
     const hit = await cache.match(key);
     const storedAt = hit ? Number(hit.headers.get("x-eno-stored") || 0) : 0;
@@ -1091,18 +1300,7 @@ async function handle(request, env, ctx, url) {
             }));
             if (storable(fresh, variant, rsc)) {
               await cache.put(key, toStored(fresh, Date.now(), rsc));
-            } else if (
-              fresh.status === 404 || fresh.status === 410 ||
-              // 304 is "unchanged", not "moved" — never a reason to drop the copy we hold.
-              (fresh.status >= 300 && fresh.status < 400 && fresh.status !== 304) ||
-              /**
-               * A 200 the origin no longer lets a shared cache hold (the page went force-dynamic)
-               * must leave the cache too: keeping the old copy would go on serving what
-               * originShareable() just refused. A 200 refused only for its language or its
-               * Set-Cookie keeps the copy (see storable()).
-               */
-              (fresh.status === 200 && !originShareable(fresh, rsc))
-            ) {
+            } else if (evicts(fresh, rsc)) {
               /**
                * ⛔ A GONE PAGE MUST LEAVE THE CACHE, NOT JUST FAIL TO UPDATE. Storing only 200s
                * looks safe and is the opposite: when a listing is moderated, deleted (404/410) or
@@ -1117,7 +1315,11 @@ async function handle(request, env, ctx, url) {
                * because an origin blip is exactly when serving stale matters most; and the other
                * 4xx are excluded for the same reason, since a 403 from a WAF challenge or a 429
                * says something about THIS request, not about the document.
+               * ⛔ WITH THE TIER ON, A GONE MARK TOO: the tier's copy cannot be deleted from here, and without the mark the
+               * next reader here would MISS, race the tier, and be handed the same gone page again (see the header).
                */
+              // The mark FIRST (gate 2026-12-21): deleted first, a reader in between would MISS and race the tier unmarked.
+              if (tierOn) await cache.put(goneKeyFor(key), goneMark(Date.now()));
               await cache.delete(key);
             }
           } catch {
@@ -1129,11 +1331,35 @@ async function handle(request, env, ctx, url) {
     }
 
     const t0 = Date.now();
-    const res = await fetch(request);
-    const originMs = Date.now() - t0;
+    let originAt = 0;
+    const originP = fetch(request).then((r) => {
+      originAt = Date.now();
+      return r;
+    });
+    // ⛔ The tier RACES the origin answer already on its way; it never stands in front of it (see the header and fromTier).
+    let tierState = null;
+    if (tierOn && !signedIn) {
+      const t = await fromTier(request, key, variant, cache, ctx, originP);
+      if (t.served) return t.served;
+      tierState = t.state;
+    }
+    const res = await originP;
+    const originMs = (originAt || Date.now()) - t0;
     // A signed-in reader's MISS: their answer, never the shared one (see above).
     if (signedIn) return withTiming(res, timingFor(request, "PASS", res, originMs));
-    if (!storable(res, variant, rsc)) return withTiming(res, timingFor(request, "DYN", res, originMs));
+    if (!storable(res, variant, rsc)) {
+      // The tier may still hold this page from before it went: mark it gone here, as the stale refresh does.
+      if (tierOn && evicts(res, rsc)) ctx.waitUntil(cache.put(goneKeyFor(key), goneMark(Date.now())).catch(() => {}));
+      const dyn = withTiming(res, timingFor(request, "DYN", res, originMs));
+      if (tierState) {
+        try {
+          dyn.headers.set("x-eno-tier", tierState);
+        } catch {
+          /* withTiming handed back the immutable original: the page matters more than the label */
+        }
+      }
+      return dyn;
+    }
 
     const now = Date.now();
     const store = toStored(res, now, rsc);
@@ -1148,6 +1374,7 @@ async function handle(request, env, ctx, url) {
      */
     ctx.waitUntil(cache.put(key, store.clone()).catch((e) => console.warn("eno-html-edge-cache: cache.put failed:", String(e && e.message).slice(0, 120))));
     const out = forClient(store.body, store, "MISS", now, timingFor(request, "MISS", res, originMs), rsc);
+    if (tierState) out.headers.set("x-eno-tier", tierState);
     /**
      * ⛔ THE READER STILL GETS THEIR Set-Cookie. `toStored` strips it so a per-visitor cookie can
      * never be written into a SHARED entry and handed to the next person — that part is not

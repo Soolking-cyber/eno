@@ -115,7 +115,7 @@ function stub(mode: Mode, token: string): Promise<{ origin: string; seen: Seen }
   }))
 }
 
-async function deploy(mode: Mode, opts: { script?: string; args?: string[] } = {}) {
+async function deploy(mode: Mode, opts: { script?: string; args?: string[]; env?: Record<string, string> } = {}) {
   const token = `cf-test-${randomUUID()}`
   const { origin, seen } = await stub(mode, token)
   const d = mkdtempSync(join(tmpdir(), 'eno-deploy-worker-'))
@@ -125,10 +125,12 @@ async function deploy(mode: Mode, opts: { script?: string; args?: string[] } = {
   // no proxy may intercept the loopback stub, and no ~/.curlrc may change what curl sends
   const env: NodeJS.ProcessEnv = { ...process.env }
   for (const k of Object.keys(env)) if (/proxy/i.test(k)) delete env[k]
+  // the tier switch is the script's own default unless a test sets it (a developer's shell must not decide the metadata)
+  delete env.EDGE_TIER
   Object.assign(env, {
     PATH: `${d}:${process.env.PATH}`, FAKE_DIR: d, STUB_ORIGIN: origin, REAL_CURL,
     CURL_HOME: d, XDG_CONFIG_HOME: d, NO_PROXY: '*', CF_TOKEN: token, CF_TOKEN_FILE: join(d, 'no-such-file'),
-  })
+  }, opts.env)
   const { code, out } = await new Promise<{ code: number; out: string }>((resolve) => {
     execFile('bash', [opts.script ?? SCRIPT, ...(opts.args ?? [])], { env, timeout: 15_000 }, (err, stdout, stderr) => {
       resolve({ code: err ? (typeof err.code === 'number' ? err.code : 1) : 0, out: stdout + stderr })
@@ -154,7 +156,11 @@ describe('deploy-worker.sh', { timeout: 20_000 }, () => {
     // a PUT replaces the script's settings: whatever is not sent is dropped (see the script's header)
     expect(meta).toEqual({
       main_module: 'worker.js', compatibility_date: '2026-09-01',
-      bindings: [{ type: 'plain_text', name: 'ORA_DOMAIN_ID', text: '1f319088-fb8c-424e-8b07-c11492785e5e' }],
+      bindings: [
+        { type: 'plain_text', name: 'ORA_DOMAIN_ID', text: '1f319088-fb8c-424e-8b07-c11492785e5e' },
+        // the shared tier is OFF with every plain deploy — only an explicit EDGE_TIER=on enables it (the Worker's header)
+        { type: 'plain_text', name: 'EDGE_TIER', text: 'off' },
+      ],
       compatibility_flags: [],
       // ⛔ the owner's ORA_INGEST_KEY secret survives every deploy (a PUT drops what it does not send or keep)
       keep_bindings: ['secret_text'],
@@ -163,6 +169,22 @@ describe('deploy-worker.sh', { timeout: 20_000 }, () => {
     expect(modules.map((p) => p.filename)).toEqual([meta.main_module])
     expect(modules[0].type).toBe('application/javascript+module')
     expect(modules[0].body.equals(readFileSync(SOURCE))).toBe(true)
+  })
+
+  it('only an explicit EDGE_TIER=on switches the shared tier on, with the same module (a plain deploy is the sticky rollback)', async () => {
+    const r = await deploy('cloudflare', { env: { EDGE_TIER: 'on' } })
+    expect(r.code, r.out).toBe(0)
+    const meta = JSON.parse(r.seen.parts.find((p) => p.name === 'metadata')?.body.toString() ?? 'null')
+    expect(meta.bindings).toContainEqual({ type: 'plain_text', name: 'EDGE_TIER', text: 'on' })
+    expect(meta.keep_bindings).toEqual(['secret_text'])
+    expect(r.seen.parts.find((p) => p.filename === meta.main_module)?.body.equals(readFileSync(SOURCE))).toBe(true)
+  })
+
+  it('refuses an EDGE_TIER that is neither on nor off, before anything is sent (the Worker reads only the exact "on")', async () => {
+    const r = await deploy('cloudflare', { env: { EDGE_TIER: 'yes' } })
+    expect(r.code).not.toBe(0)
+    expect(r.out).toMatch(/EDGE_TIER must be on or off/)
+    expect(r.calls).toBe(0)
   })
 
   it('keeps the token out of argv: it reaches curl on stdin through --config -', async () => {

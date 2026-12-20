@@ -103,7 +103,7 @@ describe('rumOps — a beacon becomes bucket ops, and nothing it says is stored 
 
   it('origin (the Worker\'s wait) counts only when this view waited for the box — never for an edge HIT or a replay', () => {
     expect(keys(rumOps({ ...hard, e: 'MISS', d: 140 }))).toContain('origin MISS 125 +')
-    for (const e of ['HIT', 'STALE', 'BROWSER', 'NONE']) {
+    for (const e of ['HIT', 'STALE', 'TIER', 'BROWSER', 'NONE']) {
       const k = keys(rumOps({ ...hard, e, d: 140, a: 90 }))
       expect(k.some((x) => x.startsWith('origin ') || x.startsWith('app ')), e).toBe(false)
     }
@@ -111,6 +111,8 @@ describe('rumOps — a beacon becomes bucket ops, and nothing it says is stored 
     expect(keys(rumOps({ ...hard, e: 'BROWSER' }))).toContain('edge none|BROWSER 400 +')
     expect(keys(rumOps({ ...hard, e: 'bogus', o: 'XXX' }))).toContain('edge none|NONE 400 +')
     expect(keys(rumOps({ ...hard, o: 'LAX' }))).toContain('edge other|ORIGIN 400 +')
+    // The Worker's shared tier (speed loop round 3) keeps its data centre: "other" TIER is the far views it is for.
+    expect(keys(rumOps({ ...hard, e: 'TIER', o: 'LAX' }))).toContain('edge other|TIER 400 +')
   })
 
   it('⛔ labels outside the closed sets are dropped or folded, never stored as sent', () => {
