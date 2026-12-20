@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { pageShare } from '@/lib/site-identity'
 import { ARTICLE_REVIEWERS, HOW_WE_MAKE_GUIDES } from '@/lib/article-authors'
 import { ContentPage, ContentSection } from '@/components/marketplace/content-page'
@@ -46,7 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     ...pageShare({ title, description, url: v === 'vi' ? HOW_WE_MAKE_GUIDES.vi : PATH }),
   }
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
-  return twin ? { ...metadata, alternates: twin } : metadata
+  // Last: a language folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, twin ? { ...metadata, alternates: twin } : metadata)
 }
 
 const LINK = 'font-semibold text-accent-foreground hover:underline'
