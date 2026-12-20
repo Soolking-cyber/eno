@@ -7,8 +7,10 @@ import { provinceWhere } from '@/lib/province-match'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { PARTNER_STRIP, stripHref } from '@/lib/partner-strip'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
-import { titleKind, varied, type GuidePick, type GuidePromo as Promo, type PromoTopic } from '@/lib/guides/promo'
-import { guideModel, modelHubPath, modelPagePath, modelPagesWhere } from '@/lib/model-pages'
+import { guidePromo, titleKind, varied, type GuidePick, type GuidePromo as Promo, type PromoTopic } from '@/lib/guides/promo'
+import { liveKind, liveLineArm, liveSentence, typicalBand, type LiveFact, type LiveSubject } from '@/lib/guides/live-line'
+import { guideModel, modelHubPath, modelPageName, modelPagePath, modelPagesWhere } from '@/lib/model-pages'
+import { SALE_LISTING_TYPE } from '@/lib/price-stat'
 import { GuidePromoLane } from './guide-promo-lane'
 
 /**
@@ -137,10 +139,14 @@ async function shopSeller(handle: string): Promise<string | null> {
   return row?.sellerId ?? null
 }
 
+/** The rows a lane may show for a predicate: live, no e-Visa, the edition's scope. Its cards and its description's count read the same set. */
+const laneWhere = (where: object, teachers: boolean) =>
+  // `subcategorySlug` may be null (a row filed on its category alone): a bare `notIn` would drop those rows too in SQL.
+  scopedListingWhere({ AND: [{ ...LIVE, ...where }, { OR: [{ subcategorySlug: null }, { subcategorySlug: { notIn: NO_VISA } }] }] }, teachers ? { teachers: true } : undefined)
+
 const readCards = cache(async (key: string, where: object, teachers: boolean, kind: 'title' | 'sub' | 'none', count: number = TAKE) => {
   const rows = await db.listing.findMany({
-    // `subcategorySlug` may be null (a row filed on its category alone): a bare `notIn` would drop those rows too in SQL.
-    where: await scopedListingWhere({ AND: [{ ...LIVE, ...where }, { OR: [{ subcategorySlug: null }, { subcategorySlug: { notIn: NO_VISA } }] }] }, teachers ? { teachers: true } : undefined),
+    where: await laneWhere(where, teachers),
     select: LISTING_CARD_SELECT,
     orderBy: [{ rankScore: 'desc' }, { id: 'desc' }],
     take: kind === 'none' ? count : READ,
@@ -151,15 +157,57 @@ const readCards = cache(async (key: string, where: object, teachers: boolean, ki
 
 type LaneProps = Omit<React.ComponentProps<typeof GuidePromoLane>, 'className'>
 
-/** What the lane shows, or null for no lane. Once per render: the row at the end of a guide asks again (the same promo object). Reads only: the JSX is built outside the try (react-hooks/error-boundaries). */
-const loadPromo = cache(async (promo: Promo, slug: string): Promise<LaneProps | null> => {
+/**
+ * THE GUIDE'S LIVE SENTENCE'S FACTS (src/lib/guides/live-line.ts), read for the pick the lane ended on: every live row of that pick's
+ * own predicate (laneWhere over pickWhere, as the cards), and their sale prices. Null for a lane that may carry none (liveKind), a page in
+ * the holdout arm, a brand with no live name, or fewer rows than the lane's own floor. ⛔ IT NEVER COSTS THE LANE: a failed read is no
+ * sentence, said in the log as loadPromo says its own (liveFactOrNone), and the cards already read are shown; a failed lane is no sentence.
+ * Read only for a page whose description can carry the line (`withLive`): never for a language folder's copy, a teaching guide or a phone guide.
+ */
+async function liveFact(topic: PromoTopic, t: TopicRead, pick: GuidePick, picks: Promo['picks'], floor: number, slug: string): Promise<LiveFact | null> {
+  const kind = liveKind(topic, pick, { slug, picks })
+  if (!kind || !slug || liveLineArm(slug) !== 'live') return null
+  let subject: LiveSubject
+  if (kind.kind === 'rental') subject = kind
+  else {
+    // The brand's own display name ("Samsung", "HP"): a slug is no name to print, and a hidden brand prints none.
+    const brand = await db.brand.findFirst({ where: { slug: kind.brand, status: 'active' }, select: { name: true } })
+    if (!brand?.name) return null
+    subject = kind.line ? { kind: 'line', name: modelPageName(brand.name, kind.line) } : { kind: 'brand', brand: brand.name, topic }
+  }
+  const rows = await db.listing.findMany({ where: await laneWhere(pickWhere(t, pick), !!t.teachers), select: { price: true, currency: true, listingType: true } })
+  if (rows.length < floor) return null
+  return { subject, n: rows.length, band: typicalBand(rows.map((r) => ({ price: r.price, currency: r.currency, sale: r.listingType === SALE_LISTING_TYPE }))) }
+}
+
+/** liveFact, a failure being no sentence (logged, not at build). */
+async function liveFactOrNone(...args: Parameters<typeof liveFact>): Promise<LiveFact | null> {
+  try {
+    return await liveFact(...args)
+  } catch (e) {
+    if (process.env.NEXT_PHASE !== 'phase-production-build') console.error('[guide-promo] read failed', `live:${args[0]}`, (e as Error)?.message ?? e)
+    return null
+  }
+}
+
+type Loaded = { lane: LaneProps; live: LiveFact | null }
+
+/**
+ * What the lane shows (null for no lane), and the facts of the guide's live sentence (`withLive`). Once per request: the row at the end of a
+ * guide and the page's metadata ask again. ⚠️ KEYED BY THE PROMO'S WORDS, NOT ITS OBJECT: React's cache compares arguments by identity, and
+ * guidePromo builds a new object on each call for a guide with picks, so the metadata's call would read everything twice. ⚠️ AND BY
+ * `withLive`: the page's shelves must pass what its metadata passes (library-guide.tsx: true on the guide's own-language page), or they read
+ * the lane a second time. Reads only: the JSX is built outside the try (react-hooks/error-boundaries).
+ */
+const loadPromoBy = cache(async (key: string, slug: string, withLive: boolean): Promise<Loaded | null> => {
+  const promo = JSON.parse(key) as Promo
   try {
     if (promo.shop) {
       const partner = PARTNER_STRIP.find((x) => x.handle === promo.shop)
       if (!partner) return null
       const sellerId = await shopSeller(partner.handle)
       const cards = sellerId ? await readCards(`shop:${partner.handle}`, { sellerId }, false, 'none') : []
-      return { cards, shop: partner.name, seeAll: stripHref(partner), action: promo.action }
+      return { lane: { cards, shop: partner.name, seeAll: stripHref(partner), action: promo.action }, live: null }
     }
     if (!promo.topic) return null
     const t = TOPICS[promo.topic]
@@ -171,10 +219,14 @@ const loadPromo = cache(async (promo: Promo, slug: string): Promise<LaneProps | 
       const more = await readCards(`topic:${promo.topic}:${JSON.stringify(pick)}`, pickWhere(t, pick), !!t.teachers, kind)
       const has = new Set(cards.map((c) => c.id))
       cards = [...cards, ...more.filter((c) => !has.has(c.id))].slice(0, TAKE)
-      if (cards.length >= (narrowed ? PICK_FLOOR : TOPIC_FLOOR)) return { cards, topic: promo.topic, seeAll: pickHref(t, pick), action: promo.action, prices: await pricesFor(promo.topic, pick, slug) }
+      const floor = narrowed ? PICK_FLOOR : TOPIC_FLOOR
+      if (cards.length >= floor) {
+        const [prices, live] = await Promise.all([pricesFor(promo.topic, pick, slug), withLive ? liveFactOrNone(promo.topic, t, pick, promo.picks, floor, slug) : null])
+        return { lane: { cards, topic: promo.topic, seeAll: pickHref(t, pick), action: promo.action, prices }, live }
+      }
     }
     // A thin topic: no lane, but an action still has its place (posting free is the product on a "where to sell" guide).
-    return promo.action ? { cards: [], topic: promo.topic, seeAll: t.seeAll, action: promo.action } : null
+    return promo.action ? { lane: { cards: [], topic: promo.topic, seeAll: t.seeAll, action: promo.action }, live: null } : null
   } catch (e) {
     // No database (a build) or an outage: the article opens as it did before the lane. Said in the log, so a lane that never
     // shows (a predicate the database refuses) is found there rather than by its absence (Opus gate 2026-12-09).
@@ -183,6 +235,19 @@ const loadPromo = cache(async (promo: Promo, slug: string): Promise<LaneProps | 
     return null
   }
 })
+const loadPromo = (promo: Promo, slug: string, withLive: boolean) => loadPromoBy(JSON.stringify(promo), slug, withLive)
+
+/**
+ * The live sentence a guide's own-language Google description opens with (library-guide.tsx libraryGuideMetadata), or null: the lane's
+ * read, shared with the page through loadPromo's cache. No read at all for a guide whose lane could never carry one, or in the holdout.
+ */
+export async function guideLiveLine(slug: string, lang: 'en' | 'vi'): Promise<string | null> {
+  const promo = guidePromo(slug)
+  const topic = promo?.topic
+  if (!promo || !topic || liveLineArm(slug) !== 'live' || !(promo.picks ?? [{}]).some((p) => liveKind(topic, p, { slug, picks: promo.picks }))) return null
+  const live = (await loadPromo(promo, slug, true))?.live
+  return live ? liveSentence(live, lang) : null
+}
 
 /** Below this the row at the end is left out. */
 const MORE_FLOOR = 4
@@ -192,8 +257,8 @@ const MORE_FLOOR = 4
  * land on a guide leave after it, and nothing under the text led to a listing; the row under the intro took search readers who open a listing from
  * 2% to 9% on the same 69 guides. A topic only: a shop's own listings are all in its first row. No action and no price line, which are up there.
  */
-async function loadMore(promo: Promo, slug: string): Promise<LaneProps | null> {
-  const first = promo.topic ? await loadPromo(promo, slug) : null
+async function loadMore(promo: Promo, slug: string, withLive: boolean): Promise<LaneProps | null> {
+  const first = promo.topic ? (await loadPromo(promo, slug, withLive))?.lane : null
   if (!promo.topic || !first?.cards.length) return null
   try {
     const t = TOPICS[promo.topic]
@@ -220,12 +285,15 @@ async function loadMore(promo: Promo, slug: string): Promise<LaneProps | null> {
   }
 }
 
-export async function GuideMoreShelf({ promo, slug, className }: { promo: Promo; slug: string; className?: string }) {
-  const lane = await loadMore(promo, slug)
+/** `liveLine`: the page's description may carry the guide's live sentence (library-guide.tsx), so the lane's read counts its pick too. */
+type LiveLineProp = { liveLine?: boolean }
+
+export async function GuideMoreShelf({ promo, slug, className, liveLine = false }: { promo: Promo; slug: string; className?: string } & LiveLineProp) {
+  const lane = await loadMore(promo, slug, liveLine)
   return lane ? <GuidePromoLane {...lane} className={className} /> : null
 }
 
-export async function GuidePromoShelf({ promo, slug = '', className }: { promo: Promo; /** The guide's slug: which model of a line it is about. */ slug?: string; className?: string }) {
-  const lane = await loadPromo(promo, slug)
+export async function GuidePromoShelf({ promo, slug = '', className, liveLine = false }: { promo: Promo; /** The guide's slug: which model of a line it is about. */ slug?: string; className?: string } & LiveLineProp) {
+  const lane = (await loadPromo(promo, slug, liveLine))?.lane
   return lane ? <GuidePromoLane {...lane} className={className} /> : null
 }

@@ -1,12 +1,23 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { folderLanguages } from '@/test-helpers/folder-languages'
+import { SITE_NAME } from '@/lib/edition'
+import { GUIDE_SEARCH } from '@/lib/guides/search-titles'
+import { withinResult } from '@/lib/site-identity'
 
 const para = 'Thuê xe ở đây khá đơn giản, và những bước kiểm tra dưới đây quan trọng hơn việc chọn cửa hàng nào.'
 const HERO = 'c'.repeat(64)
 const guide = (slug: string) => slug === 'pictured' ? { ...base(slug), images: { hero: { id: HERO, w: 1600, h: 900, alt: 'A rental counter at dusk, drawn flat.' } } } : (slug === 'linking' ? { ...base(slug), sections: [{ id: 'links', title: 'Links', blocks: [{ type: 'p', text: '[One](/guides/rent-a-bike) [Two](/huong-dan/thue-xe) [A later one](/guides/not-yet) [Wrong](/guides/thue-xe)' }] }, ...base(slug).sections], related: ['rent-a-bike', 'not-yet', 'nothing'] } : base(slug))
+/** The live-sentence guides' own descriptions (the rest say 'd' × 120, which has no sentence end). */
+const DESCRIPTIONS: Record<string, string> = {
+  'live-short': 'Six colours and where each is sold.',
+  'live-next': 'Six colours, two sold only by Samsung. Which of them FPT Shop has in stock, and the leaked names that are wrong.',
+  'live-long': 'All six Galaxy S26 Ultra colours, the two sold only by Samsung, whether each is sold in Vietnam and where, and how to check the colours.',
+  'live-vi': 'Sáu màu và nơi bán từng màu.',
+  'live-over': 'All six Galaxy S26 Ultra colours, the two sold only by Samsung, and where each is sold in Vietnam. How to check the colours on sale in your country before you buy one.',
+}
 const base = (slug: string) => ({
-  slug, title: 'Thuê xe điện VinFast ở TP.HCM: giá và cọc', description: 'd'.repeat(120), h1: 'Thuê xe điện VinFast', eyebrow: 'Đi lại', intro: 'i'.repeat(90),
+  slug, title: 'Thuê xe điện VinFast ở TP.HCM: giá và cọc', description: DESCRIPTIONS[slug] ?? 'd'.repeat(120), h1: 'Thuê xe điện VinFast', eyebrow: 'Đi lại', intro: 'i'.repeat(90),
   keyPoints: ['Một', 'Hai {{vnd:150000}}', 'Ba'], sections: [1, 2, 3].map((i) => ({ id: `phan-${i}`, title: `Phần ${i}`, blocks: [{ type: 'p', text: para }] })),
   faqs: [{ q: 'Có cần bằng lái không?', a: 'Có, bạn cần bằng lái phù hợp với loại xe.' }], sources: [{ title: 'VinFast', publisher: 'VinFast', url: 'https://vinfastauto.com/vn_vi' }], related: [], lastChecked: '2026-11-04',
 })
@@ -18,6 +29,9 @@ const entries = [
   { slug: 'linking', lang: 'en', label: 'Links', blurb: 'b', published: '2026-11-01', reviewed: '2026-11-01', reviewedDigest: 'x' },
   { slug: 'pictured', lang: 'en', label: 'Pictured', blurb: 'b', published: '2026-11-01', reviewed: '2026-11-01', reviewedDigest: 'x' },
   { slug: 'stale', lang: 'en', label: 'Stale', blurb: 'b', published: '2026-11-01', updated: '2026-11-03', reviewed: '2026-11-02', reviewedDigest: 'x' },
+  // Live from 2026-11-10 only, the live-sentence tests' clock, so they crowd no other test's Keep reading.
+  ...['live-short', 'live-next', 'live-long', 'live-over', 'where-to-sell-used-items-vietnam'].map((slug) => ({ slug, lang: 'en', label: slug, blurb: 'b', published: '2026-11-10', reviewed: '2026-11-10', reviewedDigest: 'x' })),
+  { slug: 'live-vi', lang: 'vi', label: 'live-vi', blurb: 'b', published: '2026-11-10', reviewed: '2026-11-10', reviewedDigest: 'x' },
 ]
 
 // The edition, switchable per test (read on every access, as library-guide.tsx reads it per call); marketplace unless a test says.
@@ -25,10 +39,19 @@ const edition = vi.hoisted(() => ({ services: false }))
 vi.mock('@/lib/edition', async (orig) => ({ ...(await orig<object>()), get IS_SERVICES() { return edition.services } }))
 vi.mock('next/navigation', async (orig) => ({ ...(await orig<object>()), notFound: () => { throw new Error('NOT_FOUND') } }))
 vi.mock('@/lib/guides/content', () => ({ guideContent: (slug: string) => guide(slug) }))
+// The live sentence's read is guide-promo.test.tsx's; here, what the metadata does with the sentence it is given.
+const liveLine = vi.hoisted(() => vi.fn(async (_slug: string, _lang: string): Promise<string | null> => null))
+vi.mock('./guide-promo', async (orig) => ({ ...(await orig<object>()), guideLiveLine: liveLine }))
+/** What the page's two shelves were told about the live sentence's count read (guide-promo.tsx `liveLine`): "first,last". */
+const liveLineOf = (content: { promo?: React.ReactElement<{ children?: React.ReactNode }>; afterSections?: React.ReactNode }) => {
+  const first = ([] as React.ReactNode[]).concat(content.promo?.props.children)[0] as React.ReactElement<{ liveLine?: boolean }> | null | undefined
+  const last = content.afterSections as React.ReactElement<{ liveLine?: boolean }> | undefined
+  return `${first?.props.liveLine},${last?.props.liveLine}`
+}
 vi.mock('./seo-article', async (orig) => {
   const real = await orig<typeof import('./seo-article')>()
-  return { ...real, Ul: ({ children }: { children: React.ReactNode }) => <ul>{children}</ul>, P: ({ children }: { children: React.ReactNode }) => <p>{children}</p>, HereLink: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>, SeoArticle: ({ content }: { content: { h1: string; lang: string; canonical: string; alternate?: { href: string }; ledeRow: React.ReactNode; afterSections?: React.ReactNode; sections: { title: string; body: React.ReactNode }[]; faqs: unknown[]; related?: { href: string }[]; approved?: { on: string; how: string }; citations?: { name: string; url: string }[] } }) => (
-    <main data-lang={content.lang} data-canonical={content.canonical} data-alternate={content.alternate?.href} data-related={content.related?.map((r) => r.href).join(' ')} data-approved={content.approved ? `${content.approved.on} ${content.approved.how}` : undefined} data-citations={content.citations?.map((c) => `${c.name}|${c.url}`).join(' ')}><h1>{content.h1}</h1>{content.ledeRow}{content.sections.map((s) => <section key={s.title}><h2>{s.title}</h2>{s.body}</section>)}{content.afterSections ? <i data-after-sections="" /> : null}</main>
+  return { ...real, Ul: ({ children }: { children: React.ReactNode }) => <ul>{children}</ul>, P: ({ children }: { children: React.ReactNode }) => <p>{children}</p>, HereLink: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>, SeoArticle: ({ content }: { content: { h1: string; lang: string; canonical: string; alternate?: { href: string }; ledeRow: React.ReactNode; afterSections?: React.ReactNode; sections: { title: string; body: React.ReactNode }[]; faqs: unknown[]; related?: { href: string }[]; approved?: { on: string; how: string }; citations?: { name: string; url: string }[]; promo?: React.ReactElement<{ children?: React.ReactNode }> } }) => (
+    <main data-live-line={liveLineOf(content)} data-lang={content.lang} data-canonical={content.canonical} data-alternate={content.alternate?.href} data-related={content.related?.map((r) => r.href).join(' ')} data-approved={content.approved ? `${content.approved.on} ${content.approved.how}` : undefined} data-citations={content.citations?.map((c) => `${c.name}|${c.url}`).join(' ')}><h1>{content.h1}</h1>{content.ledeRow}{content.sections.map((s) => <section key={s.title}><h2>{s.title}</h2>{s.body}</section>)}{content.afterSections ? <i data-after-sections="" /> : null}</main>
   ) }
 })
 vi.mock('@/lib/guides/registry', async (orig) => {
@@ -202,5 +225,76 @@ describe('a page in the general guide library', () => {
   it('says which approved text it is showing, which is how eno Reach knows a rewrite has gone live', async () => {
     expect((await libraryGuideMetadata('thue-xe', 'vi')).other).toEqual({ 'eno-guide-digest': 'x' })
     expect((await libraryGuideMetadata('nothing', 'en')).other).toBeUndefined()
+  })
+})
+
+describe('the live sentence at the head of a guide\'s Google description (src/lib/guides/live-line.ts, owner 2026-12-20)', () => {
+  const EN = `Typical asking price 9M–11M đ for Samsung Galaxy S26 models, from 30 listings on ${SITE_NAME}.`
+  const VI = `Giá rao phổ biến 9tr–11tr cho các mẫu Samsung Galaxy S26, từ 30 tin trên ${SITE_NAME}.`
+  const shared = (m: { openGraph?: unknown; twitter?: unknown }) => [(m.openGraph as { description?: string }).description, (m.twitter as { description?: string }).description]
+  beforeEach(() => {
+    vi.setSystemTime(new Date('2026-11-20T05:00:00Z'))
+    liveLine.mockReset()
+    liveLine.mockImplementation(async (_slug, lang) => (lang === 'vi' ? VI : EN))
+  })
+
+  it('opens the description and the share cards it feeds; the <title> is the same with it or without', async () => {
+    const m = await libraryGuideMetadata('live-short', 'en')
+    expect(liveLine).toHaveBeenCalledWith('live-short', 'en')
+    expect(m.description).toBe(`${EN} Six colours and where each is sold.`)
+    expect(shared(m)).toEqual([m.description, m.description])
+    liveLine.mockResolvedValue(null)
+    const plain = await libraryGuideMetadata('live-short', 'en')
+    expect(plain.description).toBe('Six colours and where each is sold.')
+    expect(plain.title).toBe(m.title)
+    expect(String(m.title)).not.toContain('9M')
+  })
+
+  it('a Vietnamese guide opens with the Vietnamese sentence', async () => {
+    const m = await libraryGuideMetadata('live-vi', 'vi')
+    expect(liveLine).toHaveBeenCalledWith('live-vi', 'vi')
+    expect(m.description).toBe(`${VI} Sáu màu và nơi bán từng màu.`)
+    expect(shared(m)).toEqual([m.description, m.description])
+  })
+
+  it('the guide\'s own description follows it whole, never cut and no ellipsis, however long (Google: "no limit on how long")', async () => {
+    for (const slug of ['live-next', 'live-long', 'live-over']) {
+      const m = await libraryGuideMetadata(slug, 'en')
+      expect(m.description, slug).toBe(`${EN} ${DESCRIPTIONS[slug]}`)
+      expect(m.description, slug).not.toContain('…')
+      expect(shared(m), slug).toEqual([m.description, m.description])
+    }
+    expect(String((await libraryGuideMetadata('live-over', 'en')).description).length).toBeGreaterThan(155)
+  })
+
+  it('without a sentence (not eligible, or the holdout arm) the description is withinResult\'s, exactly as before', async () => {
+    liveLine.mockResolvedValue(null)
+    const m = await libraryGuideMetadata('live-over', 'en')
+    const before = withinResult(`${guide('live-over').title} | ${SITE_NAME}`, DESCRIPTIONS['live-over'])
+    expect(m.description).toBe(before.description)
+    expect(String(m.description).length).toBeLessThanOrEqual(155)
+    expect(m.title).toBe(before.title)
+  })
+
+  it('a hand-set search description wins (search-titles.ts): no sentence, not even asked for', async () => {
+    const m = await libraryGuideMetadata('where-to-sell-used-items-vietnam', 'en')
+    expect(m.description).toBe(GUIDE_SEARCH['where-to-sell-used-items-vietnam'].description)
+    expect(liveLine).not.toHaveBeenCalled()
+  })
+
+  it('a language-folder copy keeps its translated description', async () => {
+    const m = await libraryGuideMetadata('live-short', 'en', 'fr')
+    expect(m.alternates?.canonical).toBe('/fr/guides/live-short')
+    expect(m.description).toBe('Six colours and where each is sold.')
+    expect(liveLine).not.toHaveBeenCalled()
+  })
+
+  // A folder copy's page passes false by the same takesLiveLine as its metadata (above: no sentence asked for); it is not rendered here, as its
+  // chrome is read from the translation store. guide-promo.test.tsx: a shelf told false reads no count.
+  it('the page\'s shelves count the lane\'s pick only where its description can carry the sentence', async () => {
+    const own = renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))
+    expect(own).toContain('data-live-line="true,true"')
+    const searched = renderToStaticMarkup(await LibraryGuide({ slug: 'where-to-sell-used-items-vietnam', lang: 'en' }))
+    expect(searched, 'a hand-set description: no sentence, so no count').toContain('data-live-line="false,false"')
   })
 })

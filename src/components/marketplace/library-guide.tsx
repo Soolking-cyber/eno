@@ -13,12 +13,13 @@ import Link from 'next/link'
 import { ChevronRight } from '@/components/ui/icons'
 import { Rows, Row } from '@/components/ui/rows'
 import { AdSenseSlot } from './adsense-slot'
-import { GuideMoreShelf, GuidePromoShelf } from './guide-promo'
+import { GuideMoreShelf, GuidePromoShelf, guideLiveLine } from './guide-promo'
 import { RENTAL_JOURNEY_GUIDES, RentalJourneyLinks } from './rental-journey-links'
 import { SELLER_JOURNEY_GUIDES, SellerJourneyLinks } from './seller-journey-links'
 import { guidePromo } from '@/lib/guides/promo'
 import { guideRelated } from '@/lib/guides/related'
 import { GUIDE_SEARCH } from '@/lib/guides/search-titles'
+import { openWithLine } from '@/lib/guides/live-line'
 import { keepReading, type RelatedLink } from './seo-article-related'
 import { HereLink, P, SeoArticle, type ArticleContent, type ArticleSection } from './seo-article'
 import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-body'
@@ -89,6 +90,12 @@ async function folderRelated(cards: readonly RelatedLink[], self: { canonical: s
   }))
   return rows.flat()
 }
+
+/**
+ * Whether a page's description may open with the guide's live sentence (libraryGuideMetadata): the guide's own-language page, under no
+ * hand-set description. Its shelves count the lane's pick only then, so the page and its metadata share one read and a folder copy reads none.
+ */
+const takesLiveLine = (slug: string, folder: FolderLang | null) => !folder && !GUIDE_SEARCH[slug]
 
 function load(slug: string, lang: Lang, now: Date) {
   if (IS_SERVICES) return null
@@ -293,7 +300,15 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
   const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'guides', slug)) : hit.guide
   // The words people search for, where the guide's own title does not say them (guides/search-titles.ts); a folder copy keeps its translation.
   const search = folder ? undefined : GUIDE_SEARCH[slug]
-  const { title, description } = withinResult(`${search?.title ?? guide.title} | ${SITE_NAME}`, search?.description ?? guide.description, { keepTail: !!folder && sharesTitleHead(folder, guidePath(hit.entry)) })
+  const { title, description: fitted } = withinResult(`${search?.title ?? guide.title} | ${SITE_NAME}`, search?.description ?? guide.description, { keepTail: !!folder && sharesTitleHead(folder, guidePath(hit.entry)) })
+  // ⛔ THE LIVE SENTENCE (src/lib/guides/live-line.ts, owner 2026-12-20): what eno.vn lists of the guide's product, ahead of the guide's own
+  // description, in the description and the share text only — never the <title>, which keeps withinResult's fit. Only the page in the
+  // guide's own language (a folder copy keeps its translated words), never under a hand-set description (search-titles.ts), and only in the
+  // test arm. ⛔ THEN THE GUIDE'S OWN DESCRIPTION WHOLE, WITHOUT withinResult's 155-CHARACTER CUT: Google's snippet documentation says
+  // "There's no limit on how long a meta description can be"; the snippet "is truncated in Google Search results as needed, typically to fit
+  // the device width". Every other page's description is withinResult's, exactly as before.
+  const line = takesLiveLine(slug, folder) ? await guideLiveLine(slug, lang) : null
+  const description = line ? openWithLine(line, guide.description) : fitted
   const path = folder ? folderPath(folder, guidePath(hit.entry)) : guidePath(hit.entry)
   const languages = guideAlternates(hit.entry, now)
   return {
@@ -341,7 +356,7 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
     // The two HCMC rental guides also open the rental journey (rent check + what is listed now): marketplace only, English and Vietnamese pages.
     // The two "where to sell used items" guides open the seller journey (price it, or post directly): the same rule, task 17.
     ...(promo || (!IS_SERVICES && (RENTAL_JOURNEY_GUIDES.includes(slug) || SELLER_JOURNEY_GUIDES.includes(slug)) && (shown === 'en' || shown === 'vi'))
-      ? { promo: <>{promo ? <GuidePromoShelf promo={promo} slug={slug} /> : null}{!IS_SERVICES && RENTAL_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <RentalJourneyLinks lang={shown} /> : null}{!IS_SERVICES && SELLER_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <SellerJourneyLinks lang={shown} /> : null}</> }
+      ? { promo: <>{promo ? <GuidePromoShelf promo={promo} slug={slug} liveLine={takesLiveLine(slug, folder)} /> : null}{!IS_SERVICES && RENTAL_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <RentalJourneyLinks lang={shown} /> : null}{!IS_SERVICES && SELLER_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <SellerJourneyLinks lang={shown} /> : null}</> }
       : {}),
     canonical: at(guidePath(entry)),
     lang: shown,
@@ -360,7 +375,8 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
       </>
     ),
     sections: teachGuideSections(guide, liveHref, shown, { outline: true, figures: true, words }),
-    ...(promo?.topic ? { afterSections: <GuideMoreShelf promo={promo} slug={slug} className="mt-14" /> } : {}),
+    // `liveLine`: as the metadata asks (takesLiveLine), so the page and its description share one read.
+    ...(promo?.topic ? { afterSections: <GuideMoreShelf promo={promo} slug={slug} className="mt-14" liveLine={takesLiveLine(slug, folder)} /> } : {}),
     readingMinutes: readingMinutes(guide, lang),
     // The approval on record (registry `reviewed`, digest-checked in src/lib/guides/content.ts), linked to the hub's "How these are made".
     // Never older than the page's own "Updated" date: an approval from before the last change would not be an approval of this text.
