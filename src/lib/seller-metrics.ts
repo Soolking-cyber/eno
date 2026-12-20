@@ -3,6 +3,7 @@ import { appReviewGate } from '@/lib/app-review-gates'
 import 'server-only'
 import { cache } from 'react'
 import { db } from '@/lib/db'
+import type { Prisma } from '@/generated/prisma/client'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { dayCoarse } from '@/lib/last-seen'
 import type { SerializedListingCard } from '@/lib/types'
@@ -260,20 +261,31 @@ export const topSellerReviews = cache(async (sellerId: string, take = 2, known?:
 
 /**
  * Other verified+active listings from the same seller, excluding the current one,
- * serialized as cards (LISTING_CARD_SELECT — the cheap projection). Newest first.
+ * serialized as cards (LISTING_CARD_SELECT — the cheap projection), newest first.
  * For the PDP "More from this seller" shelf; parallelize into the page's Promise.all.
+ *
+ * `after` (the current listing's `postedAt`) picks the ones posted just BEFORE it instead of the shop's newest, going round to the
+ * newest once the oldest is reached. Each listing is then linked from its shop's neighbouring pages that pass `after`: with the newest alone, the 325 pages of
+ * one shop all linked the same ten (2026-12-20), and Google asks for a link to every page that matters
+ * (developers.google.com/search/docs/crawling-indexing/links-crawlable). A seller with `take` others or fewer gets them all either way.
  */
 export const sameSellerListings = cache(
-  async (sellerId: string, excludeListingId: string, take = 10): Promise<SerializedListingCard[]> => {
-    const rows = await db.listing.findMany({
-      // ⚠️ scopedListingWhere IS MANDATORY HERE, NOT THE RAW FRAGMENT. This predicate already carries
+  async (sellerId: string, excludeListingId: string, take = 10, after: Date | null = null): Promise<SerializedListingCard[]> => {
+    // ⚠️ scopedListingWhere IS MANDATORY HERE, NOT THE RAW FRAGMENT. This predicate already carries
     // a top-level `sellerId`, so spreading the fragment would either overwrite the exclusion (a leak)
     // or overwrite the caller's sellerId (the wrong shelf). AND-composition keeps both.
-    where: await scopedListingWhere({ sellerId, verified: true, status: 'active', id: { not: excludeListingId } }),
-      orderBy: { postedAt: 'desc' },
-      take,
+    const read = async (narrow: Prisma.ListingWhereInput, n: number) => db.listing.findMany({
+      where: await scopedListingWhere({ sellerId, verified: true, status: 'active', ...narrow }),
+      // `id` breaks the ties: a shop's import can post hundreds of rows at one instant.
+      orderBy: [{ postedAt: 'desc' }, { id: 'desc' }],
+      take: n,
       select: LISTING_CARD_SELECT,
     })
-    return rows.map(serializeListingCard)
+    const older = after
+      ? await read({ id: { not: excludeListingId }, OR: [{ postedAt: { lt: after } }, { postedAt: after, id: { lt: excludeListingId } }] }, take)
+      : []
+    // Short of `take`, `older` holds every older row, so the rest are all newer: first, and the shelf stays newest first.
+    const newest = older.length < take ? await read({ id: { notIn: [excludeListingId, ...older.map((r) => r.id)] } }, take - older.length) : []
+    return [...newest, ...older].map(serializeListingCard)
   },
 )

@@ -668,7 +668,9 @@ export default async function ListingPage({ params }: Props) {
       : Promise.resolve(null),
     rawListing.seller.ownerId ? getEnforcement(rawListing.seller.ownerId) : Promise.resolve(null),
     topSellerReviews(listing.sellerId, 2, { total: listing.seller.reviewCount, avg: listing.seller.rating }),
-    sameSellerListings(listing.sellerId, listing.id, 10),
+    // The shop's neighbouring listings on a page the sitemap submits (src/lib/sitemap.ts), so one shop's pages do not all
+    // link the same ten; an import that is not submitted keeps the shop's newest.
+    sameSellerListings(listing.sellerId, listing.id, 10, rawListing.affiliateUrl || isThinImport(rawListing) ? null : rawListing.postedAt),
     db.conversation.count({
       where: { sellerId: listing.sellerId, createdAt: { gte: new Date(Date.now() - NINETY_DAYS_MS) } },
     }),
