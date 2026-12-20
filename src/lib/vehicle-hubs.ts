@@ -20,17 +20,17 @@ import { carCohorts, bikeCohorts, districtCounts, modelLines, periodOf, publishe
 
 export type VehicleHubKind = 'car' | 'motorbike'
 
-const SUBCAT: Record<VehicleHubKind, string> = { car: 'car-rental', motorbike: 'motorbike-rental' }
+const SUBCAT = { car: 'car-rental', motorbike: 'motorbike-rental' } as const satisfies Record<VehicleHubKind, string>
 
 /** The number of cards the hub renders server-side. The explorer link carries the rest. */
 export const HUB_GRID_SIZE = 24
 
-function hubWhere(kind: VehicleHubKind) {
+function hubWhere(subcategorySlug: (typeof SUBCAT)[VehicleHubKind] | 'ebike-rental') {
   return {
     verified: true,
     status: 'active',
     category: { slug: 'rentals' },
-    subcategorySlug: SUBCAT[kind],
+    subcategorySlug,
     // Importers file HCMC as 'Hồ Chí Minh' (vehicle-rental-listing.ts HCMC); a wizard post may say
     // 'Ho Chi Minh City'. Either is this city; nothing else is.
     OR: [{ city: { contains: 'Hồ Chí Minh' } }, { city: { contains: 'Ho Chi Minh', mode: 'insensitive' as const } }],
@@ -55,7 +55,7 @@ export type VehicleHubData = {
   sources: { name: string; count: number; linkedCount: number }[]
   /** Each shop's live rows and its lowest day and month price, most rows first (vehicle-hub-stats.ts shopLines). */
   shops: ShopLine[]
-  /** What each bike model costs a day and a month, by name (vehicle-hub-stats.ts modelLines); empty for cars. */
+  /** What each bike and electric-scooter model costs a day and a month, by name (vehicle-hub-stats.ts modelLines); empty for cars. */
   models: ModelLine[]
   /** Rows that book on their source. `linked === total` is the only state the page may call "all". */
   linked: number
@@ -65,8 +65,8 @@ export type VehicleHubData = {
 }
 
 export const loadVehicleHub = cache(async (kind: VehicleHubKind): Promise<VehicleHubData> => {
-  const where = hubWhere(kind)
-  const [read, raw] = await Promise.all([
+  const where = hubWhere(SUBCAT[kind])
+  const [read, raw, ebikes] = await Promise.all([
     db.listing.findMany({
       where: await scopedListingWhere(where),
       select: {
@@ -81,6 +81,11 @@ export const loadVehicleHub = cache(async (kind: VehicleHubKind): Promise<Vehicl
       orderBy: [{ rankScore: 'desc' }, { id: 'desc' }],
       take: HUB_GRID_SIZE,
     }),
+    // The electric scooters, for the price by model alone: they are filed apart (ebike-rental), so the counts, the figures and the cards stay the motorbikes'.
+    kind === 'motorbike' ? db.listing.findMany({
+      where: await scopedListingWhere(hubWhere('ebike-rental')),
+      select: { id: true, price: true, priceUnit: true, attributes: true, title: true, district: true, seller: { select: { officialPartner: true } } },
+    }) : [],
   ])
   // A day price counts only from a partner shop's row (vehicle-hub-stats.ts trustedHubRow); every figure below reads `rows`.
   const rows = read.map((r) => trustedHubRow(r, r.seller.officialPartner))
@@ -124,7 +129,7 @@ export const loadVehicleHub = cache(async (kind: VehicleHubKind): Promise<Vehicl
     sources: [...bySource.entries()].map(([name, v]) => ({ name, ...v })).sort((a, b) => b.count - a.count),
     // The shop's page: its @handle, else /sellers/<id> (the storefront link everywhere else, e.g. the listing page).
     shops: shopLines(rows.map((r) => ({ ...r, shop: { name: r.seller.name, href: r.seller.handle ? `/${r.seller.handle.handle}` : `/sellers/${r.seller.id}`, partner: r.seller.officialPartner } }))),
-    models: kind === 'motorbike' ? modelLines(rows.map((r) => ({ ...r, partner: r.seller.officialPartner }))) : [],
+    models: kind === 'motorbike' ? modelLines([...rows, ...ebikes.map((r) => trustedHubRow(r, r.seller.officialPartner))].map((r) => ({ ...r, partner: r.seller.officialPartner }))) : [],
     linked,
     lastChange,
     listings: await localizeListingTitles(raw.map(serializeListingCard)),
@@ -136,7 +141,7 @@ export const loadVehicleHub = cache(async (kind: VehicleHubKind): Promise<Vehicl
  * hub (which serves `noindex`) is never "Submitted URL marked noindex" in Search Console (opus, 2026-09-29).
  */
 export async function vehicleHubLiveCount(kind: VehicleHubKind): Promise<number> {
-  return db.listing.count({ where: await scopedListingWhere(hubWhere(kind)) })
+  return db.listing.count({ where: await scopedListingWhere(hubWhere(SUBCAT[kind])) })
 }
 
 /** Hub slug → kind, for the sitemap's gate. Kept beside the predicate it gates on. */
