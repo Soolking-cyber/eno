@@ -239,6 +239,10 @@ describe('parity', () => {
       row({ district: 'Quận 1', sellerId: 'desk', updatedAt: recent }),
       row({ categoryId: 'teachers', district: 'Quận 1', status: 'hidden', updatedAt: recent }),
       ...['motorbike-rental', 'apartment', null].map((sub) => ({ ...row({ categoryId: 'rentals', district: 'Quận 1', updatedAt: recent }), subcategorySlug: sub })),
+      // A model price page's scope (model-pages.ts): a relation filter on the category's slug, `in` spellings, a sale type.
+      ...([['iPhone 15', 'sell'], ['iphone 15', 'sell'], ['iPhone 15', 'buy'], ['iPhone 14', 'sell'], ['iPhone 15', 'sell']] as const).map(([model, listingType], i) => ({
+        ...row({ status: i % 2 ? 'sold' : 'hidden', updatedAt: recent }), subcategorySlug: 'phones', brandSlug: 'apple', model, listingType,
+      })),
     ]
     await rows(...(list as Row[]))
     const wheres: Array<[object, number, boolean]> = [
@@ -248,6 +252,7 @@ describe('parity', () => {
       [{ AND: [{ AND: [{ categoryId: 'rentals' }, RENTAL_PLACES] }, districtMatchWhere(['Quận 1'])] }, MIN_INDEXABLE_LISTINGS, false],
       [{ categoryId: 'teachers' }, MIN_CATEGORY_LISTINGS, true],
       [{ categoryId: 'teachers' }, MIN_CATEGORY_LISTINGS, false],
+      [{ AND: [{ category: { slug: 'pets' } }, { subcategorySlug: 'phones' }, { brandSlug: 'apple' }, { model: { in: ['iPhone 15', 'iphone 15'] } }, { listingType: 'sell' }, { price: { gt: 0 } }] }, 5 /* PRICE_STAT_MIN_SAMPLE, price-stat.ts */, false],
     ]
     const since = staleWindowStart(NOW)
     const answers = new Set<boolean>()
@@ -265,6 +270,11 @@ describe('parity', () => {
       }
     }
     expect([...answers].sort()).toEqual([false, true])
+    // Not vacuous (gate 2026-12-20): the model page's scope keeps exactly 3 of its 5 rows (both spellings; a 'buy' and
+    // another model drop out). The loop above tries every live count below the floor, so a compiled filter that kept one
+    // row more or fewer would flip the answer at one of them.
+    const model = wheres.at(-1)![0]
+    expect(await db7.listing.count({ where: { AND: [model, { OR: [{ verified: false }, { status: { not: 'active' } }] }] } })).toBe(3)
   })
 })
 

@@ -89,6 +89,14 @@ describe('isDuplicateImport', () => {
     expect(await isDuplicateImport({ ...row, description: '' })).toBe(false)
   })
 
+  it('⛔ …so 25+ empty-description listings cannot crowd a real repeat out of the 25 rows read (gate 2026-12-20)', async () => {
+    // Without the `row.description ?` guard the filter also matches every empty description: these 30 come first in the
+    // table, fill the unordered LIMIT 25, and the real repeat (same title at the same price) is never read.
+    for (let i = 0; i < 30; i++) await seed(`ce${String(i).padStart(2, '0')}`, { description: '' })
+    await seed('cm1', { title: row.title, price: row.price })
+    expect(await isDuplicateImport({ ...row, description: '' })).toBe(true)
+  })
+
   it.each([
     ['another seller', { sellerId: 's2' }],
     ['not verified', { verified: false }],
