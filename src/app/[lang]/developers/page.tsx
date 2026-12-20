@@ -549,13 +549,16 @@ A2A-Version: 1.0
         </p>
         {/* A tools directory's badge (owner 2026-12-09: "put this somewhere without visitors"): launched.tools lists eno.vn once
             its badge links back from the site. Here, at the foot of the developer docs, rather than on a page a buyer reads. Their
-            markup in the design canon's tokens; a followed link, as their check asks. TheSaaSDir (owner 2026-12-14) asks the same;
-            it removes a free listing whose badge has been missing for 21 days. */}
+            markup in the design canon's tokens. TheSaaSDir (owner 2026-12-14) asks the same; it removes a free listing whose badge
+            has been missing for 21 days. ⛔ rel="nofollow" on both (owner 2026-12-21, Google audit): a link placed in return for a
+            listing is a link exchange in Google's spam policies ("Exchanging goods or services for links") unless it is qualified.
+            launched.tools' check asked for a followed link: if a directory drops eno.vn for the nofollow, that is the owner's call,
+            never a reason to remove it here. */}
         <div className="mt-6 flex flex-wrap gap-2">
           <a
             href="https://launched.tools/tools/eno"
             target="_blank"
-            rel="noopener"
+            rel="nofollow noopener"
             className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-foreground hover:bg-tint"
           >
             <svg aria-hidden="true" width="13" height="13" viewBox="128 120 264 264" className="shrink-0">
@@ -570,7 +573,7 @@ A2A-Version: 1.0
           <a
             href="https://thesaasdir.com/product/enovn?ref=badge"
             target="_blank"
-            rel="noopener"
+            rel="nofollow noopener"
             className="inline-flex items-center rounded-xl border border-border px-3 py-2 text-t-meta font-bold text-foreground hover:bg-tint"
           >
             Featured on TheSaaSDir

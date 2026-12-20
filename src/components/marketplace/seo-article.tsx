@@ -6,12 +6,13 @@ import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Info } from '@/com
 import { Button } from '@/components/ui/button'
 import { Rows, Row } from '@/components/ui/rows'
 import { Avatar } from '@/components/ui/avatar'
-import { ARTICLE_AUTHORS, authorPersonLd } from '@/lib/article-authors'
+import { HOW_WE_MAKE_GUIDES, reviewerFor, reviewerPersonLd } from '@/lib/article-authors'
 import { AuthorProfileLink } from './author-profile-link'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { organizationId } from '@/lib/site-identity'
 import { CROSS_SITE_REL, MARKETPLACE_LINKS } from '@/lib/cross-site-links'
 import { formatArticleDate } from '@/lib/dates'
+import { isPartnerSiteUrl } from '@/lib/partner-source-link'
 import { languageOfSegment, pinnedVariant, stripViPrefix, type FolderLang } from '@/lib/lang-pinned'
 import type { ArticleStrings } from '@/lib/i18n/article-text'
 import { EXPAT_GUIDES, MARKETPLACE_GUIDES } from '@/lib/expat-guides'
@@ -107,17 +108,18 @@ export type ArticleContent = {
   /** "N min read" after the date line (a guide's computed reading time). */
   readingMinutes?: number
   /**
-   * The day a person on the eno.vn team approved THIS text, and the page that says how guides are made: " · Approved by the eno.vn
-   * team on …" in the date line, and `reviewedBy` + `lastReviewed` on the WebPage in JSON-LD (owner 2026-11-22: tell search engines
-   * the guides are checked and approved by a person). ⛔ ONLY FROM AN APPROVAL ON RECORD: the guides library passes its registry's
-   * `reviewed` date, which src/lib/guides/content.ts ties to a digest of the approved text at build. Never set it on a page no one
-   * approved — a "reviewed by" nobody did is a fabrication, in the markup or on the page.
+   * ⛔ THE DAY A PERSON APPROVED THIS VERSION OF THIS TEXT, ON RECORD AND CURRENT — or nothing (owner 2026-12-21, Google audit: "avoid
+   * using deceptive authorship information"; src/lib/article-authors.ts). With it: "Reviewed and approved by <name>, <role>, on <date>"
+   * after the AI line, the reviewer byline under the article, and `reviewedBy` + `lastReviewed` on the WebPage in JSON-LD. The guides
+   * library passes its registry's `reviewed` only while it is not older than the page's "Updated" date (library-guide.tsx); a teach
+   * guide its registry's `reviewed`, whose digest src/lib/teach-guides/content.ts checks at build. Never set on a page no one approved
+   * (the phone guides' ledger records no review, src/lib/phone-guide-reviews.ts), and ⛔ IGNORED ON A MACHINE TRANSLATION
+   * (`translationOf`), whatever a caller passes: the person approved the original, never read the translation. The JSON-LD
+   * `author` is the site's Organization on every article. `how`: the "How we make guides" page in the article's language.
    */
-  approved?: { on: string; how: string }
-  /**
-   * `false` on a hub or a landing page (the guides hub, the Teach in Vietnam hub, a vehicle hub): no byline under it, and the
-   * Organization stays the JSON-LD author. Every article carries the byline of its language (src/lib/article-authors.ts).
-   */
+  /** `inReach`: the approval was made in eno Reach, whose record says who pressed Approve. Only such an approval may name a person. */
+  approved?: { on: string; how: string; inReach?: boolean }
+  /** `false` on a hub or a landing page (the guides hub, the Teach in Vietnam hub, a vehicle hub): no AI line and no byline. */
   byline?: false
   /** What the article cites (its Sources list): the Article's `citation` in JSON-LD, so a machine reads the sources a reader sees. */
   citations?: { name: string; url: string }[]
@@ -369,7 +371,9 @@ export function OfficialLink({ href, children }: { href: string; children: React
   return (
     <a
       href={href}
-      rel="noopener nofollow"
+      // ⛔ An official partner's own site is a paid relationship's link: "sponsored nofollow" (src/lib/partner-source-link.ts
+      // isPartnerSiteUrl, Google audit 2026-12-21); every other outbound link stays "nofollow".
+      rel={isPartnerSiteUrl(href) ? 'noopener sponsored nofollow' : 'noopener nofollow'}
       className="font-semibold text-accent-foreground hover:underline"
     >
       {children}
@@ -391,8 +395,18 @@ const ldJson = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c')
  * follow the article, not the visitor, so they must not reach the translation layer.
  */
 const DATE_LINE = {
-  en: { updated: 'Updated', published: 'Published', read: (n: number) => `${n} min read`, approved: (site: string) => `Approved by the ${site} team on` },
-  vi: { updated: 'Cập nhật', published: 'Đăng ngày', read: (n: number) => `${n} phút đọc`, approved: (site: string) => `Đội ngũ ${site} duyệt ngày` },
+  en: {
+    updated: 'Updated', published: 'Published', read: (n: number) => `${n} min read`,
+    // ⛔ The AI disclosure (owner 2026-12-21; Google: "Is the use of automation, including AI-generation, self-evident to visitors
+    // through disclosures"): on EVERY guide. Then, only with a current approval on record, who approved this version and when.
+    ai: 'Drafted with AI', reviewed: (name: string, role: string) => `Reviewed and approved by ${name}, ${role}, on `,
+    team: (site: string) => `Approved by the ${site} team on `,
+  },
+  vi: {
+    updated: 'Cập nhật', published: 'Đăng ngày', read: (n: number) => `${n} phút đọc`,
+    ai: 'Soạn bằng AI', reviewed: (name: string, role: string) => `Kiểm tra và duyệt bởi ${name}, ${role}, ngày `,
+    team: (site: string) => `Đội ngũ ${site} duyệt ngày `,
+  },
 } as const
 
 /**
@@ -465,19 +479,27 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
    * eno.forum telling Google that eno.vn — the licensed company that may not touch this subject
    * matter — is the entity behind these pages.
    *
-   * `author` is a PERSON since 2026-11-26 (owner: "under each blog content write author … for authority"): the byline of the
-   * article's language — English Shanazar Babakulyyev (COO), Vietnamese Nguyễn Quốc Lập (Chuyên viên Marketing), src/lib/article-authors.ts — the
-   * same name the page prints under the article, working for the site's Organization node. A hub (`byline: false`) keeps the
-   * Organization: it is a list, not a piece someone wrote.
+   * ⛔ `author` IS THE SITE'S ORGANIZATION, NEVER A PERSON AND NEVER AI (owner 2026-12-21, Google audit: the guides are drafted with
+   * AI, and "Written by <person>" was deceptive authorship). The person the page names under the article — English Shanazar
+   * Babakulyyev (COO), Vietnamese Nguyễn Quốc Lập (Chuyên viên Marketing), src/lib/article-authors.ts — is the WebPage's `reviewedBy`,
+   * and only where a person's approval of this version is on record and current (`approved`), working for the site's Organization node.
    *
    * ⚠️ ON THE MARKETPLACE BOTH CARRY THE LAYOUT'S Organization `@id` (src/lib/site-identity.ts), so the
    * article's publisher IS that node rather than a second, unlinked one. eno.forum's layout declares
    * no @id (the editions must not read as one entity), so there the inline node stays as it was.
    */
   const orgRef = IS_SERVICES ? {} : { '@id': organizationId(SITE_ORIGIN) }
-  // ⛔ eno.vn ONLY: the authors are the licensed company's officers, and eno.forum's guides are its visa and itinerary desk — the
-  // boundary this file's publisher comment keeps. A hub (`byline: false`) has none either.
-  const author = IS_SERVICES || content.byline === false ? null : ARTICLE_AUTHORS[chromeLang]
+  // ⛔ eno.vn ONLY: the reviewers are the licensed company's officers, and eno.forum's guides are its visa and itinerary desk — the
+  // boundary this file's publisher comment keeps. A hub (`byline: false`) has none either, nor a page with no approval on record.
+  // ⛔ Never on a machine translation (`translationOf`), whatever a caller passes: no one read that text.
+  const approval = content.translationOf ? null : (content.approved ?? null)
+  // The person only where that person's approval is on record (reviewerFor: a Vietnamese guide names the eno.vn team for now).
+  const reviewer = approval && !IS_SERVICES && content.byline !== false && approval.inReach ? reviewerFor(chromeLang) : null
+  // ⛔ THE AI LINE IS ON EVERY GUIDE (gate 2026-12-21: tied to approval, it vanished from exactly the guides nobody approved) — library,
+  // teach, phone, hand-written and every folder copy. Not on a hub (`byline: false`), and not on eno.forum, which has no
+  // /how-we-make-guides (it 404s there).
+  const aiLine = !IS_SERVICES && content.byline !== false
+  const orgNode = { '@type': 'Organization', ...orgRef, name: SITE_NAME, url: SITE_ORIGIN }
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -490,10 +512,12 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,
-      // Only an approval on record (`approved` above): who approved the text and when, as schema.org's WebPage says it.
-      ...(content.approved ? { reviewedBy: { '@type': 'Organization', ...orgRef, name: SITE_NAME, url: SITE_ORIGIN }, lastReviewed: content.approved.on } : {}),
+      // Only a current approval on record of THIS version (`approval`): who approved it and when, as schema.org's WebPage says it.
+      // A translation claims no review of its own.
+      // The person the page names, or (no name here: eno.forum, a hub) the Organization, as before.
+      ...(approval ? { reviewedBy: reviewer ? reviewerPersonLd(reviewer, SITE_ORIGIN, SITE_NAME, orgRef) : orgNode, lastReviewed: approval.on } : {}),
     },
-    author: author ? authorPersonLd(author, SITE_ORIGIN, SITE_NAME, orgRef) : { '@type': 'Organization', ...orgRef, name: SITE_NAME, url: SITE_ORIGIN },
+    author: orgNode,
     publisher: { '@type': 'Organization', ...orgRef, name: SITE_NAME, url: SITE_ORIGIN, logo: `${SITE_ORIGIN}/logo.svg` },
     isAccessibleForFree: true,
     ...(content.citations?.length ? { citation: content.citations.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url })) } : {}),
@@ -603,21 +627,24 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
           <p className="eyebrow text-muted-foreground mb-2">{content.eyebrow}</p>
           <h1 className="h-display max-w-3xl text-foreground">{content.h1}</h1>
           {/* The date, as ContentPage places its "Last updated" line: under the title, before the lede.
-              No relative time (ISR HTML would freeze "3 days ago") and no invented "reviewed by": the approval is shown only when one is on
-              record (`approved`), and links to how the guides are made. */}
+              No relative time (ISR HTML would freeze "3 days ago"). */}
           <p className="mt-3 text-sm text-ink-4" lang={articleLang}>
             {w(revised ? line.updated : line.published)}{' '}
             <time dateTime={modified}>{formatArticleDate(modified, articleLang)}</time> · {SITE_NAME}
             {content.readingMinutes ? <> · {content.words?.['{n} min read']?.replace('{n}', String(content.readingMinutes)) ?? line.read(content.readingMinutes)}</> : null}
-            {content.approved ? (
-              <>
-                {' · '}
-                <Link href={content.approved.how} prefetch={false} className="underline underline-offset-2 hover:text-accent-foreground">
-                  {line.approved(SITE_NAME)} <time dateTime={content.approved.on}>{formatArticleDate(content.approved.on, articleLang)}</time>
-                </Link>
-              </>
-            ) : null}
           </p>
+          {/* ⛔ THE AI LINE (owner 2026-12-21; gate 2026-12-21): "Drafted with AI" on every guide, linked to how guides are made, in the
+              article's language (a folder copy's in its own words, chrome.json). A person's name ONLY with a current approval of this
+              version on record (`approval`), never on a folder copy: "Reviewed and approved by <name>, <role>, on <date>". */}
+          {/* No `lang` of its own: in the article's language, it inherits ArticleText's, like the prose (only the date line carries one). */}
+          {aiLine && (
+            <p className="mt-2 max-w-[60ch] text-sm text-ink-4">
+              <Link href={approval?.how ?? HOW_WE_MAKE_GUIDES[chromeLang]} prefetch={false} className="underline underline-offset-2 hover:text-accent-foreground">
+                {chromeLang === 'vi' ? line.ai : w(line.ai)}
+              </Link>
+              {approval && content.byline !== false && !IS_SERVICES ? <> · {reviewer ? line.reviewed(reviewer.name, reviewer.jobTitle) : line.team(SITE_NAME)}<time dateTime={approval.on}>{formatArticleDate(approval.on, articleLang)}</time></> : null}
+            </p>
+          )}
           {content.translationOf && (
             <p className="mt-2 max-w-[60ch] text-sm text-ink-4">
               {w('This page is a machine translation of the English guide; where the two differ, the English is the original.')}{' '}
@@ -714,16 +741,17 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
 
           {content.cta?.repeatAtEnd && <ArticleCta cta={content.cta} className="mt-10" />}
 
-          {/* The byline, under the article (owner, 2026-11-26): the author of the ARTICLE's language, with the photo from eno's
-              partner page. The same Person is the Article's JSON-LD author above. A hub passes `byline: false`. */}
-          {author && (
-            <section aria-label={w(author.label)} className="mt-14 flex max-w-3xl items-center gap-4 border-t border-border pt-6">
-              <Avatar name={author.name} url={author.image} alt={author.name} size="lg" />
+          {/* The byline, under the article (owner, 2026-11-26; "Reviewed and approved by" since 2026-12-21): the reviewer of the
+              ARTICLE's language, with the photo from eno's partner page — the same Person as the WebPage's JSON-LD `reviewedBy` above.
+              Only with a current approval of this version on record (`reviewer`), never on a folder copy; a hub passes `byline: false`. */}
+          {reviewer && (
+            <section aria-label={w(reviewer.label)} className="mt-14 flex max-w-3xl items-center gap-4 border-t border-border pt-6">
+              <Avatar name={reviewer.name} url={reviewer.image} alt={reviewer.name} size="lg" />
               <div className="min-w-0">
-                <p className="text-xs text-ink-4">{w(author.label)}</p>
-                {/* The name links to the author's LinkedIn (owner, 2026-11-27) — the same profile is the JSON-LD Person's url/sameAs. */}
-                <p className="text-base font-bold text-foreground"><AuthorProfileLink href={author.profile} name={author.name} /></p>
-                <p className="text-sm text-body">{`${author.jobTitle}, ${SITE_NAME}`}</p>
+                <p className="text-xs text-ink-4">{w(reviewer.label)}</p>
+                {/* The name links to the reviewer's LinkedIn (owner, 2026-11-27) — the same profile is the JSON-LD Person's url/sameAs. */}
+                <p className="text-base font-bold text-foreground"><AuthorProfileLink href={reviewer.profile} name={reviewer.name} /></p>
+                <p className="text-sm text-body">{`${reviewer.jobTitle}, ${SITE_NAME}`}</p>
               </div>
             </section>
           )}

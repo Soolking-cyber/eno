@@ -10,6 +10,7 @@ import { Bilingual } from '@/components/marketplace/bilingual'
 import { LANGUAGES } from '@/lib/i18n/langs'
 import { POSTING_IS_FREE, aboutPageJsonLd, siteOrigin, withShare } from '@/lib/site-identity'
 import { inCity, loadSiteFacts, shareOf, type SiteFacts } from '@/lib/site-facts'
+import { HOW_WE_MAKE_GUIDES } from '@/lib/article-authors'
 
 /**
  * ABOUT — ONE FILE, TWO EDITIONS, AND THE PAGE WHERE THE AFFILIATION IS DISCLOSED.
@@ -459,6 +460,17 @@ function AtAGlance({ facts }: { facts: SiteFacts | null }) {
         {'. '}
         <Tr text="Listings and chat are translated automatically." />
       </GlanceRow>
+      {/* ⛔ HOW THE GUIDES ARE MADE, SAID WHERE THE SITE SAYS WHAT IT IS (owner 2026-12-21, Google audit: "Is the use of automation,
+          including AI-generation, self-evident to visitors through disclosures"). Only what the code enforces (how-we-make-guides/page.tsx
+          says what). ⛔ Marketplace only: /how-we-make-guides 404s on eno.forum. */}
+      {!IS_SERVICES && (
+        <GlanceRow term={tr('Guides', 'Hướng dẫn')}>
+          {tr('Our guides are drafted with AI from published sources. Where a guide names a reviewer, that person read and approved that version on the date shown.', 'Các bài hướng dẫn được soạn bằng AI từ các nguồn công khai. Bài nào ghi tên người duyệt thì người đó đã đọc và duyệt phiên bản đó vào ngày ghi trên bài.')}{' '}
+          <Link href={HOW_WE_MAKE_GUIDES.en} className={LINK}>
+            {tr('How we make guides', 'Cách chúng tôi làm bài hướng dẫn')}
+          </Link>
+        </GlanceRow>
+      )}
       <GlanceRow term={<Tr text="Operator" />}>
         {OPERATOR_REGISTERED ? (
           <>

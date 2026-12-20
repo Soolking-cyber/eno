@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "面包屑导航",
   "On this page": "本页内容",
@@ -9,7 +9,7 @@
   "Updated": "更新于",
   "Published": "发布于",
   "{n} min read": "阅读约 {n} 分钟",
-  "Written by": "作者",
+  "Drafted with AI": "由 AI 起草",
   "Note": "注意",
   "Warning": "警告",
   "Tip": "提示",

@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "Хлебные крошки",
   "On this page": "На этой странице",
@@ -9,7 +9,7 @@
   "Updated": "Обновлено",
   "Published": "Опубликовано",
   "{n} min read": "Время чтения: {n} мин.",
-  "Written by": "Автор",
+  "Drafted with AI": "Подготовлено с помощью ИИ",
   "Note": "Примечание",
   "Warning": "Внимание",
   "Tip": "Совет",

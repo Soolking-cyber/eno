@@ -164,6 +164,16 @@ export const ACCESSTRADE_DISCLOSURE = {
   vi: 'Quảng cáo · Mở sản phẩm rồi chọn Mua ngay trong cuộc trò chuyện với cửa hàng. Chúng tôi có thể nhận hoa hồng qua AccessTrade.',
 } as const
 
+/**
+ * A card photo's name (Google audit 2026-12-21: a Vietnamese guide's card was named in English, "🛵 MOTORBIKE RENTAL IN SAIGON…"):
+ * the title in the shelf's language when it has one (`lang`), exactly as the listing's page shows it in that language — the
+ * Vietnamese title (`titleVi`, else the source), the English one embedded for a title not written in English
+ * (localizeListingTitles). ⛔ No case or symbol rewriting (gate 2026-12-21). Without `lang`, the title as stored.
+ */
+function railPhotoName(l: { title: string; titleVi?: string | null; titleI18n?: Record<string, string> }, lang: 'en' | 'vi' | undefined): string {
+  return lang === 'vi' ? l.titleVi || l.title : lang === 'en' ? l.titleI18n?.en || l.title : l.title
+}
+
 /** The rail's markup: a heading, the grid of real listings (crawlable internal links), a browse link. */
 export function SeoListingGrid({
   listings,
@@ -225,7 +235,7 @@ export function SeoListingGrid({
                    title's underline is the hover signal here, as on <ListingCard>. */
                 <Image
                   src={l.images[0]}
-                  alt={l.title}
+                  alt={railPhotoName(l, lang)}
                   fill
                   unoptimized={isMockImageUrl(l.images[0]) || undefined}
                   sizes={LISTING_CARD_SIZES}

@@ -141,8 +141,9 @@ export default async function CategoryIndexLayout({
             : cat.slug === TEACHERS_CATEGORY_SLUG ? <TeachersHeading />
             : <><Bilingual en={cat.name} vi={cat.nameVi || cat.name} /> <Tr text="in Vietnam" />
               {/* The site's name for crawlers and screen readers, not on screen: the approved one-line heading stays as it is
-                  (Seobility, 2026-11-23: "Jobs in Vietnam" was under the 20 characters an h1 should have). */}
-              <span className="sr-only"> <Bilingual en={`on ${SITE_NAME}`} vi={`trên ${SITE_NAME}`} /></span></>}
+                  (Seobility, 2026-11-23: "Jobs in Vietnam" was under the 20 characters an h1 should have). A literal template
+                  (Google audit 2026-12-21: /fr/c/jobs read "Emploi au Vietnam on eno.vn" — a built string the harvester never saw). */}
+              <span className="sr-only"> <Bilingual en="on {site}" vi="trên {site}" values={{ site: SITE_NAME }} /></span></>}
         </h1>
         {/* The schools' cover-lessons door (teachers only; the rentals' free-check line went with the feature, 2026-11-25). */}
         <CategoryLedeLinks slug={cat.slug} />

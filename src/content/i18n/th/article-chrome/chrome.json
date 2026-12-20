@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "เส้นทางการนำทาง",
   "On this page": "ในหน้านี้",
@@ -9,7 +9,7 @@
   "Updated": "อัปเดตแล้ว",
   "Published": "เผยแพร่แล้ว",
   "{n} min read": "อ่าน {n} นาที",
-  "Written by": "เขียนโดย",
+  "Drafted with AI": "ร่างโดย AI",
   "Note": "หมายเหตุ",
   "Warning": "คำเตือน",
   "Tip": "เคล็ดลับ",

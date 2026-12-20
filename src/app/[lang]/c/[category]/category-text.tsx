@@ -238,13 +238,12 @@ export function RentalsDistricts({ allHcmc, top }: Pick<RentalsFacts, 'allHcmc' 
 
 /** /c/<category>/<district> H1: "Rentals in District 2 (Thu Duc)" / "Cho thuê tại Quận 2 (Thủ Đức)". */
 export function DistrictHeading({ name, nameVi, place }: { name: string; nameVi: string; place: { en: string; vi: string } }) {
-  const { lang } = useLanguage()
+  const { lang, tr } = useLanguage()
   if (lang === 'vi') return <>{`${nameVi} tại ${place.vi}`}</>
-  return (
-    <>
-      <Tr text={name} /> <Tr text="in" /> {place.en}
-    </>
-  )
+  // ⛔ ONE TEMPLATE, NOT "<name> <in> <place>" GLUED (Google audit 2026-12-21: folder hubs kept English or half-English H1s, and
+  // word order is the translation's to decide — RentalsDistrictHeading's rule). The category's name through tr(name, nameVi), as
+  // <Bilingual> renders it (never <Tr>: "Home" is also the home page); {place} is a place name (PlaceName's rule).
+  return <>{fillBilingual(tr('{category} in {place}', '{category} tại {place}'), '{category} in {place}', { category: tr(name, nameVi), place: place.en })}</>
 }
 
 /**
@@ -256,11 +255,14 @@ export function DistrictHeading({ name, nameVi, place }: { name: string; nameVi:
 export function RentalsDistrictHeading({ headline, place }: { headline: DistrictRentalsHeadline; place: { en: string; vi: string } }) {
   const { lang, tr } = useLanguage()
   // One template per heading — word order is the translation's to decide, not "lead" + a name glued on.
-  const [en, vi] = headline === 'apartments-houses'
-    ? ['Apartments & houses for rent in {place}', 'Cho thuê căn hộ và nhà tại {place}']
-    : ['Apartments for rent in {place}', 'Cho thuê căn hộ tại {place}']
+  // ⛔ LITERAL CALLS, NOT `tr(en, vi)` OVER A PAIR (Google audit 2026-12-21: /ms/c/rentals/d10 and /de/c/rentals/d7 kept English H1s):
+  // the harvester (gen-ui-strings.mjs) reads `tr('…'` literals only, so the destructured pair never reached ui-strings.ts and no
+  // language folder had a row for it.
+  const homes = headline === 'apartments-houses'
+  const en = homes ? 'Apartments & houses for rent in {place}' : 'Apartments for rent in {place}'
+  const text = homes ? tr('Apartments & houses for rent in {place}', 'Cho thuê căn hộ và nhà tại {place}') : tr('Apartments for rent in {place}', 'Cho thuê căn hộ tại {place}')
   // i18n-invariant: {place} is a place name (PlaceName's rule); the heading around it translates.
-  return <>{fillBilingual(tr(en, vi), en, { place: lang === 'vi' ? place.vi : place.en })}</>
+  return <>{fillBilingual(text, en, { place: lang === 'vi' ? place.vi : place.en })}</>
 }
 
 /**

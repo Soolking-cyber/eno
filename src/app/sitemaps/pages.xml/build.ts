@@ -442,6 +442,8 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
   for (const p of ['about', 'safety', 'help', 'guide', 'trust', 'terms', 'privacy', 'regulations', 'returns', 'prohibited', 'advertising-policy', 'brands', 'developers', 'developers/mcp', 'developers/cli', 'developers/versioning', 'contact', 'partners', 'legal/ranking']) {
     urls.push(...langUrlEntries(hostUrl, `/${p}`))
   }
+  // "How we make guides" (2026-12-21) and its `/vi` twin, a phase-1 family pair: marketplace only, as the guides it explains.
+  if (!IS_SERVICES) urls.push(...langUrlEntries(hostUrl, '/how-we-make-guides'))
   // Article 17 of /regulations in full, on as many pages as it needs (2026-12-04).
   changeLogParts().forEach((_, i) => urls.push(...langUrlEntries(hostUrl, changeLogPath(i + 1))))
 

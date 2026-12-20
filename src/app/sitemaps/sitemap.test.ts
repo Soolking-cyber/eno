@@ -1618,7 +1618,7 @@ describe('the /vi twins in the sitemaps (phase 1, 2026-11-19)', () => {
     const vis = all.filter((e) => isVi(e.loc)).map((e) => path(e.loc))
     expect(vis).not.toContain('/vi') // pilot V-c: the home page's twin is not submitted
     // …and the rent tools (2026-11-23), each a family path of its own, and the tools hub (generated tools sit under it).
-    for (const p of vis) expect(p, p).toMatch(new RegExp(`^/vi/(c|help|schools|hcmc-rent-index|robusta-coffee-price-vietnam|tools|${RENT_TOOL_SLUGS.join('|')})(/|$)`))
+    for (const p of vis) expect(p, p).toMatch(new RegExp(`^/vi/(c|help|schools|hcmc-rent-index|robusta-coffee-price-vietnam|how-we-make-guides|tools|${RENT_TOOL_SLUGS.join('|')})(/|$)`))
     expect(vis).toContain('/vi/tools')
     for (const s of RENT_TOOL_SLUGS) expect(vis, s).toContain(`/vi/${s}`)
     expect(vis.some((p) => /^\/vi\/(listings|sellers|teachers|about|developers|guide)(\/|$)/.test(p))).toBe(false)

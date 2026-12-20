@@ -214,11 +214,11 @@ describe('a page in the general guide library', () => {
     expect(m.alternates).toEqual({ canonical: '/huong-dan/thue-xe', languages: expected, types: { 'text/markdown': '/huong-dan/thue-xe.md' } })
   })
 
-  it('hands the article its approval on record and its sources: the day it was approved, linked to the hub\'s "How these are made"', async () => {
+  it('hands the article its approval on record and its sources: the day it was approved, linked to /how-we-make-guides in its language', async () => {
     const vi = renderToStaticMarkup(await LibraryGuide({ slug: 'thue-xe', lang: 'vi' }))
-    expect(vi).toContain('data-approved="2026-11-01 /huong-dan#how"')
+    expect(vi).toContain('data-approved="2026-11-01 /vi/how-we-make-guides"')
     expect(vi).toContain('data-citations="VinFast|https://vinfastauto.com/vn_vi"')
-    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))).toContain('data-approved="2026-11-01 /guides#how"')
+    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))).toContain('data-approved="2026-11-01 /how-we-make-guides"')
     expect(renderToStaticMarkup(await LibraryGuide({ slug: 'stale', lang: 'en' })), 'updated after its approval: no approval shown').not.toContain('data-approved')
   })
 

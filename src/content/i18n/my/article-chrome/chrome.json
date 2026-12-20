@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "ခြေရာခံလမ်းကြောင်း",
   "On this page": "ဤစာမျက်နှာတွင်",
@@ -9,7 +9,7 @@
   "Updated": "ပြင်ဆင်ပြီး",
   "Published": "ထုတ်ဝေသည့်ရက်",
   "{n} min read": "ဖတ်ရန် မိနစ် {n}",
-  "Written by": "ရေးသားသူ",
+  "Drafted with AI": "AI ဖြင့် မူကြမ်းရေးသားထားသည်",
   "Note": "မှတ်ချက်",
   "Warning": "သတိပေးချက်",
   "Tip": "အကြံပြုချက်",

@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "Fil d’Ariane",
   "On this page": "Sur cette page",
@@ -9,7 +9,7 @@
   "Updated": "Mis à jour",
   "Published": "Publié",
   "{n} min read": "Lecture : {n} min",
-  "Written by": "Rédigé par",
+  "Drafted with AI": "Rédigé avec l’IA",
   "Note": "Remarque",
   "Warning": "Attention",
   "Tip": "Astuce",

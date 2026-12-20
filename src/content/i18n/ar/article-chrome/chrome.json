@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "مسار التنقل",
   "On this page": "في هذه الصفحة",
@@ -9,7 +9,7 @@
   "Updated": "تاريخ التحديث",
   "Published": "تاريخ النشر",
   "{n} min read": "وقت القراءة {n} دقيقة",
-  "Written by": "كتبه",
+  "Drafted with AI": "صيغ بمساعدة الذكاء الاصطناعي",
   "Note": "ملاحظة",
   "Warning": "تحذير",
   "Tip": "نصيحة",

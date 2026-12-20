@@ -69,7 +69,7 @@ describe('markdown-404 rewrite scope', () => {
   it('never claims a root metadata file route', () => {
     const m = appRootSegments(MARKETPLACE)
     const caught = matcher(m)
-    for (const f of ['favicon.ico', 'icon.svg', 'apple-icon.png', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml']) {
+    for (const f of ['favicon.ico', 'icon.svg', 'icon1.png', 'icon2.png', 'apple-icon.png', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml']) {
       expect(m, f).toContain(f)
       expect(caught(`/${f}`), f).toBe(false)
     }

@@ -2,10 +2,11 @@
 
 import { handleExternalClick } from '@/lib/native-browser'
 
-// The byline's name as a link to the author's LinkedIn profile (owner, 2026-11-27: "attach linkedin profiles to content author").
+// The byline's name as a link to the reviewer's LinkedIn profile (owner, 2026-11-27: "attach linkedin profiles to content author").
 // A client island for ONE reason: `handleExternalClick`, so the iOS/Android apps open LinkedIn in the in-app browser sheet instead of
 // throwing the reader out to the system browser (src/lib/native-browser.ts). On the web it is a plain new-tab link.
-// `rel="author"`: the link names the article's author. The mark tells a sighted reader where the name goes; "(LinkedIn)" tells a
+// ⛔ NO `rel="author"` (2026-12-21): the person is the guide's reviewer, not its author — the text is drafted with AI
+// (src/lib/article-authors.ts); rel=author would say otherwise. The mark tells a sighted reader where the name goes; "(LinkedIn)" tells a
 // screen reader (a brand name: the same in every language).
 
 // Byte-identical to footer.tsx's LinkedinIcon — the mono single-path brand-glyph policy there (share-button.tsx keeps its Facebook
@@ -23,7 +24,7 @@ export function AuthorProfileLink({ href, name }: { href: string; name: string }
       href={href}
       onClick={handleExternalClick}
       target="_blank"
-      rel="author noopener noreferrer"
+      rel="noopener noreferrer"
       className="inline-flex items-center gap-1.5 rounded-lg text-foreground transition-colors hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {name}

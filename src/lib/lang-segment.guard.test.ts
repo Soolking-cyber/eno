@@ -42,7 +42,7 @@ describe('the [lang] segment', () => {
     // `app-ads.txt` is the same for the apps' ad inventory (src/app/app-ads.txt/route.ts, owner 2026-11-30).
     // `iphone-prices-vietnam.csv` is the iPhone asking-price data file (src/app/iphone-prices-vietnam.csv/route.ts, 2026-12-11), dotted like the rent index's.
     const ALLOWED = new Set(['[lang]', 'api', 'app', 'ask', 'md', 'llms.txt', 'ads.txt', 'app-ads.txt', 'webmcp.js', 'openapi.json', 'robots.txt', 'sitemap.xml', 'schemamap.xml', 'schema-feed.jsonl', 'feed.xml', 'sitemaps', 'hcmc-rent-index.csv', 'hcmc-teacher-cost-pay-index.csv', 'iphone-prices-vietnam.csv',
-      'manifest.ts', 'icon.svg', 'apple-icon.png', 'favicon.ico', 'global-error.tsx', 'globals.css', 'listing-images', 'og'])
+      'manifest.ts', 'icon.svg', 'icon1.png', 'icon2.png', 'apple-icon.png', 'favicon.ico', 'global-error.tsx', 'globals.css', 'listing-images', 'og'])
     const extra = readdirSync('src/app').filter((n) => !ALLOWED.has(n))
     // A new root entry either belongs under [lang] (a page) or must be excluded in proxy.ts's matcher.
     expect(extra).toEqual([])

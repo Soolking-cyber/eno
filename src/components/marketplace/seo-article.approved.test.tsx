@@ -1,8 +1,9 @@
 /**
- * The approval line and its markup (owner 2026-11-22: tell search engines the guides are checked and approved by a person). An
- * article that hands SeoArticle an approval on record says so in its date line, linked to how guides are made, and its WebPage
- * carries `reviewedBy` + `lastReviewed`; one that hands none says nothing of the kind, on the page or in the markup. Its sources
- * become the Article's `citation`. Stand-ins for the chrome and the database reads, as in seo-article.image.test.tsx.
+ * The AI line and its markup (owner 2026-12-21; gate 2026-12-21). EVERY guide says "Drafted with AI", linked to how guides are made —
+ * with or without an approval, and on a folder copy in the folder's words. A person is named only with a current approval of this
+ * version on record: "Reviewed and approved by <name>, <role>, on <date>", and the WebPage carries `reviewedBy` + `lastReviewed`.
+ * Never on a folder copy. Its sources become the Article's `citation`. Stand-ins for the chrome and the database reads, as in
+ * seo-article.image.test.tsx.
  */
 import { createElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -47,24 +48,55 @@ async function render(content: ArticleContent) {
   return { html, article }
 }
 
-describe('SeoArticle — an approval on record', () => {
-  it('says who approved it and when, linked to how guides are made, and the WebPage says the same', async () => {
-    const { html, article } = await render({ ...BASE, approved: { on: '2026-11-13', how: '/guides#how' } })
-    expect(html).toContain('Approved by the eno.vn team on')
-    expect(html).toMatch(/<a[^>]*href="\/guides#how"[^>]*>Approved by the eno\.vn team on <time dateTime="2026-11-13">/)
-    expect(article.mainEntityOfPage).toMatchObject({ '@type': 'WebPage', reviewedBy: { '@type': 'Organization', name: 'eno.vn' }, lastReviewed: '2026-11-13' })
-  })
-
-  it('in the article\'s language: a Vietnamese guide says "Đội ngũ eno.vn duyệt ngày"', async () => {
-    const { html } = await render({ ...BASE, lang: 'vi', canonical: '/huong-dan/a-guide', approved: { on: '2026-11-13', how: '/huong-dan#how' } })
-    expect(html).toContain('Đội ngũ eno.vn duyệt ngày')
-    expect(html).not.toContain('Approved by')
-  })
-
-  it('no approval on record: no line and no reviewedBy — a review nobody did is never claimed', async () => {
+describe('SeoArticle — the AI line, and a name only with a current approval', () => {
+  it('no approval on record: "Drafted with AI" linked to how guides are made, and no name anywhere', async () => {
     const { html, article } = await render(BASE)
-    expect(html).not.toContain('Approved by')
+    expect(html).toMatch(/<a[^>]*href="\/how-we-make-guides"[^>]*>Drafted with AI<\/a>/)
+    expect(html).not.toContain('Reviewed and approved by')
+    expect(html).not.toContain('Shanazar Babakulyyev')
     expect(article.mainEntityOfPage).toEqual({ '@type': 'WebPage', '@id': 'https://eno.vn/guides/a-guide' })
+  })
+
+  it('an approved, current guide: the AI line and "Reviewed and approved by <name>, <role>, on <date>" — and the WebPage says the same', async () => {
+    const { html, article } = await render({ ...BASE, approved: { on: '2026-11-13', how: '/how-we-make-guides', inReach: true } })
+    expect(html).toMatch(/<a[^>]*href="\/how-we-make-guides"[^>]*>Drafted with AI<\/a> · Reviewed and approved by Shanazar Babakulyyev, COO, on <time dateTime="2026-11-13">[^<]+<\/time>/)
+    expect(html).not.toContain('facts checked')
+    expect(html).not.toContain('sources below')
+    expect(article.mainEntityOfPage).toMatchObject({ '@type': 'WebPage', reviewedBy: { '@type': 'Person', name: 'Shanazar Babakulyyev' }, lastReviewed: '2026-11-13' })
+  })
+
+  it('an approval not made in eno Reach (a teach guide\'s registry date) names the eno.vn team, never a person', async () => {
+    const { html, article } = await render({ ...BASE, approved: { on: '2026-11-13', how: '/how-we-make-guides' } })
+    expect(html).toMatch(/>Drafted with AI<\/a> · Approved by the eno\.vn team on <time dateTime="2026-11-13">/)
+    expect(html).not.toContain('Shanazar Babakulyyev')
+    expect(article.mainEntityOfPage).toMatchObject({ reviewedBy: { '@type': 'Organization' }, lastReviewed: '2026-11-13' })
+  })
+
+  it('in the article\'s language: a Vietnamese guide says "Soạn bằng AI" and the eno.vn team\'s approval date, naming no person', async () => {
+    const { html, article } = await render({ ...BASE, lang: 'vi', canonical: '/huong-dan/a-guide', approved: { on: '2026-12-21', how: '/vi/how-we-make-guides' } })
+    expect(html).toMatch(/href="\/vi\/how-we-make-guides"[^>]*>Soạn bằng AI<\/a> · Đội ngũ eno\.vn duyệt ngày <time dateTime="2026-12-21">/)
+    expect(html).not.toContain('Nguyễn Quốc Lập')
+    expect(html).not.toContain('Drafted with AI')
+    expect(article.mainEntityOfPage).toMatchObject({ reviewedBy: { '@type': 'Organization' }, lastReviewed: '2026-12-21' })
+    expect((await render({ ...BASE, lang: 'vi', canonical: '/huong-dan/a-guide' })).html).toMatch(/href="\/vi\/how-we-make-guides"[^>]*>Soạn bằng AI<\/a>/)
+  })
+
+  it('a folder copy: "Drafted with AI" in the folder\'s words and its machine-translation note, and no name even if an approval is passed', async () => {
+    const { html, article } = await render({
+      ...BASE, lang: 'fr', canonical: '/fr/guides/a-guide', translationOf: '/guides/a-guide', approved: { on: '2026-11-13', how: '/how-we-make-guides' },
+      words: { 'Drafted with AI': 'Rédigé avec l’IA' },
+    })
+    expect(html).toMatch(/<a[^>]*href="\/how-we-make-guides"[^>]*>Rédigé avec l’IA<\/a>/)
+    expect(html).toContain('This page is a machine translation of the English guide')
+    expect(html).not.toContain('Shanazar Babakulyyev')
+    expect(article.mainEntityOfPage).not.toHaveProperty('reviewedBy')
+    expect(article.mainEntityOfPage).not.toHaveProperty('lastReviewed')
+  })
+
+  it('a hub (byline: false) carries no AI line and no name', async () => {
+    const { html } = await render({ ...BASE, byline: false, approved: { on: '2026-11-13', how: '/how-we-make-guides' } })
+    expect(html).not.toContain('Drafted with AI')
+    expect(html).not.toContain('Shanazar Babakulyyev')
   })
 
   it('its sources are the Article\'s citation; none given, none claimed', async () => {

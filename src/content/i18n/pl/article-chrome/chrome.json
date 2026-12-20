@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "Ścieżka nawigacji",
   "On this page": "Na tej stronie",
@@ -9,7 +9,7 @@
   "Updated": "Zaktualizowano",
   "Published": "Opublikowano",
   "{n} min read": "Czas czytania: {n} min",
-  "Written by": "Autor",
+  "Drafted with AI": "Przygotowano z pomocą AI",
   "Note": "Uwaga",
   "Warning": "Ostrzeżenie",
   "Tip": "Wskazówka",

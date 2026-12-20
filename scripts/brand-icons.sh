@@ -45,7 +45,7 @@ open('assets/icon-foreground.svg', 'w', encoding='utf-8').write(fg)
 PY
 # ⚠️ FLAT=1 — every raster is crisp; the shadow filter only exists for the web SVG at ≥160px.
 r() { FLAT=1 node scripts/render-brand-icon.mjs "$1" "$2" "$3" >/dev/null; }
-for s in 16 32 48 120 192 240 360 512; do r "$ROUNDED" "$TMP/r$s.png" "$s"; done
+for s in 16 32 48 96 120 192 240 360 512; do r "$ROUNDED" "$TMP/r$s.png" "$s"; done
 for s in 180 512 1024; do r "$SQUARE" "$TMP/s$s.png" "$s"; done
 # ⛔ NO ALPHA CHANNEL ON THE STORE ICONS. Chromium's screenshot encoder writes RGBA even when every
 # pixel is opaque, and App Store Connect refuses an AppIcon with an alpha channel (ITMS-90717).
@@ -55,6 +55,10 @@ for s in 180 512 1024; do magick "$TMP/s$s.png" -background '#0A66C2' -alpha rem
 magick "$TMP/r16.png" "$TMP/r32.png" "$TMP/r48.png" src/app/favicon.ico
 cp "$TMP/s180.png"  src/app/apple-icon.png
 cp "$TMP/r192.png"  public/icon-192.png
+# The PNG favicons Google can use (2026-12-21 audit: "we recommend using a favicon that's larger than 48x48px", and SVG is not in
+# its list of formats): Next's numbered app icons, emitted as <link rel="icon" sizes="96x96"> and "192x192" beside icon.svg.
+cp "$TMP/r96.png"   src/app/icon1.png
+cp "$TMP/r192.png"  src/app/icon2.png
 # The install hint's app icon (install-hint.tsx draws it at 40px): 3x that, AVIF + a WebP twin for
 # Safari < 16.4, from the 192 render. It is served as-is — the optimizer no longer reads public/
 # files (src/lib/image-loader.ts `servedAsIs`) — so this is the only place it gets sized.

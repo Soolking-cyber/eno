@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { markdownCopy } from '@/lib/markdown-copy'
+import { HOW_WE_MAKE_GUIDES } from '@/lib/article-authors'
 import { sharesTitleHead } from '@/lib/shared-title-heads'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
@@ -378,9 +379,10 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
     // `liveLine`: as the metadata asks (takesLiveLine), so the page and its description share one read.
     ...(promo?.topic ? { afterSections: <GuideMoreShelf promo={promo} slug={slug} className="mt-14" liveLine={takesLiveLine(slug, folder)} /> } : {}),
     readingMinutes: readingMinutes(guide, lang),
-    // The approval on record (registry `reviewed`, digest-checked in src/lib/guides/content.ts), linked to the hub's "How these are made".
+    // The approval on record (registry `reviewed`, digest-checked in src/lib/guides/content.ts), linked to "How we make guides".
     // Never older than the page's own "Updated" date: an approval from before the last change would not be an approval of this text.
-    ...(!folder && entry.reviewed && entry.reviewed >= (guideDates(entry).updated ?? '') ? { approved: { on: entry.reviewed, how: `${HUB[lang].path}#how` } } : {}),
+    // ⛔ A folder copy never carries it and names no one (gate 2026-12-21): the person approved the English, not this machine translation.
+    ...(!folder && entry.reviewed && entry.reviewed >= (guideDates(entry).updated ?? '') ? { approved: { on: entry.reviewed, how: HOW_WE_MAKE_GUIDES[lang], inReach: true } } : {}),
     citations: guide.sources.map((src) => ({ name: src.title, url: src.url })),
     ...(heroSrc(guide) ? { image: [heroSrc(guide)!] } : {}),
     faqs: guide.faqs,

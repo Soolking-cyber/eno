@@ -4,7 +4,6 @@ import { PhoneHintProvider } from '@/hooks/phone-hint'
 import { ANSWERED_SCRIPT } from '@/lib/explorer-url'
 import type { ServerFeed } from '@/lib/browse-document'
 import { BROWSE_HOME_TAG } from '@/lib/browse-route'
-import { folderText } from '@/lib/i18n/folder-copy'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
 import { SITE_TITLE } from '@/lib/site-title'
@@ -219,10 +218,6 @@ export default async function Home({ params, served }: { params: Promise<{ lang:
     if (typeof title === 'string') pageLd.name = title
     else if (title && 'absolute' in title && typeof title.absolute === 'string') pageLd.name = title.absolute
     if (typeof md.description === 'string') pageLd.description = md.description
-    pageLd.breadcrumb = {
-      '@type': 'BreadcrumbList',
-      itemListElement: [{ '@type': 'ListItem', position: 1, name: folderText('Home', folder), item: pageLd.url }],
-    }
   }
   // ⚡ PAYLOAD (owner, 2026-11-17): the rail cards this page's first paint does not draw go as their ids, in their places —
   // every Outstanding-businesses card and every category-lane card but the first product lane's (src/lib/home-lanes.ts has

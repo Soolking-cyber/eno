@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "麵包屑導覽",
   "On this page": "本頁內容",
@@ -9,7 +9,7 @@
   "Updated": "更新日期",
   "Published": "發布日期",
   "{n} min read": "閱讀約 {n} 分鐘",
-  "Written by": "作者",
+  "Drafted with AI": "由 AI 起草",
   "Note": "注意",
   "Warning": "警告",
   "Tip": "小提示",

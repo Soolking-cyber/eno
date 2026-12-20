@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { AlertTriangle, Info, ListChecks } from '@/components/ui/icons'
 import { HereLink, OfficialLink, P, Ul, type ArticleLang, type ArticleSection } from './seo-article'
 import type { ArticleStrings } from '@/lib/i18n/article-text'
@@ -60,13 +61,32 @@ function plainText(tokens: InlineToken[]): string {
  */
 const STRONG_SEEN = new WeakMap<(href: string) => boolean, Set<string>>()
 
-function renderTokens(tokens: InlineToken[], isLiveHref: (href: string) => boolean, lang: ArticleLang = 'en'): React.ReactNode[] {
+/**
+ * ⛔ THE FIRST "OFFICIAL ENO.VN PARTNER" ON A PAGE LINKS /partners (Google audit 2026-12-21): the partner guides say the words, and
+ * /partners is where the paid relationship is explained. Linked where the page draws it, never typed into the guide's JSON — an
+ * edit there voids its approval digest; the words the person approved stay exactly the same. Once per render (keyed by that
+ * render's `isLiveHref`, as STRONG_SEEN), in the article's own two languages only (a folder copy's words are a translation), and
+ * never inside bold (inline.ts keeps links out of bold).
+ */
+const PARTNER_PHRASE = { en: 'official eno.vn partner', vi: 'đối tác chính thức của eno.vn' } as const
+const PARTNERS_LINKED = new WeakSet<(href: string) => boolean>()
+
+function partnerLinked(v: string, i: number, isLiveHref: (href: string) => boolean, lang: ArticleLang): React.ReactNode {
+  if ((lang !== 'en' && lang !== 'vi') || PARTNERS_LINKED.has(isLiveHref)) return v
+  const phrase = PARTNER_PHRASE[lang]
+  const at = v.indexOf(phrase)
+  if (at < 0) return v
+  PARTNERS_LINKED.add(isLiveHref)
+  return <Fragment key={i}>{v.slice(0, at)}<HereLink href="/partners">{phrase}</HereLink>{v.slice(at + phrase.length)}</Fragment>
+}
+
+function renderTokens(tokens: InlineToken[], isLiveHref: (href: string) => boolean, lang: ArticleLang = 'en', nested = false): React.ReactNode[] {
   return tokens.map((t, i) => {
-    if (t.t === 'text') return t.v
+    if (t.t === 'text') return nested ? t.v : partnerLinked(t.v, i, isLiveHref, lang)
     // Money never breaks across a line: "25,000,000 đ" split after the comma reads as two numbers.
     if (t.t === 'money') return <span key={i} className="whitespace-nowrap">{t.text}</span>
     if (t.t === 'bold') {
-      const inner = renderTokens(t.children, isLiveHref, lang)
+      const inner = renderTokens(t.children, isLiveHref, lang, true)
       // ⛔ A WHOLE CLAUSE IN BOLD IS STYLE, NOT A KEY PHRASE (Seobility crawl 9: "bold text too long" on 20 guides — runs of 74–119
       // characters such as "bachelor's degree or higher plus at least 2 years of relevant work experience"). Past BOLD_MAX it is
       // drawn the same, as a span: <strong> stays for the short phrases a reader scans for.

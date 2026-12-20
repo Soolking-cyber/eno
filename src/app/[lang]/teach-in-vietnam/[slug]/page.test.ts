@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import type { ReactElement } from 'react'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { ArticleContent } from '@/components/marketplace/seo-article'
-import { TEACH_GUIDES, isLive, teachPath } from '@/lib/teach-guides/registry'
+import { TEACH_GUIDES, guideDates, isLive, teachPath } from '@/lib/teach-guides/registry'
 import { fitsDescription, fitsTitle } from '@/lib/meta-description'
 
 /**
@@ -109,6 +109,18 @@ describe('a guide previews as its own share card (plan §3a item 16, share-cards
     const slug = TEACH_GUIDES[0].slug
     const el = (await page.default({ params: Promise.resolve({ lang: 'en', slug }) })) as ReactElement<{ content: ArticleContent }>
     expect(el.props.content.image).toEqual(['1200x675', '1200x900', '1200x1200'].map((s) => `/og/teach-in-vietnam/${slug}/${s}.png`))
+  })
+})
+
+describe('a person is named only with a current approval on record (gate 2026-12-21)', () => {
+  it('a reviewed guide hands the article its approval day; one changed since its review, or never reviewed, hands none', async () => {
+    h.now = LIVE
+    for (const e of TEACH_GUIDES) {
+      const el = (await page.default({ params: Promise.resolve({ lang: 'en', slug: e.slug }) })) as ReactElement<{ content: ArticleContent }>
+      const want = e.reviewed && e.reviewed >= (guideDates(e).updated ?? '') ? e.reviewed : undefined
+      expect(el.props.content.approved?.on, e.slug).toBe(want)
+      if (want) expect(el.props.content.approved?.how, e.slug).toBe('/how-we-make-guides')
+    }
   })
 })
 

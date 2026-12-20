@@ -693,17 +693,29 @@ export default async function ListingPage({ params }: Props) {
     listing.brandSlug ? dominantCategory(listing.brandSlug).catch(() => null) : Promise.resolve(null),
   ])
   /**
-   * The gallery's photo names and its lightbox's name follow the variant too (viTitle above): on the Vietnamese page a
-   * screen reader heard every photo as the English source title under a Vietnamese H1 (sweep, 2026-10-22). A teacher's
-   * title is a person's name, shown as written.
+   * ⛔ THE TITLE THIS PAGE SHOWS, IN ITS LANGUAGE — the full title as the H1 and the md+ crumb leaf print it (LocalizedTitle's
+   * server text): the Vietnamese variant's (viTitle), and on the English page the English translation of a title written in
+   * another language (titleShownTranslatedInEnglish, the embed's rule). A teacher's title is a person's name, shown as written.
+   * ONE value for every place that names the item to a machine: the gallery's photo names and its lightbox's name (on the
+   * Vietnamese page a screen reader heard every photo as the English source title under a Vietnamese H1, sweep 2026-10-22; on the
+   * English page every photo's alt was the raw Vietnamese all-caps title — Google audit 2026-12-21), the BreadcrumbList leaf
+   * (Google: "Don't mark up content that is not visible to readers of the page") and the item's JSON-LD name below.
    */
-  const galleryTitle = lang === 'vi' && listing.listingType !== TEACHER_LISTING_TYPE ? viTitle(listing.title, listing.titleVi, i18n[listing.title]) : displayTitle
+  const shownTitle = listing.listingType === TEACHER_LISTING_TYPE
+    ? displayTitle
+    : lang === 'vi'
+      ? viTitle(listing.title, listing.titleVi, i18n[listing.title])
+      : titleShownTranslatedInEnglish(listing.title, listing.titleVi)
+        ? i18n[listing.title]?.en || displayTitle
+        : displayTitle
+  // Its photos' names: that title exactly as the page shows it — no case or symbol rewriting (gate 2026-12-21).
+  const galleryTitle = shownTitle
   // ⛔ THE JOB PAGE SAYS IT ONCE (UI climb batch 95, owner-approved 2026-11-14, decision 3; mock variants13/d2c3): a linked job
   // whose storefront IS its employer (Nord Anglia, Inspired, FPT…) prints the ROLE as its H1, because the employer link under
   // the buy box names the employer. The rule and its gates are pdp-repeat-rows.ts roleOnlyHeading (unit-tested there); null =
   // the title as stored, as on every aggregator board (LinkedIn, TEAST, CareerLink…), where the H1 is the one place the employer
   // is named. ⛔ The H1 only: the <title>, og and share titles, the md+ crumb leaf, BreadcrumbList and the Details rows below all
-  // read the full `listing.title`.
+  // read the full title (`listing.title`; the crumb leaf and BreadcrumbList in the page's language, `shownTitle`).
   const roleHeading = isJob ? roleOnlyHeading({ title: listing.title, titleVi: listing.titleVi, i18n: i18n[listing.title], employer: listing.attributes?.employer, storefront: listing.seller.name }) : null
   // Translated into all the site's languages: a reader of the newest twelve may be shown a saved row (listing-content.tsx).
   const fresh = inEveryLanguage(rawListing.createdAt.getTime(), rawListing.sellerId)
@@ -949,14 +961,8 @@ export default async function ListingPage({ params }: Props) {
    * condition was "used", every price expired after 90 days, and own listings shipped free with no
    * returns. The builder is pure; this page only hands it the row's fields.
    */
-  // Reuse the server's H1 translation for goods, rentals and services. Keep the full job title.
-  const entityTitle = isJob || listing.listingType === TEACHER_LISTING_TYPE
-    ? displayTitle
-    : pageVariant === 'vi'
-      ? viTitle(listing.title, listing.titleVi, i18n[listing.title])
-      : titleShownTranslatedInEnglish(listing.title, listing.titleVi)
-        ? i18n[listing.title]?.en || displayTitle
-        : displayTitle
+  // Reuse the server's H1 translation for goods, rentals and services (`shownTitle`). Keep the full job title.
+  const entityTitle = isJob ? displayTitle : shownTitle
   const itemLd = indexable
     ? listingJsonLd({
         id: listing.id,
@@ -1017,7 +1023,9 @@ export default async function ListingPage({ params }: Props) {
     lang: pageVariant,
     category: { slug: rawListing.category.slug, name: listing.category.name, nameVi: listing.category.nameVi },
     subcategory,
-    title: displayTitle,
+    // The leaf the md+ trail shows, in the page's language (`shownTitle`): it was the raw title, a Vietnamese all-caps line on
+    // an English page whose H1 and crumb show the English (Google audit 2026-12-21).
+    title: shownTitle,
     canonicalUrl,
   })
 

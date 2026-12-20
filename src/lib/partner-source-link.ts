@@ -84,3 +84,17 @@ export function partnerSourceUrlOk(handle: string | null | undefined, url: strin
   const host = u.hostname.toLowerCase()
   return src.hosts.some((h) => host === h || host === `www.${h}`)
 }
+
+/**
+ * True when `url` is an official partner's OWN website (any page on a `PARTNER_SOURCES` host, `www.` included) — a guide's link
+ * there is a paid relationship's link (/partners: partners pay for eno's marketing and lead service), so it carries
+ * rel="sponsored nofollow" (seo-article.tsx OfficialLink). Google: "nofollow … is still an acceptable way to flag them, though
+ * sponsored is preferred" (Google audit 2026-12-21). Any scheme a guide may link (http or https); the host decides.
+ */
+export function isPartnerSiteUrl(url: string): boolean {
+  let u: URL
+  try { u = new URL(url) } catch { return false }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return false
+  const host = u.hostname.toLowerCase()
+  return Object.values(PARTNER_SOURCES).some((src) => src.hosts.some((h) => host === h || host === `www.${h}`))
+}

@@ -128,6 +128,9 @@ const RESERVED = new Set([
   // The crawl directory (src/app/[lang]/all-listings, 2026-11-29: plain links to every listing for link-following crawlers
   // like Exa's). Measured before reserving (read-only, prod, 2026-11-29): 0 handles fold to `alllistings`.
   'all-listings',
+  // /how-we-make-guides (src/app/[lang]/how-we-make-guides, 2026-12-21: how the guides are made and who approves them). Separator-free,
+  // so it covers every spelling. Measured before reserving (read-only, prod, 2026-12-21): 0 handles fold to `howwemakeguides`.
+  'howwemakeguides',
   // ⚠️ `rentals` IS THE AVAILABILITY-CHECK PAGE (src/app/[lang]/rentals/check, 2026-09-25). Only the
   // nested /rentals/check is a route, but a member holding @rentals would own /rentals itself and
   // read as the rentals section of the site. The route-tree test cannot see it (`rentals/` has no

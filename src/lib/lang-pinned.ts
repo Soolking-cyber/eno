@@ -158,6 +158,9 @@ export const VI_TWIN_FAMILIES: readonly RegExp[] = [
   // The wholesale green-coffee price list (owner 2026-11-30): every word authored in both languages (<Bilingual>), and the
   // Vietnamese SERP for "cà phê nhân xanh giá sỉ" is directory pages with no price — the twin is the page that answers it.
   /^\/robusta-coffee-price-vietnam$/,
+  // "How we make guides" (owner 2026-12-21, src/app/[lang]/how-we-make-guides): every word authored in both languages (<Bilingual>);
+  // a Vietnamese guide's AI line links the twin (src/lib/article-authors.ts HOW_WE_MAKE_GUIDES).
+  /^\/how-we-make-guides$/,
 ]
 
 /** Families that were live and are withdrawn (rollback V-R): their `/vi…` answers a 308 to the plain path. */

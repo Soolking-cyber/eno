@@ -130,12 +130,8 @@ export function homeWebPageJsonLd(lang: string, renderedAt: Date = new Date()): 
       dateModified: renderedAt.toISOString(),
     }),
     ...(IS_SERVICES ? {} : { isPartOf: { '@id': websiteId(origin) }, about: { '@id': organizationId(origin) } }),
-    // The page's place in the site (owner 2026-11-22, an audit's "Add breadcrumbs + BreadcrumbList JSON-LD" on the home page): the home
-    // page is the trail's first and only step. Nested here rather than a script of its own, so it adds a few hundred bytes, not a node.
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [{ '@type': 'ListItem', position: 1, name: vi ? 'Trang chủ' : 'Home', item: url }],
-    },
+    // ⛔ NO `breadcrumb` (Google audit 2026-12-21): the 2026-11-22 one-step trail ("Home" alone) is under Google's minimum —
+    // "define a BreadcrumbList that contains at least two ListItems" — and a home page has no trail to show. Not in a folder copy either.
   }
 }
 

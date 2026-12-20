@@ -1,5 +1,5 @@
 {
- "source": "f91991f387dbdb25",
+ "source": "32ba686785b6c461",
  "strings": {
   "Breadcrumb": "이동 경로",
   "On this page": "이 페이지의 내용",
@@ -9,7 +9,7 @@
   "Updated": "업데이트",
   "Published": "발행",
   "{n} min read": "{n}분 읽기",
-  "Written by": "작성자",
+  "Drafted with AI": "AI로 초안 작성",
   "Note": "참고",
   "Warning": "주의",
   "Tip": "팁",

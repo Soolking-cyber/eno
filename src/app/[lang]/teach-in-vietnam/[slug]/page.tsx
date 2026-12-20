@@ -6,6 +6,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { SEARCH_TITLE } from '@/lib/teach-guides/search-titles'
 import { pageShare, withinResult } from '@/lib/site-identity'
 import { SeoArticle, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HOW_WE_MAKE_GUIDES } from '@/lib/article-authors'
 import { GuideFigure, TEACH_PROFILE_CTA, TeachDataLink, TeachKeyPoints, TeachNextStep, teachGuideSections } from '@/components/marketplace/teach-guide-body'
 import { TEACHER_COST_INDEX_GUIDES, TEACHER_COST_INDEX_NAME, TEACHER_COST_INDEX_PATH } from '@/lib/teacher-cost-index'
 import { guideEntry, isLive, isLiveTeachHref, releasedGuides, TEACH_BASE, teachGuideDates, teachPath } from '@/lib/teach-guides/registry'
@@ -119,6 +120,10 @@ export default async function TeachGuidePage({ params }: Props) {
     lang: folder ?? 'en',
     ...(folder ? { words, translationOf: teachPath(slug) } : {}),
     ...teachGuideDates(slug),
+    // ⛔ The person's approval on record (registry `reviewed`, digest-checked in src/lib/teach-guides/content.ts), and current — not
+    // older than the page's "Updated" date, the library's rule: the name and date after the AI line, and the byline. ⛔ A folder copy
+    // names no one (gate 2026-12-21): the person approved the English, not this machine translation.
+    ...(entry.reviewed && !folder && entry.reviewed >= (teachGuideDates(slug).updated ?? '') ? { approved: { on: entry.reviewed, how: HOW_WE_MAKE_GUIDES.en } } : {}),
     breadcrumb: [
       // The site's name, not "Home" (Seobility, 2026-11-23: "Home" also names the furniture category's tile, two targets for one anchor).
       { label: SITE_NAME, href: at('/') },
