@@ -348,7 +348,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'apartments-for-rent-in-thao-dien-and-district-7', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '7efe8ef05d0c0be9', pair: 'thue-can-ho-thao-dien-quan-7-gia-thue' },
   { slug: 'free-rental-listing-sites-vietnam', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: 'ff624b7a75deeb75', pair: 'dang-tin-cho-thue-can-ho-mien-phi' },
   { slug: 'how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '631e76cf90504843', pair: 'lua-dao-thue-nha-dat-coc-cach-phong-tranh' },
-  { slug: 'thue-can-ho-thao-dien-quan-7-gia-thue', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '2050c6e853a3d2f5', pair: 'apartments-for-rent-in-thao-dien-and-district-7' },
+  { slug: 'thue-can-ho-thao-dien-quan-7-gia-thue', lang: 'vi', published: '2026-12-21', updated: '2026-12-22', released: '2026-12-21', reviewed: '2026-12-22', reviewedDigest: '5ee83606e20ce678', pair: 'apartments-for-rent-in-thao-dien-and-district-7' },
   { slug: 'dang-tin-cho-thue-can-ho-mien-phi', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: 'ce6f25364941d9a5', pair: 'free-rental-listing-sites-vietnam' },
   { slug: 'lua-dao-thue-nha-dat-coc-cach-phong-tranh', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '1bb9db6f4f84853f', pair: 'how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam' },
   // </generated-guides>
