@@ -99,6 +99,11 @@ RUN --mount=type=secret,id=buildenv \
              rm -rfv public/icons/services .next/standalone/public/icons/services 2>/dev/null || true; \
            fi'
 
+# ⛔ A CACHED PAGE MUST NOT CARRY THE QUERY OF THE VISITOR WHO MADE IT (2026-12-21): `npm run build` patches Next's page
+# runtime (scripts/patch-next-ssg-query.mjs) so a page Next caches is rendered without the request's query. This fails the
+# image when the compiled server does not hold the patch (a Next that moved the code would otherwise leak searches again).
+RUN node scripts/patch-next-ssg-query.mjs --check-built .next
+
 # ---------- runner: minimal non-root server ----------
 FROM node:24-slim AS runner
 WORKDIR /app

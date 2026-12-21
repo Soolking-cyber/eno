@@ -271,6 +271,11 @@ jobs:
       - name: Build the marketplace edition
         run: npm run build
 
+      # A cached page must not carry the query of the visitor who made it (scripts/patch-next-ssg-query.mjs, 2026-12-21):
+      # the compiled server holds the patched render context and no unpatched one. e2e/ci/cached-query.spec.ts checks the result.
+      - name: Cached pages are rendered without the query
+        run: node scripts/patch-next-ssg-query.mjs --check-built .next
+
       - name: Serve it on :3100
         run: |
           cp -R .next/static .next/standalone/.next/
