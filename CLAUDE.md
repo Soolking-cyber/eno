@@ -52,8 +52,8 @@ from memory.
   `bun run <script>`, `bun scripts/x.mjs|ts` (never `npx tsx` / `node scripts/…`), `bunx` for a package's CLI, tests `bun run test`
   (= `bun test --parallel`, Bun's own runner, since 2026-12-21; `bunfig.toml` [test] preloads `src/test/bun-preload.ts`, the
   twin of `vitest.config.ts`; vitest stays for the opt-in database tests' notes and `bun run test:vitest`). Bun reads no `.env` here (`bunfig.toml` `env = false`): pass `--env-file=.env`
-  when a script needs it. Playwright runs on Bun too (`bunx --bun playwright test`; Playwright ≥ 1.65, 2026-12-22; without `--bun`
-  bunx hands it to Node). The build's type check runs on Bun: `bun run build` checks tsconfig.build.json with TypeScript 7 native
+  when a script needs it. Playwright runs on Bun too (`bunx --bun playwright test`, the `e2e*` scripts; Playwright ≥ 1.65, 2026-12-22; without `--bun`
+  bunx hands it to Node) except `e2e:ui` (UI mode under Bun drops test console output) and `e2e:report` (serves a folder). The build's type check runs on Bun: `bun run build` checks tsconfig.build.json with TypeScript 7 native
   after `next typegen` and only then sets `ENO_TYPES_CHECKED=native`, which tells `next build` to skip its own TypeScript 6 pass
   (2.0 min on the box; next.config.ts `typescript`). Node stays ONLY here: `next build` itself (Bun 1.5.0 still ignores
   `--max-old-space-size`, measured 2026-12-22; an uncapped build froze the box on 2026-12-17), Capacitor's CLI (`cap sync`, Xcode Cloud), the published `eno-vn`
