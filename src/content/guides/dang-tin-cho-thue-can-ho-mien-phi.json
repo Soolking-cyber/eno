@@ -1,0 +1,362 @@
+{
+  "slug": "dang-tin-cho-thue-can-ho-mien-phi",
+  "title": "Trang web đăng tin cho thuê nhà ở Việt Nam (2026)",
+  "description": "So sánh Batdongsan, Nhà Tốt, Muaban, nhóm Facebook và eno.vn cho chủ nhà: phí đăng tin, thời gian hiển thị, tin tiếng Anh, thuế và quy định 12 giờ.",
+  "h1": "Trang web đăng tin cho thuê căn hộ ở Việt Nam: chỗ nào không mất phí, chỗ nào phải trả tiền",
+  "eyebrow": "Chủ nhà",
+  "intro": "Ở Việt Nam, chủ nhà có thể đăng tin cho thuê mà không mất phí trong các nhóm Facebook về nhà ở và trên eno.vn. Nhà Tốt (Chợ Tốt) cho mỗi cá nhân một tin bất động sản miễn phí mỗi 365 ngày, còn Batdongsan.com.vn thu phí mọi tin đăng. eno.vn là đơn vị xuất bản hướng dẫn này và cũng là một trong các trang được nêu ở đây. eno.vn có 11 ngôn ngữ. Muaban.net cho biết chương trình đăng tin miễn phí đang được điều chỉnh từ ngày 2 tháng 11 năm 2026.",
+  "keyPoints": [
+    "**Nhà Tốt (Chợ Tốt)** cho mỗi cá nhân 1 tin bất động sản miễn phí mỗi 365 ngày, theo [trung tâm trợ giúp của Chợ Tốt](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/), xem ngày 21 tháng 12 năm 2026. Các tin cho thuê tiếp theo phải trả phí và hiển thị 15 hoặc 30 ngày.",
+    "**Batdongsan.com.vn** cho biết mọi tin đăng trên trang đều phải trả phí. Tin thường hiển thị 10, 15 hoặc 30 ngày, theo [trung tâm trợ giúp của trang](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang), xem ngày 21 tháng 12 năm 2026.",
+    "**Muaban.net** từng cho 1 tin miễn phí cho mỗi danh mục mỗi 30 ngày. Từ ngày 2 tháng 11 năm 2026, chương trình này đang được điều chỉnh và tin mới tạm áp dụng bảng giá, theo [Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/).",
+    "**Thuế:** theo Nghị định 141/2026/ND-CP, cá nhân có doanh thu cho thuê mỗi năm đến {{vnd:1000000000}} không phải nộp thuế GTGT hay thuế thu nhập cá nhân trên khoản này. Bạn vẫn phải thông báo doanh thu năm 2026 trước ngày 31 tháng 1 năm 2027 ([VietnamPlus](https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp), ngày 12 tháng 6 năm 2026).",
+    "**Người thuê là người nước ngoài** phải được khai báo với công an địa phương trong vòng 12 giờ kể từ khi dọn vào. Việc này do chủ nhà hoặc ban quản lý tòa nhà thực hiện, không phải người thuê ([hướng dẫn thuê nhà của eno.vn](/renting-an-apartment-vietnam-foreigner))."
+  ],
+  "sections": [
+    {
+      "id": "where-to-post-a-rental-in-vietnam-for-free",
+      "title": "Đăng tin cho thuê ở Việt Nam không mất phí ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trong năm trang được so sánh ở đây, có hai trang hoàn toàn không thu phí đăng tin. Nhóm Facebook về nhà ở không mất phí, đăng tin trên eno.vn cũng vậy. Nhà Tốt, chuyên mục bất động sản của Chợ Tốt, cho mỗi cá nhân một tin bất động sản miễn phí mỗi năm. Batdongsan.com.vn thu phí với mọi tin đăng. Chương trình miễn phí của Muaban.net đang tạm dừng trong lúc trang điều chỉnh. Mọi số liệu trong bảng đều lấy từ trang của chính từng nơi, xem ngày 21 tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "eno.vn là đơn vị xuất bản hướng dẫn này và cũng là một trong các trang được nêu. Dòng về eno.vn bên dưới do chính eno.vn viết, theo cùng cách trình bày đơn giản như các dòng khác."
+        },
+        {
+          "type": "table",
+          "caption": "Đăng tin cho thuê: lựa chọn miễn phí và trả phí, theo trang của từng nơi, xem ngày 21 tháng 12 năm 2026",
+          "headers": [
+            "Trang",
+            "Được gì khi không trả tiền",
+            "Phần phải trả tiền",
+            "Thời gian hiển thị tin",
+            "Hạn chế"
+          ],
+          "rows": [
+            [
+              "[Batdongsan.com.vn](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang)",
+              "Không có: trang cho biết mọi tin đăng đều phải trả phí",
+              "Tin thường và tin VIP (VIP Kim Cương, Vàng và Bạc hiển thị trên tin thường). Sau 3 lần sửa miễn phí, mỗi lần sửa tốn {{vnd:1000}}",
+              "Tin thường: 10, 15 hoặc 30 ngày. Tin VIP: 7, 10 hoặc 15 ngày",
+              "Không có tin miễn phí. Trang trợ giúp dẫn sang bảng giá thay vì ghi rõ giá. Bắt buộc xác thực số điện thoại"
+            ],
+            [
+              "[Nhà Tốt (Chợ Tốt)](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/)",
+              "1 tin bất động sản cho mỗi cá nhân mỗi 365 ngày, ở bất kỳ danh mục bất động sản nào (từ ngày 22 tháng 12 năm 2023)",
+              "Các tin cho thuê tiếp theo: gói cơ bản giá {{vnd:31500-38200}} cho 15 ngày hoặc {{vnd:55600-67300}} cho 30 ngày, chưa gồm 8% thuế GTGT. Đẩy tin và gói hội viên tính thêm phí",
+              "15 hoặc 30 ngày",
+              "Chỉ một tin miễn phí mỗi năm"
+            ],
+            [
+              "[Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/)",
+              "Chương trình miễn phí (1 tin cho mỗi danh mục mỗi 30 ngày) đang được điều chỉnh từ ngày 2 tháng 11 năm 2026",
+              "Tin thường phải mua tối thiểu 15 ngày. Giá tin từ {{vnd:3000}} mỗi ngày ([bảng giá](https://muaban.net/wiki/bang-gia-dich-vu-dang-tin-tren-muaban-net/), cập nhật ngày 1 tháng 4 năm 2026). Gói đăng tin từ {{vnd:1000}} mỗi ngày ([từ ngày 16 tháng 3 năm 2026](https://muaban.net/wiki/goi-dang-tin-muabannet/))",
+              "Tin miễn phí từng được hiển thị 10 ngày",
+              "Không đăng tin miễn phí được trong thời gian chương trình đang điều chỉnh"
+            ],
+            [
+              "Nhóm Facebook về nhà ở",
+              "Đăng bài không mất phí. Quản trị viên mỗi nhóm tự đặt quy định riêng",
+              "Không mất gì trong chính nhóm",
+              "Đến khi bài bị trôi trên bảng tin hoặc bị quản trị viên gỡ",
+              "Không có bộ lọc tìm kiếm như trang bất động sản. Quy định khác nhau theo từng nhóm"
+            ],
+            [
+              "[eno.vn](/post) (đơn vị xuất bản hướng dẫn này)",
+              "Đăng tin không mất phí. Trang có 11 ngôn ngữ",
+              "Không mất gì để đăng tin",
+              "Không ghi trên trang đăng tin",
+              "Tin cho thuê hầu hết ở TP. Hồ Chí Minh, một ít ở Hà Nội và Đà Nẵng"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Giá có thể thay đổi",
+          "text": "Đây là giá mỗi trang hiển thị vào ngày 21 tháng 12 năm 2026. Trang phí của Chợ Tốt không ghi ngày cập nhật, nên hãy kiểm tra giá ở màn hình thanh toán trước khi trả tiền."
+        }
+      ]
+    },
+    {
+      "id": "what-each-site-charges-and-for-how-long",
+      "title": "Mỗi trang đăng tin thu phí bao nhiêu, và tin cho thuê hiển thị bao lâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trên các trang thu phí, bạn trả tiền cho thời gian hiển thị: 10 đến 30 ngày trên Batdongsan.com.vn, 15 hoặc 30 ngày trên Nhà Tốt. Sau đó tin phải được gia hạn. Các dịch vụ thêm như đẩy tin lên đầu kết quả đều tốn thêm phí trên mọi trang."
+        },
+        {
+          "type": "h3",
+          "text": "Batdongsan.com.vn thu phí thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "[Trung tâm trợ giúp của Batdongsan.com.vn](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang) cho biết mọi tin đăng đều phải trả phí. Tin thường hiển thị 10, 15 hoặc 30 ngày, tin VIP 7, 10 hoặc 15 ngày. Đăng thời gian dài hơn được giảm 10–20%. Mỗi tin cần từ 3 đến 24 ảnh, mỗi ảnh tối đa 15 MB, kèm một video không bắt buộc. Số điện thoại của bạn phải được xác thực trước khi tin được duyệt. Giá đẩy tin thay đổi theo nhu cầu, nên trang trợ giúp dẫn sang một bảng riêng."
+        },
+        {
+          "type": "h3",
+          "text": "Nhà Tốt (Chợ Tốt) thu phí thế nào sau tin miễn phí?"
+        },
+        {
+          "type": "p",
+          "text": "Chuyên mục bất động sản của Chợ Tốt có tên Nhà Tốt. Nhà Tốt cho mỗi cá nhân một tin bất động sản miễn phí mỗi 365 ngày, tính chung cho mọi danh mục bất động sản và loại tin. Quy định này có hiệu lực từ ngày 22 tháng 12 năm 2023, theo [thông báo của Chợ Tốt](https://trogiup.chotot.com/thong-bao-cho-tot-nha-cap-nhat-co-che-thu-phi-dang-tin-doi-voi-nguoi-dung-ca-nhan/). Sau tin miễn phí, bạn trả tiền theo gói và thời gian hiển thị. Một tin cho thuê gói cơ bản giá {{vnd:31500-38200}} cho 15 ngày. Gói cao nhất giá {{vnd:160800-172500}} cho 30 ngày. Các mức giá này chưa gồm 8% thuế GTGT, theo [trang phí của Chợ Tốt](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/), xem ngày 21 tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Muaban.net còn miễn phí không?"
+        },
+        {
+          "type": "p",
+          "text": "Hiện Muaban.net không miễn phí với tin mới. Chương trình miễn phí bắt đầu từ ngày 1 tháng 10 năm 2025, cho mỗi tài khoản một tin miễn phí cho mỗi danh mục, làm mới mỗi 30 ngày và hiển thị 10 ngày. Từ ngày 2 tháng 11 năm 2026, chương trình đang được điều chỉnh và tin mới tạm áp dụng bảng giá hiện hành, theo [trang đăng tin miễn phí của Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/), xem ngày 21 tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "how-to-write-a-rental-listing-that-rents",
+      "title": "Viết tin cho thuê ở Việt Nam thế nào để cho thuê được?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tin dễ cho thuê khi người thuê đánh giá được căn nhà mà không cần nhắn hỏi bạn trước. Nghĩa là có ảnh thật, giá thuê theo tháng bằng đồng, diện tích và danh sách rõ ràng những gì đã gồm trong giá thuê. Đăng cùng thông tin trên mọi trang bạn dùng."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chụp ảnh từng phòng dưới ánh sáng ban ngày",
+              "text": "Chụp phòng khách, phòng ngủ, bếp và phòng tắm, cùng tầm nhìn và lối vào hoặc hồ bơi của tòa nhà. Batdongsan.com.vn yêu cầu ít nhất 3 ảnh. Dùng ảnh đầu tiên cho căn phòng đẹp nhất của căn nhà."
+            },
+            {
+              "title": "Ghi giá thuê bằng một con số theo tháng",
+              "text": "Ghi giá thuê theo tháng bằng đồng, ví dụ {{vnd:9000000}} một tháng, và tiền cọc tính theo số tháng. Tránh ghi “liên hệ để biết giá”: nhiều người thuê bỏ qua tin không có giá."
+            },
+            {
+              "title": "Nêu diện tích và bố cục",
+              "text": "Ghi diện tích theo m², số phòng ngủ và phòng tắm, và tầng. Nêu tên tòa nhà và quận (Quận 1, Bình Thạnh, Quận 7, Thảo Điền). Mọi người vẫn tìm theo tên quận cũ, dù địa chỉ chính thức đã dùng tên phường mới từ tháng 7 năm 2025."
+            },
+            {
+              "title": "Liệt kê những gì đã gồm trong giá thuê",
+              "text": "Nói rõ phí quản lý, internet, dọn dẹp và gửi xe có được bao gồm không. Nói rõ cách tính tiền điện và nước: theo giá nhà nước hay theo mức cố định mỗi kWh. Người thuê sẽ so sánh các chi phí này ([bậc giá điện](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue), [giá nước](/huong-dan/gia-nuoc-sinh-hoat-tp-hcm-2026))."
+            },
+            {
+              "title": "Thêm các điều kiện thuê",
+              "text": "Nêu thời hạn thuê tối thiểu, ngày dọn vào và có cho nuôi thú cưng không. Nói rõ bạn có làm thủ tục khai báo với công an cho người thuê nước ngoài không. [Hướng dẫn về tiền cọc](/rental-deposit-vietnam) và [mẫu hợp đồng thuê nhà](/huong-dan/hop-dong-thue-phong-tro) đề cập phần còn lại."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nên đặt giá thuê bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Xem giá chào thuê của các căn tương tự trước khi đặt giá. Ngày 21 tháng 12 năm 2026, [eno.vn Rent Index](/hcmc-rent-index) cho thấy giá chào thuê trung vị toàn thành phố của các căn đăng trên eno.vn là {{vnd:4500000}} cho căn studio. Căn một phòng ngủ là {{vnd:9300000}} và căn hai phòng ngủ là {{vnd:21900000}}. Cùng ngày, căn một phòng ngủ ở Quận 1 là {{vnd:23000000}} và ở Bình Thạnh là {{vnd:9200000}}. Đây là giá chào thuê, giá ký hợp đồng thường thấp hơn sau khi thương lượng."
+        }
+      ]
+    },
+    {
+      "id": "reaching-foreign-tenants-renting-in-vietnam",
+      "title": "Làm sao tiếp cận người nước ngoài đang tìm thuê nhà ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Để tiếp cận người thuê nước ngoài, hãy viết tin bằng tiếng Anh và đăng ở nơi người nước ngoài hay tìm. Đó là các nhóm Facebook về nhà ở bằng tiếng Anh dành cho người nước ngoài, và các trang hiển thị tin bằng nhiều ngôn ngữ. eno.vn có 11 ngôn ngữ."
+        },
+        {
+          "type": "p",
+          "text": "Hãy tự viết phần tiếng Anh thay vì tin vào bản dịch máy từ tin tiếng Việt. Ghi giá thuê theo tháng, diện tích theo m² và đầy đủ những gì đã bao gồm. Người thuê nước ngoài thường hỏi về tiền cọc, thời hạn thuê và việc bạn có khai báo với công an cho họ không. Hãy trả lời cả ba điều này ngay trong tin. Các hướng dẫn cho chủ nhà [cho người nước ngoài thuê căn hộ ở TP. Hồ Chí Minh](/huong-dan/cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm) và [cho người nước ngoài thuê nhà](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm) nói chi tiết hơn về hợp đồng và tiền cọc. [Thuê nhà ở Việt Nam bằng ngôn ngữ của bạn](/huong-dan/trang-web-thue-nha-cho-nguoi-nuoc-ngoai) giải thích cách người thuê tìm nhà bằng tiếng Hàn, tiếng Nhật hoặc tiếng Trung."
+        },
+        {
+          "type": "p",
+          "text": "Trên eno.vn, người thuê nhắn tin cho bạn trong ứng dụng và số điện thoại của bạn được giữ kín, theo [trang đăng tin](/post). Mỗi tài khoản đều hiển thị Trust Score, và bất kỳ ai đã đăng nhập đều có thể báo cáo một tin. Để xem các công ty môi giới trình bày nhà ở TP. Hồ Chí Minh ra sao, hãy xem trang của [Housing Saigon](/housingsaigon) và [Saigon Cribs](/saigoncribs). Cả hai đều là đối tác chính thức của eno.vn, đăng căn hộ và nhà cho thuê trong thành phố."
+        }
+      ]
+    },
+    {
+      "id": "landlord-duties-renting-to-a-foreigner-in-vietnam",
+      "title": "Chủ nhà cần làm gì khi cho người nước ngoài thuê ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà cho người nước ngoài thuê có hai nghĩa vụ. Thứ nhất là khai báo người thuê nước ngoài với công an địa phương trong vòng 12 giờ kể từ khi người thuê dọn vào. Thứ hai là thông báo doanh thu cho thuê trong năm cho cơ quan thuế, kể cả khi không phải nộp thuế."
+        },
+        {
+          "type": "h3",
+          "text": "Ai khai báo với công an, và khi nào?"
+        },
+        {
+          "type": "p",
+          "text": "Chủ nhà, hoặc ban quản lý tòa nhà thay mặt chủ nhà, là người khai báo, không phải người thuê. Hạn khai báo là trong vòng 12 giờ kể từ khi người thuê dọn vào, hoặc 24 giờ ở vùng sâu vùng xa, và phần lớn được làm trực tuyến, theo [hướng dẫn thuê nhà của eno.vn](/renting-an-apartment-vietnam-foreigner). Hãy thỏa thuận bằng văn bản ai sẽ khai báo, và đưa người thuê một bản xác nhận."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có phải nộp thuế trên thu nhập cho thuê không?"
+        },
+        {
+          "type": "p",
+          "text": "Cá nhân có tổng doanh thu cho thuê mỗi năm từ {{vnd:1000000000}} trở xuống không phải nộp thuế GTGT và thuế thu nhập cá nhân trên khoản này. Đó là quy định theo Nghị định 141/2026/ND-CP, như Cục Thuế cho biết ngày 12 tháng 6 năm 2026 ([VietnamPlus](https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp)). Nghị định đã nâng ngưỡng từ {{vnd:500000000}}, và ngưỡng mới áp dụng từ ngày 1 tháng 1 năm 2026 ([Báo Pháp luật](https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.md), ngày 9 tháng 12 năm 2026)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Vẫn phải thông báo:** khai doanh thu cho thuê trong năm, cùng tài khoản ngân hàng hoặc ví điện tử bạn dùng để nhận tiền, theo Mẫu 01/BĐS.",
+            "**Hạn chót:** mỗi năm một lần, trước ngày 31 tháng 1 năm sau, tức ngày 31 tháng 1 năm 2027 cho năm 2026. Hoặc mỗi năm hai lần, trước ngày 31 tháng 7 và ngày 31 tháng 1.",
+            "**Từ hai căn trở lên:** nộp thêm bảng kê chi tiết theo Mẫu 01/BK-BĐS.",
+            "**Vượt ngưỡng:** các nguồn tham khảo cho hướng dẫn này không nêu thuế suất năm 2026. Hãy hỏi cơ quan thuế địa phương hoặc chuyên viên tư vấn thuế."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Chủ nhà là người nước ngoài",
+          "text": "Các nguồn về thuế được tham khảo cho hướng dẫn này không nói các quy định trên áp dụng thế nào với chủ nhà không phải người Việt Nam hoặc không sống ở Việt Nam. Hãy hỏi cơ quan thuế nơi có căn nhà trước hạn chót đầu tiên. [Quản lý cho thuê căn hộ khi ở nước ngoài](/huong-dan/quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai) đề cập các vấn đề thực tế."
+        }
+      ]
+    },
+    {
+      "id": "which-site-to-pick",
+      "title": "Chủ nhà nên chọn trang đăng tin nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo đối tượng bạn muốn tiếp cận và số tiền bạn sẵn sàng trả. Nhiều chủ nhà đăng cùng một căn trên hai hoặc ba trang, với ảnh và giá giống nhau ở mọi nơi."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Người thuê Việt Nam, một căn mỗi năm:** tin miễn phí trên Nhà Tốt đủ cho một tin trong 365 ngày.",
+            "**Nhiều tin, hoặc muốn tin nổi bật có trả phí:** Batdongsan.com.vn và Nhà Tốt bán thời gian hiển thị dài hơn và các gói cao hơn. So sánh giá ở màn hình thanh toán.",
+            "**Người thuê nước ngoài:** đăng trong các nhóm Facebook về nhà ở bằng tiếng Anh ở khu vực của bạn và trên eno.vn, trang có 11 ngôn ngữ.",
+            "**Căn nhà ngoài TP. Hồ Chí Minh:** tin cho thuê trên eno.vn hầu hết ở TP. Hồ Chí Minh, nên chủ nhà ở thành phố khác có thể tiếp cận nhiều người thuê hơn trên các trang toàn quốc hoặc trong nhóm địa phương."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Bán bất động sản, hoặc đăng qua công ty môi giới để nhận hoa hồng. Hãy yêu cầu công ty môi giới đưa điều khoản bằng văn bản.",
+            "Cho thuê ngắn ngày hoặc cho thuê nghỉ dưỡng, loại hình mà quy định thuế xử lý khác với cho thuê thông thường. Hãy hỏi cơ quan thuế.",
+            "Hợp đồng thuê, tiền cọc và kiểm tra nhà khi dọn vào: xem [cách thuê căn hộ ở Việt Nam cho người nước ngoài](/huong-dan/thue-can-ho-viet-nam-cho-nguoi-nuoc-ngoai) và [hướng dẫn về tiền cọc](/rental-deposit-vietnam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Có đăng tin cho thuê trên Batdongsan miễn phí được không?",
+      "a": "Không. Trung tâm trợ giúp của chính Batdongsan.com.vn, xem vào tháng 12 năm 2026, cho biết mọi tin đăng trên trang đều phải trả phí. Tin thường hiển thị 10, 15 hoặc 30 ngày. Tin VIP hiển thị 7, 10 hoặc 15 ngày và nằm trên tin thường. Trang trợ giúp không ghi giá mỗi tin, nên hãy kiểm tra giá trong bước đăng tin trước khi trả tiền."
+    },
+    {
+      "q": "Nhà Tốt cho bao nhiêu tin miễn phí?",
+      "a": "Nhà Tốt là chuyên mục bất động sản của Chợ Tốt. Nhà Tốt cho mỗi tài khoản cá nhân một tin bất động sản miễn phí mỗi 365 ngày, tính chung cho mọi danh mục bất động sản và loại tin, theo trung tâm trợ giúp của Chợ Tốt, xem vào tháng 12 năm 2026. Quy định này áp dụng từ ngày 22 tháng 12 năm 2023. Mọi tin cho thuê tiếp theo trong cùng năm đều phải trả phí, hiển thị 15 hoặc 30 ngày và cộng thêm 8% thuế GTGT."
+    },
+    {
+      "q": "Muaban.net còn cho đăng tin miễn phí không?",
+      "a": "Hiện không áp dụng cho tin mới. Chương trình miễn phí của Muaban.net cho mỗi tài khoản một tin miễn phí cho mỗi danh mục mỗi 30 ngày, mỗi tin miễn phí hiển thị 10 ngày. Trang trợ giúp của Muaban.net, xem vào tháng 12 năm 2026, cho biết chương trình đang được điều chỉnh từ ngày 2 tháng 11 năm 2026. Trong thời gian này, tin mới áp dụng bảng giá hiện hành. Tin thường trả phí phải mua tối thiểu 15 ngày."
+    },
+    {
+      "q": "Tôi có căn hộ ở Sài Gòn và muốn cho người nước ngoài thuê. Nên đăng tin tiếng Anh ở đâu?",
+      "a": "Bạn có thể đăng tin tiếng Anh không mất phí trên eno.vn và trong các nhóm Facebook về nhà ở bằng tiếng Anh dành cho người nước ngoài. eno.vn là đơn vị xuất bản hướng dẫn này và có 11 ngôn ngữ. Batdongsan.com.vn và Nhà Tốt là các trang bất động sản tiếng Việt, thu phí sau phần miễn phí (nếu có). Nhiều chủ nhà đăng cùng một căn trên hai hoặc ba trang, với giá, diện tích và ảnh giống nhau ở mọi nơi."
+    },
+    {
+      "q": "Chủ nhà ở Việt Nam có phải nộp thuế cho thuê nhà năm 2026 không?",
+      "a": "Theo Nghị định 141/2026/ND-CP, cá nhân không phải nộp thuế GTGT hay thuế thu nhập cá nhân trên doanh thu cho thuê đến ngưỡng hằng năm nêu trong phần thuế của hướng dẫn này. Cục Thuế cho biết điều này vào tháng 6 năm 2026, theo VietnamPlus. Chủ nhà vẫn phải thông báo doanh thu trong năm, cùng tài khoản ngân hàng dùng để nhận tiền, theo Mẫu 01/BĐS trước ngày 31 tháng 1 năm sau. Với năm 2026, hạn chót là ngày 31 tháng 1 năm 2027."
+    },
+    {
+      "q": "Người thuê mới của tôi là người nước ngoài. Tôi có phải khai báo với công an không?",
+      "a": "Có. Chủ nhà ở Việt Nam phải khai báo người thuê nước ngoài với công an địa phương trong vòng 12 giờ kể từ khi người thuê dọn vào, hoặc 24 giờ ở vùng sâu vùng xa. Chủ nhà, hoặc ban quản lý tòa nhà thay mặt chủ nhà, là người khai báo, không phải người thuê, và phần lớn được làm trực tuyến. Hãy thỏa thuận trước khi ký ai sẽ khai báo, và đưa người thuê một bản xác nhận."
+    },
+    {
+      "q": "Tin cho thuê trên Chợ Tốt hiển thị bao lâu?",
+      "a": "Tin cho thuê trên Nhà Tốt, chuyên mục bất động sản của Chợ Tốt, hiển thị 15 hoặc 30 ngày, tùy thời gian hiển thị đã trả tiền. Thông tin này theo trang phí của Chợ Tốt, xem vào tháng 12 năm 2026. Khi hết thời gian, chủ nhà gia hạn tin hoặc đăng lại. Dịch vụ đẩy tin lên đầu kết quả và gói hội viên được bán riêng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Quy định phí đăng tin Bất động sản trên Chợ Tốt",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/"
+    },
+    {
+      "title": "Thông báo: Chợ Tốt Nhà cập nhật cơ chế thu phí đăng tin đối với người dùng Cá nhân",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/thong-bao-cho-tot-nha-cap-nhat-co-che-thu-phi-dang-tin-doi-voi-nguoi-dung-ca-nhan/"
+    },
+    {
+      "title": "Câu hỏi liên quan đến Tin đăng",
+      "publisher": "Batdongsan.com.vn",
+      "url": "https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang"
+    },
+    {
+      "title": "Tặng 10 tin miễn phí cho khách hàng sử dụng Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/"
+    },
+    {
+      "title": "Bảng giá dịch vụ Đăng tin lẻ trên Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/bang-gia-dich-vu-dang-tin-tren-muaban-net/"
+    },
+    {
+      "title": "Bảng giá gói đăng tin: chỉ từ 1k/ngày",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/goi-dang-tin-muabannet/"
+    },
+    {
+      "title": "Cho thuê bất động sản dưới 1 tỷ đồng một năm vẫn phải thông báo doanh thu",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp"
+    },
+    {
+      "title": "Cho thuê bất động sản doanh thu từ 1 tỷ đồng trở xuống không phải nộp thuế, hạn thông báo trước ngày 31/1/2027",
+      "publisher": "Báo Pháp luật Việt Nam",
+      "url": "https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.md"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Post a listing",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/post"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-21",
+  "images": {
+    "hero": {
+      "id": "0201da1a3a9c39ae9d87a27d50f043a77e4d64fd965e4854f7e19df2f5ee7fc8",
+      "w": 1672,
+      "h": 941,
+      "alt": "Những ngôi nhà Việt Nam cách điệu bên cạnh các thẻ tin đăng trừu tượng nối với một ngôi nhà và chìa khóa.",
+      "caption": "Các kênh trực tuyến để đăng tin cho thuê nhà ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "402da13b76466c7efb01d11890eecb985b279fb87f0832e868ce665692c69f8c",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-write-a-rental-listing-that-rents",
+        "alt": "Hình minh họa một tin cho thuê, xung quanh là cây bút chì và biểu tượng giường, vòi sen, vị trí và chìa khóa.",
+        "caption": "Sắp xếp ảnh và thông tin căn nhà cho một tin cho thuê."
+      }
+    ]
+  }
+}

@@ -345,6 +345,12 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '330fefc94620971a', pair: 'vietnam-used-car-market' },
   { slug: 'rent-apartment-direct-from-owner-ho-chi-minh-city', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '972fc2d1526874f3', pair: 'thue-can-ho-chinh-chu-tphcm' },
   { slug: 'thue-can-ho-chinh-chu-tphcm', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '3e2933c734334b10', pair: 'rent-apartment-direct-from-owner-ho-chi-minh-city' },
+  { slug: 'apartments-for-rent-in-thao-dien-and-district-7', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '7efe8ef05d0c0be9', pair: 'thue-can-ho-thao-dien-quan-7-gia-thue' },
+  { slug: 'free-rental-listing-sites-vietnam', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: 'ff624b7a75deeb75', pair: 'dang-tin-cho-thue-can-ho-mien-phi' },
+  { slug: 'how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '631e76cf90504843', pair: 'lua-dao-thue-nha-dat-coc-cach-phong-tranh' },
+  { slug: 'thue-can-ho-thao-dien-quan-7-gia-thue', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '2050c6e853a3d2f5', pair: 'apartments-for-rent-in-thao-dien-and-district-7' },
+  { slug: 'dang-tin-cho-thue-can-ho-mien-phi', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: 'ce6f25364941d9a5', pair: 'free-rental-listing-sites-vietnam' },
+  { slug: 'lua-dao-thue-nha-dat-coc-cach-phong-tranh', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '1bb9db6f4f84853f', pair: 'how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

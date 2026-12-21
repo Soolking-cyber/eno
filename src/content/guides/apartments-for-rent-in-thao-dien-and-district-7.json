@@ -1,0 +1,487 @@
+{
+  "slug": "apartments-for-rent-in-thao-dien-and-district-7",
+  "title": "Thao Dien apartment for rent: rents vs District 7 (2026)",
+  "description": "Asking rents for Thao Dien and District 7 apartments on 21 Dec 2026: Masteri Thao Dien by bedroom from 102 listings, District 2 and 7 medians, where to look.",
+  "h1": "Apartments for rent in Thao Dien and District 7: what they cost and where to look",
+  "eyebrow": "Homes for rent",
+  "intro": "On 21 December 2026, eno.vn listed 102 apartments for rent in Masteri Thao Dien alone, 69 of them two-bedroom flats, and the eno.vn Rent Index put District 2's two-bedroom median well above District 7's. Thao Dien is still called District 2, but officially it is now part of An Khanh ward. District 7's old wards now form Tan Hung, Tan My, Phu Thuan and Tan Thuan wards. The rents by size for both areas are in the tables below. They are asking prices, not signed rents.",
+  "keyPoints": [
+    "On 21 December 2026, the 69 two-bedroom flats in Masteri Thao Dien listed on [eno.vn](/c/rentals) had a median asking rent of {{vnd:25000000}} a month.",
+    "On 21 December 2026, the [eno.vn Rent Index](/hcmc-rent-index) put the District 2 two-bedroom median at {{vnd:30000000}} and the District 7 two-bedroom median at {{vnd:16800000}}.",
+    "One-bedroom flats are scarce in Thao Dien's big buildings. Only 5 of the 102 Masteri Thao Dien listings on 21 December 2026 had one bedroom.",
+    "Most District 7 apartment listings in the 21 December 2026 Rent Index snapshot were studios. Compare rents by bedroom count, not by the overall median.",
+    "Since 1 July 2025, Thao Dien has been part of An Khanh ward under [Resolution 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html). Your lease will use the new ward name."
+  ],
+  "sections": [
+    {
+      "id": "how-much-is-a-thao-dien-apartment-for-rent",
+      "title": "How much is a Thao Dien apartment for rent?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 21 December 2026, the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a two-bedroom apartment in District 2 at {{vnd:30000000}} a month, from 253 listings. A one-bedroom flat had a median of {{vnd:24900000}} on the same day, and a flat with three or more bedrooms had a median of {{vnd:56700000}}."
+        },
+        {
+          "type": "p",
+          "text": "The Rent Index does not report Thao Dien on its own. Its District 2 (Thu Duc) row is the closest match, and on 21 December 2026 that row covered 499 apartment listings. A median is the middle asking price, so half the homes were listed above it and half below. None of these figures are signed rents."
+        },
+        {
+          "type": "table",
+          "caption": "District 2 (Thu Duc), median asking rent per month, eno.vn Rent Index snapshot of 21 December 2026",
+          "headers": [
+            "Type of home",
+            "Median asking rent",
+            "Middle half of listings",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "Not published",
+              "Not published",
+              "0"
+            ],
+            [
+              "1 bedroom",
+              "{{vnd:24900000}}",
+              "{{vnd:19300000-28500000}}",
+              "72"
+            ],
+            [
+              "2 bedrooms",
+              "{{vnd:30000000}}",
+              "{{vnd:24000000-38700000}}",
+              "253"
+            ],
+            [
+              "3+ bedrooms",
+              "{{vnd:56700000}}",
+              "{{vnd:40000000-81500000}}",
+              "160"
+            ],
+            [
+              "All apartments",
+              "{{vnd:33500000}}",
+              "{{vnd:24900000-46800000}}",
+              "499"
+            ],
+            [
+              "Houses",
+              "{{vnd:51600000}}",
+              "{{vnd:19600000-128900000}}",
+              "53"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "District 2 had no studio listings in the Rent Index on 21 December 2026, so the index cannot give a studio price there. For rent per m² and how District 2 compares with the city, see [District 2 apartment rents](/guides/district-2-apartment-rents-ho-chi-minh-city). There is also a [Vietnamese-language guide to District 2 rents](/huong-dan/gia-thue-can-ho-quan-2-tphcm-trung-vi)."
+        }
+      ]
+    },
+    {
+      "id": "masteri-thao-dien-rents-by-size",
+      "title": "What does an apartment in Masteri Thao Dien rent for?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 21 December 2026, the two-bedroom flats in Masteri Thao Dien had a median asking rent of {{vnd:25000000}} a month, from 69 listings on [eno.vn](/c/rentals). Masteri Thao Dien is the Thao Dien building that people search for most often by name. On that day eno.vn listed 102 homes for rent there (eno.vn's own count). Most were two-bedroom flats of about 70 to 77 m²."
+        },
+        {
+          "type": "table",
+          "caption": "Masteri Thao Dien: asking rent per month by bedroom count, from the 102 listings on eno.vn read on 21 December 2026",
+          "headers": [
+            "Size",
+            "Listings",
+            "Asking rent range",
+            "Median asking rent",
+            "Floor area (where listed)"
+          ],
+          "rows": [
+            [
+              "1 bedroom",
+              "5",
+              "{{vnd:18050000-24000000}}",
+              "{{vnd:18820000}}",
+              "50–70 m²"
+            ],
+            [
+              "2 bedrooms",
+              "69",
+              "{{vnd:17000000-40000000}}",
+              "{{vnd:25000000}} (middle half {{vnd:23000000-27590000}})",
+              "64–95 m², most 70–77 m²"
+            ],
+            [
+              "3 bedrooms",
+              "25",
+              "{{vnd:30000000-58300000}}",
+              "{{vnd:38480000}}",
+              "90–135 m²"
+            ],
+            [
+              "4–5 bedrooms",
+              "3",
+              "{{vnd:80000000-110870000}}",
+              "Too few for a median",
+              "145–285 m²"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On 21 December 2026, the Masteri medians fell in the lower half of District 2 asking rents for each size. The Masteri two-bedroom median of {{vnd:25000000}} was below the [Rent Index](/hcmc-rent-index) District 2 two-bedroom median of {{vnd:30000000}}. The Masteri three-bedroom median of {{vnd:38480000}} was below the district's {{vnd:56700000}}."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "One-bedroom flats are the hard size",
+          "text": "Only 5 of the 102 Masteri Thao Dien listings on 21 December 2026 had one bedroom, so the one-bedroom range above comes from a small sample. If you need a one-bedroom flat, look at other buildings near Thao Dien and An Phu metro stations too, or price a small two-bedroom flat."
+        },
+        {
+          "type": "p",
+          "text": "What the monthly figure includes differs from landlord to landlord. Ask whether it covers the building management fee, internet and cleaning before you book a viewing. Then compare the flats on the same terms."
+        }
+      ]
+    },
+    {
+      "id": "district-7-phu-my-hung-rents",
+      "title": "How much are apartments for rent in District 7 (Phu My Hung)?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 21 December 2026, the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a two-bedroom apartment in District 7 at {{vnd:16800000}} a month, from 17 listings. A flat with three or more bedrooms had a median of {{vnd:27500000}}, from 15 listings."
+        },
+        {
+          "type": "table",
+          "caption": "District 7 (Phu My Hung), median asking rent per month, eno.vn Rent Index snapshot of 21 December 2026",
+          "headers": [
+            "Type of home",
+            "Median asking rent",
+            "Middle half of listings",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "{{vnd:5700000}}",
+              "{{vnd:4700000-5700000}}",
+              "64"
+            ],
+            [
+              "1 bedroom",
+              "Not published (below the 10-listing threshold)",
+              "Not published",
+              "8"
+            ],
+            [
+              "2 bedrooms",
+              "{{vnd:16800000}}",
+              "{{vnd:15700000-20600000}}",
+              "17"
+            ],
+            [
+              "3+ bedrooms",
+              "{{vnd:27500000}}",
+              "{{vnd:24800000-32700000}}",
+              "15"
+            ],
+            [
+              "All apartments",
+              "{{vnd:7000000}}",
+              "{{vnd:5100000-15700000}}",
+              "105"
+            ],
+            [
+              "Houses",
+              "Not published",
+              "Not published",
+              "7"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Most District 7 apartment listings in the 21 December 2026 snapshot were studios. That is why the all-apartments median of {{vnd:7000000}} sits far below the two-bedroom figure. Compare the bedroom rows, not the overall median."
+        },
+        {
+          "type": "h3",
+          "text": "Where exactly is Phu My Hung?"
+        },
+        {
+          "type": "p",
+          "text": "Phu My Hung is a planned urban area in District 7, developed by Phu My Hung Development Corporation. According to [its website](https://www.phumyhung.vn/en/), the company's head office is at 08 Hoang Van Thai, Tan My ward. Its residential projects include The Aurora, The Antonia, Phu My Hung Midtown, Cardinal Court, L'Arcade and The Sculptura."
+        },
+        {
+          "type": "p",
+          "text": "For the area itself and the older wards outside Phu My Hung, see the [District 7 rental guide](/guides/district-7-ho-chi-minh-city). There is also a [Vietnamese-language guide to renting in District 7](/huong-dan/thue-nha-quan-7-phu-my-hung)."
+        }
+      ]
+    },
+    {
+      "id": "thao-dien-or-district-7",
+      "title": "Thao Dien or District 7: which is better for renting?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 21 December 2026, District 7 cost less per bedroom than District 2, according to the [eno.vn Rent Index](/hcmc-rent-index). Thao Dien has Metro Line 1 into District 1, and District 7 does not. For many renters the choice comes down to the monthly budget against the commute."
+        },
+        {
+          "type": "table",
+          "caption": "Thao Dien (District 2) and District 7 compared; rents are eno.vn Rent Index medians on 21 December 2026",
+          "headers": [
+            "What you get",
+            "Thao Dien (District 2)",
+            "District 7 (Phu My Hung)"
+          ],
+          "rows": [
+            [
+              "Official ward since 1 July 2025",
+              "An Khanh ward ([Resolution 1685](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html))",
+              "Tan Hung, Tan My, Phu Thuan or Tan Thuan ward, depending on the old ward"
+            ],
+            [
+              "2-bedroom median",
+              "{{vnd:30000000}}",
+              "{{vnd:16800000}}"
+            ],
+            [
+              "3+ bedroom median",
+              "{{vnd:56700000}}",
+              "{{vnd:27500000}}"
+            ],
+            [
+              "Studio listings in the index",
+              "0",
+              "64, median {{vnd:5700000}}"
+            ],
+            [
+              "Metro Line 1",
+              "Thao Dien and An Phu stations ([Tuoi Tre News](https://news.tuoitre.vn/a-quick-glimpse-at-ho-chi-minh-city-metro-stations-10379629.htm))",
+              "No station"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What are the new ward names for Thao Dien and District 7?"
+        },
+        {
+          "type": "p",
+          "text": "Thao Dien is now in An Khanh ward. Since 1 July 2025, Ho Chi Minh City has had no official districts. Under [Resolution 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html), Thao Dien, Thu Thiem, An Loi Dong and An Khanh wards, plus the rest of An Phu, were merged into a new ward called An Khanh."
+        },
+        {
+          "type": "p",
+          "text": "The same resolution changed District 7 as well. Tan Phong, Tan Quy, Tan Kieng and Tan Hung became Tan Hung ward. Tan Phu and part of Phu My became Tan My ward. Phu Thuan and the rest of Phu My became Phu Thuan ward, and Binh Thuan, Tan Thuan Dong and Tan Thuan Tay became Tan Thuan ward. Listings and agents still use District 2 and District 7, but a lease uses the new ward name."
+        },
+        {
+          "type": "h3",
+          "text": "Which area suits a family?"
+        },
+        {
+          "type": "p",
+          "text": "On 21 December 2026, District 7 offered more bedrooms for the money than District 2, judging by the three-bedroom medians above. The school run matters as much as the rent. Before you sign, time the trip from the flat to the school at rush hour. For a wider view by area, see [Saigon districts for families](/guides/ho-chi-minh-city-districts-for-families-with-children)."
+        }
+      ]
+    },
+    {
+      "id": "best-site-for-apartment-rentals",
+      "title": "What is the best site for apartment rentals in Thao Dien and District 7?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No single site lists every apartment for rent in Thao Dien or District 7. Most renters use a listings site to compare prices, and an agent or landlord to arrange viewings. The table gives each option the same kinds of facts. The first row is eno.vn, the site this guide is published on."
+        },
+        {
+          "type": "table",
+          "caption": "Where people look for apartments in Thao Dien and District 7 (checked 21 December 2026)",
+          "headers": [
+            "Where",
+            "Cost to the tenant",
+            "Good for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[eno.vn rentals](/c/rentals) (eno.vn's own site)",
+              "Free to browse and to message",
+              "Comparing asking rents by building and bedroom count, with a map view; messaging landlords, agents and official partners in eno.vn chat, with each account's Trust Score shown",
+              "No availability check (you ask the person who listed the home); the [Rent Index](/hcmc-rent-index) gives no Thao Dien-only figure"
+            ],
+            [
+              "Official eno.vn partners: [Saigon Cribs](/saigoncribs) and [Housing Saigon](/housingsaigon)",
+              "Ask the partner",
+              "Saigon Cribs: apartments, houses and offices to rent in Ho Chi Minh City. Housing Saigon: apartments and houses, short stays too",
+              "Each lists only its own homes"
+            ],
+            [
+              "Rental agencies that charge tenants nothing, such as VietnamRenty",
+              "VietnamRenty says its service is free for tenants ([Expat.com](https://www.expat.com/en/business/141582_vietnamrenty.html))",
+              "Arranged viewings and help with lease terms and deposits, in English",
+              "An agency shows only the homes it works with"
+            ],
+            [
+              "Facebook rental groups",
+              "Free to join",
+              "Many posts from owners and agents, often with quick replies",
+              "Hard to search or compare; check who you are paying before you send money"
+            ],
+            [
+              "Vietnamese property portals (Batdongsan.com.vn, Nhà Tốt)",
+              "Free to browse",
+              "Searching in Vietnamese, including local landlords",
+              "Mostly in Vietnamese"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For a few weeks rather than a year, a serviced or short-stay flat suits you better than a standard lease. See [short-term apartment rental in Ho Chi Minh City](/guides/short-term-apartment-rental-ho-chi-minh-city). For a longer comparison of rental sites, see [websites to rent an apartment in Ho Chi Minh City](/guides/best-apartment-rental-websites-ho-chi-minh-city)."
+        },
+        {
+          "type": "p",
+          "text": "Searching for an apartment for rent near you? The [rentals category on eno.vn](/c/rentals) has a map view. Homes still labelled District 2 or Thao Dien appear under Thu Duc City."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent",
+      "title": "How do you rent an apartment in Thao Dien or District 7?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Set your budget by bedroom count, view a shortlist, then check the lease, the deposit and the landlord's paperwork before you pay. The steps below are specific to these two areas. The general process is in the linked guides."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Set a budget by size",
+              "text": "Use the medians above for your number of bedrooms, not the all-apartments figure. In District 7, studios distort the overall median."
+            },
+            {
+              "title": "Shortlist buildings",
+              "text": "In Thao Dien, check the walk to Thao Dien or An Phu metro station. In District 7, check the route to work or school at rush hour."
+            },
+            {
+              "title": "Message and view",
+              "text": "Ask each landlord or agent whether the home is still free, and what the rent includes: the management fee, internet, cleaning and parking. View the flat in person before you pay anything."
+            },
+            {
+              "title": "Check the lease and the deposit",
+              "text": "Read the deposit terms and the notice period before signing. See [rental deposits in Vietnam](/rental-deposit-vietnam) and [what a lease is](/guides/what-is-a-lease)."
+            },
+            {
+              "title": "Register as a tenant",
+              "text": "Make sure the landlord makes the residence declaration for you. See [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+            },
+            {
+              "title": "Move in",
+              "text": "Book a moving company early. Some buildings set the hours when moving is allowed. See [moving house in District 2, District 7 and Binh Thanh](/guides/moving-house-in-district-2-district-7-and-binh-thanh)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Rents for individual buildings other than Masteri Thao Dien: the Rent Index does not report below district level, so compare listings on [eno.vn rentals](/c/rentals).",
+            "Apartments in other parts of the city: see [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district).",
+            "What a serviced apartment includes and how it differs from a standard lease: see [serviced apartments in Ho Chi Minh City](/guides/serviced-apartment).",
+            "Buying property in Thao Dien or District 7: this guide covers renting only."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is a Thao Dien apartment for rent?",
+      "a": "A Thao Dien apartment for rent is priced mainly by bedroom count and building. On 21 December 2026, most of the 102 Masteri Thao Dien flats listed on eno.vn were two-bedroom units. The eno.vn Rent Index put District 2's two-bedroom median above its one-bedroom median and well below its three-bedroom median. The figures by size are in the cost tables on this page. They are asking prices, not signed rents."
+    },
+    {
+      "q": "What is the average rent for an apartment in District 7?",
+      "a": "The eno.vn Rent Index gives a median for District 7, not an average. On 21 December 2026 it counted 105 District 7 apartment listings, most of them studios. It published medians for studios and for two-bedroom and three-bedroom flats. One-bedroom flats had only 8 listings, below its 10-listing threshold, so no one-bedroom median was shown. The figures by size are in the District 7 section of this page."
+    },
+    {
+      "q": "I'm moving to Saigon with two children. Should we rent in Thao Dien or District 7?",
+      "a": "The choice between Thao Dien and District 7 comes down mainly to budget and commute. On 21 December 2026, the eno.vn Rent Index put the two-bedroom and three-bedroom medians in District 2, which includes Thao Dien, well above those in District 7. Thao Dien has two Metro Line 1 stations, Thao Dien and An Phu, with trains into District 1. Phu My Hung in District 7 is a planned urban area. Time the school run at rush hour before choosing."
+    },
+    {
+      "q": "What is the best website to rent an apartment in Thao Dien?",
+      "a": "No single website lists every Thao Dien apartment for rent. Many renters use a listings site to compare prices; on 21 December 2026, eno.vn had 102 flats in Masteri Thao Dien alone. They also use Facebook rental groups and agencies. VietnamRenty, a Thao Dien agency, says its service is free for tenants. Compare the same flat across sources and view it before paying any deposit."
+    },
+    {
+      "q": "I need a one-bedroom near the Thao Dien metro station. How hard is that to find?",
+      "a": "One-bedroom flats are the scarce size in Thao Dien's large buildings. On 21 December 2026, only 5 of the 102 Masteri Thao Dien listings on eno.vn had one bedroom, against 69 two-bedroom flats. On the same day, the eno.vn Rent Index counted 72 one-bedroom apartment listings across all of District 2. Widen the search to buildings near An Phu station as well, or consider a small two-bedroom flat."
+    },
+    {
+      "q": "Is Thao Dien still in District 2?",
+      "a": "Tenants, agents and listing sites still put Thao Dien in District 2, but districts were abolished on 1 July 2025. Under Resolution 1685/NQ-UBTVQH15, the old Thao Dien ward was merged with Thu Thiem, An Loi Dong, An Khanh and the rest of An Phu into a new ward called An Khanh. A lease or official address in Thao Dien now uses An Khanh ward, Ho Chi Minh City."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index: median asking rent by district",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 2025 reorganization of commune-level administrative divisions of Ho Chi Minh City",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    },
+    {
+      "title": "Phu My Hung Development Corporation",
+      "publisher": "Phu My Hung Development Corporation",
+      "url": "https://www.phumyhung.vn/en/"
+    },
+    {
+      "title": "A quick glimpse at Ho Chi Minh City metro stations",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/a-quick-glimpse-at-ho-chi-minh-city-metro-stations-10379629.htm"
+    },
+    {
+      "title": "VietnamRenty",
+      "publisher": "Expat.com",
+      "url": "https://www.expat.com/en/business/141582_vietnamrenty.html"
+    },
+    {
+      "title": "Homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-21",
+  "images": {
+    "hero": {
+      "id": "a735a16eff102a1186e6425a097ae05056063e8089c7095d21118236083e6c43",
+      "w": 1672,
+      "h": 941,
+      "alt": "A conceptual illustration shows leafy apartment neighborhoods on either side of a curving waterway.",
+      "caption": "Apartment rentals in Thao Dien and District 7."
+    },
+    "figures": [
+      {
+        "id": "2f6a68138219ad23f7dd3e02cbdf14734b22478d7cf59e9e38d8c4b0ec58f896",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-rent",
+        "alt": "Two stylized hands exchange an apartment key beside an open doorway, a moving box and potted plants.",
+        "caption": "Renting an apartment in Thao Dien or District 7."
+      }
+    ]
+  }
+}

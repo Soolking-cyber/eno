@@ -1,0 +1,362 @@
+{
+  "slug": "free-rental-listing-sites-vietnam",
+  "title": "Websites for posting property for rent in Vietnam (2026)",
+  "description": "Batdongsan, Nhà Tốt, Muaban, Facebook groups and eno.vn compared for landlords: posting costs, listing lifetimes, English listings, tax and the 12-hour rule.",
+  "h1": "Websites for posting an apartment for rent in Vietnam: what costs nothing, what costs money",
+  "eyebrow": "Landlords",
+  "intro": "A landlord in Vietnam can post a rental without paying in Facebook housing groups and on eno.vn, while Nhà Tốt (Chợ Tốt) gives an individual one free property listing every 365 days and Batdongsan.com.vn charges for every listing. eno.vn publishes this guide and is one of the sites described here. eno.vn is available in 11 languages. Muaban.net says its free posting scheme has been under adjustment since 2 November 2026.",
+  "keyPoints": [
+    "**Nhà Tốt (Chợ Tốt)** gives each individual 1 free property listing every 365 days, according to [Chợ Tốt's help centre](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/), read 21 December 2026. Further rental listings are paid and shown for 15 or 30 days.",
+    "**Batdongsan.com.vn** says that every listing on the site is paid. A normal listing runs for 10, 15 or 30 days, according to [its help centre](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang), read 21 December 2026.",
+    "**Muaban.net** gave 1 free listing per category every 30 days. Since 2 November 2026 that scheme has been under adjustment, and new listings use the price list meanwhile, according to [Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/).",
+    "**Tax:** under Decree 141/2026/ND-CP, an individual with yearly rental revenue up to {{vnd:1000000000}} pays no VAT or personal income tax on it. You must still notify your 2026 revenue by 31 January 2027 ([VietnamPlus](https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp), 12 June 2026).",
+    "**A foreign tenant** must be declared to the local police within 12 hours of moving in. The owner or building manager does this, not the tenant ([eno.vn's renting guide](/renting-an-apartment-vietnam-foreigner))."
+  ],
+  "sections": [
+    {
+      "id": "where-to-post-a-rental-in-vietnam-for-free",
+      "title": "Where can I post a rental in Vietnam for free?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Two of the five sites compared here charge nothing to post at all. Facebook housing groups cost nothing, and so does posting on eno.vn. Nhà Tốt, the property section of Chợ Tốt, gives an individual one free property listing a year. Batdongsan.com.vn charges for every listing. Muaban.net's free scheme is paused while the site adjusts it. Every figure in the table comes from each site's own page, read on 21 December 2026."
+        },
+        {
+          "type": "p",
+          "text": "eno.vn publishes this guide and is one of the sites described. Its row below is eno.vn's own, and it is written in the same plain way as the others."
+        },
+        {
+          "type": "table",
+          "caption": "Posting a rental: free and paid options, from each site's own pages, read 21 December 2026",
+          "headers": [
+            "Site",
+            "What you get without paying",
+            "What costs money",
+            "How long a listing shows",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Batdongsan.com.vn](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang)",
+              "Nothing: the site says every listing is paid",
+              "Normal and VIP listings (VIP Diamond, Gold and Silver are shown above normal ones). After 3 free edits, each edit costs {{vnd:1000}}",
+              "Normal: 10, 15 or 30 days. VIP: 7, 10 or 15 days",
+              "No free listing. Its help page links to the price table instead of stating prices. A verified phone number is required"
+            ],
+            [
+              "[Nhà Tốt (Chợ Tốt)](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/)",
+              "1 property listing per individual every 365 days, in any property category (since 22 December 2023)",
+              "Further rental listings: the basic tier costs {{vnd:31500-38200}} for 15 days or {{vnd:55600-67300}} for 30 days, before 8% VAT. Bumping and memberships cost extra",
+              "15 or 30 days",
+              "Only one free listing a year"
+            ],
+            [
+              "[Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/)",
+              "The free scheme (1 listing per category every 30 days) has been under adjustment since 2 November 2026",
+              "A normal listing must be bought for at least 15 days. Listings start at {{vnd:3000}} a day ([price list](https://muaban.net/wiki/bang-gia-dich-vu-dang-tin-tren-muaban-net/), updated 1 April 2026). Packages start at {{vnd:1000}} a day ([since 16 March 2026](https://muaban.net/wiki/goi-dang-tin-muabannet/))",
+              "Free listings were shown for 10 days",
+              "No free posting while the scheme is being adjusted"
+            ],
+            [
+              "Facebook housing groups",
+              "Posting costs nothing. Each group's admins set its own rules",
+              "Nothing in the group itself",
+              "Until the post sinks in the feed or an admin removes it",
+              "No search filters like a property portal has. Rules differ by group"
+            ],
+            [
+              "[eno.vn](/post) (this guide's publisher)",
+              "Posting a listing costs nothing. The site is available in 11 languages",
+              "Nothing to post a listing",
+              "Not stated on the posting page",
+              "Its rentals are almost all in Ho Chi Minh City, with a few in Hanoi and Da Nang"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Prices change",
+          "text": "These are the prices each site showed on 21 December 2026. Chợ Tốt's fee page shows no update date, so check the price on the payment screen before you pay."
+        }
+      ]
+    },
+    {
+      "id": "what-each-site-charges-and-for-how-long",
+      "title": "What does each listing site charge, and how long does a rental stay up?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On the paid portals you pay for display time: 10 to 30 days on Batdongsan.com.vn, and 15 or 30 days on Nhà Tốt. After that the listing has to be renewed. Extras such as bumping a listing up the results cost more on every portal."
+        },
+        {
+          "type": "h3",
+          "text": "How does Batdongsan.com.vn charge?"
+        },
+        {
+          "type": "p",
+          "text": "[Batdongsan.com.vn's help centre](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang) says that all listings are paid. A normal listing runs for 10, 15 or 30 days, and a VIP listing for 7, 10 or 15 days. Longer periods get a 10–20% discount. A listing needs 3 to 24 photos, of up to 15 MB each, plus one optional video. Your phone number must be verified before the listing is approved. Bumping a listing (đẩy tin) is priced by demand, so the help page links to a separate table."
+        },
+        {
+          "type": "h3",
+          "text": "How does Nhà Tốt (Chợ Tốt) charge after the free listing?"
+        },
+        {
+          "type": "p",
+          "text": "Chợ Tốt's property section is called Nhà Tốt. It gives each individual one free property listing every 365 days, counted across all property categories and listing types. This rule took effect on 22 December 2023, according to [Chợ Tốt's notice](https://trogiup.chotot.com/thong-bao-cho-tot-nha-cap-nhat-co-che-thu-phi-dang-tin-doi-voi-nguoi-dung-ca-nhan/). After the free listing, you pay by tier and display period. A rental listing costs {{vnd:31500-38200}} for 15 days on the basic tier. The top tier costs {{vnd:160800-172500}} for 30 days. These prices are before 8% VAT, according to [Chợ Tốt's fee page](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/), read 21 December 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Is Muaban.net still free?"
+        },
+        {
+          "type": "p",
+          "text": "Muaban.net is not free for new listings at the moment. Its free scheme started on 1 October 2025. It gave each account one free listing per category, renewed every 30 days and shown for 10 days. Since 2 November 2026 the scheme has been under adjustment, and new listings use the current price list in the meantime, according to [Muaban.net's free-posting page](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/), read 21 December 2026."
+        }
+      ]
+    },
+    {
+      "id": "how-to-write-a-rental-listing-that-rents",
+      "title": "How do I write a rental listing in Vietnam that rents?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A listing rents when tenants can judge the home without messaging you first. That means real photos, a monthly price in đồng, the floor area, and a plain list of what the rent includes. Put the same facts on every site you use."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Take daylight photos of every room",
+              "text": "Photograph the living room, bedroom, kitchen and bathroom, plus the view and the building's entrance or pool. Batdongsan.com.vn requires at least 3 photos. Use the first photo for the room that sells the home."
+            },
+            {
+              "title": "Give the rent as one monthly figure",
+              "text": "Write the monthly rent in đồng, for example {{vnd:9000000}} a month, and the deposit in months. Avoid writing 'call for price': many tenants skip a listing with no price."
+            },
+            {
+              "title": "State the area and the layout",
+              "text": "Give the size in m², the number of bedrooms and bathrooms, and the floor. Name the building and the district (District 1, Binh Thanh, District 7, Thao Dien). People still search by the old district names, even though official addresses have used new ward names since July 2025."
+            },
+            {
+              "title": "List what the rent includes",
+              "text": "Say whether management fees, internet, cleaning and parking are included. Say how electricity and water are billed: at the state tariff or at a fixed rate per kWh. Tenants compare these costs ([electricity tiers](/guides/electricity-tiers-rented-home-vietnam), [water prices](/guides/tap-water-tiers-ho-chi-minh-city))."
+            },
+            {
+              "title": "Add the terms",
+              "text": "State the minimum lease, the move-in date, and whether pets are allowed. Say whether you will make the residence declaration for a foreign tenant. The [deposit guide](/rental-deposit-vietnam) and [a rental contract template](/guides/room-rental-contract-vietnam-template) cover the rest."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What rent should I ask?"
+        },
+        {
+          "type": "p",
+          "text": "Check what similar homes are asking before you set a price. On 21 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the city-wide median asking rent for homes listed on eno.vn at {{vnd:4500000}} for a studio. A one-bedroom was {{vnd:9300000}} and a two-bedroom {{vnd:21900000}}. On the same day a one-bedroom was {{vnd:23000000}} in District 1 and {{vnd:9200000}} in Binh Thanh. These are asking rents, and signed rents are often lower after negotiation."
+        }
+      ]
+    },
+    {
+      "id": "reaching-foreign-tenants-renting-in-vietnam",
+      "title": "How do I reach foreign tenants renting in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "To reach foreign tenants, write the listing in English and post it where expats look. That means English-language expat housing groups on Facebook, and sites that show listings in several languages. eno.vn is available in 11 languages."
+        },
+        {
+          "type": "p",
+          "text": "Write the English text yourself rather than trusting a machine translation of a Vietnamese listing. Give the rent per month, the area in m², and the full list of what is included. Foreign tenants often ask about the deposit, the lease length, and whether you will make their residence declaration. Answer all three in the listing. The landlord guides [rent your apartment to foreigners in Ho Chi Minh City](/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city) and [renting to foreigners](/guides/renting-to-foreigners-ho-chi-minh-city) cover contracts and deposits in more detail. [Vietnam rentals in your language](/guides/vietnam-listings-in-your-language) explains how tenants search in Korean, Japanese or Chinese."
+        },
+        {
+          "type": "p",
+          "text": "On eno.vn, tenants message you in the app, and your phone number stays private, according to the [posting page](/post). Every account shows a Trust Score, and anyone signed in can report a listing. To see how agencies present homes in Ho Chi Minh City, look at the storefronts of [Housing Saigon](/housingsaigon) and [Saigon Cribs](/saigoncribs). Both are official eno.vn partners that list apartments and houses for rent in the city."
+        }
+      ]
+    },
+    {
+      "id": "landlord-duties-renting-to-a-foreigner-in-vietnam",
+      "title": "What must a landlord do when renting to a foreigner in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A landlord who rents to a foreigner has two duties. The first is to declare the foreign tenant's stay to the local police within 12 hours of the tenant moving in. The second is to notify the year's rental revenue to the tax office, even when no tax is due."
+        },
+        {
+          "type": "h3",
+          "text": "Who makes the residence declaration, and when?"
+        },
+        {
+          "type": "p",
+          "text": "The owner, or a building manager acting for the owner, makes the residence declaration, not the tenant. It is due within 12 hours of the tenant moving in, or 24 hours in remote areas, and it is mostly done online, according to [eno.vn's renting guide](/renting-an-apartment-vietnam-foreigner). Agree in writing who will make the declaration, and give the tenant a copy of the confirmation."
+        },
+        {
+          "type": "h3",
+          "text": "Do I pay tax on rental income?"
+        },
+        {
+          "type": "p",
+          "text": "An individual whose total yearly rental revenue is {{vnd:1000000000}} or less pays no VAT and no personal income tax on it. That is the rule under Decree 141/2026/ND-CP, as the Tax Department said on 12 June 2026 ([VietnamPlus](https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp)). The decree raised the threshold from {{vnd:500000000}}, and the new threshold applies from 1 January 2026 ([Báo Pháp luật](https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.md), 9 December 2026)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Notify anyway:** report the year's rental revenue, and the bank account or e-wallet you use for it, on Form 01/BĐS.",
+            "**Deadline:** once a year, by 31 January of the next year, so 31 January 2027 for 2026. Or twice a year, by 31 July and 31 January.",
+            "**Two or more homes:** add the detailed schedule on Form 01/BK-BĐS.",
+            "**Above the threshold:** the sources read for this guide do not give the 2026 rates. Ask your local tax office or a tax adviser."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Foreign landlords",
+          "text": "The tax sources read for this guide do not say how these rules apply to a landlord who is not Vietnamese or does not live in Vietnam. Ask the tax office where the home is before your first deadline. [Managing an apartment from abroad](/guides/manage-apartment-from-abroad-vietnam) covers the practical side."
+        }
+      ]
+    },
+    {
+      "id": "which-site-to-pick",
+      "title": "Which listing site should a landlord pick?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pick by who you want to reach and what you will pay. Many landlords post the same home on two or three sites, with the same photos and price everywhere."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Vietnamese tenants, one home a year:** your free Nhà Tốt listing covers one listing in 365 days.",
+            "**Several listings, or paid visibility:** Batdongsan.com.vn and Nhà Tốt sell longer display periods and higher tiers. Compare the price on the payment screen.",
+            "**Expat tenants:** post in English-language Facebook housing groups for your area and on eno.vn, which is available in 11 languages.",
+            "**A home outside Ho Chi Minh City:** eno.vn's rentals are almost all in Ho Chi Minh City, so a landlord in another city may reach more tenants on a national portal or in local groups."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Selling a property, or listing through an agency for a commission. Ask the agency for its terms in writing.",
+            "Short-stay or holiday letting, which the tax rules treat differently from ordinary renting. Ask the tax office.",
+            "The lease, the deposit and the move-in inspection: see [how to rent an apartment in Vietnam as a foreigner](/guides/how-to-rent-an-apartment-in-vietnam-as-a-foreigner-step-by-step) and the [deposit guide](/rental-deposit-vietnam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I post a rental on Batdongsan for free?",
+      "a": "No. Batdongsan.com.vn's own help centre, read in December 2026, says that every listing on the site is paid. A normal listing runs for 10, 15 or 30 days. A VIP listing runs for 7, 10 or 15 days and is shown above normal listings. The help page does not state the price per listing, so check the price in the posting flow before you pay."
+    },
+    {
+      "q": "How many free listings does Nhà Tốt give?",
+      "a": "Nhà Tốt is the property section of Chợ Tốt. It gives each individual account one free property listing every 365 days, counted across all property categories and listing types, according to Chợ Tốt's help centre, read in December 2026. That rule has applied since 22 December 2023. Any further rental listing in the same year is paid, is shown for 15 or 30 days, and has 8% VAT added."
+    },
+    {
+      "q": "Is Muaban.net still free to post on?",
+      "a": "Not for new listings at the moment. Muaban.net's free scheme gave each account one free listing per category every 30 days, and each free listing was shown for 10 days. Muaban.net's help page, read in December 2026, says the scheme has been under adjustment since 2 November 2026. In the meantime, new listings use the current price list. A normal paid listing must be bought for at least 15 days."
+    },
+    {
+      "q": "I own a flat in Saigon and want to rent it to an expat. Where should I post it in English?",
+      "a": "You can post an English listing without paying on eno.vn and in English-language expat housing groups on Facebook. eno.vn publishes this guide and is available in 11 languages. Batdongsan.com.vn and Nhà Tốt are Vietnamese property portals that charge after any free allowance. Many landlords post the same flat on two or three sites, with the same price, area and photos everywhere."
+    },
+    {
+      "q": "Do landlords pay tax on rental income in Vietnam in 2026?",
+      "a": "Under Decree 141/2026/ND-CP, an individual pays no VAT or personal income tax on rental revenue up to the yearly threshold given in this guide's tax section. The Tax Department said this in June 2026, as reported by VietnamPlus. Landlords must still notify the year's revenue, and the bank account they use for it, on Form 01/BĐS by 31 January of the next year. For 2026 that deadline is 31 January 2027."
+    },
+    {
+      "q": "My new tenant is a foreigner. Do I need to register them with the police?",
+      "a": "Yes. A landlord in Vietnam must declare a foreign tenant's stay to the local police within 12 hours of the tenant moving in, or 24 hours in remote areas. The owner, or a building manager acting for the owner, makes the declaration, not the tenant, and it is mostly done online. Agree before signing who will make the declaration, and give the tenant a copy of the confirmation."
+    },
+    {
+      "q": "How long does a rental listing stay up on Chợ Tốt?",
+      "a": "A rental listing on Nhà Tốt, the property section of Chợ Tốt, is shown for 15 or 30 days, depending on the display period paid for. This is according to Chợ Tốt's fee page, read in December 2026. When the period ends, the landlord renews the listing or posts it again. Bumping a listing up the results and membership packages are sold separately."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Quy định phí đăng tin Bất động sản trên Chợ Tốt",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/"
+    },
+    {
+      "title": "Thông báo: Chợ Tốt Nhà cập nhật cơ chế thu phí đăng tin đối với người dùng Cá nhân",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/thong-bao-cho-tot-nha-cap-nhat-co-che-thu-phi-dang-tin-doi-voi-nguoi-dung-ca-nhan/"
+    },
+    {
+      "title": "Câu hỏi liên quan đến Tin đăng",
+      "publisher": "Batdongsan.com.vn",
+      "url": "https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang"
+    },
+    {
+      "title": "Tặng 10 tin miễn phí cho khách hàng sử dụng Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/"
+    },
+    {
+      "title": "Bảng giá dịch vụ Đăng tin lẻ trên Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/bang-gia-dich-vu-dang-tin-tren-muaban-net/"
+    },
+    {
+      "title": "Bảng giá gói đăng tin: chỉ từ 1k/ngày",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/goi-dang-tin-muabannet/"
+    },
+    {
+      "title": "Cho thuê bất động sản dưới 1 tỷ đồng một năm vẫn phải thông báo doanh thu",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp"
+    },
+    {
+      "title": "Cho thuê bất động sản doanh thu từ 1 tỷ đồng trở xuống không phải nộp thuế, hạn thông báo trước ngày 31/1/2027",
+      "publisher": "Báo Pháp luật Việt Nam",
+      "url": "https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.md"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Post a listing",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/post"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-21",
+  "images": {
+    "hero": {
+      "id": "0201da1a3a9c39ae9d87a27d50f043a77e4d64fd965e4854f7e19df2f5ee7fc8",
+      "w": 1672,
+      "h": 941,
+      "alt": "Stylized Vietnamese homes stand beside abstract listing cards connected to a house and key.",
+      "caption": "Online channels for posting rental properties in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "402da13b76466c7efb01d11890eecb985b279fb87f0832e868ce665692c69f8c",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-write-a-rental-listing-that-rents",
+        "alt": "An illustrated rental listing is surrounded by a pencil and icons for a bed, shower, location and key.",
+        "caption": "Organizing property images and details for a rental listing."
+      }
+    ]
+  }
+}

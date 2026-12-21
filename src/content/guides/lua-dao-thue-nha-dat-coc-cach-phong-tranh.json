@@ -1,0 +1,406 @@
+{
+  "slug": "lua-dao-thue-nha-dat-coc-cach-phong-tranh",
+  "title": "Tin cho thuê nhà giả và lừa đảo tiền cọc ở Việt Nam",
+  "description": "Bốn chiêu lừa thuê nhà được công an Việt Nam cảnh báo, các bước kiểm tra trước khi đặt cọc, nơi tìm nhà và cách xử lý nếu bạn đã lỡ chuyển tiền.",
+  "h1": "Cách tránh tin cho thuê nhà giả và lừa đảo tiền cọc ở Việt Nam",
+  "eyebrow": "Thuê nhà an toàn",
+  "intro": "Để tránh bị lừa tiền cọc thuê nhà ở Việt Nam, đừng trả bất kỳ khoản nào cho đến khi bạn tận mắt xem đúng căn nhà và gặp chủ nhà, như Công an TP. Hồ Chí Minh đã cảnh báo vào tháng Chín năm 2025. Sau đó, kiểm tra tên trên giấy chứng nhận quyền sở hữu có khớp với giấy tờ tùy thân của người ký hợp đồng hay không. Ghi rõ tiền thuê, tiền cọc và điều kiện hoàn cọc bằng văn bản, rồi chuyển khoản cho đúng người đó.",
+  "keyPoints": [
+    "**Chưa xem nhà thì chưa trả tiền.** Tháng Chín năm 2025, Công an TP. Hồ Chí Minh khuyến cáo tuyệt đối không chuyển tiền cọc trước khi đến xem nhà và gặp chủ nhà ([VOH](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html)).",
+    "**Đã xem nhà vẫn chưa đủ để tin.** Ngày 4 tháng Chín năm 2026, [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) đưa tin một kẻ giả làm chủ nhà đã thuê căn hộ theo ngày rồi dẫn người thuê đến xem đúng căn hộ thật. Hãy kiểm tra giấy chứng nhận quyền sở hữu hoặc hỏi ban quản lý tòa nhà.",
+    "**Tiền cọc thường là một tháng tiền thuê.** Căn hộ dịch vụ hoặc căn hộ nội thất đầy đủ thường cọc hai tháng, theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam). Nếu bị đòi cọc hơn hai tháng, hãy hỏi lại bằng văn bản.",
+    "**Từ ngày 1 tháng Một năm 2025, người môi giới bất động sản phải có chứng chỉ hành nghề** và phải làm việc trong một doanh nghiệp, không được hành nghề tự do ([Luật sư Việt Nam](https://lsvn.vn/moi-gioi-bat-dong-san-khong-duoc-hanh-nghe-tu-do-tu-01-01-2025-1703232771.html)).",
+    "**Nếu đã lỡ chuyển tiền**, hãy gọi ngay cho ngân hàng, giữ lại mọi tin nhắn và chứng từ chuyển khoản, rồi trình báo công an phường. Đừng bao giờ trả “phí lấy lại tiền”."
+  ],
+  "sections": [
+    {
+      "id": "how-to-avoid-rental-scams-in-vietnam",
+      "title": "Làm sao để không bị lừa khi thuê nhà ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy làm ba bước kiểm tra trước khi trả bất kỳ khoản nào: xem đúng căn nhà, gặp người đang quản lý căn nhà đó và xác nhận họ có quyền cho thuê. Công an TP. Hồ Chí Minh đưa ra trình tự này trong [cảnh báo tháng Chín năm 2025](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html), và [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) nhắc lại vào ngày 4 tháng Chín năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Các bước kiểm tra giống nhau dù bạn thuê phòng trọ, căn hộ chung cư hay nguyên căn nhà, ở TP. Hồ Chí Minh, Hà Nội hay Đà Nẵng. Người dân và các tin đăng vẫn dùng tên quận cũ như Quận 1, Bình Thạnh và Quận 7. Theo [SGGP](https://en.sggp.org.vn/ho-chi-minh-city-finalizes-preparations-for-july-1-government-restructuring-post118568.html) ngày 29 tháng Sáu năm 2025, từ ngày 1 tháng Bảy năm 2025 TP. Hồ Chí Minh vận hành chính quyền địa phương hai cấp, với 168 phường, xã và đặc khu. Địa chỉ chính thức và hợp đồng nay dùng tên phường mới."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "So sánh giá với những căn tương tự",
+              "text": "Cảnh báo của công an nêu dấu hiệu lừa đảo đầu tiên là phòng có giá rẻ hơn hẳn thị trường, kèm lời giục đặt cọc gấp. Hãy so tiền thuê với những căn cùng loại trong cùng quận. Ở TP. Hồ Chí Minh, [Chỉ số giá thuê của eno.vn](/hcmc-rent-index) cho biết giá chào thuê trung vị theo quận và loại nhà."
+            },
+            {
+              "title": "Tra địa chỉ và số điện thoại",
+              "text": "[Muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/) khuyên kiểm tra địa chỉ trên Google Maps và tìm số điện thoại trong các hội nhóm để xem có ai từng phản ánh chưa. Nếu tin đăng không ghi địa chỉ cụ thể, hãy hỏi rõ trước khi đến xem."
+            },
+            {
+              "title": "Đến xem tận nơi đúng căn cho thuê",
+              "text": "Hãy xem chính căn đó, không phải “một căn tương tự ở tầng khác”. Nếu bạn vẫn đang ở nước ngoài, hãy đề nghị gọi video trực tiếp và không trả tiền cho đến khi bạn tới nơi. [Batdongsan.com.vn](https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333) khuyên nên đi cùng bạn bè hoặc người thân, nhất là khi bạn thuê nhà lần đầu."
+            },
+            {
+              "title": "Kiểm tra quyền cho thuê",
+              "text": "Đề nghị xem giấy tờ tùy thân của chủ nhà và giấy chứng nhận quyền sở hữu, tức sổ hồng hoặc sổ đỏ, rồi đối chiếu tên với người ký hợp đồng ([trang an toàn của eno.vn](/safety)). Nếu người đó là người thuê lại, hãy yêu cầu xem văn bản ủy quyền của chủ nhà ([muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/)). Ở chung cư, hãy hỏi ban quản lý tòa nhà xem người này có phải chủ căn hộ không."
+            },
+            {
+              "title": "Ghi các điều khoản bằng văn bản",
+              "text": "Hợp đồng cần ghi rõ thời hạn, tiền thuê, tiền cọc và nghĩa vụ của mỗi bên. Giấy nhận cọc cần ghi số tiền cọc, tiền thuê, điều kiện hủy và hoàn cọc, có chữ ký của cả hai bên và mỗi bên giữ một bản ([Batdongsan.com.vn](https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333)). Bạn có thể tham khảo [mẫu hợp đồng thuê nhà song ngữ](/huong-dan/hop-dong-thue-phong-tro) này."
+            },
+            {
+              "title": "Trả tiền cho đúng người đã kiểm tra và xác nhận tiền đã đến",
+              "text": "Tên chủ tài khoản nhận tiền phải trùng với người bạn đã kiểm tra. Hãy chuyển khoản và ghi địa chỉ căn nhà vào nội dung chuyển tiền ([hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam)). Chủ nhà nên tự xác nhận tiền đã về trong ứng dụng ngân hàng của mình, vì ảnh chụp màn hình có thể bị làm giả ([muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/))."
+            },
+            {
+              "title": "Hỏi về việc khai báo người thuê với công an",
+              "text": "Chủ nhà cho người nước ngoài thuê phải khai báo việc người thuê ở tại nhà mình với công an địa phương. [Trang an toàn của eno.vn](/safety) lưu ý rằng chủ nhà nào từ chối việc này thường không phải chủ thật. Bài [Thuê căn hộ ở Việt Nam khi là người nước ngoài](/renting-an-apartment-vietnam-foreigner) giải thích cách khai báo."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Xem được nhà không chứng minh ai là chủ",
+          "text": "Trong một vụ việc được [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) đưa tin ngày 4 tháng Chín năm 2026, kẻ lừa đảo thuê một căn hộ theo ngày, giả làm chủ nhà và dẫn người thuê xem căn hộ thật. Nạn nhân trả trước sáu tháng tiền thuê. Một tuần sau, chủ nhà thật đến với chìa khóa và giấy tờ sở hữu. Hãy kiểm tra giấy tờ, đừng chỉ xem căn hộ."
+        }
+      ]
+    },
+    {
+      "id": "common-rental-scams-in-vietnam",
+      "title": "Các chiêu lừa đảo thuê nhà phổ biến ở Việt Nam là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tháng Chín năm 2025, Công an TP. Hồ Chí Minh nêu bốn chiêu lừa đảo thuê nhà: tin đăng giả, chủ nhà hoặc môi giới giả, cho thuê một căn cho nhiều người và hợp đồng giả. Các bài báo năm 2026 bổ sung thêm môi giới giả trong hội nhóm trên mạng và đường link lừa đảo. Phần lớn các chiêu này thành công vì nạn nhân trả tiền trước khi kiểm tra."
+        },
+        {
+          "type": "table",
+          "caption": "Các chiêu lừa đảo thuê nhà được ghi nhận ở Việt Nam, dấu hiệu cần để ý và nguồn đưa tin",
+          "headers": [
+            "Chiêu lừa",
+            "Cách thức",
+            "Dấu hiệu",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Tin đăng giả",
+              "Ảnh phòng sạch đẹp, giá rẻ. Tiền cọc được chuyển online, rồi phòng không giống ảnh hoặc địa chỉ không có thật.",
+              "Giá thuê rẻ hơn hẳn những căn tương tự, và bị đòi cọc trước khi xem nhà",
+              "[Công an TP. Hồ Chí Minh qua VOH](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html), tháng Chín năm 2025"
+            ],
+            [
+              "Chủ nhà hoặc môi giới giả",
+              "Một người dẫn xem căn phòng họ không có quyền quản lý, nhận tiền cọc rồi cắt liên lạc.",
+              "Không có giấy tờ sở hữu, hoặc tên trên giấy tờ không khớp",
+              "[Công an TP. Hồ Chí Minh qua VOH](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html), tháng Chín năm 2025"
+            ],
+            [
+              "Một căn cho nhiều người thuê",
+              "Người đang thuê đăng tin cho thuê lại căn phòng của mình và nhận cọc của nhiều người cùng lúc.",
+              "“Chủ nhà” không xuất trình được văn bản ủy quyền của chủ sở hữu",
+              "[Công an TP. Hồ Chí Minh qua VOH](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html), tháng Chín năm 2025"
+            ],
+            [
+              "Hợp đồng giả",
+              "Hợp đồng có chữ ký và con dấu giả, kèm tiền cọc và một khoản “phí quản lý”.",
+              "Phát sinh thêm phí, và tiền cọc ghi là không hoàn lại",
+              "[Công an TP. Hồ Chí Minh qua VOH](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html); [muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/), tháng Bảy năm 2026"
+            ],
+            [
+              "Môi giới giả trong hội nhóm",
+              "Sau khi bạn đăng bài “tìm phòng”, một “môi giới” nói chủ nhà sẽ trả phí cho họ và yêu cầu bạn chuyển một tháng tiền thuê để giữ phòng.",
+              "Bị giục trả tiền vì “nhiều người đang hỏi”, rồi đến ngày xem nhà thì bị chặn số",
+              "[Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html), tháng Chín năm 2026"
+            ],
+            [
+              "Chủ nhà ở nước ngoài",
+              "“Chủ nhà” đang ở nước ngoài, giá rất hời, và chìa khóa sẽ được gửi chuyển phát khi nhận được tiền cọc.",
+              "Chủ nhà không thể gặp bạn",
+              "[Trang an toàn của eno.vn](/safety)"
+            ],
+            [
+              "Đường link và mã QR",
+              "Đường link “hợp đồng” giả, link thanh toán hoặc mã QR yêu cầu đăng nhập ngân hàng hoặc nhập mã OTP.",
+              "Bất kỳ yêu cầu đăng nhập hay cung cấp mã nào để trả hoặc nhận tiền",
+              "[VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov), tháng Mười Một năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Người ta mất bao nhiêu tiền vì lừa đảo thuê nhà?"
+        },
+        {
+          "type": "p",
+          "text": "Mỗi lần mất thường không nhiều, nhưng kẻ gian lặp lại cùng một chiêu với rất nhiều nạn nhân. Theo [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) ngày 4 tháng Chín năm 2026, tiền cọc trong các vụ môi giới giả thường là khoản nhỏ, tối đa {{vnd:1000000}}. Cũng bài báo ngày 4 tháng Chín năm 2026 của Bao Phap Luat cho biết công an đã bắt một nghi phạm bị cáo buộc chiếm đoạt hơn {{vnd:300000000}} của 150 nạn nhân. Theo [Batdongsan.com.vn](https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333), trong một vụ năm 2023, chủ nhà giả đòi cọc {{vnd:3000000}} trước khi cho xem nhà."
+        },
+        {
+          "type": "h3",
+          "text": "Chủ nhà có bị nhắm tới không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, chủ nhà cũng bị nhắm tới. Ngày 4 tháng Mười Một năm 2026, [VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov) đưa tin những người thuê giả liên hệ chủ nhà qua Zalo, xưng là trợ lý của một “sếp” ở nước ngoài. Họ chuyển cuộc trò chuyện sang Viber rồi gửi link hoặc mã QR để chiếm quyền truy cập tài khoản ngân hàng. VOV khuyên chủ nhà hạn chế công khai thông tin cá nhân trong tin đăng. Nếu bạn đang cho thuê nhà, hãy xem [cho người nước ngoài thuê nhà ở TP. Hồ Chí Minh](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-deposit-to-rent-in-vietnam",
+      "title": "Đặt cọc thuê nhà ở Việt Nam bao nhiêu là bình thường?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tiền cọc cho hợp đồng thuê nhà ở tại Việt Nam thường là một tháng tiền thuê, theo [hướng dẫn về tiền cọc thuê nhà của eno.vn](/rental-deposit-vietnam). Mức hai tháng thường gặp ở căn hộ dịch vụ, căn hộ có nội thất đắt tiền và hợp đồng có thời hạn trên một năm. Đòi cọc hơn hai tháng là bất thường, và bạn nên hỏi lại bằng văn bản trước khi ký."
+        },
+        {
+          "type": "p",
+          "text": "Tiền đặt cọc là khoản người thuê trả cho chủ nhà để giữ căn nhà. Trừ khi hợp đồng quy định khác, khoản này được hoàn lại khi hết hạn thuê, sau khi trừ các chi phí đã thỏa thuận như hóa đơn chưa thanh toán hoặc hư hỏng. Dấu hiệu lừa đảo thường nằm ở các điều khoản về tiền cọc hơn là ở số tiền. [Muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/) cảnh báo về tiền cọc ghi là không hoàn lại và các thỏa thuận “giữ chỗ” giả được soạn ra để chặn việc hoàn tiền."
+        },
+        {
+          "type": "h3",
+          "text": "Giấy nhận cọc cần ghi những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Giấy nhận cọc cần ghi số tiền, tiền thuê hằng tháng, điều kiện hủy và điều kiện lấy lại tiền. Hai bên cùng ký và mỗi bên giữ một bản ([Batdongsan.com.vn](https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333)). Nếu trả tiền mặt, hãy lấy giấy biên nhận có chữ ký. Nếu chuyển khoản, hãy ghi địa chỉ căn nhà vào nội dung chuyển tiền ([eno.vn](/rental-deposit-vietnam)). Cách lấy lại tiền cọc khi trả nhà được trình bày trong [hướng dẫn về tiền cọc](/rental-deposit-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-look-for-a-rental-in-vietnam",
+      "title": "Nên tìm nhà thuê ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kênh nào cũng có tin đăng lừa đảo, nên các bước kiểm tra ở trên áp dụng ở mọi nơi bạn tìm. Các kênh khác nhau ở chỗ họ kiểm tra những gì, tốn bao nhiêu và để bạn tự lo những gì. Bảng dưới đây nêu thông tin do chính từng kênh công bố, dựa trên các trang đã đọc ngày 21 tháng Mười Hai năm 2026. Thông tin nào trang không nêu, bảng sẽ ghi rõ."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi tìm nhà thuê ở Việt Nam: mỗi kênh tự giới thiệu ra sao (trang đọc ngày 21 tháng Mười Hai năm 2026)",
+          "headers": [
+            "Kênh",
+            "Chi phí tìm nhà",
+            "Phù hợp nhất để",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "Hội nhóm Facebook và Zalo",
+              "Không được nêu trong các bài báo đã đọc",
+              "Đăng nhu cầu và nhanh chóng nhận phản hồi từ chủ nhà, môi giới",
+              "Bài đăng không được kiểm duyệt. Môi giới giả liên hệ người đăng bài trong nhóm ([Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html)), và cuộc trò chuyện bị chuyển sang Zalo hoặc Viber ([VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov))"
+            ],
+            [
+              "Batdongsan.com.vn",
+              "Không được nêu trên trang đã đọc",
+              "Cổng bất động sản lớn, có nhãn xác thực tin đăng mà theo trang này là để xác nhận bất động sản có thật ([Batdongsan.com.vn](https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333))",
+              "Chính bài viết của trang này khuyên vẫn nên đến xem tận nơi kể cả tin đã xác thực"
+            ],
+            [
+              "Muaban.net",
+              "Không được nêu trên trang đã đọc",
+              "Tin rao vặt cho thuê nhà, được trang này cho biết là có kiểm duyệt trước khi đăng ([muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-dat-ho-chi-minh))",
+              "Trang cho thuê đã đọc không hiển thị nhãn xác thực hay nút báo cáo. Các nhãn “VIP” và “Hot” không được giải thích"
+            ],
+            [
+              "Môi giới bất động sản có chứng chỉ",
+              "Tùy trường hợp: thỏa thuận bằng văn bản ai sẽ trả phí",
+              "Lọc danh sách, dẫn xem nhà và thương lượng thay bạn. Từ ngày 1 tháng Một năm 2025, môi giới phải có chứng chỉ hành nghề và làm việc trong một doanh nghiệp ([Luật sư Việt Nam](https://lsvn.vn/moi-gioi-bat-dong-san-khong-duoc-hanh-nghe-tu-do-tu-01-01-2025-1703232771.html))",
+              "Bạn vẫn phải tự kiểm tra giấy tờ của chủ nhà. “Chủ nhà trả phí cho tôi” chính là câu được dùng trong chiêu môi giới giả ở trên"
+            ],
+            [
+              "eno.vn (trang này)",
+              "Rao vặt miễn phí. Phải đăng nhập mới nhắn tin được cho người đăng ([trang an toàn của eno.vn](/safety))",
+              "Nhà do chủ nhà và các công ty đối tác đăng, một số có nhãn “Đối tác chính thức”. Phần lớn tin đăng ở Gò Vấp và Bình Thạnh ([tin cho thuê trên eno.vn](/c/rentals)). Mỗi tài khoản đều có Điểm tín nhiệm ([trang an toàn của eno.vn](/safety))",
+              "Không nhận thanh toán và không giữ tiền trung gian, nên không thể hoàn tiền hay hủy giao dịch ([trang an toàn của eno.vn](/safety)). Nội dung mỗi tin đăng do người đăng chịu trách nhiệm"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Kênh nào hợp với ai?"
+        },
+        {
+          "type": "p",
+          "text": "Môi giới có chứng chỉ hợp với bạn nếu muốn có người đi lại, tìm kiếm giúp và sẵn sàng thỏa thuận phí bằng văn bản trước. Cổng bất động sản lớn của Việt Nam hợp với bạn nếu đọc được tiếng Việt và muốn nhiều lựa chọn nhất, và nhãn xác thực là thêm một lớp kiểm tra. Hội nhóm hợp với người sẽ tự làm mọi bước kiểm tra. Hãy dùng [tin cho thuê nhà trên eno.vn](/c/rentals) nếu bạn muốn nhắn tin với chủ nhà và các công ty đối tác ở TP. Hồ Chí Minh bằng ngôn ngữ của mình. Trước khi trả tiền cho bất kỳ ai, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        },
+        {
+          "type": "p",
+          "text": "Bất kỳ ai đã đăng nhập eno.vn đều có thể báo cáo một tin đăng bằng nút Báo cáo. [Trang an toàn](/safety) giải thích rằng việc này mở một hồ sơ riêng, do một người trong đội ngũ xem xét và quyết định. Điểm tín nhiệm tăng khi có số điện thoại đã xác minh, đánh giá và giao dịch hoàn tất, và giảm khi một báo cáo về tài khoản được xác nhận là đúng. Điểm cao là dấu hiệu tốt nhưng không phải là bảo đảm."
+        }
+      ]
+    },
+    {
+      "id": "paid-a-deposit-to-a-scammer",
+      "title": "Nếu lỡ đặt cọc cho kẻ lừa đảo thì phải làm gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gọi ngân hàng trước, sau đó đến công an cùng bằng chứng. Ngân hàng biết càng sớm thì càng có thể làm được nhiều hơn. [VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov) và [muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/) đều khuyên theo thứ tự này. Việc lấy lại tiền không được bảo đảm."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Lưu lại mọi thứ",
+              "text": "Chụp màn hình tin đăng, đoạn chat, số điện thoại, thông tin tài khoản ngân hàng, các đường link và chứng từ chuyển khoản trước khi kẻ gian xóa đi."
+            },
+            {
+              "title": "Gọi cho ngân hàng",
+              "text": "Báo giao dịch chuyển tiền là lừa đảo và cung cấp số tài khoản nhận tiền."
+            },
+            {
+              "title": "Trình báo công an",
+              "text": "Đến công an phường nơi bạn ở, mang theo giấy tờ tùy thân và thông tin giao dịch ([trang an toàn của eno.vn](/safety))."
+            },
+            {
+              "title": "Báo cáo tin đăng",
+              "text": "Báo cáo tin đăng trên trang web hoặc hội nhóm nơi bạn thấy nó, để người sau nhìn thấy cảnh báo. Trên eno.vn, hãy dùng nút Báo cáo trên tin đăng, trên trang của người bán hoặc trong khung chat."
+            },
+            {
+              "title": "Bỏ qua lời mời lấy lại tiền",
+              "text": "[Muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/) cảnh báo rằng người nào đòi phí để lấy lại tiền cọc cho bạn thường đang giăng một chiêu lừa thứ hai."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Không bao giờ cung cấp mã",
+          "text": "Không chủ nhà, môi giới hay ngân hàng nào cần mã OTP, mật khẩu, số thẻ hay mã CVV của bạn để bạn trả hoặc nhận tiền cọc ([VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov), tháng Mười Một năm 2026)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Mua bất động sản, hoặc các dự án đầu tư hứa hẹn lợi nhuận.** Những giao dịch này cần luật sư kiểm tra pháp lý quyền sở hữu, không phải danh sách kiểm tra dành cho người thuê.",
+            "**Lấy lại tiền cọc từ chủ nhà thật khi hết hợp đồng.** Xem [hướng dẫn về tiền cọc thuê nhà](/rental-deposit-vietnam).",
+            "**Chọn khu vực và mức giá thuê hợp lý.** Xem [nên sống ở đâu tại TP. Hồ Chí Minh](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher) và [Chỉ số giá thuê](/hcmc-rent-index).",
+            "**Khởi kiện để đòi lại tiền cọc.** Hãy hỏi luật sư xem khoản đòi có đáng hơn chi phí bỏ ra hay không."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Làm sao để chắc chắn mình không bị lừa khi thuê nhà?",
+      "a": "Để tránh bị lừa khi thuê nhà ở Việt Nam, hãy tận mắt xem đúng căn nhà và gặp chủ nhà trước khi chuyển bất kỳ khoản tiền nào. Kiểm tra tên trên giấy chứng nhận quyền sở hữu có khớp với giấy tờ tùy thân của người ký hợp đồng không. Công an TP. Hồ Chí Minh đưa ra lời khuyên này vào tháng Chín năm 2025. Sau đó, làm hợp đồng bằng văn bản ghi rõ tiền thuê, tiền cọc và thời hạn, chuyển khoản cho đúng người đó và giữ giấy biên nhận có chữ ký."
+    },
+    {
+      "q": "Đặt cọc thuê nhà ở Việt Nam trước khi xem nhà có an toàn không?",
+      "a": "Không. Đặt cọc trước khi xem nhà là cách người thuê ở Việt Nam mất tiền phổ biến nhất. Công an TP. Hồ Chí Minh, Bao Phap Luat và muaban.net đều khuyên chỉ đặt cọc sau khi đã tận mắt xem nhà. Trang an toàn của eno.vn gọi một kiểu là chiêu lừa điển hình: chủ nhà nói mình đang ở nước ngoài và sẽ gửi chìa khóa qua chuyển phát khi nhận được tiền cọc."
+    },
+    {
+      "q": "Tiền cọc thuê nhà ở Việt Nam bao nhiêu là bình thường?",
+      "a": "Tiền cọc cho hợp đồng thuê nhà ở tại Việt Nam thường là một tháng tiền thuê, theo hướng dẫn về tiền cọc thuê nhà của eno.vn. Mức hai tháng thường gặp ở căn hộ dịch vụ, căn hộ có nội thất đắt tiền và hợp đồng trên một năm. Nếu bị đòi cọc hơn hai tháng, hãy hỏi lại bằng văn bản trước khi ký. Tiền cọc, tiền thuê và điều kiện hoàn cọc cần được ghi trong văn bản có chữ ký của cả hai bên."
+    },
+    {
+      "q": "Tháng sau tôi chuyển đến Sài Gòn và một chủ nhà trên Facebook đòi đặt cọc để giữ căn hộ. Tôi nên làm gì?",
+      "a": "Hãy nói với chủ nhà rằng bạn sẽ đặt cọc khi đến xem nhà, không phải trước khi bạn tới nơi. Tháng Chín năm 2025, Công an TP. Hồ Chí Minh khuyến cáo tuyệt đối không chuyển tiền cọc trước khi đến xem nhà và gặp chủ nhà. Chủ nhà thật có thể cho bạn xem căn hộ qua cuộc gọi video trực tiếp ngay bây giờ và ký hợp đồng khi bạn đến. Kẻ lừa đảo thường sẽ giục gấp hơn hoặc ngừng trả lời."
+    },
+    {
+      "q": "Tôi đã chuyển tiền cọc và bị chủ nhà chặn liên lạc. Ở Việt Nam tôi có lấy lại được tiền không?",
+      "a": "Hãy liên hệ ngân hàng ngay và giữ lại mọi tin nhắn, tin đăng và chứng từ chuyển khoản. Sau đó trình báo công an phường nơi bạn ở và báo cáo tin đăng tại nơi nó xuất hiện. Muaban.net cảnh báo không trả phí cho bất kỳ ai hứa lấy lại tiền, vì đó thường là chiêu lừa thứ hai. Việc lấy lại tiền không được bảo đảm, và ngân hàng cùng công an biết càng sớm càng tốt."
+    },
+    {
+      "q": "Môi giới bất động sản ở Việt Nam có cần chứng chỉ không?",
+      "a": "Có. Từ ngày 1 tháng Một năm 2025, môi giới bất động sản ở Việt Nam phải có chứng chỉ hành nghề môi giới và phải làm việc trong một doanh nghiệp thay vì hành nghề tự do, theo bài viết của tạp chí Luật sư Việt Nam về Luật Kinh doanh bất động sản. Cách kiểm tra nhanh là đề nghị môi giới cho xem chứng chỉ và tên công ty. Hãy cảnh giác với “môi giới” liên hệ bạn sau khi bạn đăng bài trong nhóm và nói chủ nhà trả phí: Bao Phap Luat đã đưa tin đúng chiêu lừa này vào tháng Chín năm 2026."
+    },
+    {
+      "q": "Các chiêu lừa đảo thuê nhà phổ biến ở Việt Nam là gì?",
+      "a": "Tháng Chín năm 2025, Công an TP. Hồ Chí Minh nêu bốn chiêu lừa đảo thuê nhà phổ biến. Đó là tin đăng giả với phòng giá rẻ và ảnh sao chép, người giả làm chủ nhà hoặc môi giới, người thuê cho nhiều người thuê lại cùng một phòng và giữ hết tiền cọc, và hợp đồng có chữ ký, con dấu giả. Tháng Chín năm 2026, Bao Phap Luat còn đưa tin một chủ nhà giả đã thuê căn hộ theo ngày và dẫn người thuê xem đúng căn hộ thật."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Công an TPHCM cảnh báo chiêu lừa thuê trọ nhắm vào sinh viên mùa nhập học",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html"
+    },
+    {
+      "title": "Bẫy lừa đảo thuê nhà trọ online: Xem nhà thật, vẫn mất tiền",
+      "publisher": "Báo Pháp Luật",
+      "url": "https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html"
+    },
+    {
+      "title": "Lật tẩy chiêu lừa đảo thuê nhà trên mạng xã hội",
+      "publisher": "VOV",
+      "url": "https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov"
+    },
+    {
+      "title": "Môi giới bất động sản không được hành nghề tự do từ 01/01/2025",
+      "publisher": "Luật sư Việt Nam",
+      "url": "https://lsvn.vn/moi-gioi-bat-dong-san-khong-duoc-hanh-nghe-tu-do-tu-01-01-2025-1703232771.html"
+    },
+    {
+      "title": "Ho Chi Minh City finalizes preparations for July 1 government restructuring",
+      "publisher": "SGGP",
+      "url": "https://en.sggp.org.vn/ho-chi-minh-city-finalizes-preparations-for-july-1-government-restructuring-post118568.html"
+    },
+    {
+      "title": "6 chiêu lừa đảo cho thuê phòng trọ phổ biến cần cảnh giác",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/"
+    },
+    {
+      "title": "Lừa đảo thuê nhà",
+      "publisher": "Batdongsan.com.vn",
+      "url": "https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333"
+    },
+    {
+      "title": "Cho thuê nhà đất Hồ Chí Minh",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-dat-ho-chi-minh"
+    },
+    {
+      "title": "Safe trading",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe",
+    "teaching-job-scams-in-vietnam",
+    "banking-and-sending-money-home-from-vietnam"
+  ],
+  "lastChecked": "2026-12-21",
+  "images": {
+    "hero": {
+      "id": "4002cae951768b2ee530b80596841a00e9515624350bbc4da10d12c8585b933a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Người thuê gặp chủ nhà tại một căn nhà, bên cạnh là tấm khiên bao quanh chùm chìa khóa và biểu tượng chuyển tiền cạnh một tin cho thuê mờ ám.",
+      "caption": "Hãy xem đúng căn nhà và gặp chủ nhà trước khi đặt cọc."
+    },
+    "figures": [
+      {
+        "id": "02cdf9323604116fc0285fad1a2af931cb35cc1563329dcc551cea6ab7165bfe",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-avoid-rental-scams-in-vietnam",
+        "alt": "Hai người đối chiếu giấy tờ sở hữu và giấy tờ tùy thân có biểu tượng trùng khớp, phía dưới là chiếc bàn với chìa khóa và cây bút.",
+        "caption": "Đối chiếu tên chủ nhà với giấy tờ của người ký và ghi điều khoản thuê bằng văn bản."
+      }
+    ]
+  }
+}
