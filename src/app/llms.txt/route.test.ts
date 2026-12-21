@@ -363,7 +363,10 @@ describe('/llms.txt on the marketplace', () => {
     expect(section).not.toMatch(/protection plan/i)
   })
 
-  it('names every interface language in English, and says listings are translated only into some', async () => {
+  // Bun on macOS reads the SYSTEM ICU (78.1 measured 2026-12-21), which names zh-Hans "Chinese, Simplified"; Bun on Linux (the
+  // server, CI) bundles ICU 79 and Node bundles its own, and both say "Simplified Chinese". The text is pinned to what the server
+  // prints, so a Mac running Bun cannot judge it: CI does.
+  it.skipIf(process.platform === 'darwin' && !!process.versions.bun)('names every interface language in English, and says listings are translated only into some', async () => {
     const body = await bodyOf()
     expect(body).toContain(
       '- Languages: the interface is available in English, Vietnamese, Simplified Chinese, Traditional Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French, Hindi, Filipino, Indonesian, Lao, German, Polish, Tamil, Spanish, Burmese, Turkish, Arabic and Hebrew.',
