@@ -51,13 +51,13 @@ export function RentalsHeading({ headline }: { headline: RentalsHeadline }) {
   const { tr } = useLanguage()
   switch (headline) {
     case 'apartments-houses-hcmc':
-      return <>{tr('Apartments & houses for rent in Ho Chi Minh City', 'Cho thuê căn hộ và nhà tại TP. Hồ Chí Minh')}</>
+      return <>{tr('Apartments & houses for rent in Ho Chi Minh City', 'Cho thuê căn hộ, chung cư và nhà tại TP. Hồ Chí Minh')}</>
     case 'apartments-hcmc':
-      return <>{tr('Apartments for rent in Ho Chi Minh City', 'Cho thuê căn hộ ở TP. Hồ Chí Minh')}</>
+      return <>{tr('Apartments for rent in Ho Chi Minh City', 'Cho thuê căn hộ, chung cư ở TP. Hồ Chí Minh')}</>
     case 'rentals-hcmc':
       return <>{tr('Rentals in Ho Chi Minh City', 'Cho thuê ở TP. Hồ Chí Minh')}</>
     case 'apartments-cities':
-      return <>{tr('Apartments for rent in Vietnam', 'Cho thuê căn hộ tại Việt Nam')}</>
+      return <>{tr('Apartments for rent in Vietnam', 'Cho thuê căn hộ, chung cư tại Việt Nam')}</>
     default:
       return <>{tr('Rentals in Vietnam', 'Cho thuê tại Việt Nam')}</>
   }
@@ -260,7 +260,7 @@ export function RentalsDistrictHeading({ headline, place }: { headline: District
   // language folder had a row for it.
   const homes = headline === 'apartments-houses'
   const en = homes ? 'Apartments & houses for rent in {place}' : 'Apartments for rent in {place}'
-  const text = homes ? tr('Apartments & houses for rent in {place}', 'Cho thuê căn hộ và nhà tại {place}') : tr('Apartments for rent in {place}', 'Cho thuê căn hộ tại {place}')
+  const text = homes ? tr('Apartments & houses for rent in {place}', 'Cho thuê căn hộ, chung cư và nhà tại {place}') : tr('Apartments for rent in {place}', 'Cho thuê căn hộ, chung cư tại {place}')
   // i18n-invariant: {place} is a place name (PlaceName's rule); the heading around it translates.
   return <>{fillBilingual(text, en, { place: lang === 'vi' ? place.vi : place.en })}</>
 }

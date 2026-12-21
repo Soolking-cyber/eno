@@ -91,7 +91,7 @@ describe('rentals headline — the HCMC wording only while the stock supports it
     expect(rentalsHeadline({ allHcmc: false, namedCities: true, kinds: rentalKinds({ 'office-rental': 3 }) })).toBe('rentals-vietnam')
     expect(rentalsHeadline({ ...LIVE, allHcmc: false, namedCities: false })).toBe('rentals-vietnam')
     // Since the city pages (owner 2026-11-30, rental-cities.ts) the hub says "Vietnam": each city's search has its own page.
-    expect(RENTALS_H1['apartments-cities']).toEqual({ en: 'Apartments for rent in Vietnam', vi: 'Cho thuê căn hộ tại Việt Nam' })
+    expect(RENTALS_H1['apartments-cities']).toEqual({ en: 'Apartments for rent in Vietnam', vi: 'Cho thuê căn hộ, chung cư tại Việt Nam' })
   })
 
   it('namedCitiesHold: every named city has real stock and the three hold nearly all of it', () => {
@@ -123,7 +123,8 @@ describe('rentalsMetadata', () => {
   it('Vietnamese: its own sentence, dot-grouped numbers, Vietnamese place names', () => {
     const m = meta(LIVE, 'vi', 'eno.vn')
     // "căn hộ, nhà ở" parsed as "apartments, housing" (nhà ở = dwelling); "và nhà tại" cannot.
-    expect(m.title).toBe('Cho thuê căn hộ và nhà tại TP. Hồ Chí Minh | eno.vn')
+    // With "chung cư" (owner 2026-12-21) the site's name no longer fits the 60 characters, so it goes.
+    expect(m.title).toBe('Cho thuê căn hộ, chung cư và nhà tại TP. Hồ Chí Minh')
     expect(m.description).toBe(
       '25.502 tin cho thuê tại TP. Hồ Chí Minh, gồm 14.043 căn hộ, 5.331 nhà, 3.289 phòng trọ và 2.270 mặt bằng. ' +
         'Mỗi tin đều dẫn tới tin gốc trên một trang đăng tin khác.',

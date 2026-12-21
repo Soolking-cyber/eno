@@ -162,15 +162,18 @@ export function rentalsHeadline(f: Pick<RentalsFacts, 'allHcmc' | 'kinds'> & { n
  * ⚠️ THE THREE-CITY TITLE FITS 60 CHARACTERS (Seobility measures pixels, ~580; mk1e3-6f's rounds hold titles to 60): with " | eno.vn"
  * where it fits (Vietnamese), without it where it doesn't (English, 56 alone): `rentalsMetadata`, firstThatFits. The English keeps
  * "Ho Chi Minh City" whole over the brand, since that is the query.
+ * ⛔ "CĂN HỘ, CHUNG CƯ" IN THE VIETNAMESE (owner 2026-12-21): Vietnamese renters search "thuê chung cư …", and every portal ranking
+ * for it titles its page "Cho thuê căn hộ chung cư …"; ours said "căn hộ" alone. The comma keeps serviced flats and studios (not all in
+ * a chung cư) inside the words. The H1s (RENTALS_H1, DISTRICT_RENTALS_H1 and their literals in category-text.tsx) say the same.
  */
 const HEADLINE_TITLE: Record<RentalsHeadline, Record<PageLang, string>> = {
-  'apartments-houses-hcmc': { en: 'Apartments & Houses for Rent in Ho Chi Minh City', vi: 'Cho thuê căn hộ và nhà tại TP. Hồ Chí Minh' },
-  'apartments-hcmc': { en: 'Apartments for Rent in Ho Chi Minh City', vi: 'Cho thuê căn hộ ở TP. Hồ Chí Minh' },
+  'apartments-houses-hcmc': { en: 'Apartments & Houses for Rent in Ho Chi Minh City', vi: 'Cho thuê căn hộ, chung cư và nhà tại TP. Hồ Chí Minh' },
+  'apartments-hcmc': { en: 'Apartments for Rent in Ho Chi Minh City', vi: 'Cho thuê căn hộ, chung cư ở TP. Hồ Chí Minh' },
   'rentals-hcmc': { en: 'Rentals in Ho Chi Minh City', vi: 'Cho thuê ở TP. Hồ Chí Minh' },
   // ⛔ "VIETNAM", NOT THE THREE CITIES, SINCE THE CITY PAGES (owner 2026-11-30; rental-cities.ts): each city has its own page
   // titled for its own search, and a hub titled "Apartments for Rent in Ho Chi Minh City, …" competed with the HCMC page for it
   // (Opus plan review). The variant still needs `namedCitiesHold` — apartments are nearly everything listed.
-  'apartments-cities': { en: 'Apartments for Rent in Vietnam', vi: 'Cho thuê căn hộ tại Việt Nam' },
+  'apartments-cities': { en: 'Apartments for Rent in Vietnam', vi: 'Cho thuê căn hộ, chung cư tại Việt Nam' },
   // ⚠️ THE FALLBACK IS THE OLD WORDING WITHOUT ITS "— Trusted listings" TAIL (see the header).
   'rentals-vietnam': { en: 'Rentals in Vietnam', vi: 'Cho thuê tại Việt Nam' },
 }
@@ -612,8 +615,8 @@ export function districtRentalsHeadline(h: HomeFacts | null | undefined): Distri
  * renders these as literal `tr()` pairs; category-text.test.tsx holds the two equal.
  */
 export const DISTRICT_RENTALS_H1: Record<DistrictRentalsHeadline, Record<PageLang, string>> = {
-  'apartments-houses': { en: 'Apartments & houses for rent in', vi: 'Cho thuê căn hộ và nhà tại' },
-  apartments: { en: 'Apartments for rent in', vi: 'Cho thuê căn hộ tại' },
+  'apartments-houses': { en: 'Apartments & houses for rent in', vi: 'Cho thuê căn hộ, chung cư và nhà tại' },
+  apartments: { en: 'Apartments for rent in', vi: 'Cho thuê căn hộ, chung cư tại' },
 }
 const DISTRICT_RENTALS_TITLE: Record<DistrictRentalsHeadline, Record<PageLang, string>> = {
   'apartments-houses': { en: 'Apartments & Houses for Rent in', vi: DISTRICT_RENTALS_H1['apartments-houses'].vi },

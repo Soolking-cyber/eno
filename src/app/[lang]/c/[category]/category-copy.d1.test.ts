@@ -61,17 +61,17 @@ describe('listsHomesOnly — an indexable page always lists at least the floor',
 describe('rentals district titles (D-a)', () => {
   it('"Apartments & Houses for Rent in District 7 (Phu My Hung), HCMC" while both are listed', () => {
     expect(districtMetadata(facts(D7_STOCK), 'en', 'eno.vn').title).toBe('Apartments & Houses for Rent in District 7 (Phu My Hung)') // over 60 with the site or the city: both go (Seobility 2026-11-23)
-    expect(districtMetadata(facts(D7_STOCK), 'vi', 'eno.vn').title).toBe('Cho thuê căn hộ và nhà tại Quận 7 (Phú Mỹ Hưng), TP.HCM')
+    expect(districtMetadata(facts(D7_STOCK), 'vi', 'eno.vn').title).toBe('Cho thuê căn hộ, chung cư và nhà tại Quận 7 (Phú Mỹ Hưng)') // over 60 with the city: it goes
   })
   it('"Apartments for Rent in …" with no house; today\'s title with no apartment', () => {
     expect(districtMetadata(facts({ 'apartment-rental': 20 }), 'en', 'eno.vn').title).toBe('Apartments for Rent in District 7 (Phu My Hung), HCMC')
-    expect(districtMetadata(facts({ 'apartment-rental': 20 }), 'vi', 'eno.vn').title).toBe('Cho thuê căn hộ tại Quận 7 (Phú Mỹ Hưng), TP.HCM | eno.vn')
+    expect(districtMetadata(facts({ 'apartment-rental': 20 }), 'vi', 'eno.vn').title).toBe('Cho thuê căn hộ, chung cư tại Quận 7 (Phú Mỹ Hưng), TP.HCM')
     expect(districtMetadata(facts({ 'room-rental': 20 }), 'en', 'eno.vn').title).toBe('Rentals in District 7 (Phu My Hung), Ho Chi Minh City')
   })
   it('names a non-curated place’s city after it, from the page’s `city` (owner 2026-11-30: "Tay Ho" never said Hanoi)', () => {
     const hanoi = { en: 'Hanoi', vi: 'Hà Nội' }
     expect(districtMetadata(facts(D7_STOCK, { inHcmc: false, city: hanoi, place: { en: 'Tay Ho', vi: 'Tây Hồ' } }), 'en', 'eno.vn').title).toBe('Apartments & Houses for Rent in Tay Ho, Hanoi | eno.vn')
-    expect(districtMetadata(facts(D7_STOCK, { inHcmc: false, city: hanoi, place: { en: 'Tay Ho', vi: 'Tây Hồ' } }), 'vi', 'eno.vn').title).toBe('Cho thuê căn hộ và nhà tại Tây Hồ, Hà Nội | eno.vn')
+    expect(districtMetadata(facts(D7_STOCK, { inHcmc: false, city: hanoi, place: { en: 'Tay Ho', vi: 'Tây Hồ' } }), 'vi', 'eno.vn').title).toBe('Cho thuê căn hộ, chung cư và nhà tại Tây Hồ, Hà Nội | eno.vn')
     // A curated HCMC district keeps its ", HCMC" whatever `city` says.
     expect(districtMetadata(facts(D7_STOCK, { inHcmc: true, city: hanoi, place: { en: 'District 1', vi: 'Quận 1' } }), 'en', 'eno.vn').title).toBe('Apartments & Houses for Rent in District 1, HCMC | eno.vn')
   })

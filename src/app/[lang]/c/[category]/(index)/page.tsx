@@ -30,6 +30,7 @@ import { modelPagesWhere } from '@/lib/model-pages'
 import { logError } from '@/lib/log'
 import { ModelPriceLinks } from '@/app/[lang]/brands/model-price-links'
 import { categoryGuidesHub, guidesForCategory } from '@/lib/category-guides'
+import { RENTAL_GUIDE_LIMIT, rentalGuides } from '@/lib/rental-guide-links'
 import { MIN_CATEGORY_LISTINGS } from '@/lib/index-floor'
 import { UNLINKED_CATEGORIES, isRetiredNavCategory } from '@/lib/retired-categories'
 import { staleBelowFloor } from '@/lib/stale-noindex'
@@ -408,7 +409,10 @@ export default async function CategoryPage({ params }: Props) {
   // empty category is a signpost to nothing, which is why it lives in the non-empty branch below.
   // ⚠️ MARKETPLACE ONLY: on eno.forum these links would promote its self-canonical COPIES of eno.vn's
   // guides before the owner decides the cross-host canonicals — /llms.txt and the footer omit them there.
-  const guides = total > 0 && !IS_SERVICES ? folderGuides(guidesForCategory(cat.slug, pageLang(lang)), lang) : []
+  // /c/rentals: the library's renting guides first, then its own hand-written ones (src/lib/rental-guide-links.ts, owner 2026-12-21).
+  const guides = total > 0 && !IS_SERVICES ? folderGuides(cat.slug === 'rentals'
+    ? rentalGuides(pageLang(lang), { handWritten: guidesForCategory(cat.slug, pageLang(lang), RENTAL_GUIDE_LIMIT) })
+    : guidesForCategory(cat.slug, pageLang(lang)), lang) : []
   // The rest of the category's guides, on the guides hub (category-guides.ts categoryGuidesHub): en|vi only, under a shown block.
   const guidesHub = guides.length > 0 && !liveFolderOf(lang) ? categoryGuidesHub(cat.slug, pageLang(lang)) : undefined
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'

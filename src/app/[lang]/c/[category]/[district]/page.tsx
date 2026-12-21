@@ -36,7 +36,9 @@ import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { HCMC_SHORT, crumbNames, districtMetadata, districtRentalsHeadline, homeFacts, linkedTier, listsHomesOnly, pageLang, rentalsPlaceLabel } from '../category-copy'
 import { AreaChipsRow } from '../(index)/area-chips-row'
 import { loadRentalCityChips } from '../category-data'
-import { DistrictHeading, DistrictLede, OtherRentalsLink, PlaceName, RentalsDistrictHeading, RentIndexLink } from '../category-text'
+import { CategoryGuides, DistrictHeading, DistrictLede, OtherRentalsLink, PlaceName, RentalsDistrictHeading, RentIndexLink } from '../category-text'
+import { guidesForCategory } from '@/lib/category-guides'
+import { RENTAL_GUIDE_LIMIT, rentalGuides } from '@/lib/rental-guide-links'
 import { notFound, permanentRedirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { pageShare } from '@/lib/site-identity'
@@ -433,6 +435,12 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // The rent block (D2): rentals, in HCMC, on the marketplace. Otherwise, or on a miss, the plain link.
   // Started before the title localisation so a cold snapshot read overlaps it (review).
   const rentP = rentals && data.inHcmc && !IS_SERVICES ? districtRent(district) : Promise.resolve(null)
+  // The renting guides (src/lib/rental-guide-links.ts, owner 2026-12-21): an HCMC district's own guides first, then the library's.
+  // HCMC only — the general guides are HCMC's — on eno.vn and in en|vi (a folder page has no Vietnamese pair to pick).
+  const hcmcRentals = rentals && total > 0 && !IS_SERVICES && !liveFolderOf(seg) && (data.inHcmc || (!!cityPage && city?.slug === HCMC_RENTAL_CITY.slug))
+  const guides = hcmcRentals
+    ? rentalGuides(lang, { district: data.inHcmc ? district : undefined, handWritten: guidesForCategory(cat.slug, lang, RENTAL_GUIDE_LIMIT) })
+    : []
   // The city pages at the floor (cached per request; [] off rentals) — the breadcrumb's city link reads it.
   const cityPagesP = city && !cityPage ? loadRentalCityChips(cat.id, cat.slug) : Promise.resolve([])
   // ⚡ PAYLOAD (speed plan item 8): /vi embeds no titleI18n (vi renders from titleVi); /en only `en` (PAGE_EMBED_LANGS).
@@ -612,6 +620,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
           <ReportNote className="mt-2 max-w-prose text-sm leading-relaxed text-body" />
         </>}
         </div>
+        <CategoryGuides guides={guides} />
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="outline" size="none" className="border-line-strong font-bold hover:bg-muted hover:text-foreground">
             <Link href={localizedHref(`/c/${cat.slug}`, seg)} className="min-h-10 px-5 text-sm">
