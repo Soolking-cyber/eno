@@ -5,7 +5,7 @@
  * As committed: FOLDER_MISSING names, in every live folder, exactly the guides with no committed translation there; each of those folder
  * URLs answers 307 to English (lang-pinned.test.ts, proxy.lang-folders.test.ts), and every other one renders its language. The English
  * and Vietnamese pages name exactly the live copies in a folder Google may index (lang-pinned.ts INDEXED_FOLDERS, owner 2026-12-21) in
- * their hreflang, and the sitemap submits those copies only; a copy in any other live folder renders, `noindex, follow`.
+ * their hreflang, and the sitemap submits those copies only; a copy in any other live folder renders, `noindex, follow` for Googlebot.
  * Live, from a FIXTURE (a temporary directory; nothing is written under src/content/i18n): a complete translation makes its folder page
  * render in that language — the English JSON swapped, the folder's chrome words, `translationOf` the English page, none of the page
  * code's blocks — named in one reciprocal hreflang set and submitted in the sitemap; an incomplete one keeps the redirect.
@@ -259,7 +259,7 @@ describe('live, from a fixture translation (nothing committed): complete renders
     expect([en.alternates?.canonical, vi.alternates?.canonical, fr.alternates?.canonical]).toEqual(['/vat-refund-phone-vietnam', '/hoan-thue-vat-mua-dien-thoai', '/fr/vat-refund-phone-vietnam'])
     expect(fr.robots).toBeUndefined() // an indexed copy's head sets no robots, as the English page's (the layout's preview directive applies)
     // The Korean copy renders (complete), but Korean is no folder Google may index: noindex, follow, its own URL as canonical, no hreflang.
-    expect(ko.robots).toEqual({ index: false, follow: true })
+    expect(ko.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
     expect(ko.alternates).toEqual({ canonical: '/ko/vat-refund-phone-vietnam' })
     // The copy's head is in its language, and so is its share card, at its own URL.
     expect(String(ko.title)).toMatch(/^ko:VAT refund on a phone in Vietnam/)

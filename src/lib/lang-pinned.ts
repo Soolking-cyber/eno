@@ -200,8 +200,10 @@ export const LIVE_FOLDERS: readonly FolderLang[] = ['ru', 'ko', 'fr', 'zh-Hans',
  * ⛔ THE RULE: add the next TWO by clicks (de, es; then hi, tr…) only once the languages here are crawled and mostly indexed — re-checked
  * in Search Console 2–4 weeks after each release. Append at the end; never reorder (folder-indexing.test.ts holds the order).
  * A LIVE FOLDER NOT HERE STILL RENDERS, for everyone, at the same URL, with its links, so its readers keep their translated pages:
- * every page of it is `noindex, follow` (lang-alternates.ts folderIndexing — ⛔ never a robots.txt block: Google must crawl a page to
- * read its noindex), no sitemap lists it, and no hreflang anywhere names it (alternateSet, hasIndexedFolderTwin).
+ * every page of it is `noindex, follow` FOR GOOGLEBOT (lang-alternates.ts folderIndexing, FOLDER_GOOGLE_NOINDEX — ⛔ never a robots.txt
+ * block: Google must crawl a page to read its noindex), no sitemap Google reads lists it, and no hreflang anywhere names it (alternateSet,
+ * hasIndexedFolderTwin). Other engines may index it (owner 2026-12-21, evening: Bing, which Copilot and ChatGPT search cite from, indexes
+ * all 23): Bing finds its pages through /sitemaps/bing-folders.xml, submitted in Bing Webmaster Tools only (sitemaps/[file]/folder.ts).
  * English and Vietnamese — the plain URLs and every `/vi…` twin — are not folders: nothing here touches them.
  * ⚠️ A SUBSET OF LIVE_FOLDERS: a code here that is not live indexes nothing (folderIndexed).
  */

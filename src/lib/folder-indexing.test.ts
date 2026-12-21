@@ -5,20 +5,24 @@ import {
   FOLDER_LANGS, INDEXED_FOLDERS, LIVE_FOLDERS, VI_PILOT_MARKETPLACE, alternateSet, folderIndexed, folderOf, folderPath, hasFolderTwin,
   hasIndexedFolderTwin, hreflangOf, indexedFolderTwins, localizedHref, pinnedRoute, viPilotFor, type FolderLang, type ViPilot,
 } from './lang-pinned'
-import { FOLDER_NOINDEX, folderIndexing, langAlternatesFor } from './lang-alternates'
+import { FOLDER_GOOGLE_NOINDEX, folderIndexing, langAlternatesFor } from './lang-alternates'
+import { SITE_ROBOTS } from './site-robots'
 import { articleFolderEntries, langUrlEntries } from './sitemap'
 import { phoneGuideAlternates } from './phone-guide-alternates'
-import { folderSitemapEntries, folderSitemapFile } from '@/app/sitemaps/[file]/folder'
+import { BING_FOLDERS_FILE, bingFolderEntries, folderSitemapEntries, folderSitemapFile } from '@/app/sitemaps/[file]/folder'
 
 /**
  * ⛔ ONLY THE TOP-CLICKED FOLDER LANGUAGES ARE OFFERED TO SEARCH (owner 2026-12-21: "index only top clicked ones translations top 3, when
- * that done top 5 etc." — lang-pinned.ts INDEXED_FOLDERS). Every other live folder still renders and links, but is `noindex, follow`,
- * in no sitemap and in no hreflang. Run on the marketplace's lists with every translation complete, so each folder has every copy and
+ * that done top 5 etc." — lang-pinned.ts INDEXED_FOLDERS). Every other live folder still renders and links, but is `noindex, follow`
+ * for Googlebot, in no sitemap Google reads and in no hreflang; other engines may index it, and Bing reads its own list of it
+ * (owner 2026-12-21, evening). Run on the marketplace's lists with every translation complete, so each folder has every copy and
  * only INDEXED_FOLDERS decides.
  */
 const MARKET: ViPilot = { ...VI_PILOT_MARKETPLACE, folderMissing: {} }
 const O = 'https://eno.vn'
 const NOT_INDEXED = LIVE_FOLDERS.filter((l) => !INDEXED_FOLDERS.includes(l))
+/** The head a folder Google may not index gets: Googlebot's noindex, the sitewide preview, nothing for any other engine. */
+const GOOGLE_ONLY = { 'max-image-preview': 'large', googleBot: { index: false, follow: true } }
 /** Every family a folder copies: the home, a category, a district, help, schools, the tools and data pages. */
 const TWIN_PATHS = ['/', '/c/rentals', '/c/rentals/district-1', '/c/furniture-appliances', '/help', '/help/help-how-to-post', '/schools', '/schools/jane-doe-123',
   '/schools/awards/2026', '/hcmc-rent-index', '/rent-affordability-calculator', '/tools', '/tools/vnd-usd-converter', '/robusta-coffee-price-vietnam']
@@ -52,7 +56,7 @@ describe('a live folder outside INDEXED_FOLDERS (Korean, and every other): still
     expect(hasIndexedFolderTwin('/c/rentals', 'ko', MARKET)).toBe(false)
   })
 
-  it('its head is noindex, follow, keeps its own canonical and everything else, and declares no hreflang', () => {
+  it('its head is noindex, follow for Googlebot alone, keeps its own canonical and everything else, and declares no hreflang', () => {
     const twin = langAlternatesFor('/c/rentals', 'ko', undefined, O, MARKET)!
     expect(twin.canonical).toBe(`${O}/ko/c/rentals`)
     const md = {
@@ -60,18 +64,27 @@ describe('a live folder outside INDEXED_FOLDERS (Korean, and every other): still
       alternates: { canonical: twin.canonical, languages: twin.languages, types: { 'text/markdown': '/x.md' } }, openGraph: { url: twin.canonical },
     }
     const out = folderIndexing('ko', md, MARKET)
-    expect(out).toEqual({ ...md, robots: { index: false, follow: true }, alternates: { canonical: `${O}/ko/c/rentals`, types: { 'text/markdown': '/x.md' } } })
-    expect(out.robots).toBe(FOLDER_NOINDEX)
+    expect(out).toEqual({ ...md, robots: GOOGLE_ONLY, alternates: { canonical: `${O}/ko/c/rentals`, types: { 'text/markdown': '/x.md' } } })
+    expect(out.robots).toBe(FOLDER_GOOGLE_NOINDEX)
     // A head without alternates, the folder spelled as a segment or as a code: the same rule.
-    expect(folderIndexing('zh-hant', { title: 't' }, MARKET)).toEqual({ title: 't', robots: { index: false, follow: true } })
-    expect(folderIndexing('zh-Hant', { title: 't' }, MARKET)).toEqual({ title: 't', robots: { index: false, follow: true } })
+    expect(folderIndexing('zh-hant', { title: 't' }, MARKET)).toEqual({ title: 't', robots: GOOGLE_ONLY })
+    expect(folderIndexing('zh-Hant', { title: 't' }, MARKET)).toEqual({ title: 't', robots: GOOGLE_ONLY })
     // A page's own noindex is never loosened (a 404's, an unlisted guide's nofollow): kept as it is, and still no hreflang.
     expect(folderIndexing('ko', { robots: { index: false } }, MARKET).robots).toEqual({ index: false })
     expect(folderIndexing('ko', { robots: { index: false, follow: false }, alternates: { canonical: '/ko/x', languages: { en: '/x' } } }, MARKET))
       .toEqual({ robots: { index: false, follow: false }, alternates: { canonical: '/ko/x' } })
     // An index rule of its own, whatever its extra keys, is replaced.
-    expect(folderIndexing('ko', { robots: { index: true, follow: true, googleBot: { index: true } } }, MARKET).robots).toEqual({ index: false, follow: true })
-    for (const l of NOT_INDEXED) expect(folderIndexing(folderOf(l), md, MARKET).robots, l).toEqual({ index: false, follow: true })
+    expect(folderIndexing('ko', { robots: { index: true, follow: true, googleBot: { index: true } } }, MARKET).robots).toEqual(GOOGLE_ONLY)
+    for (const l of NOT_INDEXED) expect(folderIndexing(folderOf(l), md, MARKET).robots, l).toEqual(GOOGLE_ONLY)
+  })
+
+  it('Google is kept out and every other engine let in: no index or follow rule for all engines, Googlebot\'s noindex, follow', () => {
+    // No `index`/`follow` key: Next writes `<meta name="robots" content="max-image-preview:large">`, so Bing (and any engine but Google)
+    // reads the default, index; Google obeys the stricter `<meta name="googlebot" content="noindex, follow">`.
+    expect(FOLDER_GOOGLE_NOINDEX).toEqual(GOOGLE_ONLY)
+    expect(FOLDER_GOOGLE_NOINDEX).not.toHaveProperty('index')
+    expect(FOLDER_GOOGLE_NOINDEX).not.toHaveProperty('follow')
+    expect(FOLDER_GOOGLE_NOINDEX['max-image-preview']).toBe(SITE_ROBOTS['max-image-preview'])
   })
 
   it('no alternate set names it: no head in any language, no sitemap entry, no article', () => {
@@ -101,6 +114,34 @@ describe('a live folder outside INDEXED_FOLDERS (Korean, and every other): still
     expect(folderSitemapFile('ko.xml', MARKET)).toBe('ko')
     expect(folderSitemapEntries(entries, 'ko', O, MARKET)).toEqual([])
     expect(folderSitemapEntries(entries, 'ru', O, MARKET).map((e) => /<loc>([^<]+)<\/loc>/.exec(e)![1])).toEqual([`${O}/ru/c/rentals`])
+  })
+
+  it('Bing\'s own list (bing-folders.xml) holds its copy of every plain URL, with the lastmod, and nothing Google may index', () => {
+    const lm = '<lastmod>2026-12-20</lastmod>'
+    const entries = [...langUrlEntries(O, '/c/rentals', lm, MARKET), ...langUrlEntries(O, '/', '', MARKET), `  <url><loc>${O}/guides/rent-prices</loc></url>\n`]
+    const locs = bingFolderEntries(entries, O, MARKET).map((e) => /<loc>([^<]+)<\/loc>/.exec(e)![1])
+    // From the plain URLs only — never from the `/vi` twin or an indexed folder's copy (those are in the entries too).
+    expect(locs).toEqual([
+      ...NOT_INDEXED.map((l) => `${O}${folderPath(l, '/c/rentals')}`),
+      ...NOT_INDEXED.map((l) => `${O}${folderPath(l, '/')}`),
+      ...NOT_INDEXED.map((l) => `${O}${folderPath(l, '/guides/rent-prices')}`),
+    ])
+    for (const l of [...INDEXED_FOLDERS, 'vi']) expect(locs.filter((u) => u.startsWith(`${O}/${l}/`) || u === `${O}/${l}`), l).toEqual([])
+    expect(bingFolderEntries(entries, O, MARKET)[0]).toBe(`  <url><loc>${O}${folderPath(NOT_INDEXED[0], '/c/rentals')}</loc>${lm}</url>\n`)
+    // A folder without its copy (FOLDER_MISSING) is left out, as its own sitemap would leave it; another host is ignored.
+    const missing: ViPilot = { ...MARKET, folderMissing: { ko: ['/c/rentals'] } }
+    expect(hasFolderTwin('/c/rentals', 'ko', missing)).toBe(false)
+    expect(bingFolderEntries(entries, O, missing).some((e) => e.includes(`${O}/ko/c/rentals<`))).toBe(false)
+    expect(bingFolderEntries(['  <url><loc>https://example.com/c/rentals</loc></url>\n'], O, MARKET)).toEqual([])
+    // With every folder indexed, Bing's list is empty: everything is in pages.xml.
+    expect(bingFolderEntries(entries, O, { ...MARKET, indexedFolders: LIVE_FOLDERS })).toEqual([])
+  })
+
+  it('Bing\'s list is named nowhere Google reads: not robots.txt, not the sitemap index', () => {
+    expect(BING_FOLDERS_FILE).toBe('bing-folders.xml')
+    expect(readFileSync('src/app/robots.txt/route.ts', 'utf8')).not.toContain('bing-folders')
+    expect(readFileSync('src/app/sitemap.xml/build.ts', 'utf8')).not.toContain('bing-folders')
+    expect(readFileSync('src/app/sitemap.xml/build.ts', 'utf8')).not.toContain('BING_FOLDERS_FILE')
   })
 })
 

@@ -219,7 +219,7 @@ describe('a page in the general guide library', () => {
 
   it('a folder copy in a folder Google may not index is noindex, follow, at its own canonical, with no hreflang; an indexed one is as before', async () => {
     const ko = await libraryGuideMetadata('rent-a-bike', 'en', 'ko')
-    expect(ko.robots).toEqual({ index: false, follow: true })
+    expect(ko.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
     expect(ko.alternates).toEqual({ canonical: '/ko/guides/rent-a-bike' })
     expect(ko.title).toBeTruthy()
     const fr = await libraryGuideMetadata('rent-a-bike', 'en', 'fr')
@@ -229,7 +229,7 @@ describe('a page in the general guide library', () => {
     expect(Object.keys(fr.alternates?.languages ?? {})).toContain('fr')
     // The hub alike.
     const hubKo = await libraryHubMetadata('en', 'ko')
-    expect(hubKo.robots).toEqual({ index: false, follow: true })
+    expect(hubKo.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
     expect(hubKo.alternates).toEqual({ canonical: '/ko/guides' })
     const hubRu = await libraryHubMetadata('en', 'ru')
     expect(hubRu.robots).toEqual({ 'max-image-preview': 'large' })

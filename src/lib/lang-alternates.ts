@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 import { alternateSet, folderIndexed, folderPath, hasFolderTwin, liveFolderOf, viTwinPath, VI_PILOT, type ViPilot } from '@/lib/lang-pinned'
 
 /**
@@ -64,12 +65,21 @@ export function langAlternatesFor(
   return { canonical, languages: set as HreflangSet }
 }
 
-/** The robots of a language-folder page Google may not index: out of the index, its links still followed (folderIndexing). */
-export const FOLDER_NOINDEX = { index: false, follow: true } as const satisfies Metadata['robots']
+/**
+ * The robots of a language-folder page Google may not index (folderIndexing): OUT OF GOOGLE'S INDEX ONLY — `googlebot: noindex, follow`
+ * — and open to every other engine (owner 2026-12-21, evening: "yes" to Google skipping these folders while Bing indexes all 23).
+ * Bing is where Copilot and ChatGPT search find their sources: in Bing's AI Performance export for 12-12..19, 78 of the 398 citations
+ * of named pages were copies in these folders (de 33, zh-hans 20, pl 15), and the plain `noindex` of that morning dropped them for
+ * Bing too. Google obeys the stricter of `robots` and `googlebot` (developers.google.com/search/docs/crawling-indexing/robots-meta-tag),
+ * so for Google nothing changes: out of its index, links followed. The sitewide large-image preview (SITE_ROBOTS) is kept: this
+ * replaces the layout's robots, as any page's own does. Bing finds these pages through /sitemaps/bing-folders.xml (sitemaps/[file]/folder.ts).
+ */
+export const FOLDER_GOOGLE_NOINDEX = { ...SITE_ROBOTS, googleBot: { index: false, follow: true } } as const satisfies Metadata['robots']
 
 /**
  * ⛔ THE LAST STEP OF EVERY LANGUAGE-FOLDER TEMPLATE'S HEAD (owner 2026-12-21; lang-pinned.ts INDEXED_FOLDERS). `lang` is the page's
- * `[lang]` segment (or a folder's code). In a live folder Google may NOT index, the page is `noindex, follow` IN PLACE OF its own
+ * `[lang]` segment (or a folder's code). In a live folder Google may NOT index, the page is `noindex, follow` FOR GOOGLEBOT ONLY
+ * (FOLDER_GOOGLE_NOINDEX: other engines may index it) IN PLACE OF its own
  * robots — unless those are a noindex already (a 404's, an unlisted guide's `nofollow`), which stay exactly as they are: this never
  * loosens a page — and declares no hreflang — no other page names it either (alternateSet) — while it KEEPS ITS CANONICAL, its own
  * folder URL, and everything else (title, description, share card, pagination, other alternates): it stays a translated page for its
@@ -80,7 +90,7 @@ export const FOLDER_NOINDEX = { index: false, follow: true } as const satisfies 
 export function folderIndexing<M extends Metadata>(lang: string, md: M, lists: ViPilot = VI_PILOT): M {
   const folder = liveFolderOf(lang, lists)
   if (!folder || folderIndexed(folder, lists)) return md
-  const robots = isNoindex(md.robots) ? md.robots : FOLDER_NOINDEX
+  const robots = isNoindex(md.robots) ? md.robots : FOLDER_GOOGLE_NOINDEX
   if (!md.alternates) return { ...md, robots }
   const alternates = { ...md.alternates }
   delete alternates.languages

@@ -1,7 +1,7 @@
 import { parseListingSitemapFile, urlsetXml, xmlResponse } from '@/lib/sitemap'
 import { NextResponse } from 'next/server'
 import { listingSitemapEntries } from './build'
-import { buildFolderSitemap, folderSitemapFile } from './folder'
+import { BING_FOLDERS_FILE, buildBingFolderSitemap, buildFolderSitemap, folderSitemapFile } from './folder'
 
 /**
  * /sitemaps/listings-<k>.xml — the k-th slice of the submitted listings (src/lib/sitemap.ts).
@@ -27,6 +27,15 @@ export async function generateStaticParams() {
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params
+  // The folders Google may not index, for Bing alone (./folder.ts BING_FOLDERS_FILE): submitted in Bing Webmaster Tools, named nowhere else.
+  if (file === BING_FOLDERS_FILE) {
+    try {
+      return xmlResponse(await buildBingFolderSitemap())
+    } catch (error) {
+      console.error(`Failed to generate sitemaps/${file} (the last good copy stays served):`, error)
+      throw error
+    }
+  }
   // A live language folder's own sitemap (./folder.ts). None while no folder is live: `ko.xml` 404s as before.
   const folder = folderSitemapFile(file)
   if (folder) {

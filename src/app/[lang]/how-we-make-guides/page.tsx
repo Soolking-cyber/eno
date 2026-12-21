@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     ...pageShare({ title, description, url: v === 'vi' ? HOW_WE_MAKE_GUIDES.vi : PATH }),
   }
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
-  // Last: a language folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  // Last: a language folder Google may not index is `noindex, follow` for Googlebot, with no hreflang (src/lib/lang-alternates.ts folderIndexing).
   return folderIndexing(lang, twin ? { ...metadata, alternates: twin } : metadata)
 }
 

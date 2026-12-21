@@ -145,7 +145,7 @@ describe('a generated tool page, in both languages', () => {
     expect(Object.keys((en.alternates as { languages: object }).languages)).toContain('ru')
     expect(Object.keys((en.alternates as { languages: object }).languages)).not.toContain('ko')
     const ko = toolPageMetadata(path, 'ko', vectors.spec)
-    expect(ko.robots).toEqual({ index: false, follow: true })
+    expect(ko.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
     expect(ko.alternates).toEqual({ canonical: `/ko${path}` })
     expect((ko.openGraph as { url?: string }).url).toBe(`/ko${path}`)
     // A calculator state in a noindex folder: the folder's rule, its own canonical kept.
