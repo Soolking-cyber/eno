@@ -5,16 +5,21 @@ import { resetVisitorEngagedForTests, useVisitorEngaged, whenVisitorEngaged } fr
 
 const pointer = (type: string, pointerType: string) => Object.assign(new Event(type), { pointerType })
 const setHidden = (hidden: boolean) => Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden })
+// The grace timer starts only once the page has loaded (readyState 'complete'). Pinned, not left to the test DOM: under a
+// loaded parallel run (bun test --parallel) it could still be loading when a test began, and four tests failed on that.
+const setReady = () => Object.defineProperty(document, 'readyState', { configurable: true, get: () => 'complete' })
 
 beforeEach(() => {
   vi.useFakeTimers()
   setHidden(false)
+  setReady()
   resetVisitorEngagedForTests()
 })
 afterEach(() => {
   cleanup()
   vi.useRealTimers()
   setHidden(false)
+  Reflect.deleteProperty(document, 'readyState') // back to the DOM's own getter
   resetVisitorEngagedForTests()
 })
 
@@ -93,6 +98,21 @@ describe('a visitor who looks and leaves pays for nothing speculative', () => {
     const then = vi.fn()
     whenVisitorEngaged(then)
     vi.advanceTimersByTime(10_200)
+    expect(then).toHaveBeenCalledTimes(1)
+  })
+
+  it('a page still loading waits: the grace starts at the load event, not before', () => {
+    Object.defineProperty(document, 'readyState', { configurable: true, get: () => 'loading' })
+    resetVisitorEngagedForTests() // re-arm on the loading page, as this script arriving before the load event would
+    const then = vi.fn()
+    whenVisitorEngaged(then)
+    vi.advanceTimersByTime(60_000)
+    expect(then).not.toHaveBeenCalled()
+    setReady()
+    window.dispatchEvent(new Event('load'))
+    vi.advanceTimersByTime(9_999)
+    expect(then).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(201)
     expect(then).toHaveBeenCalledTimes(1)
   })
 

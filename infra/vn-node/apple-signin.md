@@ -11,7 +11,7 @@ values every day) or `bash /opt/eno/app/infra/vn-node/apply-apple-signin.sh chec
 
 The plan, with every decision and its reason: `~/eno-ios-prep/siwa/plan.md` (§6 is this runbook's source). The
 tool: [`apply-apple-signin.sh`](apply-apple-signin.sh). Its tests (no box needed):
-`bunx --bun vitest run src/lib/apply-apple-signin.test.ts`.
+`bun test src/lib/apply-apple-signin.test.ts`.
 
 ## What lives where
 

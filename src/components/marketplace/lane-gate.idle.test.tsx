@@ -16,12 +16,15 @@ beforeEach(() => {
   vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} unobserve() {} })
   vi.stubGlobal('requestIdleCallback', (cb: () => void) => { idle.push(cb); return idle.length })
   vi.stubGlobal('cancelIdleCallback', () => {})
+  // The idle opening waits for the page's load (readyState 'complete'). Pinned, not left to the test DOM: under a loaded
+  // parallel run (bun test --parallel) it was still 'interactive' when the test began, and nothing was queued.
+  Object.defineProperty(document, 'readyState', { configurable: true, get: () => 'complete' })
   // jsdom lays nothing out: a lane counts as rendered unless it is marked hidden.
   vi.spyOn(Element.prototype, 'getClientRects').mockImplementation(function (this: Element) {
     return (this.hasAttribute('data-hidden') ? [] : [{}]) as unknown as DOMRectList
   })
 })
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); Reflect.deleteProperty(document, 'readyState') })
 
 function Lane({ id, hidden }: { id: string; hidden?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)

@@ -138,10 +138,11 @@ jobs:
           bun run sync:visa
           bun test ./scripts/sync-visa-pairs.test.mjs
 
-      # ⛔ ON BUN, THE RUNTIME THE SERVER RUNS ON (2026-12-21; `bun run test` = `bun --bun vitest run`). Until then the suite ran on
-      # Node and a Bun-only fault could not show: the SSRF guard did nothing on Bun (undici's Agent ignored by Bun's fetch), and a
-      # test's NODE_OPTIONS preload that blocks the network was ignored by Bun. vitest.config.ts points `undici` at the real package
-      # by path, as the server's build loads it (under Bun a bare 'undici' is Bun's built-in stand-in).
+      # ⛔ BUN'S OWN RUNNER ON THE RUNTIME THE SERVER RUNS ON (2026-12-21; `bun run test` = `bun test --parallel`, each file in a fresh
+      # global; bunfig.toml [test] preloads src/test/bun-preload.ts = what vitest.config.ts does for vitest). Before, the suite ran on
+      # Node, then vitest on Bun, and a Bun-only fault could not show: the SSRF guard did nothing on Bun (undici's Agent ignored by
+      # Bun's fetch), and Bun writes a regex literal's non-ASCII letters as \uXXXX in `.source`, which let Japanese trust claims past
+      # the concierge (vitest evaluates through vite-node, which Bun's printer never touches; `bun test` loads the file as the server does).
       - name: Test
         run: bun run test
 
@@ -263,7 +264,8 @@ jobs:
       # RACE_DB_TESTS and refuse any host that is not loopback, so they can only ever run here.
       - name: Concurrency probes (real database)
         # + the /schools read-time eligibility SQL (src/lib/schools/queries.ts), which only a real database can check.
-        run: bun --bun vitest run src/lib/core/business-verification-race.probe.test.ts src/lib/schools/queries.probe.test.ts src/app/api/schools/schools-routes.probe.test.ts
+        # --isolate: each file in a fresh global, as `bun run test` (--parallel) and vitest give; a bare `bun test` shares one.
+        run: bun test --isolate ./src/lib/core/business-verification-race.probe.test.ts ./src/lib/schools/queries.probe.test.ts ./src/app/api/schools/schools-routes.probe.test.ts
         env:
           RACE_DB_TESTS: '1'
 

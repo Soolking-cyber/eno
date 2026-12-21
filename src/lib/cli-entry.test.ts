@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { invokedDirectly } from './cli-entry'
 
 /**
@@ -48,6 +48,12 @@ describe('invokedDirectly', () => {
 
   it('reads process.argv[1] by default — which, under the test runner, is not this module', () => {
     expect(invokedDirectly(moduleUrl)).toBe(false)
-    expect(invokedDirectly(import.meta.url)).toBe(false)
+    // The default really is argv[1]: point it at the module and the same call says yes. (Not the test file itself: bun test
+    // puts the test file in argv[1], vitest does not.)
+    const saved = process.argv[1]
+    try {
+      process.argv[1] = fileURLToPath(moduleUrl)
+      expect(invokedDirectly(moduleUrl)).toBe(true)
+    } finally { process.argv[1] = saved }
   })
 })

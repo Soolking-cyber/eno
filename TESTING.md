@@ -15,7 +15,7 @@ retried, so a red result means a real regression.
    ├────────────────┤
    │ integration    │   route handlers vs a test DB             ← opt-in (see below)
    ├────────────────┤
-   │   unit (vitest)│   pure security/correctness logic         ← `bun run test`
+   │   unit         │   pure security/correctness logic         ← `bun run test`
    └────────────────┘
             ▼  many, fast, deterministic
 ```
@@ -24,7 +24,7 @@ retried, so a red result means a real regression.
 
 | Command | What it does | Needs a deploy? |
 |---|---|---|
-| `bun run test` | Unit tests (vitest), pure logic | no |
+| `bun run test` | Unit tests (`bun test --parallel`, each file in a fresh global), pure logic | no |
 | `bun run verify:offline` | Unit + `bun run typecheck` (TypeScript 7) | no |
 | `bun run verify` | Unit + typecheck + all live probes vs **https://eno.vn** | yes |
 | `bun run verify http://localhost:3000` | …against a local/preview deploy | yes |

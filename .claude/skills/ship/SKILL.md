@@ -35,7 +35,7 @@ rather than by remembering to read this file. Do not go looking for forum files 
 ```bash
 bun run typecheck     # TypeScript 7 (typescript-native), as CI
 bun run lint          # the UMBRELLA gate — runs design-lint, edition-lint and docs-lint
-bun run test           # 6,100+ unit tests, on Bun as CI; a rebase can break these while tsc stays green
+bun run test           # ~35,000 unit tests (`bun test --parallel`, ~4 min), as CI; a rebase can break these while tsc stays green
 ```
 
 ⚠️ **`bun run lint` REPLACES running the two lint scripts by hand** — it runs them plus docs-lint,

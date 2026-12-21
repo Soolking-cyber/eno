@@ -220,13 +220,15 @@ describe('the route', () => {
 
   it('a failed font read or decode is not kept: the next request reads the face again (review, codex)', async () => {
     const real = await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises')
+    // Taken BEFORE the mock: bun test patches the module object importActual returned, so `real.readFile` would be the mock.
+    const realReadFile = real.readFile
     const reads: string[] = []
     vi.doMock('node:fs/promises', () => ({
       ...real,
       // The first read hands back bytes that are no font, so the DECODE fails — inside the read's success path.
       readFile: async (path: string) => {
         reads.push(path)
-        return reads.length === 1 ? Buffer.from('not a font') : real.readFile(path)
+        return reads.length === 1 ? Buffer.from('not a font') : realReadFile(path)
       },
     }))
     vi.resetModules()

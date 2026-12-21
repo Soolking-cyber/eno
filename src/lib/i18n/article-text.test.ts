@@ -148,10 +148,12 @@ describe('the text is read from disk, and a server without it says so', () => {
     expect(await folderCopy('ru')).not.toHaveProperty('A phone title')
   })
 
+  // Reads and parses every committed translation (5,131 files, 221 MB on 2026-12-21): ~1.3 s alone, 6.5 s inside a full
+  // parallel `bun test`, past the 5 s default. Its own ceiling, so the rest keep the default.
   it('every committed file is sound', () => {
     vi.restoreAllMocks()
     expect(textProblems()).toEqual([])
-  })
+  }, 30_000)
 
   it('the build names each broken file', () => {
     const at = join(root, 'src/content/i18n')
