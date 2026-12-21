@@ -1923,6 +1923,40 @@ describe('edge Worker — the shared tier (speed loop round 3)', () => {
     expect(ops).toEqual(['put https://eno.vn/terms?__k=vi&__g=1', 'delete https://eno.vn/terms?__k=vi'])
   })
 
+  it('⛔ a gone mark that fails to write still lets the stale refresh delete the gone copy', async () => {
+    vi.stubGlobal('caches', {
+      default: {
+        match: async (req: Request) => { const r = h.store.get(req.url); return r ? r.clone() : undefined },
+        put: async (req: Request, res: Response) => {
+          if (req.url.endsWith('&__g=1')) throw new Error('quota')
+          h.store.set(req.url, res.clone())
+        },
+        delete: async (req: Request) => h.store.delete(req.url),
+      },
+    })
+    const now = Date.now()
+    await callT('/terms', { 'accept-language': 'vi' })
+    await settle()
+    expect(h.store.has('https://eno.vn/terms?__k=vi')).toBe(true)
+    vi.spyOn(Date, 'now').mockReturnValue(now + 301_000)
+    h.respond = () => ({ status: 404 })
+    expect((await callT('/terms', { 'accept-language': 'vi' })).headers.get('x-eno-cache')).toBe('STALE')
+    await settle()
+    expect(h.store.has('https://eno.vn/terms?__k=vi')).toBe(false)
+  })
+
+  it('a gone mark lives TIER_TTL (30 min), the longest a tier copy can still be served — not the 6 h stale window', async () => {
+    const now = Date.now()
+    await callT('/terms', { 'accept-language': 'vi' })
+    await settle()
+    vi.spyOn(Date, 'now').mockReturnValue(now + 301_000)
+    h.respond = () => ({ status: 404 })
+    await callT('/terms', { 'accept-language': 'vi' })
+    await settle()
+    const mark = h.store.get('https://eno.vn/terms?__k=vi&__g=1')
+    expect(mark?.headers.get('cache-control')).toBe('public, s-maxage=1800')
+  })
+
   it('a gone mark never answers a reader, and a page that comes back is stored again', async () => {
     h.store.set('https://eno.vn/terms?__k=vi&__g=1', new Response(null, { headers: { 'x-eno-stored': String(Date.now()) } }))
     const r = await callT('/terms', { 'accept-language': 'vi' })

@@ -278,10 +278,13 @@ function goneKeyFor(key) {
   return new Request(key.url + "&__g=1", { method: "GET" });
 }
 
-/** A gone mark: nothing but its age, kept as long as any tier copy can live, and purged with every stored document. */
+/**
+ * A gone mark: nothing but its age, kept exactly as long as a tier copy can still be served (TIER_TTL — the Age test refuses
+ * anything older), and purged with every stored document. Longer would only keep a page that came back away from the tier.
+ */
 function goneMark(now) {
   return new Response(null, {
-    headers: { "cache-control": `public, s-maxage=${SWR_TTL}`, "cache-tag": HTML_TAG, "x-eno-stored": String(now) },
+    headers: { "cache-control": `public, s-maxage=${TIER_TTL}`, "cache-tag": HTML_TAG, "x-eno-stored": String(now) },
   });
 }
 
@@ -1319,7 +1322,8 @@ async function handle(request, env, ctx, url) {
                * next reader here would MISS, race the tier, and be handed the same gone page again (see the header).
                */
               // The mark FIRST (gate 2026-12-21): deleted first, a reader in between would MISS and race the tier unmarked.
-              if (tierOn) await cache.put(goneKeyFor(key), goneMark(Date.now()));
+              // ⛔ A mark that fails to write must not keep the gone copy here: the delete runs whatever the put did.
+              if (tierOn) await cache.put(goneKeyFor(key), goneMark(Date.now())).catch(() => {});
               await cache.delete(key);
             }
           } catch {
