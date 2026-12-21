@@ -7,7 +7,7 @@ import { guideRelated, relatedCard } from './related'
 import { keepReading } from '@/components/marketplace/seo-article-related'
 import { topicLinks, withTopicCards, type TopicHubs } from '@/lib/topic-hubs'
 
-const now = new Date('2026-12-20T05:00:00Z')
+const now = new Date('2026-12-21T12:00:00Z') // after the 21 Dec carry: a re-approved guide's `reviewed` is its approval day
 const authored = (slug: string) => (GUIDE_CONTENT as unknown as Record<string, { related: string[] }>)[slug].related
 const cardsOf = (slug: string, lang: 'en' | 'vi') => guideRelated(slug, lang, authored(slug), now)
 /** What the page draws: the shell's own pick (seo-article.tsx). */

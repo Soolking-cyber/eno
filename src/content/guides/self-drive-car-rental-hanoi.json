@@ -6,7 +6,7 @@
   "eyebrow": "Cars and drivers",
   "intro": "Thuê xe tự lái Hà Nội means renting a car you drive yourself, booked through apps such as Mioto, 8Car and Sigo or from a local garage, usually by the 24-hour day. You need a licence that is valid in Vietnam, an ID document and a deposit or collateral. A VinFast VF 3 is among the cheapest cars listed (see the costs below). A foreign home licence on its own is not enough: under Circular 108/2026/TT-BCA you must exchange it for a Vietnamese licence, unless a treaty Vietnam has joined applies to you.",
   "keyPoints": [
-    "Day rates vary by model and by host. In December 2026, 8Car listed a 2026 **VinFast VF 3** in Ba Đình at {{vnd:450000}} a day and a 2025 VF 3 in Từ Liêm at {{vnd:500000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)).",
+    "Day rates vary by model and by host. In December 2026, 8Car listed a 2026 **VinFast VF 3** in Ba Đình at {{vnd:450000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)) and a 2025 VF 3 in Từ Liêm at {{vnd:500000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)).",
     "Fuel or charging is almost never included. You return the car at the charge or fuel level you collected it at, or you pay the owner the difference.",
     "Expect to leave a deposit or collateral. One 8Car host asks for {{vnd:15000000}} or a motorbike of equal value. Local garages quoted by VinWonders ask {{vnd:30000000-50000000}}.",
     "A foreign national licence must be exchanged for a Vietnamese licence ([Circular 108/2026/TT-BCA, Art. 18(7)](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html)). Vietnam recognises only international permits issued under the 1968 Vienna Convention.",
@@ -69,7 +69,7 @@
         },
         {
           "type": "p",
-          "text": "Yes. Holiday rates are separate from normal rates. The garage prices quoted by [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) state that they do not apply on public holidays or at Tết. Book a car for the [Tết holiday](/huong-dan/ngay-nghi-le-viet-nam-2027-tet) early, and get the holiday price in writing."
+          "text": "At Tết and on public holidays, yes: holiday rates are separate from normal rates. At weekends, it depends on the host. The garage prices quoted by [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) state that they do not apply on public holidays or at Tết. One of its daily price tables also lists a weekend surcharge of {{vnd:100000}}, written as per hour per car, so ask the host how it is charged. The two 8Car VF 3 listings in the table above mention no weekend or holiday price. Book a car for the [Tết holiday](/guides/vietnam-public-holidays-2027) early, and get the holiday or weekend price in writing."
         },
         {
           "type": "h3",
@@ -105,7 +105,7 @@
         },
         {
           "type": "p",
-          "text": "If you searched for a VinFast electric scooter (xe máy điện), this guide is not the right one. It covers cars only. Scooters and motorbikes are covered in eno.vn's guide to [renting a motorbike in Hanoi](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+          "text": "If you searched for a VinFast electric scooter (xe máy điện), this guide is not the right one. It covers cars only. Scooters and motorbikes are covered in eno.vn's guide to [renting a motorbike in Hanoi](/guides/rent-car-motorbike-hanoi)."
         }
       ]
     },
@@ -191,7 +191,7 @@
         },
         {
           "type": "p",
-          "text": "Yes, if your foreign licence is still valid and was issued by a competent authority. Article 62 of the 2024 [Law on Road Traffic Order and Safety](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-62) allows this exchange. The procedure is in Article 24 of the circular. eno.vn's guide to [international permits and licences](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) explains the steps."
+          "text": "Yes, if your foreign licence is still valid and was issued by a competent authority. Article 62 of the 2024 [Law on Road Traffic Order and Safety](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-62) allows this exchange. The procedure is in Article 24 of the circular. eno.vn's guide to [international permits and licences](/guides/international-driving-permit-vietnam) explains the steps."
         },
         {
           "type": "table",
@@ -223,7 +223,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "The rental firm does not check your licence for you",
-          "text": "An app or garage may let you rent with a licence that is not valid in Vietnam. Being able to rent does not make your licence valid. If you are stopped, you pay the fine, not the rental firm. eno.vn's guide to [car rental mistakes](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap) explains what this means for insurance."
+          "text": "An app or garage may let you rent with a licence that is not valid in Vietnam. Being able to rent does not make your licence valid. If you are stopped, you pay the fine, not the rental firm. eno.vn's guide to [car rental mistakes](/guides/renting-a-car-in-vietnam-mistakes-to-avoid) explains what this means for insurance."
         }
       ]
     },
@@ -277,8 +277,8 @@
         {
           "type": "ul",
           "items": [
-            "Motorbike and electric scooter rental in Hanoi: see [renting a motorbike in Hanoi](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi).",
-            "Renting a car in Ho Chi Minh City, with or without a driver: see [Cars and drivers](/car-rental-ho-chi-minh-city) and [self-drive or with a driver in HCMC](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm).",
+            "Motorbike and electric scooter rental in Hanoi: see [renting a motorbike in Hanoi](/guides/rent-car-motorbike-hanoi).",
+            "Renting a car in Ho Chi Minh City, with or without a driver: see [Cars and drivers](/car-rental-ho-chi-minh-city) and [self-drive or with a driver in HCMC](/guides/car-rental-with-driver-ho-chi-minh-city).",
             "Whether your travel insurance covers a rental car: only your insurer can answer that, so get its answer in writing."
           ]
         }
@@ -370,7 +370,7 @@
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners"
   ],
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "3fbd79704dabe424e8a3c411af00f893bdd5b4f55ac8249335eeca157c470d15",

@@ -302,7 +302,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn có thể thuê căn hộ dịch vụ trực tiếp từ đơn vị thương hiệu, hoặc qua các trang đăng tin nơi những tòa dịch vụ nhỏ và môi giới đăng giá theo tháng. Tìm bằng tiếng Việt với cụm \"căn hộ dịch vụ cho thuê\" sẽ ra những tin không đăng bằng tiếng Anh."
+          "text": "Bạn có thể thuê căn hộ dịch vụ trực tiếp từ thương hiệu vận hành, qua công ty môi giới, hoặc qua các trang đăng tin nơi các tòa nhà dịch vụ nhỏ và môi giới đăng giá thuê theo tháng. Tìm bằng tiếng Việt cụm \"căn hộ dịch vụ cho thuê\" sẽ ra những tin không đăng bằng tiếng Anh."
         },
         {
           "type": "table",
@@ -327,16 +327,26 @@
               "Các khoản đã gồm và tình trạng còn trống phải xác nhận với từng người đăng trong chat eno.vn"
             ],
             [
+              "Công ty môi giới là đối tác chính thức của eno.vn: [Housing Saigon](/housingsaigon) hoặc [Saigon Cribs](/saigoncribs)",
+              "Tin đăng riêng trên gian hàng eno.vn của công ty",
+              "Căn hộ và nhà ở TP. Hồ Chí Minh; Housing Saigon có cả cho thuê ngắn hạn",
+              "Giá thuê gồm những gì thì xác nhận với công ty qua chat eno.vn"
+            ],
+            [
               "Hợp đồng thuê thông thường qua chủ nhà hoặc môi giới",
-              "Giá chào thuê và tình trạng nội thất",
+              "Giá thuê chào và nội thất",
               "Thuê từ một năm trở lên với giá thấp hơn",
-              "Không có dọn dẹp, và bạn tự lo điện nước"
+              "Không có dọn dẹp, bạn tự đăng ký điện, nước, internet"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Trên eno.vn, hãy tìm trong danh mục [cho thuê](/c/rentals) với từ khóa tiếng Anh \"serviced\". Bạn cũng có thể lọc căn hộ theo loại \"Dịch vụ / mini\", loại này có thêm căn hộ mini với ít dịch vụ hoặc không có dịch vụ. Để kiểm tra căn còn trống không, hãy nhắn cho chủ nhà, môi giới hoặc đối tác trong chat eno.vn. Nút trên tin liên kết sẽ mở tin gốc trên trang nguồn. GoPlus, đối tác chính thức của eno.vn, có các căn studio và duplex 20-48 m² giá {{vnd:3400000-15000000}} một tháng trên [gian hàng](/goplus) ngày 13 tháng 12 năm 2026. Trang này ghi rằng điều khoản do GoPlus quyết định. Các đơn vị môi giới khác có bài hướng dẫn riêng: [JHouse](/huong-dan/thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan), [Housing Saigon](/huong-dan/thue-can-ho-tphcm-housing-saigon) và [Saigon Cribs](/huong-dan/saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan). Muốn so sánh rộng hơn giữa các trang, xem [các trang thuê căn hộ ở TP.HCM](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
+          "text": "Trên eno.vn, tìm trong mục [cho thuê](/c/rentals) với từ khóa \"serviced\". Bạn cũng có thể lọc căn hộ theo loại \"Serviced / mini\", loại này gồm cả căn hộ mini có ít hoặc không có dịch vụ. Để kiểm tra căn hộ còn trống hay không, hãy nhắn cho chủ nhà, môi giới hoặc đối tác qua chat eno.vn. Với tin đăng liên kết, nút bấm sẽ mở tin gốc trên trang nguồn."
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn một công ty lo việc thuê ngắn hạn, [Housing Saigon](/housingsaigon), đối tác chính thức của eno.vn, có tin cho thuê căn hộ và nhà ở TP. Hồ Chí Minh, cả ngắn hạn. [Saigon Cribs](/saigoncribs), cũng là đối tác chính thức của eno.vn, có tin cho thuê căn hộ, nhà và văn phòng ở TP. Hồ Chí Minh. Hãy hỏi một trong hai qua chat eno.vn xem căn hộ đã gồm dọn dẹp, điện và internet chưa. Hướng dẫn riêng của họ là [Housing Saigon](/huong-dan/thue-can-ho-tphcm-housing-saigon) và [Saigon Cribs](/huong-dan/saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan), [JHouse](/huong-dan/thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan) cũng có một bài. Để so sánh rộng hơn giữa các trang, xem [các trang web thuê căn hộ ở TP. Hồ Chí Minh](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
         }
       ]
     },
@@ -386,7 +396,7 @@
       "a": "Ngày 13 tháng 12 năm 2026, phần lớn tin ở TP.HCM trên eno.vn có chữ \"serviced\" nằm ở Quận 2 (chủ yếu Thảo Điền và An Khánh), Bình Thạnh, Quận 1 và Quận 3. Phú Nhuận, Quận 4 và Quận 10 có ít hơn. Để tìm, hãy tìm trong danh mục cho thuê trên eno.vn với từ khóa tiếng Anh \"serviced\", rồi nhắn cho người đăng hỏi căn còn trống không."
     },
     {
-      "q": "Căn hộ dịch vụ cho thuê nghĩa là gì?",
+      "q": "Căn hộ dịch vụ cho thuê là gì?",
       "a": "Căn hộ dịch vụ cho thuê là cách gọi tiếng Việt của căn hộ dịch vụ dành cho thuê. Đó là căn hộ có nội thất, do đơn vị vận hành lo dọn dẹp và các dịch vụ khác cùng với giá thuê. Tìm bằng cụm tiếng Việt này sẽ ra cả những tin không đăng bằng tiếng Anh. Các khoản đã gồm khác nhau tùy tòa, nên hãy hỏi từng chủ nhà giá thuê gồm những gì, nhất là điện, nước, internet và tần suất dọn phòng."
     }
   ],
@@ -422,7 +432,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "5fe83c61dce0cafe0e603b49ed658e07646a5b31a0bdeaabef7c0e4d7b446465",

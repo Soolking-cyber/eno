@@ -1,8 +1,8 @@
 {
   "slug": "o-to-luot-sai-gon-used-cars-ho-chi-minh-city",
   "title": "Ô Tô Lướt Sài Gòn: used cars in HCMC, prices and papers",
-  "description": "What Ô Tô Lướt Sài Gòn sells in District 12, its price range, checks and test drives, what bao tên covers, loans and deposits, and what a foreign buyer needs.",
-  "h1": "Ô Tô Lướt Sài Gòn: buying a used car in Ho Chi Minh City, from prices to sang tên",
+  "description": "What Ô Tô Lướt Sài Gòn sells in District 12, prices, checks, test drives, what a transfer-included price (bao tên) covers, loans, deposits, what foreigners need.",
+  "h1": "Ô Tô Lướt Sài Gòn: buying a used car in Ho Chi Minh City, from prices to the name transfer",
   "eyebrow": "Used cars in HCMC",
   "intro": "Ô Tô Lướt Sài Gòn is a used-car showroom in District 12, Ho Chi Minh City, and an official eno.vn partner. On 7 December 2026 its eno.vn shop listed 49 cars built from 2018 to 2026. Most are 7-seat Toyota, Mitsubishi and Suzuki models, and three are VinFast electric cars. In most listings (39 of 49), the price includes the transfer of ownership (bao tên). They also say you can test-drive a car first, and pay in cash, by transfer or with a bank loan. The showroom is open from 7:30 to 19:00 every day.",
   "keyPoints": [
@@ -156,7 +156,7 @@
     },
     {
       "id": "bao-ten-and-sang-ten",
-      "title": "What does bao tên mean, and how does sang tên work in TP HCM?",
+      "title": "What does “bao tên” mean, and how does the name transfer work in TP HCM?",
       "blocks": [
         {
           "type": "p",
@@ -288,7 +288,7 @@
       "a": "Ho Chi Minh City has many used-car showrooms and private sellers. One of them is Ô Tô Lướt Sài Gòn, a showroom in District 12 and an official eno.vn partner. On 7 December 2026, the Ô Tô Lướt Sài Gòn shop on eno.vn listed 49 cars built from 2018 to 2026. Most were Toyota, Mitsubishi and Suzuki 7-seaters. Other dealers and private sellers list cars in the Vehicles category on eno.vn."
     },
     {
-      "q": "What does bao tên mean when buying a used car?",
+      "q": "What does “bao tên” mean when buying a used car?",
       "a": "When a used car's price is bao tên, the seller arranges the transfer of the registration into the buyer's name (sang tên), and that cost is included in the asking price. On 7 December 2026, 39 of Ô Tô Lướt Sài Gòn's 49 listings on eno.vn said the price is bao tên, so check each listing or ask the showroom. Those listings say the showroom handles the transfer, the notarisation and the registration. Ask for a written list of the costs bao tên covers."
     },
     {
@@ -296,7 +296,7 @@
       "a": "Yes, a foreigner can buy a car in Ho Chi Minh City and register it in their own name. Circular 79/2024/TT-BCA is the Ministry of Public Security's circular on vehicle registration, and it lists separate owner documents for foreigners. Before paying a deposit, ask the showroom or the registration office which documents you need. To drive the car, a foreigner also needs a licence that is valid in Vietnam."
     },
     {
-      "q": "How long does sang tên take for a car in TP HCM?",
+      "q": "How long does the name transfer (sang tên) take for a car in TP HCM?",
       "a": "Under Circular 79/2024/TT-BCA, the registration office issues a new car registration certificate within 2 working days of receiving a complete and valid file. Where a fee applies, those 2 days start once the fee is paid. The previous owner must start the recall of the old registration within 30 days of the day the transfer papers are made. A showroom that sells cars bao tên handles these steps for the buyer."
     },
     {
@@ -334,7 +334,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "b5d2248f4568bb753bcadf53ed0d90120eb6def10f6877e80294a1818f57e10c",

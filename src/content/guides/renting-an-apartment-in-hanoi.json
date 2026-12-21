@@ -186,7 +186,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Most Hanoi rentals are listed on Vietnamese property sites, by agents and by partners on classifieds sites. Listings are in đồng, and many are in Vietnamese only. You need to visit before you pay anything. eno.vn lists Hanoi homes from GoPlus, an official eno.vn partner. Its storefront is [GoPlus](/goplus), and you can ask GoPlus in eno.vn chat whether a home is still free."
+          "text": "Most Hanoi rentals are listed on Vietnamese property sites, by agents and by partners on classifieds sites. Listings are in đồng, and many are in Vietnamese only. You need to visit before you pay anything. eno.vn lists Hanoi homes from Alpha Housing, an official eno.vn partner with apartments and houses to rent, mostly in Hanoi. Its storefront is [Alpha Housing](/alphahousing), and you can ask Alpha Housing in eno.vn chat whether a home is still free."
         },
         {
           "type": "ul",
@@ -303,7 +303,7 @@
       "a": "Few Hanoi apartments have central heating. Most rely on two-way air conditioners (điều hòa hai chiều) that can heat as well as cool, plus a water heater in the bathroom. At a viewing, switch an air conditioner to heating mode and check that it warms the room. Also check windows for draughts, because Hanoi's winter mornings and nights are cold."
     },
     {
-      "q": "What is nồm in Hanoi and how does it affect a rental?",
+      "q": "What is Hanoi's damp season (“nồm”), and how does it affect a rental?",
       "a": "Nồm is Hanoi's damp spell, usually from mid-February to early April. Humidity often passes 80% and sometimes 90%, and water condenses on floors, walls and mirrors, according to VTC News, citing the Hydrometeorological Agency. At a viewing, look for mould and peeling paint, and ask whether a dehumidifier is included. Ground-floor rooms and lane houses are affected most."
     },
     {
@@ -356,7 +356,7 @@
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-01",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "76c1fbbb77639d1d719364c8f45a67de4dfd9d577064721cdf8a25271e28b5c3",

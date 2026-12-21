@@ -4,7 +4,7 @@
   "description": "Ngân sách tầm trung thuê được căn hộ ở quận nào ngày 20 tháng 12 năm 2026, luật và nội quy nói gì về thú cưng, ghi gì vào hợp đồng và tiền cọc.",
   "h1": "Thuê căn hộ cho nuôi thú cưng ở TP. Hồ Chí Minh với ngân sách tầm trung",
   "eyebrow": "Thuê nhà ở Sài Gòn",
-  "intro": "Ngày 20 tháng 12 năm 2026, eno.vn Rent Index cho thấy giá thuê trung vị căn hộ một phòng ngủ nằm trong mức ngân sách đó ở Bình Thạnh, Phú Nhuận, Tân Bình, Gò Vấp và bốn khu vực khác; hãy hỏi về thú cưng trước và yêu cầu ghi sự cho phép vào hợp đồng. Luật Việt Nam không cấm nuôi chó, mèo trong căn hộ. Với chung cư, nội quy từng tòa nhà quyết định; với nhà riêng, chủ nhà quyết định. Ít tin đăng nêu chính sách thú cưng, nên muốn tìm căn hộ cho nuôi thú cưng, hãy hỏi từng chủ nhà thay vì dùng bộ lọc.",
+  "intro": "Ngày 20 tháng 12 năm 2026, eno.vn Rent Index cho thấy giá thuê trung vị căn một phòng ngủ ở tám khu vực, gồm cả Bình Thạnh và Tân Bình, nằm trong ngân sách ở phần ý chính; hãy hỏi về thú cưng trước và ghi sự cho phép vào hợp đồng. Pháp luật Việt Nam không cấm nuôi chó, mèo trong căn hộ. Nội quy mỗi tòa nhà quyết định với chung cư, chủ nhà quyết định với nhà riêng. Ít tin đăng ghi chính sách thú cưng, nên muốn tìm căn hộ cho nuôi thú cưng, hãy hỏi từng chủ nhà thay vì dùng bộ lọc.",
   "keyPoints": [
     "Ngày 20 tháng 12 năm 2026, [eno.vn Rent Index](/hcmc-rent-index) ghi nhận giá chào thuê trung vị căn hộ một phòng ngủ dưới {{vnd:12000000}} ở Gò Vấp, Nhà Bè, Tân Bình, Phú Nhuận, Quận 5, Quận 10, Quận 3 và Bình Thạnh. Ở Quận 1, Quận 2 và TP. Thủ Đức, mức này cao gấp khoảng hai lần.",
     "[Luật Nhà ở 2023](https://voh.com.vn/xa-hoi/6-hanh-vi-bi-nghiem-cam-trong-quan-ly-su-dung-nha-chung-cu-636748.html) cấm chăn, thả hoặc giết mổ gia súc, gia cầm trong nhà chung cư. Luật không nêu tên chó hay mèo, nên nội quy từng tòa nhà sẽ quyết định.",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ngày 20 tháng 12 năm 2026, ngân sách {{vnd:12000000}} mỗi tháng đủ cho giá chào thuê trung vị căn hộ một phòng ngủ ở tám khu vực của TP. Hồ Chí Minh. Ngân sách này đủ thuê căn studio ở mức trung vị tại mọi quận mà [eno.vn Rent Index](/hcmc-rent-index) có số liệu. Nhưng nó không đủ cho căn một phòng ngủ ở mức trung vị tại Quận 1, Quận 2, TP. Thủ Đức hay Quận 4. Ở những nơi này, số tiền đó chỉ thuê được studio, hoặc căn một phòng ngủ thuộc nhóm giá thấp hơn mặt bằng chung."
+          "text": "Ngày 20 tháng 12 năm 2026, ngân sách {{vnd:12000000}} mỗi tháng đủ cho giá chào thuê trung vị căn một phòng ngủ ở tám khu vực của TP. Hồ Chí Minh. Ngân sách này cũng đủ cho căn studio trung vị ở mọi quận có số liệu studio trong [eno.vn Rent Index](/hcmc-rent-index). Nhưng nó không đủ cho căn một phòng ngủ trung vị ở Quận 1, Quận 2, TP. Thủ Đức hay Quận 4. Ở những khu vực đó, số tiền này chỉ thuê được căn studio, hoặc căn một phòng ngủ có giá dưới mức giữa thị trường."
         },
         {
           "type": "table",
@@ -212,7 +212,7 @@
         },
         {
           "type": "p",
-          "text": "Nếu bạn ở được căn studio, hãy xem [căn hộ studio là gì](/huong-dan/can-ho-studio-la-gi-dien-tich-gia-thue) trước khi loại bỏ lựa chọn này. Đây là loại có giá thấp nhất theo chỉ số ở mọi quận vào ngày 20 tháng 12 năm 2026. Mèo sống trong studio dễ hơn nhiều so với chó lớn."
+          "text": "Nếu bạn có thể ở căn studio, hãy xem [căn hộ studio là gì](/huong-dan/can-ho-studio-la-gi-dien-tich-gia-thue) trước khi gạt bỏ lựa chọn này. Đây là loại căn mà chỉ số định giá thấp nhất ở mọi quận có số liệu studio vào ngày 20 tháng 12 năm 2026. Một chú mèo sống trong căn studio dễ dàng hơn nhiều so với một chú chó lớn."
         },
         {
           "type": "callout",
@@ -362,7 +362,7 @@
     },
     {
       "q": "Giá thuê nhà ở Sài Gòn mỗi tháng là bao nhiêu?",
-      "a": "Giá thuê hằng tháng ở Sài Gòn phụ thuộc nhiều vào quận. Ngày 20 tháng 12 năm 2026, eno.vn Rent Index ghi nhận giá chào thuê trung vị căn một phòng ngủ thấp nhất ở Gò Vấp, Nhà Bè và Tân Bình. Cao nhất là Quận 2, TP. Thủ Đức và Quận 1, gấp hơn hai lần mức trung vị toàn thành phố. Studio là loại rẻ nhất ở mọi quận có số liệu. Bảng theo quận trong hướng dẫn này có các mức giá cụ thể."
+      "a": "Giá thuê hằng tháng ở Sài Gòn phụ thuộc rất nhiều vào quận. Ngày 20 tháng 12 năm 2026, eno.vn Rent Index cho thấy giá chào thuê trung vị căn một phòng ngủ thấp nhất ở Gò Vấp, Nhà Bè và Tân Bình. Cao nhất là Quận 2, TP. Thủ Đức và Quận 1, gấp hơn hai lần mức trung vị toàn thành phố. Studio là loại căn rẻ nhất ở mọi quận có số liệu studio. Bảng theo quận trong hướng dẫn này ghi rõ các mức giá."
     },
     {
       "q": "Nuôi chó, mèo trong căn hộ ở Việt Nam có hợp pháp không?",
@@ -433,7 +433,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "442f6ae4be47691c25b04739f273f570a8fbf5e9dfcf90d6e3ffbc7f09e0dd0c",

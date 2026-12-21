@@ -64,6 +64,10 @@
         },
         {
           "type": "p",
+          "text": "Two official eno.vn partners list phones on eno.vn: [Điện Thoại Vui](/sellers/cmtr9qva90000glq44fkjs18b) lists phones and tablets, and [HAGA Smartech](/hagasmartech) lists phones and laptops. You can message either of them in eno.vn chat to ask about a model."
+        },
+        {
+          "type": "p",
           "text": "For second-hand phones and other electronics, people post on eno.vn's [electronics listings](/c/electronics). The same page works when you sell your phone before you leave. See [selling up before you leave Vietnam](/selling-up-before-you-leave-vietnam)."
         }
       ]
@@ -170,7 +174,7 @@
         },
         {
           "type": "p",
-          "text": "Prices for the same model differ between chains, sometimes by more than {{vnd:1000000}}, so compare at least two before you buy. A budget phone from Thế Giới Di Động comes without a charger. The Galaxy A18 box holds only a USB-C cable and a SIM tool. For the cheapest phones that still work on today's network, see eno.vn's guide to the [cheapest phone in Vietnam](/guides/cheapest-phone-in-vietnam)."
+          "text": "Prices for the same model differ between chains, sometimes by more than {{vnd:1000000}}, so compare at least two before you buy. A budget phone from Thế Giới Di Động comes without a charger. The Galaxy A18 box holds only a USB-C cable and a SIM tool. Budget models and the 4G rules for them are covered in the guide to the [cheapest phone in Vietnam](/guides/cheapest-phone-in-vietnam)."
         }
       ]
     },
@@ -194,7 +198,7 @@
         },
         {
           "type": "p",
-          "text": "Whether an iPhone costs less in Vietnam than at home depends on your home price and on whether you can claim the VAT refund when you leave. eno.vn's guide [is it cheaper to buy an iPhone in Vietnam?](/guides/is-it-cheaper-to-buy-iphone-in-vietnam) compares the two."
+          "text": "Whether an iPhone costs less in Vietnam than at home depends on your home price and on whether you can claim the VAT refund when you leave. The guide [is it cheaper to buy an iPhone in Vietnam?](/guides/is-it-cheaper-to-buy-iphone-in-vietnam) compares the two."
         }
       ]
     },
@@ -302,6 +306,10 @@
         {
           "type": "p",
           "text": "Changing your mind costs money. The same policy charges 20% of the invoice value to return a phone for a refund in the first month, plus deductions for a missing box or accessories. Store policies differ between chains, so ask before you pay and keep the invoice."
+        },
+        {
+          "type": "p",
+          "text": "For a phone that is out of warranty, or a xách tay phone that no Vietnamese scheme covers, [HAGA Smartech](/hagasmartech), an official eno.vn partner, repairs iPhones, Samsung phones and MacBooks."
         }
       ]
     },
@@ -353,7 +361,7 @@
       "a": "VN/A at the end of an iPhone's model code means the iPhone was made for official sale in Vietnam. The code is under Settings, General, About. FPT Shop says the iPhones it sells as an authorised Apple dealer carry the VN/A code and Apple-standard warranty. An iPhone with a different code sold in Vietnam is usually an import (xách tay) and is not covered by Vietnamese store warranty schemes."
     },
     {
-      "q": "Should I buy a xách tay phone in Vietnam?",
+      "q": "Should I buy a grey-import (xách tay) phone in Vietnam?",
       "a": "A xách tay phone in Vietnam is a handset imported outside official channels. It can be cheaper or a model not sold locally, but it has no Vietnamese manufacturer warranty. Since 2G ended in September 2026, these phones are also the most likely to lose calls. If you still buy one, insert your own SIM, switch on VoLTE and make and receive a real call before paying."
     },
     {
@@ -444,7 +452,7 @@
     "banking-and-sending-money-home-from-vietnam",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-22",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "047584c39a716cdfc7397867416fd488cab5e01a440b2fbc1ffc8fd259c1fc4b",

@@ -268,7 +268,7 @@
         },
         {
           "type": "p",
-          "text": "Two things in this table match the Mordor estimates above. Seven-seat MPVs such as the Avanza, Veloz, Xpander, Ertiga and XL7 make up much of the list. Several cars are under three years old. Check the [car listings on eno.vn](/c/vehicles) for what is there today, because asking prices and stock change week by week."
+          "text": "Two things in this table match the Mordor estimates above. Seven-seat MPVs such as the Avanza, Xpander, Ertiga and Stargazer make up much of the list. Several cars are under three years old. Check the [car listings on eno.vn](/c/vehicles) for what is there today, because asking prices and stock change week by week."
         },
         {
           "type": "p",
@@ -387,7 +387,7 @@
             },
             {
               "title": "Report the sale",
-              "text": "After the sale, declare it in the VNeTraffic app. On 15 December 2026 the Traffic Police Department urged sellers to do this promptly, as reported by [Tiền Phong](https://tienphong.vn/ban-xe-chua-sang-ten-xu-ly-phat-nguoi-the-nao-post1903226.tpo)."
+              "text": "After the sale, declare it in the VNeTraffic app. On 15 December 2026 the Traffic Police Department urged sellers to do this promptly, as reported by [Tiền Phong](https://tienphong.vn/ban-xe-chua-sang-ten-xu-ly-phat-nguoi-the-nao-post1903226.tpo). Declaring the sale in the app is not enough. Under Circular 79/2024/TT-BCA, you must also cancel the car's registration (thu hồi) within 30 days of signing the transfer papers, according to [Luật sư Việt Nam](https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html) (3 October 2026). Keep the registration certificate and the plates, do not give them to the buyer, and hand them in when you cancel the registration. Until that is done, you stay responsible as the car's owner. If you are leaving Vietnam, do it before you leave the country."
             }
           ]
         },
@@ -442,7 +442,7 @@
     },
     {
       "q": "I'm leaving Vietnam in two months. How do I sell my car so I'm not blamed for fines afterwards?",
-      "a": "To sell a car in Vietnam safely before leaving, list it early and price it against similar cars of the same year and mileage. Once the sale is done, declare it in the VNeTraffic app. On 15 December 2026, Vietnam's Traffic Police Department urged sellers to do this promptly. Camera fines are sent first to the registered owner, so the sale should be on record before you leave."
+      "a": "To sell a car in Vietnam safely before leaving, list it early and price it against similar cars of the same year and mileage. Once the sale is done, declare it in the VNeTraffic app. Declaring is not enough: under Circular 79/2024/TT-BCA the seller must also cancel the registration within 30 days of signing the transfer papers, handing in the certificate and plates then. Until then the seller stays responsible as owner, and camera fines go first to the registered owner, so finish both before leaving Vietnam."
     },
     {
       "q": "I've just moved to Ho Chi Minh City. Is a used car a good idea or should I buy new?",
@@ -489,6 +489,11 @@
       "title": "Bán xe chưa sang tên, xử lý phạt nguội thế nào?",
       "publisher": "Tiền Phong",
       "url": "https://tienphong.vn/ban-xe-chua-sang-ten-xu-ly-phat-nguoi-the-nao-post1903226.tpo"
+    },
+    {
+      "title": "Các quy định về mua bán, cho tặng xe cũ mà người dân cần lưu ý",
+      "publisher": "Tạp chí điện tử Luật sư Việt Nam",
+      "url": "https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html"
     }
   ],
   "related": [
@@ -496,7 +501,7 @@
     "leaving-vietnam-checklist-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "90994666451b7be9b3d79edc64860c22b2372a40716acdb0376672b29b750061",

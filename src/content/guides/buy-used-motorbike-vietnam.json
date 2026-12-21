@@ -167,7 +167,7 @@
     },
     {
       "id": "sang-ten-xe-may-step-by-step",
-      "title": "Sang tên xe máy: how the name transfer works step by step",
+      "title": "How the name transfer (sang tên xe máy) works, step by step",
       "blocks": [
         {
           "type": "p",
@@ -283,7 +283,7 @@
       "a": "To buy a used motorbike in Vietnam, you need the registration card in the seller's name, the seller's ID and a signed transfer document. The frame number, engine number and plate on the registration card must match the bike. Under Circular 79/2024/TT-BCA, the seller keeps the card and plate and must apply to cancel the registration within 30 days. You then register the bike in your own name."
     },
     {
-      "q": "Thủ tục sang tên xe máy không cần chủ cũ: how does it work?",
+      "q": "Can you transfer a motorbike without the previous owner (sang tên xe máy không cần chủ cũ)?",
       "a": "Sang tên xe máy without the previous owner works under Article 32 of Circular 79/2024/TT-BCA. The person using the bike applies to the registration office that holds the file. The office records a violation against the registered owner and issues a 30-day slip for using the bike. It then notifies the owner and checks the stolen-vehicle records. If nobody disputes the claim, it issues a revocation certificate after 30 days. The buyer then registers the bike in their own name."
     },
     {
@@ -351,7 +351,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-13",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "f05facb4ce649b2b50cb01fdc22bc6866ec9c43d2657db32f997de796cbbee98",

@@ -1,10 +1,10 @@
 {
   "slug": "how-to-find-an-apartment-in-ho-chi-minh-city",
-  "title": "Chung cư rentals in Ho Chi Minh City: find an apartment",
-  "description": "Median chung cư asking rents by HCMC district on 26 November 2026, how to filter by area and price, Binh Thanh and Hoc Mon, old blocks and the lease.",
-  "h1": "Chung cư rentals in Ho Chi Minh City: prices by area and how to find a flat that is still available",
+  "title": "Apartment rentals in Ho Chi Minh City: how to find one",
+  "description": "Median apartment asking rents by HCMC district on 26 November 2026, how to filter by area and price, Binh Thanh and Hoc Mon, old blocks and the lease.",
+  "h1": "Apartment rentals in Ho Chi Minh City: prices by area and how to find a flat that is still available",
   "eyebrow": "Renting in Saigon",
-  "intro": "To rent a chung cư in Ho Chi Minh City, filter listings by area and price, compare with the eno.vn Rent Index of 26 November 2026, then message the landlord to confirm the flat is still available before viewing. Rents vary widely by area: Binh Tan, Hoc Mon, Nha Be and Binh Chanh were the cheapest that day, District 2 and District 1 the dearest. A lease must be in writing but need not be notarised.",
+  "intro": "To rent an apartment in Ho Chi Minh City, filter listings by area and price, compare with the eno.vn Rent Index of 26 November 2026, then message the landlord to confirm the flat is still available before viewing. Rents vary widely by area: Binh Tan, Hoc Mon, Nha Be and Binh Chanh were the cheapest that day, District 2 and District 1 the dearest. A lease must be in writing but need not be notarised.",
   "keyPoints": [
     "On 26 November 2026 the eno.vn Rent Index put the median asking rent for a one-bedroom apartment at {{vnd:6600000}} a month in Go Vap, {{vnd:9000000}} in Binh Thanh and {{vnd:23000000}} in District 1.",
     "The Rent Index measures **asking rents** on homes listed on eno.vn, not signed leases, so treat its medians as a starting point for negotiating.",
@@ -15,11 +15,11 @@
   "sections": [
     {
       "id": "how-much-does-a-chung-cu-cost-to-rent",
-      "title": "How much does it cost to rent a chung cư in Ho Chi Minh City?",
+      "title": "How much does it cost to rent an apartment in Ho Chi Minh City?",
       "blocks": [
         {
           "type": "p",
-          "text": "On 26 November 2026 the eno.vn Rent Index put median asking rents for apartments between {{vnd:3000000}} a month in Binh Tan and {{vnd:33500000}} in District 2. What you pay within an area depends mostly on size and number of bedrooms. A chung cư is an apartment building, and a căn hộ is a flat inside one. Both words appear in Vietnamese listings."
+          "text": "On 26 November 2026 the eno.vn Rent Index put median asking rents for apartments between {{vnd:3000000}} a month in Binh Tan and {{vnd:33500000}} in District 2. What you pay within an area depends mostly on size and number of bedrooms. An apartment block is called a chung cư in Vietnamese, and a flat inside one is a căn hộ. Both words appear in Vietnamese listings."
         },
         {
           "type": "p",
@@ -216,7 +216,7 @@
             },
             {
               "title": "Message before you travel",
-              "text": "Ask the landlord, agent or partner in eno.vn chat whether the flat is still available before you go to see it. Listings from [GoPlus](/goplus), an official eno.vn partner, are answered by GoPlus itself in eno.vn chat. A linked listing's button opens the original posting on its source site."
+              "text": "Ask the landlord, agent or partner in eno.vn chat whether the flat is still available before you go to see it. Listings from [Housing Saigon](/housingsaigon), an official eno.vn partner, are answered by Housing Saigon itself in eno.vn chat. A linked listing's button opens the original posting on its source site."
             },
             {
               "title": "View the flat and sign",
@@ -308,7 +308,7 @@
     },
     {
       "id": "renting-an-old-chung-cu",
-      "title": "Should you rent in an old chung cư (chung cư cũ)?",
+      "title": "Should you rent in an old apartment block (chung cư cũ)?",
       "blocks": [
         {
           "type": "p",
@@ -341,7 +341,7 @@
     },
     {
       "id": "what-a-chung-cu-lease-needs",
-      "title": "What does a chung cư lease need?",
+      "title": "What does an apartment lease need?",
       "blocks": [
         {
           "type": "p",
@@ -380,7 +380,7 @@
           "items": [
             "Renting in Hanoi, including searches for apartments by Ho Tay (West Lake), which is in Hanoi, not Ho Chi Minh City. See [apartments for rent in Tay Ho](/guides/apartment-for-rent-in-tay-ho).",
             "Letting your own flat, which is the landlord's side. See [rent your apartment to foreigners in Ho Chi Minh City](/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city).",
-            "Buying a chung cư. A sale contract must be notarised when you buy from an individual, but not when you buy from a developer, and buying follows different rules from a lease.",
+            "Buying an apartment. A sale contract must be notarised when you buy from an individual, but not when you buy from a developer, and buying follows different rules from a lease.",
             "Rents in the areas that were Binh Duong and Ba Ria-Vung Tau, which the 26 November 2026 Rent Index did not include."
           ]
         }
@@ -418,7 +418,7 @@
     },
     {
       "q": "How do I check an apartment is still available before viewing?",
-      "a": "To check that an apartment in Ho Chi Minh City is still available, message the landlord, agent or partner in eno.vn chat before going to the viewing. GoPlus, an official eno.vn partner, answers its own listings directly in eno.vn chat. Asking first matters most for flats far out, such as in Hoc Mon or Thu Duc, because a well-priced flat can be let before its listing comes down."
+      "a": "To check that an apartment in Ho Chi Minh City is still available, message the landlord, agent or partner in eno.vn chat before going to the viewing. Housing Saigon, an official eno.vn partner, answers its own listings directly in eno.vn chat. Asking first matters most for flats far out, such as in Hoc Mon or Thu Duc, because a well-priced flat can be let before its listing comes down."
     }
   ],
   "sources": [
@@ -448,7 +448,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "8ba083faa02da577b397ae112970c2370ea5d2c5bc1d5de286a6373066a697c0",

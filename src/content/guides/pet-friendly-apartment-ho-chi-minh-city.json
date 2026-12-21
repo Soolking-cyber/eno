@@ -4,7 +4,7 @@
   "description": "Where a mid-range budget rents a flat by district on 20 Dec 2026, what the law and building rules say about pets, and what to put in the lease and deposit.",
   "h1": "Renting a pet-friendly apartment in Ho Chi Minh City on a mid-range budget",
   "eyebrow": "Renting in Saigon",
-  "intro": "On 20 December 2026 the eno.vn Rent Index put the median one-bedroom within that budget in Binh Thanh, Phu Nhuan, Tan Binh, Go Vap and four other areas; ask about pets first and get permission written into the lease. Vietnamese law does not ban dogs or cats in apartments. Each building's house rules decide for a tower, and the landlord decides for a house. Few listings state a pet policy, so you find a pet-friendly flat by asking every landlord, not by filtering.",
+  "intro": "On 20 December 2026 the eno.vn Rent Index put the median one-bedroom in eight areas, including Binh Thanh and Tan Binh, within the budget set out in the key points; ask about pets first and get permission in the lease. Vietnamese law does not ban dogs or cats in apartments. Each building's house rules decide for a tower, and the landlord decides for a house. Few listings state a pet policy, so you find a pet-friendly flat by asking every landlord, not by filtering.",
   "keyPoints": [
     "On 20 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median one-bedroom asking rent under {{vnd:12000000}} in Go Vap, Nha Be, Tan Binh, Phu Nhuan, District 5, District 10, District 3 and Binh Thanh. In District 1, District 2 and Thu Duc City it was about twice that.",
     "The [Housing Law 2023](https://voh.com.vn/xa-hoi/6-hanh-vi-bi-nghiem-cam-trong-quan-ly-su-dung-nha-chung-cu-636748.html) bans grazing, letting loose or slaughtering livestock and poultry in apartment buildings. It does not name dogs or cats, so each building's house rules decide.",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 20 December 2026, a budget of {{vnd:12000000}} a month covered the median one-bedroom asking rent in eight areas of Ho Chi Minh City. It covered the median studio in every district the [eno.vn Rent Index](/hcmc-rent-index) reported. It did not cover the median one-bedroom in District 1, District 2, Thu Duc City or District 4. In those areas the budget buys a studio, or a one-bedroom below the middle of the market."
+          "text": "On 20 December 2026, a budget of {{vnd:12000000}} a month covered the median one-bedroom asking rent in eight areas of Ho Chi Minh City. It covered the median studio in every district with a studio figure in the [eno.vn Rent Index](/hcmc-rent-index). It did not cover the median one-bedroom in District 1, District 2, Thu Duc City or District 4. In those areas the budget buys a studio, or a one-bedroom below the middle of the market."
         },
         {
           "type": "table",
@@ -212,7 +212,7 @@
         },
         {
           "type": "p",
-          "text": "If you can live with a studio, see [what a studio apartment is](/guides/studio-apartment) before you rule one out. It is the type the index priced lowest in every district on 20 December 2026. A cat copes with a studio far better than a large dog does."
+          "text": "If you can live with a studio, see [what a studio apartment is](/guides/studio-apartment) before you rule one out. It is the type the index priced lowest in every district with a studio figure on 20 December 2026. A cat copes with a studio far better than a large dog does."
         },
         {
           "type": "callout",
@@ -362,7 +362,7 @@
     },
     {
       "q": "How much is monthly rent in Saigon?",
-      "a": "Monthly rent in Saigon depends heavily on the district. On 20 December 2026 the eno.vn Rent Index put median one-bedroom asking rents lowest in Go Vap, Nha Be and Tan Binh. They were highest in District 2, Thu Duc City and District 1, at more than double the city-wide median. Studios were the cheapest type in every district with a figure. The district table in this guide gives the amounts."
+      "a": "Monthly rent in Saigon depends heavily on the district. On 20 December 2026 the eno.vn Rent Index put median one-bedroom asking rents lowest in Go Vap, Nha Be and Tan Binh. They were highest in District 2, Thu Duc City and District 1, at more than double the city-wide median. Studios were the cheapest type in every district with a studio figure. The district table in this guide gives the amounts."
     },
     {
       "q": "Is it legal to keep a dog or cat in an apartment in Vietnam?",
@@ -433,7 +433,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "442f6ae4be47691c25b04739f273f570a8fbf5e9dfcf90d6e3ffbc7f09e0dd0c",

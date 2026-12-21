@@ -1,0 +1,524 @@
+{
+  "slug": "thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban",
+  "title": "Thị trường ô tô cũ Việt Nam: quy mô, xu hướng, giá (2026)",
+  "description": "Thị trường ô tô cũ Việt Nam qua số liệu: doanh số VAMA, dữ liệu đăng ký của cảnh sát, dự báo của Mordor đến 2031 và giá rao bán có ghi ngày trên eno.vn.",
+  "h1": "Thị trường ô tô cũ Việt Nam: quy mô, xu hướng thay đổi và ý nghĩa với người mua, người bán",
+  "eyebrow": "Ô tô",
+  "intro": "Báo cáo năm 2026 của Mordor Intelligence ước tính thị trường ô tô cũ Việt Nam đạt 11,6 tỷ USD năm 2025 và dự báo 25,14 tỷ USD vào năm 2031. Đó là ước tính của một công ty nghiên cứu, không phải số liệu chính thức. Không cơ quan nhà nước nào công bố doanh số ô tô cũ. VAMA, Hiệp hội các nhà sản xuất ô tô Việt Nam, thống kê doanh số xe mới: 337.587 xe từ tháng 1 đến tháng 11 năm 2026. Cảnh sát giao thông thống kê số ô tô đã đăng ký: 7,13 triệu xe vào cuối tháng 6 năm 2026.",
+  "keyPoints": [
+    "Không cơ quan chính thức nào thống kê doanh số ô tô cũ tại Việt Nam. Quy mô thường được nêu chỉ là ước tính: [Mordor Intelligence](https://www.mordorintelligence.com/industry-reports/vietnam-used-car-market) đưa ra con số 11,6 tỷ USD năm 2025 và 25,14 tỷ USD vào năm 2031, tức mức tăng trưởng dự báo 13,76% mỗi năm.",
+    "Doanh số xe mới vẫn tăng tính cả năm nhưng giảm vào cuối năm 2026. Tổng doanh số của VAMA từ tháng 1 đến tháng 11 năm 2026 tăng 3%, lên 337.587 xe, nhưng doanh số tháng 11 thấp hơn 32% so với cùng kỳ năm trước, theo [Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html) (11 tháng 12 năm 2026).",
+    "Số xe lưu hành tiếp tục tăng. Cục Cảnh sát giao thông ghi nhận 7.134.939 ô tô đã đăng ký vào cuối tháng 6 năm 2026, trong đó 369.210 xe được đăng ký trong nửa đầu năm, theo [Diễn đàn Doanh nghiệp](https://diendandoanhnghiep.vn/viet-nam-co-them-hon-2-1-trieu-phuong-tien-trong-nua-dau-nam-2026-10181618.html). Số liệu đăng ký này gộp cả xe mới lẫn xe cũ đăng ký lại sau khi mua bán.",
+    "Người mua có nhiều lựa chọn hơn ở dòng xe 7 chỗ và xe lướt. Ngày 19 tháng 12 năm 2026, phần lớn tin rao ô tô trên eno.vn là xe gia đình đời 2018–2026 với giá rao {{vnd:319000000-575000000}}, còn một chiếc Mercedes-Benz C300 đời 2016 rao giá {{vnd:585000000}}.",
+    "Người bán nên khai báo ngay khi bán xe. Ngày 15 tháng 12 năm 2026, cảnh sát giao thông Việt Nam khuyến cáo người bán khai báo xe đã bán trên ứng dụng VNeTraffic, vì phạt nguội được gửi trước tiên đến chủ xe đứng tên đăng ký."
+  ],
+  "sections": [
+    {
+      "id": "how-big-is-the-used-car-market-in-vietnam",
+      "title": "Thị trường ô tô cũ tại Việt Nam lớn đến mức nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mọi con số về quy mô thị trường ô tô cũ Việt Nam đều là ước tính của các công ty nghiên cứu. Không bộ ngành hay hiệp hội nào công bố số giao dịch ô tô cũ. Ước tính mới nhất chúng tôi tham khảo là của [Mordor Intelligence](https://www.mordorintelligence.com/industry-reports/vietnam-used-car-market), trong báo cáo giai đoạn 2026–2031. Mordor ước tính thị trường ở mức 11,60 tỷ USD năm 2025, 13,20 tỷ USD năm 2026, và dự báo đạt 25,14 tỷ USD vào năm 2031."
+        },
+        {
+          "type": "p",
+          "text": "Dự báo đó tương ứng mức tăng trưởng 13,76% mỗi năm từ 2026 đến 2031. Mordor cho biết các số liệu đến từ mô hình ước tính riêng của họ. Những báo cáo trả phí khác dùng phạm vi và năm gốc khác nên cho ra tổng số khác. Hãy xem mỗi con số là quan điểm của một công ty, không phải kết quả tổng điều tra."
+        },
+        {
+          "type": "table",
+          "caption": "Cách Mordor Intelligence phân chia thị trường ô tô cũ Việt Nam (tỷ trọng ước tính năm 2025, báo cáo 2026)",
+          "headers": [
+            "Phân khúc",
+            "Tỷ trọng lớn nhất năm 2025",
+            "Tăng trưởng dự báo nhanh nhất đến 2031"
+          ],
+          "rows": [
+            [
+              "Kiểu thân xe",
+              "SUV và MPV, 44,72%",
+              "SUV và MPV, 14,12% mỗi năm"
+            ],
+            [
+              "Nhiên liệu",
+              "Xăng, 84,63%",
+              "Điện thuần, 18,28% mỗi năm"
+            ],
+            [
+              "Kênh bán",
+              "Sàn trực tuyến, 58,55%",
+              "Sàn trực tuyến, 14,45% mỗi năm"
+            ],
+            [
+              "Người bán",
+              "Phi chính thức (cá nhân và thương lái nhỏ), 68,35%",
+              "Đại lý chính thức, 16,86% mỗi năm"
+            ],
+            [
+              "Tuổi xe",
+              "3–5 năm tuổi, 46,91%",
+              "Dưới 3 năm tuổi, 15,52% mỗi năm"
+            ],
+            [
+              "Khu vực",
+              "Miền Nam, 48,20%",
+              "Miền Trung, 15,16% mỗi năm"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mordor nêu ba động lực chính. Xe cũ ngày càng rẻ hơn so với xe mới. Các bên cho vay cấp **khoản vay hơn 80% giá trị xe với ô tô cũ đến bảy năm tuổi**. Các sàn trực tuyến đang mở rộng ra những thành phố nhỏ hơn. Báo cáo cũng nêu các yếu tố kìm hãm thị trường. Quy định khí thải Euro 5 áp dụng cho xe nhập khẩu từ năm 2027. Số đồng hồ công-tơ-mét khó xác minh và đôi khi bị tua. Có thể sẽ có thuế carbon với xe cũ, còn bảo hành và dịch vụ hậu mãi thì không đồng đều."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Vì sao không có số liệu chính thức về ô tô cũ",
+          "text": "Tổng số đăng ký của cảnh sát gộp hai loại. Một là xe mới đăng ký lần đầu. Hai là xe cũ đăng ký lại sau khi mua bán. Như [Báo Đầu tư](https://baodautu.vn/dong-tien-van-un-un-do-vao-mua-sam-o-to-d479615.html) đưa tin vào tháng 1 năm 2026, số liệu của Cục Cảnh sát giao thông không tách riêng hai loại này, và các chuyên gia trong ngành đã đề nghị tách số liệu."
+        }
+      ]
+    },
+    {
+      "id": "how-many-cars-are-sold-and-registered-in-vietnam",
+      "title": "Mỗi năm Việt Nam bán và đăng ký bao nhiêu ô tô?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "VAMA báo cáo 337.587 xe bán ra từ tháng 1 đến tháng 11 năm 2026, tăng 3% so với cùng kỳ năm trước. Thông tin này theo [Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html), đăng ngày 11 tháng 12 năm 2026. Số liệu của VAMA gồm các thành viên và xe nhập khẩu của các hãng không phải thành viên. Số liệu này không gồm xe lắp ráp trong nước của VinFast hay Hyundai Thanh Cong, vốn báo cáo riêng."
+        },
+        {
+          "type": "table",
+          "caption": "Số liệu ô tô chính thức và của ngành tại Việt Nam, 2025–2026, kèm đơn vị công bố",
+          "headers": [
+            "Chỉ số",
+            "Con số",
+            "Thời gian",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Doanh số VAMA (thành viên và xe nhập khẩu của hãng ngoài hiệp hội)",
+              "337.587, tăng 3%",
+              "Tháng 1–11 năm 2026",
+              "[Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html), 11 tháng 12 năm 2026"
+            ],
+            [
+              "Doanh số VAMA trong một tháng",
+              "26.601, giảm 32% so với cùng kỳ năm trước",
+              "Tháng 11 năm 2026",
+              "[Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html); [Vietnamnet](https://vietnamnet.vn/en/vietnam-s-top-10-best-selling-combustion-engine-cars-in-november-2026-2584724.html), 14 tháng 12 năm 2026"
+            ],
+            [
+              "Tổng của VAMA, VinFast và Hyundai Thanh Cong",
+              "600.286",
+              "Tháng 1–11 năm 2026",
+              "[VietnamPlus](https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp), 17 tháng 12 năm 2026"
+            ],
+            [
+              "Ô tô điện VinFast bán tại Việt Nam",
+              "220.028, tăng 49%",
+              "Tháng 1–11 năm 2026",
+              "[Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html)"
+            ],
+            [
+              "Ô tô đăng ký mới (Cục Cảnh sát giao thông)",
+              "369.210",
+              "Tháng 1–6 năm 2026",
+              "[Diễn đàn Doanh nghiệp](https://diendandoanhnghiep.vn/viet-nam-co-them-hon-2-1-trieu-phuong-tien-trong-nua-dau-nam-2026-10181618.html), 9 tháng 7 năm 2026"
+            ],
+            [
+              "Ô tô đang đăng ký (Cục Cảnh sát giao thông)",
+              "7.134.939",
+              "Cuối tháng 6 năm 2026",
+              "[Diễn đàn Doanh nghiệp](https://diendandoanhnghiep.vn/viet-nam-co-them-hon-2-1-trieu-phuong-tien-trong-nua-dau-nam-2026-10181618.html)"
+            ],
+            [
+              "Ô tô đăng ký mới (Cục Cảnh sát giao thông)",
+              "624.300, tăng 27%",
+              "15 tháng 12 năm 2024–14 tháng 12 năm 2025",
+              "[Báo Đầu tư](https://baodautu.vn/dong-tien-van-un-un-do-vao-mua-sam-o-to-d479615.html), 4 tháng 1 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "TP. Hồ Chí Minh đăng ký nhiều ô tô nhất cả nước trong năm tính đến 14 tháng 12 năm 2025, với 102.354 xe. Hà Nội đứng thứ hai với 88.165 xe, theo [Báo Đầu tư](https://baodautu.vn/dong-tien-van-un-un-do-vao-mua-sam-o-to-d479615.html). Số liệu của Cục Cảnh sát giao thông cho năm tính đến 14 tháng 12 năm 2026 chưa được đăng trên trang nào chúng tôi truy cập được vào ngày 19 tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Mẫu ô tô bán chạy nhất Việt Nam là gì?"
+        },
+        {
+          "type": "p",
+          "text": "VinFast bán nhiều xe hơn bất kỳ mẫu xe động cơ đốt trong nào, riêng tháng 11 năm 2026 đã bán 19.435 ô tô điện, theo [Vietnamnet](https://vietnamnet.vn/en/vietnam-s-top-10-best-selling-combustion-engine-cars-in-november-2026-2584724.html). Trong các mẫu xe xăng và dầu, Mazda CX-5 bán chạy nhất tháng 11 năm 2026 với 1.477 chiếc. Từ tháng 1 đến tháng 11 năm 2026, Toyota Yaris Cross dẫn đầu các mẫu Vietnamnet liệt kê với 15.303 chiếc. Mazda CX-5 đạt 14.987 chiếc và Mitsubishi Xforce đạt 11.593 chiếc."
+        },
+        {
+          "type": "h3",
+          "text": "Thị trường xe mới đang đi về đâu?"
+        },
+        {
+          "type": "p",
+          "text": "Hai chuyên gia được [VietnamPlus](https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp) trích dẫn ngày 17 tháng 12 năm 2026 dự kiến tổng doanh số sẽ cao. Chuyên gia ô tô The Dat dự kiến khoảng 650.000 đến gần 700.000 xe trong năm 2026. Thanh Le của diễn đàn Otofun dự kiến tăng trưởng 15–20% trong năm 2027. GlobalData dự báo doanh số xe hạng nhẹ năm 2026 đạt 641.000 xe, theo [Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html). Bài của Just Auto cũng cho biết chính phủ sẽ gia hạn miễn lệ phí trước bạ cho ô tô điện thuần từ tháng 2 năm 2027 đến 2030."
+        }
+      ]
+    },
+    {
+      "id": "what-does-a-used-car-cost-in-vietnam",
+      "title": "Ô tô cũ ở Việt Nam giá bao nhiêu? Giá rao bán trên eno.vn",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 19 tháng 12 năm 2026, phần lớn ô tô cũ rao trên eno.vn là xe gia đình đời 2018 đến 2026. Giá rao từ {{vnd:319000000}} đến {{vnd:575000000}}, còn một chiếc Mercedes-Benz C300 đời 2016 rao giá {{vnd:585000000}}. Phần lớn tin rao là các mẫu Toyota, Mitsubishi và Suzuki 5 và 7 chỗ ở Quận 12, TP. Hồ Chí Minh. Đây là giá rao, không phải giá giao dịch đã chốt. Phần lớn đến từ một showroom, nên chỉ cho thấy những gì đang được chào bán, không phải mức trung bình của thị trường."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao ô tô cũ trong mục ô tô của eno.vn, ghi nhận ngày 19 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Đời, km",
+            "Giá rao",
+            "Khu vực"
+          ],
+          "rows": [
+            [
+              "Suzuki Ertiga",
+              "2019, 91.000 km",
+              "{{vnd:319000000}}",
+              "Quận 12"
+            ],
+            [
+              "MG5",
+              "2024, 63.000 km",
+              "{{vnd:325000000}}",
+              "Quận 12"
+            ],
+            [
+              "Toyota Innova",
+              "2018, 80.000 km",
+              "{{vnd:329000000}}",
+              "Quận 12"
+            ],
+            [
+              "Toyota Wigo",
+              "2023, 60.000 km",
+              "{{vnd:329000000}}",
+              "Quận 12"
+            ],
+            [
+              "Toyota Avanza",
+              "2022, 75.000 km",
+              "{{vnd:339000000}}",
+              "Quận 12"
+            ],
+            [
+              "Hyundai Stargazer",
+              "2024, 45.000 km",
+              "{{vnd:379000000}}",
+              "Quận 12"
+            ],
+            [
+              "Toyota Avanza (ba tin rao)",
+              "2023, 65.000–90.000 km",
+              "{{vnd:409000000-425000000}}",
+              "Quận 12"
+            ],
+            [
+              "Toyota Corolla Altis 1,8G",
+              "2018, 70.000 km",
+              "{{vnd:439000000}}",
+              "Quận 12"
+            ],
+            [
+              "Toyota Raize",
+              "2025, 36.000 km",
+              "{{vnd:439000000}}",
+              "Quận 12"
+            ],
+            [
+              "Mitsubishi Xpander Cross",
+              "2023, 50.000 km",
+              "{{vnd:495000000}}",
+              "Quận 12"
+            ],
+            [
+              "VinFast VF8",
+              "2023, 90.000 km",
+              "{{vnd:549000000}}",
+              "Quận 12"
+            ],
+            [
+              "Mitsubishi Xpander",
+              "2026, 14.000 km",
+              "{{vnd:569000000}}",
+              "Quận 12"
+            ],
+            [
+              "VinFast Limo Green",
+              "2026, 20.000 km",
+              "{{vnd:575000000}}",
+              "Quận 12"
+            ],
+            [
+              "Mercedes-Benz C300 AMG",
+              "2016, không ghi số km",
+              "{{vnd:585000000}}",
+              "Tây Mỗ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Có hai điểm trong bảng này khớp với ước tính của Mordor ở trên. Các mẫu MPV 7 chỗ như Avanza, Xpander, Ertiga và Stargazer chiếm phần lớn danh sách. Nhiều xe chưa đến ba năm tuổi. Hãy xem [tin rao ô tô trên eno.vn](/c/vehicles) để biết hiện có những xe nào, vì giá rao và số xe thay đổi theo từng tuần."
+        },
+        {
+          "type": "p",
+          "text": "Phần lớn xe ở Quận 12 do [Ô Tô Lướt Sài Gòn](/otoluotsaigon) đăng bán, một đối tác chính thức của eno.vn chuyên bán ô tô cũ tại TP. Hồ Chí Minh. [Hướng dẫn mua xe tại Ô Tô Lướt Sài Gòn](/huong-dan/mua-xe-luot-tphcm-gia-sang-ten) của chúng tôi trình bày cách kiểm tra xe, lái thử, đặt cọc và thủ tục sang tên. Các hướng dẫn cho từng mẫu xe gồm [Toyota Camry 2008](/huong-dan/mua-xe-camry-2008-cu) và [Ford Everest Ambiente](/huong-dan/mua-ford-everest-ambiente-cu)."
+        }
+      ]
+    },
+    {
+      "id": "where-can-i-buy-a-used-car-in-vietnam",
+      "title": "Mua ô tô cũ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể mua qua các trang rao vặt trực tuyến, showroom của đại lý hoặc người bán cá nhân. Kênh trực tuyến chiếm khoảng 58,55% doanh số ô tô cũ năm 2025, theo ước tính của [Mordor Intelligence](https://www.mordorintelligence.com/industry-reports/vietnam-used-car-market). Mordor ước tính người bán phi chính thức, tức chủ xe cá nhân và thương lái nhỏ, chiếm 68,35%. Báo cáo nêu Oto.com.vn, Chợ Tốt Xe, Bonbanh.com và Carmudi Vietnam là những bên tham gia thị trường."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh các cách mua ô tô cũ tại Việt Nam",
+          "headers": [
+            "Kênh",
+            "Bạn nhận được gì",
+            "Cần lưu ý",
+            "Phù hợp với ai"
+          ],
+          "rows": [
+            [
+              "Trang rao vặt ô tô lớn (ví dụ Oto.com.vn, Chợ Tốt Xe, Bonbanh.com, được Mordor Intelligence nêu tên)",
+              "Rất nhiều tin rao từ cả đại lý lẫn chủ xe cá nhân, bằng tiếng Việt",
+              "Tin do người bán tự đăng, nên hãy tự kiểm tra giấy tờ và công-tơ-mét",
+              "Người đọc được tiếng Việt và muốn nhiều lựa chọn nhất"
+            ],
+            [
+              "Showroom đại lý hoặc chương trình xe cũ chính hãng",
+              "Xe có thể xem tận nơi và lái thử, thường được hỗ trợ giấy tờ",
+              "Mỗi đại lý có điều kiện riêng, nên hãy yêu cầu ghi rõ bảo hành và kết quả kiểm tra bằng văn bản",
+              "Người mua muốn một nơi lo trọn thủ tục sang tên"
+            ],
+            [
+              "Người bán cá nhân",
+              "Không mất phần chênh lệch của đại lý, và bạn làm việc trực tiếp với chủ xe",
+              "Bạn tự lo sang tên và kiểm tra, và tự chịu rủi ro nếu xe còn phạt chưa nộp hoặc đang thế chấp vay",
+              "Người mua nói được tiếng Việt hoặc đi cùng người nói được"
+            ],
+            [
+              "[Tin rao ô tô](/c/vehicles) của chính eno.vn",
+              "Tin rao bằng tiếng Anh và các ngôn ngữ khác, tin nhắn được dịch giữa người mua và người bán, cùng Điểm uy tín và huy hiệu cho từng người bán",
+              "Ngày 19 tháng 12 năm 2026, phần lớn tin rao ô tô ở Quận 12, TP. Hồ Chí Minh, và giao dịch diễn ra trực tiếp giữa người mua và người bán",
+              "Người nước ngoài sống tại Việt Nam muốn nhắn tin với người bán bằng ngôn ngữ của mình"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đọc được tiếng Việt và muốn nhiều lựa chọn nhất trên cả nước, hãy bắt đầu với một trang rao vặt lớn của Việt Nam. Trước khi chuyển tiền cọc cho bất kỳ ai, hãy xem qua [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Số km là điểm yếu",
+          "text": "Mordor Intelligence xếp việc tua công-tơ-mét và hồ sơ số km kém tin cậy vào nhóm yếu tố chính kìm hãm thị trường. Hãy cho xe kiểm tra tại một garage do bạn chọn, và đối chiếu lịch sử bảo dưỡng với số công-tơ-mét trước khi đặt cọc."
+        }
+      ]
+    },
+    {
+      "id": "what-the-trend-means-for-buyers",
+      "title": "Xu hướng này có ý nghĩa gì nếu bạn mua ô tô cũ tại Việt Nam",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với người mua, xu hướng này nghĩa là có nhiều lựa chọn hơn ở xe gia đình đi ít và ô tô điện. Nó cũng có nghĩa là xe mới kèm ưu đãi đôi khi cạnh tranh được với xe cũ. Cuối năm 2026, các hãng xe mới giảm giá và hỗ trợ đến 100% lệ phí trước bạ, [VietnamPlus](https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp) đưa tin ngày 17 tháng 12 năm 2026. Hãy so giá xe cũ với ưu đãi xe mới hiện tại của cùng mẫu trước khi chốt giá."
+        },
+        {
+          "type": "h3",
+          "text": "Sẽ có nhiều ô tô điện cũ hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Có lẽ là có, vì số xe bán mới rất lớn. VinFast đã giao 220.028 ô tô điện tại Việt Nam từ tháng 1 đến tháng 11 năm 2026, theo [Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html). Ngày 19 tháng 12 năm 2026, tin rao trên eno.vn có một chiếc VinFast VF8 đời 2023 và một chiếc VinFast Limo Green đời 2026. Mordor dự kiến ô tô điện thuần sẽ là loại nhiên liệu tăng nhanh nhất trên thị trường xe cũ. Hãy hỏi về bảo hành pin và tình trạng pin trước khi mua xe điện cũ."
+        },
+        {
+          "type": "h3",
+          "text": "Có vay mua ô tô cũ được không?"
+        },
+        {
+          "type": "p",
+          "text": "Ngân hàng có cho vay mua ô tô cũ. Mordor Intelligence ghi nhận khoản vay hơn 80% giá trị xe với ô tô cũ đến bảy năm tuổi. Mỗi ngân hàng đặt điều kiện riêng cho từng người vay, nên hãy hỏi trực tiếp ngân hàng của bạn. Tổng giám đốc BYD Việt Nam cho [VietnamPlus](https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp) biết lãi suất là một trong hai yếu tố chính quyết định việc mua xe năm 2027."
+        },
+        {
+          "type": "p",
+          "text": "Để lái xe, bạn cần giấy phép lái xe được Việt Nam công nhận. Xem hướng dẫn về [giấy phép lái xe quốc tế và bằng lái tại Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam)."
+        }
+      ]
+    },
+    {
+      "id": "what-the-trend-means-for-sellers",
+      "title": "Xu hướng này có ý nghĩa gì nếu bạn bán ô tô cũ tại Việt Nam",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với người bán, xu hướng này nghĩa là cạnh tranh nhiều hơn và người mua hiểu biết hơn. Giá rao của bạn sẽ bị so với các tin rao tương tự và với ưu đãi xe mới. Hãy xem các xe tương tự cùng đời và cùng số km đang rao giá bao nhiêu trước khi đặt giá. Trong bảng của eno.vn ở trên, ba chiếc Toyota Avanza 2023 có giá rao chênh nhau không quá {{vnd:16000000}}."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Định giá theo tin rao hiện có",
+              "text": "So sánh xe cùng mẫu, cùng đời và cùng số km trong [tin rao ô tô](/c/vehicles) và trên các trang rao vặt lớn, rồi đặt giá."
+            },
+            {
+              "title": "Chuẩn bị giấy tờ",
+              "text": "Chuẩn bị sẵn giấy chứng nhận đăng ký xe, giấy đăng kiểm và sổ bảo dưỡng để người mua đối chiếu với xe."
+            },
+            {
+              "title": "Đăng bán xe",
+              "text": "[Đăng tin trên eno.vn](/post) hoặc trên một trang khác. Bài so sánh [bán đồ cũ ở đâu tại Việt Nam](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly) của chúng tôi điểm qua các lựa chọn chính."
+            },
+            {
+              "title": "Khai báo đã bán xe",
+              "text": "Sau khi bán, hãy khai báo trên ứng dụng VNeTraffic. Ngày 15 tháng 12 năm 2026, Cục Cảnh sát giao thông khuyến cáo người bán làm việc này ngay, theo [Tiền Phong](https://tienphong.vn/ban-xe-chua-sang-ten-xu-ly-phat-nguoi-the-nao-post1903226.tpo). Khai báo trên ứng dụng là chưa đủ. Theo Thông tư 79/2024/TT-BCA, bạn còn phải làm thủ tục thu hồi đăng ký xe trong vòng 30 ngày kể từ khi ký giấy tờ chuyển nhượng, theo [Luật sư Việt Nam](https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html) (3 tháng 10 năm 2026). Giữ lại giấy chứng nhận đăng ký và biển số, không giao cho người mua, và nộp lại khi làm thủ tục thu hồi. Cho đến khi hoàn tất, bạn vẫn chịu trách nhiệm với tư cách chủ xe. Nếu bạn sắp rời Việt Nam, hãy làm xong trước khi đi."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Phạt nguội gửi đến người đứng tên đăng ký",
+          "text": "Cảnh sát gửi thông báo vi phạm đầu tiên do camera ghi nhận đến chủ xe đứng tên đăng ký, [Tiền Phong](https://tienphong.vn/ban-xe-chua-sang-ten-xu-ly-phat-nguoi-the-nao-post1903226.tpo) đưa tin ngày 15 tháng 12 năm 2026. Nếu bạn đã bán xe mà chưa sang tên, cơ quan chức năng sẽ xác minh người thực sự lái xe. Khai báo bán xe sớm giúp việc này đơn giản hơn."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn bán xe vì sắp chuyển đi, hãy đưa chiếc xe vào danh sách việc cần làm thật sớm. Xem [thanh lý đồ đạc trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Mức lệ phí trước bạ và phí sang tên cụ thể, vốn tùy theo xe và tỉnh thành. Hãy hỏi cơ quan đăng ký xe hoặc đại lý lo thủ tục sang tên. [Hướng dẫn mua ô tô cũ](/huong-dan/mua-xe-luot-tphcm-gia-sang-ten) của chúng tôi giải thích thủ tục sang tên.",
+            "Mức mất giá thông thường của từng mẫu xe. Không nguồn chính thức nào công bố, và giá rao trên một trang không phải giá bán thực tế.",
+            "Xe máy cũ. Xem [mua xe máy cũ tại Việt Nam](/huong-dan/mua-xe-may-cu-o-dau).",
+            "Thuê ô tô thay vì mua. Xem [thuê ô tô tại TP. Hồ Chí Minh](/car-rental-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thị trường ô tô cũ tại Việt Nam lớn đến mức nào?",
+      "a": "Thị trường ô tô cũ Việt Nam ước tính đạt 11,6 tỷ USD năm 2025, theo báo cáo năm 2026 của Mordor Intelligence. Mordor dự báo 13,2 tỷ USD năm 2026 và 25,14 tỷ USD vào năm 2031, tức tăng 13,76% mỗi năm. Đây là ước tính của một công ty nghiên cứu tư nhân. Không cơ quan nhà nước nào của Việt Nam công bố số liệu chính thức về doanh số ô tô cũ, và tổng số đăng ký của cảnh sát không tách xe cũ khỏi xe mới."
+    },
+    {
+      "q": "Mua ô tô cũ ở đâu tại Việt Nam?",
+      "a": "Tại Việt Nam, ô tô cũ được bán qua các trang rao vặt trực tuyến, showroom đại lý và người bán cá nhân. Mordor Intelligence ước tính các sàn trực tuyến chiếm 58,55% doanh số ô tô cũ năm 2025. Báo cáo nêu Oto.com.vn, Chợ Tốt Xe, Bonbanh.com và Carmudi Vietnam là những bên tham gia thị trường. eno.vn cũng có tin rao ô tô, phần lớn ở Quận 12, TP. Hồ Chí Minh vào tháng 12 năm 2026, và tin nhắn giữa người mua với người bán được dịch tự động."
+    },
+    {
+      "q": "Mẫu ô tô bán chạy nhất Việt Nam là gì?",
+      "a": "VinFast là thương hiệu ô tô bán chạy nhất Việt Nam, với 19.435 ô tô điện bán ra trong tháng 11 năm 2026, theo Vietnamnet. Trong các mẫu xe xăng và dầu, Mazda CX-5 dẫn đầu tháng 11 năm 2026 với 1.477 chiếc. Từ tháng 1 đến tháng 11 năm 2026, Toyota Yaris Cross bán 15.303 chiếc, Mazda CX-5 14.987 chiếc và Mitsubishi Xforce 11.593 chiếc, theo cùng bài của Vietnamnet."
+    },
+    {
+      "q": "Vì sao ô tô ở Việt Nam đắt như vậy?",
+      "a": "Ở Việt Nam, ngoài giá xe mới, người mua còn trả lệ phí trước bạ và chi phí biển số, cộng thêm chi phí vay vốn. Tháng 12 năm 2026, Tổng giám đốc BYD Việt Nam cho VietnamPlus biết giá bán và lãi suất ngân hàng là hai yếu tố chính với người mua. Cuối năm 2026, nhiều hãng hỗ trợ đến 100% lệ phí trước bạ. Ô tô điện thuần tiếp tục được miễn lệ phí trước bạ từ tháng 2 năm 2027 đến 2030, theo Just Auto."
+    },
+    {
+      "q": "Việt Nam có bao nhiêu ô tô?",
+      "a": "Việt Nam có 7.134.939 ô tô đã đăng ký vào cuối tháng 6 năm 2026, theo số liệu của Cục Cảnh sát giao thông do Diễn đàn Doanh nghiệp đưa tin. Trong nửa đầu năm 2026, có 369.210 ô tô được đăng ký. Trong năm tính đến 14 tháng 12 năm 2025, có 624.300 ô tô được đăng ký, tăng 27% so với năm trước. TP. Hồ Chí Minh đăng ký nhiều nhất, với 102.354 xe."
+    },
+    {
+      "q": "Hai tháng nữa tôi rời Việt Nam. Bán xe thế nào để sau đó không bị liên lụy phạt nguội?",
+      "a": "Để bán xe an toàn trước khi rời Việt Nam, hãy đăng bán sớm và định giá theo các xe tương tự cùng đời, cùng số km. Bán xong, hãy khai báo trên ứng dụng VNeTraffic. Khai báo là chưa đủ: theo Thông tư 79/2024/TT-BCA, người bán còn phải làm thủ tục thu hồi đăng ký trong vòng 30 ngày kể từ khi ký giấy tờ chuyển nhượng, khi đó nộp lại giấy chứng nhận và biển số. Đến lúc đó người bán vẫn chịu trách nhiệm với tư cách chủ xe, và phạt nguội gửi trước tiên đến chủ xe đứng tên, nên hãy hoàn tất cả hai việc trước khi rời Việt Nam."
+    },
+    {
+      "q": "Tôi vừa chuyển đến TP. Hồ Chí Minh. Nên mua ô tô cũ hay mua xe mới?",
+      "a": "Ô tô cũ ở TP. Hồ Chí Minh tốn ít tiền ban đầu hơn, nhưng cuối năm 2026 các hãng xe mới giảm giá và hỗ trợ đến 100% lệ phí trước bạ. Hãy so giá rao của xe cũ với ưu đãi xe mới hiện tại của cùng mẫu. Sau đó nhờ một garage do bạn chọn kiểm tra công-tơ-mét và lịch sử bảo dưỡng. Mordor Intelligence xếp việc tua số km vào nhóm vấn đề chính của thị trường."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vietnam Used Car Market Size, Share and Forecast 2026–2031",
+      "publisher": "Mordor Intelligence",
+      "url": "https://www.mordorintelligence.com/industry-reports/vietnam-used-car-market"
+    },
+    {
+      "title": "Vietnam market plunges 32% in November",
+      "publisher": "Just Auto (GlobalData), via Yahoo Finance",
+      "url": "https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html"
+    },
+    {
+      "title": "Vietnam's top 10 best-selling combustion-engine cars in November 2026",
+      "publisher": "Vietnamnet",
+      "url": "https://vietnamnet.vn/en/vietnam-s-top-10-best-selling-combustion-engine-cars-in-november-2026-2584724.html"
+    },
+    {
+      "title": "Vietnam's auto sales head for 700,000 as EVs reshape market",
+      "publisher": "VietnamPlus (Vietnam News Agency)",
+      "url": "https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp"
+    },
+    {
+      "title": "2026 auto sales expected to hit 700,000",
+      "publisher": "VnEconomy",
+      "url": "https://en.vneconomy.vn/2026-auto-sales-expected-to-hit-700000.htm"
+    },
+    {
+      "title": "Việt Nam có thêm hơn 2,1 triệu phương tiện trong nửa đầu năm 2026",
+      "publisher": "Diễn đàn Doanh nghiệp",
+      "url": "https://diendandoanhnghiep.vn/viet-nam-co-them-hon-2-1-trieu-phuong-tien-trong-nua-dau-nam-2026-10181618.html"
+    },
+    {
+      "title": "Dòng tiền vẫn ùn ùn đổ vào mua sắm ô tô",
+      "publisher": "Báo Đầu tư",
+      "url": "https://baodautu.vn/dong-tien-van-un-un-do-vao-mua-sam-o-to-d479615.html"
+    },
+    {
+      "title": "Bán xe chưa sang tên, xử lý phạt nguội thế nào?",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/ban-xe-chua-sang-ten-xu-ly-phat-nguoi-the-nao-post1903226.tpo"
+    },
+    {
+      "title": "Các quy định về mua bán, cho tặng xe cũ mà người dân cần lưu ý",
+      "publisher": "Tạp chí điện tử Luật sư Việt Nam",
+      "url": "https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-21",
+  "images": {
+    "hero": {
+      "id": "90994666451b7be9b3d79edc64860c22b2372a40716acdb0376672b29b750061",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba chiếc ô tô chạy trên con đường uốn cong qua một thành phố Việt Nam cách điệu, bên dưới các mũi tên trao đổi hình tròn.",
+      "caption": "Hình minh họa ý tưởng về thị trường ô tô cũ Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "b43c05d6295082a4866df4cbd006f56ba1bdd737fcb79747a9707319c85dd2f8",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-does-a-used-car-cost-in-vietnam",
+        "alt": "Ba chiếc ô tô cách điệu bên cạnh các thẻ giá trống và đồng xu, phía trên là một chiếc kính lúp lớn.",
+        "caption": "So sánh giá rao ô tô cũ trên eno.vn."
+      }
+    ]
+  }
+}

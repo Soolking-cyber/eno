@@ -167,7 +167,7 @@
     },
     {
       "id": "sang-ten-xe-may-step-by-step",
-      "title": "Sang tên xe máy: quy trình từng bước",
+      "title": "Thủ tục sang tên xe máy diễn ra như thế nào, từng bước một",
       "blocks": [
         {
           "type": "p",
@@ -283,7 +283,7 @@
       "a": "Để mua xe máy cũ ở Việt Nam, bạn cần giấy đăng ký xe đứng tên người bán, giấy tờ tùy thân của người bán và chứng từ chuyển quyền có chữ ký. Số khung, số máy và biển số trên giấy đăng ký phải khớp với chiếc xe. Theo Thông tư 79/2024/TT-BCA, người bán giữ lại giấy đăng ký và biển số, và phải làm thủ tục thu hồi đăng ký trong vòng 30 ngày. Sau đó bạn đăng ký xe về tên mình."
     },
     {
-      "q": "Thủ tục sang tên xe máy không cần chủ cũ được thực hiện thế nào?",
+      "q": "Có thể sang tên xe máy không cần chủ cũ không?",
       "a": "Sang tên xe máy khi không có chủ cũ được thực hiện theo Điều 32 của Thông tư 79/2024/TT-BCA. Người đang sử dụng xe nộp hồ sơ tại cơ quan đăng ký đang giữ hồ sơ xe. Cơ quan này lập biên bản vi phạm đối với chủ xe đã đăng ký và cấp giấy cho phép dùng xe trong 30 ngày. Sau đó, họ thông báo cho chủ xe và kiểm tra dữ liệu xe bị mất cắp. Nếu không ai tranh chấp, cơ quan đăng ký cấp giấy chứng nhận thu hồi sau 30 ngày. Người mua sau đó đăng ký xe về tên mình."
     },
     {
@@ -351,7 +351,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-13",
+  "lastChecked": "2026-12-21",
   "images": {
     "hero": {
       "id": "f05facb4ce649b2b50cb01fdc22bc6866ec9c43d2657db32f997de796cbbee98",
