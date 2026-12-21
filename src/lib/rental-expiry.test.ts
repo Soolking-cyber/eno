@@ -29,7 +29,7 @@ describe('parseExpireRentalsArgs — the sweep\'s rules', () => {
   })
   it('⛔ the job\'s real sweep line passes these rules: only --sweep, --stamps-dir and its journal/apply arguments, once each', () => {
     const sh = readFileSync('scripts/apartments-weekly.sh', 'utf8')
-    expect(sh).toMatch(/npx tsx scripts\/expire-rentals\.ts --sweep --stamps-dir "\$STATE" \$\{JOURNAL\[@\]\+"\$\{JOURNAL\[@\]\}"\} \$APPLY; rc=\$\?/)
+    expect(sh).toMatch(/bun --no-env-file scripts\/expire-rentals\.ts --sweep --stamps-dir "\$STATE" \$\{JOURNAL\[@\]\+"\$\{JOURNAL\[@\]\}"\} \$APPLY; rc=\$\?/)
     expect(sh).toMatch(/JOURNAL=\(\); \[ -n "\$APPLY" \] && JOURNAL=\(--journal-dir "\$RUN\/journal"\)/)
     expect(ok(['--sweep', '--stamps-dir', '/state', '--journal-dir', '/run/journal', '--apply'])).toMatchObject({ sweep: true, apply: true })   // the --apply run
     expect(ok(['--sweep', '--stamps-dir', '/state'])).toMatchObject({ sweep: true, apply: false })                                        // the dry run
@@ -76,8 +76,9 @@ describe('parseExpireRentalsArgs — the sweep\'s rules', () => {
 })
 
 describe('scripts/expire-rentals.ts refuses on its arguments BEFORE it needs a database', () => {
-  const run = (args: string[]) => spawnSync('npx', ['tsx', join(process.cwd(), 'scripts/expire-rentals.ts'), ...args], {
-    // DOTENV_CONFIG_PATH names no file: should the script ever load dotenv, a checkout's .env (in ~/eno.vn, production) stays out
+  const run = (args: string[]) => spawnSync('bun', ['--no-env-file', join(process.cwd(), 'scripts/expire-rentals.ts'), ...args], {
+    // --no-env-file: Bun reads no .env of the checkout (in ~/eno.vn, production). DOTENV_CONFIG_PATH names no file: should the
+    // script ever load dotenv itself, that .env stays out too
     encoding: 'utf8', env: { NODE_ENV: 'test', PATH: process.env.PATH, HOME: process.env.HOME, DOTENV_CONFIG_PATH: '/nonexistent-eno-dir/no.env' }, timeout: 60_000,
   })
   it('a refused argument exits 1 with the rule; good arguments reach the database check (none is configured here)', { timeout: 120_000 }, () => {

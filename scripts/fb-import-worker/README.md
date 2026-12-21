@@ -8,7 +8,7 @@ Facebook has no API for a person's Marketplace listings. This reads their pages 
 
 | | |
 |---|---|
-| Runs as | container `eno-fb-worker`, image `eno-fb-reader`, its own network `eno-fb`, 1.5 CPUs and 2 GB, real Chrome, headless, one job at a time |
+| Runs as | container `eno-fb-worker`, image `eno-fb-reader`, its own network `eno-fb`, 1.5 CPUs and 2 GB, real Chrome, headless, one job at a time; Bun runs the scripts (Playwright's version: package.json = the base image's tag) |
 | Talks to | `POST /api/fb-import/worker/{claim,report}` on https://eno.vn with `FB_IMPORT_WORKER_TOKEN` |
 | Pace | fixed gaps, at most `FB_PAGES_PER_DAY` pages a day (300) and 100 items a seller, so about 2 to 3 sellers a day |
 | Keeps | `/opt/eno/fb-reader/home`: `profile` (the login: treat it as a password), `state/`, and the token. Logs hold job ids and counts only |

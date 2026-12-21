@@ -41,7 +41,7 @@ case "$MODE" in
 --after-deploy)
   echo "=== Reader ==="
   build_image
-  box "docker rm -f eno-fb-worker >/dev/null 2>&1; rm -rf $HOME_DIR/out; rm -f $HOME_DIR/profile/Singleton*; $RUN -d --name eno-fb-worker --restart unless-stopped --log-opt max-size=10m --log-opt max-file=3 -e ENO_API=https://eno.vn -e TZ=Asia/Ho_Chi_Minh eno-fb-reader node /app/worker.mjs >/dev/null && echo '  worker running ✅'"
+  box "docker rm -f eno-fb-worker >/dev/null 2>&1; rm -rf $HOME_DIR/out; rm -f $HOME_DIR/profile/Singleton*; $RUN -d --name eno-fb-worker --restart unless-stopped --log-opt max-size=10m --log-opt max-file=3 -e ENO_API=https://eno.vn -e TZ=Asia/Ho_Chi_Minh eno-fb-reader bun --no-env-file /app/worker.mjs >/dev/null && echo '  worker running ✅'"
   echo "=== Hourly timer ==="
   box 'ENO_CRON_ONLY=fb-import bash /opt/eno/app/infra/vn-node/cron/install-cron-timers.sh >/dev/null && systemctl enable --now eno-cron-fb-import.timer >/dev/null 2>&1 && echo "  timer on ✅" || echo "  ⚠️ check the fb-import timer"'
   echo "=== First minute of the worker ==="

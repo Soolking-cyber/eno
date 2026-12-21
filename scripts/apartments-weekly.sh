@@ -48,7 +48,7 @@
 # the 10-13 one-off expiry). APT_PLACES=1 adds the units nhatot-places and muaban-places (run LAST) and Batdongsan's
 # whole rentals list; it is the ONE switch — APT_SOURCES cannot name a places unit without it. Turned from 1 back to
 # 0, a places unit's rows drain, and the sweep holds its last cohort back (every sweep, alerting) until a person runs
-# `npx tsx scripts/expire-rentals.ts --sweep --stamps-dir <state> --journal-dir <dir> --allow-mass-expiry --apply` —
+# `bun --no-env-file scripts/expire-rentals.ts --sweep --stamps-dir <state> --journal-dir <dir> --allow-mass-expiry --apply` —
 # which releases EVERY unit held that morning: read the SWEEP lines first. (A first install meets none: the 10-13
 # one-off expired every Nhà Tốt and Muaban house/room/office — newest dated 09-23, ~/eno-import-journals/
 # rentals-freshness — and no importer has written one since 09-24.)
@@ -256,6 +256,9 @@ echo "── $(date '+%F %T') property-rentals ${APPLY:-(dry run)}${FORCE:+ --fo
 [ -n "$SWEEP_ONLY" ] || [ -z "$CONFIG_PROBLEM" ] || die "$CONFIG_PROBLEM"
 
 cd "$ENO" || die "repo $ENO missing — install the job worktree"
+# Every step runs on Bun (owner 2026-12-19/21); --no-env-file on each call: a checkout's .env must never reach a step
+# (bunfig.toml's env = false already stops it; the flag keeps that true whatever the bunfig says).
+command -v bun >/dev/null 2>&1 || die "bun is not on PATH ($PATH): every step runs on it — this run did nothing"
 # shellcheck source=scripts/apartments-gate.sh
 . "$ENO/scripts/apartments-gate.sh" || die "cannot read $ENO/scripts/apartments-gate.sh — this run did nothing"
 case "$GATE_HOURS" in ''|*[!0-9]*) die "GATE_HOURS must be a whole number of hours, not \"$GATE_HOURS\" — this run did nothing" ;; esac
@@ -316,7 +319,7 @@ mkdir -p "$RUN/journal" || exit 1
 # expire <source> <sellerId> <fresh.json>
 expire() {
   local src="$1" seller="$2" fresh="$3"
-  dbrun "$RUN/$src-expire.log" npx tsx scripts/expire-apartment-rentals.ts --seller "$seller" --fresh "$fresh" --state-dir "$STATE" \
+  dbrun "$RUN/$src-expire.log" bun --no-env-file scripts/expire-apartment-rentals.ts --seller "$seller" --fresh "$fresh" --state-dir "$STATE" \
     ${JOURNAL[@]+"${JOURNAL[@]}"} $APPLY
 }
 # backstop <source> <sellerId> — always runs, success or not. --backstop = the seller's own cutoff from the
@@ -324,7 +327,7 @@ expire() {
 backstop() {
   local src="$1" seller="$2"
   ensure_db || { fail "$src-backstop" "the DB tunnel is down"; return; }
-  npx tsx scripts/expire-apartment-rentals.ts --seller "$seller" --backstop --state-dir "$STATE" \
+  bun --no-env-file scripts/expire-apartment-rentals.ts --seller "$seller" --backstop --state-dir "$STATE" \
     ${JOURNAL[@]+"${JOURNAL[@]}"} $APPLY > "$RUN/$src-backstop.log" 2>&1 \
     || { echo "  ✗ $src backstop FAILED — see $RUN/$src-backstop.log"; FAILED+=("$src-backstop"); SRC_OK=0; }
   grep -E "BACKSTOP|marked|REFUSED" "$RUN/$src-backstop.log" | sed "s/^/  [$src] /"
@@ -343,7 +346,7 @@ COVERAGE_REFUSED=3
 # creates 7.x-day-old ads the sweep removes minutes later.
 apply_nhatot() {
   local unit="$1" stage="$2"
-  dbrun "$RUN/$unit-apply.log" npx tsx scripts/import-nhatot-com.ts --src "$stage" --max-age-days "$AGE_DAYS" ${JOURNAL[@]+"${JOURNAL[@]}"} --apply && return 0
+  dbrun "$RUN/$unit-apply.log" bun --no-env-file scripts/import-nhatot-com.ts --src "$stage" --max-age-days "$AGE_DAYS" ${JOURNAL[@]+"${JOURNAL[@]}"} --apply && return 0
   grep -qx "APPLY COMPLETED" "$RUN/$unit-apply.log" || { fail "$unit" apply; return 1; }
   fail "$unit-apply-row-errors" "the apply finished with row errors — retried tomorrow"
   return 0
@@ -358,7 +361,7 @@ apply_nhatot() {
 # the set would expire every live apartment there.
 run_nhatot() {
   local S=nhatot-import-seller-0001 STAGE="$RUN/nhatot-stage.json" FRESH="$RUN/nhatot-fresh.json" rc
-  dbrun "$RUN/nhatot-stage.log" npx tsx scripts/import-nhatot-com.ts --cg 1010 --max-age-days "$AGE_DAYS" --save "$STAGE" --fresh-crawl; rc=$?
+  dbrun "$RUN/nhatot-stage.log" bun --no-env-file scripts/import-nhatot-com.ts --cg 1010 --max-age-days "$AGE_DAYS" --save "$STAGE" --fresh-crawl; rc=$?
   [ "$rc" -eq 0 ] || [ "$rc" -eq "$COVERAGE_REFUSED" ] || { fail nhatot stage; return; }
   if [ -n "$APPLY" ]; then
     [ -f "$STAGE" ] || { fail nhatot "the stage file was not written"; return; }
@@ -366,7 +369,7 @@ run_nhatot() {
   fi
   # A stage read not proven whole (exit 3): what it read is imported, and nothing is expired on this run.
   [ "$rc" -eq 0 ] || { fail nhatot "a list was not read whole — imported, expiry skipped"; return; }
-  dbrun "$RUN/nhatot-set.log" npx tsx scripts/import-nhatot-com.ts --cg 1010 --max-age-days "$AGE_DAYS" --fresh-out "$FRESH" --no-probe; rc=$?
+  dbrun "$RUN/nhatot-set.log" bun --no-env-file scripts/import-nhatot-com.ts --cg 1010 --max-age-days "$AGE_DAYS" --fresh-out "$FRESH" --no-probe; rc=$?
   [ "$rc" -eq 0 ] && [ -f "$FRESH" ] || { fail nhatot "the set's read did not prove the window covered (exit $rc) — expiry skipped"; return; }
   expire nhatot "$S" "$FRESH" || { fail nhatot expire; return; }
   summary nhatot
@@ -378,7 +381,7 @@ run_nhatot() {
 # morning — without re-reading the apartments.
 run_nhatot_places() {
   local STAGE="$RUN/nhatot-places-stage.json" rc
-  dbrun "$RUN/nhatot-places-stage.log" npx tsx scripts/import-nhatot-com.ts --cg 1020,1030,1050 --max-age-days "$AGE_DAYS" --save "$STAGE" --fresh-crawl; rc=$?
+  dbrun "$RUN/nhatot-places-stage.log" bun --no-env-file scripts/import-nhatot-com.ts --cg 1020,1030,1050 --max-age-days "$AGE_DAYS" --save "$STAGE" --fresh-crawl; rc=$?
   [ "$rc" -eq 0 ] || [ "$rc" -eq "$COVERAGE_REFUSED" ] || { fail nhatot-places stage; return; }
   if [ -n "$APPLY" ]; then
     # No set to fall back on here: a stage that was not written is a refresh that did not happen, never a success.
@@ -391,10 +394,10 @@ run_nhatot_places() {
 # Muaban's apartments: the fresh set's crawl (HCMC read district by district, every city), then its expiry.
 muaban_apartments() {
   local S=muaban-net-import-seller-0001 STAGE="$RUN/muaban-stage.jsonl" FRESH="$RUN/muaban-fresh.json" rc
-  dbrun "$RUN/muaban-stage.log" npx tsx scripts/import-muaban-net.ts --types apartment --stage "$STAGE" --fresh-out "$FRESH"; rc=$?
+  dbrun "$RUN/muaban-stage.log" bun --no-env-file scripts/import-muaban-net.ts --types apartment --stage "$STAGE" --fresh-out "$FRESH"; rc=$?
   [ "$rc" -eq 0 ] || [ "$rc" -eq "$COVERAGE_REFUSED" ] || { fail muaban stage; return; }
   if [ -n "$APPLY" ] && [ -f "$STAGE" ]; then
-    dbrun "$RUN/muaban-apply.log" npx tsx scripts/import-muaban-net.ts --src "$STAGE" --journal "$RUN/journal" --apply || { fail muaban apply; return; }
+    dbrun "$RUN/muaban-apply.log" bun --no-env-file scripts/import-muaban-net.ts --src "$STAGE" --journal "$RUN/journal" --apply || { fail muaban apply; return; }
   fi
   [ "$rc" -eq 0 ] || { fail muaban "coverage not proven — imported, expiry skipped"; return; }
   [ -f "$FRESH" ] && [ -f "$STAGE" ] || { fail muaban "stage or fresh set missing — expiry skipped"; return; }
@@ -406,12 +409,12 @@ muaban_apartments() {
 # nothing is expired from this crawl, and a gap there never re-crawls the apartments.
 muaban_places() {
   local STAGE="$RUN/muaban-places-stage.jsonl" rc
-  dbrun "$RUN/muaban-places-stage.log" npx tsx scripts/import-muaban-net.ts --types house,room,office --stage "$STAGE" --fresh-crawl; rc=$?
+  dbrun "$RUN/muaban-places-stage.log" bun --no-env-file scripts/import-muaban-net.ts --types house,room,office --stage "$STAGE" --fresh-crawl; rc=$?
   [ "$rc" -eq 0 ] || [ "$rc" -eq "$COVERAGE_REFUSED" ] || { fail muaban-places stage; return; }
   if [ -n "$APPLY" ]; then
     # No set to fall back on here: a stage that was not written is a refresh that did not happen, never a success.
     [ -f "$STAGE" ] || { fail muaban-places "the stage file was not written"; return; }
-    dbrun "$RUN/muaban-places-apply.log" npx tsx scripts/import-muaban-net.ts --src "$STAGE" --journal "$RUN/journal" --apply || { fail muaban-places apply; return; }
+    dbrun "$RUN/muaban-places-apply.log" bun --no-env-file scripts/import-muaban-net.ts --src "$STAGE" --journal "$RUN/journal" --apply || { fail muaban-places apply; return; }
   fi
   [ "$rc" -eq 0 ] || fail muaban-places-incomplete "a house/room/office list was not read whole — what was read is imported, the rest retried tomorrow"
   grep -E "CRAWL INCOMPLETE|every list read whole|TO IMPORT" "$RUN/muaban-places-stage.log" | sed 's/^/  [muaban places] /'
@@ -425,16 +428,16 @@ run_honeycomb() {
   # — READ FROM THE ONE TABLE (windowDaysFor, src/lib/apartment-freshness.ts), never a copy here: the importer refuses
   # --fresh-out with any other --since-days, and the expiry refuses a set whose window is not the seller's. That set
   # only expires the flats the sitemap stopped listing.
-  days="$(npx tsx -e "import { windowDaysFor } from './src/lib/apartment-freshness'; console.log(windowDaysFor('$S'))" 2> "$RUN/honeycomb-window.log")"
+  days="$(bun --no-env-file -e "import { windowDaysFor } from './src/lib/apartment-freshness'; console.log(windowDaysFor('$S'))" 2> "$RUN/honeycomb-window.log")"
   case "$days" in ''|*[!0-9]*) fail honeycomb "reading its window from src/lib/apartment-freshness.ts"; return ;; esac
   # The stage exits non-zero when it cannot prove its sitemap read (it still writes the stage); a refused
   # run simply skips its apply and expiry.
-  dbrun "$RUN/honeycomb-stage.log" npx tsx scripts/import-honeycomb-com-vn.ts --since-days "$days" --save "$STAGE" --fresh-out "$FRESH" || { fail honeycomb stage; return; }
+  dbrun "$RUN/honeycomb-stage.log" bun --no-env-file scripts/import-honeycomb-com-vn.ts --since-days "$days" --save "$STAGE" --fresh-out "$FRESH" || { fail honeycomb stage; return; }
   if [ -n "$APPLY" ]; then
     # ⛔ The APPLY judges by the 7-day rule (2026-10-13: nothing older than 7 days): --since-days $AGE_DAYS creates,
     # revives and re-dates only ads re-touched within 7 days of the stage's fetch (keepVerdict) — never the 8–30-day
     # ones its set keeps listed, which the daily sweep would expire again the same day.
-    dbrun "$RUN/honeycomb-apply.log" npx tsx scripts/import-honeycomb-com-vn.ts --src "$STAGE" --since-days "$AGE_DAYS" ${JOURNAL[@]+"${JOURNAL[@]}"} --apply || { fail honeycomb apply; return; }
+    dbrun "$RUN/honeycomb-apply.log" bun --no-env-file scripts/import-honeycomb-com-vn.ts --src "$STAGE" --since-days "$AGE_DAYS" ${JOURNAL[@]+"${JOURNAL[@]}"} --apply || { fail honeycomb apply; return; }
   fi
   expire honeycomb "$S" "$FRESH" || { fail honeycomb expire; return; }
   summary honeycomb
@@ -445,10 +448,10 @@ run_rever() {
   # One detail GET per Rever apartment row we hold (live AND expired/stale), ≥1.5 s apart: retires let
   # flats, revives re-listed ones, re-dates updated ones. Rever has posted no new HCMC rental since
   # 2026-06-12, so new Rever ads are not imported.
-  dbrun "$RUN/rever-check.log" npx tsx scripts/retire-rever-rentals.ts --save "$STATUS" --fresh-out "$FRESH"; rc=$?
+  dbrun "$RUN/rever-check.log" bun --no-env-file scripts/retire-rever-rentals.ts --save "$STATUS" --fresh-out "$FRESH"; rc=$?
   [ "$rc" -eq 0 ] || [ "$rc" -eq "$COVERAGE_REFUSED" ] || { fail rever check; return; }
   if [ -n "$APPLY" ] && [ -f "$STATUS" ]; then
-    dbrun "$RUN/rever-apply.log" npx tsx scripts/retire-rever-rentals.ts --src "$STATUS" ${JOURNAL[@]+"${JOURNAL[@]}"} --apply || { fail rever apply; return; }
+    dbrun "$RUN/rever-apply.log" bun --no-env-file scripts/retire-rever-rentals.ts --src "$STATUS" ${JOURNAL[@]+"${JOURNAL[@]}"} --apply || { fail rever apply; return; }
   fi
   [ "$rc" -eq 0 ] || { fail rever "coverage not proven — applied, expiry skipped"; return; }
   expire rever "$S" "$FRESH" || { fail rever expire; return; }
@@ -494,7 +497,7 @@ run_batdongsan() {
   # the fresh set covers apartments either way.
   # Exit codes: 0 ok · 3 coverage refused (import applied, no set) · 4 page tombstones owed, set written
   # (a .retombstone.sql sits in the journal) · 5 tombstones owed AND set refused · anything else: failure.
-  dbrun "$RUN/batdongsan-import.log" npx tsx scripts/import-batdongsan-rentals.ts --src "$BDS/all_rentals.json" --previous "$PREV" --max-age-days "$AGE_DAYS" \
+  dbrun "$RUN/batdongsan-import.log" bun --no-env-file scripts/import-batdongsan-rentals.ts --src "$BDS/all_rentals.json" --previous "$PREV" --max-age-days "$AGE_DAYS" \
     ${BDS_SUBCAT[@]+"${BDS_SUBCAT[@]}"} --fresh-out "$FRESH" --crawl-log "$BDS/all_rentals.crawl.json" \
     ${JOURNAL[@]+"${JOURNAL[@]}"} $APPLY; rc=$?
   case "$rc" in 0|3|4|5) ;; *) fail batdongsan import; return ;; esac
@@ -510,9 +513,9 @@ run_batdongsan() {
     done
   fi
   if [ -n "$APPLY" ]; then
-    dbrun "$RUN/batdongsan-photos.log" npx tsx scripts/attach-batdongsan-photos.ts --src "$BDS/all_rentals.json" --images "$BDS/images" --apply || { fail batdongsan photos; return; }
+    dbrun "$RUN/batdongsan-photos.log" bun --no-env-file scripts/attach-batdongsan-photos.ts --src "$BDS/all_rentals.json" --images "$BDS/images" --apply || { fail batdongsan photos; return; }
     # Rows still without a photo are hidden (never --restore: it republishes photo-bearing hidden rows).
-    dbrun "$RUN/batdongsan-imageless.log" npx tsx scripts/hide-imageless-imports.ts --apply || { fail batdongsan imageless; return; }
+    dbrun "$RUN/batdongsan-imageless.log" bun --no-env-file scripts/hide-imageless-imports.ts --apply || { fail batdongsan imageless; return; }
   fi
   if [ "$rc" -eq 3 ] || [ "$rc" -eq 5 ] || [ ! -f "$FRESH" ]; then fail batdongsan "coverage not proven — imported, expiry skipped"; return; fi
   expire batdongsan "$S" "$FRESH" || { fail batdongsan expire; return; }
@@ -552,7 +555,7 @@ run_goplus() {
     return
   fi
   echo "  [goplus] identity gate $gate (GOPLUS_IDENTITY_GATE=$GOPLUS_IDENTITY_GATE)"
-  dbrun "$RUN/goplus.log" npx tsx scripts/import-goplus.ts ${JOURNAL[@]+"${JOURNAL[@]}"} --identity-gate "$gate" $APPLY; rc=$?
+  dbrun "$RUN/goplus.log" bun --no-env-file scripts/import-goplus.ts ${JOURNAL[@]+"${JOURNAL[@]}"} --identity-gate "$gate" $APPLY; rc=$?
   grep -E "^(source|freshness|vacant|PLAN|storefront|expiry|  EXPIRED|  expiry|⛔)" "$RUN/goplus.log" | sed 's/^/  [goplus] /'
   case "$rc" in
     0) ;;
@@ -609,7 +612,7 @@ if [ -z "$SWEEP_ONLY" ]; then
   [ "${#RAN[@]}" -gt 0 ] || echo "── no source due — the imports are skipped today; the sweep still runs"
   if [ "${#RAN[@]}" -gt 0 ] || [ -f "$PENDING" ]; then
     echo "── $(date '+%T') classify$([ "${#RAN[@]}" -gt 0 ] || echo ' (pending from an earlier run)')"
-    if dbrun "$RUN/classify.log" npx tsx scripts/classify-apartment-rentals.ts ${JOURNAL[@]+"${JOURNAL[@]}"} $APPLY; then
+    if dbrun "$RUN/classify.log" bun --no-env-file scripts/classify-apartment-rentals.ts ${JOURNAL[@]+"${JOURNAL[@]}"} $APPLY; then
       [ -n "$APPLY" ] && rm -f "$PENDING"
     else
       echo "  ✗ classify FAILED — it runs again tomorrow"; FAILED+=(classify)
@@ -641,7 +644,7 @@ else
   echo $$ > "$SWEEPLOCK/pid"
   # The success stamps say, per seller, when its refresh last worked: the sweep's guard holds back a seller whose
   # refresh has been dead for days rather than empty its storefront in one go (src/lib/rental-sweep.ts).
-  dbrun "$RUN/sweep.log" npx tsx scripts/expire-rentals.ts --sweep --stamps-dir "$STATE" ${JOURNAL[@]+"${JOURNAL[@]}"} $APPLY; rc=$?
+  dbrun "$RUN/sweep.log" bun --no-env-file scripts/expire-rentals.ts --sweep --stamps-dir "$STATE" ${JOURNAL[@]+"${JOURNAL[@]}"} $APPLY; rc=$?
   rm -rf "$SWEEPLOCK"
   case "$rc" in
     0) ;;

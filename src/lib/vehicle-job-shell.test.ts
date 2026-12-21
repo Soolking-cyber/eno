@@ -207,7 +207,7 @@ RUN=${JSON.stringify(dir)}; n=0
 run_import() { n=$((n+1)); if [ $n -eq 1 ]; then printf '%s\\n' ${JSON.stringify(firstLog)} > "$RUN/import.log"; return ${firstRc}; fi; echo fine > "$RUN/import.log"; return 0; }
 db_up() { echo DB_UP; }
 db_probe() { return ${probe}; }
-npx() { echo "NPX $*"; }
+bun() { echo "BUN $*"; }
 ${block}
 echo "attempts=$n rc=$rc"`], { encoding: 'utf8' })
       return `${r.stdout}${r.stderr}`
@@ -219,7 +219,7 @@ echo "attempts=$n rc=$rc"`], { encoding: 'utf8' })
     writeFileSync(join(dir, 'journal', 'vehicle-status-2026-10-16T22-00-00-000Z.json'), '{}')
     const withJournal = run('Error: Connection terminated unexpectedly', 1, 0)
     expect(withJournal).toMatch(/attempts=2 rc=0/)
-    expect(readFileSync(join(dir, 'import-attempt1.log'), 'utf8')).toContain('NPX tsx scripts/vehicle-rentals-status.ts --tombstone')
+    expect(readFileSync(join(dir, 'import-attempt1.log'), 'utf8')).toContain('BUN --no-env-file scripts/vehicle-rentals-status.ts --tombstone')
     expect(run('Error: seller x has ownerId u — refusing', 1, 1)).toMatch(/attempts=2 rc=0/) // the database does not answer now
     expect(run('Error: seller x has ownerId u — refusing', 1, 0)).toMatch(/^attempts=1 rc=1$/m) // its own refusal: no retry
     expect(run('STATUS STEP REFUSED for: mioto: x', 3, 1)).toMatch(/^attempts=1 rc=3$/m)

@@ -1,1 +1,1 @@
-{"name":"eno-fb-import-worker","private":true,"type":"module"}
+{"name":"eno-fb-import-worker","private":true,"type":"module","dependencies":{"playwright":"1.66.1"}}

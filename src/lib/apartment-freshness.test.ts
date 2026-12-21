@@ -489,15 +489,15 @@ describe('⛔ the 3-day job and the expiry read the window from this table, neve
   const expire = readFileSync(join(process.cwd(), 'scripts/expire-apartment-rentals.ts'), 'utf8')
   const expireCode = expire.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
   it('the backstop passes --backstop (the seller\'s own cutoff), never one --backstop-days for every source', () => {
-    expect(shCode).toMatch(/npx tsx scripts\/expire-apartment-rentals\.ts --seller "\$seller" --backstop --state-dir "\$STATE"/)
+    expect(shCode).toMatch(/bun --no-env-file scripts\/expire-apartment-rentals\.ts --seller "\$seller" --backstop --state-dir "\$STATE"/)
     expect(shCode).not.toMatch(/--backstop-days|BACKSTOP_DAYS/)
   })
   it("Honeycomb's STAGE reads its --since-days (the set's window) from windowDaysFor; its APPLY and the 7-day sources judge by the job's 7 (AGE_DAYS)", () => {
-    expect(shCode).toMatch(/days="\$\(npx tsx -e "import \{ windowDaysFor \} from '\.\/src\/lib\/apartment-freshness'; console\.log\(windowDaysFor\('\$S'\)\)"/)
-    expect(shCode).toMatch(/npx tsx scripts\/import-honeycomb-com-vn\.ts --since-days "\$days" --save "\$STAGE" --fresh-out "\$FRESH"/)
+    expect(shCode).toMatch(/days="\$\(bun --no-env-file -e "import \{ windowDaysFor \} from '\.\/src\/lib\/apartment-freshness'; console\.log\(windowDaysFor\('\$S'\)\)"/)
+    expect(shCode).toMatch(/bun --no-env-file scripts\/import-honeycomb-com-vn\.ts --since-days "\$days" --save "\$STAGE" --fresh-out "\$FRESH"/)
     expect(shCode).not.toMatch(/import-honeycomb-com-vn\.ts --since-days 7/)
     // 2026-10-13: the apply creates / revives / re-dates only within the 7-day rule — never the 8–30-day ads its set keeps listed
-    expect(shCode).toMatch(/npx tsx scripts\/import-honeycomb-com-vn\.ts --src "\$STAGE" --since-days "\$AGE_DAYS"/)
+    expect(shCode).toMatch(/bun --no-env-file scripts\/import-honeycomb-com-vn\.ts --src "\$STAGE" --since-days "\$AGE_DAYS"/)
     expect(Number(/^AGE_DAYS=(\d+)$/m.exec(shCode)?.[1])).toBe(FRESH_DAYS)
     expect(shCode).toMatch(/import-nhatot-com\.ts --cg 1010 --max-age-days "\$AGE_DAYS" --save "\$STAGE" --fresh-crawl/)
     expect(shCode).toMatch(/import-nhatot-com\.ts --cg 1010 --max-age-days "\$AGE_DAYS" --fresh-out "\$FRESH"/)

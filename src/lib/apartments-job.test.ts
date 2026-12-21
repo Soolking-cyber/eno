@@ -8,7 +8,7 @@ import { SWEEP_DAYS } from './rental-sweep'
 
 /**
  * scripts/apartments-weekly.sh — the property-rentals job (daily trigger, 66 h gate per source, the sweep every run),
- * RUN END TO END in a sandbox: every `npx tsx …` step, the tunnel, psql and the Batdongsan scraper are stubs that
+ * RUN END TO END in a sandbox: every `bun …` step, the tunnel, psql and the Batdongsan scraper are stubs that
  * record their command line, so the job's own control flow is what is under test — the gate, the stamps, the order of
  * steps, what each source is asked to read, and that the sweep runs on every run. Nothing touches a network or a DB.
  */
@@ -19,8 +19,8 @@ const code = sh.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n')
 const root = mkdtempSync(join(tmpdir(), 'apt-job-'))
 afterAll(() => rmSync(root, { recursive: true, force: true }))
 
-const STUB_NPX = `#!/bin/bash
-echo "npx $*" >> "$SANDBOX/calls.log"
+const STUB_BUN = `#!/bin/bash
+echo "bun $*" >> "$SANDBOX/calls.log"
 if [ -f "$SANDBOX/hang-on" ]; then h="$(cat "$SANDBOX/hang-on")"; case "$*" in *"$h"*) sleep 60 ;; esac; fi
 args=("$@")
 for ((i=0; i<\${#args[@]}; i++)); do
@@ -75,7 +75,7 @@ function sandbox(): string {
   copyFileSync(join(REPO, 'scripts/apartments-gate.sh'), join(box, 'repo/scripts/apartments-gate.sh'))
   const exe = (p: string, body: string) => { writeFileSync(p, body); chmodSync(p, 0o755) }
   exe(join(box, 'repo/scripts/db-tunnel.sh'), STUB_TUNNEL)
-  exe(join(box, 'bin/npx'), STUB_NPX)
+  exe(join(box, 'bin/bun'), STUB_BUN)
   exe(join(box, 'bin/nc'), STUB_NC)
   exe(join(box, 'bin/ssh'), STUB_SSH)
   exe(join(box, 'bin/psql'), STUB_PSQL)
@@ -98,7 +98,7 @@ const jobEnv = (box: string, env: Record<string, string> = {}): NodeJS.ProcessEn
   ENO_REPO: join(box, 'repo'), APT_ENV_FILE: join(box, 'env'), APT_JOURNAL: join(box, 'journal'),
   BDS_DIR: join(box, 'bds'), APT_NOTIFY: '0',
 })
-/** Runs the REAL job in `box`. `exits`: "<substring of the npx command line>=<exit code>" lines. */
+/** Runs the REAL job in `box`. `exits`: "<substring of the bun command line>=<exit code>" lines. */
 function run(box: string, args: string[], o: { exits?: string[]; env?: Record<string, string> } = {}): Run {
   writeFileSync(join(box, 'exits'), (o.exits ?? []).join('\n') + '\n')
   rmSync(join(box, 'calls.log'), { force: true })
@@ -169,7 +169,7 @@ describe('the job, run end to end on stubs — a first --apply run (every source
     const goplus = first.calls.filter((x) => x.includes('import-goplus.ts'))
     // ⛔ The identity gate is STATED — read from production by `auto` (here the ssh stub's unset value → off); the
     // importer refuses an --apply without it.
-    expect(goplus).toEqual([expect.stringMatching(/^npx tsx scripts\/import-goplus\.ts --journal-dir \S+\/journal --identity-gate off --apply$/)])
+    expect(goplus).toEqual([expect.stringMatching(/^bun --no-env-file scripts\/import-goplus\.ts --journal-dir \S+\/journal --identity-gate off --apply$/)])
     expect(first.calls.filter((x) => x.includes('expire-apartment-rentals.ts'))).toEqual([])
     expect(first.out).toMatch(/\[goplus\] source\s+stub/)
   })
@@ -192,7 +192,7 @@ describe('the job, run end to end on stubs — a first --apply run (every source
   it('⛔ the next morning nothing is due: the imports are skipped and ONLY the sweep runs', () => {
     const next = run(box, ['--apply'])
     expect(next.code, next.out).toBe(0)
-    expect(next.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
+    expect(next.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
     expect(next.out).toMatch(/── goplus: last success .* — under 12 h ago, not due/)
     expect(next.out).toMatch(/no source due — the imports are skipped today; the sweep still runs/)
   })
@@ -245,7 +245,7 @@ describe('GoPlus — daily since 2026-12-01 (weekly 10-19..11-30), its own exits
 
   it('exit 1 after APPLY COMPLETED = row errors (flagged, no stamp); exit 1 without it = the import failed', () => {
     const box = sandbox()
-    writeFileSync(join(box, 'bin/npx'), readFileSync(join(box, 'bin/npx'), 'utf8').replace('*"import-goplus.ts"*) echo "source            stub"; echo "APPLY COMPLETED" ;;', '*"import-goplus.ts"*) echo "APPLY COMPLETED"; exit 1 ;;'))
+    writeFileSync(join(box, 'bin/bun'), readFileSync(join(box, 'bin/bun'), 'utf8').replace('*"import-goplus.ts"*) echo "source            stub"; echo "APPLY COMPLETED" ;;', '*"import-goplus.ts"*) echo "APPLY COMPLETED"; exit 1 ;;'))
     const e = run(box, ['--apply'])
     expect(e.out).toMatch(/✗ goplus-row-errors FAILED at: the import finished with row errors — retried tomorrow/)
     expect(stamps(box)).toEqual([])
@@ -256,7 +256,7 @@ describe('GoPlus — daily since 2026-12-01 (weekly 10-19..11-30), its own exits
   it('a dry run calls the importer with neither --apply nor a journal (it writes nothing)', () => {
     const r = run(sandbox(), [])
     // The gate is stated on a dry run too (the importer's dry run shows its plan under it); no journal, no --apply.
-    expect(r.calls.find((c) => c.includes('import-goplus.ts'))).toBe('npx tsx scripts/import-goplus.ts --identity-gate off')
+    expect(r.calls.find((c) => c.includes('import-goplus.ts'))).toBe('bun --no-env-file scripts/import-goplus.ts --identity-gate off')
   })
 })
 
@@ -338,7 +338,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
     // and the next morning only muaban is due
     const again = run(box, ['--apply'], { env })
     expect(again.code, again.out).toBe(0)
-    expect(again.calls.filter((c) => c.startsWith('npx') && !c.includes('--sweep') && !c.includes('classify')).every((c) => /muaban|--seller muaban-net-import-seller-0001/.test(c))).toBe(true)
+    expect(again.calls.filter((c) => c.startsWith('bun') && !c.includes('--sweep') && !c.includes('classify')).every((c) => /muaban|--seller muaban-net-import-seller-0001/.test(c))).toBe(true)
     expect(stamps(box)).toContain('last-success-muaban')
   })
 
@@ -389,7 +389,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
     // the stub prints APPLY COMPLETED only on exit 0, so make it look like "finished with row errors" by its log:
     expect(r.out).toMatch(/✗ nhatot FAILED at: apply/)
     const box2 = sandbox()
-    writeFileSync(join(box2, 'bin/npx'), readFileSync(join(box2, 'bin/npx'), 'utf8').replace('*"import-nhatot-com.ts --src"*) echo "APPLY COMPLETED" ;;', '*"import-nhatot-com.ts --src"*) echo "APPLY COMPLETED"; exit 1 ;;'))
+    writeFileSync(join(box2, 'bin/bun'), readFileSync(join(box2, 'bin/bun'), 'utf8').replace('*"import-nhatot-com.ts --src"*) echo "APPLY COMPLETED" ;;', '*"import-nhatot-com.ts --src"*) echo "APPLY COMPLETED"; exit 1 ;;'))
     const e = run(box2, ['--apply'], { env: { APT_SOURCES: 'nhatot' } })
     expect(e.out).toMatch(/✗ nhatot-apply-row-errors FAILED at: the apply finished with row errors — retried tomorrow/)
     expect(idx(e.calls, 'expire-apartment-rentals.ts --seller nhatot-import-seller-0001 --fresh')).toBeGreaterThan(-1)
@@ -422,13 +422,13 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
       writeFileSync(join(lock, 'pid'), String(h.pid))
       const ok = run(box, ['--apply', '--sweep-only'])
       expect(ok.code, ok.out).toBe(0)                                                              // a refresh under way: nothing to say
-      expect(ok.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])
+      expect(ok.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])
       const old = Date.now() / 1000 - 40 * 3600
       utimesSync(join(lock, 'pid'), old, old)
       const stuck = run(box, ['--apply', '--sweep-only'])
       expect(stuck.code).toBe(1)
       expect(stuck.out).toMatch(/that run has held the lock for over 36 h/)
-      expect(stuck.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])   // and the sweep still ran
+      expect(stuck.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])   // and the sweep still ran
       expect(readFileSync(join(lock, 'pid'), 'utf8')).toBe(String(h.pid))                          // never taken over
     } finally { h.kill() }
   })
@@ -440,7 +440,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
     writeFileSync(join(lock, 'pid'), '999999')                                                    // dead: a refresh run would clear it
     const r = run(box, ['--apply', '--sweep-only'])
     expect(r.code, r.out).toBe(0)
-    expect(r.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])
+    expect(r.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])
     expect(readFileSync(join(lock, 'pid'), 'utf8')).toBe('999999')                                // left exactly as it was
   })
 
@@ -472,7 +472,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
     writeFileSync(join(dead, 'tunnel-fails'), '')
     const d = run(dead, ['--apply'], { env: { APT_SOURCES: 'rever' } })
     expect(d.code).toBe(1)
-    expect(d.calls.filter((c) => c.startsWith('npx'))).toEqual([])                                             // no DB step ran blind
+    expect(d.calls.filter((c) => c.startsWith('bun'))).toEqual([])                                             // no DB step ran blind
     expect(d.out).toMatch(/✗ rever FAILED at: check/)
     expect(d.out).toMatch(/sweep FAILED/)
     expect(readFileSync(join(dead, 'journal', readdirSync(join(dead, 'journal')).find((f) => /^20/.test(f))!, 'rever-check.log'), 'utf8')).toMatch(/DB tunnel to the box is down/)
@@ -500,7 +500,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
       writeFileSync(join(lock, 'pid'), String(h.pid))
       const r = run(box, ['--apply'], { env: { APT_PLACES: 'yes' } })
       expect(r.code, r.out).toBe(0)
-      expect(r.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
+      expect(r.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
       expect(readFileSync(join(lock, 'pid'), 'utf8')).toBe(String(h.pid))
     } finally { h.kill() }
   })
@@ -517,7 +517,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
     for (const env of [{ APT_PLACES: 'yes' }, { APT_SOURCES: 'nhatot nhatot-places' }] as Record<string, string>[]) {
       const r = run(sandbox(), ['--apply', '--sweep-only'], { env })
       expect(r.code, `${JSON.stringify(env)}\n${r.out}`).toBe(0)
-      expect(r.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
+      expect(r.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
     }
   })
 
@@ -525,7 +525,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
     const box = sandbox()
     const r = run(box, ['--apply', '--sweep-only'], { exits: ['expire-rentals.ts --sweep=3'] })
     expect(r.code).toBe(1)
-    expect(r.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
+    expect(r.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
     expect(r.out).toMatch(/✗ sweep HELD BACK rows of a refresh that is dead/)
   })
 
@@ -566,7 +566,7 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
       const r = run(box, ['--apply'])
       expect(r.code, r.out).toBe(0)
       expect(r.out).toMatch(new RegExp(`another property-rentals run \\(pid ${h.pid}\\) holds the refresh lock — this run does the daily sweep only`))
-      expect(r.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
+      expect(r.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
       expect(readFileSync(join(lock, 'pid'), 'utf8')).toBe(String(h.pid))   // not taken over, not removed
       // ⛔ held for over LOCK_ALERT_HOURS: still the sweep alone, but an alert every morning — never silence
       const old = Date.now() / 1000 - 40 * 3600
@@ -609,12 +609,12 @@ describe('the job — failures, the gate and the tunnel', SLOW, () => {
       writeFileSync(join(lock, 'pid'), String(h.pid))
       const r = run(box, ['--apply', '--sweep-only'])
       expect(r.code, r.out).toBe(0)
-      expect(r.calls.filter((c) => c.startsWith('npx'))).toEqual([])
+      expect(r.calls.filter((c) => c.startsWith('bun'))).toEqual([])
       expect(r.out).toMatch(/another sweep is running \(pid \d+\) — this one is skipped/)
     } finally { h.kill() }
     writeFileSync(join(lock, 'pid'), String(process.pid))                      // alive, but not this job
     const r2 = run(box, ['--apply', '--sweep-only'])
-    expect(r2.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])
+    expect(r2.calls.filter((c) => c.startsWith('bun'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep')])
     expect(existsSync(lock)).toBe(false)
   })
 })
@@ -624,11 +624,19 @@ describe('the job script — wiring', () => {
     expect(Number(/^AGE_DAYS=(\d+)$/m.exec(code)?.[1])).toBe(FRESH_DAYS)
     expect(SWEEP_DAYS).toBe(FRESH_DAYS)
   })
+  it('⛔ every step runs on Bun with --no-env-file (a checkout\'s .env never reaches a step), and a missing bun stops the run loudly', () => {
+    for (const f of ['scripts/apartments-weekly.sh', 'scripts/vehicle-rentals-weekly.sh']) {
+      const c = readFileSync(join(REPO, f), 'utf8').split('\n').filter((l) => !/^\s*#/.test(l)).join('\n')
+      expect(c, f).not.toMatch(/\b(npx|tsx|node)\s/)
+      expect(c, f).not.toMatch(/\bbun (?!--no-env-file )(?!>)(?!is not on PATH)/)
+      expect(c, f).toMatch(/cd "\$ENO" \|\| die [^\n]*\ncommand -v bun >\/dev\/null 2>&1 \|\| die "bun is not on PATH/)
+    }
+  })
   it('⛔ no bare ssh tunnel; the supervised one, re-checked before every database step', () => {
     expect(code).not.toMatch(/\bssh\b.*-fN/)
     expect(code).toMatch(/bash "\$ENO\/scripts\/db-tunnel\.sh" start/)
-    // every `npx tsx scripts/…` database step goes through dbrun — but the backstop, whose function checks the tunnel first
-    const steps = code.split('\n').filter((l) => /npx tsx scripts\//.test(l))
+    // every `bun --no-env-file scripts/…` database step goes through dbrun — but the backstop, whose function checks the tunnel first
+    const steps = code.split('\n').filter((l) => /\bbun --no-env-file scripts\//.test(l))
     expect(steps.length).toBeGreaterThan(15)
     for (const l of steps) expect(/\bdbrun\b/.test(l) || /expire-apartment-rentals\.ts --seller "\$seller" --backstop/.test(l), l.trim()).toBe(true)
     expect(code).toMatch(/backstop\(\) \{\n[^\n]*\n\s*ensure_db \|\| \{ fail/)

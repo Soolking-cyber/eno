@@ -88,10 +88,13 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || die "cannot find the scr
 . "$HERE/vehicle-job-lib.sh" || die "$HERE/vehicle-job-lib.sh missing — install the job worktree whole"
 mkdir -p "$JROOT" || exit 1
 cd "$ENO" || die "repo $ENO missing — install the job worktree"
+# Every step runs on Bun (owner 2026-12-19/21); --no-env-file on each call: a checkout's .env must never reach a step
+# (bunfig.toml's env = false already stops it; the flag keeps that true whatever the bunfig says).
+command -v bun >/dev/null 2>&1 || die "bun is not on PATH ($PATH): every step runs on it — this run did nothing"
 
 # ── 0. gate, lock, caffeinate ───────────────────────────────────────────────────────────────────
 if [ -n "$APPLY" ] && [ "${VEH_FORCE_RUN:-}" != "1" ]; then
-  GATE="$(npx tsx scripts/vehicle-job-gate.ts --stamp "$SUCCESS" 2>&1)"; rc=$?
+  GATE="$(bun --no-env-file scripts/vehicle-job-gate.ts --stamp "$SUCCESS" 2>&1)"; rc=$?
   case "$rc" in
     0) ;;
     10) echo "── $(date '+%F %T') vehicle refresh not due: $GATE"; exit 0 ;;
@@ -172,7 +175,7 @@ else
       if [ -d "$TRIPS" ]; then cp -R "$TRIPS" "$TRIPS_USE" || die "cannot copy $TRIPS for the preview"; else mkdir -p "$TRIPS_USE" || die "cannot create $TRIPS_USE"; fi
       TRIPS_ARGS=(--out "$TRIPS_USE" --apply)
     fi
-    npx tsx scripts/vehicle-trips-history.ts --mioto "$MIOTO" "${TRIPS_ARGS[@]}" > "$RUN/trips.log" 2>&1 \
+    bun --no-env-file scripts/vehicle-trips-history.ts --mioto "$MIOTO" "${TRIPS_ARGS[@]}" > "$RUN/trips.log" 2>&1 \
       || die "trips history FAILED — see $RUN/trips.log"
     grep -E " new| REPLACES|wrote|would write|nothing to write|^  !" "$RUN/trips.log" | sed 's/^/  [trips] /'
   fi
@@ -195,7 +198,7 @@ else
   # carries nothing gets ~2 min to give up its port (ServerAlive ends a dead ssh within ~90 s) or to recover; once
   # nothing listens, the supervised tunnel is started and must answer. ⛔ A TUNNEL STILL LISTENING IS NEVER KILLED
   # HERE (gate review): it is live and may be another job's — what does not answer then is the database, so the run stops.
-  db_probe() { npx tsx scripts/vehicle-db-probe.ts >> "$RUN/tunnel.log" 2>&1; }
+  db_probe() { bun --no-env-file scripts/vehicle-db-probe.ts >> "$RUN/tunnel.log" 2>&1; }
   db_up() {
     db_probe && return 0
     [ "$ENVF" = "none" ] && die "the database (VEH_ENV_FILE=none: the caller's DATABASE_URL) does not answer — see $RUN/tunnel.log"
@@ -216,7 +219,7 @@ else
   SRC=(--manifest "$JROOT/photos-manifest.jsonl")
   has_failed mioto || SRC+=(--mioto "$MIOTO" --trips "$TRIPS_USE")
   has_failed bonboncar || SRC+=(--bonbon "$BONBON")
-  npx tsx scripts/import-vehicle-rentals.ts --stage photos "${SRC[@]}" $APPLY > "$RUN/photos.log" 2>&1 \
+  bun --no-env-file scripts/import-vehicle-rentals.ts --stage photos "${SRC[@]}" $APPLY > "$RUN/photos.log" 2>&1 \
     || { tail -5 "$RUN/photos.log" | sed 's/^/  /'; die "photos stage FAILED — see $RUN/photos.log"; }
   grep -E "reliability|trips history|trips snapshot|shop presence|staged|dropped|rows needing|^\{|mode" "$RUN/photos.log" | sed 's/^/  /'
 
@@ -225,7 +228,7 @@ else
   [ -n "$APPLY" ] && STATUS_ARGS+=(--journal-dir "$RUN/journal")
   [ -n "${VEH_ACCEPT:-}" ] && STATUS_ARGS+=(--accept "$VEH_ACCEPT")
   # VEH_RUN_START: rows created since this run began are its own (the retry below counts them in the growth budget).
-  run_import() { VEH_RUN_START="$RUN_START_UTC" npx tsx scripts/import-vehicle-rentals.ts --stage import "${SRC[@]}" --gone "$GONE" "${STATUS_ARGS[@]}" $APPLY > "$RUN/import.log" 2>&1; }
+  run_import() { VEH_RUN_START="$RUN_START_UTC" bun --no-env-file scripts/import-vehicle-rentals.ts --stage import "${SRC[@]}" --gone "$GONE" "${STATUS_ARGS[@]}" $APPLY > "$RUN/import.log" 2>&1; }
   db_up
   run_import; rc=$?
   # ⛔ ONE RETRY, ONLY WHEN THE DATABASE LOOKS LIKE THE CAUSE — its error is in the log, or it does not answer right
@@ -240,8 +243,8 @@ else
     for j in "$RUN"/journal/vehicle-status-*.json; do
       [ -f "$j" ] || continue
       # A failure here is a PROBLEM (step 7: no stamp, alert) — pages of rows the first attempt moved may be stale.
-      npx tsx scripts/vehicle-rentals-status.ts --tombstone "$j" >> "$RUN/import-attempt1.log" 2>&1 \
-        || { TOMB_FAILED=1; echo "  ⛔ re-tombstoning $j FAILED — retry by hand: npx tsx scripts/vehicle-rentals-status.ts --tombstone $j"; }
+      bun --no-env-file scripts/vehicle-rentals-status.ts --tombstone "$j" >> "$RUN/import-attempt1.log" 2>&1 \
+        || { TOMB_FAILED=1; echo "  ⛔ re-tombstoning $j FAILED — retry by hand: bun --no-env-file scripts/vehicle-rentals-status.ts --tombstone $j"; }
     done
     run_import; rc=$?
   fi
