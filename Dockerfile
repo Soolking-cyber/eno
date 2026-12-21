@@ -108,6 +108,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0
 RUN groupadd -g 1001 nodejs && useradd -u 1001 -g nodejs -m nextjs
+# ⛔ THE SERVER RUNS ON BUN (owner 2026-12-19/21: "exclusive bun … everything related to eno.vn"). The same pinned binary as
+# the deps stage. Measured before the switch (2026-12-21, the live image with Bun beside it on the box): 46 pages, en and vi,
+# gave the same DOM, the same JSON-LD and the same RSC rows as Node, apart from render timestamps and row order; the five
+# guards below pass under both. The BUILD stays on Node: Bun ignores --max-old-space-size, and an uncapped build froze the
+# box on 2026-12-17. Node also stays in the image (the base), so the deploy's port probe and in-image checks still run
+# against a rolled-back :prev that has no Bun.
+COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
 # The standalone bundle is self-contained; static/ and public/ are copied alongside it
 # (the build script already nests them, but copy explicitly so the image is correct
 # regardless of the host shell that ran the build).
@@ -166,29 +173,30 @@ COPY --from=deps --chown=nextjs:nodejs /app/node_modules/@img ./node_modules/@im
 RUN install -d -o nextjs -g nodejs /app/.next/cache /app/.next/cache/images
 
 USER nextjs
-RUN node -e "const fs=require('fs'),r='src/content/i18n',a=fs.readdirSync(r,{recursive:true}).filter(f=>f.endsWith('.json'));for(const f of a)fs.readFileSync(r+'/'+f);if(!a.length){console.error('NO FOLDER TEXT IN IMAGE');process.exit(1)}console.log('folder text OK:',a.length,'files')"
+RUN bun -e "const fs=require('fs'),r='src/content/i18n',a=fs.readdirSync(r,{recursive:true}).filter(f=>f.endsWith('.json'));for(const f of a)fs.readFileSync(r+'/'+f);if(!a.length){console.error('NO FOLDER TEXT IN IMAGE');process.exit(1)}console.log('folder text OK:',a.length,'files')"
 # ⚠️ NO `require('sharp/package.json')` HERE. The guard used to print the version that way and it
 # broke the moment sharp 0.35 landed — 0.35's `exports` map does not expose ./package.json, so the
 # CHECK ITSELF would have failed the build (ERR_PACKAGE_PATH_NOT_EXPORTED). A guard that fails for
 # its own reasons is worse than no guard: it cries wolf on a healthy image. It reports the format of
 # the bytes it produced instead, which is evidence libvips actually ran.
-RUN node -e "const m=require('sharp'); const s=m.default??m; s({create:{width:1,height:1,channels:3,background:'#000'}}).png().toBuffer().then(b=>console.log('sharp OK — encoded',b.length,'bytes, PNG magic',b.subarray(1,4).toString()),e=>{console.error('SHARP BROKEN IN IMAGE:',e.message);process.exit(1)})"
+RUN bun -e "const m=require('sharp'); const s=m.default??m; s({create:{width:1,height:1,channels:3,background:'#000'}}).png().toBuffer().then(b=>console.log('sharp OK — encoded',b.length,'bytes, PNG magic',b.subarray(1,4).toString()),e=>{console.error('SHARP BROKEN IN IMAGE:',e.message);process.exit(1)})"
 # ⛔ THE IMAGE MUST SHIP A NEXT WHOSE IMAGE OPTIMIZER CANNOT BE WEDGED. Next 16.3.x handed the requester's socket to the
 # mocked response it reads a local image through; one dropped request then wedged that /_next/image variant until the
 # container restarted, and anyone could do it for the build's /_next/static/media files (vercel/next.js#98168). Next
 # fixed it in 16.4; eno.vn patched 16.3 until 2026-12-20, and scripts/patch-next-image-optimizer.mjs now refuses a Next
 # older than 16.4. This checks the copy the SERVER will load (the one traced into the standalone bundle): the mocked
 # response must carry maximumResponseBody and nothing else (`maximumResponseBody` alone, or `: <value>` as 16.5 writes it).
-RUN node -e "const f='node_modules/next/dist/server/image-optimizer.js',s=require('fs').readFileSync(f,'utf8');if(/socket: _req\.socket,\s*maximumResponseBody/.test(s)||!/MockedResponse\(\{\s*maximumResponseBody(?::\s*[\w.]+)?\s*\}\)/.test(s)){console.error('UNSAFE '+f+': a dropped request wedges its /_next/image variant until restart (vercel/next.js#98168). Next must be 16.4 or later; scripts/patch-next-image-optimizer.mjs refuses an older one.');process.exit(1)}console.log('next image-optimizer OK: the response mock carries no socket')"
+RUN bun -e "const f='node_modules/next/dist/server/image-optimizer.js',s=require('fs').readFileSync(f,'utf8');if(/socket: _req\.socket,\s*maximumResponseBody/.test(s)||!/MockedResponse\(\{\s*maximumResponseBody(?::\s*[\w.]+)?\s*\}\)/.test(s)){console.error('UNSAFE '+f+': a dropped request wedges its /_next/image variant until restart (vercel/next.js#98168). Next must be 16.4 or later; scripts/patch-next-image-optimizer.mjs refuses an older one.');process.exit(1)}console.log('next image-optimizer OK: the response mock carries no socket')"
 # ⛔ AND THE IMAGE CACHE SCAN PATCH (same script): as shipped, every photo waits for a read of the whole
 # image cache after a restart. Next >= 16.4 needs this reading again, not deleting.
-RUN node -e "const s=require('fs').readFileSync('node_modules/next/dist/server/image-optimizer.js','utf8');if(!s.includes('eno-patch: image cache scan')){console.error('image-optimizer.js does not carry the image cache scan patch');process.exit(1)}"
+RUN bun -e "const s=require('fs').readFileSync('node_modules/next/dist/server/image-optimizer.js','utf8');if(!s.includes('eno-patch: image cache scan')){console.error('image-optimizer.js does not carry the image cache scan patch');process.exit(1)}"
 # ⛔ AND THE WEBP ANIMATION CHECK: up to Next 16.3 a still photo whose bytes happen to hold "ANIM" was sent at its original
 # size for every width, and a patch fixed it. Next 16.5 reads the VP8X animation flag itself; this proves the shipped copy does.
-RUN node -e "const s=require('fs').readFileSync('node_modules/next/dist/compiled/is-animated/index.js','utf8');if(s.split('e.read(12,16)===\"VP8X\"&&(e.at(20)&2)!==0').length!==2){console.error('compiled/is-animated no longer reads the WebP VP8X animation flag');process.exit(1)}"
+RUN bun -e "const s=require('fs').readFileSync('node_modules/next/dist/compiled/is-animated/index.js','utf8');if(s.split('e.read(12,16)===\"VP8X\"&&(e.at(20)&2)!==0').length!==2){console.error('compiled/is-animated no longer reads the WebP VP8X animation flag');process.exit(1)}"
 EXPOSE 8080
 # Runtime env arrives as a Secret Manager volume mounted at /secrets/env (one
 # dotenv file per service — see gcloud run deploy --set-secrets). Sourcing it
 # here is deterministic for every var, with no reliance on Next's .env loading.
-# Values were audited $-free; `exec` keeps node as PID 1 for signals.
-CMD ["sh", "-c", "set -a; [ -f /secrets/env ] && . /secrets/env; set +a; exec node server.js"]
+# Values were audited $-free; `exec` keeps the server as PID 1 for signals. `--no-env-file`: Bun would otherwise read a .env
+# from /app by itself, which Node never did (there is none today; this keeps it that way if one is ever copied in).
+CMD ["sh", "-c", "set -a; [ -f /secrets/env ] && . /secrets/env; set +a; exec bun --no-env-file server.js"]

@@ -68,6 +68,13 @@ services:
       - eno-vn-image-cache:/app/.next/cache/images
     # Loopback only — nginx is the sole way in, and the origin firewall assumes it.
     ports: ["127.0.0.1:3001:8080"]
+    # ⛔ A CEILING, SINCE THE SERVER RUNS ON BUN (2026-12-21). Node capped its own heap; Bun has no such cap, so a leak would
+    # grow until the box (24 GB, Postgres, mail, Reach) ran out. ~420 MB after warm-up, ~2 GB at peak (docker stats,
+    # 2026-12-21): 6g leaves room and still stops a runaway; the kernel kills it and `restart` brings it back. The bridge
+    # copies it through the merge below. memswap_limit = mem_limit: no swap on top (the box's 4 GB swap was 98% used on
+    # 2026-12-21), so a runaway is stopped at 6g instead of swapping Postgres and mail out first (the 12-17 freeze).
+    mem_limit: 6g
+    memswap_limit: 6g
     restart: unless-stopped
     networks: [supabase_default]
     # ⚠️ THE PROCESS BEING UP IS NOT THE APP BEING UP, but a request-level probe here

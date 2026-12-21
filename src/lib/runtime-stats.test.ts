@@ -19,6 +19,15 @@ describe('lagMs', () => {
   })
 })
 
+describe('vmRssMB (rss under Bun, whose memoryUsage() is wrong)', () => {
+  it('reads VmRSS in kB from /proc/self/status and gives MB; anything else is null', async () => {
+    const { vmRssMB } = await import('./runtime-stats')
+    expect(vmRssMB('Name:\tbun\nVmHWM:\t  999999 kB\nVmRSS:\t  314572 kB\nRssAnon:\t 1 kB\n')).toBe(307)
+    expect(vmRssMB('Name:\tbun\n')).toBeNull()
+    expect(vmRssMB('')).toBeNull()
+  })
+})
+
 describe('startRuntimeStats', () => {
   it('logs one line per window with the pool\'s queue, then resets — and starts only once per process', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
@@ -39,7 +48,12 @@ describe('startRuntimeStats', () => {
     expect(s.pool).toMatchObject({ total: 4, idle: 1, busyMax: 4, waitingMax: 3 })
     expect(s.pool.waitingPct).toBeGreaterThan(0)
     expect(s.pool.waitingPct).toBeLessThan(1)
-    for (const k of ['lagP50', 'lagP99', 'lagMax', 'elu', 'rssMB', 'heapMB']) expect(typeof s[k], k).toBe('number')
+    for (const k of ['lagP50', 'lagP99', 'lagMax']) expect(typeof s[k], k).toBe('number')
+    // Bun reports ELU 0 and a false heap/rss (measured): those are null there, never a false number.
+    const onBun = typeof (process.versions as Record<string, string | undefined>).bun === 'string'
+    for (const k of ['elu', 'heapMB']) expect(s[k], k).toEqual(onBun ? null : expect.any(Number))
+    if (onBun && process.platform !== 'linux') expect(s.rssMB).toBeNull()
+    else expect(typeof s.rssMB).toBe('number')
     await vi.advanceTimersByTimeAsync(10 * 60_000)
     const next = JSON.parse(log.mock.calls.map((c) => String(c[0])).filter((l) => l.startsWith('[eno-runtime] '))[1].slice(14))
     expect(next.pool).toMatchObject({ waitingMax: 0, waitingPct: 0 })

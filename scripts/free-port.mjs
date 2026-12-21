@@ -35,7 +35,7 @@ const listeners = (port) => {
 }
 
 // ⚠️ ONLY EVER KILL A NODE PROCESS. `kill -9` on whatever happens to hold :3000 is far too big
-// a hammer for a dev script: on macOS a Docker container publishing the port shows up as
+// a hammer for a dev script (node or bun): on macOS a Docker container publishing the port shows up as
 // `com.docker.backend`, so this would take Docker Desktop and every container with it. Anything
 // that is not node/next is reported and refused rather than killed — the owner can decide.
 // ⚠️ MATCH THE BASENAME EXACTLY, AND TREAT A VANISHED PID AS GONE. A substring/word-boundary
@@ -43,7 +43,7 @@ const listeners = (port) => {
 // contains a path segment starting with "node" and would have been SIGKILLed as "ours", while a
 // process that exits between `lsof` and `ps` yields an empty comm and would have been reported
 // as a foreign holder — a RED that is really just a race.
-const OURS = new Set(['node', 'next', 'next-server', 'npm'])
+const OURS = new Set(['node', 'bun', 'next', 'next-server', 'npm']) // bun: the app's runtime since the Bun move (2026-12-21)
 const isOurs = (pid) => {
   const comm = (spawnSync('ps', ['-p', String(pid), '-o', 'comm='], { encoding: 'utf8' }).stdout || '').trim()
   if (!comm) return true // already gone; nothing to refuse

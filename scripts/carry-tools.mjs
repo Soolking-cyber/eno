@@ -114,10 +114,11 @@ export function applyToolCarry(plan, { registry, contentDir, generated, check })
   }
 }
 
-/** eno.vn's validator and digest, read from its TypeScript as it is (node strips the types; the hook resolves its extensionless imports). */
+/** eno.vn's validator and digest, read from its TypeScript as it is (node strips the types; the hook resolves its extensionless imports).
+ *  ⛔ Bun reads TypeScript and resolves extensionless imports itself, and has no Node module hooks: the hook is Node's only. */
 async function enoRules() {
-  const { registerHooks } = await import('node:module')
-  registerHooks({
+  const nodeModule = await import('node:module')
+  if (!process.versions.bun) nodeModule.registerHooks({
     resolve(specifier, context, next) {
       if (/^\.\.?\//.test(specifier) && !/\.[a-z]+$/.test(specifier) && context.parentURL) {
         const url = new URL(`${specifier}.ts`, context.parentURL)
