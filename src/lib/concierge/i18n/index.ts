@@ -1,4 +1,5 @@
 import { TRUST_CLAIMS as CLAIM_SOURCES } from './claims'
+import { regexSourceText } from '@/lib/regex-source'
 import { EN_SPEECH_BAN, LEXICON } from './lexicon'
 import type { GuideLines, LexiconEntry } from './types'
 
@@ -139,8 +140,13 @@ const anyOf = (rs: readonly RegExp[], t: string): boolean => rs.some((r) => r.te
  * visado / visto de / visto per, German Visum, Arabic تأشيرة, Indonesian / Tagalog "visa" is English's already.
  */
 const UNSPOKEN_VISA = /ទិដ្ឋាការ|(?<![^ ])(?:visado|visados|visum|visa?s? de (?:turista|trabajo|estudiante)|visto (?:de|per) (?:turista|trabalho|lavoro|estudante|studio))(?![^ ])|تأشيرة/u
-/** The trust claims (claims.ts), through the same Traditional → Simplified map as the text they read. */
-const TRUST_CLAIMS = CLAIM_SOURCES.map((r) => new RegExp(simplified(r.source), r.flags))
+/**
+ * The trust claims (claims.ts), through the same Traditional → Simplified map as the text they read.
+ * ⛔ regexSourceText first: under Bun `.source` holds 認 as "\u8A8D", which the map never sees; the pattern has to go through
+ * the same map as the text it reads, letter for letter.
+ */
+export const claimPattern = (r: RegExp): RegExp => new RegExp(simplified(regexSourceText(r.source, r.flags)), r.flags)
+const TRUST_CLAIMS = CLAIM_SOURCES.map(claimPattern)
 
 /** Every language's lists at once: a guide that drifts into the person's language is screened all the same (commit
  *  review, codex + opus — an English page, a Japanese speaker, "アライバルビザ"). English's own (EN_SPEECH_BAN — the guide

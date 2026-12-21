@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
-import { EN_LINES, LANGUAGE_NAMES, SPOKEN_LANGUAGES, digitize, digitizeRuns, entryRegex, i18nAsk, i18nUnspeakable, isI18nYes, isTeacherTalkI18n, linesFor, norm, spokenLanguage, warmLanguageLists, type SpokenLanguage } from './index'
+import { EN_LINES, claimPattern, LANGUAGE_NAMES, SPOKEN_LANGUAGES, digitize, digitizeRuns, entryRegex, i18nAsk, i18nUnspeakable, isI18nYes, isTeacherTalkI18n, linesFor, norm, spokenLanguage, warmLanguageLists, type SpokenLanguage } from './index'
 import { EN_SPEECH_BAN, LEXICON } from './lexicon'
 import { EN_CASES, LEXICON_CASES } from './lexicon-cases'
 import { fixedLineFor, speakable, spokenDigits } from '../guards'
@@ -210,6 +210,15 @@ describe('commit review round 3', () => {
     expect(spokenDigits('이삼 일 정도 걸려요. 강남구 이사 가능해요.')).toBe(0)
     expect(spokenDigits('ゼロきゅうゼロいちにさんよん')).toBe(7)
     expect(spokenDigits('ศูนย์เก้าศูนย์หนึ่ง')).toBe(4)
+  })
+})
+
+describe('claim patterns read the same whatever runtime wrote their source (Bun writes 認 in a regex literal\'s source as \\u8A8D)', () => {
+  it('a claim pattern reads the same from the escaped source Bun gives as from the letters, so the Traditional map still applies', () => {
+    // Built from a STRING holding the escapes: its source is escaped under every runtime, so this fails on the old code anywhere.
+    const escaped = new RegExp('\\u8A8D\\u8A3C\\u6E08\\u307F\\u306E?\\u51FA\\u54C1\\u8005')
+    expect(claimPattern(escaped).source).toBe(claimPattern(/認証済みの?出品者/).source)
+    expect(claimPattern(escaped).source).not.toContain('\\u')
   })
 })
 
