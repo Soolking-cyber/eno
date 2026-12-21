@@ -1,6 +1,6 @@
 # Icon attribution
 
-The SVGs under `public/icons/` are GENERATED — do not hand-edit them, run `npm run icons`.
+The SVGs under `public/icons/` are GENERATED — do not hand-edit them, run `bun run icons`.
 
 ## Credit
 

@@ -1,8 +1,8 @@
 // AUTO-GENERATED hand-quality Vietnamese for the whole UI string set.
 // Maps the English source string -> curated Vietnamese. Consulted FIRST for the
 // vi language (before any machine translation) by language-context.
-// Regenerate with: node scripts/gen-vi-overrides.mjs — which also TRANSLATES every gap with agy,
-// unreviewed. To only drop entries the code no longer uses: node scripts/gen-vi-overrides.mjs --prune
+// Regenerate with: bun scripts/gen-vi-overrides.mjs — which also TRANSLATES every gap with agy,
+// unreviewed. To only drop entries the code no longer uses: bun scripts/gen-vi-overrides.mjs --prune
 export const VI_OVERRIDES: Record<string, string> = {
   "Pages": "Các trang",
   "Previous and next page": "Trang trước và trang sau",
