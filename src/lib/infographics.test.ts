@@ -80,7 +80,7 @@ describe('the rent index chart', () => {
     expect(c.rows[0].label).toBe('Quận 14')
     expect(c.rows[0].text).toBe('21.000.000 đ')
     expect(c.title).toBe('Giá thuê căn hộ theo quận')
-    expect(c.subtitle).toMatch(/9 tháng 12, 2026|09\/12\/2026|9 thg 12/)
+    expect(c.subtitle).toMatch(/9 tháng 12,? 2026|09\/12\/2026|9 thg 12/) // CLDR 49 (Bun's ICU 79, the server) drops the comma
   })
 })
 

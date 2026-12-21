@@ -9,7 +9,10 @@ import { compactVnd, hugeVnd } from '@/lib/vnd'
 const plain = (s: string) => s.replace(/[​⁠]/g, '').replace(/[  ]/g, ' ').trim()
 const UNITS = ['minute', 'hour', 'day', 'month', 'year'] as const
 
-describe('the words a browser may not have are exactly CLDR’s', () => {
+// ⛔ NODE'S CLDR IS THE REFERENCE, SO THIS BLOCK RUNS ON NODE (2026-12-21). The words were copied from Node's CLDR 48, close to
+// what browsers ship. Bun 1.5 carries ICU 79 (CLDR 49: Tamil short millions "1M", not "1மி") and on macOS Apple's ICU, so under
+// Bun this would compare the table to another CLDR. CI runs this file on Node in its own step (ci.yml "…on Node").
+describe.skipIf(!!process.versions.bun)('the words a browser may not have are exactly CLDR’s', () => {
   it.each(['km', 'lo', 'my', 'ta', 'zh-Hant'])('%s: "ago"', (lang) => {
     const rtf = new Intl.RelativeTimeFormat(lang === 'my' ? 'my-u-nu-latn' : lang, { numeric: 'auto', style: 'short' })
     expect(portableAgo(lang, 0, 'second')).toBe(plain(rtf.format(0, 'second')))

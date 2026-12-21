@@ -145,10 +145,11 @@ jobs:
       - name: Test
         run: bun run test
 
-      # The published `eno-vn` CLI (packages/eno-vn, `#!/usr/bin/env node`) runs on its users' Node, so its tests run on Node too
-      # (bunx without --bun starts vitest by its Node shebang).
-      - name: eno-vn CLI on Node
-        run: bunx vitest run src/lib/eno-vn-cli.test.ts
+      # On Node (bunx without --bun starts vitest by its Node shebang): the published `eno-vn` CLI (packages/eno-vn,
+      # `#!/usr/bin/env node`) runs on its users' Node, and the hand-written words for browsers without locale data are
+      # checked against Node's CLDR, which they were copied from (Bun's ICU 79 is CLDR 49; the Bun run skips that block).
+      - name: eno-vn CLI and CLDR words on Node
+        run: bunx vitest run src/lib/eno-vn-cli.test.ts src/lib/i18n/portable-words.test.ts
 
   # ── Marketplace e2e, against fixtures (review Q01) ─────────────────────────────
   # ⛔ THE GATE THE MARKETPLACE DID NOT HAVE. Until now the only browser suite on merge was the
