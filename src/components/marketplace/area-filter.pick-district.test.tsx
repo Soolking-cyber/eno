@@ -48,9 +48,17 @@ function renderPicker(over: Partial<React.ComponentProps<typeof AreaFilter>> = {
   return onApply
 }
 const field = (name: RegExp) => screen.findByRole('combobox', { name, hidden: true })
+// ⚠️ Base UI keeps a popup that is closing mounted with `pointer-events: none` on its positioner (usePositioner `inert`).
+// Reopened right after a pick, the option can be found there before the list is live; a slow CI runner then clicked it
+// and user-event refused (db07eb76e and c4b285b63, 2026-12-21). Wait for the option to take clicks, as a person would.
+const takesClicks = (el: Element) => {
+  for (let e: Element | null = el; e; e = e.parentElement) if (getComputedStyle(e).pointerEvents === 'none') return false
+  return true
+}
 const pick = async (user: ReturnType<typeof userEvent.setup>, name: RegExp, option: string) => {
   await user.click(await field(name))
-  await user.click(await screen.findByRole('option', { name: option }))
+  await waitFor(() => expect(takesClicks(screen.getByRole('option', { name: option }))).toBe(true))
+  await user.click(screen.getByRole('option', { name: option }))
 }
 
 describe('the import picker’s District field', () => {
