@@ -24,6 +24,7 @@ import { useAiConsent } from '@/hooks/use-ai-consent'
 import { askForHelp, useConciergeAvailable } from '@/lib/concierge/client'
 import { variantOfLanguage } from '@/lib/lang-variant'
 import { THREAD_HEADER_CLASS } from '@/lib/thread-chrome'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 // The "eno AI" conversation — rendered as a native thread in the messages tab (the AI
 // is just another contact). Self-contained: messages live in component state +
@@ -317,7 +318,7 @@ export default function AiThreadPage() {
             variant="outline"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!isComposingEnter(e)) send() } }}
             rows={1}
             enterKeyHint="send"
             placeholder={tr('Ask for anything…', 'Hỏi bất cứ điều gì…')}

@@ -5,6 +5,7 @@ import { useLanguage } from '@/context/language-context'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { PANEL_BUTTON, Panel } from './panel'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 /**
  * THE PARENT GATE (plan: "Parent controls … sit behind a simple parent gate"): children practise on the parent's phone, so
@@ -30,7 +31,7 @@ export function ParentGate({ open, onOpenChange, onPass }: { open: boolean; onOp
       <label className="flex flex-col gap-2">
         <span className="text-lg font-bold text-ink">{question}</span>
         <Input inputMode="numeric" autoComplete="off" value={answer} onChange={(e) => setAnswer(e.target.value.replace(/\D/g, '').slice(0, 4))}
-          onKeyDown={(e) => { if (e.key === 'Enter') check() }} aria-invalid={wrong} />
+          onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e)) check() }} aria-invalid={wrong} />
         {wrong && <span role="alert" className="text-sm text-destructive">{tr('Not quite — try again.', 'Chưa đúng — thử lại nhé.')}</span>}
       </label>
     </Panel>

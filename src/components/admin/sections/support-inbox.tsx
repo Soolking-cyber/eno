@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 export type SupportThreadRow = {
   id: string
@@ -162,7 +163,7 @@ export function SupportInbox({ rows, open, messages }: { rows: SupportThreadRow[
                  * would fire mid-word and post a half-typed reply to a customer.
                  */
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send() }
+                  if (e.key === 'Enter' && !e.shiftKey && !isComposingEnter(e)) { e.preventDefault(); void send() }
                 }}
                 rows={2}
                 placeholder="Reply…"

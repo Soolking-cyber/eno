@@ -13,6 +13,7 @@ import { CARTO_CREDIT, OSM_CREDIT } from '@/lib/map-credit'
 import { handleExternalClick } from '@/lib/native-browser'
 import { cn } from '@/lib/utils'
 import { AreaFilter, findUnit, type Geo } from './area-filter'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 /**
  * Where an import's listings are: the city and ward the post form stores, and the pin. `district`: a district picked with
@@ -262,7 +263,7 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
             className="px-4 placeholder:text-ink-4"
             // With no open list to pick from (the server is down, nothing yet, or the list was closed), Enter searches the old way.
             // ⛔ Not while an input method is composing (Telex/VNI): that Enter commits the word (commit gate, opus).
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && !(listOpen && suggestions.length > 0)) { e.preventDefault(); void search() } }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e) && !(listOpen && suggestions.length > 0)) { e.preventDefault(); void search() } }}
           />
         </ComboboxInputGroup>
         <ComboboxContent>

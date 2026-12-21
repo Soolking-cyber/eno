@@ -33,6 +33,7 @@ import { isVietnamesePhone, normalizePhoneForRouting } from '@/lib/phone'
 import { clearStalePkceCookies } from '@/lib/auth-pkce'
 import { AUTH_USES_REQUEST_ORIGIN } from '@/lib/auth-origin'
 import { GoogleG } from './google-g'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 const RESEND_SECONDS = 60
 // SMS resend cooldown escalates per send (mirrors the server schedule in
@@ -1409,7 +1410,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
             aria-label={t('Password', 'Mật khẩu')}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !loading && password) void signInWithPassword() }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e) && !loading && password) void signInWithPassword() }}
             placeholder={t('Password', 'Mật khẩu')}
             className="pr-11"
           />
@@ -1711,7 +1712,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
               {/* Enter submits, and the on-screen keyboard's return key SAYS so (enterKeyHint) —
                   identical to the phone field below. The guard mirrors the button's `disabled`
                   exactly, so Enter can never fire a send the button itself would refuse. */}
-              <Input type="email" inputMode="email" autoComplete="email" enterKeyHint="send" aria-label={tr('Email')} value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !loading && emailLooksComplete(email)) sendEmail() }} placeholder="you@email.com" />
+              <Input type="email" inputMode="email" autoComplete="email" enterKeyHint="send" aria-label={tr('Email')} value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e) && !loading && emailLooksComplete(email)) sendEmail() }} placeholder="you@email.com" />
               {/* onMouseDown+preventDefault holds the email field's focus through the tap. On the
                   native code path this is a focus TRANSFER into the code strip inside one keyboard
                   session — the same invariant the phone "Send code" button documents. Never
@@ -1860,7 +1861,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
         <TabsContent value="phone">
           {stage === 'input' && (
             <div className="space-y-2">
-              <Input type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="send" aria-label={t('Phone', 'Điện thoại')} value={phone} onChange={(e) => setPhone(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !loading && phone.replace(/\D/g, '').length >= 9) sendPhone() }} placeholder="0901 234 567" />
+              <Input type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="send" aria-label={t('Phone', 'Điện thoại')} value={phone} onChange={(e) => setPhone(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e) && !loading && phone.replace(/\D/g, '').length >= 9) sendPhone() }} placeholder="0901 234 567" />
               {/* onMouseDown + preventDefault — the composer focus-hold invariant (see
                   messages/[id]/page.tsx + CLAUDE.md). Tapping this button would otherwise blur
                   the number field, so iOS tears the keyboard down mid-send; the OTP field then

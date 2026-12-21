@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '@/lib/utils'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 // A chat composer built on contenteditable INSTEAD of <textarea> for one reason:
 // iOS attaches the native keyboard "Form Assistant" bar (‹ › prev/next + Done) to
@@ -130,7 +131,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
     // flight (that Enter is committing Vietnamese input, not sending).
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
       if (e.key !== 'Enter') return
-      if (composingRef.current || e.nativeEvent.isComposing) return
+      if (composingRef.current || isComposingEnter(e)) return
       if (e.shiftKey) {
         e.preventDefault()
         insertLineBreak()

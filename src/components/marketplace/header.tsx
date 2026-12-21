@@ -51,6 +51,7 @@ import { STROKE_NAV } from '@/lib/icon-tokens'
 // ⚠️ The rail's REAL open state, not a guess at it — see the logo's className below.
 import { useAccountPanel } from './account-panel'
 import { askForHelp } from '@/lib/concierge/client'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 // The typeahead listbox this bar owns. Static (one Header per page), and distinct
 // from the hero bar's so both can be in the DOM at once without id collisions.
@@ -595,7 +596,7 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
     if (!instantOpen || suggestItems.length === 0) return
     if (e.key === 'ArrowDown') { e.preventDefault(); moveDown(suggestItems.length) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); moveUp() }
-    else if (e.key === 'Enter' && activeIdx >= 0 && suggestItems[activeIdx]) { e.preventDefault(); pickSuggest(suggestItems[activeIdx]) }
+    else if (e.key === 'Enter' && !isComposingEnter(e) && activeIdx >= 0 && suggestItems[activeIdx]) { e.preventDefault(); pickSuggest(suggestItems[activeIdx]) }
   }
 
   // Seed the search box from the URL so a revealed search reflects the active query.

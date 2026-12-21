@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { useLanguage } from '@/context/language-context'
 import { safeNextPath } from '@/lib/url'
 import { HANDOFF_NEXT_KEY, PAIR_LEN, normalizePairInput } from '@/lib/auth/handoff-client'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 // The waiting room, in the context that escaped to the real browser.
 //
@@ -156,7 +157,7 @@ export function HandoffWaiting({ nonce }: { nonce: string }) {
             onChange={(e) => setPair(e.target.value.toUpperCase().slice(0, PAIR_LEN + 2))}
             autoCapitalize="characters" autoCorrect="off" spellCheck={false}
             inputMode="text" enterKeyHint="go"
-            onKeyDown={(e) => { if (e.key === 'Enter') void submitPair() }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e)) void submitPair() }}
             className="mt-4 text-center font-mono text-2xl font-extrabold tracking-[0.25em]"
             aria-label={tr('Code from your browser', 'Mã từ trình duyệt')}
           />

@@ -97,6 +97,7 @@ import { scrollBehavior } from '@/lib/reduced-motion'
 import { useUndoWindow } from '@/hooks/use-undo-window'
 import { OfferAnswerButtons } from '@/components/marketplace/offer-answer-buttons'
 import { answeredOnServer, choiceFor, offerActFailedCopy, offerChoicesFor, overlayOfferChoices, type OfferAction } from '@/lib/offer-choices'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 /** The send route's own cap (api/conversations/[id]/messages MAX_LEN; a first message is cut at 2,000 in api/conversations
  * too): checked here first, so a longer text is never silently cut. */
@@ -4205,7 +4206,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
                   // a screen reader announces a bare "đ" as a letter, not as money.
                   aria-label={tr('Offer amount in Vietnamese đồng', 'Số tiền đề nghị (đồng)')}
                   placeholder={tr('Offer amount (đ)', 'Số tiền đề nghị (đ)')}
-                  onKeyDown={(e) => { if (e.key === 'Enter') submitOffer() }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e)) submitOffer() }}
                   className="rounded-2xl border-brand px-3.5 py-2.5 pr-16 text-base focus:ring-brand/20"
                 />
                 {/* +000 chip, inside the input's right corner (×1,000 shortcut) */}

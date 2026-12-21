@@ -11,6 +11,7 @@ import { useLanguage } from '@/context/language-context'
 import { cn } from '@/lib/utils'
 import type { OptionSheetProps } from './custom-select-sheet'
 import { DROPDOWN_PANEL_Z, DROPDOWN_SCRIM_Z } from './dropdown-layers'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 /** Above this many options the picker becomes type-to-filter (owner, 2026-07-22:
  *  "dropdowns with more than 5 options should have type and search"). Five is the point
@@ -753,7 +754,7 @@ export function LinkSelect({
                     e.stopPropagation()
                     const first = listRef.current?.querySelector<HTMLAnchorElement>('li:not([hidden]) a')
                     if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus() }
-                    if (e.key === 'Enter' && first && q) { e.preventDefault(); first.click() }
+                    if (e.key === 'Enter' && !isComposingEnter(e) && first && q) { e.preventDefault(); first.click() }
                   }}
                   placeholder={tr('Search', 'Tìm kiếm')}
                   aria-label={label}

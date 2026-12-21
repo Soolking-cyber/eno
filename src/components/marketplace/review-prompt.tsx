@@ -11,6 +11,7 @@ import { useLanguage } from '@/context/language-context'
 import { haptic } from '@/lib/haptics'
 import { OBJECTIONABLE_CONTENT, objectionableCopy } from '@/lib/ugc-copy'
 import type { DealKind } from '@/lib/service-deal'
+import { isComposingEnter } from '@/lib/ime-enter'
 
 /**
  * Post-transaction review prompt for the BUYER, shared by the full thread page
@@ -303,7 +304,7 @@ export function ReviewPrompt({
               variant="outline"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter') submit() }}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e)) submit() }}
               maxLength={600}
               aria-label={tr('Your review (optional)', 'Đánh giá của bạn (không bắt buộc)')}
               placeholder={tr('Anything to add? (optional)', 'Bạn muốn chia sẻ thêm? (không bắt buộc)')}
