@@ -30,7 +30,9 @@ test.describe('Guest · sort tabs — a11y semantics', () => {
   test('a category page sorts the whole category in place', async ({ page }) => {
     // Phones sort /c through the home's sort pill since 2026-10-18 (owner) — the tablist is sm-up there (next-but-one).
     test.skip(test.info().project.name.includes('mobile'), 'phones sort /c via the sort pill (its own test below)')
-    await page.goto('/c/electronics')
+    // ⚠️ /c/rentals, NOT /c/electronics, SINCE 2026-12-21: a goods category's tabs pick a SUBCATEGORY and its order is the
+    // select after them (owner, hub question 47 — the next test). Rentals keeps the sort tabs.
+    await page.goto('/c/rentals')
     // The strip is server-rendered and inert until React hydrates — a tap before then is swallowed
     // (seller-listings.tsx `data-listings-ready`). On a Pixel 5 that window was long enough to lose it.
     await expect(page.locator('[data-listings-ready="true"]').first()).toBeAttached()
@@ -42,11 +44,35 @@ test.describe('Guest · sort tabs — a11y semantics', () => {
 
     const sorted = page.waitForRequest((r) => {
       const u = new URL(r.url())
-      return u.pathname === '/api/listings' && u.searchParams.get('category') === 'electronics' && u.searchParams.get('sort') === 'price-low'
+      return u.pathname === '/api/listings' && u.searchParams.get('category') === 'rentals' && u.searchParams.get('sort') === 'price-low'
     })
     await tablist.getByRole('tab', { name: /price|giá/i }).click()
     await sorted
     await expect(tablist.getByRole('tab', { name: /price|giá/i })).toHaveAttribute('aria-selected', 'true')
+    expect(new URL(page.url()).pathname).toBe('/c/rentals')
+  })
+
+  // ⛔ A GOODS CATEGORY'S TABS PICK A SUBCATEGORY, IN PLACE (owner, 2026-12-21, hub question 47; SellerListings `subcats`):
+  // All first and selected, no sort tab among them, and a pick asks /api/listings for that subcategory while the path stays.
+  test('a goods category picks a subcategory in place', async ({ page }) => {
+    test.skip(test.info().project.name.includes('mobile'), 'phones pick it with the chips after Filters')
+    await page.goto('/c/electronics')
+    await expect(page.locator('[data-listings-ready="true"]').first()).toBeAttached()
+    const tablist = page.getByRole('tablist').first()
+    const tabs = tablist.getByRole('tab')
+    await expect(tabs.first()).toBeVisible()
+    // Tabs need two subcategories with 5+ live listings (src/lib/subcat-tabs.ts): a thin database draws the sort tabs instead.
+    if ((await tablist.getByRole('tab', { name: /^(All|Tất cả)$/ }).count()) === 0) test.skip(true, 'fewer than two subcategories with 5+ listings')
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
+    expect(await tabs.count()).toBeGreaterThanOrEqual(3)
+    await expect(tablist.getByRole('tab', { name: /price|giá|newest|mới nhất/i })).toHaveCount(0)
+    const picked = page.waitForRequest((r) => {
+      const u = new URL(r.url())
+      return u.pathname === '/api/listings' && u.searchParams.get('category') === 'electronics' && !!u.searchParams.get('subcategory')
+    })
+    await tabs.nth(1).click()
+    await picked
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
     expect(new URL(page.url()).pathname).toBe('/c/electronics')
   })
 

@@ -12,6 +12,7 @@ import { JOB_CARD_LIST, JobCardRowSkeleton } from './job-card-row-skeleton'
 import type { CompactListingRowProps } from './compact-listing-row'
 import { sortTabClass } from './sort-tab-class'
 import { CustomSelect } from './custom-select'
+import { Chip } from '@/components/ui/chip'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -138,6 +139,7 @@ export function SellerListings({
   quietCount = false,
   ownShop = false,
   strip,
+  subcats,
 }: {
   listings: SerializedListingCard[]
   searchable?: boolean
@@ -296,6 +298,15 @@ export function SellerListings({
    * `#explorer-toolbar` and `[data-pinned-strip]`, and a storefront's strip is neither (it does not pin, `pinStrip`'s note).
    */
   strip?: 'filled'
+  /**
+   * ⛔ THE STRIP'S TABS PICK A SUBCATEGORY (owner, 2026-12-21, hub question 47: "yes"; src/lib/subcat-tabs.ts decides which).
+   * From sm the tablist is All · Phones & tablets · Smartwatches · … where the four sort tabs were, and the order moves into the
+   * sort select, drawn after the tabs (the phone's own select, at every width). Below sm the subcategories are chips after
+   * Filters in the one swipe row, and the row's count is read to a screen reader only (Show more and the desktop line say it).
+   * A tab is a scoped query in place, exactly like a sort (`serverScope` + `subcategory`): from offset 0 over the whole
+   * subcategory, Show more continuing it; All returns to the page's own rows. Needs `serverScope`; under two entries, no tabs.
+   */
+  subcats?: { slug: string; name: string; nameVi: string }[]
 }) {
   const goods = look === 'goods'
   /** The filled look: every pinned strip (hub Q15, 2026-11-16) and a storefront's in-flow one (`strip`). */
@@ -318,6 +329,8 @@ export function SellerListings({
   const locateRow = useCallback((id: string) => router.push(localizedHref(`/?focus=${id}`, hereVariant(homeVariant ?? lang))), [router, homeVariant, lang])
   const [q, setQ] = useState('')
   const [sort, setSort] = useState<SortKey>(initialSort)
+  /** The subcategory tab: '' is All, the page's own scope (`subcats`). */
+  const [subcat, setSubcat] = useState('')
 
   /**
    * SERVER MODE — every search, sort and page is a scoped query, and the scope is in `params`.
@@ -370,12 +383,13 @@ export function SellerListings({
    */
   const [ready, setReady] = useState(false)
   useEffect(() => { setReady(true) }, [])
-  const queryKey = `${debouncedQ}|${sort}`
-  const isInitialView = serverMode && debouncedQ === '' && sort === initialSort
+  const queryKey = `${debouncedQ}|${sort}|${subcat}`
+  const isInitialView = serverMode && debouncedQ === '' && sort === initialSort && subcat === ''
 
   const requestUrl = useCallback((offset: number) => {
     const p = new URLSearchParams(serverScope?.params ?? {})
     if (debouncedQ) p.set('q', debouncedQ)
+    if (subcat) p.set('subcategory', subcat)
     // 'relevance' is this component's word for the API's default blend; the other four are shared.
     p.set('sort', sort === 'relevance' ? 'newest' : sort)
     p.set('limit', String(pageSize))
@@ -384,7 +398,7 @@ export function SellerListings({
     p.set('facets', '0')
     if (lang !== 'en' && lang !== 'vi') p.set('lang', lang)
     return `/api/listings?${p.toString()}`
-  }, [serverScope, debouncedQ, sort, pageSize, lang])
+  }, [serverScope, debouncedQ, sort, subcat, pageSize, lang])
 
   // The request whose answer may land — a token per REQUEST, not the query's key: with the key, sorting A → B → A
   // let A's first, slower answer land as if it were the second (codex + opus, plan review). 0 = none.
@@ -516,6 +530,8 @@ export function SellerListings({
   if (listings.length === 0 && !(serverMode && serverScope!.total > 0)) return null
 
   const priceSortActive = sort === 'price-low' || sort === 'price-high'
+  /** `subcats` (hub question 47): the tabs pick a subcategory and the order is the select's. */
+  const subcatTabs = serverMode && subcats && subcats.length >= 2 ? subcats : null
 
   // The strip is a real ARIA tablist (ui/tabs → Base UI), but the SORT state is ours:
   // five sort keys collapse onto four tabs, because Price is one tab that CYCLES
@@ -580,6 +596,22 @@ export function SellerListings({
       wrapperClassName="w-auto shrink-0 sm:hidden"
     />
   )
+  // `subcats` (hub question 47): from sm the same select after the subcategory tabs — the order's only control there.
+  const deskSortPill = subcatTabs ? (
+    <CustomSelect
+      value={sort}
+      onChange={(v) => { hapticSelection(); setSort(v as SortKey) }}
+      options={sortOptions}
+      label={tr('Sort by', 'Sắp xếp theo')}
+      triggerLabel={sortPillLabel}
+      icon={sort === initialSort ? undefined : <SortGlyph className="size-3.5 shrink-0" />}
+      indicator="down"
+      searchable={false}
+      className={cn(PILL_BOX, PILL_OPEN_ATTR)}
+      activeClassName={sort === initialSort ? PILL_REST : PILL_ON}
+      wrapperClassName="w-auto shrink-0 max-sm:hidden"
+    />
+  ) : null
   // `phoneHead`: the same select as a 44px round icon button on the heading line — its glyph 20px in ink (the arrows say a
   // price sort's direction), its words its name only, no ⌄. PILL_ON's selected grey is a sort other than the page's own (owner,
   // 2026-11-17: "Grey everywhere" — it was the ink fill).
@@ -623,8 +655,9 @@ export function SellerListings({
    * ⚠️ AND UNDER `phoneHead` (owner-approved 2026-11-14, cook r06 jobs — /c/jobs below sm): announced by the same sr-only live
    * copy, printed nowhere ("All 54" in the city row and Show more say it).
    */
+  // `subcats` (hub question 47): the row is controls only, so the count is read to a screen reader there, not printed.
   const phoneNote = serverMode && !loadError && (
-    <p className={cn('ml-auto min-w-0 truncate sm:hidden', goods ? 'text-t-meta text-muted-foreground' : PHONE_COUNT_TYPE)} aria-live="polite">
+    <p className={cn('ml-auto min-w-0 truncate sm:hidden', goods ? 'text-t-meta text-muted-foreground' : PHONE_COUNT_TYPE, subcatTabs && 'max-sm:sr-only')} aria-live="polite">
       {phoneCountText(tr, grouped, { awaiting: awaitingFirstRows, shown: shown.length, total: resultTotal })}
     </p>
   )
@@ -646,11 +679,17 @@ export function SellerListings({
   // on its content box, `py-1` keeps the 44px hit areas inside its clip, and nothing sets touch-action.
   const sortStrip = (
     <Tabs
-      value={tabValue}
-      onValueChange={(v) => onTabValueChange(String(v))}
+      value={subcatTabs ? (subcat || 'all') : tabValue}
+      onValueChange={(v) => {
+        if (!subcatTabs) return onTabValueChange(String(v))
+        hapticSelection()
+        setSubcat(v === 'all' ? '' : String(v))
+      }}
       className={cn(
         'flex items-center border-b border-border data-horizontal:flex-row max-sm:py-1',
-        phoneOneRow ? 'scrollbar-none max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain' : 'max-sm:flex-wrap max-sm:gap-y-1',
+        // `subcats`: one swipe row on a phone too (the chips after Filters), bled to the screen edges as the rentals row is.
+        subcatTabs && 'max-sm:-mx-3 max-sm:px-3',
+        phoneOneRow || subcatTabs ? 'scrollbar-none max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain' : 'max-sm:flex-wrap max-sm:gap-y-1',
         // ⛔ THE RENTALS ROW BLEEDS TO THE SCREEN EDGES, ITS HAIRLINE WITH IT (owner-approved 2026-11-14, cook r06 rentals-a — it
         // reverses, there, "THE HAIRLINE SITS ON THE CONTENT BOX" below): the chips slide out under the screen's edge like the
         // header's full-bleed hairline, not under an invisible gutter, and 8px above and below give the 36px chips air and their
@@ -679,6 +718,14 @@ export function SellerListings({
         // `max-sm:hidden`: a phone sorts with the pill above (2026-10-18).
         className="scrollbar-none -mb-px flex min-w-0 flex-1 flex-nowrap items-center justify-start gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-none bg-transparent p-0 group-data-horizontal/tabs:h-auto max-sm:hidden"
       >
+        {subcatTabs ? (
+          <>
+            <TabsTrigger value="all" className={sortTabClass(subcat === '')}>{tr('All', 'Tất cả')}</TabsTrigger>
+            {subcatTabs.map((t) => (
+              <TabsTrigger key={t.slug} value={t.slug} className={sortTabClass(subcat === t.slug)}>{tr(t.name, t.nameVi)}</TabsTrigger>
+            ))}
+          </>
+        ) : (<>
         <TabsTrigger value="relevance" className={sortTabClass(sort === 'relevance')}>
           {tr('Relevance', 'Liên quan')}
         </TabsTrigger>
@@ -706,13 +753,33 @@ export function SellerListings({
             ? (salary ? tr('Salary high → low', 'Lương cao → thấp') : tr('Price high → low', 'Giá cao → thấp'))
             : (salary ? tr('Salary low → high', 'Lương thấp → cao') : tr('Price low → high', 'Giá thấp → cao'))}
         </TabsTrigger>
+        </>)}
       </TabsList>
+      {deskSortPill}
       {/* At the far end from sm (the tablist takes the rest); right after the pill on a phone. The short rule
           that stood before it on a phone — an edge for the tabs scrolling under the link — went with the tabs. */}
       {stripEnd && <div className="flex shrink-0 items-center">{stripEnd}</div>}
       {/* `phoneOneRow`: the page's Map and district chips after Filters, phones only (from sm the page's own "By area" row
           carries them). DOM order = visual order: pill → (tabs, sm up) → Filters → Map → districts. */}
       {phoneOneRow?.chips != null && <div className="flex shrink-0 items-center gap-2 sm:hidden">{phoneOneRow.chips}</div>}
+      {/* `subcats` (hub question 47): the subcategories after Filters, phones only (from sm they are the tabs). A pressed chip
+          is the one shown; pressing it again is All. `pill-rest` takes the pinned strip's filled grey at rest (globals.css). */}
+      {subcatTabs && (
+        <div className="flex shrink-0 items-center gap-2 sm:hidden">
+          {subcatTabs.map((t) => (
+            <Chip
+              key={t.slug}
+              size="md"
+              tone="neutral"
+              pressed={subcat === t.slug}
+              onPressedChange={(on) => { hapticSelection(); setSubcat(on ? t.slug : '') }}
+              className="pill-rest relative tap-44"
+            >
+              {tr(t.name, t.nameVi)}
+            </Chip>
+          ))}
+        </div>
+      )}
       {!phoneOneRow && !phoneHead && phoneNote}
     </Tabs>
   )

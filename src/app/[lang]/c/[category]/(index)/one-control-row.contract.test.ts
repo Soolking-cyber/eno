@@ -128,7 +128,7 @@ describe('the page: the phone heading line, the gates, the strip', () => {
   })
 
   it('the headline is the cached loader the layout and the title read, beside the other reads', () => {
-    expect(page).toMatch(/const \[raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips, pricePages\] = await Promise\.all\(\[/)
+    expect(page).toMatch(/const \[raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips, pricePages, subcatCountRows\] = await Promise\.all\(\[/)
     expect(page).toContain("cat.slug === 'rentals' ? loadRentalsHeadline(cat.id) : null,\n")
     // The city pages' chips (rental-cities.ts) ride the same read, ahead of the district chips in the row and the phone strip.
     expect(page).toContain('loadRentalCityChips(cat.id, cat.slug),\n')
@@ -165,7 +165,8 @@ describe('the page: the phone heading line, the gates, the strip', () => {
     expect(block).toContain('<PlaceName en={d.label.en} vi={d.label.vi} />')
     // (/c/jobs' `phoneHead` sits between `phoneWide` and `sortable` since 2026-11-14, owner-approved, cook r06 jobs.)
     // (The free-check line that followed as the list's own header, `listHead`, went with the availability check, 2026-11-25.)
-    expect(block).toMatch(/\) : null,\s*\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*phoneWide=\{cat\.slug === 'rentals'\}\s*(?:\/\/[^\n]*\n\s*)*phoneHead=\{jobsPhoneHead \? \{[^]*?\} : undefined\}\s*$/)
+    // (A goods category's `subcats` follows `phoneHead` since 2026-12-21, owner, hub question 47.)
+    expect(block).toMatch(/\) : null,\s*\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*phoneWide=\{cat\.slug === 'rentals'\}\s*(?:\/\/[^\n]*\n\s*)*phoneHead=\{jobsPhoneHead \? \{[^]*?\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*subcats=\{subcatTabs\(cat\.slug, subcatCountRows\)\}\s*$/)
     expect(page).not.toMatch(/<CategoryLedeLinks |listHead/)
     // The strip chip is the browse chip with Filters' resting look (one chip style, owner 2026-10-18).
     expect(page).toContain("const STRIP_CHIP = cn(PILL_BOX, PILL_REST, 'gap-1.5 py-0 hover:bg-accent hover:text-accent-foreground')")

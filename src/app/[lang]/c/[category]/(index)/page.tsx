@@ -25,6 +25,7 @@ import { leadFirst } from '@/lib/category-lead'
 import { CategoryLedeBlock } from './category-lede-block'
 import { LEDE_PLACEMENT, ledePlacementFor } from './lede-placement'
 import { isGoodsCategory } from '@/lib/goods-surface'
+import { subcatTabs } from '@/lib/subcat-tabs'
 import { modelPagesWhere } from '@/lib/model-pages'
 import { logError } from '@/lib/log'
 import { ModelPriceLinks } from '@/app/[lang]/brands/model-price-links'
@@ -307,7 +308,14 @@ export default async function CategoryPage({ params }: Props) {
   const scopedWhere = await scopedListingWhere(
     homes ? { AND: [base, RENTAL_PLACES, { subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } }] }
     : rentalsFacts ? { AND: [base, RENTAL_PLACES] } : base, { teachers: true })
-  const [raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips, pricePages] = await Promise.all([
+  // Goods only: live listings per subcategory in the grid's own scope, for the strip's subcategory tabs (owner, 2026-12-21,
+  // hub question 47; src/lib/subcat-tabs.ts picks them). A failed read costs the tabs, never the category.
+  const subcatCounts: Promise<Record<string, number>> = isGoodsCategory(cat.slug)
+    ? db.listing.groupBy({ by: ['subcategorySlug'], where: scopedWhere, _count: { _all: true } })
+        .then((rows) => Object.fromEntries(rows.flatMap((r) => (r.subcategorySlug ? [[r.subcategorySlug, r._count._all]] : []))))
+        .catch((e) => { logError(e, { op: 'category.subcatTabs' }); return {} })
+    : Promise.resolve({})
+  const [raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips, pricePages, subcatCountRows] = await Promise.all([
     // Card projection: this page only renders <ListingCard> slots — the full row (description,
     // attributes, searchText, whole Seller) tripled the ISR payload. The order is buildFeedOrderBy('newest').
     // `teachers: true` again inside the window, which re-applies the scope: without it /c/teachers was empty.
@@ -347,6 +355,7 @@ export default async function CategoryPage({ params }: Props) {
     page === 1 && isGoodsCategory(cat.slug) && !liveFolderOf(lang)
       ? modelPagesWhere((p) => p.categorySlug === cat.slug, CATEGORY_PRICE_LINKS).catch((e) => { logError(e, { op: 'category.modelPages' }); return [] })
       : Promise.resolve([]),
+    subcatCounts,
   ])
   // Each "Other categories" chip is a way IN, so it wears the entry label — "Find a teacher", not
   // "Teachers" (nav audit N8, category-entry-label.ts). Only the label: slug and href are the category's.
@@ -681,6 +690,8 @@ export default async function CategoryPage({ params }: Props) {
                 end: <CategoryFiltersLink slug={cat.slug} query={homesQuery} iconOnly className={cn(PILL_BOX, PILL_REST, 'size-11 justify-center p-0 hover:no-underline')} glyphClassName="size-5" />,
                 subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="phone" /> : undefined,
               } : undefined}
+              // ⛔ A goods category's tabs pick a subcategory, the order moves into the sort select (owner, 2026-12-21, hub question 47).
+              subcats={subcatTabs(cat.slug, subcatCountRows)}
               sortable={(homes?.total ?? total) > 1}
             />
           </div>
