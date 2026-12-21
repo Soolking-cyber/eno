@@ -32,6 +32,12 @@ import type { OcrEngine, ImageLike, OcrOptions } from './mrz-ocr'
 /** Bound the preprocessed band so a high upscale on a big frame cannot exhaust mobile WASM memory. */
 const MAX_PREPROCESSED_PIXELS = 4_000_000 // ~16MB RGBA
 
+/** The worker and its cores, in a folder named for the tesseract.js version they came from. They are served under fixed names
+ *  with a 4-hour browser cache, so a new version in the SAME folder could pair a new page with a cached old worker or core for
+ *  hours after a deploy; a new folder cannot. tesseract-assets.test.ts holds this to the installed version. The language file
+ *  stays at /tesseract (langPath): it is not tied to the code version. */
+export const TESSERACT_ASSETS = '/tesseract/7.0.0'
+
 type TesseractWorker = {
   recognize: (image: unknown) => Promise<{ data: { text: string } }>
   terminate: () => Promise<unknown>
@@ -51,8 +57,8 @@ async function createTesseractWorker(): Promise<TesseractWorker> {
         'eng',
         OEM.LSTM_ONLY,
         {
-          workerPath: '/tesseract/worker.min.js',
-          corePath: '/tesseract',
+          workerPath: `${TESSERACT_ASSETS}/worker.min.js`,
+          corePath: TESSERACT_ASSETS,
           langPath: '/tesseract',
           // ⚠️ gzip:false + an UNCOMPRESSED eng.traineddata. Shipping the `.gz` risks a double
           // decompress if a CDN/host serves it with `Content-Encoding: gzip` (the browser inflates
