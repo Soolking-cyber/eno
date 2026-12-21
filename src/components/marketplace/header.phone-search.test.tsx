@@ -163,8 +163,12 @@ describe('the phone panel follows the header, wherever the header is', () => {
   it('publishes the header bottom − 4 as --search-panel-top, and re-measures on scroll', async () => {
     // The header is 56px since 2026-10-18 (owner: "slimmer + calm" — header.tsx `h-14`).
     let bottom = 122 // a 66px notice above a 56px header, at scroll-top
+    // Only the <header> has this rect; every inner row answers jsdom's zeros, so measuring anything but the header — the
+    // window's containing block — fails the `-y` check below.
     const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-      return { top: bottom - 56, bottom, left: 0, right: 390, width: 390, height: 56, x: 0, y: bottom - 56, toJSON: () => ({}) } as DOMRect
+      const top = this.id === 'app-header' ? bottom - 56 : 0
+      const b = this.id === 'app-header' ? bottom : 0
+      return { top, bottom: b, left: 0, right: 390, width: 390, height: b - top, x: 0, y: top, toJSON: () => ({}) } as DOMRect
     })
     try {
       render(<Header />)
@@ -172,9 +176,15 @@ describe('the phone panel follows the header, wherever the header is', () => {
       await waitFor(() => expect(panel()).not.toBeNull())
       const win = panel() as HTMLElement
       expect(win.style.getPropertyValue('--search-panel-top')).toBe('118px')
-      // The class reads the variable, with the 56px bar's constant (56 − 4 = 52px = 3.25rem) as its fallback — top
+      // ⛔ 2026-12-21 (owner's screenshot, the panel 40px low under the AI strip): the header is the window's containing
+      // block, so `top` is the header-relative 52px, never the viewport's 118px; the heights keep the viewport edge.
+      expect(win.style.getPropertyValue('--search-panel-y')).toBe('52px')
+      // …which holds only while the header IS that containing block: its `translate` + `will-change` (header.tsx).
+      expect(document.getElementById('app-header')!.className).toContain('[will-change:translate')
+      // The class reads the variables, with the 56px bar's constant (56 − 4 = 52px = 3.25rem) as their fallback — top
       // AND the height cap.
-      expect(win.className).toContain('top-[var(--search-panel-top,calc(env(safe-area-inset-top)+3.25rem))]')
+      expect(win.className).toContain('top-[var(--search-panel-y,calc(env(safe-area-inset-top)+3.25rem))]')
+      expect(win.className).not.toContain('top-[var(--search-panel-top')
       expect(win.className).toContain('-var(--search-panel-top,calc(env(safe-area-inset-top)+3.25rem))-0.75rem')
       // Scrolled past the strip: the sticky header is at y=0 again, and the panel follows it up.
       bottom = 56
@@ -183,6 +193,7 @@ describe('the phone panel follows the header, wherever the header is', () => {
         await new Promise((r) => requestAnimationFrame(() => r(null)))
       })
       expect(win.style.getPropertyValue('--search-panel-top')).toBe('52px')
+      expect(win.style.getPropertyValue('--search-panel-y')).toBe('52px')
     } finally {
       rect.mockRestore()
     }

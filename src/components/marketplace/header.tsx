@@ -504,6 +504,12 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
    * with nothing above the header the measured edge and the fallback agree (bottom 56 − 4 = 52) — the
    * state since 2026-10-01, when the strip was unmounted (an immediate amendment has nothing to announce).
    * Kept rather than reverted: it is exact with or without a strip, and the next one needs it.
+   * ⛔ TWO VARIABLES, BECAUSE `top` DOES NOT COUNT FROM THE VIEWPORT (owner, 2026-12-21, a phone screenshot: the
+   * panel opened 40px low under the "eno in Claude | ChatGPT" strip, with the page's category rail showing between the
+   * field and the panel). The header's `translate` and `will-change` make IT this fixed window's containing block, so
+   * `top` counts from the header's own top edge: the viewport edge there put the panel one strip-height too low, and
+   * its bottom as far past the screen. `--search-panel-y` (the edge less the header's own top, so the header's height
+   * − 4) is the `top`; `--search-panel-top` (the viewport edge) stays the one the heights subtract from 100dvh.
    * Re-measured on scroll and resize while open: the header is sticky, so scrolling past the strip moves
    * it up under a `fixed` window. Only while open — this reads layout, and must not run on page load
    * (the forced-layout note on the .page-at-top effect above). From sm the window is `absolute`
@@ -517,7 +523,13 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
     let raf = 0
     const sync = () => {
       raf = 0
-      win.style.setProperty('--search-panel-top', `${Math.max(Math.round(bar.getBoundingClientRect().bottom) - 4, 0)}px`)
+      const r = bar.getBoundingClientRect()
+      const edge = Math.max(Math.round(r.bottom) - 4, 0)
+      win.style.setProperty('--search-panel-top', `${edge}px`)
+      // `bar` IS the containing block: headerRef sits on <header id="app-header"> itself (no border; its padding holds the
+      // safe area), so this is its own height − 4, matching the fallback. Unclamped, even while iOS has scrolled it partly
+      // off the top with the keyboard up.
+      win.style.setProperty('--search-panel-y', `${Math.round(r.bottom) - 4 - Math.round(r.top)}px`)
     }
     const onMove = () => { if (!raf) raf = requestAnimationFrame(sync) }
     sync()
@@ -1293,7 +1305,7 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
               <div
                 ref={searchWindowRef}
                 className={cn(
-                  'fixed inset-x-2 top-[var(--search-panel-top,calc(env(safe-area-inset-top)+3.25rem))] z-50 max-h-[min(70vh,calc(100dvh-var(--kb-h,0px)-var(--search-panel-top,calc(env(safe-area-inset-top)+3.25rem))-0.75rem))] overflow-y-auto rounded-2xl bg-popover transition-none animate-in fade-in slide-in-from-top-1 duration-100 ease-out sm:absolute sm:inset-x-0 sm:top-full sm:-mt-px sm:rounded-t-none sm:rounded-b-2xl',
+                  'fixed inset-x-2 top-[var(--search-panel-y,calc(env(safe-area-inset-top)+3.25rem))] z-50 max-h-[min(70vh,calc(100dvh-var(--kb-h,0px)-var(--search-panel-top,calc(env(safe-area-inset-top)+3.25rem))-0.75rem))] overflow-y-auto rounded-2xl bg-popover transition-none animate-in fade-in slide-in-from-top-1 duration-100 ease-out sm:absolute sm:inset-x-0 sm:top-full sm:-mt-px sm:rounded-t-none sm:rounded-b-2xl',
                   // ⛔ PHONE: THE WHOLE SCREEN UNDER THE BAR (phoneSearch, above). A height, never bottom-0: the header's
                   // will-change makes it this fixed window's containing block. `kb-pad` keeps the last row above the keyboard.
                   'max-sm:inset-x-0 max-sm:h-[calc(100dvh-var(--search-panel-top,calc(env(safe-area-inset-top)+3.25rem)))] max-sm:max-h-none max-sm:rounded-none max-sm:bg-background overscroll-contain',
