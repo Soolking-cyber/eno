@@ -76,8 +76,10 @@ E2E_AUTHED_BASE=http://localhost:3000 \
 E2E_SELLER_EMAIL=e2e-seller@eno.vn \
 E2E_ADMIN_EMAIL=e2e-admin@eno.vn \
 ADMIN_EMAILS=e2e-admin@eno.vn \
-node --env-file=.env node_modules/.bin/playwright test --project=setup --project=seller --project=admin
+bun --bun --env-file=.env node_modules/.bin/playwright test --project=setup --project=seller --project=admin
 ```
+⚠️ Bun expands `$VAR` inside `.env` values; Node's `--env-file` did not. No value in `.env` holds a `$` (checked 2026-12-22): a new secret with one needs it written `\$` (Bun's docs).
+
 
 > ### ⛔ NEVER mint a magic link for a REAL `ADMIN_EMAILS` address
 >

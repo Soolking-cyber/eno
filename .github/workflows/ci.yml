@@ -318,10 +318,11 @@ jobs:
           echo '::error::the fixture server never answered 200'; tail -50 /tmp/server.log; exit 1
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
 
+      # Playwright's runner on Bun (opt-in since Playwright 1.65: `--bun`, or bunx hands it to Node). 2026-12-22.
       - name: Run the fixture gate
-        run: npx playwright test --project=ci-fixtures --workers=1 --retries=1 --fail-on-flaky-tests
+        run: bunx --bun playwright test --project=ci-fixtures --workers=1 --retries=1 --fail-on-flaky-tests
         env:
           E2E_CI_BASE: http://127.0.0.1:3100
 

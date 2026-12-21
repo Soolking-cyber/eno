@@ -535,8 +535,8 @@ const nextConfig: NextConfig = {
      * can see it — the same shape as the repo's standing warning that a green build is not a green
      * runtime.
      *
-     * ⚠️ THIS DOES NOT WEAKEN TYPE SAFETY. `typescript.ignoreBuildErrors` stays false, the app
-     * graph is still fully checked at build time, and `npx tsc --noEmit` over the WHOLE project
+     * ⚠️ THIS DOES NOT WEAKEN TYPE SAFETY. The app graph is still fully checked at build time (by
+     * `bun run build`'s TypeScript 7 pass since 2026-12-22, or by Next itself; `typescript` below), and `npx tsc --noEmit` over the WHOLE project
      * (tests and scripts included) still runs in CI and in every local gate. What is turned off is
      * only 16.3's new habit of type-checking files that are not part of the deployed artifact.
      *
@@ -997,10 +997,13 @@ const nextConfig: NextConfig = {
     ],
   },
   typescript: {
-    // Enforce types at BUILD time (Vercel + CI). The build now fails on any type
-    // error instead of silently shipping it; `tsc --noEmit` is kept green so this
-    // gate never blocks a legit deploy.
-    ignoreBuildErrors: false,
+    // Enforce types at BUILD time (box + CI). The build fails on any type error instead of silently shipping it.
+    // ⛔ ONE CHECK, NOT NONE (2026-12-22, owner "optimize further … 10x faster"): `bun run build` checks tsconfig.build.json
+    // with TypeScript 7 native, after `next typegen` writes the route validator (.next/types/validator.ts), and stops
+    // before `next build` on any error. Only then does it set ENO_TYPES_CHECKED=native, and Next skips its own pass:
+    // the same files on TypeScript 6 (2.0 min on the box; 83 s against 6.5 s on a Mac, both 0 errors; planted route
+    // and page errors caught). A bare `next build` (nothing set) still checks for itself.
+    ignoreBuildErrors: process.env.ENO_TYPES_CHECKED === 'native',
     // The build loads no test files: Next reads every *.test.* / *.spec.* and then drops their errors, for 1.4 GB (2026-12-02: 4.0 GB → 2.6). They, and the
     // helpers in e2e, src/test and src/test-helpers, are checked by `npx tsc --noEmit` over tsconfig.json, here and in CI. Production builds only, so the editor and `next dev` keep tsconfig.json.
     ...(process.env.NODE_ENV === 'production' ? { tsconfigPath: 'tsconfig.build.json' } : {}),

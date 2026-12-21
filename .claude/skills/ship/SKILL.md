@@ -111,7 +111,7 @@ from the output which artifact you tested. Point the suite at the preview that i
 
 ```bash
 # preview.mjs vn from step 2 is serving :3000 — leave it running
-E2E_BASE=http://localhost:3000 bunx playwright test --project=guest-desktop --project=guest-mobile
+E2E_BASE=http://localhost:3000 bunx --bun playwright test --project=guest-desktop --project=guest-mobile
 ```
 
 ⚠️ **AND THAT IS WHY STEP 2 IS A PREVIEW RATHER THAN `bun run start`.** `src/lib/edition.ts:95` reads
@@ -120,7 +120,7 @@ E2E_BASE=http://localhost:3000 bunx playwright test --project=guest-desktop --pr
 edition. Running the marketplace guest suite against it tests eno.forum's bundle while believing it
 is eno.vn's, and a marketplace licensing leak passes local verification untouched.
 
-⚠️ **`E2E_BASE` is not optional, and forgetting it fails OPEN.** `playwright.config.ts:13` defaults `GUEST_BASE` to **`https://eno.vn`** — a bare `bunx playwright test` runs the whole suite against PRODUCTION and passes while never loading your build. This bit us on 2026-07-14: 44/44 "locally" against prod, local build untested. Two ways to be sure: the run must say `E2E_BASE=http://localhost:3000`, and a brand-new test for the feature you just built must FAIL against prod and PASS locally. If a new test passes against both, you are not testing what you think.
+⚠️ **`E2E_BASE` is not optional, and forgetting it fails OPEN.** `playwright.config.ts:13` defaults `GUEST_BASE` to **`https://eno.vn`** — a bare `bunx --bun playwright test` runs the whole suite against PRODUCTION and passes while never loading your build. This bit us on 2026-07-14: 44/44 "locally" against prod, local build untested. Two ways to be sure: the run must say `E2E_BASE=http://localhost:3000`, and a brand-new test for the feature you just built must FAIL against prod and PASS locally. If a new test passes against both, you are not testing what you think.
 
 For authed (seller/admin) flows use `/authed-e2e`.
 
@@ -239,7 +239,7 @@ the erasure bound). `purge_everything` evicted every chunk, font and image varia
 ## 7. Prod smoke — eno.vn, and eno.forum's redirects
 
 ```bash
-E2E_BASE=https://eno.vn bunx playwright test --project=guest-desktop --project=guest-mobile
+E2E_BASE=https://eno.vn bunx --bun playwright test --project=guest-desktop --project=guest-mobile
 ```
 
 ⚠️ **NO GUEST SUITE AGAINST eno.forum SINCE ITS PUBLIC PAGES WERE RETIRED (owner, 2026-11-03).** Since 2026-11-22 every

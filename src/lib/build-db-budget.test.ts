@@ -47,3 +47,28 @@ describe("a build's memory on the box", () => {
     expect((JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts.typecheck).toBe('bun node_modules/typescript-native/lib/tsc.js --noEmit')
   })
 })
+
+/** ⛔ One type check per build, never none (next.config.ts `typescript`, 2026-12-22): TypeScript 7 native in `bun run build`, then Next skips its own pass. */
+describe("the build's one type check", () => {
+  const read = (f: string) => readFileSync(f, 'utf8')
+  it('the route validator is written, TypeScript 7 checks the build config, and only then is Next told to skip its pass', () => {
+    const build = (JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts.build
+    const steps = build.split(' && ')
+    const gen = steps.indexOf('NODE_ENV=production bun --bun next typegen')
+    const check = steps.indexOf('bun node_modules/typescript-native/lib/tsc.js --noEmit -p tsconfig.build.json')
+    const next = steps.indexOf('ENO_TYPES_CHECKED=native next build')
+    expect({ gen: gen >= 0, check: check === gen + 1, next: next === check + 1 }).toEqual({ gen: true, check: true, next: true })
+    expect(steps.filter((s) => s.includes('next build'))).toEqual(['ENO_TYPES_CHECKED=native next build'])
+    expect(build.match(/ENO_TYPES_CHECKED/g)).toHaveLength(1)
+    expect(read('next.config.ts')).toContain("ignoreBuildErrors: process.env.ENO_TYPES_CHECKED === 'native',")
+    // The route validator typegen writes is only checked if the build config reads it: inherited from tsconfig.json, not replaced.
+    expect((JSON.parse(read('tsconfig.json')) as { include: string[] }).include).toContain('.next/types/**/*.ts')
+    expect((JSON.parse(read('tsconfig.build.json')) as { include?: string[] }).include).toBeUndefined()
+  })
+
+  it('nothing else sets the switch, so a bare `next build` still checks for itself', () => {
+    for (const f of ['Dockerfile', 'infra/vn-node/eno-build.sh', 'infra/vn-node/eno-deploy.sh', '.github/workflows/ci.yml', 'scripts/preview.mjs', '.env.example']) {
+      expect(read(f), f).not.toContain('ENO_TYPES_CHECKED')
+    }
+  })
+})
