@@ -1916,6 +1916,20 @@ html.kb-open .mobile-nav {
   opacity: 0;
   pointer-events: none;
 }
+
+/* ⛔ THE TAB BAR HOLDS STILL UNDER THE COOKIE CARD (owner, 2026-12-21, hub question 51; cookie-consent.tsx `joined`). On a phone
+   the unanswered card stands on the bar as one panel; if the bar slid away on scroll the card would hang 56px over the page with
+   its square bottom. So while that card is open the bar does not retract, and its hairline and lift go (the card carries them,
+   one edge for the pair). The keyboard still takes it down (`html.kb-open`, above, and the card hides with it), and so does any
+   open overlay: the card's own wrapper is `display: none` under an open scrim (cookie-consent.tsx), so the hold lets go there
+   too (commit gate, 2026-12-21). Unlayered, like the rule above, so it outranks the bar's own `translate-y-full opacity-0`. */
+html:not(.kb-open):not(:has(.overlay-scrim:not([hidden],[data-closed]))):has([data-consent-joined]:not([data-closed]):not([hidden])) .mobile-nav {
+  translate: 0 0;
+  opacity: 1;
+  pointer-events: auto;
+  border-top-color: transparent;
+  box-shadow: none;
+}
 html.kb-open .bottom-nav-spacer { display: none; }
 /* The open phone search covers the tab bar (header.tsx `phoneSearch`); hidden, it also leaves the focus order and the
    accessibility tree for the search's whole life, keyboard up or not. */

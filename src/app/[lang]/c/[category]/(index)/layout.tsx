@@ -14,6 +14,8 @@ import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { CategoryLedeBlock, CategoryLedeLinks } from './category-lede-block'
 import { ledePlacementFor } from './lede-placement'
 import { isGoodsCategory } from '@/lib/goods-surface'
+import { categoryTileArtPath } from '@/lib/category-art'
+import { CategoryArt } from '@/components/marketplace/category-art'
 import { VI_PILOT, localizedHref } from '@/lib/lang-pinned'
 import { SITE_NAME } from '@/lib/edition'
 import { LangPilotSwitch } from '@/components/marketplace/lang-pilot-switch'
@@ -72,6 +74,21 @@ export default async function CategoryIndexLayout({
   // (none until V5), and the Home crumb points a Vietnamese page at `/vi` once `/` is piloted — so this
   // layout's HTML is unchanged while the lists are empty.
   const piloted = VI_PILOT.live.includes(`/c/${cat.slug}`)
+  /** The page's H1 (the notes on its classes are at its place in the JSX below). A const, because it is drawn either alone or
+   *  beside the category's picture (`headArt`). */
+  const heading = (
+    <h1 className={cn(cat.slug === TEACHERS_CATEGORY_SLUG || isGoodsCategory(cat.slug) ? 'h-display text-balance text-foreground' : 'h-display text-foreground max-sm:truncate max-sm:py-0.5 max-sm:[--text-display:var(--text-title)]', cat.slug === 'rentals' && 'max-sm:sr-only', cat.slug === 'jobs' && 'max-sm:sr-only')}>
+      {headline ? <RentalsHeading headline={headline} />
+        : cat.slug === TEACHERS_CATEGORY_SLUG ? <TeachersHeading />
+        : <><Bilingual en={cat.name} vi={cat.nameVi || cat.name} /> <Tr text="in Vietnam" />
+          {/* The site's name for crawlers and screen readers, not on screen: the approved one-line heading stays as it is
+              (Seobility, 2026-11-23: "Jobs in Vietnam" was under the 20 characters an h1 should have). A literal template
+              (Google audit 2026-12-21: /fr/c/jobs read "Emploi au Vietnam on eno.vn" — a built string the harvester never saw). */}
+          <span className="sr-only"> <Bilingual en="on {site}" vi="trên {site}" values={{ site: SITE_NAME }} /></span></>}
+    </h1>
+  )
+  /** ⛔ The category's picture beside the title: goods categories only (owner 2026-12-21; the note at its place below). */
+  const headArt = isGoodsCategory(cat.slug) && !!categoryTileArtPath(cat.slug)
 
   return (
     <div className="flex min-h-page flex-col blob-bg">
@@ -136,15 +153,21 @@ export default async function CategoryIndexLayout({
             teachers' string — it wraps (balanced), never truncated, so a Vietnamese stacked mark is never clipped. Its words are
             short ("Electronics in Vietnam"), so it is one line at 390 in both languages; the grid still starts in the first
             screen (the masthead hairline leaves the phone, page.tsx). From sm the same heading as before. */}
-        <h1 className={cn(cat.slug === TEACHERS_CATEGORY_SLUG || isGoodsCategory(cat.slug) ? 'h-display text-balance text-foreground' : 'h-display text-foreground max-sm:truncate max-sm:py-0.5 max-sm:[--text-display:var(--text-title)]', cat.slug === 'rentals' && 'max-sm:sr-only', cat.slug === 'jobs' && 'max-sm:sr-only')}>
-          {headline ? <RentalsHeading headline={headline} />
-            : cat.slug === TEACHERS_CATEGORY_SLUG ? <TeachersHeading />
-            : <><Bilingual en={cat.name} vi={cat.nameVi || cat.name} /> <Tr text="in Vietnam" />
-              {/* The site's name for crawlers and screen readers, not on screen: the approved one-line heading stays as it is
-                  (Seobility, 2026-11-23: "Jobs in Vietnam" was under the 20 characters an h1 should have). A literal template
-                  (Google audit 2026-12-21: /fr/c/jobs read "Emploi au Vietnam on eno.vn" — a built string the harvester never saw). */}
-              <span className="sr-only"> <Bilingual en="on {site}" vi="trên {site}" values={{ site: SITE_NAME }} /></span></>}
-        </h1>
+        {/* ⛔ THE CATEGORY'S PICTURE BESIDE THE TITLE, ON A GREY CIRCLE (owner, 2026-12-21: "i dont see glyphs you were showing",
+            after the 10/10 hub's question 47 build, whose mock-up had it): goods categories only, where question 47's tabs are.
+            64px, the art 44px; circles, not squares (owner 2026-11-24, "squircles out"). On the title's own line, so no row is
+            added; decoration, hidden from screen readers (the H1 says the name).
+            ⚠️ FROM sm ONLY: on a phone even a 48px circle pushed the title to a second line at 360–375px ("Electronics", "Moving
+            Sale", "Community in Vietnam" — measured on live, 2026-12-21), and the goods title is one line there by the owner's
+            2026-11-14 ruling and the fewer-lines rule. The owner was asked whether phones should have it anyway. */}
+        {headArt ? (
+          <div className="flex items-center gap-4">
+            <span aria-hidden className="flex size-16 shrink-0 items-center justify-center rounded-full bg-muted max-sm:hidden">
+              <CategoryArt slug={cat.slug} className="size-11" sizes="44px" />
+            </span>
+            {heading}
+          </div>
+        ) : heading}
         {/* The schools' cover-lessons door (teachers only; the rentals' free-check line went with the feature, 2026-11-25). */}
         <CategoryLedeLinks slug={cat.slug} />
         {children}

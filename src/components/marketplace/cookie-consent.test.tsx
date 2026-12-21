@@ -567,9 +567,12 @@ describe('CookieConsent — the bar', () => {
     const [a, d, s] = ['Accept', 'Reject', 'Customize'].map((n) => screen.getByRole('button', { name: new RegExp(`^${n}`) }))
     expect(a.getAttribute('class')).toBe(d.getAttribute('class'))
     expect(a.getAttribute('class')).toBe(s.getAttribute('class'))
-    // A real 44px target each (the 36px button plus tap-44's hit area, which needs `relative`), not a text link beside a
-    // filled button.
-    expect(tokens(a)).toEqual(expect.arrayContaining(['tap-44', 'relative', 'min-h-9']))
+    // A real 44px target each (tap-44's hit area, which needs `relative`), not a text link beside a filled button: on a phone
+    // the button itself is 44px and the three share the row equally (owner, 2026-12-21); from sm 36px, sized to the word.
+    expect(tokens(a)).toEqual(expect.arrayContaining(['tap-44', 'relative', 'min-h-11', 'flex-1', 'sm:min-h-9', 'sm:flex-none']))
+    // Accept last (under the right thumb). The row may wrap, but only a word too long for a third of it sends a button down.
+    expect(tokens(a.parentElement!)).toContain('flex-wrap')
+    expect([...a.parentElement!.children].map((b) => b.textContent)).toEqual(['Customize', 'Reject', 'Accept'])
   })
 
   it('where there is no web tab bar (native tabs) it keeps the Android WebView inset fallback', async () => {
@@ -621,6 +624,88 @@ describe('CookieConsent — the bar', () => {
       expect(['Customize', 'Reject', 'Accept'].every((n) => screen.getByRole('button', { name: new RegExp(`^${n}`) }))).toBe(true)
       cleanup()
     }
+  })
+
+  it('⛔ on a phone the card is part of the tab bar, and on a computer one slim strip (owner, 2026-12-21, hub question 51)', async () => {
+    const nav = document.createElement('nav')
+    nav.className = 'mobile-nav'
+    document.body.append(nav)
+    try {
+      for (const [path, joined] of [['/', true], ['/c/electronics', true], ['/listings/abc', false]] as const) {
+        goTo(path)
+        await openFirstVisitBar()
+        const card = bar()!
+        // Joined: stands on the tab bar edge to edge, rounded only at its top, and tells the tab bar to hold still (globals.css).
+        expect(card.hasAttribute('data-consent-joined'), path).toBe(joined)
+        expect(tokens(card.parentElement!).includes('mobile:bottom-[calc(3.5rem+var(--tabbar-inset))]'), path).toBe(joined)
+        if (joined) expect(tokens(card)).toEqual(expect.arrayContaining(['mobile:max-w-none', 'mobile:rounded-b-none', 'mobile:border-x-0', 'mobile:border-b-0']))
+        // From `pc` the question is one row: the sentence, then the three choices.
+        expect(tokens(card)).toEqual(expect.arrayContaining(['pc:flex-row', 'pc:items-center', 'pc:max-w-[75rem]']))
+        cleanup()
+      }
+    } finally {
+      nav.remove()
+    }
+  })
+
+  it('⚠️ not joined where the tab bar is not drawn (teacher form, in-app sheet, native tabs, post flow, sign-in): the floating card', async () => {
+    for (const style of ['display: none', 'visibility: hidden', null] as const) {
+      const nav = style === null ? null : Object.assign(document.createElement('nav'), { className: 'mobile-nav' })
+      if (nav) { nav.setAttribute('style', style!); document.body.append(nav) }
+      try {
+        goTo('/')
+        await openFirstVisitBar()
+        expect(bar()!.hasAttribute('data-consent-joined'), String(style)).toBe(false)
+        expect(tokens(bar()!.parentElement!)).not.toContain('mobile:bottom-[calc(3.5rem+var(--tabbar-inset))]')
+        cleanup()
+      } finally {
+        nav?.remove()
+      }
+    }
+  })
+
+  it('⚠️ the join is re-read after a page change: open and joined on /, it lets go on a page that takes the tab bar away', async () => {
+    const nav = Object.assign(document.createElement('nav'), { className: 'mobile-nav' })
+    document.body.append(nav)
+    try {
+      goTo('/')
+      const r = mount()
+      await advance(4_000)
+      await advance(400)
+      expect(bar()!.hasAttribute('data-consent-joined')).toBe(true)
+      // The next page (the post flow) hides the bar in the same commit that changes the path.
+      nav.setAttribute('style', 'display: none')
+      goTo('/post')
+      r.rerender(ui())
+      await advance(0)
+      expect(bar()!.hasAttribute('data-consent-joined')).toBe(false)
+    } finally {
+      nav.remove()
+    }
+  })
+
+  it('⚠️ …and watched while it is up: the bar going on the SAME page (a late form, the phone search) lets the card go too', async () => {
+    const nav = Object.assign(document.createElement('nav'), { className: 'mobile-nav' })
+    document.body.append(nav)
+    try {
+      goTo('/')
+      await openFirstVisitBar()
+      expect(bar()!.hasAttribute('data-consent-joined')).toBe(true)
+      await act(async () => { nav.setAttribute('style', 'visibility: hidden') })
+      expect(bar()!.hasAttribute('data-consent-joined')).toBe(false)
+      await act(async () => { nav.removeAttribute('style') })
+      expect(bar()!.hasAttribute('data-consent-joined')).toBe(true)
+    } finally {
+      nav.remove()
+    }
+  })
+
+  it('the detailed view stays a card on a computer (the one-row strip is the question only)', async () => {
+    goTo('/')
+    await openFirstVisitSettings()
+    const card = btn(/^Accept all$/).closest('[role="dialog"]') as HTMLElement
+    expect(card).toBeTruthy()
+    expect(tokens(card)).not.toContain('pc:flex-row')
   })
 
   it('⛔ a tap already in flight when the bar appears records nothing (400ms arming)', async () => {

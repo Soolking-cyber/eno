@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
@@ -250,6 +250,17 @@ export function screenBusy(): boolean {
 /** How often the auto-prompt re-checks `screenBusy()` — only while it is waiting or on screen. */
 const BUSY_POLL_MS = 250
 
+/** Whether the docked web tab bar (mobile-nav.tsx) is on the page and drawn: not `display: none` (a desktop's `pc:hidden`, the
+ *  post flow, the teacher form, the in-app sheet, the native tabs) and not `visibility: hidden` (the native tab bar, the open
+ *  phone search). Its scroll-away slide does not count: the card holds it in place (globals.css `[data-consent-joined]`). */
+function tabBarDrawn(): boolean {
+  if (typeof document === 'undefined') return false
+  const nav = document.querySelector('.mobile-nav')
+  if (!nav) return false
+  const cs = getComputedStyle(nav)
+  return cs.display !== 'none' && cs.visibility !== 'hidden'
+}
+
 /** The consent bar — a slim strip docked above the tab bar (owner, 2026-09-25: "Slim bottom bar").
  *  One question and three equal choices: Accept / Decline / Settings. Settings expands the same bar
  *  into the per-purpose switches (consent v2: Personalization, Analytics, Advertising — each its own
@@ -269,6 +280,22 @@ export function CookieConsent() {
    * three buttons; every other page, and every desktop, keeps the bottom. Still no backdrop and never the middle (below).
    */
   const atTop = LISTING_PAGE.test(pathname ?? '')
+  /**
+   * ⛔ ON A PHONE THE CARD IS PART OF THE TAB BAR (owner, 2026-12-21, hub question 51: "yes build 51" — from the Playerok study):
+   * one white panel standing on the docked tab bar, full width, rounded only at its top, no gap and no second shadow, and the
+   * tab bar HOLDS STILL while it is up (globals.css `[data-consent-joined]`: it no longer slides away on scroll), so the two never
+   * part. Same words, same three choices. `mobile:` only — the widths and pointers that have the web tab bar (mobile-nav.tsx
+   * `pc:hidden`). Not on a listing page (`atTop`, the card stays under the header there).
+   * ⚠️ ONLY WHERE THE TAB BAR IS ACTUALLY DRAWN, read from the bar itself rather than listed by page: the post flow, the teacher
+   * form (`[data-teacher-host]`), the in-app sheet (`html.app-sheet`), the native shell's own tabs (`html.native-tabs` /
+   * `native-tabbar`) and /signin all take it away, and a joined card there would hang 56px up with a square bottom. Those keep
+   * the floating card.
+   * ⚠️ READ AFTER THE COMMIT, NOT IN THE RENDER (commit gate, 2026-12-21): the card stays open while the visitor browses, and a
+   * client navigation re-renders this before the new page's tab bar is in the DOM, so a render-time read was the OLD page's
+   * answer — a card joined on /c/electronics stayed joined, hanging, after a tap into /post. The layout effect runs after that
+   * commit (the tab bar's own classes included) and before the paint, keyed on the page, the card and its view.
+   */
+  const [joined, setJoined] = useState(false)
   /**
    * The popup's ref, which also keeps CONSENT_CLEARANCE_VAR in step with the bar's height for as long
    * as the bar is mounted — see the constant. A callback ref rather than an effect on `show`: the popup
@@ -323,6 +350,23 @@ export function CookieConsent() {
   /** The auto-open fired while an overlay or the keyboard held the screen — see screenBusy(). */
   const [waiting, setWaiting] = useState(false)
   const [view, setView] = useState<'ask' | 'settings'>('ask')
+  // `joined` (above): whether the tab bar is drawn — read once the page it is on has committed, and then WATCHED while the card
+  // is up, from the bar itself, because it can go after that commit (commit gate round 2): a form that mounts later
+  // (`[data-teacher-host]`), the phone search, the in-app sheet's class, a turn across the `pc` width. `display: none` collapses
+  // the bar's box (ResizeObserver); `visibility` comes from a class on <html> or on the bar (MutationObserver). The scroll-away
+  // slide changes neither, and the card holds the bar through it anyway.
+  useLayoutEffect(() => {
+    const check = () => setJoined(!atTop && tabBarDrawn())
+    check()
+    if (!show) return
+    const nav = document.querySelector('.mobile-nav')
+    const ro = nav && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null
+    if (nav) ro?.observe(nav)
+    const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(check) : null
+    mo?.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-phone-search'] })
+    if (nav) mo?.observe(nav, { attributes: true, attributeFilter: ['class', 'style'] })
+    return () => { ro?.disconnect(); mo?.disconnect() }
+  }, [atTop, pathname, show, view])
   /**
    * ⛔ EVERY SWITCH STARTS OFF, AND NOTHING COUPLES THEM (consent v2). v1 started "Personalized" ON
    * for a visitor who had not answered (and, until d2dcc590, "Ad personalization" too), so a
@@ -639,7 +683,14 @@ export function CookieConsent() {
    * ~418px, and "Lưu lựa chọn" / "Từ chối tất cả" / "Chấp nhận tất cả" take 410 at that size — at 20px / 12px they took
    * 438 and left "Chấp nhận tất cả" alone on a second row (measured, commit gate).
    */
-  const choice = 'press relative tap-44 h-auto min-h-9 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground hover:bg-foreground/10 active:bg-foreground/10 min-[360px]:px-4 sm:min-w-28 sm:px-5'
+  /* ⛔ ON A PHONE THE THREE SHARE THE CARD'S WIDTH EQUALLY, 44px TALL (owner, 2026-12-21, a screenshot of the phone card: "space
+     them properly without breaking logic that accept should be easiest to tap"). It replaces, below sm, the Town card's
+     "sized to the word … in one row at the card's end" (2026-11-29), which left the three bunched at the right with a gap
+     on the left. Accept is still the last, under the right thumb; all three keep ONE box, so none is easier than another to
+     hit except by place (the equal-weight rule above). A label that does not fit wraps inside its button first; only a single
+     word too long for a third of the row (a machine-translated "Personnaliser" on a 320px floating card) sends a button to a
+     second row, full width, never off the card (`flex-wrap` on the row; commit gate round 2). From sm nothing changes. */
+  const choice = 'press relative tap-44 h-auto min-h-11 flex-1 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground whitespace-normal hover:bg-foreground/10 active:bg-foreground/10 sm:min-h-9 sm:min-w-28 sm:flex-none sm:whitespace-nowrap sm:px-5'
   /** The detailed view's three, which hold longer words ("Save my choices"): on a phone they share the row equally and wrap
    *  their words, rather than leaving "Accept all" alone on a second row (measured at 390: 355px of buttons in 342). The same
    *  outline, type, height and press as `choice`; its own string because it needs `whitespace-normal` against ui/button's base
@@ -685,7 +736,8 @@ export function CookieConsent() {
             the pill's height + gap in mobile-nav.tsx) + the safe area + a 0.5rem breath. The `max(env(), var())` pair is the same one
             back-to-top uses: Android WebView < 140 hands the inset over as a CSS variable instead
             of env(), and everywhere else the variable is unset and this equals plain env().
-            ⚠️ IT DOES NOT FOLLOW THE TAB BAR WHEN THAT SCROLLS AWAY. A consent control that slides
+            ⚠️ IT DOES NOT FOLLOW THE TAB BAR WHEN THAT SCROLLS AWAY — and since hub question 51 (2026-12-21, `joined`) the bar does not
+            scroll away while the card stands on it (globals.css); the floating card's own rule below still holds where it floats. A consent control that slides
             72px under a thumb that is aiming at it is a mis-tap generator; a floating rounded bar
             reads as intended whether the tab bar is there or not. Where there is NO web tab bar —
             desktop (lg), and the native SwiftUI shell's embedded tabs (`html.native-tabs`) — the
@@ -710,6 +762,8 @@ export function CookieConsent() {
           className={cn(
             'pointer-events-none fixed inset-x-0 top-0 z-[200] flex items-end justify-center px-2 pt-[max(0.5rem,env(safe-area-inset-top),var(--safe-area-inset-top,0px))]',
             'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:px-4',
+            // `joined` (hub question 51): standing exactly on the tab bar (56px + its home-indicator band), edge to edge.
+            joined && 'mobile:bottom-[calc(3.5rem+var(--tabbar-inset))] mobile:px-0',
             '[html.native-tabs_&]:bottom-[calc(0.5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))]',
             '[html.kb-open_&]:hidden [body:has(.overlay-scrim:not([hidden],[data-closed]))_&]:hidden',
             atTop && 'items-start pt-[calc(4rem+max(env(safe-area-inset-top),var(--safe-area-inset-top,0px)))] lg:items-end lg:pt-2',
@@ -722,6 +776,8 @@ export function CookieConsent() {
             // hides itself under any overlay scrim. A card the visitor OPENED (Cookie settings) still blocks it.
             // …and only on its first view: once the visitor presses "Choose" they are mid-decision (opus).
             data-consent-auto={autoShown && view === 'ask' ? '' : undefined}
+            // The tab bar holds still under the card while this is up (globals.css; `joined`).
+            data-consent-joined={joined ? '' : undefined}
             /**
              * ⚠️ THE AUTO-PROMPT TAKES NO FOCUS AT ALL; THE USER-OPENED ONE FOCUSES THE CARD.
              * This split exists because of the delay. Focus used to move in the same breath as the
@@ -775,6 +831,15 @@ export function CookieConsent() {
             className={cn(
               'pointer-events-auto relative flex max-h-full w-full flex-col overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-foreground shadow-overlay outline-none animate-in fade-in duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:duration-100',
               view === 'ask' ? 'max-w-md' : 'max-w-xl',
+              // `joined` (hub question 51): on a phone, the tab bar's own panel — full width, square at the bottom, a hairline on
+              // top and the bar's upward lift, no side or bottom edge.
+              joined && 'mobile:max-w-none mobile:rounded-b-none mobile:border-x-0 mobile:border-b-0 mobile:shadow-bar',
+              // ⛔ ON A COMPUTER, ONE SLIM STRIP (owner, 2026-12-21, hub question 51): the sentence and the three choices on one
+              // row, bottom centre: 1200px wide (the mock-up's width), so the sentence is two lines in English and Vietnamese —
+              // 76px tall at 1280 and 1440 where the card was 181 (at 1152 "Privacy Policy" fell to a third line, 98px, which is
+              // still what a 1024 screen gets). It reverses, from `pc`, the Town card's "a phone-width card … centred at the
+              // bottom on a desktop too" (2026-11-29). The detailed view stays the card.
+              view === 'ask' && 'pc:max-w-[75rem] pc:flex-row pc:items-center pc:gap-6 pc:py-3.5 pc:ps-5 pc:pe-12',
               // From the edge it is docked to.
               atTop ? 'slide-in-from-top-4 data-closed:slide-out-to-top-4 lg:slide-in-from-bottom-4 lg:data-closed:slide-out-to-bottom-4' : 'slide-in-from-bottom-4 data-closed:slide-out-to-bottom-4',
             )}
@@ -842,7 +907,7 @@ export function CookieConsent() {
                 * ⚠️ No trailing space inside tr(): the warm cron trims, so a padded string never
                 * matched its cached translation. The space before the link is JSX.
                 */}
-              <p className={cn('pe-8 text-sm leading-relaxed text-foreground', WORD_BOX_SLACK)}>
+              <p className={cn('pe-8 text-sm leading-relaxed text-foreground pc:min-w-0 pc:flex-1 pc:pe-0', WORD_BOX_SLACK)}>
                 <SentenceBlocks
                   text={isNative
                   ? tr(
@@ -866,7 +931,7 @@ export function CookieConsent() {
                 * Each aria-label STARTS with its visible words (WCAG 2.5.3, so voice control still finds it) and then says the
                 * effect. The recorded actions are unchanged: allow_all / decline_all, and Customize records nothing.
                 */}
-              <div className="mt-4 flex flex-wrap justify-end gap-2 min-[360px]:gap-2.5 sm:mt-5 sm:justify-center sm:gap-3">
+              <div className="mt-4 flex flex-wrap gap-2 sm:mt-5 sm:justify-center sm:gap-3 pc:mt-0 pc:shrink-0 pc:flex-nowrap">
                 <Button variant="outline" size="none" onClick={openSettings} className={choice} aria-label={tr('Customize — pick what to allow', 'Tùy chỉnh — chọn từng mục')}>
                   {tr('Customize', 'Tùy chỉnh')}
                 </Button>
