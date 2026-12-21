@@ -42,9 +42,11 @@ const run = (cwd: string, args: string[], env: Record<string, string> = {}) =>
   spawnSync('bun', ['scripts/marketplace-route-prune.mjs', ...args], { cwd, encoding: 'utf8', env: { ...process.env, ...env } })
 
 describe('marketplace route prune · this repository', () => {
+  // Walks the whole repository's imports: ~1.5 s alone, past 5 s inside a full parallel `bun test` (2026-12-21). Its own
+  // ceiling, so the rest keep the default.
   it('the listed directories are deletable from the marketplace build', () => {
     expect(pruneProblems(ROOT)).toEqual([])
-  })
+  }, 30_000)
 
   it('lists exactly the five forum-only page trees whose names leaked', () => {
     expect([...PRUNED_ROUTE_DIRS].sort()).toEqual([
