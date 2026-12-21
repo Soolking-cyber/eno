@@ -54,3 +54,24 @@ describe('ContactComposer lineInPage — the goods tier, the button alone', () =
     expect(screen.getByText(contactLine('person', tr))).toBeTruthy()
   })
 })
+
+/**
+ * ⛔ NO "ASK FOR THEIR NUMBER" LINE ON A GOODS LISTING (owner, 2026-12-21, hub question 48; ContactComposer `noPersonLine`): a person
+ * seller's line is not drawn at any width and the pinned column closes; a partner's line stays.
+ */
+describe('ContactComposer noPersonLine — a goods listing', () => {
+  const PERSON = contactLine('person', (en: string) => en)
+  it("a person seller: no line, the pinned column at 0 below md", () => {
+    box({ sellerIsPartner: false, noPersonLine: true })
+    expect(screen.queryByText(PERSON)).toBeNull()
+    expect(screen.getByRole('button', { name: /Chat now/ }).parentElement!.className).toContain('max-md:space-y-0')
+  })
+  it('a partner keeps its line', () => {
+    box({ noPersonLine: true })
+    expect(screen.getByText(LINE)).toBeTruthy()
+  })
+  it('without it the person line shows as before', () => {
+    box({ sellerIsPartner: false, pinned: false })
+    expect(screen.getByText(PERSON)).toBeTruthy()
+  })
+})

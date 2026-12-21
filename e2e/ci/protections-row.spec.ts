@@ -23,8 +23,10 @@ import { test, expect } from '../helpers'
 //     where the reader scrolled it: ScrollToTop used to throw the page back to the top when it
 //     finished, so a tap on its way to the row opened the photo gallery instead (scroll-to-top.tsx).
 //
-// ⛔ Fixture-backed like the rest of e2e/ci: `ci-l-1` is a plain electronics listing with no
-// `affiliateUrl` (scripts/ci-fixtures.ts). Never point E2E_CI_BASE at production.
+// ⛔ Fixture-backed like the rest of e2e/ci: `ci-l-5` is the scooter, a vehicles listing with no `affiliateUrl`
+// (scripts/ci-fixtures.ts). Never point E2E_CI_BASE at production. ⚠️ NOT `ci-l-1` (the laptop) SINCE 2026-12-21: a goods
+// listing's safety strip is one line with the /safety guide as its link and no reports-and-disputes row (owner, hub question
+// 48; safety-strip.tsx `oneLine`). The vehicle, housing and job strips keep the row, so the scooter carries it here.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Claims the row may not make. The same list src/components/marketplace/protections-row.test.ts
@@ -33,7 +35,7 @@ const FORBIDDEN = /protect|guarantee|screened|reviewed before|bảo vệ|đảm 
 /** No deadline until the owner reconciles the Regulations with the code (plan decision P0-a). The same
  *  pattern as protections-row.test.ts: a bare `\b72\b` misses "72h", the very string this replaced. */
 const DEADLINE = /\b72\s*h?\b|working days?|ngày làm việc/i
-const LISTING = '/listings/ci-l-1'
+const LISTING = '/listings/ci-l-5'
 const ROW = '[data-protections-row]'
 
 /**

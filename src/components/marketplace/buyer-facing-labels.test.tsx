@@ -73,8 +73,9 @@ describe('SafetyStrip — vehicle hire is not a home (2026-10-01)', () => {
 
   it('Vehicles › Parts is goods: the goods line, not papers-and-chassis (pdp-08); a car keeps the papers line', () => {
     const parts = both(() => text(renderToString(<SafetyStrip categorySlug="vehicles" subcategorySlug="parts-gear" />)))
-    expect(parts.en).toContain('Meet in a public place, inspect, then pay.')
-    expect(parts.vi).toContain('Gặp ở nơi công cộng, kiểm tra hàng rồi mới trả tiền.')
+    // The goods line since hub question 48 (owner, 2026-12-21): one sentence and the guide as its link.
+    expect(parts.en).toContain('Never pay a deposit through a link. How buying safely works')
+    expect(parts.vi).toContain('Đừng bao giờ đặt cọc qua đường link. Cách mua bán an toàn')
     expect(parts.en).not.toContain('chassis')
     expect(text(renderToString(<SafetyStrip categorySlug="vehicles" subcategorySlug="car" />))).toContain('check its papers match the chassis before paying')
     expect(text(renderToString(<SafetyStrip categorySlug="vehicles" />))).toContain('check its papers match the chassis before paying')
@@ -82,7 +83,9 @@ describe('SafetyStrip — vehicle hire is not a home (2026-10-01)', () => {
 
   /** The strip and the listing page's bottom note judge by ONE selector (batch 62): what the strip RENDERS must be that line. */
   it('the rendered line is the one stripLineKind names, for every shape the page passes', () => {
-    const phrase = { job: 'Never pay a fee or a deposit to get a job', vehicle: 'check its papers match the chassis before paying', housing: "check the owner's papers before paying any deposit", goods: 'Meet in a public place, inspect, then pay.' } as const
+    const phrase = { job: 'Never pay a fee or a deposit to get a job', vehicle: 'check its papers match the chassis before paying', housing: "check the owner's papers before paying any deposit", goods: 'How buying safely works' } as const
+    // A goods CATEGORY's goods line is one sentence and the guide (hub question 48, owner 2026-12-21); a service keeps the long one.
+    const servicesGoods = 'Meet in a public place, inspect, then pay.'
     const shapes: [string, string | null, boolean][] = [
       ['jobs', null, false], ['electronics', null, true], ['vehicles', 'motorbike', false], ['vehicles', 'parts-gear', false],
       ['rentals', 'motorbike-rental', false], ['rentals', 'apartment-rental', false], ['rentals', null, false], ['property', null, false],
@@ -91,8 +94,10 @@ describe('SafetyStrip — vehicle hire is not a home (2026-10-01)', () => {
     for (const [cat, sub, job] of shapes) {
       const html = text(renderToString(<SafetyStrip categorySlug={cat} subcategorySlug={sub} job={job} />))
       const kind = stripLineKind(cat, sub, job)
-      expect(html, `${cat}/${sub}/${job}`).toContain(phrase[kind])
+      const want = kind === 'goods' && cat === 'services' ? servicesGoods : phrase[kind]
+      expect(html, `${cat}/${sub}/${job}`).toContain(want)
       for (const other of Object.keys(phrase) as (keyof typeof phrase)[]) if (other !== kind) expect(html, `${cat}/${sub} not ${other}`).not.toContain(phrase[other])
+      if (kind !== 'goods') expect(html, `${cat}/${sub} not the services goods line`).not.toContain(servicesGoods)
     }
   })
 

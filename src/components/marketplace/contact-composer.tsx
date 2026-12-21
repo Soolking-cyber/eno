@@ -54,7 +54,7 @@ function SampleFigure({ text, drawn }: { text: string; drawn: boolean }) {
  */
 export function ContactComposer({
   listingId, listingTitle, listingTitleVi = null, listingTitleI18n = null, listingImage, sellerName, price, currency, negotiable = true,
-  intent = 'buy', listingType = null, sellerIsPartner = false, pinned = false, barPrice, lineInPage = false,
+  intent = 'buy', listingType = null, sellerIsPartner = false, pinned = false, barPrice, lineInPage = false, noPersonLine = false,
 }: {
   listingId: string
   listingTitle?: string
@@ -116,6 +116,12 @@ export function ContactComposer({
    * button on every screen. From md the line is under the button as it was. The rental sheet's tier keeps its line (no prop).
    */
   lineInPage?: boolean
+  /**
+   * ⛔ NO "ASK FOR THEIR NUMBER" LINE ON A GOODS LISTING (owner, 2026-12-21, hub question 48: "yes" — one safety line instead of
+   * five): a person seller's line under Chat now is not drawn at any width. The desk's and a partner's lines stay (they say
+   * what the tap does and that no number is shared). The page passes it on the goods sheet (`goodsSheet`) only.
+   */
+  noPersonLine?: boolean
   /**
    * ⛔ THE RENTAL SHEET'S PINNED TIER, BELOW md (owner-approved 2026-11-15 (build 7), cook r07 "rental"; src/lib/rental-sheet.ts
    * pinsRentalAction): with `pinned`, the listing's price set BESIDE Chat now — the price on the left of one row, the button at
@@ -381,13 +387,16 @@ export function ContactComposer({
   // md–lg keeps its 12px, lg its 14.
   // The words live in src/lib/contact-line.ts (the desk's "what the tap does", a partner's "no number is shared", everyone
   // else's "request their number"), shared with the goods sheet's in-page copy (`lineInPage`).
-  const safetyLine = (
+  const lineKind = planning ? 'plan' : sellerIsPartner ? 'partner' : 'person'
+  // `noPersonLine` (hub question 48): a goods listing's person seller has no line here.
+  const noLine = noPersonLine && lineKind === 'person'
+  const safetyLine = noLine ? null : (
     <p className={cn('text-center max-md:text-t-meta md:text-xs text-muted-foreground lg:text-sm lg:text-body', pinned && 'max-md:text-balance', pinned && lineInPage && 'max-md:hidden')}>
-      {contactLine(planning ? 'plan' : sellerIsPartner ? 'partner' : 'person', tr)}
+      {contactLine(lineKind, tr)}
     </p>
   )
-  // The pinned column's 4px between the button and its line; none when the line is said in the page (`lineInPage`).
-  const pinnedGap = pinned ? (lineInPage ? 'max-md:space-y-0' : 'max-md:space-y-1') : undefined
+  // The pinned column's 4px between the button and its line; none when the line is said in the page (`lineInPage`) or not at all.
+  const pinnedGap = pinned ? (lineInPage || noLine ? 'max-md:space-y-0' : 'max-md:space-y-1') : undefined
   const chatButton = (
     <Button
       type="button"

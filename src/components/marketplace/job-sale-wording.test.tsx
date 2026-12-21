@@ -71,11 +71,12 @@ describe('the listing page safety line on an employer\'s own job', () => {
     }
   })
 
-  it('CONTROL: a sale keeps "Meet in a public place, inspect, then pay" and the trading guide', () => {
+  // A sale's line since hub question 48 (owner, 2026-12-21): "Never pay a deposit through a link." with the guide as its link.
+  it('CONTROL: a sale keeps its deposit line and the buying guide', () => {
     LANG = 'en'
     const sale = strip('electronics')
-    expect(sale).toContain('Meet in a public place, inspect, then pay.')
-    expect(sale).toContain('Safe trading guide')
+    expect(sale).toContain('Never pay a deposit through a link.')
+    expect(sale).toContain('How buying safely works')
     expect(sale).not.toContain('ID documents')
   })
 })

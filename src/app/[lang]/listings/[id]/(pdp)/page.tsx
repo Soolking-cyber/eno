@@ -73,7 +73,7 @@ import { cachedTranslations, PAGE_EMBED_LANGS } from '@/lib/translate'
 import { inEveryLanguage } from '@/lib/i18n/langs'
 import { detectContentLang, mayBeVietnamese, titleShownTranslatedInEnglish } from '@/lib/detect-lang'
 import { cn } from '@/lib/utils'
-import { pdpSafetyNoteKind } from '@/lib/pdp-safety-note'
+import { pdpSafetyNoteKind, safetyOneLine } from '@/lib/pdp-safety-note'
 import { ReviewsPreview } from '@/components/marketplace/reviews-preview'
 import { SameSellerShelf } from '@/components/marketplace/same-seller-shelf'
 import { SoldListing } from '@/components/marketplace/sold-listing'
@@ -1183,9 +1183,18 @@ export default async function ListingPage({ params }: Props) {
     : null
   const provenanceInInfo = tierLineInPage && !!affiliateUrl && !!provenance && sellerInfoShown && sellerInfo?.kind === 'source'
     && sellerInfo.source.trim().normalize('NFC') === provenance.site.trim().normalize('NFC')
+  /**
+   * ⛔ NO "ASK FOR THEIR NUMBER" LINE ON A GOODS LISTING (owner, 2026-12-21, hub question 48): neither under Chat now (the
+   * composer's `noPersonLine`) nor in the seller band (`tierLine`). Exactly where the safety strip draws its one line
+   * (src/lib/pdp-safety-note.ts `safetyOneLine`, the one rule for both), on the goods sheet: a vehicle, a service,
+   * a rental, a job or a teacher keeps its line, as does a partner.
+   */
+  const noPersonLine = goodsSheet && safetyOneLine(rawListing.category.slug, rawListing.subcategorySlug, listing.listingType === 'job', !!affiliateUrl)
   const tierLine = !tierLineInPage ? null
     : affiliateUrl ? (provenanceInInfo ? null : counselProvenance(''))
-    : contactLine(listing.seller.officialPartner ? 'partner' : 'person', tr)
+    : listing.seller.officialPartner ? contactLine('partner', tr)
+    : noPersonLine ? null
+    : contactLine('person', tr)
   const socialProof = (
     <>
       {listing.savedCount >= 3 && (
@@ -2145,6 +2154,8 @@ export default async function ListingPage({ params }: Props) {
                       pinned={pinned}
                       /* The goods tier is the button alone below md; its line is the seller band's last line (`tierLine`, build 7). */
                       lineInPage={tierLineInPage}
+                      /* ⛔ A goods listing: no "Ask for their number" line under Chat now (owner, 2026-12-21, hub question 48). */
+                      noPersonLine={noPersonLine}
                       /* ⛔ The rental sheet's tier (owner-approved 2026-11-15 (build 7), cook r07 "rental"): the head's price beside Chat now,
                          every digit, its unit and "≈ $" under it (SHEET_TIER_*, src/lib/rental-sheet.ts). */
                       barPrice={pinned && rentalSheet ? <Price price={listing.price} currency={listing.currency} priceUnit={listing.priceUnit} listingType={listing.listingType} className={SHEET_TIER_PRICE} unitClassName={SHEET_TIER_UNIT} approxClassName={SHEET_TIER_APPROX} /> : undefined}

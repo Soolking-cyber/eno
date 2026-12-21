@@ -3,7 +3,7 @@
  * not already say it. The strip picks its line by CATEGORY, so this matrix walks category against listing type, both editions.
  */
 import { describe, expect, it } from 'vitest'
-import { pdpSafetyNoteKind, stripLineKind } from './pdp-safety-note'
+import { pdpSafetyNoteKind, safetyOneLine, stripLineKind } from './pdp-safety-note'
 
 const base = { listingType: 'sell', categorySlug: 'furniture-appliances', subcategorySlug: null as string | null, linked: false, visaCopyHeld: false, forum: false }
 const kind = (o: Partial<typeof base>) => pdpSafetyNoteKind({ ...base, ...o })
@@ -81,5 +81,24 @@ describe('stripLineKind — the one selector the strip and the note share', () =
     expect(stripLineKind('vehicles', 'parts-gear', false)).toBe('goods')
     expect(stripLineKind('furniture-appliances', null, false)).toBe('goods')
     expect(stripLineKind('services', 'cleaning', false)).toBe('goods')
+  })
+})
+
+/** ⛔ THE ONE-LINE SAFETY FORM (owner, 2026-12-21, hub question 48): one rule for the strip and the listing page. */
+describe('safetyOneLine', () => {
+  it('a goods category that does not link out: yes', () => {
+    expect(safetyOneLine('electronics', 'phones-tablets', false, false)).toBe(true)
+    expect(safetyOneLine('furniture-appliances', null, false, false)).toBe(true)
+    expect(safetyOneLine('vehicles', 'parts-gear', false, false)).toBe(true)
+  })
+  it('a vehicle, a rental, property, a job, a service or a linked listing: no', () => {
+    expect(safetyOneLine('vehicles', 'motorbike', false, false)).toBe(false)
+    expect(safetyOneLine('vehicles', null, false, false)).toBe(false)
+    expect(safetyOneLine('rentals', 'apartment-rental', false, false)).toBe(false)
+    expect(safetyOneLine('property', null, false, false)).toBe(false)
+    expect(safetyOneLine('jobs', null, false, false)).toBe(false)
+    expect(safetyOneLine('electronics', null, true, false)).toBe(false)
+    for (const sub of ['cleaning', 'visa-legal', 'legal-permits']) expect(safetyOneLine('services', sub, false, false)).toBe(false)
+    expect(safetyOneLine('electronics', 'phones-tablets', false, true)).toBe(false)
   })
 })

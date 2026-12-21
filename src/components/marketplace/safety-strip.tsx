@@ -1,11 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { ShieldCheck } from '@/components/ui/icons'
+import { ChevronRight, ShieldCheck } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { cn } from '@/lib/utils'
 import { VEHICLE_RENTAL_SUBCATS } from '@/lib/rental-places'
-import { stripLineKind } from '@/lib/pdp-safety-note'
+import { safetyOneLine, stripLineKind } from '@/lib/pdp-safety-note'
 
 /** The vehicle-hire slugs whose driver needs a licence (a bicycle or an e-bike does not). */
 const LICENSED_VEHICLE_HIRE = ['car-rental', 'motorbike-rental']
@@ -55,6 +55,16 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
   // The line for a listing that does not link out, from the ONE selector the listing page's bottom note is judged against
   // (src/lib/pdp-safety-note.ts, batch 62): the page drops its note only where this line already says it.
   const ownLine = stripLineKind(categorySlug, subcategorySlug, job)
+  /**
+   * ⛔ ONE LINE ON A GOODS LISTING (owner, 2026-12-21, hub question 48: "yes"): "Never pay a deposit through a link." with the
+   * guide as its own link ("How buying safely works", /safety, which covers reports and disputes too), then Report / Block. The
+   * reports-and-disputes row and the separate guide link go. It replaces, here only, the goods line's "eno.vn never asks for
+   * one. Meet in a public place, inspect, then pay." and the "Reports & disputes" row of the 2026-08-11 merge (note below).
+   * Only the goods line of a listing that does not link out, IN A GOODS CATEGORY (src/lib/goods-surface.ts): the vehicle,
+   * housing and job lines carry facts this sentence does not (papers against the chassis, the owner's papers, the
+   * fee-to-get-hired scam), and a service (the e-Visa and legal aisles among them) keeps its long line and the disputes row.
+   */
+  const oneLine = safetyOneLine(categorySlug, subcategorySlug, job, !!variant)
 
   // ⚠️ "partner tickets" IS WRONG ON A PHONE. The affiliate line was written for VinWonders and
   // then inherited by an imported electronics catalogue, where it told a reader buying a laptop
@@ -145,8 +155,13 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
             "Visit in person and check the owner's papers before paying any deposit. Never pay it through a link or wire money to hold a place — eno never asks for one.",
             'Đến xem tận nơi và kiểm tra giấy tờ của chủ sở hữu trước khi đặt cọc. Đừng bao giờ đặt cọc qua đường link hay chuyển khoản để giữ chỗ — eno không bao giờ yêu cầu điều đó.',
           )
-        // "in a public place" (batch 62, 2026-11-11): the listing page's bottom note said it under this line, which it otherwise
-        // repeated; on eno.vn that note is gone on plain goods and its one personal-safety fact lives here.
+        // A goods category (`oneLine`, hub question 48, owner 2026-12-21): the deposit warning alone; the guide link follows it
+        // (below). It replaced, there, the long line under it — batch 62 (2026-11-11) had moved "in a public place" into that
+        // line from the listing page's bottom note; /safety says it now, one tap away.
+        : oneLine
+        ? tr('Never pay a deposit through a link.', 'Đừng bao giờ đặt cọc qua đường link.')
+        // Every other listing on this line (a service): "in a public place" (batch 62, 2026-11-11) — the listing page's bottom
+        // note said it under this line, which it otherwise repeated.
         : tr(
             'Never send a deposit through a link; eno.vn never asks for one. Meet in a public place, inspect, then pay.',
             'Đừng bao giờ chuyển tiền cọc qua đường link; eno.vn không bao giờ yêu cầu đặt cọc. Gặp ở nơi công cộng, kiểm tra hàng rồi mới trả tiền.',
@@ -201,7 +216,20 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
         {/* Ink and weight, not amber (2026-11-06; see the note on the container): `font-semibold` in the darkest ink, over
             the quiet lines below it, is what makes it the warning. */}
         {/* `quiet` (the rental sheet, below md): regular, body ink — still first, still the whole sentence. */}
-        <p className={cn('font-semibold text-foreground', quiet && 'max-md:font-normal max-md:text-body max-md:text-pretty')}>{line}</p>
+        <p className={cn('font-semibold text-foreground', quiet && 'max-md:font-normal max-md:text-body max-md:text-pretty')}>
+          {line}
+          {/* `oneLine`: the guide, as the sentence's own link — the one accent on the line. `relative tap-44`: the 44px hit area
+              the separate guide link had (`tap-44` needs its host positioned, globals.css). */}
+          {oneLine && (
+            <>
+              {' '}
+              <Link href="/safety" className="relative tap-44 inline-flex items-center font-semibold text-accent-foreground hover:underline active:opacity-60">
+                {tr('How buying safely works', 'Cách mua bán an toàn')}
+                <ChevronRight aria-hidden className="size-4 shrink-0" />
+              </Link>
+            </>
+          )}
+        </p>
         {/* ⚠️ THE DRIVING-LICENCE LINE — cars and motorbikes only (2026-10-01). Quiet second line: the money
             warning above stays the loudest thing in the strip.
             ⛔ SELF-DRIVE, NOT "RENTING". `car-rental` also holds hire WITH a driver (taxonomy.ts: its keywords
@@ -242,7 +270,8 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
             The result is one thing that says "here is the risk, and here is what we do about
             it", which is the sentence the two boxes were circling separately. */}
         {/* `flow`: the row hangs out to the 12px edge under the shield (its 20px + the 8px gap), flush on the actions row. */}
-        {flow && protections ? <div className="max-md:-ml-7 max-md:mb-0">{protections}</div> : protections}
+        {/* `oneLine`: no reports-and-disputes row (the guide link above covers it). */}
+        {oneLine ? null : flow && protections ? <div className="max-md:-ml-7 max-md:mb-0">{protections}</div> : protections}
         {/* Guide link left, Report right (user-picked 2026-07-14) — the old
             standalone tips|report footer was a duplicate of this same link. */}
         {/* Guide left, Report right (user-picked 2026-07-14). `-mb-1` pulls the row back into
@@ -257,12 +286,15 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
             at 320 in Vietnamese) rather than cut a word. */}
         {/* `flow`: the same 44px line from the 12px edge, with no hairline over it. */}
         <div className={cn('-mb-1 mt-0.5 flex items-center justify-between gap-3', quiet && 'max-md:m-0 max-md:min-h-11 max-md:flex-wrap max-md:gap-x-2 max-md:gap-y-0 max-md:border-t max-md:border-line-strong', flow && 'max-md:-ml-7 max-md:border-t-0')}>
+          {/* `oneLine`: the guide is the warning's own link (above), so this row is Report / Block alone. */}
+          {!oneLine && (
           <Link href="/safety" className={cn('relative tap-44 font-semibold text-accent-foreground hover:underline active:opacity-60', quiet && 'max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:whitespace-nowrap max-md:font-bold')}>
             {/* Nothing is TRADED on a job post, so its link is the safety page by a plain name — on a linked job too
                 (2026-11-06 audit: the `affiliate-job` strip still read "Safe trading guide"). "Safety tips", not "Safety guide":
                 a teach guide's text links "safety guide" to is-ho-chi-minh-city-safe (Seobility crawl 5: one anchor, two pages). */}
             {isJobStrip ? tr('Safety tips', 'Cẩm nang an toàn') : tr('Safe trading guide', 'Cẩm nang giao dịch an toàn')}
           </Link>
+          )}
           {action}
         </div>
       </div>
