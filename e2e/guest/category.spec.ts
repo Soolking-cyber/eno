@@ -100,7 +100,8 @@ test.describe('Guest · /c/rentals one control row (batch 93)', () => {
     expect(Math.abs(geo.right - (geo.w - 12))).toBeLessThanOrEqual(1)
     expect(geo.top).toBeGreaterThanOrEqual(geo.hTop - 1)
     expect(geo.bottom).toBeLessThanOrEqual(geo.hBottom + 1)
-    expect(geo.hRight).toBeLessThanOrEqual(geo.left - 11)
+    // 8px from the name to the count since 2026-12-20 (gap-2, the name whole on the count's line; was 12px).
+    expect(geo.hRight).toBeLessThanOrEqual(geo.left - 7)
     expect(geo.inStrip).toBe(false)
     expect(geo.sw).toBeLessThanOrEqual(geo.w)
   })

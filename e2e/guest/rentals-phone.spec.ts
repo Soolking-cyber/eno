@@ -8,12 +8,14 @@ import { test, expect } from '../helpers'
  *   · ⛔ since build 8 (owner-approved 2026-11-15, cook r08 rentals) the text block is three lines in one order on every card — the
  *     28px price row, the title, the info line — and the photo's top is one band: status top-left, the heart top-right (the
  *     availability-check plate beside it went with the feature, 2026-11-25); no price line ever overflows its card, in English
- *     or Vietnamese;
+ *     or Vietnamese; since 2026-12-20 (owner-approved, hub question 43) a home with stored facts shows "2 bedrooms · 2
+ *     bathrooms · 70 m²" in the title line's place, the title kept as the heading but out of view (`max-sm:sr-only`, 1px);
  *   · build 8: past the list header the page's own Map control floats as one ink pill, bottom centre, 16px over the tab bar,
  *     while the bar shows — and fades with it while the reader scrolls down;
  *   · ⛔ since build 7 (owner-approved 2026-11-15, cook r07 rentals): a partner's "Official partner" is the white plate on the
  *     photo's top-left — one visible partner mark per card — and the figure is 22px;
- *   · /c/rentals' heading is the display line with its count after it — the total, "5,344 listings" — its one control row
+ *   · /c/rentals' heading is the name whole with its count at the line's end — the total, "5,344 listings" — 24px bold, 22px
+ *     from 360 to 389px, 18px under 360 (globals.css `.rentals-heading-line`, owner-approved 2026-12-20) — its one control row
  *     reaches the screen edges, and the first card sits 16px under that row (the free-check line between them went with the
  *     renters' availability check, 2026-11-25);
  *   · the page never scrolls sideways.
@@ -41,8 +43,9 @@ test.describe('Guest · rental results on a phone are one column of large square
         // The photo collage (src/components/marketplace/card-collage.tsx) draws when the card has 2+ photos.
         collage: !!root.querySelector('[data-rail-media] [data-card-collage]'),
         priceOverflows: priceRow.scrollWidth > priceRow.clientWidth + 1,
-        // Visible lines only: a shortened title's full text rides in a zero-height span for the card's description.
-        lines: [...body.children].filter((c) => (c as HTMLElement).getBoundingClientRect().height > 0).length,
+        // Visible lines only: a shortened title's full text rides in a zero-height span for the card's description, and a title
+        // the facts line replaced is `sr-only` (a 1px box): neither is a line the eye reads.
+        lines: [...body.children].filter((c) => (c as HTMLElement).getBoundingClientRect().height > 1).length,
         slot: !!body.querySelector('[data-trust-slot]'),
         priceRowH: priceRow.getBoundingClientRect().height,
         partnerMarks: marks.length,
@@ -74,7 +77,7 @@ test.describe('Guest · rental results on a phone are one column of large square
         } else expect(Math.abs(c.h - c.w), 'one photo stays square').toBeLessThanOrEqual(1)
         expect(c.priceOverflows, 'a price line overflows its card').toBe(false)
         expect(c.slot, 'no slot after the price (build 8)').toBe(false)
-        expect(c.lines, 'price · title · info line').toBe(3)
+        expect(c.lines, 'price · title (or the home\'s facts) · info line').toBe(3)
         expect(Math.round(c.priceRowH), 'the price row is 28px on every card').toBe(28)
         expect(c.toggles, 'no availability-check toggle (removed 2026-11-25)').toBe(0)
         expect(c.partnerMarks, 'one visible partner mark per card').toBeLessThanOrEqual(1)
@@ -99,7 +102,8 @@ test.describe('Guest · rental results on a phone are one column of large square
       const tabs = document.querySelector<HTMLElement>('[data-pinned-strip] [data-slot="tabs"]')!.getBoundingClientRect()
       return { size: parseFloat(getComputedStyle(heading).fontSize), weight: getComputedStyle(heading).fontWeight, tabsLeft: tabs.left, tabsRight: tabs.right, w: innerWidth }
     })
-    expect(geo.size).toBe(28)
+    // The CSS steps by the screen's width (2026-12-20): 24px from 390, 22px from 360, 18px under.
+    expect(geo.size).toBe(geo.w >= 390 ? 24 : geo.w >= 360 ? 22 : 18)
     expect(Number(geo.weight)).toBeGreaterThanOrEqual(700)
     expect(geo.tabsLeft).toBeLessThanOrEqual(0.5)
     expect(Math.abs(geo.tabsRight - geo.w)).toBeLessThanOrEqual(0.5)
