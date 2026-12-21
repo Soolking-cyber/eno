@@ -80,7 +80,7 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
     published: '2026-09-19',
     lang: 'en',
     pair: 'iphone-chinh-hang-va-xach-tay',
-    label: 'Chính hãng VN/A vs xách tay, explained',
+    label: 'Official (chính hãng) VN/A vs grey-import (xách tay), explained',
     blurb: 'What the model-number suffix means, who honours the warranty, and when the cheaper grey unit is still the right buy.',
   },
   {

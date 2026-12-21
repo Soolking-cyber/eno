@@ -1,8 +1,8 @@
 {
   "slug": "chinh-hang-vs-xach-tay-vietnam",
-  "title": "Chính hãng VN/A vs xách tay — what the price gap really buys",
+  "title": "Official (chính hãng) vs grey (xách tay) iPhones: what the gap buys",
   "description": "VN/A, LL/A, ZA/A and J/A explained: who honours the warranty on each, how to verify a model number in ten seconds, what genuinely differs between an official and an imported handset, and when the cheaper import is the right buy.",
-  "h1": "Chính hãng VN/A vs xách tay: what the difference actually costs you",
+  "h1": "Official (chính hãng) VN/A vs grey-import (xách tay): what the difference actually costs you",
   "eyebrow": "Buying guide",
   "intro": "Two identical phones sit on the same shelf in Vietnam with a few million đồng between them. The hardware is the same; the price gap really buys one thing: who is obliged to fix it. This guide explains the model-number suffixes, who honours which warranty, how to verify a claim in ten seconds, and the cases where the cheaper imported unit is genuinely the better buy.",
   "sections": [
@@ -90,7 +90,7 @@
   ],
   "faqs": [
     {
-      "q": "Is xách tay the same as fake?",
+      "q": "Is a grey-import (xách tay) phone the same as a fake?",
       "a": "No. Xách tay handsets are genuine factory units brought in outside the official distribution channel — same hardware, same software. What they lack is the manufacturer’s Vietnamese warranty; the shop that sold it warrants it instead. Counterfeit phones are a separate problem and are rare at reputable shops."
     },
     {
@@ -98,11 +98,11 @@
       "a": "Settings › General › About, and read the Model Number. A unit distributed by Apple Vietnam ends in VN/A. LL/A is American, ZA/A Singaporean, J/A Japanese, ZP/A Hong Kong. The value is set at manufacture and cannot be edited by a seller."
     },
     {
-      "q": "Does a xách tay iPhone work on Vietnamese networks?",
+      "q": "Does a grey-import (xách tay) iPhone work on Vietnamese networks?",
       "a": "Yes, provided it is an unlocked international unit. All four Vietnamese networks are supported, including eSIM on models that have it. Two exceptions: a carrier-locked máy lock needs a SIM adapter or is tied to one network, and most mainland-China market models ship without eSIM hardware (only a few recent ones have it)."
     },
     {
-      "q": "How much cheaper is xách tay?",
+      "q": "How much cheaper is a grey-import (xách tay) phone?",
       "a": "Typically a few million đồng on a current flagship, narrowing as official retailers discount through the launch quarter. On older models the gap can close entirely, which is worth checking before accepting the trade-off."
     },
     {

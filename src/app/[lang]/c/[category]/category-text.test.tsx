@@ -315,7 +315,7 @@ describe('CategoryGuides', () => {
   it('compactOnPhone: plain rows below sm, the blurb display:none (never [hidden]), the audit layout from sm', () => {
     const guides = [
       { href: '/guides/where-to-buy-iphone', label: 'Where to buy an iPhone in Vietnam', blurb: 'The five kinds of shop that sell iPhones here.', lang: 'en' as const },
-      { href: '/guides/vn-a-vs-xach-tay', label: 'Chính hãng VN/A vs xách tay, explained', blurb: 'What the model-number suffix means.', lang: 'en' as const },
+      { href: '/guides/vn-a-vs-xach-tay', label: 'Official (chính hãng) VN/A vs grey-import (xách tay), explained', blurb: 'What the model-number suffix means.', lang: 'en' as const },
     ]
     const out = html('en', <CategoryGuides guides={guides} compactOnPhone />)
     for (const c of ['max-sm:mt-8', 'max-sm:border-t-0', 'max-sm:pt-0', 'h-phone-section', 'max-sm:py-0', 'max-sm:min-h-12', 'max-sm:flex-row', 'max-sm:items-center', 'max-sm:has-[a:active]:bg-muted', 'max-sm:justify-between', 'max-sm:font-normal', 'max-sm:size-5', 'max-sm:text-muted-foreground']) {
