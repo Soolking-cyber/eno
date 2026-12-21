@@ -4,7 +4,7 @@
   "description": "Where used cars are sold in Vietnam, asking prices on eno.vn car listings on 19 December 2026, the checks before paying, and the 2026 ownership transfer in steps.",
   "h1": "Used cars for sale in Vietnam: where to buy, what they cost and how to transfer them",
   "eyebrow": "Buying a car",
-  "intro": "Used cars in Vietnam are sold by used-car dealers, brand dealers' certified programmes, online classifieds and private owners, and the buyer pays a 2% registration fee on the car's assessed value at transfer, under Decree 10/2022/ND-CP. On 19 December 2026, most car listings on eno.vn were 2018 to 2025 Toyota, Mitsubishi and Suzuki family cars in Ho Chi Minh City. Since 8 June 2026, the seller first cancels the car's registration, and then the buyer registers the car in their own name.",
+  "intro": "Used cars in Vietnam are sold by used-car dealers, brand dealers' certified programmes, online classifieds and private owners, and the buyer pays a 2% registration fee on the car's assessed value at transfer, under Decree 10/2022/ND-CP. On 19 December 2026, most car listings on eno.vn were 2018 to 2025 Toyota, Mitsubishi and Suzuki family cars in Ho Chi Minh City. In a private sale, the seller first cancels the car's registration, and then the buyer registers the car in their own name.",
   "keyPoints": [
     "On 19 December 2026, asking prices on [eno.vn's car listings](/c/vehicles) ran from {{vnd:319000000}} for a 2019 Suzuki Ertiga or a 2019 Ford Transit van to {{vnd:585000000}} for a 2016 Mercedes-Benz C300 sold by its owner.",
     "The buyer pays a **2% registration fee** (lệ phí trước bạ) on a used car. The base is the tax authority's value for the car when new, reduced by age: 70% for a car more than 1 and up to 3 years old, according to [Decree 10/2022/ND-CP](https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chinh-phu-ban-hanh-nghi-dinh-moi-ve-le-phi-truoc-ba.html) and [Circular 13/2022/TT-BTC](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html).",
@@ -274,7 +274,7 @@
             },
             {
               "title": "Collect the cancellation certificate",
-              "text": "The registry issues 2 copies of the cancellation certificate, with the engine and chassis number rubbings stamped. If the seller asks, it can also issue a temporary registration ([LuatVietnam summary of Circular 37/2026](https://luatvietnam.vn/h-vuc-khac/diem-moi-ve-ho-so-dang-ky-sang-ten-xe-tu-08-6-2026lin-883-109218-article.html))."
+              "text": "The registry issues 2 copies of the cancellation certificate, with the engine and chassis number rubbings stamped. If the seller asks, it can also issue a temporary registration ([VOH](https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html))."
             },
             {
               "title": "The buyer declares and pays the registration fee",
@@ -437,9 +437,9 @@
       "url": "https://anninhthudo.vn/tu-8-6-chinh-thuc-ap-dung-quy-dinh-moi-nhat-ve-ho-so-dang-ky-sang-ten-xe-post653654.antd"
     },
     {
-      "title": "Lưu ý điểm mới về hồ sơ đăng ký sang tên xe từ 08/6/2026",
-      "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/h-vuc-khac/diem-moi-ve-ho-so-dang-ky-sang-ten-xe-tu-08-6-2026lin-883-109218-article.html"
+      "title": "Từ 08/6/2026: Hồ sơ đăng ký sang tên xe có nhiều điểm mới",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html"
     },
     {
       "title": "Khi mua ô tô cũ cần kiểm tra các vị trí này để biết xe từng bị ngập nước chưa",
@@ -455,7 +455,7 @@
   "related": [
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-19",
+  "lastChecked": "2026-12-20",
   "images": {
     "hero": {
       "id": "9b616540fc5ab1b4af41d9f75b8eb4c4059cdd7b32bc3968a7be1cd461035180",

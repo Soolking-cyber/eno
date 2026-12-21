@@ -333,13 +333,15 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'furnished-apartments-for-rent-ho-chi-minh-city', lang: 'en', published: '2026-12-19', updated: '2026-12-19', released: '2026-12-19', reviewed: '2026-12-19', reviewedDigest: '3045bb22e61cb136', pair: 'thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich' },
   { slug: 'ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-12-19', reviewed: '2026-12-18', reviewedDigest: '0a35fe5168c87bcc', pair: 'sell-used-motorbike-ho-chi-minh-city' },
   { slug: 'thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich', lang: 'vi', published: '2026-12-19', updated: '2026-12-20', released: '2026-12-19', reviewed: '2026-12-20', reviewedDigest: '9f82722528fee5d8', pair: 'furnished-apartments-for-rent-ho-chi-minh-city' },
-  { slug: 'used-cars-for-sale-vietnam', lang: 'en', published: '2026-12-20', reviewed: '2026-12-19', reviewedDigest: '69c0dbe449f7eace', pair: 'mua-ban-o-to-cu-gia-kiem-tra-sang-ten' },
+  { slug: 'used-cars-for-sale-vietnam', lang: 'en', published: '2026-12-20', updated: '2026-12-20', released: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: 'fcb8dc0e329a62cc', pair: 'mua-ban-o-to-cu-gia-kiem-tra-sang-ten' },
   { slug: 'mua-ban-o-to-cu-gia-kiem-tra-sang-ten', lang: 'vi', published: '2026-12-20', updated: '2026-12-20', released: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: 'da6b5f06b7b51e97', pair: 'used-cars-for-sale-vietnam' },
   { slug: 'pet-friendly-apartment-ho-chi-minh-city', lang: 'en', published: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: 'f2b8aff7bc196bf4', pair: 'thue-can-ho-nuoi-thu-cung-tphcm' },
   { slug: 'vietnam-used-car-market', lang: 'en', published: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: '7d9b4f51fb23d381' },
   { slug: 'self-drive-car-rental-hanoi', lang: 'en', published: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: '1e4c7277d17677a1', pair: 'thue-xe-tu-lai-ha-noi' },
   { slug: 'thue-can-ho-nuoi-thu-cung-tphcm', lang: 'vi', published: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: '42375e5b4029457e', pair: 'pet-friendly-apartment-ho-chi-minh-city' },
   { slug: 'thue-xe-tu-lai-ha-noi', lang: 'vi', published: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: '197981116b7fe573', pair: 'self-drive-car-rental-hanoi' },
+  { slug: 'ho-chi-minh-city-districts-for-families-with-children', lang: 'en', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: 'f78092cd0d5b17d7', pair: 'nen-o-quan-nao-tphcm-gia-dinh-co-con-nho' },
+  { slug: 'nen-o-quan-nao-tphcm-gia-dinh-co-con-nho', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '98a1ceebd6a3e4a6', pair: 'ho-chi-minh-city-districts-for-families-with-children' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

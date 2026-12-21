@@ -1,0 +1,478 @@
+{
+  "slug": "nen-o-quan-nao-tphcm-gia-dinh-co-con-nho",
+  "title": "Chọn khu nào ở Sài Gòn khi có em bé hoặc con nhỏ",
+  "description": "So sánh Thảo Điền–An Phú, Phú Mỹ Hưng, Bình Thạnh, Quận 3 cho cha mẹ: trường, bệnh viện nhi, công viên, metro, giá thuê 2 phòng ngủ 20 tháng 12 năm 2026.",
+  "h1": "Nên sống ở khu nào của TP. Hồ Chí Minh khi có em bé hoặc con nhỏ",
+  "eyebrow": "Sống ở Sài Gòn",
+  "intro": "Khi có em bé, phần lớn gia đình bắt đầu tìm nhà ở Thảo Điền–An Phú (Quận 2 cũ) hoặc Phú Mỹ Hưng (Quận 7), vì gần trường mầm non quốc tế và cơ sở y tế cho trẻ em. Ngày 20 tháng 12 năm 2026, giá thuê trung vị căn hai phòng ngủ ở Quận 7 theo Chỉ số Giá thuê eno.vn chỉ hơn một nửa so với Quận 2. Bình Thạnh rẻ hơn và có metro. Quận 3 hợp với gia đình muốn sống ở trung tâm và sẵn lòng lái xe đưa con đi học.",
+  "keyPoints": [
+    "**Thảo Điền–An Phú** có nhiều trường quốc tế có lớp mầm non nhất. Cơ sở tiểu học của ISHCMC nằm ở đây, còn TAS ở Bình Trưng gần đó. Tuyến metro số 1 dừng ở ga Thảo Điền và ga An Phú.",
+    "**Phú Mỹ Hưng** có Bệnh viện FV với khoa cấp cứu nhi hoạt động 24/7, theo [Bệnh viện FV](https://www.fvhospital.com/en/specialties/paediatrics-neonatology/). SSIS nằm trong khu này, BVIS ở ngay cạnh tại xã Bình Hưng, và Hồ Bán Nguyệt là nơi để đi dạo. Metro không chạy tới đây.",
+    "Ngày 20 tháng 12 năm 2026, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá chào thuê trung vị căn hai phòng ngủ là {{vnd:30000000}} ở Quận 2, {{vnd:16800000}} ở Quận 7 và {{vnd:10300000}} ở Bình Thạnh. Quận 3 có quá ít tin đăng để tính trung vị.",
+    "TP. Hồ Chí Minh có ba bệnh viện nhi công lập. Hai trong số đó, Bệnh viện Nhi Đồng 1 và Bệnh viện Nhi Đồng 2, nằm ở khu trung tâm cũ. Vì vậy Quận 3 và Bình Thạnh gần hai bệnh viện này hơn Quận 2 hay Quận 7, theo [danh sách bệnh viện của Tổng Lãnh sự quán Singapore](https://hochiminhcity.mfa.gov.sg/consular-services/list-of-hospitals/). Bệnh viện thứ ba, Bệnh viện Nhi Đồng Thành phố, ở số 15 Võ Trần Chí thuộc Bình Chánh cũ, phía tây nam thành phố, theo [Medpro](https://medpro.vn/nhidonghcm). Nếu ở Quận 7, hãy so sánh quãng đường lái xe tới đó với quãng đường vào trung tâm.",
+    "Trước khi ký thuê nhà, hãy tính trước quãng đường đưa đón con đi học mỗi ngày. Học ở Thảo Điền mà ở Phú Mỹ Hưng nghĩa là băng qua thành phố hai lần mỗi ngày."
+  ],
+  "sections": [
+    {
+      "id": "which-saigon-district-for-a-family",
+      "title": "Quận nào ở Sài Gòn tốt nhất cho gia đình có em bé?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thảo Điền–An Phú là lựa chọn tốt nhất nếu con bạn sẽ học trường mầm non quốc tế ở đó, hoặc nếu bố hoặc mẹ đi làm bằng metro. Phú Mỹ Hưng là lựa chọn tốt nhất nếu bạn muốn một khu đô thị quy hoạch bài bản, có hồ để đi dạo và bệnh viện quốc tế lớn ở gần. Bình Thạnh và Quận 3 rẻ hơn hoặc gần trung tâm hơn, nhưng thường bạn sẽ phải lái xe tới trường quốc tế."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh bốn khu ở Sài Gòn cho gia đình có con nhỏ. Giá thuê là trung vị căn hai phòng ngủ theo Chỉ số Giá thuê eno.vn ngày 20 tháng 12 năm 2026.",
+          "headers": [
+            "Khu vực",
+            "Trường học và mầm non gần đó",
+            "Chăm sóc y tế cho trẻ",
+            "Công viên và đi lại",
+            "Trung vị 2 phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Thảo Điền–An Phú (Quận 2 cũ)",
+              "ISHCMC (2 cơ sở ở An Khánh), TAS (Bình Trưng)",
+              "Phòng khám [Family Medical Practice](https://www.vietnammedicalpractice.com/locations/ho-chi-minh/) ở Thảo Điền",
+              "Metro: ga Thảo Điền và ga An Phú",
+              "{{vnd:30000000}}, theo [Chỉ số Giá thuê](/hcmc-rent-index)"
+            ],
+            [
+              "Phú Mỹ Hưng (Quận 7)",
+              "SSIS; BVIS ở Bình Hưng kế bên",
+              "[Bệnh viện FV](https://www.fvhospital.com/en/specialties/paediatrics-neonatology/), cấp cứu nhi 24/7",
+              "Hồ Bán Nguyệt; không có metro",
+              "{{vnd:16800000}} (17 tin đăng)"
+            ],
+            [
+              "Bình Thạnh",
+              "Các nguồn đã kiểm tra không ghi nhận cơ sở trường quốc tế nào",
+              "[Columbia Asia Gia Dinh](https://hochiminhcity.mfa.gov.sg/consular-services/list-of-hospitals/) và Bệnh viện Nhân dân Gia Định",
+              "Công viên ven sông 14 ha; metro ở ga Tân Cảng và Công viên Văn Thánh",
+              "{{vnd:10300000}}"
+            ],
+            [
+              "Quận 3",
+              "Các nguồn đã kiểm tra không ghi nhận cơ sở trường quốc tế nào",
+              "Bệnh viện Nhi Đồng 1 và 2 ở gần, trong khu trung tâm cũ",
+              "Công viên Tao Đàn nằm ngay bên kia ranh giới, thuộc Quận 1 cũ; không có metro",
+              "Không có trung vị: 9 tin đăng, dưới mức tối thiểu 10 của chỉ số"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Các quận ở Sài Gòn bây giờ gọi là gì?"
+        },
+        {
+          "type": "p",
+          "text": "Về mặt chính thức, TP. Hồ Chí Minh không còn quận từ ngày 1 tháng 7 năm 2025. Thành phố hiện được chia thành 168 phường, xã. Tin đăng, môi giới và phụ huynh vẫn dùng tên cũ như \"Quận 2\", \"Quận 7\" hay \"Bình Thạnh\". Địa chỉ trên hợp đồng thuê nhà sẽ dùng tên phường mới. Ví dụ, các cơ sở Thảo Điền của ISHCMC nay ghi địa chỉ là An Khánh, theo [ISHCMC](https://www.ishcmc.com/contact-us). [Hướng dẫn về các quận của TP. Hồ Chí Minh](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) liệt kê từng quận cũ và các phường thay thế."
+        }
+      ]
+    },
+    {
+      "id": "two-bedroom-rent-by-district",
+      "title": "Thuê căn hộ 2 phòng ngủ ở mỗi quận giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 20 tháng 12 năm 2026, Quận 2 có giá trung vị căn hai phòng ngủ cao nhất, còn Bình Thạnh thấp nhất trong ba khu có số liệu; Quận 3 không có. Đây là giá chào thuê của các căn đăng trên eno.vn, không phải giá trong hợp đồng đã ký. Trang [Chỉ số Giá thuê](/hcmc-rent-index) lưu ý rằng chủ nhà thường đồng ý giảm giá."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê trung vị căn hai phòng ngủ, Chỉ số Giá thuê TP.HCM của eno.vn, số liệu ngày 20 tháng 12 năm 2026",
+          "headers": [
+            "Khu vực (theo cách gọi của chỉ số)",
+            "Trung vị mỗi tháng",
+            "Nửa giữa của các tin đăng",
+            "Số tin đăng"
+          ],
+          "rows": [
+            [
+              "Quận 2 (Thủ Đức)",
+              "{{vnd:30000000}}",
+              "{{vnd:24000000-38700000}}",
+              "253"
+            ],
+            [
+              "TP. Thủ Đức (gồm Quận 2 và Quận 9 cũ)",
+              "{{vnd:28000000}}",
+              "{{vnd:22500000-37700000}}",
+              "280"
+            ],
+            [
+              "Quận 7 (Phú Mỹ Hưng)",
+              "{{vnd:16800000}}",
+              "{{vnd:15700000-20600000}}",
+              "17"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:10300000}}",
+              "{{vnd:7800000-23700000}}",
+              "78"
+            ],
+            [
+              "Quận 3",
+              "Không công bố",
+              "Không công bố",
+              "9"
+            ],
+            [
+              "Quận 1, để so sánh",
+              "{{vnd:35600000}}",
+              "Không nêu ở đây",
+              "54"
+            ],
+            [
+              "Toàn thành phố",
+              "{{vnd:21900000}}",
+              "Không nêu ở đây",
+              "632"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Một số con số kém tin cậy hơn những số khác. Trung vị của Quận 7 ngày 20 tháng 12 năm 2026 chỉ dựa trên 17 tin đăng, nên vài tin mới cũng có thể làm nó thay đổi. Nửa giữa của Bình Thạnh trải từ {{vnd:7800000}} đến {{vnd:23700000}}. Khoảng này gồm cả chung cư cũ không thang máy lẫn các tòa tháp lớn ven sông, vì vậy hãy xem kỹ tòa nhà chứ không chỉ quận. Chỉ số chỉ công bố trung vị khi một khu có ít nhất 10 tin đăng, đó là lý do Quận 3 không có số liệu."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Xem kỹ thế nào mới được tính là phòng ngủ",
+          "text": "Khi có em bé, hãy kiểm tra phòng ngủ thứ hai có cửa sổ và máy lạnh, và đủ chỗ kê cả nôi lẫn giường. Hãy đề nghị chủ nhà ghi mọi đồ nội thất bạn cần vào hợp đồng trước khi đặt cọc. [Hướng dẫn về tiền cọc](/rental-deposit-vietnam) giải thích cách lấy lại tiền cọc."
+        }
+      ]
+    },
+    {
+      "id": "thao-dien-and-an-phu",
+      "title": "Thảo Điền và An Phú: nhiều trường nhất và có metro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thảo Điền–An Phú hợp với gia đình muốn có trường mầm non quốc tế trong khoảng cách đi bộ hoặc lái xe một quãng ngắn. Đây cũng là khu bạn phải trả nhiều tiền nhất. Cơ sở tiểu học của ISHCMC ở số 28 Võ Trường Toản dạy từ lớp Early Explorers đến lớp 5, theo [ISHCMC](https://www.ishcmc.com/contact-us). TAS ở gần đó, tại số 06 đường Song Hành, phường Bình Trưng, và nhận trẻ từ lớp Pre-Nursery."
+        },
+        {
+          "type": "p",
+          "text": "Theo [TAS](https://tas.edu.vn/admissions-page/fee-schedule), học phí lớp Pre-Nursery năm học 2026-2027 là {{vnd:254200000}} một năm. TAS còn thu phí ghi danh một lần {{vnd:30000000}}. Các trường quốc tế khác trong khu và học phí bậc mầm non của họ được so sánh trong [hướng dẫn về trường quốc tế](/huong-dan/truong-quoc-te-tphcm)."
+        },
+        {
+          "type": "h3",
+          "text": "Ở Thảo Điền có bác sĩ nhi không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. [Family Medical Practice](https://www.vietnammedicalpractice.com/locations/ho-chi-minh/) có một phòng khám ở Thảo Điền. Phòng khám Diamond Plaza của họ ở trung tâm mở cửa 24 giờ mỗi ngày và có bác sĩ nhi khoa. Nếu con cần điều trị tại bệnh viện, Thảo Điền không có bệnh viện nhi riêng, nên bạn sẽ đến FV ở Quận 7 hoặc các bệnh viện nhi công lập ở trung tâm."
+        },
+        {
+          "type": "h3",
+          "text": "Từ Thảo Điền vào trung tâm bằng cách nào?"
+        },
+        {
+          "type": "p",
+          "text": "Cách nhanh nhất là đi tuyến metro số 1. Tuyến có ga Thảo Điền và ga An Phú, chạy tới Bến Thành, theo [Tuoi Tre News](https://news.tuoitre.vn/a-quick-glimpse-at-ho-chi-minh-city-metro-stations-10379629.htm). [Cổng Thông tin điện tử Chính phủ](https://en.baochinhphu.vn/first-metro-line-starts-operation-in-ho-chi-minh-city-111241223160018449.htm) cho biết tuyến dài 19,7 km, có 14 ga. Vì vậy, bố hoặc mẹ làm việc ở Quận 1 cũ có thể đi làm mà không phải qua cầu vào giờ cao điểm."
+        }
+      ]
+    },
+    {
+      "id": "phu-my-hung-district-7",
+      "title": "Phú Mỹ Hưng (Quận 7): bệnh viện, hồ nước và không gian rộng",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phú Mỹ Hưng hợp với gia đình muốn có bệnh viện lớn ở gần và chỗ để đẩy xe nôi đi dạo. Giá trung vị căn hai phòng ngủ ngày 20 tháng 12 năm 2026 là {{vnd:16800000}}, chỉ hơn một nửa so với Quận 2. Điểm bất lợi là việc đi lại: metro không chạy tới đây, và các trường ở Thảo Điền nằm ở phía bên kia thành phố."
+        },
+        {
+          "type": "p",
+          "text": "Bệnh viện FV ở số 6 Nguyễn Lương Bằng, phường Tân Mỹ. Khoa nhi và sơ sinh của bệnh viện điều trị cho trẻ từ sơ sinh đến tuổi vị thành niên, theo [Bệnh viện FV](https://www.fvhospital.com/en/specialties/paediatrics-neonatology/). FV cũng có dịch vụ cấp cứu nhi 24/7 và các gói tiêm chủng cho trẻ từ 0 đến 24 tháng tuổi. Có thể khám bằng tiếng Việt, tiếng Anh, tiếng Pháp và tiếng Nga. [Family Medical Practice](https://www.vietnammedicalpractice.com/locations/ho-chi-minh/) cũng có phòng khám ở Phú Mỹ Hưng."
+        },
+        {
+          "type": "p",
+          "text": "Bệnh viện nhi công lập gần nhất có thể không nằm ở trung tâm. Bệnh viện Nhi Đồng Thành phố ở số 15 Võ Trần Chí, thuộc huyện Bình Chánh cũ, phía tây nam thành phố, theo [Medpro](https://medpro.vn/nhidonghcm). Đây là bệnh viện công trực thuộc Sở Y tế thành phố, khoa cấp cứu mở cửa 24/7, theo [Pharmacity](https://www.pharmacity.vn/benh-vien-nhi-dong-3-2.htm). Từ tòa nhà của bạn, hãy so sánh quãng đường lái xe tới đây với quãng đường tới hai bệnh viện nhi ở trung tâm."
+        },
+        {
+          "type": "p",
+          "text": "SSIS nằm ở khu Hillview của Phú Mỹ Hưng, dạy từ mầm non đến lớp 12, theo [Wikipedia](https://en.wikipedia.org/wiki/Saigon_South_International_School). BVIS ở ngay cạnh tại xã Bình Hưng; lớp nhỏ nhất có thu học phí là F1, dành cho trẻ sinh năm 2024. Theo [BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees), học phí lớp F1 năm học 2026-2027 là {{vnd:259200000}} một năm, cộng phí nhập học một lần cho bậc mầm non {{vnd:24500000}}."
+        },
+        {
+          "type": "p",
+          "text": "Để đi dạo, Hồ Bán Nguyệt rộng khoảng 3.4 ha ở giữa Phú Mỹ Hưng, theo [Phu My Hung Ngay Nay](https://www.phumyhungngaynay.com/en/?p=17276). Hồ có một hòn đảo rộng khoảng 4.500 m², nơi các loài cây bản địa được bảo tồn. Nếu bạn đang cân nhắc Quận 7, [hướng dẫn thuê nhà Quận 7](/huong-dan/thue-nha-quan-7-phu-my-hung) nói về việc thuê nhà ở từng khu."
+        }
+      ]
+    },
+    {
+      "id": "binh-thanh",
+      "title": "Bình Thạnh: giá thuê thấp hơn, công viên ven sông và metro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bình Thạnh hợp với gia đình có ngân sách eo hẹp hơn nhưng vẫn muốn gần trung tâm và metro. Ngày 20 tháng 12 năm 2026, giá trung vị căn hai phòng ngủ ở đây là {{vnd:10300000}}, thấp nhất trong ba khu có số liệu (Quận 3 không có). Tuy vậy, khoảng giá khá rộng: nửa giữa của các tin đăng lên tới {{vnd:23700000}}."
+        },
+        {
+          "type": "p",
+          "text": "Công viên ven sông ở khu Tân Cảng, Bình Thạnh, rộng 14 ha dọc sông Sài Gòn, theo [VnExpress](https://vnexpress.net/cong-vien-ven-song-lon-nhat-sai-gon-sap-mo-cua-3441282.html). Tuyến metro số 1 dừng ở ga Tân Cảng và Công viên Văn Thánh, nên các trường ở Thảo Điền chỉ cách vài ga về phía đông và Bến Thành vài ga về phía tây."
+        },
+        {
+          "type": "p",
+          "text": "Về y tế, Bệnh viện Quốc tế Columbia Asia Gia Dinh và Bệnh viện Nhân dân Gia Định cùng nằm tại số 01 Nơ Trang Long, theo [Tổng Lãnh sự quán Singapore](https://hochiminhcity.mfa.gov.sg/consular-services/list-of-hospitals/). Cả hai đều không phải bệnh viện nhi. [Hướng dẫn giá thuê Bình Thạnh](/huong-dan/gia-thue-can-ho-binh-thanh-theo-dien-tich) cho biết giá trung vị của các loại căn có diện tích khác."
+        }
+      ]
+    },
+    {
+      "id": "district-3",
+      "title": "Quận 3: ở trung tâm, gần các bệnh viện nhi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quận 3 hợp với gia đình muốn sống ở trung tâm cũ và chấp nhận đi ô tô hoặc Grab tới trường quốc tế mỗi ngày. Các nguồn được kiểm tra cho bài hướng dẫn này không ghi nhận cơ sở trường quốc tế nào ở đây. Quận 3 gần hai trong ba bệnh viện nhi công lập của TP. Hồ Chí Minh: Bệnh viện Nhi Đồng 2 ở số 14 Lý Tự Trọng (Quận 1 cũ) và Bệnh viện Nhi Đồng 1 ở số 341 Sư Vạn Hạnh (Quận 10 cũ). Cả hai địa chỉ đều lấy từ [danh sách của Tổng Lãnh sự quán Singapore](https://hochiminhcity.mfa.gov.sg/consular-services/list-of-hospitals/). Bệnh viện thứ ba, Bệnh viện Nhi Đồng Thành phố, ở số 15 Võ Trần Chí thuộc Bình Chánh cũ, phía tây nam, theo [Medpro](https://medpro.vn/nhidonghcm)."
+        },
+        {
+          "type": "p",
+          "text": "Cùng danh sách đó ghi International SOS ở số 167A Nam Kỳ Khởi Nghĩa, Quận 3. Công viên Tao Đàn nằm ngay bên kia ranh giới, thuộc Quận 1 cũ. Công viên rộng 9 đến 10 ha, có khu vui chơi cho trẻ em và mở cửa từ 7:00 đến 22:00 hằng ngày, theo [Vietnam Tourism](https://www.vietnamtourism.com/en/tao-dan-park-ho-chi-minh-city-history-bird-cafe-hung-kings)."
+        },
+        {
+          "type": "p",
+          "text": "Ngày 20 tháng 12 năm 2026, [Chỉ số Giá thuê](/hcmc-rent-index) chỉ có 9 tin đăng căn hai phòng ngủ ở Quận 3, nên không công bố trung vị. [Hướng dẫn giá thuê Quận 3](/huong-dan/gia-thue-can-ho-quan-3-tphcm) đề cập các loại diện tích có đủ tin đăng."
+        },
+        {
+          "type": "h3",
+          "text": "Có em bé thì nên ở Quận 1 hay Quận 3?"
+        },
+        {
+          "type": "p",
+          "text": "Trong hai quận, Quận 3 thường yên tĩnh hơn. Quận 1 có giá trung vị căn hai phòng ngủ là {{vnd:35600000}} vào ngày 20 tháng 12 năm 2026, cao nhất trong chỉ số. Cả hai đều gần Bệnh viện Nhi Đồng 2. Không quận nào có các trường mầm non quốc tế như ở Thảo Điền."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-a-2-bedroom-apartment",
+      "title": "Tìm căn hộ 2 phòng ngủ ở Sài Gòn ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn gia đình kết hợp các trang cho thuê nhà, một môi giới am hiểu các tòa nhà và các nhóm cộng đồng người nước ngoài. Hãy thuê ngắn hạn trước và đi xem nhà tận nơi. Như vậy bạn có thể kiểm tra phòng ngủ thứ hai và quãng đường đi bộ tới trường mầm non trước khi ký hợp đồng thuê một năm."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách tìm căn hộ hai phòng ngủ ở TP. Hồ Chí Minh",
+          "headers": [
+            "Lựa chọn",
+            "Phù hợp nhất để",
+            "Hạn chế"
+          ],
+          "rows": [
+            [
+              "Batdongsan.com.vn và Nhatot.com (trang bất động sản Việt Nam)",
+              "Nhiều tin đăng và giá theo thị trường địa phương",
+              "Chủ yếu bằng tiếng Việt; tin đăng không được kiểm duyệt"
+            ],
+            [
+              "Các nhóm Facebook của người nước ngoài",
+              "Bài đăng trực tiếp từ người thuê sắp chuyển đi",
+              "Không có cấu trúc, không có cách kiểm tra người đăng"
+            ],
+            [
+              "Môi giới địa phương",
+              "Xem nhiều tòa nhà trong một ngày",
+              "Môi giới tự chọn những căn cho bạn xem"
+            ],
+            [
+              "Mục cho thuê của eno.vn (do eno.vn vận hành)",
+              "Nhà cho thuê ở TP. Hồ Chí Minh, bằng tiếng Anh, có chat với chủ nhà hoặc môi giới; một số tin có liên kết tới bài đăng gốc",
+              "Một số ít tin ở Hà Nội và Đà Nẵng; phần lớn ở TP.HCM"
+            ],
+            [
+              "[Housing Saigon](/housingsaigon), đối tác chính thức của eno.vn",
+              "Căn hộ và nhà cho thuê ở TP.HCM, kể cả thuê ngắn hạn",
+              "Chỉ có những căn do họ đăng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể [xem nhà cho thuê trên eno.vn](/c/rentals) và hỏi qua chat eno.vn xem căn nhà còn trống không. Mỗi tài khoản hiển thị Trust Score và các huy hiệu bên cạnh phần đánh giá. [Hướng dẫn về các trang cho thuê nhà](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin) so sánh thêm nhiều trang khác."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn trường hoặc trường mầm non trước",
+              "text": "Lập danh sách trường, rồi tìm nhà trong phạm vi lái xe thuận tiện hoặc đi metro tới trường."
+            },
+            {
+              "title": "Thuê ngắn hạn trước",
+              "text": "Thuê một chỗ trong khu đó khoảng một tháng trong lúc đi xem nhà. Housing Saigon có đăng nhà cho thuê ngắn hạn."
+            },
+            {
+              "title": "Xem nhà vào giờ đưa đón con",
+              "text": "Lái xe thử lúc 7:30 sáng để xem giao thông ra sao."
+            },
+            {
+              "title": "Kiểm tra hợp đồng và tiền cọc",
+              "text": "[Hướng dẫn thuê nhà](/renting-an-apartment-vietnam-foreigner) đề cập hợp đồng, hóa đơn và việc chủ nhà khai báo người thuê với công an địa phương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Học phí đầy đủ và tuyển sinh: xem [hướng dẫn về trường quốc tế](/huong-dan/truong-quoc-te-tphcm).",
+            "Bảo hiểm y tế cho gia đình: xem [y tế và bảo hiểm y tế tại TP. Hồ Chí Minh](/teach-in-vietnam/healthcare-and-health-insurance-in-ho-chi-minh-city).",
+            "Các quận khác như Phú Nhuận hay Tân Bình: xem [hướng dẫn các quận](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) và [Chỉ số Giá thuê](/hcmc-rent-index).",
+            "Hà Nội và Đà Nẵng: xem [nhà ở tại ba thành phố của Việt Nam](/huong-dan/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Quận nào ở TP. Hồ Chí Minh tốt nhất cho gia đình có con nhỏ?",
+      "a": "Với gia đình có con nhỏ ở TP. Hồ Chí Minh, lựa chọn phổ biến là Thảo Điền–An Phú (Quận 2 cũ) và Phú Mỹ Hưng (Quận 7). Thảo Điền có nhiều trường mầm non quốc tế nhất và hai ga của tuyến metro số 1. Phú Mỹ Hưng có khoa cấp cứu nhi 24/7 của Bệnh viện FV và Hồ Bán Nguyệt. Bình Thạnh và Quận 3 rẻ hơn hoặc gần trung tâm hơn, nhưng thường bạn sẽ phải lái xe tới trường quốc tế."
+    },
+    {
+      "q": "TP. Hồ Chí Minh có bao nhiêu quận?",
+      "a": "Trước ngày 1 tháng 7 năm 2025, TP. Hồ Chí Minh có 22 đơn vị hành chính cấp huyện, gồm các quận, huyện và TP. Thủ Đức. Từ ngày 1 tháng 7 năm 2025, về mặt chính thức không còn quận. Thành phố hiện được chia thành 168 phường, xã. Tin đăng, môi giới và người dân vẫn dùng tên cũ như Quận 2, Quận 7 và Bình Thạnh, nhưng hợp đồng thuê nhà dùng tên phường mới."
+    },
+    {
+      "q": "Có em bé thì nên ở Quận 1 hay Quận 3 ở Sài Gòn?",
+      "a": "Với gia đình có em bé, Quận 3 thường là lựa chọn yên tĩnh hơn. Quận 1 có giá trung vị căn hai phòng ngủ cao nhất trong Chỉ số Giá thuê eno.vn ngày 20 tháng 12 năm 2026. Hôm đó Quận 3 có quá ít tin đăng căn hai phòng ngủ để chỉ số công bố trung vị. Cả hai đều gần Bệnh viện Nhi Đồng 2 trên đường Lý Tự Trọng. Không quận nào có các trường mầm non quốc tế như ở Thảo Điền, nên bạn sẽ phải lái xe hoặc đi metro tới đó."
+    },
+    {
+      "q": "Chúng tôi chuyển đến Sài Gòn cùng em bé và một người làm việc ở Quận 1. Nên sống ở quận nào?",
+      "a": "Thảo Điền–An Phú hoặc Bình Thạnh phù hợp với gia đình có bố hoặc mẹ làm việc ở Quận 1 cũ. Cả hai khu đều nằm trên tuyến metro số 1, chạy từ ga Thảo Điền và An Phú, qua Tân Cảng và Công viên Văn Thánh, tới Bến Thành. Thảo Điền có nhiều trường mầm non quốc tế hơn. Bình Thạnh có giá trung vị căn hai phòng ngủ thấp hơn vào ngày 20 tháng 12 năm 2026, theo Chỉ số Giá thuê eno.vn."
+    },
+    {
+      "q": "Tìm căn hộ 2 phòng ngủ ở TP. Hồ Chí Minh ở đâu?",
+      "a": "Các gia đình ở TP. Hồ Chí Minh tìm căn hộ hai phòng ngủ trên các trang bất động sản Việt Nam, qua môi giới địa phương, trong các nhóm Facebook của người nước ngoài và trên các trang cho thuê của eno.vn, nơi bạn có thể chat với chủ nhà hoặc môi giới. Housing Saigon, đối tác chính thức của eno.vn, có đăng căn hộ và nhà, kể cả cho thuê ngắn hạn. Hãy thuê ngắn hạn một tháng trước và xem nhà tận nơi trước khi ký hợp đồng một năm."
+    },
+    {
+      "q": "Tôi chuyển đến TP. Hồ Chí Minh cùng con nhỏ. Bệnh viện nào có cấp cứu nhi 24 giờ?",
+      "a": "Bệnh viện FV, ở số 6 Nguyễn Lương Bằng, Phú Mỹ Hưng (Quận 7), có dịch vụ cấp cứu nhi 24/7, theo trang web của bệnh viện. TP. Hồ Chí Minh còn có ba bệnh viện nhi công lập. Hai bệnh viện ở khu trung tâm cũ: Bệnh viện Nhi Đồng 2 (đường Lý Tự Trọng) và Bệnh viện Nhi Đồng 1 (đường Sư Vạn Hạnh). Bệnh viện thứ ba, Bệnh viện Nhi Đồng Thành phố ở số 15 Võ Trần Chí, Bình Chánh cũ, có khoa cấp cứu 24/7, theo Pharmacity."
+    },
+    {
+      "q": "Quận nào ở TP. Hồ Chí Minh dễ sống nhất cho gia đình?",
+      "a": "Không có quận nào ở TP. Hồ Chí Minh là tốt nhất cho mọi gia đình. Phú Mỹ Hưng được quy hoạch bài bản nhất, có hồ, công viên và bệnh viện lớn. Thảo Điền có nhiều trường quốc tế nhất và có metro. Bình Thạnh có công viên ven sông 14 ha và giá thuê thấp hơn. Hãy chọn dựa trên trường của con và quãng đường đi lại hằng ngày."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Paediatrics & Neonatology",
+      "publisher": "FV Hospital",
+      "url": "https://www.fvhospital.com/en/specialties/paediatrics-neonatology/"
+    },
+    {
+      "title": "List of hospitals",
+      "publisher": "Consulate-General of Singapore in Ho Chi Minh City",
+      "url": "https://hochiminhcity.mfa.gov.sg/consular-services/list-of-hospitals/"
+    },
+    {
+      "title": "Bệnh viện Nhi Đồng Thành Phố",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/nhidonghcm"
+    },
+    {
+      "title": "Giới thiệu tổng quan Bệnh viện Nhi Đồng 3 và hướng dẫn khám chữa bệnh",
+      "publisher": "Pharmacity",
+      "url": "https://www.pharmacity.vn/benh-vien-nhi-dong-3-2.htm"
+    },
+    {
+      "title": "Contact us",
+      "publisher": "ISHCMC",
+      "url": "https://www.ishcmc.com/contact-us"
+    },
+    {
+      "title": "Fee schedule",
+      "publisher": "The American School (TAS)",
+      "url": "https://tas.edu.vn/admissions-page/fee-schedule"
+    },
+    {
+      "title": "Học phí",
+      "publisher": "BVIS HCMC, Nord Anglia Education",
+      "url": "https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees"
+    },
+    {
+      "title": "Ho Chi Minh City locations",
+      "publisher": "Family Medical Practice",
+      "url": "https://www.vietnammedicalpractice.com/locations/ho-chi-minh/"
+    },
+    {
+      "title": "First metro line starts operation in Ho Chi Minh City",
+      "publisher": "Vietnam Government Portal",
+      "url": "https://en.baochinhphu.vn/first-metro-line-starts-operation-in-ho-chi-minh-city-111241223160018449.htm"
+    },
+    {
+      "title": "A quick glimpse at Ho Chi Minh City metro stations",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/a-quick-glimpse-at-ho-chi-minh-city-metro-stations-10379629.htm"
+    },
+    {
+      "title": "Lakes and Ponds In The City (Part 1) – Crescent Lake",
+      "publisher": "Phu My Hung Ngay Nay",
+      "url": "https://www.phumyhungngaynay.com/en/?p=17276"
+    },
+    {
+      "title": "Công viên ven sông lớn nhất Sài Gòn sắp mở cửa",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cong-vien-ven-song-lon-nhat-sai-gon-sap-mo-cua-3441282.html"
+    },
+    {
+      "title": "Tao Dan Park, Ho Chi Minh City",
+      "publisher": "Vietnam Tourism",
+      "url": "https://www.vietnamtourism.com/en/tao-dan-park-ho-chi-minh-city-history-bird-cafe-hung-kings"
+    },
+    {
+      "title": "Saigon South International School",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saigon_South_International_School"
+    }
+  ],
+  "related": [
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "healthcare-and-health-insurance-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-21",
+  "images": {
+    "hero": {
+      "id": "2b6c68b9de6f37224f407d7762114c0b5dab60ee52cb4d755649d8c3fb1a925a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một gia đình đẩy xe nôi, dắt theo con nhỏ đi dạo bên bờ sông, phía sau là các tòa căn hộ, hàng cây và đoàn tàu trên cao.",
+      "caption": "Hình minh họa cuộc sống gia đình ở các khu dân cư Sài Gòn."
+    },
+    "figures": [
+      {
+        "id": "c7d7795cce3e6dd2814556fa66feacfcc3af7be4e0099fb73279cb5033c5579a",
+        "w": 1448,
+        "h": 1086,
+        "after": "thao-dien-and-an-phu",
+        "alt": "Cha mẹ đẩy xe nôi, dắt con nhỏ đi vào sân một trường mầm non dưới tán cây, phía sau là đoàn tàu trên cao.",
+        "caption": "Minh họa trường học và kết nối metro ở Thảo Điền và An Phú."
+      },
+      {
+        "id": "4ba3c5ff0d7845e73959f6cfd2303a449f9b5c9e95cccf4ab3adb562ed8c89a5",
+        "w": 1448,
+        "h": 1086,
+        "after": "phu-my-hung-district-7",
+        "alt": "Một gia đình đẩy xe nôi trên lối đi rợp bóng cây ven hồ, bên kia mặt nước là các tòa căn hộ và một cơ sở y tế.",
+        "caption": "Minh họa hồ nước, không gian mở và dịch vụ y tế ở Phú Mỹ Hưng."
+      }
+    ]
+  }
+}
