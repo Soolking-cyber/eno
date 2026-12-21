@@ -1,0 +1,356 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Enter the plate number on the official traffic police or vehicle inspection lookup, and ask the seller to clear any fines before you pay. Agree in the contract that fines from before the sale date are the seller's.",
+        "vi": "Nhập biển số vào trang tra cứu chính thức của cảnh sát giao thông hoặc cục đăng kiểm, và yêu cầu người bán nộp hết phạt trước khi bạn trả tiền. Ghi trong hợp đồng rằng phạt nguội phát sinh trước ngày bán do người bán chịu."
+      },
+      "q": {
+        "en": "How do I check unpaid traffic fines on a used car in Vietnam?",
+        "vi": "Làm sao kiểm tra phạt nguội của xe cũ ở Việt Nam?"
+      }
+    },
+    {
+      "a": {
+        "en": "Not always. When the seller is a private person, the transfer needs either a notarised or certified sale contract, or, since 8 June 2026, the electronic transfer on the public service portal, which counts the same as the paper document if the owner's marital status is up to date in the national population database. A sale by a company uses its invoice and papers instead.",
+        "vi": "Không phải lúc nào cũng cần. Khi người bán là cá nhân, thủ tục sang tên cần hợp đồng mua bán có công chứng hoặc chứng thực, hoặc từ ngày 8/6/2026 có thể dùng chứng từ chuyển nhượng điện tử trên Cổng dịch vụ công, có giá trị như giấy tờ nếu tình trạng hôn nhân của chủ xe đã được cập nhật trên Cơ sở dữ liệu quốc gia về dân cư. Nếu bên bán là doanh nghiệp thì dùng hóa đơn và giấy tờ của doanh nghiệp."
+      },
+      "q": {
+        "en": "Does a used car sale contract need to be notarised?",
+        "vi": "Hợp đồng mua bán xe cũ có cần công chứng không?"
+      }
+    },
+    {
+      "a": {
+        "en": "Look for mud or rust under the carpets and seats, a damp or musty smell, water lines on seat belts, and electrical faults. A garage inspection is the surest check.",
+        "vi": "Tìm bùn hoặc gỉ sét dưới thảm và ghế, mùi ẩm mốc, vệt nước trên dây an toàn, và các lỗi điện. Kiểm tra tại gara là cách chắc chắn nhất."
+      },
+      "q": {
+        "en": "How can I tell if a car has been flooded?",
+        "vi": "Làm sao biết xe đã bị ngập nước?"
+      }
+    },
+    {
+      "a": {
+        "en": "It is risky: only the registered owner can sign the sale, and an unclear chain of owners can stop the transfer. Ask to deal with the registered owner directly.",
+        "vi": "Rất rủi ro: chỉ chủ xe đứng tên mới ký bán được, và việc xe qua nhiều đời không rõ ràng có thể khiến không sang tên được. Hãy yêu cầu giao dịch trực tiếp với chủ xe đứng tên."
+      },
+      "q": {
+        "en": "Is it safe to buy a car the seller does not own on paper?",
+        "vi": "Có nên mua xe mà người bán không đứng tên?"
+      }
+    }
+  ],
+  "kind": "checklist",
+  "slug": "used-car-buying-checklist",
+  "intro": {
+    "en": "Before you pay a deposit on a used car, check the papers, the numbers, the fines, the body and the drive, and close with a proper contract and transfer. Most costly mistakes with second-hand cars come from papers that do not match, fines left on the plate, or flood damage that was cleaned up to look fine.",
+    "vi": "Trước khi đặt cọc mua ô tô cũ, hãy kiểm tra giấy tờ, số khung số máy, phạt nguội, thân vỏ và chạy thử, rồi chốt bằng hợp đồng và thủ tục sang tên đúng quy định. Phần lớn sai lầm tốn kém khi mua xe cũ đến từ giấy tờ không khớp, phạt nguội còn treo trên biển số, hoặc xe ngập nước đã được dọn lại cho đẹp."
+  },
+  "title": {
+    "en": "Buying a used car in Vietnam: checklist",
+    "vi": "Mua ô tô cũ ở Việt Nam: danh sách kiểm tra"
+  },
+  "related": [
+    "/c/vehicles",
+    "/vietnamese-price-converter",
+    "/selling-up-before-you-leave-vietnam",
+    "/tools"
+  ],
+  "version": 1,
+  "sections": [
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A seller with only a copy may have the car pledged to a bank, which holds the original until the loan is paid.",
+            "vi": "Người bán chỉ có bản sao thì xe có thể đang thế chấp ngân hàng, và ngân hàng giữ bản gốc đến khi trả hết nợ."
+          },
+          "text": {
+            "en": "See the original registration certificate, not a copy",
+            "vi": "Xem bản gốc giấy đăng ký xe (cà vẹt), không xem bản sao"
+          }
+        },
+        {
+          "why": {
+            "en": "If the seller is not the registered owner, they cannot sign the sale and the transfer will stall.",
+            "vi": "Nếu người bán không phải chủ xe đứng tên, họ không thể ký bán và thủ tục sang tên sẽ bị kẹt."
+          },
+          "text": {
+            "en": "Check the owner's name matches the seller's ID card",
+            "vi": "Đối chiếu tên chủ xe với căn cước của người bán"
+          }
+        },
+        {
+          "why": {
+            "en": "A shared car usually needs both spouses to sign, or the sale can be challenged later.",
+            "vi": "Xe là tài sản chung thường cần cả hai vợ chồng ký, nếu không giao dịch có thể bị tranh chấp sau này."
+          },
+          "text": {
+            "en": "Ask whether the car is jointly owned by a married couple",
+            "vi": "Hỏi xe có phải tài sản chung của vợ chồng không"
+          }
+        },
+        {
+          "why": {
+            "en": "A chain of unregistered sales makes the paperwork slow and hard to trace back to the real owner.",
+            "vi": "Xe mua bán qua nhiều đời mà không sang tên sẽ làm thủ tục chậm và khó lần ra chủ thật."
+          },
+          "text": {
+            "en": "Ask whether the car has been sold on before without transfer",
+            "vi": "Hỏi xe đã qua tay ai mà chưa sang tên chưa"
+          }
+        }
+      ],
+      "title": {
+        "en": "Papers and owner",
+        "vi": "Giấy tờ và chủ xe"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A chassis number that differs or looks re-stamped can mean a stolen or rebuilt car that cannot be registered.",
+            "vi": "Số khung lệch hoặc có dấu đóng lại có thể là xe gian hoặc xe tái chế, không đăng ký được."
+          },
+          "text": {
+            "en": "Check the chassis number on the car matches the papers",
+            "vi": "Đối chiếu số khung trên xe với giấy tờ"
+          }
+        },
+        {
+          "why": {
+            "en": "An engine swapped without being recorded will be caught at inspection or at transfer.",
+            "vi": "Máy đã thay mà không đăng ký thay đổi sẽ bị phát hiện khi đăng kiểm hoặc khi sang tên."
+          },
+          "text": {
+            "en": "Check the engine number matches the papers",
+            "vi": "Đối chiếu số máy với giấy tờ"
+          }
+        },
+        {
+          "why": {
+            "en": "An expired inspection means you cannot drive it legally until it passes again.",
+            "vi": "Đăng kiểm hết hạn thì bạn không được lưu hành xe cho đến khi kiểm định lại."
+          },
+          "text": {
+            "en": "Check the inspection stamp and its expiry date",
+            "vi": "Kiểm tra tem đăng kiểm và hạn đăng kiểm"
+          }
+        },
+        {
+          "why": {
+            "en": "Unpaid camera fines stay with the car and can block inspection until they are settled.",
+            "vi": "Phạt nguội chưa nộp gắn với xe và có thể khiến xe không được đăng kiểm cho đến khi xử lý xong."
+          },
+          "text": {
+            "en": "Look up unpaid traffic fines on the plate",
+            "vi": "Tra cứu phạt nguội theo biển số xe"
+          }
+        },
+        {
+          "why": {
+            "en": "Fines can surface weeks after the handover, and without a written agreement they fall on you.",
+            "vi": "Phạt nguội có thể hiện ra vài tuần sau khi giao xe, không có thỏa thuận thì bạn phải gánh."
+          },
+          "text": {
+            "en": "Agree in writing who pays fines from before the sale",
+            "vi": "Thỏa thuận bằng văn bản ai chịu phạt nguội trước ngày bán"
+          }
+        }
+      ],
+      "title": {
+        "en": "Numbers, inspection and fines",
+        "vi": "Số khung, đăng kiểm và phạt nguội"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Uneven gaps or a slightly different shade often mean a panel was replaced after a crash.",
+            "vi": "Khe hở lệch hay màu sơn hơi khác thường cho thấy tấm vỏ đã được thay sau va chạm."
+          },
+          "text": {
+            "en": "Look for uneven gaps and paint colour between panels",
+            "vi": "Xem khe hở và màu sơn giữa các tấm thân vỏ có đều không"
+          }
+        },
+        {
+          "why": {
+            "en": "Structural repairs weaken the car in a crash and are costly to put right.",
+            "vi": "Sửa chữa ở kết cấu chịu lực làm xe kém an toàn khi va chạm và rất tốn kém để khắc phục."
+          },
+          "text": {
+            "en": "Check the pillars and chassis rails for welds or bends",
+            "vi": "Kiểm tra cột xe và dầm sườn xem có vết hàn hay cong vênh"
+          }
+        },
+        {
+          "why": {
+            "en": "Flooded cars are common after the rainy season and cause electrical faults for years.",
+            "vi": "Xe ngập nước khá phổ biến sau mùa mưa và gây lỗi điện kéo dài nhiều năm."
+          },
+          "text": {
+            "en": "Look under the carpets and seats for mud, rust or a damp smell",
+            "vi": "Lật thảm và xem dưới ghế có bùn, gỉ sét hay mùi ẩm không"
+          }
+        },
+        {
+          "why": {
+            "en": "Belts are rarely cleaned after a flood, so a tide line on them gives it away.",
+            "vi": "Dây an toàn ít khi được làm sạch sau ngập, nên vệt nước trên dây là dấu hiệu rõ."
+          },
+          "text": {
+            "en": "Check seat belts pulled out fully for water marks",
+            "vi": "Kéo hết dây an toàn ra xem có vết nước bám không"
+          }
+        },
+        {
+          "why": {
+            "en": "A low reading with a worn steering wheel, pedals or seats suggests the odometer was wound back.",
+            "vi": "Số km thấp mà vô lăng, bàn đạp, ghế đã mòn nhiều thì đồng hồ có thể đã bị tua."
+          },
+          "text": {
+            "en": "Compare the odometer with service records and wear",
+            "vi": "So số km trên đồng hồ với sổ bảo dưỡng và độ mòn"
+          }
+        },
+        {
+          "why": {
+            "en": "Dealer records show past mileage and repairs that the seller may not mention.",
+            "vi": "Lịch sử tại hãng cho thấy số km và sửa chữa trước đây mà người bán có thể không nhắc tới."
+          },
+          "text": {
+            "en": "Ask for the service history from the dealer",
+            "vi": "Xin lịch sử bảo dưỡng tại hãng"
+          }
+        }
+      ],
+      "title": {
+        "en": "Crash, flood and odometer",
+        "vi": "Đâm đụng, ngập nước và đồng hồ km"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A seller who warms the car first can hide hard starting, smoke or noise.",
+            "vi": "Người bán nổ máy sẵn có thể che giấu việc khó nổ, khói hay tiếng kêu."
+          },
+          "text": {
+            "en": "Start the engine from cold",
+            "vi": "Nổ máy khi máy còn nguội"
+          }
+        },
+        {
+          "why": {
+            "en": "Rough gear changes, pulling to one side or vibration only show when the car is driven properly.",
+            "vi": "Sang số giật, xe lệch lái hay rung chỉ lộ ra khi chạy thử đúng cách."
+          },
+          "text": {
+            "en": "Drive in traffic and at speed, and test the brakes",
+            "vi": "Chạy thử trong phố và ở tốc độ cao, thử phanh"
+          }
+        },
+        {
+          "why": {
+            "en": "Electrical faults are a common sign of flood damage and are costly to trace.",
+            "vi": "Lỗi điện là dấu hiệu thường gặp của xe ngập nước và tốn kém để dò tìm."
+          },
+          "text": {
+            "en": "Check the air conditioning and every electric switch",
+            "vi": "Kiểm tra điều hòa và mọi công tắc điện"
+          }
+        },
+        {
+          "why": {
+            "en": "A mechanic on a lift finds leaks, frame damage and error codes you cannot see yourself.",
+            "vi": "Thợ kiểm tra trên cầu nâng sẽ thấy rò rỉ, hư hỏng khung và mã lỗi mà bạn tự xem không thấy."
+          },
+          "text": {
+            "en": "Have a garage of your choice inspect the car",
+            "vi": "Đưa xe đến gara do bạn chọn để kiểm tra"
+          }
+        }
+      ],
+      "title": {
+        "en": "Test drive and garage",
+        "vi": "Chạy thử và kiểm tra gara"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A cash deposit with no paper is hard to get back if the seller changes their mind.",
+            "vi": "Đặt cọc tiền mặt không giấy tờ thì khó đòi lại nếu người bán đổi ý."
+          },
+          "text": {
+            "en": "Put the deposit in a signed receipt with the car details",
+            "vi": "Ghi khoản cọc vào giấy biên nhận có chữ ký và thông tin xe"
+          }
+        },
+        {
+          "why": {
+            "en": "The registration office needs one of these to put the car in your name; the electronic transfer counts the same only if the owner's marital status is up to date in the national population database.",
+            "vi": "Cơ quan đăng ký cần một trong hai loại này để đăng ký xe đứng tên bạn; chuyển nhượng điện tử chỉ có giá trị như giấy tờ khi tình trạng hôn nhân của chủ xe đã được cập nhật trên Cơ sở dữ liệu quốc gia về dân cư."
+          },
+          "text": {
+            "en": "Sign a notarised or certified contract, or make the electronic transfer on the portal where the owner qualifies",
+            "vi": "Ký hợp đồng có công chứng hoặc chứng thực, hoặc làm chuyển nhượng điện tử trên Cổng dịch vụ công nếu chủ xe đủ điều kiện"
+          }
+        },
+        {
+          "why": {
+            "en": "The registration certificate and plates stay with the seller, who must hand them in to withdraw the registration, so do not expect or accept them.",
+            "vi": "Giấy đăng ký xe và biển số do người bán giữ để nộp khi làm thủ tục thu hồi, nên bạn không nhận và cũng không nên đòi hai thứ này."
+          },
+          "text": {
+            "en": "Collect the keys, inspection papers, service book and your copy of the contract at handover",
+            "vi": "Khi giao xe, nhận chìa khóa, giấy tờ đăng kiểm, sổ bảo dưỡng và bản hợp đồng của bạn"
+          }
+        },
+        {
+          "why": {
+            "en": "The seller must withdraw it within 30 days of signing and stays responsible as owner until then, and you need the withdrawal certificate to register the car.",
+            "vi": "Người bán phải làm thủ tục thu hồi trong 30 ngày kể từ khi ký giấy tờ chuyển nhượng và vẫn chịu trách nhiệm như chủ xe cho đến lúc đó, còn bạn cần chứng nhận thu hồi để đăng ký xe."
+          },
+          "text": {
+            "en": "Before paying the rest, agree with the seller who goes to withdraw the old registration and when",
+            "vi": "Trước khi trả nốt tiền, thống nhất với người bán ai đi làm thủ tục thu hồi đăng ký và vào lúc nào"
+          }
+        },
+        {
+          "why": {
+            "en": "Late registration can bring a fine, and until it is done the car is legally not yours.",
+            "vi": "Đăng ký trễ hạn có thể bị phạt, và khi chưa xong thì về pháp lý xe chưa thuộc về bạn."
+          },
+          "link": "/c/vehicles",
+          "text": {
+            "en": "Pay the registration tax and register the car in your name on time",
+            "vi": "Nộp lệ phí trước bạ và đăng ký xe đứng tên bạn đúng hạn"
+          }
+        }
+      ],
+      "title": {
+        "en": "Deposit, contract and transfer",
+        "vi": "Đặt cọc, hợp đồng và sang tên"
+      }
+    }
+  ],
+  "howItWorks": {
+    "en": "Go through the sections in order: the papers and the fines come first because they can rule a car out before you spend time on a test drive or a garage visit. Leave the deposit until everything before the last section is ticked.\n\nThe list follows the usual steps for buying a registered car from a private seller or a used-car lot in Vietnam: checking the registration certificate and inspection, looking for hidden damage, then signing a notarised or certified contract, or making the electronic transfer on the public service portal where the owner qualifies, after which the seller withdraws the old registration and the buyer registers the car in their name.",
+    "vi": "Hãy đi lần lượt từng phần: giấy tờ và phạt nguội được đặt lên đầu vì chúng có thể loại một chiếc xe trước khi bạn mất công chạy thử hay đưa xe vào gara. Chỉ đặt cọc khi đã đánh dấu xong mọi mục trước phần cuối.\n\nDanh sách dựa trên các bước thường gặp khi mua xe đã đăng ký từ người bán cá nhân hoặc salon xe cũ ở Việt Nam: kiểm tra giấy đăng ký và đăng kiểm, tìm hư hỏng bị che giấu, rồi ký hợp đồng có công chứng hoặc chứng thực, hoặc làm chứng từ chuyển nhượng điện tử trên Cổng dịch vụ công nếu chủ xe đủ điều kiện, sau đó người bán làm thủ tục thu hồi đăng ký và người mua đăng ký xe đứng tên mình."
+  },
+  "description": {
+    "en": "What to check before you pay for a used car in Vietnam: papers and owner, chassis numbers, inspection, unpaid fines, flood damage and the transfer.",
+    "vi": "Những điều cần kiểm tra trước khi trả tiền mua ô tô cũ ở Việt Nam: giấy tờ, chủ xe, số khung số máy, đăng kiểm, phạt nguội, xe ngập nước và sang tên."
+  },
+  "limitations": {
+    "en": "It does not inspect the car for you, and a garage check is still needed.\nRules for registration and transfer change, so confirm the current steps with the registration office.\nIt does not cover cars bought new, imported privately, or through a company.\nIt cannot tell you whether the price is fair.",
+    "vi": "Danh sách không kiểm tra xe thay bạn, vẫn cần đưa xe vào gara.\nQuy định về đăng ký và sang tên có thể thay đổi, hãy hỏi lại cơ quan đăng ký xe về thủ tục hiện hành.\nDanh sách không áp dụng cho xe mua mới, xe tự nhập khẩu hay xe mua qua công ty.\nDanh sách không cho biết giá xe có hợp lý hay không."
+  }
+}

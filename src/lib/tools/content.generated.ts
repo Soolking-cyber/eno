@@ -21,10 +21,11 @@ import t16 from '@/content/tools/roommate-rent-split-calculator.json'
 import t17 from '@/content/tools/school-fees-total-cost-calculator.json'
 import t18 from '@/content/tools/sell-or-move-furniture-calculator.json'
 import t19 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
-import t20 from '@/content/tools/used-item-asking-price-calculator.json'
-import t21 from '@/content/tools/used-motorbike-buying-checklist.json'
-import t22 from '@/content/tools/used-phone-buying-checklist.json'
-import t23 from '@/content/tools/vehicle-registration-fee-calculator.json'
+import t20 from '@/content/tools/used-car-buying-checklist.json'
+import t21 from '@/content/tools/used-item-asking-price-calculator.json'
+import t22 from '@/content/tools/used-motorbike-buying-checklist.json'
+import t23 from '@/content/tools/used-phone-buying-checklist.json'
+import t24 from '@/content/tools/vehicle-registration-fee-calculator.json'
 
 export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'air-conditioner-running-cost-calculator': t0,
@@ -47,8 +48,9 @@ export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'school-fees-total-cost-calculator': t17,
   'sell-or-move-furniture-calculator': t18,
   'shared-or-full-container-shipping-calculator': t19,
-  'used-item-asking-price-calculator': t20,
-  'used-motorbike-buying-checklist': t21,
-  'used-phone-buying-checklist': t22,
-  'vehicle-registration-fee-calculator': t23,
+  'used-car-buying-checklist': t20,
+  'used-item-asking-price-calculator': t21,
+  'used-motorbike-buying-checklist': t22,
+  'used-phone-buying-checklist': t23,
+  'vehicle-registration-fee-calculator': t24,
 }
