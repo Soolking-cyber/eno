@@ -8,14 +8,14 @@ retried, so a red result means a real regression.
 ```
             ▲  fewer, slower, higher-confidence
    ┌────────────────┐
-   │   E2E (guest)  │   Playwright guest flows (real browser)    ← `npm run e2e` (live)
+   │   E2E (guest)  │   Playwright guest flows (real browser)    ← `bun run e2e` (live)
    │  E2E (authed)  │   seller/admin write-flows                 ← opt-in: E2E_AUTHED_BASE
    ├────────────────┤
-   │  live probes   │   smoke · seo · content · security        ← `npm run verify`
+   │  live probes   │   smoke · seo · content · security        ← `bun run verify`
    ├────────────────┤
    │ integration    │   route handlers vs a test DB             ← opt-in (see below)
    ├────────────────┤
-   │   unit (vitest)│   pure security/correctness logic         ← `npm test`
+   │   unit (vitest)│   pure security/correctness logic         ← `bun run test`
    └────────────────┘
             ▼  many, fast, deterministic
 ```
@@ -24,13 +24,13 @@ retried, so a red result means a real regression.
 
 | Command | What it does | Needs a deploy? |
 |---|---|---|
-| `npm test` | Unit tests (vitest), pure logic | no |
-| `npm run verify:offline` | Unit + `tsc --noEmit` | no |
-| `npm run verify` | Unit + typecheck + all live probes vs **https://eno.vn** | yes |
-| `npm run verify http://localhost:3000` | …against a local/preview deploy | yes |
-| `npm run smoke` / `seo:check` / `content:check` / `sec:probe` | One live probe (takes an optional base URL) | yes |
-| `npm run e2e` | Playwright guest flows (desktop + mobile Chromium) vs prod | yes |
-| `npm run e2e:guest` / `e2e:ui` / `e2e:report` | Guest projects only / Playwright UI / open HTML report | yes |
+| `bun run test` | Unit tests (vitest), pure logic | no |
+| `bun run verify:offline` | Unit + `bun run typecheck` (TypeScript 7) | no |
+| `bun run verify` | Unit + typecheck + all live probes vs **https://eno.vn** | yes |
+| `bun run verify http://localhost:3000` | …against a local/preview deploy | yes |
+| `bun run smoke` / `seo:check` / `content:check` / `sec:probe` | One live probe (takes an optional base URL) | yes |
+| `bun run e2e` | Playwright guest flows (desktop + mobile Chromium) vs prod | yes |
+| `bun run e2e:guest` / `e2e:ui` / `e2e:report` | Guest projects only / Playwright UI / open HTML report | yes |
 
 All live probes accept `[baseUrl]` (or `PROBE_BASE=…`) and exit non-zero on failure, so they
 drop straight into CI or a post-deploy gate. They are **non-destructive**: GET-only or

@@ -41,7 +41,7 @@ export const dynamic = 'force-dynamic'
 // ⚠️ This is consistency, not authentication: a scripted client can forge both halves. What bounds a
 // forger is the next paragraph.
 //
-// ⛔ ONLY THE LIVE SITES WRITE. A local `npm run preview:vn` is a production build whose DATABASE_URL is
+// ⛔ ONLY THE LIVE SITES WRITE. A local `bun run preview:vn` is a production build whose DATABASE_URL is
 // the SSH tunnel to the PRODUCTION database, so the operator's own "click Allow all, see the 204" check
 // used to append undeletable rows to the production log, labelled with the local build's edition.
 // Nothing is written (and nothing touches the database — the rate limiter lives there too) unless

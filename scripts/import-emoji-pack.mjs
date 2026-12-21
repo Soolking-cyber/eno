@@ -11,7 +11,7 @@
  * other produces an emoji that renders as a dead <img> or an animation nothing can reach, and
  * neither is visible to tsc. Better to fail here, loudly, than to ship a hole in the picker.
  *
- *   node scripts/import-emoji-pack.mjs "/path/to/lottie animated emoji pack"
+ *   bun scripts/import-emoji-pack.mjs "/path/to/lottie animated emoji pack"
  */
 import { readdirSync, mkdirSync, statSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { join, basename } from 'node:path'
@@ -23,7 +23,7 @@ import { execFileSync } from 'node:child_process'
 // anyone else. Reviewer-caught. Pass the pack explicitly.
 const SRC = process.argv[2]
 if (!SRC) {
-  console.error('usage: node scripts/import-emoji-pack.mjs "/path/to/lottie animated emoji pack"')
+  console.error('usage: bun scripts/import-emoji-pack.mjs "/path/to/lottie animated emoji pack"')
   process.exit(1)
 }
 const OUT = join(process.cwd(), 'public', 'emoji')

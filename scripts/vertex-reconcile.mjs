@@ -1,8 +1,8 @@
 // Reconcile the Vertex AI Search branch against Postgres by DELETING documents that should
 // not be there — the purge you can run without purge permission.
 //
-//   set -a; . ./.env; set +a; node scripts/vertex-reconcile.mjs            # dry run, prints only
-//   set -a; . ./.env; set +a; node scripts/vertex-reconcile.mjs --apply    # actually deletes
+//   set -a; . ./.env; set +a; bun scripts/vertex-reconcile.mjs            # dry run, prints only
+//   set -a; . ./.env; set +a; bun scripts/vertex-reconcile.mjs --apply    # actually deletes
 //
 // ── WHY THIS EXISTS ALONGSIDE vertex-backfill.mjs ────────────────────────────────────────
 // The backfill imports with reconciliationMode INCREMENTAL, which upserts and never deletes,
@@ -27,7 +27,7 @@
 //     fix. See src/lib/edition-scope.ts.
 //
 // SAFE TO RE-RUN, AND SAFE TO GET WRONG: everything it deletes is derived from Postgres, so
-// `node scripts/vertex-backfill.mjs` puts back anything removed in error. That is why the
+// `bun scripts/vertex-backfill.mjs` puts back anything removed in error. That is why the
 // default is a dry run and not a refusal — look at the list, then pass --apply.
 import pg from 'pg'
 import { GoogleAuth } from 'google-auth-library'

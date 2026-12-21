@@ -1,8 +1,8 @@
 /**
  * Give icon-less brands their `iconSlug` from the simple-icons set we already ship.
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/backfill-brand-icons.ts          # DRY RUN
- *   set -a; . ./.env; set +a; npx tsx scripts/backfill-brand-icons.ts --apply
+ *   set -a; . ./.env; set +a; bun scripts/backfill-brand-icons.ts          # DRY RUN
+ *   set -a; . ./.env; set +a; bun scripts/backfill-brand-icons.ts --apply
  *
  * ⛔ THE SOURCE IS simple-icons, WHICH IS ALREADY A DEPENDENCY AND IS CC0. `Brand.iconSlug` is
  * documented in the schema as "simple-icons slug if recognized; null → monogram fallback", so this

@@ -18,7 +18,7 @@
 // auth.users.id. If the schema and this file ever disagree, Prisma will read columns that are not
 // there and fail at runtime rather than at deploy.
 //
-//   set -a; . ./.env; set +a; node scripts/add-payments-tables.mjs
+//   set -a; . ./.env; set +a; bun scripts/add-payments-tables.mjs
 
 import pg from 'pg'
 

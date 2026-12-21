@@ -31,7 +31,7 @@
 //     profile_auth_fk push flow, same class as scripts/visa-dm-cols.mjs. visa_applications
 //     is a raw Supabase table with no Prisma model, so `prisma db push` never sees it.
 //
-// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" node scripts/visa-reference-column.mjs
+// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" bun scripts/visa-reference-column.mjs
 import pg from 'pg'
 
 // ⚠️ THESE TWO LITERALS ARE MIRRORED IN src/lib/visa/reference.ts

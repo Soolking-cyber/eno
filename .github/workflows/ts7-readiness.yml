@@ -6,7 +6,7 @@ name: TypeScript 7 readiness
 #
 # WHY IT EXISTS. TypeScript 7 (the native Go port) is GA and `latest` on npm, and this repo cannot
 # take it: TS 7's main entry no longer exports the compiler API, so `typescript-eslint` crashes
-# ("Cannot read properties of undefined (reading 'Cjs')") and `npm run lint` — the gate enforcing
+# ("Cannot read properties of undefined (reading 'Cjs')") and `bun run lint` — the gate enforcing
 # design-lint, the i18n contract and the Base UI policy — stops working entirely. Measured
 # 2026-07-28 with 7.0.2 actually installed: tsc 6.3s → 3.5s, lint dead, 14 errors. Spending the
 # lint gate to save under three seconds is a bad trade, so the migration waits.
@@ -51,4 +51,4 @@ jobs:
       # becomes viable, because a green scheduled job nobody opens is not a notification — a failed
       # one emails the repo owner. If this job is red, read its summary and go do B14.
       - name: Check
-        run: node scripts/check-ts7-readiness.mjs
+        run: bun scripts/check-ts7-readiness.mjs

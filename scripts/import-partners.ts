@@ -1,9 +1,9 @@
 /**
  * Import the scraped partner-shop catalogues (scripts/partner-fetch.ts stages them) as listings.
  *
- *   npx tsx --env-file=.env scripts/import-partners.ts --file <staging.json>              # DRY RUN
- *   npx tsx --env-file=.env scripts/import-partners.ts --file <staging.json> --store tystore.vn
- *   npx tsx --env-file=.env scripts/import-partners.ts --file <staging.json> --apply
+ *   bun --env-file=.env scripts/import-partners.ts --file <staging.json>              # DRY RUN
+ *   bun --env-file=.env scripts/import-partners.ts --file <staging.json> --store tystore.vn
+ *   bun --env-file=.env scripts/import-partners.ts --file <staging.json> --apply
  *
  * ⛔ THIS SCRIPT DID NOT EXIST, AND THAT IS WHY THE 26 STORES WERE INVISIBLE. partner-fetch.ts ends
  * at `staged → …/staging-full.json  (nothing published; review before importing)`. 9,235 products

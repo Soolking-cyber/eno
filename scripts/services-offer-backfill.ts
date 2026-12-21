@@ -19,8 +19,8 @@
  *      withPriceBasis keeps every other key, so a Legal & permits row's provider values — and the approval stamp that
  *      binds them, which no attribute other than those two enters — stay as they are.
  *
- *   npx tsx scripts/services-offer-backfill.ts            # dry run: what would change
- *   npx tsx scripts/services-offer-backfill.ts --apply    # write it
+ *   bun scripts/services-offer-backfill.ts            # dry run: what would change
+ *   bun scripts/services-offer-backfill.ts --apply    # write it
  *
  * ⛔ RUN IT AFTER THE DEPLOY (the new subcategory and chip must exist on the site first). Raw SQL on purpose: only the
  * named column moves — no @updatedAt bump, so no sitemap lastmod, ranking or "edited" change. Re-runnable: a second run

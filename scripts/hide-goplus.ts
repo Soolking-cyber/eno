@@ -2,10 +2,10 @@
  * Hide every GoPlus room on eno.vn — owner, 2026-12-16: "actually hide all goplus listings no more import till we say so"
  * (a minute after "hide all goplus apartments labelled 20m2 or 30m2", which it widened).
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/hide-goplus.ts                                     # DRY RUN (read-only session)
- *   …                         npx tsx scripts/hide-goplus.ts --journal-dir <durable dir> --apply   # hide + tombstone the PDPs
- *   …                         npx tsx scripts/hide-goplus.ts --rollback <journal.json> [--apply]   # the way back (dry without --apply)
- *   …                         npx tsx scripts/hide-goplus.ts --retombstone <journal.json>          # retry the PDP tombstones
+ *   set -a; . ./.env; set +a; bun scripts/hide-goplus.ts                                     # DRY RUN (read-only session)
+ *   …                         bun scripts/hide-goplus.ts --journal-dir <durable dir> --apply   # hide + tombstone the PDPs
+ *   …                         bun scripts/hide-goplus.ts --rollback <journal.json> [--apply]   # the way back (dry without --apply)
+ *   …                         bun scripts/hide-goplus.ts --retombstone <journal.json>          # retry the PDP tombstones
  *
  * ⛔ THE IMPORT IS STOPPED FIRST, AND STAYS STOPPED UNTIL THE OWNER SAYS SO. It runs from the Mac's launchd agent
  * vn.eno.apartments-weekly (daily 06:00, ~/eno-apartments-job), which was unloaded on 2026-12-16 and its plist renamed
@@ -187,7 +187,7 @@ async function hide() {
   mkdirSync(resolve(JOURNAL_DIR!), { recursive: true })
   writeFileSync(journalPath, JSON.stringify(journal, null, 2))
   console.log(`journal written: ${journalPath} (${rows.length} rows)`)
-  console.log(`ROLLBACK: npx tsx scripts/hide-goplus.ts --rollback ${journalPath} --apply`)
+  console.log(`ROLLBACK: bun scripts/hide-goplus.ts --rollback ${journalPath} --apply`)
 
   const hidden: string[] = []
   try {
@@ -196,7 +196,7 @@ async function hide() {
     // A chunk failed after earlier ones were hidden: their pages still need their tombstones, or they serve for 30 days.
     console.error(`HIDE FAILED after ${hidden.length} rows: ${(e as Error).message}`)
     if (hidden.length) await tombstoneAll(hidden).catch((t) => console.error(`and their tombstones failed too (${(t as Error).message})`))
-    console.error(`Retry the tombstones with: npx tsx scripts/hide-goplus.ts --retombstone ${journalPath} — then re-run --apply (a fresh journal).`)
+    console.error(`Retry the tombstones with: bun scripts/hide-goplus.ts --retombstone ${journalPath} — then re-run --apply (a fresh journal).`)
     throw e
   }
   console.log(`HIDDEN ${hidden.length} of ${rows.length}.`)

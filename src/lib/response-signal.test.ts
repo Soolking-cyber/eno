@@ -71,7 +71,7 @@ describe('the mirrored constants — three files hold the same numbers and only 
    * were reviewer findings on the first version, which read the files in the describe BODY off
    * `process.cwd()`. That is collection-time work: a rename in seller-metrics.ts would throw
    * before any test registered and red the WHOLE file — including the pure-logic tests that have
-   * nothing to do with the mirror — and `npx vitest` run from a subdirectory would fail on a path
+   * nothing to do with the mirror — and `bunx --bun vitest` run from a subdirectory would fail on a path
    * that has nothing to do with the code under test. A drift gate that takes unrelated tests down
    * with it is a gate people delete.
    */

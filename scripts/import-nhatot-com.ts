@@ -3,7 +3,7 @@
  *
  * IMPORT
  *   Stage (DRY — reads the live gateway and the DB read-only, writes only the JSON file):
- *     set -a; . ./.env; set +a; npx tsx scripts/import-nhatot-com.ts [--limit 30 | --cap hcm=3000,hn=1500,dn=1500]
+ *     set -a; . ./.env; set +a; bun scripts/import-nhatot-com.ts [--limit 30 | --cap hcm=3000,hn=1500,dn=1500]
  *         [--city hcm,hn,dn] [--cg 1010,1020,1030,1050] [--save <staged.json>] [--max-photos 6] [--max-age-days 30]
  *         [--probe-photos]   (dry run only: fetch + judge every candidate photo of the batch, upload nothing)
  *         [--cover-by-mark]  (with --probe-photos or --apply: lead with the photo Chợ Tốt's stamp shows least — 4-bis)
@@ -18,7 +18,7 @@
  *   … --cg 1010 --max-age-days 7 --save <stage.json> --fresh-crawl                     (stage: live read, DRY)
  *   … --src <stage.json> --max-age-days 7 --journal-dir <dir> --apply                  (create / update / REVIVE)
  *   … --cg 1010 --max-age-days 7 --fresh-out <fresh.json> --no-probe                    (the SET: a second read, now)
- *   npx tsx scripts/expire-apartment-rentals.ts --seller nhatot-import-seller-0001 --fresh <fresh.json> …
+ *   bun scripts/expire-apartment-rentals.ts --seller nhatot-import-seller-0001 --fresh <fresh.json> …
  *   houses, offices, rooms (gate unit `nhatot-places`, only with the job's APT_PLACES=1):
  *   … --cg 1020,1030,1050 --max-age-days 7 --save <stage.json> --fresh-crawl, then the same --apply (no set, no expiry)
  *   ⛔ THE SET IS READ AFTER THE APPLY, NOT WITH THE STAGE (review of 2026-10-13): the expiry refuses a set over 24 h
@@ -1292,7 +1292,7 @@ async function importMain() {
   if (stopped) console.log(`⛔ STOPPED EARLY: ${stopped} — the rest of the batch was not attempted; re-run later from a fresh --save.`)
   console.log(`uploaded-object manifest: ${MANIFEST}  (orphans from skipped rows are listed there too)`)
   if (stat.revived || stat.reposted) console.log(`7-day rule        revived ${stat.revived} (planned: ${REVIVED}) · postedAt moved forward on ${stat.reposted} (planned: ${REPOSTED}) · undo: ${DATES_ROLLBACK}`)
-  console.log(`\nNEXT: npx tsx scripts/verify-nhatot-import.ts · set-partner-avatar.ts --seller '${NHATOT_SELLER_NAME}' --logo <url> (no --official) · node scripts/purge-isr-listings.mjs`)
+  console.log(`\nNEXT: bun scripts/verify-nhatot-import.ts · set-partner-avatar.ts --seller '${NHATOT_SELLER_NAME}' --logo <url> (no --official) · bun scripts/purge-isr-listings.mjs`)
   /** ⛔ Never DELETE: Order is onDelete:Restrict and six relations Cascade. Hiding is total and reversible. */
   console.log(`\nROLLBACK (safe, reversible):\n  UPDATE "Listing" SET status = 'hidden' WHERE "sellerId" = '${NHATOT_SELLER_ID}' AND status <> 'removed';`)
   console.log(`  -- or only this run's rows: the ids in ${CREATED}`)

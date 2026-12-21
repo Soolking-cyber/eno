@@ -7,7 +7,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 // eno_attr first-touch cookie, persisted at signup). Pair the signup counts with
 // each channel's spend to get real CAC. Read-only; safe on production.
 //
-// Run: set -a; . ./.env; set +a; npx tsx scripts/cac-by-channel.ts
+// Run: set -a; . ./.env; set +a; bun scripts/cac-by-channel.ts
 // ─────────────────────────────────────────────────────────────────────────────
 
 const adapter = new PrismaPg({ connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL })

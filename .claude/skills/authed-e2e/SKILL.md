@@ -16,7 +16,7 @@ Everything below runs from `/Users/mk1e3/eno.vn`.
 
 ```bash
 set -a; . ./.env; set +a
-node scripts/e2e-seed.mjs
+bun scripts/e2e-seed.mjs
 ```
 
 ⚠️ Use `scripts/e2e-seed.mjs`, NOT the older `seed-users.ts` here: several specs
@@ -28,8 +28,8 @@ that look exactly like app regressions (cost a debugging detour on 2026-07-18).
 ⚠️ `seed-users.ts --cleanup` cascades away the fixture listing/conversation too —
 after any cleanup, re-run `scripts/e2e-seed.mjs`, and `rm -rf e2e/.auth` so the
 setup project mints sessions for the recreated user ids.
-Note (Node 25): `npx tsx` chokes on seed-users.ts' top-level await (CJS detect) —
-copy to `.mts` first if you must run it.
+Run it with `bun --env-file=.env .claude/skills/authed-e2e/seed-users.ts`: Bun takes its top-level await as is
+(`npx tsx` on Node 25 choked on it).
 
 Why a Seller row: the seller dashboard resolves the storefront by `ownerId` and 404s without it. Why `email_confirm: true`: no inbox round-trip.
 
@@ -37,7 +37,7 @@ Why a Seller row: the seller dashboard resolves the storefront by `ownerId` and 
 
 ```bash
 rm -f /tmp/preview.log
-node scripts/preview.mjs vn > /tmp/preview.log 2>&1 &
+bun scripts/preview.mjs vn > /tmp/preview.log 2>&1 &
 PREV=$!
 # ⛔ BOUNDED, AND IT WATCHES THE PROCESS — not just the log. A build failure, a red design-lint
 # or free-port's own abort never write the marker, so `until grep …` alone spins forever and a
@@ -106,7 +106,7 @@ Expect **10/10** (setup + seller + admin). The projects only register when `E2E_
 
 ```bash
 set -a; . ./.env; set +a
-node scripts/e2e-cleanup.mjs
+bun scripts/e2e-cleanup.mjs
 ```
 
 Removes the fixtures, the Seller row, the Profiles, and the auth users. Also stop the server on 3000. Leaving the users behind is not dangerous (they own no public listings), but the suite is designed to be hermetic — leave it that way.

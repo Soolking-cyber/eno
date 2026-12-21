@@ -4,7 +4,7 @@
 // listings, outdated trust scores) never linger. Run after a DB reset, a trust backfill,
 // or any bulk listing change:
 //
-//   set -a; . ./.env; set +a; node scripts/vertex-backfill.mjs
+//   set -a; . ./.env; set +a; bun scripts/vertex-backfill.mjs
 //
 // Uses raw pg + REST (not src/lib — scripts convention). PUBLIC fields only, mirror of
 // listingToDoc in src/lib/vertex-search.ts — keep the two in sync.

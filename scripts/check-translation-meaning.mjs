@@ -1,9 +1,9 @@
 // Check a language's translated articles (src/content/i18n/<lang>, scripts/translate-content.mjs) for MEANING, which the number and link
 // checks cannot see: a "may not" that became "might not", a ward named two ways. Reads files only; no database.
 //
-//   node scripts/check-translation-meaning.mjs --lang zh-Hans                 counts, missing negations, names written more than one way
-//   node scripts/check-translation-meaning.mjs --lang zh-Hans --heads [--family f]   every title, description, h1 and FAQ question beside its translation
-//   node scripts/check-translation-meaning.mjs --lang zh-Hans --ask [--calls 30]     local Sonnet reads every rule/legal/money/safety pair
+//   bun scripts/check-translation-meaning.mjs --lang zh-Hans                 counts, missing negations, names written more than one way
+//   bun scripts/check-translation-meaning.mjs --lang zh-Hans --heads [--family f]   every title, description, h1 and FAQ question beside its translation
+//   bun scripts/check-translation-meaning.mjs --lang zh-Hans --ask [--calls 30]     local Sonnet reads every rule/legal/money/safety pair
 //
 // --ask keeps its answers in --out (default <tmp>/translation-meaning-<lang>.json), keyed by the pair: a second run asks only about pairs
 // that changed. It prints every pair that is not "same"; a person reads those.

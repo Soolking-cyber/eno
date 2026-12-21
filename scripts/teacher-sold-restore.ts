@@ -5,9 +5,9 @@
  * TeacherProfile stayed 'live'. Measured on prod the same day: 4 such rows, none with a single chat (so the chat's "mark
  * sold" — which setStatusCore refuses for a teacher anyway — was not the way), each after "reminder" bells.
  *
- *   npx tsx scripts/teacher-sold-restore.ts                       # dry run (identity gate read as ON — fail closed)
- *   npx tsx scripts/teacher-sold-restore.ts --gate=on  --apply    # production enforces IDENTITY_GATE_ENFORCED
- *   npx tsx scripts/teacher-sold-restore.ts --gate=off --apply    # production does not
+ *   bun scripts/teacher-sold-restore.ts                       # dry run (identity gate read as ON — fail closed)
+ *   bun scripts/teacher-sold-restore.ts --gate=on  --apply    # production enforces IDENTITY_GATE_ENFORCED
+ *   bun scripts/teacher-sold-restore.ts --gate=off --apply    # production does not
  *
  * ⛔ THE ORDER: --apply RIGHT BEFORE THE DEPLOY that takes teachers out of the review, then THIS DRY RUN ONCE MORE AFTER IT.
  * The deploy starts every page cache cold (ISR is keyed by BUILD_ID, and the deploy purges the edge), so the restored

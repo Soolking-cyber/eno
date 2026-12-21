@@ -37,9 +37,10 @@ echo "bun $(bun --version)"
 # --ignore-scripts: postinstall generates the Prisma client and icon set, which the app binary never uses.
 bun install --frozen-lockfile --ignore-scripts
 # Plugin Swift that Xcode 27 warns about and upstream has not fixed (scripts/patch-native-plugins.mjs; never fails).
-node scripts/patch-native-plugins.mjs
+bun --no-env-file scripts/patch-native-plugins.mjs
 
 [ -z "${ENO_LOCAL_SHELL:-}" ] || { echo "ENO_LOCAL_SHELL is set — the binary would boot the local shell" >&2; exit 1; }
+# Capacitor's CLI stays on Node (no Bun support for it), which is why Node is checked above.
 npx cap sync ios
 URL=$(plutil -extract server.url raw ios/App/App/capacitor.config.json)
 [ "$URL" = "https://eno.vn" ] || { echo "server.url is $URL, expected https://eno.vn" >&2; exit 1; }

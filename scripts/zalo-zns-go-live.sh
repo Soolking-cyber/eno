@@ -104,5 +104,5 @@ rm -P "$SRC" 2>/dev/null || rm -f "$SRC"
 echo "✓ stored in $SECRET, and $SRC shredded"
 echo
 echo "⚠️ ZALO_ZNS_MODE=development — delivers ONLY to app/OA admin numbers. Prove it first:"
-echo "     set -a; . ./.env; set +a; node scripts/zns-test.mjs <your-admin-09xxxxxxxx>"
+echo "     set -a; . ./.env; set +a; bun scripts/zns-test.mjs <your-admin-09xxxxxxxx>"
 echo "   Then remove that line (or set it to production) and redeploy to reach real users."

@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * ⛔ THE vercel/next.js#98168 BACKPORT IS GONE (2026-12-20). Next 16.3.x let one dropped request wedge a `/_next/image`
  * variant until the server restarted (its mocked response carried the requester's dead socket), and this script backported
  * the upstream fix. Next 16.4.0-canary.26 shipped it and eno.vn is on 16.5, so the backport was deleted as its own note
  * asked. This script now REFUSES a Next older than 16.4, and the Dockerfile's runner stage still refuses an image whose
  * image-optimizer.js has the vulnerable shape (`socket: _req.socket, maximumResponseBody`). It runs at the start of
- * `npm run build`, so every build path (the box's Docker builder, CI's e2e job, a local build) applies what remains:
+ * `bun run build`, so every build path (the box's Docker builder, CI's e2e job, a local build) applies what remains:
  *
  * ⛔ THE PATCH: EVERY PHOTO WAITS FOR A SCAN OF THE WHOLE IMAGE CACHE AFTER EACH RESTART. Next 16's
  * disk LRU learns its entries' sizes by READING EVERY CACHED IMAGE, one at a time (`initCacheEntries`), and

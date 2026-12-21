@@ -16,7 +16,7 @@ Vietnamese expat marketplace. `PRELAUNCH=true` until the owner flips it.
 | A bug that already survived one plausible fix | `deep-debugger` | Opus · xhigh |
 | **Second opinion** (plan AND finished diff; ALSO every security/bug audit — owner 2026-07-23) | the seats in `REVIEWER_NAMES` (`scripts/second-opinion.mjs`); load the `second-opinion` skill | as pinned there — never restate the seat list here |
 | Second opinion — Anthropic-lineage | `fable-reviewer` | ⛔ **OUT OF BUDGET since 2026-09-09** — do not dispatch. Use Opus · xhigh in its place until the owner says otherwise. |
-| Commit-gate panel | `node scripts/second-opinion.mjs` (PreToolUse hook enforces) | seats = `REVIEWER_NAMES` — ⛔ **opus alone since 2026-11-23 (owner: "only claude review and deploy drop codex reviews entirely")**, one lab; Opus is the author's own model, so measure its REFUTEDs rather than trusting them |
+| Commit-gate panel | `bun scripts/second-opinion.mjs` (PreToolUse hook enforces) | seats = `REVIEWER_NAMES` — ⛔ **opus alone since 2026-11-23 (owner: "only claude review and deploy drop codex reviews entirely")**, one lab; Opus is the author's own model, so measure its REFUTEDs rather than trusting them |
 | Shipping to prod (the whole ritual) | `/ship` | Opus · medium |
 | Seller/admin e2e suite | `/authed-e2e` | Opus · low |
 | Design, architecture, anything genuinely novel | main thread | session model |
@@ -48,19 +48,27 @@ from memory.
 
 ## Non-negotiables
 
-- **Design canon** — `docs/design-language.md` is enforced by `scripts/design-lint.mjs` (runs in `npm run lint`, at the head of `npm run build`, and on every `.tsx` edit via a PostToolUse hook). Type scale, radius tiers, tokens-only color. `text-body` in markup is a **color** utility, not a size.
+- ⛔ **BUN RUNS EVERYTHING (owner 2026-12-19/21: "exclusive bun build for all we do", "yes all whats possible on bun").** `bun install`,
+  `bun run <script>`, `bun scripts/x.mjs|ts` (never `npx tsx` / `node scripts/…`), `bunx` for a package's CLI, tests `bun run test`
+  (vitest on Bun, the runtime the server runs on). Bun reads no `.env` here (`bunfig.toml` `env = false`): pass `--env-file=.env`
+  when a script needs it. Node stays ONLY here: `next build` (Bun ignores `--max-old-space-size`; an uncapped
+  build froze the box on 2026-12-17), Playwright's test runner, Capacitor's CLI (`cap sync`, Xcode Cloud), the published `eno-vn`
+  CLI package (users' machines), and the `node -e` probes `eno-deploy.sh` and the compose healthcheck run inside the container
+  (its base image keeps Node; the one path to production is not rewritten for a runtime preference), and the PayPal MCP launcher
+  (`.claude/scripts/paypal-mcp.sh`: its environment keep-list was security-reviewed for npx). The dormant `apps/forum` keeps npm.
+- **Design canon** — `docs/design-language.md` is enforced by `scripts/design-lint.mjs` (runs in `bun run lint`, at the head of `bun run build`, and on every `.tsx` edit via a PostToolUse hook). Type scale, radius tiers, tokens-only color. `text-body` in markup is a **color** utility, not a size.
 - **Base UI is the primary UI library — this is a standing policy (owner, 2026-07-15), not a preference.** Any new interactive or structural UI element uses Base UI (`@base-ui/react`) via a `src/components/ui/*` primitive. **The order of preference is fixed: (1) a Base UI component; (2) if Base UI genuinely has no equivalent, the best-in-class purpose-built library** (that is why `carousel`=embla, `input-otp`, `sonner` exist — Base UI ships no carousel/OTP/toast); **(3) hand-rolled only as a last resort, and only with a comment saying which of (1)/(2) was ruled out and why.** Before hand-rolling ANY control, floating layer, menu, tab strip, radio group, or field, check `node_modules/@base-ui/react/` — the app shipped a 17-call-site select, faked radio groups, and four hand-rolled popovers precisely because this step was skipped. A hand-rolled widget assembled out of `<Button>`s and a `createPortal` is still a hand-roll and still a violation, even though every piece is a "primitive": `design-lint` now fails the build on `createPortal` outside `ui/` for exactly this reason. When a call site seems to *need* a hand-roll, suspect the PRIMITIVE first — ~116 controls in the sweep stopped being "impossible" once the primitive grew the variant they needed. The deliberate exception is `ui/avatar` (hand-rolled on purpose: Base UI's Avatar withholds the `<img>` until load, which strips it from SSR and costs the LCP on a photo marketplace — the reason is in the file).
 - **Primitives** — reuse `src/components/ui/*` and `<ListingCard>` / `<SellerCard>`. `<Button variant="cta">` is the one brand CTA. We're on Base UI: compose with the **`render` prop, not `asChild`** (our `ui/button` is the sole exception, bridging one to the other).
 - ⚠️ **`className` on a `render`/`asChild` CHILD is CONCATENATED, not merged.** Base UI's `mergeProps` does no tailwind-merge; only a primitive's *own* `className` goes through `cn()`. So a class on the child does **not** override the primitive's base — the two both land in the class list and **stylesheet order decides**, which is not weight order: `.font-medium` is emitted *after* `.font-bold`, and `.gap-2` after `.gap-1.5`. A child's `font-bold` therefore silently loses to the base `font-medium`. **Put any override that collides with a base class on the primitive (`<Button className="font-bold">`), never on the child.** Verify with the built CSS, not by reasoning: `grep -o '\.font-[a-z]*' .next/static/chunks/*.css`.
 - **`ui/button` inflates small icons** — its base carries `[&_svg:not([class*='size-'])]:size-4`, which outspecificities an `h-3`/`h-3.5` icon and blows it up to 16px. Don't wrap a button whose icons are smaller than 16px.
 - **A JSX `{/* comment */}` is only valid as a child.** In expression position — inside a ternary branch, or right after `return (` — it is a syntax error, not a comment.
-- **i18n** — every user-facing string via `tr(en, vi)` / `<Tr>`; regenerate `src/generated/ui-strings.ts` after adding copy (a PostToolUse hook does it on Edit/Write only — after a merge or a Bash/sed edit that adds copy, run `node scripts/gen-ui-strings.mjs` and commit BOTH `ui-strings.ts` and `ui-strings.services.ts`); curated Vietnamese goes in `src/generated/vi-overrides.ts`. Admin chrome is EN-only by convention. English is a translation **target**, not just the source.
+- **i18n** — every user-facing string via `tr(en, vi)` / `<Tr>`; regenerate `src/generated/ui-strings.ts` after adding copy (a PostToolUse hook does it on Edit/Write only — after a merge or a Bash/sed edit that adds copy, run `bun scripts/gen-ui-strings.mjs` and commit BOTH `ui-strings.ts` and `ui-strings.services.ts`); curated Vietnamese goes in `src/generated/vi-overrides.ts`. Admin chrome is EN-only by convention. English is a translation **target**, not just the source.
 - ⛔ **PAGES LIVE UNDER `src/app/[lang]/` (2026-09-17) — the HTML is server-rendered in the visitor's language.** `src/proxy.ts` rewrites every page request to `/en/…` or `/vi/…` (cookie `lang`, else Accept-Language; rule in `src/lib/lang-variant.ts`); public URLs never change and a public `/en/…` 308s to the same path without `/en` (2026-12-08; that path then negotiates as any page does), and a public `/vi/…` 404s except the twins `src/lib/lang-pinned.ts` lists (`hasViTwin`: the pilot `/` and `/c/furniture-appliances`, whose plain URL is English for everyone, and since 2026-11-19 the categories, category×district, help and school pages, whose plain URL keeps negotiating) — those render Vietnamese for everyone. Consequences: **purge with `revalidatePublicPath()`** (`src/lib/revalidate-lang.ts`) — a bare `revalidatePath('/listings/x')` purges nothing; `next.config.ts` page-path rewrite sources need `/:lang(en|vi)`; ESLint globs must escape `\\[lang\\]`; and the Cloudflare HTML edge-cache rule must not cache page HTML (Free plan cannot key the cache on language). Only en/vi render on the server; the nine MT languages get the English variant and swap client-side.
 - **Money** — always through `src/lib/vnd.ts`; Vietnamese uses dots as thousands separators (`12.000.000 đ`).
-- ⛔ **SCHEMA CHANGES — `prisma db push`, `prisma migrate dev`/`reset` and `npm run db:setup` DESTROY DATA. DO NOT RUN THEM.**
+- ⛔ **SCHEMA CHANGES — `prisma db push`, `prisma migrate dev`/`reset` and `bun run db:setup` DESTROY DATA. DO NOT RUN THEM.**
   `db push` reconciles the DB *to* the schema, so it emits a `DROP` for every table and index Prisma does not manage
   (visa PII, the rate limiter, the OTP chain, the tables the DDL scripts add outside the schema, the partial `Listing` indexes).
-  `scripts/db-guard.mjs` refuses the npm forms — NOT a bare `npx prisma db push`. Migrate the DB BEFORE deploying
+  `scripts/db-guard.mjs` refuses the npm forms — NOT a bare `bunx prisma db push`. Migrate the DB BEFORE deploying
   (new columns are additive; a new revision on an old schema throws `42703`). Safe additive flow — generate the SQL,
   read it, never apply a `DROP`, and never build an index on an existing table inside the transaction (run
   `CREATE INDEX CONCURRENTLY` alone); drop BOTH cross-schema FKs first (`profile_auth_fk`,
@@ -143,7 +151,7 @@ deploy"*. `/ship` step 5 is that step; a ship that stops at push has shipped not
 
 ⛔ The marketplace lives on :3000 only (`dev:vn` OR `preview:vn`, never both). ⛔ Wait for the
 `── serving` line with a bounded wait (ship step 2 recipe), never for a 200. ⛔ `next dev` and
-`npm run start` are not previews — verify on a `preview:vn` you started yourself (do not inherit
+`bun run start` are not previews — verify on a `preview:vn` you started yourself (do not inherit
 whatever already holds :3000), one edition at a time.
 
 ### After a deploy the owner DID authorise

@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Capture each /schools directory entry's OFFICIAL logo from its own website (owner, 2026-10-05: "add
  * official logos of all these education centers and schools").
  *
- *   node scripts/harvest-school-logos.mjs [--only slug,slug] [--out ~/eno-school-logos] [--concurrency 6]
+ *   bun scripts/harvest-school-logos.mjs [--only slug,slug] [--out ~/eno-school-logos] [--concurrency 6]
  *
  * For every school with a website in data/schools/hcmc.json it opens the homepage in headless Chromium and:
  *   1. finds the header logo the way a person would — an <img>/<svg>/logo element near the top-left, inside

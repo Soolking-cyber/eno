@@ -1,6 +1,6 @@
 // Teachers DDL (2026-09-30) — the parts Prisma cannot model. Idempotent; re-run any time.
 //
-//   set -a; . ./.env; set +a; node scripts/teachers-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/teachers-ddl.mjs
 //
 // Run AFTER the teacher tables exist (the safe flow in prisma/CLAUDE.md creates them from
 // schema.prisma). Adds CHECK constraints (TeacherJobMatch's owner rule; TeacherProfile's cover-lesson bounds,

@@ -37,7 +37,7 @@
  * owner's Mac) was unloaded the same day; its status step moves only active ↔ expired, so 'stale' would stay down even if
  * it ran, but its import step could still CREATE new rows — it must not be loaded again.
  *
- *   DRY (read-only session):  set -a; . ./.env; set +a; npx tsx scripts/retire-broker-rentals.ts
+ *   DRY (read-only session):  set -a; . ./.env; set +a; bun scripts/retire-broker-rentals.ts
  *   WRITE (journal first):     … scripts/retire-broker-rentals.ts --journal-dir <durable dir> --apply
  *   Scope to some sellers:     … --seller muaban-net-import-seller-0001 --seller honeycomb-import-seller-0001
  *   Nhà Tốt's apartments:      … scripts/retire-broker-rentals.ts --nhatot-apartments [--journal-dir <durable dir> --apply]
@@ -219,7 +219,7 @@ async function main() {
     //    a skipped seller is NOT read as complete (its broker rows may still be public).
     if (skipped) { console.error(`⛔ ${skipped} seller(s) SKIPPED — exiting non-zero; that seller's broker rows were NOT retired. Fix the pin (id/name) and re-run.`); process.exitCode = 1 }
     if (!APPLY) { console.log('\nDRY RUN — nothing changed (DB session read-only). Re-run with --journal-dir <durable dir> --apply.'); return }
-    if (grandDone) console.log('NEXT: purge cached listing pages — node scripts/purge-isr-listings.mjs (PDPs are ISR for 30 days), then purge Cloudflare by tag {eno-html,eno-public} on both zones.')
+    if (grandDone) console.log('NEXT: purge cached listing pages — bun scripts/purge-isr-listings.mjs (PDPs are ISR for 30 days), then purge Cloudflare by tag {eno-html,eno-public} on both zones.')
   } finally {
     await db.$disconnect()
   }

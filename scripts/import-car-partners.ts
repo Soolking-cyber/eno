@@ -4,7 +4,7 @@
  * What is written and why: src/lib/car-partners.ts. This file is the I/O around it, after scripts/import-blvck.ts.
  *
  *   DRY (reads the research and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-car-partners.ts all
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-car-partners.ts all
  *   WRITE (journal first):
  *     … scripts/import-car-partners.ts <handle|all> --journal-dir <durable dir> --identity-gate on|off --apply
  *   --research-dir <dir>  defaults to ~/eno-car-partners-2026-11-17 (data.json, raw/, photo-verdicts.json per shop)

@@ -3,7 +3,7 @@
 // IDEMPOTENT — safe to re-run, and MUST be re-applied after any `prisma db push` (Prisma does not
 // manage partial indexes, rules, or partitions; same as profile_auth_fk and unique-constraints).
 //
-// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" node scripts/compliance-ddl.mjs
+// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" bun scripts/compliance-ddl.mjs
 //   (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // What it does, and why each piece cannot live in schema.prisma:

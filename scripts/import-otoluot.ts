@@ -4,7 +4,7 @@
  * What is written and why: src/lib/otoluot-partner.ts. This file is the I/O around it, after scripts/import-car-partners.ts.
  *
  *   DRY (reads the research and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-otoluot.ts
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-otoluot.ts
  *   WRITE (journal first):
  *     … scripts/import-otoluot.ts --journal-dir <durable dir> --identity-gate on|off --apply
  *   REFRESH the module's text, price and filters onto rows nobody has edited (dry first; see refreshUnedited):

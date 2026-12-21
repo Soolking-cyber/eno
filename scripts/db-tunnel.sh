@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The SSH tunnel that DATABASE_URL/DIRECT_URL need, supervised so a drop does not fail a build.
 #
-# ⛔ WHY THIS EXISTS: `npm run preview:vn` prerenders ~259 pages with 15 parallel workers, each
+# ⛔ WHY THIS EXISTS: `bun run preview:vn` prerenders ~259 pages with 15 parallel workers, each
 # holding a Prisma pool, so a build is a sustained burst of connections over one ssh process. A
 # bare `ssh -fN -L` has now died mid-build twice, and the symptom is NOT "tunnel down" — it is
 # `Error occurred prerendering page "/en/post"` with `Can't reach database server at 127.0.0.1:5433`
@@ -20,7 +20,7 @@
 # is not. The detach is done with python3's os.setsid() instead, which is present on both.
 #
 # ⛔ SOURCE `.env` FOR THE BUILD, NEVER FOR THE TESTS. The build needs DATABASE_URL, so the habit is
-# `set -a; . ./.env; set +a` — but carrying that into `npm run verify:local` turns 5 tests RED that
+# `set -a; . ./.env; set +a` — but carrying that into `bun run verify:local` turns 5 tests RED that
 # are green otherwise (2026-09-22): `src/app/md/agent-discovery.test.ts` reads the edition and
 # starts asserting the forum's documents against eno.vn's, and `src/lib/api/oauth.test.ts` picks up
 # the real OAUTH_ISSUER and takes the other branch of its cutoff check. Both read as a regression in

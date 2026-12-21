@@ -20,7 +20,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
  * WRITES, so it additionally refuses any host that is not loopback and any connection on port 5433
  * — which in this repo is the SSH tunnel to production.
  *
- * Run it: DATABASE_URL=postgresql://…@127.0.0.1:5432/throwaway RACE_DB_TESTS=1 npx vitest run \
+ * Run it: DATABASE_URL=postgresql://…@127.0.0.1:5432/throwaway RACE_DB_TESTS=1 bunx --bun vitest run \
  *   src/lib/core/business-verification-race.probe.test.ts
  */
 const url = process.env.DATABASE_URL || ''

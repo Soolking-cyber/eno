@@ -41,7 +41,7 @@ import { createClient } from '@supabase/supabase-js'
 // in a passport form — the exact leak the shared-desk rule exists to prevent. The first thread was
 // still taking messages the morning this was written, so the corruption is live, not historical.
 //
-// Run: set -a; . ./.env; set +a; npx tsx scripts/repair-visa-thread-anchors.ts [--apply]
+// Run: set -a; . ./.env; set +a; bun scripts/repair-visa-thread-anchors.ts [--apply]
 // ─────────────────────────────────────────────────────────────────────────────────────────
 
 const APPLY = process.argv.includes('--apply')

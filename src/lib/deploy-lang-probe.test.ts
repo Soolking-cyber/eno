@@ -116,7 +116,7 @@ function runProbe(site: Site, mode: 'deploy' | 'rollback') {
 
 // Each case runs probe() up to five times (~30 fake-curl calls apiece): 0.3–3 s alone, but a full
 // parallel run pushed two cases past vitest's 5 s default (5.1 s, 5.5 s) and CI runs plain
-// `npx vitest run`. 20 s is ~4x the worst measured. A HANG is bounded by spawnSync's own `timeout`
+// `bun run test`. 20 s is ~4x the worst measured. A HANG is bounded by spawnSync's own `timeout`
 // in runProbe (a synchronous child blocks vitest's timer): the killed probe prints no `rc=`, so it fails.
 describe('eno-deploy.sh probe() — the /vi pilot (V5)', { timeout: 20_000 }, () => {
   it('ships the pilot on, and restore() probes the restored images in rollback mode', () => {

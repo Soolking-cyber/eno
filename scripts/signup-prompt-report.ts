@@ -33,7 +33,7 @@ import {
 // Since 2026-10-16 also the teacher sign-up form step by step (signup-prompt.ts TEACHER_FORM_EVENTS) and its own
 // sign-in gate (`teacher`).
 //
-// Run:   set -a; . ./.env; set +a; npx tsx scripts/signup-prompt-report.ts
+// Run:   set -a; . ./.env; set +a; bun scripts/signup-prompt-report.ts
 // Flags: --days N        window length in Vietnam days, ending today (default 7)
 //        --site S        marketplace | services | all (default marketplace)
 //

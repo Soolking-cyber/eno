@@ -29,7 +29,7 @@ describe('invokedDirectly', () => {
     expect(pathToFileURL(viaLink).href === moduleUrl).toBe(false)
   })
 
-  it('is true when started WITHOUT the extension (`npx tsx scripts/job`), directly or through the link', () => {
+  it('is true when started WITHOUT the extension (`bun scripts/job`), directly or through the link', () => {
     expect(invokedDirectly(moduleUrl, script.replace(/\.ts$/, ''))).toBe(true)
     expect(invokedDirectly(moduleUrl, viaLink.replace(/\.ts$/, ''))).toBe(true)
     expect(pathToFileURL(script.replace(/\.ts$/, '')).href === moduleUrl).toBe(false)

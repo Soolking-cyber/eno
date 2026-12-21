@@ -6,7 +6,7 @@ import { test, expect } from '../helpers'
  * Browsing and the in-app browsers that run on a non-persistent store.
  *
  * ⚠️ WHY WEBKIT, AND WHY IT IS ITS OWN, OPT-IN PROJECT (playwright.config.ts `guest-webkit-private`,
- * registered only with E2E_WEBKIT=1 — run it with `E2E_BASE=… npm run e2e:webkit`): a Playwright
+ * registered only with E2E_WEBKIT=1 — run it with `E2E_BASE=… bun run e2e:webkit`): a Playwright
  * WebKit context is ephemeral by default, and ephemeral WebKit IndexedDB refuses to store a Blob. The
  * draft used to keep each photo as a Blob, so every private-tab guest who chose Google at Publish (a
  * full-page redirect) came back to "re-add your photos". src/lib/post-draft-photos.ts now stores bytes;

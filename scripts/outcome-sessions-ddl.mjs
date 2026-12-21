@@ -1,6 +1,6 @@
 // Outcome sessions DDL (task 08, 2026-12-12) — the two NEW tables behind /api/track/outcome and /api/reach/outcomes.
-//   set -a; . ./.env; set +a; node scripts/outcome-sessions-ddl.mjs           # apply
-//   set -a; . ./.env; set +a; node scripts/outcome-sessions-ddl.mjs --check   # read-only
+//   set -a; . ./.env; set +a; bun scripts/outcome-sessions-ddl.mjs           # apply
+//   set -a; . ./.env; set +a; bun scripts/outcome-sessions-ddl.mjs --check   # read-only
 // ⛔ NEW TABLES ONLY, additive, idempotent, one transaction. Run on production BEFORE the deploy that ships the beacon.
 // ⛔ PSEUDONYMOUS, not anonymous: a random tab-session id, four coarse labels, timestamps, and opaque marketplace ids of the thing acted on
 //    (seller_id / conversation_id join back to a profile). No IP, user agent, referrer, URL, query or profile id. Purged after 28 weeks

@@ -4,7 +4,7 @@
 // does NOT read the cache first, unlike translateBatch), so existing rows are
 // re-done. Orphan rows for no-longer-used strings are left (never looked up).
 //
-//   set -a; . ./.env; set +a; node scripts/retranslate-google.mjs
+//   set -a; . ./.env; set +a; bun scripts/retranslate-google.mjs
 
 import pg from 'pg'
 import crypto from 'crypto'

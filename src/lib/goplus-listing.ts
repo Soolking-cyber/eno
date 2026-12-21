@@ -1286,12 +1286,12 @@ export type GoplusSeller = { id: string; name: string; ownerId: string | null; o
  * someone else — writing 2,600 rooms into a stranger's shop). Null = fine.
  */
 export function goplusSellerRefusal(seller: GoplusSeller | null): string | null {
-  if (!seller) return `no storefront with the handle "${GOPLUS_HANDLE}" — register it first: PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs goplus --apply`
+  if (!seller) return `no storefront with the handle "${GOPLUS_HANDLE}" — register it first: PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs goplus --apply`
   if (!seller.ownerId) return `the "${GOPLUS_HANDLE}" storefront (${seller.id}) has no owning account — a renter's message would reach nobody; refusing`
   if ((seller.ownerEmail ?? '').toLowerCase() !== GOPLUS_EMAIL) return `the "${GOPLUS_HANDLE}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${GOPLUS_EMAIL} — refusing to write into someone else's shop`
   // ⛔ CHAT-ONLY BEFORE A SINGLE ROOM (a reviewer's catch, 2026-10-19): the official-partner flag is what keeps its rooms
   // out of eno's availability check (rental-check/shared.ts isChatOnlyPartner) and its phone private — so it comes first.
-  if (seller.officialPartner !== true) return `the "${GOPLUS_HANDLE}" storefront (${seller.id}) is not marked an official partner yet — run  node --env-file=.env scripts/set-official-partner.mjs goplus --apply  first`
+  if (seller.officialPartner !== true) return `the "${GOPLUS_HANDLE}" storefront (${seller.id}) is not marked an official partner yet — run  bun --env-file=.env scripts/set-official-partner.mjs goplus --apply  first`
   return null
 }
 

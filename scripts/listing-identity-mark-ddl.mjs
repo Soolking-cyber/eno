@@ -1,7 +1,7 @@
 // ONE ADDITIVE COLUMN for the teacher card's "Identity verified" tick — its DISPLAY CACHE (2026-10-16).
 // IDEMPOTENT — safe to re-run, and MUST be re-applied after any `prisma db push`.
 //
-// Run:  node scripts/listing-identity-mark-ddl.mjs
+// Run:  bun scripts/listing-identity-mark-ddl.mjs
 //       (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // ⛔ APPLY THIS TO PROD **BEFORE** DEPLOYING THE CODE THAT DECLARES `Listing.identityMarkNotice` — and before any local

@@ -18,7 +18,7 @@ vi.mock('@/lib/digest', () => ({ getDigestContent: async () => ({ top: [], sales
  * ⚠️ EXPLICIT, THOUGH `@/lib/supabase-admin` ABOVE ALREADY COVERS IT — AND THE REASON IS THE BLAST
  * RADIUS. `visa-retention` is a RETENTION SWEEP: it selects expired terminal cases, removes their
  * stored files and deletes up to 2000 rows of real applicant PII. The accept-path assertion below
- * invokes it for real, so the only thing standing between `npx vitest run` and a live purge is that
+ * invokes it for real, so the only thing standing between `bunx --bun vitest run` and a live purge is that
  * `getVisaDb()` happens to build its client via `getSupabaseAdmin()` (src/lib/visa/db.ts:3), which
  * is mocked. Measured: it answers 500 `{"error":"internal_error"}`, so no client is ever built.
  *

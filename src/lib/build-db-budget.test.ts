@@ -44,6 +44,6 @@ describe("a build's memory on the box", () => {
     expect(read('next.config.ts')).toContain("process.env.NODE_ENV === 'production' ? { tsconfigPath: 'tsconfig.build.json' } : {}")
     // CI's whole-project check: TypeScript 7 since 2026-12-20, through `bun run typecheck`, over tsconfig.json (no -p to the build config).
     expect(read('.github/workflows/ci.yml')).toMatch(/run: bun run typecheck\n/)
-    expect((JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts.typecheck).toBe('node node_modules/typescript-native/lib/tsc.js --noEmit')
+    expect((JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts.typecheck).toBe('bun node_modules/typescript-native/lib/tsc.js --noEmit')
   })
 })

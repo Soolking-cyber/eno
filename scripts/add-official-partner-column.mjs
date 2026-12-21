@@ -1,10 +1,10 @@
 /**
  * ADD `Seller.officialPartner` — ONE ADDITIVE COLUMN, IN A TRANSACTION.
  *
- *   node --env-file=.env scripts/add-official-partner-column.mjs           # dry run
- *   node --env-file=.env scripts/add-official-partner-column.mjs --apply
+ *   bun --env-file=.env scripts/add-official-partner-column.mjs           # dry run
+ *   bun --env-file=.env scripts/add-official-partner-column.mjs --apply
  *
- * ⚠️ WHY THIS EXISTS RATHER THAN `prisma db push` OR `npm run db:setup`: both reconcile the DATABASE
+ * ⚠️ WHY THIS EXISTS RATHER THAN `prisma db push` OR `bun run db:setup`: both reconcile the DATABASE
  * to the schema, and this database holds 67 tables against 52 Prisma models — so both generate ~18
  * `DROP TABLE`s for everything Prisma does not manage, including `visa_applications` (live applicant
  * PII), the Postgres rate limiter and the rotating Zalo OAuth chain. They are banned here. See
@@ -68,7 +68,7 @@ try {
 
       const r = after.rows[0]
       console.log(`\nDone: officialPartner ${r.data_type} ${r.is_nullable === 'YES' ? 'NULL' : 'NOT NULL'} default ${r.column_default}`)
-      console.log('Next: npx prisma generate, then deploy the code that reads it.')
+      console.log('Next: bunx prisma generate, then deploy the code that reads it.')
     }
   }
 } catch (e) {

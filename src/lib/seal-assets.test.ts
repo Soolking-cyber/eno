@@ -16,7 +16,7 @@
  * check catches a stale file, the other catches a broken parser, and neither can cover for
  * the other.
  *
- * Failure here is never "fix the test" — it is `node scripts/gen-seal-svg.mjs`.
+ * Failure here is never "fix the test" — it is `bun scripts/gen-seal-svg.mjs`.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
@@ -37,7 +37,7 @@ import {
   washVariable,
 } from '../../scripts/gen-seal-svg.mjs'
 
-const REGENERATE = 'run `node scripts/gen-seal-svg.mjs`'
+const REGENERATE = 'run `bun scripts/gen-seal-svg.mjs`'
 const variants = Object.keys(SEAL_FILES)
 
 /**

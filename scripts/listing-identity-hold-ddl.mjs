@@ -1,7 +1,7 @@
 // ONE ADDITIVE COLUMN for the seller identity gate's HOLD state (2026-09-23).
 // IDEMPOTENT — safe to re-run, and MUST be re-applied after any `prisma db push`.
 //
-// Run:  node scripts/listing-identity-hold-ddl.mjs
+// Run:  bun scripts/listing-identity-hold-ddl.mjs
 //       (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // ⛔ APPLY THIS TO PROD **BEFORE** DEPLOYING THE CODE THAT DECLARES `Listing.identityHold`. Prisma

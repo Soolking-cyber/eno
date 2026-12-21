@@ -1,10 +1,10 @@
 /**
  * The Gemini product pass: placement + one clean description layout per imported listing.
  *
- *   npx tsx scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir>
- *   npx tsx scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir> --batch 20 --workers 3
- *   npx tsx scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir> --engine opus   # agy known to be out of quota
- *   npx tsx scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir> --engine opus --no-agy   # Opus ONLY, never hand back to agy
+ *   bun scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir>
+ *   bun scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir> --batch 20 --workers 3
+ *   bun scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir> --engine opus   # agy known to be out of quota
+ *   bun scripts/enrich-listings-gemini.ts --in scope.jsonl --out <dir> --engine opus --no-agy   # Opus ONLY, never hand back to agy
  *
  * Owner, 2026-09-13: "give the box agy gemini flash 3.8 flash let it sort all product descriptions properly
  * and revisit taxonomy across the app". The owner chose to run the model HERE (their agy subscription stays

@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── ListingAd + AdCreative + AdStat: paid ads bought over x402 (owner 2026-11-23; any lawful advertiser 2026-11-25;
 //    prisma/schema.prisma models ListingAd, AdCreative, AdStat; src/lib/ads) ─────────────────────────────────────────
 //
-//   set -a; . ./.env; set +a; node scripts/listing-ad-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/listing-ad-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // RUN ON PRODUCTION BEFORE THE DEPLOY THAT DECLARES THE MODELS. prisma/ changed, so eno-deploy.sh's step 2 refuses that

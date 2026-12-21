@@ -7,7 +7,7 @@
  * no house/street number in `location`, and a postedAt that is the source's date (never later than
  * the row's own creation).
  *
- * Run: set -a; . ./.env; set +a; npx tsx scripts/verify-muaban-import.ts
+ * Run: set -a; . ./.env; set +a; bun scripts/verify-muaban-import.ts
  * ⛔ THE EXIT STATUS IS THE VERDICT: non-zero on a failed precondition OR any invariant failure.
  */
 import { PrismaPg } from '@prisma/adapter-pg'

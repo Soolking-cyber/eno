@@ -20,7 +20,7 @@ test.describe('Guest · homepage', () => {
      * a page agreeing with itself proves nothing about WHICH edition was deployed — a services
      * bundle served by mistake on eno.vn would declare eno.forum and pass here. That check is real
      * and lives where it can actually be made, at the SOURCE level rather than over HTTP:
-     * `scripts/edition-lint.mjs` runs in both `npm run build` and `npm run lint` and fails the
+     * `scripts/edition-lint.mjs` runs in both `bun run build` and `bun run lint` and fails the
      * build if the marketplace tree can reach the visa/itinerary modules at all, and
      * `e2e/visa-authed.spec.ts` asserts the storefront 404s on the edition that must not serve it.
      * An earlier version of this comment credited an `e2e/fixtures` gate; there is no such gate —

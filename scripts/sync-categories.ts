@@ -12,7 +12,7 @@ import { TAXONOMY } from '../src/lib/taxonomy'
 // It never deletes categories — a slug removed from the taxonomy is left in place
 // (its listings keep resolving); remove such rows by hand only once they're empty.
 //
-// Run: set -a; . ./.env; set +a; npx tsx scripts/sync-categories.ts
+// Run: set -a; . ./.env; set +a; bun scripts/sync-categories.ts
 // ─────────────────────────────────────────────────────────────────────────────
 
 const adapter = new PrismaPg({ connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL })

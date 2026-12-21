@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * PRE-LAUNCH DATA PURGE — and, just as importantly, the EVIDENCE that it happened.
  *
@@ -21,8 +21,8 @@
  * and only then execute — this is production, and the visa documents are photographs of a real
  * person's passport.
  *
- *   node scripts/purge-pre-launch-data.mjs              # plan only
- *   node scripts/purge-pre-launch-data.mjs --execute    # do it, and write the receipt
+ *   bun scripts/purge-pre-launch-data.mjs              # plan only
+ *   bun scripts/purge-pre-launch-data.mjs --execute    # do it, and write the receipt
  *
  * ⚠️ THE "INCOMPLETE" WARNING THAT USED TO SIT HERE WAS PART STALE AND PART REAL, and the
  * difference was settled by querying the live schema on 2026-08-17 rather than by reading models.

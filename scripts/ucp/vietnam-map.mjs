@@ -1,10 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ucp.eno.vn's footer map: Vietnam as a field of dots, generated ONCE into public/ucp/vietnam-dots.svg (decorative; the page
 // overlays pulsing cities in CSS at the positions this prints). A stylised outline from hand-placed coastline and border
 // points (lon, lat), not survey data.
 // ⛔ HOÀNG SA AND TRƯỜNG SA ARE DRAWN. A map of Vietnam published without them breaks Decree 18/2020/NĐ-CP (maps must show
 // national sovereignty in full) — they are part of the picture, labelled with their Vietnamese names.
-//   node scripts/ucp/vietnam-map.mjs
+//   bun scripts/ucp/vietnam-map.mjs
 import { writeFileSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
 

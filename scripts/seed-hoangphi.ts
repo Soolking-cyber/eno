@@ -4,8 +4,8 @@
  * get their logo"). Turns the account's storefront into the firm's own: name, bio, avatar, banners,
  * /luathoangphi handle, and ONE services listing.
  *
- *   npx tsx scripts/seed-hoangphi.ts --assets <dir>            # DRY RUN — screens the copy, renders nothing remote
- *   npx tsx scripts/seed-hoangphi.ts --assets <dir> --apply    # uploads the images and writes the rows
+ *   bun scripts/seed-hoangphi.ts --assets <dir>            # DRY RUN — screens the copy, renders nothing remote
+ *   bun scripts/seed-hoangphi.ts --assets <dir> --apply    # uploads the images and writes the rows
  *
  * <dir> holds the artwork rendered from the firm's own published logo: cover.png, pk.png, pr.png (1600²,
  * the listing gallery), av.png (512², avatar), bn.png (2560×600) and bm.png (732×376) (storefront banners).

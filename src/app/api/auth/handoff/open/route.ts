@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   // absent means a non-browser caller. Allowing absent (an earlier draft did) let anything mint rows.
   // ⚠️ The one other origin a production BUILD may post from is a local preview posting to itself (localSelfOrigin:
   // the LOCAL_AUTH flag and a loopback Host — a shape that cannot reach the box through Cloudflare). It lets a
-  // `npm run preview:*` build pass THIS route; it does NOT make the preview's hand-off complete against production
+  // `bun run preview:*` build pass THIS route; it does NOT make the preview's hand-off complete against production
   // GoTrue: once part C is installed, nginx's authorize guard (infra/vn-node/nginx/eno.conf, $eno_authz_redirect_ok)
   // answers 400 to any redirect_to but https://(www.)eno.(vn|forum)/…, and I8's --drop-localhost-redirect takes
   // http://localhost:3000/** out of GoTrue's allow-list. From then on a preview exercises the hand-off only as far as

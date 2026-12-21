@@ -7,7 +7,7 @@
 //   unsubscribeToken  String  @unique @default(cuid())  ← Prisma supplies cuid on create;
 //   the DB gets a gen_random_uuid() default purely as a backstop for any non-Prisma insert).
 //
-// Run:  set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; node scripts/add-digest-columns.mjs
+// Run:  set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; bun scripts/add-digest-columns.mjs
 
 import pg from 'pg'
 

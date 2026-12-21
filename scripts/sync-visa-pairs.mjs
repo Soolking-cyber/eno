@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // scripts/sync-visa-pairs.mjs — root↔forum SYNC-PAIR checker + generator.
 //
 // THE ROOT IS THE SOURCE OF TRUTH. The forum-side copies listed below are GENERATED;
 // hand-editing apps/forum/src/lib/visa/* is a mistake. Move a pair like this:
 //   1. edit the ROOT file under src/
-//   2. node scripts/sync-visa-pairs.mjs --write
-//   3. npm run sync:visa  (i.e. --check) and the vitest guard must be green
+//   2. bun scripts/sync-visa-pairs.mjs --write
+//   3. bun run sync:visa  (i.e. --check) and the vitest guard must be green
 //
 // THE TRANSFORM REMOVES NOTHING — this is a safety property, not a style choice.
 // A generated copy is: a banner, then the root file VERBATIM, with only './x' import
@@ -26,7 +26,7 @@
 // The pair table below is COPIED VERBATIM from src/lib/sync-pairs.test.ts and must stay in
 // lockstep with it. ⚠️ Two copies of one list: editing either alone is how this breaks. On
 // 2026-07-25 the itinerary pair was retired from the test but not from here, and this script
-// crashed ENOENT on the deleted forum file — the test went green while `npm run sync:visa`
+// crashed ENOENT on the deleted forum file — the test went green while `bun run sync:visa`
 // was broken. Change BOTH, every time.
 //
 // It is deliberately NOT derived by walking directories: the remaining pairs are all visa
@@ -111,7 +111,7 @@ const SURVIVING_SPECIFIER = /^[^=]*\bfrom\s*'\.\/[a-z-]+'\s*;?\s*$|\bimport\s*\(
 
 export const banner = (rootPath) =>
   [
-    `// GENERATED FROM ${rootPath} — do not edit. Regenerate: node scripts/sync-visa-pairs.mjs --write`,
+    `// GENERATED FROM ${rootPath} — do not edit. Regenerate: bun scripts/sync-visa-pairs.mjs --write`,
     '// This file is that root file VERBATIM: nothing is stripped, reordered or reworded, and',
     "// only relative visa import specifiers ('./x') become the forum alias ('@/lib/visa/x').",
     "// Every comment below is therefore written from the ROOT's perspective — its paths,",
@@ -300,7 +300,7 @@ export function runCheck({ root = REPO_ROOT, pairs = PAIRS, log = console.log, e
   for (const drift of drifts) error(`\n${drift}\n`)
   error(
     `sync-visa-pairs: ${drifts.length} of ${pairs.length} pairs DRIFTED. The root is the source of truth — ` +
-      'regenerate with `node scripts/sync-visa-pairs.mjs --write` (never by hand-editing the forum copy).',
+      'regenerate with `bun scripts/sync-visa-pairs.mjs --write` (never by hand-editing the forum copy).',
   )
   return 1
 }
@@ -342,7 +342,7 @@ export function main(argv) {
   if (unknown.length > 0 || argv.includes('--help') || argv.includes('-h')) {
     const stream = unknown.length > 0 ? console.error : console.log
     if (unknown.length > 0) stream(`sync-visa-pairs: unknown argument(s): ${unknown.join(' ')}`)
-    stream('usage: node scripts/sync-visa-pairs.mjs [--check | --write]')
+    stream('usage: bun scripts/sync-visa-pairs.mjs [--check | --write]')
     stream('  --check  (default) fail on any root↔forum sync-pair drift, printing a unified diff')
     stream('  --write  regenerate the forum copies FROM the root copies')
     return unknown.length > 0 ? 2 : 0

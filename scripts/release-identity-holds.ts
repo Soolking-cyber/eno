@@ -1,6 +1,6 @@
 // Release EVERY listing the seller identity gate parked (identityHold = true) — by hand.
-//   set -a; . ./.env; set +a; npx tsx scripts/release-identity-holds.ts                          # dry run
-//   set -a; . ./.env; set +a; npx tsx scripts/release-identity-holds.ts --apply --gate-is-off     # write
+//   set -a; . ./.env; set +a; bun scripts/release-identity-holds.ts                          # dry run
+//   set -a; . ./.env; set +a; bun scripts/release-identity-holds.ts --apply --gate-is-off     # write
 //
 // WHEN TO RUN IT: after IDENTITY_GATE_ENFORCED has been switched OFF again (a VNPT outage, a legal
 // change, a rollback). While the gate was on, admin approvals, enforcement lifts, publish-held.ts and
@@ -94,7 +94,7 @@ const ACK_OFF = process.argv.includes('--gate-is-off')
     console.log('NEXT, both required:')
     console.log('  1. Purge the CDN (a tag purge of eno-html,eno-public, both zones) so the pages re-render.')
     console.log('  2. Re-add them to AI search — parking removed them from the Vertex index:')
-    console.log('       set -a; . ./.env; set +a; node scripts/vertex-backfill.mjs')
+    console.log('       set -a; . ./.env; set +a; bun scripts/vertex-backfill.mjs')
     console.log('     (or POST https://eno.vn/api/admin/vertex-backfill with an admin session).')
   } finally {
     await c.end()

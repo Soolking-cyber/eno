@@ -29,7 +29,7 @@
 // column takes ALL messaging down, not just visa. Same ordering rule as every other
 // column script here — DDL first, then the deploy.
 //
-// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" node scripts/visa-dm-cols.mjs
+// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" bun scripts/visa-dm-cols.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

@@ -2,7 +2,7 @@
 // manage the cross-schema constraint, and trips on P4002 while introspecting).
 // Re-add it afterwards with scripts/profile-auth-fk.mjs. IDEMPOTENT.
 //
-// Run:  set -a; . ./.env; set +a; node scripts/drop-profile-auth-fk.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/drop-profile-auth-fk.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

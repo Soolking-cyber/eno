@@ -7,7 +7,7 @@
 // the Prisma 7 generated-client path. Idempotent + cheap: a single UPDATE ... FROM that
 // only touches out-of-sync rows. The live dual-write in src/lib/trust.ts keeps it current.
 //
-//   set -a; . ./.env; set +a; node scripts/backfill-listing-trust.mjs
+//   set -a; . ./.env; set +a; bun scripts/backfill-listing-trust.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

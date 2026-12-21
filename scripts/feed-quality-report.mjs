@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Partner feed quality, as counts (P13, 2026-12-15) ─────────────────────────────────────────────────────
 //
-//   DATABASE_URL=… node scripts/feed-quality-report.mjs [--category rentals,electronics,jobs] [--stale-days 14] [--sample 3] [--json]
+//   DATABASE_URL=… bun scripts/feed-quality-report.mjs [--category rentals,electronics,jobs] [--stale-days 14] [--sample 3] [--json]
 //   (run where the repo runs: the laptop through the DB tunnel, like rum-report.mjs)
 //
 // Three sellers hold over nine tenths of the rentals and of the electronics, so one import can change what search shows. This says,

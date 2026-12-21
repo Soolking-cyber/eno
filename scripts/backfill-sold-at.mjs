@@ -1,8 +1,8 @@
 // FREEZE THE SALE TIME of every legacy sold listing (2026-09-23, audit #26 review).
 // DRY RUN by default — prints the count. `--apply` writes. IDEMPOTENT: only rows still null.
 //
-// Run:  node scripts/backfill-sold-at.mjs            # how many rows would change
-//       node scripts/backfill-sold-at.mjs --apply    # write them
+// Run:  bun scripts/backfill-sold-at.mjs            # how many rows would change
+//       bun scripts/backfill-sold-at.mjs --apply    # write them
 //       (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // ⛔ WHY. Trust counts "clean transactions AFTER a scam" by each sale's time — soldAt, else

@@ -2,8 +2,8 @@
  * Re-translate Vietnamese listing titles into English with Gemini 3.8 Flash, via the local `agy`
  * CLI (the owner's subscription).
  *
- *   npx tsx scripts/retranslate-titles-gemini.ts --in titles.json --out done.json
- *   npx tsx scripts/retranslate-titles-gemini.ts --in titles.json --out done.json --batch 150
+ *   bun scripts/retranslate-titles-gemini.ts --in titles.json --out done.json
+ *   bun scripts/retranslate-titles-gemini.ts --in titles.json --out done.json --batch 150
  *
  * ⛔ WHY THIS EXISTS. The self-hosted m2m100 model translates Vietnamese product titles
  * word-by-word and invents meaning: "Máy lạnh Daikin 1.0HP" shipped as "Daikin 1.0HP

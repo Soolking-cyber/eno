@@ -3,7 +3,7 @@
 // cross-schema FK (Supabase-managed auth schema). These two columns map exactly
 // to the Prisma `DateTime?` fields (nullable timestamp(3)). Idempotent.
 //
-//   set -a; . ./.env; set +a; node scripts/add-convo-delete-cols.mjs
+//   set -a; . ./.env; set +a; bun scripts/add-convo-delete-cols.mjs
 
 import pg from 'pg'
 

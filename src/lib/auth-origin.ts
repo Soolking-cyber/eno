@@ -11,7 +11,7 @@
 // `window.location.origin` or `url.origin`.
 //
 // Until 2026-08-02 the only escape hatch was `NODE_ENV === 'development'`, which is exactly wrong
-// for the new local-review workflow: `npm run preview:*` serves a PRODUCTION build on purpose (see
+// for the new local-review workflow: `bun run preview:*` serves a PRODUCTION build on purpose (see
 // scripts/preview.mjs), so NODE_ENV is 'production' and every sign-in attempt on localhost:3100
 // redirected to https://eno.vn — you could look at the app but never log into it.
 //

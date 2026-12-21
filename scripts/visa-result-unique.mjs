@@ -38,7 +38,7 @@
 // Additive · no foreign key · no Prisma model (visa_documents is a raw Supabase table) →
 // safe OUTSIDE the profile_auth_fk push flow, same class as scripts/visa-reference-column.mjs.
 //
-// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" node scripts/visa-result-unique.mjs
+// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" bun scripts/visa-result-unique.mjs
 import pg from 'pg'
 
 const INDEX = 'visa_documents_one_result_key'

@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Edition lint — keeps eno.vn (the licensed sàn TMĐT marketplace) from leaking the visa, itinerary
  * and PayPal surfaces that only eno.forum may serve. See the edition split in CLAUDE.md and the
  * mechanism in src/lib/edition.ts.
  *
- * ⚠️ THIS IS A BUILD GATE. Exit 1 on any violation, wired into `npm run lint` AND the head of
- * `npm run build`, exactly like design-lint.mjs. It began life report-only so it could MEASURE the
+ * ⚠️ THIS IS A BUILD GATE. Exit 1 on any violation, wired into `bun run lint` AND the head of
+ * `bun run build`, exactly like design-lint.mjs. It began life report-only so it could MEASURE the
  * work (87 unguarded reads) instead of blocking every build with work that had not been done; that
  * work is done, so it now enforces.
  *
@@ -390,8 +390,8 @@ for (const full of files) {
   }
 }
 
-// ⚠️ A closed pipe is not a lint failure. Once this runs inside `npm run lint`, anyone doing
-// `npm run lint | head` closes stdout mid-write and an unhandled EPIPE exits non-zero — a red build
+// ⚠️ A closed pipe is not a lint failure. Once this runs inside `bun run lint`, anyone doing
+// `bun run lint | head` closes stdout mid-write and an unhandled EPIPE exits non-zero — a red build
 // caused by the reader, not by the code. Found exactly that way while writing this script.
 process.stdout.on('error', (e) => { if (e.code === 'EPIPE') process.exit(0) })
 const say = (s) => process.stdout.write(`${s}\n`)

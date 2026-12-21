@@ -2,11 +2,11 @@
 // Chinese, Korean, Japanese or Russian gets the catalogue in their language with no flash and no
 // per-request translation.
 //
-//   node scripts/warm-listing-titles.mjs --seller SuperSports                 # DRY RUN + cost
-//   node scripts/warm-listing-titles.mjs --seller SuperSports --apply
-//   node scripts/warm-listing-titles.mjs --seller SuperSports --langs zh-Hans,ko --apply
+//   bun scripts/warm-listing-titles.mjs --seller SuperSports                 # DRY RUN + cost
+//   bun scripts/warm-listing-titles.mjs --seller SuperSports --apply
+//   bun scripts/warm-listing-titles.mjs --seller SuperSports --langs zh-Hans,ko --apply
 //
-// Run with the env loaded:  set -a; . ./.env; set +a; node scripts/warm-listing-titles.mjs …
+// Run with the env loaded:  set -a; . ./.env; set +a; bun scripts/warm-listing-titles.mjs …
 //
 // ⛔ AZURE, NOT GOOGLE, AND THAT IS A PRICE DECISION. Azure Translator's free F0 tier is 2M
 // chars/month; Google Translation v2 is $20/M with ~$44 of credit left on the account. SuperSports'

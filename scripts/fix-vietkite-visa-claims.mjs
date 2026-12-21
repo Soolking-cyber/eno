@@ -1,12 +1,12 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * B4 (docs/ios-appstore-release.md §5): REMOVE THE GOVERNMENT-STATUS AND FALSE-SPEED CLAIMS FROM VietKite's
  * LISTINGS. DRY RUN BY DEFAULT, and the dry run opens a READ-ONLY session.
  *
- *   node --env-file=.env scripts/fix-vietkite-visa-claims.mjs                        # DRY RUN: the plan + its fingerprint
- *   node --env-file=.env scripts/fix-vietkite-visa-claims.mjs --apply --plan=<fp>    # write exactly the plan you reviewed
- *   node --env-file=.env scripts/fix-vietkite-visa-claims.mjs --revert <journal>     # revert DRY RUN
- *   node --env-file=.env scripts/fix-vietkite-visa-claims.mjs --revert <journal> --apply
+ *   bun --env-file=.env scripts/fix-vietkite-visa-claims.mjs                        # DRY RUN: the plan + its fingerprint
+ *   bun --env-file=.env scripts/fix-vietkite-visa-claims.mjs --apply --plan=<fp>    # write exactly the plan you reviewed
+ *   bun --env-file=.env scripts/fix-vietkite-visa-claims.mjs --revert <journal>     # revert DRY RUN
+ *   bun --env-file=.env scripts/fix-vietkite-visa-claims.mjs --revert <journal> --apply
  *
  * Needs DIRECT_URL (or DATABASE_URL), with the DB tunnel up. CF_TOKEN is optional (see PURGE).
  *
@@ -753,7 +753,7 @@ export async function forward(c, args) {
     }
     if (!apply) {
       const how = args.apply ? '⛔ --apply needs the fingerprint of the plan you reviewed. To write exactly this plan:' : '\nDRY RUN: nothing written. To write exactly this plan:'
-      console.log(`${how}\n  node --env-file=.env scripts/fix-vietkite-visa-claims.mjs --apply --plan=${plan.fingerprint}`)
+      console.log(`${how}\n  bun --env-file=.env scripts/fix-vietkite-visa-claims.mjs --apply --plan=${plan.fingerprint}`)
       if (args.apply) process.exitCode = 1
       return
     }
@@ -768,7 +768,7 @@ export async function forward(c, args) {
     const path = join(args['journal-dir'] ? resolve(args['journal-dir']) : join(homedir(), 'eno-import-journals'), `${JOURNAL_KIND}-${createdAt.replace(/[:.]/g, '-')}.json`)
     writeJournal(path, journalFor(seller, plan.writes, plan.fingerprint, createdAt))
     console.log(`\njournal: ${path} (${plan.writes.length} rows, on disk before the first UPDATE)`)
-    console.log(`REVERT:  node --env-file=.env scripts/fix-vietkite-visa-claims.mjs --revert ${path} [--apply]`)
+    console.log(`REVERT:  bun --env-file=.env scripts/fix-vietkite-visa-claims.mjs --revert ${path} [--apply]`)
 
     for (const p of plan.writes) {
       const set = Object.fromEntries(Object.entries(p.changes).map(([col, v]) => [col, v.new]))
@@ -783,7 +783,7 @@ export async function forward(c, args) {
     console.log(`\nWROTE ${ids.length} row(s), committed.`)
     await afterCommit(c, ids, cards)
     console.log('NEXT: Vertex (AI concierge) documents keep the old text until scripts/vertex-backfill.mjs runs (optional).')
-    if (cards) console.log('NEXT: changed titles translate on demand; to pre-warm: node --env-file=.env scripts/warm-listing-titles.mjs --seller VietKite')
+    if (cards) console.log('NEXT: changed titles translate on demand; to pre-warm: bun --env-file=.env scripts/warm-listing-titles.mjs --seller VietKite')
     console.log('NEXT: tell VietKite. It is their copy, and their next edit can put the words back.')
   } catch (e) {
     if (apply) await c.query('ROLLBACK').catch(() => {})
@@ -797,7 +797,7 @@ async function afterCommit(c, ids, cards) {
   } catch (e) {
     process.exitCode = 1
     console.error(`⛔ the post-commit ISR tombstone FAILED (${e instanceof Error ? e.message : e}). The rows ARE written.`)
-    console.error('   Pages rendered during the transaction may keep the old text: node --env-file=.env scripts/purge-isr-listings.mjs')
+    console.error('   Pages rendered during the transaction may keep the old text: bun --env-file=.env scripts/purge-isr-listings.mjs')
   }
   await purgeCloudflare(cards)
 }

@@ -1,8 +1,8 @@
 /**
  * Create or update the VinWonders partner storefront and its attraction-ticket listings.
  *
- *   npx tsx scripts/seed-vinwonders.ts            # DRY RUN — reports, writes nothing
- *   npx tsx scripts/seed-vinwonders.ts --apply    # performs the writes
+ *   bun scripts/seed-vinwonders.ts            # DRY RUN — reports, writes nothing
+ *   bun scripts/seed-vinwonders.ts --apply    # performs the writes
  *
  * ⛔ IT SKIPS ANY DESTINATION MISSING affiliateUrl, priceFromVnd OR images, AND SAYS SO. A listing
  * with no link is a dead end, a listing with no price cannot satisfy Product/Offer structured data

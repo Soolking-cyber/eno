@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // The wizard's voice samples, MADE ONCE: public/classroom/voices/<id>.mp3 — every voice in src/lib/classroom/voices.ts
 // saying VOICE_SAMPLE_LINE in its Soniox voice (soniox-tts.ts's protocol: tts-rt-v2 over the WebSocket, MP3, speed 1).
 // Soniox speaks at about real time, so a sample made on the spot took ~5–6 s to start (owner, 2026-10-28: "loads very
 // slow"); a static file plays at once. Run again whenever the line or a voice's `soniox` changes:
-//   SONIOX_API_KEY=… node scripts/classroom-voice-samples.mjs      (or the key in ~/eno-soniox.key)
+//   SONIOX_API_KEY=… bun scripts/classroom-voice-samples.mjs      (or the key in ~/eno-soniox.key)
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 

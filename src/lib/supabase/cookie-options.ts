@@ -33,7 +33,7 @@
  * which is the one a signed-in reader actually carries most of the time.
  *
  * ⛔ THE LOCAL PREVIEW MUST NOT GET `Secure`, AND A BARE `NODE_ENV` GATE IS WHY THIS TOOK FOUR
- * DRAFTS. `npm run preview:vn` is a PRODUCTION build served over http://localhost:3000, and
+ * DRAFTS. `bun run preview:vn` is a PRODUCTION build served over http://localhost:3000, and
  * CLAUDE.md makes it the mandatory pre-ship review surface — the only one exercising inlined
  * `NEXT_PUBLIC_*` and prerendered ISR. Chromium stores a Secure cookie on localhost (measured), but
  * Safari has historically refused to, so `NODE_ENV === 'production'` alone would have meant a
@@ -45,10 +45,10 @@
  * preload`, measured on the live origin), which is why the plain-HTTP half of the audit finding was
  * already largely mitigated — this flag is defence in depth, not the thing that was holding.
  * ⚠️ THE ONE UNCOVERED COMBINATION, STATED SO NOBODY REDISCOVERS IT: a PRODUCTION build served over
- * plain http by something OTHER than scripts/preview.mjs — a bare `npm run start`, or a container
+ * plain http by something OTHER than scripts/preview.mjs — a bare `bun run start`, or a container
  * run by hand on localhost. `LOCAL_AUTH` is absent there, so the server says `secure: true` while
  * the browser reads `http:` and says `false`, and WebKit then drops the server-set cookie. It is
- * left uncovered on purpose: CLAUDE.md already states that `npm run start` alone is NOT a preview
+ * left uncovered on purpose: CLAUDE.md already states that `bun run start` alone is NOT a preview
  * (it serves no static assets — scripts/preview.mjs exists precisely to copy them), so that
  * launcher is not a surface anyone signs in on. Use `preview:vn` or `dev:vn`.
  *
@@ -97,8 +97,8 @@ export function authCookieOptions({ proto }: { proto?: string | null } = {}) {
   // ⚠️ FAILS SECURE. Production is `Secure` unless this is demonstrably the local preview.
   // ⚠️ TWO DIFFERENT MECHANISMS COVER THE TWO LOCAL SURFACES, and it is worth being exact about
   // which does what, because an earlier version of this comment credited both to `LOCAL_AUTH`.
-  // `npm run dev:vn` is safe because of `NODE_ENV`: it is a development build, so the answer is
-  // `false` before the flag is even consulted. `npm run preview:vn` is a PRODUCTION build, so there
+  // `bun run dev:vn` is safe because of `NODE_ENV`: it is a development build, so the answer is
+  // `false` before the flag is even consulted. `bun run preview:vn` is a PRODUCTION build, so there
   // the flag is the only thing separating it. ⛔ Anyone who builds with `NODE_ENV=production` for
   // local iteration WITHOUT going through preview.mjs therefore loses the first protection and
   // keeps only the second — which is the uncovered combination described above.

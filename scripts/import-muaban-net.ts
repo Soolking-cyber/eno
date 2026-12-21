@@ -3,7 +3,7 @@
  *
  * Run (DRY by default: reads muaban.net politely and the DB READ-ONLY, writes nothing anywhere
  * except the optional local --stage file):
- *   set -a; . ./.env; set +a; npx tsx scripts/import-muaban-net.ts \
+ *   set -a; . ./.env; set +a; bun scripts/import-muaban-net.ts \
  *     [--city hcm,hn,dn] [--types apartment,house,room,office] [--cap hcm=3000,hn=1000,dn=1000] \
  *     [--limit N] [--stage <out.jsonl>] [--probe-images] [--list-only] [--max-pages 100] [--delay-ms 1500]
  * Re-map a reviewed stage offline:   ... --src <staged.jsonl> [--limit N] [--probe-images] [--cover-by-mark]

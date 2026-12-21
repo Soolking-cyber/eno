@@ -1,7 +1,7 @@
-#!/usr/bin/env -S npx tsx
+#!/usr/bin/env bun
 // ── Calibrate the ad review's Jev thresholds (src/lib/ads/review-jev.ts) on the hand-made samples ──────────────────────
 //
-//   TYPESAFE_API_KEY=… npx tsx scripts/ad-review-calibrate.ts            # one call a sample (36), ≈ 700 input tokens each
+//   TYPESAFE_API_KEY=… bun scripts/ad-review-calibrate.ts            # one call a sample (36), ≈ 700 input tokens each
 //
 // READ-ONLY: it calls Jev with the review's own questions and state builder, prints each class's scores for the samples
 // labelled with it (they must clear the threshold) and the highest score any LAWFUL sample got (it must stay below), and

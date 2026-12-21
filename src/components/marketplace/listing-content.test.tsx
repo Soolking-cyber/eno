@@ -24,7 +24,7 @@ import { DESCRIPTION_CLAMP_CHARS, DESCRIPTION_CLAMP_LINES, ListingDescription, L
  */
 afterEach(cleanup)
 
-// Bare words in JSX trip `react/jsx-no-literals` (an ERROR in npm run lint, tests included).
+// Bare words in JSX trip `react/jsx-no-literals` (an ERROR in bun run lint, tests included).
 const TICK_BIO = ['Welcome to Eno', '', '✓ Clear options & upfront pricing', '✓ Standard and express e-Visa processing', '✓ Friendly support when you need help'].join('\n')
 const BOLD_BIO = 'We make it simpler — from **Vietnam e-Visas** to **free trip planning**.'
 const DASH_LIST = ['Included:', '- Official assistance', '- Multiple entry'].join('\n')

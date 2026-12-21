@@ -5,7 +5,7 @@
  * for admins"). What is served, to whom, and the host check: src/lib/partner-source-link.ts.
  *
  *   DRY (default — reads the research and the DB read-only, writes nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/backfill-partner-source-links.ts [handle …]
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/backfill-partner-source-links.ts [handle …]
  *   WRITE (journal first):
  *     … scripts/backfill-partner-source-links.ts [handle …] --journal-dir <durable dir> --apply
  *   UNDO (only rows still holding what this run wrote):

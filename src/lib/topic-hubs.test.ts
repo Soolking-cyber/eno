@@ -97,7 +97,7 @@ describe('the generated subjects (scripts/carry-topic-hubs.mjs)', () => {
   })
 
   // ⛔ A hidden guide is "not an in-text link from another guide" (registry.ts UNLISTED_GUIDES, owner 2026-12-16). Fails when one is hidden after the
-  // last carry: rerun node scripts/carry-topic-hubs.mjs (it drops every noindex page).
+  // last carry: rerun bun scripts/carry-topic-hubs.mjs (it drops every noindex page).
   it('names no guide the owner hid', () => {
     for (const set of [hubs.en ?? {}, hubs.vi ?? {}]) {
       for (const h of Object.values(set)) for (const p of h.pages) expect(UNLISTED_GUIDES.has(p.path.split('/').pop()!), p.path).toBe(false)

@@ -1,9 +1,9 @@
 // Backfill lat/lng on itinerary stops that have none, and REPORT THE NUMBERS.
 //
 // Run (read-only by default — prints what it WOULD do and changes nothing):
-//   npx tsx --env-file=.env scripts/backfill-stop-coords.ts
+//   bun --env-file=.env scripts/backfill-stop-coords.ts
 // Then, to write:
-//   npx tsx --env-file=.env scripts/backfill-stop-coords.ts --apply
+//   bun --env-file=.env scripts/backfill-stop-coords.ts --apply
 //
 // ⚠️ .ts, NOT .mjs, and the repo already learned why: scripts/backfill-listing-rankscore.ts exists
 // because its .mjs predecessor duplicated the ranking SQL, drifted from the real formula, and

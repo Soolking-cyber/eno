@@ -148,7 +148,7 @@ if printf '%s' "$flags" | grep -qE '(^|[;&|(])[[:space:]]*'"${ENVPFX}"'git([[:sp
   cat >&2 <<'MSG'
 second-opinion guard: this command both STAGES and COMMITS in one call. The hook runs once, before
 any of it — so it hashed the index as it was BEFORE the staging step, and the receipt would certify
-content no reviewer ever saw. Run the staging command first, then `node scripts/second-opinion.mjs`,
+content no reviewer ever saw. Run the staging command first, then `bun scripts/second-opinion.mjs`,
 then commit as a separate call.
 MSG
   exit 2
@@ -299,11 +299,11 @@ if ! printf '%s\n' "$changed" | grep -qvE '^(docs/|README\.md$)'; then
   exit 0
 fi
 
-if node scripts/second-opinion.mjs --status >/dev/null 2>&1; then
+if bun scripts/second-opinion.mjs --status >/dev/null 2>&1; then
   exit 0
 fi
 
-hash=$(node -e "
+hash=$(bun -e "
   const {execFileSync}=require('child_process'), {createHash}=require('crypto');
   const d=execFileSync('git',['diff','--cached'],{encoding:'utf8',maxBuffer:67108864});
   console.log(createHash('sha256').update(d).digest('hex').slice(0,16));
@@ -315,7 +315,7 @@ SECOND-OPINION GUARD — this staged diff (${hash}) has not been reviewed.
 CLAUDE.md requires an external second opinion at BOTH plan and diff for substantive work, and
 this hook exists because that rule was skipped twice on 2026-08-03 despite being written down.
 
-Run:  node scripts/second-opinion.mjs
+Run:  bun scripts/second-opinion.mjs
 
 It dispatches agy and opus (Opus 5.5, high; codex paused 2026-09-25) IN PARALLEL against the staged diff, prints their verdicts, and
 writes .second-opinion/${hash}.json. At least TWO labs must actually answer — a reviewer that

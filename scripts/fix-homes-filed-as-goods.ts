@@ -1,9 +1,9 @@
 /**
  * Re-file homes for rent that sit under goods (A11, 2026-12-15; the rule is src/lib/home-rental-title.ts).
  *
- *   npx tsx scripts/fix-homes-filed-as-goods.ts                  # DRY RUN: prints every row it would move, writes nothing
- *   npx tsx scripts/fix-homes-filed-as-goods.ts --apply          # moves them; the old values go to a file first
- *   npx tsx scripts/fix-homes-filed-as-goods.ts --undo <file> --apply
+ *   bun scripts/fix-homes-filed-as-goods.ts                  # DRY RUN: prints every row it would move, writes nothing
+ *   bun scripts/fix-homes-filed-as-goods.ts --apply          # moves them; the old values go to a file first
+ *   bun scripts/fix-homes-filed-as-goods.ts --undo <file> --apply
  *   … --id <listing id>                                          # one listing only
  *
  * ⛔ READ THE DRY RUN BEFORE --apply: a title is the only evidence here. Each row moves to Rentals › house, apartment or room, intent

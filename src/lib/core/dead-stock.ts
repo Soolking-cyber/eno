@@ -22,7 +22,7 @@ import { CAP_POOL_TABLE } from '@/lib/secondhand-showcase'
  * ⛔ SO EVERY DELETE SAVES THE TEXT FIRST, IN THE SAME TRANSACTION: one `ListingArchive` row per batch (scripts/
  * listing-archive.mjs) — each listing's row as JSON without images, video and searchText, brotli-compressed (~170 bytes a
  * listing against ~3 photos of ~100 KB) — kept DEAD_STOCK.archiveDays and then deleted by this job. If the copy cannot be
- * written the batch is rolled back. `node scripts/listing-archive.mjs find <listing id>` reads one back. The 133,769 rows
+ * written the batch is rolled back. `bun scripts/listing-archive.mjs find <listing id>` reads one back. The 133,769 rows
  * deleted before this existed were saved from that morning's dump as one `tsv+zst` row.
  *
  * WHAT GOES: an IMPORTED row (externalId set — a partner's catalogue copy, never a listing a person posted here) SEEN

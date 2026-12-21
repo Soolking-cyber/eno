@@ -3,7 +3,7 @@
  * Owner, 2026-09-21: "start with rever unrented properties in hcmc", seller "Rever.vn", prod write ok.
  *
  * Run (DRY by default — prints what it would do and writes nothing):
- *   set -a; . ./.env; set +a; npx tsx scripts/import-rever-rentals.ts \
+ *   set -a; . ./.env; set +a; bun scripts/import-rever-rentals.ts \
  *     --src <all_rentals.json> --status <rever-status.jsonl> [--apply] [--year-min 2023] [--limit N]
  *
  * ─── WHAT THESE ROWS ARE, AND THE INVARIANTS THAT KEEP THEM HONEST ──────────────────────────

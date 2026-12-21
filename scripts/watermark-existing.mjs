@@ -3,7 +3,7 @@
 // getting purged). Re-uploads to the SAME path (upsert) so listing URLs don't
 // change. DO NOT run twice: a second pass would stamp a second mark.
 //
-// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; node scripts/watermark-existing.mjs
+// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; bun scripts/watermark-existing.mjs
 import pg from 'pg'
 import sharp from 'sharp'
 

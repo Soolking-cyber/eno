@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Native push + app-icon badge diagnostic.
  *
@@ -7,12 +7,12 @@
  * production mismatch every look identical from the app — nothing arrives, no error surfaces.
  * This tells you which one you have.
  *
- *   node scripts/push-test.mjs                 # config check only, sends nothing
- *   node scripts/push-test.mjs --send <email>  # also send a real test push + badge
+ *   bun scripts/push-test.mjs                 # config check only, sends nothing
+ *   bun scripts/push-test.mjs --send <email>  # also send a real test push + badge
  *
  * Run it in a SUBSHELL with the APNs keys from their own gitignored file (docs/apns-setup.md) — never put APNS_* in the
  * shared .env, where any dev or preview server would push to real devices:
- *   ( set -a; . ./.env; . ./.env.apns.local; set +a; node scripts/push-test.mjs )
+ *   ( set -a; . ./.env; . ./.env.apns.local; set +a; bun scripts/push-test.mjs )
  */
 import crypto from 'node:crypto'
 import http2 from 'node:http2'

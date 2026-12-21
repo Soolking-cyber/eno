@@ -8,9 +8,9 @@ import { composeDescription, parseGallery, parseSpecs } from '../src/lib/merchan
 /**
  * ENRICH THE IMPORTED BỀN LISTINGS from the merchant's own product pages.
  *
- *   npx tsx scripts/enrich-ben.ts                 · dry run, prints what would change
- *   npx tsx scripts/enrich-ben.ts --apply         · writes
- *   npx tsx scripts/enrich-ben.ts --limit 5       · first N listings
+ *   bun scripts/enrich-ben.ts                 · dry run, prints what would change
+ *   bun scripts/enrich-ben.ts --apply         · writes
+ *   bun scripts/enrich-ben.ts --limit 5       · first N listings
  *
  * The AccessTrade datafeed gives ONE image and a `desc` that is a copy of the product name, so the
  * 258 imported rows landed with a single photo and a description that repeats the title. The

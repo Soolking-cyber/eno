@@ -10,7 +10,7 @@
 //   2. DEDUPE   — if the seller already has a handle, drop the profile's.
 // Individuals with no storefront keep their personal handle untouched.
 //
-// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; node scripts/consolidate-handles.mjs
+// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; bun scripts/consolidate-handles.mjs
 import pg from 'pg'
 
 async function main() {

@@ -2,7 +2,7 @@
 // (Prisma doesn't know the Supabase `auth` schema). IDEMPOTENT — safe to re-run,
 // and MUST be re-applied after any `prisma migrate reset` (db push leaves it intact).
 //
-// Run:  set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; node scripts/profile-auth-fk.mjs
+// Run:  set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; bun scripts/profile-auth-fk.mjs
 
 import pg from 'pg'
 

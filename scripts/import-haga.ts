@@ -4,7 +4,7 @@
  * around it, after scripts/import-housing-partners.ts.
  *
  *   DRY (reads the research and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-haga.ts
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-haga.ts
  *   WRITE (journal first):
  *     … scripts/import-haga.ts --journal-dir <durable dir> --identity-gate on|off --apply
  *   --research-dir <dir>  defaults to ~/eno-haga-partner-2026-11-25 (data.json, photos/<slug>.jpg, raw/logo/logo.png)

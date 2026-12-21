@@ -1,8 +1,8 @@
 /**
  * Write the Gemini title translations produced by retranslate-titles-gemini.ts into `Listing.title`.
  *
- *   npx tsx scripts/apply-title-translations.ts --file done.json           # DRY RUN
- *   npx tsx scripts/apply-title-translations.ts --file done.json --apply
+ *   bun scripts/apply-title-translations.ts --file done.json           # DRY RUN
+ *   bun scripts/apply-title-translations.ts --file done.json --apply
  *
  * ⛔ RUN THIS ON THE BOX, next to the database. The translation half runs on the operator's laptop
  * (that is where `agy` is), and this half must not reach across an SSH tunnel that has already
@@ -74,7 +74,7 @@ async function main() {
   console.log(samples.join('\n'))
   console.log(`\n${APPLY ? 'APPLIED' : 'DRY RUN'}: ${written} titles ${APPLY ? 'updated' : 'would be updated'}`)
   console.log(`  ${identical} already correct, ${moved} changed underneath us (skipped), ${missing} no longer exist`)
-  if (APPLY) console.log('\nNEXT: node scripts/purge-isr-listings.mjs   (PDP titles are baked into ISR pages)')
+  if (APPLY) console.log('\nNEXT: bun scripts/purge-isr-listings.mjs   (PDP titles are baked into ISR pages)')
   await db.$disconnect()
 }
 

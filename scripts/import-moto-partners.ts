@@ -5,7 +5,7 @@
  * What is written and why: src/lib/moto-partners.ts. This file is the I/O around it, after scripts/import-car-partners.ts.
  *
  *   DRY (reads the research and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-moto-partners.ts all
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-moto-partners.ts all
  *   WRITE (journal first):
  *     … scripts/import-moto-partners.ts <theextramile|saigonscootercentre|himoto|all> --journal-dir <durable dir> --identity-gate on|off --apply
  *   REFRESH (text + price only, on rows nobody edited since import — refreshUnedited below):

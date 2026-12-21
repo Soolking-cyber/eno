@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Hà Nội's districts (owner, 2026-10-28): the teacher area caps 40 → 60 on an EXISTING database ──
 //
-//   set -a; . ./.env; set +a; node scripts/teacher-cover-zalo-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/teacher-cover-zalo-ddl.mjs
 //
 // ⛔ RUN ON PRODUCTION BEFORE THE DEPLOY. The app caps a teacher's teach areas and cover areas at 60 since Hà Nội's 12
 // districts joined the place list (places.ts MAX_TEACH_AREAS, cover.ts COVER_LIMITS.areas — COVER_AREAS is 48), and
@@ -95,7 +95,7 @@ export async function run(client, log = console.log) {
   }
 }
 
-// Run only when executed (`node scripts/teacher-cover-zalo-ddl.mjs`), never when the test imports it.
+// Run only when executed (`bun scripts/teacher-cover-zalo-ddl.mjs`), never when the test imports it.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const url = process.env.DIRECT_URL || process.env.DATABASE_URL
   if (!url) {

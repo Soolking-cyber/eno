@@ -44,7 +44,7 @@ fg = fg.replace('<g class="fx">', '<g transform="translate(87.04 87.04) scale(0.
 open('assets/icon-foreground.svg', 'w', encoding='utf-8').write(fg)
 PY
 # ⚠️ FLAT=1 — every raster is crisp; the shadow filter only exists for the web SVG at ≥160px.
-r() { FLAT=1 node scripts/render-brand-icon.mjs "$1" "$2" "$3" >/dev/null; }
+r() { FLAT=1 bun scripts/render-brand-icon.mjs "$1" "$2" "$3" >/dev/null; }
 for s in 16 32 48 96 120 192 240 360 512; do r "$ROUNDED" "$TMP/r$s.png" "$s"; done
 for s in 180 512 1024; do r "$SQUARE" "$TMP/s$s.png" "$s"; done
 # ⛔ NO ALPHA CHANNEL ON THE STORE ICONS. Chromium's screenshot encoder writes RGBA even when every
@@ -63,7 +63,7 @@ cp "$TMP/r192.png"  src/app/icon2.png
 # Safari < 16.4, from the 192 render. It is served as-is — the optimizer no longer reads public/
 # files (src/lib/image-loader.ts `servedAsIs`) — so this is the only place it gets sized.
 # ⚠️ CHANGED BYTES → BUMP `?v=` IN install-hint.tsx (src/lib/asset-stamps.test.ts prints the value).
-node -e "const i=require('sharp')(process.argv[1]).resize(120,120,{kernel:'lanczos3'});Promise.all([i.clone().avif({quality:50,effort:9}).toFile('public/brand/app-icon-120.avif'),i.clone().webp({quality:60,effort:6,alphaQuality:100}).toFile('public/brand/app-icon-120.webp')]).catch(e=>{console.error(e);process.exit(1)})" "$TMP/r192.png"
+bun -e "const i=require('sharp')(process.argv[1]).resize(120,120,{kernel:'lanczos3'});Promise.all([i.clone().avif({quality:50,effort:9}).toFile('public/brand/app-icon-120.avif'),i.clone().webp({quality:60,effort:6,alphaQuality:100}).toFile('public/brand/app-icon-120.webp')]).catch(e=>{console.error(e);process.exit(1)})" "$TMP/r192.png"
 cp "$TMP/r512.png"  public/icon-512.png
 cp "$TMP/s512.png"  public/icon-maskable-512.png
 cp "$TMP/s1024.png" apps/ios/Eno/Assets.xcassets/AppIcon.appiconset/icon-1024.png
@@ -80,7 +80,7 @@ cp "$TMP/r360.png" apps/ios/Eno/Assets.xcassets/LaunchMark.imageset/launch-mark@
 # of the launcher tile instead of the ~61% it has on iOS and in the store icon, and the inset layers came out at 192px
 # where xxxhdpi needs 432. So: no inset, full 108dp layers at their true density sizes, Chromium-rendered like the rest.
 ADAPTIVE=android/app/src/main/res/mipmap-anydpi-v26
-npx capacitor-assets generate --android --iconBackgroundColor '#0A66C2' --iconBackgroundColorDark '#0A66C2' >/dev/null
+bunx capacitor-assets generate --android --iconBackgroundColor '#0A66C2' --iconBackgroundColorDark '#0A66C2' >/dev/null
 for d in ldpi:81 mdpi:108 hdpi:162 xhdpi:216 xxhdpi:324 xxxhdpi:432; do
   name="${d%%:*}"; px="${d##*:}"
   r assets/icon-background.svg "android/app/src/main/res/mipmap-$name/ic_launcher_background.png" "$px"

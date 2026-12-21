@@ -1,11 +1,11 @@
 /**
  * GRANT OR REVOKE THE OFFICIAL-PARTNER BADGE, BY STOREFRONT HANDLE.
  *
- *   node --env-file=.env scripts/set-official-partner.mjs vietkite            # dry run
- *   node --env-file=.env scripts/set-official-partner.mjs vietkite --apply
- *   node --env-file=.env scripts/set-official-partner.mjs vietkite --off --apply
- *   node --env-file=.env scripts/set-official-partner.mjs --name "Di Động Việt" --apply
- *   node --env-file=.env scripts/set-official-partner.mjs cmtsev0f2000b9zq41nbihmvl --apply
+ *   bun --env-file=.env scripts/set-official-partner.mjs vietkite            # dry run
+ *   bun --env-file=.env scripts/set-official-partner.mjs vietkite --apply
+ *   bun --env-file=.env scripts/set-official-partner.mjs vietkite --off --apply
+ *   bun --env-file=.env scripts/set-official-partner.mjs --name "Di Động Việt" --apply
+ *   bun --env-file=.env scripts/set-official-partner.mjs cmtsev0f2000b9zq41nbihmvl --apply
  *
  * ⚠️ A HANDLE IS NOT THE ONLY WAY TO NAME A STOREFRONT, AND REQUIRING ONE BLOCKED REAL WORK. This
  * looked up `"Handle" h on h."sellerId" = s.id` and nothing else, so it could not reach a seller
@@ -48,7 +48,7 @@ const byName = nameIdx >= 0 ? args[nameIdx + 1] : undefined
 const handle = args.find((a, i) => !a.startsWith('--') && !(nameIdx >= 0 && i === nameIdx + 1))
 
 if (!handle && !byName) {
-  console.error('Usage: node --env-file=.env scripts/set-official-partner.mjs <handle|sellerId> | --name "<storefront name>" [--off] [--apply] [--republish-phone]')
+  console.error('Usage: bun --env-file=.env scripts/set-official-partner.mjs <handle|sellerId> | --name "<storefront name>" [--off] [--apply] [--republish-phone]')
   process.exit(1)
 }
 const DB = process.env.DIRECT_URL

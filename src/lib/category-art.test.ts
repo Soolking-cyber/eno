@@ -74,7 +74,7 @@ describe('the generated files exist and match the manifest', () => {
     for (const slug of CATEGORY_ART_SLUGS) {
       const path = categoryArtPath(slug, state)
       expect(path).toBe(`/icons/${state}/${slug}.svg`)
-      // Re-run `npm run icons` if this fails.
+      // Re-run `bun run icons` if this fails.
       expect(existsSync(join(ICONS, state, `${slug}.svg`)), `missing ${state}/${slug}.svg`).toBe(true)
     }
   })

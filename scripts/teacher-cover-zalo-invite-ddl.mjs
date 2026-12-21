@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── The one-time "Zalo for urgent cover" message (owner, 2026-10-29: "go"): TeacherPrivate.coverZaloInvitedAt ──────────
 //
-//   set -a; . ./.env; set +a; node scripts/teacher-cover-zalo-invite-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/teacher-cover-zalo-invite-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // ⛔ RUN ON PRODUCTION BEFORE THE DEPLOY THAT DECLARES IT. Prisma selects every scalar column it knows, so the new revision

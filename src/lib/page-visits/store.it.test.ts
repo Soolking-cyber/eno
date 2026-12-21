@@ -3,8 +3,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 /**
  * page_visits on a REAL Postgres, through the app's own database client: the unit tests fake it, and the flush's statement only proves itself here.
  *
- *   createdb eno_pv_it && DIRECT_URL=postgresql:///eno_pv_it node scripts/page-visits-ddl.mjs   # NOLOGIN anon/authenticated/service_role first
- *   PV_IT_DATABASE_URL=postgresql://…/eno_pv_it npx vitest run src/lib/page-visits/store.it.test.ts
+ *   createdb eno_pv_it && DIRECT_URL=postgresql:///eno_pv_it bun scripts/page-visits-ddl.mjs   # NOLOGIN anon/authenticated/service_role first
+ *   PV_IT_DATABASE_URL=postgresql://…/eno_pv_it bunx --bun vitest run src/lib/page-visits/store.it.test.ts
  *
  * ⛔ Guarded by the database's name (src/lib/rum/store.it.test.ts says why): skipped unless the URL names a `*_it` database.
  */

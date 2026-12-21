@@ -2,7 +2,7 @@
 // when it last ran. ADDITIVE: two new tables, the first's FK cascades with the listing, row level security on and anon/authenticated revoked (sb.eno.vn exposes every
 // public table to PostgREST otherwise). Not in schema.prisma: read and written by raw SQL only.
 // Run BEFORE the deploy that carries the job:
-//   set -a; . ./.env; set +a; node scripts/dead-stock-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/dead-stock-ddl.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

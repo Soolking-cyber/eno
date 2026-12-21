@@ -2,11 +2,11 @@
  * Vietnam's mobile carriers as partner storefronts, with their eSIM and their plans as listings under
  * Services › eSIM. Every listing links OUT to the carrier's own page; eno.vn sells nothing here.
  *
- *   npx tsx scripts/import-esim.ts                        # DRY RUN — validates, fetches every image, writes nothing
- *   npx tsx scripts/import-esim.ts --carrier viettel      # one carrier
- *   npx tsx scripts/import-esim.ts --apply                # performs the writes
- *   npx tsx scripts/import-esim.ts --apply --reimage      # also re-host photos of listings that already have them
- *   npx tsx scripts/import-esim.ts --asset-dir <dir>      # local copies for images a script cannot fetch (see fetchImage)
+ *   bun scripts/import-esim.ts                        # DRY RUN — validates, fetches every image, writes nothing
+ *   bun scripts/import-esim.ts --carrier viettel      # one carrier
+ *   bun scripts/import-esim.ts --apply                # performs the writes
+ *   bun scripts/import-esim.ts --apply --reimage      # also re-host photos of listings that already have them
+ *   bun scripts/import-esim.ts --asset-dir <dir>      # local copies for images a script cannot fetch (see fetchImage)
  *
  * Data: data/esim-carriers.json — every price, allowance and link was read off the carrier's OFFICIAL
  * site on `checkedOn` and re-checked by a second, independent pass (`sourceUrl` on every offer and
@@ -450,7 +450,7 @@ async function main() {
       data: { name: c.sellerName, bio: c.bioEn, location: 'Việt Nam', avatarColor: c.brandColor, officialPartner: false, verified: false, rating: 0, reviewCount: 0 },
       select: { id: true, name: true, ownerId: true, phone: true, trustScore: true, avatarUrl: true, bio: true },
     })
-    if (!seller.avatarUrl) avatarCommands.push(`npx tsx scripts/set-partner-avatar.ts --seller ${JSON.stringify(seller.name)} --logo ${JSON.stringify(c.logoUrl)} --apply`)
+    if (!seller.avatarUrl) avatarCommands.push(`bun scripts/set-partner-avatar.ts --seller ${JSON.stringify(seller.name)} --logo ${JSON.stringify(c.logoUrl)} --apply`)
 
     // Filled only AFTER a row's upsert succeeds: a row skipped on a failed upload is still live at its
     // old price, and the report below must say so (a reviewer's catch).

@@ -11,7 +11,7 @@ import { buildSearchText } from '../src/lib/fold'
 // rebuilds searchText (it embeds brand+model), creates any missing Brand rows,
 // and recomputes Brand.listingCount. Non-destructive outside vehicles.
 //
-// Run: set -a; . ./.env; set +a; npx tsx scripts/fix-vehicle-brands.ts
+// Run: set -a; . ./.env; set +a; bun scripts/fix-vehicle-brands.ts
 // After: re-run vertex backfill (search docs embed brand/model).
 // ─────────────────────────────────────────────────────────────────────────────
 

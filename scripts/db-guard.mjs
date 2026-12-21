@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * REFUSES THE SCHEMA COMMANDS THAT DESTROY THIS DATABASE.
  *
@@ -21,7 +21,7 @@
  * ⚠️ THE SAFE FLOW IS NOT "THE SAME THING, CAREFULLY". It generates the SQL, has a human read it,
  * and applies only the additive statements. It is spelled out below and in CLAUDE.md.
  *
- * ⚠️ THE DDL HALF OF `db:setup` WAS NEVER THE PROBLEM AND IS STILL AVAILABLE as `npm run db:ddl`.
+ * ⚠️ THE DDL HALF OF `db:setup` WAS NEVER THE PROBLEM AND IS STILL AVAILABLE as `bun run db:ddl`.
  * `db:setup` was `prisma db push && <five DDL scripts>`; only the prefix was destructive. Those
  * scripts re-apply the realtime triggers, unique indexes, rate-limiter functions and compliance
  * objects that Prisma does not manage, and they are exactly what an operator needs after a restore.
@@ -57,7 +57,7 @@ console.error(`
 
     1. Drop BOTH cross-schema FKs (profile_auth_fk, visa_applications_user_id_fkey).
        Prisma cannot introspect past either, and there are TWO, not one.
-    2. npx prisma migrate diff --from-config-datasource \\
+    2. bunx prisma migrate diff --from-config-datasource \\
          --to-schema prisma/schema.prisma --script
     3. READ the output. Keep ADD COLUMN / CREATE TABLE / CREATE INDEX / ADD CONSTRAINT.
        ⚠️ A Prisma ALTER TABLE is MULTI-CLAUSE — how a statement STARTS proves nothing
@@ -65,7 +65,7 @@ console.error(`
        ⚠️ A CREATE INDEX on an EXISTING table stays OUT of the transaction: plain, it
        blocks every write while it builds. Run it alone as CREATE INDEX CONCURRENTLY.
     4. Apply with psql -v ON_ERROR_STOP=1 inside BEGIN/COMMIT, restore both FKs, then
-       run \`npm run db:ddl\`, then \`npx prisma generate\`.
+       run \`bun run db:ddl\`, then \`bunx prisma generate\`.
     5. Migrate the DB BEFORE deploying. Prisma selects every scalar column, so a new
        revision against an old schema throws 42703 on any unscoped query.
 
@@ -75,12 +75,12 @@ console.error(`
   indexes, rate-limiter functions, compliance objects) — that half was never
   destructive and is now its own command:
 
-    npm run db:ddl
+    bun run db:ddl
 
   To override anyway, having read the generated SQL:
-    macOS / Linux   ${OVERRIDE}=yes-drop-18-tables npm run ${cmd}
-    PowerShell      $env:${OVERRIDE}='yes-drop-18-tables'; npm run ${cmd}
-    cmd.exe         set ${OVERRIDE}=yes-drop-18-tables && npm run ${cmd}
+    macOS / Linux   ${OVERRIDE}=yes-drop-18-tables bun run ${cmd}
+    PowerShell      $env:${OVERRIDE}='yes-drop-18-tables'; bun run ${cmd}
+    cmd.exe         set ${OVERRIDE}=yes-drop-18-tables && bun run ${cmd}
 ────────────────────────────────────────────────────────────────────────────────
 `)
 process.exit(1)

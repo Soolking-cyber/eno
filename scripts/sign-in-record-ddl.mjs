@@ -1,6 +1,6 @@
 // Sign-in records DDL (2026-12-13) — the NEW table behind src/lib/sign-in-record.ts.
-//   set -a; . ./.env; set +a; node scripts/sign-in-record-ddl.mjs           # apply
-//   set -a; . ./.env; set +a; node scripts/sign-in-record-ddl.mjs --check   # read-only
+//   set -a; . ./.env; set +a; bun scripts/sign-in-record-ddl.mjs           # apply
+//   set -a; . ./.env; set +a; bun scripts/sign-in-record-ddl.mjs --check   # read-only
 // ⛔ NEW TABLE ONLY, additive, idempotent, one transaction. Run BEFORE the deploy that carries src/lib/sign-in-record.ts (it writes by default).
 // ⛔ PERSONAL DATA (an account and its IP address): REVOKE ALL from the API roles AND RLS on with no policy — the app reads and writes it
 //    through Prisma only. `profile_id` has no foreign key ON PURPOSE: the row must outlive the account (Decree 333/2026 Art 16.6(c)).

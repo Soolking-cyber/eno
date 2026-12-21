@@ -2,9 +2,9 @@
  * THE TEACH SHARE CARDS ON DISK, TO LOOK AT (src/lib/teach-guides/share-cards.ts) — drawn by the route itself, the GET
  * the build calls, so what you see is what eno.vn serves. Writes nothing but PNGs into <out-dir>; no database, no server.
  *
- *   npx tsx scripts/teach-cards-preview.ts <out-dir>                 # the samples, in every shape
- *   npx tsx scripts/teach-cards-preview.ts <out-dir> <slug|hub> …    # those pages' cards
- *   npx tsx scripts/teach-cards-preview.ts <out-dir> --all           # every card the build renders
+ *   bun scripts/teach-cards-preview.ts <out-dir>                 # the samples, in every shape
+ *   bun scripts/teach-cards-preview.ts <out-dir> <slug|hub> …    # those pages' cards
+ *   bun scripts/teach-cards-preview.ts <out-dir> --all           # every card the build renders
  *
  * The samples are the cards the layout was tuned on: the longest and the shortest names (ties included), the hub, and the
  * work-permit and salary guides. Each line printed is a card's file, its title size and lines, and `fits` (share-cards.ts
@@ -15,7 +15,7 @@ import { join, resolve } from 'node:path'
 
 async function main() {
   const [outArg, ...rest] = process.argv.slice(2)
-  if (!outArg) throw new Error('usage: npx tsx scripts/teach-cards-preview.ts <out-dir> [<slug|hub> … | --all]')
+  if (!outArg) throw new Error('usage: bun scripts/teach-cards-preview.ts <out-dir> [<slug|hub> … | --all]')
   // The edition is read once, at import: the cards exist on the marketplace only.
   process.env.NEXT_PUBLIC_ENO_EDITION = 'marketplace'
   const { TEACH_GUIDES } = await import('../src/lib/teach-guides/registry')

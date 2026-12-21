@@ -7,7 +7,7 @@
  * TWO STAGES, PHOTOS FIRST. Both DRY by default; `--apply` writes.
  *
  *   # 1. re-host the selected LOCAL photos into our bucket, recording each in a manifest
- *   set -a; . ./.env; set +a; npx tsx scripts/import-vehicle-rentals.ts --stage photos \
+ *   set -a; . ./.env; set +a; bun scripts/import-vehicle-rentals.ts --stage photos \
  *     --mioto ~/mioto_rentals_vn --bonbon ~/bonboncar_rentals_vn --bikes ~/motorbike_rentals_vn \
  *     --manifest ~/eno-import-journals/vehicle-photos.jsonl [--apply] [--limit N] [--only mioto,janmotorbike]
  *   # 2. upsert the rows — only those whose EVERY selected photo is in the manifest

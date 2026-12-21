@@ -16,10 +16,10 @@
  * of stock was still advertised there. Both are scanned and reported separately; the journal keeps
  * each row's prior status, and --rollback restores it.
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/hide-ad-banned.ts                       # DRY RUN (default)
- *   …                         npx tsx scripts/hide-ad-banned.ts --list                # every flagged row, not 5 per rule
- *   …                         npx tsx scripts/hide-ad-banned.ts --apply               # hide every 'ban' row
- *   …                         npx tsx scripts/hide-ad-banned.ts --rollback scripts/journals/hide-ad-banned-<ts>.json [--apply]
+ *   set -a; . ./.env; set +a; bun scripts/hide-ad-banned.ts                       # DRY RUN (default)
+ *   …                         bun scripts/hide-ad-banned.ts --list                # every flagged row, not 5 per rule
+ *   …                         bun scripts/hide-ad-banned.ts --apply               # hide every 'ban' row
+ *   …                         bun scripts/hide-ad-banned.ts --rollback scripts/journals/hide-ad-banned-<ts>.json [--apply]
  *   (--rollback also restores an importer's scripts/journals/import-hide-<importer>-<ts>.json — the
  *    rows its content screen hid, src/lib/import-screen.ts)
  *
@@ -48,7 +48,7 @@
  * by mistake. Only --apply connects read-write.
  *
  * ⚠️ AFTER --apply, PURGE THE BAKED PAGES: a PDP is ISR-cached for up to 30 days and a status change
- * made outside the app purges nothing. Run `node scripts/purge-isr-listings.mjs` (route-wide
+ * made outside the app purges nothing. Run `bun scripts/purge-isr-listings.mjs` (route-wide
  * tombstone) — the script prints the reminder.
  */
 import { enoRunPartnerWhere } from '../src/lib/eno-run-partners'
@@ -96,7 +96,7 @@ async function rollback(path: string) {
   console.log(`  ${r.total - r.unstamped - r.restorable.length} changed since (no longer hidden, touched by a later write, or under a later compliance decision) → LEFT ALONE`)
   if (r.unstamped) console.log(`  ${r.unstamped} journal row(s) carry no updatedAt stamp → never restored automatically`)
   if (!APPLY) { console.log('\nDRY RUN — nothing written. Re-run with --apply to restore.'); return }
-  console.log(`\nRESTORED ${r.restored.length} rows. Purge the baked pages: node scripts/purge-isr-listings.mjs`)
+  console.log(`\nRESTORED ${r.restored.length} rows. Purge the baked pages: bun scripts/purge-isr-listings.mjs`)
 }
 
 async function scan() {
@@ -180,8 +180,8 @@ async function scan() {
   if (!out.journal) { console.log('\nnothing to hide — every flagged row left active|sold since the scan.'); return }
   console.log(`\njournal written: ${journalPath} (${out.journaled} rows)`)
   console.log(`HIDDEN ${out.hidden.length} of ${totalBan} (a row no longer live, or changed between the snapshot and the write, is skipped).`)
-  console.log(`ROLLBACK: npx tsx scripts/hide-ad-banned.ts --rollback ${journalPath} --apply`)
-  console.log('NEXT: purge the baked PDPs — node scripts/purge-isr-listings.mjs')
+  console.log(`ROLLBACK: bun scripts/hide-ad-banned.ts --rollback ${journalPath} --apply`)
+  console.log('NEXT: purge the baked PDPs — bun scripts/purge-isr-listings.mjs')
 }
 
 ;(ROLLBACK ? rollback(ROLLBACK) : scan())

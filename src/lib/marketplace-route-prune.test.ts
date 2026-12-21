@@ -39,7 +39,7 @@ function fixture(): string {
   return d
 }
 const run = (cwd: string, args: string[], env: Record<string, string> = {}) =>
-  spawnSync('node', ['scripts/marketplace-route-prune.mjs', ...args], { cwd, encoding: 'utf8', env: { ...process.env, ...env } })
+  spawnSync('bun', ['scripts/marketplace-route-prune.mjs', ...args], { cwd, encoding: 'utf8', env: { ...process.env, ...env } })
 
 describe('marketplace route prune · this repository', () => {
   it('the listed directories are deletable from the marketplace build', () => {
@@ -213,9 +213,9 @@ describe('marketplace route prune · refuses what would change eno.vn or break i
 
 describe('marketplace route prune · wired into the image build', () => {
   const dockerfile = readFileSync(join(ROOT, 'Dockerfile'), 'utf8')
-  it('runs before `npm run build`, for the marketplace only, and fails the layer on refusal', () => {
-    const prune = dockerfile.indexOf('node scripts/marketplace-route-prune.mjs --delete || exit 1')
-    const build = dockerfile.indexOf('npm run build &&', prune)
+  it('runs before `bun run build`, for the marketplace only, and fails the layer on refusal', () => {
+    const prune = dockerfile.indexOf('bun scripts/marketplace-route-prune.mjs --delete || exit 1')
+    const build = dockerfile.indexOf('bun run build &&', prune)
     expect(prune).toBeGreaterThan(-1)
     expect(build).toBeGreaterThan(prune)
     expect(dockerfile.slice(prune - 220, prune)).toMatch(/"\$NEXT_PUBLIC_ENO_EDITION" = "marketplace"/)

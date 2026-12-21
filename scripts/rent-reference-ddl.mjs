@@ -1,6 +1,6 @@
 // Rent reference asset DDL (task 21, 2026-12-13) — TWO new tables behind the dated district x bedroom comparison.
-//   set -a; . ./.env; set +a; node scripts/rent-reference-ddl.mjs           # apply
-//   set -a; . ./.env; set +a; node scripts/rent-reference-ddl.mjs --check   # read-only
+//   set -a; . ./.env; set +a; bun scripts/rent-reference-ddl.mjs           # apply
+//   set -a; . ./.env; set +a; bun scripts/rent-reference-ddl.mjs --check   # read-only
 // ⛔ NEW TABLES ONLY, additive, idempotent, one transaction. Both are append-only (trigger refuses UPDATE/DELETE): a revision's aggregate
 //    never changes after it is stored, and the approval record is also the correction history.
 // ⛔ NO PERSONAL DATA: aggregates of groups of >= 10 listings (no ids, sellers or addresses) and the approver's staff email. RLS on, no policy.

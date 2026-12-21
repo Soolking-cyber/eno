@@ -3,7 +3,7 @@
  * Owner, 2026-09-21: "also add batdonsan listings".
  *
  * Run (DRY by default — a read-only database session):
- *   set -a; . ./.env; set +a; npx tsx scripts/import-batdongsan-rentals.ts --src <all_rentals.json> [--apply]
+ *   set -a; . ./.env; set +a; bun scripts/import-batdongsan-rentals.ts --src <all_rentals.json> [--apply]
  *     [--max-age-days 7 --previous <the archived earlier all_rentals.json>] [--subcat apartment-rental | house-rental | …]
  *     [--fresh-out <fresh set.json> [--crawl-log <all_rentals.crawl.json>]] [--journal-dir <durable dir>]
  *

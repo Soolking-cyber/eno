@@ -2,9 +2,9 @@
  * Make every active listing TITLE bilingual — English in `title`, Vietnamese in `titleVi` — with the
  * Google Cloud Translation API, across every seller in one pass.
  *
- *   npx tsx scripts/translate-titles-google.ts                  # DRY RUN: counts + cost, no API calls
- *   npx tsx scripts/translate-titles-google.ts --sample 10      # translate 10 of each direction, print, write nothing
- *   npx tsx scripts/translate-titles-google.ts --apply          # do it
+ *   bun scripts/translate-titles-google.ts                  # DRY RUN: counts + cost, no API calls
+ *   bun scripts/translate-titles-google.ts --sample 10      # translate 10 of each direction, print, write nothing
+ *   bun scripts/translate-titles-google.ts --apply          # do it
  *
  * Owner, 2026-09-15, about "Miếng dán camera iPhone 18 Pro/ iPhone 18 Pro Max Titanshield Mipow
  * IRONBULL BJ18A-RD" still showing in Vietnamese: "use google translate api … to have all in

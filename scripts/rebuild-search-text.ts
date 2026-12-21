@@ -1,9 +1,9 @@
 /**
  * Rebuild `Listing.searchText` for listings that were written straight to the database.
  *
- *   npx tsx scripts/rebuild-search-text.ts --seller CellphoneS            # DRY RUN
- *   npx tsx scripts/rebuild-search-text.ts --seller CellphoneS --apply
- *   npx tsx scripts/rebuild-search-text.ts --all --apply
+ *   bun scripts/rebuild-search-text.ts --seller CellphoneS            # DRY RUN
+ *   bun scripts/rebuild-search-text.ts --seller CellphoneS --apply
+ *   bun scripts/rebuild-search-text.ts --all --apply
  *
  * ⛔ WHY THIS EXISTS. `searchText` is a folded blob that feed-query.ts matches every keyword
  * search against (`searchText LIKE '%term%'`, GIN-trigram indexed) and it is built in

@@ -1,8 +1,8 @@
 /**
  * Pin every partner's listings to that partner's office, and record the address on the storefront.
  *
- *   npx tsx scripts/pin-partner-offices.ts            # DRY RUN
- *   npx tsx scripts/pin-partner-offices.ts --apply
+ *   bun scripts/pin-partner-offices.ts            # DRY RUN
+ *   bun scripts/pin-partner-offices.ts --apply
  *
  * ⛔ THEY WERE AT (0, 0) — NULL ISLAND, open ocean off Ghana (owner asked for the office address,
  * 2026-08-24; the zeroes were found while checking). `hasRealCoords()` rejects (0,0) precisely so

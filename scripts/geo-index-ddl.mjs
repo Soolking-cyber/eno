@@ -2,7 +2,7 @@
 // success); the note at the end says where the index went. Everything above that note is history.
 // ONE ADDITIVE INDEX for the map's radius search. IDEMPOTENT — safe to re-run.
 //
-// Run:  node scripts/geo-index-ddl.mjs
+// Run:  bun scripts/geo-index-ddl.mjs
 //       (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // WHY. `src/lib/geo-radius.ts` answers "search this area" with a lat/lng BOUNDING BOX — two range
@@ -43,5 +43,5 @@
 // (… AND verified AND status = 'active') in scripts/listing-index-diet-ddl.mjs, which also DROPS Listing_lat_lng_idx.
 // Running the old body would rebuild a full index over 141k rows to serve 2k live ones — so this file now does nothing
 // but say where the index lives. The history above stays because it explains WHY the index exists.
-console.error('Listing_lat_lng_idx is superseded by Listing_live_lat_lng_idx: node scripts/listing-index-diet-ddl.mjs --phase=create')
+console.error('Listing_lat_lng_idx is superseded by Listing_live_lat_lng_idx: bun scripts/listing-index-diet-ddl.mjs --phase=create')
 process.exitCode = 1

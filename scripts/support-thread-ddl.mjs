@@ -1,7 +1,7 @@
 // Support-thread DDL — lets a Conversation exist WITHOUT a listing, so "message support" is a real
 // thread in /messages rather than a form. Idempotent; re-run any time.
 //
-//   set -a; . ./.env; set +a; node scripts/support-thread-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/support-thread-ddl.mjs
 //
 // ⛔ WIDENING ONLY. The single schema change is `ALTER COLUMN "listingId" DROP NOT NULL`, which
 // admits values the column previously rejected and invalidates no existing row — every conversation

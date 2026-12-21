@@ -1,10 +1,10 @@
 /**
  * Re-file imported listings whose placement predates a taxonomy rule change.
  *
- *   npx tsx scripts/resort-placement.ts                     # DRY RUN — the full transition table
- *   npx tsx scripts/resort-placement.ts --apply
- *   npx tsx scripts/resort-placement.ts --only electronics/cameras     # one source shelf
- *   npx tsx scripts/resort-placement.ts --restore data/resort-placement-snapshot-….jsonl
+ *   bun scripts/resort-placement.ts                     # DRY RUN — the full transition table
+ *   bun scripts/resort-placement.ts --apply
+ *   bun scripts/resort-placement.ts --only electronics/cameras     # one source shelf
+ *   bun scripts/resort-placement.ts --restore data/resort-placement-snapshot-….jsonl
  *
  * ⛔ THIS EXISTS BECAUSE `refreshPlacement` PINS A ROW ONCE IT HAS A SUBCATEGORY. That is correct
  * for the importer — a nightly feed must not undo a deliberate re-file — but it means a RULE FIX
@@ -298,7 +298,7 @@ async function main() {
   }
   console.log('\ndone.')
   console.log('⚠️ TWO THINGS ARE NOW STALE AND NEITHER FIXES ITSELF:')
-  console.log('   1. specs — re-run `npx tsx scripts/enrich-electronics.ts --seller <Seller.id>` for the new placements;')
+  console.log('   1. specs — re-run `bun scripts/enrich-electronics.ts --seller <Seller.id>` for the new placements;')
   console.log('   2. ISR — the category pages still serve the OLD shelf contents. Purge via')
   console.log('      revalidatePublicPath() (CLAUDE.md: a bare revalidatePath purges nothing under')
   console.log('      src/app/[lang]), then purge Cloudflare by tags eno-html,eno-public — purge-by-URL')

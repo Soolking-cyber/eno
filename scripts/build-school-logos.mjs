@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Turn the reviewed logo captures (scripts/harvest-school-logos.mjs) into the tiles /schools shows.
  *
- *   node scripts/build-school-logos.mjs [--from ~/eno-school-logos] [--sheet <out.png>]
+ *   bun scripts/build-school-logos.mjs [--from ~/eno-school-logos] [--sheet <out.png>]
  *
  * Each logo is trimmed to its ink and centred on a 2:1 tile filled with the colour it was captured on
  * (white when it had none), then written twice as WebP: <slug>.webp at 240×120 for the list rows and

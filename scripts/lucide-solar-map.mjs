@@ -14,7 +14,7 @@
  * no bird, no hammer, no tent, no fingerprint, no spinner. Each of those resolves to the nearest
  * mark that still reads correctly at 16-24px rather than to nothing.
  *
- * Regenerate the shim after editing: `npm run icons`.
+ * Regenerate the shim after editing: `bun run icons`.
  */
 export const LUCIDE_TO_SOLAR = {
   AlertCircle: 'danger-circle',

@@ -4,7 +4,7 @@
 // Same hash scheme as src/lib/translate.ts (sha1 of the EN source). Idempotent.
 // Keep in sync with TR_OVERRIDES in src/lib/i18n/glossary.ts.
 //
-// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; node scripts/seed-glossary.mjs
+// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; bun scripts/seed-glossary.mjs
 import pg from 'pg'
 import crypto from 'node:crypto'
 import { readFileSync } from 'node:fs'

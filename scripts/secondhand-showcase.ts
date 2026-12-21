@@ -3,12 +3,12 @@
  * available replace with available options have a 2nd hand run weekly to check"). The weekly run is the box timer's
  * /api/cron/secondhand-showcase; this is the same run (src/lib/secondhand-showcase-run.ts) from a Mac, over the tunnel.
  *
- *   npx tsx scripts/secondhand-showcase.ts                                   # DRY RUN — a read-only DB session
- *   npx tsx scripts/secondhand-showcase.ts --store minhtuanmobile.com        # one shop (repeatable)
- *   npx tsx scripts/secondhand-showcase.ts --retire <listingId>=<reason>     # a stated retirement (e.g. the owner's report)
- *   npx tsx scripts/secondhand-showcase.ts --keep <listingId>                # keep this row on its shelf first (while on sale)
- *   npx tsx scripts/secondhand-showcase.ts --apply                           # writes; journal under --journal-dir
- *   npx tsx scripts/secondhand-showcase.ts --rollback <journal> [--apply]    # undo a run: this CLI's journal or its
+ *   bun scripts/secondhand-showcase.ts                                   # DRY RUN — a read-only DB session
+ *   bun scripts/secondhand-showcase.ts --store minhtuanmobile.com        # one shop (repeatable)
+ *   bun scripts/secondhand-showcase.ts --retire <listingId>=<reason>     # a stated retirement (e.g. the owner's report)
+ *   bun scripts/secondhand-showcase.ts --keep <listingId>                # keep this row on its shelf first (while on sale)
+ *   bun scripts/secondhand-showcase.ts --apply                           # writes; journal under --journal-dir
+ *   bun scripts/secondhand-showcase.ts --rollback <journal> [--apply]    # undo a run: this CLI's journal or its
  *       -writes.jsonl, the box's kept answer (/var/lib/eno/cron-journals), or — when that answer was cut short — the
  *       container's log lines: docker logs eno-vn-app 2>&1 | grep '\[secondhand-showcase\] journal ' > writes.log
  *       (a log holding several runs needs --stamp '<the run's stamp>': only that run is undone)

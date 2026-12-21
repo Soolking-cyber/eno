@@ -7,8 +7,8 @@
 // nothing else. Re-running it never duplicates a row: every product is keyed on
 // `Listing.externalId` (unique per seller), so a second run UPDATES the same rows.
 //
-//   node --env-file=.env scripts/seed-visa-shop.mjs --vnd-per-usd=26100
-//   npx tsx scripts/seed-visa-shop.mjs --vnd-per-usd=26100 --dry-run   # + publish-gate self-check
+//   bun --env-file=.env scripts/seed-visa-shop.mjs --vnd-per-usd=26100
+//   bun scripts/seed-visa-shop.mjs --vnd-per-usd=26100 --dry-run   # + publish-gate self-check
 //
 // Flags
 //   --vnd-per-usd=<n> REQUIRED. Đồng per ONE dollar (≈ 26000), used to convert the USD
@@ -171,7 +171,7 @@ if (VND_PER_USD_ARG === undefined) {
     '  a wrong default does not fail, it seeds a catalogue that is quietly wrong and stays wrong.\n' +
     '  Today\'s number is 1 / rates.USD from the feed the app itself uses:\n' +
     '    curl -s https://open.er-api.com/v6/latest/VND | node -e \'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(Math.round(1/JSON.parse(s).rates.USD)))\'\n' +
-    '  Then: node --env-file=.env scripts/seed-visa-shop.mjs --vnd-per-usd=<that number>',
+    '  Then: bun --env-file=.env scripts/seed-visa-shop.mjs --vnd-per-usd=<that number>',
   )
 }
 const VND_PER_USD = Number(VND_PER_USD_ARG)
@@ -451,7 +451,7 @@ async function checkTaxonomyFacets() {
 /**
  * Run the REAL publish gate over the seeded copy — banned words, off-platform contact
  * info, phone numbers, photo count. Only possible under a TypeScript loader
- * (`npx tsx scripts/seed-visa-shop.mjs`), because publish-guard.ts imports its
+ * (`bun scripts/seed-visa-shop.mjs`), because publish-guard.ts imports its
  * neighbours without file extensions and plain Node ESM cannot resolve those. Skipped
  * — never faked — otherwise: re-implementing the gate here is exactly the kind of
  * drift this repo keeps getting bitten by.
@@ -777,7 +777,7 @@ try {
     `SELECT id, name, "nameVi" FROM "Category" WHERE slug = $1`,
     [CATEGORY_SLUG],
   )).rows[0]
-  if (!category) throw new Error(`No "${CATEGORY_SLUG}" category row — run \`npx tsx scripts/sync-categories.ts\` first.`)
+  if (!category) throw new Error(`No "${CATEGORY_SLUG}" category row — run \`bun scripts/sync-categories.ts\` first.`)
 
   // ── Listings (one per product) ─────────────────────────────────────────────────
   const seededIds = []

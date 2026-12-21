@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Fill `GeoBoundary` with every curated district outline, once.
  *
@@ -17,8 +17,8 @@
  * OSM; the route records that as `found=false` and this reports it. Re-running is safe and cheap —
  * cached areas answer from the DB without touching OSM.
  *
- *   npm run geo:warm                                    # against production
- *   BASE=http://localhost:3000 npm run geo:warm
+ *   bun run geo:warm                                    # against production
+ *   BASE=http://localhost:3000 bun run geo:warm
  *
  * ⛔ RUN IT AFTER ANY DEPLOY THAT ADDS OR RENAMES A CURATED DISTRICT, and nothing enforces that —
  * an external reviewer checked and this script is referenced by no CI job, no deploy script and no

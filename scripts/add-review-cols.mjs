@@ -6,7 +6,7 @@
 // prisma db push can't run here because of the public.Profile -> auth.users
 // cross-schema FK (Supabase-managed auth schema). Idempotent — safe to re-run.
 //
-//   set -a; . ./.env; set +a; node scripts/add-review-cols.mjs
+//   set -a; . ./.env; set +a; bun scripts/add-review-cols.mjs
 
 import pg from 'pg'
 

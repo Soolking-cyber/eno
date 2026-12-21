@@ -3,9 +3,9 @@
  * never a paid API (owner 2026-11-14: "next time use local haiku 5.5 medium for translation no paid one for imports").
  * The same job as scripts/translate-imported-listings.ts (which calls the paid Google API), for one storefront BY ID.
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/translate-imports-haiku.ts --seller-id <id>            # DRY RUN
- *   …                         npx tsx scripts/translate-imports-haiku.ts --seller-id <id> --apply    # ~10 s per 25 rows
- *   …                         npx tsx scripts/translate-imports-haiku.ts --seller-id <id> --recheck [--apply]
+ *   set -a; . ./.env; set +a; bun scripts/translate-imports-haiku.ts --seller-id <id>            # DRY RUN
+ *   …                         bun scripts/translate-imports-haiku.ts --seller-id <id> --apply    # ~10 s per 25 rows
+ *   …                         bun scripts/translate-imports-haiku.ts --seller-id <id> --recheck [--apply]
  *     --recheck: the checks below run on rows ALREADY in English (no model call) — a row that fails gets its Vietnamese
  *     back in the English slot (the next --apply re-translates it); a row that passes gets the table's lines (badges,
  *     warranty) rewritten by code. For rows an older version of this script translated. Run it only once the source is one

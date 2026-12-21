@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── _hide_secondhand_20261016: the second-hand cap's pool (2026-10-16) — the weekly showcase's only source of restores ──
 //
-//   set -a; . ./.env; set +a; node scripts/secondhand-pool-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/secondhand-pool-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // The table was made by hand with the keep-5 cap on 2026-10-16 (6,920 ids); this is its definition, for a rebuild

@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * THE TRIP DESK'S ANCHOR LISTING — one hidden, free listing that every itinerary conversation
  * hangs off.
@@ -25,8 +25,8 @@
  * Idempotent: `@@unique([sellerId, externalId])` means a second run updates rather than duplicates.
  * DRY RUN BY DEFAULT.
  *
- *   node scripts/seed-trip-desk.mjs                # plan only
- *   node scripts/seed-trip-desk.mjs --execute      # create/update the anchor
+ *   bun scripts/seed-trip-desk.mjs                # plan only
+ *   bun scripts/seed-trip-desk.mjs --execute      # create/update the anchor
  */
 import fs from 'node:fs'
 import pg from 'pg'

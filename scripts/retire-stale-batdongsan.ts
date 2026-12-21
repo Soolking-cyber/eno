@@ -3,7 +3,7 @@
  * apartments that are available, i checked couple have expired or rented out" → asked, and chose
  * "Hide them all (Recommended)", apartments only.
  *
- *   DRY (read-only session):  set -a; . ./.env; set +a; npx tsx scripts/retire-stale-batdongsan.ts
+ *   DRY (read-only session):  set -a; . ./.env; set +a; bun scripts/retire-stale-batdongsan.ts
  *   WRITE (journal first):    … scripts/retire-stale-batdongsan.ts --journal-dir <durable dir> --apply
  *
  * WHY ALL OF THEM, AND NOT "ONLY THE LET ONES": nobody can tell which are let. Every Batdongsan page
@@ -92,7 +92,7 @@ async function main() {
       done += res.count
     }
     console.log(`marked ${STALE}      ${done} of ${rows.length}`)
-    if (done) console.log('NEXT: purge cached listing pages — node scripts/purge-isr-listings.mjs (PDPs are ISR for 30 days)')
+    if (done) console.log('NEXT: purge cached listing pages — bun scripts/purge-isr-listings.mjs (PDPs are ISR for 30 days)')
   } finally {
     await db.$disconnect()
   }

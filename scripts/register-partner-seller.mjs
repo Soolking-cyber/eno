@@ -1,8 +1,8 @@
 /**
  * REGISTER A PARTNER AS A BUSINESS SELLER, WITH ITS OWN ACCOUNT AND STOREFRONT HANDLE.
  *
- *   PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs gmbr
- *   PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs gmbr --apply
+ *   PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs gmbr
+ *   PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs gmbr --apply
  *
  * Generalised from scripts/register-vietkite-seller.mjs when the SECOND partner arrived (owner,
  * 2026-08-13). That script was one company hard-coded into its own file; a third partner would have
@@ -11,7 +11,7 @@
  *
  * ⛔ EVERY PARTNER GETS ADMIN LINKS TO ITS ORIGINAL PAGES (owner, 2026-11-24: "from now on all partner shops should have
  * links for admins"). A new entry here needs its website in PARTNER_SOURCES (src/lib/partner-source-link.ts) — the test
- * there fails otherwise — and, after its import, `npx tsx scripts/backfill-partner-source-links.ts <handle> --journal-dir <durable dir> --apply`
+ * there fails otherwise — and, after its import, `bun scripts/backfill-partner-source-links.ts <handle> --journal-dir <durable dir> --apply`
  * (env from ~/eno.vn/.env; dry run first, without the last two flags).
  *
  * ⚠️ THE PASSWORD IS READ FROM THE ENVIRONMENT AND IS NEVER STORED IN THIS FILE.
@@ -35,7 +35,7 @@
  * that no automated check can establish, and because it CHANGES BEHAVIOUR (an official partner
  * shares no phone number; the contact route answers 403 partner_chat_only). Registering a seller
  * and vouching for them are two decisions, so they stay two commands:
- *     node --env-file=.env scripts/set-official-partner.mjs <handle> --apply
+ *     bun --env-file=.env scripts/set-official-partner.mjs <handle> --apply
  *
  * REVERSAL, in this order (the FKs point this way): delete the Handle row, delete the Seller row,
  * delete the Profile row, then delete the auth user in Supabase.
@@ -393,7 +393,7 @@ const ADOPT = process.argv.includes('--adopt')
 const P = PARTNERS[KEY]
 
 if (!P) {
-  console.error(`Usage: PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs <${Object.keys(PARTNERS).join('|')}> [--apply] [--adopt]`)
+  console.error(`Usage: PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs <${Object.keys(PARTNERS).join('|')}> [--apply] [--adopt]`)
   process.exit(1)
 }
 
@@ -585,7 +585,7 @@ try {
   console.log(`  userId    = ${userId}`)
   console.log(`  sellerId  = ${sellerId}`)
   console.log(`  storefront= https://eno.vn/${P.handle}`)
-  console.log(`\nNext: node --env-file=.env scripts/set-official-partner.mjs ${P.handle} --apply`)
+  console.log(`\nNext: bun --env-file=.env scripts/set-official-partner.mjs ${P.handle} --apply`)
   console.log(`⚠️ Rotate the password now — it has been through a shell environment.`)
 } catch (e) {
   await c.query('ROLLBACK').catch(() => {})

@@ -2,7 +2,7 @@
  * DELETE THE GoPLUS FIRST IMPORT'S UNMARKED PHOTO COPIES — once no listing references them.
  *
  *   DRY (read-only DB session; lists storage; deletes nothing):
- *     set -a; . ./.env; set +a; npx tsx scripts/goplus-legacy-photos.ts
+ *     set -a; . ./.env; set +a; bun scripts/goplus-legacy-photos.ts
  *   DELETE (journal first):
  *     … scripts/goplus-legacy-photos.ts --journal-dir <durable dir> --apply
  *

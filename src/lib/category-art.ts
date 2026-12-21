@@ -2,7 +2,7 @@ import { CATEGORY_ART_STAMP } from '@/generated/category-art-stamp'
 /**
  * CATEGORY ARTWORK — which top-level tiles have a Solar SVG, and where it lives.
  *
- * The files themselves are generated: `npm run icons` (scripts/gen-icons.mjs) reads the official
+ * The files themselves are generated: `bun run icons` (scripts/gen-icons.mjs) reads the official
  * Solar v2 set and writes `public/icons/rest/<slug>.svg` and `public/icons/selected/<slug>.svg`.
  * This module is the only thing a renderer needs to know about them — a slug in, a public path
  * out, `null` when there is no artwork for that slug.

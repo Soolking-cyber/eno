@@ -31,7 +31,7 @@
 -- Apply with:
 --    psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/sql/add-message-reactions.sql
 --
--- Then, from the repo:  npx prisma generate
+-- Then, from the repo:  bunx prisma generate
 -- ─────────────────────────────────────────────────────────────────────────────────────────────
 
 BEGIN;

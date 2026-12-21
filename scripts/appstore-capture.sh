@@ -5,7 +5,7 @@
 #
 #   scripts/appstore-capture.sh <simulator-udid> <path/to/App.app>
 #   → play-store-assets/ios/raw/0N-*.png + manifest.json   (gitignored, like the Play assets)
-#   then: node scripts/appstore-frames.mjs                 (captions + frame → play-store-assets/ios/en/ AND
+#   then: bun scripts/appstore-frames.mjs                 (captions + frame → play-store-assets/ios/en/ AND
 #                                                           play-store-assets/ios/en-6.3/, composed at each size)
 #
 # The App.app is a DEBUG simulator build (only Debug WebViews are inspectable):

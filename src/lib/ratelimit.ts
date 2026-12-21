@@ -9,7 +9,7 @@ import { db } from '@/lib/db'
 //   rl_cooldown_claim  — one-winner escalating cooldown (row-lock serialized)
 //   kv_get/set/del/incrby — Redis-shaped KV with TTL semantics
 // Expiry is enforced on read AND swept by pg_cron ('rl-kv-sweep', every 15 min).
-// DDL restore after a DB reset: `npm run db:setup` (scripts/rate-limit-pg.mjs).
+// DDL restore after a DB reset: `bun run db:setup` (scripts/rate-limit-pg.mjs).
 // The forum app calls the SAME functions via supabase.rpc — keep signatures in
 // sync with apps/forum/src/lib/ratelimit.ts.
 //

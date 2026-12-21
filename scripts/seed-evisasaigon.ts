@@ -5,8 +5,8 @@
  * about requirements description etc so it looks professional and trust worthy"; then "reuse hoan phi style make it super
  * simple … not much words on card itself all info on description" and "card only names service large … english primary").
  *
- *   npx tsx scripts/seed-evisasaigon.ts --assets <dir>            # DRY RUN — screens the copy, writes nothing
- *   npx tsx scripts/seed-evisasaigon.ts --assets <dir> --apply    # uploads the cards and the avatar, writes the rows
+ *   bun scripts/seed-evisasaigon.ts --assets <dir>            # DRY RUN — screens the copy, writes nothing
+ *   bun scripts/seed-evisasaigon.ts --assets <dir> --apply    # uploads the cards and the avatar, writes the rows
  *
  * <dir> holds wp.png and trc.png (1600², the service name only — the listing cover) and av.png (512², the logo on white).
  *

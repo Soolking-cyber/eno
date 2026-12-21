@@ -627,7 +627,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
   // or a preview host must still land on the eno.vn/auth/callback that's in Supabase's redirect
   // allow-list (and whose session cookies are scoped to eno.vn) — otherwise OAuth returns to a host
   // where the cookie doesn't apply and the login never sticks. Dev keeps the local origin.
-  // AUTH_USES_REQUEST_ORIGIN covers `next dev` AND `npm run preview:*` (a production build that
+  // AUTH_USES_REQUEST_ORIGIN covers `next dev` AND `bun run preview:*` (a production build that
   // opted in via NEXT_PUBLIC_LOCAL_AUTH=1) — without the second case, signing in on localhost:3100
   // bounced to https://eno.vn. src/lib/auth-origin.ts explains why the flag is explicit.
   const authOrigin = (() => {

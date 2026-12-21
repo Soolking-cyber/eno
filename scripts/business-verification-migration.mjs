@@ -6,7 +6,7 @@
 // match Prisma 7's PostgreSQL mapping exactly (verified by a clean `next build`).
 // IDEMPOTENT — safe to re-run.
 //
-// Run:  set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; node scripts/business-verification-migration.mjs
+// Run:  set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; bun scripts/business-verification-migration.mjs
 
 import pg from 'pg'
 

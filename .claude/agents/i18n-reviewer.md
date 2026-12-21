@@ -16,7 +16,7 @@ You review eno.vn changes for the bilingual contract. eno.vn serves **expats and
 
 **2. The Vietnamese must be natural, not translated-sounding.** You are reviewing the VI half as copy, not as a checkbox. Marketplace idiom, correct diacritics, no calques of English UI phrasing. Cross-check against `src/generated/vi-overrides.ts` (`VI_OVERRIDES`, EN → curated VI) — that dict is consulted **before** machine translation, so it's the place a good Vietnamese line belongs. Reuse the existing VI for a phrase we already ship rather than inventing a second wording for the same concept.
 
-**3. `src/generated/ui-strings.ts` must stay in sync.** Every static string is harvested there and warmed in ONE batch on language change. New `tr(` / `<Tr>` copy without regenerating (`node scripts/gen-ui-strings.mjs`) silently degrades into a lazy per-string `/api/translate` round-trip. A PostToolUse hook regenerates it automatically — verify the regenerated file is actually staged/committed alongside the copy change.
+**3. `src/generated/ui-strings.ts` must stay in sync.** Every static string is harvested there and warmed in ONE batch on language change. New `tr(` / `<Tr>` copy without regenerating (`bun scripts/gen-ui-strings.mjs`) silently degrades into a lazy per-string `/api/translate` round-trip. A PostToolUse hook regenerates it automatically — verify the regenerated file is actually staged/committed alongside the copy change.
 
 **4. English is a translation TARGET, not just the source.** Listing content authored in Vietnamese must render in English for an `en` viewer, and vice-versa. `detectContentLang` in `src/lib/translate.ts` is script-gated; `warmTranslations` warms into `'en'` as well as `'vi'`; `listing-content.tsx` falls back to `useMachineEn` client-side. Flag any new content surface (a new field, a new card, a new page) that renders raw `listing.title` / `listing.description` instead of going through `<LocalizedText text={…} vi={…} i18n={…} />` — that's how Vietnamese text leaks into an English UI.
 
@@ -26,7 +26,7 @@ You review eno.vn changes for the bilingual contract. eno.vn serves **expats and
 
 ## How to review
 
-Start from `git diff HEAD` (or the files named in your prompt). For each user-facing string added or changed, check 1–2 and 5–6. For each content surface added, check 4. Then confirm 3 with `node scripts/gen-ui-strings.mjs` + `git status` (it should produce no diff if the change is complete).
+Start from `git diff HEAD` (or the files named in your prompt). For each user-facing string added or changed, check 1–2 and 5–6. For each content surface added, check 4. Then confirm 3 with `bun scripts/gen-ui-strings.mjs` + `git status` (it should produce no diff if the change is complete).
 
 ## Output
 

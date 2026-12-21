@@ -4,7 +4,7 @@
  * properties should have property image".
  *
  * Run (DRY by default):
- *   set -a; . ./.env; set +a; npx tsx scripts/attach-batdongsan-photos.ts \
+ *   set -a; . ./.env; set +a; bun scripts/attach-batdongsan-photos.ts \
  *     --src <all_rentals.json> --images <images dir> [--apply] [--limit N]
  *
  * ⛔ THE 200x200 FILES ARE THE ESTATE AGENT'S HEADSHOT AND ARE NEVER UPLOADED. 9,419 of the 31,734

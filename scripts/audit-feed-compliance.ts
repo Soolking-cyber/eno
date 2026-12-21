@@ -1,9 +1,9 @@
 /**
  * What the ad feeds would actually send, and what policy-shaped rows are still getting through.
  *
- *   npx tsx scripts/audit-feed-compliance.ts                       # eno.forum (services edition)
+ *   bun scripts/audit-feed-compliance.ts                       # eno.forum (services edition)
  *   NEXT_PUBLIC_ENO_EDITION=marketplace NEXT_PUBLIC_APP_URL=https://eno.vn \
- *     npx tsx scripts/audit-feed-compliance.ts                     # eno.vn — usually the one you want
+ *     bun scripts/audit-feed-compliance.ts                     # eno.vn — usually the one you want
  *
  * ⛔ RUN THIS AFTER EVERY CATALOGUE REFETCH. On 2026-09-20 a refetch replaced Vietnamese titles
  * with ENGLISH ones and silently disabled most of FEED_EXCLUDE_RULES, which had been written

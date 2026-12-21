@@ -6,9 +6,9 @@
  * (`recomputeRankScoreAllActive()` in src/app/api/cron/daily-reminders/route.ts):
  *
  *   set -a; . ./.env; set +a
- *   npx tsx scripts/recompute-seller-rank.ts --seller nhatot-import-seller-0001            # dry run
- *   npx tsx scripts/recompute-seller-rank.ts --seller nhatot-import-seller-0001 --apply    # writes
- *   npx tsx scripts/recompute-seller-rank.ts --all-imports [--apply]
+ *   bun scripts/recompute-seller-rank.ts --seller nhatot-import-seller-0001            # dry run
+ *   bun scripts/recompute-seller-rank.ts --seller nhatot-import-seller-0001 --apply    # writes
+ *   bun scripts/recompute-seller-rank.ts --all-imports [--apply]
  *
  * ⚠️ READ src/lib/seller-rank-recompute.ts BEFORE EXPECTING IT TO DEMOTE AN IMPORT. It writes the
  * nightly formula, which the importers already apply at create from the source's own post date, so

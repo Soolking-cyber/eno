@@ -2,7 +2,7 @@
 // `add_dispute_center`, for DB resets. Threaded case room on Report: DisputeMessage
 // table + evidence-window/AI-cache/decision columns on Report.
 // Run with the DIRECT (non-pooled) connection:
-//   set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; node scripts/add-dispute-center.mjs
+//   set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; bun scripts/add-dispute-center.mjs
 import pg from 'pg'
 
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL })

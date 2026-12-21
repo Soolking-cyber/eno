@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── DealConfirmation + DealConfirmationEvent + Review.basis: reviews after a confirmed rental, lesson or service ─────────
 //
-//   set -a; . ./.env; set +a; node scripts/deal-confirmation-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/deal-confirmation-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // Owner, 2026-11-11 ("1 and 2 do recommended"): a renter, student or client can review once the seller confirms in chat

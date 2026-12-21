@@ -7,10 +7,10 @@
  * `updatedAt` on the hidden rows, which is what that journal's rollback guard refuses. Kept in the tree
  * for its history and its notes; restoring it is a code change, not a flag.
  *
- *   npx tsx --env-file=.env scripts/import-supersports.ts                 # DRY RUN (fetches, places, prices, prints)
- *   npx tsx --env-file=.env scripts/import-supersports.ts --limit 50      # a slice, for eyeballing
- *   npx tsx --env-file=.env scripts/import-supersports.ts --apply         # write
- *   npx tsx --env-file=.env scripts/import-supersports.ts --apply --retire  # ALSO retire what vanished
+ *   bun --env-file=.env scripts/import-supersports.ts                 # DRY RUN (fetches, places, prices, prints)
+ *   bun --env-file=.env scripts/import-supersports.ts --limit 50      # a slice, for eyeballing
+ *   bun --env-file=.env scripts/import-supersports.ts --apply         # write
+ *   bun --env-file=.env scripts/import-supersports.ts --apply --retire  # ALSO retire what vanished
  *
  * ⛔ TWO LOCALES, BECAUSE THE MERCHANT ALREADY WROTE THE ENGLISH. `/products.json` is Vietnamese and
  * `/en/products.json` is the same 5,978 products in the merchant's own English — measured

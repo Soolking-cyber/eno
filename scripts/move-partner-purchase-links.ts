@@ -3,9 +3,9 @@
  * (owner 2026-11-14: "same as other partners users just text our admins to buy we buy and send seperately no links that
  * lead to another website" + "only admins should see the link to purchase devices for users … and send in chat if needed").
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/move-partner-purchase-links.ts cellphones              # DRY RUN
- *   …                         npx tsx scripts/move-partner-purchase-links.ts cellphones --apply
- *   …                         npx tsx scripts/move-partner-purchase-links.ts cellphones --reverse [--apply]
+ *   set -a; . ./.env; set +a; bun scripts/move-partner-purchase-links.ts cellphones              # DRY RUN
+ *   …                         bun scripts/move-partner-purchase-links.ts cellphones --apply
+ *   …                         bun scripts/move-partner-purchase-links.ts cellphones --reverse [--apply]
  *
  * After it, every public surface shows the shop's listings as ordinary partner listings with chat (the public
  * `Listing.affiliateUrl` is NULL); staff see the link through GET /api/listings/[id]/goplus-link (kind 'purchase').
@@ -39,7 +39,7 @@ const key = process.argv[2]
 const SHOP = SHOPS[key]
 const APPLY = process.argv.includes('--apply')
 const REVERSE = process.argv.includes('--reverse')
-if (!SHOP) { console.error(`Usage: npx tsx scripts/move-partner-purchase-links.ts <${Object.keys(SHOPS).join('|')}> [--apply] [--reverse]`); process.exit(1) }
+if (!SHOP) { console.error(`Usage: bun scripts/move-partner-purchase-links.ts <${Object.keys(SHOPS).join('|')}> [--apply] [--reverse]`); process.exit(1) }
 const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL
 if (!connectionString) { console.error('DIRECT_URL (or DATABASE_URL) is not set — source .env first'); process.exit(1) }
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString, ...(APPLY ? {} : { options: '-c default_transaction_read_only=on' }) }) })

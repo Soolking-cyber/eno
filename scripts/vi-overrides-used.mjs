@@ -64,7 +64,7 @@ import ts from 'typescript'
  *
  * ⚠️ UNMEASURED, SO KEPT. Whether any listing still stores them is a database question, and the
  * read-only query that answers it was not run when this list was written (2026-10-04). Run it; every
- * key it finds no row for can be deleted here, after which `node scripts/gen-vi-overrides.mjs --prune`
+ * key it finds no row for can be deleted here, after which `bun scripts/gen-vi-overrides.mjs --prune`
  * drops its entry:
  *   SELECT condition, count(*) FROM "Listing" WHERE condition = ANY($1) GROUP BY 1;
  *   SELECT k, count(*) FROM "Listing", unnest($1::text[]) k

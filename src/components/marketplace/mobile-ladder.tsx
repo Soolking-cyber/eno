@@ -16,7 +16,7 @@ import { countChipLabel } from './count-chip'
 
 /**
  * The breadcrumb separator, as a CONST rather than a literal in JSX.
- * `react/jsx-no-literals` — an error in `npm run lint`, which is its own CI step — cannot tell a
+ * `react/jsx-no-literals` — an error in `bun run lint`, which is its own CI step — cannot tell a
  * bare glyph from untranslated English, and that rule is what keeps copy from shipping unwrapped.
  * It is `aria-hidden` at the call site: the path is announced as its parts, and a screen reader
  * saying "single right-pointing angle quotation mark" between every level is noise, not structure.

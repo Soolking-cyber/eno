@@ -22,8 +22,8 @@
  * ⚠️ A ROLLBACK HOLDS ONLY UNTIL THE NEXT RUN: the next refresh re-judges every row by the same rule and would move
  * them again. Unload the LaunchAgent (or fix the cause) before rolling back a batch that was wrong.
  *
- *   npx tsx scripts/vehicle-rentals-status.ts --rollback <journal.json> [--apply]   # DRY unless --apply
- *   npx tsx scripts/vehicle-rentals-status.ts --tombstone <journal.json>            # retry the PDP tombstones
+ *   bun scripts/vehicle-rentals-status.ts --rollback <journal.json> [--apply]   # DRY unless --apply
+ *   bun scripts/vehicle-rentals-status.ts --tombstone <journal.json>            # retry the PDP tombstones
  *   (set -a; . ~/eno.vn/.env; set +a first — the database is behind the :5433 tunnel, scripts/db-tunnel.sh)
  */
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, writeSync } from 'node:fs'
@@ -114,7 +114,7 @@ async function tombstoneAll(db: RawDb, ids: string[]) {
   if (!ids.length) return
   const msg = await tombstonePdps(db, ids)
   const written = Number(/^(\d+) tags/.exec(msg)?.[1] ?? NaN)
-  if (written !== ids.length * 2 && !msg.startsWith('SKIPPED')) throw new Error(`tombstones incomplete (${msg}) — retry with: npx tsx scripts/vehicle-rentals-status.ts --tombstone <journal>`)
+  if (written !== ids.length * 2 && !msg.startsWith('SKIPPED')) throw new Error(`tombstones incomplete (${msg}) — retry with: bun scripts/vehicle-rentals-status.ts --tombstone <journal>`)
 }
 
 /**
@@ -138,7 +138,7 @@ export async function applyMoves(
   // ⛔ ON DISK — fsynced, file and directory — BEFORE A SINGLE ROW CHANGES: each chunk below commits on its own.
   writeDurably(path, JSON.stringify(journal, null, 1), true)
   console.log(`  journal               ${path} (${moves.length} rows, stamp ${now})`)
-  console.log(`  ROLLBACK              npx tsx scripts/vehicle-rentals-status.ts --rollback ${path} --apply`)
+  console.log(`  ROLLBACK              bun scripts/vehicle-rentals-status.ts --rollback ${path} --apply`)
   const moved: string[] = []
   for (const part of chunks(journal.rows)) {
     if (isr) await tombstoneAll(db, part.map((x) => x.id))

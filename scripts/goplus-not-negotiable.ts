@@ -8,7 +8,7 @@
  * still stored negotiable today, and nothing else.
  *
  *   DRY (read-only transaction; prints the rows it would flip):
- *     set -a; . ./.env; set +a; npx tsx scripts/goplus-not-negotiable.ts
+ *     set -a; . ./.env; set +a; bun scripts/goplus-not-negotiable.ts
  *   WRITE (journal first, then one UPDATE, then the pages' ISR tombstones):
  *     … scripts/goplus-not-negotiable.ts --journal-dir <durable dir> --apply
  *   UNDO (exactly the journalled rows, only while they are still not negotiable):
@@ -105,7 +105,7 @@ async function main() {
     writeDurable(appliedPath, JSON.stringify({ at: new Date().toISOString(), sellerId, ids: flipped } satisfies Journal, null, 1))
     fsyncDir(JOURNAL_DIR!)
     console.log(`flipped ${flipped.length} row(s) to not negotiable · ${await tombstonePdps(db, flipped)}`)
-    console.log(`undo (owner's call): npx tsx scripts/goplus-not-negotiable.ts --rollback ${appliedPath} --apply`)
+    console.log(`undo (owner's call): bun scripts/goplus-not-negotiable.ts --rollback ${appliedPath} --apply`)
   } finally {
     await db.$disconnect()
   }

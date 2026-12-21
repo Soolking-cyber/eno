@@ -14,8 +14,8 @@ import { CALL_PROTOCOL_VERSION } from '../types'
  *     event text, payload jsonb, private boolean, at timestamptz default now()); create function realtime.send(payload
  *     jsonb, event text, topic text, private boolean default true) returns void language sql as
  *     \$\$ insert into realtime.sent (topic, event, payload, private) values (topic, event, payload, private) \$\$"
- *   DIRECT_URL=postgresql://…/calls_it node scripts/calls-ddl.mjs
- *   CALLS_PG_TESTS=1 DATABASE_URL=postgresql://…/calls_it npx vitest run src/lib/calls/server/session.pg.test.ts
+ *   DIRECT_URL=postgresql://…/calls_it bun scripts/calls-ddl.mjs
+ *   CALLS_PG_TESTS=1 DATABASE_URL=postgresql://…/calls_it bunx --bun vitest run src/lib/calls/server/session.pg.test.ts
  * The stub realtime.send RECORDS each broadcast, so the tests also pin what left, on which topic, in which transaction.
  */
 const url = process.env.DATABASE_URL || ''

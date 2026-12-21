@@ -1,13 +1,13 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Local production preview, one edition at a time ─────────────────────────────────
 //
 // Builds an edition exactly the way Cloud Build does and serves it locally, so a change
 // can be reviewed and probed WITHOUT deploying. Once eno.vn is launched, prod stops being
 // a place to test — this is the replacement.
 //
-//   node scripts/preview.mjs vn          # marketplace edition → http://localhost:3000
-//   node scripts/preview.mjs forum       # services edition    → http://localhost:3101
-//   node scripts/preview.mjs vn --serve  # skip the build, serve what is already in .next
+//   bun scripts/preview.mjs vn          # marketplace edition → http://localhost:3000
+//   bun scripts/preview.mjs forum       # services edition    → http://localhost:3101
+//   bun scripts/preview.mjs vn --serve  # skip the build, serve what is already in .next
 //
 // ⚠️ WAIT FOR THE `── serving` LINE, NEVER FOR THE PORT TO ANSWER 200. The port is freed
 // before the build, so a 200 during those minutes can only be something else — and once the
@@ -27,7 +27,7 @@
 // bakes listing data at build time), the inlined NEXT_PUBLIC_* values every canonical and
 // OG url derives from, and edition exclusion — `.svc.` routes only disappear because
 // `next build` resolves pageExtensions. `next dev` also serves assets from memory, so it
-// cannot show the asset-copy problem this script exists to solve. Use `npm run dev` for
+// cannot show the asset-copy problem this script exists to solve. Use `bun run dev` for
 // fast iteration; use THIS before saying something is ready to deploy.
 //
 // ⚠️ ONE EDITION AT A TIME, BY CONSTRUCTION. Both editions build into the same `.next`
@@ -55,7 +55,7 @@ const EDITIONS = {
 const [which, ...flags] = process.argv.slice(2)
 const cfg = EDITIONS[which]
 if (!cfg) {
-  console.error(`usage: node scripts/preview.mjs <vn|forum> [--serve]\n  vn    → ${EDITIONS.vn.label} on :${EDITIONS.vn.port}\n  forum → ${EDITIONS.forum.label} on :${EDITIONS.forum.port}`)
+  console.error(`usage: bun scripts/preview.mjs <vn|forum> [--serve]\n  vn    → ${EDITIONS.vn.label} on :${EDITIONS.vn.port}\n  forum → ${EDITIONS.forum.label} on :${EDITIONS.forum.port}`)
   process.exit(1)
 }
 const serveOnly = flags.includes('--serve')
@@ -117,7 +117,7 @@ if (!serveOnly) {
   // catch. A clean build is the only honest one here.
   console.log(`\n\x1b[1m── clean build: ${cfg.label} ─────────────────────\x1b[0m`)
   rmSync(join(ROOT, '.next'), { recursive: true, force: true })
-  const b = spawnSync('npm', ['run', 'build'], { stdio: 'inherit', env, cwd: ROOT })
+  const b = spawnSync('bun', ['run', 'build'], { stdio: 'inherit', env, cwd: ROOT })
   if (b.status !== 0) { console.error(`\n\x1b[31m✗ build failed (exit ${b.status})\x1b[0m`); process.exit(b.status ?? 1) }
 }
 
@@ -127,7 +127,7 @@ if (!existsSync(standalone)) {
   process.exit(1)
 }
 
-// A SAFETY NET, NOT THE MAIN MECHANISM — `npm run build` already appends this same copy
+// A SAFETY NET, NOT THE MAIN MECHANISM — `bun run build` already appends this same copy
 // (`cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/`), and the
 // Dockerfile does the equivalent in two COPY lines. It matters because `next build` emits a
 // self-contained .next/standalone/server.js that deliberately does NOT include either, and
@@ -145,7 +145,8 @@ cpSync(join(ROOT, 'public'), join(standalone, 'public'), { recursive: true })
 // the port a suite is about to trust. Freeing twice is the price of not reserving a socket.
 freePort(cfg.port)
 
-const srv = spawn('node', [join(standalone, 'server.js')], {
+// On Bun with --no-env-file, as the server runs in production (Dockerfile CMD); Next itself still reads the checkout's .env.
+const srv = spawn('bun', ['--no-env-file', join(standalone, 'server.js')], {
   stdio: 'inherit',
   cwd: ROOT,
   env: { ...env, PORT: String(cfg.port), HOSTNAME: '0.0.0.0' },
@@ -183,5 +184,5 @@ if (!settled) {
 }
 
 console.log(`\n\x1b[1m── serving ${cfg.label} → http://localhost:${cfg.port}\x1b[0m`)
-console.log(`   verify:  npm run verify:local -- http://localhost:${cfg.port}`)
-console.log(`   e2e:     E2E_BASE=http://localhost:${cfg.port} npm run e2e:guest\n`)
+console.log(`   verify:  bun run verify:local -- http://localhost:${cfg.port}`)
+console.log(`   e2e:     E2E_BASE=http://localhost:${cfg.port} bun run e2e:guest\n`)

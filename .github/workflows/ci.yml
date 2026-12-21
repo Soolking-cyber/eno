@@ -77,7 +77,7 @@ jobs:
           test -x node_modules/ffmpeg-static/ffmpeg || { echo '::error::ffmpeg-static binary missing after install'; exit 1; }
 
       - name: Generate Prisma client
-        run: npx prisma generate
+        run: bunx prisma generate
 
       # ⚠️ EXPLICIT, BECAUSE postinstall DOES NOT RUN ON A CACHE HIT — AND THAT MADE THIS WORKFLOW
       # PASS OR FAIL ON THE STATE OF A CACHE RATHER THAN THE STATE OF THE CODE.
@@ -91,7 +91,7 @@ jobs:
       # Cheap (it reads @solar-icons/static and writes two files) and idempotent, so running it
       # unconditionally costs nothing and removes the cache from the correctness path entirely.
       - name: Generate icons
-        run: node scripts/gen-icons.mjs
+        run: bun scripts/gen-icons.mjs
 
       - name: Typecheck
         # ⚠️ TYPESCRIPT 7 (the native compiler, installed as `typescript-native`), NOT `npx tsc` (2026-12-20). The whole project, tests
@@ -100,19 +100,19 @@ jobs:
         # (useTypeScriptCli: false, next.config.ts). Both reported the same diagnostics when this changed.
         run: bun run typecheck
 
-      # ⚠️ `npm run lint`, NOT `npx eslint .` — the difference is the legal boundary.
+      # ⚠️ `bun run lint`, NOT `npx eslint .` — the difference is the legal boundary.
       # package.json's lint script is `eslint . && design-lint.mjs && edition-lint.mjs`, and until
       # 2026-08-05 this step ran only the first third. So the design-canon linter and — far worse —
       # the EDITION linter, the gate that stops visa/itinerary/PayPal vocabulary reaching the
       # licensed eno.vn image, never ran on a pull request at all. They ran only inside
-      # `npm run build`, which on main is the build that has ALREADY deployed: the guard fired after
+      # `bun run build`, which on main is the build that has ALREADY deployed: the guard fired after
       # the thing it guards against was live. Measured cost of the two extra scripts: 0.64s.
       - name: Lint
-        run: npm run lint
+        run: bun run lint
 
       # i18n freshness: the pre-warm batch must include every UI string, or new copy ships
       # English to the 9 machine-translated languages. Fails when someone adds copy without
-      # running `node scripts/gen-ui-strings.mjs`.
+      # running `bun scripts/gen-ui-strings.mjs`.
       #
       # ⚠️ BOTH CATALOGUES. One generator run writes TWO files — ui-strings.ts (shared) and
       # ui-strings.services.ts (visa/itinerary copy, aliased away on a marketplace build; see
@@ -123,8 +123,8 @@ jobs:
       # so a commit authored anywhere else lands the drift in a file its author never opened.
       - name: i18n string harvest is fresh
         run: |
-          node scripts/gen-ui-strings.mjs
-          git diff --exit-code src/generated/ui-strings.ts src/generated/ui-strings.services.ts || (echo '::error::src/generated/ui-strings.ts / ui-strings.services.ts is stale — run `node scripts/gen-ui-strings.mjs` and commit BOTH files.' && exit 1)
+          bun scripts/gen-ui-strings.mjs
+          git diff --exit-code src/generated/ui-strings.ts src/generated/ui-strings.services.ts || (echo '::error::src/generated/ui-strings.ts / ui-strings.services.ts is stale — run `bun scripts/gen-ui-strings.mjs` and commit BOTH files.' && exit 1)
 
       # Root↔forum visa sync pairs. The two apps deploy independently but decrypt and
       # RE-ENCRYPT the same visa_applications rows, and visaPayloadSchema is z.object() —
@@ -132,20 +132,23 @@ jobs:
       # and the forum copy has not moved, one forum admin edit deletes that field from the
       # ciphertext with no error and no log. This is the gate that stops that shipping.
       #   --check  : the pairs still match (unified diff on drift, unlike vitest's dump)
-      #   node --test : the GENERATOR itself, which vitest cannot see (it globs src/**/*.test.ts)
+      #   bun test : the GENERATOR itself (node:test), which vitest cannot see (it globs src/**/*.test.ts)
       - name: Visa sync pairs are in lockstep
         run: |
-          npm run sync:visa
-          node --test scripts/sync-visa-pairs.test.mjs
+          bun run sync:visa
+          bun test ./scripts/sync-visa-pairs.test.mjs
 
+      # ⛔ ON BUN, THE RUNTIME THE SERVER RUNS ON (2026-12-21; `bun run test` = `bun --bun vitest run`). Until then the suite ran on
+      # Node and a Bun-only fault could not show: the SSRF guard did nothing on Bun (undici's Agent ignored by Bun's fetch), and a
+      # test's NODE_OPTIONS preload that blocks the network was ignored by Bun. vitest.config.ts points `undici` at the real package
+      # by path, as the server's build loads it (under Bun a bare 'undici' is Bun's built-in stand-in).
       - name: Test
-        run: npx vitest run
+        run: bun run test
 
-      # ⛔ THE SSRF GUARD ON THE BUN RUNTIME (2026-12-21). On Bun, undici's Agent was ignored by fetch and the connect-time
-      # address check did nothing; the suite above runs on Node and could not see it. These three files run under Bun too
-      # (the old transport fails three of them there: measured).
-      - name: SSRF guard under Bun
-        run: bunx --bun vitest run src/lib/ssrf.test.ts src/lib/ssrf.redirects.test.ts src/lib/ssrf-transport.test.ts
+      # The published `eno-vn` CLI (packages/eno-vn, `#!/usr/bin/env node`) runs on its users' Node, so its tests run on Node too
+      # (bunx without --bun starts vitest by its Node shebang).
+      - name: eno-vn CLI on Node
+        run: bunx vitest run src/lib/eno-vn-cli.test.ts
 
   # ── Marketplace e2e, against fixtures (review Q01) ─────────────────────────────
   # ⛔ THE GATE THE MARKETPLACE DID NOT HAVE. Until now the only browser suite on merge was the
@@ -242,8 +245,8 @@ jobs:
           # ever had to say it out loud. A bare postgres:17 image fails at that one statement
           # with `operator class "gin_trgm_ops" does not exist` and nothing before it.
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'create extension if not exists pgcrypto; create extension if not exists pg_trgm;'
-          npx prisma generate
-          npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > /tmp/schema.sql
+          bunx prisma generate
+          bunx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > /tmp/schema.sql
           # Fail closed if the generator ever emits a destructive statement into a file we pipe to psql.
           if grep -qiE '^[[:space:]]*(DROP|TRUNCATE)[[:space:]]' /tmp/schema.sql; then
             echo '::error::migrate diff emitted a destructive statement — refusing to apply'; exit 1
@@ -251,7 +254,7 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f /tmp/schema.sql > /dev/null
           # The parts Prisma cannot model (CHECKs, the report↔review trigger, RLS) — so the probe below tests
           # the same database rules production has, not a laxer schema.
-          node scripts/schools-ddl.mjs
+          bun scripts/schools-ddl.mjs
 
       # ⛔ THE CONCURRENCY PROBES RUN AGAINST THIS THROWAWAY POSTGRES, BEFORE THE FIXTURES.
       # They reproduce defects that only exist at READ COMMITTED — a lost update in the
@@ -259,22 +262,22 @@ jobs:
       # RACE_DB_TESTS and refuse any host that is not loopback, so they can only ever run here.
       - name: Concurrency probes (real database)
         # + the /schools read-time eligibility SQL (src/lib/schools/queries.ts), which only a real database can check.
-        run: npx vitest run src/lib/core/business-verification-race.probe.test.ts src/lib/schools/queries.probe.test.ts src/app/api/schools/schools-routes.probe.test.ts
+        run: bun --bun vitest run src/lib/core/business-verification-race.probe.test.ts src/lib/schools/queries.probe.test.ts src/app/api/schools/schools-routes.probe.test.ts
         env:
           RACE_DB_TESTS: '1'
 
       - name: Seed fixtures
-        run: npx tsx scripts/ci-fixtures.ts
+        run: bun scripts/ci-fixtures.ts
         env:
           ALLOW_FIXTURE_WRITES: '1'
 
       - name: Build the marketplace edition
-        run: npm run build
+        run: bun run build
 
       # A cached page must not carry the query of the visitor who made it (scripts/patch-next-ssg-query.mjs, 2026-12-21):
       # the compiled server holds the patched render context and no unpatched one. e2e/ci/cached-query.spec.ts checks the result.
       - name: Cached pages are rendered without the query
-        run: node scripts/patch-next-ssg-query.mjs --check-built .next
+        run: bun scripts/patch-next-ssg-query.mjs --check-built .next
 
       - name: Serve it on :3100
         run: |

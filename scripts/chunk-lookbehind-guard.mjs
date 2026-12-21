@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Fails the build when a CLIENT chunk carries a regex lookbehind, `(?<=` or `(?<!`.
 //
 // ⛔ WHY (2026-11-07). Safari before 16.4 (iOS and macOS 16.0–16.3) has no lookbehind. A regex LITERAL with one is a
@@ -14,7 +14,7 @@
 // inert text carrying the marker (a code sample on a page) fails the build: the message names the chunk and the text.
 // ⛔ It FAILS when .next/static is missing or holds no .js: it runs right after `next build`, where both always exist,
 // so either means the output moved and the guard would be checking nothing.
-// `node scripts/chunk-lookbehind-guard.mjs --self-test` checks the detector alone.
+// `bun scripts/chunk-lookbehind-guard.mjs --self-test` checks the detector alone.
 import fs from 'node:fs'
 import path from 'node:path'
 

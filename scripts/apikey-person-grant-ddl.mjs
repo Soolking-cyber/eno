@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── ApiKey.sellerId becomes NULLABLE: person-only sign-in grants (owner, 2026-11-17: "ok to agents for all") ───────────
 //
-//   set -a; . ./.env; set +a; node scripts/apikey-person-grant-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/apikey-person-grant-ddl.mjs
 //
 // A person with no shop may now connect an AI app for CHAT only (src/lib/api/oauth-grant.ts connectTarget): its grant
 // row has no shop, so "ApiKey"."sellerId" must accept NULL. Every API key and every shop grant keeps its shop.

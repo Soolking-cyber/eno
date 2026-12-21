@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Carries the pictures a person approved in Reach for the pages Reach never wrote: the Teach in Vietnam guides and the library
  * guides written by hand (owner, 2026-12-09: "check how many articles on eno.vn dont have images … add them into queue so they will
@@ -7,7 +7,7 @@
  * 'phone-guides', one row a page: a Vietnamese pair is its own slug, so its row writes its own file).
  *
  *   set -a; . ~/eno.vn/.env; set +a   # NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SECRET_KEY, for the upload (as carry-guides.mjs)
- *   node scripts/carry-page-pictures.mjs [--dry-run] [--max 10]
+ *   bun scripts/carry-page-pictures.mjs [--dry-run] [--max 10]
  * Rows are read from Reach only (no --from-file): a file of rows could claim an approval no person gave (review, 2026-12-09).
  *
  * For each approved row, read-only on the box:
@@ -21,7 +21,7 @@
  *   ⚠️ A phone guide's digest lives in its LEDGER (src/lib/phone-guide-reviews.ts), not in src/lib/phone-guides.ts: that is the line the
  *   loader (src/lib/phone-guides/content.ts) checks, so it is the one that moves. Its `updated` date stays, as every family's dates do.
  * eno.vn's own tests then run over the real files; any failure puts every file back.
- * ⛔ After a carry, BEFORE gen-folder-content.mjs or a commit: `node scripts/translate-content.mjs` for the alt texts and captions in the
+ * ⛔ After a carry, BEFORE gen-folder-content.mjs or a commit: `bun scripts/translate-content.mjs` for the alt texts and captions in the
  * language folders. Until then they are English, and they count against a folder page's 95% of characters (gen-folder-content.mjs), so a
  * short guide's folder page could drop out. Then commit; the pictures go live with that commit's deploy (Reach marks them live once
  * eno.vn's page names them). (The phone guides' translations are Reach's, not translate-content.mjs's: their alt texts and captions
@@ -168,7 +168,7 @@ async function main() {
     for (const c of plan.carry) writeFileSync(join(ROOT, c.file), c.text)
     for (const [f, text] of plan.registries) writeFileSync(join(ROOT, f), text)
     const tests = [...new Set(plan.carry.flatMap((c) => FAMILIES[c.family].tests))]
-    execFileSync('npx', ['vitest', 'run', ...tests], { cwd: ROOT, stdio: 'inherit' })
+    execFileSync('bunx', ['--bun', 'vitest', 'run', ...tests], { cwd: ROOT, stdio: 'inherit' })
     // The alt texts and captions are English in every language folder until translate-content.mjs runs: a page whose translation then
     // falls under gen-folder-content's 95 % leaves its folder's list (it never breaks), and is named here (review, 2026-12-09).
     execFileSync(process.execPath, [join(ROOT, 'scripts/gen-folder-content.mjs')], { cwd: ROOT, stdio: 'inherit' })

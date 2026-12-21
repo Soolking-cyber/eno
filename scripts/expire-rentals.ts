@@ -5,16 +5,16 @@
  * the scrape 14 days earlier; BonbonCar own fleet, ≥3 real photos, ≥4★); motorbikes = "seen in the last 7–10 days".
  *
  *   set -a; . ./.env; set +a
- *   npx tsx scripts/expire-rentals.ts --places-older-than 7                                   # DRY: property rentals by age
- *   npx tsx scripts/expire-rentals.ts --vehicle-ids <ids.txt>                                 # DRY: these vehicle rows
+ *   bun scripts/expire-rentals.ts --places-older-than 7                                   # DRY: property rentals by age
+ *   bun scripts/expire-rentals.ts --vehicle-ids <ids.txt>                                 # DRY: these vehicle rows
  *   … --journal-dir <durable dir> --expect <N from the dry run> --apply                       # WRITE (journal first)
- *   npx tsx scripts/expire-rentals.ts --rollback <journal.json> [--apply]
- *   npx tsx scripts/expire-rentals.ts --tombstone <journal.json>                               # retry the PDP tombstones
+ *   bun scripts/expire-rentals.ts --rollback <journal.json> [--apply]
+ *   bun scripts/expire-rentals.ts --tombstone <journal.json>                               # retry the PDP tombstones
  *   (--vehicle-ids also needs --expect-sha <sha256 printed by its dry run>: the reviewed id list, not just its count)
  *
  * THE DAILY SWEEP (unattended — scripts/apartments-weekly.sh runs it at the end of EVERY daily run, on the days its
  * 66 h gate skips the imports, and alone beside a refresh that still holds the job's lock):
- *   npx tsx scripts/expire-rentals.ts --sweep [--stamps-dir <the job's state dir>] [--journal-dir <durable dir> --apply] [--allow-mass-expiry]
+ *   bun scripts/expire-rentals.ts --sweep [--stamps-dir <the job's state dir>] [--journal-dir <durable dir> --apply] [--allow-mass-expiry]
  * = --places-older-than FRESH_DAYS (7) with NO --expect: a day's departures are whatever aged past the window since
  * yesterday. ONE read of the live place rows (each marked old or not), planned per GATE UNIT by src/lib/rental-sweep.ts
  * planSweep (a seller's rows; Nhà Tốt's and Muaban's apartments and their other place rows apart). Its one refusal, per unit
@@ -212,8 +212,8 @@ async function expire() {
   const fd = openSync(path, 'wx'); writeSync(fd, JSON.stringify(journal, null, 1)); fsyncSync(fd); closeSync(fd)
   const dfd = openSync(resolve(JOURNAL_DIR!), 'r'); fsyncSync(dfd); closeSync(dfd)
   console.log(`\njournal written: ${path} (${rows.length} rows, stamp ${now})`)
-  console.log(`ROLLBACK: npx tsx scripts/expire-rentals.ts --rollback ${path} --apply`)
-  console.log(`TOMBSTONE RETRY: npx tsx scripts/expire-rentals.ts --tombstone ${path}`)
+  console.log(`ROLLBACK: bun scripts/expire-rentals.ts --rollback ${path} --apply`)
+  console.log(`TOMBSTONE RETRY: bun scripts/expire-rentals.ts --tombstone ${path}`)
   const done: string[] = []
   for (const part of chunks(journal.rows)) {
     // ⛔ ONE STATEMENT (src/lib/rental-expiry.ts EXPIRE_WITH_TOMBSTONES_SQL — executed against fixture rows in PGlite by

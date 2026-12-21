@@ -1,8 +1,8 @@
 /**
  * ASK EVERY PARTNER SHOP ONE QUESTION — "do you carry this?" — WITHOUT WALKING ITS CATALOGUE.
  *
- *   npx tsx scripts/partner-probe.ts --match 'iphone.?18|iphone.?duo|iphone.?fold'
- *   npx tsx scripts/partner-probe.ts --match 'iphone.?18' --store bachlongstore.vn
+ *   bun scripts/partner-probe.ts --match 'iphone.?18|iphone.?duo|iphone.?fold'
+ *   bun scripts/partner-probe.ts --match 'iphone.?18' --store bachlongstore.vn
  *
  * ⛔ WHY THIS EXISTS RATHER THAN `partner-fetch --limit`. A blanket read is ~1,200 products at a
  * 1,200ms politeness gap — twenty-odd minutes PER SHOP, so ten hours across the twenty-three — and

@@ -27,7 +27,7 @@ describe('reaction catalogue', () => {
     const missing = REACTIONS.filter((r) => !existsSync(join(process.cwd(), 'public', 'emoji', `${r.lottie}.json`)))
     expect(
       missing.map((m) => `${m.emoji} → public/emoji/${m.lottie}.json`),
-      'run: node scripts/import-emoji-pack.mjs "<pack folder>"',
+      'run: bun scripts/import-emoji-pack.mjs "<pack folder>"',
     ).toEqual([])
   })
 

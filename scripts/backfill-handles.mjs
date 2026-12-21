@@ -5,7 +5,7 @@
 // don't squat good names; they'll be purged before launch anyway.
 // Idempotent: owners that already have a handle are left alone.
 //
-// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; node scripts/backfill-handles.mjs
+// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; bun scripts/backfill-handles.mjs
 import pg from 'pg'
 
 const RESERVED = new Set([

@@ -1,8 +1,8 @@
 /**
  * READ-ONLY reconnaissance of our AccessTrade publisher account. Writes nothing, anywhere.
  *
- *   ACCESSTRADE_KEY=... npx tsx scripts/accesstrade-explore.ts
- *   ACCESSTRADE_KEY=... npx tsx scripts/accesstrade-explore.ts --campaign shopee --sample 5
+ *   ACCESSTRADE_KEY=... bun scripts/accesstrade-explore.ts
+ *   ACCESSTRADE_KEY=... bun scripts/accesstrade-explore.ts --campaign shopee --sample 5
  *
  * ⛔ THE KEY IS A SCRIPT SECRET, NOT AN APP SECRET, AND IT MUST STAY THAT WAY. Importing products
  * is a periodic batch job that writes Listing rows — the running site never calls AccessTrade, so

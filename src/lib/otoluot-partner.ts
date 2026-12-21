@@ -356,7 +356,7 @@ export type UsedCarSeller = { id: string; ownerId: string | null; ownerEmail: st
 /** Why these rows must not go on this storefront, or null. Handle AND owner email AND official partner, as the car partners. */
 export function otoluotSellerRefusal(seller: UsedCarSeller | null): string | null {
   const h = OTOLUOT.handle
-  if (!seller) return `no storefront with the handle "${h}" — register it first: node --env-file=.env scripts/register-partner-seller.mjs ${h} --apply`
+  if (!seller) return `no storefront with the handle "${h}" — register it first: bun --env-file=.env scripts/register-partner-seller.mjs ${h} --apply`
   if (!seller.ownerId) return `the "${h}" storefront (${seller.id}) has no owning account — a buyer's message would reach nobody`
   if ((seller.ownerEmail ?? '').toLowerCase() !== OTOLUOT.email) return `the "${h}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${OTOLUOT.email}`
   if (!seller.officialPartner) return `the "${h}" storefront (${seller.id}) is not an official partner yet — run scripts/set-official-partner.mjs ${h} --apply first`

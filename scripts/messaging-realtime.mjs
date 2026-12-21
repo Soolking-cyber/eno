@@ -12,7 +12,7 @@
 // never loses a message.
 //
 // Idempotent; re-run after any DB reset. Run over DIRECT_URL:
-//   set -a; . ./.env; set +a; node scripts/messaging-realtime.mjs
+//   set -a; . ./.env; set +a; bun scripts/messaging-realtime.mjs
 //
 // To REVERT to the old public content-free nudge: set the realtime.send payload
 // back to {conversationId,id} with the 4th arg false, and drop the policy below.

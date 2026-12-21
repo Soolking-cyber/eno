@@ -1,10 +1,10 @@
 /**
  * Give EVERY listing a real English AND a real Vietnamese version of its name and description.
  *
- *   npx tsx scripts/backfill-bilingual.ts                  # DRY RUN + per-direction cost
- *   npx tsx scripts/backfill-bilingual.ts --apply
- *   npx tsx scripts/backfill-bilingual.ts --seller HShop --apply
- *   npx tsx scripts/backfill-bilingual.ts --audit          # post-run correctness check, no writes
+ *   bun scripts/backfill-bilingual.ts                  # DRY RUN + per-direction cost
+ *   bun scripts/backfill-bilingual.ts --apply
+ *   bun scripts/backfill-bilingual.ts --seller HShop --apply
+ *   bun scripts/backfill-bilingual.ts --audit          # post-run correctness check, no writes
  *
  * ⛔ WHY THIS EXISTS AND WHY IT IS NOT translate-imported-listings.ts. That script fixes ONE
  * direction (Vietnamese sitting in the English slot) for ONE seller, and it POISONS the Vietnamese
@@ -77,10 +77,10 @@
  * batch[i] with translations[i] and would cache one listing's text under another's hash forever.
  *
  * ⚠️ FOLLOW-UPS, ALL THREE REQUIRED (printed again at the end):
- *   1. npx tsx scripts/rebuild-search-text.ts --all --force --apply
+ *   1. bun scripts/rebuild-search-text.ts --all --force --apply
  *      ⛔ --force IS NOT OPTIONAL. Without it that script filters `searchText: ''` and matches ZERO
  *         of these rows — they all have a non-empty blob — so search keeps only the old language.
- *   2. node scripts/purge-isr-listings.mjs   (the PDP is ISR revalidate=30d; this is not a Next
+ *   2. bun scripts/purge-isr-listings.mjs   (the PDP is ISR revalidate=30d; this is not a Next
  *      runtime and cannot call revalidatePath, so the tombstone is the only way the pages regenerate)
  *   3. re-index for AI search, or let the nightly cron do it.
  */
@@ -431,9 +431,9 @@ async function main() {
       : `\nAPPLIED: ${written} row updates, ${spent.toLocaleString()} chars bought (~$${(spent / 1e6 * 20).toFixed(2)})${tail}`,
   )
   console.log('\nNEXT, all three:')
-  console.log('  1. npx tsx scripts/rebuild-search-text.ts --all --force --apply   <- --force is REQUIRED')
-  console.log('  2. node scripts/purge-isr-listings.mjs')
-  console.log('  3. npx tsx scripts/backfill-bilingual.ts --audit')
+  console.log('  1. bun scripts/rebuild-search-text.ts --all --force --apply   <- --force is REQUIRED')
+  console.log('  2. bun scripts/purge-isr-listings.mjs')
+  console.log('  3. bun scripts/backfill-bilingual.ts --audit')
   await db.$disconnect()
 }
 

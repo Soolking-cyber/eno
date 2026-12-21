@@ -1,10 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Rasterise the brand mark THROUGH CHROMIUM (Playwright), never ImageMagick: the mark's SVG carries a
  * drop-shadow + inner-shadow filter chain and two gradients, and ImageMagick's internal renderer
  * paints the "e" grey (measured 2026-09-05). Chromium renders it exactly as the browser will.
  *
- *   node scripts/render-brand-icon.mjs <svg> <out.png> <size>
+ *   bun scripts/render-brand-icon.mjs <svg> <out.png> <size>
  *
  * The one source of truth is public/logo-mark.svg (the rounded tile). Full-bleed variants for icons
  * the OS masks itself (iOS AppIcon, apple-touch, maskable PWA) are made by swapping the tile path

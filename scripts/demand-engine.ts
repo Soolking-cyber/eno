@@ -1,8 +1,8 @@
 /**
  * DEMAND ENGINE — turn "looking for" posts into a reviewed queue of listing matches.
  *
- *   npx tsx scripts/demand-engine.ts --demo             # built-in HCMC sample posts
- *   npx tsx scripts/demand-engine.ts --in data/posts.jsonl --out data/demand-queue.json
+ *   bun scripts/demand-engine.ts --demo             # built-in HCMC sample posts
+ *   bun scripts/demand-engine.ts --in data/posts.jsonl --out data/demand-queue.json
  *
  * ⛔ IT DRAFTS, IT DOES NOT POST. The output is a queue for a human to send. Automated
  * promotional replies to strangers' posts are spam under Meta's Community Standards no matter how

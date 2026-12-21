@@ -17,9 +17,9 @@
  * ⚠️ Only until something else writes those rows (translate-imported-listings, the nightly reprice, an admin edit): --undo
  * then leaves them, and scripts/hide-accesstrade.ts is the way back (opus, gate round 9).
  *
- *   npx tsx scripts/import-accesstrade.ts --campaign <slug>            # DRY RUN
- *   npx tsx scripts/import-accesstrade.ts --campaign <slug> --limit 20 # small slice
- *   npx tsx scripts/import-accesstrade.ts --campaign <slug> --apply
+ *   bun scripts/import-accesstrade.ts --campaign <slug>            # DRY RUN
+ *   bun scripts/import-accesstrade.ts --campaign <slug> --limit 20 # small slice
+ *   bun scripts/import-accesstrade.ts --campaign <slug> --apply
  *
  * ⚠️ ONLY APPROVED CAMPAIGNS EARN. `datafeeds` with no campaign filter reports 16.7M products
  * across AccessTrade's whole network; their aff_links resolve but pay nothing unless the campaign

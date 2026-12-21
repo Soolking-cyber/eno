@@ -4,7 +4,7 @@
  *
  *   1. Rever page facts (optional; ONE request per active Rever apartment, ≥1.5 s apart — do not run
  *      while another Rever crawl is in flight):
- *        set -a; . ./.env; set +a; npx tsx scripts/classify-apartment-rentals.ts --rever-facts <out.jsonl>
+ *        set -a; . ./.env; set +a; bun scripts/classify-apartment-rentals.ts --rever-facts <out.jsonl>
  *      Nhà Tốt API facts (the furnishing value only; ≥1.2 s apart):
  *        … scripts/classify-apartment-rentals.ts --nhatot-facts <out.jsonl>
  *   2. DRY (database session read-only at the server; prints coverage and samples, writes nothing):

@@ -1,7 +1,7 @@
 // Teacher job DMs DDL (2026-10-20) — the four tables of src/lib/teachers/job-dms. Idempotent; re-run any time.
 //
-//   set -a; . ./.env; set +a; node scripts/teacher-job-dms-ddl.mjs            # apply
-//   set -a; . ./.env; set +a; node scripts/teacher-job-dms-ddl.mjs --check    # read-only: what exists, nothing written
+//   set -a; . ./.env; set +a; bun scripts/teacher-job-dms-ddl.mjs            # apply
+//   set -a; . ./.env; set +a; bun scripts/teacher-job-dms-ddl.mjs --check    # read-only: what exists, nothing written
 //
 // ⛔ NEW TABLES ONLY. Nothing existing is altered, so no running revision is affected (Prisma selects every scalar of a
 // model, so an ADDED column on an existing table would break the deployed code first — none is added here). Run it on

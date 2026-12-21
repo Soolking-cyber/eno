@@ -17,7 +17,7 @@
 // flip their own payment to 'paid' with a self-chosen amount. EXECUTE is revoked from
 // public/anon/authenticated and granted ONLY to service_role (the key getVisaDb uses).
 //
-// Run:  set -a; . ./.env; set +a; node scripts/visa-capture-payment-fn.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/visa-capture-payment-fn.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

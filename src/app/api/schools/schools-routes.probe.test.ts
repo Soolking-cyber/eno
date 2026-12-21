@@ -10,7 +10,7 @@ const PROBE_TEACHER = { fullName: 'Probe Teacher', headline: 'English teacher', 
  * session, the rate limiter and the ISR purge are stubbed.
  *
  * ⛔ Same opt-in and guards as queries.probe.test.ts: RACE_DB_TESTS=1, loopback only, never :5433.
- * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 npx vitest run src/app/api/schools/schools-routes.probe.test.ts
+ * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 bunx --bun vitest run src/app/api/schools/schools-routes.probe.test.ts
  * ⚠️ A KILLED RUN LEAVES THIS PROBE'S KEY FINGERPRINT RECORDED (afterAll never ran): a scratch preview using another
  * SCHOOL_PROOF_SECRET then refuses proofs (it logs why) — delete the SchoolProofKeyCheck row. Only this file touches it.
  * ⚠️ THE TESTS RUN IN FILE ORDER AND SHARE STATE (T3's proved profile, T4's waiting one, …): run the whole file, not

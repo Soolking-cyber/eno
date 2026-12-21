@@ -11,7 +11,7 @@ values every day) or `bash /opt/eno/app/infra/vn-node/apply-apple-signin.sh chec
 
 The plan, with every decision and its reason: `~/eno-ios-prep/siwa/plan.md` (§6 is this runbook's source). The
 tool: [`apply-apple-signin.sh`](apply-apple-signin.sh). Its tests (no box needed):
-`npx vitest run src/lib/apply-apple-signin.test.ts`.
+`bunx --bun vitest run src/lib/apply-apple-signin.test.ts`.
 
 ## What lives where
 
@@ -52,7 +52,7 @@ must be able to revoke its token too.
   straight into the vault; the token key minted straight into the vault
   (`openssl rand -base64 32 | ~/eno-vault/vault.sh put apple-token-enc-key /dev/stdin`); the relay sources `eno.vn`
   and `send.eno.vn` registered.
-- I2: the DDL (`node scripts/apple-siwa-ddl.mjs`, then `scripts/rls-guard.sql` lists no open relation).
+- I2: the DDL (`bun scripts/apple-siwa-ddl.mjs`, then `scripts/rls-guard.sql` lists no open relation).
 - I3: the dark deploy (flag unset). `install` mints inside `eno-vn:local`, so the image must exist. It also
   publishes /privacy's dated update (D12): `PRIVACY_TEXT_PUBLISHED` in `src/lib/compliance/privacy-updated.ts` must be
   that day in Vietnam — `legal-amendment-gate.sh` refuses the deploy otherwise and prints the fix (re-date, commit,

@@ -2,10 +2,10 @@
  * Fill in electronics specs on imported listings, so the filter chips, search and the AI
  * concierge all have something to work with.
  *
- *   npx tsx scripts/enrich-electronics.ts --seller <id> --report   # coverage per subcategory, writes nothing
- *   npx tsx scripts/enrich-electronics.ts --seller <id>            # DRY RUN — shows what would change
- *   npx tsx scripts/enrich-electronics.ts --seller <id> --apply
- *   npx tsx scripts/enrich-electronics.ts --seller <id> --apply --reextract   # re-derive keys the extractor owns
+ *   bun scripts/enrich-electronics.ts --seller <id> --report   # coverage per subcategory, writes nothing
+ *   bun scripts/enrich-electronics.ts --seller <id>            # DRY RUN — shows what would change
+ *   bun scripts/enrich-electronics.ts --seller <id> --apply
+ *   bun scripts/enrich-electronics.ts --seller <id> --apply --reextract   # re-derive keys the extractor owns
  *
  * ⛔ DETERMINISTIC ONLY. This script never calls a model: it reads specs that are already written
  * in the merchant's own title and validates every one against the closed list in

@@ -1,8 +1,8 @@
 /**
  * Push the deduplicated, watermarked partner galleries from the catalogue onto the listings.
  *
- *   npx tsx scripts/set-vinwonders-images.ts            # DRY RUN
- *   npx tsx scripts/set-vinwonders-images.ts --apply
+ *   bun scripts/set-vinwonders-images.ts            # DRY RUN
+ *   bun scripts/set-vinwonders-images.ts --apply
  *
  * Run AFTER scripts/fetch-vinwonders-images.ts --apply, which is what writes the urls into
  * data/vinwonders-destinations.json. Split from it deliberately: fetching 300 partner images is

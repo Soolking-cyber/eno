@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── The page-speed totals, as percentiles (speed plan item 5, 2026-10-16) ──────────────────────────────────
 //
-//   DATABASE_URL=… node scripts/rum-report.mjs [--days 7] [--edition marketplace|services] [--min 5]
-//   (Node ≥24 — package.json engines — so the .ts import below is type-stripped; run it where the repo runs: the laptop
+//   DATABASE_URL=… bun scripts/rum-report.mjs [--days 7] [--edition marketplace|services] [--min 5]
+//   (Bun runs the .ts import below as it is; run it where the repo runs: the laptop
 //   through the DB tunnel, like the other read scripts.)
 //
 // READ-ONLY: one SELECT on rum_daily (scripts/rum-ddl.mjs; what each family holds: src/lib/rum/ops.ts).

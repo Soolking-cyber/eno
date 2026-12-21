@@ -2,10 +2,10 @@
  * Remove every AccessTrade product from the site — owner, 2026-10-13: "remove all accesstrade products from the
  * website". The rule, the kept storefronts and why are in src/lib/accesstrade-removal.ts (VinWonders stays).
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/hide-accesstrade.ts --journal-dir <durable dir>            # DRY RUN (default)
- *   …                         npx tsx scripts/hide-accesstrade.ts --journal-dir <durable dir> --apply    # hide + tombstone the PDPs
- *   …                         npx tsx scripts/hide-accesstrade.ts --rollback <journal.json> [--apply]
- *   …                         npx tsx scripts/hide-accesstrade.ts --retombstone <journal.json>      # retry the PDP tombstones
+ *   set -a; . ./.env; set +a; bun scripts/hide-accesstrade.ts --journal-dir <durable dir>            # DRY RUN (default)
+ *   …                         bun scripts/hide-accesstrade.ts --journal-dir <durable dir> --apply    # hide + tombstone the PDPs
+ *   …                         bun scripts/hide-accesstrade.ts --rollback <journal.json> [--apply]
+ *   …                         bun scripts/hide-accesstrade.ts --retombstone <journal.json>      # retry the PDP tombstones
  *
  * ⚠️ SINCE 2026-11-14 the owner brought CellphoneS' and Điện Thoại Vui's used shelves back
  * (scripts/restore-accesstrade-used.ts): an --apply now hides them AGAIN. Run it only on the owner's word.
@@ -160,7 +160,7 @@ async function scan() {
   // mirror copy LAST and non-fatally — nothing that can throw may sit between a hide and its tombstones.
   console.log(`\njournal written: ${journalPath} (${out.journaled} rows)`)
   console.log(`HIDDEN ${out.hidden.length} of ${take.length}.`)
-  console.log(`ROLLBACK: npx tsx scripts/hide-accesstrade.ts --rollback ${journalPath} --apply   (rows only — also re-enable the timer and campaigns if prices must refresh again)`)
+  console.log(`ROLLBACK: bun scripts/hide-accesstrade.ts --rollback ${journalPath} --apply   (rows only — also re-enable the timer and campaigns if prices must refresh again)`)
   await tombstoneAll(out.hidden)
   console.log(`journal sha256 ${createHash('sha256').update(readFileSync(journalPath)).digest('hex')}`)
   try {

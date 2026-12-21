@@ -106,7 +106,7 @@ $SCP eno.conf          $H:/etc/nginx/sites-available/eno.conf
 $SSH 'ln -sfn /etc/nginx/sites-available/eno.conf /etc/nginx/sites-enabled/eno.conf && rm -f /etc/nginx/sites-enabled/default'
 $SCP partner.eno.vn.conf $H:/etc/nginx/sites-enabled/partner.eno.vn.conf
 #    ⚠️ its content is NOT in this repo: /var/www/partner.eno.vn/index.html is built from
-#    ~/eno-profile/digital-v3 on the owner's Mac (npm run release). Restore it from backup, or the
+#    ~/eno-profile/digital-v3 on the owner's Mac (bun run release). Restore it from backup, or the
 #    vhost answers 404 for everything.
 # ⛔ eno.conf and partner.eno.vn.conf carry `listen 127.0.0.1:8181` for the tunnel; their listener file must exist too
 $SCP ../cloudflared/eno-tunnel.conf $H:/etc/nginx/sites-enabled/eno-tunnel.conf

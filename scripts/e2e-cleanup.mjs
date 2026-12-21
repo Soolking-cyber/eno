@@ -1,7 +1,7 @@
 // Remove every ephemeral e2e artifact seeded by scripts/e2e-seed.mjs (users + Profile + Seller +
 // any listings/conversations they produced). Safe to run anytime.
 //
-//   node --env-file=.env scripts/e2e-cleanup.mjs
+//   bun --env-file=.env scripts/e2e-cleanup.mjs
 //
 // ⚠️ THIS SCRIPT USED TO REPORT SUCCESS WHILE DELETING ALMOST NOTHING, and it put test data on
 // the public homepage for nine days. Two defects compounded:
@@ -93,7 +93,7 @@ for (const u of list?.users ?? []) {
 }
 console.log(`Cleaned up ${ids.length} profile(s) + ${removed} auth user(s).`)
 
-// ⚠️ EXIT NON-ZERO ON ANY RESIDUE OR ANY FAILED STEP. `npm run e2e:cleanup` is called from the
+// ⚠️ EXIT NON-ZERO ON ANY RESIDUE OR ANY FAILED STEP. `bun run e2e:cleanup` is called from the
 // authed-e2e runbook; a silent partial clean is what left a test listing on the public homepage,
 // so the only safe default is to be noisy and fail the command.
 if (failures.length || leftovers.rowCount > 0) {

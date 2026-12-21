@@ -6,7 +6,7 @@
  * are in src/lib/apartment-freshness.ts.
  *
  *   DRY (read-only session):
- *     set -a; . ./.env; set +a; npx tsx scripts/expire-apartment-rentals.ts --seller <id> --fresh <set.json> --state-dir <dir>
+ *     set -a; . ./.env; set +a; bun scripts/expire-apartment-rentals.ts --seller <id> --fresh <set.json> --state-dir <dir>
  *   WRITE (journal first):   … --journal-dir <durable dir> --apply
  *   BACKSTOP (no fetch):     … --seller <id> --backstop [--journal-dir … --state-dir … --apply]
  *                            (--backstop = the seller's window + 7 days: 14, Honeycomb 37 — backstopDaysFor;

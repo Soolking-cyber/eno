@@ -34,7 +34,7 @@ root="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 rel_core='src/generated/ui-strings.ts'
 rel_svc='src/generated/ui-strings.services.ts'
 before=$(shasum "$root/$rel_core" "$root/$rel_svc" 2>/dev/null | cut -d' ' -f1)
-(cd "$root" && node scripts/gen-ui-strings.mjs >/dev/null 2>&1) || exit 0
+(cd "$root" && bun scripts/gen-ui-strings.mjs >/dev/null 2>&1) || exit 0
 after=$(shasum "$root/$rel_core" "$root/$rel_svc" 2>/dev/null | cut -d' ' -f1)
 [ "$before" = "$after" ] && exit 0
 

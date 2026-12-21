@@ -1,13 +1,13 @@
 // ListingArchive — the text of the imported listings the dead-stock job deletes (src/lib/core/dead-stock.ts), kept a year.
-//   node scripts/listing-archive.mjs ddl                 create the table (ADDITIVE; run BEFORE the deploy that writes it)
-//   node scripts/listing-archive.mjs find <listing id>   print one archived listing (READ-ONLY)
-//   node scripts/listing-archive.mjs hold <listing id>     keep ONE listing's copy with no end date (an open report, dispute or authority
+//   bun scripts/listing-archive.mjs ddl                 create the table (ADDITIVE; run BEFORE the deploy that writes it)
+//   bun scripts/listing-archive.mjs find <listing id>   print one archived listing (READ-ONLY)
+//   bun scripts/listing-archive.mjs hold <listing id>     keep ONE listing's copy with no end date (an open report, dispute or authority
 //                                                        request — the Quy chế's Article 13), as its own row `hold-<id>`. The ARCHIVE only: a removed
 //                                                        listing still in "Listing" is held by its open report, takedown order or compliance flag
-//   node scripts/listing-archive.mjs release <listing id>  the case is settled: that row is deleted now; the batch it came from ends on its own date
-//   node scripts/listing-archive.mjs check               decompress every row and compare its sha256 and row count (READ-ONLY)
+//   bun scripts/listing-archive.mjs release <listing id>  the case is settled: that row is deleted now; the batch it came from ends on its own date
+//   bun scripts/listing-archive.mjs check               decompress every row and compare its sha256 and row count (READ-ONLY)
 // Not in schema.prisma: raw SQL only. Row level security on, anon/authenticated revoked (sb.eno.vn exposes public tables).
-//   set -a; . ./.env; set +a; node scripts/listing-archive.mjs ddl
+//   set -a; . ./.env; set +a; bun scripts/listing-archive.mjs ddl
 import { createHash } from 'node:crypto'
 import { brotliCompressSync, brotliDecompressSync, zstdDecompressSync } from 'node:zlib'
 import pg from 'pg'

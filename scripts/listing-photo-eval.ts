@@ -1,7 +1,7 @@
 /**
  * THE LISTING PHOTO CHECK'S EVAL GATE — run it, and pass it, before the check is wired anywhere (plan §1, 2026-11-15).
  *
- *   npx tsx scripts/listing-photo-eval.ts [--dir <q11>] [--concurrency 4] [--out reads.json]
+ *   bun scripts/listing-photo-eval.ts [--dir <q11>] [--concurrency 4] [--out reads.json]
  *
  * Reads <dir>/labels.json (per listing, per photo index: F = flyer or ad graphic, C = the seller's contact printed; any
  * photo not listed is clean) and <dir>/img/NNN_<listingId>_<photoIndex>.jpg; <dir>/rows.json gives each listing's category

@@ -84,7 +84,7 @@ every new one. Any failure puts
    still signs in by code.
 
 **Promote Facebook to the top in Facebook's own browser** only when step 1–2 showed "Continue as …" AND the counters
-agree: `set -a; . ./.env; set +a; npx tsx scripts/signup-prompt-report.ts --days 7` (read-only) — the gates' `facebk`
+agree: `set -a; . ./.env; set +a; bun scripts/signup-prompt-report.ts --days 7` (read-only) — the gates' `facebk`
 column vs `completed`, in-app vs browser. One line in sign-in-form.tsx (the in-app block's order).
 
 ## Connect Facebook (Settings › Privacy, owner 2026-11-04)

@@ -478,7 +478,7 @@ test.describe('marketplace, against known fixtures', () => {
   // src/lib/image-loader.ts serves local image files as themselves and `images.localPatterns` admits
   // only /listing-images, so the optimizer refuses a public/ file before it reads one; and
   // Next fixed the read itself in 16.4 (vercel/next.js#98168; scripts/patch-next-image-optimizer.mjs, run by
-  // `npm run build`, refuses an older Next), which is what protects the /_next/static/media/** files Next admits on its own.
+  // `bun run build`, refuses an older Next), which is what protects the /_next/static/media/** files Next admits on its own.
   // ───────────────────────────────────────────────────────────────────────────────────────────
 
   test('a card photo that is a local file loads as that file, not through the optimizer', async ({ page }) => {

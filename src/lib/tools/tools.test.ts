@@ -271,7 +271,7 @@ describe('the registry gate', () => {
     }
   })
 
-  it('registry and content are one to one, and content.generated.ts matches the directory (node scripts/gen-tools.mjs)', async () => {
+  it('registry and content are one to one, and content.generated.ts matches the directory (bun scripts/gen-tools.mjs)', async () => {
     const { contentSlugs, renderIndex } = await import('../../../scripts/gen-tools.mjs')
     const dir = contentSlugs()
     expect(Object.keys(TOOL_CONTENT).sort()).toEqual(dir)

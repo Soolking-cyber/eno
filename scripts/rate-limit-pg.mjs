@@ -1,6 +1,6 @@
 // Rate-limit / KV / trending / Zalo-token DDL — the Postgres replacement for
 // Upstash Redis (owner directive 2026-07-20). Mirrors the live migration
-// `replace_upstash_redis_with_postgres`; part of `npm run db:setup` so a DB
+// `replace_upstash_redis_with_postgres`; part of `bun run db:setup` so a DB
 // reset restores the whole layer. Idempotent; re-run any time.
 //
 // Design: counters/locks/caches are UNLOGGED (no WAL ≈ Redis-fast; truncated on
@@ -10,7 +10,7 @@
 // and the forum (supabase-js RPC with the service key) share one implementation.
 // Expiry: enforced on read + swept by pg_cron ('rl-kv-sweep', every 15 min).
 //
-//   set -a; . ./.env; set +a; node scripts/rate-limit-pg.mjs
+//   set -a; . ./.env; set +a; bun scripts/rate-limit-pg.mjs
 
 import pg from 'pg'
 

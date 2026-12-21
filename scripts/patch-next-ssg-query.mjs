@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * ⛔ A CACHED PAGE MUST NOT CARRY THE QUERY OF THE VISITOR WHO MADE IT (owner "yes fix", 2026-12-21).
  *
@@ -13,9 +13,9 @@
  * caches cannot read searchParams (that makes it dynamic, and a dynamic render is never cached), so nothing on the page
  * changes but those two fields, which then match what `next build` prerenders. A dynamic render keeps both.
  *
- * Runs at the start of `npm run build` (before `next build`, which compiles this template into .next/server), beside
+ * Runs at the start of `bun run build` (before `next build`, which compiles this template into .next/server), beside
  * scripts/patch-next-image-optimizer.mjs. An unknown shape fails the build: a silent no-op leaks searches again. CI and the
- * Dockerfile's BUILDER stage (after `npm run build`) run `--check-built .next` on the compiled server.
+ * Dockerfile's BUILDER stage (after `bun run build`) run `--check-built .next` on the compiled server.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

@@ -4,7 +4,7 @@
 // auth.setup.ts can mint a magic-link and redeem it (captcha-proof); Profile/Seller rows go in over
 // DIRECT_URL because Prisma 7 has no @prisma/client package to import here (see eno-e2e-authed).
 //
-//   node --env-file=.env scripts/e2e-seed.mjs
+//   bun --env-file=.env scripts/e2e-seed.mjs
 import { createClient } from '@supabase/supabase-js'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import pg from 'pg'

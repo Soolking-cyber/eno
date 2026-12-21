@@ -36,7 +36,7 @@ import { diffSeedAnswer } from '../src/lib/help-seed-diff'
 // means VI readers get CURATED copy instead of machine translation, at zero API cost and
 // with no first-visitor latency. The other 9 languages still translate lazily on demand.
 //
-// Run: set -a; . ./.env; set +a; npx tsx scripts/sync-help-center.ts
+// Run: set -a; . ./.env; set +a; bun scripts/sync-help-center.ts
 // ─────────────────────────────────────────────────────────────────────────────
 
 const adapter = new PrismaPg({ connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL })

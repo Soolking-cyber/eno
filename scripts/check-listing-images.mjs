@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Read-only functional check, beyond the containers' listening-socket health check.
 // Run against BOTH editions after starting local previews / an authorized deployment:
-// node scripts/check-listing-images.mjs http://localhost:3000 --key=affiliate/example.webp
+// bun scripts/check-listing-images.mjs http://localhost:3000 --key=affiliate/example.webp
 // Use a real, newly uploaded key to exercise cold caches. This never uploads or purges anything.
 import sharp from 'sharp'
 
@@ -9,7 +9,7 @@ const args = process.argv.slice(2)
 const key = args.find(arg => arg.startsWith('--key='))?.slice(6)
 const bases = args.filter(arg => !arg.startsWith('--'))
 if (!key || !bases.length || !/^(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*\.(?:webp|jpg|jpeg|png|avif|gif)$/i.test(key)) {
-  console.error('Usage: node scripts/check-listing-images.mjs <base-url> [base-url] --key=<canonical raster object key>')
+  console.error('Usage: bun scripts/check-listing-images.mjs <base-url> [base-url] --key=<canonical raster object key>')
   process.exit(1)
 }
 for (const base of bases) {

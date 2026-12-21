@@ -3,7 +3,7 @@
  * the claim's compare-and-set, the guard that aborts the chat batch, the locks, the bell committed with the message —
  * against the SCRATCH database of zalo.it.test.ts (with scripts/teacher-cover-zalo-invite-ddl.mjs run on it).
  *
- *   ZALO_IT_DATABASE_URL=postgresql://$(whoami)@localhost:5432/zalo_it npx vitest run --no-file-parallelism \
+ *   ZALO_IT_DATABASE_URL=postgresql://$(whoami)@localhost:5432/zalo_it bunx --bun vitest run --no-file-parallelism \
  *     src/lib/teachers/zalo-invite.it.test.ts src/lib/teachers/zalo.it.test.ts      # one at a time: both truncate zalo_it
  *
  * ⛔ GUARDED BY THE DATABASE NAME (/_it$/ in the URL AND current_database()), never by "localhost". Skipped without it.

@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Partner-API security probe ────────────────────────────────────────────────────
 // Black-box, NON-DESTRUCTIVE checks against a deployed eno.vn: every call is either
 // unauthenticated or uses deliberately-invalid credentials, so it creates nothing and
@@ -6,9 +6,9 @@
 // (OAuth2 client-credentials, JWT access tokens, session-authed webhooks, MCP, admin)
 // fail closed, and that the app ships its baseline security headers.
 //
-//   node scripts/sec-probe.mjs                 # probes https://eno.vn
-//   node scripts/sec-probe.mjs http://localhost:3000
-//   PROBE_BASE=https://staging.eno.vn node scripts/sec-probe.mjs
+//   bun scripts/sec-probe.mjs                 # probes https://eno.vn
+//   bun scripts/sec-probe.mjs http://localhost:3000
+//   PROBE_BASE=https://staging.eno.vn bun scripts/sec-probe.mjs
 //
 // Exits 0 if all checks pass, 1 otherwise (so it can gate CI / a post-deploy step).
 import crypto from 'crypto'

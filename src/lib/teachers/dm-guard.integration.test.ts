@@ -14,7 +14,7 @@ import { randomUUID } from 'node:crypto'
  *
  * OPT-IN, and only against a SCRATCH database whose NAME ends in `_it`, holding the pushed Prisma schema — it writes
  * rows and leaves them:
- *   DM_GUARD_IT=1 DATABASE_URL=postgresql://<you>@localhost:5432/dm_ladder_it npx vitest run src/lib/teachers/dm-guard.integration.test.ts
+ *   DM_GUARD_IT=1 DATABASE_URL=postgresql://<you>@localhost:5432/dm_ladder_it bunx --bun vitest run src/lib/teachers/dm-guard.integration.test.ts
  * ⛔ "localhost" PROVES NOTHING HERE: production is reached through an SSH tunnel on a localhost port (Opus, gate
  * 2026-10-13). So the guard is the database's NAME — `_it`, in the URL and again from current_database() before the
  * first write — never the host.

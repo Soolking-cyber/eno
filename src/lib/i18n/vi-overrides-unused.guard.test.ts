@@ -9,7 +9,7 @@ import { STORED_VALUE_KEYS, literalsOf, usedEnglishStrings } from '../../../scri
  * edited by hand far more often than it is regenerated, so reworded copy kept its old entry: on
  * 2026-10-04 254 of 2,152 entries were dead, retired claims among them ("No fakes, no bait prices, no
  * wasted trips", "This listing has been physically verified by an eno.vn agent…") — never rendered,
- * still published at a public chunk URL. The fix is `node scripts/gen-vi-overrides.mjs --prune`; this
+ * still published at a public chunk URL. The fix is `bun scripts/gen-vi-overrides.mjs --prune`; this
  * is the guard that makes the next stale entry a red CI run instead of another month of shipping it.
  *
  * What "used" means — and why it is wider than ui-strings.ts — is in scripts/vi-overrides-used.mjs.
@@ -23,7 +23,7 @@ import { STORED_VALUE_KEYS, literalsOf, usedEnglishStrings } from '../../../scri
 const PARSE_TIMEOUT = 60_000
 
 describe('vi-overrides holds no entry for copy the code no longer has', () => {
-  it('every key is still a fixed string in shipped source (else: node scripts/gen-vi-overrides.mjs --prune)', () => {
+  it('every key is still a fixed string in shipped source (else: bun scripts/gen-vi-overrides.mjs --prune)', () => {
     const used: Set<string> = usedEnglishStrings()
     expect(Object.keys(VI_OVERRIDES).filter((k) => !used.has(k))).toEqual([])
   }, PARSE_TIMEOUT)

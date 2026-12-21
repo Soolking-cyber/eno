@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * REWRITES public/.well-known/assetlinks.json FROM THE FINGERPRINTS THAT ACTUALLY SIGN THE APP.
  *
@@ -17,8 +17,8 @@
  * verify during testing.
  *
  * Usage (one or more fingerprints, colon-separated hex, order does not matter):
- *   node scripts/android-assetlinks.mjs AB:CD:… [UPLOAD_KEY_SHA256]
- *   node scripts/android-assetlinks.mjs --check          # print what is live and flag a debug key
+ *   bun scripts/android-assetlinks.mjs AB:CD:… [UPLOAD_KEY_SHA256]
+ *   bun scripts/android-assetlinks.mjs --check          # print what is live and flag a debug key
  *
  * One file serves BOTH editions: eno.vn and eno.forum are the same root built twice, so they share
  * `public/`.
@@ -61,7 +61,7 @@ if (args[0] === '--check' || args.length === 0) {
     console.log(`  ${f}${isDebug ? '   ⛔ THIS MACHINE\'S DEBUG KEY — replace before release' : ''}`)
   }
   if (args.length === 0) {
-    console.log('\nTo set the real ones: node scripts/android-assetlinks.mjs <APP_SIGNING_SHA256> [UPLOAD_SHA256]')
+    console.log('\nTo set the real ones: bun scripts/android-assetlinks.mjs <APP_SIGNING_SHA256> [UPLOAD_SHA256]')
     process.exit(1)
   }
   process.exit(0)

@@ -22,8 +22,8 @@
  * rewrite and the scan simply finds nothing there. Do not "fix" it by prefixing a host.
  *
  * Usage:
- *   node scripts/migrate-stale-supabase-urls.mjs            # DRY RUN — reports, changes nothing
- *   node scripts/migrate-stale-supabase-urls.mjs --apply    # performs the rewrite
+ *   bun scripts/migrate-stale-supabase-urls.mjs            # DRY RUN — reports, changes nothing
+ *   bun scripts/migrate-stale-supabase-urls.mjs --apply    # performs the rewrite
  *
  * Needs DIRECT_URL (the box Postgres, normally over the SSH tunnel on 127.0.0.1:5433).
  */

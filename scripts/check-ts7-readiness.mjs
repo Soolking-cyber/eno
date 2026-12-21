@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * IS THE ECOSYSTEM READY FOR TYPESCRIPT 7 YET?
  *
@@ -10,7 +10,7 @@
  *
  * Measured on this repo 2026-07-28 with typescript@7.0.2 actually installed:
  *   · `tsc --noEmit`   6.3s → 3.5s   (~1.8x — the win, and it is small next to a ~120s next build)
- *   · `npm run lint`   CRASHES: "Cannot read properties of undefined (reading 'Cjs')" from
+ *   · `bun run lint`   CRASHES: "Cannot read properties of undefined (reading 'Cjs')" from
  *                      @typescript-eslint/typescript-estree/dist/create-program/shared.js
  *   · `tsc`            14 errors, all in src/lib/visa-transition-drift.test.ts, which parses two
  *                      source files with the compiler API on purpose (regex was refuted by both
@@ -25,7 +25,7 @@
  * `typescript/unstable/ast` in the same pass (there is no reason to write against an unstable API
  * before then). Run this to find out:
  *
- *   node scripts/check-ts7-readiness.mjs
+ *   bun scripts/check-ts7-readiness.mjs
  *
  * ⚠️ EXIT CODE IS INVERTED ON PURPOSE, because this runs unattended on a weekly schedule and a
  * green job nobody opens is not a notification. It exits 0 while BLOCKED (nothing to do, stay
@@ -87,7 +87,7 @@ if (ready) {
   console.log('  1. bun add -d typescript@7 && bun add -d typescript-eslint@latest (via eslint-config-next)')
   console.log('  2. Port src/lib/visa-transition-drift.test.ts to `typescript/unstable/ast`')
   console.log('     — keep it an AST parse; a regex guard was refuted twice and would fail silently.')
-  console.log('  3. Gates that MUST pass before it ships: npm run lint (it crashes today), tsc, vitest, build.')
+  console.log('  3. Gates that MUST pass before it ships: bun run lint (it crashes today), tsc, vitest, build.')
 } else {
   console.log('STILL BLOCKED — stay on typescript@5. Re-run this when convenient; nothing else to do.')
 }

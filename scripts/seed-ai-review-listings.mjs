@@ -6,12 +6,12 @@
  * and set_listing_status supply the other statuses — plus the storefront's location and one-line bio, which get_shop
  * reports. The shop's own MCP tools read the listings; nothing public lists them.
  *
- *   node --env-file=.env scripts/seed-ai-review-listings.mjs            # dry run (read-only)
- *   node --env-file=.env scripts/seed-ai-review-listings.mjs --apply
+ *   bun --env-file=.env scripts/seed-ai-review-listings.mjs            # dry run (read-only)
+ *   bun --env-file=.env scripts/seed-ai-review-listings.mjs --apply
  *
  * Run it AFTER the AI seat exists (its storefront owns the listings):
- *   node --env-file=.env scripts/register-play-reviewer.mjs --for=ai --apply
- *   node --env-file=.env scripts/set-official-partner.mjs <sellerId it printed> --apply
+ *   bun --env-file=.env scripts/register-play-reviewer.mjs --for=ai --apply
+ *   bun --env-file=.env scripts/set-official-partner.mjs <sellerId it printed> --apply
  *
  * WHAT IT WRITES: the three "Listing" rows of LISTINGS below and the storefront's `location` + `bio` (STOREFRONT, only
  * while BOTH are still null — never an overwrite), in ONE transaction (all or none), and nothing else — no account, no
@@ -260,7 +260,7 @@ const INSERT_SQL = `insert into "Listing" (id, "externalId", title, "titleVi", d
                                 "sellerId", "sellerTrustScore", verified, status, "updatedAt")
          values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, now())`
 
-const USAGE = 'usage: node --env-file=.env scripts/seed-ai-review-listings.mjs [--for=ai|--for=ai2] [--apply]'
+const USAGE = 'usage: bun --env-file=.env scripts/seed-ai-review-listings.mjs [--for=ai|--for=ai2] [--apply]'
 
 /**
  * `{ apply, key }` or `{ error }`. `--for=ai` or `--for=ai2` (exact, once) picks the seat; none is `ai`. ⛔ FAILS CLOSED: any
@@ -289,7 +289,7 @@ export function parseArgs(argv) {
  */
 export function seatFromRows(rows, seat = SEAT, key = 'ai') {
   if (rows.length === 0) {
-    return { refusal: `No Profile for ${seat.email} — create the seat first:\n      node --env-file=.env scripts/register-play-reviewer.mjs --for=${key} --apply` }
+    return { refusal: `No Profile for ${seat.email} — create the seat first:\n      bun --env-file=.env scripts/register-play-reviewer.mjs --for=${key} --apply` }
   }
   if (rows.length > 1) return { refusal: `${rows.length} rows for ${seat.email} — expected exactly one account with one storefront. Not guessing which.` }
   const r = rows[0]
@@ -322,7 +322,7 @@ async function readState(c, def, key) {
       warnings.push(`${def.email} has accountType=${seat.accountType ?? 'null'}, not 'business': "Sign in with eno" answers not_business (eligibleShop), so the reviewers cannot connect the MCP. This seed does not need it; the review does.`)
     }
     if (!seat.officialPartner) {
-      warnings.push(`${def.email} is not partner-flagged yet, so password sign-in refuses it. This seed does not need the flag; the review does:\n      node --env-file=.env scripts/set-official-partner.mjs ${seat.sellerId} --apply`)
+      warnings.push(`${def.email} is not partner-flagged yet, so password sign-in refuses it. This seed does not need the flag; the review does:\n      bun --env-file=.env scripts/set-official-partner.mjs ${seat.sellerId} --apply`)
     }
   }
 

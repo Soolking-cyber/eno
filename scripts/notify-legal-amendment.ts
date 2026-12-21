@@ -9,8 +9,8 @@
 //
 // Run ON THE PUBLICATION DAY, AFTER the deploy that publishes the amendment (eno-deploy.sh's step 2b
 // holds that deploy to LEGAL_AMENDMENT.published):
-//   set -a; . ./.env; set +a; npx tsx scripts/notify-legal-amendment.ts            # count, read-only
-//   set -a; . ./.env; set +a; npx tsx scripts/notify-legal-amendment.ts --apply    # write
+//   set -a; . ./.env; set +a; bun scripts/notify-legal-amendment.ts            # count, read-only
+//   set -a; . ./.env; set +a; bun scripts/notify-legal-amendment.ts --apply    # write
 //
 // ⛔ --apply REFUSES outside the notice window (before the publication day, or from the in-force
 // instant), and when https://eno.vn/terms does not yet show the amendment as published — a notice
@@ -27,8 +27,8 @@
 // --retract — DELETE THE NOTICES THIS SCRIPT ALREADY SENT FOR THIS AMENDMENT (2026-10-01). The October 2026
 // amendment's notices said it "takes effect on 7 October 2026"; made immediate, it is in force from 01/10,
 // so they are false. Dry run by default (a read-only session, counts only):
-//   set -a; . ./.env; set +a; npx tsx scripts/notify-legal-amendment.ts --retract            # count
-//   set -a; . ./.env; set +a; npx tsx scripts/notify-legal-amendment.ts --retract --apply    # delete
+//   set -a; . ./.env; set +a; bun scripts/notify-legal-amendment.ts --retract            # count
+//   set -a; . ./.env; set +a; bun scripts/notify-legal-amendment.ts --retract --apply    # delete
 // ⛔ EXACTLY THIS SCRIPT'S ROWS: id = 'legal-amendment-<published>-' || "recipientId", type 'system', url
 // AMENDMENT_NOTICE_URL — the three things the INSERT below wrote. A row that merely starts with the prefix
 // is counted and LEFT ALONE. --published=YYYY-MM-DD names the batch when LEGAL_AMENDMENT.published has
@@ -44,8 +44,8 @@
 // days' notice): the same count, window, live check and INSERT, with its own copy, url and id scheme
 // (`prohibited-amendment-<published>-<profile id>`), checked against the live /prohibited. Run it ON ITS PUBLICATION
 // DAY, after the deploy that publishes it:
-//   set -a; . ./.env; set +a; npx tsx scripts/notify-legal-amendment.ts --record=prohibited            # count
-//   set -a; . ./.env; set +a; npx tsx scripts/notify-legal-amendment.ts --record=prohibited --apply    # write
+//   set -a; . ./.env; set +a; bun scripts/notify-legal-amendment.ts --record=prohibited            # count
+//   set -a; . ./.env; set +a; bun scripts/notify-legal-amendment.ts --record=prohibited --apply    # write
 // ⛔ --retract is the Terms record's alone: a windowed notice is the announcement Article 15 promises.
 // ⛔ --apply sends ON THE PUBLICATION DAY only (Vietnam time); --after-publication-day overrides, said out loud.
 import pg from 'pg'

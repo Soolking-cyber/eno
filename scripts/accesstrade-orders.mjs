@@ -1,8 +1,8 @@
 // DID A PURCHASE THROUGH OUR AFFILIATE LINKS ACTUALLY GET COUNTED?
 //
-//   node --env-file=.env scripts/accesstrade-orders.mjs              # last 7 days
-//   node --env-file=.env scripts/accesstrade-orders.mjs --days 60    # walked in 30-day windows (the API refuses 31+)
-//   node --env-file=.env scripts/accesstrade-orders.mjs --merchant supersports_shopify
+//   bun --env-file=.env scripts/accesstrade-orders.mjs              # last 7 days
+//   bun --env-file=.env scripts/accesstrade-orders.mjs --days 60    # walked in 30-day windows (the API refuses 31+)
+//   bun --env-file=.env scripts/accesstrade-orders.mjs --merchant supersports_shopify
 //
 // ⛔ THIS EXISTS BECAUSE "THE LINKS ARE CORRECT" IS NOT "WE GET PAID", AND ONLY ONE OF THOSE CAN BE
 // MEASURED FROM HERE. The importer mints per-product links and the click chain resolves (verified

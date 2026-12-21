@@ -5,7 +5,7 @@
 // Mirrored in prisma/schema.prisma on the Listing model. IDEMPOTENT — re-apply after
 // any DB reset.
 //
-// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" node scripts/sold-attribution-cols.mjs
+// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" bun scripts/sold-attribution-cols.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

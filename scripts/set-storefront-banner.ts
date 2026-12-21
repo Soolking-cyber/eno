@@ -1,10 +1,10 @@
 /**
  * Set (or clear) any storefront's optional cover banner.
  *
- *   npx tsx scripts/set-storefront-banner.ts --seller VinWonders \
+ *   bun scripts/set-storefront-banner.ts --seller VinWonders \
  *       --file ~/Downloads/VinWonders_banner/Web.png --file-mobile ~/Downloads/VinWonders_banner/Mobile.png
- *   npx tsx scripts/set-storefront-banner.ts --seller VietKite --url https://…/banner.jpg
- *   npx tsx scripts/set-storefront-banner.ts --seller GMBR --clear
+ *   bun scripts/set-storefront-banner.ts --seller VietKite --url https://…/banner.jpg
+ *   bun scripts/set-storefront-banner.ts --seller GMBR --clear
  *
  * ⚠️ TWO CREATIVES, NOT ONE RESIZED. Partners compose the wide and the narrow banner separately —
  * see src/components/marketplace/banner-image.tsx. --file-mobile is optional and falls back to the

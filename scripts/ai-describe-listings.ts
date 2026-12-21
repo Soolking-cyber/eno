@@ -3,11 +3,11 @@
  * chips at the same time (owner, 2026-08-25: "do descriptions with gemini 3.7 flash and it will
  * pick the chips too once again to confirm").
  *
- *   npx tsx scripts/ai-describe-listings.ts --sub laptops-pcs --limit 25   # DRY RUN
- *   npx tsx scripts/ai-describe-listings.ts --apply
- *   npx tsx scripts/ai-describe-listings.ts --apply --redo                 # re-describe done rows
- *   npx tsx scripts/ai-describe-listings.ts --verify                        # re-gate what is LIVE
- *   npx tsx scripts/ai-describe-listings.ts --verify --apply                # …and revert failures
+ *   bun scripts/ai-describe-listings.ts --sub laptops-pcs --limit 25   # DRY RUN
+ *   bun scripts/ai-describe-listings.ts --apply
+ *   bun scripts/ai-describe-listings.ts --apply --redo                 # re-describe done rows
+ *   bun scripts/ai-describe-listings.ts --verify                        # re-gate what is LIVE
+ *   bun scripts/ai-describe-listings.ts --verify --apply                # …and revert failures
  *
  * ⛔ WHY IT IS NEEDED: 9,693 of 9,726 descriptions are BYTE-IDENTICAL to the title. The merchant
  * datafeed's `desc` field is the title repeated, so every product page, every JSON-LD block and

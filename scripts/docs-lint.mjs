@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * FAILS WHEN A DOC MAKES AN INFRASTRUCTURE CLAIM THE REPOSITORY CONTRADICTS.
  *
@@ -76,9 +76,9 @@ const RULES = [
   {
     id: 'db-push-canonical',
     // The dangerous one: docs PRESCRIBING the destructive command.
-    claim: /(?:schema changes?|canonical flow|sync schema)[^.\n]*\b(?:prisma\s+db\s+push|npm run db:setup)\b|\buse\s+`?prisma db push`?/i,
+    claim: /(?:schema changes?|canonical flow|sync schema)[^.\n]*\b(?:prisma\s+db\s+push|(?:npm|bun) run db:setup)\b|\buse\s+`?prisma db push`?/i,
     ok: () => false, // never acceptable — the guard refuses these commands outright
-    why: 'prescribes `prisma db push` / `npm run db:setup`. On this database that emits 18 DROP TABLE statements (incl. visa_applications, live applicant PII). The safe flow is `prisma migrate diff` → read → apply additive only; the non-destructive half is `npm run db:ddl`.',
+    why: 'prescribes `prisma db push` / `bun run db:setup`. On this database that emits 18 DROP TABLE statements (incl. visa_applications, live applicant PII). The safe flow is `prisma migrate diff` → read → apply additive only; the non-destructive half is `bun run db:ddl`.',
   },
 ]
 

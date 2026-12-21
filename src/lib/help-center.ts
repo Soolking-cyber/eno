@@ -10,7 +10,7 @@
 // free, instead of a parallel content system that can only be read.
 //
 // ⚠️ Adding a topic here is NOT enough on its own. A community must also exist as a DB
-// row (run `npx tsx scripts/sync-help-center.ts`) AND be listed in
+// row (run `bun scripts/sync-help-center.ts`) AND be listed in
 // apps/forum/src/components/forum/forum-data.ts — the forum gates rendering on that
 // hardcoded array, so a community missing from it is invisible on eno.forum.
 //

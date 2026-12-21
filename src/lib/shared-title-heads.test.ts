@@ -17,7 +17,7 @@ const titles = (folder: string) => FAMILIES.flatMap(([fam, base]) => {
   })
 })
 
-it('the generated list is up to date (node scripts/gen-folder-content.mjs)', () => {
+it('the generated list is up to date (bun scripts/gen-folder-content.mjs)', () => {
   expect(readFileSync('src/generated/shared-title-heads.ts', 'utf8')).toBe(renderSharedHeads())
 }, 60_000)
 

@@ -1,7 +1,7 @@
 // The three ADDITIVE columns that partner-affiliate listings need (VinWonders, 2026-08-24).
 // IDEMPOTENT — safe to re-run, and MUST be re-applied after any `prisma db push`.
 //
-// Run:  node scripts/affiliate-fields-ddl.mjs
+// Run:  bun scripts/affiliate-fields-ddl.mjs
 //       (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // ⛔ WHY THIS IS A SCRIPT AND NOT `prisma db push`. `db push` reconciles the DATABASE to the
@@ -80,4 +80,4 @@ for (const [table, column] of STATEMENTS) {
 }
 await client.end()
 if (missing) { console.error(`${missing} column(s) missing after apply.`); process.exit(1) }
-console.log('All affiliate columns present. Next: npx prisma generate, then deploy.')
+console.log('All affiliate columns present. Next: bunx prisma generate, then deploy.')

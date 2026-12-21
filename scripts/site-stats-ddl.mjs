@@ -1,7 +1,7 @@
 // Footer live-stats DDL — "here / now" visitor counters, plus the member and seller counts.
 // Idempotent; re-run any time.
 //
-//   set -a; . ./.env; set +a; node scripts/site-stats-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/site-stats-ddl.mjs
 //
 // ⛔ NOT PRISMA-MANAGED, DELIBERATELY, AND THAT HAS A COST YOU MUST KNOW. Like rl_window,
 // kv_store and the visa_* tables, these live outside prisma/schema.prisma — so `prisma db push`

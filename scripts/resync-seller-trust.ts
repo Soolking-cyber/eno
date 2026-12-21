@@ -1,7 +1,7 @@
 // One-off repair for storefronts stuck at Seller.trustScore's v1 @default(100) (audit 2026-09-23, #13).
 //
 // Run (DRY by default — prints what it would change and writes nothing):
-//   npx tsx --env-file=.env scripts/resync-seller-trust.ts [--apply] [--sample 20]
+//   bun --env-file=.env scripts/resync-seller-trust.ts [--apply] [--sample 20]
 //
 // ─── WHY THIS EXISTS ─────────────────────────────────────────────────────────────────────────
 // Every Seller create omitted trustScore/trustTier, so a new storefront took the v1 column

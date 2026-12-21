@@ -4,7 +4,7 @@
  * ⛔ TWO STEPS, NEVER ONE: STAGE (crawl → a reviewed file) and APPLY (that file → the database).
  *
  *   1. STAGE — reads the live site politely and the database READ-ONLY, writes nothing but the file:
- *        set -a; . ./.env; set +a; npx tsx scripts/import-honeycomb-com-vn.ts --save <staged.json>
+ *        set -a; . ./.env; set +a; bun scripts/import-honeycomb-com-vn.ts --save <staged.json>
  *          [--limit 30] [--city hcmc] [--since 2026-06-26] [--vnd-per-usd 25971] [--retire]
  *      Without --save it is a plain dry run (same crawl and report, nothing kept).
  *   2. REVIEW the file and the report. Re-reading it reads no page again — only robots.txt, the logo
@@ -946,13 +946,13 @@ async function main() {
   const active = await db.listing.count({ where: { sellerId: SELLER_ID, status: 'active' } })
   console.log(`\n${JSON.stringify(stat)}   active now ${active}   requests ${polite.count()}`)
   console.log(`ISR tombstones    ${ledger.paid()} pages × en/vi — every revival and retire ATTEMPTED (owed before its write, paid as it landed; an attempt that moved nothing costs a harmless re-render)${ledger.owed().length ? ` — ⛔ ${ledger.owed().length} STILL OWED: ${OWED}` : ''}`)
-  console.log(`\nVERIFY:   npx tsx scripts/import-honeycomb-com-vn.ts --verify`)
+  console.log(`\nVERIFY:   bun scripts/import-honeycomb-com-vn.ts --verify`)
   /** Never DELETE: Order is onDelete:Restrict and six relations Cascade (contract §13). */
   console.log(`ROLLBACK (safe, reversible — removes them from every public surface):`)
   console.log(`  UPDATE "Listing" SET status = 'hidden' WHERE "sellerId" = '${SELLER_ID}' AND status <> 'removed';`)
   console.log(`  -- hard delete is NOT paste-safe. Uploaded objects: ${UPLOADED} (leave them until the edge cache expires).`)
   if (stat.revived || stat.redated || stat.retired) console.log(`  revivals, postedAt moves and retires: ${ROLLBACK} (each line only while the row still holds what this run wrote; each carries its page's tombstone)`)
-  console.log(`AFTER AN AVATAR CHANGE: node scripts/purge-isr-listings.mjs (storefront cards are baked into ISR pages).`)
+  console.log(`AFTER AN AVATAR CHANGE: bun scripts/purge-isr-listings.mjs (storefront cards are baked into ISR pages).`)
   await db.$disconnect()
 }
 

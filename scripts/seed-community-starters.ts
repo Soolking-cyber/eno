@@ -1,6 +1,6 @@
 // Seed a handful of STARTER QUESTIONS on the Help Center's community wall.
 //
-// Run: set -a; . ./.env; set +a; npx tsx scripts/seed-community-starters.ts
+// Run: set -a; . ./.env; set +a; bun scripts/seed-community-starters.ts
 //
 // IDEMPOTENT — keyed on (communitySlug, title), so re-running updates nothing and creates nothing
 // twice. Modelled on scripts/sync-help-center.ts, which seeds the OFFICIAL answers.

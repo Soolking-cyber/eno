@@ -4,9 +4,9 @@
  * and their caps are SHELF_CAPS (src/lib/secondhand-showcase.ts); the weekly run (/api/cron/secondhand-showcase) then
  * keeps them at that size, trimming the newest extras.
  *
- *   npx tsx scripts/curate-shelf.ts --shelf esim --keep <id>,<id>,…            # DRY RUN — a read-only DB session
- *   npx tsx scripts/curate-shelf.ts --shelf car-rental --keep <id>,… --apply
- *   npx tsx scripts/curate-shelf.ts --rollback <journal.json> [--apply]
+ *   bun scripts/curate-shelf.ts --shelf esim --keep <id>,<id>,…            # DRY RUN — a read-only DB session
+ *   bun scripts/curate-shelf.ts --shelf car-rental --keep <id>,… --apply
+ *   bun scripts/curate-shelf.ts --rollback <journal.json> [--apply]
  *
  * Every row of the shelf's storefronts on that subcategory that is not kept — live, expired or stale — goes `hidden`:
  * ⛔ EXPIRED TOO, ON PURPOSE. The car pipeline (scripts/vehicle-rentals-status.ts) revives an expired car that is fresh

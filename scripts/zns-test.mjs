@@ -2,15 +2,15 @@
 // self-contained (raw fetch; reads the rotating token chain from the zalo_oauth_token
 // Postgres row like the app — Upstash retired 2026-07-20).
 // Usage (after OA verified + template approved + env set):
-//   set -a; . ./.env; set +a; node scripts/zns-test.mjs 0901234567
+//   set -a; . ./.env; set +a; bun scripts/zns-test.mjs 0901234567
 // Development mode (delivers ONLY to app/OA admin numbers, works pre-launch):
-//   ZALO_ZNS_MODE=development node scripts/zns-test.mjs 09xxxxxxxx   (with env loaded)
+//   ZALO_ZNS_MODE=development bun scripts/zns-test.mjs 09xxxxxxxx   (with env loaded)
 // Sends the literal OTP "123456" — a delivery test, not a real login code.
 
 import pg from 'pg'
 
 const [, , rawPhone] = process.argv
-if (!rawPhone) { console.error('usage: node scripts/zns-test.mjs <phone>'); process.exit(1) }
+if (!rawPhone) { console.error('usage: bun scripts/zns-test.mjs <phone>'); process.exit(1) }
 
 const APP_ID = process.env.ZALO_APP_ID
 const APP_SECRET = process.env.ZALO_APP_SECRET

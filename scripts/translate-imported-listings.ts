@@ -1,8 +1,8 @@
 /**
  * Give feed-imported listings a real English title/description, keeping the Vietnamese original.
  *
- *   npx tsx scripts/translate-imported-listings.ts --seller CellphoneS           # DRY RUN + cost
- *   npx tsx scripts/translate-imported-listings.ts --seller CellphoneS --apply
+ *   bun scripts/translate-imported-listings.ts --seller CellphoneS           # DRY RUN + cost
+ *   bun scripts/translate-imported-listings.ts --seller CellphoneS --apply
  *
  * ⛔ THE IMPORTER PUT VIETNAMESE IN `title`, WHICH IS THE PRIMARY/ENGLISH SLOT. The app's
  * convention is `title` = primary, `titleVi` = Vietnamese, chosen by LocalizedTitle; writing the

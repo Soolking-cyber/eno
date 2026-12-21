@@ -8,9 +8,9 @@
  * its job is to CATCH LEAKS (an import, a re-listing) and to roll back any of that day's journals.
  *
  *   set -a; . ./.env; set +a          # DIRECT_URL; the dry run opens a READ-ONLY session
- *   npx tsx scripts/retire-new-retail.ts --ids-out <file>             # DRY RUN: report + the reviewed id list
- *   npx tsx scripts/retire-new-retail.ts --apply --ids <file> --journal-dir <durable dir>
- *   npx tsx scripts/retire-new-retail.ts --rollback <journal> [--seller <id>] [--exclude-journal <file>]… [--ignore-journal <file>]… [--journals-dir <dir>]… [--apply]
+ *   bun scripts/retire-new-retail.ts --ids-out <file>             # DRY RUN: report + the reviewed id list
+ *   bun scripts/retire-new-retail.ts --apply --ids <file> --journal-dir <durable dir>
+ *   bun scripts/retire-new-retail.ts --rollback <journal> [--seller <id>] [--exclude-journal <file>]… [--ignore-journal <file>]… [--journals-dir <dir>]… [--apply]
  *
  * ⛔ --apply HIDES EXACTLY THE REVIEWED LIST OR NOTHING. It re-selects, and refuses on ANY difference from
  * the --ids file the dry run wrote (an import between the two would otherwise be hidden unseen). Every
@@ -126,8 +126,8 @@ function purgeIsr() {
   const r = spawnSync(process.execPath, [join(process.cwd(), 'scripts/purge-isr-listings.mjs')], { stdio: 'inherit', env: process.env })
   // A failed purge fails the run (commit-gate review): the database write stands, but baked pages may still
   // show the rows, so the exit code must not say "done".
-  if (r.status !== 0) { console.error('⛔ purge-isr-listings.mjs FAILED — run it by hand: node scripts/purge-isr-listings.mjs'); process.exitCode = 1 }
-  console.log('NEXT: npx tsx scripts/recount-brand-listings.ts (dry run, then --apply --journal-dir <durable dir>) — Brand.listingCount')
+  if (r.status !== 0) { console.error('⛔ purge-isr-listings.mjs FAILED — run it by hand: bun scripts/purge-isr-listings.mjs'); process.exitCode = 1 }
+  console.log('NEXT: bun scripts/recount-brand-listings.ts (dry run, then --apply --journal-dir <durable dir>) — Brand.listingCount')
   console.log('      never drops on a hide; then Cloudflare a tag purge of eno-html,eno-public on BOTH zones (eno.vn, eno.forum) — the main session\'s step.')
 }
 
@@ -253,7 +253,7 @@ async function run() {
   if (!out.journal) { console.log('\nnothing hidden — every row was written, or left active|sold, between the select and the snapshot.'); return }
   console.log(`\njournal written: ${journal} (${out.journaled} rows)`)
   console.log(`HIDDEN ${out.hidden.length} of ${candidates.length} (a row written since it was judged, or between the snapshot and the write, is skipped).`)
-  console.log(`ROLLBACK: npx tsx scripts/retire-new-retail.ts --rollback ${journal} [--apply]`)
+  console.log(`ROLLBACK: bun scripts/retire-new-retail.ts --rollback ${journal} [--apply]`)
   if (out.hidden.length) purgeIsr()
 }
 

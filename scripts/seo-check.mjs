@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── SEO / structured-data / discoverability probe ──────────────────────────────────
 // Organic reach depends on these being correct, and they break silently (a bad canonical
 // or a missing Product schema costs ranking with zero runtime error). Checks the homepage
@@ -6,7 +6,7 @@
 // and that sitemap URLs actually resolve. Discovers a live category + listing URL from the
 // sitemap so it never hardcodes IDs. NON-DESTRUCTIVE (GET only).
 //
-//   node scripts/seo-check.mjs [baseUrl]    # default https://eno.vn (or PROBE_BASE)
+//   bun scripts/seo-check.mjs [baseUrl]    # default https://eno.vn (or PROBE_BASE)
 const BASE = (process.argv[2] || process.env.PROBE_BASE || 'https://eno.vn').replace(/\/$/, '')
 let pass = 0, fail = 0
 const lines = []

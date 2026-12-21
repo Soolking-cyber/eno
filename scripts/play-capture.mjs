@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * RAW PHONE CAPTURES FOR THE PLAY LISTING — light theme, the app's own user agent, Play's phone size.
  *
- *   node scripts/play-capture.mjs                      # → play-store-assets/raw/*.png (1082×2402 @ 412×915 css, 2.625x)
+ *   bun scripts/play-capture.mjs                      # → play-store-assets/raw/*.png (1082×2402 @ 412×915 css, 2.625x)
  *   ⛔ No BASE override for a store image: the default, https://eno.vn, IS the app's origin (2026-10-06). The
  *   `BASE=https://www.eno.forum` example that sat here is gone — the forum no longer renders in the app, and
  *   play-frames.mjs refuses a manifest whose base is not its EXPECT_BASE (https://eno.vn by default).

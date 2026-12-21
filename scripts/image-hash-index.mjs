@@ -3,7 +3,7 @@
 // bit_hamming_ops HNSW index are outside its schema), so — like profile_auth_fk and the
 // partial unique indexes — it MUST be re-applied after any DB reset. IDEMPOTENT.
 //
-// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" node scripts/image-hash-index.mjs
+// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" bun scripts/image-hash-index.mjs
 //   (DIRECT_URL is read from .env — never hardcode the prod DB password here.)
 import pg from 'pg'
 

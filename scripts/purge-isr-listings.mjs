@@ -19,7 +19,7 @@
 // it bakes (listing-gallery, pdp-shop-link, seller cards…). Each page re-renders on
 // its next visit.
 //
-//   set -a; . ./.env; set +a; node scripts/purge-isr-listings.mjs
+//   set -a; . ./.env; set +a; bun scripts/purge-isr-listings.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

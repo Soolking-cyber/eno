@@ -1,8 +1,8 @@
 /**
  * Refresh imported affiliate listings' prices from the merchant datafeed.
  *
- *   npx tsx scripts/refresh-affiliate-prices.ts --campaign cellphones_cps           # DRY RUN
- *   npx tsx scripts/refresh-affiliate-prices.ts --campaign cellphones_cps --apply
+ *   bun scripts/refresh-affiliate-prices.ts --campaign cellphones_cps           # DRY RUN
+ *   bun scripts/refresh-affiliate-prices.ts --campaign cellphones_cps --apply
  *
  * Same code path as the nightly job (`GET /api/cron/affiliate-prices`) — this is the manual
  * handle on it, and the way to preview a run before the timer owns it. See

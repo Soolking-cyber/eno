@@ -8,8 +8,8 @@ import { makeImageHost } from '../src/lib/host-product-image'
 /**
  * SET THE SUPPLIED COVER AS EACH VINWONDERS LISTING'S FIRST IMAGE.
  *
- *   npx tsx scripts/set-vinwonders-covers.ts --dir /Users/me/VinWonders_Covers
- *   npx tsx scripts/set-vinwonders-covers.ts --dir ... --apply
+ *   bun scripts/set-vinwonders-covers.ts --dir /Users/me/VinWonders_Covers
+ *   bun scripts/set-vinwonders-covers.ts --dir ... --apply
  *
  * The covers arrive as large PNGs named `REGION_Park.png`. They go through the same resize,
  * watermark and WebP encode every other listing image does, and are PREPENDED — the first image is

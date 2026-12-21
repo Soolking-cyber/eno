@@ -1,11 +1,11 @@
 /**
  * Re-file imported listings whose SHELF was decided by the device they merely fit.
  *
- *   npx tsx scripts/fix-accessory-taxonomy.ts                 # DRY RUN (prints every change)
- *   npx tsx scripts/fix-accessory-taxonomy.ts --apply
- *   npx tsx scripts/fix-accessory-taxonomy.ts --seller "Thế Giới Di Động" --apply
- *   npx tsx scripts/fix-accessory-taxonomy.ts --undo /tmp/fix-accessory-taxonomy-3219.json --apply
- *   npx tsx scripts/fix-accessory-taxonomy.ts --host-brands            # the second repair, below
+ *   bun scripts/fix-accessory-taxonomy.ts                 # DRY RUN (prints every change)
+ *   bun scripts/fix-accessory-taxonomy.ts --apply
+ *   bun scripts/fix-accessory-taxonomy.ts --seller "Thế Giới Di Động" --apply
+ *   bun scripts/fix-accessory-taxonomy.ts --undo /tmp/fix-accessory-taxonomy-3219.json --apply
+ *   bun scripts/fix-accessory-taxonomy.ts --host-brands            # the second repair, below
  *
  * ⛔ WHY THIS EXISTS. `src/lib/feed-taxonomy.ts` tested `iphone|ipad|…` BEFORE `ốp lưng|case`, so
  * every accessory whose title names its host device was filed as that device. Measured on live rows

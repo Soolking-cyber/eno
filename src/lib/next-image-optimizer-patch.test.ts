@@ -11,7 +11,7 @@ import { ANIM_NATIVE, FIXED_IN, HIT_AFTER, HIT_BEFORE, SCAN_AFTER, SCAN_BEFORE, 
  * until the server restarted. Next fixed it in 16.4 and the backport this repo carried was deleted on 2026-12-20. This
  * runs the INSTALLED Next's own `fetchInternalImage` + `serveStatic` against a requester whose socket is already dead.
  * The module is compiled AT the real file's path, so its relative requires resolve to the real Next beside it. That
- * keeps this independent of whether `npm run build` has patched node_modules yet: CI's unit job restores node_modules
+ * keeps this independent of whether `bun run build` has patched node_modules yet: CI's unit job restores node_modules
  * from a cache and never builds.
  */
 const require = createRequire(import.meta.url)
@@ -74,7 +74,7 @@ describe('a dropped request no longer wedges a /_next/image variant (vercel/next
 
   it('runs first in every build, and the runner image refuses the vulnerable shape', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }
-    expect(pkg.scripts.build.startsWith('node scripts/patch-next-image-optimizer.mjs && ')).toBe(true)
+    expect(pkg.scripts.build.startsWith('bun scripts/patch-next-image-optimizer.mjs && ')).toBe(true)
     const dockerfile = readFileSync('Dockerfile', 'utf8')
     const runner = dockerfile.slice(dockerfile.indexOf('AS runner'))
     expect(runner).toContain("node_modules/next/dist/server/image-optimizer.js")

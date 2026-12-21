@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * THE SUBJECTS OF ENO.VN'S GUIDES, FROM REACH (owner, 2026-12-18: "yes" to one "Start here" links block on every guide page, then "both").
  *
@@ -24,7 +24,7 @@
  *   is shown on English and Vietnamese originals only.
  *
  * ⛔ Never while an eno.vn deploy builds on the box (owner, 2026-12-17: the box froze): it checks and stops.
- * Run after a guide carry: node scripts/carry-topic-hubs.mjs [--dry-run]
+ * Run after a guide carry: bun scripts/carry-topic-hubs.mjs [--dry-run]
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'

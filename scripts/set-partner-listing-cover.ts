@@ -2,7 +2,7 @@
  * REPLACE AN OFFICIAL PARTNER'S SERVICE LISTING GALLERY WITH ONE CARD (owner, 2026-11-18, of Luật Hoàng Phi's company
  * formation listing: "remake hoang phi too card only names service large all info in description english primary").
  *
- *   npx tsx scripts/set-partner-listing-cover.ts --listing=<id> --seller=<id> --file=<png> --slug=<name>           # DRY RUN
+ *   bun scripts/set-partner-listing-cover.ts --listing=<id> --seller=<id> --file=<png> --slug=<name>           # DRY RUN
  *   … --apply
  *
  * The card is the service's name only; every price and inclusion stays in the description, so the gallery becomes exactly

@@ -5,18 +5,18 @@
  *
  * ── RUNBOOK — the owner, from the main checkout (~/eno.vn) once this is on main. Every step is a dry run first. ──────────
  *  1. The account and storefront (handle saigonmoving, their published email; business account, no daily reminder mail):
- *       PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs saigonmoving
- *       PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs saigonmoving --apply
+ *       PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs saigonmoving
+ *       PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs saigonmoving --apply
  *     Hand the password to eno's admin, then rotate it: it has been through a shell.
  *  2. Official partner — chat-only (no phone reveal; the contact route answers partner_chat_only). This run refuses without it:
- *       node --env-file=.env scripts/set-official-partner.mjs saigonmoving
- *       node --env-file=.env scripts/set-official-partner.mjs saigonmoving --apply
+ *       bun --env-file=.env scripts/set-official-partner.mjs saigonmoving
+ *       bun --env-file=.env scripts/set-official-partner.mjs saigonmoving --apply
  *  3. The avatar is NOT scripts/set-partner-avatar.ts: that script refuses an OWNED storefront, and one with no affiliate
  *     listing, by design. Step 4 sets it from public/partners/saigonmoving.png — the same rendering
  *     (src/lib/partner-avatar.ts) — and only while the storefront has none.
  *  4. The listing. The dry run reads the DB read-only and fetches the partner's two photos; it writes and uploads nothing:
- *       npx tsx scripts/import-saigonmoving.ts
- *       npx tsx scripts/import-saigonmoving.ts --journal-dir ~/eno-import-journals/saigonmoving --identity-gate on --apply
+ *       bun scripts/import-saigonmoving.ts
+ *       bun scripts/import-saigonmoving.ts --journal-dir ~/eno-import-journals/saigonmoving --identity-gate on --apply
  *     --identity-gate states production's IDENTITY_GATE_ENFORCED (this machine cannot read it). `on` asks the real rules,
  *     so it can never publish what production would refuse; a new account is inside its grace period either way.
  *  5. Purge Cloudflare by tag {"tags":["eno-html","eno-public"]} on both zones.

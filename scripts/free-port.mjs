@@ -95,9 +95,9 @@ export function listening(port) {
   return listeners(port)
 }
 
-// Usable directly: `node scripts/free-port.mjs 3000`
+// Usable directly: `bun scripts/free-port.mjs 3000`
 if (process.argv[1] && process.argv[1].endsWith('free-port.mjs')) {
   const port = Number(process.argv[2])
-  if (!Number.isInteger(port)) { console.error('usage: node scripts/free-port.mjs <port>'); process.exit(1) }
+  if (!Number.isInteger(port)) { console.error('usage: bun scripts/free-port.mjs <port>'); process.exit(1) }
   if (!freePort(port)) console.log(`── :${port} was already free`)
 }

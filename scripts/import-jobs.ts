@@ -11,7 +11,7 @@
  *   … node src/cli/exportJobs.ts            → data/jobs-stage/jobs-<stamp>.json + covers/
  *
  * Run (DRY by default — the database session is READ-ONLY and nothing is uploaded):
- *   set -a; . ./.env; set +a; npx tsx scripts/import-jobs.ts --src <jobs-stamp.json> [--limit N]
+ *   set -a; . ./.env; set +a; bun scripts/import-jobs.ts --src <jobs-stamp.json> [--limit N]
  *   … --src <file> --apply --journal-dir <durable dir> [--limit N] [--expire]
  *   … --expire --apply --journal-dir <dir>      hide rows whose apply-by date has passed
  *   … --verify                                  read-only invariants; exits non-zero on failure
@@ -37,7 +37,7 @@
  *    for 30 days (ISR) and this script has no Next runtime to revalidate it — without the tombstone a closed
  *    job keeps a cached 200 page with a live Apply link (cache-handler.cjs honours next_cache_tag rows;
  *    purge-isr-listings.mjs writes the route-wide ones the same way).
- * ⚠️ AFTER AN --apply: `node scripts/vertex-backfill.mjs` (new rows) and `node scripts/vertex-reconcile.mjs`
+ * ⚠️ AFTER AN --apply: `bun scripts/vertex-backfill.mjs` (new rows) and `bun scripts/vertex-reconcile.mjs`
  *    (hidden ones), if semantic search is on — script writes skip the app's Vertex sync.
  * D3 — EVERY --apply WITH A STAGE ALSO LOGS THE ADS IT TOOK IN to the internal job-ad history (JobAdSighting,
  *    src/lib/job-ad-sightings.ts): one batched upsert at the stage's `stagedAt`, facts only — never refreshed once a
@@ -461,7 +461,7 @@ async function main() {
 
   const active = await db.listing.count({ where: { sellerId: { in: JOB_SELLER_IDS }, status: 'active' } })
   console.log(`\n${JSON.stringify(stat)}   active job rows now ${active}\nISR tombstones    ${ts}`)
-  console.log(`\nVERIFY:   npx tsx scripts/import-jobs.ts --verify`)
+  console.log(`\nVERIFY:   bun scripts/import-jobs.ts --verify`)
   console.log(`ROLLBACK (safe, reversible — removes every linked job from every public surface; then run purge-isr-listings.mjs):`)
   console.log(`  UPDATE "Listing" SET status = 'hidden' WHERE "sellerId" IN ('${JOB_SELLER_IDS.join("','")}') AND status <> 'removed';`)
   console.log(`  -- never DELETE: Order is onDelete:Restrict and six relations Cascade.${UPLOADED ? ` Uploaded covers: ${UPLOADED}` : ''}`)

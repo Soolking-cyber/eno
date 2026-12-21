@@ -1,6 +1,6 @@
 // REAL-POSTGRES integration for the outcome export (task 08). Runs only with ENO_IT_DATABASE_URL pointing at a scratch DB whose
 // NAME ends in `_it` (never the :5433 tunnel); otherwise skipped. Needs scripts/outcome-sessions-ddl.mjs applied to it.
-//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U npx vitest run src/lib/outcome-store.it.test.ts
+//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U bunx --bun vitest run src/lib/outcome-store.it.test.ts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import pg from 'pg'
 import { buildReachExport } from './outcome-export'

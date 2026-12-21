@@ -7,7 +7,7 @@
  * sanitiser), a postedAt never in the future, and the publish-guard contact screen re-run over what
  * is actually stored.
  *
- * Run: set -a; . ./.env; set +a; PGOPTIONS='-c default_transaction_read_only=on' npx tsx scripts/verify-nhatot-import.ts
+ * Run: set -a; . ./.env; set +a; PGOPTIONS='-c default_transaction_read_only=on' bun scripts/verify-nhatot-import.ts
  * Exit status is the verdict: non-zero on a failed precondition OR any invariant failure.
  */
 import { pathToFileURL } from 'node:url'

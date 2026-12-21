@@ -1,12 +1,12 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Content-integrity probe ─────────────────────────────────────────────────────────
 // Catalog data rots silently: an image URL 404s, a row points at a host that next/image
 // won't optimize, a price serializes as null. None throw at runtime — the buyer just sees a
 // broken card. This samples the live feed and verifies every listing image is (a) on an
 // allowed host and (b) actually fetchable, plus that prices are well-formed. NON-DESTRUCTIVE.
 //
-//   node scripts/content-integrity.mjs [baseUrl]   # default https://eno.vn (or PROBE_BASE)
-//   SAMPLE=80 node scripts/content-integrity.mjs    # how many listings to sample
+//   bun scripts/content-integrity.mjs [baseUrl]   # default https://eno.vn (or PROBE_BASE)
+//   SAMPLE=80 bun scripts/content-integrity.mjs    # how many listings to sample
 // ⚠️ THE SHEBANG MUST STAY ON LINE 1 — an import placed above it makes node parse `#!` as code
 // and the file dies with "Invalid or unexpected token". Needs the env because the legitimate
 // storage host is derived from NEXT_PUBLIC_SUPABASE_URL below; sibling probes (smoke, seo-check)

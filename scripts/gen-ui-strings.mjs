@@ -2,7 +2,7 @@
 // TS file. The language provider warms ALL of these in ONE batch on language
 // change (then caches to localStorage), so the in-language swap is instant
 // instead of dozens of lazy /api/translate round-trips. Re-run when UI copy
-// changes:  node scripts/gen-ui-strings.mjs
+// changes:  bun scripts/gen-ui-strings.mjs
 
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'fs'
 import { join, dirname } from 'path'

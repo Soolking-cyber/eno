@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
  * the rate limiter and the ISR purge are stubbed.
  *
  * ⛔ Same opt-in and guards as schools-routes.probe.test.ts: RACE_DB_TESTS=1, loopback only, never :5433.
- * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 npx vitest run src/app/api/schools/schools-suggest.probe.test.ts
+ * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 bunx --bun vitest run src/app/api/schools/schools-suggest.probe.test.ts
  */
 const url = process.env.DATABASE_URL || ''
 const parsed = (() => { try { return new URL(url) } catch { return null } })()

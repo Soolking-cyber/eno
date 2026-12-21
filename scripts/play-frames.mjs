@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * STORE SCREENSHOTS FOR GOOGLE PLAY — each raw capture in a phone frame on the brand blue, with a headline.
  *
- *   node scripts/play-capture.mjs && node scripts/play-frames.mjs     # → play-store-assets/phone/en/0N-*.png
+ *   bun scripts/play-capture.mjs && bun scripts/play-frames.mjs     # → play-store-assets/phone/en/0N-*.png
  *
  * Owner, 2026-09-14: "update screen images from light theme and beautify those like professional app dont show visa related
  * pages only homescreen product and storefront pages". Four frames — home, the listings feed, a product page, a partner

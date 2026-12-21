@@ -4,7 +4,7 @@
 // and prior good translations stay). Uses GOOGLE_TRANSLATE_API_KEY from .env
 // directly (no dev server needed); same sha1 hash scheme as src/lib/translate.ts.
 //
-// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; node scripts/prewarm-translations.mjs
+// Run:  cd /Users/mk1e3/eno.vn && set -a; . ./.env; set +a; bun scripts/prewarm-translations.mjs
 import pg from 'pg'
 import crypto from 'node:crypto'
 import { readFileSync } from 'node:fs'

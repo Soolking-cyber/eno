@@ -2,9 +2,9 @@
  * DERIVE MODELS FROM TITLES — fill `Listing.model` for branded rows that have none, so the brand
  * cascade can offer a lineup for them.
  *
- *   npx tsx scripts/derive-models-from-titles.ts --dry            # print, write NOTHING
- *   npx tsx scripts/derive-models-from-titles.ts --dry --brand nike
- *   npx tsx scripts/derive-models-from-titles.ts --write          # the only writing form
+ *   bun scripts/derive-models-from-titles.ts --dry            # print, write NOTHING
+ *   bun scripts/derive-models-from-titles.ts --dry --brand nike
+ *   bun scripts/derive-models-from-titles.ts --write          # the only writing form
  *
  * ⛔ DRY BY DEFAULT. `--write` is the only way to touch the database and it snapshots first.
  *

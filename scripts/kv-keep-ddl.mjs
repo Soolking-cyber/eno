@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── kv_keep: the runtime switches survive a Postgres crash (2026-12-19) ────────────────────────────────────
 //
-//   set -a; . ./.env; set +a; node scripts/kv-keep-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/kv-keep-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // kv_store is UNLOGGED: an unclean Postgres stop empties it, and the two switches kept there with no expiry went with it

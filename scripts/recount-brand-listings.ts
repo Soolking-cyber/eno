@@ -2,9 +2,9 @@
  * Recount `Brand.listingCount` from the live catalogue (src/lib/brand-recount.ts has the why).
  *
  *   set -a; . ./.env; set +a
- *   npx tsx scripts/recount-brand-listings.ts                                        # DRY RUN (read-only session)
- *   npx tsx scripts/recount-brand-listings.ts --apply --journal-dir <durable dir>    # journal first, then write
- *   npx tsx scripts/recount-brand-listings.ts --rollback <journal.json> [--apply]
+ *   bun scripts/recount-brand-listings.ts                                        # DRY RUN (read-only session)
+ *   bun scripts/recount-brand-listings.ts --apply --journal-dir <durable dir>    # journal first, then write
+ *   bun scripts/recount-brand-listings.ts --rollback <journal.json> [--apply]
  *
  * ⛔ THE JOURNAL ({slug, prior, next}) IS ON DISK BEFORE ANY WRITE, and the write lands only where the stored
  * count is still the journaled prior — a publish that bumps a brand between the read and the write is not
@@ -77,7 +77,7 @@ async function recount() {
   console.log(`\njournal written: ${file}`)
   const done = await db.$queryRawUnsafe<{ slug: string }[]>(BRAND_RECOUNT_SQL, ...brandColumns(changes))
   console.log(`UPDATED ${done.length} of ${changes.length} (a brand bumped since the read is skipped — re-run to settle it).`)
-  console.log(`ROLLBACK: npx tsx scripts/recount-brand-listings.ts --rollback ${file} --apply`)
+  console.log(`ROLLBACK: bun scripts/recount-brand-listings.ts --rollback ${file} --apply`)
 }
 
 async function rollback(path: string) {

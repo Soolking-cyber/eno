@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Build the link-preview card from the brand banner.
  *
- *   node scripts/gen-share-card.mjs                          # assets/brand-banner.jpg -> public/og/share-card.jpg
- *   node scripts/gen-share-card.mjs <banner> --out <path>
+ *   bun scripts/gen-share-card.mjs                          # assets/brand-banner.jpg -> public/og/share-card.jpg
+ *   bun scripts/gen-share-card.mjs <banner> --out <path>
  *
  * ⚠️ THE SOURCE LIVES IN THE REPO (`assets/brand-banner.jpg`) ON PURPOSE. The card was first built
  * from a file on one laptop's Desktop, which makes a committed artifact nobody else can rebuild —
@@ -23,7 +23,7 @@
  * ⚠️ PROVENANCE IS CHECKABLE, BECAUSE THIS IS DETERMINISTIC. A reviewer cannot read two binaries
  * in a diff and tell whether the committed card came from the committed banner — so verify it by
  * re-running: three separate runs produce byte-identical output, and
- *   node scripts/gen-share-card.mjs --out /tmp/card.jpg && shasum -a256 /tmp/card.jpg public/og/share-card.jpg
+ *   bun scripts/gen-share-card.mjs --out /tmp/card.jpg && shasum -a256 /tmp/card.jpg public/og/share-card.jpg
  * must print the same digest twice. As of assets/brand-banner.jpg at 1942x809 that is
  * 29b1698151655ca7… — if it differs, the card was hand-edited or the banner moved on.
  *

@@ -4,7 +4,7 @@
  * What is written and why: src/lib/blvck-listing.ts. This file is the I/O around it.
  *
  *   DRY (reads the partner's feed and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-blvck.ts
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-blvck.ts
  *   WRITE (journal first):
  *     … scripts/import-blvck.ts --journal-dir <durable dir> --identity-gate on|off --apply
  *

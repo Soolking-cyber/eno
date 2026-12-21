@@ -23,9 +23,9 @@ explicitly authorized deployment, check both sites. The following is read-only; 
 with an existing, preferably newly uploaded image to exercise cold rather than only warm caches:
 
 ```sh
-node scripts/check-listing-images.mjs http://localhost:3000 --key=affiliate/example.webp
-node scripts/check-listing-images.mjs http://localhost:3101 --key=affiliate/example.webp
-node scripts/check-listing-images.mjs https://eno.vn https://eno.forum --key=affiliate/example.webp
+bun scripts/check-listing-images.mjs http://localhost:3000 --key=affiliate/example.webp
+bun scripts/check-listing-images.mjs http://localhost:3101 --key=affiliate/example.webp
+bun scripts/check-listing-images.mjs https://eno.vn https://eno.forum --key=affiliate/example.webp
 ```
 
 The probe requires successful, decodable, correctly sized AVIF and WebP responses at two widths.

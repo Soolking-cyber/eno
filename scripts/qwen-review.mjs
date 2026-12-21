@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Qwen 3.8 Max reviewer — the THIRD external family in the second-opinion stack ───────────────
 //
 // Joins codex (GPT-5.6 sol) and agy (Gemini 3.1 Pro). The point of the stack is that the families
@@ -6,8 +6,8 @@
 // the OTP copy, but only agy found the US-number misroute and only codex spotted the dead
 // channelHint(). A third family is another set of blind spots that are not ours.
 //
-//   node scripts/qwen-review.mjs prompt.txt          # prints the review to stdout
-//   DASHSCOPE_API_KEY=… node scripts/qwen-review.mjs prompt.txt
+//   bun scripts/qwen-review.mjs prompt.txt          # prints the review to stdout
+//   DASHSCOPE_API_KEY=… bun scripts/qwen-review.mjs prompt.txt
 //
 // ⚠️ THE KEY NEVER LIVES IN THIS REPO. It is read from DASHSCOPE_API_KEY, or from ~/.eno-qwen-key
 // (chmod 600) as a convenience. Do not add it to .env — that file is committed-adjacent and the
@@ -32,7 +32,7 @@ if (!KEY) {
 
 const promptFile = process.argv[2]
 if (!promptFile || !existsSync(promptFile)) {
-  console.error('usage: node scripts/qwen-review.mjs <prompt-file>')
+  console.error('usage: bun scripts/qwen-review.mjs <prompt-file>')
   process.exit(2)
 }
 const prompt = readFileSync(promptFile, 'utf8')

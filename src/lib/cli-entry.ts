@@ -21,7 +21,7 @@ const real = (p: string) => {
 }
 
 /**
- * ⚠️ AND WITH OR WITHOUT THE EXTENSION. `npx tsx scripts/localize-import-listings` (no ".ts") runs
+ * ⚠️ AND WITH OR WITHOUT THE EXTENSION. `bun scripts/localize-import-listings` (no ".ts") runs
  * the file but leaves argv[1] extensionless — measured 2026-09-24: the old check skipped main() and
  * exited 0 in silence on exactly that command (opus). So an extensionless argv[1] is also tried with
  * the module's own extension, then compared on real paths like any other.

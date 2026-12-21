@@ -2,10 +2,10 @@
  * Bring back the AccessTrade USED shelves the 2026-10-13 removal hid — owner, 2026-11-14: "import all 2nd hand one
  * with comission". Which rows come back, and why only those, is in src/lib/accesstrade-restore.ts.
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/restore-accesstrade-used.ts --journal <hide-accesstrade-….json>                 # DRY RUN
- *   …                         npx tsx scripts/restore-accesstrade-used.ts --journal <hide-accesstrade-….json> --journal-dir <dir> --apply
- *   …                         npx tsx scripts/restore-accesstrade-used.ts --undo <restore-accesstrade-used-….json | import-accesstrade-created-….json> [--apply [--hide <id,…>]]
- *   …                         npx tsx scripts/restore-accesstrade-used.ts --retombstone <either journal>   # retry the PDP tombstones
+ *   set -a; . ./.env; set +a; bun scripts/restore-accesstrade-used.ts --journal <hide-accesstrade-….json>                 # DRY RUN
+ *   …                         bun scripts/restore-accesstrade-used.ts --journal <hide-accesstrade-….json> --journal-dir <dir> --apply
+ *   …                         bun scripts/restore-accesstrade-used.ts --undo <restore-accesstrade-used-….json | import-accesstrade-created-….json> [--apply [--hide <id,…>]]
+ *   …                         bun scripts/restore-accesstrade-used.ts --retombstone <either journal>   # retry the PDP tombstones
  *
  * ⛔ THE ROWS COME BACK AT TODAY'S PRICE AND LINK, IN THE SAME CONDITIONAL STATEMENT (RESTORE_PRICED_SQL), only while
  * each is still exactly what the hide left. A journaled `sold` row goes back to `sold`; the nightly job's screened

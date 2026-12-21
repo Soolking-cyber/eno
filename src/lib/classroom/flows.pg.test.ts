@@ -12,9 +12,9 @@ import { LIMITS } from './constants'
  * 5433 (this repo's SSH tunnel to production), and a database NAME ending in `_it` — checked again with
  * current_database() before the first write. Setup:
  *   createdb classroom_it; psql classroom_it -c "create extension pgcrypto; create role anon nologin; create role authenticated nologin; create role service_role nologin"
- *   npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script | psql classroom_it   (then drop the 7 Classroom* tables)
- *   DIRECT_URL=…/classroom_it node scripts/rate-limit-pg.mjs; DIRECT_URL=…/classroom_it node scripts/classroom-ddl.mjs
- *   CLASSROOM_PG_TESTS=1 DATABASE_URL=postgresql://…/classroom_it npx vitest run src/lib/classroom/flows.pg.test.ts
+ *   bunx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script | psql classroom_it   (then drop the 7 Classroom* tables)
+ *   DIRECT_URL=…/classroom_it bun scripts/rate-limit-pg.mjs; DIRECT_URL=…/classroom_it bun scripts/classroom-ddl.mjs
+ *   CLASSROOM_PG_TESTS=1 DATABASE_URL=postgresql://…/classroom_it bunx --bun vitest run src/lib/classroom/flows.pg.test.ts
  * The vendors (our speech server, Azure, Gemini) are stubbed: these tests are about OUR rows, not their answers.
  */
 const url = process.env.DATABASE_URL || ''

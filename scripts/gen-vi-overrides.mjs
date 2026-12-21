@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * CURATED VIETNAMESE FOR THE WHOLE UI STRING SET, TRANSLATED ON THIS MACHINE AND COMMITTED.
  *
- *   node scripts/gen-vi-overrides.mjs            # fill every gap
- *   node scripts/gen-vi-overrides.mjs --limit 80 # a small slice, for a first look
- *   node scripts/gen-vi-overrides.mjs --dry-run  # report the gap, translate nothing
- *   node scripts/gen-vi-overrides.mjs --prune    # translate nothing: drop unused (and barred) entries, order kept
+ *   bun scripts/gen-vi-overrides.mjs            # fill every gap
+ *   bun scripts/gen-vi-overrides.mjs --limit 80 # a small slice, for a first look
+ *   bun scripts/gen-vi-overrides.mjs --dry-run  # report the gap, translate nothing
+ *   bun scripts/gen-vi-overrides.mjs --prune    # translate nothing: drop unused (and barred) entries, order kept
  *
  * ⛔ WHY THIS EXISTS: THE HOME MARKET WAS PAYING PER PAGE VIEW. `VI_OVERRIDES` covered 428 of the
  * 2,198 UI strings, and `useTr` (src/context/language-context.tsx) falls through to `/api/translate`
@@ -194,8 +194,8 @@ writeFileSync(
   `// AUTO-GENERATED hand-quality Vietnamese for the whole UI string set.\n` +
     `// Maps the English source string -> curated Vietnamese. Consulted FIRST for the\n` +
     `// vi language (before any machine translation) by language-context.\n` +
-    `// Regenerate with: node scripts/gen-vi-overrides.mjs — which also TRANSLATES every gap with agy,\n` +
-    `// unreviewed. To only drop entries the code no longer uses: node scripts/gen-vi-overrides.mjs --prune\n` +
+    `// Regenerate with: bun scripts/gen-vi-overrides.mjs — which also TRANSLATES every gap with agy,\n` +
+    `// unreviewed. To only drop entries the code no longer uses: bun scripts/gen-vi-overrides.mjs --prune\n` +
     `export const VI_OVERRIDES: Record<string, string> = {\n${body}\n}\n`,
 )
 

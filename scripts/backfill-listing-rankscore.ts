@@ -3,7 +3,7 @@
 // to the retired floor-40/span-120 calibration (audit Phase 1) — a backfill that
 // silently re-ranked the whole feed on stale math.
 //
-// Run:  npx tsx --env-file=.env scripts/backfill-listing-rankscore.ts
+// Run:  bun --env-file=.env scripts/backfill-listing-rankscore.ts
 import pg from 'pg'
 import { rankScoreExprSql } from '../src/lib/ranking-formula'
 

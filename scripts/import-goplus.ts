@@ -8,7 +8,7 @@
  * media, asked: "Copy everything" (photos AND videos into eno's own storage).
  *
  *   DRY (reads goplus.com.vn and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ./.env; set +a; npx tsx scripts/import-goplus.ts [--limit N | --ids <roomId,…>] [--no-probe]
+ *     set -a; . ./.env; set +a; bun scripts/import-goplus.ts [--limit N | --ids <roomId,…>] [--no-probe]
  *   WRITE (journal first):
  *     … scripts/import-goplus.ts --journal-dir <durable dir> --identity-gate on|off --apply [--force] [--refresh-media]
  *         [--no-video] [--concurrency 4] [--max-photos 10] [--max-age-days 14] [--allow-no-isr]
@@ -980,7 +980,7 @@ async function main() {
       } else {
         console.log(`\n⚠️⚠️ ${heldThisRun} ROOM(S) WRITTEN HELD — NOT PUBLIC (${stat.createdHeld} new, ${stat.revivedHeld} revived): the seller identity gate refused GoPlus's account (${again.code}).`)
         console.log(`   NEXT: ${GOPLUS_EMAIL} completes identity verification in its eno account — releaseIdentityHolds then publishes every held room by itself.`)
-        console.log(`   If production's gate is in fact OFF: re-run with --identity-gate off, and release these with  npx tsx scripts/release-identity-holds.ts --apply --gate-is-off  (read its header first).`)
+        console.log(`   If production's gate is in fact OFF: re-run with --identity-gate off, and release these with  bun scripts/release-identity-holds.ts --apply --gate-is-off  (read its header first).`)
       }
     }
 
@@ -1036,15 +1036,15 @@ async function main() {
           if (moved.length && !(await tombstoneNow(db, moved.map((x) => x.id)))) tombstoneFailed = true
         }
         console.log(`  EXPIRED ${expired} of ${j.rows.length} (a row changed since the read is left as it is) · journal ${path}`)
-        console.log(`  ROLLBACK: npx tsx scripts/import-goplus.ts --rollback ${path} --identity-gate ${GATE_ENFORCED ? 'on' : 'off'} --apply`)
+        console.log(`  ROLLBACK: bun scripts/import-goplus.ts --rollback ${path} --identity-gate ${GATE_ENFORCED ? 'on' : 'off'} --apply`)
       }
     }
 
     const active = await db.listing.count({ where: { sellerId, status: 'active' } })
     console.log(`\n${JSON.stringify(stat)}   active now ${active}   ${((Date.now() - started) / 60_000).toFixed(1)} min, ${requests} requests`)
     console.log(`uploaded objects: ${ctx.manifest}  (an object of a row that was never written is listed there too)`)
-    if (stat.created || stat.revived) console.log(`NEXT (a first import, or a big week): node scripts/purge-isr-listings.mjs; Cloudflare tag purge {"tags":["eno-html","eno-public"]} on BOTH zones, then WARM the heavy pages (home, /c/rentals, both languages) — a hand purge does not warm.`)
-    console.log(`\nUNDO this run's creates (reversible): UPDATE "Listing" SET status = 'hidden' WHERE "sellerId" = '<the storefront>' AND "externalId" IN (<every "planned" externalId in ${CREATED} — a killed run may have its row without its id line>), then  node scripts/purge-isr-listings.mjs  (their cached pages);  revivals: ${ROLLBACK_SQL}`)
+    if (stat.created || stat.revived) console.log(`NEXT (a first import, or a big week): bun scripts/purge-isr-listings.mjs; Cloudflare tag purge {"tags":["eno-html","eno-public"]} on BOTH zones, then WARM the heavy pages (home, /c/rentals, both languages) — a hand purge does not warm.`)
+    console.log(`\nUNDO this run's creates (reversible): UPDATE "Listing" SET status = 'hidden' WHERE "sellerId" = '<the storefront>' AND "externalId" IN (<every "planned" externalId in ${CREATED} — a killed run may have its row without its id line>), then  bun scripts/purge-isr-listings.mjs  (their cached pages);  revivals: ${ROLLBACK_SQL}`)
     /**
      * ⚠️ PHOTO FETCHES THAT FAILED ARE THE SOURCE'S, BUT MANY OF THEM IS A RUN TO RETRY (a reviewer's catch): a room whose
      * photos could not be fetched is not created this week. Past 5% of the batch (and at least 5 rooms) the run counts as

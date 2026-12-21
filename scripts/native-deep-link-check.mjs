@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Runs the NATIVE deep-link validators against one attack table (speed plan item 11, 2026-10-17) ────────────────
 //
-//   node scripts/native-deep-link-check.mjs      # macOS with Xcode (swift) and a JDK — before every native release
+//   bun scripts/native-deep-link-check.mjs      # macOS with Xcode (swift) and a JDK — before every native release
 //
 // No CI job compiles the native shells, and src/lib/native-deep-link-parity.test.ts can only read their SOURCE. This
 // executes them: it lifts isRoutablePath and its helpers out of ios/App/App/AppDelegate.swift and

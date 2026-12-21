@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Design-language lint — enforces the bans in docs/design-language.md so the
- * 2026-07 normalization can't drift back. Runs in `npm run lint` and as part of
- * `npm run build` (so Vercel enforces it). Exit 1 on any violation.
+ * 2026-07 normalization can't drift back. Runs in `bun run lint` and as part of
+ * `bun run build` (so Vercel enforces it). Exit 1 on any violation.
  *
  * Bans (in all src .tsx files, comments stripped):
  *   1. Arbitrary font sizes:     text-[13px], and em/rem → use the canon scale

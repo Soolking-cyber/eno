@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PostToolUse(Edit|Write) — enforce the design canon the moment a component changes.
 #
-# scripts/design-lint.mjs already gates `npm run lint` and `npm run build` (Vercel
+# scripts/design-lint.mjs already gates `bun run lint` and `bun run build` (Vercel
 # fails on drift), but that feedback arrives minutes later. This runs it in ~0.3s
 # right after the edit and exits 2 on a violation, which feeds the report back to
 # Claude so the canon breach is fixed in place instead of at deploy time.
@@ -16,7 +16,7 @@ case "$file" in
 esac
 
 root="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
-if out=$(cd "$root" && node scripts/design-lint.mjs 2>&1); then
+if out=$(cd "$root" && bun scripts/design-lint.mjs 2>&1); then
   exit 0
 fi
 

@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
  * Year 2099, so nothing the scratch database holds for real years can take part.
  *
  * ⛔ Same opt-in and guards as queries.probe.test.ts: RACE_DB_TESTS=1, loopback only, never :5433.
- * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 npx vitest run src/lib/schools/awards.probe.test.ts
+ * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 bunx --bun vitest run src/lib/schools/awards.probe.test.ts
  */
 // ⛔ THIS PROBE PINS THE STRICT RULES (identity for votes, a 7-day account age, a proof for reviews): they are off in
 // production since 2026-10-06 (constants.ts — owner: any signed-in account votes and reviews) but stay in the code

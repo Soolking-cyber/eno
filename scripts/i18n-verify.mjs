@@ -5,13 +5,13 @@
 // this script reads its generated output instead of re-harvesting inline, so the
 // two can never drift.
 //
-// Usage: node scripts/i18n-verify.mjs <lang>   (needs the dev server running)
-//   e.g. node scripts/i18n-verify.mjs zh-Hans
+// Usage: bun scripts/i18n-verify.mjs <lang>   (needs the dev server running)
+//   e.g. bun scripts/i18n-verify.mjs zh-Hans
 
 import { readFileSync } from 'fs'
 
 const lang = process.argv[2]
-if (!lang) { console.error('Usage: node scripts/i18n-verify.mjs <lang>'); process.exit(1) }
+if (!lang) { console.error('Usage: bun scripts/i18n-verify.mjs <lang>'); process.exit(1) }
 const BASE = process.env.BASE_URL || 'http://localhost:3000'
 
 // ui-strings.ts is a TS module — extract the JSON array literal (after the `=`,

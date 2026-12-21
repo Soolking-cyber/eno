@@ -5,8 +5,8 @@
 // database carries 67 tables against 52 Prisma models. The safe shape is this: one idempotent
 // ADD COLUMN IF NOT EXISTS, printed before it runs, verified against information_schema after.
 //
-//   node scripts/banner-field-ddl.mjs            # prints the plan
-//   node scripts/banner-field-ddl.mjs --apply
+//   bun scripts/banner-field-ddl.mjs            # prints the plan
+//   bun scripts/banner-field-ddl.mjs --apply
 import 'dotenv/config'
 import pg from 'pg'
 

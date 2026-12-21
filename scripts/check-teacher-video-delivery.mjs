@@ -1,12 +1,12 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // OWNER PRE-DEPLOY CHECK — the private intro-video delivery path (2026-10-07, "hide and send upon request").
 // A teacher's private video is watched through a 10-minute signed URL on sb.eno.vn, behind Cloudflare. Three things the
 // code cannot prove from here: that Cloudflare never CACHES a signed read (DYNAMIC/BYPASS only — HIT, MISS, STALE,
 // UPDATING, REVALIDATED and EXPIRED all mean the response was cacheable), that an EXPIRED link really stops working,
 // and that a Range read answers 206 (iOS will not play a video without it).
 //
-// Run AFTER `node scripts/teachers-ddl.mjs` has created the bucket, BEFORE eno-deploy, with the service key in the env
-// (never pasted anywhere): NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SECRET_KEY=… node scripts/check-teacher-video-delivery.mjs
+// Run AFTER `bun scripts/teachers-ddl.mjs` has created the bucket, BEFORE eno-deploy, with the service key in the env
+// (never pasted anywhere): NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SECRET_KEY=… bun scripts/check-teacher-video-delivery.mjs
 // It uploads one 4 KB object to `teacher-videos/_delivery-check/`, reads it, and deletes it. Nothing else is touched.
 import { createClient } from '@supabase/supabase-js'
 

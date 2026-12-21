@@ -33,7 +33,7 @@ import { journaledHide, type HideJournal, type HideJournalRow } from './journale
  *   · new row, any refusal              → not created.
  *   · existing row, banned word or 'ban' → not refreshed, and HIDDEN if it is live (active or sold —
  *     a sold PDP still renders): applyHides() journals {id, priorStatus, updatedAt} BEFORE a raw-SQL
- *     hide (no updatedAt bump — src/lib/journaled-hide.ts), and `npx tsx scripts/hide-ad-banned.ts
+ *     hide (no updatedAt bump — src/lib/journaled-hide.ts), and `bun scripts/hide-ad-banned.ts
  *     --rollback <journal>` restores it while nobody has touched it since.
  *   · existing LIVE row, 'review'       → REFRESHED as normal (it is already live; freezing it would
  *     leave a stale price and stock up) and listed in the review file for a human. The same rule
@@ -227,8 +227,8 @@ export class ImportScreen {
     const out = await journaledHide(this.db, go.map(({ sellerId: _s, ...c }) => c), { path, kind: 'import-screen-hide', importer: this.importer })
     if (!out.journal) { log(`    0 of ${go.length} row(s) to hide are still live — nothing hidden`); return { journal: null, hidden: 0 } }
     log(`    HIDDEN ${out.hidden.length} of ${go.length} live row(s) the content screen refused. Journal: ${out.journal}`)
-    log(`    ROLLBACK: npx tsx scripts/hide-ad-banned.ts --rollback ${out.journal} --apply`)
-    log('    NEXT: purge the baked PDPs — node scripts/purge-isr-listings.mjs')
+    log(`    ROLLBACK: bun scripts/hide-ad-banned.ts --rollback ${out.journal} --apply`)
+    log('    NEXT: purge the baked PDPs — bun scripts/purge-isr-listings.mjs')
     return { journal: out.journal, hidden: out.hidden.length }
   }
 

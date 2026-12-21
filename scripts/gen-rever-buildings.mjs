@@ -1,7 +1,7 @@
 /**
  * Generate `src/generated/rever-buildings.ts` from the crawl artefacts.
  *
- *   node scripts/gen-rever-buildings.mjs <buildings.jsonl> <projects.json> <listings.json>
+ *   bun scripts/gen-rever-buildings.mjs <buildings.jsonl> <projects.json> <listings.json>
  *
  * ⛔ WHY A GENERATED MODULE AND NOT A `Building` TABLE. Name, hero and centroid belong to the
  * BUILDING, not to each of its 157 units — a reviewer's point, and storing them per-row would be

@@ -176,7 +176,7 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
   //   <span>Hello</span>  →  <span>{tr('Hello', 'Xin chào')}</span>
   // Strings in expressions/props are not flagged (ignoreProps) — the rule targets
   // the common raw-text case. After adding copy, ALSO run
-  // `node scripts/gen-ui-strings.mjs` (CI checks freshness).
+  // `bun scripts/gen-ui-strings.mjs` (CI checks freshness).
   // EXEMPT (intentionally English): /developers + developers-panel (API docs incl.
   // literal header names), the EN-SEO landing components (they target English
   // search queries), and /admin (staff-only).
@@ -367,7 +367,7 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "public/_avatarkit/**", "public/assets/**",
     // ⚠️ `.next-*` TOO, not just `.next`. next.config.ts now honours NEXT_DIST_DIR so two
     // sessions can run dev and preview side by side, and a developer following that advice
-    // gets `.next-dev/` — which this list did not cover, so `npm run lint` linted 155 build
+    // gets `.next-dev/` — which this list did not cover, so `bun run lint` linted 155 build
     // artefacts and reported 1190 errors that were not in the source tree at all. CI never
     // saw it (the directory is gitignored, so it does not exist there), which is exactly what
     // makes it the kind of breakage that survives: it only ever fires locally, for whoever

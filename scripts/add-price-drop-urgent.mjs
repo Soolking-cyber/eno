@@ -3,7 +3,7 @@
 // server-computed drop-badge fields + urgentUntil to Listing and the append-only
 // PriceChange audit table (reference-price computation + proof trail).
 // Run with the DIRECT connection:
-//   set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; node scripts/add-price-drop-urgent.mjs
+//   set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; bun scripts/add-price-drop-urgent.mjs
 import pg from 'pg'
 
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL })

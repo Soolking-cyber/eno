@@ -561,7 +561,7 @@ export type BlvckSeller = { id: string; ownerId: string | null; ownerEmail: stri
 
 /** Why these rows must not go on this storefront, or null. Handle AND owner email AND chat-only, as goplusSellerRefusal. */
 export function blvckSellerRefusal(seller: BlvckSeller | null): string | null {
-  if (!seller) return `no storefront with the handle "${BLVCK_HANDLE}" — register it first: PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs blvck --apply`
+  if (!seller) return `no storefront with the handle "${BLVCK_HANDLE}" — register it first: PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs blvck --apply`
   if (!seller.ownerId) return `the "${BLVCK_HANDLE}" storefront (${seller.id}) has no owning account — a renter's message would reach nobody`
   if ((seller.ownerEmail ?? '').toLowerCase() !== BLVCK_EMAIL) return `the "${BLVCK_HANDLE}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${BLVCK_EMAIL}`
   if (!seller.officialPartner) return `the "${BLVCK_HANDLE}" storefront (${seller.id}) is not an official partner yet — run scripts/set-official-partner.mjs ${BLVCK_HANDLE} --apply first`

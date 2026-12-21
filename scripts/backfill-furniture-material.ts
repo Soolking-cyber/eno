@@ -3,10 +3,10 @@
  * 2026-10-05: "read the material from furniture titles").
  *
  *   set -a; . ./.env; set +a          # DIRECT_URL; every dry run opens a READ-ONLY session
- *   npx tsx scripts/backfill-furniture-material.ts                                   # DRY RUN: per shelf × material + 20 samples
- *   npx tsx scripts/backfill-furniture-material.ts --apply                           # journal, then write
- *   npx tsx scripts/backfill-furniture-material.ts --restore=<journal.csv>           # restore DRY RUN
- *   npx tsx scripts/backfill-furniture-material.ts --restore=<journal.csv> --apply   # restore
+ *   bun scripts/backfill-furniture-material.ts                                   # DRY RUN: per shelf × material + 20 samples
+ *   bun scripts/backfill-furniture-material.ts --apply                           # journal, then write
+ *   bun scripts/backfill-furniture-material.ts --restore=<journal.csv>           # restore DRY RUN
+ *   bun scripts/backfill-furniture-material.ts --restore=<journal.csv> --apply   # restore
  *
  * WHY. The `material` facet keys the furniture chips in the Filter panel and the furniture fallback price
  * band (src/lib/price-fallback.ts FALLBACK_FACET). Measured 2026-10-05: 3,236 of the 3,237 live verified
@@ -34,7 +34,7 @@
  * attributes back on every row that STILL holds exactly what this wrote; a later edit wins there too.
  *
  * AFTER --apply: the chips count the new values at once (the feed reads `attributes` live). A baked PDP
- * shows its material in Details on its next render; `node scripts/purge-isr-listings.mjs` makes that now.
+ * shows its material in Details on its next render; `bun scripts/purge-isr-listings.mjs` makes that now.
  * The furniture BANDS come from the nightly /api/cron/price-stats — and stay EMPTY while one shop holds
  * every comparable row, because a band needs FALLBACK_MIN_SELLERS (3) different sellers (owner, 2026-10-05:
  * keep that rule).
@@ -313,17 +313,17 @@ async function main() {
     console.log(`${apply ? 'APPLY — WRITES TO THE DATABASE' : 'DRY RUN (read-only session)'}\n`)
     report(rows, changes, skipped)
     if (!apply) {
-      console.log(`\nDRY RUN — nothing written. To write: npx tsx scripts/backfill-furniture-material.ts --apply`)
+      console.log(`\nDRY RUN — nothing written. To write: bun scripts/backfill-furniture-material.ts --apply`)
       return
     }
     if (!changes.length) { console.log('\nnothing to write.'); return }
     const journal = join(JOURNAL_DIR, `backfill-furniture-material-${new Date().toISOString().replace(/[:.]/g, '-')}.csv`)
     const out = await journalThenApply(c, changes, journal, (path) => {
       console.log(`\njournal: ${path} (${changes.length} rows, on disk before the first UPDATE)`)
-      console.log(`RESTORE: npx tsx scripts/backfill-furniture-material.ts --restore=${path} [--apply]`)
+      console.log(`RESTORE: bun scripts/backfill-furniture-material.ts --restore=${path} [--apply]`)
     })
     console.log(`WROTE ${out.written} row(s); ${changes.length - out.written} skipped because they changed between the read and the write.`)
-    console.log('NEXT (optional): node scripts/purge-isr-listings.mjs — baked listing pages show the material on their next render otherwise.')
+    console.log('NEXT (optional): bun scripts/purge-isr-listings.mjs — baked listing pages show the material on their next render otherwise.')
   } finally {
     await c.end()
   }

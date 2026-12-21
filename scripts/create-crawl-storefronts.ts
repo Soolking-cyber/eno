@@ -3,8 +3,8 @@
  * 2026-11-14: "All of them", chat only) — so their eno-held logins can be made and their pairs pinned BEFORE anything is
  * imported (plan v3: login first, pin, deploy, attach, import).
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/create-crawl-storefronts.ts            # DRY RUN
- *   …                         npx tsx scripts/create-crawl-storefronts.ts --apply    # prints the two ids
+ *   set -a; . ./.env; set +a; bun scripts/create-crawl-storefronts.ts            # DRY RUN
+ *   …                         bun scripts/create-crawl-storefronts.ts --apply    # prints the two ids
  *
  * ⛔ CREATE ONLY: a storefront of the same name that already exists is reported and left alone (never a second one, never
  * adopted). No listing, no owner, officialPartner false, verified false — the claim script's --attach sets the owner and
@@ -78,7 +78,7 @@ async function main() {
   }
   if (made.length) {
     console.log(`\njournal: ~/eno-journals/accesstrade/${JOURNAL}`)
-    console.log('NEXT: node --env-file=.env scripts/claim-partner-storefront.mjs <hoangha|shopdunk> --login-only --seller-id <id> (dry run, then --apply --email-forwards)')
+    console.log('NEXT: bun --env-file=.env scripts/claim-partner-storefront.mjs <hoangha|shopdunk> --login-only --seller-id <id> (dry run, then --apply --email-forwards)')
   }
   if (!APPLY) console.log('\nDRY RUN — nothing written. Re-run with --apply.')
 }

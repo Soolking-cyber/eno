@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── The second-opinion gate ─────────────────────────────────────────────────────────────────────
 //
 // Runs the external reviewers against the STAGED diff and writes a receipt the pre-commit hook
@@ -6,8 +6,8 @@
 // already existed in CLAUDE.md and I still skipped it twice in one day. Discipline was the wrong
 // mechanism; this makes it structural.
 //
-//   node scripts/second-opinion.mjs            # review the staged diff, write a receipt
-//   node scripts/second-opinion.mjs --status   # is the current staged diff already reviewed?
+//   bun scripts/second-opinion.mjs            # review the staged diff, write a receipt
+//   bun scripts/second-opinion.mjs --status   # is the current staged diff already reviewed?
 //
 // ⚠️ THE RECEIPT IS BOUND TO THE DIFF'S CONTENT HASH, not to a timestamp or a branch. Amend a
 // commit, stage one more file, or change a single character and the hash moves and the receipt no

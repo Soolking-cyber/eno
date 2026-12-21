@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── SellerBlock: a user's block of a SHOP no blockable person runs (App Store Guideline 1.2, 2026-10-29) ────────────
 //
-//   set -a; . ./.env; set +a; node scripts/seller-blocks-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/seller-blocks-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // Apple rejected 1.0.3 (4) on 2026-10-28 from an imported "Linked shop" storefront that offered Report and no Block —

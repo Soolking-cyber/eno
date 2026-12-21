@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Checks every translated article (src/content/i18n/<lang>/<family>/<slug>.json, from scripts/translate-content.mjs): the server reads them
  * from disk when a page asks (src/lib/i18n/article-text.ts), so a broken one must stop the build and not a reader's page. Then writes
  *   src/generated/folder-missing.ts         per LIVE folder, the article paths whose translation is not complete
  *   src/generated/shared-title-heads.ts     per LIVE folder, the article paths whose translated title opens, up to the colon, as another's does
  * Complete = every title, description, h1, intro, section title and FAQ, and 95 % of the remaining characters.
- * Runs at the head of `npm run build`, so a guide carried in without its translation never leaves a broken folder link.
+ * Runs at the head of `bun run build`, so a guide carried in without its translation never leaves a broken folder link.
  * ⛔ The phone guides (2026-12-15, step 2 of the phone-guides plan) are pages at the site root (`/<slug>`, PATHS '') and their sources are
  * the ENGLISH lines of their ledger (src/lib/phone-guide-reviews.ts), never src/content/phone-guides as a whole: the Vietnamese pairs there are
  * articles of their own, never a folder's source. Until a language's file is complete, each of the eight is listed missing in that folder.

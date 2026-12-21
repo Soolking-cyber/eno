@@ -4,7 +4,7 @@
 // negotiable (preserving the pre-feature "offers work everywhere" behavior; the
 // column is only honored from this feature on). Safe to re-run.
 // Run with the DIRECT connection:
-//   set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; node scripts/add-negotiable-default.mjs
+//   set -a; . ./.env; set +a; export DATABASE_URL="$DIRECT_URL"; bun scripts/add-negotiable-default.mjs
 import pg from 'pg'
 
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL })

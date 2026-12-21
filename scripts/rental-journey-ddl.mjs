@@ -1,6 +1,6 @@
 // Rental-journey events DDL (task 18, 2026-12-12) — ONE new table behind /api/track/rental-journey.
-//   set -a; . ./.env; set +a; node scripts/rental-journey-ddl.mjs           # apply
-//   set -a; . ./.env; set +a; node scripts/rental-journey-ddl.mjs --check   # read-only
+//   set -a; . ./.env; set +a; bun scripts/rental-journey-ddl.mjs           # apply
+//   set -a; . ./.env; set +a; bun scripts/rental-journey-ddl.mjs --check   # read-only
 // ⛔ NEW TABLE ONLY, additive, idempotent, one transaction. Needs scripts/outcome-sessions-ddl.mjs applied first (FK to outcome_session).
 // ⛔ NO PERSONAL DATA: an opaque tab-session id (cascade-deleted with the session when consent is withdrawn), an event kind, a district
 //    slug and a kind-of-home label. No budget, rent, URL, query, IP or user agent. RLS on, no policy (Prisma raw SQL only).

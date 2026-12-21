@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── apple_siwa_token: Apple refresh tokens kept for revocation (Sign in with Apple, 2026-10-08) ──────────
 //
-//   set -a; . ./.env; set +a; node scripts/apple-siwa-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/apple-siwa-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // RUN ON PRODUCTION BEFORE THE DEPLOY THAT SHIPS SIGN IN WITH APPLE (plan step I2). The code tolerates the table

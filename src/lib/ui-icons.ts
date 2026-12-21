@@ -1,7 +1,7 @@
 /**
  * UI GLYPHS — the app's chrome, in two Solar weights.
  *
- * The files are generated: `npm run icons` (scripts/gen-icons.mjs) writes
+ * The files are generated: `bun run icons` (scripts/gen-icons.mjs) writes
  * `public/icons/ui/rest/<name>.svg` (Solar Outline) and `public/icons/ui/selected/<name>.svg`
  * (Solar Bold). This module is the only thing a renderer needs to know about them — a name in,
  * a public path out — and it is the sibling of `category-art.ts`, which does the same job for

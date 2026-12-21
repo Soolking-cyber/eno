@@ -47,7 +47,7 @@ describe('the general guide library', () => {
     for (const h of ['guides', 'huong-dan', 'huongdan', 'huong_dan']) expect(isReservedHandle(h), h).toBe(true)
   })
 
-  it('registry and content are one to one, and content.generated.ts matches the directory (node scripts/gen-guides.mjs)', () => {
+  it('registry and content are one to one, and content.generated.ts matches the directory (bun scripts/gen-guides.mjs)', () => {
     const dir = readdirSync(join(ROOT, 'src/content/guides')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort()
     expect(Object.keys(GUIDE_CONTENT).sort()).toEqual(dir)
     expect(GUIDES.map((e) => e.slug).sort()).toEqual(dir)

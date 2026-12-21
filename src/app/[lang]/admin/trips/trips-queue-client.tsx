@@ -20,7 +20,7 @@ export type QueueRow = {
    * ⚠️ NOT imported here, and the build is what taught me why: src/lib/trips/status.ts imports the
    * Prisma client, so a client component reaching for nextTripStatuses() dragged db -> @prisma/
    * adapter-pg -> pg -> node:fs into the browser bundle and the build failed outright. tsc and lint
-   * both passed; only `npm run build` caught it.
+   * both passed; only `bun run build` caught it.
    *
    * Passing the derived list keeps the property that matters — the machine still decides, and this
    * file still restates nothing — while the derivation happens where the machine actually lives.

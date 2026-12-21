@@ -1,7 +1,7 @@
 // ONE ADDITIVE COLUMN + its index, so rentals can be grouped by BUILDING (Rever import, 2026-09-21).
 // IDEMPOTENT — safe to re-run, and MUST be re-applied after any `prisma db push`.
 //
-// Run:  node scripts/building-key-ddl.mjs
+// Run:  bun scripts/building-key-ddl.mjs
 //       (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // ⛔ WHY THIS IS A SCRIPT AND NOT `prisma db push`. `db push` reconciles the DATABASE to the SCHEMA,

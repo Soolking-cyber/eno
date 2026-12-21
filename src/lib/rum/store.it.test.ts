@@ -5,8 +5,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
  * existing row, never below zero, never create one) and the retention delete. Unit tests fake Prisma; this SQL only
  * proves itself on a database.
  *
- *   createdb eno_rum_it && DIRECT_URL=postgresql://…/eno_rum_it node scripts/rum-ddl.mjs   # NOLOGIN anon/authenticated/service_role first
- *   RUM_IT_DATABASE_URL=postgresql://…/eno_rum_it npx vitest run src/lib/rum/store.it.test.ts
+ *   createdb eno_rum_it && DIRECT_URL=postgresql://…/eno_rum_it bun scripts/rum-ddl.mjs   # NOLOGIN anon/authenticated/service_role first
+ *   RUM_IT_DATABASE_URL=postgresql://…/eno_rum_it bunx --bun vitest run src/lib/rum/store.it.test.ts
  *
  * ⛔ GUARDED BY THE DATABASE NAME, NEVER BY "localhost": production is reached through an SSH tunnel on localhost too.
  * Skipped unless the URL names a `*_it` database, and `current_database()` is checked again before the first write.

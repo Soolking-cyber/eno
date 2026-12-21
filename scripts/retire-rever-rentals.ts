@@ -5,7 +5,7 @@
  * only while Rever shows it updated within FRESH_DAYS — its "Cập nhật" date — AND available.
  *
  *   Check (DRY — database session read-only at the server, writes only the --save / --fresh-out files):
- *     set -a; . ./.env; set +a; npx tsx scripts/retire-rever-rentals.ts [--limit N] [--save <status.jsonl>] [--fresh-out <set.json>]
+ *     set -a; . ./.env; set +a; bun scripts/retire-rever-rentals.ts [--limit N] [--save <status.jsonl>] [--fresh-out <set.json>]
  *   Write (journal first) — from the saved check, so Rever is not crawled twice:
  *     … scripts/retire-rever-rentals.ts --src <status.jsonl> --journal-dir <durable dir> --apply [--force-mass-revive]
  *   (--src re-judges every saved row with the CURRENT rule and refuses a check older than 24 h.)
@@ -392,7 +392,7 @@ async function main() {
       if (untombstoned.size) {
         const ids = [...untombstoned]
         try { console.error(`ISR tombstones    after an interruption: ${await tombstonePdps(db, ids)}`) }
-        catch (e) { console.error(`⛔ ISR tombstones NOT written for ${ids.length} changed rows (${e instanceof Error ? e.message : e}): ${ids.join(' ')} — run node scripts/purge-isr-listings.mjs`) }
+        catch (e) { console.error(`⛔ ISR tombstones NOT written for ${ids.length} changed rows (${e instanceof Error ? e.message : e}): ${ids.join(' ')} — run bun scripts/purge-isr-listings.mjs`) }
       }
     }
     const changed = retiredIds.length + revivedIds.length + redated

@@ -2,9 +2,9 @@
  * BUILD MODEL LINEAGE — derive each brand's product LINES from the model strings the
  * catalogue actually carries, and emit `src/generated/model-lineage.ts`.
  *
- *   npx tsx scripts/build-model-lineage.ts --brands apple,samsung   # try a few
- *   npx tsx scripts/build-model-lineage.ts                          # every brand, every category
- *   npx tsx scripts/build-model-lineage.ts --dry                    # print, write nothing
+ *   bun scripts/build-model-lineage.ts --brands apple,samsung   # try a few
+ *   bun scripts/build-model-lineage.ts                          # every brand, every category
+ *   bun scripts/build-model-lineage.ts --dry                    # print, write nothing
  *
  * ⛔ THE OUTPUT IS AN IMPROVEMENT, NEVER A GATE. `splitModel` is total without it: a model string
  * imported after the last deploy still resolves to a usable line. Both plan reviewers refuted an

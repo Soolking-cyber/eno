@@ -22,7 +22,7 @@ describe('partner logo sizes', () => {
       expect(list.map((c) => c.density), p.handle).toEqual([1, 2, 3])
       for (const c of list) {
         const file = join(PUBLIC, c.url)
-        expect(existsSync(file), `${c.url} — run node scripts/gen-partner-logo-sizes.mjs`).toBe(true)
+        expect(existsSync(file), `${c.url} — run bun scripts/gen-partner-logo-sizes.mjs`).toBe(true)
         const { width, height } = await sharp(file).metadata()
         const wanted = /-h(\d+)\.webp$/.exec(c.url)
         expect(height, c.url).toBe(wanted ? Number(wanted[1]) : p.logo.height)

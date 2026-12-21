@@ -6,8 +6,8 @@ import { db } from '../src/lib/db'
 /**
  * REMOVE IMAGES THAT ARE THE SAME PICTURE UNDER A DIFFERENT URL.
  *
- *   npx tsx scripts/dedupe-listing-images.ts --seller "BỀN COMPUTER"
- *   npx tsx scripts/dedupe-listing-images.ts --seller "BỀN COMPUTER" --apply
+ *   bun scripts/dedupe-listing-images.ts --seller "BỀN COMPUTER"
+ *   bun scripts/dedupe-listing-images.ts --seller "BỀN COMPUTER" --apply
  *
  * ⛔ WHY THIS EXISTS: scripts/enrich-ben.ts hosted each product page's gallery starting at index 0,
  * and a page's first gallery image IS the feed's primary shot — already hosted when the listing was

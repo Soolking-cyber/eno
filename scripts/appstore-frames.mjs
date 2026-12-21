@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * APP STORE SCREENSHOTS — each simulator capture in an iPhone frame on a brand-blue gradient, under a bold
  * headline and a one-line subhead. Two sets, each COMPOSED at its own size (not one set resampled):
  *
- *   scripts/appstore-capture.sh <udid> <App.app> && node scripts/appstore-frames.mjs
+ *   scripts/appstore-capture.sh <udid> <App.app> && bun scripts/appstore-frames.mjs
  *   → play-store-assets/ios/en/0N-*.png      1320×2868  6.9-inch ("iPhone 6.9-inch display")
  *   → play-store-assets/ios/en-6.3/0N-*.png  1206×2622  6.3-inch (App Store Connect REQUIRES this one for
  *                                                       "iPhone with Dynamic Island (medium display)")

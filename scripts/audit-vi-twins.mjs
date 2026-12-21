@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * ⛔ THE `/vi` TWIN AUDIT (phase 1 of the Vietnamese URLs, owner 2026-11-19). Run it against a local preview before the
  * deploy and against eno.vn after it; any failure exits 1.
@@ -29,7 +29,7 @@
  *
  * Read-only: GETs only, from this machine.
  *
- * Usage: node scripts/audit-vi-twins.mjs [base=https://eno.vn] [--n=5] [--sitemap=<url>] [--min-vi=0.8] [--min-words=20]
+ * Usage: bun scripts/audit-vi-twins.mjs [base=https://eno.vn] [--n=5] [--sitemap=<url>] [--min-vi=0.8] [--min-words=20]
  *        [--paths=/c/rentals,/help]   audit these plain paths instead of the sitemap's pairs (expected origin: --origin,
  *                                     else the base URL)
  */
@@ -242,7 +242,7 @@ async function main() {
   try {
     opts = parseArgs(process.argv.slice(2))
   } catch (e) {
-    console.error(`${e.message}\nUsage: node scripts/audit-vi-twins.mjs [base] [--n=5] [--sitemap=<url>] [--min-vi=0.8] [--min-words=20] [--paths=/a,/b] [--origin=<url>]`)
+    console.error(`${e.message}\nUsage: bun scripts/audit-vi-twins.mjs [base] [--n=5] [--sitemap=<url>] [--min-vi=0.8] [--min-words=20] [--paths=/a,/b] [--origin=<url>]`)
     process.exit(2)
   }
   let pairs

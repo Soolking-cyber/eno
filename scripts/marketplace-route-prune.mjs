@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * ⛔ THE MARKETPLACE IMAGE IS BUILT WITHOUT eno.forum'S FORUM-ONLY PAGE DIRECTORIES — the e-visa and
  * itinerary trees, and the three expat guides that only eno.forum renders.
@@ -14,7 +14,7 @@
  * published the name of eno.forum's e-visa storefront in its own HTML.
  *
  * THE FIX IS SUBTRACTION, ON A COPY. The Dockerfile's builder stage runs this with `--delete` after
- * `COPY . .` and before `npm run build`, for the marketplace edition only. That filesystem is the
+ * `COPY . .` and before `bun run build`, for the marketplace edition only. That filesystem is the
  * image's own throwaway copy of the source, so the checkout on the box (which the services build
  * uses next) is never touched — the same reasoning as the `public/banners/evisa-*` prune already in
  * the Dockerfile.
@@ -33,7 +33,7 @@
  *     though .dockerignore keeps e2e/ out of the image. It skips dot-directories because TypeScript's
  *     `**` wildcard does too (`.next/types` is generated per build from the routes that exist).
  *     ⚠️ What it does NOT see: a file READ by path at build time (fs.readFileSync('src/app/…')), as
- *     opposed to imported. Nothing in `npm run build` does that to these directories today
+ *     opposed to imported. Nothing in `bun run build` does that to these directories today
  *     (edition-lint, design-lint and regex-lint WALK the tree, so an absent directory is simply not
  *     walked); a future build step that does would fail the image build, not eno.vn.
  * Both are re-checked by THIS SCRIPT before it deletes anything, and it refuses (exit 1, failing the
@@ -48,8 +48,8 @@
  * way — and removing them would break the partner desk. Only PAGE directories whose names leak and
  * whose pages eno.vn never compiles belong here.
  *
- *   node scripts/marketplace-route-prune.mjs            # check only — safe anywhere (tests run this)
- *   node scripts/marketplace-route-prune.mjs --delete   # Docker builder stage ONLY; refuses in a checkout
+ *   bun scripts/marketplace-route-prune.mjs            # check only — safe anywhere (tests run this)
+ *   bun scripts/marketplace-route-prune.mjs --delete   # Docker builder stage ONLY; refuses in a checkout
  */
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'

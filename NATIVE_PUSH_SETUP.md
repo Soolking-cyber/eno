@@ -91,12 +91,12 @@ does not — the plugin is simply not applied, and FCM cannot register (hence §
 Prisma does not manage (live visa PII, the rate limiter, the OTP chain…). Use prisma/CLAUDE.md — the safe
 flow:
 1. Drop both cross-schema FKs (`profile_auth_fk`, `visa_applications_user_id_fkey`).
-2. `npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script`
+2. `bunx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script`
 3. Read it and apply ONLY the statements that create `NativePushToken`: `CREATE TABLE "NativePushToken"`, its
    index statements (the unique `token`, the `profileId` index) and its `ADD CONSTRAINT … FOREIGN KEY` to
    `Profile` — `psql -v ON_ERROR_STOP=1` inside `BEGIN/COMMIT`. Reject the run if any other statement would go in
    (any `DROP`, any `ALTER` of another table): the rest of the diff is other drift, not this step's.
-4. Restore both FKs, re-run the DDL scripts prisma/CLAUDE.md step 4 names, `npx prisma generate`.
+4. Restore both FKs, re-run the DDL scripts prisma/CLAUDE.md step 4 names, `bunx prisma generate`.
 
 The table must exist BEFORE step 4b's `APNS_*` env — and so before step 5's deploy.
 ⚠️ **OPEN — decide before the table is created** (measured in code 2026-10-06): the model's FK is
@@ -118,7 +118,7 @@ overwrites the good copy), and after the recreate check https://eno.vn through C
 `APNS_*` in it any `dev:vn` or `preview:vn` server sends real APNs pushes to real users for every `sendPushToProfile`
 it triggers. Never run a dev or preview server with APNs credentials. The diagnostic gets them from a separate,
 gitignored `.env.apns.local`, loaded for it alone, in a subshell:
-`( set -a; . ./.env; . ./.env.apns.local; set +a; node scripts/push-test.mjs )` (docs/apns-setup.md).
+`( set -a; . ./.env; . ./.env.apns.local; set +a; bun scripts/push-test.mjs )` (docs/apns-setup.md).
 Base64 the `.p8` so `sh` can source it (docs/apns-setup.md step 2):
 - `APNS_KEY_ID` = `BQYKUSQG43`
 - `APNS_TEAM_ID` = `DTP9SKVFMQ`

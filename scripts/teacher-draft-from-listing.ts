@@ -26,8 +26,8 @@
  * status is `removed`; a draft with the post in any other state ends exit 3 with what to do.
  *
  *   set -a; . ~/eno.vn/.env; set +a                               (DIRECT_URL — the build's env)
- *   npx tsx scripts/teacher-draft-from-listing.ts --answers <file>            DRY RUN (also the confirm run): the state, the draft
- *   npx tsx scripts/teacher-draft-from-listing.ts --answers <file> --apply    writes the draft; prints the rollback
+ *   bun scripts/teacher-draft-from-listing.ts --answers <file>            DRY RUN (also the confirm run): the state, the draft
+ *   bun scripts/teacher-draft-from-listing.ts --answers <file> --apply    writes the draft; prints the rollback
  *
  * The answers file: { "listingId": "…", "reviewed": "sha256:…", "answers": { <TeacherInput fields> } }.
  */

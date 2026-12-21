@@ -1,8 +1,8 @@
 /**
  * Dump the imported listings the Gemini product pass works on (src/lib/listing-enrich.ts).
  *
- *   npx tsx scripts/export-enrich-scope.ts --out /staging/enrich-scope.jsonl            # every imported row
- *   npx tsx scripts/export-enrich-scope.ts --out /staging/pilot.jsonl --sample 300       # stratified pilot
+ *   bun scripts/export-enrich-scope.ts --out /staging/enrich-scope.jsonl            # every imported row
+ *   bun scripts/export-enrich-scope.ts --out /staging/pilot.jsonl --sample 300       # stratified pilot
  *
  * ⛔ RUN ON THE BOX. The model half runs on the operator's Mac (scripts/enrich-listings-gemini.ts), and
  * nothing that long may hold the SSH tunnel open — it has already dropped mid-write twice.

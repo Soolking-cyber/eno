@@ -2,8 +2,8 @@
  * SEED THE AI SEATS' DEMO CONVERSATION — the thread the AI-app marketplace reviewers (OpenAI's ChatGPT plugins first) use to
  * test the chat and offer tools: list_conversations, get_conversation, send_message, make_offer and decline_offer.
  *
- *   node --env-file=.env scripts/seed-ai-review-thread.mjs            # dry run (read-only)
- *   node --env-file=.env scripts/seed-ai-review-thread.mjs --apply
+ *   bun --env-file=.env scripts/seed-ai-review-thread.mjs            # dry run (read-only)
+ *   bun --env-file=.env scripts/seed-ai-review-thread.mjs --apply
  *
  * WHY (owner 2026-12-01, "Demo chat first"): a review seat never messages a real person (src/lib/review-seat-accounts.ts),
  * so until now every chat write from the reviewer's account answered `test_account` and the 2.0 plugin's chat could not be
@@ -151,7 +151,7 @@ async function write(st, c) {
 async function main() {
   const extra = process.argv.slice(2).filter((a) => a !== '--apply')
   if (extra.length) {
-    console.error(`unknown argument ${extra[0]} — usage: node --env-file=.env scripts/seed-ai-review-thread.mjs [--apply]`)
+    console.error(`unknown argument ${extra[0]} — usage: bun --env-file=.env scripts/seed-ai-review-thread.mjs [--apply]`)
     process.exitCode = 1
     return
   }

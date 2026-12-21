@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Regenerates src/lib/guides/content.generated.ts from src/content/guides/*.json. A JSON file read with `fs` at run time would not reach the standalone build, so each is imported.
- * guides.test.ts fails while this file is out of step with the directory. Usage: node scripts/gen-guides.mjs
+ * guides.test.ts fails while this file is out of step with the directory. Usage: bun scripts/gen-guides.mjs
  */
 import { readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

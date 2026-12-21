@@ -3,7 +3,7 @@
 // src/content/i18n/<lang>/<family>/<slug>.json = { source, strings: { "<English>": "<translation>" } }, keyed by the English
 // text so a changed English sentence falls back to English instead of showing a stale translation.
 //
-//   node scripts/translate-content.mjs --lang ru [--family guides] [--slug x] [--parallel 4] [--limit n] [--status] [--recheck]
+//   bun scripts/translate-content.mjs --lang ru [--family guides] [--slug x] [--parallel 4] [--limit n] [--status] [--recheck]
 //
 // RESUMABLE: a string already translated is never sent again, and every batch is saved as it lands. A translation that changes
 // a number, link, placeholder or bold marker, or brings in a word the edition rule bans, is refused; it is retried alone with

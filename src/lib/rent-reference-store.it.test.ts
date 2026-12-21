@@ -1,6 +1,6 @@
 // REAL-POSTGRES integration for the rent reference store (task 21). Runs only with ENO_IT_DATABASE_URL pointing at a scratch DB whose NAME
 // ends in `_it` (never the :5433 tunnel); needs scripts/rent-reference-ddl.mjs applied.
-//   ENO_IT_DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno_growth_it npx vitest run src/lib/rent-reference-store.it.test.ts
+//   ENO_IT_DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno_growth_it bunx --bun vitest run src/lib/rent-reference-store.it.test.ts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import pg from 'pg'
 import type { Sql } from './outcome-store'

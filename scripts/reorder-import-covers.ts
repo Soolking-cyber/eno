@@ -8,12 +8,12 @@
  *
  * Run (DRY by default — the database session is READ-ONLY; it GETs eno's own stored photos and writes
  * only the review files):
- *   set -a; . ./.env; set +a; npx tsx scripts/reorder-import-covers.ts \
+ *   set -a; . ./.env; set +a; bun scripts/reorder-import-covers.ts \
  *     [--seller <id>[,<id>…]] [--limit N] [--out <dir>]
  *   … --from-feed <rows.json>   no database at all: rows from a saved GET of /api/listings (its
  *                                `listings`, or a bare array of rows); the sheet shows the file's first 48
  * Write (a loopback SCRATCH database only — see ⛔ 1):
- *   COVER_REORDER_SCRATCH=1 DATABASE_URL=<scratch> DIRECT_URL=<scratch> npx tsx scripts/reorder-import-covers.ts --apply [--seller …] [--limit N] [--out <dir>]
+ *   COVER_REORDER_SCRATCH=1 DATABASE_URL=<scratch> DIRECT_URL=<scratch> bun scripts/reorder-import-covers.ts --apply [--seller …] [--limit N] [--out <dir>]
  *
  * SCOPE: the active rows of the rentals category owned by --seller (default RENTAL_IMPORT_SELLERS), the
  * newest --limit N per seller. ⛔ ONLY THOSE ARE EVER WRITTEN (apply.sql and --apply). The /c/rentals
@@ -41,7 +41,7 @@
  *    page.tsx: verified, active, the rentals category, rankScore desc then id desc, 48) — not the
  *    /api/listings head, which is seller-diversified and differs. In --from-feed mode they are the
  *    file's first 48, in its order.
- * ⚠️ 5. AFTER A PRODUCTION RUN: `node scripts/purge-isr-listings.mjs` (listing pages are ISR for 30
+ * ⚠️ 5. AFTER A PRODUCTION RUN: `bun scripts/purge-isr-listings.mjs` (listing pages are ISR for 30
  *    days and bake the first photo into their markup and og:image). Feeds pick it up within a minute.
  */
 import 'dotenv/config'

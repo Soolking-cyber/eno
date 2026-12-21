@@ -2,7 +2,7 @@
  * ONE-SHOT: adds the deposits The Extra Mile asked eno to say (owner, 2026-12-03; src/lib/moto-partners.ts EXTRA_MILE_DEPOSITS) to the
  * texts of its live listings. Text only: title, price and attributes are not touched.
  *
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/backfill-moto-deposits.ts                  # dry run, read-only
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/backfill-moto-deposits.ts                  # dry run, read-only
  *     … scripts/backfill-moto-deposits.ts --apply --journal-dir ~/eno-import-journals/moto-deposits
  *
  * ⛔ ONLY A TEXT THAT IS EXACTLY THE MODULE'S WITHOUT THE DEPOSITS, at the rate it prints: a text anyone edited is listed and left

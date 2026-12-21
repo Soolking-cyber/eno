@@ -1,8 +1,8 @@
 /**
  * Give the affiliate partner's storefront its clean handle — eno.vn/vinwonders.
  *
- *   npx tsx scripts/set-partner-handle.ts            # DRY RUN
- *   npx tsx scripts/set-partner-handle.ts --apply
+ *   bun scripts/set-partner-handle.ts            # DRY RUN
+ *   bun scripts/set-partner-handle.ts --apply
  *
  * ⚠️ WHY IT MATTERS BEYOND TIDINESS. The home-page promo slide has to link somewhere, and a raw
  * `/sellers/<cuid>` is a database id baked into source: it does not exist in any other environment,

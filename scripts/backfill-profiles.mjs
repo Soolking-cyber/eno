@@ -4,7 +4,7 @@
 // Uses raw pg (repo script convention) — the old `@prisma/client` import was dead in
 // this repo (Prisma 7 generator emits only src/generated/prisma; audit 2026-07-18, P0).
 //
-// Run:  set -a; . ./.env; set +a; node scripts/backfill-profiles.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/backfill-profiles.mjs
 
 import { createClient } from '@supabase/supabase-js'
 import pg from 'pg'

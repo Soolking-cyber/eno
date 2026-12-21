@@ -8,7 +8,7 @@
 // columns are additive, so the OLD revision is unaffected by this script — DB first is always the
 // safe order (CLAUDE.md, the schema-change flow).
 //
-// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" node scripts/facet-tokens-col.mjs
+// Run:  cd /Users/mk1e3/eno.vn && DIRECT_URL="$DIRECT_URL" bun scripts/facet-tokens-col.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

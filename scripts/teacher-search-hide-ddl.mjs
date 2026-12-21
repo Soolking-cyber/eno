@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── TeacherProfile.hideFromSearch: the teacher's "Hide my profile from search engines" (owner decision 14, 2026-10-20) ──
 //
-//   set -a; . ./.env; set +a; node scripts/teacher-search-hide-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/teacher-search-hide-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // ⛔ RUN ON PRODUCTION BEFORE THE DEPLOY THAT DECLARES THE COLUMN. Prisma selects every scalar column it knows, so the new

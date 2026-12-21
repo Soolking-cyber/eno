@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Carries the tools a person approved in eno Reach (its Tools tab, on the box) into this checkout: src/content/tools/<slug>.json, a line in
  * src/lib/tools/registry.ts, the generated index. Modelled on scripts/carry-guides.mjs, and like it, nothing is live until someone commits
@@ -13,7 +13,7 @@
  *
  * Dated the day it is carried (`published`), never ahead, as the guides are: a date ahead would let a tool go live after a person took it back.
  *
- * Usage: node scripts/carry-tools.mjs --from-file rows.json [--dry-run]
+ * Usage: bun scripts/carry-tools.mjs --from-file rows.json [--dry-run]
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -142,7 +142,7 @@ async function main() {
   const args = process.argv.slice(2)
   const value = (flag) => { const i = args.indexOf(flag); return i < 0 ? undefined : args[i + 1] }
   const file = value('--from-file')
-  if (!file) throw new Error('Usage: node scripts/carry-tools.mjs --from-file rows.json [--dry-run] (rows from Reach: scripts/box/tools-rows.sql)')
+  if (!file) throw new Error('Usage: bun scripts/carry-tools.mjs --from-file rows.json [--dry-run] (rows from Reach: scripts/box/tools-rows.sql)')
   const dryRun = args.includes('--dry-run')
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date())
   const rows = JSON.parse(readFileSync(file, 'utf8'))
@@ -165,7 +165,7 @@ async function main() {
       check: () => {
         execFileSync(process.execPath, [join(ROOT, 'scripts/gen-tools.mjs')], { stdio: 'inherit' })
         // eno.vn's own rules over the real files: the build-time gate (content.ts), the pages, and the two public lists a tool lands in.
-        execFileSync('npx', ['vitest', 'run', 'src/lib/tools', 'src/app/[lang]/tools', 'src/app/llms.txt', 'src/app/sitemaps', 'src/components/marketplace/library-guide.test.tsx'], { cwd: ROOT, stdio: 'inherit' })
+        execFileSync('bunx', ['--bun', 'vitest', 'run', 'src/lib/tools', 'src/app/[lang]/tools', 'src/app/llms.txt', 'src/app/sitemaps', 'src/components/marketplace/library-guide.test.tsx'], { cwd: ROOT, stdio: 'inherit' })
       },
     })
   } catch (e) {

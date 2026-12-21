@@ -1,8 +1,8 @@
 /**
  * Give imported products a brand (and create the brands they need).
  *
- *   npx tsx scripts/backfill-brands.ts            # DRY RUN
- *   npx tsx scripts/backfill-brands.ts --apply
+ *   bun scripts/backfill-brands.ts            # DRY RUN
+ *   bun scripts/backfill-brands.ts --apply
  *
  * ⛔ WHY: 6,470 of 9,726 imported products (67%) had no `brandSlug`, because the importer matched a
  * hardcoded list of 19 brand NAMES and most titles name a product LINE instead — an "iPhone 16 Pro

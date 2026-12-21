@@ -6,8 +6,8 @@
  * offers on a person — the column defaults to true, and a card offers a price only while it is negotiable). Never through updateListingCore: no price-drop record, badge or
  * notification (src/lib/price-drop.ts) — a profile price is not an offer.
  *
- *   npx tsx scripts/teacher-card-price-backfill.ts            # dry run: what would change
- *   npx tsx scripts/teacher-card-price-backfill.ts --apply    # write it
+ *   bun scripts/teacher-card-price-backfill.ts            # dry run: what would change
+ *   bun scripts/teacher-card-price-backfill.ts --apply    # write it
  *
  * ⛔ RUN IT AFTER THE DEPLOY: until then a teacher's save writes the old price (0) back over it.
  * Reads DIRECT_URL / DATABASE_URL (prod: through the SSH tunnel). Re-runnable: a second run changes nothing.

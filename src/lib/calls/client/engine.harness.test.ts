@@ -19,7 +19,7 @@ import { CALL_PROTOCOL_VERSION } from '../types'
  * The SQL layer has its own real-Postgres test (session.pg.test.ts); sign-in is a cookie naming the person.
  *
  * Run it (needs the Cloudflare TURN key in ~/.eno-turn-id and ~/.eno-turn-token — infra/vn-node/apply-calls-relay.sh):
- *   CALLS_HARNESS=1 npx vitest run src/lib/calls/client/engine.harness.test.ts
+ *   CALLS_HARNESS=1 bunx --bun vitest run src/lib/calls/client/engine.harness.test.ts
  */
 const ID_FILE = join(homedir(), '.eno-turn-id')
 const TOKEN_FILE = join(homedir(), '.eno-turn-token')

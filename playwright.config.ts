@@ -53,7 +53,7 @@ const guestProjects: Project[] = [
 
 // Ephemeral WebKit (= Safari Private Browsing's storage rules) for the ONE spec that needs it: the post
 // draft's photos in IndexedDB (e2e/guest/post-draft-photos-webkit.spec.ts). ⚠️ REGISTERED ONLY WITH
-// E2E_WEBKIT=1 (`npm run e2e:webkit`), so no existing run — `e2e:guest`, a bare `playwright test`, the
+// E2E_WEBKIT=1 (`bun run e2e:webkit`), so no existing run — `e2e:guest`, a bare `playwright test`, the
 // /ship passes — starts needing a WebKit download. In the Chromium guest projects that spec self-skips.
 // (`--host-resolver-rules` is a Chromium flag, so guestUse is not spread here.)
 const webkitProjects: Project[] = process.env.E2E_WEBKIT

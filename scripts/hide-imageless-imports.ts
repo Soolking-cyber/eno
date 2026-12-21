@@ -18,7 +18,7 @@
  * and the other districts this import unblocked will read lower.
  *
  * Run:
- *   set -a; . ./.env; set +a; npx tsx scripts/hide-imageless-imports.ts [--apply]
+ *   set -a; . ./.env; set +a; bun scripts/hide-imageless-imports.ts [--apply]
  *   …                                                                  --restore [--apply]
  */
 import { PrismaClient } from '../src/generated/prisma/client'

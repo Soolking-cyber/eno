@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── The voice concierge: flip its runtime switch (kv `concierge:mode`, src/lib/concierge/config.ts) ─────────────────
 //
-//   set -a; . ./.env; set +a; node scripts/concierge-mode.mjs staff     # the eno team only (ADMIN_EMAILS)
-//   node scripts/concierge-mode.mjs all                                   # every signed-in account on eno.vn: the website, and the
+//   set -a; . ./.env; set +a; bun scripts/concierge-mode.mjs staff     # the eno team only (ADMIN_EMAILS)
+//   bun scripts/concierge-mode.mjs all                                   # every signed-in account on eno.vn: the website, and the
 //                                                                         #  apps built for the guide (EnoVoice) after their notice
-//   node scripts/concierge-mode.mjs off                                   # the kill switch
-//   node scripts/concierge-mode.mjs                                       # print the current switch
+//   bun scripts/concierge-mode.mjs off                                   # the kill switch
+//   bun scripts/concierge-mode.mjs                                       # print the current switch
 //
 // Writes the ONE kv key and nothing else (no DDL: kv_store already exists). Each server trusts its read for 30 s
 // (config.ts MODE_CACHE_MS) and every session start reads it fresh, so 'off' refuses new sessions at once and stops the

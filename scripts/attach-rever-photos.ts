@@ -3,7 +3,7 @@
  * Owner, 2026-09-22: "1.100 rever yes rehost properly".
  *
  * Run (DRY by default):
- *   set -a; . ./.env; set +a; npx tsx scripts/attach-rever-photos.ts \
+ *   set -a; . ./.env; set +a; bun scripts/attach-rever-photos.ts \
  *     --root /Users/mk1e3/rever_rentals_hcmc [--apply] [--limit N]
  *
  * ⛔ WHY: the 1,100 imported rows HOTLINK `photo.rever.vn` — 5,500 urls. Three costs, and the first

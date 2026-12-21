@@ -5,12 +5,12 @@
  * (`TeacherProfile.situationVersion`, NULL = not yet migrated) and NO runtime adapter for old rows, so the deploy order
  * is fixed:
  *
- *   1. node scripts/teachers-ddl.mjs                         (the new columns — additive; then scripts/rls-guard.sql)
- *   2. npx tsx scripts/teachers-backfill.ts                  DRY RUN (the default): per row, old → new, the judgement
+ *   1. bun scripts/teachers-ddl.mjs                         (the new columns — additive; then scripts/rls-guard.sql)
+ *   2. bun scripts/teachers-backfill.ts                  DRY RUN (the default): per row, old → new, the judgement
  *                                                            calls, a hash; writes the reviewed PLAN file. Read-only.
  *   3. the owner reviews every row; re-run with --decide where the proposal is wrong:
  *        --decide <teacherProfileId>=city | abroad | none | elsewhere:<vn-units code>
- *   4. npx tsx scripts/teachers-backfill.ts --apply --plan <plan.json>
+ *   4. bun scripts/teachers-backfill.ts --apply --plan <plan.json>
  *                                                            applies EXACTLY the reviewed plan — refusing any row whose
  *                                                            hash changed since (a save, the matcher, anything) — then
  *                                                            tombstones the ISR pages (listings + /c/teachers).
@@ -18,7 +18,7 @@
  *      --purge, then deploy — commit gate 2026-10-09). A refused row, or an unmigrated profile the plan does not carry (made
  *      after the dry run), ends it with STOP and exit code 1 (gate review, 2026-10-09): the new code has no adapter for
  *      an unmigrated row, so the deploy waits — dry run again, review, --apply the new plan.
- *   5. deploy (the owner's word); then: npx tsx scripts/teachers-backfill.ts --purge
+ *   5. deploy (the owner's word); then: bun scripts/teachers-backfill.ts --purge
  *      (the deploy changed how the pages render — tombstone them again) and Cloudflare a tag purge of eno-html,eno-public on BOTH zones.
  *   6. re-run the dry run: it must say "nothing to migrate" (a profile the old code created in between is listed).
  *
@@ -287,7 +287,7 @@ async function main() {
       mkdirSync(dirname(out), { recursive: true })
       const fd = openSync(out, 'wx')
       writeSync(fd, JSON.stringify(file, null, 1)); fsyncSync(fd); closeSync(fd)
-      console.log(`plan written: ${out}\nReview EVERY row above (the ⚠ lines are judgement calls). Then: npx tsx scripts/teachers-backfill.ts --apply --plan ${out}`)
+      console.log(`plan written: ${out}\nReview EVERY row above (the ⚠ lines are judgement calls). Then: bun scripts/teachers-backfill.ts --apply --plan ${out}`)
       return
     }
 

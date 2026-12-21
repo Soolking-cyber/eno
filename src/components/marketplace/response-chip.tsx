@@ -68,7 +68,7 @@ export function ResponseChipView({
   const { tr } = useLanguage()
   if (!signal?.measured || !signal.tier) return null
 
-  // ⚠️ HOISTED, NOT INLINED. `react/jsx-no-literals` is an ERROR in `npm run lint` (its own CI
+  // ⚠️ HOISTED, NOT INLINED. `react/jsx-no-literals` is an ERROR in `bun run lint` (its own CI
   // step) and cannot tell a computed label from hardcoded English in JSX position.
   //
   // ⚠️ tr(), NOT `lang === 'vi' ? vi : en`. Both shapes exist in this codebase (seller-card.tsx

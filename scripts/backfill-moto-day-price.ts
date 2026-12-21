@@ -4,7 +4,7 @@
  * figures read (src/lib/vehicle-hub-stats.ts publishedDayPrice). OpenSEO audit 2026-11-26: the hub's day block said "too few to
  * summarise" (4 of 22 bikes) while 18 of them had a day price the shop publishes; each listing's own text already states it.
  *
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/backfill-moto-day-price.ts                 # dry run, read-only
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/backfill-moto-day-price.ts                 # dry run, read-only
  *     … scripts/backfill-moto-day-price.ts --apply --journal-dir ~/eno-import-journals/moto-day-price
  *
  * ⛔ RUN --apply ONLY AFTER THE DEPLOY THAT HIDES `dayPrice` ON THE LISTING PAGE ((pdp)/page.tsx hiddenAttrs): before it, the

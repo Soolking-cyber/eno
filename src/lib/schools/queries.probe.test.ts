@@ -20,7 +20,7 @@ vi.mock('@/lib/schools/constants', async (orig) => ({ ...(await orig<typeof impo
  * loopback, and port 5433 (the SSH tunnel to production) — the same guards as
  * src/lib/core/business-verification-race.probe.test.ts. It WRITES, and cleans up after itself.
  *
- * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 npx vitest run src/lib/schools/queries.probe.test.ts
+ * Run it: DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno RACE_DB_TESTS=1 bunx --bun vitest run src/lib/schools/queries.probe.test.ts
  */
 const url = process.env.DATABASE_URL || ''
 const parsed = (() => { try { return new URL(url) } catch { return null } })()

@@ -7,7 +7,7 @@
 // launch day duty: Prisma 7's `prisma-client` generator emits only src/generated/prisma,
 // so `@prisma/client` is MODULE_NOT_FOUND in this repo (audit 2026-07-18, P0).
 //
-// Run:  set -a; . ./.env; set +a; node scripts/purge-mock.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/purge-mock.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

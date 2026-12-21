@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── SavedListing: a signed-in person's saved listings, on every device (owner, 2026-11-09: "3 ok") ─────────────────────
 //
-//   set -a; . ./.env; set +a; node scripts/saved-listings-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/saved-listings-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // Until now a heart lived only in the browser (favorites-context.tsx), for guests and signed-in people alike. A signed-in

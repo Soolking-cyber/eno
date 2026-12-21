@@ -5,7 +5,7 @@
  * its local port for up to ~90 s — so the job runs a real `SELECT 1` through the same connection string the
  * importer uses, with a 10 s budget.
  *
- *   npx tsx scripts/vehicle-db-probe.ts      # exit 0 = answered; 1 = did not (the reason on stderr)
+ *   bun scripts/vehicle-db-probe.ts      # exit 0 = answered; 1 = did not (the reason on stderr)
  *
  * Read-only: one SELECT 1, nothing else.
  */

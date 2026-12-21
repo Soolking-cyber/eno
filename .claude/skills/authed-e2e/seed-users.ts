@@ -6,8 +6,8 @@
 // from scratch every time.
 //
 // Run (from the repo root):
-//   set -a; . ./.env; set +a; npx tsx .claude/skills/authed-e2e/seed-users.ts
-//   set -a; . ./.env; set +a; npx tsx .claude/skills/authed-e2e/seed-users.ts --cleanup
+//   bun --env-file=.env .claude/skills/authed-e2e/seed-users.ts
+//   bun --env-file=.env .claude/skills/authed-e2e/seed-users.ts --cleanup
 //
 // Needs: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, DIRECT_URL.
 // Idempotent: re-running reuses the existing auth users and upserts their rows.

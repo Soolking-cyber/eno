@@ -2,7 +2,7 @@
  * Re-resolve every VinWonders affiliate link and compare the destination against the bookingCode
  * recorded in data/vinwonders-destinations.json.
  *
- *   npx tsx scripts/verify-vinwonders-links.ts
+ *   bun scripts/verify-vinwonders-links.ts
  *
  * ⛔ WHY THIS IS SEPARATE FROM THE SEED. A short link is a mutable redirect owned by someone else:
  * re-issuing one in the affiliate dashboard can silently repoint it at a different attraction, and

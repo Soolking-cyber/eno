@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 
 /**
- * scripts/import-nhatot-com.ts --fresh-crawl, SPAWNED (review of 2026-10-13: the job's own test stubs `npx`, so the
+ * scripts/import-nhatot-com.ts --fresh-crawl, SPAWNED (review of 2026-10-13: the job's own test stubs `bun`, so the
  * flag the job's Nhà Tốt stage reads now pass had never met the real script). Its argument rules
  * (nhatotFreshCrawlProblem, unit-tested in nhatot-fresh.test.ts) must refuse BEFORE a request or a database is
  * touched. ⛔ HERMETIC: every spawn preloads a module that replaces `fetch` with one that only writes the URL it was
@@ -25,9 +25,11 @@ let runs = 0
 /** Runs the importer; `fetched` = every URL it tried to request (none, for a refusal). */
 const run = (args: string[]) => {
   const log = join(dir, `fetch-${runs++}.log`)
-  const r = spawnSync('npx', ['tsx', join(process.cwd(), 'scripts/import-nhatot-com.ts'), ...args], {
+  // ⛔ `bun --preload`, NOT NODE_OPTIONS=--import (2026-12-21): Bun ignores NODE_OPTIONS, and a test run under Bun (where `npx` and
+  // `node` are Bun too) then spawned the importer WITHOUT the block — it read Chợ Tốt for real until the timeout.
+  const r = spawnSync('bun', ['--no-env-file', `--preload=${BLOCK}`, join(process.cwd(), 'scripts/import-nhatot-com.ts'), ...args], {
     encoding: 'utf8', timeout: 120_000,
-    env: { NODE_ENV: 'test', PATH: process.env.PATH, HOME: process.env.HOME, NODE_OPTIONS: `--import=${BLOCK}`, ENO_FETCH_LOG: log, DOTENV_CONFIG_PATH: join(dir, 'no.env') },
+    env: { NODE_ENV: 'test', PATH: process.env.PATH, HOME: process.env.HOME, ENO_FETCH_LOG: log, DOTENV_CONFIG_PATH: join(dir, 'no.env') },
   })
   return { ...r, fetched: existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean) : [] }
 }

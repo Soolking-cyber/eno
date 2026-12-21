@@ -1,6 +1,6 @@
 // ONE ADDITIVE TABLE caching ward/district outlines fetched from OpenStreetMap. IDEMPOTENT.
 //
-// Run:  node scripts/geo-boundary-ddl.mjs
+// Run:  bun scripts/geo-boundary-ddl.mjs
 //       (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // WHY A CACHE AT ALL. Nominatim's usage policy is one request per second and asks that results be

@@ -6,17 +6,17 @@
  * and match-emails.ts, where match-io.test.ts / match-emails.test.ts pin them:
  *
  *   set -a; . ./.env; set +a                    # in a subshell — the scripts never source .env into your shell
- *   npx tsx scripts/teachers-match.ts check
+ *   bun scripts/teachers-match.ts check
  *       → "check: schema ok" · exit 3 schema drift (P2022 / 42703 — prod needs scripts/teachers-ddl.mjs) · exit 4 unreachable
- *   npx tsx scripts/teachers-match.ts export --out <run>/input.json
+ *   bun scripts/teachers-match.ts export --out <run>/input.json
  *       → ONE JSON line: {"export":{"teachers","jobs"},"byConsent":{"current","otherVersion","none"},"consentVersion","consentRule"}
  *   (cd ~/eno-lead-pipeline && node src/cli/teachersMatch.ts --no-leads --in <run>/input.json --out <run>/output.json …)
  *        # the judge: Claude Haiku 5.5 (Anthropic) at medium effort, through the owner's Claude subscription
- *   npx tsx scripts/teachers-match.ts import --src <run>/output.json --csv-dir ~/eno-teacher-matches --plan-out <run>/import-plan.json
+ *   bun scripts/teachers-match.ts import --src <run>/output.json --csv-dir ~/eno-teacher-matches --plan-out <run>/import-plan.json
  *       → the DRY RUN: the plan file {import, byConsent, csvRows, email:{rules,teachers,…}, purge, sample}; nothing written
- *   npx tsx scripts/teachers-match.ts import --src <run>/output.json --csv-dir ~/eno-teacher-matches --run-id <planId> --apply
+ *   bun scripts/teachers-match.ts import --src <run>/output.json --csv-dir ~/eno-teacher-matches --run-id <planId> --apply
  *       → "import: …", "staff list: N rows → <file>", and ONE JSON line {applied, import, byConsent, csv, purge}
- *   npx tsx scripts/teachers-match.ts email-plan
+ *   bun scripts/teachers-match.ts email-plan
  *       → ONE JSON line {rules, teachers, jobs, …}: what the send would mail now — the cron's own rule
  *
  * ⛔ ONLY TEACHERS OPTED IN UNDER THE CURRENT AI NOTICE (src/lib/teachers/profile.ts aiMatchConsented — plan review D5/E1)

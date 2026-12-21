@@ -318,7 +318,7 @@ export function CountChip({
       >
         {countDigits(count, lang)}
       </span>
-      {/* ⚠️ HOISTED INTO A CONST, NOT INLINED. `react/jsx-no-literals` (a `npm run lint` error, and
+      {/* ⚠️ HOISTED INTO A CONST, NOT INLINED. `react/jsx-no-literals` (a `bun run lint` error, and
           lint is its own CI step separate from tsc) rejects a template literal in JSX position —
           it cannot tell a computed accessible name from a hardcoded English string, and the rule
           exists because the second kind is how untranslated copy ships. Building the string above

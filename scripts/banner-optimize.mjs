@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Turn a supplied banner pair into the four files a promo slide needs.
  *
- * Usage: node scripts/banner-optimize.mjs <desktop-src> <mobile-src> <name>
- *   e.g. node scripts/banner-optimize.mjs ~/Downloads/evisa-wide.png ~/Downloads/evisa-small.png evisa
+ * Usage: bun scripts/banner-optimize.mjs <desktop-src> <mobile-src> <name>
+ *   e.g. bun scripts/banner-optimize.mjs ~/Downloads/evisa-wide.png ~/Downloads/evisa-small.png evisa
  *
  * ⚠️ THE TREATMENT MIRRORS THE GMBR BANNER EXACTLY, and that file's comment records why each number
  * was chosen rather than guessed:
@@ -44,7 +44,7 @@ import { resolve } from 'node:path'
 
 const [desktopSrc, mobileSrc, name] = process.argv.slice(2)
 if (!desktopSrc || !mobileSrc || !name) {
-  console.error('usage: node scripts/banner-optimize.mjs <desktop-src> <mobile-src> <name>')
+  console.error('usage: bun scripts/banner-optimize.mjs <desktop-src> <mobile-src> <name>')
   process.exit(1)
 }
 const out = (f) => resolve('public/banners', f)

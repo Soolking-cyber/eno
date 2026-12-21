@@ -4,8 +4,8 @@
  * last slot, a withdrawal racing a reveal, the bell committed with the ledger row — run here against a SCRATCH database.
  *
  *   createdb zalo_it && psql -d zalo_it -c 'create extension pg_trgm' \
- *     && npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script | psql -d zalo_it -v ON_ERROR_STOP=1
- *   ZALO_IT_DATABASE_URL=postgresql://$(whoami)@localhost:5432/zalo_it npx vitest run src/lib/teachers/zalo.it.test.ts
+ *     && bunx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script | psql -d zalo_it -v ON_ERROR_STOP=1
+ *   ZALO_IT_DATABASE_URL=postgresql://$(whoami)@localhost:5432/zalo_it bunx --bun vitest run src/lib/teachers/zalo.it.test.ts
  *
  * ⛔ GUARDED BY THE DATABASE NAME (/_it$/ in the URL AND current_database()), never by "localhost": production is
  * reached through an SSH tunnel on localhost (scratch-db rule). Skipped without the variable.

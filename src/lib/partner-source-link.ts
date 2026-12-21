@@ -14,7 +14,7 @@
  *
  * ⛔ EVERY PARTNER NEEDS AN ENTRY. partner-source-link.test.ts fails when the partner strip (src/lib/partner-strip.ts) or
  * scripts/register-partner-seller.mjs gains a storefront that is in neither this table nor PARTNER_LINK_COVERED_ELSEWHERE.
- * After an import: `set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/backfill-partner-source-links.ts <handle>` (dry run), then the
+ * After an import: `set -a; . ~/eno.vn/.env; set +a; bun scripts/backfill-partner-source-links.ts <handle>` (dry run), then the
  * same with `--journal-dir <durable dir> --apply` writes the new rows' links.
  */
 export type PartnerSource = {

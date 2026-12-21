@@ -4,11 +4,11 @@
  * `--for=lawyer` (the owner's lawyer), `--for=apple` (App Store review, app-review@eno.vn) and `--for=ai`
  * (the AI-app marketplace reviewers — OpenAI ChatGPT apps, Muse, Claude's directory — ai-review@eno.vn).
  *
- *   node --env-file=.env scripts/register-play-reviewer.mjs            # dry run
- *   node --env-file=.env scripts/register-play-reviewer.mjs --apply
- *   node --env-file=.env scripts/register-play-reviewer.mjs --for=apple            # App Store seat, dry run
- *   node --env-file=.env scripts/register-play-reviewer.mjs --for=apple --apply
- *   node --env-file=.env scripts/register-play-reviewer.mjs --for=ai               # AI-app seat, dry run
+ *   bun --env-file=.env scripts/register-play-reviewer.mjs            # dry run
+ *   bun --env-file=.env scripts/register-play-reviewer.mjs --apply
+ *   bun --env-file=.env scripts/register-play-reviewer.mjs --for=apple            # App Store seat, dry run
+ *   bun --env-file=.env scripts/register-play-reviewer.mjs --for=apple --apply
+ *   bun --env-file=.env scripts/register-play-reviewer.mjs --for=ai               # AI-app seat, dry run
  *
  * ⚠️ WHY THIS EXISTS RATHER THAN register-partner-seller.mjs. That script is the right shape for a
  * COMPANY: it claims a Handle, sets `accountType='business'` and writes a bio and a logo, so the
@@ -67,7 +67,7 @@
  * does not. `officialPartner` has ONE write path and keeping it that way is the design
  * (scripts/set-official-partner.mjs). That script already accepts a bare seller id, so it reaches a
  * handle-less storefront like this one without modification:
- *     node --env-file=.env scripts/set-official-partner.mjs <sellerId printed below> --apply
+ *     bun --env-file=.env scripts/set-official-partner.mjs <sellerId printed below> --apply
  *
  * ⚠️ WHAT THE FLAG COSTS HERE, so nobody is surprised later: an official partner shares no phone
  * number (phoneForSeller() returns null, the contact route answers 403 partner_chat_only) and
@@ -106,7 +106,7 @@
  * the SSH tunnel to the box to be up. Dry run by default on purpose.
  *
  * REVERSAL, in this order (the FKs point this way):
- *   1. node --env-file=.env scripts/set-official-partner.mjs <sellerId> --off --apply
+ *   1. bun --env-file=.env scripts/set-official-partner.mjs <sellerId> --off --apply
  *   2. delete "Seller"  where id = '<sellerId>'
  *   3. delete "Profile" where id = '<userId>'
  *   4. delete the auth user in Supabase → Authentication → Users
@@ -449,7 +449,7 @@ try {
           console.log(`  ✓ Seller ${sellerId}`)
 
           console.log(`\nDone. The account CANNOT sign in yet — grant the flag the gate reads:`)
-          console.log(`  node --env-file=.env scripts/set-official-partner.mjs ${sellerId} --apply`)
+          console.log(`  bun --env-file=.env scripts/set-official-partner.mjs ${sellerId} --apply`)
           /**
            * ⛔ AND SHRED THE CREDENTIAL WHEN IT HAS BEEN PASTED. Every FAILURE branch above says so;
            * the SUCCESS branch used to print the path and stop, leaving a live reusable password for
@@ -465,14 +465,14 @@ try {
             // App Review must be able to test Block (Guideline 1.2), and the eno team cannot be blocked —
             // so the seat needs a conversation with an ordinary seller. That is a separate, idempotent seed.
             console.log(`\nApp Review also needs its demo conversation (the Block test, docs/ios-appstore-release.md P11):`)
-            console.log(`  node --env-file=.env scripts/seed-app-review-thread.mjs                      # dry run`)
-            console.log(`  node --env-file=.env scripts/seed-app-review-thread.mjs --apply --gate=off`)
+            console.log(`  bun --env-file=.env scripts/seed-app-review-thread.mjs                      # dry run`)
+            console.log(`  bun --env-file=.env scripts/seed-app-review-thread.mjs --apply --gate=off`)
           }
           if (picked.key === 'ai' || picked.key === 'ai2') {
             // The AI reviewers connect the Partner MCP and need something in the shop to read — not on the marketplace.
             console.log(`\nThe AI seat also needs its hidden demo listings (what list_listings / get_listing / analytics_* read):`)
-            console.log(`  node --env-file=.env scripts/seed-ai-review-listings.mjs --for=${picked.key}            # dry run`)
-            console.log(`  node --env-file=.env scripts/seed-ai-review-listings.mjs --for=${picked.key} --apply`)
+            console.log(`  bun --env-file=.env scripts/seed-ai-review-listings.mjs --for=${picked.key}            # dry run`)
+            console.log(`  bun --env-file=.env scripts/seed-ai-review-listings.mjs --for=${picked.key} --apply`)
           }
         }
       }

@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * The partner strip's logos at the heights the strip paints them (SEO Site Checkup 2026-11-24, "Resize oversized images";
  * why and the heights: PARTNER_LOGO_HEIGHTS in src/lib/partner-strip.ts). For every roster line of that file it writes
  * `public/partners/<name>-h<H>.webp` beside the 96 px original, keeping the aspect ratio. Every run redraws every variant
  * (byte-stable with the same sharp/libvips, so an unchanged logo leaves git clean there; another version may rewrite them
  * all, harmlessly): replace a partner's logo and re-run.
- *   node scripts/gen-partner-logo-sizes.mjs        (then commit the new public/partners/*-h*.webp)
+ *   bun scripts/gen-partner-logo-sizes.mjs        (then commit the new public/partners/*-h*.webp)
  * partner-strip.logo-sizes.test.ts fails while any roster logo lacks one, or one is the wrong height.
  */
 import { readFileSync } from 'node:fs'

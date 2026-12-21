@@ -3,9 +3,9 @@
  * on its pinned eno-run storefront (owner 2026-11-26 — src/lib/new-apple.ts is the rule and the why).
  *
  *   set -a; . ~/eno.vn/.env; set +a
- *   npx tsx scripts/import-new-apple.ts --shop shopdunk_web                                     # DRY RUN (reads only)
- *   npx tsx scripts/import-new-apple.ts --shop shopdunk_web --apply --journal-dir ~/eno-journals/new-apple --serving <sha the box serves>
- *   npx tsx scripts/import-new-apple.ts --undo ~/eno-journals/new-apple/<journal>.json [--apply]  # hide what a run created
+ *   bun scripts/import-new-apple.ts --shop shopdunk_web                                     # DRY RUN (reads only)
+ *   bun scripts/import-new-apple.ts --shop shopdunk_web --apply --journal-dir ~/eno-journals/new-apple --serving <sha the box serves>
+ *   bun scripts/import-new-apple.ts --undo ~/eno-journals/new-apple/<journal>.json [--apply]  # hide what a run created
  *
  * ⛔ CREATE-ONLY. A `new:` row this shop already has is left alone, whatever its state — its price and stock are the
  * nightly's (src/lib/new-apple-night.ts), and a hidden or removed one stays as it is.

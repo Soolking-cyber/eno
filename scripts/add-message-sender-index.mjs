@@ -4,7 +4,7 @@
 // `prisma db push` is blocked by the Profile→auth.users cross-schema FK on this DB.
 // Name matches Prisma's default for `@@index([senderProfileId])` so schema.prisma and
 // the DB stay in sync. Idempotent; re-run after any DB reset. Run over DIRECT_URL:
-//   set -a; . ./.env; set +a; node scripts/add-message-sender-index.mjs
+//   set -a; . ./.env; set +a; bun scripts/add-message-sender-index.mjs
 
 import pg from 'pg'
 

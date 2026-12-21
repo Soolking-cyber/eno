@@ -10,7 +10,7 @@ import { CountChip, browseInsteadCategories, countChipLabel, countDigits, offere
 import { CategoryRail } from './category-rail'
 import { BrandRail } from './brand-rail'
 
-// A fixture label, as a const: `react/jsx-no-literals` is an ERROR in `npm run lint` and it
+// A fixture label, as a const: `react/jsx-no-literals` is an ERROR in `bun run lint` and it
 // lints tests too — a bare word in JSX is indistinguishable to it from untranslated product copy.
 const BRAND = 'Honda'
 

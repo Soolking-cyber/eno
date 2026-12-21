@@ -433,7 +433,7 @@ const nextConfig: NextConfig = {
    * resolves `.next` exactly as before and the Dockerfile's `.next/standalone` + `.next/static`
    * COPY lines are untouched. Only a developer who opts in gets a separate directory:
    *
-   *   NEXT_DIST_DIR=.next-dev npm run dev:vn      # dev on :3000, leaves .next alone
+   *   NEXT_DIST_DIR=.next-dev bun run dev:vn      # dev on :3000, leaves .next alone
    *
    * ⚠️ PREFIX THE NAME `.next-` — that is the part that matters. Only the `.next` and `.next-`
    * prefixed directory patterns are gitignored, so a name like `.nextfoo` WOULD be committable.

@@ -1,8 +1,8 @@
 /**
  * Pull VinWonders' official product images, deduplicate them, watermark them, and store them.
  *
- *   npx tsx scripts/fetch-vinwonders-images.ts            # DRY RUN — fetches + reports, stores nothing
- *   npx tsx scripts/fetch-vinwonders-images.ts --apply    # stores and writes the URLs into the data file
+ *   bun scripts/fetch-vinwonders-images.ts            # DRY RUN — fetches + reports, stores nothing
+ *   bun scripts/fetch-vinwonders-images.ts --apply    # stores and writes the URLs into the data file
  *
  * ⚠️ RIGHTS ARE THE OWNER'S CALL, NOT THIS SCRIPT'S. These are VinWonders' promotional images,
  * pulled from the partner's own booking API. We publish them as an affiliate of that partner.

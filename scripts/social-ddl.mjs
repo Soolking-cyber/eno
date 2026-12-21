@@ -2,7 +2,7 @@
 //
 // IDEMPOTENT — safe to re-run, and MUST be re-applied after anything that reconciles the schema.
 //
-// Run:  DIRECT_URL="$DIRECT_URL" node scripts/social-ddl.mjs
+// Run:  DIRECT_URL="$DIRECT_URL" bun scripts/social-ddl.mjs
 //   (DIRECT_URL is read from .env — never hardcode the prod DB password in this file.)
 //
 // ⛔ IT IS NOT A PRISMA MODEL, AND THAT IS DELIBERATE. This database already holds 67 tables

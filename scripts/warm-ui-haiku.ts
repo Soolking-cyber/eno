@@ -3,10 +3,10 @@
  * with its interface already translated (owner 2026-12-01: warm-up "Local Haiku, free"; src/lib/i18n/langs.ts STAGED_LANGUAGES).
  *
  *   set -a; . ~/eno.vn/.env; set +a
- *   ENO_DB_POOL_MAX=3 npx tsx scripts/warm-ui-haiku.ts --status                      # coverage per staged language, no model call
- *   ENO_DB_POOL_MAX=3 npx tsx scripts/warm-ui-haiku.ts --lang de --limit 40           # DRY RUN: translate a sample, print, write nothing
- *   ENO_DB_POOL_MAX=3 npx tsx scripts/warm-ui-haiku.ts --lang de --apply [--parallel 2]
- *   ENO_DB_POOL_MAX=3 npx tsx scripts/warm-ui-haiku.ts --lang all --apply             # every staged language, one after another
+ *   ENO_DB_POOL_MAX=3 bun scripts/warm-ui-haiku.ts --status                      # coverage per staged language, no model call
+ *   ENO_DB_POOL_MAX=3 bun scripts/warm-ui-haiku.ts --lang de --limit 40           # DRY RUN: translate a sample, print, write nothing
+ *   ENO_DB_POOL_MAX=3 bun scripts/warm-ui-haiku.ts --lang de --apply [--parallel 2]
+ *   ENO_DB_POOL_MAX=3 bun scripts/warm-ui-haiku.ts --lang all --apply             # every staged language, one after another
  *
  * What it writes: `Translation` rows (hash = sha1 of the English string — the key /api/translate and the client dictionary read —,
  * target, value), ONLY where no row exists for that (hash, target): `on conflict do nothing`, so it never replaces a row anyone

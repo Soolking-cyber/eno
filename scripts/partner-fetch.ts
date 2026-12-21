@@ -1,9 +1,9 @@
 /**
  * FETCH A PARTNER SHOP'S CATALOGUE — the shops that are NOT on an affiliate network.
  *
- *   npx tsx scripts/partner-fetch.ts --store phuongtin.vn            # DRY RUN, prints a sample
- *   npx tsx scripts/partner-fetch.ts --store phuongtin.vn --out x.json
- *   npx tsx scripts/partner-fetch.ts --all --out staging.json
+ *   bun scripts/partner-fetch.ts --store phuongtin.vn            # DRY RUN, prints a sample
+ *   bun scripts/partner-fetch.ts --store phuongtin.vn --out x.json
+ *   bun scripts/partner-fetch.ts --all --out staging.json
  *
  * ⛔ IT FETCHES AND STAGES. IT DOES NOT PUBLISH. Writing these products into `Listing` rows is a
  * separate, deliberate step (`--apply` on the importer that consumes this file), because every one

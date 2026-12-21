@@ -1,6 +1,6 @@
 ---
 name: preview
-description: How to preview eno.vn locally before calling anything ready — the :3000-only port rule, dev vs production-preview commands for both editions, the bounded wait for the "── serving" marker, and why `next dev` and `npm run start` are not previews. Load before starting a dev/preview server or pointing verify:local / e2e at localhost.
+description: How to preview eno.vn locally before calling anything ready — the :3000-only port rule, dev vs production-preview commands for both editions, the bounded wait for the "── serving" marker, and why `next dev` and `bun run start` are not previews. Load before starting a dev/preview server or pointing verify:local / e2e at localhost.
 ---
 
 Moved out of the root CLAUDE.md (2026-09-26, /doctor) so it loads only when a preview is needed; the
@@ -9,12 +9,12 @@ three hard rules stay in the root. The bounded-wait shell recipe is `ship` skill
 # Local review, before saying anything is ready
 
 ```bash
-npm run dev:vn          # marketplace, :3000   — fast iteration, hot reload
-npm run dev:forum       # services,    :3001   — ⚠️ NOT at the same time, see below
-npm run preview:vn      # marketplace, :3000   — PRODUCTION build, the real artifact
-npm run preview:forum   # services,    :3101   — CAN run alongside a dev server
-npm run verify:local    # unit + tsc + smoke + seo + content + sec-probe vs :3000
-E2E_BASE=http://localhost:3000 npm run e2e:guest
+bun run dev:vn          # marketplace, :3000   — fast iteration, hot reload
+bun run dev:forum       # services,    :3001   — ⚠️ NOT at the same time, see below
+bun run preview:vn      # marketplace, :3000   — PRODUCTION build, the real artifact
+bun run preview:forum   # services,    :3101   — CAN run alongside a dev server
+bun run verify:local    # unit + tsc + smoke + seo + content + sec-probe vs :3000
+E2E_BASE=http://localhost:3000 bun run e2e:guest
 ```
 
 ⚠️ **THE MARKETPLACE LIVES ON :3000 AND NOTHING ELSE (owner, 2026-08-17: "kill 3000 and 3100
@@ -51,7 +51,7 @@ a stale chunk from the other edition survives an incremental build — the leak 
 `edition-lint` exists to catch.
 
 ⚠️ **One edition at a time**: both build into the same `.next`, so the second overwrites the
-first. Run it twice when a change touches both. And `npm run start` alone is NOT a preview —
+first. Run it twice when a change touches both. And `bun run start` alone is NOT a preview —
 `next build` does not copy `.next/static` or `public/` into the standalone bundle (the
 Dockerfile does it in two COPY lines), so every asset 404s. `scripts/preview.mjs` does that
 copy; that is most of why it exists.

@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── rum_daily: the page-speed totals (speed plan item 5, 2026-10-16) ──────────────────────────────────────
 //
-//   set -a; . ./.env; set +a; node scripts/rum-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/rum-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // RUN ON PRODUCTION BEFORE THE DEPLOY THAT SHIPS /api/page-speed. The code tolerates the table being absent (the

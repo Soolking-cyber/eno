@@ -1,6 +1,6 @@
 // One-off: generate an eno.vn brand logo kit for social profile pictures.
 // Renders the square "e" mark and the "eno" wordmark into PNG/JPG/SVG at the
-// sizes social platforms want. Run from the project root: `node scripts/gen-brand-kit.mjs`.
+// sizes social platforms want. Run from the project root: `bun scripts/gen-brand-kit.mjs`.
 import sharp from 'sharp'
 import fs from 'node:fs'
 import path from 'node:path'

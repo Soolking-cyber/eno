@@ -6,7 +6,7 @@
  * What is written and why: src/lib/housing-partners.ts. This file is the I/O around it, after scripts/import-moto-partners.ts.
  *
  *   DRY (reads the research and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-housing-partners.ts all
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-housing-partners.ts all
  *   WRITE (journal first):
  *     … scripts/import-housing-partners.ts <alphahousing|housingsaigon|cvr|jhouse|all> --journal-dir <durable dir> --identity-gate on|off --apply
  *   --research-dir <dir>  overrides every partner's research root (<research>/data.json, photos/<id>/NN.ext,

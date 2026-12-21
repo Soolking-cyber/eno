@@ -2,8 +2,8 @@
  * One-off (2026-09-25): remove the "enquiries and viewings are handled there, not by eno" sentence from
  * listings the property importers wrote before the templates dropped it. DRY RUN by default.
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/strip-import-viewing-disclaimer.ts            # dry run
- *   set -a; . ./.env; set +a; npx tsx scripts/strip-import-viewing-disclaimer.ts --apply --journal-dir <dir>
+ *   set -a; . ./.env; set +a; bun scripts/strip-import-viewing-disclaimer.ts            # dry run
+ *   set -a; . ./.env; set +a; bun scripts/strip-import-viewing-disclaimer.ts --apply --journal-dir <dir>
  *
  * Writes only description/descriptionVi, only where the text changes, in batches of 200; the old values
  * are appended to <dir>/strip-viewing-disclaimer-<ts>.jsonl (fsynced) BEFORE each batch commits. Rollback:

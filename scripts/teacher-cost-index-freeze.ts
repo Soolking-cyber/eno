@@ -3,13 +3,13 @@
  * Index CSV. GET only: it reads https://eno.vn/hcmc-rent-index.csv once and writes two files in this checkout —
  * src/content/teacher-cost-index/<YYYY-MM>.json and the generated editions.ts beside it. No database, no deploy.
  *
- *   npx tsx scripts/teacher-cost-index-freeze.ts --dry-run          # fetch, check and print the edition; write nothing
- *   npx tsx scripts/teacher-cost-index-freeze.ts --sources "<names>"   # freeze this month's edition
- *   npx tsx scripts/teacher-cost-index-freeze.ts --sources "<names>" --series-break "<what changed, one sentence for readers>"
- *   npx tsx scripts/teacher-cost-index-freeze.ts --sources "<names>" --note "<what a reader of this edition must know>"
- *   npx tsx scripts/teacher-cost-index-freeze.ts --sources "<names>" --save-csv <path>  # also keep the exact bytes it froze (never overwrites)
- *   npx tsx scripts/teacher-cost-index-freeze.ts --fixture <csv> --now <iso> --dir <dir> --sources "<names>"   # rehearsals and tests (never the real tree)
- *   npx tsx scripts/teacher-cost-index-freeze.ts --reindex          # rebuild editions.ts from the directory, nothing else
+ *   bun scripts/teacher-cost-index-freeze.ts --dry-run          # fetch, check and print the edition; write nothing
+ *   bun scripts/teacher-cost-index-freeze.ts --sources "<names>"   # freeze this month's edition
+ *   bun scripts/teacher-cost-index-freeze.ts --sources "<names>" --series-break "<what changed, one sentence for readers>"
+ *   bun scripts/teacher-cost-index-freeze.ts --sources "<names>" --note "<what a reader of this edition must know>"
+ *   bun scripts/teacher-cost-index-freeze.ts --sources "<names>" --save-csv <path>  # also keep the exact bytes it froze (never overwrites)
+ *   bun scripts/teacher-cost-index-freeze.ts --fixture <csv> --now <iso> --dir <dir> --sources "<names>"   # rehearsals and tests (never the real tree)
+ *   bun scripts/teacher-cost-index-freeze.ts --reindex          # rebuild editions.ts from the directory, nothing else
  *
  * THE MONTHLY RUN, on the 1st in Ho Chi Minh City: freeze → vitest (the teacher-cost-index, pages sitemap and llms.txt
  * tests) → the gated commit → the owner deploys → GET-check the page, an edition, the CSV and the sitemap.

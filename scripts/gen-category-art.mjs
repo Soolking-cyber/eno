@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * BUILD THE CATEGORY TILE ARTWORK from the supplied icon pack.
  *
- *   node scripts/gen-category-art.mjs --src "/path/to/Eno Categories Icon pack"
+ *   bun scripts/gen-category-art.mjs --src "/path/to/Eno Categories Icon pack"
  *
  * The pack is 19 PNG renders at 184x184, one per top-level category, numbered rather than named
  * after the slug — so the mapping lives here, in one table, checked against CATEGORY_ART's own key

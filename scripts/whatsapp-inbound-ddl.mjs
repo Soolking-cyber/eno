@@ -1,7 +1,7 @@
 /**
  * Create the WhatsApp bridge's dedupe/consent table.
  *
- *   node --env-file=.env scripts/whatsapp-inbound-ddl.mjs
+ *   bun --env-file=.env scripts/whatsapp-inbound-ddl.mjs
  *
  * ⛔ ADDITIVE DDL, RUN BY HAND — `prisma db push` IS BANNED ON THIS PROJECT and would emit 18
  * DROP TABLEs for everything Prisma does not manage (see CLAUDE.md). One CREATE TABLE IF NOT

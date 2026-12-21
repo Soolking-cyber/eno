@@ -7,7 +7,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 // yet, so the brand rail + model chips render without a full reseed (prisma/seed.ts
 // wipes everything). Upserts the Brand rows (logos) + refreshes listingCount.
 //
-// Run: set -a; . ./.env; set +a; npx tsx scripts/backfill-brand-mock.ts
+// Run: set -a; . ./.env; set +a; bun scripts/backfill-brand-mock.ts
 // ─────────────────────────────────────────────────────────────────────────────
 
 const adapter = new PrismaPg({ connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL })

@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * ucp.eno.vn 3D pictures, modelled and rendered in Blender (owner, 2026-12-09: "download blender try again … simple 3d icons").
  * Blender runs headless per job (scripts/ucp/blender/scenes.py builds the scene from lib.py + objects.py) into a scratch PNG; sharp
  * then trims it (or not), writes AVIF + WebP at each width (never upscaling) into public/ucp/3d/ and records the size in
  * manifest.json, which src/components/ucp/renders.tsx reads. The page never loads a 3D library.
  *
- *   node scripts/ucp/blender-render.mjs hero-front pz-cafe …   (or a group: hero | plaza | price | mission | api | buy | all)
+ *   bun scripts/ucp/blender-render.mjs hero-front pz-cafe …   (or a group: hero | plaza | price | mission | api | buy | all)
  *   flags: --samples N (default 128) · --pct P (preview at P% size, writes nothing to public/) · --capture (re-shoot eno.vn)
  *          · --reuse (re-encode the last scratch PNG, no Blender)
  *

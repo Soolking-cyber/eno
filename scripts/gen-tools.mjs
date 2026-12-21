@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Regenerates src/lib/tools/content.generated.ts from src/content/tools/*.json, as scripts/gen-guides.mjs does for the guides: a
  * JSON file read with `fs` at run time would not reach the standalone build, so each is imported. No directory or no file is an
  * empty index (eno.vn ships with no generated tool). tools.test.ts fails while the index is out of step with the directory.
- * Usage: node scripts/gen-tools.mjs
+ * Usage: bun scripts/gen-tools.mjs
  */
 import { existsSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

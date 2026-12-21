@@ -4,8 +4,8 @@
  * rule every save now writes. Touches only Listing.facetTokens of listings a TeacherProfile owns, only its `native:`
  * token (projection.ts withNativeFacet — every other token stays as stored), and only where it differs.
  *
- *   npx tsx scripts/teacher-native-backfill.ts            # dry run: what would change
- *   npx tsx scripts/teacher-native-backfill.ts --apply    # write it
+ *   bun scripts/teacher-native-backfill.ts            # dry run: what would change
+ *   bun scripts/teacher-native-backfill.ts --apply    # write it
  *
  * ⛔ RUN IT AFTER THE DEPLOY: until then a teacher's save writes the old English-level token back over it.
  * Reads DIRECT_URL / DATABASE_URL (prod: through the SSH tunnel). Re-runnable: a second run changes nothing.

@@ -1,7 +1,7 @@
 // REAL-POSTGRES integration for the second-hand seller journey (task 17): ONE used phone from the calculator to a withdrawal, with each surface's
 // state read from the database at every step. Runs only with ENO_IT_DATABASE_URL pointing at a scratch DB whose NAME ends in `_it` (never
 // the :5433 tunnel); otherwise skipped. Synthetic `it17-*` rows only, removed before and after.
-//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U npx vitest run src/lib/seller-journey.it.test.ts
+//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U bunx --bun vitest run src/lib/seller-journey.it.test.ts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import pg from 'pg'
 import spec from '@/content/tools/used-item-asking-price-calculator.json'

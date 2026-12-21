@@ -9,10 +9,10 @@
  * All 17 shops are `retired` in src/lib/partner-stores.ts so the Monday showcase, the stock cron and the importer never bring
  * them back (each reads `retired` before `refreshOnly`).
  *
- *   set -a; . ./.env; set +a; npx tsx scripts/remove-linking-shops.ts                  # DRY RUN (read-only session)
- *   …                         npx tsx scripts/remove-linking-shops.ts --apply --journal-dir <durable dir>
- *   …                         npx tsx scripts/remove-linking-shops.ts --rollback <journal> [--seller <id>] [--apply]
- * Then: node scripts/purge-isr-listings.mjs, and a Cloudflare tag purge (eno-html, eno-public) on BOTH zones (eno.vn, eno.forum).
+ *   set -a; . ./.env; set +a; bun scripts/remove-linking-shops.ts                  # DRY RUN (read-only session)
+ *   …                         bun scripts/remove-linking-shops.ts --apply --journal-dir <durable dir>
+ *   …                         bun scripts/remove-linking-shops.ts --rollback <journal> [--seller <id>] [--apply]
+ * Then: bun scripts/purge-isr-listings.mjs, and a Cloudflare tag purge (eno-html, eno-public) on BOTH zones (eno.vn, eno.forum).
  * ⚠️ A rollback republishes rows into a retired shop: also delete its `retired` line, or nothing keeps them fresh.
  */
 import { readFileSync } from 'node:fs'
@@ -89,7 +89,7 @@ async function main() {
     { path, kind: 'remove-linking-shops' })
   console.log(`\nHIDDEN ${out.hidden.length} of ${out.journaled} journaled → ${out.journal}`)
   if (out.hidden.length < linked.length) { console.error('⚠️ some imported rows were not hidden (written since the read) — re-run the dry run'); process.exitCode = 3 }
-  console.log('Next: node scripts/purge-isr-listings.mjs, then a Cloudflare tag purge (eno-html, eno-public) on BOTH zones.')
+  console.log('Next: bun scripts/purge-isr-listings.mjs, then a Cloudflare tag purge (eno-html, eno-public) on BOTH zones.')
 }
 
 ;(ROLLBACK ? rollback(ROLLBACK) : main())

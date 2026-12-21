@@ -20,7 +20,7 @@ describe('category art size copies', () => {
   it('the copies were made from the CURRENT originals (redrawn pack → re-run the generator)', () => {
     const source = JSON.parse(readFileSync(`${DIR}/sizes-source.json`, 'utf8')) as Record<string, string>
     const stale = slugs.filter((s) => source[s] !== createHash('sha256').update(readFileSync(`${DIR}/${s}.webp`)).digest('hex').slice(0, 16))
-    expect(stale, 'run node scripts/gen-category-art-sizes.mjs').toEqual([])
+    expect(stale, 'run bun scripts/gen-category-art-sizes.mjs').toEqual([])
   })
 
   it('the generator and the code use the same widths', () => {

@@ -112,7 +112,7 @@ describe('verify runs the queries the way Prisma does', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { scripts: Record<string, string> }
     for (const k of ['db:ddl', 'db:setup', 'db:push', 'db:migrate', 'db:reset']) {
       const cmd = pkg.scripts[k]
-      expect(cmd, k).toMatch(/search-index\.mjs && node scripts\/listing-index-diet-ddl\.mjs --phase=create/)
+      expect(cmd, k).toMatch(/search-index\.mjs && bun scripts\/listing-index-diet-ddl\.mjs --phase=create/)
       expect(cmd, k).not.toMatch(/listing-count-index-ddl/)
     }
   })

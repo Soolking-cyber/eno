@@ -9,11 +9,11 @@ import { describe, expect, it } from 'vitest'
 // a designated pair diverges.
 //
 // THE ROOT IS THE SOURCE OF TRUTH, and moving a pair is a GENERATED step, not a manual
-// one: edit the file under src/, then run `node scripts/sync-visa-pairs.mjs --write` to
+// one: edit the file under src/, then run `bun scripts/sync-visa-pairs.mjs --write` to
 // regenerate the forum copies from the root ones. That script's `--check` mode (its
-// default, also `npm run sync:visa`) makes exactly the comparison this test makes, so it
+// default, also `bun run sync:visa`) makes exactly the comparison this test makes, so it
 // is also the pre-commit / CI-shaped way to see the drift with a unified diff, and it has
-// its own tests: `node --test scripts/sync-visa-pairs.test.mjs`. Hand-editing
+// its own tests: `bun test ./scripts/sync-visa-pairs.test.mjs`. Hand-editing
 // apps/forum/src/lib/visa/* is now a mistake: EXACT pairs are copied byte-for-byte, and a
 // NORMALIZED copy is a "GENERATED FROM …" banner followed by the root file VERBATIM with
 // only './x' → '@/lib/visa/x' rewritten — the generator removes NOTHING (an earlier

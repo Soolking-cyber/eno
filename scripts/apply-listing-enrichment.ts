@@ -1,10 +1,10 @@
 /**
  * Write the Gemini product pass (scripts/enrich-listings-gemini.ts) into the listings — or undo it.
  *
- *   npx tsx scripts/apply-listing-enrichment.ts --dir /staging/enrich --backup-dir /staging/enrich-backup           # DRY RUN
- *   npx tsx scripts/apply-listing-enrichment.ts --dir /staging/enrich --backup-dir /staging/enrich-backup --apply
- *   npx tsx scripts/apply-listing-enrichment.ts --restore /staging/enrich-backup [--apply]
- *   npx tsx scripts/apply-listing-enrichment.ts --recount-brands [--apply]
+ *   bun scripts/apply-listing-enrichment.ts --dir /staging/enrich --backup-dir /staging/enrich-backup           # DRY RUN
+ *   bun scripts/apply-listing-enrichment.ts --dir /staging/enrich --backup-dir /staging/enrich-backup --apply
+ *   bun scripts/apply-listing-enrichment.ts --restore /staging/enrich-backup [--apply]
+ *   bun scripts/apply-listing-enrichment.ts --recount-brands [--apply]
  *
  * ⛔ RUN ON THE BOX, next to the database.
  *

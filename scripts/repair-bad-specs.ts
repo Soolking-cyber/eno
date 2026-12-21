@@ -1,8 +1,8 @@
 /**
  * One-off: strip attribute values that are illegal for their subcategory.
  *
- *   npx tsx scripts/repair-bad-specs.ts          # DRY RUN
- *   npx tsx scripts/repair-bad-specs.ts --apply
+ *   bun scripts/repair-bad-specs.ts          # DRY RUN
+ *   bun scripts/repair-bad-specs.ts --apply
  *
  * ⛔ WHY IT EXISTS. enrich-electronics.ts parsed `title + titleVi` as one string, doubling every
  * capacity, so a single-capacity product ("iPhone 14 Plus 128GB", written twice) read as

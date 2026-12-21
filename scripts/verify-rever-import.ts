@@ -7,7 +7,7 @@
  * whose POST the server 409s, docking the buyer's trust; and any `listingType` other than 'rent'
  * drops the row into `feedListingTypes()` and ships it to the Meta catalogue.
  *
- * Run: set -a; . ./.env; set +a; npx tsx scripts/verify-rever-import.ts
+ * Run: set -a; . ./.env; set +a; bun scripts/verify-rever-import.ts
  */
 import { PrismaClient } from '../src/generated/prisma/client'
 import { PrismaPg } from '@prisma/adapter-pg'

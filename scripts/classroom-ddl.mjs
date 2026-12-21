@@ -1,8 +1,8 @@
 // eno Classroom DDL (2026-10-25) — the seven tables of src/lib/classroom + its runtime switch. Idempotent: a re-run with
 // nothing to change takes NO lock on a live table (round 9, codex — each step runs only when there is something to do).
 //
-//   set -a; . ./.env; set +a; node scripts/classroom-ddl.mjs            # apply
-//   set -a; . ./.env; set +a; node scripts/classroom-ddl.mjs --check    # read-only: what exists, nothing written
+//   set -a; . ./.env; set +a; bun scripts/classroom-ddl.mjs            # apply
+//   set -a; . ./.env; set +a; bun scripts/classroom-ddl.mjs --check    # read-only: what exists, nothing written
 //
 // ⛔ NEW TABLES ONLY. Nothing existing is altered (the FKs to "Profile" and "TeacherProfile" add constraints on the NEW
 // tables only), so no running revision is affected. Run it on production BEFORE the deploy that ships the classroom code.

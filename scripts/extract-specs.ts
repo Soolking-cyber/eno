@@ -1,8 +1,8 @@
 /**
  * Fill `Listing.attributes` for feed-imported products so the spec filters actually match.
  *
- *   npx tsx scripts/extract-specs.ts --seller <id>            # DRY RUN + coverage
- *   npx tsx scripts/extract-specs.ts --seller <id> --apply
+ *   bun scripts/extract-specs.ts --seller <id>            # DRY RUN + coverage
+ *   bun scripts/extract-specs.ts --seller <id> --apply
  *
  * ⛔ WITHOUT THIS EVERY SPEC CHIP RETURNS NOTHING. feed-query.ts matches a facet as an exact
  * `"key":"value"` substring of the `attributes` JSON blob, and that column is written on the POST

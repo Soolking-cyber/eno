@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── "Zalo for urgent cover" (owner, 2026-10-28): TeacherPrivate's four Zalo columns + the TeacherZaloReveal ledger ──
 //
-//   set -a; . ./.env; set +a; node scripts/teacher-zalo-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/teacher-zalo-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // ⛔ RUN ON PRODUCTION BEFORE THE DEPLOY THAT DECLARES THEM. Prisma selects every scalar column it knows, so the new
@@ -135,7 +135,7 @@ export async function run(client, log = console.log) {
   }
 }
 
-// Run only when executed (`node scripts/teacher-zalo-ddl.mjs`), never when the test imports it.
+// Run only when executed (`bun scripts/teacher-zalo-ddl.mjs`), never when the test imports it.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const url = process.env.DIRECT_URL || process.env.DATABASE_URL
   if (!url) {

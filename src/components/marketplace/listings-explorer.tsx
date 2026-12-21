@@ -3171,7 +3171,7 @@ export function ListingsExplorer({
      * Pinning any non-empty answer kept a mid-warm SUBSET for the whole session; then pinning only
      * a complete one sent `staleTime` to 0 for every partial answer, so a district added but not
      * yet warmed made every map mount refetch the entire shape payload, sitewide, until someone
-     * ran `npm run geo:warm`. A partial answer is perfectly usable — it just should be re-asked
+     * ran `bun run geo:warm`. A partial answer is perfectly usable — it just should be re-asked
      * soon rather than trusted forever, which is what the server's own 5-minute partial TTL says.
      * Only an EMPTY answer is worth nothing and must not be pinned at all.
      */

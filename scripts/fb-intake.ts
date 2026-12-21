@@ -2,10 +2,10 @@
  * FB INTAKE — pull the text of recent posts out of Facebook groups you belong to, into JSONL for
  * `scripts/demand-engine.ts`.
  *
- *   npx tsx scripts/fb-intake.ts --anon --groups expatsinhcmc  # public groups, NO account
- *   npx tsx scripts/fb-intake.ts --login                       # once: a real window, you log in
- *   npx tsx scripts/fb-intake.ts --groups 123,456 --scrolls 8  # then: headless, read-only
- *   npx tsx scripts/demand-engine.ts --in data/fb-posts.jsonl
+ *   bun scripts/fb-intake.ts --anon --groups expatsinhcmc  # public groups, NO account
+ *   bun scripts/fb-intake.ts --login                       # once: a real window, you log in
+ *   bun scripts/fb-intake.ts --groups 123,456 --scrolls 8  # then: headless, read-only
+ *   bun scripts/demand-engine.ts --in data/fb-posts.jsonl
  *
  * ⛔ READ-ONLY BY CONSTRUCTION. There is no click, no type and no submit in this file. It scrolls
  * and reads. Posting replies is a human step, and deliberately not automatable from here.
@@ -242,7 +242,7 @@ async function main() {
   mkdirSync('data', { recursive: true })
   writeFileSync(out, rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
   console.log(`${rows.length} -> ${out}`)
-  console.log(`next: npx tsx scripts/demand-engine.ts --in ${out}`)
+  console.log(`next: bun scripts/demand-engine.ts --in ${out}`)
 }
 
 /**

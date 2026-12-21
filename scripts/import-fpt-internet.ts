@@ -7,7 +7,7 @@
  * the `fpttelecom` inbox handle, or nine live rows sit in an aisle it lacks and their chats miss the partner inbox.
  *
  *   DRY (reads the photo and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-fpt-internet.ts
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-fpt-internet.ts
  *   WRITE (journal first):
  *     … scripts/import-fpt-internet.ts --journal-dir ~/eno-import-journals/fpt-internet --identity-gate on|off --apply
  *   --photo <file>  defaults to ~/eno-fpt-partner-2026-11-27/price-sheet-nov2026.png

@@ -1,10 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── In-app calls: flip the runtime switch (call_config, scripts/calls-ddl.mjs) ─────────────────────────────────────
 //
-//   set -a; . ./.env; set +a; node scripts/calls-mode.mjs staff
-//   node scripts/calls-mode.mjs beta someone@example.com other@example.com     # the beta cohort, by email
-//   node scripts/calls-mode.mjs off                                            # the kill switch
-//   node scripts/calls-mode.mjs                                                 # print the current switch
+//   set -a; . ./.env; set +a; bun scripts/calls-mode.mjs staff
+//   bun scripts/calls-mode.mjs beta someone@example.com other@example.com     # the beta cohort, by email
+//   bun scripts/calls-mode.mjs off                                            # the kill switch
+//   bun scripts/calls-mode.mjs                                                 # print the current switch
 //
 // ⛔ Turning calls ON needs the sweep timer running (call_config.swept_at recent), and 'all' is refused until KYC records
 // a birth year — both explained in src/lib/calls/server/config.ts. 'off' is always allowed.

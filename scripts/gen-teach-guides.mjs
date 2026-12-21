@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Regenerates src/lib/teach-guides/content.generated.ts from src/content/teach-in-vietnam/*.json.
  *
@@ -7,7 +7,7 @@
  * standalone server image if output tracing happens to find it. An import is bundled, always.
  * teach-guides.test.ts fails while this file is out of step with the directory.
  *
- *   node scripts/gen-teach-guides.mjs
+ *   bun scripts/gen-teach-guides.mjs
  */
 import { readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

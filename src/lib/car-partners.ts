@@ -484,7 +484,7 @@ export type CarPartnerSeller = { id: string; ownerId: string | null; ownerEmail:
 
 /** Why these rows must not go on this storefront, or null. Handle AND owner email AND chat-only, as blvckSellerRefusal. */
 export function carPartnerSellerRefusal(p: CarPartner, seller: CarPartnerSeller | null): string | null {
-  if (!seller) return `no storefront with the handle "${p.handle}" — register it first: node --env-file=.env scripts/register-partner-seller.mjs ${p.handle} --apply`
+  if (!seller) return `no storefront with the handle "${p.handle}" — register it first: bun --env-file=.env scripts/register-partner-seller.mjs ${p.handle} --apply`
   if (!seller.ownerId) return `the "${p.handle}" storefront (${seller.id}) has no owning account — a renter's message would reach nobody`
   if ((seller.ownerEmail ?? '').toLowerCase() !== p.email) return `the "${p.handle}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${p.email}`
   if (!seller.officialPartner) return `the "${p.handle}" storefront (${seller.id}) is not an official partner yet — run scripts/set-official-partner.mjs ${p.handle} --apply first`

@@ -3,8 +3,8 @@
 // only when its stored `attributes` differ from the derived value, and only if they have not changed
 // since this run read them.
 //
-// Run:  set -a; . ./.env; set +a; npx tsx scripts/backfill-room-counts.ts            # report
-//       set -a; . ./.env; set +a; npx tsx scripts/backfill-room-counts.ts --apply    # write
+// Run:  set -a; . ./.env; set +a; bun scripts/backfill-room-counts.ts            # report
+//       set -a; . ./.env; set +a; bun scripts/backfill-room-counts.ts --apply    # write
 //
 // ⛔ WHY. Until 2026-09-25 every importer stored `Math.min(beds, 3)`, so the bedrooms facet could
 // only say 1, 2 or "3+" — a 4-bedroom house and a 9-bedroom villa were the same row to the filter.

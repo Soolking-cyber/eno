@@ -896,7 +896,7 @@ export type SaigoncribsSeller = { id: string; ownerId: string | null; ownerEmail
  * is someone else's shop; one not yet an official partner would show a phone and enter eno's availability checks.
  */
 export function saigoncribsSellerRefusal(seller: SaigoncribsSeller | null): string | null {
-  if (!seller) return `no storefront with the handle "${SAIGONCRIBS_HANDLE}" — register it first: PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs ${SAIGONCRIBS_HANDLE} --apply`
+  if (!seller) return `no storefront with the handle "${SAIGONCRIBS_HANDLE}" — register it first: PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs ${SAIGONCRIBS_HANDLE} --apply`
   if (!seller.ownerId) return `the "${SAIGONCRIBS_HANDLE}" storefront (${seller.id}) has no owning account — a renter's message would reach nobody`
   if ((seller.ownerEmail ?? '').toLowerCase() !== SAIGONCRIBS_EMAIL) return `the "${SAIGONCRIBS_HANDLE}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${SAIGONCRIBS_EMAIL}`
   if (seller.officialPartner !== true) return `the "${SAIGONCRIBS_HANDLE}" storefront (${seller.id}) is not an official partner yet — run scripts/set-official-partner.mjs ${SAIGONCRIBS_HANDLE} --apply first`

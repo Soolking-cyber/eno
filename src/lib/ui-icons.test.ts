@@ -55,7 +55,7 @@ describe('the UI glyph set is complete', () => {
   it.each(STATES)('%s: every declared name has a file, and resolves to one', (state) => {
     for (const name of UI_ICON_NAMES) {
       // BOTH weights exist on disk for every name — the generator emits them unconditionally.
-      // Re-run `npm run icons` if this fails.
+      // Re-run `bun run icons` if this fails.
       expect(existsSync(join(DIR, state, `${name}.svg`)), `missing ui/${state}/${name}.svg`).toBe(true)
       // What the resolver HANDS BACK differs for the three coerced chevrons; see the gate above.
       const expected = REST_ONLY_ICONS.includes(name) ? 'rest' : state

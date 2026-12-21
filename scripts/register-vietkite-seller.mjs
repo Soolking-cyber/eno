@@ -1,8 +1,8 @@
 /**
  * REGISTER VIETKITE AS A BUSINESS SELLER, WITH ITS OWN ACCOUNT AND STOREFRONT HANDLE.
  *
- *   VIETKITE_PASSWORD='…' node --env-file=.env scripts/register-vietkite-seller.mjs
- *   VIETKITE_PASSWORD='…' node --env-file=.env scripts/register-vietkite-seller.mjs --apply
+ *   VIETKITE_PASSWORD='…' bun --env-file=.env scripts/register-vietkite-seller.mjs
+ *   VIETKITE_PASSWORD='…' bun --env-file=.env scripts/register-vietkite-seller.mjs --apply
  *
  * ⚠️ THE PASSWORD IS READ FROM THE ENVIRONMENT AND IS NEVER STORED IN THIS FILE.
  * It must not be committed, pasted into a commit message, or echoed to a log. This script prints

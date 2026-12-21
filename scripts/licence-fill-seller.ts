@@ -3,7 +3,7 @@
  * into the post form itself: VietKite sends eno its international travel-service licence and business registration, and
  * eno enters the registered name and the licence number on its listings.
  *
- *   npx tsx scripts/licence-fill-seller.ts --seller=<id> --aisle=visa-legal|legal-permits \
+ *   bun scripts/licence-fill-seller.ts --seller=<id> --aisle=visa-legal|legal-permits \
  *     --name="<registered business name>" --number="<licence no>"            # DRY RUN — lists the rows, writes nothing
  *   … --apply                                                               # writes them
  *
@@ -48,7 +48,7 @@ import { LICENCE_STAMP_CLEARED, isLicenceWhitelisted, licenceHeldMark, licenceSt
 import { NOT_REMOVED } from '../src/lib/listing-removed'
 import { tombstonePdps } from '../src/lib/pdp-tombstone'
 
-const USAGE = 'usage: npx tsx scripts/licence-fill-seller.ts --seller=<id> --aisle=visa-legal|legal-permits --name="<registered business name>" --number="<licence no>" [--apply]'
+const USAGE = 'usage: bun scripts/licence-fill-seller.ts --seller=<id> --aisle=visa-legal|legal-permits --name="<registered business name>" --number="<licence no>" [--apply]'
 
 function refuse(msg: string): never {
   console.error(`⛔ ${msg}`)

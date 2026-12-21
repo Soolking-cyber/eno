@@ -22,7 +22,7 @@
 // ⚠️ SECURITY: never callable by an end user over PostgREST — it writes rows for a case by id.
 // EXECUTE is revoked from public/anon/authenticated and granted ONLY to service_role (getVisaDb).
 //
-// Run:  set -a; . ./.env; set +a; node scripts/visa-commit-document-fn.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/visa-commit-document-fn.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

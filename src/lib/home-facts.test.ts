@@ -27,7 +27,7 @@ describe('home-facts — the listing page\'s own words', () => {
     expect(templateIntact(HOME_FACT_LABELS.bathroomsN.labelVi, HOME_FACT_LABELS.bathroomsN.label)).toBe(true)
   })
 
-  it('every English word is in the generated UI catalogue (node scripts/gen-ui-strings.mjs), so the other languages are warmed', () => {
+  it('every English word is in the generated UI catalogue (bun scripts/gen-ui-strings.mjs), so the other languages are warmed', () => {
     for (const k of ['bedroomOne', 'bedroomsN', 'bathroomOne', 'bathroomsN'] as const) expect(UI_STRINGS).toContain(HOME_FACT_LABELS[k].label)
   })
 

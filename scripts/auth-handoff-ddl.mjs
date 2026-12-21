@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── auth_handoff: Google sign-in for contexts Google refuses ─────────────────────────────────────
 //
 // Google rejects OAuth inside embedded webviews (403 disallowed_useragent): in-app browsers

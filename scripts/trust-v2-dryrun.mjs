@@ -21,8 +21,8 @@
 // converges within days. Same approximation in the backfill, so this dry-run
 // predicts the backfill's output exactly.
 //
-//   set -a; . ./.env; set +a; node scripts/trust-v2-dryrun.mjs            # read-only
-//   set -a; . ./.env; set +a; node scripts/trust-v2-dryrun.mjs --write    # BACKFILL
+//   set -a; . ./.env; set +a; bun scripts/trust-v2-dryrun.mjs            # read-only
+//   set -a; . ./.env; set +a; bun scripts/trust-v2-dryrun.mjs --write    # BACKFILL
 // (--write is what scripts/trust-v2-backfill.mjs invokes — ONE code path, so the
 //  dry-run's predictions and the backfill's writes can never diverge.)
 // ⛔ --write IS REFUSED IN CODE, not only in this banner (commit gate, 2026-10-15): it would land every capped backlog
@@ -396,7 +396,7 @@ if (guestRows.length) {
   for (const t of TIERS) console.log(`  ${t.padEnd(12)}${fmt(gb[t])}  ${fmt(ga[t])}`)
 }
 if (!process.argv.includes('--write')) {
-  console.log('\nREAD-ONLY pass. If this looks right: node scripts/trust-v2-backfill.mjs (or re-run with --write), then scripts/backfill-listing-rankscore.mjs.')
+  console.log('\nREAD-ONLY pass. If this looks right: bun scripts/trust-v2-backfill.mjs (or re-run with --write), then scripts/backfill-listing-rankscore.mjs.')
 } else {
   // ── BACKFILL — writes the EXACT rows printed above ───────────────────────────────
   console.log(`\n--write: backfilling ${rows.length} profiles + ${rows.length + guestRows.length} sellers…`)
@@ -414,7 +414,7 @@ if (!process.argv.includes('--write')) {
       await w.query('update "Listing" set "sellerTrustScore" = $1 where "sellerId" = $2', [g.score, g.sellerId])
     }
     await w.query('commit')
-    console.log('✓ committed. NOW RUN: node scripts/backfill-listing-rankscore.mjs (trust feeds rankScore).')
+    console.log('✓ committed. NOW RUN: bun scripts/backfill-listing-rankscore.mjs (trust feeds rankScore).')
   } catch (e) {
     await w.query('rollback').catch(() => {})
     console.error('✗ rolled back:', e.message)

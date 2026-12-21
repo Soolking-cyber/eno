@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── In-app calls: session, busy lock, negotiation, consent, idempotency, telemetry (design v3, 2026-10-21) ────────
 //
-//   set -a; . ./.env; set +a; node scripts/calls-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/calls-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // RUN ON PRODUCTION BEFORE THE DEPLOY (the house order: DB first). The code reads a missing switch table as "calls

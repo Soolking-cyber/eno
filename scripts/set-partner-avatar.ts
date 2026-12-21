@@ -1,10 +1,10 @@
 /**
  * Give the affiliate partner's storefront its own logo as the avatar.
  *
- *   npx tsx scripts/set-partner-avatar.ts                                  # DRY RUN (VinWonders)
- *   npx tsx scripts/set-partner-avatar.ts --apply
- *   npx tsx scripts/set-partner-avatar.ts --seller CellphoneS --logo <url> [--official] --apply
- *   npx tsx scripts/set-partner-avatar.ts --seller Viettel --logo-file <path> --apply   # see LOGO_FILE
+ *   bun scripts/set-partner-avatar.ts                                  # DRY RUN (VinWonders)
+ *   bun scripts/set-partner-avatar.ts --apply
+ *   bun scripts/set-partner-avatar.ts --seller CellphoneS --logo <url> [--official] --apply
+ *   bun scripts/set-partner-avatar.ts --seller Viettel --logo-file <path> --apply   # see LOGO_FILE
  *
  * ⚠️ NO WATERMARK ON THIS ONE, and that is not an oversight. src/lib/core/media.ts spells out the
  * rule: the eno wordmark goes on LISTING photos, which get scraped and re-shared, and never on

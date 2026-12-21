@@ -1,10 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Patches Capacitor plugin Swift in node_modules that Xcode 27's Swift (6.4) warns about and upstream has not fixed
 // (owner, 2026-11-24: "patch it", for the last warning in Xcode Cloud build 11).
 //
 // Run by ios/App/ci_scripts/ci_post_clone.sh after `bun install --frozen-lockfile --ignore-scripts` and before `cap sync ios`: the iOS
 // project builds every plugin from node_modules by path (SPM), so the patched file is the one Xcode compiles.
-// Locally, run it by hand before an Xcode build if you want the same source (`node scripts/patch-native-plugins.mjs`).
+// Locally, run it by hand before an Xcode build if you want the same source (`bun scripts/patch-native-plugins.mjs`).
 //
 // ⚠️ IT NEVER FAILS THE BUILD. A cosmetic patch must not block an App Store build: when the expected code is not
 // there (an upgrade changed it), it prints a warning and exits 0. The vitest pin (patch-native-plugins.test.ts)

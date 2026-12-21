@@ -22,7 +22,7 @@
 # PreToolUse hook has with Claude Code.
 #
 # ⚠️ NOT WIRED INTO CI YET. vitest only collects `src/**/*.test.ts`, so this does not run with
-# `npm test`. Running it before changing the hook is currently manual; wiring it in is worth doing,
+# `bun run test`. Running it before changing the hook is currently manual; wiring it in is worth doing,
 # because a test nobody runs is the same shape of problem as a check nobody reaches.
 set -uo pipefail
 

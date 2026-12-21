@@ -5,7 +5,7 @@
  * The history is a RAW record: every scrape is filed as read. Which snapshots may be a reference (none that shows
  * fewer trips than the one before it) is decided where it is read — screenTripsSnapshots.
  *
- *   npx tsx scripts/vehicle-trips-history.ts --mioto ~/mioto_rentals_vn --out ~/eno-import-journals/vehicles/trips [--apply]
+ *   bun scripts/vehicle-trips-history.ts --mioto ~/mioto_rentals_vn --out ~/eno-import-journals/vehicles/trips [--apply]
  *
  * Run by scripts/vehicle-rentals-weekly.sh right after the Mioto scrape. It reads this run's state/details.jsonl AND
  * every state/prev-<run>/details.jsonl the scraper moved aside — so the first run SEEDS the history from the

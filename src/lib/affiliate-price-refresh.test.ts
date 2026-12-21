@@ -240,9 +240,13 @@ describe('accessTradeGet — a 429 is a wait, not a failure (measured 2026-11-14
   })
   it('a fractional deadline (a split budget) still hands AbortSignal.timeout whole milliseconds — Node throws on a fraction', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => json(200, { data: [] }))
+    const timeout = vi.spyOn(AbortSignal, 'timeout')
     const res = await accessTradeGet('https://api.accesstrade.vn/v1/datafeeds', 'k', { deadline: 1_500.5, now: () => 1_000 })
     expect(res.status).toBe(200)
-    expect(() => AbortSignal.timeout(500.5)).toThrow()
+    expect(timeout.mock.calls.map((c) => Number.isInteger(c[0]))).toEqual([true])                                     // whole milliseconds
+    timeout.mockRestore()
+    // The premise: Node throws on a fraction (Bun accepts one; the whole-millisecond rule holds for both runtimes).
+    if (!process.versions.bun) expect(() => AbortSignal.timeout(500.5)).toThrow()
     expect(fetchMock.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal)
     fetchMock.mockRestore()
   })

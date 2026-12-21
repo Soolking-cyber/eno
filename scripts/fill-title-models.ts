@@ -1,8 +1,8 @@
 /**
  * FILL THE MODEL (and the missing brand) A PHONE, LAPTOP OR WATCH TITLE ALREADY NAMES — src/lib/title-model.ts holds the rules.
  *
- *   npx tsx scripts/fill-title-models.ts            # print what it would write, write NOTHING
- *   npx tsx scripts/fill-title-models.ts --write    # the only writing form: a snapshot first, then the rows
+ *   bun scripts/fill-title-models.ts            # print what it would write, write NOTHING
+ *   bun scripts/fill-title-models.ts --write    # the only writing form: a snapshot first, then the rows
  *
  * ⛔ ONLY EMPTY FIELDS ARE WRITTEN, and the WHERE clause repeats that, so a model a person or an importer set is never replaced.
  * ⛔ LIVE, VERIFIED ROWS ONLY. `updatedAt` is left alone: nothing a reader of the listing sees has changed.

@@ -2,9 +2,9 @@
 // publish rules (non-restricted seller + ≥1 photo + clean text). Restricted / no-photo /
 // contact-or-banned-text listings stay hidden — consistent with the new model. Uses the
 // SAME guard functions as the live post path.
-//   set -a; . ./.env; set +a; npx tsx scripts/publish-held.ts                      # dry run (gate assumed ON)
-//   set -a; . ./.env; set +a; npx tsx scripts/publish-held.ts --gate=on  --apply   # production enforces the gate
-//   set -a; . ./.env; set +a; npx tsx scripts/publish-held.ts --gate=off --apply   # production does NOT
+//   set -a; . ./.env; set +a; bun scripts/publish-held.ts                      # dry run (gate assumed ON)
+//   set -a; . ./.env; set +a; bun scripts/publish-held.ts --gate=on  --apply   # production enforces the gate
+//   set -a; . ./.env; set +a; bun scripts/publish-held.ts --gate=off --apply   # production does NOT
 //
 // ⚖️ SELLER IDENTITY GATE (2026-09-23). This script used to set verified=true for every eligible
 // held listing of ANY seller — a bulk publish that no identity check could see. With the gate on, a

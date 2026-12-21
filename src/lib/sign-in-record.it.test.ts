@@ -1,6 +1,6 @@
 // REAL-POSTGRES check of the sign-in records (src/lib/sign-in-record.ts). Runs only with ENO_IT_DATABASE_URL pointing at a scratch DB whose
 // NAME ends in `_it` (never the :5433 tunnel); otherwise skipped. Applies scripts/sign-in-record-ddl.mjs itself.
-//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U npx vitest run src/lib/sign-in-record.it.test.ts
+//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U bunx --bun vitest run src/lib/sign-in-record.it.test.ts
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import pg from 'pg'
 vi.mock('server-only', () => ({}))

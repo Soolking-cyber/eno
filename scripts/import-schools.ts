@@ -2,9 +2,9 @@
  * The /schools directory: English centres, international and bilingual schools, recruiters and
  * universities in Ho Chi Minh City (2026-10-04).
  *
- *   npx tsx scripts/import-schools.ts                          # DRY RUN — validates and reports, writes nothing
- *   npx tsx scripts/import-schools.ts --apply                  # performs the writes in ONE transaction, journals them
- *   npx tsx scripts/import-schools.ts --apply --prune-aliases  # also removes a school's aliases the file no longer lists
+ *   bun scripts/import-schools.ts                          # DRY RUN — validates and reports, writes nothing
+ *   bun scripts/import-schools.ts --apply                  # performs the writes in ONE transaction, journals them
+ *   bun scripts/import-schools.ts --apply --prune-aliases  # also removes a school's aliases the file no longer lists
  *
  * Data: data/schools/hcmc.json — compiled from the school's own site wherever it has one, otherwise from
  * the job boards, directories and news pages cited per entry in `sourceUrls` (every fact has its source

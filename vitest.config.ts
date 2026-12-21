@@ -5,14 +5,19 @@ import { fileURLToPath } from 'node:url'
 // runtime needed) — co-located as src/**/*.test.ts. Runs in CI after typecheck.
 export default defineConfig({
   resolve: {
-    alias: {
+    // An array, so `undici` below matches only the bare name: the object form would also rewrite an `undici/<sub>` import.
+    alias: [
       // `server-only` throws outside an RSC; alias it to a noop so we can unit-test the
       // pure functions inside server-only modules (e.g. the OAuth JWT crypto).
-      'server-only': fileURLToPath(new URL('./src/test/empty-module.ts', import.meta.url)),
+      { find: 'server-only', replacement: fileURLToPath(new URL('./src/test/empty-module.ts', import.meta.url)) },
       // Match tsconfig's `@/*` → `src/*`. Without it, any tested module that imports a
       // sibling via the alias fails to resolve at RUNTIME even though tsc is happy.
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      // ⛔ THE REAL undici PACKAGE, BY PATH (2026-12-21). Under Bun a bare 'undici' is Bun's built-in stand-in (its Agent does nothing
+      // and vi.mock cannot replace it), while the live server loads the real package through Turbopack's hashed link
+      // (.next/node_modules/undici-<hash>). By path, a test run under either runtime gets what the server runs, and vi.mock('undici') applies.
+      { find: /^undici$/, replacement: fileURLToPath(new URL('./node_modules/undici/index.js', import.meta.url)) },
+    ],
   },
   test: {
     /**

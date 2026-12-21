@@ -5,7 +5,7 @@
  * PLAN.md). This file is the I/O around it, in scripts/import-car-partners.ts's shape.
  *
  *   DRY (reads the research, the FX feed and the DB read-only; writes nothing, uploads nothing):
- *     set -a; . ~/eno.vn/.env; set +a; npx tsx scripts/import-saigoncribs.ts [--limit N | --only <post id,…>]
+ *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-saigoncribs.ts [--limit N | --only <post id,…>]
  *   WRITE (journal first):
  *     … scripts/import-saigoncribs.ts --journal-dir <durable dir> --identity-gate on|off --apply [--limit N | --only …]
  *   UNDO one run (dry first, then --apply):
@@ -478,7 +478,7 @@ async function main() {
     }
 
     console.log(`\ncreated ${created} · left out (photos) ${leftOut} · failed ${failed}`)
-    console.log(`ROLLBACK: npx tsx scripts/import-saigoncribs.ts --rollback ${CREATED}   (dry; then --apply)`)
+    console.log(`ROLLBACK: bun scripts/import-saigoncribs.ts --rollback ${CREATED}   (dry; then --apply)`)
     // Run BEFORE the deploy that puts the shop on the home strip: an empty storefront 404s (import-car-partners.ts).
     console.log('NEXT: Cloudflare tag purge {"tags":["eno-html","eno-public"]} on both zones, Reach › Translations › Run now (the Vietnamese descriptions), then check one row\'s /vi page.')
     if (failed) process.exitCode = 1

@@ -4,10 +4,10 @@
  * each importer's compose step, applied once to what is stored.
  *
  *   set -a; . ./.env; set +a
- *   npx tsx scripts/localize-import-listings.ts                                   # DRY RUN (read-only session)
- *   npx tsx scripts/localize-import-listings.ts --missing-out <file.json>         # …and write the untranslated list
- *   npx tsx scripts/localize-import-listings.ts --apply --journal-dir <durable dir> [--limit N]
- *   npx tsx scripts/localize-import-listings.ts --rollback <journal.jsonl> [--apply]
+ *   bun scripts/localize-import-listings.ts                                   # DRY RUN (read-only session)
+ *   bun scripts/localize-import-listings.ts --missing-out <file.json>         # …and write the untranslated list
+ *   bun scripts/localize-import-listings.ts --apply --journal-dir <durable dir> [--limit N]
+ *   bun scripts/localize-import-listings.ts --rollback <journal.jsonl> [--apply]
  *
  * ⛔ SCOPE IS FIVE SELLERS, PINNED BY ID: Chợ Tốt Nhà, Muaban.net, Honeycomb House, Batdongsan.com.vn
  * and Rever.vn (LOCALIZE_SELLERS, each one also in src/lib/import-sellers.ts). Every read and every
@@ -216,8 +216,8 @@ export function parseArgs(argv: readonly string[]): Args {
 /** POSIX single-quoting, so a journal path with a space or a `$` is one argument when pasted (codex). */
 export const shellQuote = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`
 export const rollbackCommand = (journal: string) =>
-  `set -a; . ./.env; set +a; npx tsx scripts/localize-import-listings.ts --rollback ${shellQuote(journal)}           # dry run first\n` +
-  `set -a; . ./.env; set +a; npx tsx scripts/localize-import-listings.ts --rollback ${shellQuote(journal)} --apply`
+  `set -a; . ./.env; set +a; bun scripts/localize-import-listings.ts --rollback ${shellQuote(journal)}           # dry run first\n` +
+  `set -a; . ./.env; set +a; bun scripts/localize-import-listings.ts --rollback ${shellQuote(journal)} --apply`
 
 /** The folded count of each untranslated segment across all rows, most frequent first. */
 export function missingReport(plans: readonly Plan[]): (MissingSegment & { n: number })[] {
@@ -375,7 +375,7 @@ async function localize(args: Args) {
 
     if (!args.apply) {
       console.log(`\nDRY RUN — nothing written. To apply (after the importers have stopped or run this code):`)
-      console.log(`  set -a; . ./.env; set +a; npx tsx scripts/localize-import-listings.ts --apply --journal-dir <durable dir>`)
+      console.log(`  set -a; . ./.env; set +a; bun scripts/localize-import-listings.ts --apply --journal-dir <durable dir>`)
       return
     }
 

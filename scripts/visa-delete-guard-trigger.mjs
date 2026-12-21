@@ -14,7 +14,7 @@
 // Additive + idempotent (create-or-replace + drop-if-exists). Purely defensive — it can only REFUSE
 // a delete that would have destroyed money history; it never changes any other path.
 //
-// Run:  set -a; . ./.env; set +a; node scripts/visa-delete-guard-trigger.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/visa-delete-guard-trigger.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

@@ -9,7 +9,7 @@
 // for exactly the reason "nobody thought about RLS on a Prisma table". Object paths are not secrets,
 // but a KYC path carries a profile id and the queue is a map of what is being erased.
 //
-// Run:  set -a; . ./.env; set +a; node scripts/storage-tombstone-table.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/storage-tombstone-table.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

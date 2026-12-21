@@ -38,6 +38,9 @@ RUN ok=0; for i in 1 2 3; do \
 # ---------- builder: next build → .next/standalone ----------
 FROM node:24-slim AS builder
 WORKDIR /app
+# Bun runs the build's scripts (owner 2026-12-19/21: Bun for everything we run); `next build` itself stays on Node, because Bun
+# ignores --max-old-space-size and an uncapped build froze the box on 2026-12-17 (NODE_OPTIONS below caps it). The same pinned binary.
+COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -58,9 +61,9 @@ ENV NODE_OPTIONS=--max-old-space-size=3584
 # own origin is the exact thing the split exists to prevent. Two reviewers caught this; a
 # `.next/static` grep cannot, because the file was never in a chunk.
 #
-# ⚠️ IT IS PRUNED HERE, INSIDE THE BUILDER STAGE, AND DELIBERATELY NOT IN `npm run build`. This
+# ⚠️ IT IS PRUNED HERE, INSIDE THE BUILDER STAGE, AND DELIBERATELY NOT IN `bun run build`. This
 # filesystem is ephemeral; a developer's working tree is not. The same prune in package.json would
-# DELETE these files from the repo the first time anyone ran `node scripts/preview.mjs vn`.
+# DELETE these files from the repo the first time anyone ran `bun scripts/preview.mjs vn`.
 #
 # ⚠️ The pattern is prefix-based (`evisa-*`), so new services artwork inherits the prune by being
 # named for the surface it belongs to. Name a services asset anything else and it ships to eno.vn.
@@ -71,7 +74,7 @@ ENV NODE_OPTIONS=--max-old-space-size=3584
 # drops in there is pruned by being in there, with no filename convention to remember. The taxonomy
 # artwork stays in `public/icons/categories/` and ships to both editions, which is correct — those
 # are categories, not services.
-# ⛔ `npm run build &&`, NOT `;`. A RUN step exits with its LAST command's status, and the last
+# ⛔ `bun run build &&`, NOT `;`. A RUN step exits with its LAST command's status, and the last
 # command here is the pruning `if`, which always succeeds — so a failed `next build` sailed through
 # this step and only surfaced (if at all) as a missing-file error in a later COPY, far from the real
 # failure (2026-09-05 review, O02). With `&&` the stage stops at the build, on the build's own exit.
@@ -81,7 +84,7 @@ ENV NODE_OPTIONS=--max-old-space-size=3584
 # Measured on https://eno.vn: every 404 and storefront page shipped
 # `…"itinerary",…,"vietnam-evisa",…` in its RSC payload — Next lists the STATIC SIBLINGS of a
 # dynamic segment for client routing and takes them from the directory tree, so `pageExtensions`
-# kept the pages out while their NAMES still shipped. Deleting the directories BEFORE `npm run build`
+# kept the pages out while their NAMES still shipped. Deleting the directories BEFORE `bun run build`
 # is the only lever that removes a name. It runs here, on this stage's throwaway copy (`COPY . .`),
 # for the same reason as the public/ prune below: the box's checkout is what the services build uses
 # next. scripts/marketplace-route-prune.mjs re-proves the deletion is safe (only `.forum.svc.` route
@@ -91,18 +94,18 @@ ENV NODE_OPTIONS=--max-old-space-size=3584
 RUN --mount=type=secret,id=buildenv \
     sh -c 'set -a; [ -f /run/secrets/buildenv ] && . /run/secrets/buildenv; set +a; \
            if [ "$NEXT_PUBLIC_ENO_EDITION" = "marketplace" ] && [ "${ENO_PRUNE_FORUM_ROUTE_DIRS:-1}" = "1" ]; then \
-             node scripts/marketplace-route-prune.mjs --delete || exit 1; \
+             bun scripts/marketplace-route-prune.mjs --delete || exit 1; \
            fi; \
-           npm run build && \
+           bun run build && \
            if [ "$NEXT_PUBLIC_ENO_EDITION" = "marketplace" ]; then \
              rm -fv public/banners/evisa-* .next/standalone/public/banners/evisa-* 2>/dev/null || true; \
              rm -rfv public/icons/services .next/standalone/public/icons/services 2>/dev/null || true; \
            fi'
 
-# ⛔ A CACHED PAGE MUST NOT CARRY THE QUERY OF THE VISITOR WHO MADE IT (2026-12-21): `npm run build` patches Next's page
+# ⛔ A CACHED PAGE MUST NOT CARRY THE QUERY OF THE VISITOR WHO MADE IT (2026-12-21): `bun run build` patches Next's page
 # runtime (scripts/patch-next-ssg-query.mjs) so a page Next caches is rendered without the request's query. This fails the
 # image when the compiled server does not hold the patch (a Next that moved the code would otherwise leak searches again).
-RUN node scripts/patch-next-ssg-query.mjs --check-built .next
+RUN bun scripts/patch-next-ssg-query.mjs --check-built .next
 
 # ---------- runner: minimal non-root server ----------
 FROM node:24-slim AS runner

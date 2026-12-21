@@ -12,7 +12,7 @@ import attackTable from './deep-link-attack-table.json'
  * only on a device, or never (GHSA-rvm3-566m-v7fv: a path under "/_" reaches Capacitor's HTTP proxy on ≤8.4.2).
  * It also pins Capacitor itself: 8.4.3 carries the complete fix, 8.5.x is deferred (#8623 double safe-area padding on
  * Android ≤14 with our CSS) — a caret range would float to 8.5.x on the next install without anyone deciding it.
- * ⚠️ This reads the native code; it cannot run it. `node scripts/native-deep-link-check.mjs` EXECUTES both validators
+ * ⚠️ This reads the native code; it cannot run it. `bun scripts/native-deep-link-check.mjs` EXECUTES both validators
  * (swift + a JDK, macOS) against the attack table — run it before every native release.
  */
 const ROOT = join(__dirname, '..', '..')

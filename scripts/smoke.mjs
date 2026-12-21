@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Smoke / health / perf-budget probe ────────────────────────────────────────────
 // Confirms a deployed eno.vn is alive and well-formed: every critical route answers with
 // the right status (no 5xx), under a latency budget; the machine-readable artifacts
 // (sitemap, manifest, OpenAPI) parse; a bogus path 404s (no catch-all leaking 200); and the
 // baseline security headers are present. NON-DESTRUCTIVE (GET only).
 //
-//   node scripts/smoke.mjs [baseUrl]      # default https://eno.vn  (or PROBE_BASE)
+//   bun scripts/smoke.mjs [baseUrl]      # default https://eno.vn  (or PROBE_BASE)
 // Exits non-zero on any failure.
 const BASE = (process.argv[2] || process.env.PROBE_BASE || 'https://eno.vn').replace(/\/$/, '')
 const BUDGET_MS = Number(process.env.SMOKE_BUDGET_MS || 4000)

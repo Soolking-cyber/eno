@@ -1,9 +1,9 @@
 /**
  * Give every official-partner storefront its own logo, fetched from the partner's own site.
  *
- *   npx tsx scripts/fetch-partner-logos.ts                 # DRY RUN — what it found, per partner
- *   npx tsx scripts/fetch-partner-logos.ts --apply
- *   npx tsx scripts/fetch-partner-logos.ts --seller HShop --apply
+ *   bun scripts/fetch-partner-logos.ts                 # DRY RUN — what it found, per partner
+ *   bun scripts/fetch-partner-logos.ts --apply
+ *   bun scripts/fetch-partner-logos.ts --seller HShop --apply
  *
  * ⛔ THIS IS THE BULK SIBLING OF scripts/set-partner-avatar.ts, NOT A REPLACEMENT. That script
  * takes ONE seller and ONE `--logo <url>` a human already chose; 15 of the 20 partners had no
@@ -413,7 +413,7 @@ async function main() {
   }
 
   console.log(APPLY ? `\nAPPLIED: ${done} logos set${failed.length ? `, ${failed.length} without one: ${failed.join(', ')}` : ''}` : '\nDRY RUN — re-run with --apply.')
-  if (APPLY && done) console.log('NEXT: node scripts/purge-isr-listings.mjs   (storefront cards are baked into ISR pages)')
+  if (APPLY && done) console.log('NEXT: bun scripts/purge-isr-listings.mjs   (storefront cards are baked into ISR pages)')
   await db.$disconnect()
 }
 main().catch((e) => { console.error(e); process.exit(1) })

@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── Full verification runner ────────────────────────────────────────────────────────
 // Runs the whole test suite in dependency order and aggregates the result:
 //   1. unit         — vitest (pure logic; offline, deterministic)
@@ -7,16 +7,16 @@
 // Unit + typecheck always run. The live probes run against `[baseUrl]` (default the prod
 // site, or PROBE_BASE) and are skipped with --offline when no deploy is reachable.
 //
-//   node scripts/check-all.mjs                     # unit + typecheck + probes vs https://eno.vn
-//   node scripts/check-all.mjs http://localhost:3000
-//   node scripts/check-all.mjs --offline           # unit + typecheck only
+//   bun scripts/check-all.mjs                     # unit + typecheck + probes vs https://eno.vn
+//   bun scripts/check-all.mjs http://localhost:3000
+//   bun scripts/check-all.mjs --offline           # unit + typecheck only
 // Exits non-zero if any step fails.
 import { spawnSync } from 'node:child_process'
 
 const args = process.argv.slice(2)
 const offline = args.includes('--offline')
-// ⚠️ findLast, NOT find. npm APPENDS `-- <arg>` to the script's own arguments rather than
-// replacing them, so `npm run verify:local -- http://localhost:3101` arrives here as
+// ⚠️ findLast, NOT find. `bun run` (as npm did) APPENDS `-- <arg>` to the script's own arguments rather than
+// replacing them, so `bun run verify:local -- http://localhost:3101` arrives here as
 // ['http://localhost:3000', 'http://localhost:3101'] — and taking the FIRST silently probed
 // the marketplace while you believed you were checking the forum edition. Last wins, so an
 // explicit target always beats the baked-in default.
@@ -31,11 +31,11 @@ const run = (label, cmd, cmdArgs) => {
 }
 
 const steps = []
-steps.push(run('unit (vitest)', 'npx', ['vitest', 'run']))
-steps.push(run('typecheck (tsc)', 'npx', ['tsc', '--noEmit']))
+steps.push(run('unit (vitest on Bun)', 'bun', ['run', 'test']))
+steps.push(run('typecheck (TypeScript 7)', 'bun', ['run', 'typecheck']))
 if (!offline) {
   for (const s of ['smoke', 'seo-check', 'content-integrity', 'sec-probe']) {
-    steps.push(run(`live: ${s} @ ${BASE}`, 'node', [`scripts/${s}.mjs`, BASE]))
+    steps.push(run(`live: ${s} @ ${BASE}`, 'bun', [`scripts/${s}.mjs`, BASE]))
   }
 } else {
   console.log('\n(skipping live probes — --offline)')

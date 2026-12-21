@@ -2,9 +2,9 @@
  * GIVE AN EXISTING ACCESSTRADE STOREFRONT AN ENO-RUN LOGIN (owner 2026-11-14: "turn on accesstrade 2nd hand listings and
  * partners also give their login passwords"; asked, with the trade-offs, the owner chose "Partners now, admins sell").
  *
- *   node --env-file=.env scripts/claim-partner-storefront.mjs cellphones            # dry run (reads only)
- *   node --env-file=.env scripts/claim-partner-storefront.mjs cellphones --apply --email-forwards
- *   node --env-file=.env scripts/claim-partner-storefront.mjs cellphones --reverse [--apply]
+ *   bun --env-file=.env scripts/claim-partner-storefront.mjs cellphones            # dry run (reads only)
+ *   bun --env-file=.env scripts/claim-partner-storefront.mjs cellphones --apply --email-forwards
+ *   bun --env-file=.env scripts/claim-partner-storefront.mjs cellphones --reverse [--apply]
  *
  * CellphoneS and Điện Thoại Vui are AccessTrade storefronts with NO owner. This creates an eno-held business account for
  * one of them and makes it the storefront's owner, so eno's admins can sign in, answer its chats and take orders. Unlike
@@ -87,7 +87,7 @@ if (SHOP && process.argv.includes('--email')) {
   SHOP.email = emailArg
 }
 if (!SHOP) {
-  console.error(`Usage: node --env-file=.env scripts/claim-partner-storefront.mjs <${Object.keys(SHOPS).join('|')}> [--apply] [--reverse | --login-only --seller-id <id> | --attach]`)
+  console.error(`Usage: bun --env-file=.env scripts/claim-partner-storefront.mjs <${Object.keys(SHOPS).join('|')}> [--apply] [--reverse | --login-only --seller-id <id> | --attach]`)
   process.exit(1)
 }
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -221,7 +221,7 @@ async function claim() {
     console.log(`  password: ${PW_FILE}   (read it with: cat ${PW_FILE})`)
     console.log(`  PIN THIS PAIR in src/lib/eno-run-partners.ts (+ eno-run-sellers.ts, SHOPS.${key}.sellerId here, CAMPAIGN_SELLER_IDS):`)
     console.log(`    { sellerId: '${SHOP.sellerId}', ownerProfileId: '${userId}' }`)
-    console.log(`  then deploy, then: node --env-file=.env scripts/claim-partner-storefront.mjs ${key} --attach --apply`)
+    console.log(`  then deploy, then: bun --env-file=.env scripts/claim-partner-storefront.mjs ${key} --attach --apply`)
     return
   }
 
@@ -272,7 +272,7 @@ async function claim() {
   console.log(`  password: ${PW_FILE}   (read it with: cat ${PW_FILE})`)
   console.log(`  PIN THIS PAIR in src/lib/eno-run-partners.ts: { sellerId: '${SHOP.sellerId}', ownerProfileId: '${userId}' }`)
   console.log(`  pages: the badge shows after a Cloudflare tag purge (eno-html, eno-public) on both zones; PDPs refresh on their ISR window`)
-  console.log(`  way back: node --env-file=.env scripts/claim-partner-storefront.mjs ${key} --reverse --apply`)
+  console.log(`  way back: bun --env-file=.env scripts/claim-partner-storefront.mjs ${key} --reverse --apply`)
 }
 
 /**
@@ -324,7 +324,7 @@ async function reverse() {
     await banLogin(r.ownerProfileId)
     archive('reversed')
     console.log(`\nDetached and banned. ${r.name} is ownerless again. Unpin the pair in src/lib/eno-run-partners.ts and deploy; purge the edge tags.`)
-    if (r.priorOfficialPartner === false) console.log(`officialPartner was false before the claim and is left true: node --env-file=.env scripts/set-official-partner.mjs ${r.sellerId} --off --apply if it should go back.`)
+    if (r.priorOfficialPartner === false) console.log(`officialPartner was false before the claim and is left true: bun --env-file=.env scripts/set-official-partner.mjs ${r.sellerId} --off --apply if it should go back.`)
     console.log(`A later re-claim needs a fresh login: --email <another @eno.vn address>.`)
   } else if (r.ownerProfileId) {
     console.log(`${r.name}: this run's login ${r.ownerProfileId} does not own it (owner now ${s.ownerId ?? 'none'}) → ban that login; deleting it is your call in Supabase`)
@@ -412,7 +412,7 @@ async function attach() {
   }
   saveRecord({ ...r, status: 'claimed', priorOfficialPartner: priorFlag, attachedChatIds, claimedAt: new Date().toISOString() })
   console.log(`\nDone. ${SHOP.name} is owned by ${r.email} and eno-run from this moment (the pin is live); officialPartner = true.`)
-  console.log(`  way back: node --env-file=.env scripts/claim-partner-storefront.mjs ${key} --reverse --apply`)
+  console.log(`  way back: bun --env-file=.env scripts/claim-partner-storefront.mjs ${key} --reverse --apply`)
 }
 
 if (APPLY) takeLock()

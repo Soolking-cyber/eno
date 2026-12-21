@@ -12,7 +12,7 @@
 //      breakdown. Sellers below the 5-conversation floor are NEVER written — they
 //      keep responseMetricAt NULL, which is exactly what display+trust gate on.
 //
-//   set -a; . ./.env; set +a; node scripts/backfill-response-rates.mjs
+//   set -a; . ./.env; set +a; bun scripts/backfill-response-rates.mjs
 
 import pg from 'pg'
 

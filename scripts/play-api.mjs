@@ -1,13 +1,13 @@
 /**
  * GOOGLE PLAY DEVELOPER API (Android Publisher v3) — the scriptable half of a Play release.
  *
- *   node scripts/play-api.mjs status                 # what Play thinks the app is, read-only
- *   node scripts/play-api.mjs listing                # read the current store listing
- *   node scripts/play-api.mjs listing --apply        # write it from PLAY_LISTING below
- *   node scripts/play-api.mjs tracks                 # releases per track
- *   node scripts/play-api.mjs details [--apply]      # the required contact fields
- *   node scripts/play-api.mjs signing <versionCode>  # the PLAY APP SIGNING SHA-256, for assetlinks
- *   node scripts/play-api.mjs release <app.aab> [--track production] [--notes <file>] [--with-listing --shots <dir>] [--apply]
+ *   bun scripts/play-api.mjs status                 # what Play thinks the app is, read-only
+ *   bun scripts/play-api.mjs listing                # read the current store listing
+ *   bun scripts/play-api.mjs listing --apply        # write it from PLAY_LISTING below
+ *   bun scripts/play-api.mjs tracks                 # releases per track
+ *   bun scripts/play-api.mjs details [--apply]      # the required contact fields
+ *   bun scripts/play-api.mjs signing <versionCode>  # the PLAY APP SIGNING SHA-256, for assetlinks
+ *   bun scripts/play-api.mjs release <app.aab> [--track production] [--notes <file>] [--with-listing --shots <dir>] [--apply]
  *                                                   # ⛔ WITH --apply THIS PUBLISHES TO USERS: bundle + track
  *                                                   # release; with --with-listing ALSO the app-wide listing and
  *                                                   # every phone screenshot, in the same edit.
@@ -316,7 +316,7 @@ async function main() {
     for (const g of generatedApks) console.log(g.certificateSha256Hash)
     console.error(`\nFeed it to the assetlinks writer together with the UPLOAD key, because the second`)
     console.error(`argument REPLACES the file rather than appending to it:`)
-    console.error(`  node scripts/android-assetlinks.mjs <the hash above> <upload key sha256>`)
+    console.error(`  bun scripts/android-assetlinks.mjs <the hash above> <upload key sha256>`)
     console.error(`Then DEPLOY — the file reaches users only through infra/vn-node/eno-deploy.sh.`)
     return
   }
@@ -377,7 +377,7 @@ async function main() {
    * four belong together: a store listing that promises a new icon while the bundle carrying it sits in a separate,
    * uncommitted edit is the half-shipped state this command exists to make impossible.
    *
-   *   node scripts/play-api.mjs release <app.aab> [--track production] [--shots <dir>] [--apply]
+   *   bun scripts/play-api.mjs release <app.aab> [--track production] [--shots <dir>] [--apply]
    *
    * ⛔ WITH --apply THIS PUBLISHES TO USERS. `status: completed` is a FULL rollout of the named track, which for
    * `production` means every install. That is the owner's call, never this script's default behaviour — it is a dry run
@@ -469,7 +469,7 @@ async function main() {
     return
   }
 
-  console.log('usage: node scripts/play-api.mjs <status|listing|details|tracks|signing|release> [--apply]')
+  console.log('usage: bun scripts/play-api.mjs <status|listing|details|tracks|signing|release> [--apply]')
 }
 
 main().catch((e) => { console.error('\n' + e.message); process.exit(1) })

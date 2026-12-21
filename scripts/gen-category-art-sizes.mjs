@@ -1,10 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Smaller copies of the category artwork for `srcset` (SEO Site Checkup "Responsive Image Test", owner 2026-11-27: the
  * home rail drew each 184px render at 26–52px, so every visitor downloaded 3–7× the pixels shown).
  *
  * Derived from the 184px files already in public/icons/categories (scripts/gen-category-art.mjs makes those from the
- * owner's icon pack, which is not in the repo) — so re-run THIS after that one: `node scripts/gen-category-art-sizes.mjs`.
+ * owner's icon pack, which is not in the repo) — so re-run THIS after that one: `bun scripts/gen-category-art-sizes.mjs`.
  * src/lib/category-art-sizes.test.ts fails while any slug lacks a size.
  * Writes <slug>-<w>.webp and <slug>-<w>.avif for every width in CATEGORY_ART_WIDTHS; never touches the 184px originals.
  * Records each original's hash in sizes-source.json: the copies share CATEGORY_ART_STAMP, so a redrawn original with stale

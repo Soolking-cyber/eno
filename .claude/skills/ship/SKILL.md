@@ -33,12 +33,12 @@ rather than by remembering to read this file. Do not go looking for forum files 
 ## 1. Gates (fast, local)
 
 ```bash
-npx tsc --noEmit
-npm run lint          # the UMBRELLA gate — runs design-lint, edition-lint and docs-lint
-npx vitest run        # 6,100+ unit tests; a rebase can break these while tsc stays green
+bun run typecheck     # TypeScript 7 (typescript-native), as CI
+bun run lint          # the UMBRELLA gate — runs design-lint, edition-lint and docs-lint
+bun run test           # 6,100+ unit tests, on Bun as CI; a rebase can break these while tsc stays green
 ```
 
-⚠️ **`npm run lint` REPLACES running the two lint scripts by hand** — it runs them plus docs-lint,
+⚠️ **`bun run lint` REPLACES running the two lint scripts by hand** — it runs them plus docs-lint,
 so calling `design-lint.mjs` and `edition-lint.mjs` directly (what this step said until 2026-09-23)
 silently skipped docs-lint. And the unit suite was **missing from this list entirely**, which
 matters most after a rebase: a textual merge can leave `tsc` clean and the suite red.
@@ -49,7 +49,7 @@ matters most after a rebase: a textual merge can leave `tsc` clean and the suite
 
 ```bash
 rm -f /tmp/preview-vn.log                      # ⛔ or the first grep matches the LAST run
-node scripts/preview.mjs vn > /tmp/preview-vn.log 2>&1 &
+bun scripts/preview.mjs vn > /tmp/preview-vn.log 2>&1 &
 PREV=$!
 for i in $(seq 1 240); do
   grep -q '── serving' /tmp/preview-vn.log && break
@@ -83,7 +83,7 @@ builds and then serves without returning. An earlier version of this file listed
 build" and "run the preview" as separate steps — following it literally blocks at the first
 one forever, or, if you background it, builds the marketplace twice.
 
-⛔ **A BARE `npm run build` COMPILES THE WRONG EDITION.** `src/lib/edition.ts:95` reads
+⛔ **A BARE `bun run build` COMPILES THE WRONG EDITION.** `src/lib/edition.ts:95` reads
 `process.env.NEXT_PUBLIC_ENO_EDITION === 'marketplace' ? 'marketplace' : 'services'` — so with
 no edition in the environment it silently builds **eno.forum's** bundle. Verifying the licensed
 marketplace against the services build is exactly the wrong way round, and nothing in the
@@ -99,28 +99,28 @@ said `:3100` until 2026-08-22; following that points `E2E_BASE` at a dead port, 
 fail loudly — it reads as a broken app.
 
 Use `--serve` to skip the rebuild and serve what is already in `.next`. For the forum:
-`node scripts/preview.mjs forum` (its own terminal — also foreground). Kill previews when
+`bun scripts/preview.mjs forum` (its own terminal — also foreground). Kill previews when
 done; a forgotten one holding :3000 is the next person's mystery.
 
 ## 3. Local guest e2e against the preview you just started
 
 ⛔ **DO NOT START A SECOND SERVER.** `preview.mjs vn` from step 2 is already listening on 3000;
-`PORT=3000 npm start` here collides with it. Worse than the `EADDRINUSE`: the second process dies,
+`PORT=3000 bun run start` here collides with it. Worse than the `EADDRINUSE`: the second process dies,
 Playwright happily tests the *first* one, and the run looks green either way — so you cannot tell
 from the output which artifact you tested. Point the suite at the preview that is already up.
 
 ```bash
 # preview.mjs vn from step 2 is serving :3000 — leave it running
-E2E_BASE=http://localhost:3000 npx playwright test --project=guest-desktop --project=guest-mobile
+E2E_BASE=http://localhost:3000 bunx playwright test --project=guest-desktop --project=guest-mobile
 ```
 
-⚠️ **AND THAT IS WHY STEP 2 IS A PREVIEW RATHER THAN `npm start`.** `src/lib/edition.ts:95` reads
+⚠️ **AND THAT IS WHY STEP 2 IS A PREVIEW RATHER THAN `bun run start`.** `src/lib/edition.ts:95` reads
 `process.env.NEXT_PUBLIC_ENO_EDITION === 'marketplace' ? 'marketplace' : 'services'` — so a bare
-`npm run build && npm start`, with no edition in the environment, builds and serves the **services**
+`bun run build && bun run start`, with no edition in the environment, builds and serves the **services**
 edition. Running the marketplace guest suite against it tests eno.forum's bundle while believing it
 is eno.vn's, and a marketplace licensing leak passes local verification untouched.
 
-⚠️ **`E2E_BASE` is not optional, and forgetting it fails OPEN.** `playwright.config.ts:13` defaults `GUEST_BASE` to **`https://eno.vn`** — a bare `npx playwright test` runs the whole suite against PRODUCTION and passes while never loading your build. This bit us on 2026-07-14: 44/44 "locally" against prod, local build untested. Two ways to be sure: the run must say `E2E_BASE=http://localhost:3000`, and a brand-new test for the feature you just built must FAIL against prod and PASS locally. If a new test passes against both, you are not testing what you think.
+⚠️ **`E2E_BASE` is not optional, and forgetting it fails OPEN.** `playwright.config.ts:13` defaults `GUEST_BASE` to **`https://eno.vn`** — a bare `bunx playwright test` runs the whole suite against PRODUCTION and passes while never loading your build. This bit us on 2026-07-14: 44/44 "locally" against prod, local build untested. Two ways to be sure: the run must say `E2E_BASE=http://localhost:3000`, and a brand-new test for the feature you just built must FAIL against prod and PASS locally. If a new test passes against both, you are not testing what you think.
 
 For authed (seller/admin) flows use `/authed-e2e`.
 
@@ -138,10 +138,10 @@ Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 
 ⛔ **THE COMMIT IS GATED ON AN EXTERNAL REVIEW, AND A HOOK ENFORCES IT.** Before `git commit`,
 run — as its own shell call, because the PreToolUse hook inspects the command *before* it runs, so
-chaining `node scripts/second-opinion.mjs && git commit` fails on the un-reviewed hash:
+chaining `bun scripts/second-opinion.mjs && git commit` fails on the un-reviewed hash:
 
 ```bash
-node scripts/second-opinion.mjs     # dispatches the panel against the STAGED diff, writes a receipt
+bun scripts/second-opinion.mjs     # dispatches the panel against the STAGED diff, writes a receipt
 ```
 
 The panel is the seats in `REVIEWER_NAMES` (since 2026-09-29: codex + opus). Two labs must answer; a seat
@@ -239,7 +239,7 @@ the erasure bound). `purge_everything` evicted every chunk, font and image varia
 ## 7. Prod smoke — eno.vn, and eno.forum's redirects
 
 ```bash
-E2E_BASE=https://eno.vn npx playwright test --project=guest-desktop --project=guest-mobile
+E2E_BASE=https://eno.vn bunx playwright test --project=guest-desktop --project=guest-mobile
 ```
 
 ⚠️ **NO GUEST SUITE AGAINST eno.forum SINCE ITS PUBLIC PAGES WERE RETIRED (owner, 2026-11-03).** Since 2026-11-22 every

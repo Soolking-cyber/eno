@@ -2,12 +2,12 @@
  * SEED THE APP REVIEW DEMO CONVERSATION — the thread Apple's reviewer opens, signed in as the Apple seat, to
  * test Block (App Store Guideline 1.2; docs/ios-appstore-release.md P11).
  *
- *   node --env-file=.env scripts/seed-app-review-thread.mjs                        # dry run (read-only)
- *   node --env-file=.env scripts/seed-app-review-thread.mjs --apply --gate=off
+ *   bun --env-file=.env scripts/seed-app-review-thread.mjs                        # dry run (read-only)
+ *   bun --env-file=.env scripts/seed-app-review-thread.mjs --apply --gate=off
  *
  * Run it AFTER the Apple seat exists (the seat is the buyer here):
- *   node --env-file=.env scripts/register-play-reviewer.mjs --for=apple --apply
- *   node --env-file=.env scripts/set-official-partner.mjs <sellerId it printed> --apply
+ *   bun --env-file=.env scripts/register-play-reviewer.mjs --for=apple --apply
+ *   bun --env-file=.env scripts/set-official-partner.mjs <sellerId it printed> --apply
  *
  * WHAT IT WRITES — each row only when it is missing (IDEMPOTENT, below):
  *   · a counterpart SELLER ACCOUNT, app-review-seller@eno.vn — an auth user (email-confirmed, NO password,
@@ -117,7 +117,7 @@ export const MESSAGES = Object.freeze([
   Object.freeze({ from: 'seller', body: 'Hi! It is a demo listing for the App Store review, so it is not for sale.' }),
 ])
 
-const USAGE = 'usage: node --env-file=.env scripts/seed-app-review-thread.mjs [--apply --gate=off]'
+const USAGE = 'usage: bun --env-file=.env scripts/seed-app-review-thread.mjs [--apply --gate=off]'
 
 /**
  * `{ apply, gate }` or `{ error }`. ⛔ FAILS CLOSED: an unknown argument is an error rather than ignored, and
@@ -200,9 +200,9 @@ async function readState(c, admin) {
     [REVIEWER_EMAIL],
   )).rows[0] ?? null
   if (!reviewer) {
-    refusals.push(`No Profile for ${REVIEWER_EMAIL} — create the Apple seat first:\n      node --env-file=.env scripts/register-play-reviewer.mjs --for=apple --apply`)
+    refusals.push(`No Profile for ${REVIEWER_EMAIL} — create the Apple seat first:\n      bun --env-file=.env scripts/register-play-reviewer.mjs --for=apple --apply`)
   } else if (!reviewer.officialPartner) {
-    warnings.push(`${REVIEWER_EMAIL} is not partner-flagged yet, so "Use a password" refuses it. This seed does not need the flag, but App Review does:\n      node --env-file=.env scripts/set-official-partner.mjs ${reviewer.sellerId ?? '<the seat\'s sellerId>'} --apply`)
+    warnings.push(`${REVIEWER_EMAIL} is not partner-flagged yet, so "Use a password" refuses it. This seed does not need the flag, but App Review does:\n      bun --env-file=.env scripts/set-official-partner.mjs ${reviewer.sellerId ?? '<the seat\'s sellerId>'} --apply`)
   }
 
   // ── The aisle. ──

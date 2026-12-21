@@ -272,7 +272,7 @@ describe('POST /api/consent', () => {
 
 describe('⛔ POST /api/consent writes ONLY on the live site', () => {
   it.each([
-    ['development (npm run dev:vn)', 'development'],
+    ['development (bun run dev:vn)', 'development'],
     ['a test run', 'test'],
   ])('%s: nothing written, and the database is not touched at all', async (_l, env) => {
     vi.stubEnv('NODE_ENV', env)
@@ -284,7 +284,7 @@ describe('⛔ POST /api/consent writes ONLY on the live site', () => {
   })
 
   it.each([
-    'localhost:3000', // npm run preview:vn — a PRODUCTION build on the tunnel to the production DB
+    'localhost:3000', // bun run preview:vn — a PRODUCTION build on the tunnel to the production DB
     '127.0.0.1:3101',
     '192.168.1.20:3000',
     'eno.vn.evil.com',

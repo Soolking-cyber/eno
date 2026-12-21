@@ -14,7 +14,7 @@ Review only what changed. Start with `git diff HEAD` (or the diff/files named in
 
 ## What the linter already catches (don't re-report)
 
-`scripts/design-lint.mjs` runs in `npm run lint`, at the head of `npm run build`, and on every `.tsx` edit via a PostToolUse hook. It hard-fails on: arbitrary px font sizes (`text-[13px]`), off-tier radii (`rounded`/`-xs`/`-sm`/`-md`), raw 6-digit hex outside the allowlist. Assume those are clean. Your job is everything a regex can't see.
+`scripts/design-lint.mjs` runs in `bun run lint`, at the head of `bun run build`, and on every `.tsx` edit via a PostToolUse hook. It hard-fails on: arbitrary px font sizes (`text-[13px]`), off-tier radii (`rounded`/`-xs`/`-sm`/`-md`), raw 6-digit hex outside the allowlist. Assume those are clean. Your job is everything a regex can't see.
 
 ## What to check
 

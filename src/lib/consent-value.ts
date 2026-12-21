@@ -252,7 +252,7 @@ export function isCanonicalEnoHost(host: string | null | undefined): boolean {
  * www.eno.forum, or one label under either — the storefronts and both teacher pages.)
  *
  * ⛔ THIS IS HOW /api/consent TELLS PRODUCTION FROM A LOCAL RUN THAT IS WIRED TO PRODUCTION. A local
- * `npm run preview:vn` is a production build (NODE_ENV=production) and its DATABASE_URL is the SSH
+ * `bun run preview:vn` is a production build (NODE_ENV=production) and its DATABASE_URL is the SSH
  * tunnel to the production database, so without this check one click on "Allow all" in a preview
  * wrote a permanent row into the production compliance log. A local run answers on localhost or an
  * IP; only the live sites answer on these names (nginx on the box forwards the visitor's Host, and

@@ -3,7 +3,7 @@
 // schema), so we create the table by hand to match the Prisma `Notification`
 // model exactly (id text, recipientId uuid FK -> Profile, etc.). Idempotent.
 //
-//   set -a; . ./.env; set +a; node scripts/add-notifications-table.mjs
+//   set -a; . ./.env; set +a; bun scripts/add-notifications-table.mjs
 
 import pg from 'pg'
 

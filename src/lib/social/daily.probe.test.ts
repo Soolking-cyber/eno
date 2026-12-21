@@ -25,7 +25,7 @@ const client = () => new PrismaClient({ adapter: new PrismaPg({ connectionString
  * generate, so "the variable is set" is true in exactly the environment that has no database. The
  * guard has to key on something nothing else sets by accident.
  *
- * Run it locally with:  set -a; . ./.env; set +a; LIVE_DB_TESTS=1 npx vitest run src/lib/social
+ * Run it locally with:  set -a; . ./.env; set +a; LIVE_DB_TESTS=1 bunx --bun vitest run src/lib/social
  */
 const live = process.env.LIVE_DB_TESTS === '1'
 describe.skipIf(!live)('daily selection (live schema)', () => {

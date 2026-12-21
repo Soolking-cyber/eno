@@ -17,7 +17,7 @@
 //     jsonb cast in the expression is safe on live data; the pre-check below proves it
 //     before the index is attempted rather than assuming.
 //
-//   set -a; . ./.env; set +a; node scripts/visa-result-card-unique.mjs
+//   set -a; . ./.env; set +a; bun scripts/visa-result-card-unique.mjs
 
 import pg from 'pg'
 

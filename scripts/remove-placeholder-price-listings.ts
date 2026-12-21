@@ -1,8 +1,8 @@
 /**
  * Remove imported listings whose price is a PLACEHOLDER, not a price.
  *
- *   npx tsx scripts/remove-placeholder-price-listings.ts --seller 24hStore --price 100          # DRY RUN
- *   npx tsx scripts/remove-placeholder-price-listings.ts --seller 24hStore --price 100 --apply
+ *   bun scripts/remove-placeholder-price-listings.ts --seller 24hStore --price 100          # DRY RUN
+ *   bun scripts/remove-placeholder-price-listings.ts --seller 24hStore --price 100 --apply
  *
  * ⛔ WHY THESE ARE JUNK, NOT CHEAP GOODS. The scraper writes a fixed sentinel into `price` when it
  * cannot parse one off the merchant's page. MEASURED on production 2026-09-08: 24hStore has 206
@@ -200,7 +200,7 @@ async function main() {
   // ⚠️ THE AI SEARCH INDEX IS NOT TOUCHED HERE. removeFromIndex lives behind `server-only` too, and
   // Vertex drops documents whose listing 404s on the next reindex sweep. Noted, not silently skipped.
   console.log('  NOTE: Vertex AI search documents are cleared by the next reindex sweep, not by this script')
-  console.log('\nNEXT: node scripts/purge-isr-listings.mjs   (their PDPs are ISR-baked and would keep 200-ing)')
+  console.log('\nNEXT: bun scripts/purge-isr-listings.mjs   (their PDPs are ISR-baked and would keep 200-ing)')
   await db.$disconnect()
 }
 main().catch((e) => { console.error(e); process.exit(1) })

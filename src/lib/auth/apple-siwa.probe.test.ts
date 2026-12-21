@@ -20,7 +20,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
  * user with CREATEROLE (a private cluster's initdb user is a superuser) and skip themselves without one.
  *
  * Run (a private cluster, e.g. `initdb -D <dir> -U probe` + `pg_ctl … -o "-p 55439"` + `createdb siwa_probe`):
- *   DATABASE_URL=postgresql://probe@127.0.0.1:55439/siwa_probe RACE_DB_TESTS=1 npx vitest run src/lib/auth/apple-siwa.probe.test.ts
+ *   DATABASE_URL=postgresql://probe@127.0.0.1:55439/siwa_probe RACE_DB_TESTS=1 bunx --bun vitest run src/lib/auth/apple-siwa.probe.test.ts
  */
 const url = process.env.DATABASE_URL || ''
 const parsed = (() => { try { return new URL(url) } catch { return null } })()

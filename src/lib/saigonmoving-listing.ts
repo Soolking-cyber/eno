@@ -289,9 +289,9 @@ export type SaigonmovingSeller = { id: string; ownerId: string | null; ownerEmai
 
 /** Why this row must not go on this storefront, or null. Handle AND owner email AND chat-only, as blvckSellerRefusal. */
 export function saigonmovingSellerRefusal(seller: SaigonmovingSeller | null): string | null {
-  if (!seller) return `no storefront with the handle "${SAIGONMOVING_HANDLE}" — register it first: PARTNER_PASSWORD='…' node --env-file=.env scripts/register-partner-seller.mjs saigonmoving --apply`
+  if (!seller) return `no storefront with the handle "${SAIGONMOVING_HANDLE}" — register it first: PARTNER_PASSWORD='…' bun --env-file=.env scripts/register-partner-seller.mjs saigonmoving --apply`
   if (!seller.ownerId) return `the "${SAIGONMOVING_HANDLE}" storefront (${seller.id}) has no owning account — a customer's message would reach nobody`
   if ((seller.ownerEmail ?? '').toLowerCase() !== SAIGONMOVING_EMAIL) return `the "${SAIGONMOVING_HANDLE}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${SAIGONMOVING_EMAIL}`
-  if (!seller.officialPartner) return `the "${SAIGONMOVING_HANDLE}" storefront (${seller.id}) is not an official partner yet — run node --env-file=.env scripts/set-official-partner.mjs ${SAIGONMOVING_HANDLE} --apply first`
+  if (!seller.officialPartner) return `the "${SAIGONMOVING_HANDLE}" storefront (${seller.id}) is not an official partner yet — run bun --env-file=.env scripts/set-official-partner.mjs ${SAIGONMOVING_HANDLE} --apply first`
   return null
 }

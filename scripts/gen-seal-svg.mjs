@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * THE ENO SEAL AS THREE STANDALONE FILES — GENERATED, NEVER DRAWN BY HAND.
  *
- *     node scripts/gen-seal-svg.mjs          # write public/seal{,-line,-white}.svg
- *     node scripts/gen-seal-svg.mjs --check  # exit 1 if any file is stale (CI/pre-flight)
+ *     bun scripts/gen-seal-svg.mjs          # write public/seal{,-line,-white}.svg
+ *     bun scripts/gen-seal-svg.mjs --check  # exit 1 if any file is stale (CI/pre-flight)
  *
  * ⚠️ WHY THIS EXISTS: A SEAL THAT DRIFTS IS A COUNTERFEIT (docs/icon-language.md §0b).
  * The geometry lives in exactly one place — the three paths exported by
@@ -56,10 +56,10 @@
  *     asset that can be recoloured is an asset that can be dressed up as another tier.
  *
  * ⚠️ ONE GAP THAT IS REAL AND NOT CLOSED HERE: THE DRIFT GUARD IS A TEST, AND TESTS ARE NOT
- * ON THE DEPLOY PATH. `npx vitest run` runs in GitHub Actions; a push builds and ships via
- * Cloud Build, which runs `npm run build` → design-lint + edition-lint + next build. So a
+ * ON THE DEPLOY PATH. `bun run test` runs in GitHub Actions; a push builds and ships via
+ * Cloud Build, which runs `bun run build` → design-lint + edition-lint + next build. So a
  * drifted seal fails CI and still deploys. The one-line close is to add
- * `node scripts/gen-seal-svg.mjs --check` to the `lint` script in package.json (it is why
+ * `bun scripts/gen-seal-svg.mjs --check` to the `lint` script in package.json (it is why
  * `--check` exists, and it needs no network and no DB). That file was outside this change's
  * allowlist, so the gap is written down here rather than half-closed.
  *
@@ -73,7 +73,7 @@
  *     descriptions are parsed into known React elements with escaped text and NO
  *     dangerouslySetInnerHTML (listing-content.tsx), so user text cannot emit an <img> at
  *     all. The seal is also already inline in the DOM of every page that renders it.
- *   · "nothing proves the test runs in CI." .github/workflows/ci.yml runs `npx vitest run`,
+ *   · "nothing proves the test runs in CI." .github/workflows/ci.yml runs `bun run test`,
  *     and vitest's include glob is src/**\/*.test.ts — which is why the test lives in src/lib
  *     rather than next to this script.
  *   · "CRLF checkouts will see every file as stale." True in principle and left alone: the
@@ -419,7 +419,7 @@ function main() {
     console.log(`  ${have === null ? 'created   ' : 'updated   '} ${rel}`)
   }
   if (check && stale) {
-    console.error(`\n${stale} seal asset(s) do not match the component. Run: node scripts/gen-seal-svg.mjs`)
+    console.error(`\n${stale} seal asset(s) do not match the component. Run: bun scripts/gen-seal-svg.mjs`)
     process.exit(1)
   }
 }

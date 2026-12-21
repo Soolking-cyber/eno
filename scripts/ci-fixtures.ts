@@ -19,7 +19,7 @@ import { TAXONOMY } from '../src/lib/taxonomy'
 // with one listing, and the gate asserts that listing is NOT in the feed. The
 // exclusion is then covered by the browser suite rather than by unit tests alone.
 //
-// Run: DATABASE_URL=postgresql://…@127.0.0.1:…/eno npx tsx scripts/ci-fixtures.ts
+// Run: DATABASE_URL=postgresql://…@127.0.0.1:…/eno bun scripts/ci-fixtures.ts
 // ─────────────────────────────────────────────────────────────────────────────
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

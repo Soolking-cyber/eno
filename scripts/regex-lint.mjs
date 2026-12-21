@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * regex-lint — catch the ASCII word-boundary trap before it silently disables a guard.
  *
@@ -19,7 +19,7 @@
  * Each was found by a human or a reviewer reading output, never by a test — because the failure
  * mode of a boundary that cannot match is silence.
  *
- * Run: node scripts/regex-lint.mjs [--fix-hint]
+ * Run: bun scripts/regex-lint.mjs [--fix-hint]
  * Exits non-zero on a finding. Allowlist a deliberate case with a `regex-lint-allow` comment on
  * the same line, which forces the reason into the diff.
  */

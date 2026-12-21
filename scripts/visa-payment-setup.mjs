@@ -8,7 +8,7 @@
 //   · visa_applications.paid_at / payment_provider / payment_ref — denormalized
 //     "this case is paid" stamp the admin queue and status views read.
 //
-// Run:  set -a; . ./.env; set +a; node scripts/visa-payment-setup.mjs
+// Run:  set -a; . ./.env; set +a; bun scripts/visa-payment-setup.mjs
 import pg from 'pg'
 
 const url = process.env.DIRECT_URL || process.env.DATABASE_URL

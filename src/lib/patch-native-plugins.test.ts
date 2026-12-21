@@ -53,7 +53,7 @@ describe('scripts/patch-native-plugins.mjs', () => {
     expect(sh.indexOf('shasum -a 256 -c -')).toBeGreaterThan(-1)
     expect(sh.indexOf('shasum -a 256 -c -')).toBeLessThan(sh.indexOf('bun install --frozen-lockfile --ignore-scripts'))
     const ci = sh.indexOf('bun install --frozen-lockfile --ignore-scripts')
-    const patch = sh.indexOf('node scripts/patch-native-plugins.mjs')
+    const patch = sh.indexOf('bun --no-env-file scripts/patch-native-plugins.mjs')
     const sync = sh.indexOf('npx cap sync ios')
     expect(ci).toBeGreaterThan(-1)
     expect(patch).toBeGreaterThan(ci)

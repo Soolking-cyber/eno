@@ -108,7 +108,7 @@ describe('the /_not-found document keeps its agent recovery links', () => {
 /**
  * ⚠️ THE HTTP HALF IS OPT-IN, AND DELIBERATELY DOES NOT ASSERT THE BODY ON `/docs`.
  *
- * Run it against a live origin with:  AGENT_404_ORIGIN=http://localhost:3000 npx vitest run \
+ * Run it against a live origin with:  AGENT_404_ORIGIN=http://localhost:3000 bunx --bun vitest run \
  *   'src/app/[lang]/[handle]/not-found-contract.test.ts'
  *
  * It pins the two properties that are TRUE today and that a well-meaning "fix the empty body"

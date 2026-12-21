@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // ── JobAdSighting: the D3 job-ad history log (~/eno-seo-teachers-2026-10/PLAN.md §3(d), 2026-10-19) ─────────────────
 //
-//   set -a; . ./.env; set +a; node scripts/job-ad-sightings-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/job-ad-sightings-ddl.mjs
 //   psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -f scripts/rls-guard.sql     # then: no open relation listed
 //
 // RUN ON PRODUCTION BEFORE THE DEPLOY THAT DECLARES THE MODEL. prisma/ changed, so eno-deploy.sh's step 2 refuses that

@@ -1,6 +1,6 @@
 // Schools DDL (2026-10-04) — the parts Prisma cannot model. Idempotent; re-run any time.
 //
-//   set -a; . ./.env; set +a; node scripts/schools-ddl.mjs
+//   set -a; . ./.env; set +a; bun scripts/schools-ddl.mjs
 //
 // Run AFTER the School* tables exist (CLAUDE.md "safe flow": migrate diff → apply only the additive
 // CREATE TABLE / CREATE INDEX / ADD CONSTRAINT statements). Nothing existing is altered or dropped.
