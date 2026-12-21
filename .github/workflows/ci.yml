@@ -141,6 +141,12 @@ jobs:
       - name: Test
         run: npx vitest run
 
+      # ⛔ THE SSRF GUARD ON THE BUN RUNTIME (2026-12-21). On Bun, undici's Agent was ignored by fetch and the connect-time
+      # address check did nothing; the suite above runs on Node and could not see it. These three files run under Bun too
+      # (the old transport fails three of them there: measured).
+      - name: SSRF guard under Bun
+        run: bunx --bun vitest run src/lib/ssrf.test.ts src/lib/ssrf.redirects.test.ts src/lib/ssrf-transport.test.ts
+
   # ── Marketplace e2e, against fixtures (review Q01) ─────────────────────────────
   # ⛔ THE GATE THE MARKETPLACE DID NOT HAVE. Until now the only browser suite on merge was the
   # dormant forum tree's, and the root guest specs read LIVE production data — so they are red on

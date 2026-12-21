@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 /**
  * safeFetch FOLLOWS A REDIRECT THE WAY THE FETCH STANDARD DOES (refute review, 2026-10-23). The loop used to replay the
  * original request verbatim at every hop: a webhook's signed POST body and headers went on to whatever host the
- * Location named, and a 303 after a POST was re-POSTed. Pinned here, against a scripted undici:
+ * Location named, and a 303 after a POST was re-POSTed. Pinned here, against a scripted transport:
  *   · 301/302 after a POST, and 303 after anything but GET/HEAD, continue as a body-less GET without the body headers;
  *   · 307/308 keep the method and the body;
  *   · a hop to another origin drops Authorization, Cookie and Proxy-Authorization;
@@ -15,9 +15,10 @@ type Sent = { url: string; method: string; headers: Record<string, string>; body
 const h = vi.hoisted(() => ({ sent: [] as Sent[], script: [] as Array<{ status: number; location?: string }> }))
 
 vi.mock('node:dns/promises', () => ({ lookup: async () => [{ address: '93.184.216.34', family: 4 }] }))
-vi.mock('undici', () => ({
-  Agent: class {},
-  fetch: async (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => {
+// One hop is ssrf-transport.ts's `hop` (node:http/https since 2026-12-21; undici's fetch before): scripted here, so these tests
+// pin safeFetch's redirect rules and nothing about the wire. The wire is ssrf-transport.test.ts's.
+vi.mock('@/lib/ssrf-transport', () => ({
+  hop: async (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => {
     h.sent.push({ url, method: init.method, headers: { ...init.headers }, body: init.body })
     const next = h.script.shift() ?? { status: 200 }
     const headers = new Headers(next.location ? { location: next.location } : {})

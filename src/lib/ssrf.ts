@@ -1,7 +1,7 @@
 import 'server-only'
 import { lookup } from 'node:dns/promises'
 import net from 'node:net'
-import { Agent, fetch as undiciFetch } from 'undici'
+import { hop as sendHop } from '@/lib/ssrf-transport'
 import { logError } from '@/lib/log'
 
 // SSRF defense for server-side fetches of user-supplied URLs. Rejects non-https,
@@ -83,6 +83,8 @@ export async function assertSafeUrl(raw: string): Promise<URL> {
   let u: URL
   try { u = new URL(raw) } catch { throw new Error('ssrf:bad_url') }
   if (u.protocol !== 'https:') throw new Error('ssrf:scheme')
+  // fetch refuses a URL carrying credentials; node:http would turn them into an Authorization header (ssrf-transport.ts).
+  if (u.username || u.password) throw new Error('ssrf:credentials')
   const host = u.hostname.replace(/^\[|\]$/g, '')
   if (net.isIP(host) && isBlockedIp(host)) throw new Error('ssrf:private_host')
   let addrs: { address: string }[]
@@ -113,8 +115,6 @@ const guardedLookup: net.LookupFunction = (hostname, options, callback) => {
   )
 }
 
-// `allowH2: false`: undici 8 turned HTTP/2 on by default; this guard was written and tested on HTTP/1.1, so it stays there.
-const guardedAgent = new Agent({ allowH2: false, connect: { lookup: guardedLookup } })
 
 /** Fetch standard "request-body-header name"s — dropped with the body when a redirect turns the request into a GET. */
 const REQUEST_BODY_HEADERS = new Set(['content-encoding', 'content-language', 'content-location', 'content-type'])
@@ -149,24 +149,12 @@ export async function safeFetch(
   let headers: Record<string, string> = Object.fromEntries(Object.entries(opts.headers ?? {}).map(([k, v]) => [k.toLowerCase(), v]))
   for (let hop = 0; hop <= maxHops; hop++) {
     await assertSafeUrl(url)
-    let res: Awaited<ReturnType<typeof undiciFetch>>
-    try {
-      res = await undiciFetch(url, {
-        method,
-        headers,
-        body,
-        redirect: 'manual',
-        signal: AbortSignal.timeout(opts.timeoutMs),
-        dispatcher: guardedAgent,
-      })
-    } catch (e) {
-      // undici reports a refused dial as TypeError('fetch failed') carrying OUR error as its cause; surface ours.
-      const cause = e instanceof Error ? e.cause : undefined
-      throw cause instanceof Error && cause.message.startsWith('ssrf:') ? cause : e
-    }
+    // One hop on node:http/https (ssrf-transport.ts): the socket resolves the name through guardedLookup, on Node and on Bun.
+    // A refused dial rejects with guardedLookup's own `ssrf:private_ip`.
+    const res = await sendHop(url, { method, headers, body, signal: AbortSignal.timeout(opts.timeoutMs), lookup: guardedLookup })
     if (res.status >= 300 && res.status < 400 && opts.followRedirects !== false) {
       const loc = res.headers.get('location')
-      // An unread undici body holds its socket; release this hop's before the next.
+      // An unread body holds its socket; close this hop's at once (an endless 3xx body would otherwise run to the timeout).
       await res.body?.cancel().catch((e) => logError(e, { op: 'ssrf.redirect.cancel' }))
       if (!loc) throw new Error('ssrf:redirect_no_location')
       const next = new URL(loc, url)
@@ -184,8 +172,7 @@ export async function safeFetch(
       url = next.toString()
       continue
     }
-    // Node's global fetch IS undici (its bundled copy): the same WHATWG Response, only the TS declarations differ.
-    return res as unknown as Response
+    return res
   }
   throw new Error('ssrf:too_many_redirects')
 }
