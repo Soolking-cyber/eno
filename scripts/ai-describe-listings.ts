@@ -90,7 +90,7 @@ function makeClient(): GoogleGenAI {
   const project = process.env.GEMINI_PROJECT || process.env.GOOGLE_VERTEX_PROJECT
   const raw = process.env.GOOGLE_VERTEX_CREDENTIALS
   const apiKey = process.env.GEMINI_API_KEY?.trim()
-  if (apiKey) return new GoogleGenAI({ apiKey })
+  if (apiKey) return new GoogleGenAI({ apiKey, apiVersion: 'v1beta' }) // genai 3 defaults the key client to v1; v1beta as before
   if (!project || !raw) { console.error('need GEMINI_API_KEY, or GOOGLE_VERTEX_PROJECT + GOOGLE_VERTEX_CREDENTIALS'); process.exit(1) }
   return new GoogleGenAI({
     vertexai: true, project, location: process.env.GEMINI_LOCATION || 'global',

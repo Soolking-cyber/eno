@@ -45,6 +45,10 @@ function adcEnabled(): boolean {
   return (process.env.GEMINI_ADC || process.env.GOOGLE_VERTEX_ADC) === '1' && !!process.env.K_SERVICE
 }
 
+/** @google/genai 3 moved the key (Gemini Developer API) client from v1beta to v1, where preview models, caches and the Live API are
+ *  missing. The key path stays on v1beta, as it was on 2.x. Vertex clients already default to v1beta1 and are unchanged. */
+export const GEMINI_KEY_API_VERSION = 'v1beta'
+
 export function getGemini(): GoogleGenAI | null {
   if (client !== undefined) return client
   // Gemini bills REAL money — the $1000 GenAI credit covers Vertex AI SEARCH, NOT the
@@ -54,7 +58,7 @@ export function getGemini(): GoogleGenAI | null {
   // GOOGLE_VERTEX_* (where the data store lives), so the two stay decoupled.
   const apiKey = process.env.GEMINI_API_KEY?.trim()
   // ⛔ Claude first, this Gemini client as its backup (src/lib/ai/claude-first.ts, owner 2026-11-26); Gemini alone without the key.
-  client = claudeFirst(apiKey ? new GoogleGenAI({ apiKey }) : buildVertexClient())
+  client = claudeFirst(apiKey ? new GoogleGenAI({ apiKey, apiVersion: GEMINI_KEY_API_VERSION }) : buildVertexClient())
   return client
 }
 

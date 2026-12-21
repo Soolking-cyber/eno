@@ -65,7 +65,7 @@ export type JsonSchema = Record<string, unknown>
 const KEEP_ALIVE_MS = 120_000
 function openAiAgent(): Agent {
   const g = globalThis as { __enoOpenAiAgent?: Agent }
-  g.__enoOpenAiAgent ??= new Agent({ keepAliveTimeout: KEEP_ALIVE_MS, keepAliveMaxTimeout: KEEP_ALIVE_MS })
+  g.__enoOpenAiAgent ??= new Agent({ allowH2: false, keepAliveTimeout: KEEP_ALIVE_MS, keepAliveMaxTimeout: KEEP_ALIVE_MS }) // HTTP/1.1 as measured (undici 8 made HTTP/2 the default; the connect count below counts HTTP/1.1 sockets)
   return g.__enoOpenAiAgent
 }
 const openAiFetch = ((url: string, init: RequestInit) => undiciFetch(url, { ...(init as Parameters<typeof undiciFetch>[1]), dispatcher: openAiAgent() })) as unknown as typeof fetch

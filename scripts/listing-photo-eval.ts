@@ -34,7 +34,7 @@ type Called = 'ok' | 'flyer' | 'contact' | 'unconfirmed' | 'error'
 /** Same env, same order as src/lib/gemini.ts getGemini() (API key first, then a Vertex service account). */
 function client(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY?.trim()
-  if (apiKey) return new GoogleGenAI({ apiKey })
+  if (apiKey) return new GoogleGenAI({ apiKey, apiVersion: 'v1beta' }) // genai 3 defaults the key client to v1; v1beta as before
   const project = process.env.GEMINI_PROJECT || process.env.GOOGLE_VERTEX_PROJECT
   const raw = process.env.GEMINI_CREDENTIALS?.trim() || process.env.GOOGLE_VERTEX_CREDENTIALS?.trim()
   if (!project || !raw) {

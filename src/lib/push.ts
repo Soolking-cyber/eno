@@ -1,5 +1,5 @@
 import 'server-only'
-import webpush from 'web-push'
+import * as webpush from 'web-push' // 4.x is ESM with named exports only (no default)
 import { db } from './db'
 import { sendNativePushToProfile } from './native-push'
 import { badgeCountFor } from './unread'

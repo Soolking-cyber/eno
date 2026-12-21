@@ -6,7 +6,7 @@ The SVGs under `public/icons/` are GENERATED — do not hand-edit them, run `npm
 
 **[Solar Icons](https://solar-icons.vercel.app/)** by **480 Design**, licensed
 **CC BY 4.0** — https://creativecommons.org/licenses/by/4.0/
-Obtained through the `@solar-icons/static` package (version 2.0.0), whose packaging
+Obtained through the `@solar-icons/static` package (version 2.8.0), whose packaging
 code is MIT. The icon artwork itself is CC BY 4.0 and that is the licence these files carry.
 
 ## Changes made
@@ -32,8 +32,8 @@ element's own colour in both themes. `scripts/gen-icons.mjs` holds the name mapp
 reasoning behind each choice.
 
 <!-- provenance:begin -->
-    source   @solar-icons/static@2.0.0
+    source   @solar-icons/static@2.8.0
     styles   outline, bold
     glyphs   22 category tiles + 51 UI glyphs
-    sha256   93e5422f2078dd080d2b69b1372e11ade83a061cf0a69f3a94cac0bd5abe5552
+    sha256   ad6ba3734871cee7aaa5edc97f6ef4a894c42ec04c0a8ae70a8b1cf471722fd5
 <!-- provenance:end -->

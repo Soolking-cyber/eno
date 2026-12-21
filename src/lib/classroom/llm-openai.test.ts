@@ -111,7 +111,7 @@ describe('streamJson — one kept-open connection (owner, 2026-10-27: "need supe
     vi.stubGlobal('fetch', vi.fn(async () => tracked().res))
     await drainAll(streamJson(CFG, REQ))
     await drainAll(streamJson(CFG, REQ))
-    expect(undici.agents).toEqual([{ keepAliveTimeout: 120_000, keepAliveMaxTimeout: 120_000 }])
+    expect(undici.agents).toEqual([{ allowH2: false, keepAliveTimeout: 120_000, keepAliveMaxTimeout: 120_000 }])
     expect(undici.dispatchers).toHaveLength(2)
     expect(undici.dispatchers[0]).toBe(undici.dispatchers[1])
   })

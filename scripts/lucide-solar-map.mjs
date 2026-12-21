@@ -361,9 +361,9 @@ export const LUCIDE_TO_SOLAR = {
  * the accent tint that a selected dropdown row's tick is supposed to get. Not worth it for 65ms.
  */
 export const BARE_MARKS = {
-  Check: { from: 'check-read', shape: 0, shapes: 2, dx: 2.5, bold: 1.25, sha: 'c4c2f8ec1e702a15',
+  Check: { from: 'check-read', shape: 0, shapes: 2, dx: 2.5, bold: 1.25, sha: 'd69ec0fedbd50dd7', /* sha only (Solar 2.8, 12-21): same shape, attributes reordered; dx unchanged */
     why: 'The app\'s bare tick — checkbox, dropdown selected-marks, "copied" confirmations, wizard steps.' },
-  CheckIcon: { from: 'check-read', shape: 0, shapes: 2, dx: 2.5, bold: 1.25, sha: 'c4c2f8ec1e702a15',
+  CheckIcon: { from: 'check-read', shape: 0, shapes: 2, dx: 2.5, bold: 1.25, sha: 'd69ec0fedbd50dd7', /* sha only (Solar 2.8, 12-21): same shape, attributes reordered; dx unchanged */
     why: 'lucide\'s CheckIcon is the same bare tick as Check; it marks the selected row in select/combobox/dropdown-menu.' },
   Minus: { from: 'minus-circle', shape: 0, shapes: 2, dx: 0, bold: 1.25, sha: '09fec1411a24c650',
     why: 'The checkbox INDETERMINATE dash. Already centred in its source box, hence dx 0.' },
@@ -380,7 +380,8 @@ export const BARE_MARKS = {
   // cook r12 H6, "two 2px round-capped bars, 16px" on the 40px disc. The disc is 32px since 2026-11-16 (so the label fits
   // under it, mobile-nav.tsx), so the mock scales to 12.8px across at a 1.6px stroke; drawn at the disc's own 32px (1 unit =
   // 1.333px) that is 9.6 units across at 1.2: arms 3 -> 4.2 (x1.4), the round caps' 0.6 each end making up the rest.
-  BarePlus: { from: 'add-circle', shape: 1, shapes: 2, dx: 0, sha: 'bc5f07561ac2d751', line: { scale: 1.4, stroke: 1.2 },
+  BarePlus: { from: 'add-circle', shape: 1, shapes: 2, dx: 0, sha: 'c100c351794e16b4', // sha only (Solar 2.8, 12-21): same d, attributes reordered; dx unchanged
+    line: { scale: 1.4, stroke: 1.2 },
     why: 'The tab bar\'s Post plus, drawn inside its own 32px grey disc (owner, 2026-11-16, hub Q14) — a ring inside the disc would be two rings.' },
   /**
    * ⛔ THE BARE ✕ (owner-approved 2026-11-16, cook r12 post-r12c: the /post phone task bar's Exit is "the bare × the owner

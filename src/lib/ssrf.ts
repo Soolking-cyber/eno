@@ -113,7 +113,8 @@ const guardedLookup: net.LookupFunction = (hostname, options, callback) => {
   )
 }
 
-const guardedAgent = new Agent({ connect: { lookup: guardedLookup } })
+// `allowH2: false`: undici 8 turned HTTP/2 on by default; this guard was written and tested on HTTP/1.1, so it stays there.
+const guardedAgent = new Agent({ allowH2: false, connect: { lookup: guardedLookup } })
 
 /** Fetch standard "request-body-header name"s — dropped with the body when a redirect turns the request into a GET. */
 const REQUEST_BODY_HEADERS = new Set(['content-encoding', 'content-language', 'content-location', 'content-type'])

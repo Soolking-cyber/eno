@@ -775,7 +775,8 @@ const layer = (solar, style, { jsx = true } = {}) => {
 const lineMark = (lucide, { line, dx }, tag) => {
   const { scale, stroke } = line ?? {}
   if (!(scale > 0) || !(stroke > 0)) fail(`bare line mark ${lucide}: \`line\` needs a positive scale and stroke, got ${JSON.stringify(line)}`)
-  const m = tag.match(/^<path d="([^"]+)" stroke="currentColor" stroke-linecap="round"\/>$/)
+  // Either attribute order (Solar 2.8 writes stroke-linecap first); still exactly these two attributes and nothing else.
+  const m = tag.match(/^<path d="([^"]+)" (?:stroke="currentColor" stroke-linecap="round"|stroke-linecap="round" stroke="currentColor")\/>$/)
   if (!m) fail(`bare line mark ${lucide}: the source shape is not a plain round-capped stroked <path>: ${tag.slice(0, 80)}`)
   const pairs = [...m[1].matchAll(/([ML])\s*(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)\s*/g)]
   if (pairs.map((p) => p[0]).join('') !== m[1]) fail(`bare line mark ${lucide}: \`d\` is not absolute M/L pairs only: ${m[1]}`)

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { toast } from 'sonner'
 import { Tooltip } from '@/components/ui/tooltip'
 import {
-  ColumnDef, flexRender, getCoreRowModel, getSortedRowModel, SortingState, useReactTable,
+  ColumnDef, createSortedRowModel, flexRender, rowSortingFeature, SortingState, tableFeatures, useTable,
 } from '@tanstack/react-table'
 import { ArrowUpDown, Loader2, MoreHorizontal, Search, Trash2, EyeOff, Eye, Star, Check } from '@/components/ui/icons'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -66,6 +66,8 @@ const VERIFIED = LISTING_VERIFIED
 // keyset cursor, `before`) — the console used to show only the newest 80 under "2,400 total", with no way to older held
 // listings (sweep 2026-10-22).
 const PAGE = 80
+// Table v9 registers only the features a table uses; this one sorts on the client and nothing else.
+const TABLE_FEATURES = tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel() })
 
 // Admin listings tool: browse + batch act (delete / hide / activate / feature /
 // hold-release) over selected listings. Every action re-checks getAdmin server-side.
@@ -207,7 +209,7 @@ export function AdminListingsClient({ licenceGrandfatherUntil, initialStatus = '
 
   const actionsDisabled = busy || sel.size === 0
 
-  const columns = useMemo<ColumnDef<Row>[]>(() => {
+  const columns = useMemo<ColumnDef<typeof TABLE_FEATURES, Row>[]>(() => {
     const sortBtn = (label: string) => ({ column }: { column: { toggleSorting: (d?: boolean) => void; getIsSorted: () => false | 'asc' | 'desc' } }) => (
       <Button
         variant="bare"
@@ -331,14 +333,13 @@ export function AdminListingsClient({ licenceGrandfatherUntil, initialStatus = '
     ]
   }, [lang, sel, allSelected, busy, rows, licenceGrandfatherUntil])
 
-  const table = useReactTable({
+  const table = useTable({
+    features: TABLE_FEATURES,
     data: rows,
     columns,
     state: { sorting },
     onSortingChange: setSorting,
     getRowId: (r) => r.id,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   })
 
   return (
@@ -416,7 +417,7 @@ export function AdminListingsClient({ licenceGrandfatherUntil, initialStatus = '
                   className="cursor-pointer"
                   onClick={() => toggle(row.original.id)}
                 >
-                  {row.getVisibleCells().map((cell) => (
+                  {row.getAllCells().map((cell) => (
                     <TableCell key={cell.id} onClick={cell.column.id === 'actions' || cell.column.id === 'select' ? (e) => e.stopPropagation() : undefined}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
