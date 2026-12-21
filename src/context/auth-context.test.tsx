@@ -40,6 +40,9 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/lib/analytics', () => ({ trackSignUp: vi.fn() }))
 const clearDraftPhotos = vi.hoisted(() => vi.fn(() => Promise.resolve()))
 vi.mock('@/lib/post-draft-photos', () => ({ clearDraftPhotos }))
+// The sign-in dialog is next/dynamic: whether its import lands inside a test depends on the runner's timing (under bun test it
+// does, and the real dialog needs a LanguageProvider these tests do not mount). These tests are about booting supabase-js.
+vi.mock('@/components/marketplace/sign-in-dialog', () => ({ SignInDialog: () => null }))
 
 function fakeClient() {
   return {

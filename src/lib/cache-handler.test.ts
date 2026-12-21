@@ -90,8 +90,10 @@ describe('cache-handler — the tombstone sync is bounded by L1 and runs behind 
   it('a malformed lastModified never turns the sync into a failing query (oldest falls back to 0)', async () => {
     const h = load()
     await h.get('warm')
-    vi.setSystemTime(Number.NaN) // set() stamps NaN — every entry in L1 malformed
-    await h.set('/bad', page(), { tags: ['t2'] })
+    // set() stamps Date.now(): NaN makes every entry in L1 malformed. A spy, not setSystemTime(NaN) — bun test reads that as "back
+    // to the real clock".
+    const nan = vi.spyOn(Date, 'now').mockReturnValue(Number.NaN)
+    try { await h.set('/bad', page(), { tags: ['t2'] }) } finally { nan.mockRestore() }
     vi.setSystemTime(1_000_000 + 4_000)
     await h.get('/bad')
     expect(tagQueries().at(-1)!.params[1]).toBe(0)

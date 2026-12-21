@@ -539,9 +539,11 @@ describe('the error vocabulary respects the edition boundary', () => {
     // code eno.vn genuinely sends.
     const marketplaceRoutes = execFileSync('git', ['ls-files', 'src/app/api/**/route.ts'], { encoding: 'utf8' })
       .trim().split('\n').filter((f) => f && !f.includes('/api/v1/'))
+    // Each route read and stripped ONCE (was once per code: ~1.3 s alone, over 5 s under a loaded parallel run).
+    const routeText = new Map(marketplaceRoutes.map((f) => [f, stripComments(readFileSync(f, 'utf8'))]))
     const offenders: string[] = []
     for (const code of codesInServicesList()) {
-      const emitters = marketplaceRoutes.filter((f) => stripComments(readFileSync(f, 'utf8')).includes(`'${code}'`))
+      const emitters = marketplaceRoutes.filter((f) => routeText.get(f)!.includes(`'${code}'`))
       if (emitters.length) offenders.push(`${code} <- ${emitters.join(', ')}`)
     }
     expect(offenders).toEqual([])

@@ -50,10 +50,11 @@ from memory.
 
 - ⛔ **BUN RUNS EVERYTHING (owner 2026-12-19/21: "exclusive bun build for all we do", "yes all whats possible on bun").** `bun install`,
   `bun run <script>`, `bun scripts/x.mjs|ts` (never `npx tsx` / `node scripts/…`), `bunx` for a package's CLI, tests `bun run test`
-  (vitest on Bun, the runtime the server runs on). Bun reads no `.env` here (`bunfig.toml` `env = false`): pass `--env-file=.env`
+  (= `bun test --parallel`, Bun's own runner, since 2026-12-21; `bunfig.toml` [test] preloads `src/test/bun-preload.ts`, the
+  twin of `vitest.config.ts`; vitest stays for the opt-in database tests' notes and `bun run test:vitest`). Bun reads no `.env` here (`bunfig.toml` `env = false`): pass `--env-file=.env`
   when a script needs it. Node stays ONLY here: `next build` (Bun ignores `--max-old-space-size`; an uncapped
   build froze the box on 2026-12-17), Playwright's test runner, Capacitor's CLI (`cap sync`, Xcode Cloud), the published `eno-vn`
-  CLI package (users' machines), and the `node -e` probes `eno-deploy.sh` and the compose healthcheck run inside the container
+  CLI package (users' machines; its test and the CLDR word check run on Node in CI, `bunx vitest run …`), and the `node -e` probes `eno-deploy.sh` and the compose healthcheck run inside the container
   (its base image keeps Node; the one path to production is not rewritten for a runtime preference), and the PayPal MCP launcher
   (`.claude/scripts/paypal-mcp.sh`: its environment keep-list was security-reviewed for npx). The dormant `apps/forum` keeps npm.
 - **Design canon** — `docs/design-language.md` is enforced by `scripts/design-lint.mjs` (runs in `bun run lint`, at the head of `bun run build`, and on every `.tsx` edit via a PostToolUse hook). Type scale, radius tiers, tokens-only color. `text-body` in markup is a **color** utility, not a size.

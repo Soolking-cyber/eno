@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { regexSourceText } from './regex-source'
 import { describe, expect, it } from 'vitest'
 import { isLegalSpec, type SpecKey } from './electronics-specs'
 import { VI_CHARS, accentlessVietnamese, guardDescription, isGroundedInTitle, reconcileSpecs } from './ai-describe-guard'
@@ -135,7 +136,8 @@ describe('guardDescription — the đồng trap', () => {
     const src = readFileSync('scripts/translate-imported-listings.ts', 'utf8')
     const m = src.match(/const VI_RE = (\/\[[^\n]+?\]\/i)/)
     expect(m, 'VI_RE not found in translate-imported-listings.ts').toBeTruthy()
-    expect(m![1]).toBe(VI_CHARS.toString())
+    // regexSourceText: under Bun the literal's source holds its letters as \uXXXX escapes, the file holds the letters.
+    expect(m![1]).toBe(`/${regexSourceText(VI_CHARS.source, VI_CHARS.flags)}/${VI_CHARS.flags}`)
   })
 })
 
