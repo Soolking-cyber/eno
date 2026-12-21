@@ -18,12 +18,16 @@ describe('isComposingEnter', () => {
 
 // Every check of the Enter key in the app (any quote style, any variable name, .ts or .tsx, one-line or multi-line
 // handler) must ask isComposingEnter on the same line, or a Vietnamese (Telex/VNI), Japanese, Chinese or Korean
-// user sends or picks on a half-typed word. Only the lines below are exempt, each for its reason.
-const EXEMPT: Array<[file: string, reason: string]> = [
-  ['components/ui/combobox.tsx', 'a read-only trigger: Enter opens the sheet, no text is typed in it'],
-  ['components/ui/picker-sheet-kit.tsx', 'a button trigger: no text field'],
-  ['components/teachers/closed-combobox.tsx', 'only keeps the list open; Base UI handles the Enter itself'],
+// user sends or picks on a half-typed word. Only the lines below are exempt (file + that line), each for its reason.
+const EXEMPT: Array<[file: string, line: string, reason: string]> = [
+  ['components/ui/combobox.tsx', 'e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " "', 'a read-only trigger: Enter opens the sheet, no text is typed in it'],
+  ['components/ui/picker-sheet-kit.tsx', "} else if (e.key === 'Enter' || e.key === ' ') {", 'a button trigger: no text field'],
+  ['components/teachers/closed-combobox.tsx', "details.event.key === 'Enter'", 'only keeps the list open; Base UI handles the Enter itself'],
+  ['components/marketplace/chat-composer.tsx', "if (e.key !== 'Enter') return", 'returns early; the next line guards (tested below)'],
 ]
+// Any way of naming the Enter key: key/code compared either way round, a switch case, a list .includes(...). keyCode 13
+// is left out on purpose: the confirming keydown reports 229, so a keyCode-13 check never fires mid-composition.
+const ENTER = /(key|code)\s*[!=]==?\s*['"`]Enter['"`]|['"`]Enter['"`]\s*[!=]==?\s*\w+\.(key|code)|case\s+['"`]Enter['"`]|['"`]Enter['"`][^\n]*\]\.includes\(/
 describe('no Enter check skips the IME check', () => {
   const root = path.join(__dirname, '..')
   const files: string[] = []
@@ -39,9 +43,10 @@ describe('no Enter check skips the IME check', () => {
     const bad: string[] = []
     for (const f of files) {
       const rel = path.relative(root, f)
-      if (EXEMPT.some(([x]) => x === rel)) continue
       readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
-        if (/key\s*===?\s*['"`]Enter['"`]/.test(line) && !line.includes('isComposingEnter(')) bad.push(`${rel}:${i + 1}`)
+        if (!ENTER.test(line) || line.includes('isComposingEnter(')) return
+        if (EXEMPT.some(([x, l]) => x === rel && line.includes(l))) return
+        bad.push(`${rel}:${i + 1}`)
       })
     }
     expect(bad).toEqual([])
