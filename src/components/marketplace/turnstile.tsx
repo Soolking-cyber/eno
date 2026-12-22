@@ -37,6 +37,26 @@ declare global {
   }
 }
 
+/** The silent path's budget: a trusted visitor has a token in well under a second. */
+const SILENT_MS = 15_000
+/** After a failure Cloudflare retries by itself, every 8 s: room for three of its tries. */
+const RETRY_MS = 30_000
+/** From the moment a visible challenge appears: a person has to notice it, reach it and tick it. */
+const INTERACTIVE_MS = 120_000
+
+/**
+ * ⛔ A WIDGET ERROR IS NOT THE END OF THE ATTEMPT (server logs, 23 Nov – 21 Dec 2026: 18 of about 43 visitors who tried
+ * email sign-in were refused `captcha_failed`). The widget runs with Cloudflare's default `retry: 'auto'`, but its first
+ * error used to settle getToken() with nothing, so the request left without a token and could only be refused, while the
+ * widget was still retrying behind it.
+ * These are the codes Cloudflare's table marks "Retry: Yes"
+ * (developers.cloudflare.com/turnstile/troubleshooting/client-side-errors/error-codes). Every other code — a bad site
+ * key, a hostname not on the list, a wrong clock — will not mend itself, so it still ends the attempt at once.
+ */
+export function turnstileRetries(code: unknown): boolean {
+  return /^(110600|110620|200500|300\d*|600\d*)$/.test(String(code ?? ''))
+}
+
 let scriptPromise: Promise<void> | null = null
 function loadScript(): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve()
@@ -117,12 +137,19 @@ export function useTurnstile(opts?: { onSolved?: () => void }) {
   /** Set by the in-flight getToken() call; the widget invokes it when a challenge is about to be
    *  shown, so the timeout can be re-based to human time. See the note in getToken. */
   const interactiveRef = useRef<(() => void) | null>(null)
+  /** Set by the in-flight getToken() call; the widget invokes it when it failed and will try again by itself. */
+  const retryingRef = useRef<(() => void) | null>(null)
+  /** The mounted container, and the render in progress for it: a press can come before the script has loaded. */
+  const elRef = useRef<HTMLDivElement | null>(null)
+  const readyRef = useRef<Promise<void> | null>(null)
 
   // Callback ref so the widget re-attaches wherever <Widget/> mounts — the sign-in form
   // has separate branches (input / code / email-sent) and the widget must survive stage
   // changes so `resend` in the email-sent view can still mint a token.
   const attach = useCallback((el: HTMLDivElement | null) => {
+    elRef.current = el
     if (!el) {
+      readyRef.current = null
       const id = widgetIdRef.current
       if (id && typeof window !== 'undefined' && window.turnstile) {
         try {
@@ -138,7 +165,7 @@ export function useTurnstile(opts?: { onSolved?: () => void }) {
     }
     if (widgetIdRef.current) return // already attached to a live node
     if (!SITE_KEY) return // unconfigured — render nothing, getToken() resolves undefined
-    loadScript()
+    readyRef.current = loadScript()
       .then(() => {
         // el may have unmounted while the script loaded, or another mount won the race.
         if (!window.turnstile || widgetIdRef.current || !el.isConnected) return
@@ -203,8 +230,14 @@ export function useTurnstile(opts?: { onSolved?: () => void }) {
             lastErrorRef.current = code ?? null
             unspentTokenRef.current = null // a failed widget's banked token is not trustworthy
             console.warn('[turnstile] widget error', code ?? '(no code)')
+            // The widget is about to try again: keep waiting for it (turnstileRetries).
+            if (turnstileRetries(code)) {
+              retryingRef.current?.()
+              return true
+            }
             resolverRef.current?.(undefined)
             resolverRef.current = null
+            return true
           },
         })
       })
@@ -228,9 +261,9 @@ export function useTurnstile(opts?: { onSolved?: () => void }) {
         resolve(banked.token)
         return
       }
-      const api = window.turnstile
-      const id = widgetIdRef.current
-      if (!api || !id) {
+      // Unconfigured, or nothing on the page to render into: no token can ever come.
+      const el = elRef.current
+      if (!SITE_KEY || !el) {
         resolve(undefined)
         return
       }
@@ -246,12 +279,15 @@ export function useTurnstile(opts?: { onSolved?: () => void }) {
       // failure from an earlier attempt shown against a later timeout — mislabels one challenge
       // failure as another, which changes nobody's next move.
       let settled = false
-      let timer = setTimeout(() => finish(undefined), 15000)
+      let timer = setTimeout(() => finish(undefined), SILENT_MS)
+      let interactive = false
+      let retried = false
       function finish(token: string | undefined) {
         if (settled) return
         settled = true
         clearTimeout(timer)
         if (interactiveRef.current === extend) interactiveRef.current = null
+        if (retryingRef.current === retrying) retryingRef.current = null
         if (resolverRef.current === finish) resolverRef.current = null
         resolve(token)
       }
@@ -274,23 +310,46 @@ export function useTurnstile(opts?: { onSolved?: () => void }) {
        * appears.
        */
       const extend = () => {
+        interactive = true
         clearTimeout(timer)
-        timer = setTimeout(() => finish(undefined), 120000)
+        timer = setTimeout(() => finish(undefined), INTERACTIVE_MS)
       }
       interactiveRef.current = extend
+      // Once per attempt, and never over the longer human clock: a widget that keeps failing must still settle.
+      const retrying = () => {
+        if (interactive || retried) return
+        retried = true
+        clearTimeout(timer)
+        timer = setTimeout(() => finish(undefined), RETRY_MS)
+      }
+      retryingRef.current = retrying
       // Settle any superseded caller immediately (instead of leaving it to its 15s timeout).
       resolverRef.current?.(undefined)
       resolverRef.current = finish
-      try {
-        // reset() before execute() so subsequent sends always mint a new token rather
-        // than replay the consumed one.
-        api.reset(id)
-        api.execute(id)
-      } catch {
-        finish(undefined)
+      const run = () => {
+        if (settled) return
+        const api = window.turnstile
+        const id = widgetIdRef.current
+        if (!api || !id) { finish(undefined); return }
+        try {
+          // reset() before execute() so subsequent sends always mint a new token rather
+          // than replay the consumed one.
+          api.reset(id)
+          api.execute(id)
+        } catch {
+          finish(undefined)
+        }
       }
+      if (widgetIdRef.current && window.turnstile) { run(); return }
+      // ⛔ PRESSED BEFORE THE WIDGET WAS UP (a slow phone, a password manager): this used to answer "no token" on the spot.
+      // Wait for the script inside the same budget; a script that failed to load is asked for once more by attach().
+      void (readyRef.current ?? Promise.resolve()).then(() => {
+        if (widgetIdRef.current || settled || elRef.current !== el) { run(); return }
+        attach(el)
+        void (readyRef.current ?? Promise.resolve()).then(run)
+      })
     })
-  }, [])
+  }, [attach])
 
   const Widget = useCallback(
     () => <div ref={attach} className="flex justify-center empty:hidden" />,

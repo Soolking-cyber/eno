@@ -594,7 +594,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
   // the token that was just solved and starts another challenge. So the visitor loops: solve,
   // press, discarded, solve again. onSolved retracting the message only made the loop quieter.
   // `retryOnCaptchaSolvedRef` lets the stage that is waiting resume itself with the token that
-  // actually arrived. The OTP paths do not set it and are unaffected.
+  // actually arrived. The email send arms it too (2026-12-22); the phone send does not.
   const retryOnCaptchaSolvedRef = useRef<(() => void) | null>(null)
   // ⚠️ READ AT SUBMIT TIME, NOT CAPTURED AT RENDER TIME. All three reviewers found the same
   // defect in the first version of the resume: it stored the closure from the render that
@@ -603,10 +603,15 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
   // presses Sign in, sees the challenge, fixes the typo while it is up, ticks it — and the resume
   // then submits the TYPO, fails, and spends one of their five lockout attempts on a password
   // they had already corrected. This ref always holds what is on screen now.
-  const liveRef = useRef({ tab, email, phone, password })
-  liveRef.current = { tab, email, phone, password }
+  const liveRef = useRef({ tab, email, phone, password, stage, emailCode })
+  liveRef.current = { tab, email, phone, password, stage, emailCode }
+  /** Tokens the widget has produced so far: tells an email send that one landed while its refusal was on the way back. */
+  const captchaSolves = useRef(0)
+  /** The newest email send. An older one still waiting for its check posts nothing and touches nothing on screen. */
+  const emailSendGen = useRef(0)
   const { getToken: getCaptchaToken, Widget: Turnstile, lastErrorRef: captchaErrorRef } = useTurnstile({
     onSolved: () => {
+      captchaSolves.current++
       setError(errorAfterCaptchaSolved)
       // ⚠️ NO TOKEN PASSES THROUGH HERE, DELIBERATELY. The hook BANKS the solved token and
       // getToken() spends it on the next call, so the resume just retries normally. Handing the
@@ -1011,18 +1016,53 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
   // header of api/auth/email-link for why (Supabase's SMTP credentials silently expired
   // and took email sign-in down for three days). The captcha token and the redirect are
   // the same values signInWithOtp received; only the sender changed.
+  /** The visitor left the email send behind: whatever it still waits for changes nothing, and the next screen is not busy. */
+  const dropEmailSend = () => {
+    emailSendGen.current++
+    retryOnCaptchaSolvedRef.current = null
+    setLoading(false)
+  }
+  // ⛔ A TICK THAT LANDS LATE STILL SENDS THE EMAIL (2026-12-22): the resume the password path already had.
+  // ⛔ ONLY TO THE ADDRESS THAT WAS SUBMITTED, and only while it is still the one on screen (commit gate, opus): the check can
+  // take two minutes, and an address half corrected by then ("lan@gmail.co") is somebody else's inbox. Changed → press again.
+  // ⛔ AND ONLY FROM THE SCREEN IT WAS PRESSED ON: a visitor who went to "Use a password" meanwhile asked for no email.
   const sendEmail = async () => {
+    const mine = ++emailSendGen.current
+    retryOnCaptchaSolvedRef.current = null
+    const to = liveRef.current.email.trim()
+    const from = liveRef.current.stage
+    // `emailCode` is this press's: a link asked for and then switched to a code (or back) is not what is on screen any more.
+    const stillAsked = () => liveRef.current.stage === from && liveRef.current.emailCode === emailCode && liveRef.current.tab === 'email' && liveRef.current.email.trim() === to
     reportEmail()
     setLoading(true); setError(null)
     const captchaToken = await getCaptchaToken()
+    if (mine !== emailSendGen.current) return
+    if (!stillAsked()) { setLoading(false); return }
+    const solvesBefore = captchaSolves.current
     try {
       const res = await fetch('/api/auth/email-link', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), captchaToken, next: nextPath, lang, deliver: emailCode ? 'code' : 'link' }),
+        body: JSON.stringify({
+          email: to, captchaToken, next: nextPath, lang, deliver: emailCode ? 'code' : 'link',
+          // Cloudflare's own code, for the server log: why there is no token.
+          ...(captchaToken ? {} : { captchaError: captchaErrorRef.current ?? 'none' }),
+        }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok) { setError(emailSendErrorToCode(data?.error, data?.retryAfterSec)); return }
+      if (mine !== emailSendGen.current || liveRef.current.stage !== from) return
+      if (!res.ok) {
+        const err = emailSendErrorToCode(data?.error, data?.retryAfterSec)
+        if (err?.code !== 'captcha' || captchaToken) { setError(err); return }
+        setError({ code: 'captcha', detail: captchaErrorRef.current ?? undefined })
+        // Never from the code screen: a new code replaces the one the visitor may be typing. There, Resend is pressed again.
+        if (from === 'code') return
+        const resume = () => { if (stillAsked()) void sendEmail() }
+        // The token landed while this refusal was on its way back: nothing will announce it again, so spend it now.
+        if (captchaSolves.current !== solvesBefore) resume()
+        else retryOnCaptchaSolvedRef.current = resume
+        return
+      }
       // The code's length rides on the answer (see EMAIL_OTP_LEN) — only a sane one is taken; anything else keeps the default.
       const len = Number(data?.codeLength)
       if (Number.isInteger(len) && len >= 6 && len <= 10) setEmailOtpLen(len)
@@ -1031,9 +1071,9 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
       setCountdown(EMAIL_RESEND_STEPS[Math.min(emailSends.current, EMAIL_RESEND_STEPS.length - 1)])
       emailSends.current += 1
     } catch {
-      setError({ code: 'email_unreachable' })
+      if (mine === emailSendGen.current) setError({ code: 'email_unreachable' })
     } finally {
-      setLoading(false)
+      if (mine === emailSendGen.current) setLoading(false)
     }
   }
 
@@ -1128,6 +1168,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
   })()
 
   const sendPhone = async () => {
+    dropEmailSend()
     setLoading(true); setError(null)
     const d = phone.replace(/\D/g, '')
     const intl = d.startsWith('0') ? `+84${d.slice(1)}` : d.startsWith('84') ? `+${d}` : `+${d}`
@@ -1215,7 +1256,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
   // different number legitimately starts back at 60s.
   // Both ladders reset: the server keys its cooldowns per channel, so leaving an armed
   // phone countdown behind would disable the email tab's resend for no reason.
-  const reset = () => { setStage('input'); setCode(''); setPassword(''); setReveal(false); setError(null); lastSubmitted.current = ''; smsSends.current = 0; emailSends.current = 0; setCountdown(0) }
+  const reset = () => { dropEmailSend(); setStage('input'); setCode(''); setPassword(''); setReveal(false); setError(null); lastSubmitted.current = ''; smsSends.current = 0; emailSends.current = 0; setCountdown(0) }
 
   /**
    * Password sign-in — posts to OUR route, never supabase.auth.signInWithPassword().
@@ -1241,6 +1282,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
     // Sign in again while the challenge is still up gets TWO submissions racing — one with the
     // token they just solved and one from the resume — and the loser burns a lockout attempt.
     retryOnCaptchaSolvedRef.current = null
+    emailSendGen.current++ // an email send still waiting for its check gives way to this one
     setLoading(true); setError(null)
     const live = liveRef.current
     const identifier = live.tab === 'email' ? live.email.trim().toLowerCase() : live.phone.trim()
@@ -1802,7 +1844,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
                      would put a credential most accounts lack beside the two that always work. */
                   {
                     key: 'password',
-                    onClick: () => { setStage('password'); setPassword(''); setError(null) },
+                    onClick: () => { dropEmailSend(); setStage('password'); setPassword(''); setError(null) },
                     label: t('Use a password', 'Dùng mật khẩu'),
                   },
                 ]}
@@ -1888,7 +1930,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
                   password is the rarer path. Same 9-digit threshold as the CTA. */}
               <SecondarySwitch
                 show={phone.replace(/\D/g, '').length >= 9}
-                onClick={() => { setStage('password'); setPassword(''); setError(null) }}
+                onClick={() => { dropEmailSend(); setStage('password'); setPassword(''); setError(null) }}
                 label={t('Use a password', 'Dùng mật khẩu')}
               />
             </div>

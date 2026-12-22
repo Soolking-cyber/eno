@@ -51,6 +51,9 @@ const RESEND_STEPS_SEC = [30, 60, 300, 900]
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
+/** Cloudflare's widget-error code as the form sent it, for the log line only. Digits or "none": it is caller-supplied text. */
+const widgetCode = (v: unknown) => (typeof v === 'string' && /^\d{1,8}$/.test(v) ? v : v === 'none' ? 'none' : 'unknown')
+
 /**
  * ⛔ THE CODE'S LENGTH TRAVELS WITH THE ANSWER (security review 2026-10-22, item 2). The sign-in form used to hardcode it
  * (EMAIL_OTP_LEN), so GoTrue's `MAILER_OTP_LENGTH` could not change without an app release in lockstep — it drifted
@@ -82,7 +85,7 @@ const okAnswer = () => NextResponse.json({ ok: true, codeLength: lastCodeLength 
 // network calls that REJECT (rather than returning an error object) when the fetch itself fails,
 // and getSupabaseAdmin() throws on missing env.
 export const POST = route({ auth: 'public' }, async ({ req }) => {
-  let body: { email?: string; captchaToken?: string; next?: string; lang?: string; deliver?: string }
+  let body: { email?: string; captchaToken?: string; next?: string; lang?: string; deliver?: string; captchaError?: unknown }
   try {
     // Capped (64 KB) before it is parsed: this runs before the captcha and every limiter.
     body = await readJsonCapped<typeof body>(req)
@@ -111,7 +114,7 @@ export const POST = route({ auth: 'public' }, async ({ req }) => {
     // code one), whereas a token that was sent and rejected means the SECRET does not match the
     // site key. On 2026-07-27 email sign-in was down for every visitor and this line logged
     // nothing at all, so the server could not tell anyone which of the two it was.
-    console.warn('[auth/email-link] captcha rejected —', body.captchaToken ? 'token present but INVALID (secret/sitekey mismatch?)' : 'NO token from the widget (widget failed to mint one)')
+    console.warn('[auth/email-link] captcha rejected —', body.captchaToken ? 'token present but INVALID (secret/sitekey mismatch?)' : `NO token from the widget, its code: ${widgetCode(body.captchaError)}`)
     return NextResponse.json({ error: 'captcha_failed' }, { status: 403 })
   }
 
