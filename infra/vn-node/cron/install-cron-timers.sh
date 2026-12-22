@@ -156,7 +156,7 @@ declare -A SCHED=(
   # covers every identity holder, so that run IS the backfill (identity-reconcile's loop does it too).
   [identity-marks]="*-*-* 17:05:00 UTC"
   # Teacher job DMs (owner, 2026-10-20 — src/lib/teachers/job-dms/run.ts): every 30 minutes 01:00–13:30 UTC = 08:00–20:30
-  # ICT, so a cover request reaches a matching teacher the same day. Each run reads the new job posts (rules + Laya), and
+  # ICT, so a cover request reaches a matching teacher the same day. Each run reads the new job posts (rules, then Jev on the ready ones), and
   # in 'live' mode sends at most one jobs message and one cover message per teacher per day from the jobs desk. POLICY
   # (below): installed disabled; enabled by hand after `?dryRun=1`. The send mode itself is a kv key (shadow by default).
   [teacher-job-dms]="*-*-* 01..13:00,30:00 UTC"

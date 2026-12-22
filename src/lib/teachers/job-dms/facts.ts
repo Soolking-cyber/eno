@@ -1,12 +1,11 @@
 /**
- * ONE JOB POST → READY | HELD | DROPPED. The rules' reading (extract.ts) and Laya's (laya.ts) meet here; a post becomes
- * READY — offered to matching teachers — only when nothing makes it unsafe or unactionable. Pure, unit-tested.
+ * ONE JOB POST → READY | HELD | DROPPED, from the rules' reading (extract.ts); run.ts then asks Jev one question about a
+ * ready Facebook or forwarded post (offer-check.ts). A post becomes READY — offered to matching teachers — only when nothing makes it unsafe or unactionable. Pure, unit-tested.
  *
  *   DROPPED (never matched): refused whole (gender, nationality, age, race, fees, adult venues, visa-only, abroad), not a
  *     job (a seeker, or anything else), no place in Vietnam and not online, or too old.
  *   HELD (kept, never sent, counted in the run's answer): a person-directed nationality/gender/age/looks word the
- *     refusals could not place (extract.ts demographicMention); in LAYA_ROLE 'veto' only, Laya confidently contradicts
- *     the rules on what the post is or who wrote it; a cover request from anyone but a school/centre/agency (eno's cover rule: cover work is for the
+ *     refusals could not place (extract.ts demographicMention); a cover request from anyone but a school/centre/agency (eno's cover rule: cover work is for the
  *     employer); an HCMC cover request with no district (it could be anywhere in a 2,000 km² city); a Facebook post in a
  *     group not known to be PUBLIC (the teacher could not open it to apply); a forwarded post with no "Apply:" line.
  *
@@ -14,8 +13,6 @@
  * (~/eno-jobmatch-2026-10) measures the precision of what remains before live sends.
  */
 import { JOB_DM_RULES, type JobSource } from './constants'
-import type { LayaAnswers } from './laya'
-import { top } from './laya-top'
 import type { RuleFacts } from './extract'
 
 export type PostMeta = {
@@ -33,19 +30,6 @@ export type Decision = {
   /** after this the post is no longer offered (a cover lesson's day, else posted + jobFreshDays) */
   expiresAt: Date
 }
-
-/** Laya "contradicts" only at this confidence — it is over-confident by design, so the bar is high. */
-export const LAYA_VETO_P = 0.7
-
-/**
- * ⛔ LAYA RECORDS, IT DOES NOT DECIDE — measured, not assumed (2026-10-20, the 270 blind-labelled posts, ~/eno-jobmatch-2026-10/
- * eval/metrics.py): as a veto it held 32 good posts and 0 bad ones (recall 0.82 → 0.47, precision 0.99 → 0.98), and its
- * reading of what a post is was right 40 % of the time. So every run still asks it and stores its answers beside the
- * rules' (ExternalJobPost.facts.laya) — the record a calibration needs — and nothing waits on it: engine down or slow
- * holds nothing. 'veto' restores the hold below; switch only after a re-measure on labelled posts shows it removes bad
- * posts and not good ones.
- */
-export const LAYA_ROLE: 'record' | 'veto' = 'record'
 
 const DAY_MS = 86_400_000
 
@@ -118,7 +102,7 @@ export function expiryOf(f: RuleFacts, meta: PostMeta): Date {
   return new Date(posted.getTime() + JOB_DM_RULES.jobFreshDays * DAY_MS)
 }
 
-export function decide(f: RuleFacts, meta: PostMeta, laya: LayaAnswers | null, now: Date, layaRole: 'record' | 'veto' = LAYA_ROLE): Decision {
+export function decide(f: RuleFacts, meta: PostMeta, now: Date): Decision {
   const expiresAt = expiryOf(f, meta)
   const drop = (reason: string): Decision => ({ status: 'dropped', reason, expiresAt })
   const hold = (reason: string): Decision => ({ status: 'held', reason, expiresAt })
@@ -136,21 +120,6 @@ export function decide(f: RuleFacts, meta: PostMeta, laya: LayaAnswers | null, n
 
   const kind = f.kind
   if (f.mention) return hold(`mention:${f.mention}`)
-
-  // Laya as a veto (LAYA_ROLE 'veto' only). Without Laya (engine down) a Facebook/forwarded post is then held unless the
-  // rules' reading is the unambiguous kind: a school/agency poster for a job offer. LinkedIn needs no second reader.
-  if (layaRole === 'veto' && meta.source !== 'linkedin') {
-    if (laya) {
-      const k = top(laya.kind)
-      const layaKind = k.option === 'hiring' ? 'job_offer' : k.option === 'cover' ? 'cover_request' : k.option
-      const contradicts = k.p >= LAYA_VETO_P && (layaKind === 'seeker' || layaKind === 'other' || (kind === 'job_offer' && layaKind === 'cover_request' && f.poster === 'teacher'))
-      if (contradicts) return hold(`laya-kind:${String(k.option)}@${k.p.toFixed(2)}`)
-      const w = top(laya.poster)
-      if (kind === 'cover_request' && w.option === 'teacher' && w.p >= LAYA_VETO_P) return hold(`laya-poster:teacher@${w.p.toFixed(2)}`)
-    } else if (!(kind === 'job_offer' && (f.poster === 'school' || f.poster === 'agency'))) {
-      return hold('laya-unavailable')
-    }
-  }
 
   if (kind === 'cover_request') {
     if (f.poster !== 'school' && f.poster !== 'agency') return hold(`cover-poster:${f.poster}`)

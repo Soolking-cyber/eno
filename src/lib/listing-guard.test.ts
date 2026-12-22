@@ -63,6 +63,7 @@ describe('Jev — one call, the words only', () => {
     expect(Object.keys(JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body)).questions)).toEqual(['promo'])
   })
   it('cuts the description to 500 characters (tokens), whitespace folded', () => {
+    expect(g.jevState(post({ description: 'x'.repeat(499) + '😀' })).isWellFormed()).toBe(true) // a cut emoji is a 400 from Jev: no check at all
     const s = g.jevState(post({ description: `a  \n b ${'x'.repeat(900)}` }))
     expect(s).toContain('Description: a b x')
     expect(s.split('Description: ')[1].length).toBe(500)

@@ -363,7 +363,10 @@
 // 2026-12-20 (owner: "improve time spent"): "Page speed measurements" also counts how long the site stayed on the visitor's screen and how many of
 // its pages they opened in that visit (families `stay` and `steps`, src/lib/rum/ops.ts), as the same daily totals: no identifier, nothing on the
 // device. Outside any amendment. ⛔ If that deploy slips past 2026-12-20 ICT, re-date this to the day it runs and retake the fingerprint.
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-20'
+// 2026-12-22 (owner: "stop laya and use jev conservatively only for whats important"): "Job messages for teachers" — the AI model on our own server
+// is gone; TypeSafe's Jev checks the words of a post about to be sent, contact details removed (job-dms/offer-check.ts) — and the TypeSafe row says so.
+// Outside any amendment. ⛔ If that deploy slips past 2026-12-22 ICT, re-date this to the day it runs and retake the fingerprint.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-22'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -399,4 +402,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-20'
 // 2026-12-15: "Page visit count", no number shown — dated above. Retaken here.
 // 2026-12-15 again: "Enquiries to partner shops" (why, and how long) — dated above. Retaken here.
 // 2026-12-20: time on screen and pages opened, in "Page speed measurements" — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'bbf5f40c8714c7d3'
+// 2026-12-22: Jev's look at a job post before it is sent, in place of the model on our server — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '9347e57f07f69adf'

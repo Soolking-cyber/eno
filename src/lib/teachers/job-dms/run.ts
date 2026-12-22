@@ -13,14 +13,14 @@ import { JOB_DM_ON_VERSIONS, defaultOnTeacherWhere, enrolDefaultOn } from './con
 import { RULES_VERSION, foldPost, readPost, titleNamesOtherSubject, type RuleFacts } from './extract'
 import { decide } from './facts'
 import { fit, vnToday, type MatchJob, type MatchTeacher } from './gates'
-import { layaAnswers } from './laya'
+import { OFFER_MIN, OFFER_MODEL, offerProbability } from './offer-check'
 import { asksOf, composeDm, payText, sourceLine, titleOf, type DmItem } from './compose'
 import { honourStop, pauseJobDms, resolveJobsOperatorProfileId, resumeJobDms, sendJobDm } from './desk'
 import { isKeepReply, isStopReply, mayBeOptOut } from './replies'
 
 /**
  * ONE RUN of the teacher job DMs (GET /api/cron/teacher-job-dms, every 30 minutes in the daytime):
- *   1. honour STOP replies;      2. read new posts (rules → ready | held | dropped; Laya's answers recorded beside them);
+ *   1. honour STOP replies;      2. read new posts (rules → ready | held | dropped; Jev may hold a ready one, offer-check.ts);
  *   3. expire and purge;         4. match every eligible teacher;      5. send (live) or record (shadow).
  *
  * ⛔ MODES. 'shadow' (the default, and what a crash falls back to — kv_store is unlogged): nothing is sent; what WOULD be
@@ -55,8 +55,7 @@ export type RunResult = {
   stopped?: 'quiet' | 'ceiling' | 'no-operator' | 'busy' | 'lock-error' | 'deadline'
 }
 
-// Posts read per run: the rules take milliseconds; Laya (record-only) gets at most 4 minutes of a run and the posts it
-// does not reach are stored without its answers. 60 a run still reads 2,880 posts a day (the Mac ships tens to a few
+// Posts read per run: the rules take milliseconds, and Jev is asked only about the few they make ready (2.5 s at most each). 60 a run still reads 2,880 posts a day (the Mac ships tens to a few
 // hundred).
 const READ_PER_RUN = 60
 
@@ -216,8 +215,6 @@ async function readNewPosts(now: Date, write: boolean): Promise<Counts> {
     select: { textSig: true, status: true, statusReason: true },
   })
   const taken = new Set(earlier.filter((e) => takesTheJob(e.status, e.statusReason)).map((e) => e.textSig))
-  // A dry run is counts only: Laya is not asked (opus, gate 3c — minutes of model time and post text for a probe).
-  const laya = write ? await layaAnswers(texts) : null
   for (let i = 0; i < posts.length; i++) {
     const p = posts[i]
     // … or an earlier one in this batch.
@@ -229,7 +226,10 @@ async function readNewPosts(now: Date, write: boolean): Promise<Counts> {
     // A LinkedIn job's title is the role — what the job IS (extract.ts titleNamesOtherSubject). A forwarded job's is the
     // email's subject, which may be anyone's words: not screened (opus, gate 12b).
     const facts = readPost(texts[i], p.postedAt ?? p.receivedAt, { listing: p.source === 'linkedin' || p.source === 'intake', title: p.source === 'linkedin' ? p.title : null, fieldsOnly: p.source === 'linkedin' })
-    const d = decide(facts, { source: p.source as 'fb' | 'linkedin' | 'intake', postedAt: p.postedAt, receivedAt: p.receivedAt, groupPublic: p.groupPublic, url: p.url, applyText: p.applyText }, laya?.answers[i] ?? null, now)
+    let d = decide(facts, { source: p.source as 'fb' | 'linkedin' | 'intake', postedAt: p.postedAt, receivedAt: p.receivedAt, groupPublic: p.groupPublic, url: p.url, applyText: p.applyText }, now)
+    // The last look before teachers: is this really an offer? Not on a dry run (counts only), nor for LinkedIn, whose alerts are job adverts.
+    const offer = write && d.status === 'ready' && p.source !== 'linkedin' ? await offerProbability(texts[i]) : null
+    if (offer !== null && offer < OFFER_MIN) d = { ...d, status: 'held', reason: `not-an-offer@${offer.toFixed(2)}` }
     if (takesTheJob(d.status, d.reason)) taken.add(sigs[i])
     c[d.status]++
     if (!write) continue
@@ -237,7 +237,7 @@ async function readNewPosts(now: Date, write: boolean): Promise<Counts> {
       where: { id: p.id },
       data: {
         status: d.status, statusReason: d.reason, expiresAt: d.expiresAt, factsVersion: RULES_VERSION, textSig: sigs[i], updatedAt: now,
-        facts: { rules: facts, laya: laya?.answers[i] ? { engine: laya.engine, answers: laya.answers[i] } : null } as object,
+        facts: { rules: facts, offer: offer === null ? null : { model: OFFER_MODEL, p: offer } } as object,
       },
     })
   }

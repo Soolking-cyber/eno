@@ -16,10 +16,10 @@ describe('infra/vn-node/job-dms/install.sh', () => {
   })
 
   it('re-reads the mode and re-checks the invite timer right before enabling the run timer (opus, gate 6f)', () => {
-    const step5 = SH.slice(SH.indexOf('STEP=5'))
-    expect(step5.indexOf(`kv_get('job-dms:mode')`)).toBeGreaterThan(-1)
-    expect(step5.indexOf('INVITE_BEFORE')).toBeGreaterThan(-1)
-    expect(step5.indexOf('systemctl enable --now eno-cron-teacher-job-dms.timer')).toBeGreaterThan(step5.indexOf(`kv_get('job-dms:mode')`))
+    const step4 = SH.slice(SH.indexOf('STEP=4'))
+    expect(step4.indexOf(`kv_get('job-dms:mode')`)).toBeGreaterThan(-1)
+    expect(step4.indexOf('INVITE_BEFORE')).toBeGreaterThan(-1)
+    expect(step4.indexOf('systemctl enable --now eno-cron-teacher-job-dms.timer')).toBeGreaterThan(step4.indexOf(`kv_get('job-dms:mode')`))
     // …and never runs the invite's enable itself — it only PRINTS it, as the owner's step a
     expect(SH.split('\n').filter((l) => !/^\s*(#|echo )/.test(l)).join('\n')).not.toMatch(/systemctl (enable|start)\b[^\n]*eno-cron-job-dms-invite/)
   })

@@ -37,7 +37,7 @@
 # the most recently used ENO_BUILD_CACHE_KEEP (12GB) and drops the rest; the owner's first run by
 # hand (this exact command, no `-a`) freed 32 GB. A cache record a running build uses is never pruned.
 # ⚠️ THE COST, ACCEPTED (opus, gate): right after a deploy the newest 12GB is mostly that deploy's own
-# unread records, so the rare hand-run builds that DO use the cache (eno-laya, eno-mt,
+# unread records, so the rare hand-run builds that DO use the cache (eno-mt,
 # eno-classroom-speech; their READMEs) rebuild from scratch next time — minutes each — against a
 # disk four deploys can fill in a day. No filter tells app-build records from theirs.
 # ⚠️ AND IT RUNS AFTER EVERY DEPLOY TOO (eno-deploy.sh step 14), not only nightly: four deploys

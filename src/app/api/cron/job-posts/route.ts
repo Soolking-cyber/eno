@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
  * Body: {"posts":[…]} (≤50; ingest.ts checkPost). Answer 200 {accepted, duplicate, rejected} — a sender marks a post as
  * shipped ONLY when its key is in accepted or duplicate; any other answer stored nothing it can rely on, and it resends
  * (the unique (source, externalKey) key makes a resend a duplicate, never a second row).
- * ⚠️ The posts are only STORED here ('new'); reading and matching happen in /api/cron/teacher-job-dms, so a slow Laya
+ * ⚠️ The posts are only STORED here ('new'); reading and matching happen in /api/cron/teacher-job-dms, so a slow check
  * can never make a sender time out and resend.
  */
 export const POST = route({ auth: 'cron' }, async ({ req }) => {

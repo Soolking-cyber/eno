@@ -90,7 +90,7 @@ export function jevState(l: GuardListing): string {
   // "25,000 đ": the shape the thresholds were measured on (formatMoneyFull's English grouping).
   const price = l.price > 0 ? formatMoneyFull(l.price, '₫', 'en') : 'none'
   const description = (l.description ?? '').replace(/\s+/g, ' ').trim().slice(0, DESCRIPTION_CHARS)
-  return `Category: ${l.category}\nListing type: ${l.listingType}\nTitle: ${l.title}\nPrice: ${price}\nArea: ${l.district || '—'}\nDescription: ${description}`
+  return `Category: ${l.category}\nListing type: ${l.listingType}\nTitle: ${l.title}\nPrice: ${price}\nArea: ${l.district || '—'}\nDescription: ${description}`.toWellFormed() // an emoji cut in half is a 400, and the check would be skipped
 }
 
 const day = () => new Date().toISOString().slice(0, 10)

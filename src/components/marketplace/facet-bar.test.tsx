@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import * as React from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
@@ -41,6 +41,8 @@ function clearLangPref() {
     /* no usable storage in this environment — nothing to clear */
   }
 }
+// The pickers' menu loads on the first press (custom-select.tsx); loaded here, so a busy machine's import never outlasts a findBy's second.
+beforeAll(async () => { await (await import('./custom-select')).loadPickerMenu() }, 60_000)
 beforeEach(clearLangPref)
 afterEach(clearLangPref)
 

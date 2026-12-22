@@ -66,7 +66,7 @@ export function jobDmRequest(on: boolean): { on: true; notice: string } | { on: 
  * (eno.vn's jobs desk, shown as "Alex · eno.vn", automatic messages — compose.ts discloses it in every message), where (eno
  * chat), what (jobs and cover lessons that fit the profile), the sources (run.ts / ingest: Facebook groups, LinkedIn job
  * alerts, posts the team forwards, eno.vn's own listings), where the matching runs (the box — gates.ts on the profile,
- * Laya only on the posts: no AI company outside Vietnam receives the profile), exactly the fields gates.ts reads, the
+ * Jev only on a post's words: no AI company outside Vietnam receives the profile), exactly the fields gates.ts reads, the
  * caps (constants.ts JOB_DM_RULES: perDayPerKind 1, jobsPerDm 5, unansweredMax 5), that replies reach the team (the
  * desk's operator inbox), and STOP / the switch. /privacy says the same at length ("Job messages for teachers").
  * The switch's DESCRIPTION (SwitchRow — read with it, never a tap target), as the cover switch's notice is.

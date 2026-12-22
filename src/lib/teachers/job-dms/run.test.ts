@@ -97,14 +97,14 @@ const scoped = vi.hoisted(() => ({ wheres: [] as unknown[] }))
 vi.mock('@/lib/edition-scope', () => ({
   scopedListingWhere: async (w: object) => { scoped.wheres.push(w); return { AND: [w, { sellerId: { notIn: ['desk'] } }] } },
 }))
-const layaAnswers = vi.fn(async () => null)
+const offerProbability = vi.fn(async (): Promise<number | null> => null)
 // eno's default-on switch-on (consent.ts enrolDefaultOn — its own tests in consent.test.ts): a spy here.
 const enrolDefaultOn = vi.fn(async () => 0)
 vi.mock('./consent', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./consent')>()),
   enrolDefaultOn: (...a: unknown[]) => (enrolDefaultOn as (...x: unknown[]) => unknown)(...a),
 }))
-vi.mock('./laya', () => ({ layaAnswers: (...a: unknown[]) => (layaAnswers as (...x: unknown[]) => unknown)(...a) }))
+vi.mock('./offer-check', () => ({ OFFER_MIN: 0.25, OFFER_MODEL: 'jev-test', offerProbability: (...a: unknown[]) => (offerProbability as (...x: unknown[]) => unknown)(...a) }))
 const desk = { operator: 'op-1' as string | null }
 const sendJobDm = vi.fn(async () => ({ sent: true, conversationId: 'c1', messageId: 'm1' }))
 const honourStop = vi.fn(async () => true)
@@ -146,7 +146,7 @@ beforeEach(() => {
   T.posts = []; T.dms = []; T.teachers = [teacher]; T.listings = []
   calls.teacherWhere = []; calls.createMany = []; calls.consentUpdates = []
   mode.value = 'shadow'; desk.operator = 'op-1'
-  sendJobDm.mockClear(); honourStop.mockClear(); pauseJobDms.mockClear(); resumeJobDms.mockClear(); layaAnswers.mockClear(); enrolDefaultOn.mockClear(); stops.rows = []; lock.held = false
+  sendJobDm.mockClear(); honourStop.mockClear(); pauseJobDms.mockClear(); resumeJobDms.mockClear(); offerProbability.mockClear(); enrolDefaultOn.mockClear(); stops.rows = []; lock.held = false
 })
 
 describe('runJobDms', () => {
@@ -384,13 +384,32 @@ describe('runJobDms', () => {
     expect(sendJobDm).toHaveBeenCalledWith(expect.objectContaining({ teacherProfileId: 't-1', operatorId: 'op-1', kind: 'jobs', jobs: [expect.objectContaining({ key: 'post:1' })] }))
   })
 
-  it('dry run: counts only — no post is written, Laya is not asked', async () => {
+  it('Jev holds a ready post that is clearly not an offer; unsure, or no answer, leaves the rules\' word', async () => {
+    for (const [p, status, reason] of [[0.22, 'held', 'not-an-offer@0.22'], [0.25, 'ready', null], [null, 'ready', null]] as const) {
+      offerProbability.mockResolvedValueOnce(p)
+      T.posts = [post('1')]
+      await runJobDms({ dryRun: false, now: DAY })
+      expect(T.posts[0]).toMatchObject({ status, statusReason: reason, facts: { offer: p === null ? null : { model: 'jev-test', p } } })
+    }
+  })
+
+  it('Jev is asked only about a post the rules made ready, and never about a LinkedIn alert', async () => {
+    T.posts = [
+      post('dropped', { text: 'Selling my motorbike, 9 million, District 7' }),
+      post('li', { source: 'linkedin', title: 'English Teacher', text: 'English Teacher · ILA Vietnam · District 3', url: 'https://www.linkedin.com/jobs/view/1/' }),
+    ]
+    await runJobDms({ dryRun: false, now: DAY })
+    expect(T.posts.find((p) => p.id === 'li')).toMatchObject({ status: 'ready' })
+    expect(offerProbability).not.toHaveBeenCalled()
+  })
+
+  it('dry run: counts only — no post is written, Jev is not asked', async () => {
     T.posts = [post('1')]
     const r = await runJobDms({ dryRun: true, now: DAY })
     expect(r).toMatchObject({ mode: 'dry', read: 1, ready: 1 })
     expect(T.posts[0]).toMatchObject({ status: 'new' })
     expect(calls.createMany).toEqual([])
-    expect(layaAnswers).not.toHaveBeenCalled()
+    expect(offerProbability).not.toHaveBeenCalled()
   })
 
   it('the lock is released by its owner only', async () => {

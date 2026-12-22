@@ -2,8 +2,8 @@
  * JOB POSTS → FACTS (owner, 2026-10-20: "a matching algorythm with laya in the box so it can confidently match our existing
  * teachers with related cover lessons jobs with accurate location qualification … and salary match if specified").
  *
- * The RULES reading of a job post — pure, deterministic, unit-tested — and the only one that decides: Laya (laya.ts)
- * answers questions on the same text, and its answers are recorded beside these (facts.ts LAYA_ROLE). Every field here is "stated" or absent:
+ * The RULES reading of a job post — pure, deterministic, unit-tested — and what decides; Jev only looks once more
+ * at a post about to be sent (offer-check.ts). Every field here is "stated" or absent:
  * a requirement the post does not state is never invented, so a gate can only ever narrow on something the post said.
  *
  * Inputs are posts from Facebook groups (contacts already redacted on the Mac), LinkedIn job-alert emails and posts the
@@ -23,7 +23,7 @@ import { VN_PROVINCES } from '@/lib/vn-areas'
 import { HCMC, ONLINE, TOWN_ALIASES, provinceKeyOf } from '@/lib/teachers/places'
 
 /** Bump when a rule below changes what it extracts: stored facts carry it, and a run re-reads posts under an older one. */
-export const RULES_VERSION = 'job-rules-2026-10-22a'
+export const RULES_VERSION = 'job-rules-2026-12-22a'
 
 export type JobKind = 'job_offer' | 'cover_request' | 'job_seeker' | 'other'
 export type Employment = 'full_time' | 'part_time' | 'cover' | 'private' | 'online'
@@ -419,6 +419,11 @@ export function titleLanguages(title: string): string[] {
  */
 const FOREIGNERS_ONLY_TITLE = /\b(expats?|foreigners?|foreign|non.?vietnamese)( (teachers?|candidates?|applicants?|nationals?))?[ -]only\b|\bonly (expats?|foreigners?|foreign (teachers?|candidates?|applicants?|nationals?)|non.?vietnamese)\b/
 export const titleAsksNationality = (title: string): boolean => FOREIGNERS_ONLY_TITLE.test(foldPost(title))
+
+/** "(Vietnamese candidates ONLY) Full-time Lecturer" (a live LinkedIn alert, 2026-12): in English, so nothing above sees it, and no eno
+ *  teacher may apply. The TITLE only: in a post's body the words often describe the
+ *  staff it has ("we currently have only Vietnamese teachers and need a foreign one"). */
+const VIETNAMESE_ONLY = /\bvietnamese (teachers?|candidates?|applicants?|nationals?|citizens?)[ -]only\b/
 
 /** Teaching VIETNAMESE (to foreigners): a job for a Vietnamese speaker, not one of eno's teachers'. */
 const VIETNAMESE_TEACHING = { test: (t: string) => /\b(vietnamese (language )?(teachers?|tutors?|lessons?|classes?)|teachers? of vietnamese|teach(ing)? vietnamese|learn(ing)? vietnamese|day tieng viet|tieng viet cho nguoi nuoc ngoai)\b/.test(t) && !/\benglish (teachers?|tutors?|classes?|lessons?)\b/.test(t) }
@@ -1277,6 +1282,7 @@ export function readPost(text: string, postedAt: Date, opts: { listing?: boolean
   // in it — is not a job. A teaching job that ALSO mentions permit support stays: the message never quotes the post,
   // and its own words pass isVisaWorded (compose.ts).
   if (!deny && isVisaWorded(text) && kind === 'other') deny = 'visa-only'
+  if (!deny && opts.title && VIETNAMESE_ONLY.test(foldPost(opts.title))) deny = 'vietnamese-oriented'
   if (!deny && vietnameseWithoutForeignerCue(text)) deny = 'vietnamese-oriented'
   if (!deny && opts.fieldsOnly && opts.title && titleIsVietnameseOnly(opts.title)) deny = 'vietnamese-oriented'
   // The title's language role counts with the text's (titleLanguages) — and makes it another language's job.

@@ -7,7 +7,7 @@
 # exists (Docker would make `data` a plain directory where the symlink to the index belongs).
 #
 # ⛔ NO PUBLISHED PORT. Docker bypasses ufw (a `ports:` line would put the search on the internet); the app reaches it by
-# name on supabase_default, like eno-laya and eno-mt. The typed text never leaves the box.
+# name on supabase_default, like eno-mt. The typed text never leaves the box.
 services:
   eno-photon:
     image: eclipse-temurin:21-jre-noble

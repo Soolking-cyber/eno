@@ -11,7 +11,7 @@ export const maxDuration = 900
  * hand after a dry run). What one run does, and its modes: src/lib/teachers/job-dms/run.ts. `?dryRun=1` = counts only.
  * Teachers live on eno.vn only — marketplace edition; the box timer is pinned to eno.vn:3001.
  * The answer stays under 200 bytes (eno-cron.sh prints only the first 200). ⚠️ A dry run's ready/held are the RULES'
- * counts only: Laya is not asked on a dry run (run.ts) — and it decides nothing anyway (facts.ts LAYA_ROLE).
+ * counts only: Jev is not asked on a dry run (run.ts).
  */
 export const GET = route({ auth: 'cron' }, async ({ req }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }

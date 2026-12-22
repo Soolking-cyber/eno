@@ -8,7 +8,7 @@ import { INGEST_LIMITS } from '@/lib/teachers/job-dms/ingest'
  * infra/vn-node/job-mailbox — the box's reader for LinkedIn job alerts and the team's "JOB:" forwards in alex@eno.vn
  * (teacher job DMs, owner 2026-10-20). Its own tests (test_eno_job_mailbox.py: read-only doveadm, the two kinds of mail
  * and how each is authenticated, parsing, the checkpoint, no body in a log) run here whenever a python3 ≥ 3.10 is on
- * the PATH — so CI runs them too, as laya-infra.test.ts does for the Laya server — and the units are held to what the
+ * the PATH — so CI runs them too — and the units are held to what the
  * README installs.
  */
 const ROOT = join(__dirname, '../..')

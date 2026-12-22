@@ -312,7 +312,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
   it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-20')
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-22')
     // 2026-12-14: "Page visit count", the same way. 2026-12-13: "Visit outcomes" (the consent-gated visit record) re-dates the policy on its own, outside any amendment, past the
     // Quy chế's version 14 (2026-12-09), which did not change /privacy.
     // The jobs desk's cap of five (owner, 2026-12-02), like "Remove ads" beside every ad (2026-12-01), is outside any amendment: the policy's own date moves past the Quy chế's
@@ -321,7 +321,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     // a seller) does not change /privacy, so the policy keeps version 13's day and the Quy chế's record moves on alone.
     expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
-    expect(await policy('marketplace')).toContain('Last updated: 20 December 2026')
+    expect(await policy('marketplace')).toContain('Last updated: 22 December 2026')
   })
 })
 
@@ -1093,7 +1093,8 @@ describe('/privacy — teacher job messages (the jobs desk)', () => {
     'We also tell each teacher once, in the app only, that job messages are on and where to switch them off.',
     'For every teacher profile, as part of the teacher service, until the teacher switches it off on the “Job messages” page or replies STOP: to send them automatic messages in eno.vn chat about jobs and cover lessons that fit their profile',
     'Job messages for teachers: for every teacher with job messages on — they are on until the teacher switches them off — our own server in Vietnam reads job and cover-lesson posts and picks the ones that fit the teacher’s profile.',
-    'an AI language model that runs on that same server also reads the posts, never the teacher’s profile, and its readings are only recorded, to check and improve the rules.',
+    'an AI model (TypeSafe AI’s Jev) also checks its words, with digits, links and email addresses taken out automatically (a name written in the post may remain)',
+    'The model never receives the teacher’s profile.',
     'a post that asks for a particular gender, age, race or nationality, or charges candidates a fee, is never sent — nor is one that names a nationality, gender or age in a way the rules cannot tell apart from such a request.',
     'no score is shown to anyone, and no application is made on anyone’s behalf. Replying STOP in the chat, or switching it off on the “Job messages” page, stops it.',
   ]
@@ -1107,7 +1108,8 @@ describe('/privacy — teacher job messages (the jobs desk)', () => {
     'Bạn nhận tối đa một tin nhắn việc làm và một tin nhắn dạy thay mỗi ngày, mỗi tin tối đa năm việc, và tối đa năm tin nhắn cho đến khi bạn trả lời',
     'bạn có thể trả lời STOP trong cuộc trò chuyện đó, hoặc tắt tại cùng trang đó, bất cứ lúc nào: tin nhắn đầu tiên sẽ hướng dẫn cách tắt.',
     'Với mọi hồ sơ giáo viên, như một phần của dịch vụ dành cho giáo viên, cho đến khi giáo viên tắt tại trang “Tin nhắn việc làm” hoặc trả lời STOP: để gửi cho giáo viên tin nhắn tự động',
-    'chỉ đọc các tin tuyển dụng và không bao giờ đọc hồ sơ của giáo viên, và kết quả đọc của mô hình chỉ được ghi lại',
+    'một mô hình AI (Jev của TypeSafe AI) cũng kiểm tra nội dung tin, sau khi hệ thống tự động bỏ các chữ số, đường link và địa chỉ email (tên người được viết trong tin có thể vẫn còn)',
+    'Mô hình không bao giờ nhận được hồ sơ của giáo viên.',
     'tin nào yêu cầu một giới tính, độ tuổi, chủng tộc hay quốc tịch cụ thể, hoặc thu phí ứng viên, sẽ không bao giờ được gửi — cũng như tin nêu quốc tịch, giới tính hay độ tuổi',
     'nếu một tin trả lời có thể là yêu cầu dừng, chúng tôi tạm dừng tin nhắn và hỏi bạn — chạm “Gửi tiếp việc làm” để nhận lại, nếu không, mục này sẽ tự tắt sau 14 ngày.',
   ]
