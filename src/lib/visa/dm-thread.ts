@@ -1,6 +1,5 @@
 import 'server-only'
-// Relative specifiers throughout (the crypto.ts / schema.ts idiom, sanctioned by
-// src/lib/sync-pairs.test.ts): `@/…` does not resolve under vitest, and every branch in
+// Relative specifiers throughout (the crypto.ts / schema.ts idiom): `@/…` does not resolve under vitest, and every branch in
 // this file is unit-tested. Same modules either way.
 import { db } from '../db'
 import {

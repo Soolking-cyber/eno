@@ -2,36 +2,18 @@ import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 
-// Visa ADMIN TRANSITION-MAP drift guard.
-//
-// The legal status transitions for a visa application are written out TWICE, by hand:
-//   · src/lib/visa-admin.ts                                        → VISA_ADMIN_TRANSITIONS
-//   · apps/forum/src/app/api/visa/admin/applications/[id]/route.ts → transitions
-// Both files' comments say they must stay identical, and until now nothing enforced it. The
-// two apps deploy independently against the SAME Supabase rows, so a divergence produces no
-// merge conflict and no type error — just one admin surface permitting a transition the other
-// forbids, on a money-adjacent workflow (payment_required / submitted / approved). This repo
-// has already been bitten that way once, which is why sync-pairs.test.ts exists.
-//
-// ⚠️ NOT refactored into a shared module, deliberately: the forum/eno.vn deployment boundary
-// is intentional. This test makes divergence FAIL; it does not couple the two apps.
-//
-// ⚠️ These are NOT byte-comparable sync pairs — one is a library, the other a route handler,
-// and the constants even have different names. So the maps are compared by MEANING.
+// Visa ADMIN TRANSITION-MAP guard: src/lib/visa-admin.ts VISA_ADMIN_TRANSITIONS is a real workflow with no typo'd or
+// repeated target. (Until 2026-12-22 it also compared the map with the old forum app's copy; that app is deleted, git tag
+// `forum-archive`.)
 //
 // ⚠️ PARSED WITH THE TYPESCRIPT AST, not regex. A hand-rolled text parser was the first cut and
 // both external reviewers refuted it for the same reason: a regex silently SKIPS syntax it does
 // not understand (a spread, a quoted or computed key, a template literal, a `]` inside a string
-// or comment, a nested array). If both files adopted such syntax for the same key, both maps
-// would skip it identically, compare equal, and the guard would report green while the two
-// production maps disagreed. The AST cannot skip anything: every property is visited, and
-// anything that is not a plain `identifier: ['literal', …]` throws instead of being ignored.
+// or comment, a nested array), and the guard would report green on what it never read. The AST
+// cannot skip anything: every property is visited, and anything that is not a plain
+// `identifier: ['literal', …]` throws instead of being ignored.
 
 const ROOT_FILE = 'src/lib/visa-admin.ts'
-// ⚠️ NOT `.svc.` — this one points into apps/forum, whose copies were NOT renamed by the edition
-// split. A blanket path rewrite caught it because the string contains `app/api/visa` too.
-const FORUM_FILE = 'apps/forum/src/app/api/visa/admin/applications/[id]/route.ts'
-
 type TransitionMap = Record<string, string[]>
 
 /**
@@ -91,14 +73,12 @@ function extractMap(file: string, constName: string): TransitionMap {
 }
 
 const root = extractMap(ROOT_FILE, 'VISA_ADMIN_TRANSITIONS')
-const forum = extractMap(FORUM_FILE, 'transitions')
 
-describe('visa admin transition map — root/forum drift guard', () => {
-  // Everything below compares root to forum, and two EMPTY maps compare equal. The AST parser
-  // above throws rather than returning a partial map, so this floor is a second belt: it proves
-  // the extraction found a real workflow, not a plausible-looking fragment.
-  it('extracted two real maps (a broken parser must fail, not pass silently)', () => {
-    for (const [label, map] of [['root', root], ['forum', forum]] as const) {
+describe('visa admin transition map — a real workflow', () => {
+  // An EMPTY map passes every loop below. The AST parser above throws rather than returning a
+  // partial map, so this floor is a second belt: it proves the extraction found a real workflow.
+  it('extracted a real map (a broken parser must fail, not pass silently)', () => {
+    for (const [label, map] of [['root', root]] as const) {
       expect({ label, keys: Object.keys(map).length >= 10 }).toEqual({ label, keys: true })
       for (const key of ['draft', 'ready_for_review', 'payment_required', 'processing', 'approved', 'cancelled']) {
         expect({ label, key, present: key in map }).toEqual({ label, key, present: true })
@@ -109,24 +89,9 @@ describe('visa admin transition map — root/forum drift guard', () => {
     }
   })
 
-  it('both copies define exactly the same set of statuses', () => {
-    expect(Object.keys(root).sort()).toEqual(Object.keys(forum).sort())
-  })
-
-  it('every status permits exactly the same transitions, in the same order', () => {
-    // Order-SENSITIVE on purpose. "Identical" is what both files claim, and comparing as sets
-    // would hide a reorder — which a consumer rendering admin actions in declaration order
-    // would show the operator as a differently-ordered set of buttons on the two apps.
-    // Asserted per status so a failure names the one that drifted instead of dumping both maps.
-    for (const status of Object.keys(root).sort()) {
-      expect({ status, to: root[status] }).toEqual({ status, to: forum[status] })
-    }
-  })
-
-  it('neither copy lists a duplicate target', () => {
-    // Harmless at runtime, but the fingerprint of a hand-merge — precisely the edit that drifts
-    // these two files.
-    for (const [label, map] of [['root', root], ['forum', forum]] as const) {
+  it('lists no duplicate target', () => {
+    // Harmless at runtime, but the fingerprint of a hand-merge.
+    for (const [label, map] of [['root', root]] as const) {
       for (const [status, targets] of Object.entries(map)) {
         expect({ label, status, unique: [...new Set(targets)].length }).toEqual({ label, status, unique: targets.length })
       }
@@ -135,8 +100,8 @@ describe('visa admin transition map — root/forum drift guard', () => {
 
   it('every transition target is itself a declared status', () => {
     // Referential integrity — catches a typo'd destination ('cancelled' → 'canceled') that would
-    // otherwise just make a transition quietly unreachable in one app.
-    for (const [label, map] of [['root', root], ['forum', forum]] as const) {
+    // otherwise just make a transition quietly unreachable.
+    for (const [label, map] of [['root', root]] as const) {
       const declared = new Set(Object.keys(map))
       for (const [status, targets] of Object.entries(map)) {
         for (const target of targets) {
@@ -144,12 +109,6 @@ describe('visa admin transition map — root/forum drift guard', () => {
         }
       }
     }
-  })
-
-  it('both files still carry the comment that says they must match', () => {
-    // If the warning is deleted, the next reader has no reason to keep them in step and this
-    // test's reason for existing becomes invisible.
-    expect(readFileSync(ROOT_FILE, 'utf8')).toMatch(/MUST stay identical to the forum route/i)
   })
 })
 

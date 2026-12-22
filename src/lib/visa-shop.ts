@@ -50,16 +50,7 @@ import { MAX_EVISA_VALIDITY_DAYS, visaDateDefaultsForStart, type VisaPayload } f
 
 /**
  * The account that OWNS the visa storefront and answers its threads: support@eno.forum
- * (owner-locked 2026-07-21). The forum app declares the same address for the operator
- * queue (apps/forum/src/lib/visa/auth.ts:5 VISA_SUPPORT_ADMIN_EMAIL); that copy is not
- * importable from here (separate Next app, separate `@/` root), so this is the eno.vn
- * side's single source of truth and it is env-overridable for a staging project.
- *
- * ⚠️ WHERE THIS SHOULD LIVE: once the forum's visa surfaces are retired (see the
- * "Visa ownership" note in CLAUDE.md), the two constants collapse into ONE — this
- * one — and apps/forum's copy goes away with the rest of that code. Until then, keep
- * them equal; they are compared by nothing but a human, which is why the address is
- * read from env first.
+ * (owner-locked 2026-07-21). The single source of truth, env-overridable for a staging project.
  */
 export const VISA_SHOP_OWNER_EMAIL = (process.env.VISA_SHOP_OWNER_EMAIL || 'support@eno.forum').trim().toLowerCase()
 
@@ -482,8 +473,6 @@ export function isVisaProductReadyForAutoFill(product: VisaShopProduct | null | 
  * so an invented single/multiple is worse than no prefill. Dates are only added when a
  * start date is given, because visaDateDefaultsForStart() only knows the 90-day window
  * (the one window the engine produces; validateVisaForReview rejects anything longer).
- * ⚠️ src/lib/sync-pairs.test.ts byte-couples src/lib/visa/schema.ts to the forum copy, so
- * the date rule cannot be changed here alone.
  */
 export function visaPrefillForProduct(
   product: Pick<VisaShopProduct, 'entryType'>,

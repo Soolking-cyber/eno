@@ -121,8 +121,7 @@ export function extractMrzLines(raw: string): [string, string] | null {
 }
 
 // ── ICAO 9303 check digit (LOCAL copy) ───────────────────────────────────────────────────────────
-// mrz.ts's `checkDigit` is not exported (and mrz.ts is sync-paired with the forum, so widening its
-// surface is friction). The algorithm is a frozen standard — a mod-10 weighted sum over 7,3,1 — so a
+// mrz.ts's `checkDigit` is not exported. The algorithm is a frozen standard — a mod-10 weighted sum over 7,3,1 — so a
 // local copy here cannot drift. Used only by the cross-variant salvage below.
 const CHECK_WEIGHTS = [7, 3, 1]
 function icaoCheck(value: string): string {

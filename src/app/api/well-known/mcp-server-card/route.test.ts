@@ -15,8 +15,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
  * — Next route modules may not export anything but handlers and config, so `SUPPORTED` and
  * `serverInfo` are module-private by construction, and importing the module would drag in
  * resolveApiKey → db. Reading the file is the only mechanism that couples the two, and it fails
- * loudly (the regex misses) rather than silently if the route is restructured. That is the same
- * trade src/lib/sync-pairs.test.ts makes for the visa file pairs.
+ * loudly (the regex misses) rather than silently if the route is restructured.
  *
  * ⚠️ EACH EDITION CASE RE-IMPORTS WITH `vi.resetModules()`, for the reason spelled out in
  * src/app/[lang]/developers/reference.test.ts: `@/lib/edition` reads NEXT_PUBLIC_ENO_EDITION and

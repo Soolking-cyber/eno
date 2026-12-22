@@ -5,15 +5,15 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:
 import { visaPayloadSchema, type VisaPayload } from './schema'
 
 // TODO(VISA_DATA_ENCRYPTION_KEY): applicant payloads are AES-256-GCM envelopes keyed by
-// the VISA_DATA_ENCRYPTION_KEY env var, which today lives ONLY in the forum project's
-// environment (apps/forum). The owner must copy that exact value (64-char hex or base64,
+// the VISA_DATA_ENCRYPTION_KEY env var, which began in the old forum project's
+// environment. The owner must copy that exact value (64-char hex or base64,
 // 32 bytes) into eno.vn's env for the in-hub assistant to read/write payloads. Until
 // then every payload route fails closed with `visa_encryption_not_configured` and the
 // dashboard renders an honest "not configured on this host yet" state — never broken
 // crypto, never a plaintext fallback. Check readiness with visaCryptoReady().
 //
-// Ported from apps/forum/src/lib/visa/crypto.ts. The envelope format AND the AAD string
-// below MUST stay byte-identical to the forum's — both apps decrypt each other's rows.
+// Ported from the old forum app. The envelope format AND the AAD string below MUST NOT change:
+// stored rows were written with them.
 
 type Envelope = { v: 1; alg: 'A256GCM'; iv: string; tag: string; ciphertext: string }
 // ⚠️ INTEROP: this AAD is baked into every existing ciphertext. It says "eno-forum"

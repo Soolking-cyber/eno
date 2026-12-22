@@ -57,7 +57,7 @@ describe('the browser-tag table (owner 2026-12-01: "each users browser language 
   })
 })
 
-describe('src/lib/languages.ts (a sync pair with apps/forum, so a copy, not an import)', () => {
+describe('src/lib/languages.ts (a copy, not an import)', () => {
   it('lists exactly the live roster, in order, with the same labels', async () => {
     const legacy = await import('@/lib/languages')
     const { LANGUAGES } = await import('./langs')

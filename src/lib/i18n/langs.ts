@@ -16,7 +16,7 @@ export type Language =
 export type Lang = Language
 
 // Language-picker labels are proper nouns/native names, not translatable copy. `name` is the English name (prompts, admin),
-// `locale` the BCP-47 locale a model or a teacher import is told (src/lib/languages.ts keeps a tested copy of this roster: it is a sync pair with apps/forum).
+// `locale` the BCP-47 locale a model or a teacher import is told (src/lib/languages.ts keeps a tested copy of this roster).
 export const LANGUAGES: { code: Language; label: string; native: string; name: string; locale: string }[] = [
   { code: 'en', label: 'EN', native: 'English', name: 'English', locale: 'en-GB' },
   { code: 'vi', label: 'VI', native: 'Tiếng Việt', name: 'Vietnamese', locale: 'vi-VN' },

@@ -8,13 +8,11 @@
 - **A push is not a deploy.** Nothing deploys automatically from `main`. The owner runs the deploy
   script on the box; it purges Cloudflare's HTML itself (by tag — never purge_everything). Vercel and Cloud Run are retired (July/August
   2026) — a doc that says a push deploys, or names a Vercel project, is describing history.
-- **`apps/forum/` is a dormant, separate app.** It was the eno.forum source until the 2026-07-31
-  reversal (visa/itinerary/PayPal moved to a services EDITION of the root, not a second codebase)
-  and nothing builds or deploys it now. It still carries its own `package-lock.json`, `Dockerfile`,
-  `cloudbuild.yaml`, README and the CI job `forum-e2e`, all of which describe a deployment that no
-  longer exists. Do not port root changes into it and do not fix product bugs there; a fix ships
-  by landing in the root and deploying both editions. Whether the tree is deleted is the owner's
-  call (a few forum-only assets, like the Browserbase hosted-prefill flow, live only there).
+- **`apps/forum/` was deleted on 2026-12-22** (owner): the old separate eno.forum app, unused since the 2026-07-31 reversal.
+  All of it, the Browserbase hosted-prefill flow included, is kept under the git tag `forum-archive`
+  (`git checkout forum-archive -- apps/forum`). Its three real SQL migrations (the `visa_*` tables, the `visa-documents`
+  bucket, `forum_translations`) moved to `supabase/migrations/`. Lint and tsconfig still ignore the folder: `git rm` leaves
+  ignored files (`.next`, `node_modules`) behind in older checkouts.
 - **Reviewer seats (codex, agy, fable)** review the STAGED diff via `scripts/second-opinion.mjs`
   at plan and at diff time. They do not commit, push or deploy; the commit hook checks the receipt.
 - The former `/Users/mk1e3/eno-forum` checkout and the `Soolking-cyber/eno-forum` repository are

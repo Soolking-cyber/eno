@@ -59,7 +59,7 @@ from memory.
   `--max-old-space-size`, measured 2026-12-22; an uncapped build froze the box on 2026-12-17), Capacitor's CLI (`cap sync`, Xcode Cloud), the published `eno-vn`
   CLI package (users' machines; its test and the CLDR word check run on Node in CI, `bunx vitest run …`), and the `node -e` probes `eno-deploy.sh` and the compose healthcheck run inside the container
   (its base image keeps Node; the one path to production is not rewritten for a runtime preference), and the PayPal MCP launcher
-  (`.claude/scripts/paypal-mcp.sh`: its environment keep-list was security-reviewed for npx). The dormant `apps/forum` keeps npm.
+  (`.claude/scripts/paypal-mcp.sh`: its environment keep-list was security-reviewed for npx).
 - **Design canon** — `docs/design-language.md` is enforced by `scripts/design-lint.mjs` (runs in `bun run lint`, at the head of `bun run build`, and on every `.tsx` edit via a PostToolUse hook). Type scale, radius tiers, tokens-only color. `text-body` in markup is a **color** utility, not a size.
 - **Base UI is the primary UI library — this is a standing policy (owner, 2026-07-15), not a preference.** Any new interactive or structural UI element uses Base UI (`@base-ui/react`) via a `src/components/ui/*` primitive. **The order of preference is fixed: (1) a Base UI component; (2) if Base UI genuinely has no equivalent, the best-in-class purpose-built library** (that is why `carousel`=embla, `input-otp`, `sonner` exist — Base UI ships no carousel/OTP/toast); **(3) hand-rolled only as a last resort, and only with a comment saying which of (1)/(2) was ruled out and why.** Before hand-rolling ANY control, floating layer, menu, tab strip, radio group, or field, check `node_modules/@base-ui/react/` — the app shipped a 17-call-site select, faked radio groups, and four hand-rolled popovers precisely because this step was skipped. A hand-rolled widget assembled out of `<Button>`s and a `createPortal` is still a hand-roll and still a violation, even though every piece is a "primitive": `design-lint` now fails the build on `createPortal` outside `ui/` for exactly this reason. When a call site seems to *need* a hand-roll, suspect the PRIMITIVE first — ~116 controls in the sweep stopped being "impossible" once the primitive grew the variant they needed. The deliberate exception is `ui/avatar` (hand-rolled on purpose: Base UI's Avatar withholds the `<img>` until load, which strips it from SSR and costs the LCP on a photo marketplace — the reason is in the file).
 - **Primitives** — reuse `src/components/ui/*` and `<ListingCard>` / `<SellerCard>`. `<Button variant="cta">` is the one brand CTA. We're on Base UI: compose with the **`render` prop, not `asChild`** (our `ui/button` is the sole exception, bridging one to the other).
@@ -183,9 +183,8 @@ as two containers on the VN box (`eno-vn:local` on :3001, `eno-forum:local` on :
 said "two Cloud Run services" until 2026-08-23, when those were deleted). An edition flag
 decides which surfaces are live, and it is inlined at BUILD time, so the image IS the
 edition — no runtime flag can talk one into behaving as the other. Do not fork,
-do not port files into `apps/forum`, and do not let the two drift — drift is exactly what
-this replaces. `apps/forum` (a separate 102-file app sharing no code with the root) gets
-**retired**, and eno.forum is served by the root codebase.
+and do not let the two drift — drift is exactly what
+this replaces. `apps/forum` (a separate app sharing no code with the root) was **deleted 2026-12-22**.
 
 | | eno.vn | eno.forum |
 |---|---|---|
@@ -223,22 +222,17 @@ The two apps **share one database**, which means a eno.vn user's thread can alre
 visa cards written by eno.forum. Degrade, never crash.
 
 - The visa admin account is `support@eno.forum` — it owns the visa storefront and answers its threads (the deployed
-  `src/lib/visa-shop.ts` `VISA_SHOP_OWNER_EMAIL`; the dormant forum copy agrees). `support@eno.vn` is NOT an alias of
+  `src/lib/visa-shop.ts` `VISA_SHOP_OWNER_EMAIL`). `support@eno.vn` is NOT an alias of
   it: since 2026-10-05 it is its own mailbox on the eno.vn mail server, and since 2026-11-30 its own account (it owns
   the eno Trading store). ⛔ Never restore the 'support@eno.vn' → 'support@eno.forum' line in `src/lib/email-alias.ts`
   (emptied 2026-12-12): with it, a sign-in code typed for support@eno.vn was minted for the eno.forum account and mailed
   to the eno.forum mailbox, so the eno Trading account could not sign in by email.
-- ⛔ **The Browserbase hosted-prefill operator flow exists ONLY in the forum tree**
-  (`apps/forum/src/lib/visa/hosted-prefill.ts`, `api/visa/admin/applications/[id]/prefill-session`,
-  `api/visa/prefill/[token]` — file confirmed present). eno.vn has no Browserbase code at all, so
-  deleting it removes a capability rather than a duplicate. Port it or have the owner confirm it is
-  abandoned BEFORE deleting the forum visa tree.
+- **The Browserbase hosted-prefill operator flow is not in this tree**: it lived only in the old forum app. Owner 2026-12-22,
+  told that: delete it, keep the archive.
 
-⚠️ `apps/forum/**` STILL EXISTS IN THE REPO (33,884 files, measured 2026-08-05) even though its
-Cloud Run service and build trigger were deleted. The owner's instruction was *"dont delete project
-itself let it sit in git so we can host it later"* — so it is dormant source, not dead source: do
-not delete it, and do not treat its presence as evidence that eno.forum is deployed. Never edit,
-push or deploy from the retired `~/eno-forum` checkout or `Soolking-cyber/eno-forum`; do not
-restore the retired `itinerary-resources` sync-pair.
+⚠️ `apps/forum/**` WAS DELETED ON 2026-12-22 (owner; the earlier "let it sit in git so we can host it later" is met by the
+archive). The whole app is under the git tag `forum-archive`: `git checkout forum-archive -- apps/forum`; the `visa_*` tables' SQL is in
+`supabase/migrations/`. ⛔ Never delete
+that tag. Never edit, push or deploy from the retired `~/eno-forum` checkout or `Soolking-cyber/eno-forum`.
 
 `/ship` runs the shipping ritual — the gates, their order and the E2E_BASE trap are in the `ship` skill; load it rather than reconstructing them. Stop at the first red gate. If a push breaks prod, revert to the last known-good commit and pause — don't stack fix-on-fix.

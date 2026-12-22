@@ -1,6 +1,6 @@
-// Ported VERBATIM from apps/forum/src/lib/visa/schema.ts (2026-07-18 in-hub port).
-// ⚠️ INTEROP: both apps validate the same encrypted rows — keep the payload schema,
-// versions, and validation codes in lockstep with the forum copy.
+// Ported from the old forum app (2026-07-18; git tag `forum-archive`).
+// ⚠️ visaPayloadSchema is z.object(), not .strict(): a key it does not know is STRIPPED from an
+// encrypted row on its next save. Never drop a field that stored rows still hold.
 import { z } from 'zod'
 // Relative for vitest resolvability (see crypto.ts) — same module either way.
 import { DEFAULT_EVISA_ENTRY_GATE } from './checkpoints'

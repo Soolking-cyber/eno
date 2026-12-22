@@ -23,11 +23,6 @@ import { validateVisaForReview, visaDateDefaultsForStart, visaPayloadSchema, typ
 // Static extraction from the SOURCE, same idiom as that test, so this is
 // self-maintaining: add an issue code to the validator and forget this map, and the root
 // suite goes red.
-//
-// ⚠️ ROOT FILE ONLY. schema.step-issues.test.ts reads BOTH copies of the sync-pair
-// because the 3-step map is duplicated in apps/forum. The DM partition is an eno.vn-only
-// surface (CLAUDE.md "Visa ownership") and lives in an UNPAIRED file, so reading the
-// forum copy here would invent a cross-app coupling that does not exist.
 const SCHEMA_FILE = 'src/lib/visa/schema.ts'
 const source = readFileSync(SCHEMA_FILE, 'utf8')
 

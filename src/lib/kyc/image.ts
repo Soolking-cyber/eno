@@ -4,11 +4,9 @@ import { MAX_INTAKE_BYTES, normalizeVisaImage, VISA_MIN_DIMENSIONS } from '@/lib
 
 // ── SELLER KYC IMAGES: A WRAPPER, NEVER A FORK ──────────────────────────────────────────────────
 //
-// ⛔ THE VISA PIPELINE IS BYTE-LOCKED AND MUST NOT BE EDITED. src/lib/sync-pairs.test.ts:46-49
-// couples `visa/image-normalization.ts`, `visa/image-quality.ts` and `visa/mrz.ts` byte-for-byte to
-// their apps/forum copies; changing one fails the root suite until both are mirrored. So this
+// ⛔ THE VISA PIPELINE HAS ITS OWN CALLERS: `visa/image-normalization.ts`, `visa/image-quality.ts` and `visa/mrz.ts`. This
 // module IMPORTS them and adds what KYC needs on top. In particular: do NOT add a 'document' or
-// 'selfie' member to VisaImageKind — that union is inside the lock.
+// 'selfie' member to VisaImageKind — that union is the visa pipeline's own.
 //
 // What is reused, and it is most of the work: HEIC/AVIF decode, EXIF orientation, the single-image
 // guard, the 40 MP decode bomb limit, iterative downscale to the 1.9 MB official ceiling, and the

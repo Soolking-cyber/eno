@@ -20,15 +20,10 @@ Cloud Build was removed on **2026-08-22** (owner: *"remove cloud build entirely 
 
 So: **step 5 is mandatory.** A ship that stops after `git push` has shipped nothing.
 
-## 0. ⛔ SUPERSEDED — there is no Codex handoff
-
-This step told you to pick up pending `apps/forum/**` files as a Codex handoff. Both halves of that
-are gone: `apps/forum` has been **dormant source** since the 2026-07-31 reversal (nothing builds or
-deploys it — eno.forum is the repo root built as the services edition), and the Codex handoff
-boundary was retired on 2026-09-05. Codex is not a contributor here.
+## 0. The gate
 
 ⚠️ **The real pre-commit gate is step 4's second opinion**, which is enforced by a PreToolUse hook
-rather than by remembering to read this file. Do not go looking for forum files to stage.
+rather than by remembering to read this file.
 
 ## 1. Gates (fast, local)
 
@@ -126,7 +121,7 @@ For authed (seller/admin) flows use `/authed-e2e`.
 
 ## 4. Commit + push
 
-Stage only what belongs to this change — never sweep in another agent's half-finished tree; that has broken `origin/main` before by shipping an import whose export was still uncommitted. Include any regenerated `src/generated/ui-strings.ts`. Repeat `git status --short -- apps/forum` before committing.
+Stage only what belongs to this change — never sweep in another agent's half-finished tree; that has broken `origin/main` before by shipping an import whose export was still uncommitted. Include any regenerated `src/generated/ui-strings.ts`.
 
 ⛔ `git add -A` and `commit -a` are **banned**. Commit by literal pathspec and read `--stat` back. Put the check in the SAME shell call as the commit — a separate call has swept a peer's files in before.
 

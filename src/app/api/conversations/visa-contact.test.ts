@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
  *
  * The behaviour needs a database and a seeded visa storefront to exercise end to end, but what
  * actually breaks here is a MISSING BRANCH, not a wrong value — so the file is asserted, the same
- * idiom as sync-pairs.test.ts and the trip concierge's desk-gate test.
+ * idiom as the trip concierge's desk-gate test.
  */
 
 const ROOT = join(__dirname, '..', '..', '..', '..')

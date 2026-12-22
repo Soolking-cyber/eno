@@ -9,7 +9,7 @@ header keeps the 2026-08-03 measurement (67 tables against 52 models, 18 `DROP T
 runs unchecked. Which tables Prisma does not manage today: the database's own list
 (`select tablename from pg_tables where schemaname = 'public'`) minus the models and `@@map`s in `schema.prisma`.
 A grep of `scripts/` is not enough: the visa applicant tables and `forum_translations` come from
-`apps/forum/supabase/migrations/`, the rate limiter, OTP chain and `next_cache` from `scripts/rate-limit-pg.mjs`,
+`supabase/migrations/`, the rate limiter, OTP chain and `next_cache` from `scripts/rate-limit-pg.mjs`,
 and some DDL scripts write `create table` in lowercase. Any hand-kept list goes stale with the next feature.
 ⚠️ `bun run db:ddl` rebuilds only the CORE set (its script list is in package.json). Most feature tables come from
 their own `scripts/*-ddl.*` that it does NOT run — 25 on 2026-10-22, e.g. the in-app call tables (`calls-ddl.mjs`),

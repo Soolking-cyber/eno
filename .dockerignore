@@ -2,7 +2,7 @@
 .git
 .next
 node_modules
-# The forum is a SEPARATE image (apps/forum/Dockerfile, its own context).
+# The native shells (apps/ios, apps/android).
 apps
 # Native shells + test artifacts never belong in a server image.
 ios

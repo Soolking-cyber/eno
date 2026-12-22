@@ -65,8 +65,8 @@ export function localeForLanguage(language: Language): string {
 
 /**
  * A device / browser tag → a language. ⛔ THE RULES ARE src/lib/i18n/langs.ts LANG_TAG_TABLE's (Chinese by script, then region;
- * tl → fil, iw → he, in → id), written out here because this file is a byte-identical sync pair with apps/forum
- * (src/lib/sync-pairs.test.ts), which has no langs.ts to import; langs.test.ts runs this matcher over the same tags.
+ * tl → fil, iw → he, in → id), written out here since the old forum app needed a copy without langs.ts;
+ * langs.test.ts runs this matcher over the same tags.
  */
 export function matchDeviceLanguage(raw: string): Language | null {
   const parts = raw.trim().toLowerCase().split('_').join('-').split('-')

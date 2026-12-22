@@ -5,7 +5,7 @@ import { CLIENT_PUBLISH_OUTCOMES, MISSING_FIELD_KEYS, missingFieldsOf } from './
 
 /**
  * SOURCE-LEVEL guards on the client/server boundary of the publish funnel. Same idiom as
- * sharp-lazy.test.ts and sync-pairs.test.ts: assert something about the FILES, because the thing
+ * sharp-lazy.test.ts: assert something about the FILES, because the thing
  * that breaks here is an import, not a value.
  */
 

@@ -64,7 +64,7 @@ describe('tripConciergePrompt', () => {
 })
 
 describe('⚠️ the shared-desk gate — SOURCE-LEVEL, because losing it is a cross-desk bug', () => {
-  // Same idiom as sync-pairs.test.ts: assert something about the FILES, because what breaks here
+  // Assert something about the FILES, because what breaks here
   // is a missing predicate, not a wrong value — and it cannot be reached without a database.
   const read = (rel: string) => readFileSync(join(__dirname, '..', '..', rel), 'utf8')
 

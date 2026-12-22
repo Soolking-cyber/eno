@@ -14,7 +14,7 @@ linker = "hoisted"
 [test]
 # `bun test` is the test runner since 2026-12-21 (owner: "yes all whats possible on bun"): the same tests vitest finds
 # (34,983 in 2,084 files that day), in about 4 minutes. This preload does what vitest.config.ts does for vitest (aliases, test env).
-# Only src/: apps/forum is dormant and scripts/*.test.mjs are node:test files CI runs by name.
+# Only src/: scripts/*.test.mjs are node:test files CI runs by name.
 # `bun run test` = `bun test --parallel`, which implies --isolate (`bun test --help`; measured 2026-12-21: a global set in one
 # file is gone in the next). A bare `bun test` does NOT isolate: files then share one global.
 # A jsdom file (`// @vitest-environment jsdom`) gets its DOM per file; the rest run without one, as under vitest.

@@ -1,9 +1,6 @@
 // What a re-analysis is allowed to do to a document's stored verdict.
 //
-// ⚠️ NEW FILE ON PURPOSE. The natural home for this looks like image-quality.ts, but that file is
-// a SYNC-PAIR — src/lib/sync-pairs.test.ts byte-couples it to apps/forum/src/lib/visa/image-quality.ts
-// and editing it fails the root suite until the forum copy is mirrored. CLAUDE.md's standing advice
-// is to put new visa logic in files that are not paired, so this is one.
+// Beside image-quality.ts, not in it: until 2026-12-22 that file had to match the old forum app's copy (git tag `forum-archive`).
 
 export type VisaDocumentStatus = 'pending' | 'passed' | 'failed' | 'unavailable'
 

@@ -7,11 +7,8 @@
 // ⚠️ WHY THIS IS A SEPARATE, UNPAIRED MODULE — do not "fix" it by editing schema.ts:
 //  · STEP_ISSUES there is module-PRIVATE (not exported), and validateVisaStep is a thin
 //    filter over the exported validateVisaForReview. There is nothing to extend.
-//  · schema.ts is a SYNC-PAIR: src/lib/sync-pairs.test.ts couples it to
-//    apps/forum/src/lib/visa/schema.ts modulo comments/import specifiers, so any edit
-//    there fails the root suite until the forum copy is mirrored. The DM wizard is an
-//    eno.vn-only surface (CLAUDE.md "Visa ownership"), so it must not drag the forum
-//    copy along.
+//  · schema.ts also validates the web wizard; the DM wizard is an eno.vn-only surface
+//    (CLAUDE.md "Visa ownership"), so its partition stays out of that file.
 // This file therefore RE-PARTITIONS the same emittable code set on top of the exported
 // validator. schema.ts stays byte-untouched and the 3-step wizard keeps working.
 //

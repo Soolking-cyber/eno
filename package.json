@@ -26,7 +26,6 @@
     "typecheck": "bun node_modules/typescript-native/lib/tsc.js --noEmit",
     "test": "bun test --parallel",
     "test:coverage": "bun test --parallel --coverage",
-    "sync:visa": "bun scripts/sync-visa-pairs.mjs --check",
     "test:vitest": "bun --bun vitest run",
     "test:watch": "bun test --watch --isolate",
     "smoke": "bun scripts/smoke.mjs",

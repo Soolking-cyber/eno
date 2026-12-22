@@ -524,11 +524,8 @@ const nextConfig: NextConfig = {
      * the project's own `tsc` and check EVERYTHING the tsconfig selects, TEST FILES INCLUDED. The
      * previous checker only walked the app/pages graph.
      *
-     * The file that fails is `src/lib/forum-safe-next.test.ts`, which imports
-     * `../../apps/forum/src/lib/safe-next` on purpose — the forum has no unit runner, so the root
-     * suite covers its sync-critical security helper. `.dockerignore` line 6 excludes `apps`,
-     * because the forum is a separate image with its own context. So the import resolves locally
-     * and CANNOT resolve in the container: `error TS2307: Cannot find module`.
+     * The file that failed was a test importing from `apps/` (the old forum app, deleted 2026-12-22, kept under the git tag `forum-archive`),
+     * which `.dockerignore` excludes: the import resolved locally and could not in the container (TS2307).
      *
      * ⚠️ AND `npx tsc --noEmit` IS GREEN LOCALLY, which is exactly why this reached Cloud Build.
      * The type error is not in the code; it is in the CONTAINER'S VIEW of the code. No local gate
@@ -540,9 +537,7 @@ const nextConfig: NextConfig = {
      * (tests and scripts included) still runs in CI and in every local gate. What is turned off is
      * only 16.3's new habit of type-checking files that are not part of the deployed artifact.
      *
-     * ⚠️ THE ALTERNATIVES WERE WORSE: excluding tests from tsconfig would stop checking them
-     * anywhere, and copying `apps/` into the marketplace image would put the forum's source into
-     * the licensed marketplace's build context for one test file.
+     * ⚠️ THE ALTERNATIVE WAS WORSE: excluding tests from tsconfig would stop checking them anywhere.
      */
     useTypeScriptCli: false,
     // ⚠️ NO `staleTimes` here, and that is a DECISION, not an omission (2026-07-21) — the

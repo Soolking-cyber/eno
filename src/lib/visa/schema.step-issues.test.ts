@@ -7,12 +7,10 @@ import { describe, expect, it } from 'vitest'
 // at final submit). This was live: the validator emitted the singular
 // `previous_visit_details_required` while STEP_ISSUES listed only the plural form.
 //
-// The test reads the SOURCE of both schema copies (root + forum — a designated
-// sync-pair), extracts every emittable code, and asserts membership + cross-app
-// equality. Static extraction keeps it self-maintaining: add a new issue code and
-// forget the step map, and this fails.
+// The test reads the SOURCE of the schema, extracts every emittable code, and asserts membership. Static extraction
+// keeps it self-maintaining: add a new issue code and forget the step map, and this fails.
 
-const FILES = ['src/lib/visa/schema.ts', 'apps/forum/src/lib/visa/schema.ts']
+const FILES = ['src/lib/visa/schema.ts']
 
 // Codes that are deliberately NOT step-routed (final-submit-only checks).
 const SUBMIT_ONLY = new Set<string>([])
@@ -37,9 +35,4 @@ describe('visa STEP_ISSUES routing', () => {
       expect(missing, `codes emitted but missing from STEP_ISSUES in ${file}`).toEqual([])
     })
   }
-
-  it('root and forum schema copies route the identical code set (sync-pair drift guard)', () => {
-    expect([...parsed[0].step].sort()).toEqual([...parsed[1].step].sort())
-    expect([...parsed[0].emittable].sort()).toEqual([...parsed[1].emittable].sort())
-  })
 })

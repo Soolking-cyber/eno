@@ -335,8 +335,7 @@ export const POST = route({ auth: 'userId' }, async ({ req, params, userId }) =>
     // failure the server disagrees with. The event still records what the analysis actually said
     // (`analysedStatus`), so a suppressed downgrade is visible to the desk rather than erased.
     //
-    // The rule lives in lib/visa/document-status.ts with its tests — deliberately NOT in
-    // image-quality.ts, which is a sync-pair with the forum copy.
+    // The rule lives in lib/visa/document-status.ts with its tests.
     const finalStatus = nextDocumentStatus(document.validation_status, analysedStatus)
     const downgradeSuppressed = finalStatus !== analysedStatus
     const now = new Date().toISOString()

@@ -10,7 +10,7 @@ import { withAiRetry } from '@/lib/ai-retry'
 // PORTED from apps/forum/e2e/visa.spec.ts (2026-07-23, visa-ownership row): eno.vn owns the
 // applicant engine end to end, so eno.vn's OWN suite must hold the engine's invariants —
 // they used to live only in the forum's runner, meaning a root-side regression in these
-// sync-paired libs (see src/lib/sync-pairs.test.ts) could ship with every root gate green.
+// libs could ship with every root gate green.
 // The forum's admin-prefill workflow assertions were NOT ported: workflow.ts is a
 // forum-only capability (Browserbase hosted prefill) with no root twin.
 

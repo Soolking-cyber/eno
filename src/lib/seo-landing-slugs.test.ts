@@ -22,7 +22,7 @@ import { TAXONOMY, VISA_CATEGORY_SLUG, VISA_SUBCATEGORY_SLUG } from './taxonomy'
  * to be updated by whoever adds the sixth one, which is the same kind of step people forget — and
  * the page files cannot simply be imported here anyway: `seo-landing.tsx` pulls in the Prisma
  * client, so importing a page module would drag the database into a unit test. Reading the source
- * text is the cheap way to cover pages that do not exist yet. Same idiom as sync-pairs.test.ts.
+ * text is the cheap way to cover pages that do not exist yet.
  */
 
 const APP_DIR = join(__dirname, '..', 'app')

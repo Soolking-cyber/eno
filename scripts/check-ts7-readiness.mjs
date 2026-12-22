@@ -12,10 +12,10 @@
  *   · `tsc --noEmit`   6.3s → 3.5s   (~1.8x — the win, and it is small next to a ~120s next build)
  *   · `bun run lint`   CRASHES: "Cannot read properties of undefined (reading 'Cjs')" from
  *                      @typescript-eslint/typescript-estree/dist/create-program/shared.js
- *   · `tsc`            14 errors, all in src/lib/visa-transition-drift.test.ts, which parses two
- *                      source files with the compiler API on purpose (regex was refuted by both
+ *   · `tsc`            14 errors, all in src/lib/visa-transition-drift.test.ts, which parses one
+ *                      source file with the compiler API on purpose (regex was refuted by both
  *                      external reviewers: a regex silently SKIPS syntax it does not understand,
- *                      so two maps could drift identically and the guard would still report green)
+ *                      so the guard would report green on what it never read)
  *
  * So the trade today is: spend the lint gate — design-lint, the i18n contract, the Base UI policy,
  * the createPortal rule — to save under three seconds. That is a bad trade on a live marketplace.

@@ -320,7 +320,7 @@ export async function signVisaDocumentUrl(storagePath: string, ttl = 6 * 3600): 
 
 // ── Status workflow (ported from the forum admin PATCH route) ───────────────────
 
-/** Legal admin transitions — MUST stay identical to the forum route's map. */
+/** Legal admin transitions (src/lib/visa-transition-drift.test.ts checks the map). */
 /**
  * ⛔ A SHORT-FLOW CASE (eno.forum quick, eno.vn photos-only) CAN NEVER PASS approve_for_prefill — that action runs the
  * FULL validator (submit/route.svc.ts) and these applicants were never asked steps 2-4. Under the map below it could

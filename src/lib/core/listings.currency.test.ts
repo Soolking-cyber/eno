@@ -19,7 +19,7 @@ import { listingMoneyFor, rentalPeriodOf, rentalPeriodOfUnit, TAXONOMY, isVisaPr
  * createListingCore/updateListingCore themselves need a live Postgres (they screen content,
  * resolve brands, check duplicates and write rows), so they cannot be called from this
  * suite; the source assertions below are how the update half is held. Reading source in a
- * test is an established pattern here — src/lib/sync-pairs.test.ts byte-compares files.
+ * test is an established pattern here.
  */
 
 const SRC = readFileSync(fileURLToPath(new URL('./listings.ts', import.meta.url)), 'utf8')
