@@ -21,7 +21,7 @@ export const maxDuration = 900
  * owner approved that day's plan — the unit has NO timer at all (infra/vn-node/cron/install-cron-timers.sh MANUAL, since
  * the gate review of 2026-10-08: a disabled timer was one pasted cutover line away from a 10:30 send nobody approved).
  * ⛔ WHAT GOES OUT: src/lib/teachers/match-emails.ts — the ONE rule the plan was made with (opt-in under the current AI
- * notice, judged by Claude Haiku 5.5 after that consent, ≤ 5 jobs, ≤ 1 email per teacher per 3 days, no visa wording).
+ * notice, judged by Claude Sonnet 5.6 after that consent, ≤ 5 jobs, ≤ 1 email per teacher per 3 days, no visa wording).
  * ⛔ NEVER THE SAME MATCH TWICE: the rows are CLAIMED (emailedAt flipped from null) BEFORE the send, and the send carries
  * an idempotency key made of the teacher and the claimed match ids (sendMailOnce).
  * ⛔ THE CLAIM IS THE SELECTION, RE-READ ATOMICALLY (gate review, 2026-10-08 — codex + Opus): its UPDATE carries the whole

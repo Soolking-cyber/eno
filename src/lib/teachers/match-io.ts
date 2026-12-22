@@ -5,11 +5,11 @@
  * their tests. The judging itself runs in ~/eno-lead-pipeline (src/cli/teachersMatch.ts), run by the owner's daily
  * /teachers skill, and never sees a teacher's name, phone, email, photo, video or CV.
  *
- * ⛔ THE JUDGE IS CLAUDE HAIKU 5.5 (claude-haiku-5-5, Anthropic) AT MEDIUM EFFORT, THROUGH THE OWNER'S OWN CLAUDE
+ * ⛔ THE JUDGE IS CLAUDE SONNET 5.6 (Anthropic; Haiku 5.5 until 2026-12-22, owner: "remove haiku replace with sonnet 5.6") AT MEDIUM EFFORT, THROUGH THE OWNER'S OWN CLAUDE
  * SUBSCRIPTION — the logged-in `claude` CLI on the owner's Mac (owner, 2026-10-08: "also not gemini haiku 5.5 on
  * medium"; not Gemini, not agy, not an API key, no fallback model). Each judged pair carries `modelVersions`
  * { judge, effort, route, prompt } — free-form strings, stored as they arrive — and only pairs judged by
- * JUDGE_MODEL under JUDGE_PROMPT_VERSION are ever written (isHaikuV2) or emailed (match-emails.ts).
+ * JUDGE_MODEL under JUDGE_PROMPT_VERSION are ever written (isCurrentJudge); a stored verdict of an earlier judge stands (isStandingVerdict).
  * ⛔ ONLY TEACHERS OPTED IN UNDER THE CURRENT AI NOTICE ARE EXPORTED (profile.ts aiMatchConsented — plan review D5/E1).
  * The export DECLARES it on stdout ({"byConsent":{"current","otherVersion","none"},"consentVersion"} — the pipeline
  * refuses an export without the declaration, or with more teachers in the file than `current`), and the file carries
@@ -29,7 +29,9 @@ export const MATCH_IO_VERSION = 1
 /** A pair the judge scored at or above this — and called a match — is a match (uncalibrated; v1). */
 export const MATCH_MIN_SCORE = 70
 /** The only judge whose verdicts eno.vn writes or emails (a model id PREFIX — the API may append a date suffix). */
-export const JUDGE_MODEL = 'claude-haiku-5-5'
+export const JUDGE_MODEL = 'claude-sonnet-5-6'
+/** Haiku 5.5 judged from 2026-10-08 to 2026-12-22 under the same prompt: its verdicts stay good, never re-judged and still emailed. */
+export const EARLIER_JUDGE_MODELS = ['claude-haiku-5-5'] as const
 /** The pipeline's prompt version (~/eno-lead-pipeline src/teachers/match.ts JUDGE_PROMPT_VERSION). */
 export const JUDGE_PROMPT_VERSION = 'teachers-judge-v2'
 
@@ -91,7 +93,7 @@ export type MatchPair = {
   reasons: string[]
   concerns: string[]
   decision: 'match' | 'reject_sample'
-  /** { judge, effort, route, prompt } from the pipeline — e.g. judge 'claude-haiku-5-5', effort 'medium', route 'subscription' */
+  /** { judge, effort, route, prompt } from the pipeline — e.g. judge 'claude-sonnet-5-6', effort 'medium', route 'subscription' */
   modelVersions: Record<string, string>
   /** FB job-seeker leads only (no longer matched since 2026-10-08 — the import skips them). */
   lead?: { url: string | null; excerpt: string }
@@ -320,16 +322,21 @@ export function parseMatchOutput(raw: unknown): MatchOutput {
   return o
 }
 
-/**
- * ⛔ Judged by Claude Haiku 5.5 under the v2 prompt — the only verdicts eno.vn writes (the import refuses an output with
- * any other pair: exit 3) and emails (match-emails.ts). An old-wrapper output (Gemini via agy, or the Opus fallback) fails.
- */
-export function isHaikuV2(p: { modelVersions?: unknown }): boolean {
+const judgedV2 = (p: { modelVersions?: unknown }, judges: readonly string[]): boolean => {
   const mv = p.modelVersions
   if (!mv || typeof mv !== 'object') return false
   const { judge, prompt } = mv as Record<string, unknown>
-  return typeof judge === 'string' && judge.startsWith(JUDGE_MODEL) && prompt === JUDGE_PROMPT_VERSION
+  return typeof judge === 'string' && judges.some((m) => judge.startsWith(m)) && prompt === JUDGE_PROMPT_VERSION
 }
+
+/**
+ * ⛔ Judged by JUDGE_MODEL under the v2 prompt — the only NEW verdicts eno.vn writes (the import refuses an output with any
+ * other pair: exit 3). An earlier judge's output, Gemini via agy or the Opus fallback fails.
+ */
+export const isCurrentJudge = (p: { modelVersions?: unknown }): boolean => judgedV2(p, [JUDGE_MODEL])
+
+/** A verdict ALREADY STORED that stands: this judge's or an earlier one's (EARLIER_JUDGE_MODELS), under the v2 prompt. */
+export const isStandingVerdict = (p: { modelVersions?: unknown }): boolean => judgedV2(p, [JUDGE_MODEL, ...EARLIER_JUDGE_MODELS])
 
 export type ImportListingRow = {
   id: string; title: string; affiliateUrl: string | null; city: string; attributes: string | null; seller: { name: string; phone: string | null }
@@ -343,7 +350,7 @@ type TeacherPair = MatchPair & { teacherProfileId: string }
 
 /**
  * THE IMPORT, PLANNED — the same for the dry run (--plan-out) and the apply, so what the owner approved is what lands.
- *   · `foreign` > 0 → the caller refuses the whole output (exit 3): a pair not judged by Claude Haiku 5.5 v2.
+ *   · `foreign` > 0 → the caller refuses the whole output (exit 3): a pair not judged by JUDGE_MODEL under v2.
  *   · lead pairs (FB job seekers) are counted, never written; a repeated pair counts once.
  *   · ⛔ consent and liveness RE-CHECKED: a teacher who switched both opt-ins off (or hid the profile) since the export,
  *     or a job that went away, is skipped — nothing judged about them is written. ⛔ So is a listing that is not a live
@@ -356,7 +363,7 @@ type TeacherPair = MatchPair & { teacherProfileId: string }
 export function planMatchImport(o: {
   output: MatchOutput; listings: ImportListingRow[]; teachers: ImportTeacherRow[]; existing: ExistingMatchRow[]; now: Date; origin: string
 }) {
-  const foreign = o.output.pairs.filter((p) => !isHaikuV2(p)).length
+  const foreign = o.output.pairs.filter((p) => !isCurrentJudge(p)).length
   const skippedLeads = o.output.pairs.filter((p) => !p.teacherProfileId).length
   const seenPair = new Set<string>()
   const pairs = o.output.pairs.filter((p): p is TeacherPair => {
@@ -374,7 +381,7 @@ export function planMatchImport(o: {
   const fresh = usable.filter((p) => {
     const e = known.get(`${p.teacherProfileId}|${p.listingId}`)
     if (!e) return true
-    if (isHaikuV2(e) || e.emailedAt || e.staffStatus) return false
+    if (isStandingVerdict(e) || e.emailedAt || e.staffStatus) return false
     supersede.push(e.id)
     return true
   })

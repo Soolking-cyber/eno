@@ -1,5 +1,5 @@
 // Translate the English guides, teaching guides and tools into a LANGUAGE FOLDER's language (src/lib/lang-pinned.ts
-// LIVE_FOLDERS) with local Haiku (owner: "Local Haiku, free"; never a paid API). No database: it reads src/content and writes
+// LIVE_FOLDERS) with local Sonnet (owner: "Local Haiku, free"; never a paid API). No database: it reads src/content and writes
 // src/content/i18n/<lang>/<family>/<slug>.json = { source, strings: { "<English>": "<translation>" } }, keyed by the English
 // text so a changed English sentence falls back to English instead of showing a stale translation.
 //
@@ -104,7 +104,7 @@ function prompt(spec, items, notes) {
 }
 function haiku(text) {
   return new Promise((resolve, reject) => {
-    const child = spawn('claude', ['-p', '--model', 'claude-haiku-5-5', '--effort', 'medium', '--safe-mode', '--strict-mcp-config', '--setting-sources', '', '--disable-slash-commands', '--tools', ''], { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] })
+    const child = spawn('claude', ['-p', '--model', 'claude-sonnet-5-6', '--effort', 'medium', '--safe-mode', '--strict-mcp-config', '--setting-sources', '', '--disable-slash-commands', '--tools', ''], { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] })
     let out = '', err = ''
     const timer = setTimeout(() => child.kill('SIGTERM'), 420_000)
     child.stdout.on('data', (d) => { out += d }); child.stderr.on('data', (d) => { err += d })

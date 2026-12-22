@@ -1,7 +1,7 @@
 import 'server-only'
 import Anthropic from '@anthropic-ai/sdk'
 import type { GoogleGenAI } from '@google/genai'
-import { CLAUDE_FAST_MODEL, CLAUDE_JUDGE_MODEL, GEMINI_MODEL } from '@/lib/gemini-model'
+import { CLAUDE_MODEL, CLAUDE_SECOND_READER_MODEL, GEMINI_MODEL } from '@/lib/gemini-model'
 
 /**
  * ⛔ CLAUDE FIRST, GEMINI AS THE BACKUP (owner, 2026-11-26: "replace all gemini models in app with claude api key choose best
@@ -13,10 +13,10 @@ import { CLAUDE_FAST_MODEL, CLAUDE_JUDGE_MODEL, GEMINI_MODEL } from '@/lib/gemin
  * and on any Claude failure (an error, a refusal, an input Claude cannot take) it sends the ORIGINAL request to Gemini,
  * unchanged. So no call site changes, and a Claude outage costs Gemini money rather than a broken feature.
  *
- * Which Claude model: the client's own default — CLAUDE_FAST_MODEL (Haiku 5.5, $0.10 / $0.50 per 1M tokens) for every job,
- * or CLAUDE_JUDGE_MODEL (Sonnet 5.6, $2 / $10) where asJudge() says so (moderation, admin review, CV import, the photo
- * checks' second opinion — owner's pick). The Gemini model id a call names stays its identity (photo checks record it);
- * only the Gemini backup uses it.
+ * Which Claude model: CLAUDE_MODEL (Sonnet 5.6, $2 / $10 per 1M tokens; owner, 2026-12-22: "remove haiku replace with sonnet 5.6") for
+ * every job. asJudge() is the same model asked to think harder (moderation, admin review, CV import). asSecondReader() is
+ * CLAUDE_SECOND_READER_MODEL (Opus 5.6), for the photo checks where two different models must agree. The Gemini model id a call names
+ * stays its identity (photo checks record it); only the Gemini backup uses it.
  *
  * Straight to Gemini, never Claude: a call with Gemini tools (googleSearch — the forum's itinerary routes), a part Claude
  * cannot read (video, audio, a file URI), or an assistant turn last (prefill).
@@ -114,10 +114,11 @@ type Config = {
   httpOptions?: { timeout?: number }; abortSignal?: AbortSignal; stopSequences?: string[]
 }
 
+type Effort = 'medium' | 'high'
 type Plan = { body: Anthropic.MessageCreateParamsNonStreaming; options: { timeout?: number; signal?: AbortSignal; maxRetries: number }; json: 'schema' | 'free' | null }
 
 /** The Claude request for a Gemini one, or null when only Gemini can answer it. */
-export function planFor(params: { model?: string; contents?: unknown; config?: unknown }, claudeModel: string): Plan | null {
+export function planFor(params: { model?: string; contents?: unknown; config?: unknown }, claudeModel: string, unasked: Effort = 'medium'): Plan | null {
   const config = (params.config || {}) as Config
   if (Array.isArray(config.tools) && config.tools.length) return null
   const messages = toClaudeMessages(params.contents)
@@ -129,11 +130,11 @@ export function planFor(params: { model?: string; contents?: unknown; config?: u
   if (json === 'free') system = `${system ? `${system}\n\n` : ''}Answer with one JSON value only — no prose, no code fence.`
   // EFFORT is how much Claude thinks (Anthropic's guide for both models: lower the effort rather than switch thinking off).
   // A quick ask (thinkingLevel LOW/MINIMAL, or a zero budget) → `low`: chat, classification, extraction; at `low` the model
-  // skips thinking on most simple requests. No ask → an effort spelled out, so a model's new default never moves it:
-  // `medium` on Haiku 5.5, `high` on Sonnet 5.6, whose own default is `medium` (the admin review, the one judge call that asks for nothing).
+  // skips thinking on most simple requests. No ask → `unasked`, spelled out so a model's new default never moves it: `medium`, or
+  // `high` for a judge (the admin review, the one judge call that asks for nothing).
   const tc = config.thinkingConfig
   const quick = !!tc && (tc.thinkingBudget === 0 || /^(low|minimal)$/i.test(tc.thinkingLevel || ''))
-  const effort = quick ? 'low' as const : claudeModel.includes('haiku') ? 'medium' as const : 'high' as const
+  const effort = quick ? 'low' as const : unasked
   // Room for thinking on top of the answer budget the caller sized for Gemini: an unused token costs nothing.
   const answer = config.maxOutputTokens && config.maxOutputTokens > 0 ? config.maxOutputTokens : 8192
   const body: Anthropic.MessageCreateParamsNonStreaming = {
@@ -180,7 +181,7 @@ function noteFallback(model: string, why: string) {
 const geminiFor = (model: string | undefined) => (model && !model.startsWith('claude') ? model : GEMINI_MODEL)
 
 class ClaudeFirstModels {
-  constructor(private claude: Anthropic, private gemini: GoogleGenAI | null, readonly claudeModel: string) {}
+  constructor(private claude: Anthropic, private gemini: GoogleGenAI | null, readonly claudeModel: string, private unasked: Effort = 'medium') {}
 
   /** The original request to Gemini, within what is LEFT of the caller's own time limit (never a second full one). */
   private backup(params: GenParams, why: string, started: number) {
@@ -194,7 +195,7 @@ class ClaudeFirstModels {
   }
 
   async generateContent(params: GenParams): Promise<GenResponse> {
-    const plan = planFor(params, this.claudeModel)
+    const plan = planFor(params, this.claudeModel, this.unasked)
     if (!plan) {
       if (!this.gemini) throw new Error('This request needs Gemini (tools, video or another input Claude cannot read), and Gemini is not configured.')
       return this.gemini.models.generateContent({ ...params, model: geminiFor(params.model) })
@@ -221,7 +222,7 @@ class ClaudeFirstModels {
   }
 
   async generateContentStream(params: StreamParams): Promise<AsyncGenerator<GenResponse>> {
-    const plan = planFor(params, this.claudeModel)
+    const plan = planFor(params, this.claudeModel, this.unasked)
     const gemini = this.gemini
     const viaGemini = () => {
       if (!gemini) throw new Error('This request needs Gemini, and Gemini is not configured.')
@@ -290,20 +291,25 @@ const MARK = Symbol.for('eno.claudeFirst')
 type ClaudeFirst = GoogleGenAI & { [MARK]: { claude: Anthropic; gemini: GoogleGenAI | null } }
 
 /** The app's AI client: Claude first (`model`), the given Gemini client as backup — or that Gemini client alone without a key. */
-export function claudeFirst(gemini: GoogleGenAI | null, model: string = CLAUDE_FAST_MODEL): GoogleGenAI | null {
+export function claudeFirst(gemini: GoogleGenAI | null, model: string = CLAUDE_MODEL): GoogleGenAI | null {
   const claude = claudeClient()
   if (!claude) return gemini
   const models = new ClaudeFirstModels(claude, gemini, model)
   return { models, [MARK]: { claude, gemini } } as unknown as ClaudeFirst
 }
 
-/** The same client answering with the JUDGE model (Sonnet 5.6) — for the calls where judgment matters more than cost. A plain
- *  Gemini client (no Anthropic key, or a test double) is returned as it is. */
-export function asJudge<T extends GoogleGenAI | null>(ai: T): T {
+/** The same client with another model or effort. A plain Gemini client (no Anthropic key, or a test double) is returned as it is. */
+function reseat<T extends GoogleGenAI | null>(ai: T, model: string, unasked: Effort): T {
   const inner = (ai as unknown as Partial<ClaudeFirst> | null)?.[MARK]
   if (!ai || !inner) return ai
-  return { models: new ClaudeFirstModels(inner.claude, inner.gemini, CLAUDE_JUDGE_MODEL), [MARK]: inner } as unknown as T
+  return { models: new ClaudeFirstModels(inner.claude, inner.gemini, model, unasked), [MARK]: inner } as unknown as T
 }
+
+/** For the calls where judgment matters more than cost: the same model, thinking at `high` unless the call asks for less. */
+export const asJudge = <T extends GoogleGenAI | null>(ai: T): T => reseat(ai, CLAUDE_MODEL, 'high')
+
+/** ⛔ The second of two reads that must agree: a DIFFERENT model from every other call's, or the two reads are one opinion asked twice. */
+export const asSecondReader = <T extends GoogleGenAI | null>(ai: T): T => reseat(ai, CLAUDE_SECOND_READER_MODEL, 'high')
 
 /** Whether Claude answers first (the Anthropic key is set). */
 export const claudeConfigured = () => claudeClient() !== null

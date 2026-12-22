@@ -1,5 +1,5 @@
 import 'server-only'
-import { asJudge } from '@/lib/ai/claude-first'
+import { asSecondReader } from '@/lib/ai/claude-first'
 import { ThinkingLevel, Type, type GoogleGenAI } from '@google/genai'
 import { GEMINI_MODEL } from '@/lib/gemini'
 import { FLASH_LITE_MODEL } from '@/lib/gemini-model'
@@ -112,9 +112,9 @@ export async function checkTeacherPhoto(ai: GoogleGenAI, jpeg: Buffer): Promise<
 
 /** One model's raw facts about the picture (the parsed JSON), or a throw. Never logs. */
 export async function askPhotoFacts(ai: GoogleGenAI, jpeg: Buffer, model: string, timeout: number): Promise<unknown> {
-  // The fast seat (PHOTO_MODEL) reads on Claude Haiku 5.5, the second opinion on Sonnet 5.6 (owner 2026-11-26, claude-first.ts):
+  // The fast seat (PHOTO_MODEL) reads on Claude Sonnet 5.6, the second opinion on Opus 5.6 (since 2026-12-22, claude-first.ts):
   // two reads that must agree stay two different models. `model` stays the seat's identity on the record.
-  const client = model === PHOTO_MODEL ? ai : asJudge(ai)
+  const client = model === PHOTO_MODEL ? ai : asSecondReader(ai)
   const response = await client.models.generateContent({
     model,
     contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'image/jpeg', data: jpeg.toString('base64') } }, { text: ASK }] }],

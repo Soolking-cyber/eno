@@ -202,8 +202,8 @@ const RECIPIENTS: Table = {
       // the 2026-10-25 deploy (owner: "publish before video/CV" 2026-10-22, "Allow removal" 2026-10-25) — replaced or removed at any
       // time (POST / DELETE api/teachers/me/cv), deleted with the profile (publish.ts tombstones cvPath).
       // ⛔ CLAUDE FIRST SINCE 2026-11-26 (owner: "replace all gemini models in app with claude" → "gemini fallback"; privacy "Update
-      // now, no notice"): every getGemini() / getGeminiVertex() caller above reaches Anthropic's Claude first (Haiku, or Sonnet
-      // for moderation, the admin review, the CV reading and the photo checks' second opinion) and Gemini only when Claude
+      // now, no notice"): every getGemini() / getGeminiVertex() caller above reaches Anthropic's Claude first (Sonnet, or Opus
+      // for the photo checks' second opinion) and Gemini only when Claude
       // errors, refuses or cannot read the input (src/lib/ai/claude-first.ts). Vertex AI SEARCH is not a model and stays
       // Google's alone (vertex-search.ts) — hence the row's last sentence. Anthropic's terms (privacy.claude.com, read
       // 2026-11-26): no training on commercial API data; deleted within 30 days, up to 2 years when its trust-and-safety checks
@@ -245,7 +245,7 @@ const RECIPIENTS: Table = {
       { en: 'Letting you talk to the voice guide, and letting it answer aloud.', vi: 'Giúp bạn nói chuyện với trợ lý giọng nói và để trợ lý trả lời bằng giọng nói.' },
     ],
     [
-      // TEACHER JOB MATCHING (owner, 2026-10-08 — Claude Haiku 5.5, never Gemini). THE SENDER: ~/eno-lead-pipeline
+      // TEACHER JOB MATCHING (owner, 2026-10-08 — Claude Sonnet 5.6, never Gemini). THE SENDER: ~/eno-lead-pipeline
       // src/cli/teachersMatch.ts → src/claudeFallback.ts (the pinned judge path, run by the /teachers skill through the
       // owner's Claude subscription). WHAT IT GETS: eno.vn scripts/teachers-match.ts `export` — only teachers whose opt-in
       // carries the CURRENT AI notice (src/lib/teachers/profile.ts aiMatchConsented), the MatchTeacher fields of

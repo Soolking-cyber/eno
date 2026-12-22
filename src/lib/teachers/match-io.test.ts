@@ -5,7 +5,7 @@ import {
   EMAIL_TEACHER_SELECT, EXISTING_MATCH_SELECT, EXPORT_JOB_SELECT, EXPORT_TEACHER_SELECT, IMPORT_LISTING_SELECT, IMPORT_TEACHER_SELECT,
   JUDGE_MODEL, JUDGE_PROMPT_VERSION, MATCH_CHECK_SELECT, MATCH_CONSENT_RULE, MATCH_IO_VERSION, MATCH_MIN_SCORE, MATCH_RETENTION_DAYS,
   MATCH_TEACHER_FIELDS, PENDING_MATCH_SELECT, STAFF_LIST_FILE, TEACHING_JOB_WHERE, applyOutputLines, buildMatchExport, checkFailure,
-  consentMarker, consentStateOf, csvCell, importPlanDoc, isHaikuV2, isTeachingJob, parseMatchOutput, planMatchImport, provinceToCitySlug,
+  consentMarker, consentStateOf, csvCell, importPlanDoc, isCurrentJudge, isStandingVerdict, isTeachingJob, parseMatchOutput, planMatchImport, provinceToCitySlug,
   retentionWheres, staffListLine, stripNameWords, toMatchJob, toMatchTeacher, withStaffList,
   type ExportTeacherRow, type ImportListingRow, type ImportTeacherRow, type MatchOutput,
 } from './match-io'
@@ -91,16 +91,19 @@ describe('consentStateOf — every live teacher, counted once, by where the AI-n
   })
 })
 
-describe('isHaikuV2 — only Claude Haiku 5.5 under the v2 prompt lands', () => {
+describe('isCurrentJudge — only the current Claude judge under the v2 prompt lands', () => {
   it('accepts the pinned judge (with or without a date suffix) and refuses every other', () => {
-    expect(isHaikuV2({ modelVersions: { judge: JUDGE_MODEL, effort: 'medium', route: 'subscription', prompt: JUDGE_PROMPT_VERSION } })).toBe(true)
-    expect(isHaikuV2({ modelVersions: { judge: `${JUDGE_MODEL}-20261001`, prompt: JUDGE_PROMPT_VERSION } })).toBe(true)
-    expect(isHaikuV2({ modelVersions: { judge: 'claude-opus-5-5 (subscription)', prompt: JUDGE_PROMPT_VERSION } })).toBe(false)
-    expect(isHaikuV2({ modelVersions: { judge: 'gemini-3.8-flash', prompt: JUDGE_PROMPT_VERSION } })).toBe(false)
-    expect(isHaikuV2({ modelVersions: { judge: JUDGE_MODEL, prompt: 'teachers-judge-v1' } })).toBe(false)
-    expect(isHaikuV2({ modelVersions: {} })).toBe(false)
-    expect(isHaikuV2({ modelVersions: null })).toBe(false)
-    expect(isHaikuV2({})).toBe(false)
+    expect(isCurrentJudge({ modelVersions: { judge: JUDGE_MODEL, effort: 'medium', route: 'subscription', prompt: JUDGE_PROMPT_VERSION } })).toBe(true)
+    expect(isCurrentJudge({ modelVersions: { judge: `${JUDGE_MODEL}-20261001`, prompt: JUDGE_PROMPT_VERSION } })).toBe(true)
+    expect(isCurrentJudge({ modelVersions: { judge: 'claude-opus-5-5 (subscription)', prompt: JUDGE_PROMPT_VERSION } })).toBe(false)
+    // Haiku judged until 2026-12-22: what it stored stands, a new verdict of its own does not land.
+    const haiku = { modelVersions: { judge: 'claude-haiku-5-5', prompt: JUDGE_PROMPT_VERSION } }
+    expect([isCurrentJudge(haiku), isStandingVerdict(haiku)]).toEqual([false, true])
+    expect(isCurrentJudge({ modelVersions: { judge: 'gemini-3.8-flash', prompt: JUDGE_PROMPT_VERSION } })).toBe(false)
+    expect(isCurrentJudge({ modelVersions: { judge: JUDGE_MODEL, prompt: 'teachers-judge-v1' } })).toBe(false)
+    expect(isCurrentJudge({ modelVersions: {} })).toBe(false)
+    expect(isCurrentJudge({ modelVersions: null })).toBe(false)
+    expect(isCurrentJudge({})).toBe(false)
   })
 })
 

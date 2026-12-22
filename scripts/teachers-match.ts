@@ -11,7 +11,7 @@
  *   bun scripts/teachers-match.ts export --out <run>/input.json
  *       → ONE JSON line: {"export":{"teachers","jobs"},"byConsent":{"current","otherVersion","none"},"consentVersion","consentRule"}
  *   (cd ~/eno-lead-pipeline && node src/cli/teachersMatch.ts --no-leads --in <run>/input.json --out <run>/output.json …)
- *        # the judge: Claude Haiku 5.5 (Anthropic) at medium effort, through the owner's Claude subscription
+ *        # the judge: Claude Sonnet 5.6 (Anthropic) at medium effort, through the owner's Claude subscription
  *   bun scripts/teachers-match.ts import --src <run>/output.json --csv-dir ~/eno-teacher-matches --plan-out <run>/import-plan.json
  *       → the DRY RUN: the plan file {import, byConsent, csvRows, email:{rules,teachers,…}, purge, sample}; nothing written
  *   bun scripts/teachers-match.ts import --src <run>/output.json --csv-dir ~/eno-teacher-matches --run-id <planId> --apply
@@ -24,7 +24,7 @@
  * ⛔ THE EXPORT CARRIES NO NAME AND NO CONTACT DATA: phone, email, photo, video and CV are never selected for it, and the
  * name only to take its words out of the free text (match-io.ts toMatchTeacher) — none of it reaches the AI judge.
  * Phone/email appear ONLY in the local staff CSV, and only for teachers with staff calls on under the current notice.
- * ⛔ ONLY CLAUDE HAIKU 5.5 VERDICTS LAND: an output with any pair not judged by it under the v2 prompt is refused whole
+ * ⛔ ONLY OUR CLAUDE JUDGE'S VERDICTS LAND: an output with any pair not judged by it under the v2 prompt is refused whole
  * (exit 3) — an old-wrapper output (Gemini via agy, the Opus fallback) never reaches the database.
  * ⛔ The CSV is personal data: it stays on this machine (never a shared sheet). Files older than 90 days are deleted by
  * the import, and so are match rows about FB leads and the reject samples — and, at any age, every row of a teacher
@@ -34,7 +34,7 @@
  * ⛔ ONLY LIVE TEACHING JOBS (match-io.ts TEACHING_JOB_WHERE) are exported, and the import re-applies the same set: a
  * pair naming any other listing is never written. Neither ever reads a review seat's post (review-seat-accounts.ts).
  * ⚠️ stdout carries ONLY the lines above (never console.log — match-io.test.ts holds this file to it); diagnostics go to
- * stderr. Exit: 0 ok · 1 a failure · 3 refused (schema drift; an output not judged by Claude Haiku 5.5 v2) · 4 the
+ * stderr. Exit: 0 ok · 1 a failure · 3 refused (schema drift; an output not judged by our Claude judge under v2) · 4 the
  * database is unreachable (the tunnel).
  */
 import { config } from 'dotenv'
@@ -128,7 +128,7 @@ async function doImport() {
   ])
   const now = new Date()
   const plan = planMatchImport({ output, listings, teachers, existing, now, origin: APP })
-  // ⛔ ONLY CLAUDE HAIKU 5.5 UNDER THE v2 PROMPT LANDS — the whole output is refused otherwise, nothing is written.
+  // ⛔ ONLY OUR CLAUDE JUDGE UNDER THE v2 PROMPT LANDS — the whole output is refused otherwise, nothing is written.
   if (plan.foreign) throw new Refusal(`import: ${plan.foreign} of ${output.pairs.length} pairs were not judged by ${JUDGE_MODEL} under ${JUDGE_PROMPT_VERSION} — refusing the output`, 3)
   // What the retention deletes (match-io.ts retentionWheres): counted in the plan the owner approves, deleted on --apply.
   const R = retentionWheres(now, MATCH_EMAIL_RULES.cooldownMs)

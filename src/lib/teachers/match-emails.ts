@@ -8,7 +8,7 @@
  *   · Recipients: teachers with "Email me jobs that match my profile" ON UNDER THE CURRENT AI NOTICE
  *     (matchEmailNoticeVersion = AI_NOTICE_VERSION — plan review D5/E2), a live profile and a live, verified listing.
  *   · Content: `match` rows at most RULES.freshMs old (a job's own lifetime), never emailed, on a live TEACHING job (the
- *     export's own job set, match-io.ts TEACHING_JOB_WHERE), judged by Claude Haiku 5.5 under the v2 prompt (match-io.ts
+ *     export's own job set, match-io.ts TEACHING_JOB_WHERE), judged by Claude Sonnet 5.6 under the v2 prompt (match-io.ts
  *     JUDGE_PROMPT_VERSION) AFTER the teacher's current email consent (createdAt ≥ matchEmailOptInAt) — so nothing judged
  *     under the Gemini-era note, or before a re-grant, is ever mailed.
  *   · ⛔ ONE CONDITION, READ TWICE (gate review, 2026-10-08 — codex + Opus): the selection reads mailableMatchWhere, and
@@ -94,7 +94,7 @@ export const MAILABLE_TEACHER_WHERE = {
 export function mailableMatchWhere(now: number, teacher: Prisma.TeacherProfileWhereInput = MAILABLE_TEACHER_WHERE) {
   return {
     decision: 'match', emailedAt: null, createdAt: { gt: new Date(now - MATCH_EMAIL_RULES.freshMs) },
-    // ⛔ Judged by the v2 prompt (Claude Haiku 5.5) — never a Gemini/agy or Opus-fallback verdict.
+    // ⛔ Judged under the v2 prompt (Claude Sonnet 5.6; Haiku 5.5 until 2026-12-22) — never a Gemini/agy or Opus-fallback verdict.
     modelVersions: { path: ['prompt'], equals: JUDGE_PROMPT_VERSION },
     teacherProfile: teacher,
     // ⛔ A live TEACHING job — the export's job set (match-io.ts), never just any live listing — and never a review seat's

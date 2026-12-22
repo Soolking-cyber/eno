@@ -13,9 +13,9 @@ vi.mock('@anthropic-ai/sdk', () => {
 })
 
 process.env.ANTHROPIC_API_KEY = 'test-key'
-const { asGeminiResponse, asJudge, claudeFirst, planFor, toClaudeMessages, toJsonSchema } = await import('./claude-first')
+const { asGeminiResponse, asJudge, asSecondReader, claudeFirst, planFor, toClaudeMessages, toJsonSchema } = await import('./claude-first')
 
-const claudeAnswer = (text: string, stop = 'end_turn') => ({ content: [{ type: 'text', text }], stop_reason: stop, model: 'claude-haiku-5-5', usage: { input_tokens: 10, output_tokens: 5 } })
+const claudeAnswer = (text: string, stop = 'end_turn') => ({ content: [{ type: 'text', text }], stop_reason: stop, model: 'claude-sonnet-5-6', usage: { input_tokens: 10, output_tokens: 5 } })
 const geminiDouble = () => ({ models: { generateContent: vi.fn(async () => ({ text: 'from gemini' })), countTokens: vi.fn(async () => ({ totalTokens: 7 })) } })
 
 beforeEach(() => { create.mockReset(); countTokens.mockReset() })
@@ -26,7 +26,7 @@ describe('the Gemini request, as Claude reads it', () => {
       model: 'gemini-4-hydrogen',
       contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'image/jpeg', data: 'AAAA' } }, { text: 'What is this?' }] }],
       config: { systemInstruction: 'You classify photos.', maxOutputTokens: 256, temperature: 0.2 },
-    }, 'claude-haiku-5-5')!
+    }, 'claude-sonnet-5-6')!
     expect(plan.body.messages).toEqual([{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'AAAA' } }, { type: 'text', text: 'What is this?' }] }])
     expect(plan.body.system).toBe('You classify photos.')
     expect(plan.body).not.toHaveProperty('temperature') // these models refuse sampling settings
@@ -34,17 +34,17 @@ describe('the Gemini request, as Claude reads it', () => {
   })
   it('a quick ask runs at low effort on both models, with thinking never switched off and room for it', () => {
     const p = { contents: 'hi', config: { thinkingConfig: { thinkingLevel: 'LOW' }, maxOutputTokens: 100 } }
-    for (const model of ['claude-haiku-5-5', 'claude-sonnet-5-6']) {
+    for (const model of ['claude-sonnet-5-6', 'claude-opus-5-6']) {
       const body = planFor(p, model)!.body
       expect(body.thinking).toBeUndefined()
       expect(body.output_config).toEqual({ effort: 'low' })
       expect(body.max_tokens).toBe(100 + 4096)
     }
-    expect(planFor({ contents: 'hi', config: { thinkingConfig: { thinkingBudget: 0 } } }, 'claude-haiku-5-5')!.body.output_config).toEqual({ effort: 'low' })
+    expect(planFor({ contents: 'hi', config: { thinkingConfig: { thinkingBudget: 0 } } }, 'claude-sonnet-5-6')!.body.output_config).toEqual({ effort: 'low' })
   })
   it('no ask → an effort spelled out, never left to the model\'s default', () => {
-    expect(planFor({ contents: 'hi' }, 'claude-haiku-5-5')!.body.output_config).toEqual({ effort: 'medium' })
-    expect(planFor({ contents: 'hi' }, 'claude-sonnet-5-6')!.body.output_config).toEqual({ effort: 'high' })
+    expect(planFor({ contents: 'hi' }, 'claude-sonnet-5-6')!.body.output_config).toEqual({ effort: 'medium' })
+    expect(planFor({ contents: 'hi' }, 'claude-sonnet-5-6', 'high')!.body.output_config).toEqual({ effort: 'high' })
   })
   it('a response schema becomes a strict JSON schema', () => {
     const schema = { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' }, tags: { type: 'ARRAY', items: { type: 'STRING' }, minItems: 1 }, note: { type: 'STRING', nullable: true } }, required: ['ok'], propertyOrdering: ['ok'] }
@@ -52,11 +52,11 @@ describe('the Gemini request, as Claude reads it', () => {
       type: 'object', additionalProperties: false, required: ['ok'],
       properties: { ok: { type: 'boolean' }, tags: { type: 'array', items: { type: 'string' } }, note: { anyOf: [{ type: 'string' }, { type: 'null' }] } },
     })
-    const plan = planFor({ contents: 'x', config: { responseMimeType: 'application/json', responseSchema: schema } }, 'claude-haiku-5-5')!
+    const plan = planFor({ contents: 'x', config: { responseMimeType: 'application/json', responseSchema: schema } }, 'claude-sonnet-5-6')!
     expect(plan.body.output_config?.format?.type).toBe('json_schema')
   })
   it('what only Gemini can do stays with Gemini: tools, video, a file URI, a prefilled answer', () => {
-    expect(planFor({ contents: 'x', config: { tools: [{ googleSearch: {} }] } }, 'claude-haiku-5-5')).toBeNull()
+    expect(planFor({ contents: 'x', config: { tools: [{ googleSearch: {} }] } }, 'claude-sonnet-5-6')).toBeNull()
     expect(toClaudeMessages([{ inlineData: { mimeType: 'video/mp4', data: 'AAAA' } }])).toBeNull()
     expect(toClaudeMessages([{ fileData: { fileUri: 'gs://x' } }])).toBeNull()
     expect(toClaudeMessages([{ role: 'user', parts: [{ text: 'a' }] }, { role: 'model', parts: [{ text: 'b' }] }])).toBeNull()
@@ -84,7 +84,7 @@ describe('Claude first, Gemini as the backup', () => {
     const gemini = geminiDouble()
     const ai = claudeFirst(gemini as never)!
     expect((await ai.models.generateContent({ model: 'gemini-4-hydrogen', contents: 'hi' })).text).toBe('hello')
-    expect(create.mock.calls[0][0].model).toBe('claude-haiku-5-5')
+    expect(create.mock.calls[0][0].model).toBe('claude-sonnet-5-6')
     expect(gemini.models.generateContent).not.toHaveBeenCalled()
   })
   it('falls back to Gemini, with the call\'s own Gemini model, on an error or a refusal', async () => {
@@ -136,11 +136,20 @@ describe('Claude first, Gemini as the backup', () => {
     expect(create).not.toHaveBeenCalled()
     expect(gemini.models.generateContent).toHaveBeenCalledOnce()
   })
-  it('asJudge answers with Sonnet; a plain Gemini client passes through untouched', async () => {
+  it('the second reader is never the model of the first', async () => {
+    create.mockResolvedValue(claudeAnswer('ok'))
+    const ai = claudeFirst(geminiDouble() as never)!
+    await ai.models.generateContent({ model: 'gemini-4-hydrogen', contents: 'hi' })
+    await asSecondReader(ai)!.models.generateContent({ model: 'gemini-4-hydrogen', contents: 'hi' })
+    const [first, second] = create.mock.calls.map((c) => c[0].model)
+    expect(second).toBe('claude-opus-5-6')
+    expect(second).not.toBe(first)
+  })
+  it('asJudge thinks harder on the same model; a plain Gemini client passes through untouched', async () => {
     create.mockResolvedValue(claudeAnswer('ok'))
     const ai = claudeFirst(geminiDouble() as never)!
     await asJudge(ai)!.models.generateContent({ model: 'gemini-4-hydrogen', contents: 'hi' })
-    expect(create.mock.calls[0][0].model).toBe('claude-sonnet-5-6')
+    expect(create.mock.calls[0][0]).toMatchObject({ model: 'claude-sonnet-5-6', output_config: { effort: 'high' } })
     const plain = geminiDouble()
     expect(asJudge(plain as never)).toBe(plain)
   })

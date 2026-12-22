@@ -18,7 +18,7 @@ import { identityMarkHidden } from '@/lib/teachers/identity-mark'
  *   · `shownAgainAt` — identityMarkAt: when they last chose to show it (before 2026-10-16, when they switched it on);
  *   · `hiddenAt` — identityMarkWithdrawnAt: when they last hid it (before 2026-10-16, when they switched it off);
  *   · `wordsVersion` — identityMarkNoticeVersion: the words beside the switch when they last chose to show it.
- * ⛔ THE JOB MATCHES ARE IN IT (2026-10-08): what the AI judge (Claude Haiku 5.5, Anthropic) concluded about a teacher —
+ * ⛔ THE JOB MATCHES ARE IN IT (2026-10-08): what the AI judge (Claude Sonnet 5.6, Anthropic) concluded about a teacher —
  * score, reasons, concerns, the judge's version — and what eno did with it (emailed, the staff status) is that teacher's
  * personal data, so the access copy carries every TeacherJobMatch row of theirs, with the job's public title.
  * The intro video kept private (2026-10-07) the same way: THAT one is stored, never its path — plus the record of where

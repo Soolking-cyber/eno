@@ -1,5 +1,5 @@
 /**
- * Warm the UI strings of a STAGED language with LOCAL Claude Haiku 5.5 (the owner's subscription), so the language can go live
+ * Warm the UI strings of a STAGED language with LOCAL Claude Sonnet 5.6 (the owner's subscription), so the language can go live
  * with its interface already translated (owner 2026-12-01: warm-up "Local Haiku, free"; src/lib/i18n/langs.ts STAGED_LANGUAGES).
  *
  *   set -a; . ~/eno.vn/.env; set +a
@@ -86,7 +86,7 @@ function haiku(target: Target, items: { i: number; t: string }[]): Promise<unkno
   const input = `${instructions(target)}\n\nINPUT:\n${JSON.stringify(items)}`
   return new Promise((resolve, reject) => {
     const child = spawn('claude', [
-      '-p', '--model', 'claude-haiku-5-5', '--effort', 'medium',
+      '-p', '--model', 'claude-sonnet-5-6', '--effort', 'medium',
       '--safe-mode', '--strict-mcp-config', '--setting-sources', '', '--disable-slash-commands', '--tools', '',
     ], { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] })
     let out = ''

@@ -47,12 +47,12 @@ export const BACKGROUND_MODEL = FLASH_LITE_MODEL
 /**
  * ⛔ CLAUDE ANSWERS FIRST (owner, 2026-11-26: "replace all gemini models in app with claude … choose best model with lowest
  * pricing for each job" → "gemini fallback"; src/lib/ai/claude-first.ts). The Gemini ids above stay each call's identity and its
- * backup model. Claude per job (owner's pick): Haiku 5.5 ($0.10 / $0.50 per 1M tokens) for everything, Sonnet 5.6 ($2 / $10)
- * where judgment matters — listing moderation, admin AI review, the CV import, the photo checks' second opinion (asJudge()).
- * Sonnet 5.6 since 2026-12-22 (owner: "anywhere opus or sonnet 5.5 to 5.6"), at the same price; there is no Haiku 5.6.
+ * backup model. Sonnet 5.6 ($2 / $10 per 1M tokens) for every job since 2026-12-22 (owner: "remove haiku replace with sonnet 5.6";
+ * Haiku 5.5 did all but the judging until then). Where two models must AGREE on a picture (listing photos, teacher photos, classroom
+ * backgrounds: asSecondReader()) the second one is Opus 5.6 ($4 / $20), so the two reads stay two different models.
  */
-export const CLAUDE_FAST_MODEL = 'claude-haiku-5-5'
-export const CLAUDE_JUDGE_MODEL = 'claude-sonnet-5-6'
+export const CLAUDE_MODEL = 'claude-sonnet-5-6'
+export const CLAUDE_SECOND_READER_MODEL = 'claude-opus-5-6'
 
 /**
  * ⛔ 4 HYDROGEN REFUSES `thinkingBudget`: Vertex answers 400 "Thinking budget is not supported for this model. Use

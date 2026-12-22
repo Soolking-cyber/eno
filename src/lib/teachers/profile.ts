@@ -117,7 +117,7 @@ export const PUBLISH_NOTICE_VERSION = '2026-10-16'
  */
 export { IDENTITY_MARK_NOTICE_VERSION } from '@/lib/teachers/constants'
 /**
- * The AI note beside the two opt-ins — job matching by Claude Haiku 5.5 (Anthropic), the transfer abroad (owner,
+ * The AI note beside the two opt-ins — job matching by Claude Sonnet 5.6 (Anthropic), the transfer abroad (owner,
  * 2026-10-08 — never Google Gemini). Stamped as matchEmailNoticeVersion / staffContactNoticeVersion when an opt-in is
  * switched on; ⛔ AN OPT-IN COUNTS FOR AI MATCHING ONLY UNDER THIS VERSION (aiMatchConsented, plan review D5): the
  * older opt-ins, given under the Gemini notice with no version, are not exported until the teacher re-confirms.
@@ -875,7 +875,7 @@ export function teacherListingDescription(t: Pick<TeacherInput, 'headline' | 'bi
 
 /**
  * ⛔ MAY THIS TEACHER BE SENT TO THE AI MATCHER? Only with an opt-in switched on UNDER THE CURRENT AI NOTICE (plan
- * review D5, owner 2026-10-08: matching runs only for teachers who opted in; Claude Haiku 5.5, Anthropic). The export
+ * review D5, owner 2026-10-08: matching runs only for teachers who opted in; Claude Sonnet 5.6, Anthropic). The export
  * in scripts/teachers-match.ts filters by this — an opt-in from the Gemini-era form, with no version, does not count
  * until the teacher re-confirms in /teachers/edit.
  */
