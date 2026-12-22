@@ -14,7 +14,7 @@ import { CLAUDE_FAST_MODEL, CLAUDE_JUDGE_MODEL, GEMINI_MODEL } from '@/lib/gemin
  * unchanged. So no call site changes, and a Claude outage costs Gemini money rather than a broken feature.
  *
  * Which Claude model: the client's own default — CLAUDE_FAST_MODEL (Haiku 5.5, $0.10 / $0.50 per 1M tokens) for every job,
- * or CLAUDE_JUDGE_MODEL (Sonnet 5.5, $2 / $10) where asJudge() says so (moderation, admin review, CV import, the photo
+ * or CLAUDE_JUDGE_MODEL (Sonnet 5.6, $2 / $10) where asJudge() says so (moderation, admin review, CV import, the photo
  * checks' second opinion — owner's pick). The Gemini model id a call names stays its identity (photo checks record it);
  * only the Gemini backup uses it.
  *
@@ -129,8 +129,8 @@ export function planFor(params: { model?: string; contents?: unknown; config?: u
   if (json === 'free') system = `${system ? `${system}\n\n` : ''}Answer with one JSON value only — no prose, no code fence.`
   // EFFORT is how much Claude thinks (Anthropic's guide for both models: lower the effort rather than switch thinking off).
   // A quick ask (thinkingLevel LOW/MINIMAL, or a zero budget) → `low`: chat, classification, extraction; at `low` the model
-  // skips thinking on most simple requests. No ask → the model's own default, spelled out so a new default never moves it:
-  // `medium` on Haiku 5.5, `high` on Sonnet 5.5 (the admin review, the one judge call that asks for nothing).
+  // skips thinking on most simple requests. No ask → an effort spelled out, so a model's new default never moves it:
+  // `medium` on Haiku 5.5, `high` on Sonnet 5.6, whose own default is `medium` (the admin review, the one judge call that asks for nothing).
   const tc = config.thinkingConfig
   const quick = !!tc && (tc.thinkingBudget === 0 || /^(low|minimal)$/i.test(tc.thinkingLevel || ''))
   const effort = quick ? 'low' as const : claudeModel.includes('haiku') ? 'medium' as const : 'high' as const
@@ -208,6 +208,9 @@ class ClaudeFirstModels {
       return this.backup(params, e instanceof Error ? `${e.name}: ${e.message}` : String(e), started)
     }
     if (msg.stop_reason === 'refusal') return this.backup(params, 'refusal', started)
+    // The 5.6 models can stop like this when an answer never matches the schema (HTTP 200): never read it, even if it parses.
+    // Compared as a string: this SDK's type may not know the value yet.
+    if ((msg.stop_reason as string) === 'schema_enforcement_failed') return this.backup(params, 'schema_enforcement_failed', started)
     const out = asGeminiResponse(msg, plan.json)
     // A JSON answer that is not JSON (an "I can't" in prose) goes to Gemini too; a truncated one (MAX_TOKENS) stays the
     // caller's, which already re-asks with more room.
@@ -294,7 +297,7 @@ export function claudeFirst(gemini: GoogleGenAI | null, model: string = CLAUDE_F
   return { models, [MARK]: { claude, gemini } } as unknown as ClaudeFirst
 }
 
-/** The same client answering with the JUDGE model (Sonnet 5.5) — for the calls where judgment matters more than cost. A plain
+/** The same client answering with the JUDGE model (Sonnet 5.6) — for the calls where judgment matters more than cost. A plain
  *  Gemini client (no Anthropic key, or a test double) is returned as it is. */
 export function asJudge<T extends GoogleGenAI | null>(ai: T): T {
   const inner = (ai as unknown as Partial<ClaudeFirst> | null)?.[MARK]

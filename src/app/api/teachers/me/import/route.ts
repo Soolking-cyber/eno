@@ -104,7 +104,7 @@ async function audit(profileId: string, action: string, detail: Prisma.InputJson
 }
 
 export const POST = route({ auth: 'profile' }, async ({ req, profile }) => {
-  const ai = asJudge(getGeminiVertex()) // Sonnet 5.5 reads the CV (owner's pick, 2026-11-26)
+  const ai = asJudge(getGeminiVertex()) // Sonnet 5.6 reads the CV (owner's pick, 2026-11-26)
   if (!ai) throw new ApiError('import_unavailable', 503)
 
   // A published teacher edits their profile; the import fills a NEW one (the same refusal as the draft, draft.ts).

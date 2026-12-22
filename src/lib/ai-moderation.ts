@@ -60,7 +60,7 @@ export function shouldAiModerate(seller: { trustTier: string }): boolean {
  *  and FAILS CLOSED on that null itself.) `imageBuffers`: photos the caller already holds (the ad review fetched and
  *  measured them), judged as they are — never fetched again, so the model sees the very bytes that were checked. */
 export async function moderateListing(input: { title: string; description: string; imageUrls: string[]; imageBuffers?: Buffer[]; extraCategories?: string }): Promise<ModerationResult | null> {
-  // Sonnet 5.5 (src/lib/ai/claude-first.ts asJudge): the publish path's net for visa offers outside the licensed aisle.
+  // Sonnet 5.6 (src/lib/ai/claude-first.ts asJudge): the publish path's net for visa offers outside the licensed aisle.
   const ai = asJudge(getGemini())
   if (!ai) return null
 

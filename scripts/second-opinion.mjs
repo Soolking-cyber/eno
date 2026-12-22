@@ -559,10 +559,11 @@ const REVIEWERS = [
     // TO FOLLOW IS NO LONGER TRUE: astra runs at `medium` since 2026-09-24 (owner's instruction).
     // That is the FASTER end, so the 420s bound below is still tuned around this seat, not that one.
     // ⛔ OPUS 5.5 AT HIGH SINCE 2026-09-25 — owner: "make sure the 2n opinion is opus 5.5 with high reasoning".
-    // Probed before pinning: `claude -p --model claude-opus-5-5 --effort high` answered and its modelUsage
-    // reported claude-opus-5-5 (an unknown id would not prove itself — check modelUsage, not the exit code).
+    // OPUS 5.6 SINCE 2026-12-22 — owner: "anywhere opus or sonnet 5.5 to 5.6"; the effort stays high.
+    // Probed before pinning: `claude -p --model claude-opus-5-6 --effort high` answered and its modelUsage
+    // reported claude-opus-5-6 (an unknown id would not prove itself — check modelUsage, not the exit code).
     // --strict-mcp-config: without it every review loaded the machine's MCP servers (239 runs in a week, 0 MCP calls, 2026-12-13).
-    args: ['-p', '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'plan', '--strict-mcp-config'],
+    args: ['-p', '--model', 'claude-opus-5-6', '--effort', 'high', '--permission-mode', 'plan', '--strict-mcp-config'],
     stdin: true,
   },
 ]

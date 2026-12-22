@@ -102,7 +102,7 @@ const CHECK_TIMEOUT_MS = 12_000
  */
 export async function checkRoom(ai: GoogleGenAI, jpeg: Buffer): Promise<RoomVerdict> {
   const ask = async (model: string) => {
-    // Two judges that must agree stay two models: Haiku 5.5 for the Flash-Lite seat, Sonnet 5.5 for the other (claude-first.ts).
+    // Two judges that must agree stay two models: Haiku 5.5 for the Flash-Lite seat, Sonnet 5.6 for the other (claude-first.ts).
     const response = await (model === FLASH_LITE_MODEL ? ai : asJudge(ai)).models.generateContent({
       model,
       contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'image/jpeg', data: jpeg.toString('base64') } }, { text: ASK }] }],

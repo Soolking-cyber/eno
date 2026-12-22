@@ -176,7 +176,7 @@ export async function hedgedRead(ai: GoogleGenAI, jpeg: Buffer, charge: Charge):
 
 /** One model's raw answer (the parsed JSON), or a throw. Never logs. */
 export async function askPhotoFacts(ai: GoogleGenAI, jpeg: Buffer, model: string, timeout: number): Promise<unknown> {
-  // Two reads that must agree stay two models: the fast seat on Claude Haiku 5.5, the other on Sonnet 5.5 (owner 2026-11-26,
+  // Two reads that must agree stay two models: the fast seat on Claude Haiku 5.5, the other on Sonnet 5.6 (owner 2026-11-26,
   // src/lib/ai/claude-first.ts). `model` stays the seat's identity on the record and names its Gemini backup.
   const client = model === PHOTO_MODEL ? ai : asJudge(ai)
   const response = await client.models.generateContent({

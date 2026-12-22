@@ -34,7 +34,7 @@ describe('the Gemini request, as Claude reads it', () => {
   })
   it('a quick ask runs at low effort on both models, with thinking never switched off and room for it', () => {
     const p = { contents: 'hi', config: { thinkingConfig: { thinkingLevel: 'LOW' }, maxOutputTokens: 100 } }
-    for (const model of ['claude-haiku-5-5', 'claude-sonnet-5-5']) {
+    for (const model of ['claude-haiku-5-5', 'claude-sonnet-5-6']) {
       const body = planFor(p, model)!.body
       expect(body.thinking).toBeUndefined()
       expect(body.output_config).toEqual({ effort: 'low' })
@@ -42,9 +42,9 @@ describe('the Gemini request, as Claude reads it', () => {
     }
     expect(planFor({ contents: 'hi', config: { thinkingConfig: { thinkingBudget: 0 } } }, 'claude-haiku-5-5')!.body.output_config).toEqual({ effort: 'low' })
   })
-  it('no ask → each model\'s own default effort, spelled out', () => {
+  it('no ask → an effort spelled out, never left to the model\'s default', () => {
     expect(planFor({ contents: 'hi' }, 'claude-haiku-5-5')!.body.output_config).toEqual({ effort: 'medium' })
-    expect(planFor({ contents: 'hi' }, 'claude-sonnet-5-5')!.body.output_config).toEqual({ effort: 'high' })
+    expect(planFor({ contents: 'hi' }, 'claude-sonnet-5-6')!.body.output_config).toEqual({ effort: 'high' })
   })
   it('a response schema becomes a strict JSON schema', () => {
     const schema = { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' }, tags: { type: 'ARRAY', items: { type: 'STRING' }, minItems: 1 }, note: { type: 'STRING', nullable: true } }, required: ['ok'], propertyOrdering: ['ok'] }
@@ -105,6 +105,13 @@ describe('Claude first, Gemini as the backup', () => {
     create.mockResolvedValueOnce(claudeAnswer('{"a":', 'max_tokens'))
     expect((await ai.models.generateContent(ask)).candidates?.[0]?.finishReason).toBe('MAX_TOKENS')
   })
+  it('an answer that never matched its schema goes to Gemini, even when it parses', async () => {
+    const gemini = geminiDouble()
+    const ai = claudeFirst(gemini as never)!
+    create.mockResolvedValueOnce(claudeAnswer('{"ok":true}', 'schema_enforcement_failed'))
+    const ask = { model: 'gemini-4-hydrogen', contents: 'hi', config: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' } } } } }
+    expect((await ai.models.generateContent(ask)).text).toBe('from gemini')
+  })
   it('the Gemini backup gets what is left of the caller\'s time limit, not a second full one', async () => {
     const gemini = geminiDouble()
     const ai = claudeFirst(gemini as never)!
@@ -133,7 +140,7 @@ describe('Claude first, Gemini as the backup', () => {
     create.mockResolvedValue(claudeAnswer('ok'))
     const ai = claudeFirst(geminiDouble() as never)!
     await asJudge(ai)!.models.generateContent({ model: 'gemini-4-hydrogen', contents: 'hi' })
-    expect(create.mock.calls[0][0].model).toBe('claude-sonnet-5-5')
+    expect(create.mock.calls[0][0].model).toBe('claude-sonnet-5-6')
     const plain = geminiDouble()
     expect(asJudge(plain as never)).toBe(plain)
   })

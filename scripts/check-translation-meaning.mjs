@@ -88,7 +88,7 @@ export const matters = (t) => RULE.test(t) || t.split(/(?<=[.;?!])\s+/).some((x)
 
 function sonnet(text) {
   return new Promise((resolve, reject) => {
-    const child = spawn('claude', ['-p', '--model', 'claude-sonnet-5-5', '--effort', 'medium', '--safe-mode', '--strict-mcp-config', '--setting-sources', '', '--disable-slash-commands', '--tools', ''], { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] })
+    const child = spawn('claude', ['-p', '--model', 'claude-sonnet-5-6', '--effort', 'medium', '--safe-mode', '--strict-mcp-config', '--setting-sources', '', '--disable-slash-commands', '--tools', ''], { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] })
     let out = '', err = ''
     child.stdout.on('data', (d) => { out += d }); child.stderr.on('data', (d) => { err += d })
     child.on('close', (code) => { if (code !== 0) return reject(new Error((err || out).slice(0, 200))); try { resolve(JSON.parse(out.slice(out.indexOf('['), out.lastIndexOf(']') + 1))) } catch (e) { reject(e) } })

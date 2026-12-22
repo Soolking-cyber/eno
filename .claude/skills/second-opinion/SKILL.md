@@ -5,7 +5,7 @@ description: How to actually invoke the external reviewers (the seats in REVIEWE
 
 # Invoking the external reviewers
 
-⏸ **Panel = the seats in `REVIEWER_NAMES` (scripts/second-opinion.mjs) — since 2026-09-29 codex (**gpt-6.1-sol since 2026-10-25**, medium) + Opus 5.5 (high); agy SKIPPED (owner: skip agy).** Never sleep waiting for a quota reset.
+⏸ **Panel = the seats in `REVIEWER_NAMES` (scripts/second-opinion.mjs) — since 2026-09-29 codex (**gpt-6.1-sol since 2026-10-25**, medium) + Opus 5.6 (high); agy SKIPPED (owner: skip agy).** Never sleep waiting for a quota reset.
 
 The POLICY — second opinion mandatory at BOTH plan and finished diff, ask them to REFUTE rather
 than review, and a reviewer that did not answer is NOT a passed review — lives in the root
@@ -103,7 +103,7 @@ confirm a real VERDICT came back before pinning it.
   allow-rule. Seen 2026-07-22. Feed the file CONTENT inline in the
   prompt (its agentic file-reading mode times out on `--print-timeout`); use `--print-timeout 240s`.
 - **opus** (the panel's Anthropic seat) —
-  `claude -p --model claude-opus-5-5 --effort high --permission-mode plan < prompt.txt` (Opus 5.5 at high — owner, 2026-09-25), prompt on
+  `claude -p --model claude-opus-5-6 --effort high --permission-mode plan < prompt.txt` (Opus 5.6 since 2026-12-22, at high — owner), prompt on
   **stdin** so it sees the whole diff and counts toward quorum. `--permission-mode plan` is the
   sandbox: read-only, cannot edit or run anything.
   ⛔ **fable held this seat until 2026-09-09 and is now OUT OF BUDGET** — owner: *"change back to
