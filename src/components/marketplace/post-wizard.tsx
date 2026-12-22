@@ -41,7 +41,7 @@ import { isNativeShell } from '@/lib/native-browser'
 import { AreaFilter, findUnit, type Geo, type Nearby } from './area-filter'
 import dynamic from 'next/dynamic'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { takesOffers, postableSubcategoriesFor, isPostableSubcategory, isPostableCategory, isTeacherSeekingPost, isLicenceCheckSlot, servicePriceBasisOf, servicePriceBasisApplies, servicePriceBasisOfUnit, typesFor, askableFacetsFor, rangeFacetsFor, categoryHasBrand, isRequiredFacet, LISTING_TYPES, paysSalary, salaryPriceFor, rentalPeriodOf, rentalPeriodOfUnit, suggestSubcategory, subcategoryMatchesText, detailRowLabel, JOB_TEXT_ATTRIBUTES } from '@/lib/taxonomy'
+import { takesOffers, postableSubcategoriesFor, isPostableSubcategory, isPostableCategory, filedSubcategory, isTeacherSeekingPost, isLicenceCheckSlot, servicePriceBasisOf, servicePriceBasisApplies, servicePriceBasisOfUnit, typesFor, askableFacetsFor, rangeFacetsFor, categoryHasBrand, isRequiredFacet, LISTING_TYPES, paysSalary, salaryPriceFor, rentalPeriodOf, rentalPeriodOfUnit, suggestSubcategory, subcategoryMatchesText, detailRowLabel, JOB_TEXT_ATTRIBUTES } from '@/lib/taxonomy'
 import { APPLY_BY_KEY, applyByProblem, applyByWindow, isIsoDay } from '@/lib/apply-by'
 import { CONDITION_CHOICES } from '@/lib/listing-condition'
 import { IS_MARKETPLACE } from '@/lib/edition'
@@ -61,10 +61,13 @@ import { categoryChangeLosesAnswers, categoryChangeReset, orderPostCategories, s
 import { postCopyFor } from '@/lib/post-copy'
 import { clearDraftPhotos, draftPhotosEpoch, loadDraftPhotos, saveDraftPhotos } from '@/lib/post-draft-photos'
 import { scrollBehavior } from '@/lib/reduced-motion'
-import { aiConsentNeeded, askAiConsent } from '@/lib/ai-consent'
+import { aiConsentAskFirst, aiConsentNeeded, askAiConsent, readAiConsent } from '@/lib/ai-consent'
+import { fillsFromPhoto, forgetPhotoFill, readPhotoFill, writePhotoFill } from '@/lib/photo-fill'
+import { nativePhotoCaptureAvailable } from '@/lib/native-photos'
+import { PhotoFillNote, StartCategories, StartPhoto, type PhotoFillState } from './post-wizard-start'
 import { PriceHandoffNotice } from './post-wizard-handoff'
 import { clearHandoff, handoffFields, planHandoff, readHandoff, type PriceHandoff } from '@/lib/price-handoff'
-import { moneyLocale } from '@/lib/vnd'
+import { formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { beaconAction } from '@/lib/outcome-beacon'
 
 /** Release control (default OFF): the calculator-to-/post price hand-off. Off = /post never reads or shows a hand-off. */
@@ -231,7 +234,18 @@ function initRangesFromEdit(edit?: ListingEditData): Record<string, number | nul
   return out
 }
 
-export function PostWizard({ categories, embedded = false, onPosted, edit }: { categories: SerializedCategory[]; embedded?: boolean; onPosted?: () => void; edit?: ListingEditData }) {
+/** The fields the photo fill writes and its Undo puts back. */
+type FormSnap = {
+  categorySlug: string; subcategorySlug: string; listingType: string; attrs: Record<string, string>; ranges: Record<string, number | null>
+  condition: string; brand: string; model: string; title: string; description: string
+}
+const FORM_FIELDS = ['categorySlug', 'subcategorySlug', 'listingType', 'attrs', 'ranges', 'condition', 'brand', 'model', 'title', 'description'] as const
+// Key order is not a change: objects compare by their sorted entries.
+const normField = (v: unknown) => JSON.stringify(v && typeof v === 'object' ? Object.entries(v).sort(([a], [b]) => a.localeCompare(b)) : v)
+const sameForm = (a: FormSnap, b: FormSnap) => FORM_FIELDS.every((k) => normField(a[k]) === normField(b[k]))
+
+/** `wholeForm`: skip the start screen (post-wizard-start.tsx) and open every section at once, as "More…" does. */
+export function PostWizard({ categories, embedded = false, wholeForm = false, onPosted, edit }: { categories: SerializedCategory[]; embedded?: boolean; wholeForm?: boolean; onPosted?: () => void; edit?: ListingEditData }) {
   const router = useRouter()
   const { user, loading: authLoading, openSignIn } = useAuth()
   const { lang, tr } = useLanguage()
@@ -267,26 +281,64 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // sell-14: the email carries a LINK by default and a CODE only when "Use a code" is chosen
   // (api/auth/email-link sends one or the other, never both), so the tip names that choice rather than
   // promising a code that is not in the inbox. Until O-33 ships this is the advice that keeps the tab.
-  const publishGateNote = t('Bước cuối: đăng nhập để đăng tin. Mẹo: chọn “Dùng mã qua email” rồi nhập mã ngay tại đây (đừng mở liên kết ở tab khác) để giữ ảnh.', 'Last step: sign in to publish. Tip: choose “Use a code” and type the code right here (do not open a link in another tab) to keep your photos.')
+  // Since 2026-12-22 the window shows the finished listing instead (SignInContext.publish), and the photos survive a Google
+  // round trip (IndexedDB, below) — so the tip is only for the one thing that does not: a video.
+  const videoGateNote = t('Đăng nhập có thể làm mất video. Chọn “Dùng mã qua email” để giữ lại.', 'Signing in can drop your video. Choose “Use a code” to keep it.')
 
-  // ✨ Autofill category/subcategory/type/condition/title from the cover photo.
-  const autofillFromPhoto = async () => {
-    if (!user) { openSignIn({ note: aiGateNote }); return } // AI burns paid credits — members only
+  // The photo fill under the photos (post-wizard-start.tsx): the question, the wait, or what it did. `fillWrote` is the form
+  // before and after it, for its Undo; `priceFirst` puts price and area right under the photos, the two things left to say.
+  const [fill, setFill] = useState<PhotoFillState | null>(null)
+  const [fillWrote, setFillWrote] = useState<{ before: FormSnap; after: FormSnap; cover?: File } | null>(null)
+  const [priceFirst, setPriceFirst] = useState(false)
+  /** The question came from a tap on "Autofill from photo", not from the photo itself: the yes runs that tap. */
+  const [askedByTap, setAskedByTap] = useState(false)
+  // The start screen's "More…": the whole form, as it was. And whether this is a store app with its own camera tile, which
+  // the start screen's one button would hide (resolved after mount, as MediaSection does).
+  const [startOpen, setStartOpen] = useState(wholeForm)
+  const [nativeCamera, setNativeCamera] = useState(false)
+  useEffect(() => { setNativeCamera(nativePhotoCaptureAvailable()) }, [])
+  const autoTried = useRef(false)
+  const fillRun = useRef<AbortController | null>(null)
+  /** A fresh form has not been filled from a photo. */
+  const resetFill = () => { fillRun.current?.abort(); setFill(null); setAskedByTap(false); setFillWrote(null); setPriceFirst(false); setStartOpen(wholeForm); autoTried.current = false }
+
+  // ✨ Autofill category/subcategory/type/condition/title/description from the cover photo. `auto` = the first photo filling
+  // the form by itself (the effect below): it only ever writes into EMPTY fields, says nothing when it cannot, and leaves the
+  // button for a second try. A guest may use it a few times a day (ai-guard.ts aiGuardOrGuest); past that, sign-in is asked.
+  const autofillFromPhoto = async (auto = false) => {
     const coverFile = photos[0]?.file
     if (!coverFile || aiBusy) return
+    // The store apps' notice is answered per account, so a guest there signs in first (their photo is never sent unasked).
+    if (!user && aiConsentAskFirst()) { if (!auto) openSignIn({ note: aiGateNote }); return }
+    // The first tap on the web asks the same one question (who receives the photo), unless it was answered; editing is a member's
+    // own listing, as before.
+    if (!auto && !edit && !aiConsentAskFirst() && readPhotoFill() === null) { setAskedByTap(true); setFill('ask'); return }
+    // ⛔ A TAP HERE IS A YES FOR THIS PHOTO ONLY: it never answers the standing question (photo-fill.ts), least of all after a "No thanks".
     setAiBusy('photo')
     // ⚠️ App Store gate `app-ai-notice` (src/lib/ai-consent.ts): in the apps, ask before the cover photo goes to Google
     // (Gemini). "Not now" ⇒ nothing is sent; the seller fills the form in. Gate off ⇒ no await — exactly as before.
     // ⚠️ BUSY FIRST, THEN THE QUESTION (codex, review): with the busy flag set after the await, a second tap before the
     // notice appeared started a second wait, and "Allow" released both — two Google calls.
-    if (aiConsentNeeded('listing', user.id) && !(await askAiConsent('listing', { userId: user.id }))) { setAiBusy(null); return }
+    if (aiConsentNeeded('listing', user?.id) && !(await askAiConsent('listing', { userId: user?.id }))) { setAiBusy(null); return }
+    // An untouched form shows only price and area while the photo is read; one the seller has started on stays as it is.
+    const f = latestForm.current
+    if (auto) { setFill('busy'); if (!f.categorySlug && !f.title.trim() && !f.description.trim() && !document.activeElement?.matches('input:not([type="file"]), textarea')) setPriceFirst(true) }
+    // A stalled connection must not hold the form: the automatic fill gives up and the button stays.
+    const stop = new AbortController()
+    fillRun.current = stop
+    const readCover = cover
+    const timer = auto ? setTimeout(() => stop.abort(), 20_000) : undefined
+    let filled = false
+    let filedAs = ''
     try {
       const fd = new FormData()
       fd.append('file', coverFile)
       fd.append('lang', lang)
-      const res = await fetch('/api/ai/classify', { method: 'POST', body: fd })
+      const res = await fetch('/api/ai/classify', { method: 'POST', body: fd, signal: stop.signal })
       if (!res.ok) {
+        if (auto) return
         const body = await res.json().catch(() => ({}))
+        if (!user && body.error === 'auth_required') { openSignIn({ note: aiGateNote }); return }
         if (['decode_failed', 'no_file', 'empty_file', 'too_big'].includes(body.error)) {
           toast.error(t('Không đọc được ảnh này — thử ảnh JPG/PNG.', "Couldn't read that photo — try a JPG or PNG."))
           return
@@ -295,7 +347,10 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         return
       }
       const d = await res.json()
+      // Another cover, or a form started over, while this one was read: its answer describes something else.
+      if (stop.signal.aborted || latestCover.current !== readCover) return
       if (d.unclear) {
+        if (auto) return
         toast.error(t('Chưa thấy rõ sản phẩm — chụp cận cảnh chỉ riêng món đồ.', "Couldn't spot a clear product — take a close photo of just the item."))
         return
       }
@@ -315,6 +370,11 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         Object.assign(d, { categorySlug: 'rentals', subcategorySlug: rentalSub, attributes: undefined, condition: undefined, listingType: undefined },
           vehicle ? {} : { brand: undefined, model: undefined, brandUncertain: undefined })
       }
+      // ⛔ BY ITSELF IT NEVER FILES A HOME, A JOB OR A SERVICE: a room's photo reads as a flat FOR SALE, and a landlord would publish
+      // that. The category question comes back instead, and the seller says which.
+      if (auto && d.categorySlug && !fillsFromPhoto(d.categorySlug)) return
+      // Moving sale is a reason to sell, not a kind of thing, so the reader is never offered it: a post filed there stays there.
+      if (latestForm.current.categorySlug === 'moving-sale' && d.categorySlug) Object.assign(d, { categorySlug: 'moving-sale', subcategorySlug: latestForm.current.subcategorySlug || undefined, attributes: undefined })
       // ⛔ EDITING, THE CATEGORY IS FIXED — the pill says "fixed when editing", and the save keeps the listing's own
       // (core/listings.ts drops a subcategory from another category). A photo read as ANOTHER category fills nothing:
       // its subcategory, specifics and brand belong to that category, and the pill would show a category the save
@@ -350,7 +410,12 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         // …nor a hiring post's apply-by day (apply-by.ts): no photo says when applications close, so the seller's own day stays
         // through a fill that keeps the post in Jobs.
         const keptApplyBy: Record<string, string> = d.categorySlug === 'jobs' && snap.attrs[APPLY_BY_KEY] ? { [APPLY_BY_KEY]: snap.attrs[APPLY_BY_KEY] } : {}
-        const next = {
+        // By itself, the fill never moves a post the seller has already filed, and never replaces an answer: their category
+        // stays with everything under it, and only a title and a description they have not written are added.
+        const keepFiled = auto && !!snap.categorySlug && (d.categorySlug !== snap.categorySlug || !!snap.subcategorySlug || snap.listingType !== 'sell' || Object.values(snap.attrs).some(Boolean) || Object.values(snap.ranges).some((v) => v != null) || !!snap.condition || !!snap.brand || !!snap.model)
+        const description = typeof d.description === 'string' && !snap.description.trim() ? d.description : snap.description
+        const words = { title: d.title && !snap.title.trim() ? (d.title as string) : snap.title, description }
+        const next: FormSnap = keepFiled ? { ...snap, ...words } : {
           ...snap,
           categorySlug: d.categorySlug as string,
           subcategorySlug: keepAisle ? snap.subcategorySlug : aiSubOk ? (d.subcategorySlug as string) : '',
@@ -364,16 +429,12 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
           ranges: rentalSub ? snap.ranges : {},
           // Editing, autofill never switches the listing type: the type chips are the seller's (a photo must not quietly
           // turn a sale into a wanted ad), and the sale/rent switch is create-only.
-          listingType: edit ? snap.listingType : d.listingType || snap.listingType,
+          listingType: edit || (auto && snap.listingType !== 'sell') ? snap.listingType : d.listingType || snap.listingType,
           condition: d.condition || snap.condition,
           brand: d.brand || snap.brand, // AI auto-selects the brand ONLY when confident
           model: d.model || snap.model,
-          title: d.title && !snap.title.trim() ? (d.title as string) : snap.title,
+          ...words,
         }
-        const FIELDS = ['categorySlug', 'subcategorySlug', 'listingType', 'attrs', 'ranges', 'condition', 'brand', 'model', 'title'] as const
-        // Key order is not a change: objects compare by their sorted entries.
-        const norm = (v: unknown) => JSON.stringify(v && typeof v === 'object' ? Object.entries(v).sort(([a], [b]) => a.localeCompare(b)) : v)
-        const same = (a: Record<string, unknown>, b: Record<string, unknown>) => FIELDS.every((k) => norm(a[k]) === norm(b[k]))
         // Anything the seller had chosen — the listing type included ("buy", a wanted ad, before any category).
         const hadAnswers = !!snap.categorySlug || Object.keys(snap.attrs).length > 0 || Object.keys(snap.ranges).length > 0 || !!snap.condition || !!snap.brand || !!snap.model || snap.listingType !== 'sell'
         // Written: only what the AI provides — never a field copied back from the snapshot, which could be a
@@ -382,42 +443,59 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         setSubcategorySlug(next.subcategorySlug)
         setAttrs(next.attrs)
         setRanges(next.ranges)
-        if (d.listingType && !edit) setListingType(d.listingType)
-        if (d.condition) setCondition(d.condition)
-        if (d.brand) setBrand(d.brand)
-        if (d.model) setModel(d.model)
+        if (!keepFiled) {
+          if (d.listingType && !edit) setListingType(next.listingType)
+          if (d.condition) setCondition(d.condition)
+          if (d.brand) setBrand(d.brand)
+          if (d.model) setModel(d.model)
+        }
         if (next.title !== snap.title) setTitle(next.title)
-        if (hadAnswers && !same(snap, next)) {
+        // The description too (owner, 2026-12-22, question 52 — until then autofill left it alone): only an empty one, and only
+        // what the photo shows; the seller reads it before Publish, and "Polish with AI" still works on their own words.
+        if (next.description !== snap.description) setDescription(next.description)
+        if (auto) {
+          filled = !sameForm(snap, next)
+          filedAs = next.categorySlug
+          if (filled) setFillWrote({ before: snap, after: next, cover: readCover })
+        } else if (hadAnswers && !sameForm(snap, next)) {
           toast(t('Đã điền từ ảnh — các lựa chọn trước đó đã được thay', 'Filled in from your photo — your earlier choices were replaced'), {
             id: 'pw-autofill-undo',
             duration: 6000,
             action: {
               label: t('Hoàn tác', 'Undo'),
               onClick: () => {
-                if (!same(latestForm.current, next)) return // edited since: the seller's newer word stands
-                setCategorySlug(snap.categorySlug); setSubcategorySlug(snap.subcategorySlug); setListingType(snap.listingType)
-                setAttrs(snap.attrs); setRanges(snap.ranges); setCondition(snap.condition); setBrand(snap.brand); setModel(snap.model)
-                setTitle(snap.title)
+                if (!sameForm(latestForm.current, next)) return // edited since: the seller's newer word stands
+                putBack(snap)
               },
             },
           })
         }
-        // NOTE: intentionally do NOT auto-write the description. Sellers describe the
-        // item in their OWN words (what actually matters — condition, quirks, why
-        // selling), then optionally "Polish with AI" to tidy their own text.
         // Couldn't confirm the brand → ask for a clearer logo photo rather than
         // filling a wrong guess. Non-blocking; the rest is already filled.
-        if (d.brandUncertain) {
+        if (d.brandUncertain && !auto) {
           subtleToast(t('Chưa chắc thương hiệu — thêm ảnh rõ logo/nhãn để nhận diện chính xác.', 'Not sure of the brand — add a clear photo of the logo/label so we can identify it.'))
         }
-      } else {
+      } else if (!auto) {
         toast.error(t('Không nhận diện được — chọn danh mục thủ công', "Couldn't read the photo — pick a category"))
       }
     } catch {
-      toast.error(t('Không thể dùng AI lúc này', 'AI is unavailable right now'))
+      if (!auto && !stop.signal.aborted) toast.error(t('Không thể dùng AI lúc này', 'AI is unavailable right now'))
     } finally {
+      clearTimeout(timer)
       setAiBusy(null)
+      if (auto) {
+        setFill(filled ? 'done' : null)
+        // Nothing filled: the category question comes back above price. A vehicle: sale or rent is asked before the price, as a day's
+        // rent typed there would go out as the price of the bike. Neither moves the form under a seller already in those fields.
+        if ((!filled || filedAs === 'vehicles') && !document.activeElement?.closest('#pw-price, #pw-location, [role="dialog"]')) setPriceFirst(false)
+      }
     }
+  }
+  /** Every field the photo fill writes, as they were. */
+  const putBack = (s: FormSnap) => {
+    setCategorySlug(s.categorySlug); setSubcategorySlug(s.subcategorySlug); setListingType(s.listingType)
+    setAttrs(s.attrs); setRanges(s.ranges); setCondition(s.condition); setBrand(s.brand); setModel(s.model)
+    setTitle(s.title); setDescription(s.description)
   }
 
   // ✨ Polish the description into professional copy (keeps the facts, your language).
@@ -505,7 +583,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // The form's latest committed values, for the AI Undos (autofillFromPhoto, polishDescription): what autofill overwrites and what its Undo checks
   // are read when they happen, not from the render that started the request (the seller can keep editing while
   // it runs). Kept by an effect, never written during render.
-  const latestForm = useRef({ categorySlug, subcategorySlug, listingType, attrs, ranges, condition, brand, model, title, description })
+  const latestForm = useRef<FormSnap>({ categorySlug, subcategorySlug, listingType, attrs, ranges, condition, brand, model, title, description })
   // ⚠️ AN AI UNDO CHECKS AT THE TAP, AND THAT IS ALL: it reverts only while the form is still exactly as the AI left
   // it, otherwise it does nothing (for at most its toast's 6s). A tracker that took the Undo down the moment the
   // form moved was tried, and each review round found a new way two Undos sharing it interleaved (review,
@@ -608,6 +686,31 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // resolvers in submit(); everything else feeds <MediaSection> as one bundle.
   const media = usePostMedia({ edit, t })
   const { photos, uploadPhotos, resolveVideoUrl, video: mediaVideo } = media
+  /** The cover as picked: cropping it, or taking the full photo back, is still the same photo. */
+  const coverOf = (p?: { file?: File; original?: File }) => p?.original ?? p?.file
+  const cover = coverOf(photos[0])
+  const latestCover = useRef(cover)
+  useEffect(() => { latestCover.current = cover })
+  /**
+   * THE FIRST PHOTO FILLS THE FORM (owner, 2026-12-22, hub question 52). Once per form, for a photo picked here — never a
+   * restored draft's — and only on the shelves a photo can tell (photo-fill.ts). On the web it asks once per device
+   * (PhotoFillNote); in the store apps the answer is the account's own (ai-consent.ts), so a guest there keeps the button.
+   */
+  const firstFile = photos[0]?.file
+  useEffect(() => {
+    if (edit || !aiEnabled || !firstFile || authLoading || autoTried.current || !media.wasPicked(firstFile)) return
+    if (categorySlug && !fillsFromPhoto(categorySlug)) return
+    autoTried.current = true
+    if (title.trim() && description.trim()) return
+    if (aiConsentAskFirst()) {
+      if (user && readAiConsent('listing', user.id) !== 'off') void autofillFromPhoto(true)
+      return
+    }
+    const answer = readPhotoFill()
+    if (answer === 'on') void autofillFromPhoto(true)
+    else if (answer === null) setFill('ask')
+    // The photo is the event; the rest is read as it stands when it lands.
+  }, [firstFile, authLoading])
   const [contactName, setContactName] = useState('')
   const [contactPhone, setContactPhone] = useState('')
   const [postingAs, setPostingAs] = useState<string | null>(null)
@@ -1178,7 +1281,10 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   const areaLabel = ward ? `${ward.name}${province ? `, ${province.name}` : ''}` : province ? province.name : (nearby ? t('Vị trí của bạn', 'Your location') : '')
   const hasLocation = !!(province || ward || nearby)
   // An edit of a one-photo import asks for one, as the server's edit gate does (assertEnoughAngles `imported`).
-  const minPhotos = edit?.onePhotoImport ? Math.min(minPhotosFor(categorySlug), 1) : minPhotosFor(categorySlug)
+  // The subcategory the server files a post under when none is picked decides it (phones keep three): the same rule, asked of the same
+  // words. Before a category is known one photo is the ask — most shelves need no more, and the count is not said yet.
+  const photoSub = (edit && subcategorySlug) || filedSubcategory(categorySlug, subcategorySlug, title, description, IS_MARKETPLACE)
+  const minPhotos = !categorySlug ? 1 : edit?.onePhotoImport ? Math.min(minPhotosFor(categorySlug, photoSub, title), 1) : minPhotosFor(categorySlug, photoSub, title)
   // Display suffix beside the amount. The STORED unit is the server's business
   // (listingMoneyFor in @/lib/taxonomy); this is only its translated shorthand.
   // Currency is not a variable here — every listing is composed and stored in ₫.
@@ -1273,7 +1379,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // why the gate itself made a poor progress bar). It groups, names and hides gate rows but never
   // recomputes one, so the badge cannot call the form done while Publish still refuses it. The
   // contact step appears only once the account is known, and for a guest never.
-  const steps = publishSteps({
+  const stepList = publishSteps({
     checks,
     photos: photos.length,
     minPhotos,
@@ -1286,6 +1392,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     categoryPicked: !!categorySlug,
     t,
   })
+  // In the order the form shows them: price and area come right after the photos once a photo has filled the rest.
+  const early = new Set(['photo', 'price', 'location'])
+  const steps = priceFirst ? [...stepList.filter((s) => early.has(s.key)), ...stepList.filter((s) => !early.has(s.key))] : stepList
   const pendingSteps = steps.filter((s) => !s.ok)
   // No number until it can be right: while auth (or a signed-in profile) is still loading, the set of
   // steps is not final, and a badge that reads 6 and then 5 looks like the form changed its mind.
@@ -1472,6 +1581,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
    */
   const scrollToField = (key: string) => {
     const el = document.getElementById(`pw-${key}`)
+    // The start screen holds only the photo: a jump to anything else opens the whole form first.
+    if (!el && !startOpen && !given) { setStartOpen(true); requestAnimationFrame(() => document.getElementById(`pw-${key}`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' })); return }
     // The phone row is a verified number with "Change number" when it is not being edited — no `pw-contactPhone`
     // then — so the jump lands on its section instead, without focusing some other control in it.
     if (!el && key === 'contactPhone') { document.getElementById('pw-contact')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' }); return }
@@ -1589,6 +1700,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     setCondition(''); setBrand(''); setModel(''); setProvince(null); setWard(null); setNearby(null)
     setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false); setReportFor(null)
     setDraftNotice(null)
+    resetFill()
   }
   /**
    * "List another item" on the success screen. KEEPS what belongs to the SELLER — the area (and pin),
@@ -1613,6 +1725,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false); setReportFor(null)
     setCreatedId(null); setHeldSlot(null); setFirstListing(false); setPublishIntentAt(null); setDraftNotice(null)
     setSubmitted(false)
+    resetFill()
     window.scrollTo({ top: 0, behavior: scrollBehavior() })
   }
 
@@ -1722,7 +1835,11 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
       setResumeParam(true)
       // Closed WITHOUT signing in (×, Esc, the backdrop): that Publish is abandoned, so a later and
       // unrelated sign-in — the AI gate, the header — must not come back offering "Publish now".
-      openSignIn({ note: publishGateNote, onDismiss: dropPublishIntent })
+      openSignIn({
+        publish: { title: title.trim(), price: salaryPaid || !Number(price) ? '' : `${formatMoneyFull(Number(price), '₫', moneyLocale(lang))}${priceUnit ? ` ${priceUnit}` : ''}`, image: photos[0]?.url },
+        note: mediaVideo?.file ? videoGateNote : undefined,
+        onDismiss: dropPublishIntent,
+      })
       return
     }
     submittingRef.current = true
@@ -2030,6 +2147,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     if (fresh) void submit()
   }
 
+  // Once anything is given, the form stays open: clearing the title to retype it must not bring the start screen back.
+  const given = !!(photos.length || mediaVideo || categorySlug || title || description || price)
+  useEffect(() => { if (given) setStartOpen(true) }, [given])
   if (submitted) {
     return <PostSuccess firstListing={firstListing} createdId={createdId} held={heldSlot} title={title} price={salaryPaid ? '' : price} job={salaryPaid} takesOffers={takesOffers({ negotiable, listingType })} onPostAnother={embedded ? undefined : postAnother} t={t} />
   }
@@ -2082,6 +2202,92 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     : undefined
   // A variable, not a JSX template literal (react/jsx-no-literals) — the name is the taxonomy's own.
   const subSuggestionLabel = subSuggestion ? `${t('Gợi ý', 'Suggestion')}: ${tr(subSuggestion.name, subSuggestion.nameVi)}?` : ''
+
+  /** A new post with nothing in it yet: one photo button and three shelves (post-wizard-start.tsx), until anything is given. */
+  const atStart = !edit && !embedded && !startOpen && !given
+  const openWholeForm = () => {
+    setStartOpen(true)
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-category-grid] button')?.focus({ preventScroll: true }))
+  }
+  const fillNow: FormSnap = { categorySlug, subcategorySlug, listingType, attrs, ranges, condition, brand, model, title, description }
+  // "Filled from your photo" stands while it is true and can be undone; after an edit, or another cover, the button is back.
+  const undoable = !!fillWrote && fillWrote.cover === cover && sameForm(fillNow, fillWrote.after)
+  const fillNote = !fill || !photos.length || (fill === 'done' && !undoable) || (fill === 'ask' && !askedByTap && !!categorySlug && !fillsFromPhoto(categorySlug)) ? null : (
+    <PhotoFillNote
+      state={fill}
+      onYes={() => { writePhotoFill('on'); setFill(null); setAskedByTap(false); void autofillFromPhoto(!askedByTap) }}
+      onNo={() => { writePhotoFill('off'); setFill(null); setAskedByTap(false) }}
+      onUndo={undoable ? () => { forgetPhotoFill(); putBack(fillWrote!.before); setFill(null); setFillWrote(null); setPriceFirst(false) } : undefined}
+      t={t}
+    />
+  )
+  const payAndArea = (
+    <>
+          {/* Pay. A JOB gets its Salary section here and NO Price section at all (see salaryPaid);
+              everything else keeps Price — moved verbatim to post-wizard-sections.tsx. */}
+          {salaryPaid ? (
+            salaryFacet && <SalarySection
+              range={salaryFacet.range}
+              salary={salary}
+              setSalary={(v) => setRanges((prev) => ({ ...prev, [salaryFacet.key]: v }))}
+              urgent={urgent}
+              setUrgent={setUrgent}
+              t={t}
+            />
+          ) : (
+          <PriceSection
+            mark={sectionMark('price')}
+            price={price}
+            setPrice={setPrice}
+            touch={touch}
+            errPrice={err.price}
+            priceErr={priceErr}
+            priceBand={priceBand}
+            priceUnit={priceUnit}
+            priceHeading={priceHeading}
+            priceHint={priceHint}
+            negotiable={negotiable}
+            setNegotiable={setNegotiable}
+            urgent={urgent}
+            setUrgent={setUrgent}
+            /**
+             * ⛔ AND ON A `wanted` POST, BECAUSE THE OFFER MECHANIC IS SELLER-SIDE AND THIS POSTER
+             * IS THE BUYER. "Accept offers" invites strangers to haggle DOWN a budget its author
+             * is offering to PAY, and "Bán gấp"/urgent announces a seller in a hurry on a post with
+             * nothing to sell. Both are the direction reversal this intent introduces, and both
+             * were shipped unhandled in the first cut — the comment beside LISTING_TYPES said
+             * anything reading listingType "has to account for that" and then only the price
+             * heading did. Two reviewers called that out; this is the rest of it.
+             * ⚠️ Reuses the SERVICES lever rather than adding a second one: services already sell
+             * at a stated price with no offers and no urgency, which is exactly the shape wanted.
+             */
+            fixedPriceOnly={categorySlug === 'services' || listingType === 'wanted'}
+            // A rental is not a sale in a hurry: no "Bán gấp" row (sell-13). Offers stay open.
+            // ⚠️ EXCEPT ON AN EDIT OF A RENTAL THAT IS URGENT NOW (switched on before this rule): hiding
+            // the row there left no way to end the run, since the edit resends `urgent` unchanged.
+            hideUrgent={listingType === 'rent' && !edit?.urgent}
+            // The tỷ (×1.000.000.000) chip only where a price in the billions is plausible — a car,
+            // a house, a wholesale lot, or before a category says otherwise. On a phone it was one
+            // mistap from a 1,000× price.
+            maxFactor={!categorySlug || categorySlug === 'vehicles' || categorySlug === 'property' || listingType === 'wholesale' ? 1_000_000_000 : 1_000_000}
+            t={t}
+          />
+          )}
+
+          {/* Location — moved verbatim to post-wizard-sections.tsx (AreaFilter popover
+              itself stays below, anchored to areaBtnRef) */}
+          <LocationSection
+            mark={sectionMark('location')}
+            errLocation={err.location}
+            areaLabel={areaLabel}
+            areaBtnRef={areaBtnRef}
+            setAreaOpen={setAreaOpen}
+            useMyLocation={useMyLocation}
+            locating={locating}
+            t={t}
+          />
+    </>
+  )
 
   // No bottom padding guess on the form root any more. It used to reserve a hardcoded 14rem for the
   // mobile publish bar — "coupled with nothing", in its own words, and re-guessed three times as the
@@ -2180,7 +2386,15 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         {/* ── FORM ── */}
         <div className="min-w-0 space-y-10">
           {/* Photos (+ optional video) — moved verbatim to post-wizard-sections.tsx */}
-          <MediaSection media={media} errPhoto={err.photo} minPhotos={minPhotos} aiEnabled={aiEnabled} aiBusy={aiBusy} autofillFromPhoto={autofillFromPhoto} isGuest={isGuest} categorySlug={categorySlug} subcategorySlug={subcategorySlug} t={t} mark={sectionMark('photo')} />
+{atStart && !nativeCamera
+            ? <StartPhoto addPhotos={(f) => void media.addPhotos(f)} converting={media.converting} error={err.photo} aiEnabled={aiEnabled} t={t} />
+            : <MediaSection media={media} errPhoto={err.photo} minPhotos={minPhotos} aiEnabled={aiEnabled} aiBusy={aiBusy} autofillFromPhoto={() => void autofillFromPhoto()} categorySlug={categorySlug} subcategorySlug={subcategorySlug} fillNote={fillNote} t={t} mark={sectionMark('photo')} />}
+          {atStart && <StartCategories categories={categories} onPick={(slug) => { setStartOpen(true); chooseCategory(slug) }} onMore={openWholeForm} tr={tr} t={t} />}
+
+          {priceFirst && !atStart && payAndArea}
+
+          {/* While the photo is being read, only what it cannot say is asked (price, area): these arrive answered. */}
+          {!atStart && !(fill === 'busy' && priceFirst) && <>
 
           {/* Category & type */}
           <Section id="pw-category" title={t('Danh mục', 'Category')} mark={sectionMark('category', 'subcategory', 'provider')} hint={salaryPaid ? t('Chọn đúng danh mục để ứng viên dễ tìm thấy.', 'Pick the right category so candidates find you.') : t('Chọn đúng danh mục để người mua dễ tìm thấy.', 'Pick the right category so buyers find you.')}>
@@ -2683,72 +2897,12 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
             </Section>
           )}
 
-          {/* Pay. A JOB gets its Salary section here and NO Price section at all (see salaryPaid);
-              everything else keeps Price — moved verbatim to post-wizard-sections.tsx. */}
-          {salaryPaid ? (
-            salaryFacet && <SalarySection
-              range={salaryFacet.range}
-              salary={salary}
-              setSalary={(v) => setRanges((prev) => ({ ...prev, [salaryFacet.key]: v }))}
-              urgent={urgent}
-              setUrgent={setUrgent}
-              t={t}
-            />
-          ) : (
-          <PriceSection
-            mark={sectionMark('price')}
-            price={price}
-            setPrice={setPrice}
-            touch={touch}
-            errPrice={err.price}
-            priceErr={priceErr}
-            priceBand={priceBand}
-            priceUnit={priceUnit}
-            priceHeading={priceHeading}
-            priceHint={priceHint}
-            negotiable={negotiable}
-            setNegotiable={setNegotiable}
-            urgent={urgent}
-            setUrgent={setUrgent}
-            /**
-             * ⛔ AND ON A `wanted` POST, BECAUSE THE OFFER MECHANIC IS SELLER-SIDE AND THIS POSTER
-             * IS THE BUYER. "Accept offers" invites strangers to haggle DOWN a budget its author
-             * is offering to PAY, and "Bán gấp"/urgent announces a seller in a hurry on a post with
-             * nothing to sell. Both are the direction reversal this intent introduces, and both
-             * were shipped unhandled in the first cut — the comment beside LISTING_TYPES said
-             * anything reading listingType "has to account for that" and then only the price
-             * heading did. Two reviewers called that out; this is the rest of it.
-             * ⚠️ Reuses the SERVICES lever rather than adding a second one: services already sell
-             * at a stated price with no offers and no urgency, which is exactly the shape wanted.
-             */
-            fixedPriceOnly={categorySlug === 'services' || listingType === 'wanted'}
-            // A rental is not a sale in a hurry: no "Bán gấp" row (sell-13). Offers stay open.
-            // ⚠️ EXCEPT ON AN EDIT OF A RENTAL THAT IS URGENT NOW (switched on before this rule): hiding
-            // the row there left no way to end the run, since the edit resends `urgent` unchanged.
-            hideUrgent={listingType === 'rent' && !edit?.urgent}
-            // The tỷ (×1.000.000.000) chip only where a price in the billions is plausible — a car,
-            // a house, a wholesale lot, or before a category says otherwise. On a phone it was one
-            // mistap from a 1,000× price.
-            maxFactor={!categorySlug || categorySlug === 'vehicles' || categorySlug === 'property' || listingType === 'wholesale' ? 1_000_000_000 : 1_000_000}
-            t={t}
-          />
-          )}
+          </>}
 
-          {/* Location — moved verbatim to post-wizard-sections.tsx (AreaFilter popover
-              itself stays below, anchored to areaBtnRef) */}
-          <LocationSection
-            mark={sectionMark('location')}
-            errLocation={err.location}
-            areaLabel={areaLabel}
-            areaBtnRef={areaBtnRef}
-            setAreaOpen={setAreaOpen}
-            useMyLocation={useMyLocation}
-            locating={locating}
-            t={t}
-          />
+          {!priceFirst && !atStart && payAndArea}
 
           {/* Contact — moved verbatim to post-wizard-sections.tsx */}
-          <ContactSection
+          {!atStart && <ContactSection
             mark={sectionMark('contact')}
             meLoaded={meLoaded}
             isGuest={isGuest}
@@ -2763,7 +2917,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
             audience={salaryPaid ? 'candidates' : 'buyers'}
             resumePhonePrompt={resumeNeedsPhone}
             t={t}
-          />
+          />}
 
           {error && <p role="alert" className="text-sm font-semibold text-destructive">{error}</p>}
           {error && jobTextOffForm && <p className="text-sm text-destructive">{jobTextOffForm}</p>}

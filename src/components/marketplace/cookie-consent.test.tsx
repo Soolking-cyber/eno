@@ -352,6 +352,25 @@ describe('CookieConsent — the question', () => {
     expect(bar()).not.toBeNull()
   })
 
+  it.each(['/post', '/vi/post'])('⛔ never over the post form (%s): deferred, and a card already up steps aside (owner, 2026-12-22, question 56)', async (path) => {
+    goTo(path)
+    const r = mount()
+    await advance(6_000)
+    expect(bar()).toBeNull()
+    goTo('/')
+    r.rerender(ui())
+    await advance(0)
+    expect(bar()).not.toBeNull()
+    goTo(path)
+    r.rerender(ui())
+    await advance(500)
+    expect(bar()).toBeNull()
+    goTo('/')
+    r.rerender(ui())
+    await advance(0)
+    expect(bar()).not.toBeNull()
+  })
+
   it('⛔ already up when the visitor arrives at /signin, it steps aside — and returns on the next page', async () => {
     const r = mount()
     await advance(4_000)
@@ -673,9 +692,9 @@ describe('CookieConsent — the bar', () => {
       await advance(4_000)
       await advance(400)
       expect(bar()!.hasAttribute('data-consent-joined')).toBe(true)
-      // The next page (the post flow) hides the bar in the same commit that changes the path.
+      // The next page (the import page under /post) hides the bar in the same commit that changes the path.
       nav.setAttribute('style', 'display: none')
-      goTo('/post')
+      goTo('/post/facebook')
       r.rerender(ui())
       await advance(0)
       expect(bar()!.hasAttribute('data-consent-joined')).toBe(false)

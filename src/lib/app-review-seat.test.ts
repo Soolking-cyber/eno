@@ -421,7 +421,8 @@ describe('the App Review demo thread — the listing passes the app\'s own publi
 
   it('carries the goods photo minimum in DISTINCT, same-origin seed photos that exist', () => {
     expect(LISTING.images.length).toBeGreaterThanOrEqual(minPhotosFor(LISTING.categorySlug))
-    expect(minPhotosFor(LISTING.categorySlug)).toBe(3)
+    // More than the one photo goods need since 2026-12-22: a reviewer judges a full page.
+    expect(LISTING.images.length).toBeGreaterThanOrEqual(3)
     expect(new Set(LISTING.images).size).toBe(LISTING.images.length)
     for (const p of LISTING.images) {
       expect(existsSync(join(process.cwd(), 'public', p)), p).toBe(true)

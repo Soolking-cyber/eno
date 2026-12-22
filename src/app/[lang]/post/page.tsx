@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 // Draft-first posting: ANYONE can fill the wizard (photos, AI-ready fields, price);
 // sign-in is asked at Publish, after the sunk cost — the proven marketplace pattern.
 // The server still owns safety: /api/listings, /api/upload and the AI routes are all
-// auth-gated + rate-limited, and the wizard never fires them for guests.
+// rate-limited, and the one AI call a guest may make is the photo fill, a few a day (ai-guard.ts aiGuardOrGuest).
 export default async function PostPage() {
   // Teachers are written by the teacher form, never the post wizard (NON_POSTING_CATEGORIES).
   // ⚠️ The name order is only a stable INPUT: the wizard shows them in the curated post order, unlinked

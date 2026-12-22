@@ -34,6 +34,7 @@ export function SignInCard({
   listingImage,
   sellerName,
   note,
+  publish,
   join,
   gate,
   resume,
@@ -57,6 +58,11 @@ export function SignInCard({
    * What signing in is for, when the gate is not a listing. A context line, never a title — the title stays the site's own.
    */
   note?: string
+  /**
+   * A guest pressed Publish on a finished listing (owner, 2026-12-22, hub question 55: "yes"): the window shows that listing —
+   * photo, price, title — and Google's button says what it is for. `image` is the photo on this device (a blob: address).
+   */
+  publish?: { title: string; price: string; image?: string }
   /**
    * THE JOIN PRESENTATION — the "Join eno" prompt (signup-prompt.tsx) asking a guest who has been
    * browsing for a minute. Only the dialog passes it. See `SignInPrompt` in auth-context.tsx.
@@ -136,14 +142,24 @@ export function SignInCard({
             on both editions — the edition ternary it replaced existed only because the old string named
             "eno.vn" (a template `Sign in to ${SITE_NAME}` would have skipped gen-ui-strings' literal harvest).
           */}
-          {tr('Log in or sign up', 'Đăng nhập hoặc đăng ký')}
+          {publish ? tr('Your listing is ready', 'Tin của bạn đã sẵn sàng') : tr('Log in or sign up', 'Đăng nhập hoặc đăng ký')}
         </Title>
       )}
+      {publish && !listingTitle ? (
+        <div data-sign-in-listing="" className="mt-3 flex items-center gap-3 text-left">
+          {/* A plain <img>: next/image cannot take a blob: address, and there is nothing to optimise in the seller's own file. */}
+          {publish.image && <img src={publish.image} alt="" className="size-18 shrink-0 rounded-media object-cover" />}
+          <div className="min-w-0">
+            {publish.price && <p className="text-lg font-bold text-foreground">{publish.price}</p>}
+            <p className="line-clamp-2 text-sm text-foreground">{publish.title}</p>
+          </div>
+        </div>
+      ) : null}
       {/* The generic header's context line, only when a caller supplied one. */}
       {!listingTitle && note ? (
         <p data-sign-in-note="" className="mt-1.5 text-center text-xs text-muted-foreground">{note}</p>
       ) : null}
-      <SignInForm className="mt-4" gate={gate} resume={resume} emailLead={emailLead} />
+      <SignInForm className="mt-4" gate={gate} resume={resume} emailLead={emailLead} publishing={!!publish} />
     </div>
   )
 }

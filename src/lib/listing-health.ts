@@ -68,7 +68,7 @@
 // suggestion is an opportunity, not a fault, and painting it amber is how a dashboard ends up
 // permanently yellow and permanently ignored.
 
-import { minPhotosFor } from '@/lib/publish-guard'
+import { MIN_IMAGE_ANGLES, minPhotosFor, sellsAnObject } from '@/lib/publish-guard'
 import { categoryHasBrand } from '@/lib/taxonomy'
 import { DAY_MS } from '@/lib/trust-math'
 
@@ -380,8 +380,9 @@ export type ListingHealthFacts = {
 export function conversionPhotoTarget(categorySlug: string | null | undefined): number {
   // ⚠️ AND WHERE NO PHOTO IS NEEDED TO PUBLISH (jobs: minPhotosFor is 0), NONE IS ASKED FOR HERE —
   // a target of 0 keeps both photo nudges silent for a job, which has nothing to photograph.
-  const floor = minPhotosFor(categorySlug)
-  return floor <= 1 ? floor : HEALTH.GOOD_PHOTOS
+  // ⚠️ GOODS PUBLISH WITH ONE PHOTO SINCE 2026-12-22 AND STILL WANT MORE: the test is whether there is an object to
+  // photograph (sellsAnObject), not whether the floor is one — or these tips would have gone quiet for every item.
+  return sellsAnObject(categorySlug) ? HEALTH.GOOD_PHOTOS : minPhotosFor(categorySlug)
 }
 
 /**
@@ -467,7 +468,8 @@ export function rankListingNudges(facts: ListingHealthFacts, now: Date): Listing
   const contacts = facts.conversationsInWindow
   const converting =
     views >= HEALTH.MIN_VIEWS_FOR_CONVERSION && leads === 0 && contacts === 0
-  const publishFloor = minPhotosFor(facts.categorySlug)
+  // The photo tip's own bar: three for an object, whatever publishing asks (see conversionPhotoTarget).
+  const publishFloor = sellsAnObject(facts.categorySlug) ? MIN_IMAGE_ANGLES : minPhotosFor(facts.categorySlug)
   const photoTarget = conversionPhotoTarget(facts.categorySlug)
 
   // 2. The market says the price is the reason.

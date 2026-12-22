@@ -62,6 +62,7 @@ vi.mock('@/lib/compliance/account-state', () => ({ identityGateEnforced: () => f
 vi.mock('@/lib/compliance/seller-publish-gate', () => ({ assertSellerMayPublish: async () => {}, sellerPublishDecision: async () => ({ ok: true }) }))
 vi.mock('@/lib/released-charge-gate', () => ({ releasedChargeGate: async () => null }))
 vi.mock('@/lib/publish-guard', () => ({
+  minPhotosFor: () => 0, isOnePhotoImport: () => false,
   assertPublishable: () => {},
   assertCleanTexts: () => {},
   assertCleanContactName: () => {},

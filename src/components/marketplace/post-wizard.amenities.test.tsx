@@ -221,7 +221,7 @@ describe('the post wizard — apartment amenities (2026-10-20)', () => {
       price: '9000000', negotiable: true, urgent: false, condition: '', brand: '', model: '',
       province: { code: '79', name: 'Hồ Chí Minh', nameEn: 'Ho Chi Minh City' }, ward: null, nearby: null,
     }))
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await settle()
     expect(amenitiesGroup()).not.toBeNull()
     await click(chip('Car access'))

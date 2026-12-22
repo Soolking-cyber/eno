@@ -39,6 +39,8 @@ test.describe('seller · post wizard — use my current location', () => {
   test('geolocate fills city/ward and does NOT reset to HCMC on reopen', async ({ page }) => {
     await page.goto('/post')
     await expect(page).not.toHaveURL(/\/signin/)
+    // The form starts with one photo button (2026-12-22); "More…" opens the rest.
+    await page.locator('[data-start-categories]').getByRole('button', { name: /^(More…|Khác…)$/ }).click()
 
     const locate = page.getByRole('button', { name: /Use my current location|Dùng vị trí hiện tại/i })
     await locate.scrollIntoViewIfNeeded()

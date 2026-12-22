@@ -95,7 +95,7 @@ afterEach(() => {
 describe('a hung /api/me', () => {
   it('⛔ holds a NEW post’s Publish only until the timeout, then falls back to the missing-contact path', async () => {
     vi.useFakeTimers()
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await Promise.resolve() })
     expect(publishButtons().some((b) => b.getAttribute('aria-busy') === 'true')).toBe(true)
     expect(publishButtons()[0].textContent).toContain('Loading your details…')
@@ -127,14 +127,14 @@ describe('an account switch', () => {
   it('⛔ empties A’s contact the moment B signs in — a failed or slow read for B never publishes A’s phone', async () => {
     vi.useFakeTimers()
     h.me = { user: { displayName: 'Minh Tran', phone: '0901234567', seller: { name: 'Minh Tran', phone: '0901234567' } } }
-    const r = render(<PostWizard categories={CATS} />)
+    const r = render(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await Promise.resolve(); await Promise.resolve() })
     expect(document.body.textContent).toContain('0901234567')
     expect(document.body.textContent).toContain('Minh Tran')
     // B signs in; B's /api/me never answers.
     h.auth = { user: { id: 'u2' }, profile: null, loading: false, openSignIn: () => {} }
     h.me = 'hang'
-    r.rerender(<PostWizard categories={CATS} />)
+    r.rerender(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await Promise.resolve() })
     expect(document.body.textContent).not.toContain('0901234567')
     // …and after the timeout B is asked for B's own contact — A's is gone, not merely hidden.
@@ -159,14 +159,14 @@ describe('?resume=publish after a successful publish', () => {
     // The guest presses Publish: the gate adds ?resume=publish and opens the sign-in popup.
     h.auth = { user: null, profile: null, loading: false, openSignIn: () => {} }
     h.me = { user: null }
-    const r = render(<PostWizard categories={CATS} />)
+    const r = render(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await new Promise((res) => setTimeout(res, 0)) })
     await act(async () => { publishButtons()[0].click() })
     expect(window.location.search).toBe('?resume=publish')
     // Signed in inside the popup (an email code): the account answers with a name and a phone.
     h.auth = { user: { id: 'u1' }, profile: null, loading: false, openSignIn: () => {} }
     h.me = { user: { displayName: 'Minh Tran', phone: '0901234567', seller: { name: 'Minh Tran', phone: '0901234567' } } }
-    r.rerender(<PostWizard categories={CATS} />)
+    r.rerender(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await new Promise((res) => setTimeout(res, 0)) })
     // The ORDINARY Publish button, not the banner.
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})

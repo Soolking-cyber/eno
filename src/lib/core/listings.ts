@@ -31,7 +31,7 @@ async function removeVideoIfOrphaned(url: string): Promise<void> {
   }
 }
 import { categoryHasBrand, resolveBrand, bumpBrandCount, enrichBrandLogoIfMissing } from '@/lib/brand'
-import { facetsFor, rangeFacetsFor, subcategoriesFor, typesFor, suggestSubcategory, listingMoneyFor, rentalPeriodOf, isPostableSubcategory, isPostableCategory, isTeacherSeekingPost, paysSalary, offerlessType, salaryPriceFor, salaryMFromPrice, resolveListingType, isLicenceCheckSlot, licenceCheckHold, LICENCE_CHECK_SUBCATEGORIES, subcategoryMatchesText, VISA_CATEGORY_SLUG, SUBCATEGORY_FALLBACK, servicePriceBasisOf, servicePriceBasisOfUnit, withoutInapplicablePriceBasis, withPriceBasis, servicePriceBasisApplies, detailRowLabel, storesCondition } from '@/lib/taxonomy'
+import { facetsFor, rangeFacetsFor, subcategoriesFor, typesFor, listingMoneyFor, rentalPeriodOf, isPostableSubcategory, isPostableCategory, isTeacherSeekingPost, paysSalary, offerlessType, salaryPriceFor, salaryMFromPrice, resolveListingType, isLicenceCheckSlot, licenceCheckHold, LICENCE_CHECK_SUBCATEGORIES, subcategoryMatchesText, filedSubcategory, VISA_CATEGORY_SLUG, SUBCATEGORY_FALLBACK, servicePriceBasisOf, servicePriceBasisOfUnit, withoutInapplicablePriceBasis, withPriceBasis, servicePriceBasisApplies, detailRowLabel, storesCondition } from '@/lib/taxonomy'
 import { PROVIDER_LICENCE_KEYS, checkProviderLicence, providerLicenceFromInput, providerLicenceOf, sameProviderLicence, withProviderLicence, withoutProviderLicence, type ProviderLicence } from '@/lib/provider-licence'
 import { LICENCE_HELD_NOTE, LICENCE_STAMP_CLEARED, isLicenceWhitelisted, licenceCleared, licenceClearedWhere, licenceHeldMark } from '@/lib/licence-stamp'
 import { priceUnitSuffix } from '@/lib/price-unit'
@@ -47,7 +47,7 @@ import { identityGateEnforced } from '@/lib/compliance/account-state'
 import { assertSellerMayPublish, sellerPublishDecision, type SellerPublishDecision } from '@/lib/compliance/seller-publish-gate'
 import { assertListingGuard } from '@/lib/listing-guard'
 import { homeFiledAsGoods } from '@/lib/home-rental-title'
-import { assertPublishable, assertCleanTexts, assertCleanContactName, assertEnoughAngles, isOnePhotoImport, PublishBlockedError, type IdentityBlockCode, type JobTextBlockCode, type PublishBlockCode } from '@/lib/publish-guard'
+import { assertPublishable, assertCleanTexts, assertCleanContactName, assertEnoughAngles, isOnePhotoImport, minPhotosFor, PublishBlockedError, type IdentityBlockCode, type JobTextBlockCode, type PublishBlockCode } from '@/lib/publish-guard'
 import { isHiringPost, jobTextDetail, jobTextProblem, type JobTextField } from '@/lib/job-listing'
 import { applyByDetail, applyByOf, applyByProblem, storedApplyBy } from '@/lib/apply-by'
 import { findDuplicateListing } from '@/lib/duplicate-guard'
@@ -951,6 +951,26 @@ export async function updateListingCore(
   // ⛔ A job or a Wanted ad is never negotiable, whatever the body said or the row held (a job written before the
   // salary rule, and every Wanted ad before 2026-10-26, defaulted to negotiable=true; an edit is where it is put right).
   if (noOffers && current.negotiable !== false) data.negotiable = false
+  // The subcategory this edit leaves the listing in — it must belong to the listing's (unchanged) category, and an edit may
+  // KEEP a withheld one it already has (a visa run on eno.vn), never switch INTO one. Undefined = not named, or not allowed.
+  const pickedSub = body.subcategorySlug !== undefined ? (body.subcategorySlug ? String(body.subcategorySlug).trim() : null) : undefined
+  const subcategoryEdit = pickedSub === undefined || pickedSub === null || pickedSub === current.subcategorySlug
+    || (isPostableSubcategory(current.category.slug, pickedSub, IS_MARKETPLACE) && subcategoriesFor(current.category.slug).some((s) => s.slug === pickedSub))
+    ? pickedSub : undefined
+  const subcategoryNext = subcategoryEdit === undefined ? current.subcategorySlug : subcategoryEdit
+  // A bulk-imported row has no subcategory: its words say which minimum it was published under (core/bulk.ts).
+  const filedNow = current.subcategorySlug ?? filedSubcategory(current.category.slug, null, current.title, current.description, IS_MARKETPLACE)
+  const titleNext = typeof body.title === 'string' ? body.title : current.title
+  const filedNext = subcategoryNext ?? filedSubcategory(current.category.slug, null, titleNext, typeof body.description === 'string' ? body.description : current.description, IS_MARKETPLACE)
+  const photoRule = () => ({ imported: isOnePhotoImport(current.externalId), subcategorySlug: filedNext, title: titleNext })
+  // ⛔ A MOVE INTO A SUBCATEGORY THAT ASKS FOR MORE PHOTOS IS HELD TO THEM EVEN WITH NO `images` IN THE BODY: a one-photo laptop
+  // re-filed or renamed as a phone would otherwise be the way round the phones' three (publish-guard minPhotosFor).
+  if (!Array.isArray(body.images) && (filedNext !== filedNow || titleNext !== current.title) && minPhotosFor(current.category.slug, filedNext, titleNext) > minPhotosFor(current.category.slug, filedNow, current.title)) {
+    try { assertEnoughAngles(JSON.parse(current.images || '[]') as unknown[], current.category.slug, photoRule()) } catch (e) {
+      if (e instanceof PublishBlockedError) return { ok: false, code: 400, error: e.code }
+      throw e
+    }
+  }
   if (Array.isArray(body.images)) {
     const images = (body.images as unknown[]).filter(isListingImageUrl).slice(0, 8)
     // An edit must still meet the ≥3-distinct-angles bar (a seller can't quietly strip a live
@@ -961,7 +981,7 @@ export async function updateListingCore(
     try {
       // The listing's OWN category — an edit cannot move a listing between categories,
       // so this is the same bar create used, and a 1-photo service listing stays editable.
-      assertEnoughAngles(images, current.category.slug, { imported: isOnePhotoImport(current.externalId) })
+      assertEnoughAngles(images, current.category.slug, photoRule())
       // A photo two reads refused — the new ones and (writes on only) those already on it, less this listing's overrides.
       if (opts.photoRefusal !== false) await assertNoRefusedPhotos(images, { category: current.category.slug, subcategory: current.subcategorySlug, sellerId: current.sellerId, listingId, existing: current.images })
     } catch (e) {
@@ -987,12 +1007,9 @@ export async function updateListingCore(
     }
   }
 
-  // Subcategory — must belong to the listing's (unchanged) category.
-  if (body.subcategorySlug !== undefined) {
-    const sc = body.subcategorySlug ? String(body.subcategorySlug).trim() : null
-    // An edit may KEEP a withheld subcategory the listing already has (a visa run on eno.vn), never switch INTO one.
-    const allowed = !sc || sc === current.subcategorySlug || isPostableSubcategory(current.category.slug, sc, IS_MARKETPLACE)
-    if (allowed && (!sc || subcategoriesFor(current.category.slug).some((s) => s.slug === sc))) data.subcategorySlug = sc
+  // Subcategory — checked above (`subcategoryEdit`).
+  if (subcategoryEdit !== undefined) {
+    data.subcategorySlug = subcategoryEdit
     // A move into, out of or between the licence aisles is decided in the licence block below, once every attribute
     // this edit writes is known.
   }
@@ -1709,7 +1726,7 @@ export async function createListingCore(input: {
   const releasedCharge = await releasedChargeGate(seller.ownerId, seller.id)
   const titleVi = input.imported?.titleVi ? cutText(input.imported.titleVi.trim(), 140) || null : null
   const descriptionVi = input.imported?.descriptionVi ? cutText(input.imported.descriptionVi.trim(), 5000) || null : null
-  assertPublishable({ trustTier: seller.trustTier, releasedCharge, images, texts: [title, description, titleVi, descriptionVi], categorySlug, lat, lng, district, imported: !!input.imported })
+  assertPublishable({ trustTier: seller.trustTier, releasedCharge, images, texts: [title, description, titleVi, descriptionVi], categorySlug, subcategorySlug: filedSubcategory(categorySlug, String(body.subcategorySlug || '').trim(), title, String(body.description || ''), IS_MARKETPLACE), lat, lng, district, imported: !!input.imported })
 
   // Intent + subcategory from the taxonomy. listingType must be valid for the category
   // (else its primary type); subcategory falls back to keyword-suggest.
@@ -1723,15 +1740,8 @@ export async function createListingCore(input: {
   const subs = subcategoriesFor(categorySlug).filter((s) => isPostableSubcategory(categorySlug, s.slug, IS_MARKETPLACE))
   let subcategorySlug: string | null = String(body.subcategorySlug || '').trim()
   const subcategoryPicked = subs.some((s) => s.slug === subcategorySlug)
-  if (!subcategoryPicked) {
-    // TITLE FIRST (gate, 2026-10-05): the longest keyword wins (taxonomy.ts), and a description names the extras —
-    // "Honda Vision 2022" + "kèm mũ bảo hiểm" must stay a motorbike. The description is read only when the
-    // title alone matches nothing, which is all it was ever needed for.
-    const suggested = suggestSubcategory(categorySlug, title) ?? suggestSubcategory(categorySlug, `${title} ${body.description || ''}`)
-    // The category's catch-all when it has one (SUBCATEGORY_FALLBACK: Services › Other), else its first subcategory.
-    const fallback = subs.find((s) => s.slug === SUBCATEGORY_FALLBACK[categorySlug])?.slug ?? subs[0]?.slug ?? null
-    subcategorySlug = (suggested && subs.some((s) => s.slug === suggested) ? suggested : null) || fallback
-  }
+  // None picked: filed by its words (taxonomy.ts filedSubcategory — the post form reads the same rule for its photo minimum).
+  if (!subcategoryPicked) subcategorySlug = filedSubcategory(categorySlug, null, title, String(body.description || ''), IS_MARKETPLACE)
   // ⛔ A LICENCE-AISLE SERVICE IS HELD EVEN WHEN A DIFFERENT SUBCATEGORY WAS PICKED (security review 2026-10-22, item 8).
   // The keyword guess above runs ONLY when nothing was picked, so picking e.g. services › airport-transfer and titling
   // the post "Vietnam e-Visa 90 days" skipped the licence hold entirely — publishing an unchecked visa or work-permit

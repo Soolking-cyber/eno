@@ -66,7 +66,7 @@ Start with get_shop to confirm which shop this connection acts for.
 ## Post one listing
 
 1. Take \`category_slug\` from list_categories; rooms and flats to let go under "rentals".
-2. create_listing with a title that names the item and what sets it apart, the price in VND (a job's pay as \`salary_m\`, millions a month), the \`district\`, and photos as public image URLs: 3 from different angles for most categories, 1 for a service, none for a job. Write the description in the seller's words. No phone number in the title and no contact details in the text: eno shares the shop's phone with a buyer in chat.
+2. create_listing with a title that names the item and what sets it apart, the price in VND (a job's pay as \`salary_m\`, millions a month), the \`district\`, and photos as public image URLs: 1 for most goods and services, 3 from different angles for a vehicle, phone, rental or property, none for a job. Write the description in the seller's words. No phone number in the title and no contact details in the text: eno shares the shop's phone with a buyer in chat.
    For a job, \`apply_by\` is the last day to apply (YYYY-MM-DD, Vietnam time, tomorrow to ${APPLY_BY_MAX_DAYS} days ahead): Google Jobs shows the job until that day.
 3. Read the answer: \`verified\` true means it is public now; \`held\` true means it waits for eno's licence check; otherwise eno checks it first. Give the seller its \`url\`.
 4. A refusal names its reason and creates nothing: \`photos_min\` or \`photo_required\` (add photos), \`location_required\` (add the district), \`duplicate_listing\` (update that listing instead), contact details in the text (take them out).

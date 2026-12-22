@@ -8,6 +8,9 @@ import { STROKE_DISPLAY } from '@/lib/icon-tokens'
 import { useLanguage } from '@/context/language-context'
 import { identityBlockMessage } from '@/lib/identity-block-copy'
 import { containsPhoneNumber } from '@/lib/phone'
+import { minPhotosFor } from '@/lib/publish-guard'
+import { filedSubcategory } from '@/lib/taxonomy'
+import { IS_MARKETPLACE } from '@/lib/edition'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { formatInteger, moneyLocale, parseVnd } from '@/lib/vnd'
@@ -83,8 +86,8 @@ export function BulkUploadPanel({ onDone }: { onDone?: () => void }) {
        * would have passed validation here and produced a listing with two photos instead of three,
        * which the seller only discovers by looking at 200 of them.
        *
-       * ⚠️ PHOTOS ARE COUNTED, THE CLIP IS NOT. The three-angle minimum is about photographs; a
-       * video does not substitute for one, so a row with two photos and a clip still fails.
+       * ⚠️ PHOTOS ARE COUNTED, THE CLIP IS NOT. The minimum is about photographs; a video does not
+       * substitute for one.
        */
       const tokens = mediaTokens(r.image_urls)
       const { images, video, missing } = resolveRowMedia(r.image_urls, zip)
@@ -94,8 +97,10 @@ export function BulkUploadPanel({ onDone }: { onDone?: () => void }) {
         err = zip
           ? fillTemplate(tr('Not in the ZIP: {n}', 'Không có trong ZIP: {n}'), 'Not in the ZIP: {n}', { n: String(missing.slice(0, 3).join(', ')) })
           : tr('This row names files — attach the ZIP that contains them', 'Dòng này ghi tên tệp — hãy đính kèm ZIP chứa chúng')
-      } else if (photoCount < 3) {
-        err = tr('Needs at least 3 photos (different angles)', 'Cần ít nhất 3 ảnh (các góc khác nhau)')
+      } else {
+        // The server's own minimum for the row (core/bulk.ts): one for most goods, three for a vehicle, phone, rental or home.
+        const min = minPhotosFor(slug, filedSubcategory(slug, null, title, String(r.description || ''), IS_MARKETPLACE), title)
+        if (photoCount < min) err = min === 1 ? tr('Needs at least 1 photo', 'Cần ít nhất 1 ảnh') : tr('Needs at least 3 photos (different angles)', 'Cần ít nhất 3 ảnh (các góc khác nhau)')
       }
       if (!err) return { ...r, price: String(priceNum || ''), _row: i + 1, _error: null, _images: images, _video: video }
     }

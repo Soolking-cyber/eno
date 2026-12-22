@@ -11,7 +11,7 @@ vi.mock('sharp', async (original) => {
   const real = (await original<typeof import('sharp')>()).default
   return { default: Object.assign((...a: Parameters<typeof real>) => { h.sharpCalls++; return real(...a) }, real) }
 })
-vi.mock('@/lib/ai-guard', () => ({ aiGuard: async () => ({ ok: true, profileId: 'p1' }) }))
+vi.mock('@/lib/ai-guard', () => ({ aiGuard: async () => ({ ok: true, profileId: 'p1' }), aiGuardOrGuest: async () => ({ ok: true }) }))
 vi.mock('@/lib/gemini', () => ({
   GEMINI_MODEL: 'test-model',
   getGemini: () => ({ models: { generateContent: async () => { h.modelCalls++; return { text: '{}' } } } }),

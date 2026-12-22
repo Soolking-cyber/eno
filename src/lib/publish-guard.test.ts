@@ -1,3 +1,4 @@
+import { TAXONOMY, filedSubcategory, isPostableCategory } from './taxonomy'
 import { describe, it, expect } from 'vitest'
 import { fold } from './fold'
 import { BANNED_ACCENTED, findBannedWordAccentAware, findBannedWord, assertCleanTexts, containsContactInfo, assertPublishable, assertCleanContactName, assertEnoughAngles, minPhotosFor, publicSafeName, PublishBlockedError, type PublishBlockCode } from './publish-guard'
@@ -256,8 +257,33 @@ describe('publish-guard · photo minimum by category', () => {
     }
   })
 
-  it('physical categories still need 3 DISTINCT angles', () => {
-    for (const slug of ['electronics', 'vehicles', 'property', 'fashion', 'rentals']) {
+  it('goods publish with one photo (owner, 2026-12-22, question 53)', () => {
+    for (const [slug, sub] of [['furniture-appliances', null], ['electronics', 'laptops-pcs'], ['fashion-beauty', 'bags'], ['moving-sale', null]] as const) {
+      expect(minPhotosFor(slug, sub)).toBe(1)
+      expect(blockCodeOf(() => assertPublishable({ ...goods, images: one, texts: ['Oak desk'], categorySlug: slug, subcategorySlug: sub }))).toBeNull()
+      expect(blockCodeOf(() => assertPublishable({ ...goods, images: [], texts: ['Oak desk'], categorySlug: slug, subcategorySlug: sub }))).toBe('photo_required')
+    }
+  })
+
+  it('⛔ phones keep three, also with the subcategory left blank: filed by its title, a phone is a phone', () => {
+    expect(minPhotosFor('electronics', 'phones-tablets')).toBe(3)
+    expect(minPhotosFor('electronics', null)).toBe(3)
+    expect(minPhotosFor('electronics')).toBe(3)
+    expect(minPhotosFor('electronics', filedSubcategory('electronics', '', 'iPhone 14 128GB', '', true))).toBe(3)
+    expect(minPhotosFor('electronics', filedSubcategory('electronics', '', 'MacBook Air M2 laptop', '', true))).toBe(1)
+  })
+
+  it('⛔ a title that names a phone keeps three on any goods shelf; its accessories and a monitor do not', () => {
+    for (const [slug, sub, title] of [['electronics', 'laptops-pcs', 'iPhone 15 Pro Max'], ['moving-sale', null, 'Điện thoại Samsung cũ'], ['moving-sale', null, 'Galaxy S23 boxed'], ['moving-sale', null, 'iPhone 14 Pro kèm sạc'], ['electronics', 'laptops-pcs', '(Like new) iPhone 13 with case and charger'], ['moving-sale', null, 'Samsung S23 Ultra'], ['moving-sale', null, 'MacBook + Pixel 8']] as const) {
+      expect(minPhotosFor(slug, sub, title), title).toBe(3)
+      expect(blockCodeOf(() => assertPublishable({ ...goods, images: one, categorySlug: slug, subcategorySlug: sub, texts: [title] })), title).toBe('photos_min')
+    }
+    for (const title of ['iPhone 15 case', 'Ốp lưng iPhone 13', 'Samsung monitor 27 inch']) expect(minPhotosFor('electronics', 'accessories', title), title).toBe(1)
+    expect(minPhotosFor('electronics', 'tv-monitors', 'Samsung monitor 27 inch')).toBe(1)
+  })
+
+  it('vehicles, property and rentals still need 3 DISTINCT angles', () => {
+    for (const slug of ['vehicles', 'property', 'rentals']) {
       expect(minPhotosFor(slug)).toBe(3)
       expect(blockCodeOf(() => assertPublishable({ ...goods, images: one, categorySlug: slug }))).toBe('photos_min')
     }
@@ -290,6 +316,11 @@ describe('publish-guard · photo minimum by category', () => {
     const dup = 'x-habcdef0123456789.webp'
     expect(() => assertEnoughAngles([dup, dup], 'jobs')).not.toThrow()
     expect(() => assertEnoughAngles(one, 'jobs')).not.toThrow()
+  })
+
+  it('every postable category has a minimum someone chose: a new one starts strict', () => {
+    const strict = TAXONOMY.filter((c) => isPostableCategory(c.slug) && minPhotosFor(c.slug, 'x') === 3).map((c) => c.slug)
+    expect(strict.sort()).toEqual(['property', 'rentals', 'vehicles'])
   })
 
   it('relaxing jobs relaxed NOTHING else — unknown/missing still 3, services still 1', () => {

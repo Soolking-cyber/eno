@@ -19,6 +19,19 @@ export const MIN_IMAGE_ANGLES = 3
 // it was blocking real service listings. Extra photos stay welcome, just not required.
 const SINGLE_PHOTO_CATEGORIES = new Set(['services'])
 
+// GOODS TAKE ONE PHOTO TOO (owner, 2026-12-22, hub question 53: "yes") — photos were the commonest thing missing when a
+// Publish stopped. ⛔ KEPT AT THREE: vehicles, rentals and property (not in this list) and phones (below), where a listing
+// is most often faked and the price is highest. A LIST, never "everything but": a category added to the taxonomy later
+// keeps the strict bar until someone puts it here.
+const SINGLE_PHOTO_GOODS = new Set([
+  'moving-sale', 'furniture-appliances', 'electronics', 'fashion-beauty', 'sports', 'baby-kids', 'books-stationery',
+  'hobbies-sports', 'pets', 'community-events', 'tickets-travel', 'food-drink',
+])
+/** Subcategories of the goods above that keep three. */
+const THREE_PHOTO_SUBCATEGORIES = new Set(['electronics/phones-tablets'])
+/** Goods categories with such a subcategory: with none given they answer three. */
+const NEEDS_SUBCATEGORY = new Set([...THREE_PHOTO_SUBCATEGORIES].map((k) => k.split('/')[0]))
+
 // Categories where a photo is OPTIONAL (owner, 2026-10-01: "make sure posting page is tailored to
 // post for job hiring"). A job has nothing to photograph from three sides either — and unlike a
 // service it has nothing to photograph at all: demanding "Add 3 photos" from an employer produced
@@ -29,13 +42,35 @@ const SINGLE_PHOTO_CATEGORIES = new Set(['services'])
 const PHOTO_OPTIONAL_CATEGORIES = new Set(['jobs'])
 
 /**
- * Minimum DISTINCT photos required to publish in this category — 0 (jobs), 1 (services), 3 (goods).
+ * A title that names a phone or an iPad keeps the phones' three wherever it is filed: under Laptops or Moving sale it would
+ * otherwise be the way round them. Filed under Accessories it does not count — a case or a charger names the phone it fits.
+ * ⛔ Do not add accessory words here: every such list was one title away from wrong ("iPhone 14 kèm sạc" is a phone).
+ */
+const NAMES_A_PHONE = /iphone|ipad(?![a-z])|smartphone|điện thoại|dien thoai|(?:galaxy|samsung) (?:galaxy )?(?:[saz]\d|note|fold|flip|ultra)|pixel \d|xiaomi \d|redmi|oppo (?:reno|find|a\d)/i
+const namesAPhone = (title: string): boolean => NAMES_A_PHONE.test(title.normalize('NFC'))
+
+/**
+ * Minimum DISTINCT photos required to publish — 0 (jobs), 1 (services and most goods), 3 (vehicles, rentals, property, phones).
+ * ⛔ PASS THE SUBCATEGORY: phones keep three inside Electronics, so Electronics with none given answers three. A new post
+ * with none picked passes the one it will be FILED under (taxonomy.ts filedSubcategory — the create route's own rule), so
+ * the form and the server cannot disagree and a phone with the subcategory left blank still needs three.
+ * PASS THE TITLE too: one that names a phone keeps three on any shelf (namesAPhone).
  * ⚠️ THE ONE SOURCE: the wizard's checklist, its photo hint and inline error, and the server gate
  * (assertEnoughAngles) all read it. An unknown or missing category keeps the STRICT 3-photo bar.
  */
-export function minPhotosFor(categorySlug: string | null | undefined): number {
-  if (categorySlug && PHOTO_OPTIONAL_CATEGORIES.has(categorySlug)) return 0
-  return categorySlug && SINGLE_PHOTO_CATEGORIES.has(categorySlug) ? 1 : MIN_IMAGE_ANGLES
+export function minPhotosFor(categorySlug: string | null | undefined, subcategorySlug?: string | null, title?: string | null): number {
+  if (!categorySlug) return MIN_IMAGE_ANGLES
+  if (PHOTO_OPTIONAL_CATEGORIES.has(categorySlug)) return 0
+  if (SINGLE_PHOTO_CATEGORIES.has(categorySlug)) return 1
+  if (!SINGLE_PHOTO_GOODS.has(categorySlug)) return MIN_IMAGE_ANGLES
+  if (!subcategorySlug && NEEDS_SUBCATEGORY.has(categorySlug)) return MIN_IMAGE_ANGLES
+  if (title && subcategorySlug !== 'accessories' && namesAPhone(title)) return MIN_IMAGE_ANGLES
+  return THREE_PHOTO_SUBCATEGORIES.has(`${categorySlug}/${subcategorySlug}`) ? MIN_IMAGE_ANGLES : 1
+}
+
+/** Does this category sell an object a buyer wants to see (not work, not a job)? The listing tips ask for more photos only there. */
+export function sellsAnObject(categorySlug: string | null | undefined): boolean {
+  return !categorySlug || !(PHOTO_OPTIONAL_CATEGORIES.has(categorySlug) || SINGLE_PHOTO_CATEGORIES.has(categorySlug))
 }
 
 // The single publish gate. Listings go LIVE instantly — there is NO held-for-review queue.
@@ -552,6 +587,8 @@ export function assertPublishable(input: {
   images: unknown[]
   texts: (string | null | undefined)[]
   categorySlug?: string | null
+  /** The subcategory the listing is filed under — it decides the photo minimum (minPhotosFor). */
+  subcategorySlug?: string | null
   lat?: number | null
   lng?: number | null
   district?: string | null
@@ -561,7 +598,7 @@ export function assertPublishable(input: {
   assertIdentityVerified(input.verificationStatus)
   if (input.trustTier === 'restricted' && !input.releasedCharge?.waivesRestricted) throw new PublishBlockedError('account_restricted')
   if (input.releasedCharge && input.releasedCharge.remaining <= 0) throw new PublishBlockedError('released_charge_listing_cap')
-  assertEnoughAngles(input.images, input.categorySlug, { imported: input.imported })
+  assertEnoughAngles(input.images, input.categorySlug, { imported: input.imported, subcategorySlug: input.subcategorySlug, title: input.texts?.[0] })
   assertCleanTexts(input.texts)
   assertHasLocation({ district: input.district, lat: input.lat, lng: input.lng })
 }
@@ -645,12 +682,13 @@ export const isOnePhotoImport = (externalId: string | null | undefined): boolean
  *  same photo uploaded N times still counts as one angle. Shared by CREATE and EDIT so an edit
  *  can't drop a live listing below the bar. Images are the listing's stored URLs (their dHash is
  *  in the URL); older/unhashed images fail open (counted as distinct).
- *  `categorySlug` relaxes the bar to a single photo for service categories — pass it on every
- *  path, or a service listing gets held to the physical-goods rule. `imported` (Import from Facebook, create and edit) asks for one. */
-export function assertEnoughAngles(images: unknown[], categorySlug?: string | null, opts: { imported?: boolean } = {}) {
+ *  `categorySlug` and `subcategorySlug` relax the bar to a single photo (minPhotosFor) — pass both on every
+ *  path, or the listing is held to three. `imported` (Import from Facebook, create and edit) asks for one. */
+export function assertEnoughAngles(images: unknown[], categorySlug?: string | null, opts: { imported?: boolean; subcategorySlug?: string | null; title?: string | null } = {}) {
   // ⛔ AN IMPORTED LISTING NEEDS ONE PHOTO, NOT THE CATEGORY'S THREE (owner, 2026-11-06: "3 images rule dont apply to fb import cos we couldnt
   // post it imported product with 1 image"): a Facebook listing has what its seller gave it. Still at least one.
-  const min = opts.imported ? Math.min(minPhotosFor(categorySlug), 1) : minPhotosFor(categorySlug)
+  const floor = minPhotosFor(categorySlug, opts.subcategorySlug, opts.title)
+  const min = opts.imported ? Math.min(floor, 1) : floor
   // A photo-optional category (jobs) publishes with none — and the photos it does carry are not
   // held to a distinct-angle bar, since none was required in the first place.
   if (min === 0) return

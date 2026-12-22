@@ -60,7 +60,7 @@ const base: ListingEditData = {
   condition: null, brand: 'Honda', model: 'Vision', attributes: { rentalPeriod: 'daily' }, year: null, mileageKm: null, engineL: null, engineCc: null,
   areaM2: null, salaryM: null, district: 'Quận 1', city: 'Hồ Chí Minh', lat: null, lng: null, images: [], video: null,
 }
-const html = (edit?: ListingEditData) => renderToString(<PostWizard categories={CATS} edit={edit} />)
+const html = (edit?: ListingEditData) => renderToString(<PostWizard categories={CATS} wholeForm edit={edit} />)
 
 describe('post wizard — the category grid (sell-06)', () => {
   const page = html()

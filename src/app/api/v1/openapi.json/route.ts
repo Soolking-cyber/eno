@@ -851,7 +851,7 @@ export const SPEC = {
             type: 'array',
             maxItems: 8,
             items: { type: 'string', format: 'uri' },
-            description: 'First-party image URLs from `POST /media`, in display order. Entries that are not recognised first-party URLs are dropped silently. ⚠️ Most categories require several photos of DIFFERENT angles before a listing goes live — the same photo repeated counts as one, and the exact minimum is per-category and can change, so read it from the 422 `photos_min` message rather than hardcoding a number.',
+            description: 'First-party image URLs from `POST /media`, in display order. Entries that are not recognised first-party URLs are dropped silently. ⚠️ Some categories (vehicles, phones, rentals, property) require several photos of DIFFERENT angles before a listing goes live — the same photo repeated counts as one, and the exact minimum is per-category and can change, so read it from the 422 `photos_min` message rather than hardcoding a number.',
           },
           video: { type: 'string', format: 'uri', description: 'A canonical video URL, or null to clear it. Anything else is ignored.' },
           district: { type: 'string', maxLength: 80 },

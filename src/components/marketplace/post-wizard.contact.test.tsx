@@ -61,7 +61,7 @@ function fakeFetch(url: string) {
 
 /** The wizard mounted, signed in, with /api/me's answer in. */
 async function renderWizard() {
-  render(<PostWizard categories={CATS} />)
+  render(<PostWizard categories={CATS} wholeForm />)
   await act(async () => { await Promise.resolve(); await Promise.resolve() })
 }
 const phoneInput = () => document.getElementById('pw-contactPhone') as HTMLInputElement | null

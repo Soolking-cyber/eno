@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getCurrentProfileId } from '@/lib/admin'
 import { kv, rateLimit } from '@/lib/ratelimit'
+import { clientIp } from '@/lib/client-ip'
 
 // Single gate for every paid AI endpoint (concierge, classify, rephrase, visual-search).
 // AI is LOGIN-ONLY + a hard per-account hourly cap so a bad actor (or a bot crawling the
@@ -91,6 +92,29 @@ export async function chargeAccountPhotoCheck(profileId: string): Promise<boolea
 }
 
 type Gate = { ok: true; profileId: string } | { ok: false; res: NextResponse }
+
+/**
+ * ⛔ A GUEST'S PHOTO FILL (owner, 2026-12-22, hub question 52: "for guests too … a few fills a day, so it cannot be abused").
+ * The post form is filled before sign-in, so its photo fill is the one member feature a guest may use. Its budget is its
+ * OWN, never the members' pool above: guests cannot spend a seller's fills, and the day's bill for them is capped (about
+ * $0.01 a photo × 300). Counted per internet address, and higher than one person needs because a Vietnamese mobile network
+ * puts many phones behind one. An address nobody can name (off the edge, or none) gets nothing.
+ */
+export const AI_GUEST_DAILY_LIMIT = 10
+export const AI_GUEST_GLOBAL_DAILY = 300
+async function guestMay(name: string, req: { headers: Headers }): Promise<boolean> {
+  const ip = clientIp(req)
+  if (ip === 'off-edge' || ip === 'anon') return false
+  if (!(await rateLimit(`ai-guest-${name}`, ip, AI_GUEST_DAILY_LIMIT, '1 d', { strict: true })).success) return false
+  return (await rateLimit(`ai-guest-global-${name}`, 'global', AI_GUEST_GLOBAL_DAILY, '1 d', { strict: true })).success
+}
+
+/** aiGuard for a feature a signed-out visitor may use too (guestMay); a member is held to aiGuard's own limits. */
+export async function aiGuardOrGuest(name: string, req: { headers: Headers }, hourlyLimit: number = AI_HOURLY_LIMIT): Promise<{ ok: true } | { ok: false; res: NextResponse }> {
+  if (await getCurrentProfileId()) return aiGuard(name, hourlyLimit)
+  if (await guestMay(name, req)) return { ok: true }
+  return { ok: false, res: NextResponse.json({ error: 'auth_required' }, { status: 401 }) }
+}
 
 export async function aiGuard(name: string, hourlyLimit: number = AI_HOURLY_LIMIT, opts?: { skipGlobal?: boolean }): Promise<Gate> {
   const profileId = await getCurrentProfileId()

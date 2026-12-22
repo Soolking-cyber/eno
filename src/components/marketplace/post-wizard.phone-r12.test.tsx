@@ -72,7 +72,7 @@ const phoneEdit: ListingEditData = {
   areaM2: null, salaryM: null, district: 'Quận 1', city: 'Hồ Chí Minh', lat: null, lng: null, images: [], video: null,
 }
 
-const doc = (edit?: ListingEditData) => new DOMParser().parseFromString(renderToString(<PostWizard categories={CATS} edit={edit} />), 'text/html')
+const doc = (edit?: ListingEditData) => new DOMParser().parseFromString(renderToString(<PostWizard categories={CATS} wholeForm edit={edit} />), 'text/html')
 const classes = (el: Element | null | undefined) => (el?.getAttribute('class') ?? '').split(/\s+/)
 
 function memoryStorage(): Storage {
@@ -164,7 +164,7 @@ describe('P1 — the phone task bar', () => {
   })
 
   it('a live render: Exit is still a link named "Exit" to home, and the title is the page\'s one h1', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     expect(screen.getByRole('link', { name: 'Exit' }).getAttribute('href')).toBe('/')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Create a listing')
   })
@@ -207,7 +207,7 @@ describe('P2 — option chips: one swipe row each on a phone, the pick in the se
   })
 
   it('a pick in the category grid is the selected grey at every width too, glyph in ink (so dark mode keeps it visible)', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     fireEvent.click(screen.getByRole('button', { name: /Change|Electronics/ }))
     // Picking folds the grid; "Change" reopens it with the pick showing.
     fireEvent.click(screen.getByRole('button', { name: 'Change' }))
@@ -310,16 +310,20 @@ describe('P4 — solid photo tiles and one counter line', () => {
     expect(c.getAttribute('aria-hidden')).toBe('true')
   })
 
-  it('adds "· at least N" once the category asks for photos — goods 3, services 1 — and nothing for a job', () => {
-    render(<PostWizard categories={CATS} />)
+  it('adds "· at least N" once the category asks for photos — three where three are needed, no count where one is enough, nothing for a job', () => {
+    render(<PostWizard categories={CATS} wholeForm />)
     fireEvent.click(screen.getByRole('button', { name: /Electronics/ }))
     expect(document.querySelector('[data-photo-counter]')?.textContent).toBe('0/6 photos · 0/1 video · the first is your cover · at least 3')
     cleanup()
-    render(<PostWizard categories={CATS} />)
-    fireEvent.click(screen.getByRole('button', { name: /Services/ }))
-    expect(document.querySelector('[data-photo-counter]')?.textContent).toBe('0/6 photos · 0/1 video · the first is your cover · at least 1')
+    render(<PostWizard categories={CATS} wholeForm />)
+    fireEvent.click(screen.getByRole('button', { name: /Fashion/ }))
+    expect(document.querySelector('[data-photo-counter]')?.textContent).toBe('0/6 photos · 0/1 video · the first is your cover')
     cleanup()
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
+    fireEvent.click(screen.getByRole('button', { name: /Services/ }))
+    expect(document.querySelector('[data-photo-counter]')?.textContent).toBe('0/6 photos · 0/1 video · the first is your cover')
+    cleanup()
+    render(<PostWizard categories={CATS} wholeForm />)
     fireEvent.click(screen.getByRole('button', { name: /Jobs/ }))
     expect(document.querySelector('[data-photo-counter]')?.textContent).toBe('0/6 photos · 0/1 video · the first is your cover')
   })
@@ -341,12 +345,12 @@ describe('P4 — solid photo tiles and one counter line', () => {
   it('⛔ the phone drops the unmeasured "far more views" claim (P4); from sm up and in the apps the hint is as it was', () => {
     const phoneCopy = () => document.querySelector('#pw-photo-hint > span')?.textContent?.trim()
     const sectionHint = () => [...document.querySelectorAll('#pw-photo p')].find((p) => p.id !== 'pw-photo-hint' && !p.hasAttribute('data-photo-counter') && /cover/i.test(p.textContent ?? ''))?.textContent
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     fireEvent.click(screen.getByRole('button', { name: /Electronics/ }))
     expect(phoneCopy()).toBe('At least 3 photos from different angles, up to 6. The first is your cover.')
     expect(sectionHint()).toBe('At least 3 photos from different angles, up to 6. The first is your cover. Listings with more photos get far more views.')
     cleanup()
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     fireEvent.click(screen.getByRole('button', { name: /Services/ }))
     expect(phoneCopy()).toBe('One photo is enough, up to 6. The first is your cover. More are optional.')
     expect(sectionHint()).toContain('far more views')
@@ -397,7 +401,7 @@ describe('P4 — solid photo tiles and one counter line', () => {
 
 describe('P5 — the copy diet', () => {
   it('"Needed" is hidden on a phone; the ✓ is not', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     const mark = () => screen.getByRole('heading', { level: 2, name: 'Category' }).parentElement!
     const needed = [...mark().querySelectorAll('span')].find((s) => s.textContent === 'Needed' && !s.children.length)!
     expect(classes(needed)).toContain('post-bar:hidden')
@@ -407,7 +411,7 @@ describe('P5 — the copy diet', () => {
   })
 
   it('Negotiable / Fixed price is a 44px segmented track on a phone, labels only — still two working toggles', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     const group = screen.getByRole('group', { name: 'Price type' })
     expect(classes(group)).toEqual(expect.arrayContaining(['post-bar:h-11', 'post-bar:max-w-none', 'post-bar:gap-0', 'post-bar:rounded-xl', 'post-bar:bg-tint', 'post-bar:p-1']))
     const [neg, fixed] = [...group.querySelectorAll('button')]
@@ -436,7 +440,7 @@ describe('P5 — the copy diet', () => {
   })
 
   it('the Urgent hint is "Highlighted for 7 days." on a phone; the long one from sm up; the switch is described by the hint', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     const hint = document.getElementById('pw-urgent-hint')!
     const [long, short] = [...hint.querySelectorAll('span')]
     expect(long.textContent).toBe('Highlighted for 7 days — sell fast, open to offers')
@@ -448,7 +452,7 @@ describe('P5 — the copy diet', () => {
   })
 
   it('a job\'s Urgent hiring row takes the same one-line hint', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     fireEvent.click(screen.getByRole('button', { name: /Jobs/ }))
     const short = [...document.getElementById('pw-urgent-hint')!.querySelectorAll('span')][1]
     expect(short.textContent).toBe('Highlighted for 7 days.')
@@ -457,7 +461,7 @@ describe('P5 — the copy diet', () => {
   it('a guest\'s Contact is said once on a phone, in one 13px muted line with no em dash', async () => {
     // a guest's /api/me answers { user: null } — then the Contact section renders its guest copy
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).startsWith('/api/me') ? { ok: true, json: async () => ({ user: null }) } : new Promise(() => {}))))
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await new Promise((r) => setTimeout(r, 0)) })
     const line = document.querySelector('#pw-contact [data-phone-hint]')!
     expect(line.textContent).toBe('Sign in when you publish. Your number stays private until you reply.')
@@ -473,7 +477,7 @@ describe('P5 — the copy diet', () => {
   it('⛔ the guest line sits where every section hint does: in the heading block, mt-0.5 under the h2 (as Category\'s)', async () => {
     // In the section body it sat under Section's space-y-3, 12px below the heading; the stills put it 2px under it.
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).startsWith('/api/me') ? { ok: true, json: async () => ({ user: null }) } : new Promise(() => {}))))
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await new Promise((r) => setTimeout(r, 0)) })
     const line = document.querySelector('#pw-contact [data-phone-hint]')!
     const heading = screen.getByRole('heading', { level: 2, name: 'Contact' })
@@ -490,7 +494,7 @@ describe('P5 — the copy diet', () => {
     // The apps (html.native) never match post-bar: they show the subtitle and never the line. A phone browser shows the
     // line and never the subtitle; sm up, the subtitle. A `max-sm` on either side would show both in the apps.
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).startsWith('/api/me') ? { ok: true, json: async () => ({ user: null }) } : new Promise(() => {}))))
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await new Promise((r) => setTimeout(r, 0)) })
     const sub = [...document.querySelectorAll('p')].find((p) => p.textContent?.startsWith('Fill in the sections below'))!
     expect(sub.textContent).toContain('sign-in comes last')
@@ -517,7 +521,7 @@ describe('P8 — filled, borderless fields; full-width price; counters under the
     expect(merged).toContain('post-bar:focus:ring-destructive/60')
     expect(merged).not.toContain('post-bar:focus:ring-brand')
     expect(PHONE_FIELD_LINE).toBe(`${PHONE_FIELD} post-bar:h-13`)
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     // ⛔ the landmine: the title's id stays exactly pw-title, on the <input> itself, and its label still names it
     const title = document.getElementById('pw-title')!
     expect(title.tagName).toBe('INPUT')
@@ -532,7 +536,7 @@ describe('P8 — filled, borderless fields; full-width price; counters under the
   })
 
   it('the title counter sits under the field, right-aligned at 13px, on a phone; the label row keeps only the label', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     const title = document.getElementById('pw-title')!
     const root = title.closest('[class*="post-bar:grid"]')!
     expect(classes(root)).toEqual(expect.arrayContaining(['post-bar:grid', 'post-bar:grid-cols-[minmax(0,1fr)_auto]', 'post-bar:gap-x-3']))
@@ -545,7 +549,7 @@ describe('P8 — filled, borderless fields; full-width price; counters under the
   })
 
   it('the description: hint and counter share the row under the field', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     const field = document.getElementById('pw-description')!
     const count = [...field.querySelectorAll('span')].find((s) => s.textContent?.startsWith('Min. 20 characters'))!
     expect(classes(count)).toEqual(expect.arrayContaining(['post-bar:row-start-3', 'post-bar:col-start-2']))
@@ -565,7 +569,7 @@ describe('P8 — filled, borderless fields; full-width price; counters under the
     h.auth.user = { id: 'u1' }
     // an account with no name and no phone: both fields render as inputs
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).startsWith('/api/me') ? { ok: true, json: async () => ({ user: { id: 'u1' }, profile: { name: '', phone: '' } }) } : new Promise(() => {}))))
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await act(async () => { await new Promise((r) => setTimeout(r, 0)) })
     const name = screen.queryByLabelText('Your name')
     const phone = document.getElementById('pw-contactPhone')
@@ -578,7 +582,7 @@ describe('P8 — filled, borderless fields; full-width price; counters under the
 
 describe('parity — every control a guest had on /post is still there', () => {
   it('Exit, the category grid, photos + video inputs, title, description, price + its unit chips, price type, Urgent, area, locate, Publish', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     expect(screen.getByRole('link', { name: 'Exit' })).toBeTruthy()
     for (const c of ['Electronics', 'Rentals', 'Jobs', 'Services', 'More…']) expect(screen.getByRole('button', { name: new RegExp(c) })).toBeTruthy()
     expect(document.querySelectorAll('#pw-photo input[type="file"]')).toHaveLength(2)
@@ -595,7 +599,7 @@ describe('parity — every control a guest had on /post is still there', () => {
   })
 
   it('⛔ a rentable sale category keeps its For sale / For rent radios as they were, but the pick is ui/segmented\'s white pill, not blue (owner 2026-11-17, "Grey everywhere" → /post "Yes, follow it")', () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     fireEvent.click(screen.getByRole('button', { name: /Vehicles/ }))
     const group = screen.getByRole('radiogroup', { name: 'For sale or for rent?' })
     expect(group.getAttribute('class')).toBe('inline-flex rounded-xl bg-tint p-1')

@@ -201,7 +201,7 @@ for (const edition of ['marketplace', 'services'] as const) {
     it('a NEW pick in either aisle: the note in that aisle’s words, then both fields — Legal & permits names no visa', async () => {
       window.history.replaceState(null, '', '/post?category=services')
       const PostWizard = await wizardFor(edition)
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await click(chip('e-Visa'))
       expect(text()).toContain(VISA_NOTE)
@@ -213,7 +213,7 @@ for (const edition of ['marketplace', 'services'] as const) {
       expect(text()).toContain(`Exactly as on the licence, e.g. ${VISA_NO}. Shown on your listing.`)
       cleanup()
 
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await click(chip('Legal & permits'))
       const note = document.getElementById('pw-evisa')!
@@ -339,7 +339,7 @@ for (const edition of ['marketplace', 'services'] as const) {
       // A new post: the photo reads as e-Visa — not picked, no fields.
       window.history.replaceState(null, '', '/post?category=services')
       h.classify = { categorySlug: 'services', subcategorySlug: 'visa-legal', attributes: values('AI GUESS CO', VISA_NO) }
-      let r = render(<PostWizard categories={CATS} />)
+      let r = render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await addPhoto(r.container)
       expect(chip('e-Visa').getAttribute('aria-pressed')).toBe('false')
@@ -360,13 +360,13 @@ for (const edition of ['marketplace', 'services'] as const) {
     it('a draft from BEFORE the licence aisles (no v:2) gives up its aisle pick; a v:2 draft keeps it, values and all', async () => {
       const PostWizard = await wizardFor(edition)
       draft({ v: undefined, subcategorySlug: 'legal-permits', title: 'Notary and translation', attrs: { priceBasis: 'one-time', ...values(NAME, LEGAL_NO) } })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       expect(chip('Legal & permits').getAttribute('aria-pressed')).toBe('false')
       expect(nameInput()).toBeNull()
       cleanup()
       draft({ subcategorySlug: 'legal-permits', title: 'Notary and translation', attrs: { priceBasis: 'one-time', ...values(NAME, LEGAL_NO) } })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       expect(text()).toContain('Services › Legal & permits')
       expect(nameInput()?.value).toBe(NAME)
@@ -376,7 +376,7 @@ for (const edition of ['marketplace', 'services'] as const) {
     it('a Wanted post is offered neither aisle, and an aisle picked before the switch is dropped', async () => {
       window.history.replaceState(null, '', '/post?category=services')
       const PostWizard = await wizardFor(edition)
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await click(chip('e-Visa'))
       expect(nameInput()).toBeTruthy()
@@ -394,7 +394,7 @@ for (const edition of ['marketplace', 'services'] as const) {
       h.sellerId = 'b6b7b817-6af9-4d37-a762-cf54f6ec74e6'
       h.save = { ok: true, body: { id: 'n1', verified: true } }
       draft({ subcategorySlug: 'visa-legal', title: 'Vietnam e-visa, 3 days', attrs: {} })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       expect(document.getElementById('pw-providerLegalName')).toBeNull()
       expect(document.getElementById('pw-providerLicenceNo')).toBeNull()
@@ -420,7 +420,7 @@ for (const edition of ['marketplace', 'services'] as const) {
       const PostWizard = await wizardFor(edition)
       h.save = { ok: true, body: { id: 'n1', verified: false, held: true } }
       draft({ subcategorySlug: 'legal-permits', title: 'Work permit renewal help', attrs: { priceBasis: 'one-time', ...values(NAME, LEGAL_NO) } })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await publish()
       expect(saves()[0]).toMatchObject({ method: 'POST', body: { subcategorySlug: 'legal-permits', attributes: { priceBasis: 'one-time', ...values(NAME, LEGAL_NO) } } })
@@ -432,7 +432,7 @@ for (const edition of ['marketplace', 'services'] as const) {
       expect(beacon.post).not.toHaveBeenCalled()
       cleanup()
       draft({ subcategorySlug: 'visa-legal', title: 'Vietnam e-visa, 3 days', attrs: values(NAME, VISA_NO) })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await publish()
       expect(text()).toContain('e-Visa listings go live after eno’s team has checked the provider’s licence.')
@@ -445,7 +445,7 @@ for (const edition of ['marketplace', 'services'] as const) {
       h.save = { ok: true, body: { id: 'n1', verified: false } }
       // Outside both aisles — the very case whose held screen fell back to e-Visa's words (post-wizard.tsx heldAisle).
       draft({ title: 'Deep cleaning, 3 hours', attrs: { priceBasis: 'hourly', serviceLocation: 'at-customer' } })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await publish()
       expect(saves()).toHaveLength(1)
@@ -550,7 +550,7 @@ for (const edition of ['marketplace', 'services'] as const) {
     it('⛔ R3: a Services post whose WORDS file it in an aisle is never sent unpicked — it waits for the seller’s pick, then the values', async () => {
       const PostWizard = await wizardFor(edition)
       draft({ title: 'Vietnam e-visa, 1 hour', description: 'Fast applications for every nationality, done online with you.' })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       expect(text()).toContain('Pick a subcategory') // a step, before anything is pressed
       await publish()
@@ -573,7 +573,7 @@ for (const edition of ['marketplace', 'services'] as const) {
     it('R3: the Legal & permits words get their own hint; a Wanted post and a post that reads as no aisle go as before', async () => {
       const PostWizard = await wizardFor(edition)
       draft({ title: 'Work permit renewal help', description: 'Renewals and first applications, with the documents checked.' })
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       await publish()
       expect(saves()).toHaveLength(0)
@@ -587,7 +587,7 @@ for (const edition of ['marketplace', 'services'] as const) {
       ]) {
         h.sent = []
         draft(over)
-        render(<PostWizard categories={CATS} />)
+        render(<PostWizard categories={CATS} wholeForm />)
         await settle()
         await publish()
         expect(saves(), over.title).toHaveLength(1)

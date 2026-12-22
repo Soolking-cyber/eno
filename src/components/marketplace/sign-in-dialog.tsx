@@ -20,6 +20,8 @@ type Props = {
   sellerName?: string
   /** A context line for a gate that is not a listing (see SignInContext.note). */
   note?: string
+  /** The finished listing a guest is publishing (see SignInContext.publish). */
+  publish?: { title: string; price: string; image?: string }
   /** The "Join eno" prompt's join presentation (see SignInContext.prompt). */
   prompt?: SignInPrompt
   /** Which gate opened it (UX3 J1's per-gate counters) — auth-context classifies it. */
@@ -73,7 +75,7 @@ const JOIN_FRAME = [
  * "Continue with email or phone", both of which only opened this dialog — a whole extra tap and a
  * second decision in front of a visitor who had already decided.
  */
-export function SignInDialog({ open, onOpenChange, listingTitle, listingImage, sellerName, note, prompt, gate, resume, emailLead, finalFocus }: Props) {
+export function SignInDialog({ open, onOpenChange, listingTitle, listingImage, sellerName, note, publish, prompt, gate, resume, emailLead, finalFocus }: Props) {
   // A new prompt object is a new ask (signup-prompt.tsx builds one per ask) — a fresh key per ask.
   const askKey = useMemo(() => (prompt ? `ask-${Math.random().toString(36).slice(2)}` : 'none'), [prompt])
   // Whether the join presentation acts on presses yet. Starts false and drops back on every close, so
@@ -148,6 +150,7 @@ export function SignInDialog({ open, onOpenChange, listingTitle, listingImage, s
           listingImage={listingImage}
           sellerName={sellerName}
           note={note}
+          publish={publish}
           gate={gate}
           resume={resume}
           emailLead={emailLead}

@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import { Type } from '@google/genai'
 import { getGemini } from '@/lib/gemini'
 import { BACKGROUND_MODEL, quickThinking } from '@/lib/gemini-model'
-import { aiGuard } from '@/lib/ai-guard'
+import { aiGuardOrGuest } from '@/lib/ai-guard'
 import { TAXONOMY, isPostableCategory } from '@/lib/taxonomy'
 import { containsPhoneNumber } from '@/lib/phone'
 import { categoryHasBrand } from '@/lib/brand'
@@ -15,15 +15,19 @@ export const dynamic = 'force-dynamic'
 const MAX_BYTES = 12 * 1024 * 1024
 
 // Compact taxonomy the model picks from (slugs are the contract; names give context).
-const TAXONOMY_TEXT = TAXONOMY.filter((c) => isPostableCategory(c.slug)).map((c) =>
+// ⛔ WITHOUT MOVING SALE: a photo shows an item, never why it is sold, and with that shelf on offer the model filed an angle
+// grinder there (measured 2026-12-22). A seller who is moving picks it.
+const PHOTO_CATEGORIES = TAXONOMY.filter((c) => isPostableCategory(c.slug) && c.slug !== 'moving-sale')
+const TAXONOMY_TEXT = PHOTO_CATEGORIES.map((c) =>
   `- ${c.slug} (${c.name}) [types: ${c.types.join(', ')}] subcategories: ${c.subcategories.map((s) => `${s.slug}(${s.name})`).join(', ') || 'none'}`,
 ).join('\n')
 
 // AI autofill: classify a product PHOTO into the listing taxonomy + suggest a title.
 // Output is validated against the taxonomy server-side, so a bad model response can
-// never put an invalid category/slug on a listing. Auth-gated + rate-limited.
+// never put an invalid category/slug on a listing. Rate-limited; a guest may use it a few times a day (aiGuardOrGuest).
 //
-// ⚠️ WS6 — NOT MIGRATED. Three blockers; the first is shared by the three DIRECT-Gemini routes
+// ⚠️ WS6 — NOT MIGRATED. Three blockers; the first is shared by the three routes that call getGemini() themselves
+// (getGemini() answers from Claude first and Gemini as backup — src/lib/ai/claude-first.ts)
 // (classify, rephrase, visual-search) and is the reason none of those can take the wrapper
 // (WS6 audit, 2026-08-06). ⚠️ NOT by `/api/ai/concierge`, which is the fourth member of this
 // directory and does NOT call getGemini() before auth — its model call sits inside `understand()`,
@@ -48,7 +52,7 @@ export async function POST(req: NextRequest) {
   const ai = getGemini()
   if (!ai) return NextResponse.json({ error: 'ai_unavailable' }, { status: 503 })
 
-  const gate = await aiGuard('classify', 40) // post-wizard authoring — sellers classify many photos
+  const gate = await aiGuardOrGuest('classify', req, 40) // post-wizard authoring — sellers classify many photos
   if (!gate.ok) return gate.res
 
   const form = await req.formData()
@@ -89,6 +93,7 @@ First decide "productClear": true if there is one clear, identifiable product th
 
 When productClear is true, pick the single best category + subcategory from THIS taxonomy (use the exact slugs):
 ${TAXONOMY_TEXT}
+Pick the subcategory first, by what the item IS, then its own category. Appliances of any size, shop and vending machines are furniture-appliances/white-goods; tools, hardware and cleaning things are furniture-appliances/household-supplies; anything worn is fashion-beauty unless it is sportswear. "accessories" in electronics is only for something that goes with a device.
 
 Then fill:
 - "listingType": one of the category's listed types; default "sell".
@@ -157,7 +162,12 @@ Return ONLY JSON.`
   }
 
   // Validate against the taxonomy — never trust the model's slugs blindly.
-  const cat = TAXONOMY.find((c) => c.slug === parsed.category && isPostableCategory(c.slug))
+  // The subcategory names the item more exactly than the category does, so when the two disagree and only ONE category has
+  // that subcategory, it decides (a vending machine came back as electronics + white-goods, measured 2026-12-22).
+  const named = PHOTO_CATEGORIES.find((c) => c.slug === parsed.category)
+  // ⚠️ Not on a name any shelf could use ("accessories", "supplies"): a belt filed fashion-beauty/accessories stays fashion.
+  const owners = ['accessories', 'supplies'].includes(parsed.subcategory ?? '') ? [] : PHOTO_CATEGORIES.filter((c) => c.subcategories.some((s) => s.slug === parsed.subcategory))
+  const cat = named && owners.includes(named) ? named : owners.length === 1 ? owners[0] : named
   if (!cat) return NextResponse.json({ categorySlug: null, subcategorySlug: null, listingType: null, condition: null, title: null, brand: null, description: null })
   const sub = cat.subcategories.find((s) => s.slug === parsed.subcategory)
   const listingType = cat.types.includes(parsed.listingType as never) ? parsed.listingType : 'sell'

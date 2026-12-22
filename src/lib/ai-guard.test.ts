@@ -11,10 +11,12 @@ const h = vi.hoisted(() => ({
   calls: [] as Array<[string, string, number]>,
   kv: new Map<string, number>(),
   kvDown: false,
+  profile: 'p1' as string | null,
 }))
 
 vi.mock('next/server', () => ({ NextResponse: { json: (body: unknown, init?: { status?: number }) => ({ body, status: init?.status ?? 200 }) } }))
-vi.mock('@/lib/admin', () => ({ getCurrentProfileId: async () => 'p1' }))
+vi.mock('@/lib/admin', () => ({ getCurrentProfileId: async () => h.profile }))
+vi.mock('@/lib/client-ip', () => ({ clientIp: (r: { headers: Headers }) => r.headers.get('x-ip') ?? 'anon' }))
 vi.mock('@/lib/ratelimit', () => ({
   rateLimit: async (name: string, key: string, limit: number) => { h.calls.push([name, key, limit]); return { success: !h.deny.has(name) } },
   kv: {
@@ -24,12 +26,40 @@ vi.mock('@/lib/ratelimit', () => ({
 }))
 
 const {
-  aiGuard, chargeAiGlobal, chargeAiTeacherReserve, chargeAiPhotoCheck, chargeAccountPhotoCheck, photoLaneOpen,
+  aiGuard, aiGuardOrGuest, AI_GUEST_DAILY_LIMIT, AI_GUEST_GLOBAL_DAILY, chargeAiGlobal, chargeAiTeacherReserve, chargeAiPhotoCheck, chargeAccountPhotoCheck, photoLaneOpen,
   AI_GLOBAL_DAILY_LIMIT, AI_TEACHER_RESERVE_DAILY, AI_FEATURE_DAILY_SHARE, AI_ACCOUNT_DAILY_LIMIT, AI_LISTING_PHOTO_LANES, AI_LISTING_PHOTO_DAILY,
   AI_LISTING_PHOTO_ACCOUNT,
 } = await import('./ai-guard')
 
-beforeEach(() => { h.deny.clear(); h.calls = []; h.kv.clear(); h.kvDown = false })
+beforeEach(() => { h.deny.clear(); h.calls = []; h.kv.clear(); h.kvDown = false; h.profile = 'p1' })
+
+describe('a guest’s photo fill (owner, 2026-12-22, question 52)', () => {
+  const from = (ip?: string) => ({ headers: new Headers(ip ? { 'x-ip': ip } : {}) })
+
+  it('a member is held to the member limits, unchanged', async () => {
+    expect((await aiGuardOrGuest('classify', from('1.2.3.4'), 40)).ok).toBe(true)
+    expect(h.calls.map(([n]) => n)).toEqual(['ai-classify', 'ai-classify-day', 'ai-global-classify', 'ai-global'])
+  })
+
+  it('⛔ a guest spends only the guests’ own budget, never the sellers’ pool', async () => {
+    h.profile = null
+    expect((await aiGuardOrGuest('classify', from('1.2.3.4'), 40)).ok).toBe(true)
+    expect(h.calls).toEqual([['ai-guest-classify', '1.2.3.4', AI_GUEST_DAILY_LIMIT], ['ai-guest-global-classify', 'global', AI_GUEST_GLOBAL_DAILY]])
+  })
+
+  it.each(['ai-guest-classify', 'ai-guest-global-classify'])('past %s a guest is asked to sign in', async (spent) => {
+    h.profile = null
+    h.deny.add(spent)
+    const g = await aiGuardOrGuest('classify', from('1.2.3.4'), 40)
+    expect(g.ok ? null : (g.res as unknown as { status: number; body: unknown })).toMatchObject({ status: 401, body: { error: 'auth_required' } })
+  })
+
+  it.each([undefined, 'off-edge'])('⛔ an address nobody can name (%s) gets nothing, and charges nothing', async (ip) => {
+    h.profile = null
+    expect((await aiGuardOrGuest('classify', from(ip), 40)).ok).toBe(false)
+    expect(h.calls).toEqual([])
+  })
+})
 
 describe('ai-guard budgets (item 19)', () => {
   it('keeps the total daily ceiling at 2,000: 1,500 shared + 500 reserved for teachers', () => {

@@ -296,7 +296,7 @@ const LISTING_SUMMARY_OUT = z.strictObject({
   district: LISTING_OUT.shape.district,
   city: LISTING_OUT.shape.city,
   cover: z.string().nullable().describe('Its first photo as a full URL, the one buyers see first; show it as the listing\'s picture. null when it has none'),
-  photos: z.number().describe('How many photos the listing has; most categories need 3 to be published, and get_listing returns every photo URL in display order'),
+  photos: z.number().describe('How many photos the listing has; vehicles, phones, rentals and property need 3 to be published, other goods 1, and get_listing returns every photo URL in display order'),
   categorySlug: z.string().describe('Its category slug, as create_listing takes it; get_listing gives the category\'s name too'),
   postedAt: LISTING_OUT.shape.postedAt,
   views: LISTING_OUT.shape.views,
@@ -532,7 +532,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'create_listing',
     title: 'Create marketplace listing',
-    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job. It is a classified ad: eno takes no payment for it, and buyers contact and pay the shop directly.\n\nGive a category, a title, the price (a job\'s pay goes in `salary_m`) and the district. Photos: most categories need 3 of different angles, services 1, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; text longer than the page shows is shortened, not refused. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
+    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job. It is a classified ad: eno takes no payment for it, and buyers contact and pay the shop directly.\n\nGive a category, a title, the price (a job\'s pay goes in `salary_m`) and the district. Photos: most goods and services need 1, vehicles, phones, rentals and property 3 of different angles, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; text longer than the page shows is shortened, not refused. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ listing: CREATED_OUT }).describe('The new listing\'s id and whether it is public yet'),

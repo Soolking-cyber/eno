@@ -2323,6 +2323,21 @@ export function suggestSubcategory(categorySlug: string, text: string): string |
 }
 
 /**
+ * The subcategory a NEW post is filed under: the one picked, else what its title reads as, else what the title and
+ * description read as, else the category's catch-all, else its first. The create route files by it (core/listings.ts) and the
+ * post form asks it for the photo minimum (publish-guard minPhotosFor), so both answer alike.
+ * TITLE FIRST (gate, 2026-10-05): the longest keyword wins, and a description names the extras — "Honda Vision 2022" +
+ * "kèm mũ bảo hiểm" must stay a motorbike. The description is read only when the title alone matches nothing.
+ */
+export function filedSubcategory(categorySlug: string, picked: string | null | undefined, title: string, description: string, marketplace: boolean): string | null {
+  const subs = subcategoriesFor(categorySlug).filter((s) => isPostableSubcategory(categorySlug, s.slug, marketplace))
+  if (picked && subs.some((s) => s.slug === picked)) return picked
+  const suggested = suggestSubcategory(categorySlug, title) ?? suggestSubcategory(categorySlug, `${title} ${description}`)
+  if (suggested && subs.some((s) => s.slug === suggested)) return suggested
+  return subs.find((s) => s.slug === SUBCATEGORY_FALLBACK[categorySlug])?.slug ?? subs[0]?.slug ?? null
+}
+
+/**
  * Does one subcategory's OWN keyword list match the text (whole words, as above)? The post wizard offers no
  * suggestion while the subcategory the seller chose already matches the title (N11): "Tủ lạnh Toshiba" filed
  * under Điện máy is filed right, and a nudge elsewhere would only second-guess a correct pick.

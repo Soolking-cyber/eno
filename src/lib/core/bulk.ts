@@ -2,6 +2,7 @@ import 'server-only'
 import { after } from 'next/server'
 import { db } from '@/lib/db'
 import { containsPhoneNumber } from '@/lib/phone'
+import { IS_MARKETPLACE } from '@/lib/edition'
 import { containsContactInfo, findBannedWord, minPhotosFor, type IdentityBlockCode, type PublishBlockCode } from '@/lib/publish-guard'
 import { countDistinctAngles } from '@/lib/image-hash-url'
 import { buildSearchText, fold } from '@/lib/fold'
@@ -24,7 +25,7 @@ import { photoPassById } from '@/lib/listing-photo-pass'
 import { storeListingImage, IMG_MAX_BYTES } from '@/lib/core/media'
 import { browseRankScore } from '@/lib/ranking'
 import { parseVnd } from '@/lib/vnd'
-import { isPostableCategory, LICENCE_CHECK_SUBCATEGORIES, paysSalary, resolveListingType, salaryMFromPrice, salaryPriceFor, storesCondition, subcategoriesFor, subcategoryMatchesText, VISA_CATEGORY_SLUG } from '@/lib/taxonomy'
+import { filedSubcategory, isPostableCategory, LICENCE_CHECK_SUBCATEGORIES, paysSalary, resolveListingType, salaryMFromPrice, salaryPriceFor, storesCondition, subcategoriesFor, subcategoryMatchesText, VISA_CATEGORY_SLUG } from '@/lib/taxonomy'
 import { isHiringPost, JOB_TEXT_REFUSAL, jobTextProblem } from '@/lib/job-listing'
 import { sellerPublishDecision, type SellerPublishDecision } from '@/lib/compliance/seller-publish-gate'
 import { cutText } from '@/lib/feed-text'
@@ -365,11 +366,12 @@ export async function bulkImportCore(
         if (h) { hosted.push(h); fresh.push(h) }
       }
 
-      // Same bar as the wizard/API, INCLUDING the per-category minimum — service rows need
-      // one photo, goods need 3 different angles (re-hosted images carry their dHash in the
+      // Same bar as the wizard/API, INCLUDING the per-category minimum — services and most goods need
+      // one photo, vehicles, phones, rentals and property 3 different angles (re-hosted images carry their dHash in the
       // URL, so the same photo repeated counts once). Importing services through this path
       // would otherwise be held to a stricter rule than posting them in the wizard.
-      const minPhotos = minPhotosFor(categorySlug)
+      // Rows are stored with no subcategory, so the title says which one's minimum applies (phones keep three).
+      const minPhotos = minPhotosFor(categorySlug, filedSubcategory(categorySlug, null, title, String(r.description || ''), IS_MARKETPLACE), title)
       if (countDistinctAngles(hosted) < minPhotos) {
         await discardRehostedImages(fresh) // refused before any write: nothing will ever hold them
         results.push({

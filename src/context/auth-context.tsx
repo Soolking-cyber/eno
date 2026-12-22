@@ -87,6 +87,8 @@ export type SignInContext = {
    * the title; with a listing in hand it replaces the generic "Free · takes 20 seconds" line.
    */
   note?: string
+  /** The post form's own Publish: the finished listing, shown in the window (SignInCard `publish`). */
+  publish?: { title: string; price: string; image?: string }
   /**
    * Closed by the visitor WITHOUT signing in — the ×, Esc or the backdrop (the dialog's own
    * onOpenChange). Never on a successful sign-in: that closes the dialog from onAuthStateChange, which
@@ -975,6 +977,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           listingImage={signInCtx?.listingImage}
           sellerName={signInCtx?.sellerName}
           note={signInCtx?.note}
+          publish={signInCtx?.publish}
           prompt={signInCtx?.prompt}
           gate={signInCtx?.gate}
           resume={signInCtx?.resume ?? null}

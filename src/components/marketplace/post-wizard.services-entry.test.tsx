@@ -99,7 +99,7 @@ describe('the post wizard — ways in for a provider', () => {
   it('/post?category=services opens on Services: its intents and aisles are offered', async () => {
     window.history.replaceState(null, '', '/post?category=services')
     const PostWizard = await wizardFor('marketplace')
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await settle()
     expect(screen.getByRole('button', { name: /Dog|Pets/ })).toBeTruthy() // services' aisles are on screen
     expect(screen.getByRole('button', { name: /Cleaning/ })).toBeTruthy()
@@ -112,7 +112,7 @@ describe('the post wizard — ways in for a provider', () => {
     for (const q of ['teachers', 'not-a-category']) {
       window.history.replaceState(null, '', `/post?category=${q}`)
       const PostWizard = await wizardFor('marketplace')
-      render(<PostWizard categories={CATS} />)
+      render(<PostWizard categories={CATS} wholeForm />)
       await settle()
       expect(screen.queryByRole('button', { name: /Cleaning/ }), q).toBeNull()
       cleanup()
@@ -123,7 +123,7 @@ describe('the post wizard — ways in for a provider', () => {
     localStorage.setItem('eno-listing-draft', JSON.stringify({ categorySlug: 'electronics', title: 'iPhone 13', savedAt: Date.now() }))
     window.history.replaceState(null, '', '/post?category=services')
     const PostWizard = await wizardFor('marketplace')
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await settle()
     expect(screen.queryByRole('button', { name: /Cleaning/ })).toBeNull()
     expect((screen.getByDisplayValue('iPhone 13') as HTMLInputElement).value).toBe('iPhone 13')
@@ -133,7 +133,7 @@ describe('the post wizard — ways in for a provider', () => {
   it.each(['marketplace', 'services'] as const)('%s: /post?category=jobs opens on Jobs with Hiring picked — a school can post in Teaching', async (edition) => {
     window.history.replaceState(null, '', '/post?category=jobs')
     const PostWizard = await wizardFor(edition)
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     await settle()
     expect(screen.getByRole('button', { name: 'Hiring' }).getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByRole('button', { name: 'Looking for work' }).getAttribute('aria-pressed')).toBe('false')

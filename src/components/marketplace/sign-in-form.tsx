@@ -240,7 +240,7 @@ function OrRule({ label, className }: { label: string; className?: string }) {
   )
 }
 
-export function SignInForm({ className, onMethod, gate = 'page', resume = null, emailLead = false, facebookAction }: {
+export function SignInForm({ className, onMethod, gate = 'page', resume = null, emailLead = false, facebookAction, publishing = false }: {
   className?: string
   /** Told which method the visitor reached for — Google, Apple or Facebook pressed, or a first email send. Analytics only. */
   onMethod?: (method: SignInMethod) => void
@@ -264,6 +264,8 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
    * this form paints it before its own flags arrive, so the server's HTML and the first frame already show it.
    */
   facebookAction?: string
+  /** A guest is publishing a finished listing (SignInCard `publish`): Google's button says "Publish with Google". */
+  publishing?: boolean
 }) {
   const { tr, lang } = useLanguage()
   const t = (en: string, vi?: string) => tr(en, vi)
@@ -549,7 +551,8 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
     // navigation would overwrite the visitor's own link/code choice (commit gate, opus, rounds 4 and 5).
     const auto = isNativeApp() || isNativeTabs() || googleOauthBlocked() || resumesInPlace(window.location.pathname)
     setAutoCode(auto)
-    setEmailCode(auto)
+    // Publishing a listing starts on the code too (a link opens another tab, away from the form); the toggle still offers a link.
+    setEmailCode(auto || publishing)
   }, [])
 
   // supabase-js (~248 KB) is loaded on demand, per handler, instead of at module
@@ -1629,7 +1632,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
             {!hideGoogle && (
               <Button variant="bare" size="none" disabled={loading} loading={googleBusy} onClick={pressGoogle} className={cn(restyleGoogle ? GOOGLE_BUTTON : OAUTH_BUTTON_LEGACY, gateGoogle && 'ios-nosiwa-hidden', tagAnchor('google'))}>
                 <GoogleIcon />
-                {googleBusy ? t('Signing you in…', 'Đang đăng nhập…') : t('Continue with Google', 'Tiếp tục với Google')}
+                {googleBusy ? t('Signing you in…', 'Đang đăng nhập…') : publishing ? t('Publish with Google', 'Đăng tin với Google') : t('Continue with Google', 'Tiếp tục với Google')}
                 {lastUsedTag('google')}
               </Button>
             )}

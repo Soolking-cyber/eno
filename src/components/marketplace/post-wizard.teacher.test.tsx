@@ -85,7 +85,7 @@ afterEach(() => {
 })
 
 async function open() {
-  render(<PostWizard categories={CATS} />)
+  render(<PostWizard categories={CATS} wholeForm />)
   await act(async () => { await Promise.resolve(); await Promise.resolve() })
 }
 

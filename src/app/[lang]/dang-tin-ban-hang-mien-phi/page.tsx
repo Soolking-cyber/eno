@@ -114,10 +114,9 @@ const CONTENT: ArticleContent = {
           </P>
           <Ul>
             <li>
-              <strong>Ít nhất 3 ảnh khác góc.</strong> Máy chủ so ảnh bằng vân ảnh, nên tải cùng một
-              tấm lên ba lần vẫn chỉ được tính là một góc. Riêng danh mục dịch vụ chỉ cần một ảnh, vì
-              ở đó không có món đồ nào để chụp ba mặt. Ba góc là mức tối thiểu để người mua nhìn được
-              tình trạng thật; cũng là bộ lọc rẻ nhất với tin dựng lên từ ảnh lấy trên mạng.
+              <strong>Ít nhất một ảnh.</strong> Xe, điện thoại, tin cho thuê và nhà đất cần 3 ảnh khác
+              góc, vì đó là những món đắt tiền và hay bị dựng tin giả nhất. Máy chủ so ảnh bằng vân ảnh,
+              nên tải cùng một tấm lên ba lần vẫn chỉ được tính là một góc. Tin tuyển dụng không cần ảnh.
             </li>
             <li>
               <strong>Không thông tin liên hệ ngoài sàn trong tiêu đề và mô tả.</strong> Số điện
@@ -354,7 +353,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Cần tối thiểu bao nhiêu ảnh thì tin mới được đăng?',
-      a: 'Ba ảnh khác góc với hàng hóa, một ảnh với danh mục dịch vụ. Máy chủ so bằng vân ảnh nên tải cùng một tấm ba lần vẫn chỉ tính là một góc. Tin đạt yêu cầu lên sàn ngay, không có hàng chờ duyệt.',
+      a: 'Một ảnh với hầu hết hàng hóa và dịch vụ; ba ảnh khác góc với xe, điện thoại, tin cho thuê và nhà đất. Máy chủ so bằng vân ảnh nên tải cùng một tấm ba lần vẫn chỉ tính là một góc. Tin đạt yêu cầu lên sàn ngay, không có hàng chờ duyệt.',
     },
     {
       q: 'Không trả tiền thì tin của tôi có bị đẩy xuống dưới không?',
@@ -369,7 +368,7 @@ export const revalidate = 3600
 export const metadata: Metadata = fitMeta({
   title: `Đăng tin bán hàng miễn phí — điều kiện để được duyệt | ${SITE_NAME}`,
   description:
-    `Đăng tin miễn phí ở mọi danh mục. Tin cần tối thiểu 3 ảnh khác góc, không số điện thoại trong tiêu đề, và bộ lọc trùng tin chặn đăng lại — kèm công thức xếp hạng đầy đủ.`,
+    `Đăng tin miễn phí ở mọi danh mục. Tin cần ít nhất một ảnh (xe, điện thoại, cho thuê: 3), không số điện thoại trong tiêu đề, và bộ lọc trùng tin chặn đăng lại — kèm công thức xếp hạng đầy đủ.`,
   alternates: { canonical: `/${SLUG}`, ...markdownCopy(`/${SLUG}`) },
   ...pageShare({
     title: `Đăng tin bán hàng miễn phí — điều kiện để được duyệt | ${SITE_NAME}`,

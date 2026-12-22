@@ -51,7 +51,7 @@ const base: ListingEditData = {
   condition: null, brand: 'Honda', model: 'Vision', attributes: { rentalPeriod: 'daily' }, year: null, mileageKm: null, engineL: null, engineCc: null,
   areaM2: null, salaryM: null, district: 'Quận 1', city: 'Hồ Chí Minh', lat: null, lng: null, images: [], video: null,
 }
-const html = (edit?: ListingEditData) => renderToString(<PostWizard categories={CATS} edit={edit} />)
+const html = (edit?: ListingEditData) => renderToString(<PostWizard categories={CATS} wholeForm edit={edit} />)
 
 afterEach(() => { h.auth.user = null })
 
@@ -99,7 +99,7 @@ describe('post wizard — a section turns ✓ when its steps are done (client re
   afterEach(() => { vi.unstubAllGlobals() })
 
   it('picking a category puts a ✓ on the Category heading, and Photos still says "Needed"', async () => {
-    render(<PostWizard categories={CATS} />)
+    render(<PostWizard categories={CATS} wholeForm />)
     const heading = () => screen.getByRole('heading', { level: 2, name: 'Category' })
     expect(heading().parentElement?.textContent).toContain('Needed')
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Electronics/ })) })

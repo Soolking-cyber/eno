@@ -9,6 +9,7 @@ import * as React from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { ListingEditData } from './post-wizard'
+import { writePhotoFill } from '@/lib/photo-fill'
 import type { SerializedCategory } from '@/lib/types'
 import { registerAiConsentAsker, setAiConsentAccount } from '@/lib/ai-consent'
 
@@ -222,7 +223,8 @@ describe('Autofill from photo — editing a RENTAL, the sale-terms read maps acr
 describe('Autofill from photo', () => {
   it('⛔ replacing what the seller had chosen comes with an Undo that puts it back', async () => {
     // A NEW post with a category the seller picked (in edit mode the category is fixed — not the case under test).
-    const { container } = render(<PostWizard categories={CATS} />)
+    writePhotoFill('off') // the button, not the automatic fill (post-wizard.photo-fill.test.tsx)
+    const { container } = render(<PostWizard categories={CATS} wholeForm />)
     const petsChip = await waitFor(() => {
       const el = container.querySelector('[data-cat-slug="pets"]') ?? null
       if (!el) {

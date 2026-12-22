@@ -59,6 +59,9 @@ export function usePostMedia({
   const markRefused = (marks: Iterable<[File | string, PhotoRefusal]>) => setRefusals((m) => new Map([...m, ...marks]))
 
   const [converting, setConverting] = useState(false)
+  // Files the seller picked in THIS form, as opposed to a restored draft's: only a fresh pick may start the photo fill.
+  const picked = useRef(new WeakSet<File>())
+  const wasPicked = (file: File) => picked.current.has(file)
   // Drag-to-reorder photos (touch + mouse) — index 0 is the cover.
   const movePhoto = (from: number, to: number) =>
     setPhotos((arr) => {
@@ -99,6 +102,7 @@ export function usePostMedia({
           // uploads small (no 413 on big phone photos), and AI-reads cleanly. `norm` is the
           // un-cropped source and is what gets uploaded: the whole photo (owner, 2026-11-12, above).
           const norm = await compressImageFile(f)
+          picked.current.add(norm)
           const url = trackBlobUrl(URL.createObjectURL(norm))
           setPhotos((p) => {
             if (p.length >= MAX_PHOTOS) { URL.revokeObjectURL(url); return p }
@@ -360,6 +364,7 @@ export function usePostMedia({
     refusalOf,
     markRefusedUrls,
     addPhotos,
+    wasPicked,
     restorePhotos,
     applySquareCrop,
     keepFullPhoto,

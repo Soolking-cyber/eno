@@ -87,24 +87,24 @@ export function MediaSection({
   aiEnabled,
   aiBusy,
   autofillFromPhoto,
-  isGuest,
   categorySlug,
   subcategorySlug,
+  fillNote,
   t,
   mark,
 }: {
   media: PostMedia
   errPhoto: boolean
-  /** Category-dependent photo minimum (jobs = 0, services = 1, goods = 3) — publish-guard minPhotosFor. */
+  /** Category-dependent photo minimum (jobs 0, services and most goods 1, vehicles, phones, rentals and property 3) — publish-guard minPhotosFor. */
   minPhotos: number
   aiEnabled: boolean
   aiBusy: 'photo' | 'desc' | null
   autofillFromPhoto: () => void
-  /** A signed-out seller: the Autofill button says up front that AI needs an account. */
-  isGuest: boolean
   /** The chosen shelf: '' until picked — the hint stays neutral until then, and the shot list follows it. */
   categorySlug?: string
   subcategorySlug?: string
+  /** The photo fill's own line (post-wizard-start.tsx); while it shows, the Autofill button stands down. */
+  fillNote?: React.ReactNode
   t: T
   /** The section's phone state (✓ / "Needed"), built by post-wizard.tsx from its publish steps — Section's `mark`. */
   mark?: React.ReactNode
@@ -210,7 +210,7 @@ export function MediaSection({
    * and at one video). Templates, so the sentence is translated whole and the numbers stay outside it.
    */
   const counts = { photos: String(photos.length), videos: String(video ? 1 : 0), min: String(minPhotos) }
-  const counterLine = categorySlug && minPhotos > 0
+  const counterLine = categorySlug && minPhotos > 1
     ? fillTemplate(t('{photos}/6 ảnh · {videos}/1 video · ảnh đầu là ảnh bìa · tối thiểu {min}', '{photos}/6 photos · {videos}/1 video · the first is your cover · at least {min}'), '{photos}/6 photos · {videos}/1 video · the first is your cover · at least {min}', counts)
     : fillTemplate(t('{photos}/6 ảnh · {videos}/1 video · ảnh đầu là ảnh bìa', '{photos}/6 photos · {videos}/1 video · the first is your cover'), '{photos}/6 photos · {videos}/1 video · the first is your cover', counts)
 
@@ -463,7 +463,8 @@ export function MediaSection({
       {/* Only for a cover photo picked on this device: autofill sends the FILE (/api/ai/classify takes multipart only), and an
           edit's photos are already hosted (URL-only) — the button showed there and did nothing (sweep 2026-10-22). It
           appears once a new photo is the cover. */}
-      {aiEnabled && !!photos[0]?.file && (
+      {fillNote}
+      {aiEnabled && !fillNote && !!photos[0]?.file && (
         <Button
           type="button"
           variant="bare"
@@ -474,8 +475,6 @@ export function MediaSection({
         >
           {aiBusy === 'photo' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
           {t('Tự điền từ ảnh', 'Autofill from photo')}
-          {/* The account gate, stated BEFORE the tap rather than discovered after it. */}
-          {isGuest && <span className="font-semibold text-ink-4">{t('· miễn phí khi có tài khoản', '· free with an account')}</span>}
         </Button>
       )}
       <SquareCropDialog

@@ -26,11 +26,19 @@ import { inAppSheetDocument } from '@/lib/app-review-gates'
 import { noteSessionAsk } from '@/lib/page-asks'
 
 /**
- * ⚠️ THE ONE ROUTE THIS CARD MUST NOT COVER. `/signin` centres the sign-in card in exactly the
+ * ⚠️ A ROUTE THIS CARD MUST NOT COVER (the other: POST_PATH). `/signin` centres the sign-in card in exactly the
  * place this one occupies; see the note in the auto-open effect. Named rather than inlined because
- * two separate checks read it and they must never drift apart.
+ * three separate checks read it (holdsCard) and they must never drift apart.
  */
 const SIGNIN_PATH = '/signin'
+/** The post form (`/post`, in any language folder) — not `/post/facebook`. */
+const POST_PATH = /^(?:\/[a-z]{2}(?:-[a-z]{2,4})?)?\/post\/?$/i
+/**
+ * ⛔ NOR ON THE POST FORM (owner, 2026-12-22, hub question 56: "yes"): on a phone the card covered about a third of the form,
+ * its photo button included. The same rule as /signin, for the same reason — held for the next page, never dropped; until
+ * someone answers, every optional cookie stays off. "Cookie settings", which the visitor opens, still opens here.
+ */
+const holdsCard = (path: string | null | undefined): boolean => path === SIGNIN_PATH || POST_PATH.test(path ?? '')
 
 /** One listing's page, in any language folder (`/listings/x`, `/vi/listings/x`) — not its edit form. */
 const LISTING_PAGE = /^(?:\/[a-z]{2}(?:-[a-z]{2,4})?)?\/listings\/[^/]+\/?$/i
@@ -437,7 +445,7 @@ export function CookieConsent() {
        * it read and showed in the same tick.
        */
       if (!consentCardDue()) return
-      if (window.location.pathname === SIGNIN_PATH) setDeferred(true)
+      if (holdsCard(window.location.pathname)) setDeferred(true)
       else if (screenBusy()) setWaiting(true)
       else setShow(true)
     }, SHOW_AFTER_MS)
@@ -470,7 +478,7 @@ export function CookieConsent() {
      * PDPL withdrawal right, reachable from the footer everywhere) is not closed out from under
      * their own click.
      */
-    if (pathname === SIGNIN_PATH) {
+    if (holdsCard(pathname)) {
       // ⚠️ BACK TO THE `ask` VIEW WITH IT. Stepping aside is not a close, so a visitor who had
       // opened the settings pane would otherwise meet the card again on the next page already in
       // `settings` with half-set toggles, which is not how an auto-open ever presents itself.
@@ -529,7 +537,7 @@ export function CookieConsent() {
         if (!consentCardDue()) { setWaiting(false); return }
         if (screenBusy()) return
         setWaiting(false)
-        if (window.location.pathname === SIGNIN_PATH) setDeferred(true)
+        if (holdsCard(window.location.pathname)) setDeferred(true)
         else setShow(true)
       } else if (screenBusy()) {
         setShow(false)
