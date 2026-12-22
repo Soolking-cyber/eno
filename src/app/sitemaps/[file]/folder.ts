@@ -48,17 +48,22 @@ export async function buildFolderSitemap(folder: FolderLang): Promise<string> {
  * so every other engine may index them — Bing among them, whose index Copilot and ChatGPT search cite from. No hreflang and no
  * sitemap Google reads names them, so without this file Bing would never find a new one.
  * ⛔ SUBMITTED IN BING WEBMASTER TOOLS ONLY: never a child of /sitemap.xml, never in robots.txt, never in Search Console — Google
- * would spend its crawl on thousands of pages it may not index, the waste the folder rule exists to stop. (The IndexNow cron reads
- * only the index's children, so it does not ping these.)
+ * would spend its crawl on thousands of pages it may not index, the waste the folder rule exists to stop. The IndexNow cron pings these
+ * too (since 2026-12-22, api/cron/indexnow/collect.ts): Google does not take part in IndexNow.
  * Built from pages.xml's own entries: for each plain (English) URL, its copy in every live folder Google may not index that has one
  * (hasFolderTwin: the test an indexed folder's entry passes, less folderIndexed), with the entry's lastmod.
  */
 export const BING_FOLDERS_FILE = 'bing-folders.xml'
 
+/** The live folders Google may not index: the ones whose copies bingFolderEntries lists. */
+export function bingOnlyFolders(lists: ViPilot = sitemapViLists()): FolderLang[] {
+  return (lists.folders ?? []).filter((l) => !folderIndexed(l, lists))
+}
+
 export function bingFolderEntries(entries: readonly string[], origin: string = siteOrigin(), lists: ViPilot = sitemapViLists()): string[] {
   const base = origin.replace(/\/+$/, '')
   const host = new URL(base).host
-  const hidden = (lists.folders ?? []).filter((l) => !folderIndexed(l, lists))
+  const hidden = bingOnlyFolders(lists)
   const out = new Map<string, string>()
   for (const entry of entries) {
     const loc = /<loc>([^<]+)<\/loc>/.exec(entry)?.[1]

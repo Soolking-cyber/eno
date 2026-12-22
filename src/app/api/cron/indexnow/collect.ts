@@ -1,8 +1,10 @@
 import { sitemapIndexChildren } from '@/app/sitemap.xml/build'
 import { GET as childGET } from '@/app/sitemaps/[file]/route'
+import { BING_FOLDERS_FILE, bingFolderEntries, bingOnlyFolders } from '@/app/sitemaps/[file]/folder'
 import { buildPagesSitemap } from '@/app/sitemaps/pages.xml/build'
 import { parseUrlset } from '@/lib/indexnow-diff'
-import { PAGES_SITEMAP_PATH, parseListingSitemapFile } from '@/lib/sitemap'
+import type { ViPilot } from '@/lib/lang-pinned'
+import { PAGES_SITEMAP_PATH, parseListingSitemapFile, siteOrigin, sitemapViLists } from '@/lib/sitemap'
 
 /**
  * THE SITEMAPS, BUILT IN-PROCESS FOR THE INDEXNOW CRON (SEO wave B, I4).
@@ -19,6 +21,11 @@ import { PAGES_SITEMAP_PATH, parseListingSitemapFile } from '@/lib/sitemap'
  * unknown part turns that part into removal pings. The failures: a child answering
  * non-200, a child the index names that no route here serves, a child with no `<loc>` or no
  * `https://eno.vn` one, an index with no child, or any throw — from a handler or from the builder.
+ *
+ * THE COPIES ONLY BING MAY INDEX ARE READ TOO (2026-12-22): /sitemaps/bing-folders.xml is no child of the index, because
+ * Google reads that, so these copies were never pinged after 2026-12-21. They come from the same pages.xml entries, in one
+ * read, and RENT_FROZEN_PATHS already freezes them with the rent index. No copy at all while such folders are live is a
+ * source failure.
  */
 export class SitemapSourceError extends Error {}
 
@@ -29,7 +36,7 @@ export type Collected = {
   children: Array<{ path: string; locs: number }>
 }
 
-export async function collectSitemaps(): Promise<Collected> {
+export async function collectSitemaps(lists: ViPilot = sitemapViLists()): Promise<Collected> {
   // ⚠️ THE CHILDREN, NOT /sitemap.xml ITSELF (2026-11-18): /sitemap.xml is one flat urlset while the site
   // is small (src/app/sitemap.xml/build.ts), and its pages half comes from the builder's 'require' mode.
   // The children the index would name are what this diff is kept per (pages.xml in 'optional' mode).
@@ -39,6 +46,7 @@ export async function collectSitemaps(): Promise<Collected> {
   const urls = new Map<string, string>()
   const frozen: string[] = []
   const children: Collected['children'] = []
+  let copies: Map<string, string> | null = null
   for (const loc of childLocs) {
     let path: string
     try {
@@ -51,6 +59,10 @@ export async function collectSitemaps(): Promise<Collected> {
       const built = await buildPagesSitemap({ rentIndex: 'optional' })
       xml = built.xml
       frozen.push(...built.frozen)
+      if (bingOnlyFolders(lists).length) {
+        copies = parseUrlset(bingFolderEntries(built.entries, siteOrigin(), lists).join('')).urls
+        if (!copies.size) throw new SitemapSourceError(`${BING_FOLDERS_FILE} lists no URL on https://eno.vn`)
+      }
     } else {
       const file = path.startsWith('/sitemaps/') ? path.slice('/sitemaps/'.length) : ''
       if (parseListingSitemapFile(file) === null) throw new SitemapSourceError(`the sitemap index names an unknown child: ${path}`)
@@ -67,6 +79,11 @@ export async function collectSitemaps(): Promise<Collected> {
     if (!parsed.urls.size) throw new SitemapSourceError(`${path} lists no URL on https://eno.vn`)
     for (const [u, lastmod] of parsed.urls) urls.set(u, lastmod)
     children.push({ path, locs: parsed.rawCount })
+  }
+  if (copies) {
+    // A URL the index lists keeps the index's lastmod.
+    for (const [u, lastmod] of copies) if (!urls.has(u)) urls.set(u, lastmod)
+    children.push({ path: `/sitemaps/${BING_FOLDERS_FILE}`, locs: copies.size })
   }
   return { urls, frozen, children }
 }

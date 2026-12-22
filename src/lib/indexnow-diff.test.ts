@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
-  BATCH_MAX, GUARD_MAX_REMOVALS, asSnapshot, batches, diffSnapshots, guardTrip, isEligibleUrl, isFrozen,
+  BATCH_MAX, GUARD_MAX_REMOVALS, asSnapshot, batches, diffSnapshots, guardTrip, guardedRemovals, isEligibleUrl, isFrozen,
   nextHold, parseSitemapIndex, parseUrlset, planRun, shouldRebaseline, type Hold, type RunPlan, type Snapshot,
 } from './indexnow-diff'
+import { INDEXED_FOLDERS, LIVE_FOLDERS, folderPath } from './lang-pinned'
 
 const U = (p: string) => `https://eno.vn${p}`
 const H = 60 * 60 * 1000
@@ -105,6 +106,25 @@ describe('the diff', () => {
     expect(guardTrip({ removed: range(0, GUARD_MAX_REMOVALS + 1), prevCount: 1000, currCount: 949 })).toMatch(/removed 51/)
     expect(guardTrip({ removed: range(0, 31), prevCount: 100, currCount: 69 })).toMatch(/fell from 100 to 69/)
     expect(guardTrip({ removed: range(0, 30), prevCount: 100, currCount: 70 })).toBeNull()
+  })
+})
+
+describe('the guard and the copies only Bing may index', () => {
+  const folders = LIVE_FOLDERS.filter((l) => !INDEXED_FOLDERS.includes(l))
+  const copies = (p: string) => folders.map((l) => U(folderPath(l, p)))
+
+  it('a page leaving with all its copies counts as one more URL, so a few pages a day never trip it', () => {
+    expect(folders.length).toBeGreaterThan(10)
+    const removed = ['/schools/a', '/schools/b', '/schools/c', '/schools/d'].flatMap((p) => [U(p), ...copies(p)])
+    expect(removed.length).toBeGreaterThan(GUARD_MAX_REMOVALS)
+    expect(guardedRemovals(removed)).toBe(8)
+    expect(guardTrip({ removed, prevCount: 10_000, currCount: 10_000 - removed.length })).toBeNull()
+  })
+
+  it('⛔ a whole folder lost still trips it, and an indexed folder\'s copies count one by one as before', () => {
+    const lost = Array.from({ length: 60 }, (_, i) => U(folderPath(folders[0], `/c/x${i}`)))
+    expect(guardTrip({ removed: lost, prevCount: 10_000, currCount: 9_940 })).toMatch(/removed 60 URLs \(more/)
+    expect(guardedRemovals(INDEXED_FOLDERS.map((l) => U(folderPath(l, '/about'))))).toBe(INDEXED_FOLDERS.length)
   })
 })
 

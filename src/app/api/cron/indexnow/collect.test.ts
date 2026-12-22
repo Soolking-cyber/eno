@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const h = vi.hoisted(() => ({
   index: [] as string[] | Error,
   children: {} as Record<string, { status: number; body: string }>,
-  pages: { xml: '', frozen: [] as string[] } as { xml: string; frozen: string[] } | Error,
+  pages: { xml: '', frozen: [] as string[] } as { xml: string; frozen: string[]; entries?: string[] } | Error,
   childCalls: [] as string[],
 }))
 // The children the index names, read in-process (never /sitemap.xml, which is a flat urlset while the site is small).
@@ -30,6 +30,8 @@ vi.mock('@/app/sitemaps/pages.xml/build', () => ({
   },
 }))
 
+import { INDEXED_FOLDERS, LIVE_FOLDERS, VI_PILOT_MARKETPLACE, folderPath } from '@/lib/lang-pinned'
+import { siteOrigin } from '@/lib/sitemap'
 import { collectSitemaps } from './collect'
 
 const idx = (...children: string[]) => children.map((c) => `https://eno.vn${c}`)
@@ -69,5 +71,24 @@ describe('collectSitemaps', () => {
   ])('%s is a source failure', async (_name, arrange, message) => {
     arrange()
     await expect(collectSitemaps()).rejects.toThrow(message)
+  })
+})
+
+describe('the copies only Bing may index', () => {
+  const O = siteOrigin()
+  const bingOnly = LIVE_FOLDERS.filter((l) => !INDEXED_FOLDERS.includes(l))
+  const entry = (p: string, m: string) => `  <url><loc>${O}${p}</loc><lastmod>${m}</lastmod></url>\n`
+
+  it('are collected beside the index, with their page\'s lastmod; an indexed folder adds none', async () => {
+    h.pages = { xml: set([`${O}/c/rentals`, '2026-12-01']), frozen: [], entries: [entry('/c/rentals', '2026-12-01')] }
+    const { urls, children } = await collectSitemaps(VI_PILOT_MARKETPLACE)
+    for (const l of bingOnly) expect(urls.get(`${O}${folderPath(l, '/c/rentals')}`)).toBe('2026-12-01')
+    for (const l of INDEXED_FOLDERS) expect(urls.has(`${O}${folderPath(l, '/c/rentals')}`)).toBe(false)
+    expect(children.at(-1)).toEqual({ path: '/sitemaps/bing-folders.xml', locs: bingOnly.length })
+  })
+
+  it('⛔ no copy at all while such folders are live is a source failure', async () => {
+    h.pages = { xml: set([`${O}/c/rentals`]), frozen: [], entries: [] }
+    await expect(collectSitemaps(VI_PILOT_MARKETPLACE)).rejects.toThrow(/bing-folders.xml lists no URL/)
   })
 })

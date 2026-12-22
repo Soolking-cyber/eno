@@ -9,6 +9,7 @@ import { FOLDER_GOOGLE_NOINDEX, folderIndexing, langAlternatesFor } from './lang
 import { SITE_ROBOTS } from './site-robots'
 import { articleFolderEntries, langUrlEntries } from './sitemap'
 import { phoneGuideAlternates } from './phone-guide-alternates'
+import { RENT_FROZEN_PATHS } from '@/app/sitemaps/pages.xml/build'
 import { BING_FOLDERS_FILE, bingFolderEntries, folderSitemapEntries, folderSitemapFile } from '@/app/sitemaps/[file]/folder'
 
 /**
@@ -114,6 +115,10 @@ describe('a live folder outside INDEXED_FOLDERS (Korean, and every other): still
     expect(folderSitemapFile('ko.xml', MARKET)).toBe('ko')
     expect(folderSitemapEntries(entries, 'ko', O, MARKET)).toEqual([])
     expect(folderSitemapEntries(entries, 'ru', O, MARKET).map((e) => /<loc>([^<]+)<\/loc>/.exec(e)![1])).toEqual([`${O}/ru/c/rentals`])
+  })
+
+  it('⛔ the rent index freezes in every live folder: IndexNow reads Bing\'s list too, and unfrozen copies would read as removed', () => {
+    for (const l of LIVE_FOLDERS) for (const p of ['/c/rentals/', '/hcmc-rent-index']) expect(RENT_FROZEN_PATHS).toContain(folderPath(l, p))
   })
 
   it('Bing\'s own list (bing-folders.xml) holds its copy of every plain URL, with the lastmod, and nothing Google may index', () => {

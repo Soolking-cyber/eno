@@ -1,3 +1,5 @@
+import { VI_PILOT_MARKETPLACE, folderIndexed, folderPrefixed, type ViPilot } from '@/lib/lang-pinned'
+
 /**
  * INDEXNOW'S PURE LOGIC: what changed between two sitemap snapshots, and what one cron run should do
  * about it (SEO wave B, I4). No I/O here — the route (src/app/api/cron/indexnow/route.ts) reads the
@@ -147,9 +149,30 @@ export function diffSnapshots(prev: Record<string, string>, curr: Map<string, st
   return { added: added.sort(), changed: changed.sort(), removed: removed.sort(), next, prevCount, currCount, frozenKept }
 }
 
+/**
+ * What the guard counts: each removed URL, except that a page's copies in the folders only Bing may index count ONCE between
+ * them. One page has 18 such copies, so three pages leaving in a day (a school whose last job expired) would otherwise trip a
+ * guard meant for a lost sitemap. Losing a whole folder still trips it: its copies are of hundreds of different pages.
+ */
+export function guardedRemovals(removed: readonly string[], lists: ViPilot = VI_PILOT_MARKETPLACE): number {
+  let n = 0
+  const copied = new Set<string>()
+  for (const loc of removed) {
+    const copy = folderPrefixed(new URL(loc).pathname, lists)
+    if (copy && !folderIndexed(copy.lang, lists)) copied.add(copy.plain)
+    else n++
+  }
+  return n + copied.size
+}
+
 /** Why the guard trips, or null when it does not. */
 export function guardTrip(d: Pick<Diff, 'removed' | 'prevCount' | 'currCount'>): string | null {
-  if (d.removed.length > GUARD_MAX_REMOVALS) return `removed ${d.removed.length} URLs (more than ${GUARD_MAX_REMOVALS})`
+  const counted = guardedRemovals(d.removed)
+  if (counted > GUARD_MAX_REMOVALS) {
+    return counted === d.removed.length
+      ? `removed ${counted} URLs (more than ${GUARD_MAX_REMOVALS})`
+      : `removed ${d.removed.length} URLs, ${counted} with a page's Bing-only copies as one (more than ${GUARD_MAX_REMOVALS})`
+  }
   if (d.prevCount > 0 && d.currCount < d.prevCount * (1 - GUARD_MAX_DROP)) {
     return `URL count fell from ${d.prevCount} to ${d.currCount} (more than ${GUARD_MAX_DROP * 100}%)`
   }
