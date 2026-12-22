@@ -524,7 +524,7 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
     // CHIPS: 2-3 character tokens match at a WORD START ("xe" no longer matches "flexes"), and a
     // synonym phrase is one unit ("xe máy" = motorbike, scooter, …). Everything built on
     // `andFilters` — total, histogram, facet counts, buildings — moves with it.
-    pgTextFilter = textPredicate(fold(textQ), { loose: looseMatch })
+    pgTextFilter = textPredicate(fold(textQ), { loose: looseMatch, typed: textQ })
     if (pgTextFilter) andFilters.push(pgTextFilter)
   }
   // The excluded words (above): a structural element, NOT part of `pgTextFilter`, so the semantic path, which drops the

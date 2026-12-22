@@ -107,3 +107,20 @@ describe('a plural’s singular matches as a whole word, never broader than the 
     expect(j).toContain('{"searchText":{"contains":" bed"}}')
   })
 })
+
+describe('a typed city is also the listing’s own city (2026-12-22)', () => {
+  it.each(['da nang', 'danang', 'дананг'])('"%s" matches Listing.city, spelled as stored, beside the text', (q) => {
+    const [u] = searchUnits(q)
+    const or = (unitClause(u) as { OR: unknown[] }).OR
+    expect(or.slice(0, 2)).toEqual([{ city: { contains: 'Đà Nẵng' } }, { city: { contains: 'Da Nang' } }])
+    expect(JSON.stringify(or)).toContain('"contains":"da nang"')
+    expect(JSON.stringify(or)).not.toContain('location')
+  })
+  it('an any-word search (a photo read as "saigon beer") does not match the whole city', () => {
+    expect(JSON.stringify(textPredicate('saigon beer', { loose: true }))).not.toContain('"city"')
+    expect(JSON.stringify(textPredicate('saigon beer'))).toContain('"city"')
+  })
+  it('no other word looks at the city', () => {
+    expect(JSON.stringify(textClauses('apartment sofa xe may'))).not.toContain('"city"')
+  })
+})

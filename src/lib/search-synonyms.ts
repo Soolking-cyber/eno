@@ -17,9 +17,21 @@ import { fold } from './fold'
  * "house"), which score as typed (text-relevance.ts) and match as a whole word (search-match.ts unitClause).
  * Every later term is a synonym: a word start, scored at SYNONYM_FACTOR.
  */
-export type SearchUnit = { terms: string[]; synonym: boolean; typed?: number }
+export type SearchUnit = {
+  terms: string[]
+  synonym: boolean
+  typed?: number
+  /** The unit names a city: how `Listing.city` spells it (search-match.ts unitClause). */
+  cities?: readonly string[]
+}
 
-type Group = { terms: string[] }
+/**
+ * `alsoTyped`: words a reader types for the group that no listing says (Russian, 2026-12-22: "ищу квартиру" found 0 beside 1,700
+ * apartments). They lead INTO the group and are never one of its terms, so an "apartment" search does not grow a clause for each.
+ * `city`: the group names a place, as `Listing.city` spells it (SearchUnit.cities, cityWordMask below).
+ * `notCity`: everyday phrases, as typed, that fold to the city's letters (namesCity).
+ */
+type Group = { terms: string[]; alsoTyped?: string[]; city?: string[]; notCity?: string[] }
 
 /** Folded, de-duplicated groups (`terms` in file order). */
 export const SYNONYM_GROUPS: readonly (readonly string[])[] = (data.groups as Group[]).map((g) =>
@@ -29,9 +41,51 @@ export const SYNONYM_GROUPS: readonly (readonly string[])[] = (data.groups as Gr
 /** folded term → its group. A term listed in two groups keeps the first (the file should not do that). */
 const GROUP_OF = new Map<string, readonly string[]>()
 for (const g of SYNONYM_GROUPS) for (const t of g) if (!GROUP_OF.has(t)) GROUP_OF.set(t, g)
+const CITY_TERMS = new Set<string>()
+const CITIES_OF = new Map<readonly string[], readonly string[]>()
+const NOT_CITY = new Map<readonly string[], readonly string[]>()
+;(data.groups as Group[]).forEach((g, i) => {
+  for (const t of (g.alsoTyped ?? []).map((w) => fold(w))) if (!GROUP_OF.has(t)) GROUP_OF.set(t, SYNONYM_GROUPS[i])
+  if (g.city) CITIES_OF.set(SYNONYM_GROUPS[i], g.city)
+  if (g.notCity) NOT_CITY.set(SYNONYM_GROUPS[i], g.notCity.map((t) => t.normalize('NFC').toLowerCase()))
+  if (g.city) for (const t of [...g.terms, ...(g.alsoTyped ?? [])]) CITY_TERMS.add(fold(t))
+})
+
+/**
+ * ⛔ A CITY IS TOLD FROM ITS LOOK-ALIKES BY THE WORDS AS TYPED (opus, commit gate 2026-12-22). Folded, everyday words are cities:
+ * "đa năng" (multi-purpose) = Đà Nẵng, "nhà trang trí" (decorated house) = Nha Trang, "đá lát" (paving) = Đà Lạt. Hải Phòng and
+ * Cần Thơ are no group at all: "hai phong" (two rooms) and "can tho" (tradesman wanted) are as common without marks as the city. Nor are
+ * Hội An ("xe hơi an toàn"), Phan Thiết ("phần thiết kế") and other small places: almost no listings, only look-alikes.
+ * ACCEPTED: without marks "ghe da nang" is the city, as most people type it. ONLY those phrases (`notCity`) are refused: every other spelling, a wrong tone mark included ("Đà Nẳng"),
+ * is the city.
+ */
+function namesCity(typed: readonly string[], group: readonly string[]): boolean {
+  const from = typed.join(' ').normalize('NFC').toLowerCase() + ' '
+  return !(NOT_CITY.get(group) ?? []).some((p) => from.startsWith(p + ' '))
+}
 
 /** The longest group term, in words — the widest run the scan below has to try. */
 const MAX_WORDS = Math.max(1, ...[...GROUP_OF.keys()].map((t) => t.split(' ').length))
+
+/**
+ * For each word of a query split on whitespace, whether it is part of a city's name. The zero-result word drop never drops one
+ * (word-drop.ts): "apartment nha trang" with no Nha Trang home on the site must stay empty — with its offer of an alert —
+ * and not become "Showing results for nha apartment" over Saigon's. Pure.
+ */
+export function cityWordMask(words: readonly string[]): boolean[] {
+  const typed = words.map((w) => w.normalize('NFC').replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''))
+  const bare = typed.map((w) => fold(w))
+  const mask = words.map(() => false)
+  for (let i = 0; i < words.length; ) {
+    const len = Array.from({ length: MAX_WORDS }, (_, k) => MAX_WORDS - k).find((n) => {
+      const run = bare.slice(i, i + n).join(' ')
+      return i + n <= words.length && CITY_TERMS.has(run) && namesCity(typed.slice(i), GROUP_OF.get(run)!)
+    }) ?? 0
+    for (let j = 0; j < len; j++) mask[i + j] = true
+    i += len || 1
+  }
+  return mask
+}
 
 /**
  * ENGLISH PLURALS FIND THEIR SINGULAR (search, 2026-12-11). Measured on production that day: "cars" found 1 listing while
@@ -65,8 +119,9 @@ export function singularsOf(token: string): string[] {
  * the rest of its group; anything else is a unit of its own token.
  * A run whose LAST word is an English plural also tries its singular against the groups ("washing machines", "motorbikes"),
  * and a token in no group carries its singulars as alternatives (singularsOf above).
+ * `typed`: the same tokens before folding. A caller that has them passes them, so a city is told from its look-alikes (namesCity).
  */
-export function unitsFor(foldedTokens: readonly string[]): SearchUnit[] {
+export function unitsFor(foldedTokens: readonly string[], typed: readonly string[] = foldedTokens): SearchUnit[] {
   const units: SearchUnit[] = []
   for (let i = 0; i < foldedTokens.length; ) {
     let matched = 0
@@ -76,13 +131,21 @@ export function unitsFor(foldedTokens: readonly string[]): SearchUnit[] {
       const head = words.slice(0, -1)
       const candidates = [run, ...singularsOf(words[words.length - 1]).map((s) => [...head, s].join(' '))]
       const hit = candidates.find((c) => GROUP_OF.has(c))
-      if (hit) {
-        const group = GROUP_OF.get(hit)!
+      const found = hit ? GROUP_OF.get(hit)! : null
+      if (found && CITIES_OF.has(found) && !namesCity(typed.slice(i), found)) {
+        // A look-alike stays one phrase: as loose words "máy đa năng" went from 9 listings to 46.
+        units.push({ terms: [run], synonym: false })
+        matched = len
+        break
+      }
+      if (found) {
+        const group = found
         const singulars = candidates.slice(1)
         const lead = [run, ...singulars]
+        const cities = CITIES_OF.get(group)
         units.push(singulars.length
           ? { terms: [...lead, ...group.filter((t) => !lead.includes(t))], synonym: true, typed: lead.length }
-          : { terms: [run, ...group.filter((t) => t !== run)], synonym: true })
+          : { terms: [run, ...group.filter((t) => t !== run)], synonym: true, ...(cities ? { cities } : {}) })
         matched = len
         break
       }
@@ -131,39 +194,62 @@ const INTENT_PHRASES: readonly { words: readonly string[]; type: IntentType }[] 
   { words: ['jobs'], type: 'job' },
   { words: ['hiring'], type: 'job' },
   // ⛔ NOT "vacancy": a room vacancy is a rental (opus, commit gate).
+  // Russian (2026-12-22): "rent / to rent", "buy", "job / vacancies", in the forms people type.
+  ...['сниму', 'снять', 'снимать', 'аренда', 'аренду', 'арендовать', 'аренды'].map((w) => ({ words: [w], type: 'rent' as const })),
+  ...['куплю', 'купить'].map((w) => ({ words: [w], type: 'sell' as const })),
+  ...['работа', 'работу', 'вакансия', 'вакансии'].map((w) => ({ words: [w], type: 'job' as const })),
+]
+
+/**
+ * WORDS THAT ONLY SAY SOMEONE IS LOOKING (2026-12-22): "nha trang looking for apartment", "ищу квартиру" found nothing because
+ * no listing says "looking for". They leave the text like the intent words and choose nothing. A query of only these stays as
+ * typed. ⛔ Not bare "want"/"need": a listing's own words ("everything you need").
+ */
+const FILLER_PHRASES: readonly (readonly string[])[] = [
+  ['i', 'am', 'looking', 'for'], ["i'm", 'looking', 'for'], ['looking', 'for'], ['searching', 'for'], ['i', 'need'], ['i', 'want'],
+  ['ищу'], ['ищем'], ['хочу'], ['нужна'], ['нужен'], ['нужно'],
 ]
 
 /**
  * Splits a raw query into the words left for the text search and the listing type its intent words ask for. `rest` keeps the
- * reader's own spelling of every other word; `type` is null when no intent word was typed or two different kinds were. `used`
+ * reader's own spelling of every other word; `type` is null when no intent word was typed (filler alone has none) or two different kinds were. `used`
  * says intent words were taken out (also when they disagreed — then nothing is taken out and `rest` is `raw`). Pure.
  */
 export function splitIntentWords(raw: string): { rest: string; type: IntentType | null; used: boolean } {
   const words = raw.normalize('NFC').trim().split(/\s+/).filter(Boolean)
   const { mask, type } = intentWordMask(words)
-  if (!type) return { rest: raw, type: null, used: false }
+  if (!mask.some(Boolean)) return { rest: raw, type: null, used: false }
   return { rest: words.filter((_, i) => !mask[i]).join(' '), type, used: true }
 }
 
 /**
  * For each word of a query already split on whitespace, whether it is an intent word, and the one type they ask for — the
  * reading splitIntentWords applies, word by word, for a caller that must keep the words in place (the zero-result word drop,
- * which never drops them). Two different types: no word is marked and `type` is null. Pure.
+ * which never drops them). Two different types: no word is marked and `type` is null. Filler ("looking for") is marked too and
+ * has no type; a query of nothing but filler has no word marked. Pure.
  */
 export function intentWordMask(words: readonly string[]): { mask: boolean[]; type: IntentType | null } {
-  const bare = words.map((w) => w.normalize('NFC').toLowerCase().replace(EDGE_PUNCT, ''))
+  const bare = words.map((w) => w.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(EDGE_PUNCT, ''))
   const mask = words.map(() => false)
   const types = new Set<IntentType>()
   for (let i = 0; i < words.length; ) {
     const hit = INTENT_PHRASES.find((p) => p.words.every((t, j) => bare[i + j] === t))
-    if (hit) {
-      types.add(hit.type)
-      for (let j = 0; j < hit.words.length; j++) mask[i + j] = true
-      i += hit.words.length
+    let run: readonly string[] | undefined = hit?.words
+    if (!run) {
+      run = FILLER_PHRASES.find((p) => p.every((t, j) => bare[i + j] === t))
+      // "looking for sale": the "for" belongs to "for sale", which chooses the type (opus, commit gate).
+      const last = run ? i + run.length - 1 : -1
+      if (run && run.length > 1 && INTENT_PHRASES.some((p) => p.words.length > 1 && p.words.every((t, j) => bare[last + j] === t))) run = run.slice(0, -1)
+    }
+    if (hit) types.add(hit.type)
+    if (run) {
+      for (let j = 0; j < run.length; j++) mask[i + j] = true
+      i += run.length
     } else {
       i++
     }
   }
+  if (!types.size && !mask.every(Boolean)) return { mask, type: null }
   return types.size === 1 ? { mask, type: [...types][0] } : { mask: words.map(() => false), type: null }
 }
 

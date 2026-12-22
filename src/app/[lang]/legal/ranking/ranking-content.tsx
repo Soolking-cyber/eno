@@ -182,6 +182,14 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
             'Các từ chỉ tình trạng, như “second hand”, “used”, “cũ” hoặc “đồ cũ”, không được dùng để tìm trong nội dung tin và không lọc theo tình trạng. Nếu từ khoá chỉ gồm những từ này, kết quả là các món hàng đang được đăng bán. Tình trạng hoặc loại tin bạn tự chọn trong bộ lọc vẫn được áp dụng như bình thường.',
           )}
         </p>
+        {/* 2026-12-22 — search-synonyms.ts FILLER_PHRASES (left out of the text) and SearchUnit.cities (search-match.ts unitClause:
+            a typed city also matches `Listing.city`). */}
+        <p>
+          {tr(
+            'Words that only say you are searching, such as “looking for”, are left out. The names of some cities, such as “Da Nang” or “Hanoi”, also find listings located there, even if their text does not mention the city.',
+            'Các từ chỉ cho biết bạn đang tìm kiếm, như “looking for”, được bỏ qua. Tên một số thành phố, như “Đà Nẵng” hoặc “Hà Nội”, cũng tìm ra các tin ở thành phố đó, kể cả khi nội dung tin không nhắc đến.',
+          )}
+        </p>
         {/* 2026-12-11 — search-synonyms.ts splitIntentWords → feed-query.ts `intentScopeFromWords` (the type, unless a type
             is picked; dropped by resolveFeedFilters when it finds nothing), and api/listings/route.ts: the spelling retry
             (spell-correct.ts) and the word drop (word-drop.ts), both shown through `correctedQuery`'s line. Plurals and the

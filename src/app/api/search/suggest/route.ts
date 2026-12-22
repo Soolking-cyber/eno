@@ -84,7 +84,7 @@ export const GET = route({ auth: 'public' }, async ({ req }) => {
     // ⛔ THE FEED'S OWN TEXT FILTER (src/lib/search-match.ts): one clause per unit — a short token at
     // a word start, a synonym phrase as one unit — ANDed so multi-word typeahead narrows exactly as
     // Enter does.
-    const searchAnd: Prisma.ListingWhereInput[] = textClauses(fold(textFor(reading)))
+    const searchAnd: Prisma.ListingWhereInput[] = textClauses(fold(textFor(reading)), textFor(reading))
     if (intentType && scoped) searchAnd.push({ listingType: intentType })
     // Condition words filter nothing; ALONE they are the feed's goods browse — the items for sale
     // (feed-query.ts `saleScopeFromWords`; no explicit type chip exists here).
@@ -244,7 +244,7 @@ export const GET = route({ auth: 'public' }, async ({ req }) => {
           if (!fixed || fold(fixed) === folded) return null
           const words = splitConditionWords(fixed)
           const hit = await db.listing.findFirst({
-            where: await scopedListingWhere({ verified: true, status: 'active', AND: textClauses(fold(words.rest)) }),
+            where: await scopedListingWhere({ verified: true, status: 'active', AND: textClauses(fold(words.rest), words.rest) }),
             select: { id: true },
           })
           return hit ? fixed : null

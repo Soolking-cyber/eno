@@ -97,26 +97,37 @@ export function tokenClause(t: string): Prisma.ListingWhereInput {
  * scores such a row by its own title and aisle, so it sits in the tail, not the head.
  */
 export function unitClause(u: SearchUnit): Prisma.ListingWhereInput {
-  return u.terms.length > 1
-    ? { OR: u.terms.map((t, i) => (i === 0 ? termClause(t) : i < (u.typed ?? 1) ? wholeWord(t) : wordStart(t))) }
+  // ⛔ A CITY IS ALSO THE LISTING'S OWN CITY (2026-12-22): imported homes do not repeat it in their text, so "apartment da nang"
+  // found 1 listing while 98 rentals stood in Đà Nẵng, and 57 of Hà Nội's 64 were out of reach the same way. The column holds
+  // the marks, hence the spellings; never `location`, which holds streets named after cities (province-match.ts).
+  const cities = (u.cities ?? []).map((c): Prisma.ListingWhereInput => ({ city: { contains: c } }))
+  return u.terms.length > 1 || cities.length
+    ? { OR: [...cities, ...u.terms.map((t, i) => (i === 0 ? termClause(t) : i < (u.typed ?? 1) ? wholeWord(t) : wordStart(t)))] }
     : tokenClause(u.terms[0])
 }
 
+/** A full stop or comma after a word is the keyboard's, not the word's ("tv." from a double space, 2026-12-22). */
+export const withoutEndPunctuation = (t: string) => t.replace(/[.,!?;:]+$/, '')
+
 /**
  * The units a folded query searches for: its ≥2-character tokens (the first six — the feed's
- * long-standing rule, so a pasted paragraph cannot build an unbounded query), grouped by synonyms.
+ * long-standing rule, so a pasted paragraph cannot build an unbounded query), grouped by synonyms. `typed` is the query before
+ * fold(), which keeps the word count: with it a city is told from its look-alikes (search-synonyms.ts namesCity).
  */
-export function searchUnits(textFolded: string): SearchUnit[] {
-  const tokens = textFolded.split(/\s+/).filter((t) => t.length >= 2).slice(0, 6)
-  return unitsFor(tokens)
+export function searchUnits(textFolded: string, typed: string = textFolded): SearchUnit[] {
+  const raw = typed.trim().split(/\s+/)
+  const folded = textFolded.trim().split(/\s+/)
+  const kept = folded.map((t, i) => ({ t: withoutEndPunctuation(t), raw: withoutEndPunctuation(raw.length === folded.length ? raw[i] : t) }))
+    .filter((k) => k.t.length >= 2).slice(0, 6)
+  return unitsFor(kept.map((k) => k.t), kept.map((k) => k.raw))
 }
 
 /**
  * The clauses a query ANDs together (one per unit). A query with no ≥2-character token keeps the old
  * whole-string substring, so a one-letter search still answers; an empty query has no clause.
  */
-export function textClauses(textFolded: string): Prisma.ListingWhereInput[] {
-  const units = searchUnits(textFolded)
+export function textClauses(textFolded: string, typed: string = textFolded): Prisma.ListingWhereInput[] {
+  const units = searchUnits(textFolded, typed)
   if (units.length) return units.map(unitClause)
   return textFolded ? [{ searchText: { contains: textFolded } }] : []
 }
@@ -125,10 +136,11 @@ export function textClauses(textFolded: string): Prisma.ListingWhereInput[] {
  * The feed's text filter: every unit (AND), or any unit for a `loose` caller (visual search's
  * `match=any`, so "blue pen" still surfaces "pen"). null when there is nothing to match.
  */
-export function textPredicate(textFolded: string, opts: { loose?: boolean } = {}): Prisma.ListingWhereInput | null {
-  const units = searchUnits(textFolded)
+export function textPredicate(textFolded: string, opts: { loose?: boolean; typed?: string } = {}): Prisma.ListingWhereInput | null {
+  const units = searchUnits(textFolded, opts.typed)
   if (!units.length) return textFolded ? { searchText: { contains: textFolded } } : null
-  const clauses = units.map(unitClause)
+  // Any-word matching reads a city from the text only: OR'd, the column would answer with the whole city.
+  const clauses = units.map((u) => unitClause(opts.loose ? { ...u, cities: undefined } : u))
   return opts.loose ? { OR: clauses } : { AND: clauses }
 }
 

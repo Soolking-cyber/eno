@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { conditionWordMask, intentWordMask, singularsOf, splitConditionWords, splitIntentWords, unitsFor } from './search-synonyms'
+import { cityWordMask, conditionWordMask, intentWordMask, singularsOf, splitConditionWords, splitIntentWords, unitsFor } from './search-synonyms'
 import { searchUnits } from './search-match'
 import { fold } from './fold'
 
@@ -141,5 +141,75 @@ describe('splitIntentWords — words that say what KIND of listing (2026-12-11: 
   it('intentWordMask marks the same words in place', () => {
     expect(intentWordMask(['house', 'for', 'rent'])).toEqual({ mask: [false, true, true], type: 'rent' })
     expect(intentWordMask(['rent', 'for', 'sale'])).toEqual({ mask: [false, false, false], type: null })
+  })
+})
+
+/** 2026-12-22: a month of searches that found nothing (server logs). */
+describe('filler, Russian and city names', () => {
+  it.each([
+    ['nha trang looking for apartment', 'nha trang apartment', null],
+    ['Looking for apartment', 'apartment', null],
+    ["I'm looking for a scooter", 'a scooter', null],
+    ['looking for teaching jobs', 'teaching', 'job'],
+    ['сниму нячанг', 'нячанг', 'rent'],
+    ['ищу квартиру нячанг', 'квартиру нячанг', null],
+    ['хочу снять нячанг', 'нячанг', 'rent'],
+    ['Аренда квартиры', 'квартиры', 'rent'],
+    ['сниму', '', 'rent'],
+  ])('"%s" → "%s", %s', (q, rest, type) => {
+    expect(splitIntentWords(q)).toEqual({ rest, type, used: true })
+  })
+
+  it.each([['looking for'], ['ищу'], ['everything you need'], ['want'], ['iphone 15'], ['rent or buy for sale']])('"%s" stays as typed', (q) => {
+    expect(splitIntentWords(q)).toEqual({ rest: q, type: null, used: false })
+  })
+
+  it('a Russian word finds its group, and the group does not grow by it', () => {
+    expect(searchUnits(fold('квартиру'))[0].terms).toEqual(['квартиру', 'apartment', 'can ho', 'chung cu', 'condo'])
+    expect(searchUnits(fold('жильё'))[0].terms).toContain('apartment')
+    expect(searchUnits(fold('стиральная машина'))).toHaveLength(1)
+    expect(searchUnits('apartment')[0].terms.join()).not.toMatch(/[а-я]/)
+  })
+
+  it('a full stop after a word is not part of it', () => {
+    expect(searchUnits('tv.')).toEqual(searchUnits('tv'))
+    expect(searchUnits('find 1.5')).toEqual([{ terms: ['find'], synonym: false }, { terms: ['1.5'], synonym: false }])
+  })
+
+  it('cityWordMask marks a city written as one word, two, with marks or in Russian', () => {
+    expect(cityWordMask(['apartment', 'Nha', 'Trang,'])).toEqual([false, true, true])
+    expect(cityWordMask(['Đà', 'Nẵng', 'studio'])).toEqual([true, true, false])
+    expect(cityWordMask(['danang', 'school'])).toEqual([true, false])
+    expect(cityWordMask(['ho', 'chi', 'minh', 'sofa'])).toEqual([true, true, true, false])
+    expect(cityWordMask(['квартира', 'дананг'])).toEqual([false, true])
+    expect(cityWordMask(['nha', 'xe'])).toEqual([false, false])
+    expect(cityWordMask(['kayak', 'Ho', 'Chi', 'Minh', 'City'])).toEqual([false, true, true, true, true])
+  })
+})
+
+/** Opus, commit gate 2026-12-22: folded, everyday words are cities. */
+describe('a city is told from its look-alikes by the marks', () => {
+  const cities = (q: string) => searchUnits(fold(q), q).flatMap((u) => u.cities ?? [])
+  it.each([['ghế đa năng'], ['căn hộ hai phòng ngủ'], ['can ho hai phong ngu'], ['cần thợ điện'], ['đá lát sân'], ['nhà trang trí'], ['nhà trang bị nội thất'], ['nhà trắng'], ['xe hơi an toàn'], ['phần thiết kế']])('"%s" names no city', (q) => {
+    expect(cities(q)).toEqual([])
+    expect(cityWordMask(q.split(' '))).not.toContain(true)
+  })
+  it.each([['căn hộ Đà Nẵng', 'Đà Nẵng'], ['can ho da nang', 'Đà Nẵng'], ['Đà nang', 'Đà Nẵng'], ['Nha Trang', 'Nha Trang'], ['homestay đà lạt', 'Đà Lạt'], ['дананг', 'Đà Nẵng'], ['TP Hồ Chí Minh', 'Hồ Chí Minh'], ['căn hộ Sài Gòn', 'Hồ Chí Minh'], ['Đà Nẳng', 'Đà Nẵng'], ['Đànẵng', 'Đà Nẵng']])('"%s" names %s', (q, city) => {
+    expect(cities(q)).toContain(city)
+  })
+  it('"Sài Gòn" is kept by the word drop, and a curly apostrophe is an apostrophe', () => {
+    expect(cityWordMask(['căn', 'hộ', 'Sài', 'Gòn'])).toEqual([false, false, true, true])
+    expect(splitIntentWords('I’m looking for a scooter').rest).toBe('a scooter')
+  })
+  it('a look-alike keeps its own words', () => {
+    expect(searchUnits(fold('máy đa năng'), 'máy đa năng').map((u) => u.terms)).toEqual([['may'], ['da nang']])
+    expect(searchUnits(fold('căn hộ hai phòng ngủ')).slice(1).map((u) => u.terms)).toEqual([['hai'], ['phong'], ['ngu']])
+  })
+  it('the city’s full name is one unit: "city" and "TP" are not words a listing must hold', () => {
+    for (const q of ['Ho Chi Minh City', 'TP Hồ Chí Minh', 'TP.HCM', 'Da Nang city', 'TP Hà Nội']) expect(searchUnits(fold(q), q)).toHaveLength(1)
+  })
+  it('"looking for sale" and "looking for rent" keep the type', () => {
+    expect(splitIntentWords('looking for sale')).toEqual({ rest: '', type: 'sell', used: true })
+    expect(splitIntentWords('looking for rent hanoi')).toEqual({ rest: 'hanoi', type: 'rent', used: true })
   })
 })

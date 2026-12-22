@@ -138,4 +138,5 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
 // ⛔ 2026-12-11: the search paragraph on intent words, corrected spellings and fewer words (owner: "1 go" — fix search) changes
 // this page WITHOUT a Quy chế amendment, so it gets its own literal — ⚠️ THE DEPLOY DAY: if it ships on another day, re-type it then.
 // (Before: 2026-12-10, "Teachers and job posts"; before that 2026-12-03, the Quy chế's version 13.)
-export const RANKING_DISCLOSURE_UPDATED: string = '2026-12-11'
+// 2026-12-22: the search paragraph on “looking for” and city names, the same rule.
+export const RANKING_DISCLOSURE_UPDATED: string = '2026-12-22'

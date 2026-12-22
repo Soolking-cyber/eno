@@ -16,7 +16,7 @@
  */
 import { fold } from './fold'
 import { TAXONOMY } from './taxonomy'
-import { searchUnits } from './search-match'
+import { searchUnits, withoutEndPunctuation } from './search-match'
 import type { SearchUnit } from './search-synonyms'
 
 export type RelevanceRow = {
@@ -98,9 +98,9 @@ for (const cat of TAXONOMY) {
  * (searchUnits: fold, ≥2-character tokens, the first six, synonym runs grouped).
  */
 export function parseSearchQuery(q: string): ParsedQuery {
-  const units = searchUnits(fold(q))
+  const units = searchUnits(fold(q), q)
   // The same tokens again, each beside the word it was folded from (fold keeps the word count).
-  const kept = q.trim().split(/\s+/).map((raw) => ({ raw: raw.normalize('NFC').toLowerCase(), folded: fold(raw) }))
+  const kept = q.trim().split(/\s+/).map(withoutEndPunctuation).map((raw) => ({ raw: raw.normalize('NFC').toLowerCase(), folded: fold(raw) }))
     .filter((t) => t.folded.length >= 2).slice(0, 6)
   const typed: string[] = []
   let i = 0

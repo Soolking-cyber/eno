@@ -6,7 +6,7 @@
  * the spelling retry, with the listings for FEWER of its words, and says which through the existing correction line
  * (`correctedQuery`: "Showing results for … · Search instead for …").
  * ⛔ NEVER A WORD THAT CHOOSES THE SCOPE: intent words ("for rent", "jobs"), condition words ("used", "cũ") and `-exclusions`
- * stay in every shorter query, so the line, "Search instead" and every later page keep the same scope (opus, plan review).
+ * stay in every shorter query — and so does a city's name (cityWordMask) — so the line, "Search instead" and every later page keep the same scope (opus, plan review).
  * ⛔ THE RAREST WORD GOES FIRST — a word that alone matches nothing can never be in a result, and dropping by position took
  * the head noun ("iphone 15" → "15", opus). The route counts each droppable word alone, under the same filters; this module
  * only orders and guards.
@@ -20,7 +20,7 @@
  * its shape: fewer than half its words have four letters (droppableWords).
  * Pure: no db.
  */
-import { conditionWordMask, intentWordMask } from './search-synonyms'
+import { cityWordMask, conditionWordMask, intentWordMask } from './search-synonyms'
 import { modelFor } from './feed-model'
 import { fold } from './fold'
 
@@ -34,7 +34,8 @@ export function droppableWords(raw: string): { words: string[]; droppable: boole
   const words = raw.normalize('NFC').trim().split(/\s+/).filter(Boolean)
   const condition = conditionWordMask(words)
   const intent = intentWordMask(words).mask
-  const droppable = words.map((w, i) => !condition[i] && !intent[i] && !w.startsWith('-'))
+  const city = cityWordMask(words)
+  const droppable = words.map((w, i) => !condition[i] && !intent[i] && !city[i] && !w.startsWith('-'))
   const candidates = words.filter((_, i) => droppable[i])
   const letters = (w: string) => w.replace(/[^\p{L}]/gu, '')
   const vietnamese = candidates.some((w) => /[^\x00-\x7F]/.test(letters(w)))

@@ -109,3 +109,16 @@ describe('modelQuery — the device model a search names', () => {
     expect(isDevice('macbook air m2', { title: 'MacBook Air 13-inch M2 8GB 256GB' })).toBe(true)
   })
 })
+
+describe('a city is never dropped (2026-12-22)', () => {
+  it('"nha trang looking for apartment" has one droppable word left, so nothing is dropped', () => {
+    const { droppable } = droppableWords('nha trang looking for apartment')
+    expect(droppable).toEqual([false, false, false, false, true])
+    expect(wordDropCandidates(['nha', 'trang', 'looking', 'for', 'apartment'], droppable, [0, 0, 0, 0, 1700])).toEqual([])
+  })
+  it('"danang area school" keeps danang in every shorter query', () => {
+    const words = ['danang', 'area', 'school']
+    const out = wordDropCandidates(words, droppableWords(words.join(' ')).droppable, [0, 1100, 900])
+    expect(out).toEqual(['danang area'])
+  })
+})
