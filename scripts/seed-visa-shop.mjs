@@ -217,9 +217,9 @@ const PG_URL = process.env.DIRECT_URL || process.env.DATABASE_URL
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_SECRET = process.env.SUPABASE_SECRET_KEY
 
-// Owner identity is LOCKED to support@eno.vn; the env override exists for staging
+// Owner identity is LOCKED to support@eno.forum (support@eno.vn is the eno Trading store's account); the env override exists for staging
 // projects only. Keep it byte-equal with VISA_SHOP_OWNER_EMAIL in src/lib/visa-shop.ts.
-const OWNER_EMAIL = (process.env.VISA_SHOP_OWNER_EMAIL || 'support@eno.vn').trim().toLowerCase()
+const OWNER_EMAIL = (process.env.VISA_SHOP_OWNER_EMAIL || 'support@eno.forum').trim().toLowerCase()
 const SHOP_NAME = process.env.VISA_SHOP_NAME || 'eno Visa Services'
 const SHOP_CITY = process.env.VISA_SHOP_CITY || 'Ho Chi Minh City'
 const SHOP_LOCATION = process.env.VISA_SHOP_LOCATION || 'Online — nationwide'
