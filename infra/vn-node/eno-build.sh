@@ -92,9 +92,11 @@ echo "building $TAG (edition=$ED, $(grep -c '=' "$B") build vars, NEXT_PUBLIC_AP
 # script exited 0 and printed "built: eno-vn:local 642MB" — the size of the EIGHT HOUR
 # OLD image it had not replaced. A deploy driven by that output ships stale code while
 # reporting success, which is worse than failing: nobody goes looking.
+# ⚡ ZSTD LAYERS (2026-12-22): nothing pulls this image, yet the default `-t` export gzipped 1.7 GB of layers on every deploy.
+# Same files measured on the box: gzip 118 s, uncompressed 53 s, zstd 40 s. `unpack=true` is what `-t` implies: the swap starts at once.
 PRE=$(docker images --no-trunc --format '{{.ID}}' "$TAG" 2>/dev/null | head -1)
 set +e
-DOCKER_BUILDKIT=1 docker build --progress=plain --no-cache --network=host --secret id=buildenv,src="$B" --label "vn.eno.apple-signin=$APPLE_FLAG" -t "$TAG" . > "/opt/eno/build-$ED.log" 2>&1
+DOCKER_BUILDKIT=1 docker build --progress=plain --no-cache --network=host --secret id=buildenv,src="$B" --label "vn.eno.apple-signin=$APPLE_FLAG" --output "type=image,name=docker.io/library/$TAG,compression=zstd,unpack=true" . > "/opt/eno/build-$ED.log" 2>&1
 RC=$?
 set -e
 tail -20 "/opt/eno/build-$ED.log"
