@@ -212,8 +212,9 @@ describe('the reference', () => {
       expect(r.slice(6)).not.toMatch(/[O0I1]/)
       expect(r).toMatch(/^[ -~]+$/)
     }
-    // 2,000 draws from 32^6 (about a billion): a repeat here would mean the draw is not random.
-    expect(new Set(refs).size).toBe(refs.length)
+    // 2,000 draws from 32^6 (about a billion). One repeat is chance (about 1 run in 540: it failed CI on 2026-12-23, and an order
+    // redraws a used reference, next test); two or more, about 1 in 580,000, would mean the draw is not random.
+    expect(new Set(refs).size).toBeGreaterThanOrEqual(refs.length - 1)
     expect(new Set(refs.flatMap((r) => [...r.slice(6)])).size).toBe(32)
   })
 
