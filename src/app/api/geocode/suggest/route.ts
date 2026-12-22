@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server'
 import { route } from '@/lib/api/handler'
+import { clientIp } from '@/lib/client-ip'
+import { rateKeyForIp } from '@/lib/ip-key'
+import { rateLimit } from '@/lib/ratelimit'
 import { photonBase, photonUrl, toSuggestions, type PlaceSuggestion } from '@/lib/geo-suggest'
 
 export const dynamic = 'force-dynamic'
@@ -7,8 +10,10 @@ export const dynamic = 'force-dynamic'
 /**
  * PLACES AS THE SELLER TYPES (owner, 2026-11-12: "show suggestions like macdonalds thao dien show exact address … similar to
  * shoppee address or grab"; chose "Free OpenStreetMap" on our own server). Asks the `eno-photon` container (src/lib/geo-suggest.ts):
- * the text stays on eno's own box, so there is no outside budget to share and no per-request cost — only a per-account limit
+ * the text stays on eno's own box, so there is no outside budget to share and no per-request cost — only a per-caller limit
  * sized for typing (the picker waits a quarter second between keystrokes).
+ *
+ * ⛔ OPEN TO GUESTS (2026-12-22), as api/geocode/search says: the post form is filled in before signing in.
  *
  * `available: false` = this server is missing or down (not "no place"): the picker then falls back to Enter, which asks
  * Nominatim through /api/geocode/search as before. Two failures in a row are remembered for half a minute so a typing seller
@@ -25,7 +30,7 @@ let downUntil = 0
 let failures = 0
 
 // 300 a minute: one request per pause in typing is well under it, and a refusal shows as "press Enter", not an error.
-export const GET = route({ auth: 'userId', rateLimit: { bucket: 'geocode-suggest', limit: 300, window: '1 m' } }, async ({ req }) => {
+export const GET = route({ auth: 'public' }, async ({ req }) => {
   const url = new URL(req.url)
   const q = (url.searchParams.get('q') ?? '').replace(/\s+/g, ' ').trim().slice(0, 120)
   const lang = url.searchParams.get('lang') === 'vi' ? 'vi' : 'en'
@@ -38,6 +43,8 @@ export const GET = route({ auth: 'userId', rateLimit: { bucket: 'geocode-suggest
   const hit = cache.get(key)
   if (hit && Date.now() - hit.at < CACHE_MS) return ok(hit.value)
   if (Date.now() < downUntil) return ok([], false)
+  const mine = await rateLimit('geocode-suggest', rateKeyForIp(clientIp(req)), 300, '1 m')
+  if (!mine.success) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
   try {
     const res = await fetch(photonUrl(photonBase(), q, lang, near), { signal: AbortSignal.timeout(TIMEOUT_MS), cache: 'no-store' })
     // A query Photon refuses (400) is that query's answer; any other status (a 404 from a wrong path or version) is the server

@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
-vi.mock('@/lib/api/handler', () => ({ route: (_o: unknown, fn: (c: { req: Request }) => Promise<Response>) => (req: Request) => fn({ req }) }))
+const h = vi.hoisted(() => ({ ok: true, auth: undefined as string | undefined }))
+vi.mock('@/lib/ratelimit', () => ({ rateLimit: async () => ({ success: h.ok }) }))
+vi.mock('@/lib/api/handler', () => ({ route: (o: { auth?: string }, fn: (c: { req: Request }) => Promise<Response>) => { h.auth = o.auth; return (req: Request) => fn({ req }) } }))
 
 const load = async () => { vi.resetModules(); return (await import('./route')).GET }
 const get = (GET: (r: Request) => Promise<Response>, q: string, extra = '') => GET(new Request(`https://eno.vn/api/geocode/suggest?q=${encodeURIComponent(q)}&lang=en${extra}`))
@@ -20,6 +22,17 @@ describe('places as you type', () => {
     expect(u.origin).toBe('http://eno-photon:2322')
     expect(u.searchParams.get('lat')).toBe('10.8000')
     expect(r).toEqual({ available: true, results: [{ title: "McDonald's", detail: '159-161 Đường Võ Nguyên Giáp, An Khánh, Thành phố Hồ Chí Minh', lat: 10.80244, lng: 106.74157 }] })
+  })
+  it('⛔ a guest gets suggestions too, within a per-connection limit', async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ features: [FEATURE] })))
+    vi.stubGlobal('fetch', f)
+    const GET = await load()
+    expect(h.auth).toBe('public')
+    h.ok = false
+    expect((await get(GET, 'thao dien')).status).toBe(429)
+    h.ok = true
+    expect(f).not.toHaveBeenCalled()
+    expect((await get(GET, 'thao dien')).status).toBe(200)
   })
   it('under three letters asks nothing; a repeat is answered from memory', async () => {
     const f = vi.fn(async () => new Response(JSON.stringify({ features: [FEATURE] })))

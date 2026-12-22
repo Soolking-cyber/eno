@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { route } from '@/lib/api/handler'
+import { clientIp } from '@/lib/client-ip'
+import { rateKeyForIp } from '@/lib/ip-key'
 import { rateLimit } from '@/lib/ratelimit'
 
 export const dynamic = 'force-dynamic'
@@ -11,7 +13,9 @@ export const dynamic = 'force-dynamic'
  *
  * ⛔ ON ENTER ONLY, NEVER AS YOU TYPE: Nominatim's usage policy forbids autocomplete, so the picker asks once per submitted search (import-location-picker.tsx).
  * ⛔ FROM OUR SERVER, the text only: no account, no IP address (the /privacy row). Vietnam only, five places at most, answers cached a day, the same global
- * per-minute budget as reverse geocoding (Nominatim's one-request-per-second rule), and a per-account limit.
+ * per-minute budget as reverse geocoding (Nominatim's one-request-per-second rule), and a per-caller limit.
+ * ⛔ OPEN TO GUESTS (2026-12-22): /post is filled in before signing in, and with `auth: 'userId'` every address a guest typed answered 401 —
+ * "search failed" to a seller mid-ad. Keyed like the public reverse geocoding: the IPv4, or the IPv6 /64 (ip-key.ts).
  */
 const VN = { minLat: 8, maxLat: 23.6, minLng: 102, maxLng: 110 }
 const PER_MIN_GLOBAL = 50
@@ -20,7 +24,7 @@ const CACHE_MAX = 1000
 const cache = new Map<string, { at: number; value: Place[] }>()
 type Place = { label: string; lat: number; lng: number }
 
-export const GET = route({ auth: 'userId', rateLimit: { bucket: 'geocode-search', limit: 20, window: '1 m', strict: true } }, async ({ req }) => {
+export const GET = route({ auth: 'public' }, async ({ req }) => {
   const url = new URL(req.url)
   const q = (url.searchParams.get('q') ?? '').replace(/\s+/g, ' ').trim().slice(0, 160)
   const lang = url.searchParams.get('lang') === 'vi' ? 'vi' : 'en'
@@ -29,6 +33,9 @@ export const GET = route({ auth: 'userId', rateLimit: { bucket: 'geocode-search'
   const key = `${lang}:${q.toLowerCase()}`
   const hit = cache.get(key)
   if (hit && Date.now() - hit.at < CACHE_MS) return ok(hit.value)
+  // After the memory, so a repeat costs nothing; before the shared budget, so one caller cannot spend it.
+  const mine = await rateLimit('geocode-search', rateKeyForIp(clientIp(req)), 20, '1 m', { strict: true })
+  if (!mine.success) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
   // Nominatim's one request per second, for this route's own calls, inside the per-minute budget it shares with reverse geocoding (commit gate, codex).
   const [free, second] = await Promise.all([rateLimit('geocode-fallback-global', 'global', PER_MIN_GLOBAL, '1 m', { strict: true }), rateLimit('geocode-search-second', 'global', 1, '1 s', { strict: true })])
   if (!free.success || !second.success) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
