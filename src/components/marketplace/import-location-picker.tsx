@@ -271,9 +271,10 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
             // ⛔ Not while an input method is composing (Telex/VNI): that Enter commits the word (commit gate, opus).
             // Rows for earlier words are skipped the same way: Base UI would pick the highlighted one.
             onKeyDown={(e) => {
-              if (e.key !== 'Enter' || fresh) return
+              const enter = e.key === 'Enter' ? (isComposingEnter(e) ? 'composing' : 'search') : null
+              if (!enter || fresh) return
               e.preventBaseUIHandler()
-              if (!isComposingEnter(e)) { e.preventDefault(); void search() }
+              if (enter === 'search') { e.preventDefault(); void search() }
             }}
           />
         </ComboboxInputGroup>
