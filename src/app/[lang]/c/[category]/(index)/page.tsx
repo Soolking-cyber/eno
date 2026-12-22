@@ -16,6 +16,7 @@ import { CategoryMapChip } from './category-map-chip'
 import { byAreaChips, categoryMetadata, withCategoryFacts, categoryLead, crumbNames, linkedTier, pageLang, rentalsMetadata } from '../category-copy'
 import { CategoryGuides, OtherRentalsLink, PlaceName, RentalsDistricts, RentalsPhoneHeading } from '../category-text'
 import { CategoryFiltersLink } from '../category-filters-link'
+import { RentalPriceLinks } from '@/components/marketplace/rental-price-chips'
 import { JobCityChips } from '../job-city-chips'
 import { PostJobLink, TeacherProfileLink, TeachGuideLink, TeachingJobsLink } from '../teaching-links'
 import { MoreTeachers, TEACHER_LINKS_MAX, teachersPastGrid } from '../teacher-links'
@@ -670,7 +671,15 @@ export default async function CategoryPage({ params }: Props) {
               // /c/rentals on a phone (batch 93, decision 5): ONE swipe row — the pill, Filters, then Map and every district as
               // the strip's own chips (server <a>, like the row's), and the count on the heading line. Only where the strip
               // renders (`rentalsStrip`); the "By area" row is the same links from sm.
+              // ⛔ FILTERS, THEN FOUR PRICES, OPEN THE ROW (owner, 2026-12-23, hub question 57: "yes"); the sort pill, Map and the places
+              // follow, a swipe away. It reverses the 2026-11-14 order "the pill, Filters, then Map".
               phoneOneRow={rentalsStrip ? {
+                lead: homes ? (
+                  <>
+                    <CategoryFiltersLink slug={cat.slug} query={homesQuery} className={cn(PILL_BOX, PILL_REST, 'py-0 hover:no-underline')} glyphClassName="size-4.5" />
+                    <RentalPriceLinks query={homesQuery} />
+                  </>
+                ) : undefined,
                 chips: rentalsAreas ? (
                   <>
                     <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} className={STRIP_MAP_CHIP} glyphClassName="size-4.5" />

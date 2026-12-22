@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ComponentType, type ComponentProps, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import { Tag, Send, MessageCircle, Route, Loader2, Info } from '@/components/ui/icons'
 import { useAuth } from '@/context/auth-context'
@@ -17,6 +17,7 @@ import { stashCompose } from '@/lib/quick-contact'
 import { hapticTap, hapticConfirm } from '@/lib/haptics'
 import { scrollBehavior } from '@/lib/reduced-motion'
 import { contactLine } from '@/lib/contact-line'
+import { guestQuestionKind } from '@/lib/guest-questions'
 import { openerVoice, quickChatOpener } from '@/lib/teachers/first-message'
 import {
   addressResumeKind,
@@ -28,6 +29,10 @@ import {
   writeIntent,
   type IntentPayload,
 } from '@/lib/pending-intent'
+
+/** The guest's question sheet, asked for on the press: nobody who only reads the page downloads it. */
+const loadAskSheet = () => import('./guest-ask-sheet').then((m) => m.GuestAskSheet)
+type AskSheet = ComponentType<ComponentProps<typeof import('./guest-ask-sheet').GuestAskSheet>>
 
 const MAX_DISCOUNT = 50 // % off the asking price the slider allows
 export { COMPOSE_KEY } from '@/lib/quick-contact' // re-export: the key + writer live in the lib
@@ -54,7 +59,7 @@ function SampleFigure({ text, drawn }: { text: string; drawn: boolean }) {
  */
 export function ContactComposer({
   listingId, listingTitle, listingTitleVi = null, listingTitleI18n = null, listingImage, sellerName, price, currency, negotiable = true,
-  intent = 'buy', listingType = null, sellerIsPartner = false, pinned = false, barPrice, lineInPage = false, noPersonLine = false,
+  intent = 'buy', listingType = null, homeRental = false, sellerIsPartner = false, pinned = false, barPrice, lineInPage = false, noPersonLine = false,
 }: {
   listingId: string
   listingTitle?: string
@@ -91,6 +96,8 @@ export function ContactComposer({
    * applied for, not asked after — the goods opener reached job posters as "is this item still available?" (2026-12-10).
    */
   listingType?: string | null
+  /** A home to rent (rental-homes.ts HOME_RENTAL_SUBCATS): a guest is offered a renter's questions (src/lib/guest-questions.ts). */
+  homeRental?: boolean
   /**
    * Seller.officialPartner. ⛔ A PARTNER NEVER SHARES A NUMBER — `phoneForSeller` returns null for one
    * (src/lib/contact.ts) and the reveal route refuses it outright with `partner_chat_only`
@@ -160,7 +167,7 @@ export function ContactComposer({
   // A tap that lands while auth is still resolving is BUFFERED here (not dropped)
   // and drained by the effect below once `loading` settles — an early "Chat now"
   // click used to silently no-op, which e2e papered over with retries.
-  const pendingRef = useRef<{ body?: string; offerAmount?: number | null; plan?: boolean } | null>(null)
+  const pendingRef = useRef<{ body?: string; offerAmount?: number | null; plan?: boolean; ask?: boolean } | null>(null)
   /**
    * ⚠️ THE PRIMARY CTA HAD NO PENDING STATE, AND THE WORST CASE WAS SILENT FOR SECONDS.
    * `send()` either buffers (auth still resolving) or stashes and pushes to /messages/pending —
@@ -186,24 +193,75 @@ export function ContactComposer({
    * remembers its opener, an offer its amount (src/lib/pending-intent.ts). The trip planner's tap
    * resumes nothing (it opens a form, not a message).
    */
-  const gateSignIn = (opts: { body?: string; offerAmount?: number | null; plan?: boolean }) => {
+  const gateSignIn = (opts: { body?: string; offerAmount?: number | null; plan?: boolean; asked?: true }) => {
     const offer = typeof opts.offerAmount === 'number' && opts.offerAmount > 0
     const here = `${window.location.pathname}${window.location.search}`
     const resume = opts.plan
       ? null
       : offer
         ? writeIntent('offer', { listingId, offerAmount: opts.offerAmount! }, here)
-        : writeIntent('chat', { listingId, body: opts.body || opener() }, here)
-    openSignIn({ listingTitle: shownTitle, listingImage, sellerName, gate: offer ? 'offer' : 'chat', resume })
+        : writeIntent('chat', { listingId, body: opts.body || opener(), ...(opts.asked ? { asked: true } : {}) }, here)
+    openSignIn({ listingTitle: shownTitle, listingImage, sellerName, gate: offer ? 'offer' : 'chat', resume, ...(opts.asked ? { finalFocus: chatRef } : {}) })
   }
-  const send = (opts: { body?: string; offerAmount?: number | null; plan?: boolean }) => {
+  /**
+   * ⛔ A GUEST ASKS FIRST AND SIGNS IN AFTER (owner, 2026-12-23, hub question 58): Chat now opens the ready questions, and
+   * Send opens the sign-in. A kind of listing with no questions (a teacher, a wanted ad) and a sheet that could not be
+   * downloaded go straight to the sign-in, as before. People already signed in keep the single tap.
+   */
+  const askKind = guestQuestionKind(listingType, homeRental)
+  const [askOpen, setAskOpen] = useState(false)
+  const [Ask, setAsk] = useState<AskSheet | null>(null)
+  /** One more than the asks so far: a fresh sheet each time, its first question picked and nothing typed. */
+  const [askKey, setAskKey] = useState(0)
+  const askRun = useRef(0)
+  const chatRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => () => { askRun.current += 1 }, [])
+  /** The tap whose sheet is still downloading; the 8-second backstop below turns it into a sign-in. */
+  const askWaiting = useRef<{ body?: string } | null>(null)
+  const askFirst = (opts: { body?: string }) => {
+    const run = ++askRun.current
+    askWaiting.current = opts
+    loadAskSheet().then(
+      (Sheet) => {
+        if (run !== askRun.current) return
+        askWaiting.current = null
+        setBusy(false)
+        setAsk(() => Sheet); setAskKey(run); setAskOpen(true)
+      },
+      () => { if (run === askRun.current) { askWaiting.current = null; setBusy(false); gateSignIn(opts) } },
+    )
+  }
+  const askSheet = Ask && askKind && !user ? (
+    <Ask
+      key={askKey}
+      open={askOpen}
+      onOpenChange={setAskOpen}
+      kind={askKind}
+      sellerName={sellerName}
+      listingImage={listingImage}
+      control={chatRef}
+      onSend={(body) => { setAskOpen(false); gateSignIn({ body, asked: true }) }}
+    />
+  ) : null
+  const send = (opts: { body?: string; offerAmount?: number | null; plan?: boolean; ask?: boolean }) => {
     // Until auth resolves, treat as not-ready: don't push to /messages/pending
     // (which would 401-bounce). Prompt only once we know they're truly logged out.
     if (!user) {
       if (loading) { pendingRef.current = opts; return }
+      if (opts.ask && askKind) { askFirst(opts); return }
       setBusy(false) // the sign-in dialog is the answer; the buyer stays here and may retry
       gateSignIn(opts)
       return
+    }
+    // An early tap on the page a sign-in returns to, before the resume effect below has sent the guest's own question
+    // (`asked`): the tap sends THAT question, and spends it — never a second opener beside it, never a wait on a profile
+    // that may not load.
+    const waiting = opts.ask && !resumeRan.current ? resumeDecision() : null
+    if (waiting?.asked && waiting.d.action === 'act' && takeIntent(waiting.d.intent.nonce)) {
+      resumeRan.current = true
+      stripResumeFromAddress()
+      askedBody.current = (waiting.d.intent.payload as IntentPayload['chat']).body
+      opts = { body: askedBody.current }
     }
     const offerAmount = opts.offerAmount ?? null
     // Shared single writer (src/lib/quick-contact) — a stash failure is deliberately
@@ -231,7 +289,13 @@ export function ContactComposer({
       // stash once immediately AND once more when auth resolves and the drain fires. Releasing
       // the button has to mean releasing the whole attempt.
       pendingRef.current = null
+      askRun.current += 1 // a question sheet still downloading must not open later, over whatever the guest is doing by then
       setBusy(false)
+      const late = askWaiting.current
+      askWaiting.current = null
+      if (late) gateSignIn(late)
+      // A question that was going out by itself (`sendAsked`) stays one tap away.
+      if (askedBody.current) setResumed({ kind: 'chat', body: askedBody.current })
     }, 8000)
     return () => clearTimeout(t)
   }, [busy])
@@ -246,13 +310,14 @@ export function ContactComposer({
   }, [user, loading])
 
   /**
-   * ⛔ UX3 J5 — FINISH WHAT THE GUEST STARTED, ONCE, AND NEVER SEND ANYTHING BY ITSELF.
+   * ⛔ UX3 J5 — FINISH WHAT THE GUEST STARTED, ONCE.
    * A guest who tapped Chat now or an offer (here, or on this listing's card) and signed in used to come
    * back to this page and have to find the button again. Now, once the user AND their profile are loaded
    * (the rental check's rule — a new account goes through /onboard first), a pending intent for THIS
    * listing (src/lib/pending-intent.ts) is honoured:
-   *   · chat  — the opener is shown ready to go, with one "Send" tap. Not auto-sent: whether a sign-in
-   *             may post a message by itself is the owner's open question (C26, as for Publish).
+   *   · chat  — a question the guest read and pressed Send on (`asked`, guest-ask-sheet.tsx) GOES OUT BY ITSELF, once
+   *             (owner, 2026-12-23, hub question 59 — C26 answered for chat; Publish still asks). Words they never saw — a
+   *             card's quick chat, a teacher's page — are shown ready to go, with one "Send" tap.
    *   · offer — the offer opens at the amount chosen on the card (none from the PDP's own gate), with a
    *             line saying they are signed in; "Send offer" is still theirs to press.
    * A `resume=` in the address with no trusted intent behind it (a crafted link; a magic link's new tab;
@@ -261,6 +326,18 @@ export function ContactComposer({
    */
   const [resumed, setResumed] = useState<null | { kind: 'chat'; body: string } | { kind: 'offer' }>(null)
   const resumeRan = useRef(false)
+  /** What a sign-in left for this listing to finish; `asked` = a question that will be sent by itself. */
+  const resumeDecision = () => {
+    const d = decideResume({
+      urlKind: addressResumeKind(),
+      intent: readIntent(),
+      kinds: ['chat', 'offer'],
+      matches: (it) => (it.payload as { listingId?: unknown }).listingId === listingId,
+    })
+    return { d, asked: d.action === 'act' && d.intent.kind === 'chat' && (d.intent.payload as IntentPayload['chat']).asked === true }
+  }
+  /** The question a sign-in is sending by itself — kept for the 8-second backstop (above). */
+  const askedBody = useRef<string | null>(null)
   /** The resume's scroll-into-view, cleared on unmount: a bare timeout fired 150 ms later into a document that was
    *  gone — in a test that ended inside that window, an unhandled `document is not defined` that failed CI. */
   const resumeScroll = useRef<number | undefined>(undefined)
@@ -274,12 +351,7 @@ export function ContactComposer({
       return
     }
     if (!identityLoaded || !accountType) return
-    const d = decideResume({
-      urlKind,
-      intent: readIntent(),
-      kinds: ['chat', 'offer'],
-      matches: (it) => (it.payload as { listingId?: unknown }).listingId === listingId,
-    })
+    const { d } = resumeDecision()
     if (d.action === 'none') return
     resumeRan.current = true
     stripResumeFromAddress()
@@ -292,8 +364,15 @@ export function ContactComposer({
       setResumed({ kind: 'offer' })
     } else {
       if (planning) return
-      const body = d.action === 'act' ? (d.intent.payload as IntentPayload['chat']).body : opener()
-      setResumed({ kind: 'chat', body })
+      const chat = d.action === 'act' ? (d.intent.payload as IntentPayload['chat']) : null
+      if (chat?.asked === true) {
+        // The busy label is the only thing to see: the page is on its way to the chat.
+        askedBody.current = chat.body
+        setBusyWith('chat'); setBusy(true)
+        send({ body: chat.body })
+        return
+      }
+      setResumed({ kind: 'chat', body: chat?.body ?? opener() })
     }
     resumeScroll.current = window.setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' }), 150)
   }, [user, loading, identityLoaded, accountType])
@@ -326,7 +405,7 @@ export function ContactComposer({
   // returns early so the announcement is true.
   const chatNow = () => {
     if (busy) return
-    hapticTap(); setBusyWith('chat'); setBusy(true); send(planning ? { plan: true } : { body: opener() })
+    hapticTap(); setBusyWith('chat'); setBusy(true); send(planning ? { plan: true } : { body: opener(), ask: true })
   }
   /** "Send" on the resumed opener — the same tap as Chat now, with the same guard. */
   const sendResumed = () => {
@@ -402,7 +481,10 @@ export function ContactComposer({
       type="button"
       variant="cta"
       size="none"
+      ref={chatRef}
       onClick={chatNow}
+      // A guest's question sheet starts downloading as the finger lands; a failure is the click's to handle.
+      onPointerDown={() => { if (!user && !planning && askKind) loadAskSheet().catch(() => {}) }}
       // The page's primary control, for the pinned bar that mirrors it once this has scrolled away (pdp-action-bar.tsx).
       data-pdp-primary="chat"
       // No `active:scale-100` here. It used to sit alongside `press` to stop ui/button's
@@ -479,7 +561,7 @@ export function ContactComposer({
     const action = besidePrice
       ? <div className="max-md:flex max-md:items-center max-md:gap-4"><div aria-hidden className="min-w-0 flex-1 md:hidden">{barPrice}</div>{chatButton}</div>
       : chatButton
-    return <div className={cn('space-y-2', pinnedGap)}>{resumeChat}{action}{safetyLine}</div>
+    return <div className={cn('space-y-2', pinnedGap)}>{resumeChat}{action}{safetyLine}{askSheet}</div>
   }
 
   // `data-auth-settled` only on the panel shown once auth has ANSWERED "no user" — the e2e contact gate waits for it:
@@ -587,6 +669,7 @@ export function ContactComposer({
     <>
       {(loading || user) && <div className={loading ? 'no-session:hidden' : undefined}>{offerPanel}</div>}
       {(loading || !user) && <div className={loading ? 'hidden no-session:block' : undefined}>{guestPanel(!loading)}</div>}
+      {askSheet}
     </>
   )
 }

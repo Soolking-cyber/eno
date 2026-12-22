@@ -65,6 +65,8 @@ import { warmRestingCards } from '@/lib/warm-resting'
 import { isFocusVisible } from '@/lib/focus-visible'
 import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATTR, readExplorerUrl, recentSearchTerms, RECENTS_ATTR, type ExplorerSort, type ExplorerView, type FilterHrefParam } from '@/lib/explorer-url'
 import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
+import { showsRentalBands } from '@/lib/rental-price-bands'
+import { RentalPriceToggles } from './rental-price-chips'
 import { FIRST_PAGE_SIZE, feedFilterParams, feedPageParams } from '@/lib/feed-request'
 import type { ServerFeed } from '@/lib/browse-document'
 import { publicPathname } from '@/lib/lang-variant'
@@ -5809,6 +5811,8 @@ export function ListingsExplorer({
                 {stripTeacherDoor && <TeacherDoorChip className={TEACHER_DOOR_STRIP} teacherProfile={hasTeacherProfile} teacherDraft={hasTeacherDraft} />}
               </>
             ) : sellerId ? undefined : <ScopeChipReserve />}
+            // The rentals list's price buttons (owner, 2026-12-23, hub question 57), on a phone's one row.
+            phonePrices={oneRow && showsRentalBands(activeCategory, activeSubcategory) ? <RentalPriceToggles value={activeSubcategory === 'all' && !homesOnly ? 'all' : priceRange} onChange={(range) => { commitView(); setPriceRange(range); if (range !== 'all' && activeSubcategory === 'all') setHomesOnly(true) }} /> : undefined}
             // The applied chips and Clear all, first in the phone's filter row (owner, 2026-11-10; result-line.tsx PhoneFilterChips).
             phoneLead={chipsInStrip ? <PhoneFilterChips filters={resultFilters} appliedCount={appliedChips.length} onClearAll={appliedChips.length > 1 ? () => { commitView(); clearAllFilters() } : undefined} /> : undefined}
             leading={

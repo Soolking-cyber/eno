@@ -225,6 +225,7 @@ export function SortStrip({
   phoneLead,
   phoneView,
   phoneScope,
+  phonePrices,
   look,
   priceLabel = 'price',
   stayPinned = false,
@@ -311,6 +312,11 @@ export function SortStrip({
    * search with no category picked has ONE control row. The caller passes it on a phone only (listings-explorer.tsx `oneRow`).
    */
   phoneScope?: React.ReactNode
+  /**
+   * The rentals list's price buttons (owner, 2026-12-23, hub question 57; rental-price-chips.tsx RentalPriceToggles), right after
+   * `phoneScope` and before the applied chips, so the price picked is on screen without a swipe. A phone only.
+   */
+  phonePrices?: React.ReactNode
   /**
    * ⛔ 'goods' — THE GOODS SEARCH'S STRIP ON A PHONE (owner-approved 2026-11-14, cook r06 goods; src/lib/goods-surface.ts). Below
    * `sm` only it is OPAQUE: the page's white, no blur (it reverses, there, the frosted in-flow bar) — a grid passing under it
@@ -523,6 +529,7 @@ export function SortStrip({
       {phoneView}
       {/* ⛔ …then its scope chip (owner-approved 2026-11-14, cook r06 goods — `phoneScope`). */}
       {phoneScope}
+      {phonePrices}
       {/* ⛔ THE APPLIED CHIPS LEAD THE PHONE ROW, Clear all first (owner, 2026-11-10: "2 yes"; result-line.tsx PhoneFilterChips). */}
       {phoneLead}
       {/* THE PHONE SORT PILL — first in the row (after any applied chips, owner 2026-11-10) so the order is visible without a swipe. A facet pill

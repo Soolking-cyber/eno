@@ -1,5 +1,6 @@
 import { TWO_LANGS, half, localizeSystemLine } from './chat-lines'
 import { OPENER_TEXTS, type Bilingual } from './openers'
+import { GUEST_QUESTION_PAIRS } from './guest-questions'
 import { quickChatOpener, teacherOpener } from './teachers/first-message'
 import { JOB_DM_KEEP_TEXTS, JOB_DM_STOP_TEXTS } from './teachers/job-dms/replies'
 
@@ -60,6 +61,7 @@ export const ONE_TAP_PHRASES: readonly Bilingual[] = [
   { en: JOB_DM_STOP_TEXTS.en, vi: JOB_DM_STOP_TEXTS.vi },
   ...OPENER_TEXTS,
   ...CHIP_TEXTS,
+  ...GUEST_QUESTION_PAIRS,
 ]
 export { SYSTEM_LINES, halvesOf, localizeLineHead, localizeSystemLine } from './chat-lines'
 

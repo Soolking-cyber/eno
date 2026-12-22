@@ -3,7 +3,8 @@
 import { test, expect } from '../helpers'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// A GUEST'S TAP ON "CHAT" ASKS THEM TO SIGN IN, AND SENDS NOTHING.
+// A GUEST'S TAP ON "CHAT" OPENS THE READY QUESTIONS, "SEND" ASKS THEM TO SIGN IN, AND NOTHING IS SENT
+// (questions first since 2026-12-23, hub question 58).
 //
 // Why this lives here and not only in e2e/guest/listing.spec.ts: the guest test walks the live home
 // feed for a listing that has a chat button, and on 2026-10-05 the first 12 home cards on both the
@@ -42,7 +43,10 @@ const CHAT_CTA = /^(Chat now|Chat|Nhắn tin ngay|Nhắn tin|Chat ngay)$/i
  */
 const GUEST_READY = /^(Sign in to make an offer|Đăng nhập để trả giá)$/i
 /** The chat gate's own card, for this listing's seller (sign-in-card.tsx; seller names are not translated). */
-const GATE_TITLE = /^(Sign in to message CI Fixture Shop |Đăng nhập để nhắn CI Fixture Shop )/
+const GATE_TITLE = /^(Sign in to send your question|Đăng nhập để gửi câu hỏi)$/
+/** The question sheet before it (guest-ask-sheet.tsx), named after the seller. */
+const ASK_TITLE = /^(Ask|Hỏi) CI Fixture Shop$/
+const SEND = /^(Send|Gửi)$/
 /** Every write a signed-in tap makes goes through these (src/app/api/conversations, src/app/api/messages)… */
 const MESSAGING_API = /^\/api\/(conversations|messages)(\/|$)/
 /** …after navigating to /messages/pending, whose RSC fetch is visible here even if the page bounces back. */
@@ -84,6 +88,12 @@ test('a guest who taps Chat gets the sign-in dialog, stays on the listing, and s
   await expect(chat).toBeVisible()
   await chat.click()
 
+  const ask = page.getByRole('dialog', { name: ASK_TITLE })
+  await expect(ask).toBeVisible({ timeout: 15_000 })
+  expect((await stored()).intent, 'choosing a question remembers nothing yet').toBeNull()
+  await ask.getByRole('button', { name: /^(Can you deliver it\?|Bạn có giao hàng không\?)$/ }).click()
+  await ask.getByRole('button', { name: SEND }).click()
+
   const dialog = page.getByRole('dialog', { name: GATE_TITLE })
   await expect(dialog).toBeVisible({ timeout: 15_000 })
   // Google alone on top, the email form under "More options" (2026-12-06).
@@ -95,7 +105,7 @@ test('a guest who taps Chat gets the sign-in dialog, stays on the listing, and s
   const first = await stored()
   expect(first.compose, 'a guest tap stashes no message').toBeNull()
   expect(first.intent, 'the gate remembers a CHAT about this listing, so sign-in resumes it').toMatchObject({
-    kind: 'chat', path: OWN, payload: { listingId: 'ci-l-1' },
+    kind: 'chat', path: OWN, payload: { listingId: 'ci-l-1', body: expect.stringMatching(/^(Can you deliver it\?|Bạn có giao hàng không\?)$/), asked: true },
   })
 
   await page.waitForTimeout(SETTLE_MS)
@@ -114,5 +124,6 @@ test('a guest who taps Chat gets the sign-in dialog, stays on the listing, and s
   const again = page.getByRole('button', { name: CHAT_CTA }).first()
   await expect(again).toBeEnabled({ timeout: 1_000 })
   await again.click()
+  await ask.getByRole('button', { name: SEND }).click({ timeout: 5_000 })
   await expect(dialog).toBeVisible({ timeout: 5_000 })
 })

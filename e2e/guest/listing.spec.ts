@@ -265,6 +265,10 @@ test.describe('Guest · listing detail (first live listing)', () => {
       // and drained once auth settles — so a single click always yields the sign-in dialog.
       await chat.click()
       await expect(dialog).toBeVisible({ timeout: 15000 })
+      // An ordinary listing asks for the question first (guest-ask-sheet.tsx, 2026-12-23): Send opens the sign-in.
+      const send = dialog.getByRole('button', { name: 'Send', exact: true })
+      if (await send.count()) await send.click()
+      await expect(page.getByRole('dialog').getByRole('button', { name: /^Continue with/ }).first()).toBeVisible({ timeout: 15000 })
       return
     }
     test.skip(true, `every one of the first ${hrefs.length} home cards is a partner ticket — the chat gate has no subject in this catalogue`)

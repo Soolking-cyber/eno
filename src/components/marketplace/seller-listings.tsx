@@ -209,7 +209,11 @@ export function SellerListings({
    * (It also took a `listHead`, /c/rentals' free-check line under the row, until the renters' availability check was removed,
    * owner 2026-11-25; the empty `data-list-head` marker that line's box used to be still anchors the floating Map link.)
    */
-  phoneOneRow?: { chips: ReactNode }
+  /**
+   * `lead` (owner, 2026-12-23, hub question 57): what opens the phone's row, before the sort pill — /c/rentals' Filters and its price
+   * buttons. It holds the phone's Filters, so `stripEnd` is then from sm only.
+   */
+  phoneOneRow?: { chips: ReactNode; lead?: ReactNode }
   /**
    * ⛔ ONE COLUMN OF LARGE SQUARE CARDS BELOW sm (owner-approved 2026-11-14, cook r06 rentals-a — /c/rentals only, (index)/page.tsx):
    * the grid is LISTING_GRID_WIDE, every card `wide` (its text block flush under a 366px photo, the trust slot at the price
@@ -703,6 +707,7 @@ export function SellerListings({
         filledStrip && 'max-sm:border-b-transparent max-sm:group-data-[stuck]/pin:border-b-border',
       )}
     >
+      {phoneOneRow?.lead != null && <div className="flex shrink-0 items-center gap-2 sm:hidden">{phoneOneRow.lead}</div>}
       {!phoneHead && sortPill}
       {/* activateOnFocus=false = MANUAL activation: arrows move focus, Enter/Space commits.
           Auto-activation would double-fire Price — focus activates it (asc), then the same
@@ -759,7 +764,7 @@ export function SellerListings({
       {deskSortPill}
       {/* At the far end from sm (the tablist takes the rest); right after the pill on a phone. The short rule
           that stood before it on a phone — an edge for the tabs scrolling under the link — went with the tabs. */}
-      {stripEnd && <div className="flex shrink-0 items-center">{stripEnd}</div>}
+      {stripEnd && <div className={cn('flex shrink-0 items-center', phoneOneRow?.lead != null && 'max-sm:hidden')}>{stripEnd}</div>}
       {/* `phoneOneRow`: the page's Map and district chips after Filters, phones only (from sm the page's own "By area" row
           carries them). DOM order = visual order: pill → (tabs, sm up) → Filters → Map → districts. */}
       {phoneOneRow?.chips != null && <div className="flex shrink-0 items-center gap-2 sm:hidden">{phoneOneRow.chips}</div>}

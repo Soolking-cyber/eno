@@ -1,0 +1,53 @@
+'use client'
+
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
+import { useLanguage } from '@/context/language-context'
+import { hapticSelection } from '@/lib/haptics'
+import { localizedHref } from '@/lib/lang-pinned'
+import { RENTAL_PRICE_BANDS, bandParams, bandRange } from '@/lib/rental-price-bands'
+import { cn } from '@/lib/utils'
+
+const CHIP = cn(PILL_BOX, 'inline-flex shrink-0 items-center whitespace-nowrap py-0 hover:no-underline')
+
+/**
+ * /c/rentals' price buttons (owner, 2026-12-23, hub question 57; src/lib/rental-price-bands.ts): links into the explorer with the
+ * page's own scope (`query`: `homes=1`) and the price. rel="nofollow" and no prefetch for the reasons in category-filters-link.tsx.
+ */
+export function RentalPriceLinks({ query }: { query?: Record<string, string> }) {
+  const { tr, lang } = useLanguage()
+  return RENTAL_PRICE_BANDS.map((b) => (
+    <Link
+      key={bandRange(b)}
+      href={localizedHref(`/?${new URLSearchParams({ category: 'rentals', ...query, ...bandParams(b) }).toString()}`, lang)}
+      rel="nofollow"
+      prefetch={false}
+      className={cn(CHIP, PILL_REST)}
+    >
+      {b.label(tr)}
+    </Link>
+  ))
+}
+
+/** The same buttons on the explorer's rentals list, where they land: pressed is the applied price, pressed again takes it off. */
+export function RentalPriceToggles({ value, onChange }: { value: string; onChange: (range: string) => void }) {
+  const { tr } = useLanguage()
+  return RENTAL_PRICE_BANDS.map((b) => {
+    const range = bandRange(b)
+    const on = value === range
+    return (
+      <Button
+        key={range}
+        type="button"
+        variant="bare"
+        size="none"
+        aria-pressed={on}
+        onClick={() => { hapticSelection(); onChange(on ? 'all' : range) }}
+        className={cn(CHIP, 'cursor-pointer sm:hidden', on ? PILL_ON : PILL_REST)}
+      >
+        {b.label(tr)}
+      </Button>
+    )
+  })
+}

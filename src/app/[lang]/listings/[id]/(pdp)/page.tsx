@@ -111,6 +111,7 @@ import { buildSellerInfo } from '@/lib/seller-info'
 import { approximateArea, hasRealCoords, unplacedWard } from '@/lib/geo'
 import { provinceOf, wardOf } from '@/lib/vn-ward-pairs'
 import { isVehicleHireReference } from '@/lib/rental-places'
+import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { isLinkedJobReference, JOB_BOARDS } from '@/lib/job-listing'
 import { VisaInAppNote, VisaPartnerNote, VisaStart, VISA_START_AVAILABLE } from '@/components/marketplace/visa-start'
 import { IosAppHidden } from '@/components/marketplace/ios-app-hidden'
@@ -2149,6 +2150,7 @@ export default async function ListingPage({ params }: Props) {
                          the traveller lands exactly where the planner runs. */
                       intent={isTripProduct ? 'plan' : 'buy'}
                       listingType={listing.listingType}
+                      homeRental={rawListing.category.slug === 'rentals' && (HOME_RENTAL_SUBCATS as readonly string[]).includes(rawListing.subcategorySlug ?? '')}
                       /* A partner shares no number (phoneForSeller) — the footnote must not offer one. */
                       sellerIsPartner={listing.seller.officialPartner}
                       pinned={pinned}

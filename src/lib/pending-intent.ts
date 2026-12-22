@@ -24,8 +24,8 @@ import { safeNextPath } from '@/lib/url'
 //   · `resume=` with no stored intent — a crafted link, or a sign-in finished in another browser or a
 //     magic link's new tab — NEVER acts: the page offers one confirming tap instead.
 // What acting means is the consumer's: save-search saves (use-explorer.ts); an offer reopens the
-// composer's offer with the amount; a chat shows the opener ready to send with one tap — NEVER sent by
-// itself (auto-send is the owner's open question C26, as for Publish).
+// composer's offer with the amount; a chat sends the question the guest pressed Send on, once
+// (`asked`; owner, 2026-12-23, hub question 59), and shows any other opener ready to send with one tap.
 
 /** The resume window: fifteen minutes (pending-intent.test.ts pins it). */
 export const INTENT_TTL_MS = 15 * 60 * 1000
@@ -47,8 +47,12 @@ export type IntentPayload = {
   saveSearch: { params: Record<string, unknown> }
   /** The amount chosen on a card's quick offer; null from the PDP's "Sign in to make an offer". */
   offer: { listingId: string; offerAmount: number | null }
-  /** The canned opener, in the language it was asked in. */
-  chat: { listingId: string; body: string }
+  /**
+   * The first message, in the language it was asked in. `asked`: the guest read these very words and pressed Send on them
+   * (guest-ask-sheet.tsx), so a proven sign-in sends them by itself (owner, 2026-12-23, hub question 59). Absent — a card's
+   * quick chat, a teacher's page — the words were never shown, and the listing asks for one tap as before.
+   */
+  chat: { listingId: string; body: string; asked?: true }
 }
 
 export type PendingIntent<K extends IntentKind = IntentKind> = {

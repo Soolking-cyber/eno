@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/language-context'
 import { SignInForm } from '@/components/marketplace/sign-in-form'
 import { Bell, MessageCircle, Tag } from '@/components/ui/icons'
 import { cn } from '@/lib/utils'
-import type { PendingIntent } from '@/lib/pending-intent'
+import type { IntentPayload, PendingIntent } from '@/lib/pending-intent'
 import type { SignInGate, SignInMethod } from '@/lib/signup-prompt'
 
 /**
@@ -76,6 +76,9 @@ export function SignInCard({
   emailLead?: boolean
 }) {
   const { tr } = useLanguage()
+  // A guest who pressed Send on a question (guest-ask-sheet.tsx; owner, 2026-12-23, hub question 58): the card says what
+  // signing in does, and shows the words that will go out.
+  const question = resume?.kind === 'chat' && (resume.payload as IntentPayload['chat']).asked ? (resume.payload as IntentPayload['chat']).body : null
   const seller = sellerName || tr('the seller', 'người bán')
   if (join) {
     return (
@@ -125,10 +128,10 @@ export function SignInCard({
           )}
           <div className="min-w-0 space-y-0.5">
             <Title className="text-sm font-bold leading-snug text-foreground line-clamp-2">
-              {fillTemplate(tr('Sign in to message {seller} about {listingTitle}', 'Đăng nhập để nhắn {seller} về {listingTitle}'), 'Sign in to message {seller} about {listingTitle}', { seller: String(seller), listingTitle: String(listingTitle) })}
+              {question ? tr('Sign in to send your question', 'Đăng nhập để gửi câu hỏi') : fillTemplate(tr('Sign in to message {seller} about {listingTitle}', 'Đăng nhập để nhắn {seller} về {listingTitle}'), 'Sign in to message {seller} about {listingTitle}', { seller: String(seller), listingTitle: String(listingTitle) })}
             </Title>
-            <p className="text-xs text-muted-foreground">
-              {note || tr('Free · takes 20 seconds · your number stays private', 'Miễn phí · 20 giây · số của bạn được giữ kín')}
+            <p data-sign-in-question={question ? '' : undefined} className={cn('text-xs text-muted-foreground', question && 'line-clamp-3 break-words text-sm text-body')}>
+              {question ? `“${question}”` : note || tr('Free · takes 20 seconds · your number stays private', 'Miễn phí · 20 giây · số của bạn được giữ kín')}
             </p>
           </div>
         </div>
