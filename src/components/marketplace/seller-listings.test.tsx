@@ -18,7 +18,7 @@
 import React from 'react'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SerializedListingCard } from '@/lib/types'
 import { SellerListings } from './seller-listings'
 import { HeadingCountProvider, useHeadingCount } from './heading-count'
@@ -72,6 +72,9 @@ function renderShop(extra: Record<string, unknown> = {}) {
     />,
   )
 }
+
+// The pickers' menu loads on the first press; loaded here, so a busy machine's import never outlasts a findBy's second.
+beforeAll(async () => { await (await import('./custom-select')).loadPickerMenu() }, 60_000)
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers() })
 beforeEach(() => { vi.stubGlobal('fetch', vi.fn()) })

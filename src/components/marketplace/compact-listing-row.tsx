@@ -164,7 +164,6 @@ export const CompactListingRow = memo(function CompactListingRow({ listing: l, i
       // A modifier or middle click on the row's link is the browser's new tab or window: the row must not open it here too.
       onClick={(e) => { if (!isModifiedClick(e)) open() }}
       onMouseEnter={() => onPrefetch(l.id)}
-      onTouchStart={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // A job (batch 78, the note on `job`): top-aligned, 12px above and below the text, no side padding on a phone so the
       // role sits on the page gutter; from `sm` the usual side padding, so the hover fill a pointer gets still has an inset.

@@ -750,7 +750,7 @@ function ListingCardImpl({
       data-card-root
       // Warm the listing's page on the way to a click, on every surface that draws this card (src/lib/warm-listing.ts):
       // a mouse over it or keyboard focus on it, NOT a finger — a touch is usually a scroll starting. The feed grid did
-      // this alone before (and keeps its own touch warm-up); the rails and shelves not at all.
+      // this alone before; the rails and shelves not at all. On a phone the feed warms the card at rest (src/lib/warm-resting.ts).
       // A finger counts for the quick bar only where it can show (`pc`: a touchscreen laptop, an iPad with a trackpad). On a phone it would re-render a card for nothing under the tap.
       onPointerEnter={(e) => {
         if (e.pointerType !== 'touch') warmListing(router, listing.id)

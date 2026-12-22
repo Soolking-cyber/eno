@@ -30,6 +30,7 @@ import { hereVariant, localizedHref } from '@/lib/lang-pinned'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { PHONE_COUNT_TYPE, groupedIn, headingCountText, phoneCountText, usePublishHeadingCount } from './heading-count'
 import { MAX_CATEGORY_PAGE, categoryPageHref } from '@/lib/category-pages'
+import { warmListing } from '@/lib/warm-listing'
 
 /**
  * ⚠️ ENGLISH PLURALISES, VIETNAMESE DOES NOT — and the count line read "1 listings." until an
@@ -324,7 +325,7 @@ export function SellerListings({
   )
   // The phone rows' handlers (`phoneRow`), in the explorer's handler shapes. ⚠️ Up here with the other hooks: the
   // component returns early for an empty shop further down, and a hook below that line is a hook called conditionally.
-  const prefetchCard = useCallback((id: string) => router.prefetch(`/listings/${id}`), [router])
+  const prefetchCard = useCallback((id: string) => warmListing(router, id), [router])
   /** The row's "Show on map" takes an id. It is a `sm:` control and these rows are phone-only, so it is never on screen here; it still goes where the card's does. */
   const locateRow = useCallback((id: string) => router.push(localizedHref(`/?focus=${id}`, hereVariant(homeVariant ?? lang))), [router, homeVariant, lang])
   const [q, setQ] = useState('')
@@ -823,7 +824,7 @@ export function SellerListings({
         // `phoneWide`: the wide card and its full-width `sizes`. `priority` does NOT change with it: the first four stay eager at
         // every width (a desktop's first row is four), so a one-column phone also loads cards 3–4 with the page, below its first
         // screen — the trade the part plan accepted for desktop parity (seller-listings.test.tsx pins the desktop half).
-        <div key={l.id} id={i === Math.min(3, shown.length - 1) ? 'first-screen-end' : undefined} data-sid={l.sellerId} onMouseEnter={() => router.prefetch(`/listings/${l.id}`)} onTouchStart={() => router.prefetch(`/listings/${l.id}`)} onFocus={() => router.prefetch(`/listings/${l.id}`)}>
+        <div key={l.id} id={i === Math.min(3, shown.length - 1) ? 'first-screen-end' : undefined} data-sid={l.sellerId} onMouseEnter={() => warmListing(router, l.id)} onFocus={() => warmListing(router, l.id)}>
           <ListingCard listing={l} onOpen={openCard} onLocate={locateCard} priority={rowsOnPhone ? i === 0 : i < 4} lcp={i === 0 && !remote} holdPhoto={i >= (phoneWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={phoneWide} sizes={phoneWide ? WIDE_CARD_SIZES : undefined} look={look} ownShop={ownShop} />
         </div>
       ))}

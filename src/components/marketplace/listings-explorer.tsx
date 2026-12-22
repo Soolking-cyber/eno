@@ -61,6 +61,7 @@ import { DISTRICTS, DISTRICTS_PROVINCE_CODE, districtSlugLabel, districtSurvives
 import { queryChips } from '@/lib/district-query'
 import { clearPlaceForTypedDistrict, queryAfterAreaPick } from './explorer-place'
 import { warmListing } from '@/lib/warm-listing'
+import { warmRestingCards } from '@/lib/warm-resting'
 import { isFocusVisible } from '@/lib/focus-visible'
 import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATTR, readExplorerUrl, recentSearchTerms, RECENTS_ATTR, type ExplorerSort, type ExplorerView, type FilterHrefParam } from '@/lib/explorer-url'
 import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
@@ -4203,7 +4204,7 @@ export function ListingsExplorer({
     }
   })
 
-  // Warm the listing page before the click (hover on desktop, touchstart on mobile)
+  // Warm the listing page before the click (hover on desktop; on a phone, the card at rest)
   // so it opens instantly instead of SSR-ing on click. De-duped by Next's prefetch cache.
   /**
    * ⛔ DEDUPED, BECAUSE `onFocus` BUBBLES (reviewer). React's `onFocus` is `focusin`, so the wrapper
@@ -4214,6 +4215,8 @@ export function ListingsExplorer({
    */
   // The dedupe is page-wide now (src/lib/warm-listing.ts): every ListingCard warms its own route too (mouse and focus), wherever it is drawn.
   const prefetchListing = useCallback((id: string) => warmListing(router, id), [router])
+  // A phone has no hover: the card the reader has stopped on is warmed instead.
+  useEffect(() => warmRestingCards(router), [router])
 
   // "Locate on map" from any card/row → switch to the map view focused on this
   // listing (the map flies to + opens its pin). Scrolls the feed into view so the
@@ -6365,7 +6368,6 @@ export function ListingsExplorer({
                         // here is a SYNTAX ERROR — it is only valid in child position.)
                         // Only the keyboard's focus (`:focus-visible`): Chromium also focuses what a finger taps, and the touchstart below has warmed that already.
                         onFocus={(e) => { if (isFocusVisible(e.target)) prefetchListing(l.id) }}
-                        onTouchStart={() => prefetchListing(l.id)}
                       >
                         {/* ⚠️ `lcp` IS CONDITIONAL, AND THE CONDITION IS "IS THE PROMO BANNER ON
                             SCREEN". `lcp` turns on next/image `priority`, i.e. emits a

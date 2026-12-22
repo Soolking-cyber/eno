@@ -7,6 +7,7 @@ import { useLanguage } from '@/context/language-context'
 import { hereVariant, localizedHref } from '@/lib/lang-pinned'
 import { JOB_CARD_LIST, JobCardRowSkeleton } from './job-card-row-skeleton'
 import type { SerializedListingCard } from '@/lib/types'
+import { warmListing } from '@/lib/warm-listing'
 
 /**
  * A job page's rails on a phone are ROWS, like the Jobs list (batch 67, 2026-11-11; the owner's 2026-11-10 "Jobs as rows" — item 2
@@ -43,7 +44,7 @@ export function JobRailRows({ listings, hideEmployerNamed }: {
   const router = useRouter()
   const { lang } = useLanguage()
   const open = useCallback((l: SerializedListingCard) => router.push(`/listings/${l.id}`), [router])
-  const prefetch = useCallback((id: string) => router.prefetch(`/listings/${id}`), [router])
+  const prefetch = useCallback((id: string) => warmListing(router, id), [router])
   /** The row's "Show on map" is a `sm:` control and these rows are phone-only; it still goes where the card's does. */
   const locate = useCallback((id: string) => router.push(localizedHref(`/?focus=${id}`, hereVariant(lang))), [router, lang])
   return (

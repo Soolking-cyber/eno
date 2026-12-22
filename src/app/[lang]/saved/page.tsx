@@ -20,6 +20,7 @@ import { useLanguage } from '@/context/language-context'
 import { localizedHref } from '@/lib/lang-pinned'
 import { ListingCardSkeleton, SAVED_SKELETON_COUNT } from '@/components/marketplace/listing-card-skeleton'
 import { LISTING_GRID } from '@/components/marketplace/listing-grid'
+import { warmListing } from '@/lib/warm-listing'
 
 export default function SavedPage() {
   const { count, saved, savedUnavailable, savedError, retrySaved, synced } = useFavorites()
@@ -183,7 +184,7 @@ export default function SavedPage() {
             {list.length > 0 && (
               <div className={LISTING_GRID}>
                 {list.map((l, i) => (
-                  <div key={l.id} data-sid={l.sellerId} onMouseEnter={() => router.prefetch(`/listings/${l.id}`)} onTouchStart={() => router.prefetch(`/listings/${l.id}`)}>
+                  <div key={l.id} data-sid={l.sellerId} onMouseEnter={() => warmListing(router, l.id)}>
                     <ListingCard listing={l} onOpen={() => router.push(`/listings/${l.id}`)} onLocate={() => router.push(localizedHref(`/?focus=${l.id}`, variant))} priority={i < 4} />
                   </div>
                 ))}

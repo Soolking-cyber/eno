@@ -98,7 +98,6 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       // A modifier or middle click on the card's link is the browser's new tab or window: the card must not open it here too.
       onClick={(e) => { if (!isModifiedClick(e)) open() }}
       onMouseEnter={() => onPrefetch(l.id)}
-      onTouchStart={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // The press belongs to what was pressed (the row's `has-[button:active]` rule): the heart or the chat press themselves.
       className="group relative grid cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"

@@ -1814,6 +1814,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
           return
         }
         // landing on the updated listing IS the confirmation
+        router.refresh() // drops the page a card may have warmed before the edit (warm-listing.ts), so the push reads the saved one
         router.push(`/listings/${edit.id}`)
         return
       }
