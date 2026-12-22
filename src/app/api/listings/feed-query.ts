@@ -7,6 +7,7 @@ import { marketplaceListingScope, teacherExclusion, scopedListingWhere } from '@
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { categoryWhere } from '@/lib/category-id'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { Prisma } from '@/generated/prisma/client'
 import { attrFiltersFrom, attrWhere, rangeWhereFrom } from '@/lib/attr-match'
@@ -363,7 +364,7 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
     andFilters.push(priceFilter)
   }
   if (category && category !== 'all') {
-    andFilters.push({ category: { slug: category } })
+    andFilters.push(await categoryWhere(category)) // by id, so the feed reads in index order (category-id.ts)
   }
   // Case-INSENSITIVE and bilingual: stored condition values are inconsistently cased
   // (new/New/Like new/used/Used/Good/mới). "new" matches anything new-ish; "used" is

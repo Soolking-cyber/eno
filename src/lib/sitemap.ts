@@ -5,7 +5,7 @@ import { IS_SERVICES } from '@/lib/edition'
 import { VI_PILOT_MARKETPLACE, alternateSet, folderPath, indexedFolderTwins, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
 import { teacherSitemapScope } from '@/lib/teachers/search-index'
 import { MIN_IMPORT_DESCRIPTION_CHARS } from '@/lib/thin-import'
-import { DUPLICATE_IMPORT_SQL } from '@/lib/duplicate-import'
+import { KEPT_IMPORTS_SQL } from '@/lib/duplicate-import'
 
 /**
  * THE SITEMAP IS PAGED INTO CHILDREN, and every child is capped.
@@ -120,12 +120,7 @@ export { MIN_IMPORT_DESCRIPTION_CHARS }
 // repeats — same title at the same price, or the same description — is `noindex, follow` on its page, so it is not
 // submitted either; the oldest copy is.
 async function notThinImport(): Promise<Prisma.ListingWhereInput> {
-  const long = await db.$queryRaw<{ id: string }[]>(Prisma.sql`
-    SELECT l.id FROM "Listing" l
-    WHERE l.verified AND l.status = 'active' AND l."affiliateUrl" IS NULL
-      AND l."externalId" IS NOT NULL AND l."externalId" NOT LIKE 'fb:%'
-      AND length(l.description) >= ${MIN_IMPORT_DESCRIPTION_CHARS}
-      AND NOT ${DUPLICATE_IMPORT_SQL}`)
+  const long = await db.$queryRaw<{ id: string }[]>(KEPT_IMPORTS_SQL)
   return { OR: [{ externalId: null }, { externalId: { startsWith: 'fb:' } }, { id: { in: long.map((r) => r.id) } }] }
 }
 

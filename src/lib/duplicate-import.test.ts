@@ -4,7 +4,7 @@ const findMany = vi.fn()
 vi.mock('@/lib/db', () => ({ db: { listing: { findMany: (...a: unknown[]) => findMany(...a) } } }))
 // The edition scope passes the predicate through here; its own tests cover what it adds.
 vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: unknown) => w }))
-const { isDuplicateImport, DUPLICATE_IMPORT_SQL } = await import('./duplicate-import')
+const { isDuplicateImport, KEPT_IMPORTS_SQL } = await import('./duplicate-import')
 
 const row = {
   id: 'cm2', sellerId: 's1', externalId: 'partner:42', title: '2-bedroom villa · Victoria Village',
@@ -47,11 +47,13 @@ describe('isDuplicateImport', () => {
   })
 
   it('the sitemap SQL states the same rule', () => {
-    const sql = DUPLICATE_IMPORT_SQL.sql.replace(/\s+/g, ' ')
-    expect(sql).toContain('o."sellerId" = l."sellerId"')
-    expect(sql).toContain('o.verified AND o.status = \'active\'')
-    expect(sql).toContain('o."affiliateUrl" IS NULL AND o."externalId" IS NOT NULL AND o."externalId" NOT LIKE \'fb:%\'')
-    expect(sql).toContain('length(o.description) >=')
-    expect(sql).toContain('(o.title = l.title AND o.price = l.price) OR (l.description <> \'\' AND o.description = l.description)')
+    const sql = KEPT_IMPORTS_SQL.sql.replace(/\s+/g, ' ')
+    expect(sql).toContain('l.verified AND l.status = \'active\' AND l."affiliateUrl" IS NULL')
+    expect(sql).toContain('l."externalId" IS NOT NULL AND l."externalId" NOT LIKE \'fb:%\'')
+    expect(sql).toContain('length(l.description) >=')
+    // The oldest of each group is the one kept, the id breaking a tie, as in isDuplicateImport.
+    expect(sql).toContain('PARTITION BY l."sellerId", l.title, l.price ORDER BY l."createdAt", l.id')
+    expect(sql).toContain('PARTITION BY l."sellerId", md5(l.description) ORDER BY l."createdAt", l.id')
+    expect(sql).toContain('WHERE k.same_title = 1 AND k.same_description = 1')
   })
 })
