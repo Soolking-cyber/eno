@@ -539,7 +539,7 @@ export const TOOLS: McpTool[] = [
     input: listingItem.omit({ external_id: true }).extend({
       // Optional HERE because a job needs none; every other listing still has to send one (checked below).
       price: z.number().optional().describe('The asking price in VND; needed except for a job, whose pay is `salary_m` (a job sent with only a price has it read as the monthly salary)'),
-      negotiable: z.boolean().optional().describe('Whether buyers may send offers below the price (yes unless you say no); services and jobs never take offers'),
+      negotiable: z.boolean().optional().describe('Whether buyers may send offers below the price (no unless you say yes); services and jobs never take offers'),
       listing_type: z.string().optional().describe('What the listing offers: "sell" or "rent" where the category allows it ("job" or "wanted" in jobs); otherwise the category\'s usual one is used'),
       brand: z.string().optional().describe('The brand, matched to eno\'s brand list even with typos; only for categories with brands'),
       model: z.string().optional().describe('The model within that brand; kept only when the brand was recognised. Leave it out when unknown'),

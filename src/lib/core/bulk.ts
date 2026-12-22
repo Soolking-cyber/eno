@@ -392,7 +392,7 @@ export async function bulkImportCore(
           title, description, currency: '₫',
           ...(salaryRow
             ? { price: salaryPriceFor(salaryM), priceUnit: 'VND/month', negotiable: false, listingType: jobType, salaryM }
-            : { price, priceUnit: 'VND', negotiable: true }),
+            : { price, priceUnit: 'VND', negotiable: false }),
           location: district || 'Ho Chi Minh City', district, city: 'Ho Chi Minh City',
           // ⛔ None on a job (taxonomy.ts storesCondition): the job page prints no condition, so a Jobs row stores none.
           condition: storesCondition(cat.slug) ? condition : null, images: JSON.stringify(hosted),

@@ -45,7 +45,7 @@ final class PostModel {
     var title = ""
     var descriptionText = ""
     var priceText = ""
-    var negotiable = true
+    var negotiable = false // a fixed price until the seller opens it to offers (the web wizard's default)
     var urgent = false
     var condition: String? // 'new' | 'used' — the taxonomy's ONLY condition values
     var attributes: [String: String] = [:]  // chip-facet key → option value
@@ -603,7 +603,7 @@ final class PostModel {
         title = ""
         descriptionText = ""
         priceText = ""
-        negotiable = true
+        negotiable = false
         urgent = false
         condition = nil
         subcategory = nil

@@ -147,6 +147,15 @@ describe('createListingCore — a job is stored at its salary, never at the pric
     expect(h.creates[0].negotiable).toBe(false)
   })
 
+  // Owner, 2026-12-22: a new ad takes offers only when its seller says so.
+  it('an ad that does not say is a fixed price; the seller can open it to offers', async () => {
+    await create(ELECTRONICS, 5_000_000, { listingType: 'sell' })
+    expect(h.creates[0].negotiable).toBe(false)
+    h.creates.length = 0
+    await create(ELECTRONICS, 5_000_000, { listingType: 'sell', negotiable: true })
+    expect(h.creates[0].negotiable).toBe(true)
+  })
+
   // Sweep 2026-10-22: every Wanted ad was stored negotiable=true (the form hides the choice for it), so its page offered
   // the offer slider to the people the poster is looking for.
   it('a Wanted ad is never negotiable either — not when asked, not when urgent (which still runs)', async () => {

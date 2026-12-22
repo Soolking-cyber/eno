@@ -411,6 +411,11 @@ describe('P5 — the copy diet', () => {
     const group = screen.getByRole('group', { name: 'Price type' })
     expect(classes(group)).toEqual(expect.arrayContaining(['post-bar:h-11', 'post-bar:max-w-none', 'post-bar:gap-0', 'post-bar:rounded-xl', 'post-bar:bg-tint', 'post-bar:p-1']))
     const [neg, fixed] = [...group.querySelectorAll('button')]
+    // A new ad starts at a fixed price; the seller opens it to offers (owner, 2026-12-22).
+    expect(fixed.getAttribute('aria-pressed')).toBe('true')
+    expect(neg.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(neg)
+    expect(neg.getAttribute('aria-pressed')).toBe('true')
     expect(classes(neg)).toEqual(expect.arrayContaining(['post-bar:bg-background', 'post-bar:shadow-sm', 'tap-44', 'relative']))
     // From sm up and in the apps the pick is the selected grey with an ink label, never the blue fill (owner 2026-11-17).
     expect(classes(neg)).toEqual(expect.arrayContaining(['bg-line-strong', 'text-foreground']))

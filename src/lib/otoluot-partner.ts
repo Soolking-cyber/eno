@@ -319,7 +319,7 @@ export function stageUsedCar(c: UsedCar): UsedCarRow {
     price: c.price,
     priceUnit: unit.priceUnit,
     currency: '₫',
-    negotiable: c.negotiable,
+    negotiable: false, // big-ticket: no offer button (owner, 2026-12-22); the text still says when the showroom invites offers
     listingType: 'sell',
     subcategorySlug: 'car',
     condition: 'used',

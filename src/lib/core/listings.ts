@@ -1929,9 +1929,9 @@ export async function createListingCore(input: {
       price: storedPrice,
       priceUnit,
       currency: money.currency,
-      // Default to negotiable when the caller omits it (matches the column default +
-      // the pre-feature norm); the wizard sends an explicit true/false, partner API /
-      // MCP send it when they want a fixed price. Urgent force-enables offers —
+      // ⛔ A fixed price when the caller omits it (owner, 2026-12-22: "make all non negotiable by
+      // default so uploader can choose") — the column's own default is still true, so always write it.
+      // The wizard sends an explicit true/false; partner API / MCP send true to take offers. Urgent force-enables offers —
       // urgency is a promise of flexibility (the wizard mirrors this client-side).
       // ⚠️ SERVICES ARE FIXED-PRICE, and the server decides that — not the wizard, which
       // merely hides the controls (owner, 2026-07-22: "for services category all products
@@ -1941,7 +1941,7 @@ export async function createListingCore(input: {
       // this ordering a service posted as urgent would come back negotiable anyway.
       // ⛔ A JOB TAKES NO OFFERS, and its urgency ("Tuyển gấp") is a hiring deadline, not a promise
       // to haggle — so for a job Urgent does NOT flip negotiable, and the salary flag wins first.
-      negotiable: fixedPriceOnly || offerlessType(listingType) ? false : urgentOk ? true : body.negotiable === undefined ? true : Boolean(body.negotiable),
+      negotiable: fixedPriceOnly || offerlessType(listingType) ? false : urgentOk ? true : Boolean(body.negotiable),
       ...(urgentOk && !fixedPriceOnly ? { urgentUntil: new Date(Date.now() + URGENT.DURATION_MS) } : {}),
       location,
       district,

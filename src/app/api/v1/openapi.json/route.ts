@@ -881,7 +881,7 @@ export const SPEC = {
               'A job (`listingType` "job") may send `applyBy`: the last day to apply, "YYYY-MM-DD" in Vietnam time, from tomorrow to 180 days ahead — printed on the page as "Apply by", and the job’s closing date in its Google Jobs markup. Optional here; a value that is not a real day in that window is refused with 422 `apply_by_invalid`, `error.detail` "<first day>..<last day>".',
             ].join(' '),
           },
-          negotiable: { type: 'boolean' },
+          negotiable: { type: 'boolean', description: 'Whether buyers can send offers. On create, omitted = a fixed price, unless `urgent` is granted, which opens offers. An update that omits it changes nothing.' },
           urgent: { type: 'boolean', description: 'Requests the "Bán gấp" boost. Granted only if the shop\'s urgent quota is free; a PATCH that exceeds the quota is refused with 409 `urgent_quota`.' },
           contactName: { type: 'string', maxLength: 80, description: 'Checked against the contact-in-name publish gate.' },
         },

@@ -45,7 +45,7 @@ class PostViewModel : ViewModel() {
     var title by mutableStateOf("")
     var description by mutableStateOf("")
     var priceText by mutableStateOf("")
-    var negotiable by mutableStateOf(true)
+    var negotiable by mutableStateOf(false) // a fixed price until the seller opens it to offers (the web wizard's default)
     var condition by mutableStateOf<String?>(null)
     /** A hiring post's "Apply by" day, YYYY-MM-DD in Vietnam (ApplyBy.kt) — null until the seller picks one: no prefill. */
     var applyBy by mutableStateOf<String?>(null)
@@ -310,7 +310,7 @@ class PostViewModel : ViewModel() {
     }
 
     private fun reset() {
-        photos.clear(); title = ""; description = ""; priceText = ""; negotiable = true; condition = null; applyBy = null
+        photos.clear(); title = ""; description = ""; priceText = ""; negotiable = false; condition = null; applyBy = null
         videoUrl = null; videoError = null
     }
 

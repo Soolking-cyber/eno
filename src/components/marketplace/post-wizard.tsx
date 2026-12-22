@@ -494,9 +494,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   const [title, setTitle] = useState(edit?.title ?? '')
   const [description, setDescription] = useState(edit?.description ?? '')
   const [price, setPrice] = useState(edit ? String(edit.price) : '')
-  // Price is open to offers by default (haggling norm); the seller can switch to a
-  // FIXED price so buyers just ask availability + buy (no offer messages).
-  const [negotiable, setNegotiable] = useState(edit?.negotiable ?? true)
+  // ⛔ A new ad starts at a FIXED price; the seller opens it to offers (owner, 2026-12-22: "make all non negotiable by
+  // default so uploader can choose"). The server's fallback is the same (core/listings.ts, core/bulk.ts).
+  const [negotiable, setNegotiable] = useState(edit?.negotiable ?? false)
   // Urgent sale ("Bán gấp") — server-gated (7-day window, re-arm cooldown, 2/seller).
   const [urgent, setUrgent] = useState(edit?.urgent ?? false)
   const [condition, setCondition] = useState(edit?.condition ?? '')
@@ -1585,7 +1585,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     media.setPhotos([])
     media.removeVideo()
     setCategorySlug(''); setSubcategorySlug(''); setListingType('sell'); setAttrs({}); setRanges({})
-    setTitle(''); setDescription(''); setPrice(''); setNegotiable(true); setUrgent(false)
+    setTitle(''); setDescription(''); setPrice(''); setNegotiable(false); setUrgent(false)
     setCondition(''); setBrand(''); setModel(''); setProvince(null); setWard(null); setNearby(null)
     setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false); setReportFor(null)
     setDraftNotice(null)
