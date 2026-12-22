@@ -98,20 +98,22 @@ for ctr in eno-vn-app; do
   # cap, because its job is bounding how long a withdrawn raster can be served, not saving disk.
   # ⚠️ MINUTES, NOT `-mtime`. GNU `-mtime +7` truncates to whole days, so it means "at least EIGHT
   # days old" — the unit file and the docs would have promised a seven-day takedown window that the
-  # implementation could not keep. `-mmin` is exact.
+  # implementation could not keep. A cutoff in seconds is exact.
   # ⚠️ `|| true` ON THE PIPELINE: `find` exits non-zero when a directory vanishes under it, which
   # the running optimizer does constantly, and `pipefail` would turn that into the whole script
   # dying here — skipping the size cap and the second edition entirely.
-  age_min=$(( MAX_AGE_DAYS * 1440 ))
-  aged=$(find "$dir" -mindepth 1 -maxdepth 1 -type d -mmin "+$age_min" 2>/dev/null | wc -l | tr -d ' ') || true
+  # ⚠️ ONE CUTOFF FOR BOTH COUNTS. With `-mmin` each find measures from its own start, so an entry that turned
+  # MAX_AGE_DAYS old while the removal ran was reported as "could NOT be removed" (4 false failures in 160 runs, 2026-12-22).
+  cutoff="@$(( $(date +%s) - MAX_AGE_DAYS * 86400 ))"
+  aged=$(find "$dir" -mindepth 1 -maxdepth 1 -type d ! -newermt "$cutoff" 2>/dev/null | wc -l | tr -d ' ') || true
   case "$aged" in (''|*[!0-9]*) aged=0 ;; esac
   if [ "$aged" -gt 0 ]; then
-    find "$dir" -mindepth 1 -maxdepth 1 -type d -mmin "+$age_min" -exec rm -rf -- {} + 2>/dev/null || true
+    find "$dir" -mindepth 1 -maxdepth 1 -type d ! -newermt "$cutoff" -exec rm -rf -- {} + 2>/dev/null || true
     # ⚠️ RE-COUNT, DO NOT REPORT THE COUNT WE INTENDED TO DELETE. `rm -rf` errors are suppressed
     # here (a vanishing directory is normal), so logging `$aged` would announce a takedown bound
     # that may not have been enforced — the same lie the size re-measure below exists to prevent.
     # This one matters more: it is the line an operator would trust that withdrawn photos are gone.
-    left=$(find "$dir" -mindepth 1 -maxdepth 1 -type d -mmin "+$age_min" 2>/dev/null | wc -l | tr -d ' ') || true
+    left=$(find "$dir" -mindepth 1 -maxdepth 1 -type d ! -newermt "$cutoff" 2>/dev/null | wc -l | tr -d ' ') || true
     case "$left" in (''|*[!0-9]*) left=0 ;; esac
     log "$ctr: evicted $(( aged - left )) of $aged entries older than ${MAX_AGE_DAYS}d (takedown bound)"
     if [ "$left" -gt 0 ]; then
