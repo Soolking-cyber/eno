@@ -106,6 +106,20 @@ class Read(unittest.TestCase):
         self.assertEqual(state("Result=success\nActiveState=activating\nStateChangeTimestamp=@1797000000\n", T0 + 3 * H), ("stuck", T0))
         self.assertEqual(state("Result=success\nActiveState=inactive\nStateChangeTimestamp=\n")[0], "unknown")  # not run since boot
 
+    def test_a_job_with_a_longer_limit_is_not_called_stuck_early(self):
+        leads = "reach-facebook-leads.service"
+        block = lambda unit: f"Result=success\nId={unit}\nActiveState=activating\nStateChangeTimestamp=@{T0}\n"
+        with mock.patch.object(w, "run", return_value=block(CRAWL) + "\n" + block(leads)):
+            self.assertEqual(w.unit_states([CRAWL, leads], T0 + 9 * H), {CRAWL: ("stuck", T0), leads: ("busy", 0)})
+            self.assertEqual(w.unit_states([CRAWL, leads], T0 + 10 * H)[leads], ("stuck", T0))
+
+    def test_a_job_started_by_another_is_watched_only_while_that_ones_timer_is_on(self):
+        row = {"next": (T0 + DAILY) * 10**6, "last": T0 * 10**6, "activates": "reach-facebook-leads.service"}
+        with mock.patch.object(w, "run", return_value=json.dumps([row])):
+            self.assertEqual(w.timers(), {"reach-facebook-leads.service": DAILY, "reach-facebook-questions.service": DAILY})
+        with mock.patch.object(w, "run", return_value=json.dumps([{**row, "activates": CRAWL}])):
+            self.assertEqual(w.timers(), {CRAWL: DAILY})
+
     def test_every_job_is_asked_at_once_and_a_missing_answer_is_an_error(self):
         block = lambda unit, result: f"Result={result}\nId={unit}\nActiveState=inactive\nStateChangeTimestamp=@1797000000\n"
         with mock.patch.object(w, "run", return_value=block(CRAWL, "success") + "\n" + block(PRUNE, "timeout")) as ran:

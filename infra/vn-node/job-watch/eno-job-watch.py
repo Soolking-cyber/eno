@@ -13,7 +13,8 @@ WHEN IT WRITES (replayed over 2026-11-14 → 12-13: 20 emails, ten of them affil
   · a job whose next run is 13 h away or more: its first failure; 6–13 h: the 2nd failed run in a row; sooner: the 3rd. (13,
     not 24: a daily job caught up late after a reboot has a short gap that day.) A frequent job that a restart cut off recovers by itself on the next run.
   · …and only when it is still failed 15 minutes after it was first seen so, with no good run since.
-  · a job still running after 3 hours (the longest takes half an hour; most units have no time limit of their own).
+  · a job still running after 3 hours (the longest takes half an hour; most units have no time limit of their own); Reach's Facebook jobs
+    have longer limits, in STUCK_LONG.
   · at most one email a job in 20 hours, so a job that fails every night is reported every night.
 Jobs due at the same scan share one email.
 
@@ -44,6 +45,12 @@ SELF = "eno-job-watch.service"
 SETTLE_S = 15 * 60
 COOLDOWN_S = 20 * 3600
 STUCK_S = 3 * 3600
+# Reach's Facebook jobs share one account, so they run one after another and the wait for the one before counts as running.
+STUCK_LONG = {"reach-facebook-import.service": 6 * 3600, "reach-facebook-questions.service": 7 * 3600,
+              "reach-facebook-reader.service": 8 * 3600, "reach-facebook-leads.service": 10 * 3600,
+              "reach-facebook-check.service": 11 * 3600}  # the check carries out a "Run now" itself
+# Started by another job, so no timer lists it: watched while that job's timer is on, with that job's gap.
+STARTED_BY = {"reach-facebook-questions.service": "reach-facebook-leads.service"}
 DETAILS_S = 60
 HOUR = 3600
 ICT = timezone(timedelta(hours=7))
@@ -71,10 +78,11 @@ def timers():
         nxt, last = t.get("next") or 0, t.get("last") or 0
         # Microseconds. Never run yet, or no next run: a rare job, reported on its first failure.
         out[unit] = (nxt - last) / 1e6 if nxt and last and nxt > last else 24 * HOUR
+    out.update({unit: out[by] for unit, by in STARTED_BY.items() if by in out})
     return out
 
 
-def unit_state(show, now):
+def unit_state(show, now, stuck_s=STUCK_S):
     """
     One unit's `systemctl show` block → ('ok' | 'failed' | 'stuck' | 'busy' | 'unknown', when its last run ended — for a stuck
     one, began — as a unix time). 'unknown' is a job that has not run since the box started.
@@ -83,7 +91,7 @@ def unit_state(show, now):
     stamp = re.match(r"^@(\d+)", p.get("StateChangeTimestamp", ""))
     if p.get("ActiveState") in ("activating", "active", "deactivating", "reloading"):
         # Every job here is Type=oneshot: `activating` for as long as it runs.
-        stuck = p["ActiveState"] == "activating" and stamp and now - int(stamp.group(1)) >= STUCK_S
+        stuck = p["ActiveState"] == "activating" and stamp and now - int(stamp.group(1)) >= stuck_s
         return ("stuck", int(stamp.group(1))) if stuck else ("busy", 0)
     if not stamp or "Result" not in p:
         return "unknown", 0
@@ -97,7 +105,7 @@ def unit_states(units, now):
     missing = [u for u in units if u not in blocks]
     if missing:
         raise RuntimeError(f"systemd did not answer for {len(missing)} of {len(units)} jobs")
-    return {u: unit_state(blocks[u], now) for u in units}
+    return {u: unit_state(blocks[u], now, STUCK_LONG.get(u, STUCK_S)) for u in units}
 
 
 def last_good(unit):
