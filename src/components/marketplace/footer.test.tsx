@@ -99,10 +99,10 @@ describe('Footer links', () => {
   for (const lang of ['en', 'vi'] as const) {
     it(`marketplace/${lang}: links the rentals category and the guides that replaced them`, async () => {
       const { hrefs, container } = await renderFooter('marketplace', lang)
-      expect(hrefs).toContain('/c/rentals')
+      expect(hrefs).toContain(lang === 'vi' ? '/vi/c/rentals' : '/c/rentals')
       expect(container.textContent).toContain(lang === 'vi' ? 'Căn hộ cho thuê tại TP.HCM' : 'Apartments for rent in Ho Chi Minh City')
       expect(hrefs).toContain('/renting-an-apartment-vietnam-foreigner')
-      expect(hrefs).toContain('/hcmc-rent-index')
+      expect(hrefs).toContain(lang === 'vi' ? '/vi/hcmc-rent-index' : '/hcmc-rent-index')
       expect(container.textContent).toContain(lang === 'vi' ? 'Chỉ số giá thuê nhà TP.HCM' : 'HCMC Rent Index')
       // A bilingual pair: the href follows the language. The used-iPhone guide since 2026-10-03.
       expect(hrefs).toContain(lang === 'vi' ? '/kinh-nghiem-mua-iphone-cu' : '/buying-a-used-iphone-vietnam')
@@ -116,7 +116,7 @@ describe('Footer links', () => {
       expect(hrefs).toContain(lang === 'vi' ? '/vi/tools' : '/tools')
       expect(container.textContent).toContain(lang === 'vi' ? 'Công cụ khi thuê, mua và chuyển nhà' : 'Tools for renting, buying and moving')
       // The teacher-ranked school directory (2026-10-04).
-      expect(hrefs).toContain('/schools')
+      expect(hrefs).toContain(lang === 'vi' ? '/vi/schools' : '/schools')
       expect(container.textContent).toContain(lang === 'vi' ? 'Trường ở Sài Gòn do giáo viên xếp hạng' : 'Saigon schools ranked by teachers')
       // The teacher library's hub, linked from nowhere outside its own guides until 2026-10-18 (teacher visibility plan).
       // English-only: the Vietnamese label says so, and the link declares the target's language.
@@ -325,6 +325,21 @@ describe('Footer links', () => {
     cleanup()
     const en = await renderFooter('marketplace', 'en')
     expect(en.hrefs).toContain('/?view=map')
+  })
+
+  // GSC 2026-12-22: the Vietnamese pages Google had not met were linked in English from every Vietnamese page's footer.
+  it('a Vietnamese page’s footer links the Vietnamese copies, an English one the plain pages', async () => {
+    const pages = ['/help', '/c/rentals', '/schools', '/hcmc-rent-index']
+    const vi = await renderFooter('marketplace', 'vi')
+    for (const p of pages) {
+      expect(vi.hrefs).toContain(`/vi${p}`)
+      expect(vi.hrefs).not.toContain(p)
+    }
+    // The English-only teacher library names its language and stays where it is.
+    expect(vi.hrefs).toContain('/teach-in-vietnam')
+    cleanup()
+    const en = await renderFooter('marketplace', 'en')
+    for (const p of pages) expect(en.hrefs).toContain(p)
   })
 
   // quality-11 (2026-10-04): the legal row's links are 44px tall on a phone by REAL height — never tap-44,

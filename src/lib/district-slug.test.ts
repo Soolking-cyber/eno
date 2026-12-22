@@ -49,6 +49,18 @@ describe('the prefixed twins (GSC 2026-11-30: /c/rentals/quan-tay-ho had impress
     expect(await adminPrefixTarget('quan-13')).toBeNull()
     expect(await adminPrefixTarget('quan-thanh')).toBeNull()
   })
+
+  it('a Hanoi or Da Nang quận keeps its redirect once no row carries the old name (404 again, GSC 2026-12-22)', async () => {
+    h.rows = []
+    const old = ['tay-ho', 'cau-giay', 'ba-dinh', 'dong-da', 'hoan-kiem', 'hai-chau', 'thanh-khe', 'son-tra', 'ngu-hanh-son', 'cam-le']
+    for (const d of old) {
+      expect(await adminPrefixTarget(`quan-${d}`)).toBe(d)
+      expect(DISTRICTS.some((x) => x.slug === d)).toBe(false)
+    }
+    expect(h.calls).toBe(0)
+    expect(await adminPrefixTarget('huyen-tay-ho')).toBeNull()
+    expect(await adminPrefixTarget('quan-hoa')).toBeNull()
+  })
 })
 
 describe('districtNamesForSlug', () => {

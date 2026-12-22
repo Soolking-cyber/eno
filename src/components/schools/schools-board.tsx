@@ -10,6 +10,7 @@ import { CustomSelect } from '@/components/marketplace/custom-select'
 import { EmptyState } from '@/components/ui/empty-state'
 import { useLanguage } from '@/context/language-context'
 import { fold } from '@/lib/fold'
+import { localizedHref } from '@/lib/lang-pinned'
 import { formatInteger, moneyLocale } from '@/lib/vnd'
 import { cn } from '@/lib/utils'
 import { KIND_LABEL, SCHOOL_KINDS, isSchoolKind, type SchoolKind, areaLabel } from '@/lib/schools/constants'
@@ -244,7 +245,7 @@ function BoardRowItem({ row, rank }: { row: BoardRow; rank: number | null }) {
           {rank !== null && <span className="text-xs font-semibold tabular-nums text-muted-foreground">#{rank}</span>}
           {/* nofollow on a thin entry only: its page is noindex (page-seo.ts), and Bing flagged two of them as "important pages
               using meta robots" because this list was a followed link to each (Webmaster Tools, 2026-12-08). Readers lose nothing. */}
-          <Link href={`/schools/${row.slug}`} rel={schoolPageIndexable(row) ? undefined : 'nofollow'} className="line-clamp-2 break-words text-base font-semibold text-foreground hover:underline">
+          <Link href={localizedHref(`/schools/${row.slug}`, lang)} rel={schoolPageIndexable(row) ? undefined : 'nofollow'} className="line-clamp-2 break-words text-base font-semibold text-foreground hover:underline">
             {row.name}
           </Link>
         </p>
@@ -271,7 +272,7 @@ function BoardRowItem({ row, rank }: { row: BoardRow; rank: number | null }) {
               </span>
             )}
             {row.jobs > 0 && (
-              <Link href={`/schools/${row.slug}#jobs`} className="inline-flex items-center gap-1 font-semibold text-accent-foreground hover:underline">
+              <Link href={localizedHref(`/schools/${row.slug}#jobs`, lang)} className="inline-flex items-center gap-1 font-semibold text-accent-foreground hover:underline">
                 <Briefcase aria-hidden className="size-4" />
                 {row.jobs === 1 ? tr('1 open job', '1 việc đang tuyển') : tr('{n} open jobs', '{n} việc đang tuyển').replace('{n}', formatInteger(row.jobs, loc))}
                 {/* Whose jobs, for a screen reader's link list and a crawler (Seobility crawl 5: "1 open job" named five schools' pages). */}

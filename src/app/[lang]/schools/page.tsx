@@ -112,7 +112,7 @@ export default async function SchoolsPage({ params }: { params: Promise<{ lang: 
               {!IS_SERVICES && (
                 <Link href={TEACH_HUB_PATH} hrefLang="en" className="inline-flex min-h-6 items-center font-semibold text-accent-foreground hover:underline"><Bilingual en="Guide to teaching in Vietnam" vi="Cẩm nang dạy học ở Việt Nam (tiếng Anh)" /></Link>
               )}
-              <Link href="/c/jobs" className="inline-flex min-h-6 items-center font-semibold text-accent-foreground hover:underline"><Bilingual en="Browse all jobs" vi="Xem mọi việc làm" /></Link>
+              <Link href={localizedHref('/c/jobs', lang)} className="inline-flex min-h-6 items-center font-semibold text-accent-foreground hover:underline"><Bilingual en="Browse all jobs" vi="Xem mọi việc làm" /></Link>
               <Link href="/schools/suggest" className="inline-flex min-h-6 items-center text-accent-foreground hover:underline"><Bilingual en="Missing a school? Suggest it" vi="Thiếu trường? Đề xuất ngay" /></Link>
               {/* The school side's way in (teacher visibility plan §4 channel 6; copy approved in the plan, 2026-10-18 —
                   teaching-links.tsx PostJobLink): "Hiring? Post your job ad free on eno", to the post form with Jobs picked.

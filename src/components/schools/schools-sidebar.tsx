@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { Button } from '@/components/ui/button'
 import { Briefcase, GraduationCap, Plus } from '@/components/ui/icons'
+import { localizedHref } from '@/lib/lang-pinned'
 import { formatInteger, moneyLocale } from '@/lib/vnd'
 import type { SchoolListRow } from '@/lib/schools/queries'
 import { SchoolLogo } from './school-bits'
@@ -41,7 +42,7 @@ export function SchoolsSidebar({ rows, lang }: { rows: SchoolListRow[]; lang: st
           <ul className="mt-3 flex flex-col gap-1">
             {hiring.map((r) => (
               <li key={r.id}>
-                <Link href={`/schools/${r.slug}#jobs`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-tint">
+                <Link href={localizedHref(`/schools/${r.slug}#jobs`, lang)} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-tint">
                   <SchoolLogo slug={r.slug} logo={r.logo} name={r.name} kind={r.kind} size="sm" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-foreground">{r.name}</span>

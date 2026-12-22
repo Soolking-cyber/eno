@@ -71,17 +71,28 @@ export async function districtNamesForSlug(slug: string): Promise<string[]> {
   return (await allDistrictNames()).filter((n) => slugify(n) === wanted || prefixedTwinSlug(n) === wanted)
 }
 
+/**
+ * The urban districts (quận) of Hanoi and Da Nang as they were until 2025, by slug: `quan-tay-ho` is `/tay-ho` whatever rows exist.
+ * ⛔ A LIST, NOT THE STORED NAMES ALONE: the redirect below reads stored "Quận Tây Hồ" rows, and when the last of those expired rows
+ * was deleted nine of these URLs answered 404 again (2026-12-22, GSC). None is a curated HCMC place (pinned in the test).
+ */
+const FORMER_QUAN: ReadonlySet<string> = new Set([
+  'ba-dinh', 'hoan-kiem', 'tay-ho', 'long-bien', 'cau-giay', 'dong-da', 'hai-ba-trung', 'hoang-mai', 'thanh-xuan', 'nam-tu-liem', 'bac-tu-liem', 'ha-dong',
+  'hai-chau', 'thanh-khe', 'son-tra', 'ngu-hanh-son', 'lien-chieu', 'cam-le',
+])
+
 let prefixedCache: { at: number; map: Map<string, string> } | null = null
 
 /**
  * THE UNPREFIXED URL OF AN OLD PREFIXED DISTRICT SLUG — `quan-tay-ho` → `tay-ho` — or null.
  *
- * Read from the stored names of ANY status: the "Quận Tây Hồ" rows the Hanoi URL was built from are all expired, and the URL kept
+ * A Hanoi or Da Nang quận is known by name (FORMER_QUAN). Any other is read from the stored names of ANY status: the "Quận Tây Hồ" rows the Hanoi URL was built from are all expired, and the URL kept
  * its search impressions (GSC 2026-11-30). A stored "Quận"/"Huyện" name maps its own slug to its twin (district-canonical.ts
  * `prefixedTwinSlug`), so "Quán Thánh" — a name — never redirects. Memoized like the vocabulary above; the page counts the target
  * before it 308s, so a stale entry can never redirect to a 404.
  */
 export async function adminPrefixTarget(slug: string): Promise<string | null> {
+  if (slug.startsWith('quan-') && FORMER_QUAN.has(slug.slice(5))) return slug.slice(5)
   if (!prefixedCache || Date.now() - prefixedCache.at >= TTL) {
     const groups = await db.listing.groupBy({
       by: ['district'],

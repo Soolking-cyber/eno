@@ -764,8 +764,11 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
                             the link object (undefined for every same-origin row) so that the eno.vn
                             column's dofollow decision is made once, in src/lib/cross-site-links.ts,
                             rather than being re-litigated in the footer markup. */}
+                        {/* ⛔ THROUGH localizedHref, IN ONE PLACE: every Vietnamese page's footer linked the English /help, /c/rentals,
+                            /schools and /hcmc-rent-index, so Google rarely met their /vi pages (GSC 2026-12-22). A link that names
+                            its target's language (`hrefLang`) stays where it points. */}
                         <a
-                          href={siteHref(link.href)}
+                          href={siteHref(link.hrefLang ? link.href : localizedHref(link.href, lang))}
                           rel={link.rel ?? appPageRel(link.href)}
                           hrefLang={link.hrefLang}
                           onClick={link.forumPath
@@ -967,7 +970,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
               up the row is unchanged. */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 max-sm:justify-start max-sm:gap-y-0 lg:justify-end">
             {/* The compact footer's link to help: its link columns, where Help center sat, are gone. */}
-            {compact && <a href={siteHref('/help')} className={LEGAL_LINK}>{tr('Help center', 'Trung tâm trợ giúp')}</a>}
+            {compact && <a href={siteHref(localizedHref('/help', lang))} className={LEGAL_LINK}>{tr('Help center', 'Trung tâm trợ giúp')}</a>}
             <a href={siteHref('/terms')} className={LEGAL_LINK}>{tr('Terms', 'Điều khoản')}</a>
             <a href={siteHref('/privacy')} className={LEGAL_LINK}>{tr('Privacy', 'Quyền riêng tư')}</a>
             <a href={siteHref('/regulations')} className={LEGAL_LINK}>{tr('Regulations', 'Quy chế')}</a>

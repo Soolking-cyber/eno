@@ -410,13 +410,13 @@ describe('RentIndexLink', () => {
   }
 
   it('links /hcmc-rent-index, with no fragment, in the page language', async () => {
-    for (const [lang, want] of [
-      ['en', 'Median rent by district: HCMC Rent Index'],
-      ['vi', 'Giá thuê trung vị theo quận: Chỉ số giá thuê nhà TP.HCM'],
+    for (const [lang, want, href] of [
+      ['en', 'Median rent by district: HCMC Rent Index', '/hcmc-rent-index'],
+      ['vi', 'Giá thuê trung vị theo quận: Chỉ số giá thuê nhà TP.HCM', '/vi/hcmc-rent-index'],
     ] as const) {
       const { el, text: t } = await render('marketplace', lang)
       expect(t).toBe(want)
-      expect([...el.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/hcmc-rent-index'])
+      expect([...el.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([href])
     }
   })
 

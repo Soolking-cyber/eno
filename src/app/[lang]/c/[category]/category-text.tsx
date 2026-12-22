@@ -7,6 +7,7 @@ import { ArrowRight } from '@/components/ui/icons'
 import { Row, Rows } from '@/components/ui/rows'
 import { cn } from '@/lib/utils'
 import { IS_SERVICES } from '@/lib/edition'
+import { localizedHref } from '@/lib/lang-pinned'
 import type { CategoryGuide } from '@/lib/category-guides'
 import {
   HCMC_NAME,
@@ -217,7 +218,7 @@ export function RentalsDistricts({ allHcmc, top }: Pick<RentalsFacts, 'allHcmc' 
   const links = top.map((d, i) => (
     <span key={d.slug}>
       {i > 0 && (i === top.length - 1 ? <> {tr('and', 'và')} </> : <>, </>)}
-      <Link href={`/c/rentals/${d.slug}`} className="font-semibold text-accent-foreground hover:underline">
+      <Link href={localizedHref(`/c/rentals/${d.slug}`, lang)} className="font-semibold text-accent-foreground hover:underline">
         {/* i18n-invariant: a district is a place name — never machine-translated (PlaceName's rule). */}
         {lang === 'vi' ? d.label.vi : d.label.en}
       </Link>
@@ -329,7 +330,7 @@ export function ThuDucCrossLinks({ slug, linkable }: { slug: string; linkable: r
     const name = lang === 'vi' ? RENTALS_PLACE_LABEL[to].vi : RENTALS_PLACE_LABEL[to].en
     if (!linkable.includes(to)) return <>{name}</>
     return (
-      <Link href={`/c/rentals/${to}`} className="font-semibold text-accent-foreground hover:underline">
+      <Link href={localizedHref(`/c/rentals/${to}`, lang)} className="font-semibold text-accent-foreground hover:underline">
         {name}
       </Link>
     )
@@ -490,12 +491,12 @@ export function DistrictLede({
  * land at the top anyway.
  */
 export function RentIndexLink() {
-  const { tr } = useLanguage()
+  const { lang, tr } = useLanguage()
   if (IS_SERVICES) return null
   return (
     <p className="mt-2 max-w-prose text-sm text-body">
       {tr('Median rent by district', 'Giá thuê trung vị theo quận')}:{' '}
-      <Link href="/hcmc-rent-index" className="inline-flex items-center gap-1 font-semibold text-accent-foreground hover:underline">
+      <Link href={localizedHref('/hcmc-rent-index', lang)} className="inline-flex items-center gap-1 font-semibold text-accent-foreground hover:underline">
         {tr('HCMC Rent Index', 'Chỉ số giá thuê nhà TP.HCM')} <ArrowRight className="h-4 w-4 shrink-0" />
       </Link>
     </p>
