@@ -795,7 +795,7 @@ count_routes() { printf '%s' "$1" | grep -oE '"/[^"]*"' | sort -u | wc -l | tr -
 # truncated or corrupt JSON at ANY size, and the trailing sentinel proves the whole stream survived
 # the pipe — which is the actual failure mode both retries were written for. A count cannot
 # distinguish "half the file" from "all of it"; a parse plus an end-marker can.
-# ⚠️ `--entrypoint node` with `-e`, NOT `sh -c`: the image is a Node app so node is certainly there,
+# ⚠️ `--entrypoint bun` with `-e`, NOT `sh -c`: the server runs on Bun so bun is certainly there (:prev too, since 2026-12-21),
 # and it keeps the JS out of nested shell quoting.
 # ⚠️ The floor stays as a second belt, but it now runs INSIDE the container against the parsed
 # object, where it counts real routes rather than however many survived the pipe.
@@ -819,7 +819,7 @@ read_manifest() {
   # ⚠️ APPENDS. `2>` truncates, so a second attempt that failed quietly used to erase the first
   # attempt's real message ("No such image") and print nothing — while the text below claimed the
   # two cases were now distinguishable.
-  MAN_OUT=$(docker run --rm --entrypoint node "$1" -e "$MANIFEST_JS" 2>>"$MAN_ERR")
+  MAN_OUT=$(docker run --rm --entrypoint bun "$1" -e "$MANIFEST_JS" 2>>"$MAN_ERR")
   MAN_RC=$?
 }
 complete_manifest() { case "$1" in *__MANIFEST_END__*) return 0 ;; *) return 1 ;; esac; }
@@ -936,7 +936,7 @@ PRUNE_ON="${ENO_PRUNE_FORUM_ROUTE_DIRS:-1}"
 SIB=""
 : > "$MAN_ERR"
 for attempt in 1 2; do
-  SIB=$(docker run --rm --entrypoint node eno-vn:local -e "$SIB_JS" 2>>"$MAN_ERR")
+  SIB=$(docker run --rm --entrypoint bun eno-vn:local -e "$SIB_JS" 2>>"$MAN_ERR")
   case "$SIB" in *__SIBLINGS_END__*) break ;; esac
   [ "$attempt" = 1 ] && sleep 3
 done
@@ -1067,7 +1067,7 @@ for svc in eno-vn; do
   # 502 with no cached page left to serve them.
   ready=0
   for _ in $(seq 1 30); do
-    if docker compose -f "$COMPOSE" exec -T "$svc" node -e \
+    if docker compose -f "$COMPOSE" exec -T "$svc" bun -e \
       'require("net").connect(8080,"127.0.0.1").on("connect",()=>process.exit(0)).on("error",()=>process.exit(1))' \
       >/dev/null 2>&1; then ready=1; break; fi
     sleep 2

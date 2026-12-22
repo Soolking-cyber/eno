@@ -41,7 +41,7 @@ const MAX_PER_STORE = Number(arg('max') ?? 60)
  * fingerprints the TLS client, exactly like the Tiki product API does.
  *
  * ⚠️ THIS IS A CLI-ONLY TOOL, WHICH IS WHY IT MAY DO THIS AND `src/lib/partner-fetch.ts` MAY NOT.
- * That module is imported by /api/cron/partner-stock, and the runner image is `node:24-slim`, which
+ * That module is imported by /api/cron/partner-stock, and the runner image (oven/bun slim) is one that
  * has NO curl — a curl path there would work on a laptop and silently fail in the container. Fixing
  * the cron for this shop is a Dockerfile decision, not a code one, and it is not made here.
  */

@@ -34,7 +34,7 @@ running() { [ "$(docker inspect -f '{{.State.Running}}' eno-photon 2>/dev/null)"
 point() { ln -sfn "$1" data.next && mv -T data.next data; }   # one rename: `data` is always a whole index or absent
 # Asked from where the app asks: the eno-vn container, by name, over supabase_default.
 # Bounded: a server that takes the connection and never answers fails the probe, it does not hang the run (commit gate, codex).
-probe() { timeout 15 docker exec eno-vn-app node -e "fetch('http://eno-photon:2322/api?q=ben%20thanh&limit=1',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>process.exit(j.features&&j.features.length?0:1)).catch(()=>process.exit(1))" 2>/dev/null; }
+probe() { timeout 15 docker exec eno-vn-app bun -e "fetch('http://eno-photon:2322/api?q=ben%20thanh&limit=1',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>process.exit(j.features&&j.features.length?0:1)).catch(()=>process.exit(1))" 2>/dev/null; }
 # ⛔ "Answers" means answers FROM $1: the old and new index both find Ben Thanh, so the probe alone cannot tell which one is
 # mounted (commit gate, opus). Each index carries its own name in `.index-id`, read through the running container's mount.
 serving() { [ "$(timeout 15 docker exec eno-photon cat /photon/data/.index-id 2>/dev/null)" = "$1" ]; }

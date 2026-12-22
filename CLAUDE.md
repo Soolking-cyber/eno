@@ -57,9 +57,9 @@ from memory.
   after `next typegen` and only then sets `ENO_TYPES_CHECKED=native`, which tells `next build` to skip its own TypeScript 6 pass
   (2.0 min on the box; next.config.ts `typescript`). Node stays ONLY here: `next build` itself (Bun 1.5.0 still ignores
   `--max-old-space-size`, measured 2026-12-22; an uncapped build froze the box on 2026-12-17), Capacitor's CLI (`cap sync`, Xcode Cloud), the published `eno-vn`
-  CLI package (users' machines; its test and the CLDR word check run on Node in CI, `bunx vitest run …`), and the `node -e` probes `eno-deploy.sh` and the compose healthcheck run inside the container
-  (its base image keeps Node; the one path to production is not rewritten for a runtime preference), and the PayPal MCP launcher
-  (`.claude/scripts/paypal-mcp.sh`: its environment keep-list was security-reviewed for npx).
+  CLI package (users' machines; its test and the CLDR word check run on Node in CI, `bunx vitest run …`), and the PayPal MCP launcher
+  (`.claude/scripts/paypal-mcp.sh`: its environment keep-list was security-reviewed for npx). The live image has no Node since 2026-12-23: the runner stage is
+  Bun's own image, and the deploy's in-image checks and the healthcheck run `bun -e`.
 - **`bun run lint:fast [paths]`** — the ESLint rules on oxlint, about 10 s for the whole repo, for the loop while editing. `bun run lint` (ESLint) stays
   the gate, here and in CI: oxlint's JS plugins are alpha. Our selector bans and the literal-text rule are read from `eslint.config.mjs` on every run; after a preset rule changes there,
   regenerate `scripts/oxlint/base.json` (scripts/lint-fast.mjs says how).

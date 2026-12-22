@@ -673,7 +673,7 @@ PYEOF
 # -I: isolated — no PYTHONPATH, PYTHONSTARTUP or user site from a root shell's environment steers the helper.
 py() { python3 -I -c "$PY" "$@"; }
 
-# ── The client-secret minter: node:crypto, run by the app image's own node, inside --network none. ───────────
+# ── The client-secret minter: node:crypto, run by the app image's own Bun, inside --network none. ───────────
 # ⚠️ THE APP'S OWN TOKEN, LINE FOR LINE: src/lib/auth/apple-siwa.ts mintClientSecret (header {alg ES256, kid},
 # claims {iss, iat, exp, aud https://appleid.apple.com, sub}, an IEEE-P1363 ES256 signature) and its signingKey()
 # parse (base64 of the PEM, or a raw PEM). Only the lifetime differs: GoTrue's secret must live months, the app's
@@ -713,7 +713,7 @@ mint() {
   docker run --rm -i --pull never --network none --log-driver none --read-only --cap-drop ALL \
     --security-opt no-new-privileges \
     --env "APPLE_MINT_SUB=$1" --env "APPLE_MINT_TTL=$2" --env "APPLE_MINT_TEAM=$3" --env "APPLE_MINT_KID=$4" \
-    --entrypoint node "$IMAGE" --eval "$MINT_JS"
+    --entrypoint bun "$IMAGE" --eval "$MINT_JS"
 }
 
 # ── Box plumbing ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -1444,7 +1444,7 @@ case "$cmd" in
   # Internal, for src/lib/apply-apple-signin.test.ts: the helper and the minter, with no box around them.
   _helper)        py "$@"; exit $? ;;
   _mint-local)    [ $# -eq 4 ] || exit 2
-                  APPLE_MINT_SUB=$1 APPLE_MINT_TTL=$2 APPLE_MINT_TEAM=$3 APPLE_MINT_KID=$4 node --eval "$MINT_JS"
+                  APPLE_MINT_SUB=$1 APPLE_MINT_TTL=$2 APPLE_MINT_TEAM=$3 APPLE_MINT_KID=$4 bun --eval "$MINT_JS"
                   exit $? ;;
   *)              usage; exit 2 ;;
 esac

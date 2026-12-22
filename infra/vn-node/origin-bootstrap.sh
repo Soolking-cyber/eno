@@ -29,7 +29,7 @@ export LC_ALL=C LANG=C DEBIAN_FRONTEND=noninteractive
 
 # ── CONFIG · the only provider-specific block ────────────────────────────────
 PG_MAJOR=17            # ⛔ NOT Ubuntu's default 16: a pg_dump 17 dump cannot restore into 16.
-NODE_MAJOR=24          # matches the Dockerfile's node:24-slim base.
+NODE_MAJOR=24          # matches the Dockerfile's node:24-slim build stages.
 APP_USER=eno
 APP_ROOT=/srv/eno
 MARKETPLACE_PORT=3000

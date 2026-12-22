@@ -121,7 +121,7 @@ export async function transcodeToMp4(inputPath: string, kind: VideoUploadKind = 
     const args = transcodeArgs(inputPath, outPath, kind)
 
     const code = await new Promise<number>((resolve) => {
-      // An intro video's encode runs under `nice -n 10` (coreutils, in node:24-slim — measured in eno-vn-app as uid 1001,
+      // An intro video's encode runs under `nice -n 10` (coreutils, in the Debian slim base — measured in eno-vn-app as uid 1001,
       // 2026-10-18), which EXECS ffmpeg: the same pid, so the wall's SIGKILL still reaches it. Not os.setPriority on the
       // child: on Linux a nice value is per THREAD, and ffmpeg's workers would race it (plan review, 2026-10-18).
       const p = kind === 'teacher_intro'

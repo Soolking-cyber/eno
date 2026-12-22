@@ -9,7 +9,7 @@
 FROM node:24-slim AS deps
 WORKDIR /app
 # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Its binary comes from Bun's
-# official Debian image, pinned by digest so a re-pushed tag cannot change it; Node still runs the build and the server until those steps move to Bun.
+# official Debian image, pinned by digest so a re-pushed tag cannot change it; Node still runs `next build`.
 COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
 # prisma.config.ts EAGERLY resolves env('DIRECT_URL') when the CLI loads it, and
 # postinstall runs `prisma generate` — generate never connects, so a placeholder
@@ -108,7 +108,11 @@ RUN --mount=type=secret,id=buildenv \
 RUN bun scripts/patch-next-ssg-query.mjs --check-built .next
 
 # ---------- runner: minimal non-root server ----------
-FROM node:24-slim AS runner
+# ⛔ BUN'S OWN IMAGE, NO NODE IN IT (owner 2026-12-23). Until then this was node:24-slim with Bun copied in, because the deploy's
+# in-image checks had to work on a rolled-back :prev without Bun; every image since 2026-12-21 has it, and the checks run `bun -e`.
+# Debian 13 slim, glibc (ffmpeg-static and sharp need it). Its PATH ends in a `node` that IS Bun, so a box script that still says
+# `node` keeps working. The same digest as the binary the build stages copy: change all three together.
+FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -116,13 +120,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0
 RUN groupadd -g 1001 nodejs && useradd -u 1001 -g nodejs -m nextjs
-# ⛔ THE SERVER RUNS ON BUN (owner 2026-12-19/21: "exclusive bun … everything related to eno.vn"). The same pinned binary as
-# the deps stage. Measured before the switch (2026-12-21, the live image with Bun beside it on the box): 46 pages, en and vi,
-# gave the same DOM, the same JSON-LD and the same RSC rows as Node, apart from render timestamps and row order; the five
-# guards below pass under both. The BUILD stays on Node: Bun ignores --max-old-space-size, and an uncapped build froze the
-# box on 2026-12-17. Node also stays in the image (the base), so the deploy's port probe and in-image checks still run
-# against a rolled-back :prev that has no Bun.
-COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
+# ⛔ THE SERVER RUNS ON BUN (owner 2026-12-19/21: "exclusive bun … everything related to eno.vn"). Measured before the switch
+# (2026-12-21, the live image with Bun beside it on the box): 46 pages, en and vi, gave the same DOM, the same JSON-LD and the same
+# RSC rows as Node, apart from render timestamps and row order. The BUILD stays on Node: Bun ignores --max-old-space-size, and an
+# uncapped build froze the box on 2026-12-17.
 # The standalone bundle is self-contained; static/ and public/ are copied alongside it
 # (the build script already nests them, but copy explicitly so the image is correct
 # regardless of the host shell that ran the build).

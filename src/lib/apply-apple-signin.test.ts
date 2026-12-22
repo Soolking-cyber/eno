@@ -190,7 +190,7 @@ describe('apply-apple-signin.sh', { timeout: 30_000 }, () => {
 
   it('mints in the app image with no network and no log driver, and probes Apple’s fixed endpoint', () => {
     const mint = /mint\(\) \{([\s\S]*?)\n\}/.exec(SOURCE)?.[1] ?? ''
-    for (const flag of ['--network none', '--log-driver none', '--pull never', '--read-only', '--cap-drop ALL', '--entrypoint node "$IMAGE"', '-i']) expect(mint).toContain(flag)
+    for (const flag of ['--network none', '--log-driver none', '--pull never', '--read-only', '--cap-drop ALL', '--entrypoint bun "$IMAGE"', '-i']) expect(mint).toContain(flag)
     expect(SOURCE).toMatch(/^APPLE_TOKEN_URL=https:\/\/appleid\.apple\.com\/auth\/token$/m)
     expect(SOURCE).toMatch(/^IMAGE=eno-vn:local$/m)
     // the client secret reaches curl as the request body on stdin, never as an argument

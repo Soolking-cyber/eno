@@ -74,7 +74,7 @@ services:
     # would run SSR every interval on a box that also builds. A listening socket is
     # the cheap half; eno-deploy.sh does the real HTTP check once, at deploy time.
     healthcheck:
-      test: ["CMD", "node", "-e", "require('net').connect(8080,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      test: ["CMD", "bun", "-e", "require('net').connect(8080,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 3

@@ -58,7 +58,7 @@
 //
 // RUN — on the box, inside the app container, with the app's own DATABASE_URL (no secret is read or printed here):
 //   ssh … root@162.4.176.233 'cat > /tmp/eno-index-diet.mjs' < scripts/listing-index-diet-ddl.mjs
-//   ssh … root@162.4.176.233 'docker exec -i -w /app eno-vn-app node --input-type=module - --phase=create < /tmp/eno-index-diet.mjs \
+//   ssh … root@162.4.176.233 'docker exec -i -w /app eno-vn-app bun --no-env-file run - --phase=create < /tmp/eno-index-diet.mjs \
 //     | tee -a /var/log/eno-index-diet.log'
 // …or from a checkout with DIRECT_URL (the other DDL scripts' way): bun scripts/listing-index-diet-ddl.mjs --phase=create
 // ⛔ Never through a transaction pooler (port 6543 / pgbouncer=true — refused): SET, PREPARE … EXECUTE and a concurrent
