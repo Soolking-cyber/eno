@@ -1,0 +1,10 @@
+[Unit]
+Description=Every 8 minutes: ask for the most-read pages so Cloudflare has a copy (the shared tier keeps one 15 min)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=8min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

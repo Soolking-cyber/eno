@@ -723,6 +723,12 @@ else
   bad "nightly photo purge has not succeeded in the last 26 h (timer/Result=${NIGHT_RES:-none}) — this deploy purges EVERYTHING"
   PURGE_ALL=1
 fi
+# Cloudflare copies of the most-read pages (eno-edge-warm.mjs). Advisory: without it those readers wait for this box, as before.
+install -m 0644 "$APP/infra/vn-node/eno-edge-warm.mjs" /opt/eno/bin/ \
+  && install -m 0644 "$APP/infra/vn-node/eno-edge-warm.service" "$APP/infra/vn-node/eno-edge-warm.timer" /etc/systemd/system/ \
+  && systemctl daemon-reload \
+  && systemctl enable --now eno-edge-warm.timer >/dev/null \
+  || warn "could not install eno-edge-warm.timer (advisory)"
 SS=/opt/eno/bin/eno-static-sync.sh
 
 say "5. build the marketplace (4 cores shared with the containers still serving)"
@@ -1203,6 +1209,9 @@ else
   timeout --foreground 900 bash "$APP/infra/vn-node/eno-warmup.sh" --sha="$(git rev-parse --short HEAD)" --since="$WARM_SINCE" \
     || warn "warm-up: exit $? (advisory; the deploy itself is complete, see /opt/eno/warmup/)"
 fi
+
+# The purge emptied every Cloudflare copy: refill the most-read pages now, not at the next 8-minute tick.
+systemctl start --no-block eno-edge-warm.service 2>/dev/null || warn "eno-edge-warm did not start (advisory)"
 
 say "12. IndexNow (advisory: nothing here can fail or roll back this deploy)"
 # SEO wave B, I4. One run of the IndexNow cron right after the warm-up, so the URLs this deploy

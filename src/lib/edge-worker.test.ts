@@ -1884,6 +1884,35 @@ describe('edge Worker — the shared tier (speed loop round 3)', () => {
     expect(h.store.has('https://eno.vn/terms?__k=vi&__g=1')).toBe(false)
   })
 
+  it('our warm-up refills the tier behind a HIT and a STALE; a reader does not, and a gone page is never put back', async () => {
+    const WARM = { 'accept-language': 'vi', 'user-agent': 'eno-edge-warm/1' }
+    const tier = 'https://eno.vn/terms?__k=vi&__t=1'
+    const now = Date.now()
+    await callT('/terms', WARM)
+    await settle()
+    T.store.clear(); T.calls = []
+    expect((await callT('/terms', { 'accept-language': 'vi' })).headers.get('x-eno-cache')).toBe('HIT')
+    await settle()
+    expect(T.calls).toHaveLength(0)
+    expect((await callT('/terms', WARM)).headers.get('x-eno-cache')).toBe('HIT')
+    await settle()
+    expect(T.store.has(tier)).toBe(true)
+    T.store.clear()
+    vi.spyOn(Date, 'now').mockReturnValue(now + 301_000)
+    expect((await callT('/terms', WARM)).headers.get('x-eno-cache')).toBe('STALE')
+    await settle()
+    expect(T.store.has(tier)).toBe(true)
+    T.store.clear(); T.calls = []
+    vi.spyOn(Date, 'now').mockReturnValue(now + 700_000)
+    h.respond = () => ({ status: 404 })
+    await callT('/terms', WARM)
+    await settle()
+    expect(T.calls).toHaveLength(0)
+    await callT('/terms', { ...WARM }, {})
+    await settle()
+    expect(T.calls, 'tier off').toHaveLength(0)
+  })
+
   it('the stale refresh that evicts a gone page also marks it — with the tier on only; off, it only deletes, as before', async () => {
     for (const [env, marked] of [[ON, true], [{}, false]] as [Record<string, string>, boolean][]) {
       h.store.clear()

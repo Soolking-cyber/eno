@@ -38,7 +38,9 @@
  *
  * ROUTES (zone-level, NOT part of this script — `deploy-worker.sh` leaves them alone).
  * ⛔ SINCE 2026-10-17 (speed plan item 10) THE CANONICAL HOSTS CARRY A CATCH-ALL — `eno.vn/*` and `www.eno.forum/*` —
- * plus NO-SCRIPT routes for `/_next/*`, `/api/*`, `/icons/*` and `/listings/*` on the same hosts (more specific, so they
+ * plus NO-SCRIPT routes for `/_next/*`, `/api/*`, `/icons/*` and `/listings/*` on the same hosts, and since 2026-12-22 on eno.vn
+ * `/partners/*`, `/brand/*`, `/webmcp.js*`, `/logo-mark*`, `/logo.svg*`, `/watermark.svg*`, `/manifest.webmanifest*` (plain files, ~27,000 requests
+ * a day; the Free plan allows 100,000 and 12-21 had 101,917) — and every route of this script FAILS OPEN past that limit (more specific, so they
  * win: those requests never invoke the Worker). Cloudflare matches a route against the WHOLE URL, query string
  * included, and only a pattern that ends in `*` can match a query (developers.cloudflare.com/workers/configuration/
  * routing/routes/) — so the home page's own route, `eno.vn/`, never saw `/?fbclid=…`, `/?utm_…`, `/?zarsrc=…`,
@@ -1131,6 +1133,18 @@ function agentWantsMarkdown(request, url) {
 }
 
 /**
+ * OUR OWN WARM-UP (infra/vn-node/eno-edge-warm.mjs, 2026-12-22) asks for the most-read pages every 8 minutes from the box, which lands
+ * on HKG. A HIT or STALE there never asked the tier, so the tier's copy (kept TIER_TTL / 2) ran out while HKG's was fine, and readers in
+ * every other data centre waited for the box. For that caller only, the tier is asked too: a tier MISS fills it. TIER_TTL is unchanged,
+ * so nothing is served older than before. Anyone can send this user agent; it buys one subrequest and, at most, one ISR read.
+ */
+const WARM_UA = /^eno-edge-warm\//;
+async function warmTier(request, key, variant, ctx) {
+  const t = await tierLookup(request, key, variant, ctx);
+  if (t.res && t.res.body) await t.res.body.cancel();
+}
+
+/**
  * THE TIER'S RACE (see the header). Called on an anonymous document MISS with the reader's own origin fetch already sent.
  * Returns `{ served, state }`: `served` is the reader's response when the tier answers first with a usable copy — the origin's
  * answer then lands behind the reader and refreshes this data centre (or marks the page gone here) exactly as a stale refresh
@@ -1278,6 +1292,8 @@ async function handle(request, env, ctx, url) {
     const hit = await cache.match(key);
     const storedAt = hit ? Number(hit.headers.get("x-eno-stored") || 0) : 0;
     const ageSec = storedAt ? (Date.now() - storedAt) / 1000 : Infinity;
+    const warming = tierOn && WARM_UA.test(request.headers.get("user-agent") || "");
+    if (hit && ageSec <= FRESH_TTL && warming) ctx.waitUntil(warmTier(request, key, variant, ctx).catch(() => {}));
     if (hit && ageSec <= FRESH_TTL) return forClient(hit.body, hit, "HIT", storedAt, timingFor(request, "HIT", null, null), rsc);
 
     /**
@@ -1303,6 +1319,7 @@ async function handle(request, env, ctx, url) {
             }));
             if (storable(fresh, variant, rsc)) {
               await cache.put(key, toStored(fresh, Date.now(), rsc));
+              if (warming) await warmTier(request, key, variant, ctx); // only once the origin says the page still stands
             } else if (evicts(fresh, rsc)) {
               /**
                * ⛔ A GONE PAGE MUST LEAVE THE CACHE, NOT JUST FAIL TO UPDATE. Storing only 200s

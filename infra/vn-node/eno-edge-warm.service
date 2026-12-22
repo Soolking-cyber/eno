@@ -1,0 +1,12 @@
+[Unit]
+Description=eno · keep Cloudflare copies of the most-read pages ready
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Nice=15
+TimeoutStartSec=300
+ExecStart=/usr/local/bin/bun --no-env-file /opt/eno/bin/eno-edge-warm.mjs
+StandardOutput=journal
+StandardError=journal
