@@ -107,14 +107,13 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
   useEffect(() => {
     const q = query.trim()
     const mine = ++suggestGen.current
-    // ⛔ ROWS ARE FOR THE TEXT THEY ANSWERED (commit gate, codex + opus): the last query's rows go the moment the text
-    // changes, or Enter would pick a highlighted row for words the seller has since typed past.
-    setSuggestions([])
-    setListOpen(false)
-    if (q === picked.current) return
+    // The last rows STAY until the next answer: closed on every key, the list opened and shut under each word typed (owner,
+    // 2026-12-22: "it jumps on pressing space"). Enter never picks one of them for words typed since (`fresh`, below).
+    const close = () => { setSuggestions([]); setListOpen(false) }
+    if (q === picked.current) { close(); return }
     // Typed past the pick: the same words typed again later are a new search (commit gate, opus).
     picked.current = ''
-    if (q.length < 3) return
+    if (q.length < 3) { close(); return }
     const t = setTimeout(async () => {
       const { lat, lng } = latest.current.value
       // i18n-invariant: the answer language and the bias point, not copy.
@@ -150,6 +149,8 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
     if (q.length < 3) return
     // An Enter during the pause: the suggestions on their way would open over these results (commit gate, opus).
     suggestGen.current++
+    setSuggestions([])
+    setListOpen(false)
     const mine = ++searchGen.current
     setSearching(true)
     // i18n-invariant: the geocoder's answer language, not copy.
@@ -233,6 +234,9 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
   // i18n-invariant: place names from /api/geo, each unit's own Vietnamese and English name (AreaFilter labels them the same way).
   const areaLabel = [value.ward ?? value.district, value.province].filter(Boolean).map((g) => (lang === 'vi' ? g!.name : g!.nameEn || g!.name)).join(', ')
 
+  // The open rows answer the text in the field: only then does Enter pick one.
+  const fresh = listOpen && suggestions.length > 0 && answered === query.trim()
+
   return (
     <div className="space-y-3">
       {/* ⛔ `sheet={false}`: the phone sheet turns the page field read-only once it has rows, and these rows arrive WHILE the
@@ -245,7 +249,9 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
         onOpenChange={(next) => setListOpen(next && suggestions.length > 0)}
         value={chosen}
         inputValue={query}
-        onInputValueChange={(v) => setQuery(v.slice(0, 160))}
+        // ⛔ ONLY WHAT IS TYPED. When its list closes, Base UI sets the field to the picked row's text — empty with none picked — and
+        // that wiped a half-typed address each time the rows went (owner, 2026-12-22). A pick writes its own text (pickSuggestion).
+        onInputValueChange={(v, details) => { if (details.reason === 'input-change') setQuery(v.slice(0, 160)) }}
         onValueChange={(s) => { if (s) pickSuggestion(s) }}
         itemToStringLabel={(s) => [s.title, s.detail].filter(Boolean).join(', ')}
         // ⛔ NO ROW IS EVER "ALREADY PICKED" (commit gate, opus): the same row picked again after the pin moved elsewhere must
@@ -263,7 +269,12 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
             className="px-4 placeholder:text-ink-4"
             // With no open list to pick from (the server is down, nothing yet, or the list was closed), Enter searches the old way.
             // ⛔ Not while an input method is composing (Telex/VNI): that Enter commits the word (commit gate, opus).
-            onKeyDown={(e) => { if (e.key === 'Enter' && !isComposingEnter(e) && !(listOpen && suggestions.length > 0)) { e.preventDefault(); void search() } }}
+            // Rows for earlier words are skipped the same way: Base UI would pick the highlighted one.
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' || fresh) return
+              e.preventBaseUIHandler()
+              if (!isComposingEnter(e)) { e.preventDefault(); void search() }
+            }}
           />
         </ComboboxInputGroup>
         <ComboboxContent>

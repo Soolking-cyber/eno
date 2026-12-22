@@ -83,7 +83,21 @@ describe('Import location picker', () => {
     expect(asked(f, '/api/geocode/suggest')).toBe(1)
     expect(String(f.mock.calls.find(([u]) => String(u).startsWith('/api/geocode/suggest'))![0])).toContain('q=mcdona')
   })
-  it('⛔ the last query\'s rows go the moment the text changes: Enter never picks a place for words typed since', async () => {
+  it('⛔ a half-typed address stays when the rows close or change under it (owner, 2026-12-22)', async () => {
+    let answer: unknown = { results: [MCD], available: true }
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(answers(String(u), answer)))))
+    render(<ImportLocationPicker value={EMPTY} onChange={() => {}} />)
+    fireEvent.change(box(), { target: { value: '12 Nguyen' } })
+    await screen.findByRole('option', { name: /McDonald's/ })
+    fireEvent.change(box(), { target: { value: '12 Nguyen ' } }) // the space: the rows stay, so nothing jumps
+    expect(screen.getByRole('option', { name: /McDonald's/ })).toBeTruthy()
+    answer = { results: [], available: true }
+    fireEvent.change(box(), { target: { value: '12 Nguyen H' } })
+    await waitFor(() => expect(screen.queryByRole('option', { name: /McDonald's/ })).toBeNull())
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)) }) // the list has finished closing
+    expect((box() as HTMLInputElement).value).toBe('12 Nguyen H')
+  })
+  it('⛔ Enter never picks a place for words typed since', async () => {
     let answer: unknown = { results: [MCD], available: true }
     const f = vi.fn(async (u: string) => new Response(JSON.stringify(answers(String(u), answer))))
     vi.stubGlobal('fetch', f)
@@ -93,7 +107,6 @@ describe('Import location picker', () => {
     await screen.findByRole('option', { name: /McDonald's/ })
     answer = { results: [], available: true }
     fireEvent.change(box(), { target: { value: 'mcdonalds quan 1' } })
-    expect(screen.queryByRole('option', { name: /McDonald's/ })).toBeNull()
     fireEvent.keyDown(box(), { key: 'Enter' })
     await new Promise((r) => setTimeout(r, 50))
     expect(onChange).not.toHaveBeenCalledWith(expect.objectContaining({ lat: MCD.lat }))
