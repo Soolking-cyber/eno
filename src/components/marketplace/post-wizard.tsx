@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { ChevronLeft, Check, Sparkles, Loader2, ShieldCheck, User, XBare } from "@/components/ui/icons"
 import { toast } from 'sonner'
 import { subtleToast } from '@/lib/subtle-toast'
+import { returnFocusTo } from '@/lib/return-focus'
 import type { SerializedCategory } from '@/lib/types'
 import { hasRealCoords } from '@/lib/geo'
 import { CategoryIcon } from './category-icons'
@@ -3114,7 +3115,7 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
           only the seller's own tap, drag, search pick or location sets one. The listing page then draws this pin instead of the
           ward's area. */}
       <Dialog open={pinOpen} onOpenChange={setPinOpen}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent finalFocus={returnFocusTo(areaBtnRef)} className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>{t('Vị trí chính xác', 'Exact spot')}</DialogTitle>
             <DialogDescription>{t('Người mua thấy ghim này trên bản đồ của tin đăng. Không có ghim, bản đồ chỉ hiện khu vực.', 'Buyers see this pin on your listing’s map. Without one, the map shows only the area.')}</DialogDescription>

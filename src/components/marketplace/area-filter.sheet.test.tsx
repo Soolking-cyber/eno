@@ -42,7 +42,7 @@ afterEach(() => {
   setViewport('desktop')
 })
 
-function Wizard({ mode }: { mode: 'pick' | 'search' }) {
+function Wizard({ mode, onPin }: { mode: 'pick' | 'search'; onPin?: () => void }) {
   const [open, setOpen] = React.useState(false)
   const anchor = React.useRef<HTMLButtonElement>(null)
   const [picked, setPicked] = React.useState<string>('')
@@ -62,6 +62,7 @@ function Wizard({ mode }: { mode: 'pick' | 'search' }) {
           nearby={null}
           onApply={({ province }) => setPicked(province?.nameEn ?? '')}
           onReset={() => setPicked('')}
+          onPinOnMap={onPin}
         />
       </CurrencyProvider>
     </LanguageProvider>
@@ -137,6 +138,32 @@ describe('Area panel · phone', () => {
     await waitFor(() => expect((window.history.state as Record<string, unknown> | null)?.enoOverlay).toBeTruthy())
     await act(async () => { window.history.back() })
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Location' })).toBeNull())
+  })
+})
+
+// Owner, 2026-12-22: "try to type address it jumps on pressing space": the closed panel took focus back from the map's address field.
+describe.each(['phone', 'desktop'] as const)('Area panel · %s: "Pin the exact spot" hands over to the map', (screenKind) => {
+  it('⛔ the closing panel never focuses its trigger, or a space typed in the address would press it', async () => {
+    setViewport(screenKind)
+    const user = userEvent.setup()
+    const onPin = vi.fn()
+    render(<Wizard mode="pick" onPin={onPin} />)
+    const trigger = screen.getByRole('button', { name: 'Set area' })
+    const focused = vi.spyOn(trigger, 'focus')
+    const close = async (name: RegExp) => {
+      await user.click(trigger)
+      const button = await screen.findByRole('button', { name })
+      focused.mockClear()
+      await user.click(button)
+      await waitFor(() => expect(screen.queryByRole('button', { name })).toBeNull())
+      await act(async () => { await new Promise((r) => setTimeout(r, 100)) }) // the close has finished giving focus back
+    }
+    await close(/Pin the exact spot/)
+    expect(onPin).toHaveBeenCalledTimes(1)
+    expect(focused).not.toHaveBeenCalled()
+    // Any other close still returns focus to the trigger, after a hand-over too.
+    await close(/Apply/)
+    expect(focused).toHaveBeenCalled()
   })
 })
 

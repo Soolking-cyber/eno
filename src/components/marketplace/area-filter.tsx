@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label'
 import { PickerSheet } from '@/components/ui/picker-sheet'
 import { useIsPhone } from '@/hooks/use-is-phone'
 import { useBackToClose } from '@/lib/back-to-close'
+import { returnFocusTo } from '@/lib/return-focus'
 import { offeredKeys, railDimension } from './count-chip'
 import type { DimensionCounts } from '@/lib/facet-counts'
 import { PANEL_SCRIM_Z, PANEL_Z } from './dropdown-layers'
@@ -150,6 +151,12 @@ export function AreaFilter({
   // Apply, a district chip and Clear change the URL in the same commit, so the entry stays as that step (Back
   // undoes the place); in the wizard nothing touches the URL, so every close pops it; a dismissed sheet pops it.
   useBackToClose(isPhone && open, onClose, mode === 'pick' ? 'location' : 'area')
+  // ⛔ HANDING OVER TO THE MAP: focus stays with it. Returned to the trigger once this panel had finished closing, it left the
+  // address field mid-word, and the next space pressed the trigger: the panel opened over the map (owner, 2026-12-22). The
+  // map's dialog gives focus back to the trigger itself (post-wizard.tsx).
+  const handingOff = useRef(false)
+  useEffect(() => { if (open) handingOff.current = false }, [open])
+  const finalFocus = returnFocusTo(anchorRef, handingOff)
   const [provinces, setProvinces] = useState<Unit[]>([])
   const [wards, setWards] = useState<Unit[]>([])
   const [loadingWards, setLoadingWards] = useState(false)
@@ -560,7 +567,7 @@ export function AreaFilter({
           variant="ghost"
           size="none"
           // The panel's picks are applied first, so the map opens on the place the seller just chose (Opus gate).
-          onClick={() => { apply(); onPinOnMap() }}
+          onClick={() => { handingOff.current = true; apply(); onPinOnMap() }}
           className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold text-accent-foreground transition-colors hover:bg-muted hover:text-accent-foreground active:scale-[0.99]"
         >
           <MapPinned className="h-4 w-4" />
@@ -613,7 +620,7 @@ export function AreaFilter({
         open={open}
         onOpenChange={(next) => { if (!next) onClose() }}
         title={title ?? (mode === 'pick' ? tr('Location', 'Khu vực') : tr('Area', 'Khu vực'))}
-        finalFocus={anchorRef}
+        finalFocus={finalFocus}
         footer={actions}
       >
         {content}
@@ -656,7 +663,7 @@ export function AreaFilter({
               (`--transform-origin`, set by the Positioner) in 100ms and leaves in 75ms on the same
               strong ease-out as every other popover — exits faster than entrances. */}
           <PopoverPrimitive.Popup
-            finalFocus={anchorRef}
+            finalFocus={finalFocus}
             aria-label={title ?? tr('Choose area', 'Chọn khu vực')}
             className="w-90 max-h-[min(72vh,var(--available-height,72vh))] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl border border-border bg-popover px-4 pt-4 shadow-pop scroll-thin origin-(--transform-origin) duration-100 ease-[var(--ease-out-strong)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:data-closed:slide-out-to-top-2 data-[side=top]:data-closed:slide-out-to-bottom-2 data-closed:duration-75"
           >
