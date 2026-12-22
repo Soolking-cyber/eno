@@ -297,7 +297,7 @@ unsigned commands here need no Apple account.
 ```bash
 # 0. ENO_LOCAL_SHELL must be UNSET — with it the app boots the local shell instead of server.url
 env | grep ENO_LOCAL_SHELL            # prints nothing
-npx cap sync ios                      # 14 plugins; git status shows no tracked change
+bun --bun run cap sync ios             # 14 plugins; git status shows no tracked change
 plutil -p ios/App/App/capacitor.config.json | grep '"url"'   # "url" => "https://eno.vn"   (was www.eno.forum until 2026-10-06)
 
 # 1. Debug build for the simulator

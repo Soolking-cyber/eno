@@ -81,8 +81,8 @@ until a versionCode built with the file is live.
    - `FCM_CREDENTIALS` = that service-account JSON (raw or base64)
 
 ## 3. The plugin in the native builds — ✅ already synced
-`@capacitor/push-notifications` is in both native projects (Already done), and `npx cap sync` runs on every native
-build anyway: `scripts/ios-release.sh` does it for iOS, and the Android build starts with `npx cap sync android`
+`@capacitor/push-notifications` is in both native projects (Already done), and `bun --bun run cap sync` runs on every native
+build anyway: `scripts/ios-release.sh` does it for iOS, and the Android build starts with `bun --bun run cap sync android`
 (docs/android-play-release.md). This step used to say the Android build fails without `google-services.json`; it
 does not — the plugin is simply not applied, and FCM cannot register (hence §2's new build).
 

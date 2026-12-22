@@ -76,7 +76,7 @@ To change the password, run `keytool -storepasswd` and `keytool -keypasswd` on t
 ```bash
 # from the repo root, ENO_LOCAL_SHELL unset
 node scripts/play-api.mjs tracks         # read-only: confirm 4 is the highest versionCode on every track
-npx cap sync android                     # regenerates the GITIGNORED assets (server.url = https://eno.vn)
+bun --bun run cap sync android            # regenerates the GITIGNORED assets (server.url = https://eno.vn)
 cd android
 ./gradlew :app:verifyReleaseSigning clean :app:bundleRelease   # → app/build/outputs/bundle/release/app-release.aab
 unzip -p app/build/outputs/bundle/release/app-release.aab base/assets/capacitor.config.json | grep '"url"'   # "https://eno.vn"

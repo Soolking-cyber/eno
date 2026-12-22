@@ -9,8 +9,8 @@ import { KeyboardResize } from '@capacitor/keyboard'
 // app boots the LOCAL instant shell (capacitor/www/index.html — skeleton in ~100ms,
 // then forwards to the live site with the launch deep link). Without the flag, behavior
 // is EXACTLY the pre-Phase-2 remote-server mode. Build variants:
-//   remote (default):  npx cap copy ios
-//   local shell:       ENO_LOCAL_SHELL=1 npx cap copy ios
+//   remote (default):  bun --bun run cap copy ios
+//   local shell:       ENO_LOCAL_SHELL=1 bun --bun run cap copy ios
 //
 // ⛔ THE FLAG IS iOS-ONLY, AND IT IS NOT A STYLE PREFERENCE — DO NOT MAKE IT THE DEFAULT.
 // Dropping `server.url` is what lets Capacitor serve webDir, and on ANDROID that single change
@@ -41,7 +41,7 @@ if (LOCAL_SHELL && !process.argv.includes('ios')) {
   throw new Error(
     'ENO_LOCAL_SHELL is iOS-ONLY: it drops server.url, and on Android that moves the Capacitor ' +
       'bridge injection origin off https://eno.vn, leaving the live site with no window.Capacitor. ' +
-      'Name the platform explicitly, e.g. `ENO_LOCAL_SHELL=1 npx cap copy ios`.',
+      'Name the platform explicitly, e.g. `ENO_LOCAL_SHELL=1 bun --bun run cap copy ios`.',
   )
 }
 
@@ -155,7 +155,7 @@ const config: CapacitorConfig = {
     //    and in Split View before shipping.
     //
     // ⚠️ NOT deliverable over the air. Unlike everything served from eno.vn, this is baked into the
-    // native WKWebViewConfiguration at construction time: it needs `npx cap copy ios` (which
+    // native WKWebViewConfiguration at construction time: it needs `bun --bun run cap copy ios` (which
     // regenerates ios/App/App/capacitor.config.json) plus a native rebuild before any iPad sees it.
     preferredContentMode: 'mobile',
   },

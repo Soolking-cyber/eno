@@ -9,7 +9,7 @@
 #                                                           play-store-assets/ios/en-6.3/, composed at each size)
 #
 # The App.app is a DEBUG simulator build (only Debug WebViews are inspectable):
-#   npx cap sync ios   # ENO_LOCAL_SHELL unset
+#   bun --bun run cap sync ios   # ENO_LOCAL_SHELL unset
 #   xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
 #     -destination 'generic/platform=iOS Simulator' -derivedDataPath <dd> CODE_SIGNING_ALLOWED=NO build
 #

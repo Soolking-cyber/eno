@@ -7,17 +7,8 @@
 set -eu
 cd "$CI_PRIMARY_REPOSITORY_PATH"
 
-# Node 24 (package.json engines). Xcode Cloud images ship Homebrew; a machine that already has Node 24 skips it.
-if ! command -v node >/dev/null 2>&1 || ! node -e 'process.exit(+process.versions.node.split(".")[0] >= 24 ? 0 : 1)'; then
-  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-  brew install node@24
-  PATH="$(brew --prefix node@24)/bin:$PATH"
-  export PATH
-fi
-echo "node $(node -v)"
-
-# Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Node above stays for
-# Capacitor's CLI (`cap sync`), which has no Bun support. Bun's official release zip, checked against the SHA-256 Bun
+# Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile) and, since
+# 2026-12-23, runs Capacitor's CLI too, so no Node is installed here. Bun's official release zip, checked against the SHA-256 Bun
 # published for this exact version (Homebrew would first need its third-party tap trusted).
 BUN_VERSION=1.5.0
 case "$(uname -m)" in
@@ -40,8 +31,9 @@ bun install --frozen-lockfile --ignore-scripts
 bun --no-env-file scripts/patch-native-plugins.mjs
 
 [ -z "${ENO_LOCAL_SHELL:-}" ] || { echo "ENO_LOCAL_SHELL is set — the binary would boot the local shell" >&2; exit 1; }
-# Capacitor's CLI stays on Node (no Bun support for it), which is why Node is checked above.
-npx cap sync ios
+# On Bun (`--bun`, or the CLI's shebang asks for a Node this machine may not have). Measured 2026-12-23, CLI 8.5.3: `cap sync` for
+# ios and android wrote byte-identical files under Node and Bun.
+bun --bun run cap sync ios
 URL=$(plutil -extract server.url raw ios/App/App/capacitor.config.json)
 [ "$URL" = "https://eno.vn" ] || { echo "server.url is $URL, expected https://eno.vn" >&2; exit 1; }
 # ⛔ The app renders eno.vn only (owner, 2026-10-06): the navigable hosts are exactly these two — no eno.forum, no wildcard.

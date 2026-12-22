@@ -74,7 +74,7 @@ OUT="${IOS_RELEASE_OUT:-$HOME/eno-ios-prep/release-builds}/$(date +%Y%m%d-%H%M%S
 mkdir -p "$OUT" || fail "cannot create $OUT"
 
 sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $BUILD;/" "$PBX" || fail "build-number bump"
-npx cap sync ios > "$OUT/cap-sync.log" 2>&1 || fail "npx cap sync ios — $OUT/cap-sync.log"
+bun --bun run cap sync ios > "$OUT/cap-sync.log" 2>&1 || fail "cap sync ios — $OUT/cap-sync.log"
 URL=$(plutil -extract server.url raw ios/App/App/capacitor.config.json) || fail "capacitor.config.json has no server.url"
 [ "$URL" = "https://eno.vn" ] || fail "server.url is $URL, expected https://eno.vn"
 # ⛔ The app renders eno.vn only (owner, 2026-10-06): no eno.forum host may be navigable inside it.

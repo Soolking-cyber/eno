@@ -24,7 +24,7 @@
  *
  * ## How it talks to the plugin
  * The native half comes from the official `@capacitor/text-zoom` plugin (declared in
- * package.json — it must be present for `npx cap sync ios` to install the pod). We call its
+ * package.json — it must be present for `bun --bun run cap sync ios` to install the pod). We call its
  * native `getPreferred()` over Capacitor's own bridge (`Capacitor.nativePromise`) instead of
  * importing the npm ESM wrapper, for two reasons:
  *   1. The web bundle must build whether or not the package has been installed yet — a static
