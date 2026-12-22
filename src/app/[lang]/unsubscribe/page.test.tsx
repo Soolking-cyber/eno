@@ -123,11 +123,18 @@ describe('/unsubscribe — teacher message emails (2026-10-12)', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Stop emails about new messages?')
     expect(container.textContent).not.toMatch(/weekly|job match/i)
     fireEvent.click(screen.getByRole('button', { name: 'Unsubscribe' }))
-    await waitFor(() => expect(screen.getByText(/You won't get emails when someone messages you about your teacher profile/)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/You won't get emails about new messages/)).toBeTruthy())
     expect(calls).toEqual([{ url: '/api/unsubscribe?token=t1&list=teacher-messages', body: { optIn: false } }])
     fireEvent.click(screen.getByRole('button', { name: 'Re-subscribe' }))
-    await waitFor(() => expect(screen.getByText("We'll email you again when someone messages you about your teacher profile.")).toBeTruthy())
+    await waitFor(() => expect(screen.getByText("We'll email you again when a message is waiting for you.")).toBeTruthy())
     expect(calls[1]).toEqual({ url: '/api/unsubscribe?token=t1&list=teacher-messages', body: { optIn: true } })
+  })
+
+  it('the reply reminders’ link (list=messages) has the same words and names its own list', async () => {
+    open('token=t1&list=messages')
+    fireEvent.click(screen.getByRole('button', { name: 'Unsubscribe' }))
+    await waitFor(() => expect(screen.getByText(/You won't get emails about new messages/)).toBeTruthy())
+    expect(calls).toEqual([{ url: '/api/unsubscribe?token=t1&list=messages', body: { optIn: false } }])
   })
 
   it('⛔ mid-click it keeps this list’s own words — never the weekly digest’s (Opus, gate)', async () => {
@@ -139,6 +146,6 @@ describe('/unsubscribe — teacher message emails (2026-10-12)', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Stop emails about new messages?')
     expect(container.textContent).not.toMatch(/weekly/i)
     release()
-    await waitFor(() => expect(screen.getByText(/You won't get emails when someone messages you about your teacher profile/)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/You won't get emails about new messages/)).toBeTruthy())
   })
 })

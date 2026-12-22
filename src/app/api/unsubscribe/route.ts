@@ -70,7 +70,8 @@ export async function POST(req: NextRequest) {
 
   // `list=teacher-messages` (2026-10-12): the emails that tell a teacher a school messaged them — their own list again.
   // A service notice, not a consent (src/lib/teachers/message-emails.ts), so the page MAY switch it back on in one tap.
-  if (new URL(req.url).searchParams.get('list') === 'teacher-messages') {
+  // `list=messages` (2026-12-22, /api/cron/reply-reminders) is the SAME switch: one tap ends every email about chats.
+  if (['teacher-messages', 'messages'].includes(new URL(req.url).searchParams.get('list') ?? '')) {
     if (!signedProfileId) return NextResponse.json({ error: 'invalid_token' }, { status: 404 })
     return setTeacherMessageEmails(signedProfileId, optIn)
   }
@@ -144,7 +145,7 @@ async function setTeacherMessageEmails(profileId: string, optIn: boolean) {
 }
 
 /** The lists the confirm page knows; anything else is the weekly digest. */
-const LISTS = new Set(['teacher-matches', 'teacher-messages'])
+const LISTS = new Set(['teacher-matches', 'teacher-messages', 'messages'])
 
 export function GET(req: NextRequest) {
   const q = new URL(req.url).searchParams

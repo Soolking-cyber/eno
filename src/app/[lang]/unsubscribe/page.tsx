@@ -45,7 +45,10 @@ function UnsubscribeForm() {
   // The emails telling a teacher someone messaged them about their profile (2026-10-12; any signed-in account may write since
   // the DM ladder, 2026-10-13): a service notice, so they CAN be switched back on here.
   const teacherMessages = params.get('list') === 'teacher-messages'
-  const list = teacherMatches ? '&list=teacher-matches' : teacherMessages ? '&list=teacher-messages' : ''
+  // Every email about chats, whoever gets it (/api/cron/reply-reminders) — the same switch as the teachers' list.
+  // ⛔ ONE WORDING FOR BOTH: a teacher's link stops the emails about their other listings too, so the page says so.
+  const messages = teacherMessages || params.get('list') === 'messages'
+  const list = teacherMatches ? '&list=teacher-matches' : teacherMessages ? '&list=teacher-messages' : messages ? '&list=messages' : ''
   // No token = no way to act: open on the "That unsubscribe link didn't work" state and its way forward, not on a dead, greyed
   // Unsubscribe button with no reason given (2026-11-06 audit).
   const [state, setState] = useState<'idle' | 'saving' | 'unsubscribed' | 'resubscribed' | 'retry' | 'error'>(token ? 'idle' : 'error')
@@ -108,23 +111,23 @@ function UnsubscribeForm() {
 
   // One heading, one line and one action per state — each list's own words, or the weekly digest's.
   const view: { title: string; body: string; action: ReactNode } =
-    state === 'unsubscribed' && teacherMessages
+    state === 'unsubscribed' && messages
       ? {
           title: tr("You're unsubscribed", 'Bạn đã hủy đăng ký'),
-          body: tr("You won't get emails when someone messages you about your teacher profile. New messages still arrive in your {site} inbox.", 'Bạn sẽ không nhận email khi có người nhắn tin cho bạn về hồ sơ giáo viên. Tin nhắn mới vẫn hiện trong hộp thư {site} của bạn.').replace(/\{site\}/g, SITE_NAME),
+          body: tr("You won't get emails about new messages. They still arrive in your {site} inbox.", 'Bạn sẽ không nhận email về tin nhắn mới. Tin nhắn vẫn có trong hộp thư của bạn trên {site}.').replace(/\{site\}/g, SITE_NAME),
           action: resubscribeButton,
         }
-    : state === 'resubscribed' && teacherMessages
+    : state === 'resubscribed' && messages
       ? {
           title: tr("You're back in", 'Bạn đã đăng ký lại'),
-          body: tr("We'll email you again when someone messages you about your teacher profile.", 'Chúng tôi sẽ lại gửi email khi có người nhắn tin cho bạn về hồ sơ giáo viên.'),
+          body: tr("We'll email you again when a message is waiting for you.", 'Chúng tôi sẽ lại gửi email khi có tin nhắn đang chờ bạn.'),
           action: null,
         }
     // Idle AND saving (Opus, gate): mid-click this list must keep its own words, never fall through to the digest's.
-    : (state === 'idle' || state === 'saving') && teacherMessages
+    : (state === 'idle' || state === 'saving') && messages
       ? {
           title: tr('Stop emails about new messages?', 'Ngừng nhận email về tin nhắn mới?'),
-          body: tr("You'll stop getting an email when someone messages you about your teacher profile on {site}. Messages still arrive in your inbox.", 'Bạn sẽ không còn nhận email khi có người nhắn tin cho bạn về hồ sơ giáo viên trên {site}. Tin nhắn vẫn đến hộp thư của bạn.').replace(/\{site\}/g, SITE_NAME),
+          body: tr("You'll stop getting emails about messages on {site}. Messages still arrive in your inbox.", 'Bạn sẽ không còn nhận email về tin nhắn trên {site}. Tin nhắn vẫn có trong hộp thư của bạn.').replace(/\{site\}/g, SITE_NAME),
           action: unsubscribeButton,
         }
     : state === 'unsubscribed' && teacherMatches
@@ -155,7 +158,7 @@ function UnsubscribeForm() {
                   </Button>
                 ),
               }
-          : state === 'error' && teacherMessages
+          : state === 'error' && messages
             ? {
                 // 2026-11-07 audit: the three dead-link states name the task that failed (was "That link didn't work").
                 title: tr("That unsubscribe link didn't work", 'Liên kết hủy đăng ký không hoạt động'),

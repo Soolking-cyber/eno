@@ -64,6 +64,7 @@ declare -A SCHED=(
   # :07 and :37, off the :00 marks the daily email crons hold on Resend's shared 10 req/s. POLICY class (below): installed
   # disabled, enabled once by hand, and never switched off again by a re-run.
   [teacher-message-emails]="*-*-* *:07,37:00 UTC"
+  [reply-reminders]="*-*-* *:22,52:00 UTC"
   # Teacher job-match emails (2026-09-30). ⛔ NO SCHEDULE SINCE 2026-10-08 — it is in MANUAL below: its SERVICE is written
   # and NO TIMER. The owner's daily /teachers skill STARTS eno-cron-teacher-match-emails.service itself, and only after the
   # owner approved that day's plan (~/eno-lead-pipeline scripts/teachers-send.sh). One email per teacher per 3 days,
@@ -286,6 +287,8 @@ in_list(){ local x=$1 j; shift; for j in "$@"; do [ "$j" = "$x" ] && return 0; d
 # every full re-run DISABLES the EMAIL timers, which would silently stop an email the owner asked for; a re-run never
 # touches a POLICY timer. Enable it once, after scripts/teachers-ddl.mjs ran on production and `?dryRun=1` looks right:
 #   systemctl enable --now eno-cron-teacher-message-emails.timer
+# reply-reminders (2026-12-22): POLICY — it emails real people; enable after its dry run and the owner's yes:
+#   systemctl enable --now eno-cron-reply-reminders.timer
 # affiliate-prices (2026-10-13): POLICY since the AccessTrade removal — every AccessTrade row is hidden and no campaign
 # maps to a storefront, so there is nothing to refresh; a SAFE job would be re-enabled by every installer re-run. Enable
 # it only if the owner brings AccessTrade back (map the campaign in affiliate-price-refresh.ts and set the env first):
@@ -305,7 +308,7 @@ in_list(){ local x=$1 j; shift; for j in "$@"; do [ "$j" = "$x" ] && return 0; d
 #   systemctl enable --now eno-cron-teacher-schools-ask.timer
 # haga-sync (2026-12-17): POLICY — it CREATES listings on HAGA's storefront and marks devices sold; enable after its dry run
 # (curl the route with ?dryRun=1 as eno-cron.sh does) reads right:   systemctl enable --now eno-cron-haga-sync.timer
-POLICY=(dead-stock coffee-prices business-verification-retention school-awards teacher-message-emails affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask haga-sync)
+POLICY=(dead-stock coffee-prices business-verification-retention school-awards teacher-message-emails reply-reminders affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask haga-sync)
 
 # ⚠️ ONE JOB ONLY: `ENO_CRON_ONLY=<job> bash install-cron-timers.sh` writes, reloads and enables just
 # that job's units (if it is in SAFE) and leaves every other unit as it is. A full re-run DISABLES the
@@ -384,6 +387,7 @@ for job in "${!SCHED[@]}"; do
   # ⚠️ teacher-message-emails sends from eno.vn ONLY (teachers live there, and both editions share the database): the
   # route answers {skipped:'marketplace_only'} on eno.forum, and the unit never calls it there.
   [ "$job" = teacher-message-emails ] && TARGET="eno.vn 3001"
+  [ "$job" = reply-reminders ] && TARGET="eno.vn 3001"
   # ⚠️ The teacher job DMs too — teachers are eno.vn's; both routes answer {skipped:'marketplace_only'} on eno.forum.
   [ "$job" = teacher-job-dms ] && TARGET="eno.vn 3001"
   [ "$job" = job-dms-invite ] && TARGET="eno.vn 3001"

@@ -121,7 +121,7 @@ export function renderBrandEmail(opts: {
   const E = EMAIL
   const audience = audienceNote
     ? `<p style="margin:0;font-size:12px;color:${E.MUTED};line-height:1.6;">${esc(audienceNote)}${
-        unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${E.BLUE};text-decoration:underline;">Unsubscribe from these emails</a>.` : ''
+        unsubscribeUrl ? ` <a href="${esc(unsubscribeUrl)}" style="color:${E.BLUE};text-decoration:underline;">${lang === 'vi' ? 'Hủy nhận các email này' : 'Unsubscribe from these emails'}</a>.` : ''
       }</p>`
     : ''
   return `<!-- preheader --><div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>

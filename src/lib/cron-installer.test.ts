@@ -59,6 +59,12 @@ describe('install-cron-timers.sh — the teacher job-match emails are never on a
     expect(SCRIPT).toContain('[ "$job" = teacher-message-emails ] && TARGET="eno.vn 3001"')
   })
 
+  it('⛔ reply-reminders is POLICY: it ships off and a re-run never switches it on', () => {
+    expect(list('POLICY').words).toContain('reply-reminders')
+    for (const name of ['SAFE', 'EMAIL', 'MANUAL']) expect(list(name).words, `${name} holds it`).not.toContain('reply-reminders')
+    expect(SCRIPT).toContain('[ "$job" = reply-reminders ] && TARGET="eno.vn 3001"')
+  })
+
   it('⛔ the teacher job DMs (2026-10-20) are POLICY — they message teachers — every 30 min in the daytime, on eno.vn only', () => {
     for (const job of ['teacher-job-dms', 'job-dms-invite']) {
       expect(list('POLICY').words).toContain(job)

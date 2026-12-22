@@ -300,7 +300,7 @@ describe('claimMessageEmail / releaseMessageEmail', () => {
   const anchor = ago(2 * H)
   const oldRow = v2(100 * H, 3, 170 * H)
   const e = (o: Partial<Parameters<typeof claimMessageEmail>[1]> = {}) => ({
-    teacherProfileId: 't1', threadIds: ['c1', 'c2', 'c3'], hadState: true, prevLastEmailAt: prevState,
+    audience: 'teacher' as const, teacherProfileId: 't1', threadIds: ['c1', 'c2', 'c3'], hadState: true, prevLastEmailAt: prevState,
     due: [{ conversationId: 'c1', stage: 1 as const, prev: null, anchor }, { conversationId: 'c2', stage: 1 as const, prev: oldRow, anchor }],
     ...o,
   })

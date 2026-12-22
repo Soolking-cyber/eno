@@ -76,6 +76,17 @@ type Reader = Pick<Db, 'conversation' | '$queryRaw'>
  * deleted thread counts again once the school writes after it), never the support desk, never a blocked pair — of a LIVE
  * teacher (TeacherProfile.status, as notify.ts reads it), and only while the newest standing message is the school's.
  */
+/**
+ * WHO A RUN WRITES TO (2026-12-22: a month of chats, 10 of 12 to job posters unanswered — a plain message only adds a badge).
+ *   · 'teacher' — everything above, three emails;
+ *   · 'seller'  — the owner of any OTHER listing (jobs, homes, things), /api/cron/reply-reminders: the same rule with `last`
+ *     = 2, so an hour and a day after the message, then silence.
+ * ⛔ THE SAME TWO TABLES: a thread is about one listing, so never both audiences'; and a person who is both has ONE state row —
+ * the hourly gap, the four a day and the unsubscribe hold across both kinds.
+ */
+export type MessageAudience = 'teacher' | 'seller'
+export const LAST_STAGE: Record<MessageAudience, Stage> = { teacher: 3, seller: 2 }
+
 export const MESSAGE_EMAIL_RULES = {
   /** When emails 1, 2 and 3 of an episode are due, counted from its anchor. */
   stageAfterMs: [60 * 60 * 1000, 24 * 60 * 60 * 1000, 72 * 60 * 60 * 1000] as const,
@@ -152,7 +163,7 @@ export type Episode = { anchor: Date; stage: 0 | Stage }
  * A closed episode (its third email) — or one that went stale while it stalled (opted out, capped) — is followed only by
  * a message newer than its last email: what that email covered never starts another.
  */
-export function episodeOf(window: SchoolRow[], row: ThreadLedger | null | undefined, now: number): Episode | null {
+export function episodeOf(window: SchoolRow[], row: ThreadLedger | null | undefined, now: number, last: Stage = 3): Episode | null {
   const oldest = window.at(-1)
   if (!oldest) return null
   const fresh = freshWindow(window, now)
@@ -168,7 +179,7 @@ export function episodeOf(window: SchoolRow[], row: ThreadLedger | null | undefi
       const at = anchor ?? oldest.createdAt
       // v1's rows are credited with the stage already due when they went out (the header).
       const reached = (anchor ? stage : Math.max(stage, dueStage(oldest.createdAt, row.emailedAt.getTime()))) as 0 | Stage
-      ep = reached < 3 && now - at.getTime() <= MESSAGE_EMAIL_RULES.maxAgeMs
+      ep = reached < last && now - at.getTime() <= MESSAGE_EMAIL_RULES.maxAgeMs
         ? { anchor: at, stage: reached }
         : start(fresh.filter((m) => m.createdAt.getTime() > row.emailedAt.getTime()))
     }
@@ -191,6 +202,7 @@ export type TeacherEmailState = { lastEmailAt: Date | null; optedOutAt: Date | n
 export type PlannedThread = { conversationId: string; stage: Stage; prev: ThreadLedger | null; anchor: Date }
 export type PlannedMessageEmail = {
   teacherProfileId: string
+  audience: MessageAudience
   /** The threads this email is about, each with the stage due at plan time and the row the plan read. */
   due: PlannedThread[]
   /** Every unread thread of this teacher (the email's "in all" count). */
@@ -201,15 +213,24 @@ export type PlannedMessageEmail = {
 }
 
 /** The eligibility rule's database half — built per call (unread.ts explains why never at module scope). */
-const eligibleWhere = (extra: object) => ({
+const eligibleWhere = (extra: object, audience: MessageAudience) => ({
   AND: [
     extra,
     { sellerUnread: { gt: 0 } },
     { sellerProfileId: { not: null } },
     { sellerId: { not: SUPPORT_SELLER_ID } },
-    { listing: { listingType: TEACHER_LISTING_TYPE } },
-    // The teacher's own switch, read as the bell reads it (notify.ts) — never a listing read.
-    { sellerProfile: { is: { teacherProfile: { is: { status: 'live' } } } } },
+    // A desk thread has no listing, so neither audience ever holds one.
+    ...(audience === 'teacher'
+      ? [
+          { listing: { listingType: TEACHER_LISTING_TYPE } },
+          // The teacher's own switch, read as the bell reads it (notify.ts) — never a listing read.
+          { sellerProfile: { is: { teacherProfile: { is: { status: 'live' } } } } },
+        ]
+      : [
+          { listing: { is: { listingType: { not: TEACHER_LISTING_TYPE } } } },
+          { sellerProfile: { is: { enforcementState: { not: 'suspended' } } } },
+          { buyer: { is: { enforcementState: { not: 'suspended' } } } },
+        ]),
     liveForSeller(),
   ],
 })
@@ -227,10 +248,10 @@ async function inChunks<T, R>(items: T[], fn: (x: T) => Promise<R>): Promise<R[]
  * window — each with that window (readWindows: one statement), NEWEST first.
  */
 async function readEligible(
-  client: Reader, extra: object, take: number, opts: { blocked?: Set<string> } = {},
+  client: Reader, extra: object, take: number, opts: { blocked?: Set<string>; audience?: MessageAudience } = {},
 ): Promise<{ rows: UnreadTeacherThread[]; truncated: boolean }> {
   const found = await client.conversation.findMany({
-    where: eligibleWhere(extra),
+    where: eligibleWhere(extra, opts.audience ?? 'teacher'),
     select: {
       id: true, buyerProfileId: true, sellerProfileId: true, sellerUnread: true,
       messages: { where: { deletedAt: null }, orderBy: { createdAt: 'desc' }, take: 1, select: { senderProfileId: true } },
@@ -279,9 +300,12 @@ async function readWindows(client: Pick<Db, '$queryRaw'>, ids: string[]): Promis
 }
 
 /** Every eligible unread teacher thread with its window, newest first. Read-only. */
-export async function loadUnreadTeacherThreads(db: Db = defaultDb): Promise<UnreadTeacherThread[]> {
-  const { rows, truncated } = await readEligible(db, {}, MESSAGE_EMAIL_RULES.maxThreads)
-  if (truncated) console.error('[teacher-message-emails] read capped at', MESSAGE_EMAIL_RULES.maxThreads, 'threads — the oldest wait for a later run')
+export const loadUnreadTeacherThreads = (db: Db = defaultDb) => loadUnreadThreads(db, 'teacher')
+
+/** The same for either audience; `skipSellerIds`: storefronts never written to (the shops eno's own team answers). */
+export async function loadUnreadThreads(db: Db, audience: MessageAudience, skipSellerIds: string[] = []): Promise<UnreadTeacherThread[]> {
+  const { rows, truncated } = await readEligible(db, skipSellerIds.length ? { sellerId: { notIn: skipSellerIds } } : {}, MESSAGE_EMAIL_RULES.maxThreads, { audience })
+  if (truncated) console.error(`[message-emails:${audience}] read capped at`, MESSAGE_EMAIL_RULES.maxThreads, 'threads — the oldest wait for a later run')
   return rows
 }
 
@@ -300,6 +324,17 @@ export async function loadEmailsLast24h(db: Db, teacherIds: string[], now: numbe
   return times
 }
 
+/** The per-person bounds, whatever the email is about: not opted out, TEACHER_GAP, MAX_PER_24H. */
+export function mayEmail(state: TeacherEmailState | undefined, last24h: Set<number> | undefined, now: number): boolean {
+  const R = MESSAGE_EMAIL_RULES
+  if (state?.optedOutAt) return false
+  const last = state?.lastEmailAt?.getTime()
+  if (last !== undefined && now - last < R.teacherGapMs) return false
+  const times = new Set(last24h ?? [])
+  if (last !== undefined && now - last < R.threadGapMs) times.add(last) // the last email counts, rows or not
+  return times.size < R.maxPer24h
+}
+
 /** The rule, as a pure function of what was read — the cron's dry run counts exactly this. */
 export function planMessageEmails(
   threads: UnreadTeacherThread[],
@@ -307,6 +342,7 @@ export function planMessageEmails(
   states: Map<string, TeacherEmailState>,
   emailsLast24h: Map<string, Set<number>>,
   now: number,
+  audience: MessageAudience = 'teacher',
 ): PlannedMessageEmail[] {
   if (quietSoon(now)) return []
   const R = MESSAGE_EMAIL_RULES
@@ -315,30 +351,42 @@ export function planMessageEmails(
   const plan: PlannedMessageEmail[] = []
   for (const [teacherProfileId, list] of byTeacher) {
     const state = states.get(teacherProfileId)
-    if (state?.optedOutAt) continue
+    if (!mayEmail(state, emailsLast24h.get(teacherProfileId), now)) continue
     const last = state?.lastEmailAt?.getTime()
-    if (last !== undefined && now - last < R.teacherGapMs) continue
-    const times = new Set(emailsLast24h.get(teacherProfileId) ?? [])
-    if (last !== undefined && now - last < R.threadGapMs) times.add(last) // the last email counts, rows or not
-    if (times.size >= R.maxPer24h) continue
     const due: PlannedThread[] = []
     for (const t of list) {
       const row = ledger.get(t.conversationId) ?? null
       if (row && now - row.emailedAt.getTime() < R.threadGapMs) continue
       // The v1 → v2 day (the header): a v1 row's thread also waits a day after the teacher's last email.
       if (row && !parseKind(row.kind).anchor && last !== undefined && now - last < R.threadGapMs) continue
-      const ep = episodeOf(t.window, row, now)
+      const ep = episodeOf(t.window, row, now, LAST_STAGE[audience])
       if (!ep) continue
-      const target = dueStage(ep.anchor, now)
+      const target = Math.min(dueStage(ep.anchor, now), LAST_STAGE[audience])
       if (target > ep.stage) due.push({ conversationId: t.conversationId, stage: target as Stage, prev: row, anchor: ep.anchor })
     }
     if (!due.length) continue
-    plan.push({ teacherProfileId, due: due.slice(0, R.maxThreadsPerEmail), threadIds: list.map((t) => t.conversationId), hadState: !!state, prevLastEmailAt: state?.lastEmailAt ?? null })
+    plan.push({ audience, teacherProfileId, due: due.slice(0, R.maxThreadsPerEmail), threadIds: list.map((t) => t.conversationId), hadState: !!state, prevLastEmailAt: state?.lastEmailAt ?? null })
   }
   return plan
 }
 
-const LOST = Symbol('lost')
+/** Thrown inside a claim's transaction when another run, a read or an unsubscribe got there first: it rolls back. */
+export const LOST = Symbol('lost')
+export const isLostClaim = (err: unknown) => err === LOST || (err as { code?: string })?.code === 'P2002'
+
+/** Win the person's state row for one email: create it, or move `lastEmailAt` from exactly what the plan read, never past an opt-out. */
+export async function claimState(tx: Pick<Db, 'teacherMessageEmailState'>, e: { teacherProfileId: string; hadState: boolean; prevLastEmailAt: Date | null }, claimAt: Date): Promise<void> {
+  if (e.hadState) {
+    const moved = await tx.teacherMessageEmailState.updateMany({
+      where: { profileId: e.teacherProfileId, lastEmailAt: e.prevLastEmailAt, optedOutAt: null },
+      data: { lastEmailAt: claimAt, updatedAt: claimAt },
+    })
+    if (moved.count !== 1) throw LOST
+  } else {
+    // A concurrent create (another run, or the unsubscribe page) makes this a unique violation: rolled back, skipped.
+    await tx.teacherMessageEmailState.create({ data: { profileId: e.teacherProfileId, lastEmailAt: claimAt, updatedAt: claimAt } })
+  }
+}
 
 /** What a claim actually covers, read inside it — the email renders THIS, never the plan. */
 export type ClaimedMessageEmail = {
@@ -362,17 +410,8 @@ export async function claimMessageEmail(db: Db, e: PlannedMessageEmail, claimAt:
   const blocked = new Set(await blockedConversationIds(e.teacherProfileId))
   try {
     return await db.$transaction(async (tx) => {
-      if (e.hadState) {
-        const moved = await tx.teacherMessageEmailState.updateMany({
-          where: { profileId: e.teacherProfileId, lastEmailAt: e.prevLastEmailAt, optedOutAt: null },
-          data: { lastEmailAt: claimAt, updatedAt: claimAt },
-        })
-        if (moved.count !== 1) throw LOST
-      } else {
-        // A concurrent create (another run, or the unsubscribe page) makes this a unique violation: rolled back, skipped.
-        await tx.teacherMessageEmailState.create({ data: { profileId: e.teacherProfileId, lastEmailAt: claimAt, updatedAt: claimAt } })
-      }
-      const { rows } = await readEligible(tx, { id: { in: e.threadIds }, sellerProfileId: e.teacherProfileId }, e.threadIds.length, { blocked })
+      await claimState(tx, e, claimAt)
+      const { rows } = await readEligible(tx, { id: { in: e.threadIds }, sellerProfileId: e.teacherProfileId }, e.threadIds.length, { blocked, audience: e.audience })
       const still = new Map(rows.map((r) => [r.conversationId, r]))
       // ⛔ Same thread AND same episode as the plan (codex + Opus, plan review): a read then a new message between the plan
       // and this claim moves the anchor, and the plan's stage (say 3) would be recorded for a brand-new episode. The stage
@@ -380,9 +419,9 @@ export async function claimMessageEmail(db: Db, e: PlannedMessageEmail, claimAt:
       const applied = e.due.flatMap((d) => {
         const r = still.get(d.conversationId)
         // MAX_AGE at claim time too: an episode that aged out since the plan no longer matches.
-        const ep = r ? episodeOf(r.window, d.prev, claimAt.getTime()) : null
+        const ep = r ? episodeOf(r.window, d.prev, claimAt.getTime(), LAST_STAGE[e.audience]) : null
         if (!ep || ep.anchor.getTime() !== d.anchor.getTime()) return []
-        return [{ ...d, stage: Math.max(d.stage, dueStage(d.anchor, claimAt.getTime())) as Stage }]
+        return [{ ...d, stage: Math.min(LAST_STAGE[e.audience], Math.max(d.stage, dueStage(d.anchor, claimAt.getTime()))) as Stage }]
       })
       if (!applied.length) throw LOST
       const fresh = applied.filter((d) => !d.prev)
@@ -405,7 +444,7 @@ export async function claimMessageEmail(db: Db, e: PlannedMessageEmail, claimAt:
       return { counts, unreadThreads: still.size, applied }
     }, { timeout: 20_000 }) // a few statements — never hostage to the 5 s default on a loaded box
   } catch (err) {
-    if (err === LOST || (err as { code?: string })?.code === 'P2002') return null
+    if (isLostClaim(err)) return null
     throw err
   }
 }
@@ -415,7 +454,7 @@ export async function claimMessageEmail(db: Db, e: PlannedMessageEmail, claimAt:
  * BEING OURS: `lastEmailAt` goes back only if it still holds this claim's time; a row this claim created is removed and a
  * row it moved on is put back, each only while it still holds this claim's time — a later run's claim is never erased.
  */
-export async function releaseMessageEmail(db: Db, e: PlannedMessageEmail, claimAt: Date, applied: PlannedThread[]): Promise<void> {
+export async function releaseMessageEmail(db: Db, e: Pick<PlannedMessageEmail, 'teacherProfileId' | 'prevLastEmailAt'>, claimAt: Date, applied: Pick<PlannedThread, 'conversationId' | 'prev'>[]): Promise<void> {
   await db.$transaction([
     db.teacherMessageEmailState.updateMany({ where: { profileId: e.teacherProfileId, lastEmailAt: claimAt }, data: { lastEmailAt: e.prevLastEmailAt } }),
     db.teacherMessageEmailThread.deleteMany({ where: { conversationId: { in: applied.filter((d) => !d.prev).map((d) => d.conversationId) }, emailedAt: claimAt } }),
