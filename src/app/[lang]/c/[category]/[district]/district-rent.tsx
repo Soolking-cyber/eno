@@ -105,7 +105,7 @@ export function CityRent({ place, rows, asOf, seg }: { place: { en: string; vi: 
           })}
         </tbody>
       </table>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p className="mt-3 text-t-meta text-muted-foreground">
         {tr('Asking prices from live listings, not signed rents.', 'Giá chào từ các tin đang đăng, không phải giá thuê đã ký.')}{' '}
         <Bilingual en="As of {date}." vi="Số liệu ngày {date}." values={{ date: lang === 'vi' ? asOf.vi : lang === 'en' || !asOf.iso ? asOf.en : formatCalendarDay(asOf.iso, lang) }} />
       </p>
