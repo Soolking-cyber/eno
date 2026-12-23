@@ -51,8 +51,8 @@ export const RENTALS_FAQ: readonly RentalsFaq[] = [
     id: 'fees-and-deposit',
     q: { en: 'Does eno.vn charge fees or hold the deposit?', vi: 'eno.vn có thu phí hay giữ tiền cọc không?' },
     a: {
-      en: 'No. Browsing, posting and messaging are free, eno.vn charges no commission, and it holds no money: you pay the rent and the deposit directly to the landlord or agency, under your contract.',
-      vi: 'Không. Xem tin, đăng tin và nhắn tin đều miễn phí, eno.vn không thu hoa hồng và không giữ tiền: bạn trả tiền thuê và tiền cọc trực tiếp cho chủ nhà hoặc đơn vị cho thuê theo hợp đồng.',
+      en: 'No. Browsing, posting and messaging are free, you pay eno.vn no commission, and it holds no money: you pay the rent and the deposit directly to the landlord or agency, under your contract.',
+      vi: 'Không. Xem tin, đăng tin và nhắn tin đều miễn phí, bạn không trả hoa hồng cho eno.vn và eno.vn không giữ tiền: bạn trả tiền thuê và tiền cọc trực tiếp cho chủ nhà hoặc đơn vị cho thuê theo hợp đồng.',
     },
   },
   {

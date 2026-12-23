@@ -92,7 +92,7 @@ export function clip(s: string, max = 160): string {
   if (s.length <= max) return s
   const cut = s.slice(0, max - 1)
   const at = cut.lastIndexOf(' ')
-  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,;:·—-]+$/, '')}…`
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,;:·|—–-]+$/, '')}…`
 }
 
 /**

@@ -135,7 +135,7 @@ import { areaRentCell, areaRentFor, type AreaRent as AreaRentData, type AreaRent
 import { loadRentIndex, type RentIndexLookup } from '@/app/[lang]/hcmc-rent-index/load-rent-index'
 import { rentIndexRetrySoon } from '@/lib/rent-index-retry'
 import { modelPagePath, modelPageSlugFor } from '@/lib/model-pages'
-import { isCut, titleApart } from '@/lib/listing-head'
+import { homeHead, homeShort, isCut, plainHead, titleApart } from '@/lib/listing-head'
 import { sameHeadTitles } from '@/lib/listing-head.server'
 import { SafetyStrip } from '@/components/marketplace/safety-strip'
 import { isBusinessVerified } from '@/lib/business-verification'
@@ -377,12 +377,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const teacherTitle = teacherHead ? firstThatFits([`${teacherHead} | ${SITE_NAME}`, teacherHead, teacherLine({ place: false }), teacherLine({ place: false, subjects: 1 })]) : null
   // A live import an older one of the same seller repeats (src/lib/duplicate-import.ts) — one read, imports only.
   const duplicateImport = listing.status === 'active' && !isTeacher && await isDuplicateImport(listing)
-  const plainTitle = teacherTitle ?? titleWithPrice(titleFor, titlePrice, SITE_NAME, 60, listing.seller?.officialPartner === true ? listing.seller?.name ?? undefined : undefined)
+  // The words of the <title>: without a seller's Markdown marks, and a home's said shorter where the price needs the room.
+  const whole = plainHead(titleFor)
+  const { head, dropped } = listing.category.slug === 'rentals' ? homeHead(whole, titlePrice) : { head: whole, dropped: false }
+  const plainTitle = teacherTitle ?? titleWithPrice(head, titlePrice, SITE_NAME, 60, listing.seller?.officialPartner === true ? listing.seller?.name ?? undefined : undefined)
   // A cut title that another live item of this shop shares keeps the words that tell them apart (listing-head.ts) — read only for a cut one.
-  const twins = !teacherTitle && isCut(plainTitle, titleFor) ? await sameHeadTitles(listing, titleFor, vi) : []
+  const twins = !teacherTitle && (dropped || isCut(plainTitle, head))
+    ? (await sameHeadTitles(listing, titleFor, vi)).map(plainHead).filter((t) => !dropped || homeHead(t, titlePrice).head === head) : []
   return {
     // An official partner's listing names its shop where the site name went (titleWithPrice says why); a person's name never.
-    title: twins.length ? titleApart(titleFor, titlePrice, SITE_NAME, twins) : plainTitle,
+    title: twins.length ? titleApart(head === whole ? whole : homeShort(whole), titlePrice, SITE_NAME, head === whole ? twins : twins.map(homeShort)) : plainTitle,
     description: desc,
     // Only publicly-live listings (verified + active) are indexable; sold/hidden/held are not.
     // ⛔ An imported vehicle-hire reference is live but noindex — src/lib/rental-places.ts says why — and so, since

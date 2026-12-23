@@ -2756,7 +2756,7 @@ export const UI_STRINGS: string[] = [
   "No, only around",
   "No, this didn’t happen",
   "No. 30% and 40% are budgeting rules of thumb, not a law or a Vietnamese standard. They are shown only as reference points; what you can afford depends on your other costs.",
-  "No. Browsing, posting and messaging are free, eno.vn charges no commission, and it holds no money: you pay the rent and the deposit directly to the landlord or agency, under your contract.",
+  "No. Browsing, posting and messaging are free, you pay eno.vn no commission, and it holds no money: you pay the rent and the deposit directly to the landlord or agency, under your contract.",
   "No. It is part of the cash at signing and pays for the first months of the lease. The regular monthly rent starts from the first month not already paid.",
   "No. They are sellers’ asking prices for graded, cleaned green coffee: screened, sorted and checked for moisture and defects. The daily farm-gate price Vietnamese news sites publish is for ungraded coffee (cà phê nhân xô), so it is lower and not the same product.",
   "No. Your customers use eno in ChatGPT or Claude; you only answer their messages on eno. Running your shop from ChatGPT or Claude is there if you want it.",

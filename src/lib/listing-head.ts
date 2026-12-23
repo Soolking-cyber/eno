@@ -12,10 +12,40 @@ import { clipTitle, fitsTitle, titleWithPrice } from './meta-description'
 const words = (s: string) => s.replace(/\)\//g, ') ').split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}"″%]+$/gu, '')).filter((w) => w && !/^\d{8,14}$/.test(w))
 const same = (a: string, b: string) => a.toLocaleLowerCase('vi') === b.toLocaleLowerCase('vi')
 
+// A number says nothing without its unit: "· 90 Celesta Rise" was a flat of 90 m² (2026-12-23).
+const UNIT = /^(m²|m2|gb|tb|mm|cm|km|cc|kg|w|inch|mbps)$/i
+
 /** The words of `title` that at least one of the others does not have, in its own order; '' when every one of them is shared. */
 export function ownWords(title: string, others: readonly string[]): string {
   const theirs = others.map(words)
-  return words(title).filter((w) => theirs.some((t) => !t.some((x) => same(x, w)))).join(' ')
+  const mine = words(title)
+  const own = mine.map((w) => theirs.some((t) => !t.some((x) => same(x, w))))
+  return mine.filter((w, i) => own[i] || (i > 0 && own[i - 1] && UNIT.test(w) && /^[\d.,]+$/.test(mine[i - 1]))).join(' ')
+}
+
+/** A seller's Markdown marks are not words: "# FULLY FURNISHED STUDIO", "🏡 **1-BEDROOM APARTMENT**" (7 live listings, 2026-12-23). A pair, or the opening mark of one the length limit cut: "3** hotel" stays. */
+export const plainHead = (title: string): string => title.replace(/^\s*#{1,6}\s+/, '').replace(/(^|\s)\*\*(\S|\S[^*]*\S)\*\*(?![*\p{L}\p{N}])/gu, '$1$2').replace(/(^|\s)\*\*(?=\p{Lu})/u, '$1').replace(/\s+/g, ' ').trim() || title
+
+/** A home's title in fewer letters, every fact kept: "2BR apartment 90 m² · …" (Vietnamese "Căn hộ 2PN 90 m² · …"). */
+export const homeShort = (title: string): string =>
+  title.replace(/^(\d+)-bedroom /i, '$1BR ').replace(/^(Căn hộ (?:dịch vụ )?\d+) phòng ngủ(?= )/, '$1PN').replace(/, (?=[\d.,]+ m² · )/, ' ')
+
+/**
+ * ⛔ A HOME'S <title> IS SAID SHORTER, NOT CUT (owner, 2026-12-23). An imported home reads "2-bedroom apartment, 90 m² · Celesta Rise,
+ * Nha Be": beside its price it lost the building ("… · Celesta Rise…") or came back as "2-bedroom apartm… · 90 Celesta Rise Nha Be".
+ * The first of these that fits beside the price: the title, homeShort, then without the district after the building, then without the
+ * word "apartment". Only the importers' shape; any other title, and a home none of them fits, keeps its words for the cut.
+ * ⛔ Only a district or town is left out, never a size (every ending dropped from the 5,477 live rentals was one). "Ward 5" and "12 Lê Lợi" keep theirs: several districts have one. ⛔ For rentals only (the caller's gate). ⚠️ `dropped`: a fact was left out, so a twin must be looked for (the page does).
+ */
+export function homeHead(title: string, price: string, max = 60): { head: string; dropped: boolean } {
+  if (!/^(\d+-bedroom |Studio |Duplex |Room |Căn hộ |Phòng |Biệt thự |Nhà )/.test(title) || !/ · /.test(title)) return { head: title, dropped: false }
+  const short = homeShort(title)
+  const place = /^(.* · [^·]+), (?:District \d+|Quận \d+|[^,·\d]+)$/.exec(short)?.[1]
+  const building = place && !/(ward|phường|p\.|số|street|hẻm|đường) ?\d+$| · (?:\d|đường |hẻm )[^·]*$/i.test(place) ? place : short
+  const bare = building.replace(/^(\d+BR) (?:serviced )?apartment /i, '$1 ').replace(/^Căn hộ (?:dịch vụ )?(?=\d+PN )/, '')
+  const tail = price ? ` — ${price}` : ''
+  const head = [title, short, building, bare].find((t) => fitsTitle(`${t}${tail}`, max)) ?? short
+  return { head, dropped: head !== title && head !== short }
 }
 
 /** Was this title cut to make its <title>? */
