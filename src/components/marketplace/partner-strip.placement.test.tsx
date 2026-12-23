@@ -13,7 +13,7 @@ import * as React from 'react'
 import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as ReactDOM from 'react-dom'
-import { renderToString } from 'react-dom/server'
+import { renderToString as serverRender } from 'react-dom/server'
 
 // `preload` recorded, then the real one (the server render's preloads, asserted above and below, still go through it).
 vi.mock('react-dom', async (importOriginal) => {
@@ -30,6 +30,12 @@ vi.mock('@/context/language-context', () => ({
 import { PartnerStrip } from './partner-strip'
 import { partnerLogoSrcSet, stripPartners } from '@/lib/partner-strip'
 
+/** Rendered as the server does it: with no `window`, or the band would come out as a hydrating client's frozen shell (ui/frozen-until-near.tsx). */
+const renderToString = (node: React.ReactElement) => {
+  const w = globalThis.window
+  Object.defineProperty(globalThis, 'window', { value: undefined, configurable: true, writable: true })
+  try { return serverRender(node) } finally { Object.defineProperty(globalThis, 'window', { value: w, configurable: true, writable: true }) }
+}
 const CSS = readFileSync('src/app/globals.css', 'utf8')
 const sectionClass = (html: string) => /<section[^>]*class="([^"]*)"/.exec(html)![1].split(' ')
 
@@ -161,46 +167,14 @@ describe('only the top copy runs the loop, from sm up; the feed copy holds still
   })
 })
 
-/**
- * ⛔ A PHONE NEVER FETCHES THE TOP COPY'S LOGOS; A DESKTOP PRELOADS THEM AHEAD OF THE CSS (speed plan R26; why and the
- * three measured versions: PartnerItem). Both copies send `<img loading="lazy">`: React preloads no lazy image, and one
- * inside a hidden band is never fetched. The top copy adds its own preload per logo, with the band's media query and
- * high priority: without the priority React writes the link after the stylesheets and the logos miss the first frame.
- */
-describe('a phone never fetches the top copy, and a desktop preloads it ahead of the stylesheets', () => {
+describe('no logo is fetched before its band is near', () => {
   const logos = () => stripPartners().map((p) => p.logo.src)
   const imgs = (html: string) => html.match(/<img\b[^>]*>/g) ?? []
   const attr = (tag: string, name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1]
   const preloads = (html: string) => html.match(/<link\b[^>]*rel="preload"[^>]*>/g) ?? []
 
-  it('⛔ top: one preload per logo, fetched only from sm up and at high priority; feed: none', () => {
-    const top = preloads(renderToString(<PartnerStrip />))
-    // The preload names the <img>'s own srcset (partnerLogoSrcSet, SEO Site Checkup 2026-11-24), so each browser preloads
-    // the density its <img> will pick; React then writes no href (measured: Chromium, WebKit and Firefox each fetch one
-    // file per logo, the right density, ahead of the CSS).
-    expect(top.map((l) => [attr(l, 'imageSrcSet'), attr(l, 'href'), attr(l, 'as'), attr(l, 'media'), attr(l, 'fetchPriority')])).toEqual(
-      stripPartners().map((p) => [partnerLogoSrcSet(p), undefined, 'image', '(min-width: 40rem)', 'high']))
-    expect(renderToString(<PartnerStrip placement="feed" />)).not.toContain('rel="preload"')
-  })
-
-  it('⛔ in a whole document the logo preloads come BEFORE the stylesheet, each with the sm-up media', () => {
-    // React writes the `<head>` itself when the tree is a whole document: high-priority image preloads first, then the
-    // stylesheets, then everything else. A preload without the priority lands in that last group (after the CSS and
-    // every script tag), which measured as 0 of 5 logos in the first painted frame.
-    // createElement, not JSX: the Next lint rules about a literal <head> and stylesheet link are for app code.
-    const sheetLink = React.createElement('link', { rel: 'stylesheet', href: '/app.css', precedence: 'default' })
-    const page = renderToString(
-      React.createElement('html', null,
-        React.createElement('head', null, sheetLink),
-        React.createElement('body', null, <PartnerStrip />, <PartnerStrip placement="feed" />)),
-    )
-    const head = page.slice(0, page.indexOf('</head>'))
-    const links: string[] = head.match(/<link\b[^>]*>/g) ?? []
-    const partnerLinks = links.filter((l) => l.includes('/partners/'))
-    expect(partnerLinks.map((l) => [attr(l, 'imageSrcSet'), attr(l, 'media')])).toEqual(stripPartners().map((p) => [partnerLogoSrcSet(p), '(min-width: 40rem)']))
-    const sheet = links.findIndex((l) => l.includes('rel="stylesheet"'))
-    expect(sheet).toBeGreaterThan(-1)
-    for (const l of partnerLinks) expect(links.indexOf(l)).toBeLessThan(sheet)
+  it('⛔ neither copy preloads a logo from the server: the band closes the page (hub question 66), the lane is a scroll away', () => {
+    for (const placement of ['top', 'feed'] as const) expect(renderToString(<PartnerStrip placement={placement} />)).not.toContain('rel="preload"')
   })
 
   it('both copies: a plain lazy <img> per logo from the server (nothing a phone fetches for a hidden band), alt and size kept', () => {
@@ -239,11 +213,9 @@ describe('a phone never fetches the top copy, and a desktop preloads it ahead of
     const imgs = [...band.host.querySelectorAll('img')]
     expect(imgs.map((img) => [img.getAttribute('src'), img.getAttribute('loading')])).toEqual(logos().map((src) => [src, 'lazy']))
     expect(feedPreloads(spy)).toEqual(wantPreloads())
-    // ⛔ With `imageSizes`, so React keys it apart from the top copy's sm-up preload of the same srcset (else it is dropped).
     // jsdom does not reproduce that dedupe; a real browser does (e2e/guest/home.spec.ts, the partner band).
     const free = spy.mock.calls.filter(([, o]) => !(o as { media?: string }).media)
     expect(free).toHaveLength(stripPartners().length)
-    expect(free.every(([, o]) => typeof (o as { imageSizes?: unknown }).imageSizes === 'string')).toBe(true)
     // …which is harmless ONLY for x-descriptor srcsets (`sizes` then picks nothing): a `w` srcset would make the preload and the
     // <img> choose different files, two downloads per logo.
     for (const p of stripPartners()) expect(partnerLogoSrcSet(p), p.logo.src).toMatch(/^\S+ \d+(\.\d+)?x(, \S+ \d+(\.\d+)?x)*$/)

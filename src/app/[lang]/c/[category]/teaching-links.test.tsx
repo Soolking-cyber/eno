@@ -432,21 +432,21 @@ describe('each surface renders <PostJobLink>, to the post form with Jobs picked,
 
 /**
  * ⛔ /c/jobs ON A PHONE: THE THREE QUESTION LINES FOLLOW THE LIST (owner-approved 2026-11-14, cook r06 jobs — batch 91's
- * /c/teachers pattern): above the grid from sm and on an empty page, after the grid-end Filters below sm. Two server copies,
- * CSS shows one per width — never a client move.
+ * /c/teachers pattern), and at every width since 2026-12-23 (hub question 62): one server copy, after the grid-end Filters. On an empty
+ * page they stay above.
  */
 describe('cook r06 jobs: /c/jobs on a phone — the question lines after the list', () => {
   const page = readFileSync(join(process.cwd(), 'src/app/[lang]/c/[category]/(index)/page.tsx'), 'utf8')
   const at = (needle: string) => { const i = page.indexOf(needle); expect(i, needle).toBeGreaterThan(-1); return i }
-  const above = '{jobLines && (jobsPhoneHead ? <div className="max-sm:hidden">{jobLines}</div> : jobLines)}'
-  const after = '{jobsPhoneHead && <div className="mt-8 sm:hidden">{jobLines}</div>}'
+  const above = '{!jobsPhoneHead && jobLines}'
+  const after = '{jobsPhoneHead && <div className="mt-8">{jobLines}</div>}'
   it('only over a grid on /c/jobs', () => {
     expect(page).toContain('const jobsPhoneHead = isJobs && listings.length > 0')
-    expect(page.match(/\{jobLines\}/g)).toHaveLength(2) // above (hidden below sm over a grid) and after (sm:hidden)
-    // + its const, its gate and its no-grid branch (JSX comments out: one names it)
-    expect(page.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').match(/\bjobLines\b/g)).toHaveLength(5)
+    expect(page.match(/\{jobLines\}/g)).toHaveLength(1) // after the grid
+    // + its const and its no-grid branch (JSX comments out: one names it)
+    expect(page.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').match(/\bjobLines\b/g)).toHaveLength(3)
   })
-  it('above: before the masthead hairline, hidden below sm over a grid', () => {
+  it('above: before the masthead hairline, only without a grid', () => {
     expect(at(above)).toBeLessThan(at('<div aria-hidden className="mt-4 border-t border-border max-sm:hidden sm:mt-5" />'))
   })
   it('after: in the non-empty branch, after the grid and the grid-end Filters, before the guides and the empty state', () => {

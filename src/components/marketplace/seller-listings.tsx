@@ -8,7 +8,7 @@ import type { SerializedListingCard } from '@/lib/types'
 import { ListingCard } from './listing-card'
 import { ListingCardSkeleton } from './listing-card-skeleton'
 import { LISTING_GRID, LISTING_GRID_WIDE, WIDE_CARD_SIZES } from './listing-grid'
-import { JOB_CARD_LIST, JobCardRowSkeleton } from './job-card-row-skeleton'
+import { JOB_CARD_GRID, JobCardRowSkeleton } from './job-card-row-skeleton'
 import type { CompactListingRowProps } from './compact-listing-row'
 import { sortTabClass } from './sort-tab-class'
 import { CustomSelect } from './custom-select'
@@ -184,14 +184,10 @@ export function SellerListings({
    *   · As a dynamic import its rows hydrated late: a context update reached them first, React showed the import's
    *     fallback over the server's rows for 170 ms and the list jumped (measured, CLS 0.02 to 0.05 on /c/jobs).
    * A wrapper that only the Jobs page renders is an ordinary client component: loaded with the page, hydrated in place.
-   * ⛔ BOTH SHAPES ARE IN THE SERVER'S HTML AND A CLASS PICKS ONE (`sm:hidden` / `max-sm:hidden`). The page is one cached
-   * document for every screen; choosing in script would paint cards on a phone and swap them at hydration.
-   * ⛔ THE ROWS COME FIRST IN THE DOM: the page's first paint waits for `#first-screen-end` (the fourth card), and a phone's
-   * rows must already be parsed by then, or its first frame is an empty list.
-   * ⚠️ Images: a hidden `<img>` still loads if it is eager. So here only the first card stays eager (the wide screen's
-   * largest paint, and its preload); the other cards and every row thumbnail are lazy, which a hidden box never fetches.
+   * ⛔ AT EVERY WIDTH since 2026-12-23 (owner-approved, hub question 62; below sm only until then, over image tiles): one column on a
+   * phone, two abreast from md, and no tile in the HTML. The name stays from when only a phone drew it.
    * ⛔ ITS ROWS ARE JOB CARDS, 8px APART (owner-approved 2026-11-14, cook r06 jobs — job-card-row.tsx; it reverses here batch 78's
-   * "ITS ROWS ARE JOBS, SO THE LIST IS RULED", owner 2026-11-12): the list is JOB_CARD_LIST and its placeholder the card's
+   * "ITS ROWS ARE JOBS, SO THE LIST IS RULED", owner 2026-11-12): the list is JOB_CARD_GRID and its placeholder the card's
    * (JobCardRowSkeleton). A category other than Jobs that takes this prop must replace both.
    */
   phoneRow?: ComponentType<CompactListingRowProps>
@@ -213,7 +209,7 @@ export function SellerListings({
    * `lead` (owner, 2026-12-23, hub question 57): what opens the phone's row, before the sort pill — /c/rentals' Filters and its price
    * buttons. It holds the phone's Filters, so `stripEnd` is then from sm only.
    */
-  phoneOneRow?: { chips: ReactNode; lead?: ReactNode }
+  phoneOneRow?: { chips: ReactNode; lead?: ReactNode; /** Beside Filters from lg, never on a phone: /c/rentals' price buttons (owner, 2026-12-23, hub question 63). */ deskEnd?: ReactNode }
   /**
    * ⛔ ONE COLUMN OF LARGE SQUARE CARDS BELOW sm (owner-approved 2026-11-14, cook r06 rentals-a — /c/rentals only, (index)/page.tsx):
    * the grid is LISTING_GRID_WIDE, every card `wide` (its text block flush under a 366px photo, the trust slot at the price
@@ -762,6 +758,7 @@ export function SellerListings({
         </>)}
       </TabsList>
       {deskSortPill}
+      {phoneOneRow?.deskEnd != null && <div className="flex shrink-0 items-center gap-2 max-lg:hidden">{phoneOneRow.deskEnd}</div>}
       {/* At the far end from sm (the tablist takes the rest); right after the pill on a phone. The short rule
           that stood before it on a phone — an edge for the tabs scrolling under the link — went with the tabs. */}
       {stripEnd && <div className={cn('flex shrink-0 items-center', phoneOneRow?.lead != null && 'max-sm:hidden')}>{stripEnd}</div>}
@@ -797,8 +794,9 @@ export function SellerListings({
   // 2026-11-06 audit: 14px in body ink, the readable secondary step. At 12px muted it was the faintest line between the strip
   // and the grid on a desktop, for the one figure a reader compares the page by. The phone twin keeps 12px (the sort row's
   // budget) in the same ink.
+  // ⛔ Said, not drawn, on /c/jobs and /c/rentals (owner-approved 2026-12-23, hub questions 62 and 63): the list starts a line higher.
   const serverNote = serverMode && !loadError && (
-    <p className={cn('text-sm text-body', sortable ? 'max-sm:hidden' : quietCount === 'always' ? 'sr-only' : quietCount && 'max-sm:sr-only')} aria-live="polite">
+    <p className={cn('text-sm text-body', (PhoneRow || (phoneWide && oneRow)) && 'sm:sr-only', sortable ? 'max-sm:hidden' : quietCount === 'always' ? 'sr-only' : quietCount && 'max-sm:sr-only')} aria-live="polite">
       {awaitingFirstRows
         ? tr('Searching all listings…', 'Đang tìm trong tất cả tin đăng…')
         : (shown.length >= resultTotal
@@ -809,28 +807,29 @@ export function SellerListings({
     </p>
   )
 
-  const rowsOnPhone = !!PhoneRow
-  const grid = (
+  // ⛔ ROWS AT EVERY WIDTH (owner-approved 2026-12-23, hub question 62: "Jobs: rows instead of coloured tiles"). `phoneRow` drew only
+  // below sm, over image tiles that repeated each job's words; from md the rows are two abreast and no tile is drawn at all.
+  // `first-screen-end` (c/[category]/(index)/layout.tsx) sits on the eighth row, a desktop's first screen.
+  const grid = PhoneRow ? (
+    <div data-phone-rows="" className={JOB_CARD_GRID}>
+      {shown.map((l, i) => (
+        <div key={l.id} id={i === Math.min(7, shown.length - 1) ? 'first-screen-end' : undefined} data-sid={l.sellerId}>
+          <PhoneRow listing={l} index={i} onOpen={openCard} onPrefetch={prefetchCard} onLocate={locateRow} clockInHtml lazyThumb ownShop={ownShop} />
+        </div>
+      ))}
+    </div>
+  ) : (
     <>
-    {PhoneRow && (
-      <div data-phone-rows="" className={cn(JOB_CARD_LIST, 'sm:hidden')}>
-        {shown.map((l, i) => (
-          <div key={l.id} data-sid={l.sellerId}>
-            <PhoneRow listing={l} index={i} onOpen={openCard} onPrefetch={prefetchCard} onLocate={locateRow} clockInHtml lazyThumb ownShop={ownShop} />
-          </div>
-        ))}
-      </div>
-    )}
     {/* /c/teachers on a phone: 24px between a card's last line and the next photo (owner-approved 2026-11-14, cook r04 teachers —
         the name-first body read crowded at 12). The placeholders below keep the same rows. */}
-    <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-10', rowsOnPhone && 'max-sm:hidden')}>
+    <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-10')}>
       {shown.map((l, i) => (
         // `first-screen-end`: what a category page's first paint waits for (c/[category]/(index)/layout.tsx).
         // `phoneWide`: the wide card and its full-width `sizes`. `priority` does NOT change with it: the first four stay eager at
         // every width (a desktop's first row is four), so a one-column phone also loads cards 3–4 with the page, below its first
         // screen — the trade the part plan accepted for desktop parity (seller-listings.test.tsx pins the desktop half).
         <div key={l.id} id={i === Math.min(3, shown.length - 1) ? 'first-screen-end' : undefined} data-sid={l.sellerId} onMouseEnter={() => warmListing(router, l.id)} onFocus={() => warmListing(router, l.id)}>
-          <ListingCard listing={l} onOpen={openCard} onLocate={locateCard} priority={rowsOnPhone ? i === 0 : i < 4} lcp={i === 0 && !remote} holdPhoto={i >= (phoneWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={phoneWide} sizes={phoneWide ? WIDE_CARD_SIZES : undefined} look={look} ownShop={ownShop} />
+          <ListingCard listing={l} onOpen={openCard} onLocate={locateCard} priority={i < 4} lcp={i === 0 && !remote} holdPhoto={i >= (phoneWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={phoneWide} sizes={phoneWide ? WIDE_CARD_SIZES : undefined} look={look} ownShop={ownShop} />
         </div>
       ))}
     </div>
@@ -904,16 +903,15 @@ export function SellerListings({
       {awaitingFirstRows ? (
         // Placeholders at the page size, so the grid keeps its height and nothing jumps when the
         // real cards land.
-        <>
-          {rowsOnPhone && (
-            <div className={cn(JOB_CARD_LIST, 'sm:hidden')} aria-hidden="true">
-              {Array.from({ length: Math.min(pageSize, 8) }).map((_, i) => <JobCardRowSkeleton key={i} />)}
-            </div>
-          )}
-          <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-10', rowsOnPhone && 'max-sm:hidden')} aria-hidden="true">
+        PhoneRow ? (
+          <div className={JOB_CARD_GRID} aria-hidden="true">
+            {Array.from({ length: Math.min(pageSize, 8) }).map((_, i) => <JobCardRowSkeleton key={i} />)}
+          </div>
+        ) : (
+          <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-10')} aria-hidden="true">
             {Array.from({ length: Math.min(pageSize, 8) }).map((_, i) => <ListingCardSkeleton key={i} teacher={teacherCells} wide={phoneWide} look={look} />)}
           </div>
-        </>
+        )
       ) : shown.length === 0 && !loading && !loadError ? (
         // A search that matched nothing names the way out: the one control that caused it.
         <EmptyState

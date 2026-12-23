@@ -61,6 +61,8 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
  *     centred on its line (`-my-2.5` = (44 − 24) / 2, `-my-3` ≈ (44 − 18) / 2) so the card is no taller for them.
  * DOM order = reading and Tab order: the row's link (stretched over the card, z-1, the card's own link rule), the role, the heart,
  * the slot line, the meta line, the chat. Controls sit above the link (z-2), never inside it.
+ * ⛔ /c/jobs AT EVERY WIDTH since 2026-12-23 (owner-approved, hub question 62): from md two abreast (JOB_CARD_GRID), each as tall as
+ * its row (`h-full`), its lines packed at the top (`content-start`).
  * ⚠️ job-card-row-skeleton.tsx carries this card's box and line heights: change both or neither.
  */
 export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefetch, clockInHtml = false, hideEmployerNamed }: JobCardRowProps) {
@@ -100,7 +102,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       onMouseEnter={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // The press belongs to what was pressed (the row's `has-[button:active]` rule): the heart or the chat press themselves.
-      className="group relative grid cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
+      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
     >
       <a
         href={`/listings/${l.id}`}

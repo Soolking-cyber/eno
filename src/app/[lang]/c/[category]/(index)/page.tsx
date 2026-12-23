@@ -480,6 +480,7 @@ export default async function CategoryPage({ params }: Props) {
    * width — no client move, no shift). It reverses there the teacher visibility plan's §4 channel 6 "above the grid" (N8,
    * 2026-10-18) and "By city:" as visible words (the label stays the group's name). From sm, and on an empty page: unchanged
    * but for the heading, which an empty page paints itself (the H1 is sr-only below sm at every count).
+   * ⛔ THE LINES FOLLOW THE LIST AT EVERY WIDTH since 2026-12-23 (owner-approved, hub question 62): one server copy.
    */
   const isJobs = cat.slug === TEACHING_JOBS.category
   const jobsPhoneHead = isJobs && listings.length > 0
@@ -603,8 +604,9 @@ export default async function CategoryPage({ params }: Props) {
           marketplace only — eno.forum 308s the library to eno.vn), then a school's door AFTER the teacher lines, so those stay
           together (teacher visibility plan §4 channel 6; copy approved in the plan, 2026-10-18): "Hiring? Post your job ad", to
           the post form with Jobs picked — postHereHref, as OfferServiceLink below. Both editions; on eno.forum, with no guide
-          line, it follows the profile line. Above the grid from sm and on an empty page; after the list on a phone (above). */}
-      {jobLines && (jobsPhoneHead ? <div className="max-sm:hidden">{jobLines}</div> : jobLines)}
+          line, it follows the profile line. After the list; on an empty page, here. */}
+      {/* ⛔ After the list at every width over a grid (owner-approved 2026-12-23, hub question 62). */}
+      {!jobsPhoneHead && jobLines}
       {/* Owner, 2026-10-14: a provider's way in — "Post your service", Services already picked. */}
       {cat.slug === 'services' && <OfferServiceLink href={postHereHref} />}
 
@@ -680,6 +682,7 @@ export default async function CategoryPage({ params }: Props) {
                     <RentalPriceLinks query={homesQuery} />
                   </>
                 ) : undefined,
+                deskEnd: homes ? <RentalPriceLinks query={homesQuery} /> : undefined,
                 chips: rentalsAreas ? (
                   <>
                     <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} className={STRIP_MAP_CHIP} glyphClassName="size-4.5" />
@@ -730,7 +733,7 @@ export default async function CategoryPage({ params }: Props) {
           </div>}
           {/* /c/jobs on a phone: the three question lines after the list (`jobsPhoneHead`). `mt-8` collapses with the first line's
               own `mt-3`, so 32px under what precedes them; the lines keep their 12px. */}
-          {jobsPhoneHead && <div className="mt-8 sm:hidden">{jobLines}</div>}
+          {jobsPhoneHead && <div className="mt-8">{jobLines}</div>}
           {rentals && <RentalsDistricts allHcmc={rentals.allHcmc} top={rentals.top} />}
           {/* /c/rentals only: five questions AI assistants were asked and did not answer with eno.vn (owner 2026-11-29, the AI-
               visibility plan; src/lib/rentals-faq.ts), as an accordion and FAQPage JSON-LD, before the guides. */}

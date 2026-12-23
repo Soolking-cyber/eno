@@ -3,7 +3,7 @@ import * as React from 'react'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { renderToString } from 'react-dom/server'
+import { renderToString as serverRender } from 'react-dom/server'
 
 /**
  * THE HOME PAGE'S PARTNER STRIP (owner, 2026-11-09). Pins what makes it work as a strip: one still row from the server,
@@ -23,6 +23,12 @@ vi.mock('@/context/language-context', () => ({
 import { PartnerStrip } from './partner-strip'
 import { stripHref, PARTNER_STRIP, stripPartners } from '@/lib/partner-strip'
 
+/** Rendered as the server does it: with no `window`, or the band would come out as a hydrating client's frozen shell (ui/frozen-until-near.tsx). */
+const renderToString = (node: React.ReactElement) => {
+  const w = globalThis.window
+  Object.defineProperty(globalThis, 'window', { value: undefined, configurable: true, writable: true })
+  try { return serverRender(node) } finally { Object.defineProperty(globalThis, 'window', { value: w, configurable: true, writable: true }) }
+}
 const html = () => renderToString(<PartnerStrip />)
 
 describe('PartnerStrip', () => {

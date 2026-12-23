@@ -123,13 +123,14 @@ describe('card-text — the wide phone card', () => {
   })
 
   // ⛔ The facts line in the title line's place (owner-approved 2026-12-20, the 10/10 hub's question 43): the same 24px box, so the
-  // swap moves nothing under it and the skeleton's reserve holds; one line, in ink; the title out of view below sm only.
-  it('the facts line: 15/20 in ink, 2px above and below — the title line\'s 24px box — one line, display:none from sm', () => {
+  // swap moves nothing under it and the skeleton's reserve holds; one line, in ink; the title out of view. At every width since 2026-12-23 (hub question 63): from sm it takes TITLE_LINE's own box.
+  it('the facts line: 15/20 in ink, 2px above and below — the title line\'s 24px box — one line; from sm the title line\'s own box and ink', () => {
     const t = WIDE_FACTS.split(' ')
-    expect(t).toEqual(expect.arrayContaining(['text-t-card', 'font-normal', 'text-foreground', 'py-0.5', 'truncate', 'sm:hidden']))
+    expect(t).toEqual(expect.arrayContaining(['text-t-card', 'font-normal', 'text-foreground', 'py-0.5', 'truncate', 'sm:-mt-px', 'sm:pt-px', 'sm:pb-0', 'sm:text-ink-3']))
+    expect(t).not.toContain('sm:hidden')
     expect(CSS).toMatch(/--text-t-card: 0\.9375rem;\s*--text-t-card--line-height: 1\.25rem;/)
     expect(2 + 20 + 2).toBe(WIDE_LINE_PX.title)
     expect(t.filter((c) => /^(?:text-(?:xs|sm|base|lg)|leading-|line-clamp|whitespace-normal|mt-|mb-|h-|min-h-)/.test(c))).toEqual([])
-    expect(WIDE_TITLE_OFF).toBe('max-sm:sr-only')
+    expect(WIDE_TITLE_OFF).toBe('sr-only')
   })
 })

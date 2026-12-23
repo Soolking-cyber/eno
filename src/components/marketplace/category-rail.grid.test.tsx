@@ -603,3 +603,57 @@ describe('<CategoryRail pills> — the home page\'s phone row', () => {
     expect(box.querySelector('button[aria-label="More"]')).toBeNull()
   })
 })
+
+/**
+ * ⛔ ONE ROW FROM 1200px (owner-approved 2026-12-23, hub question 65), with a category picked or not, so a pressed tile never changes row
+ * (owner, 2026-09-18). The shape is globals.css's; the component marks the scroller and the plate it is written against.
+ */
+describe('one row from 1200px (`oneRow`)', () => {
+  const rail = (oneRow: boolean, active: string) => render(
+    <LanguageProvider>
+      <CategoryRail categories={cats(10)} intents={INTENTS} activeCategory={active} activeSubcategory="all" subcategoryCounts={{}} onCategory={() => {}} onSubcategory={() => {}} onIntent={() => {}} oneRow={oneRow} />
+    </LanguageProvider>,
+  ).container
+  const scroller = (c: HTMLElement) => c.querySelector('[data-category-rail] [role="group"]')!
+  it('marks the row whatever is picked, and not without the prop (a shop\'s page)', () => {
+    expect(scroller(rail(true, 'all')).classList.contains('rail-one-row')).toBe(true)
+    expect(scroller(document.body).hasAttribute('data-picked')).toBe(false)
+    cleanup()
+    const picked = scroller(rail(true, 'electronics'))
+    expect(picked.classList.contains('rail-one-row')).toBe(true)
+    expect(picked.hasAttribute('data-picked')).toBe(true) // fixed spacing, before the plate is there
+    // The plate is the row's own child, one column after the pressed tile (`--sub-col-p`), holding the chips' group.
+    const plate = picked.querySelector(':scope > [data-sub-plate]') as HTMLElement
+    expect(plate.style.getPropertyValue('--sub-col-p')).toBe('3') // electronics is the second tile
+    expect(plate.querySelector('[role="group"]')).not.toBeNull()
+    cleanup()
+    expect(scroller(rail(false, 'all')).classList.contains('rail-one-row')).toBe(false)
+  })
+  it('the scroll goes to where the pressed tile rests, not to where its glide has it now', () => {
+    const own = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetLeft')
+    const scrollTo = vi.fn()
+    Object.defineProperty(HTMLElement.prototype, 'offsetLeft', { configurable: true, get(this: HTMLElement) { return this.dataset.cat === 'electronics' ? 353 : 20 } })
+    const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return { left: this.dataset.cat === 'electronics' ? 408 : 20, right: 0, top: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}) } as DOMRect
+    })
+    const was = HTMLElement.prototype.scrollTo
+    HTMLElement.prototype.scrollTo = scrollTo as never
+    try {
+      rail(true, 'electronics')
+      expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ left: 333 })) // 353 − 20; the rect said 388
+    } finally {
+      rect.mockRestore()
+      HTMLElement.prototype.scrollTo = was
+      if (own) Object.defineProperty(HTMLElement.prototype, 'offsetLeft', own)
+    }
+  })
+  it('the stylesheet keeps the tiles at the top and the plate four chips tall, its hidden words inside it', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/app/globals.css', 'utf8')
+    expect(css).toMatch(/@media \(width >= 75rem\) \{\s*\.rail-one-row \{\s*grid-template-rows: auto;\s*align-items: start;/)
+    expect(css).toMatch(/\.rail-one-row > \[data-sub-plate\] \{\s*position: relative;\s*grid-column: var\(--sub-col-p\);/)
+    // Held only while the link loads: `data-explorer-cat` alone stays on, and would leave a gap under the tiles once the category is cleared.
+    expect(css).toMatch(/html\[data-explorer-directed\]\[data-explorer-cat\]:not\(\[data-explorer-cat="all"\]\) \.rail-one-row \{\s*min-height: 8rem;/)
+    expect(css).toMatch(/\[data-sub-plate\] \[role='group'\] \{\s*min-height: 7\.5rem;\s*grid-template-rows: repeat\(4, min-content\);/)
+  })
+})

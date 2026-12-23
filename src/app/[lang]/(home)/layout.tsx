@@ -71,9 +71,6 @@ export default function HomeLayout({ children, params }: { children: React.React
           Moving it into the client component fixed that; deleting the hero image removed the need
           entirely. */}
       <Header />
-      {/* The partner band (owner, 2026-11-09): official partners' logos drifting right to left, under the header so the
-          header keeps the top and its notch inset (why: partner-strip.tsx). Static roster, no data — this layout awaits nothing. */}
-      <PartnerStrip />
       <main id="main" tabIndex={-1} className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 pt-4">
         {/* The site in words, not the bare name (owner 2026-11-17: "Single H1 with reasonable length — only 6 characters … worth
             it?"). It still opens on SITE_NAME, the name Google's brand review reads ("free" follows POSTING_IS_FREE). Its own words,
@@ -118,6 +115,9 @@ export default function HomeLayout({ children, params }: { children: React.React
             its own on the inner one; from sm it is drawn where it was. */}
         {PILOTED && <div className="max-sm:sr-only max-sm:focus-within:not-sr-only"><div className="flex justify-end pb-6 pt-2"><LangPilotSwitch path="/" params={params} name={HOME_TWIN_NAME} /></div></div>}
       </main>
+      {/* ⛔ THE PARTNER BAND CLOSES THE PAGE, JUST ABOVE THE FOOTER (owner-approved 2026-12-23, hub question 66; it was the first band
+          under the header since 2026-11-09). From sm; a phone's copy is a lane in the feed. Not on a word search (hub question 64). */}
+      <PartnerStrip />
       {PILOTED && <LangSuggestionBanner />}
       {/* The operator's full disclosure lives on the home page only (owner, 2026-11-26 — footer.tsx `companyDetails`). */}
       <Footer companyDetails />

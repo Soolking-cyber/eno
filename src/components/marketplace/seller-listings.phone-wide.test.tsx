@@ -109,3 +109,14 @@ describe('SellerListings without phoneWide — every other surface is untouched'
     expect(tokens(bar.querySelector('[data-slot="tabs"]'))).not.toContain('max-sm:-mx-3')
   })
 })
+
+describe('`phoneOneRow.deskEnd` — /c/rentals\' price buttons beside Filters (hub question 63)', () => {
+  it('draws from lg only, before Filters, and the count is said, not drawn', () => {
+    const { container } = render(<SellerListings listings={MANY} sortable pinStrip serverScope={SCOPE} phoneOneRow={{ ...ONE_ROW, deskEnd: <a href="/x" data-testid="price" /> }} stripEnd={<a href="/f" data-testid="filters" />} phoneWide />)
+    const price = container.querySelector('[data-testid="price"]')!
+    expect(price.parentElement!.className.split(' ')).toContain('max-lg:hidden')
+    expect(price.compareDocumentPosition(container.querySelector('[data-testid="filters"]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const note = [...container.querySelectorAll('p[aria-live]')].find((p) => /^Showing/.test(p.textContent ?? ''))
+    expect(note?.className.split(' ')).toContain('sm:sr-only')
+  })
+})

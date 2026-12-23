@@ -203,24 +203,24 @@ describe('ListingCard wide — the text block', () => {
 /**
  * ⛔ THE FACTS LINE IN THE TITLE'S PLACE (owner-approved 2026-12-20, hub question 43 — src/lib/home-facts.ts, card-text.ts
  * WIDE_FACTS): where the payload carries two stored facts at least (`homeFacts`), the visible line under the price is the facts
- * line; the seller's title stays the card's heading (screen-reader only below sm), the link's name and the photo's alt.
+ * line; the seller's title stays the card's heading (screen-reader only), the link's name and the photo's alt.
  */
 describe('ListingCard wide — the facts line in the title line\'s place', () => {
   const FACTS = { homeFacts: { beds: '2', baths: '2', area: 70 } }
 
-  it('"2 bedrooms · 2 bathrooms · 70 m²" under the price; the title steps out of view below sm only, still the level-3 heading', () => {
+  it('"2 bedrooms · 2 bathrooms · 70 m²" under the price; the title steps out of view, still the level-3 heading', () => {
     const c = card(FACTS)
     const kids = [...body(c).children]
     expect(kids).toHaveLength(4)
     expect(kids[1].getAttribute('role')).toBe('heading')
     expect(kids[1].textContent).toBe('Duplex 20 m²')
     expect(tokens(kids[1])).toEqual(expect.arrayContaining([...WIDE_TITLE.split(' '), WIDE_TITLE_OFF]))
-    expect(WIDE_TITLE_OFF).toBe('max-sm:sr-only')
+    expect(WIDE_TITLE_OFF).toBe('sr-only')
     const line = kids[2]
     expect(line.hasAttribute('data-home-facts')).toBe(true)
     expect(line.textContent).toBe('2 bedrooms · 2 bathrooms · 70 m²')
     expect(tokens(line)).toEqual(WIDE_FACTS.split(' '))
-    expect(tokens(line)).toContain('sm:hidden')
+    expect(tokens(line)).not.toContain('sm:hidden') // at every width since 2026-12-23 (hub question 63)
     expect(line.getAttribute('aria-hidden')).toBeNull()
     expect(kids[3]).toBe(body(c).lastElementChild)
   })

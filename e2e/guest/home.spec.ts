@@ -220,6 +220,8 @@ test.describe('Guest · homepage', () => {
       expect(end.last, 'the last partner is reachable by hand').toBeLessThanOrEqual(end.right + 1)
     } else {
       const track = page.locator('section.partner-strip:not([data-partner-band]) .partner-strip-track')
+      // It closes the page since 2026-12-23 (hub question 66), and wakes as the reader nears it.
+      await track.scrollIntoViewIfNeeded()
       await expect(track).toHaveAttribute('data-loop', '', { timeout: 15_000 })
       expect(await track.evaluate((el) => getComputedStyle(el).animationName)).toBe('partner-strip-scroll')
       await expect(page.locator('.partner-strip-pause')).toBeVisible()

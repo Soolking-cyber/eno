@@ -63,7 +63,7 @@ import { clearPlaceForTypedDistrict, queryAfterAreaPick } from './explorer-place
 import { warmListing } from '@/lib/warm-listing'
 import { warmRestingCards } from '@/lib/warm-resting'
 import { isFocusVisible } from '@/lib/focus-visible'
-import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATTR, readExplorerUrl, recentSearchTerms, RECENTS_ATTR, type ExplorerSort, type ExplorerView, type FilterHrefParam } from '@/lib/explorer-url'
+import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATTR, readExplorerUrl, recentSearchTerms, RECENTS_ATTR, SEARCH_ATTR, type ExplorerSort, type ExplorerView, type FilterHrefParam } from '@/lib/explorer-url'
 import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
 import { showsRentalBands } from '@/lib/rental-price-bands'
 import { RentalPriceToggles } from './rental-price-chips'
@@ -4616,6 +4616,13 @@ export function ListingsExplorer({
   useLayoutEffect(() => {
     if (!showHomeLanes) document.documentElement.removeAttribute(LANES_OFF_ATTR)
   }, [showHomeLanes])
+  // The word-search mark (explorer-url.ts SEARCH_ATTR). Not before the URL is read: the pre-paint script's mark stands until then.
+  // Both halves of the words, as the brand rail's guard: `debouncedQuery` alone trails a cold link's by 150ms.
+  const wordSearch = !sellerId && (query.trim() !== '' || debouncedQuery.trim() !== '')
+  useLayoutEffect(() => {
+    if (urlApplied) document.documentElement.toggleAttribute(SEARCH_ATTR, wordSearch)
+  }, [urlApplied, wordSearch])
+  useLayoutEffect(() => () => document.documentElement.removeAttribute(SEARCH_ATTR), [])
   useEffect(() => {
     if (!showRecentsRow) return
     let stored: string[] = []
@@ -5264,6 +5271,7 @@ export function ListingsExplorer({
             // ⛔ The undirected home's phone row is pills, the art beside the word (owner-approved 2026-11-15 (build 7), cook r07
             // home; category-rail.tsx PILL_*): exactly where the lanes are. A directed feed, folded on a phone, keeps the tiles.
             pills={showHomeLanes}
+            oneRow={!sellerId}
           />
 
           {/* Brand rail — brands present in this category + subcategory (logo +

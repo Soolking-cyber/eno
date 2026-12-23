@@ -139,11 +139,13 @@ export const WIDE_UNIT = 'max-sm:text-base max-sm:font-normal max-sm:tracking-no
  *   facts  15/20 (`text-t-card`), regular, in ink, ONE line (`truncate`: a machine-translated language that runs long ends on an
  *          ellipsis, never wraps), 2px above and below: 2 + 20 + 2 = 24px, the title line's own box (WIDE_LINE_PX.title), so the
  *          swap moves nothing under it and the skeleton's reserve holds. The padding is also the room a stacked Vietnamese mark
- *          needs inside the clip ("phòng ngủ"). `sm:hidden`: from sm the card is the grid card, title and all.
+ *          needs inside the clip ("phòng ngủ").
+ * ⛔ AT EVERY WIDTH SINCE 2026-12-23 (owner-approved, hub question 63; it was `sm:hidden`): from sm the line takes TITLE_LINE's own
+ * box and ink (20px, the 1px of mark room), so a card with facts and a card with a title line up, and it wears the hover underline.
  */
-export const WIDE_FACTS = 'truncate py-0.5 text-t-card font-normal text-foreground sm:hidden'
-/** The wide card's title when the facts line takes its place (the note above): out of view below sm, still the heading. */
-export const WIDE_TITLE_OFF = 'max-sm:sr-only'
+export const WIDE_FACTS = 'truncate py-0.5 text-t-card font-normal text-foreground sm:-mt-px sm:pt-px sm:pb-0 sm:text-ink-3 group-hover:underline decoration-1 underline-offset-2'
+/** The wide card's title when the facts line takes its place (the note above): out of view, still the heading. */
+export const WIDE_TITLE_OFF = 'sr-only'
 /** The wide phone card's line boxes, in px: a one-line body is 12 + 28 + 2 + 24 + 2 + 20 = 88px (96 while row 1 was 36, build 7). */
 export const WIDE_LINE_PX = { top: 12, row: 28, title: 24, meta: 20, gap: 2 } as const
 

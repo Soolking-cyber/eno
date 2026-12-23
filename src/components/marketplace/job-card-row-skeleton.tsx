@@ -30,3 +30,5 @@ export function JobCardRowSkeleton() {
 
 /** The cards' list: one column, 8px between cards (no hairlines — the card is the boundary). */
 export const JOB_CARD_LIST = 'grid grid-cols-1 gap-y-2'
+/** /c/jobs' own list: the same column on a phone, two abreast from md (owner-approved 2026-12-23, hub question 62). */
+export const JOB_CARD_GRID = `${JOB_CARD_LIST} md:grid-cols-2 md:gap-3`

@@ -145,6 +145,7 @@ export function CategoryRail({
   teacherDraft = false,
   noTeacherDoor = false,
   pills = false,
+  oneRow = false,
 }: {
   categories: SerializedCategory[]
   activeCategory: string
@@ -234,6 +235,8 @@ export function CategoryRail({
    * panel — the phone row is the tiles; from 640px it changes nothing.
    */
   pills?: boolean
+  /** One row from 1200px (hub question 65; globals.css `.rail-one-row`). Not on a shop's page, whose few tiles would spread across it. */
+  oneRow?: boolean
 }) {
   const { lang, tr } = useLanguage()
   /**
@@ -375,7 +378,9 @@ export function CategoryRail({
     if (!container || !el) return
     // Scroll ONLY this rail (see brand-rail): el.scrollIntoView would also scroll the
     // document horizontally and clip the whole results view. Move scrollLeft instead.
-    const left = container.scrollLeft + (el.getBoundingClientRect().left - container.getBoundingClientRect().left)
+    // ⛔ `offsetLeft`, NOT A RECT: the tiles glide to their new places after a press (a transform), and a rect read then is the OLD
+    // place. From 1200px, where picking closes the spacing up, that overshot by up to 71px and cut the pressed tile (2026-12-23).
+    const left = el.offsetLeft - (el.offsetParent === container ? 0 : container.offsetLeft)
     /**
      * ⛔ AND IF A SUBCATEGORY IS ALSO CHOSEN, THE RAIL SCROLLS TO THE CHIP INSTEAD. The box is one
      * grid item beside the tile and can be over a thousand pixels wide (17 chips on Electronics,
@@ -508,6 +513,8 @@ export function CategoryRail({
    *             are a swipe away. (Measured at 1280: 16 of the 18 tiles fully visible, 1.38 pages.
    *             An earlier version of this line said "8 per screen", which is the column count — a
    *             reviewer read it as the tile count, and the tile count is what a reader wants.)
+   * ⛔ …AND ONE ROW FROM 1200px (`oneRow`, owner-approved 2026-12-23, hub question 65; globals.css `.rail-one-row`): every category in
+   *             view, each tile as wide as its word, a picked category's plate beside it in four chip rows.
    * `grid-flow-col` fills column by column, which is what makes the overflow horizontal.
    * ⛔ …EXCEPT THE UNDIRECTED HOME'S ROW, WHICH IS PILLS (owner-approved 2026-11-15 (build 7), cook r07 home — `pills`, PILL_*
    * below): the same one row of the same links below 640px, each a 40px pill with its art beside its word. It reverses the
@@ -879,7 +886,8 @@ export function CategoryRail({
          indefinite free space resolves to its tallest item's max-content (CSS Grid §12.7.1) — exactly
          `auto`, so the row is the 63px tile; the token form keeps it beside `grid-rows-6`.
          The home's pill row (`pills`): one flex line, pills 8px apart, from the 12px text edge to 8px before the More disc (PILL_ROW). */
-      className={`grid grid-flow-col grid-rows-6 auto-cols-max gap-x-2 gap-y-0.5 overflow-x-auto overscroll-x-contain scrollbar-none snap-x py-1 max-sm:grid-rows-1 ${pills ? PILL_ROW : `${PHONE_GAP} max-sm:py-0`} max-sm:gap-y-0 md:grid-rows-2 md:gap-x-3 md:gap-y-2`}
+      className={`grid grid-flow-col grid-rows-6 auto-cols-max gap-x-2 gap-y-0.5 overflow-x-auto overscroll-x-contain scrollbar-none snap-x py-1 max-sm:grid-rows-1 ${pills ? PILL_ROW : `${PHONE_GAP} max-sm:py-0`} max-sm:gap-y-0 md:grid-rows-2 md:gap-x-3 md:gap-y-2${oneRow ? ' rail-one-row' : ''}`}
+      data-picked={oneRow && activeCategory !== 'all' ? '' : undefined}
     >
       {/* ⛔ NO "ALL" TILE (owner, 2026-09-18: "remove All category from both desktop and mobile").
           Clearing a category is still one tap — a category tile is a TOGGLE, `onCategory(isActive ?
@@ -968,6 +976,7 @@ export function CategoryRail({
                  * `--sub-col-d` from md.
                  */
                 style={{ '--sub-col-p': layout.subCol.p, '--sub-col-m': layout.subCol.m, '--sub-col-d': layout.subCol.d } as CSSProperties}
+                data-sub-plate=""
                 className="[grid-row:1/-1] [grid-column:var(--sub-col-m)] max-sm:[grid-column:var(--sub-col-p)] md:[grid-column:var(--sub-col-d)] flex shrink-0 items-stretch gap-2 animate-in fade-in slide-in-from-left-2 duration-200"
               >
                 {/* ⛔ `items-stretch` + the plate's `min-h-full`/`content-center` below are the fix for

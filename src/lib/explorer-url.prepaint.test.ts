@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { CAT_ROW_ATTR, FOLD_ATTR, LANES_OFF_ATTR, MASK_KEYS, PREPAINT_SCRIPT, RECENTS_ATTR, explorerUrlCatRow, explorerUrlFolds, explorerUrlHidesLanes, explorerUrlMasks, readExplorerUrl, recentSearchTerms } from './explorer-url'
+import { CAT_ROW_ATTR, FOLD_ATTR, LANES_OFF_ATTR, MASK_KEYS, PREPAINT_SCRIPT, RECENTS_ATTR, SEARCH_ATTR, explorerUrlCatRow, explorerUrlFolds, explorerUrlHidesLanes, explorerUrlMasks, readExplorerUrl, recentSearchTerms } from './explorer-url'
 import { RECENT_SEARCHES_KEY } from './reco-signals'
 
 /**
@@ -295,6 +295,10 @@ describe('the lanes-off mark — a phone never paints lanes a directed link will
   it('the fold mark is unchanged by it: `view=compact` still folds', () => {
     expect(runScript('?view=compact').attrs.has(FOLD_ATTR)).toBe(true)
     expect(runScript('?view=compact').attrs.has(LANES_OFF_ATTR)).toBe(false)
+  })
+  it('marks a word search, and only that (hub question 64): a category, a sort or blank words keep the strip and the band', () => {
+    for (const u of ['?q=iphone', '?q=honda&category=vehicles', '?category=jobs&q=esl']) expect(runScript(u).attrs.has(SEARCH_ATTR), u).toBe(true)
+    for (const u of ['', '?q=%20%20', '?category=rentals', '?sort=recent', '?view=map', '?q=&category=jobs']) expect(runScript(u).attrs.has(SEARCH_ATTR), u).toBe(false)
   })
   it('declares no global (the script is inline, sloppy-mode)', () => {
     expect(PREPAINT_SCRIPT).not.toMatch(/[;{]h=false/)

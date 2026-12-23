@@ -565,7 +565,7 @@ function ListingCardImpl({
    * and area at least — serialize.ts sends none otherwise), the line under the price below sm is "2 bedrooms · 2 bathrooms ·
    * 70 m²" in the title line's box, and the title steps out of view there (WIDE_TITLE_OFF, screen-reader only). ⛔ THE SELLER'S
    * TITLE STAYS WHAT NAMES THE CARD: the level-3 heading, the link's name (`lineTitle`) and the photo's alt — the facts never
-   * name it, and the title is never rewritten. From sm the card is the grid card: the title shows, the facts line is display:none.
+   * name it, and the title is never rewritten. At every width since 2026-12-23 (hub question 63; it was below sm only).
    */
   const homeFacts = wide && !isTeacher ? listing.homeFacts : undefined
   const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods ? cn(TITLE_LINE, GOODS_CARD_TITLE) : TITLE_LINE

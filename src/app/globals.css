@@ -4874,6 +4874,48 @@ html[data-has-recents] .recents-row {
 html[data-home-lanes-off] [data-home-lanes] {
   display: none;
 }
+/* ⛔ ONE ROW OF CATEGORIES FROM 1200px, EVERYWHERE BUT A SHOP'S PAGE (owner-approved 2026-12-23, hub question 65; category-rail.tsx
+   `oneRow`): each tile is as wide as its one-line word and the rest of the row is shared out between them; a row that outgrows the
+   page swipes, as before. ⛔ ONE ROW WITH A CATEGORY PICKED TOO: a pressed tile never changes row (owner, 2026-09-18: "categories
+   when pressed they shift down … dont"). Its plate then stands beside it, four chip rows in a 120px box, and the tiles stay at the
+   top. ⛔ The plate is `relative`: its chips' sr-only words are absolute, and escaped the scroller into a 123px sideways page scroll. A cold category link holds the plate's height while it loads (`data-explorer-directed`; the category's own mark outlives a pick). */
+@media (width >= 75rem) {
+  .rail-one-row {
+    grid-template-rows: auto;
+    align-items: start;
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+  /* A category picked: fixed spacing, so the tiles before the plate stand still while its chips fill in, whether or not the row overflows. */
+  .rail-one-row[data-picked] {
+    justify-content: start;
+  }
+  .rail-one-row > :is([data-cat], [data-intent], [data-shortcut]) {
+    width: auto;
+    min-width: 3.5rem;
+  }
+  .rail-one-row > :is([data-cat], [data-intent], [data-shortcut]) .line-clamp-2 {
+    display: block;
+    white-space: nowrap;
+  }
+  .rail-one-row > [data-sub-plate] {
+    position: relative;
+    grid-column: var(--sub-col-p);
+  }
+  .rail-one-row > [data-sub-plate] [role='group'] {
+    min-height: 7.5rem;
+    grid-template-rows: repeat(4, min-content);
+  }
+  html[data-explorer-directed][data-explorer-cat]:not([data-explorer-cat="all"]) .rail-one-row {
+    min-height: 8rem;
+  }
+}
+/* ⛔ A word search on a computer: results right under the search field and the filters (explorer-url.ts SEARCH_ATTR). */
+@media (width >= 40rem) {
+  html[data-home-search] :is([data-ai-strip], .partner-strip) {
+    display: none;
+  }
+}
 
 /* ⛔ …AND NOTHING IS SKIPPED WHILE A BACK-NAV RESTORE ALIGNS (E-BACK, 2026-09-29) — THE SKIPPING ABOVE
    IS REAL. Measured on the dev build at 390×844, Back to card 40 of a 48-row home feed: the restore
@@ -5456,16 +5498,9 @@ body:has([data-concierge-frame]) .back-to-top-chevron {
   height: 3.25rem;
   background: var(--color-card);
 }
-/* ⛔ THE TOP BAND'S HAIRLINE IS AS WIDE AS THE PAGE'S CONTENT (owner, 2026-11-14: "hairline under this is too long match to
-   actual center length of the box"): its row (.partner-strip-row, inside the home layout's max-w-7xl and gutters) draws it,
-   not the edge-to-edge section. */
-.partner-strip-row {
-  border-bottom: 1px solid var(--color-border);
-}
 /* ⛔ THE TOP BAND IS COLOURLESS AT REST (owner, 2026-12-20: "make this partner strip colorless to not grab attention"): the
-   logos, their tiles included (the black ones too), in greyscale and faded, so the band sits under the header without pulling the
-   eye from it. A logo takes its colours back while the pointer is on it or the keyboard is on its link. The phone's lane
-   (.partner-strip-feed) keeps its colours: it is in the feed, not under the header. */
+   logos, their tiles included (the black ones too), in greyscale and faded, so the band does not pull the eye. A logo takes its colours back while the pointer is on it or the keyboard is on its link. The phone's lane
+   (.partner-strip-feed) keeps its colours: it is in the feed. */
 .partner-strip .partner-strip-tile {
   filter: grayscale(1);
   opacity: 0.55;
