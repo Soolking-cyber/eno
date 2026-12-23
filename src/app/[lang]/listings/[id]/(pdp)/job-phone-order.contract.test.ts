@@ -113,11 +113,15 @@ describe('the end of the page', () => {
   })
 })
 
-describe('the explorer keeps its ruled rows (not a judged surface)', () => {
-  it('listings-explorer.tsx draws CompactListingRow in JOB_ROWS_RULED, never the job card', () => {
+describe('the explorer keeps its ruled rows on a phone', () => {
+  it('listings-explorer.tsx draws CompactListingRow in JOB_ROWS_RULED; the job card only from sm up, never on a storefront (hub 67, 2026-12-23)', () => {
     const explorer = readFileSync(join(ROOT, 'src/components/marketplace/listings-explorer.tsx'), 'utf8')
     expect(explorer).toMatch(/JOB_ROWS_RULED/)
     expect(explorer).toMatch(/CompactListingRow/)
-    expect(explorer).not.toMatch(/JobCardRow|job-card-row/)
+    expect(explorer).toMatch(/const jobCards = !phone && !sellerId && jobsOnScreen && /)
+    // Every place the card (or its placeholder) is drawn asks `jobCards` first.
+    const drawn = explorer.split('\n').filter((l) => /<JobCardRow(?:Skeleton)?\b/.test(l) && !/^\s*loading: /.test(l))
+    expect(drawn).toHaveLength(3)
+    expect(explorer.match(/jobCards \? (?:<JobCardRow|\()/g)).toHaveLength(3)
   })
 })
