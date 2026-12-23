@@ -4,10 +4,12 @@ import { useId } from 'react'
 import Link from 'next/link'
 import { Map as MapIcon } from '@/components/ui/icons'
 import { chipVariants } from '@/components/ui/chip'
+import { PILL_BOX, PILL_REST } from '@/components/ui/chip-style'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { categoryHasMap } from '@/components/marketplace/map-pin-rows'
 import { localizedHref } from '@/lib/lang-pinned'
 import { HOMES_ONLY_PARAM } from '@/lib/rental-homes'
+import { cn } from '@/lib/utils'
 import { CategoryFiltersLink } from '../category-filters-link'
 
 /**
@@ -39,12 +41,47 @@ const BEDROOMS = [
   { value: '3+', en: '3+ BR', vi: '3+ PN' },
 ] as const
 
+/** The explorer behind this page's links: its category, in the page's language. */
+const explorerHref = (categorySlug: string, extra: Record<string, string>, lang: 'en' | 'vi') =>
+  localizedHref(`/?${new URLSearchParams({ category: categorySlug, ...extra }).toString()}`, lang)
+const pageScope = (area: Record<string, string>, homesOnly: boolean): Record<string, string> =>
+  ({ ...area, ...(homesOnly ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}) })
+const bedroomScope = (area: Record<string, string>, beds: string) => ({ ...area, subcategory: 'apartment-rental', attr_bedrooms: beds })
+
+const STRIP_CHIP = cn(PILL_BOX, PILL_REST, 'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap py-0 hover:no-underline')
+
+/**
+ * ⛔ A HOMES PAGE'S PHONE HAS ONE CONTROL ROW (owner, 2026-12-23, hub question 60: "yes"): this row's Map and bedroom links ride the
+ * sort strip below sm, after Filters, the prices and the sort pill (SellerListings `phoneOneRow`, as on /c/rentals), and the row
+ * itself is drawn from sm. The same links and the same group name.
+ */
+export function DistrictStripChips({ area, lang }: { area: Record<string, string>; lang: 'en' | 'vi' }) {
+  const bedsLabel = useId()
+  return (
+    <>
+      <Link href={explorerHref('rentals', { ...pageScope(area, true), view: 'map' }, lang)} rel="nofollow" prefetch={false} className={STRIP_CHIP}>
+        <MapIcon className="size-4.5 shrink-0" aria-hidden />
+        <Bilingual en="Map" vi="Bản đồ" />
+      </Link>
+      <div role="group" aria-labelledby={bedsLabel} className="flex shrink-0 items-center gap-2">
+        <span id={bedsLabel} className="whitespace-nowrap text-t-meta font-semibold text-ink-4"><Bilingual en="Apartments:" vi="Căn hộ:" /></span>
+        {BEDROOMS.map((b) => (
+          <Link key={b.value} href={explorerHref('rentals', bedroomScope(area, b.value), lang)} rel="nofollow" prefetch={false} className={STRIP_CHIP}>
+            <Bilingual en={b.en} vi={b.vi} />
+          </Link>
+        ))}
+      </div>
+    </>
+  )
+}
+
 export function DistrictFilterRow({
   categorySlug,
   area,
   homesOnly,
   lang,
   filters = true,
+  phoneStrip = false,
 }: {
   categorySlug: string
   /** The page's place as the explorer reads it: `{ district }`, or a rentals city page's `{ province: <vn-units code> }`. */
@@ -56,17 +93,18 @@ export function DistrictFilterRow({
    * keeps Map and the bedroom chips, which then fit one line on a phone, and renders nothing when neither applies.
    */
   filters?: boolean
+  /** The sort strip carries these links on a phone (DistrictStripChips): the row starts at sm. */
+  phoneStrip?: boolean
 }) {
-  const scope: Record<string, string> = { ...area, ...(homesOnly ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}) }
-  const explorer = (extra: Record<string, string>) =>
-    localizedHref(`/?${new URLSearchParams({ category: categorySlug, ...extra }).toString()}`, lang)
+  const scope = pageScope(area, homesOnly)
+  const explorer = (extra: Record<string, string>) => explorerHref(categorySlug, extra, lang)
   const rentals = categorySlug === 'rentals'
   const bedsLabel = useId()
   const map = categoryHasMap(categorySlug)
   // An empty row would still spend its mt-4 above the area chips.
   if (!filters && !map && !(rentals && homesOnly)) return null
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className={cn('mt-4 flex flex-wrap items-center gap-x-4 gap-y-2', phoneStrip && 'max-sm:hidden')}>
       {filters && <CategoryFiltersLink slug={categorySlug} query={scope} />}
       {/* ⛔ No Map link where the category has no map (teachers — map-pin-rows.ts `categoryHasMap`): it led to the
           district's teacher list, never a map (gate review, 2026-10-09). */}
@@ -87,7 +125,7 @@ export function DistrictFilterRow({
           {BEDROOMS.map((b) => (
             <Link
               key={b.value}
-              href={explorer({ ...area, subcategory: 'apartment-rental', attr_bedrooms: b.value })}
+              href={explorer(bedroomScope(area, b.value))}
               rel="nofollow"
               prefetch={false}
               className={chipVariants({ size: 'sm', tone: 'neutral' })}

@@ -8,7 +8,9 @@ import { publishableCells, type RentCell } from '@/lib/district-rent-cells'
 import { rentIndexRetrySoon } from '@/lib/rent-index-retry'
 import { formatCalendarDay } from '@/lib/calendar-day'
 import { DistrictRent } from './district-rent'
-import { DistrictFilterRow } from './district-filter-row'
+import { DistrictFilterRow, DistrictStripChips } from './district-filter-row'
+import { RentalPriceLinks } from '@/components/marketplace/rental-price-chips'
+import { liveRentalBands } from '@/lib/rental-price-bands'
 import { CategoryFiltersLink } from '../category-filters-link'
 import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
 import { cn } from '@/lib/utils'
@@ -196,7 +198,7 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
    * an existing chip — measured 0 such rows, but those pages were right and stay untouched).
    */
   const siblingCity = city && (cityPage || !isCuratedDistrict(districtSlug)) ? city : null
-  const [groups, linked, noindex, byLocation] = await Promise.all([
+  const [groups, linked, noindex, byLocation, byPrice] = await Promise.all([
     // Sibling chips come from one aggregate over the whole category — over its city, on a city page or a non-HCMC district.
     db.listing.groupBy({
       by: ['district'],
@@ -228,6 +230,9 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
     // The wards the lede names (district-wards.ts: Seobility crawl 11 read D12 and D8 as one page), over what the grid lists.
     // edition-lint-allow: `listed` is `where` (or it AND the home aisles), where = { AND: [base, scope] } above.
     db.listing.groupBy({ by: ['location'], where: listed, _count: { _all: true }, orderBy: { _count: { location: 'desc' } }, take: 300 }),
+    // Which price buttons this place gets (rental-price-bands.ts liveRentalBands), over the homes the grid lists.
+    // edition-lint-allow: `listed` is `where` AND the home aisles, as above.
+    homesOnly ? db.listing.groupBy({ by: ['price'], where: listed, _count: { _all: true } }) : [],
   ])
   /**
    * ⚠️ MERGED BY CANONICAL SLUG (district-canonical.ts). Two stored spellings of one place ("Quận Củ
@@ -248,6 +253,7 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
     cityShort: !cityPage && !isCuratedDistrict(districtSlug) && city ? city.short : null,
     wards: topWards(byLocation.map((g) => ({ location: g.location, count: g._count._all }))),
     homes: homesOnly ? homes : null,
+    priceBands: liveRentalBands(byPrice.map((g) => ({ price: g.price, count: g._count._all }))),
     homesLinked: homesOnly ? linkedTier(linkedHomes, homes!.total) : ('none' as const),
     /**
      * ⚠️ THE TITLE, H1 AND DESCRIPTION NAME A RENTALS PLACE IN SEARCHERS' WORDS (D-d:
@@ -412,7 +418,7 @@ async function districtRent(slug: string): Promise<{ cells: RentCell[]; asOf: { 
 
 export default async function CategoryDistrictPage({ params }: Props) {
   const { lang, seg, district, data, page } = await resolve(params)
-  const { cat, matched, dealt, listed, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort } = data
+  const { cat, matched, dealt, listed, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort, priceBands } = data
   const rentals = cat.slug === 'rentals'
   const headline = rentals ? districtRentalsHeadline(homes) : null
   // What the grid lists: homes while there are any (D1), else every rental in scope.
@@ -431,6 +437,9 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // ⚠️ A CITY PAGE'S EXPLORER LINKS CARRY THE PROVINCE, NEVER `district=<city slug>` (which matches nothing): the vn-units code,
   // the explorer's own URL value (explorer-url.ts), which it sends to the feed as the name this page's scope reads.
   const area: Record<string, string> = cityPage && city ? { province: city.code } : { district }
+  // ⛔ A HOMES PAGE'S PHONE HAS ONE CONTROL ROW (owner, 2026-12-23, hub question 60: "yes"), as /c/rentals has: Filters, the prices with
+  // homes here, the sort pill, Map, the bedrooms. The "By area" row stays; the count is announced (Show more and the lede print it).
+  const phoneStrip = !!homes && listedTotal > 1
   const scopedExplorer = localizedHref(`/?${new URLSearchParams({ category: cat.slug, ...area, ...homesQuery }).toString()}`, seg)
   // The rent block (D2): rentals, in HCMC, on the marketplace. Otherwise, or on a miss, the plain link.
   // Started before the title localisation so a cold snapshot read overlaps it (review).
@@ -528,7 +537,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
         {/* Map and bedrooms at the top (rentals-03), scoped to this page. Filters rides the sort strip's end below, as on /c
             (2026-11-06 audit: on a phone Filters, Map and the bedroom chips took two rows over the grid); the row keeps it only
             where there is no strip to carry it (`sortable` is off at one listing). */}
-        <DistrictFilterRow categorySlug={cat.slug} area={area} homesOnly={!!homes} lang={lang} filters={listedTotal <= 1} />
+        <DistrictFilterRow categorySlug={cat.slug} area={area} homesOnly={!!homes} lang={lang} filters={listedTotal <= 1} phoneStrip={phoneStrip} />
         {otherDistricts.length > 0 && (
           <AreaChipsRow>
             <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-ink-4"><Tr text="By area:" /></span>
@@ -573,6 +582,15 @@ export default async function CategoryDistrictPage({ params }: Props) {
             // The strip's Filters as the browse chip, as on /c ((index)/page.tsx; owner, 2026-10-18: the home's sort pill + Filters
             // chip), scoped like the row above it: the district, and homes while the grid is homes only. Drawn only with the strip.
             stripEnd={<CategoryFiltersLink slug={cat.slug} query={{ ...area, ...homesQuery }} className={cn(PILL_BOX, PILL_REST, 'py-0 hover:no-underline')} />}
+            phoneOneRow={phoneStrip ? {
+              lead: (
+                <>
+                  <CategoryFiltersLink slug={cat.slug} query={{ ...area, ...homesQuery }} className={cn(PILL_BOX, PILL_REST, 'py-0 hover:no-underline')} glyphClassName="size-4.5" />
+                  <RentalPriceLinks query={{ ...area, ...homesQuery }} bands={priceBands} />
+                </>
+              ),
+              chips: <DistrictStripChips area={area} lang={lang} />,
+            } : undefined}
             // Pinned under the header, as on /c (UI climb 2026-11-09).
             pinStrip
             serverScope={{

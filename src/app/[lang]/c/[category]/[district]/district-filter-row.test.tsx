@@ -25,7 +25,8 @@ vi.mock('@/lib/lang-pinned', async (importOriginal) => {
   return { ...m, localizedHref: (href: string, variant: string) => m.localizedHref(href, variant, { live: m.VI_PREFIX_PATHS, retired: [] }) }
 })
 
-import { DistrictFilterRow } from './district-filter-row'
+import { RentalPriceLinks } from '@/components/marketplace/rental-price-chips'
+import { DistrictFilterRow, DistrictStripChips } from './district-filter-row'
 
 afterEach(() => { cleanup(); LANG = 'vi' })
 const params = (a: HTMLElement) => {
@@ -89,5 +90,27 @@ describe('DistrictFilterRow — the hub\'s way into the explorer, at the top', (
   it('…and renders nothing at all where neither is left (a teachers district page)', () => {
     const { container } = render(<DistrictFilterRow categorySlug="teachers" area={{ district: 'd7' }} homesOnly={false} lang="en" filters={false} />)
     expect(container.firstChild).toBeNull()
+  })
+})
+
+describe('a homes page on a phone: the row rides the sort strip (owner, 2026-12-23, hub question 60)', () => {
+  it('the row starts at sm, and its strip chips open the same pages', () => {
+    const { container } = render(<DistrictFilterRow categorySlug="rentals" area={{ district: 'd7' }} homesOnly lang="vi" filters={false} phoneStrip />)
+    expect((container.firstChild as HTMLElement).className).toContain('max-sm:hidden')
+    const row = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
+    cleanup()
+    render(<DistrictStripChips area={{ district: 'd7' }} lang="vi" />)
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(row)
+    expect(within(screen.getByRole('group', { name: 'Căn hộ:' })).getAllByRole('link')).toHaveLength(3)
+    for (const a of screen.getAllByRole('link')) expect(a.getAttribute('rel')).toBe('nofollow')
+  })
+
+  it('⛔ the prices keep the place, and only the ranges it has homes at', () => {
+    LANG = 'en'
+    render(<RentalPriceLinks query={{ district: 'd7', homes: '1' }} bands={['5000000-10000000', '20000000-']} />)
+    expect(screen.getAllByRole('link').map((a) => [a.textContent, params(a).q])).toEqual([
+      ['5–10M', { category: 'rentals', district: 'd7', homes: '1', priceMin: '5000000', priceMax: '10000000' }],
+      ['20M+', { category: 'rentals', district: 'd7', homes: '1', priceMin: '20000000' }],
+    ])
   })
 })

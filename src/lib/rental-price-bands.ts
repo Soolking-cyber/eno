@@ -21,6 +21,16 @@ export const RENTAL_PRICE_BANDS: readonly RentalPriceBand[] = [
 /** The explorer's own "min-max" price string for a band; an open end is empty. */
 export const bandRange = (b: Pick<RentalPriceBand, 'min' | 'max'>): string => `${b.min ?? ''}-${b.max ?? ''}`
 
+/**
+ * The buttons a DISTRICT or CITY page draws (owner, 2026-12-23, hub question 60): only the bands with a home in them there, read as
+ * the feed reads the link (both ends inclusive, feed-query.ts). ⛔ A price that leads to an empty list gets no button (Hoc Mon has
+ * nothing over 5M), and a single band left would narrow nothing, so then there are none.
+ */
+export function liveRentalBands(prices: readonly { price: number; count: number }[]): string[] {
+  const live = RENTAL_PRICE_BANDS.filter((b) => prices.some((p) => p.count > 0 && p.price >= (b.min ?? 0) && p.price <= (b.max ?? Infinity)))
+  return live.length > 1 ? live.map(bandRange) : []
+}
+
 /** The band as the explorer's address keys (explorer-url.ts). */
 export const bandParams = (b: Pick<RentalPriceBand, 'min' | 'max'>): Record<string, string> => ({
   ...(b.min ? { priceMin: String(b.min) } : {}),

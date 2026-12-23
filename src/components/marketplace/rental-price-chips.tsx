@@ -13,11 +13,12 @@ const CHIP = cn(PILL_BOX, 'inline-flex shrink-0 items-center whitespace-nowrap p
 
 /**
  * /c/rentals' price buttons (owner, 2026-12-23, hub question 57; src/lib/rental-price-bands.ts): links into the explorer with the
- * page's own scope (`query`: `homes=1`) and the price. rel="nofollow" and no prefetch for the reasons in category-filters-link.tsx.
+ * page's own scope (`query`: `homes=1`, and on a district or city page its place) and the price. `bands` keeps only those ranges
+ * (rental-price-bands.ts liveRentalBands; hub question 60). rel="nofollow" and no prefetch for the reasons in category-filters-link.tsx.
  */
-export function RentalPriceLinks({ query }: { query?: Record<string, string> }) {
+export function RentalPriceLinks({ query, bands }: { query?: Record<string, string>; bands?: readonly string[] }) {
   const { tr, lang } = useLanguage()
-  return RENTAL_PRICE_BANDS.map((b) => (
+  return RENTAL_PRICE_BANDS.filter((b) => !bands || bands.includes(bandRange(b))).map((b) => (
     <Link
       key={bandRange(b)}
       href={localizedHref(`/?${new URLSearchParams({ category: 'rentals', ...query, ...bandParams(b) }).toString()}`, lang)}
