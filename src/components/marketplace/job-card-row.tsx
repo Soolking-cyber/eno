@@ -42,8 +42,8 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
  * ⛔ A JOB IS ONE CARD (owner-approved 2026-11-14, cook r06 jobs — /c/jobs below sm and the two rails under a job page on a phone;
  * mock cook/final/jobs.css, stills cook/compare/r06/jobs__jobs.jpg). It REVERSES there batch 78's "A JOB ROW IS TEXT BETWEEN
  * HAIRLINES … THE LIST IS RULED" (owner 2026-11-12; canon §3b "lines, not boxes"): every job a white card with a 1px line-strong
- * border and 16px corners, 8px apart (JOB_CARD_LIST), Indeed's list. The explorer's /?category=jobs rows are not this
- * component: they keep CompactListingRow and the ruled list (listings-explorer.tsx).
+ * border and 16px corners, 8px apart (JOB_CARD_LIST), Indeed's list. The explorer's /?category=jobs rows on a PHONE are
+ * not this component: they keep CompactListingRow and the ruled list (listings-explorer.tsx; from `sm` it draws this, `jobCards`).
  * What batch 78 and b54 decided and this keeps, word for word (compact-listing-row.tsx has the record):
  *   · NO TILE: no thumbnail, no initials, no glyph. The role is the strongest line.
  *   · ONE MEANING OF "LINKED" — the flag. The slot prints the EMPLOYER of a no-pay linked job (`jobMeta`) and the title then

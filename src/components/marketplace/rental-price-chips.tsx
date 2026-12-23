@@ -32,7 +32,7 @@ export function RentalPriceLinks({ query, bands }: { query?: Record<string, stri
 }
 
 /** The same buttons on the explorer's rentals list, where they land: pressed is the applied price, pressed again takes it off. */
-export function RentalPriceToggles({ value, onChange }: { value: string; onChange: (range: string) => void }) {
+export function RentalPriceToggles({ value, onChange, className }: { value: string; onChange: (range: string) => void; className?: string }) {
   const { tr } = useLanguage()
   return RENTAL_PRICE_BANDS.map((b) => {
     const range = bandRange(b)
@@ -45,7 +45,7 @@ export function RentalPriceToggles({ value, onChange }: { value: string; onChang
         size="none"
         aria-pressed={on}
         onClick={() => { hapticSelection(); onChange(on ? 'all' : range) }}
-        className={cn(CHIP, 'cursor-pointer sm:hidden', on ? PILL_ON : PILL_REST)}
+        className={cn(CHIP, 'cursor-pointer', on ? PILL_ON : PILL_REST, className)}
       >
         {b.label(tr)}
       </Button>

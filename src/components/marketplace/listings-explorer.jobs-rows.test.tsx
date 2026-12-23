@@ -3,8 +3,8 @@
  * ⛔ JOBS READ AS ROWS ON A PHONE (owner, 2026-11-10: "1-6 1 by one go", item 2 of the decision scorecard), through the REAL
  * explorer (the listings-explorer.history.test.tsx harness: a fake /api/listings, the heavy children stubbed).
  *
- * Below `sm`, the Jobs category draws its default view as the list; every other feed, every wider screen and an asked-for
- * grid keep the cards. What is pinned here is the part a screenshot cannot hold: the presentation follows the rows ON
+ * The Jobs category draws its default view as the list: ruled rows below `sm`, text cards from there up (owner, 2026-12-23).
+ * Every other feed and an asked-for grid keep the cards. What is pinned here is the part a screenshot cannot hold: the presentation follows the rows ON
  * SCREEN, so a category change never re-lays the previous feed's rows in the next feed's shape for a commit.
  */
 import React from 'react'
@@ -53,6 +53,7 @@ vi.mock('./listing-card', () => ({
 }))
 // The explorer preloads the row's chunk when a list is coming; here that must not evaluate the real row.
 vi.mock('./compact-listing-row', () => ({ CompactListingRow: () => null }))
+vi.mock('./job-card-row', () => ({ JobCardRow: () => null }))
 vi.mock('./category-rail', () => ({ CategoryRail: () => null }))
 vi.mock('./capture-card', () => ({ CaptureCard: () => <div data-testid="capture" /> }))
 vi.mock('./brand-rail', () => ({ BrandRail: () => null }))
@@ -64,6 +65,7 @@ vi.mock('./ai-concierge', () => ({ AISearchButton: () => null }))
 
 import { ListingsExplorer, __resetExplorerCommittedForTests } from './listings-explorer'
 import { JOB_ROWS_RULED } from './compact-listing-row-skeleton'
+import { JOB_CARD_GRID } from './job-card-row-skeleton'
 
 // ─── A fake /api/listings ────────────────────────────────────────────────────────────────────────
 const row = (id: string, category: string, extra: Record<string, unknown> = {}): SerializedListingCard =>
@@ -190,11 +192,26 @@ describe('Jobs read as rows on a phone (owner, 2026-11-10: item 2)', () => {
     expect(screen.queryAllByTestId('capture')).toHaveLength(0)
   })
 
-  it('a wider screen on the same address draws the cards it always did', async () => {
+  it.each(['/?category=jobs', '/?category=jobs&view=compact'])('a wider screen draws text cards two abreast at %s (owner, 2026-12-23)', async (url) => {
     phone = false
-    mountAt('/?category=jobs')
-    await waitFor(() => expect(cardIds()).toEqual(JOBS.slice(0, 12).map((j) => j.id)))
+    mountAt(url)
+    await waitFor(() => expect(rowIds()).toEqual(JOBS.slice(0, 12).map((j) => j.id)))
+    expect(cardIds()).toEqual([])
+    const list = screen.getAllByTestId('row')[0].closest('[data-feed-card]')!.parentElement!
+    expect(list.className).toBe(JOB_CARD_GRID)
+  })
+
+  it('⛔ a wider screen, into and out of Jobs: neither feed is ever drawn in the other\'s shape', async () => {
+    phone = false
+    mountAt('/?category=rentals')
+    await waitFor(() => expect(cardIds()[0]).toBe('rent-0'))
+    watchShapes()
+    await go('/?category=jobs')
+    await waitFor(() => expect(rowIds()[0]).toBe('job-0'))
+    await go('/?category=rentals')
+    await waitFor(() => expect(cardIds()[0]).toBe('rent-0'))
     expect(rowIds()).toEqual([])
+    expect(wrong).toEqual([])
   })
 
   it('every other category on a phone keeps its cards', async () => {
@@ -210,7 +227,7 @@ describe('Jobs read as rows on a phone (owner, 2026-11-10: item 2)', () => {
     await waitFor(() => expect(new URLSearchParams(window.location.search).get('view')).toBe('grid'))
   })
 
-  it('`view=grid` is written for Jobs on a phone only: on rentals, and on a wide screen, the address drops it as before', async () => {
+  it('`view=grid` is written for Jobs only, at every width: on rentals the address drops it as before', async () => {
     const rentals = mountAt('/?category=rentals&view=grid')
     await waitFor(() => expect(cardIds()[0]).toBe('rent-0'))
     await waitFor(() => expect(new URLSearchParams(window.location.search).get('view')).toBeNull())
@@ -218,7 +235,8 @@ describe('Jobs read as rows on a phone (owner, 2026-11-10: item 2)', () => {
     phone = false
     mountAt('/?category=jobs&view=grid')
     await waitFor(() => expect(cardIds()[0]).toBe('job-0'))
-    await waitFor(() => expect(new URLSearchParams(window.location.search).get('view')).toBeNull())
+    expect(rowIds()).toEqual([])
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get('view')).toBe('grid'))
   })
 
   it('⛔ an address that names a view is obeyed even when a video-return marker is waiting (the `else` stays with its `if`)', async () => {
@@ -254,5 +272,29 @@ describe('Jobs read as rows on a phone (owner, 2026-11-10: item 2)', () => {
     await waitFor(() => expect(cardIds()[0]).toBe('rent-0'))
     expect(rowIds()).toEqual([])
     expect(wrong).toEqual([])
+  })
+})
+
+describe("Rentals' price buttons on a computer (owner, 2026-12-23): in the results row, beside the view control", () => {
+  it('one press applies the price and narrows to homes; a second takes the price off and leaves Homes on; no other feed has them', async () => {
+    phone = false
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(min-width: 40rem)', media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false }))
+    mountAt('/?category=rentals')
+    await waitFor(() => expect(cardIds()[0]).toBe('rent-0'))
+    const button = () => screen.getByRole('button', { name: 'Under 5M' })
+    expect(button().closest('[data-view-cluster]')).not.toBeNull()
+    expect(button().getAttribute('aria-pressed')).toBe('false')
+    await act(async () => { button().click() })
+    await waitFor(() => expect(button().getAttribute('aria-pressed')).toBe('true'))
+    await waitFor(() => {
+      const q = new URLSearchParams(window.location.search)
+      expect([q.get('priceMax'), q.get('homes')]).toEqual(['5000000', '1'])
+    })
+    await act(async () => { button().click() })
+    // Homes stays: a filter of its own, named in the results row.
+    await waitFor(() => expect(window.location.search).toBe('?category=rentals&homes=1'))
+    await go('/?category=jobs')
+    await waitFor(() => expect(rowIds()[0]).toBe('job-0'))
+    expect(screen.queryByRole('button', { name: 'Under 5M' })).toBeNull()
   })
 })

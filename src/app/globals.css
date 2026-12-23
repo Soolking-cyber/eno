@@ -4861,6 +4861,12 @@ html[data-has-recents] .recents-row {
 .feed-grid > *:nth-child(-n + 12)[data-feed-card] {
   content-visibility: visible;
 }
+/* ⛔ THE LIST VIEW'S ROWS ARE NOT CARDS (2026-12-23): at a photo card's guess (371px for an ~82px row) the first frame drew
+   everything under them, the ad row first, hundreds of pixels too low, and the next frame pulled it up (0.07–0.17 of layout
+   shift on every list view). So: a row's own guess, and page one (twelve rows, the ad row between them) drawn at once. */
+[data-feed-list] > [data-feed-card] { contain-intrinsic-size: auto 82px; }
+[data-feed-list="jobs"] > [data-feed-card] { contain-intrinsic-size: auto 118px; }
+[data-feed-list] > [data-feed-card]:nth-child(-n + 13) { content-visibility: visible; }
 
 /* ⛔ THE HOME PAGE'S PHONE LANES NEVER PAINT ON A LINK THAT WILL HIDE THEM (owner-approved 2026-11-14, cook r04 home-b "lanes
    as rails"; listings-explorer.tsx `data-home-lanes`). Every query string gets the same ISR document, whose phone view now

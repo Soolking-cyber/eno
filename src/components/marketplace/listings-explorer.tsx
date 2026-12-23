@@ -32,6 +32,7 @@ import { isAdCreativeCardData, type AdCreativeCardData } from '@/lib/ads/creativ
 import { CompactListingRowSkeleton, COMPACT_LIST_GRID, JOB_ROWS_RULED } from './compact-listing-row-skeleton'
 import { CaptureCard } from './capture-card'
 import { useIsPhone } from '@/hooks/use-is-phone'
+import { JOB_CARD_GRID, JobCardRowSkeleton } from './job-card-row-skeleton'
 import { preloadable } from '@/lib/preloadable'
 import { useTapGlide } from '@/hooks/use-tap-glide'
 import { setHeaderPinned } from '@/hooks/use-header-pin'
@@ -545,6 +546,13 @@ const CompactListingRow = dynamic(() => compactRowModule.loader().then((m) => m.
   loading: () => <CompactListingRowSkeleton />,
 })
 
+// The Jobs list from `sm` up (`jobCards`): /c/jobs' own card, preloaded like the row above.
+const jobCardModule = preloadable(() => import('./job-card-row'))
+const JobCardRow = dynamic(() => jobCardModule.loader().then((m) => m.JobCardRow), {
+  ssr: false,
+  loading: () => <JobCardRowSkeleton />,
+})
+
 const ListingsMap = dynamic(() => import('./listings-map').then((m) => m.ListingsMap), {
   ssr: false,
   // ⚠️ NO `animate-pulse`, and ink-4 rather than text-body — this is the same placeholder
@@ -956,7 +964,7 @@ export function ListingsExplorer({
   // See DEFAULT_VIEW for why this is 'grid' and not 'compact'. The compact row is one tap away
   // on the view toggles, and ?view=compact still deep-links straight to it.
   const [viewState, setViewMode] = useState<ViewMode>(urlInit?.view ?? DEFAULT_VIEW)
-  /** The reader ASKED for the grid (the view control, or `?view=grid`). It matters in one place: Jobs on a phone, whose
+  /** The reader ASKED for the grid (the view control, or `?view=grid`). It matters in one place: Jobs, whose
    *  unasked default is the list (`jobsRows`, beside `gridListings`). Everywhere else grid is the default and this is unread. */
   const [gridAsked, setGridAsked] = useState(urlInit?.view === 'grid')
   /**
@@ -1326,18 +1334,22 @@ export function ListingsExplorer({
    *     very array last drawn as rows, so a new answer, even one that is all jobs, starts as the cards its feed uses).
    * ⚠️ `useIsPhone` is false on the server and through hydration, so the hydrating render is the server's; a client
    * mount reads the real width at once.
+   * ⛔ …AND FROM `sm` UP SINCE 2026-12-23 (owner-approved, after hub question 62): the same rule, drawn as /c/jobs draws it, text
+   * cards two abreast from md (`jobCards`, JobCardRow in JOB_CARD_GRID), for the unasked default and for the list asked for, so
+   * the view control has one list there. A phone keeps the ruled rows; a storefront from `sm` keeps its cards and its list.
    */
   const phone = useIsPhone()
   const jobsRowsDrawnRef = useRef<SerializedListingCard[] | null>(null)
   const jobsOnScreen = activeCategory === 'jobs'
     ? gridListings.length === 0 || gridListings.every((l) => l.category?.slug === 'jobs')
     : jobsRowsDrawnRef.current === gridListings
-  const jobsRows = phone && viewMode === 'grid' && !gridAsked && jobsOnScreen
-  useEffect(() => { jobsRowsDrawnRef.current = jobsRows ? gridListings : null })
+  const jobsRows = (phone || !sellerId) && viewMode === 'grid' && !gridAsked && jobsOnScreen
+  const jobCards = !phone && !sellerId && jobsOnScreen && (jobsRows || viewMode === 'compact')
+  useEffect(() => { jobsRowsDrawnRef.current = jobsRows || jobCards ? gridListings : null })
   /** `/?category=teachers`: every cell is a teacher card, so the first page's and Show-more's placeholders reserve its proof
    *  line (listing-card-skeleton.tsx `teacher`, batch 80). Every other feed keeps the plain skeleton, byte for byte. */
   const teacherCells = activeCategory === TEACHERS_CATEGORY_SLUG
-  /** The presentation on screen: `viewMode`, except that Jobs on a phone draws its default as the list. */
+  /** The presentation on screen: `viewMode`, except that Jobs draws its default as the list. */
   const shownView: ViewMode = jobsRows ? 'compact' : viewMode
   /**
    * The creative ad draws as ONE card before the grid's rows: the grid view of the marketplace only (never a storefront, the
@@ -1415,10 +1427,11 @@ export function ListingsExplorer({
     : rentalsWideDrawnRef.current === gridListings
   const rentalsWide = !sellerId && shownView === 'grid' && rentalsOnScreen
   useEffect(() => { rentalsWideDrawnRef.current = rentalsWide ? gridListings : null })
-  // The row's chunk, asked for the moment a list is known to be coming: the list view itself, or Jobs on a phone before its
+  // The row's chunk, asked for the moment a list is known to be coming: the list view itself, or Jobs before its
   // answer has arrived (the request and its 150ms debounce are the head start). See `compactRowModule`.
-  const listComing = viewMode === 'compact' || (phone && activeCategory === 'jobs' && viewMode === 'grid' && !gridAsked)
-  useEffect(() => { if (listComing) compactRowModule.preload().catch(() => {}) }, [listComing])
+  const jobsListComing = activeCategory === 'jobs' && (phone || !sellerId) && (viewMode === 'compact' || (viewMode === 'grid' && !gridAsked))
+  const listComing = jobsListComing ? (phone ? 'row' : 'job') : viewMode === 'compact' ? 'row' : null
+  useEffect(() => { if (listComing) (listComing === 'job' ? jobCardModule : compactRowModule).preload().catch(() => {}) }, [listComing])
   const [page, setPage] = useState(1)
   /**
    * The BUILDING (project) the map has drilled into, or null for the normal feed.
@@ -2604,9 +2617,9 @@ export function ListingsExplorer({
      * URL, like the default sort.
      */
     if (viewMode !== DEFAULT_VIEW) params.set('view', viewMode)
-    // Jobs on a phone: the unasked default there is the list (`jobsRows`), so an asked-for grid is the non-default and is
+    // Jobs: the unasked default there is the list (`jobsRows`), so an asked-for grid is the non-default and is
     // written, or a reload would put the rows back. Nowhere else: grid is the default and stays out of the address.
-    else if (gridAsked && phone && activeCategory === 'jobs') params.set('view', 'grid')
+    else if (gridAsked && (phone || !sellerId) && activeCategory === 'jobs') params.set('view', 'grid')
     else params.delete('view')
 
     /**
@@ -4530,6 +4543,15 @@ export function ListingsExplorer({
   const gridIsSeed = seedMasked && (!urlApplied || awaitingUrlAnswer || gridListings !== shownListings)
   const goodsGrid = goodsLook && !gridIsSeed
   const oneRow = !smUp && collapseLadder && !sellerId
+  /** The rentals list's price buttons (rental-price-chips.tsx): a phone's filter row, a computer's results row. */
+  const rentalPriceButtons = (className: string) => showsRentalBands(activeCategory, activeSubcategory) ? (
+    <RentalPriceToggles
+      className={className}
+      value={activeSubcategory === 'all' && !homesOnly ? 'all' : priceRange}
+      // Homes stays on when the price comes off: it is a filter of its own, named in the results row, and the reader's to remove.
+      onChange={(range) => { commitView(); setPriceRange(range); if (range !== 'all' && activeSubcategory === 'all') setHomesOnly(true) }}
+    />
+  ) : undefined
   /** The chip's words once a rung is picked: the deepest one (the subcategory, the brand, the model). None: "All categories". */
   const scopeLabel = oneRow ? ladderCrumbs[ladderCrumbs.length - 1]?.label : undefined
   /**
@@ -5820,7 +5842,7 @@ export function ListingsExplorer({
               </>
             ) : sellerId ? undefined : <ScopeChipReserve />}
             // The rentals list's price buttons (owner, 2026-12-23, hub question 57), on a phone's one row.
-            phonePrices={oneRow && showsRentalBands(activeCategory, activeSubcategory) ? <RentalPriceToggles value={activeSubcategory === 'all' && !homesOnly ? 'all' : priceRange} onChange={(range) => { commitView(); setPriceRange(range); if (range !== 'all' && activeSubcategory === 'all') setHomesOnly(true) }} /> : undefined}
+            phonePrices={oneRow ? rentalPriceButtons('sm:hidden') : undefined}
             // The applied chips and Clear all, first in the phone's filter row (owner, 2026-11-10; result-line.tsx PhoneFilterChips).
             phoneLead={chipsInStrip ? <PhoneFilterChips filters={resultFilters} appliedCount={appliedChips.length} onClearAll={appliedChips.length > 1 ? () => { commitView(); clearAllFilters() } : undefined} /> : undefined}
             leading={
@@ -6186,6 +6208,9 @@ export function ListingsExplorer({
                   2026-11-15 (build 8), cook r08 rentals — it reverses, for that one toggle, "a phone gets the ONE view pill
                   instead"): the ink pill over the tab bar, riding it (ViewChoices `floatMapAfter`, map-float.ts). The view pick
                   stays, with every view. */}
+              {/* The rentals list's price buttons on a computer (owner-approved 2026-12-23, after hub question 63), as /c/rentals has them
+                  beside Filters from lg. Here, not in the strip: the strip has no room for them under ~1366px. */}
+              {!sellerId && rentalPriceButtons('mr-1 max-lg:hidden')}
               <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} floatMapAfter={rentalsWide ? resultsRowRef : undefined} barsHidden={rentalsWide ? headerHiddenSignal : undefined} />
             </div>
             )}
@@ -6218,6 +6243,10 @@ export function ListingsExplorer({
                 {Array.from({ length: FIRST_PAGE_SIZE }).map((_, i) => (
                   <ListingCardSkeleton key={i} teacher={teacherCells} wide={rentalsWide} look={goodsLook ? 'goods' : undefined} />
                 ))}
+              </div>
+            ) : jobCards ? (
+              <div className={JOB_CARD_GRID}>
+                {Array.from({ length: FIRST_PAGE_SIZE }).map((_, i) => <JobCardRowSkeleton key={i} />)}
               </div>
             ) : (
               <div className={cn(COMPACT_LIST_GRID, jobsOnScreen && JOB_ROWS_RULED)}>
@@ -6749,7 +6778,7 @@ export function ListingsExplorer({
                    <CompactListingRow> is a `ssr:false` dynamic with a geometry-matched
                    skeleton (compact-listing-row-skeleton.tsx) — a replacement needs the same
                    pair or the column collapses and rebounds while the chunk arrives. */
-                <div data-feed-restoring={restoring || undefined} className={cn(COMPACT_LIST_GRID, jobsOnScreen && JOB_ROWS_RULED)}>
+                <div data-feed-list={jobsOnScreen ? 'jobs' : ''} data-feed-restoring={restoring || undefined} className={jobCards ? JOB_CARD_GRID : cn(COMPACT_LIST_GRID, jobsOnScreen && JOB_ROWS_RULED)}>
                   {/* flatMap, as the grid: the native row after every six rows (`listGoogleAds`, listAdAfter) is its own keyed
                       sibling, never inside a row's Fragment (a re-keyed <ins> would be a new ad request). Ten is even, so the
                       two-column list from `lg` stays full above every row. */}
@@ -6757,6 +6786,7 @@ export function ListingsExplorer({
                     <Fragment key={`${gridRun.generation}:${l.id}`}>
                       {/* data-feed-card = the back-nav restore anchor (see the grid above). */}
                       <div data-feed-card={l.id} data-sid={l.sellerId}>
+                        {jobCards ? <JobCardRow listing={l} index={index} onOpen={handleOpen} onPrefetch={prefetchListing} onLocate={locateOnMap} /> : (
                         <CompactListingRow
                           listing={l}
                           index={index}
@@ -6765,11 +6795,12 @@ export function ListingsExplorer({
                           onLocate={locateOnMap}
                           ownShop={!!sellerId}
                         />
+                        )}
                       </div>
                       {/* No partner row in the list either (2026-11-14): on a phone the Partners lane above the feed is shown in
                           every view of the undirected home (the `data-home-lanes` block). */}
                       {/* The guest sign-up row, where the grid has it (after the first page). Only when this list IS the
-                          default presentation (`jobsRows`: Jobs on a phone): there it replaces a grid that carried the row,
+                          default presentation (`jobsRows`: Jobs): there it replaces a grid that carried the row,
                           and a guest must not lose it. The list a reader chose never had it and still does not. */}
                       {index === FIRST_PAGE_SIZE - 1 && jobsRows && <CaptureCard jobs />}
                     </Fragment>,
@@ -6783,7 +6814,7 @@ export function ListingsExplorer({
                   {Array.from({ length: pendingRows }, (_, i) => [
                     <div key={`pending-${i}`} data-feed-skeleton="" aria-hidden="true">
                       {/* Jobs: the tile-less job placeholder (batch 78, commit review) — the list is ruled and its rows have no tile. */}
-                      <CompactListingRowSkeleton job={jobsOnScreen} />
+                      {jobCards ? <JobCardRowSkeleton /> : <CompactListingRowSkeleton job={jobsOnScreen} />}
                     </div>,
                     listGoogleAds && listAdAfter(drawnRows.length + i) !== null
                       ? <div key={`pending-ad-${i}`} data-feed-skeleton-ad="" aria-hidden="true" className={cn('col-span-full', NATIVE_ROW_SLOT)} />

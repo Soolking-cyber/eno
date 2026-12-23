@@ -317,7 +317,9 @@ describe('the stylesheet side', () => {
   it('counts twelve first children of the feed grid again: the partner row left the grid (2026-11-14)', () => {
     expect(CSS).toContain('.feed-grid > *:nth-child(-n + 12) [data-feed-card],')
     expect(CSS).toContain('.feed-grid > *:nth-child(-n + 12)[data-feed-card] {')
-    expect(CSS).not.toContain('nth-child(-n + 13)')
+    expect(CSS).not.toMatch(/\.feed-grid > \*:nth-child\(-n \+ 13\)/)
+    // The LIST view's page one is thirteen children: its twelve rows and the ad row after the sixth.
+    expect(CSS).toContain('[data-feed-list] > [data-feed-card]:nth-child(-n + 13) { content-visibility: visible; }')
   })
 
   it('⛔ the lane has no band chrome (owner-approved 2026-11-14: the 11-10 hairlines are reversed) and shows three whole raised tiles (build 8)', () => {
