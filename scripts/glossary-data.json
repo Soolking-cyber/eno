@@ -87,7 +87,7 @@
    "zh-Hans": "搬家甩卖",
    "ko": "이사 정리",
    "ja": "引っ越しセール",
-   "ru": "Распродажа при переезде",
+   "ru": "Распродажа вещей",
    "km": "លក់ឥវ៉ាន់ផ្លាស់ផ្ទះ",
    "ms": "Jualan Pindah",
    "th": "ขายของย้ายบ้าน",
@@ -2049,6 +2049,27 @@
    "tr": "Rehberlerimizi nasıl hazırlıyoruz",
    "ar": "كيف نُعدّ الأدلة",
    "he": "איך אנחנו מכינים מדריכים"
+  }
+ },
+ {
+  "en": "Most contacted",
+  "context": "sort option (short: it shares one desktop line with the filters)",
+  "translations": {
+   "ru": "Популярные"
+  }
+ },
+ {
+  "en": "Price low → high",
+  "context": "sort option (short: it shares one desktop line with the filters)",
+  "translations": {
+   "ru": "Дешевле"
+  }
+ },
+ {
+  "en": "Price high → low",
+  "context": "sort option (short: it shares one desktop line with the filters)",
+  "translations": {
+   "ru": "Дороже"
   }
  }
 ]

@@ -232,7 +232,7 @@ describe('the strip\'s pills: 36px, tinted, a 44px hit area', () => {
     expect(tokens(reserve)).toEqual(expect.arrayContaining(['min-h-9', 'rounded-full', 'px-3.5', 'border', 'hidden', 'min-[1200px]:flex', 'shrink-0']))
     // The pills keep a line of their own below 1200px (basis-full), and share it only from there.
     const pills = container.querySelector('[data-facet-pills]')!.parentElement!
-    expect(tokens(pills)).toEqual(expect.arrayContaining(['basis-full', 'min-[1200px]:flex-1', 'min-[1200px]:basis-auto']))
+    expect(tokens(pills)).toEqual(expect.arrayContaining(['basis-full', 'min-[1200px]:grow', 'min-[1200px]:shrink-0', 'min-[1200px]:basis-auto']))
     expect(tokens(pills).filter((t) => t.startsWith('lg:'))).toEqual([])
     // The toggle's own slot: last in the sort row, after the tabs, so nothing beside it moves when the toggle replaces it.
     expect(reserve.previousElementSibling?.getAttribute('role')).toBe('tablist')
@@ -345,7 +345,9 @@ describe('on a tablet the strip is always two lines (UI climb 2026-11-10: a cold
   it('the pills take their own line from sm to 1200px, on every feed; only from 1200px may the tabs sit beside them', () => {
     const { container } = render(strip('newest'))
     const lead = container.querySelector('[data-facet-pills]')!.parentElement!
-    expect(lead.className.split(' ')).toEqual(expect.arrayContaining(['basis-full', 'min-[1200px]:flex-1', 'min-[1200px]:basis-auto']))
+    expect(lead.className.split(' ')).toEqual(expect.arrayContaining(['basis-full', 'min-[1200px]:grow', 'min-[1200px]:shrink-0', 'min-[1200px]:basis-auto']))
+    // …and there the bar never wraps: a language with longer words scrolls the tabs instead of dropping the results a line.
+    expect(lead.parentElement!.className.split(' ')).toContain('min-[1200px]:flex-nowrap')
     // ⚠️ an `sm:`/`md:`/`lg:` flex-1/basis-auto would let the home's seed and a category's answer wrap differently again
     // (2026-12-07: from lg it did — cold /?category= links 0.27 at 1060px, the home 0.25–0.28 when Good price came)
     expect(lead.className).not.toMatch(/(^|\s)(sm|md|lg):(flex-1|basis-auto)(\s|$)/)

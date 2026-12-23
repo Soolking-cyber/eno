@@ -523,7 +523,7 @@ export function SortStrip({
           the reservation around FacetBar (listings-explorer.tsx) and FacetBarFallback did not move. */}
       <div
         ref={phoneRowRef}
-        className="flex flex-wrap items-center justify-between gap-x-4 max-sm:-mx-3 max-sm:flex-nowrap max-sm:justify-start max-sm:gap-x-2 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain max-sm:px-3 max-sm:py-1 scrollbar-none"
+        className="flex flex-wrap items-center justify-between gap-x-4 min-[1200px]:flex-nowrap max-sm:-mx-3 max-sm:flex-nowrap max-sm:justify-start max-sm:gap-x-2 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain max-sm:px-3 max-sm:py-1 scrollbar-none"
       >
       {/* ⛔ The goods search's view pick opens the row (owner-approved 2026-11-15 (build 7), cook r07 goods — `phoneView`)… */}
       {phoneView}
@@ -563,9 +563,12 @@ export function SortStrip({
           by side need ~1112px on the home, a search and Electronics (+~15px while the web font is still the fallback), a
           category ≤1002px — so between lg and ~1112 the same seed swap took the strip from two lines to one (cold
           /?category=rentals, jobs, teachers: CLS 0.27 at 1060px; furniture 0.21–0.62), and Good price arriving took the home
-          from one to two (0.25–0.28 at 1024–1100). From 1200px every view and language measured fits on one line, so it may
-          share one line there, and only there. */}
-      {leading ? <div className="min-w-0 basis-full max-sm:shrink-0 max-sm:basis-auto min-[1200px]:flex-1 min-[1200px]:basis-auto">{leading}</div> : null}
+          from one to two (0.25–0.28 at 1024–1100). From 1200px every view fits on one line in English and Vietnamese, so it
+          may share one line there, and only there.
+          ⛔ AND THERE IT NEVER WRAPS (2026-12-23). The page comes in English and swaps to the reader's language after it has painted;
+          longer words took the bar to a second line under every result (Russian: CLS 0.36 at 1440px; Polish, German, Spanish, Tamil,
+          Filipino… at 1200–1366). The pills keep their width and the sort row, already a scroller, gives way. */}
+      {leading ? <div className="min-w-0 basis-full max-sm:shrink-0 max-sm:basis-auto min-[1200px]:shrink-0 min-[1200px]:grow min-[1200px]:basis-auto">{leading}</div> : null}
       {/* ⚠️ THE TABLIST AND THE GOOD-PRICE TOGGLE SHARE ONE FLEX ROW, AND THE WRAPPER IS WHAT KEEPS THEM
           ON ONE LINE. The TabsList is `w-full` on a phone (its own line, see `leading`); as a direct child
           of the wrapping row above, anything after it would wrap onto a third line. Inside this row the

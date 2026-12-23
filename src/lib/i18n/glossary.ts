@@ -72,7 +72,11 @@ export const TR_OVERRIDES: Record<string, Partial<Record<Language, string>>> = {
   // Real estate — NOT object attributes (the ru "Свойства" bug).
   Property: { 'zh-Hans': '房产', ko: '부동산', ja: '不動産', ru: 'Недвижимость', km: 'អចលនទ្រព្យ', ms: 'Hartanah', th: 'อสังหาริมทรัพย์', fr: 'Immobilier', hi: 'प्रॉपर्टी' },
   // Moving SALE — not relocation services.
-  Moving: { 'zh-Hans': '搬家转让', ko: '이사 정리', ja: '引っ越しセール', ru: 'Распродажа при переезде', km: 'លក់ឥវ៉ាន់ផ្លាស់ផ្ទះ', ms: 'Jualan Pindah Rumah', th: 'ขายย้ายบ้าน', fr: 'Déménagement', hi: 'शिफ्टिंग सेल' },
+  Moving: { 'zh-Hans': '搬家转让', ko: '이사 정리', ja: '引っ越しセール', ru: 'Распродажа вещей', km: 'លក់ឥវ៉ាន់ផ្លាស់ផ្ទះ', ms: 'Jualan Pindah Rumah', th: 'ขายย้ายบ้าน', fr: 'Déménagement', hi: 'शिफ्टिंग सेल' },
+  // The sort tabs: the machine's Russian ("Больше всего обращений", "Цена: по возрастанию") cut the desktop bar short (2026-12-23).
+  'Most contacted': { ru: 'Популярные' },
+  'Price low → high': { ru: 'Дешевле' },
+  'Price high → low': { ru: 'Дороже' },
   // Furniture & household goods — not a house.
   Home: { 'zh-Hans': '家居', ko: '가구·인테리어', ja: '家具・インテリア', ru: 'Для дома', km: 'គ្រឿងសង្ហារឹម', ms: 'Perabot & Barangan Rumah', th: 'ของใช้ในบ้าน', fr: 'Maison & Déco', hi: 'घरेलू सामान' },
   Electronics: { 'zh-Hans': '电子产品', ko: '디지털 기기', ja: '家電・スマホ・カメラ', ru: 'Электроника', km: 'គ្រឿងអេឡិចត្រូនិក', ms: 'Elektronik', th: 'อิเล็กทรอนิกส์', fr: 'Électronique', hi: 'इलेक्ट्रॉनिक्स' },
