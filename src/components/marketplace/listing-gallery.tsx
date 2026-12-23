@@ -16,6 +16,7 @@ import { fillBilingual } from './bilingual'
 import { pushBlackStatusBar } from '@/components/native/native-bootstrap'
 import { isMockImageUrl } from '@/lib/listing-image'
 import { autoplayAllowed } from '@/lib/autoplay'
+import { whenVisitorEngaged } from '@/lib/visitor-engaged'
 import { releaseVelocity, rubberBand, SWIPE_FLICK_MIN_PX, SWIPE_FLICK_VELOCITY } from '@/hooks/use-swipe-dismiss'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 
@@ -75,7 +76,8 @@ const PLAIN_FRAME = 'isolate bg-tint dark:bg-background'
 /** The video slide inside the gallery: the first photo is the poster (instant preview,
  *  optimizer-sized — the raw storage URL is ~20× the bytes and becomes the LCP). Autoplays
  *  muted + loops once it's the visible slide (IntersectionObserver → pauses when swiped
- *  away), EXCEPT under reduced-motion/Save-Data/2g where it waits for a tap. Tap toggles
+ *  away) and the visitor has stayed (visitor-engaged.ts, as on the cards), EXCEPT under
+ *  reduced-motion/Save-Data/2g where it waits for a tap. Tap toggles
  *  play/pause (TikTok-conditioned reflex); a mute toggle restores sound. `preload` starts
  *  "none" and flips on first visibility — the mobile carousel and desktop mosaic BOTH mount
  *  (CSS-hidden per breakpoint), and this keeps the hidden twin from fetching anything. */
@@ -93,19 +95,30 @@ function GalleryVideo({ src, poster, alt = '', className, sheet = false }: { src
   const [revealed, setRevealed] = useState(false)
   const visibleAt = useRef<number | null>(null)
   const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Paused by the visitor's own tap: nothing below starts it again.
+  const pausedByTap = useRef(false)
   useEffect(() => {
     const v = ref.current
     if (!v) return
     const canAuto = autoplayAllowed()
     if (!canAuto) setNeedsTap(true)
+    let inView = false
+    let stays = false
+    // ⛔ NOT BEFORE THE VISITOR HAS DONE SOMETHING, as on the cards (card-video.tsx): PageSpeed's phone run of a rental downloaded
+    // its whole 10.5 MB clip beside 1.3 MB of page (2026-12-23), and so did whoever left straight away. The first photo stays
+    // until then; a tap on it plays at once (togglePlay does not wait).
+    const autoplay = () => {
+      // preload flips only for autoplay-eligible viewers — Save-Data/2g/reduced-motion
+      // users must not buffer video bytes until THEY tap play (togglePlay sets engaged).
+      if (inView && stays && canAuto && !pausedByTap.current) { setEngaged(true); v.play().catch(() => {}); setPaused(false) }
+    }
     const obs = new IntersectionObserver(
       (entries) => {
         const e = entries[entries.length - 1] // queued entries: only the last reflects reality
-        if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        inView = e.isIntersecting && e.intersectionRatio >= 0.5
+        if (inView) {
           visibleAt.current ??= Date.now()
-          // preload flips only for autoplay-eligible viewers — Save-Data/2g/reduced-motion
-          // users must not buffer video bytes until THEY tap play (togglePlay sets engaged).
-          if (canAuto) { setEngaged(true); v.play().catch(() => {}); setPaused(false) }
+          autoplay()
         } else {
           v.pause()
         }
@@ -113,7 +126,8 @@ function GalleryVideo({ src, poster, alt = '', className, sheet = false }: { src
       { threshold: [0.5] },
     )
     obs.observe(v)
-    return () => { obs.disconnect(); if (revealTimer.current) clearTimeout(revealTimer.current) }
+    const stopWaiting = whenVisitorEngaged(() => { stays = true; autoplay() })
+    return () => { stopWaiting(); obs.disconnect(); if (revealTimer.current) clearTimeout(revealTimer.current) }
   }, [])
   useEffect(() => { if (ref.current) ref.current.muted = muted }, [muted])
   const onPlaying = () => {
@@ -126,8 +140,9 @@ function GalleryVideo({ src, poster, alt = '', className, sheet = false }: { src
     if (!v) return
     setNeedsTap(false)
     setEngaged(true) // an explicit tap is consent to buffer, even for gated viewers
-    if (v.paused) { v.play().catch(() => {}); setPaused(false) }
-    else { v.pause(); setPaused(true) }
+    // While the photo still covers a clip that is loading, a tap asks for the video, never for a pause.
+    if (v.paused || !revealed) { pausedByTap.current = false; v.play().catch(() => {}); setPaused(false) }
+    else { pausedByTap.current = true; v.pause(); setPaused(true) }
   }
   const showPlayGlyph = needsTap || paused
   return (
