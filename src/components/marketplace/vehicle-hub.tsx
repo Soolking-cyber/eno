@@ -265,6 +265,9 @@ function provenance(data: VehicleHubData, lang: Lang): ArticleSection {
   }
 }
 
+/** The licence rule both hubs state, sourced there (UN treaty record, Law 36/2024 Article 57). */
+const IDP_GUIDE = { en: '/guides/international-driving-permit-vietnam', vi: '/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam' } as const
+
 function carSections(data: VehicleHubData, lang: Lang): ArticleSection[] {
   const c = Object.fromEntries(data.cohorts.map((x) => [x.key, x.summary]))
   const per = lang === 'vi' ? 'ngày' : 'day'
@@ -351,12 +354,18 @@ function carSections(data: VehicleHubData, lang: Lang): ArticleSection[] {
           <P>
             {hubBooking(hubCopy(data, lang))}
           </P>
-          <P>
-            {vi
-              ? 'Giấy phép lái xe được chấp nhận tùy quốc tịch và loại giấy phép bạn có. Hãy hỏi rõ bên cho thuê trước khi đặt.'
-              : 'Which driving licence is accepted depends on your nationality and the licence you hold. Ask the rental company before you book.'}
-          </P>
         </>
+      ),
+    },
+    {
+      id: vi ? 'giay-to-tu-lai' : 'can-foreigners-rent',
+      title: vi ? 'Thuê xe tự lái cần bằng lái gì' : 'Can foreigners rent a car in Ho Chi Minh City?',
+      body: (
+        <P>
+          {vi
+            ? <>Người Việt cần giấy phép lái xe ô tô còn hạn. Người nước ngoài cần bằng lái Việt Nam, hoặc <HereLink href={IDP_GUIDE.vi}>bằng lái quốc tế theo Công ước Viên 1968</HereLink> kèm bằng gốc; bằng quốc tế của Mỹ, Canada, Úc, Nhật và Ấn Độ không thuộc diện này. Không có bằng hợp lệ thì chọn <HereLink href="/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm">xe có tài xế</HereLink>.</>
+            : <>Yes. To drive yourself you need a Vietnamese licence, or <HereLink href={IDP_GUIDE.en}>an international permit under the 1968 Vienna Convention</HereLink> with your home licence. Permits from the US, Canada, Australia, Japan and India do not count. Without a valid licence, hire <HereLink href="/guides/car-rental-with-driver-ho-chi-minh-city">a car with a driver</HereLink>.</>}
+        </P>
       ),
     },
     provenance(data, lang),
@@ -481,12 +490,25 @@ function bikeSections(data: VehicleHubData, lang: Lang): ArticleSection[] {
           <P>
             {hubBooking(hubCopy(data, lang))}
           </P>
-          <P>
-            {vi
-              ? 'Giấy phép lái xe được chấp nhận tùy quốc tịch, loại giấy phép và dung tích xe. Hãy hỏi rõ cửa hàng trước khi thuê.'
-              : 'Which licence is accepted depends on your nationality, the licence you hold and the size of the bike. Ask the shop before you rent.'}
-          </P>
         </>
+      ),
+    },
+    {
+      id: vi ? 'giay-to-tien-coc' : 'licence-and-deposit',
+      title: vi ? 'Thuê xe máy cần giấy tờ gì, đặt cọc bao nhiêu' : 'Licence and deposit: what you need to rent a motorbike',
+      body: (
+        <Ul>
+          <li>
+            {vi
+              ? <>Bằng lái: hạng A1 cấp từ năm 2025 cho xe đến 125 cc, xe lớn hơn cần hạng A; bằng A1 cấp trước đó vẫn đi được xe dưới 175 cc. Người nước ngoài dùng được <HereLink href={IDP_GUIDE.vi}>bằng lái quốc tế theo Công ước Viên 1968</HereLink> có hạng xe máy, kèm bằng gốc; bằng quốc tế của Mỹ, Canada, Úc, Nhật và Ấn Độ không thuộc diện này.</>
+              : <>Licence: a class A1 issued since 2025 covers a bike up to 125 cc, and anything bigger needs class A; an older A1 still covers bikes under 175 cc. Foreigners can ride on <HereLink href={IDP_GUIDE.en}>an international permit under the 1968 Vienna Convention</HereLink> that covers motorbikes, with their home licence. Permits from the US, Canada, Australia, Japan and India do not count.</>}
+          </li>
+          <li>
+            {vi
+              ? <>Tiền cọc: luật không ấn định, mỗi cửa hàng tự đặt. <HereLink href="/huong-dan/thue-xe-may-sai-gon-kinh-nghiem">Đặt cọc bằng tiền, không để lại căn cước</HereLink>: luật cấm giữ thẻ căn cước trái quy định.</>
+              : <>Deposit: no law sets it, so each shop decides. <HereLink href="/guides/renting-a-motorbike-in-ho-chi-minh-city">Leave cash rather than your passport</HereLink>.</>}
+          </li>
+        </Ul>
       ),
     },
     provenance(data, lang),

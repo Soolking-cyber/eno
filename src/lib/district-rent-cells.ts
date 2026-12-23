@@ -1,4 +1,4 @@
-import { APARTMENT_BANDS, MIN_CELL_N, type ApartmentBand, type DistrictRow, type RentType, type Stats } from '@/lib/rent-index'
+import { APARTMENT_BANDS, MIN_CELL_N, type ApartmentBand, type DistrictRow, type RentIndex, type RentType, type Stats } from '@/lib/rent-index'
 
 /**
  * THE FIGURES A RENTALS DISTRICT PAGE PRINTS FROM THE RENT INDEX (SEO wave B, D2) — pure, and the one
@@ -32,4 +32,29 @@ export function publishableCells(row: Pick<DistrictRow, 'cells' | 'bands'>): Ren
     if (publishes(s)) out.push({ kind: t, median: s.median, n: s.n })
   }
   return out
+}
+
+export type CityRentRow = { slug: string; place: { en: string; vi: string }; studio: number | null; br1: number | null; br2: number | null }
+
+/** The longest table the city page draws, its first line (the whole city) aside; every other district is on the index. */
+export const CITY_RENT_DISTRICTS = 12
+
+/**
+ * The city page's lines (district-rent.tsx CityRent): the whole city (slug ''), then the districts with most homes that publish a
+ * studio, 1- or 2-bedroom median. ⚠️ Never the Thu Duc City row: it counts District 2 and District 9 again (`partOf`), and those
+ * two are the names people search for.
+ */
+export function cityRentRows(index: Pick<RentIndex, 'cityBands' | 'districts'>): CityRentRow[] {
+  const line = (slug: string, place: CityRentRow['place'], bands: DistrictRow['bands']): CityRentRow => {
+    const m = (s: Stats) => (publishes(s) ? s.median : null)
+    return { slug, place, studio: m(bands.studio), br1: m(bands.br1), br2: m(bands.br2) }
+  }
+  const umbrellas = new Set(index.districts.flatMap((d) => (d.partOf ? [d.partOf] : [])))
+  const districts = index.districts
+    .filter((d) => !umbrellas.has(d.slug))
+    .toSorted((a, b) => b.total - a.total)
+    .map((d) => line(d.slug, { en: d.nameEn, vi: d.name }, d.bands))
+    .filter((r) => r.studio !== null || r.br1 !== null || r.br2 !== null)
+    .slice(0, CITY_RENT_DISTRICTS)
+  return [line('', { en: 'Ho Chi Minh City', vi: 'TP.HCM' }, index.cityBands), ...districts]
 }

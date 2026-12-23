@@ -103,7 +103,7 @@ describe('/c/<category>/<district> status contract', () => {
   it('renders the rent block under its three conditions, and a miss retries instead of throwing', () => {
     const src = readFileSync(join(APP, 'c/[category]/[district]/page.tsx'), 'utf8')
     expect(src).toMatch(/const rentP = rentals && data\.inHcmc && !IS_SERVICES \? districtRent\(district\) : Promise\.resolve\(null\)/)
-    const fn = src.slice(src.indexOf('async function districtRent('), src.indexOf('export default async function'))
+    const fn = src.slice(src.indexOf('async function rentSnapshot('), src.indexOf('export default async function'))
     expect(fn).toMatch(/Promise\.race\(\[loadRentIndex\(\), timeout\]\)\.catch\(\(\) => null\)/)
     expect(fn).toMatch(/if \(!lookup \|\| !lookup\.known\) \{\s*await rentIndexRetrySoon\(\)\.catch\(\(\) => \{\}\)\s*return null/)
     expect(fn).toMatch(/publishableCells\(row\)/)

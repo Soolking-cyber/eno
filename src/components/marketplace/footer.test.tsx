@@ -292,6 +292,8 @@ describe('Footer links', () => {
     // not <h3> tags since 2026-11-26 (ui/disclosure: the footer added 5 document headings to every page's count).
     expect([...headers].every((h) => h.getAttribute('role') === 'heading' && h.getAttribute('aria-level') === '3')).toBe(true)
     for (const href of ['/c/rentals', '/help', '/about', '/post', '/hcmc-rent-index']) expect(hrefs).toContain(href)
+    // "Apartments for rent in Ho Chi Minh City" is the city's page, not the whole country's (2026-12-23).
+    expect(hrefs).toContain('/c/rentals/ho-chi-minh-city')
     for (const p of panels) expect(p.querySelectorAll('a').length, p.textContent ?? '').toBeGreaterThan(0)
     // ⛔ Never `hidden` (Seobility crawl 7, 2026-11-25: it skipped every link under hidden / until-found): a phone collapses a
     // closed group by CSS alone (ui/disclosure `collapse="below-sm"`).

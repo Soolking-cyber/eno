@@ -5,9 +5,10 @@ import { useLanguage } from '@/context/language-context'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { formatCalendarDay } from '@/lib/calendar-day'
 import { ArrowRight } from '@/components/ui/icons'
-import { formatMoneyFull, groupVnd } from '@/lib/vnd'
+import { compactVnd, formatMoneyFull, groupVnd } from '@/lib/vnd'
 import { roundForDisplay } from '@/lib/rent-index'
-import type { RentCell, RentCellKind } from '@/lib/district-rent-cells'
+import { localizedHref } from '@/lib/lang-pinned'
+import type { CityRentRow, RentCell, RentCellKind } from '@/lib/district-rent-cells'
 
 /**
  * THE RENT BLOCK ON A RENTALS DISTRICT PAGE (SEO wave B, D2; copy CS-2 D2-1…D2-13, approved
@@ -61,6 +62,59 @@ function OverlapNote({ slug }: { slug: string }) {
       <Bilingual en="Listings labelled {name}." vi="Các tin ghi {name}." values={{ name: lang === 'vi' ? FORMER[slug].vi : FORMER[slug].en }} />{' '}
       {tr('They are also counted in Thu Duc City.', 'Các tin này cũng được tính trong TP Thủ Đức.')}
     </p>
+  )
+}
+
+/**
+ * THE CITY PAGE'S RENTS (owner, 2026-12-23): the same index, one line a district, each name the link to its homes. Google showed
+ * /c/rentals/ho-chi-minh-city 8 times in four weeks with 5,167 homes on it, while its "People also ask" for "apartments for rent ho
+ * chi minh city" is what rent costs. The first line is the whole city. Nothing new is measured here: `median` is null below the
+ * index's own threshold, and the words are the district block's.
+ */
+export function CityRent({ place, rows, asOf, seg }: { place: { en: string; vi: string }; rows: CityRentRow[]; asOf: DistrictRentProps['asOf']; seg: string }) {
+  const { lang, tr } = useLanguage()
+  if (rows.length < 2) return null
+  // Millions, as the price buttons above print them: three full amounts do not fit a phone's line.
+  const money = (n: number | null) => (n === null ? '–' : compactVnd(roundForDisplay(n), lang))
+  return (
+    <section className="mt-6 max-w-3xl border-t border-border pt-4" aria-labelledby="city-rent">
+      <h2 id="city-rent" className="text-base font-bold text-foreground">
+        {/* i18n-invariant: {place} is a place name (PlaceName's rule); the sentence around it translates. */}
+        <Bilingual en="Median asking rent in {place}" vi="Giá thuê chào trung vị tại {place}" values={{ place: lang === 'vi' ? place.vi : place.en }} />
+      </h2>
+      <table className="mt-3 w-full text-sm">
+        <thead>
+          <tr className="text-left text-foreground">
+            <th scope="col" className="pb-2 pr-3 align-bottom font-semibold">{tr('District', 'Quận')}</th>
+            <th scope="col" className="pb-2 pr-3 text-right align-bottom font-semibold">{tr('Studio', 'Studio')}</th>
+            <th scope="col" className="pb-2 pr-3 text-right align-bottom font-semibold">{tr('1 BR', '1 PN')}</th>
+            <th scope="col" className="pb-2 text-right align-bottom font-semibold">{tr('2 BR', '2 PN')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => {
+            const name = lang === 'vi' ? r.place.vi : r.place.en // i18n-invariant: a place name
+            return (
+              <tr key={r.slug || 'city'} className="border-t border-border">
+                <th scope="row" className="py-2 pr-3 text-left align-top font-semibold text-foreground">
+                  {r.slug ? <Link href={localizedHref(`/c/rentals/${r.slug}`, seg)} prefetch={false} className="hover:underline">{name}</Link> : name}
+                </th>
+                {[r.studio, r.br1, r.br2].map((n, i) => <td key={i} className="whitespace-nowrap py-2 pr-3 text-right align-top tabular-nums text-body last:pr-0">{money(n)}</td>)}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      <p className="mt-3 text-xs text-muted-foreground">
+        {tr('Asking prices from live listings, not signed rents.', 'Giá chào từ các tin đang đăng, không phải giá thuê đã ký.')}{' '}
+        <Bilingual en="As of {date}." vi="Số liệu ngày {date}." values={{ date: lang === 'vi' ? asOf.vi : lang === 'en' || !asOf.iso ? asOf.en : formatCalendarDay(asOf.iso, lang) }} />
+      </p>
+      <p className="mt-2 text-sm">
+        <Link href="/hcmc-rent-index" className="inline-flex items-center gap-1 font-semibold text-accent-foreground hover:underline">
+          {tr('How these figures are calculated, and every district', 'Cách tính và số liệu của mọi quận')} <ArrowRight className="h-4 w-4 shrink-0" />
+        </Link>
+      </p>
+    </section>
   )
 }
 

@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { LanguageProvider } from '@/context/language-context'
-import { DistrictRent } from './district-rent'
+import { CityRent, DistrictRent } from './district-rent'
+import { localizedHref } from '@/lib/lang-pinned'
 import type { RentCell } from '@/lib/district-rent-cells'
 
 /** SEO wave B, D2: the rent block — CS-2 D2-1…D2-13 in both languages, the cells it is given, no clock. */
@@ -70,4 +71,31 @@ describe('DistrictRent', () => {
     const src = readFileSync('src/app/[lang]/c/[category]/[district]/district-rent.tsx', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     expect(src).not.toMatch(/\buse\(|new Date|Date\.now|toLocale/)
   })
+})
+
+describe('CityRent', () => {
+  const rows = [
+    { slug: '', place: { en: 'Ho Chi Minh City', vi: 'TP.HCM' }, studio: 5_020_000, br1: 9_300_000, br2: 15_000_000 },
+    { slug: 'd2', place: { en: 'District 2 (Thao Dien)', vi: 'Quận 2 (Thảo Điền)' }, studio: null, br1: 13_000_000, br2: 26_000_000 },
+  ]
+  const draw = (lang: 'en' | 'vi', r = rows) => {
+    const el = document.createElement('div')
+    el.innerHTML = renderToString(<LanguageProvider initialLang={lang} initialViDict={{}}><CityRent place={{ en: 'Ho Chi Minh City', vi: 'TP. Hồ Chí Minh' }} rows={r} asOf={asOf} seg={lang} /></LanguageProvider>)
+    return el
+  }
+  it('each district links its homes, the city line does not, a missing figure is a dash', () => {
+    const el = draw('en')
+    expect(el.querySelector('h2')!.textContent).toBe('Median asking rent in Ho Chi Minh City')
+    expect([...el.querySelectorAll('tbody tr')].map((t) => [...t.children].map((c) => c.textContent))).toEqual([
+      ['Ho Chi Minh City', '5M đ', '9.3M đ', '15M đ'], ['District 2 (Thao Dien)', '–', '13M đ', '26M đ'],
+    ])
+    expect([...el.querySelectorAll('tbody a')].map((a) => a.getAttribute('href'))).toEqual(['/c/rentals/d2'])
+  })
+  it('Vietnamese: its own words, and links through localizedHref', () => {
+    const el = draw('vi')
+    expect(el.querySelector('tbody a')!.getAttribute('href')).toBe(localizedHref('/c/rentals/d2', 'vi'))
+    expect([...el.querySelectorAll('tbody tr')[1].children].map((c) => c.textContent)).toEqual(['Quận 2 (Thảo Điền)', '–', '13 triệu', '26 triệu'])
+    expect(text(el)).toContain('Số liệu ngày 30/9/2026.')
+  })
+  it('no table for the city line alone', () => { expect(draw('en', rows.slice(0, 1)).innerHTML).toBe('') })
 })

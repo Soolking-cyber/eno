@@ -4,10 +4,10 @@ import { liveFolderOf } from '@/lib/lang-pinned'
 import { isRetiredNavCategory } from '@/lib/retired-categories'
 import { loadRentIndex, type RentIndexLookup } from '../../../hcmc-rent-index/load-rent-index'
 import { roundForDisplay } from '@/lib/rent-index'
-import { publishableCells, type RentCell } from '@/lib/district-rent-cells'
+import { cityRentRows, publishableCells, type RentCell } from '@/lib/district-rent-cells'
 import { rentIndexRetrySoon } from '@/lib/rent-index-retry'
 import { formatCalendarDay } from '@/lib/calendar-day'
-import { DistrictRent } from './district-rent'
+import { CityRent, DistrictRent } from './district-rent'
 import { DistrictFilterRow, DistrictStripChips } from './district-filter-row'
 import { RentalPriceLinks } from '@/components/marketplace/rental-price-chips'
 import { liveRentalBands } from '@/lib/rental-price-bands'
@@ -398,7 +398,7 @@ const RENT_INDEX_WAIT_MS = 10_000
  * no block — that is not a failure, so it keeps the day.
  * The date is the snapshot's, formatted here in Ho Chi Minh City time, so the client block has no clock.
  */
-async function districtRent(slug: string): Promise<{ cells: RentCell[]; asOf: { en: string; vi: string; iso: string } } | null> {
+async function rentSnapshot() {
   let timer: ReturnType<typeof setTimeout> | undefined
   const timeout = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), RENT_INDEX_WAIT_MS) })
   // loadRentIndex() already turns a failed read into `known: false`; the catch is the second belt
@@ -409,11 +409,21 @@ async function districtRent(slug: string): Promise<{ cells: RentCell[]; asOf: { 
     await rentIndexRetrySoon().catch(() => {})
     return null
   }
-  const row = lookup.index.districts.find((d) => d.slug === slug)
-  const cells = row ? publishableCells(row) : []
-  if (cells.length === 0) return null
   const at = lookup.index.computedAt
-  return { cells, asOf: { en: formatCalendarDay(at, 'en'), vi: formatCalendarDay(at, 'vi'), iso: at } }
+  return { index: lookup.index, asOf: { en: formatCalendarDay(at, 'en'), vi: formatCalendarDay(at, 'vi'), iso: at } }
+}
+
+async function districtRent(slug: string): Promise<{ cells: RentCell[]; asOf: { en: string; vi: string; iso: string } } | null> {
+  const snapshot = await rentSnapshot()
+  const row = snapshot?.index.districts.find((d) => d.slug === slug)
+  const cells = row ? publishableCells(row) : []
+  return snapshot && cells.length > 0 ? { cells, asOf: snapshot.asOf } : null
+}
+
+/** The Ho Chi Minh City page's table (district-rent.tsx CityRent): the whole city, then its districts. */
+async function cityRent() {
+  const snapshot = await rentSnapshot()
+  return snapshot ? { rows: cityRentRows(snapshot.index), asOf: snapshot.asOf } : null
 }
 
 export default async function CategoryDistrictPage({ params }: Props) {
@@ -444,6 +454,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // The rent block (D2): rentals, in HCMC, on the marketplace. Otherwise, or on a miss, the plain link.
   // Started before the title localisation so a cold snapshot read overlaps it (review).
   const rentP = rentals && data.inHcmc && !IS_SERVICES ? districtRent(district) : Promise.resolve(null)
+  const hcmcPage = rentals && !!cityPage && city?.slug === HCMC_RENTAL_CITY.slug && !IS_SERVICES
+  const cityRentP = hcmcPage && page === 1 ? cityRent() : Promise.resolve(null)
   // The renting guides (src/lib/rental-guide-links.ts, owner 2026-12-21): an HCMC district's own guides first, then the library's.
   // HCMC only — the general guides are HCMC's — on eno.vn and in en|vi (a folder page has no Vietnamese pair to pick).
   const hcmcRentals = rentals && total > 0 && !IS_SERVICES && !liveFolderOf(seg) && (data.inHcmc || (!!cityPage && city?.slug === HCMC_RENTAL_CITY.slug))
@@ -460,7 +472,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
     ? matched
     : await feedPageAfterHead(dealt, listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * DISTRICT_PAGE_SIZE, limit: DISTRICT_PAGE_SIZE }, { teachers: true })
   const listings = await localizeListingTitles(pageRows.map(serializeListingCard), pageTitleLang(seg))
-  const [rent, cityPages] = await Promise.all([rentP, cityPagesP])
+  const [rent, cityPages, cityRents] = await Promise.all([rentP, cityPagesP, cityRentP])
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // All three crumb names follow the page's language, equal to the visible crumbs below (V2; the
   // Vietnamese rendering read Home / Rentals / Quận 1).
@@ -631,8 +643,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
             the snapshot has a figure for this district; the plain link otherwise (and on eno.forum,
             where RentIndexLink renders nothing). */}
         {rentals && data.inHcmc && (rent ? <DistrictRent place={place} slug={district} cells={rent.cells} asOf={rent.asOf} /> : <RentIndexLink />)}
-        {/* The HCMC city page: the index's link (the index is HCMC's, by district; the city page has no row of its own). */}
-        {rentals && cityPage && city?.slug === HCMC_RENTAL_CITY.slug && <RentIndexLink />}
+        {/* The HCMC city page: the index by district (the index is HCMC's), its link when the snapshot is missing. */}
+        {hcmcPage && (cityRents && cityRents.rows.length > 1 ? <CityRent place={place} rows={cityRents.rows} asOf={cityRents.asOf} seg={seg} /> : <RentIndexLink />)}
         {cat.slug !== TEACHERS_CATEGORY_SLUG && total > 0 && <>
           <GridDealsNote className="mt-3 max-w-prose text-sm leading-relaxed text-body" />
           <ReportNote className="mt-2 max-w-prose text-sm leading-relaxed text-body" />

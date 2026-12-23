@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { APARTMENT_BANDS, MIN_CELL_N, RENT_TYPES, type DistrictRow, type Stats } from '@/lib/rent-index'
-import { publishableCells } from './district-rent-cells'
+import { CITY_RENT_DISTRICTS, cityRentRows, publishableCells } from './district-rent-cells'
 
 const empty: Stats = { n: 0, median: null, p25: null, p75: null, nArea: 0, medianPerM2: null }
 const pub = (n: number, median: number): Stats => ({ ...empty, n, median, p25: median, p75: median })
@@ -59,5 +59,23 @@ describe('publishableCells — the one list the district block renders and D3 su
       expect(publishableCells(r).length > 0, `${studio}/${br1}/${house}`).toBe(expected)
       expect(publishableCells(v4Bands).length > 0, `v4 ${apartment}/${house}`).toBe(expected)
     }
+  })
+})
+
+describe('cityRentRows — the Ho Chi Minh City page', () => {
+  const d = (slug: string, total: number, bands: Parameters<typeof row>[1], partOf: string | null = null): DistrictRow => ({ slug, name: `Q ${slug}`, nameEn: `D ${slug}`, partOf, total, ...row({}, bands) })
+  const city = row({}, { studio: pub(900, 5_000_000), br1: pub(900, 9_300_000), br2: pub(900, 15_000_000) }).bands
+  it('the whole city first, then the districts with most homes; the Thu Duc row stays out (it counts District 2 and 9 again)', () => {
+    const rows = cityRentRows({ cityBands: city, districts: [
+      d('d1', 100, { br1: pub(50, 13_000_000) }), d('thu-duc', 900, { br1: pub(300, 11_000_000) }), d('d2', 500, { studio: pub(20, 8_000_000) }, 'thu-duc'),
+      d('can-gio', 700, {}), d('d3', 60, { br2: pub(MIN_CELL_N - 1, 20_000_000), studio: pub(MIN_CELL_N, 7_000_000) }),
+    ] })
+    expect(rows.map((r) => r.slug)).toEqual(['', 'd2', 'd1', 'd3'])
+    expect(rows[0]).toMatchObject({ studio: 5_000_000, br1: 9_300_000, br2: 15_000_000 })
+    expect(rows[3]).toMatchObject({ studio: 7_000_000, br1: null, br2: null })
+  })
+  it('a bounded table', () => {
+    const many = Array.from({ length: 20 }, (_, i) => d(`x${i}`, i, { br1: pub(20, 9_000_000) }))
+    expect(cityRentRows({ cityBands: city, districts: many })).toHaveLength(CITY_RENT_DISTRICTS + 1)
   })
 })

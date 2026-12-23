@@ -304,12 +304,12 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
         ...(IS_SERVICES
           ? []
           : [
-              { label: tr('Apartments for rent in Ho Chi Minh City', 'Căn hộ cho thuê tại TP.HCM'), href: '/c/rentals' },
+              { label: tr('Apartments for rent in Ho Chi Minh City', 'Căn hộ cho thuê tại TP.HCM'), href: '/c/rentals/ho-chi-minh-city' },
               { label: tr('HCMC Rent Index', 'Chỉ số giá thuê nhà TP.HCM'), href: '/hcmc-rent-index' },
               // The HCMC vehicle-hire hubs (vehicle-hub.tsx): a bilingual pair each, so the href follows
               // the language like the iPhone guide below. Marketplace only, for the same reason as above.
               {
-                label: tr('Motorbike rental in Ho Chi Minh City', 'Thuê xe máy TP.HCM'),
+                label: tr('Motorbike rental in Ho Chi Minh City', 'Thuê xe máy Sài Gòn'),
                 href: lang === 'vi' ? '/thue-xe-may-tphcm' : '/motorbike-rental-ho-chi-minh-city',
               },
               {
