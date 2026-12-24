@@ -57,7 +57,8 @@ esac
 STUB
 cat > "$T/bin/curl" <<'STUB'
 #!/usr/bin/env bash
-url=''; for a in "$@"; do case $a in http://*) url=$a;; esac; done
+url=''; secret=''
+for a in "$@"; do case $a in http://*) url=$a;; --config) read -r secret;; esac; done
 case $url in http://127.0.0.1:3003/*) slot=eno-rs-a;; http://127.0.0.1:3013/*) slot=eno-rs-b;; *) exit 64;; esac
 [ -f "$W/slots/$slot" ] || exit 7
 sha=$(cat "$W/slots/$slot")
@@ -66,8 +67,11 @@ case $url in
     [ "$sha" != "$(cat "$W/unready" 2>/dev/null)" ] || exit 22
     [ -e "$W/wrong-build" ] && sha=dev
     echo "{\"ok\":true,\"sha\":\"$sha\",\"failing\":[]}";;
-  */api/rs/healthz) if [ -e "$W/bad-probe" ]; then echo '{"ok":false}'; else echo '{"ok":true}'; fi;;
-  *) printf 404;;
+  # As the guard answers: `-w` prints the status, and only the secret of the env file gets in.
+  */api/rs/*)
+    [ "$secret" = 'header = "x-eno-edge: s3cret"' ] && [ ! -e "$W/other-secret" ] || { [ -e "$W/no-guard" ] && printf 200 || printf 403; exit; }
+    case $url in */healthz) if [ -e "$W/bad-probe" ]; then echo '{"ok":false}'; else echo '{"ok":true}'; fi;; *) printf 404;; esac;;
+  *) exit 64;;
 esac
 STUB
 printf '#!/bin/sh\nexit 0\n' > "$T/bin/sleep"
@@ -79,21 +83,30 @@ open(my $fd, '>&=', $ARGV[1]) or exit 1;
 exit(flock($fd, LOCK_EX | LOCK_NB) ? 0 : 1);
 STUB
 chmod +x "$T"/bin/*
+# eno-route.sh has its own test, with a real nginx (test_route.py). Here: is it called, with the lock, and is its answer believed?
+cat > "$T/route.sh" <<'STUB'
+flock -n "$ENO_ROUTE_LOCK_FD" || exit 1
+echo "route $*" >> "$W/calls"
+[ ! -e "$W/purge-owed" ] || exit 3
+[ ! -e "$W/no-switch" ]
+STUB
 
 fresh(){   # a server on which nothing has been deployed, and a registry with three green builds
   W=$T/$1; export W
   mkdir -p "$W/slots" "$W/state"
-  : > "$W/calls"; : > "$W/env"; : > "$W/local"
+  : > "$W/calls"; echo EDGE_SECRET=s3cret > "$W/env"; : > "$W/local"
   printf '%s\n' "$A" "$B" "$C" > "$W/registry"
   echo "completed success" | tee "$W/ci" > "$W/rust"
   echo "· $1"
 }
 run(){ PATH="$T/bin:$PATH" ENO_DEPLOY_LOCK="$W/lock" ENO_RS_STATE_DIR="$W/state" ENO_RS_ENV_FILE="$W/env" ENO_RS_READY_TRIES=3 \
+  ENO_ROUTE_MAP="$W/map" ENO_ROUTE_SCRIPT="$T/route.sh" \
   bash "$SCRIPT" "$@" > "$W/out" 2>&1; }
 wrong(){ echo "  FAILED: $*"; sed 's/^/    | /' "$W/out"; FAILED=1; }
 accepts(){ run "$@" || wrong "refused: $*"; }
 refuses(){ local why=$1; shift
-  if run "$@"; then wrong "accepted: $*"; elif ! grep -qF -- "$why" "$W/out"; then wrong "refused without saying '$why'"; fi; }
+  CODE=0; run "$@" || CODE=$?
+  if [ "$CODE" = 0 ]; then wrong "accepted: $*"; elif ! grep -qF -- "$why" "$W/out"; then wrong "refused without saying '$why'"; fi; }
 slots(){   # $1 = commit in slot a, $2 = in slot b; '-' = stopped
   local s want have
   for s in a b; do
@@ -170,12 +183,23 @@ touch "$W/wrong-build"; refuses "answers as another build" --expect="$C"; slots 
 touch "$W/bad-probe"; refuses "answers /api/rs/healthz with" --expect="$C"; slots - "$B"; state "$want"; rm "$W/bad-probe"
 accepts --rollback; slots "$A" "$B"; state "$(active a "$A")$(previous b "$B")"
 
-fresh "a failed switch of nginx stops the new slot and keeps the record"
-accepts --expect="$A"
-sed 's/^  ok "nginx is not routed.*/  return 1/' "$SCRIPT" > "$T/rs-hook.sh"; cp "$HERE/rs.compose.yml" "$T/"
-grep -q '^  return 1$' "$T/rs-hook.sh" || wrong "the hook was not replaced"
-real=$SCRIPT; SCRIPT=$T/rs-hook.sh; refuses "nginx was not switched" --expect="$B"; SCRIPT=$real
+fresh "nginx is told the slot once there is a map; a failed switch stops the new slot and keeps the record"
+accepts --expect="$A"; not_called '^route'
+: > "$W/map"
+accepts --expect="$B"; called '^route slot b$'
+touch "$W/no-switch"; refuses "nginx was not switched" --expect="$C"; slots - "$B"; called '^route slot a$'
+state "$(active b "$B")$(previous a "$A")"
+rm "$W/no-switch"; accepts --rollback; slots "$A" "$B"
+
+fresh "a purge that is still owed: the release stands, and the exit code says so"
+: > "$W/map"; touch "$W/purge-owed"
+refuses "eno-route.sh purge" --expect="$A"; [ "$CODE" = 3 ] || wrong "exit code $CODE, not 3"
 slots "$A" -; state "$(active a "$A")"
+
+fresh "a slot with another edge secret, or that lets a stranger in, never becomes active"
+touch "$W/other-secret"; refuses "answers /api/rs/healthz with: 403" --expect="$A"; rm "$W/other-secret"
+touch "$W/no-guard"; refuses "without the edge secret with 200" --expect="$A"; rm "$W/no-guard"
+: > "$W/env"; refuses "EDGE_SECRET is not set" --expect="$A"; slots - -; state ""
 
 fresh "a lost or damaged record refuses instead of guessing"
 accepts --expect="$A"; mv "$W/state/state" "$W/kept"
@@ -186,7 +210,7 @@ refuses "is damaged" --expect="$B"; slots "$A" -
 fresh "bad arguments, a missing env file and a held lock refuse"
 refuses "40-character" ; refuses "40-character" --expect=main; refuses "40-character" --expect="${A:0:12}"
 refuses "unknown argument" --expect="$A" --force
-rm "$W/env"; refuses "is missing" --expect="$A"; : > "$W/env"
+rm "$W/env"; refuses "is missing" --expect="$A"; echo EDGE_SECRET=s3cret > "$W/env"
 exec 8>"$W/lock"; if command -v flock >/dev/null; then flock -n 8; else "$T/bin/flock" -n 8; fi
 refuses "another deploy is running" --expect="$A"; exec 8>&-
 accepts --expect="$A"

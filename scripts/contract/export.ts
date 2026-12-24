@@ -1,7 +1,9 @@
 #!/usr/bin/env bun
 // Writes the HTTP contract both servers are held to, from the TypeScript source itself, into rust/contract/.
 //   bun scripts/contract/export.ts           write the files
-//   bun scripts/contract/export.ts --check   exit 1 when a committed file no longer says what the code does
+//   bun scripts/contract/export.ts --check   exit 1 when a committed file no longer says what the code does; what only new
+//                                            content changes (lib/content.ts) is named and does not fail
+//   bun scripts/contract/export.ts --check --strict   exit 1 for that too
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,6 +14,8 @@ cleanRun(fileURLToPath(import.meta.url))
 const { state } = await import('./lib/stubs')
 const { allLimitSites, edgeExemptions, parse } = await import('./lib/source')
 const { guardCases } = await import('./lib/guard-cases')
+const { matcherRegexes, withRegex } = await import('./lib/next-rules')
+const { hasPageList, limitDrift, namedInRust, takePageLists } = await import('./lib/content')
 type Private = import('./lib/stubs').WithPrivate
 const priv = async <T>(m: Promise<T>) => (await m as T & Private)
 
@@ -39,12 +43,14 @@ async function http() {
   const content = new Set([...mergedGuideRedirects(), ...retiredCategoryRedirects()].map((r) => r.source))
   const accept = (rewrites.fallback[0]?.has?.[0] ?? null) as { type: string; key: string; value: string } | null
   if (accept?.key !== 'accept') throw new Error('next.config.ts: the fallback rewrite is not the Markdown one any more')
+  // A rule over a list of pages is a page's own: Next keeps it, so it carries no expression.
+  const all = <T extends { source: string }>(kind: 'header' | 'redirect' | 'rewrite', rules: T[]) => rules.map((r) => (hasPageList(r.source) ? r : withRegex(kind, r)))
   return {
     // In this order: when two rules set one header, the LAST matching rule wins.
-    headers,
+    headers: all('header', headers),
     markdownAccept: { header: accept.key, wholeValuePattern: accept.value },
-    redirects: redirects.filter((r) => !content.has(r.source)),
-    rewrites,
+    redirects: all('redirect', redirects.filter((r) => !content.has(r.source))),
+    rewrites: { beforeFiles: all('rewrite', rewrites.beforeFiles), afterFiles: all('rewrite', rewrites.afterFiles), fallback: all('rewrite', rewrites.fallback) },
   }
 }
 
@@ -100,6 +106,7 @@ async function guard() {
     siteFiles: re(p.APEX_FILE as RegExp),
     linkJunk: { raw: list(RAW_MARKS), encoded: ENCODED_MARKS },
     proxyMatcher: proxyMod.config.matcher,
+    proxyMatcherRegexes: matcherRegexes(proxyMod.config.matcher),
   }
 }
 
@@ -126,7 +133,7 @@ async function languages() {
   }
 }
 
-/** Lists that grow with new guides. A new page at the site's root also changes patterns in http.json and languages.json. */
+/** Lists that grow with new guides and new pages, with the ones taken out of the patterns of http.json and languages.json. */
 async function contentLists() {
   const { FIXED_LANG } = await import('../../src/lib/lang-pinned')
   const { FOLDER_MISSING } = await import('../../src/generated/folder-missing')
@@ -205,11 +212,12 @@ function refuseSecrets(name: string, text: string): void {
   if (bad) throw new Error(`${name}: refusing to write something that looks like a secret or a person's address near "${text.slice(Math.max(0, bad.index - 40), bad.index)}"`)
 }
 
+const pageLists: string[][] = []
 const files: Record<string, unknown> = {
-  'http.json': await http(),
+  'http.json': takePageLists(await http(), pageLists),
   'guard.json': await guard(),
-  'languages.json': await languages(),
-  'content-lists.json': await contentLists(),
+  'languages.json': takePageLists(await languages(), pageLists),
+  'content-lists.json': { ...await contentLists(), pageLists },
   'errors.json': await errors(),
   'rate-limits.json': rateLimits(),
   'guard-cases.json': await guardCases(proxyMod.proxy, proxyMod.config, nextConfig),
@@ -226,6 +234,7 @@ function layout(v: unknown, depth = 0, room = 160): string {
 }
 
 const check = process.argv.includes('--check')
+const strict = process.argv.includes('--strict')
 const dir = process.argv.find((a) => a.startsWith('--dir='))?.slice(6) ?? OUT // another folder, for the test of --check itself
 let stale = 0
 for (const [name, value] of Object.entries(files)) {
@@ -236,10 +245,17 @@ for (const [name, value] of Object.entries(files)) {
   if (!check) { writeFileSync(path, text); console.log(`wrote ${relative(ROOT, path)} (${text.length} bytes)`); continue }
   const had = existsSync(path) ? readFileSync(path, 'utf8') : ''
   if (had === text) continue
+  if (!strict && name === 'content-lists.json' && had) { console.log(`· ${name}: new content since the last export; not a rule`); continue }
+  if (!strict && name === 'rate-limits.json' && had) {
+    const { used, unused } = limitDrift(JSON.parse(had), JSON.parse(text), namedInRust())
+    for (const line of unused) console.log(`· ${name}: ${line}; no Rust code names this limit yet`)
+    if (!used.length) continue
+    for (const line of used) console.error(`  ${line}`)
+  }
   stale++
   const a = had.split('\n'), b = text.split('\n')
   const at = b.findIndex((l, i) => l !== a[i])
   console.error(`✗ ${relative(ROOT, path)} differs from the code, first at line ${at + 1}\n    file: ${a[at] ?? '(ends)'}\n    code: ${b[at] ?? '(ends)'}`)
 }
 if (stale) { console.error('Run `bun scripts/contract/export.ts` and review the change: the Rust server must follow it.'); process.exit(1) }
-if (check) console.log(`contract: ${Object.keys(files).length} files match the code`)
+if (check) console.log('contract: every rule matches the code')

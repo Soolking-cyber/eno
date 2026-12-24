@@ -9,8 +9,10 @@ workspace = true
 
 [dependencies]
 axum = "0.8.9"
+eno-guard = { path = "../eno-guard" }
 serde = { version = "1.0.230", features = ["derive"] }
 tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower = { version = "0.5.3", default-features = false }
 tower-http = { version = "0.7.1", default-features = false, features = ["catch-panic"] }
 tracing = "0.1.45"
 tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }

@@ -5,7 +5,8 @@ use std::{
 };
 
 use axum::{Router, routing::get};
-use eno_server::{Stopped, guarded, listen_addr, probe, serve};
+use eno_guard::{Guard, Settings};
+use eno_server::{Stopped, app, guarded, listen_addr, probe, serve};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
@@ -106,7 +107,11 @@ async fn a_request_that_never_ends_does_not_hold_the_stop_past_the_limit() {
 
 #[tokio::test]
 async fn the_probe_passes_on_a_live_server_and_fails_without_one() {
-    let running = start(eno_server::app(), Duration::from_secs(5)).await;
+    let running = start(
+        app(Guard::new(Settings::default()).unwrap()),
+        Duration::from_secs(5),
+    )
+    .await;
     let everywhere = SocketAddr::from(([0, 0, 0, 0], running.addr.port()));
     probe(everywhere).await.unwrap();
     running.stop.send(()).unwrap();

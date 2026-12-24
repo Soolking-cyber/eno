@@ -4,22 +4,27 @@ What a server answering for eno.vn must do, taken from the TypeScript app. Both 
 
 | File | Holds | Made by |
 |---|---|---|
-| `http.json` | security and other headers per path pattern (the last matching rule wins), redirects, rewrites, the Markdown `Accept` pattern | export |
+| `http.json` | security and other headers per path pattern (the last matching rule wins), redirects, rewrites, the Markdown `Accept` pattern; with each rule the expression Next compiles it to (`regex`, `params`) | export |
 | `guard.json` | write origins, app CORS, edge-secret exemptions, iOS gates, host labels, the site's own files, the proxy's matcher | export |
 | `guard-cases.json` | request in, decision out, from the real proxy; client address and limiter key cases | export |
 | `languages.json` | languages, folders, `/vi` rules | export |
-| `content-lists.json` | reserved handles, pinned guide languages, guide redirects: changes with new guides | export |
+| `content-lists.json` | what grows with new guides and pages: reserved handles, pinned guide languages, guide redirects, the page lists taken out of patterns (`<page list N>`) | export |
 | `errors.json` | error codes; the exact answers of the shared `route()` wrapper | export |
 | `rate-limits.json` | every limiter call: bucket, key expression, limit, window, strict | export |
 | `cases/`, `upstream/`, `fixtures/` | runner cases, recorded outside answers, table rows | by hand |
 
     bun scripts/contract/export.ts             # write; run it when the check below fails, then review the diff
-    bun scripts/contract/export.ts --check     # exit 1 when a file and the code differ
+    bun scripts/contract/export.ts --check     # exit 1 when a rule and the code differ; CI runs this (.github/workflows/rust.yml)
+    bun scripts/contract/export.ts --check --strict   # exit 1 for content and unused limits too
     bun test ./scripts/contract/contract.test.ts
     bun scripts/contract/local.ts              # every case, TypeScript against TypeScript, nothing live behind it
     bun scripts/contract/local.ts --guard      # guard-cases.json against a running server
     bun scripts/contract/local.ts --serve      # keep one TypeScript server up and print what a second server needs
     bun scripts/contract/run.ts <A> <B> rust/contract/cases/geo-fx.json --upstream-a=<url> --upstream-b=<url>
+
+A plain `--check` names, but passes, a change in `content-lists.json` and in a limit whose bucket no Rust source writes as a string. Once a
+route with a limit is ported, that limit is a rule. The crate `eno-guard` compiles `guard.json`, `http.json`, `errors.json` and
+`content-lists.json` in, so export again when you build for a release.
 
 `local.ts` runs one Next server at a time. It needs `initdb` and `pg_ctl`, makes its own database per side, and at the end stops both and removes the
 database (Next's build folders stay). `fetch()` reaches only the recorded answers. It covers `/api` and `/.well-known`, not pages. It refuses to start beside a `.env`.

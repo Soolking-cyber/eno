@@ -1,0 +1,83 @@
+use std::sync::Arc;
+
+use axum::{
+    body::Body,
+    extract::{DefaultBodyLimit, Request, State},
+    http::{HeaderMap, HeaderValue, StatusCode, Uri, header},
+    middleware::Next,
+    response::{IntoResponse, Response},
+};
+
+use crate::{By, Decision, Guard, JSON_BODY_CAP};
+
+/// The outermost layer. It must wrap the router as a service, not be a `Router::layer`: it changes the path the router matches.
+pub async fn guard(State(guard): State<Arc<Guard>>, mut request: Request, next: Next) -> Response {
+    let asked = request
+        .uri()
+        .path_and_query()
+        .map_or("/", |p| p.as_str())
+        .to_owned();
+    let security = guard.security_headers(&asked, request.headers());
+    let (response, extra) = match guard.decide(request.method(), &asked, request.headers()) {
+        Decision::NotHere => (not_here(), HeaderMap::new()),
+        Decision::Answer(answer) => {
+            let response = as_next_writes(answer.status, answer.headers, answer.body);
+            if answer.by == By::NextConfig {
+                return response;
+            }
+            (response, HeaderMap::new())
+        }
+        Decision::Allow { target, headers } => match Uri::try_from(target) {
+            Err(_) => (not_here(), HeaderMap::new()),
+            Ok(target) => {
+                *request.uri_mut() = target;
+                let ip = guard.client_ip(request.headers());
+                request.extensions_mut().insert(ip);
+                // Checked, and of no use to a route: it must not reach a log or an outgoing call.
+                request.headers_mut().remove(guard.edge_header());
+                DefaultBodyLimit::max(JSON_BODY_CAP).apply(&mut request);
+                (next.run(request).await, headers)
+            }
+        },
+    };
+    with_headers(response, security, extra)
+}
+
+/// Next sets these before the route runs, so a route's own value for the same name is dropped; only `Vary` adds up.
+fn with_headers(mut response: Response, security: HeaderMap, extra: HeaderMap) -> Response {
+    let headers = response.headers_mut();
+    for (name, value) in security.iter().chain(extra.iter()) {
+        if name == header::VARY {
+            headers.append(name, value.clone());
+        } else {
+            headers.insert(name, value.clone());
+        }
+    }
+    response
+}
+
+/// A redirect carries its address as the body, a permanent one also as `Refresh`; and nothing has a content type unless the
+/// decision names one.
+fn as_next_writes(status: StatusCode, mut headers: HeaderMap, body: String) -> Response {
+    let to = headers
+        .get(header::LOCATION)
+        .and_then(|to| to.to_str().ok().map(str::to_owned));
+    if status == StatusCode::PERMANENT_REDIRECT
+        && let Some(Ok(refresh)) = to
+            .as_ref()
+            .map(|to| HeaderValue::try_from(format!("0;url={to}")))
+    {
+        headers.insert(header::REFRESH, refresh);
+    }
+    let mut response = Response::new(Body::from(to.unwrap_or(body)));
+    *response.status_mut() = status;
+    *response.headers_mut() = headers;
+    response
+}
+
+/// For what this server does not serve: nginx sent it here by mistake. It names no route.
+#[must_use]
+pub fn not_here() -> Response {
+    let no_store = [(header::CACHE_CONTROL, HeaderValue::from_static("no-store"))];
+    (StatusCode::NOT_FOUND, no_store).into_response()
+}

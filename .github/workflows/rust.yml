@@ -2,13 +2,31 @@ name: Rust
 
 # The Rust service (rust/): checks on every change to it, and on a push to main a signed image in GHCR. A push is not a
 # deploy: infra/vn-node/rs/eno-rs-deploy.sh, run on the server, pulls the image after checking that this file built it.
+#
+# And the HTTP contract (rust/contract/): on a change to the TypeScript it is taken from, only the `contract` job runs, and it fails
+# on a changed rule only. A new guide, a new page or a limit Rust does not have is named in its log and passes.
+# A red `contract` is mended by exporting again, which changes rust/contract/ and so builds an image. After a mend that only takes the
+# TypeScript back, the next image comes with the next change to rust/.
 on:
   push:
     branches: [main]
-    paths: ['rust/**', 'infra/vn-node/rs/**', '.github/workflows/rust.yml']
+    paths: &paths
+      - 'rust/**'
+      - 'infra/vn-node/rs/**'
+      - 'infra/vn-node/nginx/**'
+      - '.github/workflows/rust.yml'
+      # What the contract is exported from. Guides and generated files hold content only.
+      - 'scripts/contract/**'
+      - 'next.config.ts'
+      - 'src/**/*.ts'
+      - 'src/**/*.tsx'
+      - 'public/.well-known/**'
+      - 'bun.lock'
+      - '!src/lib/guides/**'
+      - '!src/generated/**'
   pull_request:
     branches: [main]
-    paths: ['rust/**', 'infra/vn-node/rs/**', '.github/workflows/rust.yml']
+    paths: *paths
 
 # Actions are pinned to a full commit, as in ci.yml. Only `publish` may write, and it runs no code from the repository.
 permissions:
@@ -20,7 +38,57 @@ defaults:
     shell: bash
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.diff.outputs.rust }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        # In doubt (a new branch, a base that cannot be fetched) everything runs.
+        run: |
+          rust=true
+          if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
+            grep -qE '^(rust/|infra/vn-node/(rs|nginx)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
+          fi
+          echo "rust=$rust" | tee -a "$GITHUB_OUTPUT"
+
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # `bun install` runs `prisma generate`, which reads them and connects to nothing.
+      DATABASE_URL: "postgresql://x@127.0.0.1:1/x"
+      DIRECT_URL: "postgresql://x@127.0.0.1:1/x"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # The cache ci.yml fills.
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
+      - run: bunx prisma generate
+      - run: bun scripts/contract/export.ts --check
+      # A new Next route that a `{…}` in rust/routes.toml would take with it.
+      - run: python3 infra/vn-node/rs/eno-route-map.py list
+
   check:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -56,6 +124,8 @@ jobs:
           "$RUNNER_TEMP/$name/cargo-deny" --locked check
 
   deploy-script:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -65,6 +135,9 @@ jobs:
       # The runner's own version; style hints differ between versions and must not block an image.
       - run: shellcheck --severity=warning rust/*.sh infra/vn-node/rs/*.sh
       - run: bash infra/vn-node/rs/eno-rs-deploy.test.sh
+      # Ubuntu's nginx, the version family of the server.
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends nginx lsof
+      - run: python3 -B infra/vn-node/rs/test_route.py
       - name: The compose file is valid
         env:
           ENO_RS_ENV_FILE: /dev/null
@@ -73,6 +146,8 @@ jobs:
 
   # Compiles third-party build scripts, so it holds a read-only token and hands the finished image on as a file.
   image:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -93,7 +168,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, deploy-script, image]
+    needs: [check, contract, deploy-script, image]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
