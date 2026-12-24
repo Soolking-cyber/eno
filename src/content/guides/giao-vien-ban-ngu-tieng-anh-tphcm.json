@@ -4,10 +4,10 @@
   "description": "Giáo viên bản ngữ theo cách hiểu của Bộ GD&ĐT, bằng cấp nên hỏi, giấy phép lao động theo Nghị định 393, học phí dạy kèm ở TP.HCM đọc ngày 23/11/2026.",
   "h1": "Giáo viên bản ngữ dạy tiếng Anh ở TP.HCM: là ai, tìm ở đâu và chi phí bao nhiêu",
   "eyebrow": "Học tiếng Anh",
-  "intro": "Giáo viên bản ngữ là người nước ngoài dạy một ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ. Đây là cách Bộ Giáo dục và Đào tạo hiểu Thông tư 21/2018. Vì vậy tiêu chí là ngôn ngữ thứ nhất, không phải hộ chiếu. Khi thuê dạy kèm tại nhà hoặc online, bạn nên hỏi bằng cấp, chứng chỉ TEFL hoặc CELTA và giấy phép lao động. Học phí thì mỗi nơi tự đặt, các mức đọc được ngày 23/11/2026 nằm trong bảng ở phần chi phí.",
+  "intro": "Đến hết ngày 14/1/2027, giáo viên bản ngữ là người nước ngoài dạy một ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ, dù mang hộ chiếu nào. Từ ngày 15/1/2027, Nghị định 411/2026/NĐ-CP xét theo quốc tịch và nơi học. Khi thuê dạy kèm tại nhà hoặc online, bạn nên hỏi bằng cấp, chứng chỉ TEFL hoặc CELTA và giấy phép lao động. Học phí thì mỗi nơi tự đặt, các mức đọc được ngày 23/11/2026 nằm trong bảng ở phần chi phí.",
   "keyPoints": [
-    "Theo cách hiểu của Bộ GD&ĐT về Thông tư 21/2018, **giáo viên bản ngữ** là người nước ngoài dạy ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ. Văn bản không liệt kê quốc gia nào.",
-    "Ở trung tâm ngoại ngữ, giáo viên bản ngữ phải có **bằng cao đẳng trở lên và chứng chỉ dạy ngoại ngữ phù hợp**, ví dụ TEFL, TESOL hay CELTA. Đây cũng là mức tối thiểu hợp lý khi bạn thuê dạy kèm.",
+    "Theo cách hiểu của Bộ GD&ĐT về Thông tư 21/2018, **giáo viên bản ngữ** là người nước ngoài dạy ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ. Văn bản không liệt kê quốc gia nào. Từ ngày 15/1/2027, theo Nghị định 411/2026/NĐ-CP, với tiếng Anh đó là người có quốc tịch của nước dùng tiếng Anh làm ngôn ngữ chính thức và có bằng tốt nghiệp trung học phổ thông trở lên do cơ sở giáo dục nước ngoài dạy bằng tiếng Anh cấp.",
+    "Ở trung tâm ngoại ngữ, giáo viên bản ngữ phải có **bằng cao đẳng trở lên và chứng chỉ dạy ngoại ngữ phù hợp**, ví dụ TEFL, TESOL hay CELTA. Từ ngày 15/1/2027, Nghị định 411/2026/NĐ-CP yêu cầu bằng đại học trở lên và chứng chỉ dạy ngoại ngữ được Bộ Giáo dục và Đào tạo công nhận. Đây cũng là mức tối thiểu hợp lý khi bạn thuê dạy kèm.",
     "Giấy phép lao động hiện theo **Nghị định 393/2026/NĐ-CP**, thay thế Nghị định 219/2025/NĐ-CP từ ngày 05/12/2026. Hồ sơ xin phép do người sử dụng lao động nộp, không phải gia đình thuê gia sư.",
     "Một trang đăng ngày 07/09/2026 ghi giáo viên bản ngữ có chứng chỉ dạy kèm tại TP.HCM từ khoảng {{vnd:400000}} một giờ, đến tận nhà ở khu trung tâm có thể trên {{vnd:700000}} một giờ.",
     "Trên [hồ sơ giáo viên của eno.vn](/c/teachers) bạn xem được môn dạy, độ tuổi dạy và khu vực dạy, rồi nhắn tin sau khi đăng nhập. Lịch học và học phí bạn thỏa thuận trực tiếp với giáo viên."
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giáo viên bản ngữ là giáo viên nước ngoài dạy một ngoại ngữ mà ngôn ngữ đó là **ngôn ngữ thứ nhất** của họ. Cục Quản lý chất lượng (Bộ GD&ĐT) giải thích như vậy về cụm \"giáo viên là người bản ngữ\" trong Thông tư 21/2018/TT-BGDĐT, theo [báo Giáo dục Việt Nam ngày 22/12/2020](https://giaoduc.net.vn/bo-giao-duc-go-roi-quy-dinh-cap-phep-cho-giao-vien-tieng-anh-nuoc-ngoai-post214387.gd). Văn bản không nêu tên quốc gia nào."
+          "text": "Đến hết ngày 14/1/2027, giáo viên bản ngữ là giáo viên nước ngoài dạy một ngoại ngữ mà ngôn ngữ đó là **ngôn ngữ thứ nhất** của họ. Cục Quản lý chất lượng (Bộ GD&ĐT) giải thích như vậy về cụm \"giáo viên là người bản ngữ\" trong Thông tư 21/2018/TT-BGDĐT, theo [báo Giáo dục Việt Nam ngày 22/12/2020](https://giaoduc.net.vn/bo-giao-duc-go-roi-quy-dinh-cap-phep-cho-giao-vien-tieng-anh-nuoc-ngoai-post214387.gd). Văn bản không nêu tên quốc gia nào. Từ ngày 15/1/2027, [Nghị định 411/2026/NĐ-CP](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html) dùng tiêu chí khác: người có quốc tịch của nước dùng tiếng Anh làm ngôn ngữ chính thức và có bằng tốt nghiệp trung học phổ thông trở lên do cơ sở giáo dục nước ngoài dạy bằng tiếng Anh cấp."
         },
         {
           "type": "p",
-          "text": "Vì vậy, khi hỏi \"giáo viên bản ngữ là nước nào\", câu trả lời đúng theo quy định là: người có tiếng Anh là tiếng mẹ đẻ, dù mang quốc tịch nào. Nếu cần một danh sách tham khảo, Chính phủ Anh xếp 19 nước vào nhóm đa số dân nói tiếng Anh bản ngữ. Danh sách này được [Đại học Sheffield đăng lại](https://sheffield.ac.uk/international/english-speaking-countries)."
+          "text": "Vì vậy, khi hỏi \"giáo viên bản ngữ là nước nào\", câu trả lời đúng đến hết ngày 14/1/2027 là: người có tiếng Anh là tiếng mẹ đẻ, dù mang quốc tịch nào. Từ ngày 15/1/2027, đó phải là nước dùng tiếng Anh làm ngôn ngữ chính thức, và còn xét cả nơi học. Nếu cần một danh sách tham khảo, Chính phủ Anh xếp 19 nước vào nhóm đa số dân nói tiếng Anh bản ngữ. Danh sách này được [Đại học Sheffield đăng lại](https://sheffield.ac.uk/international/english-speaking-countries)."
         },
         {
           "type": "table",
@@ -55,7 +55,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Danh sách nước không phải định nghĩa",
-          "text": "Danh sách trên là cách phân loại của Chính phủ Anh, không phải quy định của Việt Nam. Nam Phi và Philippines không có trong danh sách. Tuy vậy, theo cách hiểu của Bộ GD&ĐT, một người ở bất kỳ nước nào vẫn là giáo viên bản ngữ nếu tiếng Anh là tiếng mẹ đẻ của họ. Hãy hỏi thẳng giáo viên điều đó thay vì chỉ nhìn quốc tịch."
+          "text": "Danh sách trên là cách phân loại của Chính phủ Anh, không phải quy định của Việt Nam. Nam Phi và Philippines không có trong danh sách. Tuy vậy, đến hết ngày 14/1/2027, một người ở bất kỳ nước nào vẫn là giáo viên bản ngữ nếu tiếng Anh là tiếng mẹ đẻ của họ. Từ ngày 15/1/2027, tiêu chí là quốc tịch và nơi học. Hãy hỏi giáo viên đã học phổ thông ở đâu, bằng tiếng gì, thay vì chỉ nhìn quốc tịch."
         },
         {
           "type": "p",
@@ -69,7 +69,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Mức nên hỏi là **bằng cao đẳng trở lên cộng chứng chỉ dạy ngoại ngữ** như TEFL, TESOL hoặc CELTA. Điều 18 khoản 5 [Thông tư 21/2018/TT-BGDĐT](https://luatvietnam.vn/giao-duc/thong-tu-21-2018-tt-bgddt-quy-che-to-chuc-hoat-dong-cua-trung-tam-ngoai-ngu-tin-hoc-166595-d1.html) đặt chuẩn này cho giáo viên bản ngữ ở trung tâm ngoại ngữ. Thông tư áp dụng cho trung tâm, không áp dụng cho gia đình, nhưng đây là chuẩn tối thiểu hợp lý khi bạn thuê dạy kèm."
+          "text": "Mức nên hỏi là **bằng cao đẳng trở lên cộng chứng chỉ dạy ngoại ngữ** như TEFL, TESOL hoặc CELTA. Điều 18 khoản 5 [Thông tư 21/2018/TT-BGDĐT](https://luatvietnam.vn/giao-duc/thong-tu-21-2018-tt-bgddt-quy-che-to-chuc-hoat-dong-cua-trung-tam-ngoai-ngu-tin-hoc-166595-d1.html) đặt chuẩn này cho giáo viên bản ngữ ở trung tâm ngoại ngữ đến hết ngày 14/1/2027. Từ ngày 15/1/2027, [Nghị định 411/2026/NĐ-CP](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html) yêu cầu bằng đại học trở lên và chứng chỉ dạy ngoại ngữ được Bộ Giáo dục và Đào tạo công nhận ([FDVN](https://fdvn.vn/quy-dinh-ve-dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-cac-co-so-giao-duc-o-viet-nam-tu-ngay-15-01-2027/)). Nghị định không nêu đích danh trung tâm ngoại ngữ; chúng tôi hiểu là có áp dụng, vì Thông tư 21/2018 xếp các trung tâm này vào cơ sở giáo dục thường xuyên. Người đã dạy từ trước ngày 15/1/2027 được dạy tiếp đến khi giấy phép hết hạn, nhưng nếu gia hạn hợp đồng từ ngày 15/1/2027 trở đi thì phải đạt chuẩn mới. Các quy định này áp dụng cho trung tâm và trường học, không áp dụng cho gia đình, nhưng đây là chuẩn tối thiểu hợp lý khi bạn thuê dạy kèm."
         },
         {
           "type": "h3",
@@ -77,7 +77,7 @@
         },
         {
           "type": "p",
-          "text": "Theo Điều 18 khoản 6 của Thông tư 21/2018, giáo viên nước ngoài dạy một ngoại ngữ không phải tiếng mẹ đẻ của mình cần đạt một trong ba chuẩn:"
+          "text": "Theo Điều 18 khoản 6 của Thông tư 21/2018, giáo viên nước ngoài dạy một ngoại ngữ không phải tiếng mẹ đẻ của mình cần đạt một trong ba chuẩn dưới đây. Từ ngày 15/1/2027, Nghị định 411 còn yêu cầu bằng đại học phù hợp với môn dạy, chứng chỉ nghiệp vụ sư phạm hoặc 2 năm kinh nghiệm giảng dạy ở trường phổ thông hoặc cơ sở giáo dục thường xuyên, và tiếng Anh từ bậc 4 (B2). Ba chuẩn của Thông tư 21 là:"
         },
         {
           "type": "ul",
@@ -110,7 +110,7 @@
           "rows": [
             [
               "Bằng cao đẳng, đại học",
-              "Thông tư 21/2018 yêu cầu từ cao đẳng trở lên. Muốn được cấp giấy phép lao động với tư cách chuyên gia thì cần bằng đại học",
+              "Thông tư 21/2018 yêu cầu từ cao đẳng trở lên, còn Nghị định 411/2026 yêu cầu từ đại học trở lên kể từ ngày 15/1/2027. Muốn được cấp giấy phép lao động với tư cách chuyên gia thì cần bằng đại học",
               "Xin xem bản gốc, đối chiếu tên trường và ngành học"
             ],
             [
@@ -262,7 +262,7 @@
               "Trung tâm ngoại ngữ",
               "Lớp ở trung tâm",
               "Trung tâm",
-              "Trung tâm phải đáp ứng chuẩn giáo viên của Thông tư 21/2018"
+              "Trung tâm phải đáp ứng chuẩn giáo viên của Thông tư 21/2018, và của Nghị định 411/2026 từ ngày 15/1/2027"
             ],
             [
               "Hồ sơ giáo viên trên eno.vn",
@@ -337,11 +337,11 @@
   "faqs": [
     {
       "q": "Giáo viên bản ngữ là nước nào?",
-      "a": "Theo cách hiểu của Bộ Giáo dục và Đào tạo về Thông tư 21/2018, giáo viên bản ngữ là người nước ngoài dạy ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ. Tiêu chí là ngôn ngữ thứ nhất, không phải quốc tịch, và văn bản không nêu tên nước nào. Để tham khảo, Chính phủ Anh xếp 19 nước vào nhóm đa số nói tiếng Anh bản ngữ, gồm Anh, Mỹ, Canada, Úc, New Zealand, Ireland và một số nước vùng Caribe."
+      "a": "Đến hết ngày 14/1/2027, theo cách hiểu của Bộ Giáo dục và Đào tạo về Thông tư 21/2018, giáo viên bản ngữ là người nước ngoài dạy ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ. Tiêu chí là ngôn ngữ thứ nhất, không phải quốc tịch, và văn bản không nêu tên nước nào. Từ ngày 15/1/2027, theo Nghị định 411/2026/NĐ-CP, giáo viên tiếng Anh bản ngữ là người có quốc tịch của nước dùng tiếng Anh làm ngôn ngữ chính thức và có bằng tốt nghiệp trung học phổ thông trở lên do cơ sở giáo dục nước ngoài dạy bằng tiếng Anh cấp. Để tham khảo, Chính phủ Anh xếp 19 nước vào nhóm đa số nói tiếng Anh bản ngữ, gồm Anh, Mỹ, Canada, Úc, New Zealand, Ireland và một số nước vùng Caribe."
     },
     {
       "q": "Giáo viên người Philippines có phải giáo viên bản ngữ không?",
-      "a": "Một giáo viên người Philippines được coi là giáo viên bản ngữ tiếng Anh nếu tiếng Anh là tiếng mẹ đẻ của người đó. Bộ Giáo dục và Đào tạo hiểu khái niệm bản ngữ theo ngôn ngữ thứ nhất, không theo quốc tịch. Nếu tiếng Anh không phải tiếng mẹ đẻ, giáo viên vẫn được dạy ở trung tâm ngoại ngữ khi đạt chuẩn riêng, ví dụ bằng cao đẳng ngoại ngữ cộng chứng chỉ dạy ngoại ngữ phù hợp."
+      "a": "Đến hết ngày 14/1/2027, một giáo viên người Philippines được coi là giáo viên bản ngữ tiếng Anh nếu tiếng Anh là tiếng mẹ đẻ của người đó. Từ ngày 15/1/2027, Nghị định 411/2026/NĐ-CP xét theo tiêu chí khác: người có quốc tịch của nước dùng tiếng Anh làm ngôn ngữ chính thức và có bằng tốt nghiệp trung học phổ thông trở lên do cơ sở giáo dục nước ngoài dạy bằng tiếng Anh cấp. Hãy xin xem bằng tốt nghiệp của giáo viên. Người không thuộc diện bản ngữ vẫn được dạy ở trung tâm ngoại ngữ khi đạt chuẩn riêng."
     },
     {
       "q": "Thuê giáo viên bản ngữ dạy tiếng Anh tại nhà giá bao nhiêu?",
@@ -349,7 +349,7 @@
     },
     {
       "q": "Gia sư tiếng Anh người nước ngoài cần bằng cấp gì?",
-      "a": "Gia sư tiếng Anh người nước ngoài nên có bằng cao đẳng trở lên và chứng chỉ dạy ngoại ngữ như TEFL, TESOL hoặc CELTA. Thông tư 21/2018 đặt chuẩn này cho giáo viên bản ngữ ở trung tâm ngoại ngữ. Muốn được cấp giấy phép lao động theo diện chuyên gia thông thường, giáo viên cần bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp theo Nghị định 393/2026/NĐ-CP. Hãy xin xem bản gốc các giấy tờ."
+      "a": "Gia sư tiếng Anh người nước ngoài nên có bằng cao đẳng trở lên và chứng chỉ dạy ngoại ngữ như TEFL, TESOL hoặc CELTA. Thông tư 21/2018 đặt chuẩn này cho giáo viên bản ngữ ở trung tâm ngoại ngữ đến hết ngày 14/1/2027. Từ ngày 15/1/2027, Nghị định 411/2026/NĐ-CP yêu cầu bằng đại học trở lên và chứng chỉ dạy ngoại ngữ được Bộ Giáo dục và Đào tạo công nhận. Muốn được cấp giấy phép lao động theo diện chuyên gia thông thường, giáo viên cần bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp theo Nghị định 393/2026/NĐ-CP. Hãy xin xem bản gốc các giấy tờ."
     },
     {
       "q": "Giáo viên nước ngoài dạy tiếng Anh tại nhà có cần giấy phép lao động không?",

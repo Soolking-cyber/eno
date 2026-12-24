@@ -53,21 +53,10 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
 /**
  * Texts Reach still holds that eno.vn has since corrected here, with the owner's approval (the Decree 393 corrections, 2026-12-24), by their exact digest. Reach has no way to take a
  * finished correction to a live guide, so without this the next carry would put the old law back. Any other text approved in Reach is new and comes over as usual: read a rewrite of
- * one of these against eno.vn's text first, because the writer started from the old one. Drop a line once Reach holds the corrected text.
+ * one of these against eno.vn's text first, because the writer started from the old one. Drop a line once Reach holds the corrected text (the eleven of 24 December did on the 25th).
  */
-export const SUPERSEDED = new Set([
-  '3073f9623470ca53', // hire-a-foreign-english-teacher-in-vietnam
-  '0b7f32863b19c8c9', // tuyen-giao-vien-nuoc-ngoai-day-tieng-anh
-  'c0c86aa9ac6ddca7', // tuyen-giao-vien-nuoc-ngoai
-  '28d46b0b00dcec7b', // giao-vien-ban-ngu-tieng-anh-tphcm
-  'b727e408f72dd820', // danh-gia-noi-lam-viec-giao-vien-tphcm
-  '6661dcc4cdad6154', // best-schools-to-work-for-in-ho-chi-minh-city
-  '229782b7362a3831', // review-trung-tam-tieng-anh-tphcm
-  '2924fe538a017dbd', // english-teaching-jobs-in-vietnam
-  '79c6ac993a3fa679', // tim-viec-day-tieng-anh-o-viet-nam
-  '95003d6325e4d4c2', // hiring-foreign-teachers-work-permit-costs-vietnam
-  '9ad1f9c3f283a0e8', // native-english-tutor-ho-chi-minh-city
-])
+/** @type {Set<string>} */
+export const SUPERSEDED = new Set([])
 /** The same value as src/lib/teach-guides/digest.ts (carry.test.ts) and Reach's digestOf (its test/content.test.ts). */
 export const digestOf = (doc) => createHash('sha256').update(JSON.stringify(doc)).digest('hex').slice(0, 16)
 
