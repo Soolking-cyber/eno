@@ -18,6 +18,7 @@ const other = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSO
 if (other) throw new Error(`capture "${a.name}" holds pages of ${other}; choose another name`)
 
 const MAX_HOPS = 3
+const run = new Date().toISOString()
 const all = variants({ only: a.only ? a.only.split(',') : null })
 const todo = all.filter((v) => a.again || !existsSync(join(dir, `${v.key}.json`)))
 if (todo.length < all.length) console.log(`${all.length - todo.length} pages are in "${a.name}" already and were NOT read again (--again reads them)`)
@@ -40,7 +41,7 @@ for (const v of todo) {
     }
     delete r.headers['set-cookie'] // names only: a cookie's value can identify a session
     writeFileSync(join(dir, `${v.key}.html`), r.body)
-    writeFileSync(join(dir, `${v.key}.json`), JSON.stringify({ key: v.key, lang: v.lang, path: v.path, base, at: new Date().toISOString(), url, status: r.status, hops, cookies, headers: r.headers }, null, 1))
+    writeFileSync(join(dir, `${v.key}.json`), JSON.stringify({ key: v.key, lang: v.lang, path: v.path, base, run, at: new Date().toISOString(), url, status: r.status, hops, cookies, headers: r.headers }, null, 1))
     console.log(`${v.key}  ${hops.map((h) => `${h.status} → `).join('')}${r.status}  ${r.body.length}`)
   } catch (e) {
     failed++

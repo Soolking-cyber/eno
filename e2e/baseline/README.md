@@ -19,5 +19,8 @@ bun test ./scripts/baseline/baseline.test.mjs                              # pla
 - Compare two servers on the same database and at the same time. Against an older capture the listings have moved on, and that shows.
 - Pictures hold what the HTML carries. `/api`, ads, analytics, video and map tiles are never called, so shelves the browser loads later stay
   placeholders: the contract runner covers those.
+- On a busy machine Chromium sometimes draws photos coarse. `pixel-diff` then draws both sides again, one page at a time, and names every page
+  it cleared that way. A fault that comes and goes could be cleared too; `--once` shows the first answer.
+- After a release, retake the pages it touches (`capture.mjs --again --only …`). `seo-diff` prints the build id and time of both sides.
 - Take both sets of pictures on the same machine with the same Chromium. A capture can be drawn again at any time, without the site.
 - `https://eno.vn` is capped at 300 page loads in the ledger (`requests.jsonl`).

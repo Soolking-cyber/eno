@@ -80,6 +80,7 @@ export function reachView(html) {
   }
 }
 
+const CONTROLS = new Set(['form', 'button', 'input', 'select', 'textarea'])
 const SHARE = /^(og|article|product|twitter|fb):/
 const HEADERS = ['content-type', 'content-language', 'vary', 'cache-control', 'x-robots-tag', 'link', 'location']
 
@@ -126,6 +127,8 @@ export function extract(html, meta = {}) {
     textHidden: hidden,
     links: each('a', (n) => attr(n, 'href') !== null).map((l) => `[${l.place}] ${get(l, 'href')} | ${l.text || get(l, 'aria-label') || ''}${get(l, 'rel') ? ` | rel=${get(l, 'rel')}` : ''}`),
     images: each('img').map((i) => `[${i.place}] ${get(i, 'src')} | ${get(i, 'alt') ?? '(no alt)'} | ${get(i, 'width') ?? '-'}x${get(i, 'height') ?? '-'} | ${get(i, 'sizes') ?? ''} | ${get(i, 'srcset') ?? ''}`),
+    controls: els.filter((e) => CONTROLS.has(e.tag)).map((e) => `[${e.place}] ${e.tag} ${['name', 'type', 'action', 'method', 'placeholder', 'aria-label'].filter((n) => get(e, n) !== null).map((n) => `${n}=${get(e, n)}`).join(' ')} | ${e.tag === 'form' ? '' : e.text}`),
+    noscript: each('noscript').map((e) => clean(e.node.childNodes.map((c) => c.value ?? '').join(''))),
     jsonld,
     jobPostingKeyOrder: order,
     reach: reachView(html),

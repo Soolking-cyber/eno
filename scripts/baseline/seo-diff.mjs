@@ -2,6 +2,7 @@
 // Compares two captures page by page. Exit 0 = the same after the allow-list, 1 = differences, 2 = nothing was compared.
 //   bun scripts/baseline/seo-diff.mjs a b [--only id] [--strict] [--full]
 // --strict drops the allow-list: for two servers on the same database at the same moment. --full prints every difference.
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -9,6 +10,8 @@ import { args } from './args.mjs'
 import { buildOf, extract } from './extract.mjs'
 import { PRIVATE_DIR } from './net.mjs'
 import { variants } from './pages.mjs'
+
+export const hashOf = (s) => createHash('sha256').update(s).digest('hex').slice(0, 32)
 
 const ALLOW = new URL('../../e2e/baseline/allow.json', import.meta.url)
 const allow = () => JSON.parse(readFileSync(ALLOW, 'utf8'))

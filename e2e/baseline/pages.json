@@ -59,6 +59,8 @@
     {"id":"merged-guide","en":"/guides/buy-iphone-in-vietnam","vi":null,"why":"Merged guide: must answer with a permanent redirect.","shots":false,"expect":{"status":308}},
     {"id":"wrong-language","en":"/huong-dan/electricity-tiers-rented-home-vietnam","vi":null,"why":"A guide under the other language’s address: must stay 404.","shots":false,"expect":{"status":404}},
     {"id":"en-prefix","en":"/en/about","vi":null,"why":"A public /en address: redirects to the plain one.","shots":false,"expect":{"status":308}},
+    {"id":"no-visa","en":"/visa","vi":null,"why":"eno.vn may not offer visa services: the address must stay 404.","shots":false,"expect":{"status":404}},
+    {"id":"no-itinerary","en":"/itinerary","vi":null,"why":"The same for trips.","shots":false,"expect":{"status":404}},
     {"id":"guide-folder-ru","en":"/ru/guides/electricity-tiers-rented-home-vietnam","vi":null,"why":"Translated folder copy of a guide: hreflang set, no digest tag."},
     {"id":"category-folder-ar","en":"/ar/c/rentals","vi":null,"why":"Right-to-left language folder."}
   ]

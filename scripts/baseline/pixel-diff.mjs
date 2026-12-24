@@ -5,12 +5,12 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { args } from './args.mjs'
 import { variants } from './pages.mjs'
-import { captureDir } from './seo-diff.mjs'
+import { captureDir, hashOf } from './seo-diff.mjs'
 
 // The same browser draws the same page to the same pixels, so the limit is nought. LEVEL only absorbs a last-digit rounding of a colour.
 export const LEVEL = 2
@@ -40,8 +40,19 @@ export async function comparePictures(fileA, fileB, diffFile, offset = 0) {
 
 const readShot = (dir, name) => JSON.parse(readFileSync(join(dir, `${name}.json`), 'utf8'))
 
-/** Entries of b that a does not have, counting repeats. */
-const added = (a, b) => { const left = [...a]; return b.filter((x) => { const i = left.indexOf(x); if (i >= 0) left.splice(i, 1); return i < 0 }) }
+/** A picture of an older capture, or one drawn under other conditions, says nothing about this page. */
+function stale(A, B, key, name) {
+  const [a, b] = [readShot(A, name), readShot(B, name)]
+  for (const [d, s] of [[A, a], [B, b]]) {
+    const file = join(s.capture ?? dirname(d), `${key}.html`)
+    if (!existsSync(file) || s.html !== hashOf(readFileSync(file, 'utf8'))) return `${basename(dirname(d))}: the picture is not of the captured HTML; run shoot.mjs`
+  }
+  return a.setup && a.setup === b.setup ? null : 'drawn with another browser, clock or mask list; run shoot.mjs for both'
+}
+
+const path = (s) => s.replace(/^https?:\/\/[^/]+/, '')
+/** Entries of b that a does not have, counting repeats; two servers may differ in their own address. */
+const added = (x, y) => { const left = x.map(path), b = y.map(path); return b.filter((x) => { const i = left.indexOf(x); if (i >= 0) left.splice(i, 1); return i < 0 }) }
 
 /** Everything that differs between two pictures of one page, in words. */
 async function comparePage(A, B, name) {
@@ -61,14 +72,15 @@ async function comparePage(A, B, name) {
 }
 
 const SHOOT = fileURLToPath(new URL('./shoot.mjs', import.meta.url))
-function redraw(shots, key, device, to) {
-  const r = spawnSync('bun', [SHOOT, dirname(shots), '--only', key, '--device', device, '--out', to, '--jobs', '1'], { encoding: 'utf8' })
+function redraw(capture, key, device, to) {
+  const r = spawnSync('bun', [SHOOT, capture, '--only', key, '--device', device, '--out', to, '--jobs', '1'], { encoding: 'utf8' })
   if (r.status !== 0) throw new Error(`redraw of ${key} failed: ${r.stderr.trim().split('\n')[0]}`)
 }
 
 async function main() {
   const o = args({ only: '', device: '', once: false })
   if (o._.length !== 2) throw new Error('usage: pixel-diff.mjs <shotsA> <shotsB> [--only id] [--device phone|desktop] [--once]')
+  if (o.device && !['phone', 'desktop'].includes(o.device)) throw new Error(`no device "${o.device}"`)
   const [A, B] = o._.map(captureDir)
   let compared = 0, changed = 0
   const missing = [], drawnAgain = []
@@ -78,6 +90,8 @@ async function main() {
       const name = `${v.key}.${device}`
       if (![A, B].every((d) => existsSync(join(d, `${name}.json`)))) { missing.push(name); continue }
       compared++
+      const old = stale(A, B, v.key, name)
+      if (old) { changed++; console.log(`✗ ${name}  ${old}`); continue }
       let { found, photosOnly } = await comparePage(A, B, name)
       // Chromium sometimes draws photos coarse on a busy machine. Both sides are then drawn again from their saved HTML, alone. A fault
       // that is always there survives that; one that comes and goes may not, so every page cleared this way is named below. Another height, a page
@@ -85,11 +99,11 @@ async function main() {
       for (let n = 1; found.length && photosOnly && !o.once && n <= REDRAWS; n++) {
         const tmp = mkdtempSync(join(tmpdir(), 'baseline-redraw-'))
         try {
-          redraw(A, v.key, device, join(tmp, 'a'))
-          redraw(B, v.key, device, join(tmp, 'b'))
+          redraw(readShot(A, name).capture ?? dirname(A), v.key, device, join(tmp, 'a'))
+          redraw(readShot(B, name).capture ?? dirname(B), v.key, device, join(tmp, 'b'))
           const again = await comparePage(join(tmp, 'a'), join(tmp, 'b'), name)
           if (!again.found.length) { drawnAgain.push(name); found = [] }
-        } finally { rmSync(tmp, { recursive: true, force: true }) }
+        } catch (e) { found.push(e.message) } finally { rmSync(tmp, { recursive: true, force: true }) }
       }
       const masked = Math.max(...[A, B].flatMap((d) => readShot(d, name).masked.map((x) => x.share)), 0)
       if (masked > 0.05) console.log(`  note ${name}: ${(masked * 100).toFixed(1)} % is masked and proves nothing`)

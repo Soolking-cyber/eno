@@ -16,7 +16,7 @@ const PAGE = `<!DOCTYPE html><html lang="en"><head><title>Rent in Vietnam | eno.
 <script type="application/ld+json">{"@type":"JobPosting","title":"Teacher","baseSalary":{"value":100},"datePosted":"2026-12-01"}</script>
 <style>body{font:16px sans-serif;margin:20px}a{color:#0a58ca}</style></head>
 <body><header><a href="/">eno</a></header><main><h1 id="top">Apartments</h1><p>Two rooms near the river.</p><p>Posted 3 hours ago</p>
-<a href="/c/jobs">Jobs</a><img src="/a.webp" alt="A room" width="10" height="10"/></main></body></html>`
+<a href="/c/jobs">Jobs</a><button aria-label="Save"></button><noscript>Turn on JavaScript</noscript><img src="/a.webp" alt="A room" width="10" height="10"/></main></body></html>`
 
 const META = { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'content-language': 'en' } }
 const page = { id: 'x', key: 'x.en' }
@@ -38,6 +38,8 @@ const FAULTS = {
   'Open Graph': ['og:title" content="Rent', 'og:title" content="Let', /^openGraph/],
   'heading id': ['id="top"', 'id="start"', /^headings/],
   'internal link': ['/c/jobs', '/c/job', /^links/],
+  'button name': ['aria-label="Save"', '', /^controls/],
+  'noscript': ['Turn on JavaScript', '', /^noscript/],
   'picture sizes': ['width="10" height="10"/>', 'width="10" height="10" srcset="/b.webp 2x"/>', /^images/],
   'picture alt': ['A room', 'Room', /^images/],
   'digest attribute order': ['<meta name="eno-guide-digest" content="0123456789abcdef"/>', '<meta content="0123456789abcdef" name="eno-guide-digest"/>', /^reach\.guideDigest/],
@@ -74,7 +76,7 @@ test('the age of a listing is allowed, the words around it are not', () => {
 
 const dir = mkdtempSync(join(tmpdir(), 'baseline-'))
 after(() => rmSync(dir, { recursive: true, force: true }))
-test('caught: a colour, in the picture only', async () => {
+test('caught: a colour, in the picture only', { timeout: 60_000 }, async () => {
   const recoloured = swap('#0a58ca', '#0d5bd0')
   assert.deepEqual(compare(recoloured), []) // seo-diff does not read CSS, so only the picture can catch it
   const browser = await chromium.launch()
@@ -90,4 +92,4 @@ test('caught: a colour, in the picture only', async () => {
     assert.equal((await comparePictures(files[0], files[1])).pixels, 0)
     assert.ok((await comparePictures(files[0], files[2])).pixels > 0)
   } finally { await browser.close() }
-}, 60_000)
+})

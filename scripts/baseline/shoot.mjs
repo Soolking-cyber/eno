@@ -2,7 +2,7 @@
 // Draws the pages of a capture in Chromium, phone and desktop, from the SAVED HTML: no page is loaded from the site again.
 //   bun scripts/baseline/shoot.mjs a [--only home] [--device phone] [--out dir] [--jobs 3]
 // Files a page needs (CSS, scripts, fonts, pictures) are read once per build and kept in <private dir>/assets. A page is drawn again when its
-// HTML has changed. Everything else is refused:
+// HTML, the masks, the clock or the browser has changed. Everything else is refused:
 // /api, page prefetches, analytics, ads, beacons, map tiles, video. So the pictures show what the saved HTML carries, and
 // anything the browser would fetch later stands as its placeholder.
 import { createHash } from 'node:crypto'
@@ -13,22 +13,24 @@ import { args } from './args.mjs'
 import { buildOf } from './extract.mjs'
 import { isLive, PRIVATE_DIR, record, USER_AGENT } from './net.mjs'
 import { variants } from './pages.mjs'
-import { captureDir, loadMasks, readCapture } from './seo-diff.mjs'
+import { captureDir, hashOf, loadMasks, readCapture } from './seo-diff.mjs'
 
 export const DEVICES = {
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
   desktop: { viewport: { width: 1440, height: 900 } },
 }
+/** Raise this when a change here makes the same page come out as another picture. */
+const DRAWING = 1
 const TILE = 1500 // px of page per file: one very long picture loses its lower part in Chromium, and is slow to compare
 const ASSET_MB = 25
 
 const o = args({ only: '', device: '', out: '', jobs: '3' })
 if (!o._[0]) throw new Error('usage: shoot.mjs <capture> [--only id] [--device phone|desktop] [--out dir] [--jobs 3]')
+if (o.device && !DEVICES[o.device]) throw new Error(`no device "${o.device}"`)
+if (!(Number(o.jobs) >= 1)) throw new Error('--jobs needs a number')
 const dir = captureDir(o._[0])
 const out = o.out || join(dir, 'shots')
 mkdirSync(out, { recursive: true })
-
-const hashOf = (s) => createHash('sha256').update(s).digest('hex').slice(0, 32)
 
 /** One picture size for every device: what is compared is the page, not the sharpness of its photos (the address is compared by seo-diff). */
 const oneSize = (url) => {
@@ -39,7 +41,6 @@ const oneSize = (url) => {
 
 const pending = new Map()
 let line = Promise.resolve() // files are read from a site one at a time, however many pages are being drawn
-/** `store` belongs to one server and one build: the same address can hold another file after the next build. */
 async function asset(url, accept, store) {
   const id = createHash('sha256').update(url).digest('hex').slice(0, 32)
   const file = join(store, id)
@@ -71,6 +72,8 @@ function wanted(req, origin) {
 
 const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb', '--disable-gpu', '--disable-gpu-compositing', '--disable-checker-imaging'] })
 const masks = loadMasks()
+const CLOCK = process.env.BASELINE_CLOCK || '2026-12-24T21:30:00Z'
+const setup = hashOf(JSON.stringify([DRAWING, CLOCK, masks, browser.version()]))
 let failed = 0
 const queue = variants({ only: o.only ? o.only.split(',') : null }).filter((x) => x.shots)
   .flatMap((v) => Object.keys(DEVICES).filter((d) => !o.device || o.device === d).map((device) => ({ v, device, name: `${v.key}.${device}` })))
@@ -80,13 +83,16 @@ async function draw({ v, device, name }) {
   if (!cap) { console.error(`${v.key}  not captured`); failed++; return }
   const shape = DEVICES[device]
   const drawn = hashOf(cap.html)
-  if (existsSync(join(out, `${name}.json`)) && JSON.parse(readFileSync(join(out, `${name}.json`), 'utf8')).html === drawn) return
-  const store = join(PRIVATE_DIR, 'assets', `${new URL(cap.meta.base).host.replace(':', '_')}-${buildOf(cap.html) ?? 'no-build'}`)
+  const done = existsSync(join(out, `${name}.json`)) && JSON.parse(readFileSync(join(out, `${name}.json`), 'utf8'))
+  if (done && done.html === drawn && done.setup === setup) return
+  // eno.vn is spared a second reading of one build's files. Any other server is asked for its own files after every run of capture.mjs, so one that
+  // lacks its CSS cannot be drawn with another's.
+  const store = join(PRIVATE_DIR, 'assets', isLive(cap.meta.base) && buildOf(cap.html) ? `eno.vn-${buildOf(cap.html)}` : `capture-${hashOf(`${dir} ${cap.meta.run}`)}`)
   mkdirSync(store, { recursive: true })
   const origin = new URL(cap.meta.url).origin
   const context = await browser.newContext({ ...shape, deviceScaleFactor: 1, userAgent: USER_AGENT, locale: v.lang, timezoneId: 'Asia/Ho_Chi_Minh', colorScheme: 'light', reducedMotion: 'reduce', serviceWorkers: 'block' })
   try {
-    const at = new Date(process.env.BASELINE_CLOCK || '2026-12-24T21:30:00Z')
+    const at = new Date(CLOCK)
     const cookie = (name, value) => ({ name, value, url: origin })
     // Consent refused, so its card does not cover the page and no tag would start.
     await context.addCookies([cookie('lang', v.lang), cookie('eno-consent-v2', `v2.000.${at / 1000 - 3600}.eno-baseline`)])
@@ -176,7 +182,7 @@ async function draw({ v, device, name }) {
       tops.push(y)
     }
     const broken = (await page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth && i.currentSrc).map((i) => i.currentSrc))).filter((src) => new URL(src).origin === origin) // map tiles are refused on purpose
-    writeFileSync(join(out, `${name}.json`), JSON.stringify({ name, html: drawn, width, height, tiles, tops, masked: masked.map((m) => ({ ...m, share: m.px / (width * height) })), fonts: await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').length), errors, lost, broken }, null, 1))
+    writeFileSync(join(out, `${name}.json`), JSON.stringify({ name, html: drawn, setup, capture: dir, width, height, tiles, tops, masked: masked.map((m) => ({ ...m, share: m.px / (width * height) })), fonts: await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').length), errors, lost, broken }, null, 1))
     console.log(`${name}  ${width}x${height}${lost.length ? `  lost ${lost.length}` : ''}${broken.length ? `  broken pictures ${broken.length}` : ''}${errors.length ? `  page errors ${errors.length}` : ''}`)
   } catch (e) {
     failed++
