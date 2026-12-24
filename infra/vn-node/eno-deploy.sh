@@ -5,6 +5,7 @@
 #   bash eno-deploy.sh              · pull, build the marketplace, verify, swap, health-check
 #   bash eno-deploy.sh --no-pull    · rebuild what is already checked out
 #   bash eno-deploy.sh --rollback   · put the previously-SERVING eno-vn image back, now
+#   … --override-gates="why"        · emergency: go past step 2c (CI, nightly crawl); written to /opt/eno/deploy-overrides.log
 #
 # ⛔ ONE EDITION SINCE 2026-11-26 (owner: "make it clean distinction eno.vn marketplace eno.forum reach app"). Only the
 # marketplace (eno-vn:local → eno-vn-app, 127.0.0.1:3001, eno.vn) is built, swapped, verified, rolled back and purged.
@@ -59,7 +60,7 @@ fi
 trap 'rm -f "${ENO_DEPLOY_SELF:-}" "${MAN_ERR:-}"; [ "${BRIDGE_MINE:-0}" = 1 ] && bridge_down' EXIT
 COMPOSE=$APP/infra/vn-node/apps.compose.yml
 LOCK=/var/lock/eno-deploy.lock
-PULL=1; ROLLBACK=0; SKIP_PURGE=0; PURGE_ALL=0; NO_STATIC=0; EXPECT=""
+PULL=1; ROLLBACK=0; SKIP_PURGE=0; PURGE_ALL=0; NO_STATIC=0; EXPECT=""; OVERRIDE=""; ONLY_IF=""
 for a in "$@"; do case "$a" in
   --no-pull) PULL=0;; --rollback) ROLLBACK=1;; --skip-purge) SKIP_PURGE=1;;
   # ⚠️ EMERGENCY ONLY: the pre-2026-10-16 behaviour, evicting every chunk, font and image variant too.
@@ -68,6 +69,9 @@ for a in "$@"; do case "$a" in
   # implies --purge-everything — exactly the old behaviour, never less safe than it.
   --no-static) NO_STATIC=1; PURGE_ALL=1;;
   --expect=*) EXPECT="${a#--expect=}";;
+  --override-gates=*) OVERRIDE="${a#*=}"; OVERRIDE="${OVERRIDE//[![:print:]]/ }";;
+  # With --rollback, for the watch after a deploy (deploy-gate/eno-deploy-watch.py): only while that commit is the deployed one.
+  --only-if-deployed=*) ONLY_IF="${a#*=}";;
 esac; done
 say(){ printf '\n\033[1;36m== %s\033[0m\n' "$*"; }
 ok(){  printf '  \033[32m[ok]\033[0m %s\n' "$*"; }
@@ -555,6 +559,11 @@ fi
 # and `--rollback` needs it — restore() purges, and a rollback that leaves the rejected build
 # cached for six hours is cosmetic. What must wait until after the pull is the REFUSAL: see the
 # note on the gate below.
+if [ "$ROLLBACK" = 1 ] && [ -n "$ONLY_IF" ] && { [ -f /opt/eno/deploy-incomplete ] || [ "$(cat /opt/eno/last-deployed-sha 2>/dev/null)" != "$ONLY_IF" ]; }; then
+  bad "$ONLY_IF is not the deployed commit any more — nothing rolled back"; exit 3
+fi
+# A deploy waiting for CI (step 2c) reads this and stops. Never a reason not to roll back.
+[ "$ROLLBACK" = 1 ] && { echo "$$ $RANDOM$RANDOM" > /opt/eno/rollback-asked || warn "stop any deploy that is waiting for CI by hand"; }
 if [ "$ROLLBACK" = 1 ]; then restore; exit $?; fi
 
 # ⛔ NOTHING PUBLIC MAY STILL ROUTE TO THE RETIRED SERVICES CONTAINER (commit gate, 2026-11-26). It is no longer rebuilt, so a
@@ -676,6 +685,67 @@ say "2b. legal amendment dates"
 # PROHIBITED_AMENDMENT (/prohibited's own amendment — the e-Visa rules on eno.vn, WITH a notice window:
 # its publishing deploy needs no export on its own day, which is set in the module first).
 bash "$APP/infra/vn-node/legal-amendment-gate.sh" "$APP" "$LAST" || exit 1
+
+say "2c. gates: CI is green for this commit, and not during the nightly crawl"
+# After the cheap checks above, before anything is pinned or built. infra/vn-node/deploy-gate/README.md.
+GATES=$APP/infra/vn-node/deploy-gate
+# Reached only when a gate refused. The override counts only once it is on record.
+override(){
+  [ -n "${OVERRIDE// /}" ] || { bad "Emergency only: re-run with --override-gates=\"why\"."; return 1; }
+  printf '%s %s gate=%s reason=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(git rev-parse HEAD)" "$1" "$OVERRIDE" >> /opt/eno/deploy-overrides.log \
+    || { bad "could not write /opt/eno/deploy-overrides.log — an override that is not on record does not count"; return 1; }
+  warn "gate '$1' OVERRIDDEN: $OVERRIDE (recorded in /opt/eno/deploy-overrides.log)"
+}
+ci(){ /usr/bin/python3 -I -B "$GATES/eno-deploy-ci.py" --sha="$HEAD_SHA" --polls="$1"; }   # 0 green, 1 no, 2 not known yet
+rollback_asked(){ cat /opt/eno/rollback-asked 2>/dev/null; }
+serving(){ cat /opt/eno/last-deployed-sha; docker inspect -f '{{.Id}}' eno-vn-app; [ ! -e /opt/eno/deploy-incomplete ] || echo incomplete; }
+# ⛔ THE WAIT DOES NOT HOLD THE DEPLOY LOCK, or a --rollback would be refused for a quarter of an hour. Nothing is pinned or built
+# yet. Everything the steps above decided on is compared once the lock is back; a difference stops this deploy, it never adapts.
+wait_for_ci(){
+  local asked was
+  asked=$(rollback_asked); was=$(serving 2>&1)
+  warn "CI has not finished: waiting up to 15 minutes WITHOUT the deploy lock, so a --rollback can start at once"
+  exec 9>&-
+  ci 16 || { bad "CI is not green for this commit — nothing built, users unaffected."; return 1; }
+  exec 9>"$LOCK" || { bad "cannot open $LOCK"; return 1; }
+  # 10 s: the nightly docker prune tries this lock for a moment.
+  flock -w 10 9 || { bad "another deploy or a rollback started during the wait — this deploy stops, nothing built"; return 1; }
+  [ "$(rollback_asked)" = "$asked" ] || { bad "a rollback was run during the wait — not deploying over it. Deploy again once you know why it was needed."; return 1; }
+  if [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ] || [ -n "$(git status --porcelain)" ]; then
+    bad "the checkout moved or was edited during the wait (approved: ${HEAD_SHA:0:9}, now: $(git rev-parse --short HEAD)) — nothing built, deploy again"; return 1
+  fi
+  [ "$(serving 2>&1)" = "$was" ] || { bad "another version went live during the wait — nothing built, deploy again if this commit is still wanted"; return 1; }
+  # The wait can cross midnight, and this gate is about today's date.
+  bash "$APP/infra/vn-node/legal-amendment-gate.sh" "$APP" "$LAST" || return 1
+  ci 1 || { bad "a last look did not confirm that CI is green — nothing built, deploy again"; return 1; }
+}
+HEAD_SHA=$(git rev-parse HEAD)
+ci 1; CI_SAYS=$?
+if [ "$CI_SAYS" = 2 ] && [ -z "${OVERRIDE// /}" ]; then   # an emergency looks once and does not wait
+  wait_for_ci || exit 1
+  ok "CI is green"
+elif [ "$CI_SAYS" = 0 ]; then ok "CI is green"
+else
+  bad "CI is not green for this commit — nothing built, users unaffected."; override ci || exit 1
+fi
+# ⛔ THE SWAP CUTS affiliate-crawl, which calls the app from 21:31 UTC (04:31 in Vietnam) to about 22:00. In UTC, like its
+# timer. Here from 21:15, because the swap comes some ten minutes later; asked again before step 6b. A rollback never waits.
+crawl_window(){   # $1 = closed from (HHMM, UTC)
+  local clock; clock=$(date -u +%H%M)
+  # An unreadable clock refuses.
+  [[ "$clock" =~ ^[0-2][0-9][0-5][0-9]$ ]] && { [ "$clock" -lt "$1" ] || [ "$clock" -ge 2200 ]; } && return 0
+  bad "the nightly crawl runs 04:31-05:00 Vietnam time and this deploy would cut it — deploy after 05:00."; override crawl-window
+}
+crawl_window 2115 || exit 1
+# What the older version must not come back over by itself: the watch then only reports.
+changed(){ local f; f=$(git --icase-pathspecs diff --name-only "$LAST" HEAD -- "$@" 2>/dev/null) || return 0; [ -n "$f" ]; }   # unreadable = changed
+KEEP=""
+# Broad on purpose: a needless email costs less than legal text or a licence rule going back unseen.
+changed src/lib/compliance src/generated/vi-overrides.ts '*licen[cs]e*' '*visa*' '*itinerary*' '*edition*' '*taxonomy*' '*sitemap*' '*feed*' \
+  '*paypal*' '*payment*' '*checkout*' \
+  '*/terms/*' '*/regulations/*' '*/returns/*' '*/prohibited/*' '*/privacy/*' '*/legal/*' && KEEP="a change in files that may carry legal or payment rules"
+changed prisma supabase '*-ddl.*' '*.sql' '*migration*' '*migrate*' && KEEP="a database change"
+/usr/bin/python3 -I -B "$GATES/eno-deploy-watch.py" baseline || warn "no numbers from before the deploy: the watch after it can only report"
 
 say "3. pin the rollback"
 pin_prev
@@ -965,6 +1035,8 @@ esac
 # eno.forum is Reach and storage-tombstones / visa-retention run on eno.vn, so no services image is built to check.
 # The pipefail here-string rule it taught, src/lib/deploy-script.test.ts, still holds for every grep -q in this file.)
 
+crawl_window 2125 || { untag_bad; exit 1; }   # a slow build: nothing is swapped yet
+
 say "6b. publish static from disk — old builds stay servable (speed plan item 2)"
 # ⛔ BEFORE THE SWAP, AFTER EVERY EDITION GATE ABOVE. A build that failed step 6 never reaches disk, and once the
 # new container serves HTML its chunks are already on disk — so neither old HTML (browser max-age, the Worker's
@@ -1202,6 +1274,13 @@ say "11. warm the caches (advisory: nothing here can fail or roll back this depl
 # is left, so its summary prints first. `--foreground` keeps it in this terminal's process group,
 # so Ctrl-C stops it. ENO_WARMUP=0 skips the step.
 exec 9>&-
+# The 15 minutes after a deploy (deploy-gate/README.md), in a unit of its own: an ssh drop does not end it. After the lock, which
+# its rollback needs. Advisory, like everything below.
+systemctl stop eno-deploy-watch.service 2>/dev/null
+if systemd-run --quiet --collect --unit=eno-deploy-watch --setenv=HOME=/root \
+    /usr/bin/python3 -I -B "$GATES/eno-deploy-watch.py" watch --sha="$(git rev-parse HEAD)" --keep="$KEEP"; then
+  ok "watching the site for 15 minutes; a problem is emailed (journalctl -u eno-deploy-watch)"
+else warn "the watch after the deploy did not start — look at the site yourself for 15 minutes"; fi
 if [ "${ENO_WARMUP:-1}" = 0 ]; then
   warn "ENO_WARMUP=0: warm-up skipped; the first request to each page pays its cold render"
 else
