@@ -395,6 +395,8 @@ fn an_unread_date_format_is_an_error_not_a_wrong_date() {
         "Dec 25, 2026",
         "25 Dec 2026",
         "2026/12/25",
+        "2026 10:00",
+        "2026-12 10:00",
         "2092-07-10T00:09:46.0245600114Z",
         "2085-12-09 20:41:46-73",
         "0050-01-11 10:57:10+00:00",
@@ -412,4 +414,15 @@ fn a_whole_float_of_either_width_prints_without_a_point() {
         "[12000000,12000000,0.1,null]"
     );
     assert_eq!(json::stringify_pretty(&[2.0_f32]).unwrap(), "[\n  2\n]");
+}
+
+#[test]
+fn radix_zero_is_no_radix() {
+    assert_eq!(
+        (
+            number::parse_int("5", Some(0)),
+            number::parse_int("0x1f", Some(0))
+        ),
+        (5.0, 31.0)
+    );
 }

@@ -188,15 +188,17 @@ fn parse_iso(s: &str) -> Option<f64> {
         }
     };
     let month = if r.take(b"-").is_some() {
-        r.digits(2)?
+        Some(r.digits(2)?)
     } else {
-        1.0
+        None
     };
-    let day = if month_given(s, &r) && r.take(b"-").is_some() {
-        r.digits(2)?
+    let day = if month.is_some() && r.take(b"-").is_some() {
+        Some(r.digits(2)?)
     } else {
-        1.0
+        None
     };
+    let full_date = day.is_some();
+    let (month, day) = (month.unwrap_or(1.0), day.unwrap_or(1.0));
     let real_day = (1.0..=12.0).contains(&month) && (1.0..=31.0).contains(&day);
     let days = days_from_civil(year, month - 1.0) + day - 1.0;
     let Some(separator) = r.take(b"Tt ") else {
@@ -208,8 +210,8 @@ fn parse_iso(s: &str) -> Option<f64> {
             }
         });
     };
-    // With a space it is not ISO, and JavaScript then moves the years 0 to 99 to 1950 to 2049.
-    if separator == b' ' && year < 100.0 {
+    // With a space it is not ISO: JavaScript moves the years 0 to 99 to 1950 to 2049 and guesses at a missing day.
+    if separator == b' ' && (year < 100.0 || !full_date) {
         return None;
     }
     let hour = r.digits(2)?;
@@ -266,10 +268,6 @@ fn parse_iso(s: &str) -> Option<f64> {
     Some(time_clip(
         days * DAY_MS + hour * 3_600_000.0 + minute * 60_000.0 + second * 1000.0 + ms - offset,
     ))
-}
-
-fn month_given(s: &str, r: &Reader<'_>) -> bool {
-    s.len() - r.0.len() >= "2026-12".len()
 }
 
 /// `Fri, 25 Dec 2026 10:00:00 GMT`. The weekday is not checked, as in JavaScript.

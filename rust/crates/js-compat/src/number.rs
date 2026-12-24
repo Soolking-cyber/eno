@@ -124,6 +124,7 @@ pub fn parse_float(s: &str) -> f64 {
 /// Exact to 2^53 in any radix, and to the nearest double beyond it in radix 10.
 #[must_use]
 pub fn parse_int(s: &str, radix: Option<u32>) -> f64 {
+    let radix = radix.filter(|r| *r != 0);
     let s = trim_start(s);
     let (negative, s) = match s.as_bytes().first() {
         Some(b'-') => (true, &s[1..]),

@@ -6,6 +6,8 @@ type Recorded = {
   js: string
   edges: unknown[][]
   make: (r: Rng) => unknown[]
+  /** What it may throw; any other error stops the recording. */
+  throws?: ErrorConstructor
   /** More inputs for the full recording only. */
   more?: () => unknown[][]
   run: (...args: any[]) => unknown
@@ -34,7 +36,6 @@ const SHORT = { day: 'numeric', month: 'short' } as const
 const PADDED = { day: '2-digit', month: '2-digit', year: 'numeric' } as const
 const date = (js: string, run: (ms: number) => unknown): Recorded => ({ js, edges: INSTANTS, make: (r) => [instant(r)], run })
 
-const collator = { en: new Intl.Collator(), vi: new Intl.Collator('vi'), numeric: new Intl.Collator('en', { numeric: true }) }
 const NAMES = ['Quận 1', 'Quận 10', 'Quận 2', 'quận 2', 'Đống Đa', 'Đà Nẵng', 'Da Nang', 'Đa Kao', 'an', 'ăn', 'ân', 'àn', 'án', 'ản', 'ãn', 'ạn', 'Ấn', 'ấn', 'o', 'ô', 'ơ', 'u', 'ư', 'd', 'đ', 'z',
   'iPhone 9', 'iPhone 13', 'iPhone 13 Pro', 'iPhone-13', '', ' ', '2026-01-02', '2026-01-02T00:00:00Z', 'cmt78nvif0000', 'cmt78nvif0001', '❤️', '👍', '😀', '한국', '日本', 'Honda', 'honda', 'HONDA', 'nhà-trọ', 'nhà trọ', 'nhà_trọ']
 const name = (r: Rng): string => {
@@ -44,9 +45,9 @@ const name = (r: Rng): string => {
   if (x < 0.7) return `${w}${pick(r, ['', ' ', '-', '_', '/', '.'])}${pick(r, NAMES)}`
   return x < 0.8 ? w.normalize('NFD') : text(r, 3)
 }
-const compare = (which: keyof typeof collator, js: string): Recorded => ({
+const compare = (js: string, run: (a: string, b: string) => number): Recorded => ({
   js, edges: [['', ''], ['a', 'A'], ['đ', 'd'], ['đa', 'dz'], ['Quận 2', 'Quận 10'], ['à', 'á'], ['x-1', 'x 1'], ['é', 'e\u0301']],
-  make: (r) => [name(r), name(r)], run: (a: string, b: string) => Math.sign(collator[which].compare(a, b)),
+  make: (r) => [name(r), name(r)], run: (a: string, b: string) => Math.sign(run(a, b)),
 })
 const number = (locale: string): Recorded => ({
   js: `new Intl.NumberFormat('${locale}', { minimumFractionDigits, maximumFractionDigits }).format(n)`,
@@ -135,6 +136,7 @@ export const FUNCTIONS: Record<string, Recorded> = {
   normalize_nfkd: letters("s.normalize('NFKD')", (s) => s.normalize('NFKD')),
   date_parse: { js: 'Date.parse(s)', edges: DATES.map((s) => [s]), make: (r) => [dateText(r)], run: (s: string) => Date.parse(s) },
   to_iso_string: {
+    throws: RangeError,
     js: 'new Date(ms).toISOString()', edges: [0, -1, 1.9, -1.9, 253_402_300_800_000, -62_167_219_200_001, -62_198_755_200_000, 8.64e15, -8.64e15, 8.64e15 + 1, NaN, Infinity].map((n) => [n]),
     make: (r) => [r() < 0.7 ? int(r, 0, 4_102_444_800_000) : int(r, -8.64e15, 8.64e15)], run: (ms: number) => new Date(ms).toISOString(),
   },
@@ -150,7 +152,7 @@ export const FUNCTIONS: Record<string, Recorded> = {
   },
   encode_uri_component: words('encodeURIComponent(s)', encodeURIComponent),
   encode_uri: words('encodeURI(s)', encodeURI),
-  decode_uri_component: { ...words('decodeURIComponent(s)', decodeURIComponent), make: (r) => { const s = text(r, 4); return [r() < 0.5 ? encodeURIComponent(s) + (r() < 0.2 ? pick(r, ['%', '%4', '%FF', '%C0%80', '%ED%A0%80', '%F5%80%80%80']) : '') : s] } },
+  decode_uri_component: { throws: URIError, ...words('decodeURIComponent(s)', decodeURIComponent), make: (r) => { const s = text(r, 4); return [r() < 0.5 ? encodeURIComponent(s) + (r() < 0.2 ? pick(r, ['%', '%4', '%FF', '%C0%80', '%ED%A0%80', '%F5%80%80%80']) : '') : s] } },
   query_stringify: { js: 'new URLSearchParams(pairs).toString()', edges: [[[]], [[['a', '']]], [[['q', "Đà Nẵng *-._~!'()+"]]]], make: (r) => [pairs(r)], run: (p: string[][]) => new URLSearchParams(p).toString() },
   query_parse: {
     js: '[...new URLSearchParams(s)]', edges: ['', '?a=1', '??a=1', 'a', '=', '&&a=b&', 'a=b=c', 'a+b=%20c', '%zz=%E2%82', 'a=1&a=2', '\ufeffa=1'].map((s) => [s]),
@@ -161,9 +163,9 @@ export const FUNCTIONS: Record<string, Recorded> = {
   base64_decode: { js: "[...Buffer.from(s, 'base64')]", edges: ['', 'YQ==', 'YQ', 'YWI=', 'Y', 'YQ==YQ==', '-_-_', '+/+/', 'Y Q\n', '===='].map((s) => [s]), make: (r) => [base64Text(r)], run: (s: string) => bytes(Buffer.from(s, 'base64')) },
   base64url_decode: { js: "[...Buffer.from(s, 'base64url')]", edges: ['', 'YQ==', 'YQ', 'YWI', 'Y', '-_-_', '+/+/', 'Y Q\n'].map((s) => [s]), make: (r) => [base64Text(r)], run: (s: string) => bytes(Buffer.from(s, 'base64url')) },
   default_sort: { js: '[...list].sort()', edges: [[['b', 'a', '😀', '\uffee', 'B', '']]], make: (r) => [Array.from({ length: int(r, 0, 8) }, () => text(r, 2))], run: (l: string[]) => [...l].sort() },
-  locale_compare: compare('en', 'Math.sign(a.localeCompare(b))'),
-  locale_compare_vi: compare('vi', "Math.sign(a.localeCompare(b, 'vi'))"),
-  locale_compare_numeric: compare('numeric', "Math.sign(a.localeCompare(b, 'en', { numeric: true }))"),
+  locale_compare: compare('Math.sign(a.localeCompare(b))', (a, b) => a.localeCompare(b)),
+  locale_compare_vi: compare("Math.sign(a.localeCompare(b, 'vi'))", (a, b) => a.localeCompare(b, 'vi')),
+  locale_compare_numeric: compare("Math.sign(a.localeCompare(b, 'en', { numeric: true }))", (a, b) => a.localeCompare(b, 'en', { numeric: true })),
   format_number_en: number('en-US'),
   format_number_vi: number('vi-VN'),
   format_usd_en: usd('en-US'),

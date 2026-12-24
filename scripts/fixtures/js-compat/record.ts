@@ -40,7 +40,10 @@ for (const [name, f] of Object.entries(FUNCTIONS)) {
   const inputs = [...f.edges, ...Array.from({ length: full ? 100_000 : COMMITTED }, () => f.make(r)), ...(full ? (f.more?.() ?? []) : [])]
   const lines = inputs.map((input) => {
     let answer: unknown
-    try { answer = plain(f.run(...input)) } catch { answer = { throws: true } }
+    try { answer = plain(f.run(...input)) } catch (e) {
+      if (!f.throws || !(e instanceof f.throws)) throw e
+      answer = { throws: true }
+    }
     return JSON.stringify([plain(input), answer])
   })
   const head = JSON.stringify({ fn: name, js: f.js, bun: process.versions.bun, icu: process.versions.icu, unicode: process.versions.unicode })
