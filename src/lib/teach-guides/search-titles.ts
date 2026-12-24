@@ -11,7 +11,7 @@ export const SEARCH_TITLE: Readonly<Record<string, { text: string; figure: strin
   // 2,751 views and 47 clicks in the 28 days to 2026-12-18 (owner, 2026-12-20): most visible searches ask about a passport, an age or no degree.
   'requirements-to-teach-english-in-vietnam': {
     text: 'Requirements to teach English in Vietnam: degree, age, TEFL',
-    figure: 'Neither the Labour Code nor Decree 219 sets a maximum age',
+    figure: 'Neither the Labour Code nor Decree 393 sets a maximum age',
     description: 'A bachelor’s degree plus 2 years’ experience is the rule for a work permit. What that means for non-native speakers, over-50s and people with no degree.',
     says: ['a bachelor\'s degree or higher plus at least 2 years of relevant experience', 'Non-native English speakers:', 'Over 50 or 55:', 'without a degree?'],
   },

@@ -4,14 +4,14 @@
  "description": "Degree plus 2 years' experience for the work permit, what a TEFL really does, and 2026 answers for non-native speakers, over-50s and no-degree teachers.",
  "h1": "Requirements to teach English in Vietnam: the law, what employers ask, and the hard cases",
  "eyebrow": "Qualify to teach",
- "intro": "To teach English legally in Vietnam you need a work permit, which for teachers means a bachelor's degree plus at least 2 years of relevant experience (Decree 219/2025), a police check issued within 6 months of filing and a health check in Vietnam. Language centres must also see a suitable teaching certificate; employers usually want a 120-hour TEFL, TESOL or CELTA. The law sets no maximum age, and non-native speakers are not barred, though language centres may need C1-level English proof from them.",
+ "intro": "To teach English legally in Vietnam you need a work permit or, in a few cases, a confirmed exemption. For most teachers the permit means a bachelor's degree plus at least 2 years of relevant experience (Decree 393/2026, in force since 5 December 2026), a police check issued within 6 months of filing and a health certificate. Employers usually want a 120-hour TEFL, TESOL or CELTA. New teaching standards (Decree 411/2026) apply from 15 January 2027. There is no maximum age, and non-native speakers are not barred.",
  "keyPoints": [
-  "The work permit is the real gate: teachers are filed as **experts**, which means a bachelor's degree or higher plus at least 2 years of relevant experience under Decree 219/2025 (in force since 7 August 2025; the old rule was 3 years).",
-  "A TEFL, TESOL or CELTA does not replace the degree, and on its own it does not replace the experience. It is the education-side requirement for language centres, and the law sets no minimum hours: **120 hours is an employer convention**.",
-  "Your police check must be issued no more than 6 months before the employer files, the health check is done in Vietnam, and since 11 September 2026 an apostille replaces embassy legalisation for documents from Convention countries (not Germany, Austria or Czechia, which objected, nor Thailand until 28 February 2027).",
-  "There is no established legal route for teachers without a degree. Working without a permit costs the teacher {{vnd:15000000-25000000}} and possibly deportation under Decree 283/2026.",
-  "Non-native speakers are not barred by law: at language centres they need Level 5 (about C1) English proof unless their degree is in English or English teaching, and a teaching certificate unless the degree is in English teaching.",
-  "Neither the Labour Code nor Decree 219 sets a maximum age. Age bands in job ads are employer preferences, not law."
+  "The work permit is the real gate: most teachers are filed as **experts**, which means a bachelor's degree or higher plus at least 2 years of relevant experience under Decree 393/2026. It replaced Decree 219/2025 on 5 December 2026 and added other expert routes, two of which may fit teachers.",
+  "**New from 15 January 2027**: Decree 411/2026 sets teaching standards for foreigners. A native speaker teaching English at a school, or in a foreign-language class, needs a bachelor's degree and a language-teaching certificate recognised by the Ministry of Education and Training.",
+  "Your police check must be issued no more than 6 months before the employer files. The health certificate may now come from abroad if it is no more than 12 months old. Foreign papers need an apostille, or legalisation where the Apostille Convention does not apply.",
+  "There is no safe legal route for teachers without a degree: the permit now has a 5-year experience route, but the teaching rules still ask for a degree. Working without a permit costs the teacher {{vnd:15000000-25000000}} and possibly deportation under Decree 283/2026.",
+  "Non-native speakers are not barred by law, but they are judged by different conditions: Level 5 (about C1) English proof or an English degree at language centres under Circular 21/2018, and a degree that fits the subject under Decree 411.",
+  "Neither the Labour Code nor Decree 393 sets a maximum age. Age bands in job ads are employer preferences, not law."
  ],
  "sections": [
   {
@@ -20,25 +20,25 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Two sets of rules apply, and employers add a third layer. The work permit, governed by [Decree 219/2025/ND-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html) since 7 August 2025, decides whether you may work at all; it replaced the foreign-worker rules of Decrees 152/2020 and 70/2023. Teachers are filed as **experts**: a bachelor's degree or higher plus at least 2 years of relevant work experience (Art 3(3)(a))."
+     "text": "Two sets of rules apply, and employers add a third layer. The work permit, governed by [Decree 393/2026/ND-CP](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) since 5 December 2026, decides whether you may work at all; it replaced Decree 219/2025. Most teachers are filed as **experts**: a bachelor's degree or higher plus at least 2 years of relevant work experience (Art 4(3)(a)). Files lodged before 5 December are still decided under the old decree, and permits already issued stay valid until they expire (Art 35)."
     },
     {
      "type": "p",
-     "text": "The education rules set the teaching standard on top. For language centres that is MOET's [Circular 21/2018/TT-BGDĐT](https://luatvietnam.vn/giao-duc/thong-tu-21-2018-tt-bgddt-quy-che-to-chuc-hoat-dong-cua-trung-tam-ngoai-ngu-tin-hoc-166595-d1.html), which Decree 219 Art 19(3)(đ) pulls into the permit file. Then each employer adds its own preferences."
+     "text": "The education rules set the teaching standard on top. For language centres that is MOET's [Circular 21/2018/TT-BGDĐT](https://luatvietnam.vn/giao-duc/thong-tu-21-2018-tt-bgddt-quy-che-to-chuc-hoat-dong-cua-trung-tam-ngoai-ngu-tin-hoc-166595-d1.html), and from 15 January 2027 Decree 411/2026 sets standards for foreign teachers at education institutions generally (next section). Then each employer adds its own preferences."
     },
     {
      "type": "table",
-     "caption": "What you need to teach at a Ho Chi Minh City language centre, as of October 2026. Sources: Decree 219/2025, Circular 21/2018 Art 18, employer job pages.",
+     "caption": "What you need to teach at a Ho Chi Minh City language centre, as of December 2026. Sources: Decree 393/2026, Circular 21/2018 Art 18, employer job pages.",
      "headers": [
       "Requirement",
-      "Work-permit law (Labour Code, Decree 219)",
+      "Work-permit law (Labour Code, Decree 393)",
       "Language-centre rules (Circular 21/2018)",
       "What employers usually ask"
      ],
      "rows": [
       [
        "Degree",
-       "Bachelor's or higher, or equivalent",
+       "Bachelor's or higher, or equivalent, on the usual route",
        "College (cao đẳng) degree or higher, any field",
        "Bachelor's; ILA asks for a degree of at least 3 years"
       ],
@@ -50,7 +50,7 @@
       ],
       [
        "Teaching certificate",
-       "No substitute for the degree or experience",
+       "No substitute for the degree or experience on the usual route",
        "A 'suitable' language-teaching certificate; no hours set",
        "120+ hour TEFL or TESOL, or CELTA"
       ],
@@ -68,9 +68,9 @@
       ],
       [
        "Health",
-       "Health certificate; one from abroad only under mutual recognition",
+       "Health certificate no more than 12 months old, from Vietnam or abroad",
        "Not set",
-       "Health check done in Vietnam after arrival"
+       "Often a check done in Vietnam after arrival; ask"
       ],
       [
        "Age",
@@ -82,11 +82,109 @@
     },
     {
      "type": "p",
-     "text": "In Ho Chi Minh City the permit is issued by the Department of Home Affairs (Sở Nội vụ) for employers outside export-processing zones, industrial parks and high-tech parks, which covers practically every language centre and school ([Decision 6093/QĐ-UBND](https://luatvietnam.vn/lao-dong/quyet-dinh-6093-qd-ubnd-tp-ho-chi-minh-2026-cong-bo-danh-muc-thu-tuc-hanh-chinh-sua-doi-bo-sung-448197-d2.html), 21 September 2026). The employer applies, not you: it files 60 to 10 days before your start date, the decree allows up to 10 working days for a decision and the city publishes 5, and the {{vnd:600000}} state fee is the employer's to pay."
+     "text": "In Ho Chi Minh City the permit is issued by the Department of Home Affairs (Sở Nội vụ) for employers outside export-processing zones, industrial parks and high-tech parks, which covers practically every language centre and school ([Decision 6093/QĐ-UBND](https://luatvietnam.vn/lao-dong/quyet-dinh-6093-qd-ubnd-tp-ho-chi-minh-2026-cong-bo-danh-muc-thu-tuc-hanh-chinh-sua-doi-bo-sung-448197-d2.html), 21 September 2026). The employer applies, not you: it files no more than 60 days and at least 10 working days before your start date, and the decree allows up to 10 working days for a decision. The {{vnd:600000}} state fee is the employer's to pay."
     },
     {
      "type": "p",
      "text": "The whole procedure is in [our guide to the work permit for English teachers](/teach-in-vietnam/vietnam-work-permit-for-english-teachers). This page explains the rules and the hard cases; on any individual file, your employer and the authority have the final word."
+    }
+   ]
+  },
+  {
+   "id": "new-rules",
+   "title": "New rules: Decree 393 (December 2026) and Decree 411 (January 2027)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Two decrees change the picture this winter. **Decree 393/2026** rewrote the work permit from 5 December 2026. [Decree 411/2026](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html) sets who may teach at Vietnam's education institutions from 15 January 2027. You need to meet both."
+    },
+    {
+     "type": "h3",
+     "text": "Three expert routes a teacher might use"
+    },
+    {
+     "type": "table",
+     "caption": "Expert routes in Decree 393/2026 Art 4(3) that may fit a teacher, and the proof each one asks for (Art 20(3)).",
+     "headers": [
+      "Route",
+      "What it asks for",
+      "Proof"
+     ],
+     "rows": [
+      [
+       "Degree and experience (point a)",
+       "Bachelor's or higher, or equivalent, plus at least 2 years of relevant experience",
+       "The degree and a letter from an employer abroad stating your years of experience"
+      ],
+      [
+       "Teaching expert (point đ)",
+       "Meeting the government's standards for foreigners who teach at education institutions, or those in education law",
+       "A document from the education institution certifying that you meet them"
+      ],
+      [
+       "Experience only (point e)",
+       "At least 5 years of relevant experience",
+       "A letter from an employer abroad stating your years of experience"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "If you have already worked in Vietnam, your earlier work permit or exemption certificate can prove those years instead (Art 20(5)). Which route fits you is for the employer to choose and the authority to accept. We found no published guidance from Ho Chi Minh City on how it applies the two newer routes to teachers (checked 24 December 2026)."
+    },
+    {
+     "type": "h3",
+     "text": "Teaching standards from 15 January 2027"
+    },
+    {
+     "type": "p",
+     "text": "Decree 411 defines a **native speaker** by papers, not by accent: you hold the nationality of a country where the language is official, and a secondary-school diploma or higher from a school abroad that taught in that language. The conditions then depend on which side of that line you fall ([FDVN law firm's summary](https://fdvn.vn/quy-dinh-ve-dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-cac-co-so-giao-duc-o-viet-nam-tu-ngay-15-01-2027/))."
+    },
+    {
+     "type": "table",
+     "caption": "Main conditions for teaching English under Decree 411/2026, from 15 January 2027. A doctorate or professorship is an alternative for teachers who are not native speakers.",
+     "headers": [
+      "Where you teach",
+      "Native speaker",
+      "Not a native speaker under the decree"
+     ],
+     "rows": [
+      [
+       "Preschool",
+       "College degree or higher, a recognised language-teaching certificate, and at least 90 periods of practice confirmed by a preschool in Vietnam",
+       "College degree or higher in a fitting field, 2 years' preschool teaching experience, and Level 4 (B2) English"
+      ],
+      [
+       "General school (primary to high school)",
+       "Bachelor's degree or higher and a recognised language-teaching certificate",
+       "Bachelor's degree or higher that fits the subject, a pedagogy certificate or 2 years' teaching at general schools, and Level 4 (B2) English"
+      ],
+      [
+       "Foreign-language classes",
+       "Same as a general school",
+       "Same as a general school"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The Level 4 English proof is waived if you completed a full-time bachelor's, master's or doctorate abroad taught in English and the degree is recognised under Vietnam's rules. 'Recognised' certificates are those the Ministry of Education and Training accepts; the decree leaves that list to the ministry, so ask the employer whether yours counts before you pay for a course. Integrated and foreign-invested schools can have extra rules. For a preschool, ask what permit or exemption covers the 90 practice periods before you start them."
+    },
+    {
+     "type": "p",
+     "text": "**Language centres**: Art 11 applies the general-school standard to foreign-language classes, and the continuing-education or vocational standard to centres that run those programmes. For a native speaker, all of them ask for a bachelor's degree and a recognised certificate. If you are not a native speaker, the vocational standard asks for Level 5 (C1) English, not Level 4. Circular 21/2018 also asks for Level 5 at language centres unless your degree is in English, and we found nothing that says this ends on 15 January, so plan for Level 5 there. Which one covers your centre depends on its licence, so ask."
+    },
+    {
+     "type": "h3",
+     "text": "Already teaching, or hired before 15 January 2027?"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "**Working with a valid permit**: you may carry on until the permit or exemption certificate expires ([FIWO Law on Art 21](https://www.fiwolaw.com/fiwolaw/giay-phep-lao-dong/nghi-dinh-393-2026-thay-the-nghi-dinh-219/dieu-kien-giao-vien-nuoc-ngoai-tu-15-01-2027)).",
+      "**Hired and signed before 15 January**: your permit file can go ahead under the conditions in force when you were hired and signed. An offer letter may not count, and a labour contract is normally signed only after the permit is issued, so ask the authority what it accepts. Never backdate a document.",
+      "**Offered a job but not signed, or extending your contract after that date**: you must meet the new standards."
+     ]
     }
    ]
   },
@@ -96,7 +194,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "For the work permit, Decree 219 asks for a bachelor's degree or higher, or equivalent, and names no subject. What has to fit the job is your **experience**, which must be 'suited to the job position'. For a native speaker at a language centre, Circular 21/2018 Art 18(5) asks for less: a college degree in any field. In practice the bachelor's needed for the permit is the binding requirement."
+     "text": "For the usual work-permit route, Decree 393 asks for a bachelor's degree or higher, or equivalent, and names no subject. What has to fit the job is your **experience**, which must be relevant to the position. For a native speaker at a language centre, Circular 21/2018 Art 18(5) asks for less: a college degree in any field. On the usual route the bachelor's is therefore the binding requirement. From 15 January 2027 the subject matters if you are not a native speaker under Decree 411: the degree must then fit what you teach."
     },
     {
      "type": "p",
@@ -108,7 +206,7 @@
     },
     {
      "type": "p",
-     "text": "Foreign documents in a work-permit file must be legalised, or exempt under a treaty, then translated into Vietnamese and certified; a copy must be certified against the original before it is translated (Decree 219 Art 5). Vietnam joined the Apostille Convention with effect from 11 September 2026 under [Decree 293/2026/ND-CP](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/293_2026_nd-cp_23072026_1-signed.signed.pdf), so a degree from a member country needs one apostille from the issuing country instead of embassy legalisation."
+     "text": "Foreign documents in a work-permit file must be legalised, or exempt under a treaty, then translated into Vietnamese and certified (Decree 393 Art 6). Vietnam joined the Apostille Convention with effect from 11 September 2026 under [Decree 293/2026/ND-CP](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/293_2026_nd-cp_23072026_1-signed.signed.pdf), so a degree from a member country needs one apostille from the issuing country instead of embassy legalisation."
     },
     {
      "type": "ul",
@@ -121,7 +219,7 @@
     },
     {
      "type": "p",
-     "text": "Ministry of Education recognition of your foreign degree is not on the Decree 219 dossier list; the authority checks the apostilled or legalised degree and its certified translation. Country-by-country steps, costs and the trap with private certificates (a TEFL from a private provider usually needs a notary or solicitor first) are in [getting your degree and documents authenticated](/teach-in-vietnam/getting-your-degree-authenticated-for-vietnam)."
+     "text": "Ministry of Education recognition of your foreign degree is not on the Decree 393 dossier list; the authority checks the apostilled or legalised degree and its certified translation. Recognition can matter from 15 January 2027 if you rely on a degree taught in English instead of an English test (Decree 411). Country-by-country steps, costs and the trap with private certificates (a TEFL from a private provider usually needs a notary or solicitor first) are in [getting your degree and documents authenticated](/teach-in-vietnam/getting-your-degree-authenticated-for-vietnam)."
     }
    ]
   },
@@ -131,7 +229,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "A TEFL, TESOL or CELTA does not replace the degree, and on its own it does not replace the experience in the work-permit test. It is the education-side requirement: Circular 21/2018 asks foreign teachers at language centres for a 'suitable' foreign-language teaching certificate. No Vietnamese text sets a minimum number of hours, so **'120 hours' is an employer convention**, not law."
+     "text": "On the usual permit route, a TEFL, TESOL or CELTA does not replace the degree, and on its own it does not replace the experience. It is the education-side requirement: Circular 21/2018 asks foreign teachers at language centres for a 'suitable' foreign-language teaching certificate, and from 15 January 2027 Decree 411 asks native speakers for one the Ministry of Education and Training recognises. Neither text, as far as we found, sets a minimum number of hours, so **'120 hours' is an employer convention**, not law."
     },
     {
      "type": "p",
@@ -184,14 +282,14 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Labour Code Art 151 requires a foreign worker to meet health standards and to have no current sentence, unexpunged conviction or pending prosecution. Decree 219 turns that into two documents, and the order you get them in matters."
+     "text": "Labour Code Art 151 requires a foreign worker to meet health standards and to have no current sentence, unexpunged conviction or pending prosecution. Decree 393 turns that into two documents (Art 19), and the order you get them in matters."
     },
     {
      "type": "steps",
      "items": [
       {
        "title": "Order the police check at the right time",
-       "text": "It must be issued no more than 6 months before your employer files, and the employer files 60 to 10 days before your start date. It can come from your home country or from Vietnam. Use your national check: for example, an FBI check is apostilled by the US State Department, not by a state office."
+       "text": "It must be issued no more than 6 months before your employer files, and the employer files between 60 days and 10 working days before your start date. It can come from your home country or from Vietnam. Use your national check: for example, an FBI check is apostilled by the US State Department, not by a state office."
       },
       {
        "title": "Apostille first, then translate",
@@ -199,11 +297,11 @@
       },
       {
        "title": "Already living in Vietnam? A Vietnamese record also works",
-       "text": "Since 1 March 2025 Vietnamese criminal records come from the police, not the Department of Justice. In Ho Chi Minh City the counters are at 161 Nguyễn Du (Bến Thành ward), 681 Cách Mạng Tháng 8 (Thủ Dầu Một ward) and 4 Nguyễn Tất Thành (Bà Rịa ward) ([Tuổi Trẻ](https://tuoitre.vn/cong-an-tp-hcm-thay-doi-dia-diem-tiep-nhan-va-tra-ket-qua-ly-lich-tu-phap-20260213171448319.htm)); official addresses have used the new ward names since July 2025, not districts. With your authorisation, the employer can also request it online together with the work permit."
+       "text": "Since 1 March 2025 Vietnamese criminal records come from the police, not the Department of Justice. In Ho Chi Minh City the counters are at 161 Nguyễn Du (Bến Thành ward), 681 Cách Mạng Tháng 8 (Thủ Dầu Một ward) and 4 Nguyễn Tất Thành (Bà Rịa ward) ([Tuổi Trẻ](https://tuoitre.vn/cong-an-tp-hcm-thay-doi-dia-diem-tiep-nhan-va-tra-ket-qua-ly-lich-tu-phap-20260213171448319.htm)); official addresses have used the new ward names since July 2025, not districts. If the employer files online and the authority can read your record in the criminal record database, no certificate is needed (Art 7). Do not count on that for a record held abroad."
       },
       {
-       "title": "Do the health check in Vietnam",
-       "text": "A health certificate from abroad is accepted only where Vietnam has a mutual-recognition agreement with that country, so in practice the check is done after you arrive, at a facility qualified in Vietnam ([Government news portal](https://baochinhphu.vn/quy-dinh-moi-ve-cap-giay-phep-cho-lao-dong-nuoc-ngoai-tai-viet-nam-102250807172724025.htm)). Ask your employer which hospital the authority accepts. A draft amendment that would accept certificates from abroad was not in force as of October 2026."
+       "title": "Get the health certificate, in Vietnam or abroad",
+       "text": "Since 5 December 2026 a certificate from a qualified medical facility abroad is accepted as well as one from Vietnam, as long as it was issued no more than 12 months before filing (Art 19(2)). One from abroad needs an apostille or legalisation and a certified translation like your other papers, so a check done in Vietnam after you arrive can still be simpler. Ask your employer which one it wants and which hospitals the authority accepts."
       }
      ]
     },
@@ -225,11 +323,11 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Not legally, on the route teachers use. The expert category needs a bachelor's degree or higher, and [Decree 219](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html) removed the old route that let people qualify as experts without a degree after 5 years in the field. A TEFL or CELTA does not stand in for the degree, and a college or associate degree, enough under Circular 21 at a language centre, does not meet the expert test."
+     "text": "Not safely. Since 5 December 2026 [Decree 393](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) again lets someone with at least 5 years of relevant experience count as an expert, and that route does not mention a degree. But the permit is only half the test: Circular 21/2018 asks language-centre teachers for at least a college degree, and Decree 411 asks for a bachelor's at schools and in foreign-language classes from 15 January 2027 (a college degree at preschools). Until then, the 5-year route may help a language-centre teacher with a college degree, a suitable teaching certificate and proof of 5 years' relevant experience. It does not help someone with no degree, and with filing at least 10 working days ahead there is little time left to use it. A TEFL or CELTA does not stand in for the degree."
     },
     {
      "type": "p",
-     "text": "Decree 219 also has a 'technical worker' category (at least 1 year of training plus 2 years' relevant experience, or 3 years' experience). Teachers rarely use it, and whether Ho Chi Minh City would issue a teaching permit on that basis to someone without a bachelor's is untested, so do not plan a move around it. The under-90-days-a-year exemption is not a way round either: it covers people who already qualify as experts, managers or technical workers, and the employer must still notify the authority."
+     "text": "Decree 393 also has a 'technical worker' category (at least 1 year of training plus 2 years' relevant experience, or 3 years' experience). Teachers rarely use it, and we found nothing published on whether Ho Chi Minh City would issue a teaching permit on that basis, so do not plan a move around it. Short stays are not a way round either: work of up to 90 days a year in total is exempt only if nobody in Vietnam hires and pays you. Once there is a job and a wage, you need the permit (Art 8(13)(a))."
     },
     {
      "type": "h3",
@@ -258,7 +356,7 @@
     },
     {
      "type": "p",
-     "text": "The amounts are set by [Decree 283/2026](https://luatvietnam.vn/lao-dong/nghi-dinh-283-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-lao-dong-bao-hiem-xa-hoi-440485-d1.html). There is a quieter cost too. Experience gained in Vietnam counts toward the 2-year expert test only through a previous Vietnamese work permit, so years taught without one cannot be proved later."
+     "text": "The amounts are set by [Decree 283/2026](https://luatvietnam.vn/lao-dong/nghi-dinh-283-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-lao-dong-bao-hiem-xa-hoi-440485-d1.html). There is a quieter cost too. Experience gained in Vietnam is proved with a previous Vietnamese work permit or exemption certificate, so years taught without one are hard to use later."
     },
     {
      "type": "p",
@@ -272,11 +370,11 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Decree 219 sets no native-speaker or nationality condition for a work permit ([Decree 219 text](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html)); the degree and the 2 years' experience apply to everyone. The education rule does distinguish. MOET has read 'native speaker' as someone whose first language is the language taught, and everyone else teaching at a language centre must meet one of three routes in Circular 21/2018 Art 18(6)."
+     "text": "[Decree 393](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) sets no native-speaker or nationality condition for a work permit; the degree and the 2 years' experience on the usual route apply to everyone. The education rules do distinguish. For Circular 21/2018 the ministry has read 'native speaker' as someone whose first language is the language taught. Under its Art 18(6), a teacher at a language centre who is not a native speaker must meet one of three routes. From 15 January 2027 Decree 411 adds a different definition, which turns on nationality and schooling, and its own conditions, so you can be a native speaker under one rule and not the other (see 'New rules' above). Not meeting the definition does not bar you; it means you are checked against the other column."
     },
     {
      "type": "table",
-     "caption": "The three routes for non-native teachers at language centres under Circular 21/2018 Art 18(6). The work permit's bachelor's degree and 2 years' experience apply on top.",
+     "caption": "The three routes for non-native teachers at language centres under Circular 21/2018 Art 18(6). The work-permit conditions apply on top, and Decree 411 from 15 January 2027.",
      "headers": [
       "Route",
       "Degree",
@@ -328,11 +426,11 @@
    "blocks": [
     {
      "type": "p",
-     "text": "There is no upper age limit in the law. Labour Code Art 151 sets a minimum of 18, and neither the Labour Code nor Decree 219 sets a maximum for a work permit ([Decree 219 text](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html)). Any upper limit you meet comes from employer or insurer practice. Some ads set age bands, such as a 2026 Ho Chi Minh City kindergarten ad asking for teachers aged 23 to 40, but that is a preference, not a legal condition."
+     "text": "There is no upper age limit in the law. Labour Code Art 151 sets a minimum of 18, and neither the Labour Code nor Decree 393 sets a maximum for a work permit ([Decree 393 text](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html)). Any upper limit you meet comes from employer or insurer practice. Some ads set age bands, such as a 2026 Ho Chi Minh City kindergarten ad asking for teachers aged 23 to 40, but that is a preference, not a legal condition."
     },
     {
      "type": "p",
-     "text": "Health is the legal test at every age: you need the work-permit health certificate described above, done in Vietnam. Two money points change with age."
+     "text": "Health is the legal test at every age: you need the work-permit health certificate described above. Two money points change with age."
     },
     {
      "type": "ul",
@@ -361,11 +459,11 @@
     },
     {
      "type": "p",
-     "text": "The expert test asks for 2 years of relevant experience. The usual proof is a letter from a past employer **abroad** stating your years of experience; experience in Vietnam counts only through earlier Vietnamese work permits. For experts in education, Decree 219 Art 19(3) also lists, as an alternative proof, documents showing you meet the qualification standard set by education law (point đ). How Ho Chi Minh City applies that to a teacher with under 2 years' experience is not published."
+     "text": "The usual expert route asks for 2 years of relevant experience. The proof is a letter from a past employer **abroad** stating your years of experience, or an earlier Vietnamese work permit or exemption certificate for years worked here. Decree 393 also has the teaching-expert route (Art 4(3)(đ)), where the school or centre certifies that you meet the teaching standards. For native speakers teaching English at general schools, the standards that start on 15 January 2027 ask for a bachelor's degree and a recognised certificate and do not mention 2 years. Other teachers there need a pedagogy certificate or 2 years' school teaching. How Ho Chi Minh City applies that route to a teacher with under 2 years' experience is not published."
     },
     {
      "type": "p",
-     "text": "So if you have less than 2 years' experience, **ask the employer which proof they will file for you, and get the answer in writing before you travel**. Whether TEFL or CELTA teaching practice counts as experience has not been confirmed either. Never use an experience letter that is not true: an employer that files altered or forged documents is fined {{vnd:40000000-60000000}} ({{vnd:80000000-120000000}} for a company, school or centre) under Decree 283/2026, and a permit issued in breach of the rules can be revoked."
+     "text": "So if you have less than 2 years' experience, **ask the employer which route and which proof they will file for you, and get the answer in writing before you travel**. Whether TEFL or CELTA teaching practice counts as experience has not been confirmed either. Never use an experience letter that is not true: an employer that files altered or forged documents is fined {{vnd:40000000-60000000}} ({{vnd:80000000-120000000}} for a company, school or centre) under Decree 283/2026, and a permit issued in breach of the rules can be revoked."
     },
     {
      "type": "h3",
@@ -387,15 +485,15 @@
  "faqs": [
   {
    "q": "Is there an age limit to teach English in Vietnam?",
-   "a": "There is no upper age limit in the law: Labour Code Art 151 sets a minimum age of 18, and neither the Labour Code nor Decree 219 sets a maximum for a work permit. Any upper limit you meet comes from employers or insurers, such as a 2026 Ho Chi Minh City kindergarten ad asking for teachers aged 23 to 40; at every age, the legal test is the work-permit health check, which in practice is done in Vietnam."
+   "a": "There is no upper age limit in the law: Labour Code Art 151 sets a minimum age of 18, and neither the Labour Code nor Decree 393 sets a maximum for a work permit. Any upper limit you meet comes from employers or insurers, such as a 2026 Ho Chi Minh City kindergarten ad asking for teachers aged 23 to 40. At every age, the legal test is the work-permit health certificate."
   },
   {
    "q": "Can I teach without IELTS or a native passport?",
-   "a": "No law requires IELTS or a particular passport: Decree 219 sets no nationality or native-speaker condition for the work permit. At a language centre, a teacher whose first language is not English needs Level 5 (about C1) English proof, such as an IELTS, TOEFL or Cambridge result, unless their degree is in English or English teaching, and a teaching certificate unless it is in English teaching. Employers can be stricter: ILA lists 'Native' English as a requirement, while VUS says it considers non-native applicants who send an intro video."
+   "a": "Often yes. The work permit has no nationality or native-speaker condition. At a language centre, Circular 21/2018 asks a teacher whose first language is not English for Level 5 (about C1) proof, such as IELTS, unless their degree is in English, and for a teaching certificate unless it is in language teaching. From 15 January 2027 Decree 411 treats you as a native speaker only with the nationality and schooling to match; others need a degree that fits the subject, a pedagogy certificate or 2 years' teaching, and Level 4 (B2) English unless they have a recognised degree from full-time study abroad in English. Employers can be stricter."
   },
   {
    "q": "Do I need my degree recognised by Vietnam's Ministry of Education for the work permit?",
-   "a": "No. Ministry of Education recognition is not on the Decree 219 dossier list. The authority checks your degree with an apostille (or legalisation) and a certified Vietnamese translation."
+   "a": "No. Ministry of Education recognition is not on the Decree 393 dossier list. The authority checks your degree with an apostille (or legalisation) and a certified Vietnamese translation. From 15 January 2027 recognition can matter for one thing: using a degree taught in English instead of an English test under Decree 411."
   },
   {
    "q": "Is a 100-hour TEFL enough to teach in Vietnam?",
@@ -403,7 +501,7 @@
   },
   {
    "q": "Do I need a Vietnamese police check as well as one from home?",
-   "a": "No. Decree 219 accepts either a home-country or a Vietnamese criminal record, as long as it was issued no more than 6 months before filing. The law sets no minimum stay before a foreigner who has lived in Vietnam can request a Vietnamese one."
+   "a": "No. Decree 393 accepts either a home-country or a Vietnamese criminal record, as long as it was issued no more than 6 months before filing. The law sets no minimum stay before a foreigner who has lived in Vietnam can request a Vietnamese one."
   },
   {
    "q": "My documents were legalised by a Vietnamese embassy before September 2026. Do I need to redo them?",
@@ -416,13 +514,32 @@
   {
    "q": "Can I start teaching while my work permit is being processed?",
    "a": "No. Teaching before the permit is issued is working without a permit, which since 10 September 2026 carries a fine for you and possible deportation, plus a fine for the employer. Wait for the permit and the signed labour contract."
+  },
+  {
+   "q": "I already teach in Vietnam. Do I need a new permit because of the new decrees?",
+   "a": "Not straight away. Permits issued under the old decree stay valid until they expire (Decree 393 Art 35), and teachers already working when Decree 411 starts on 15 January 2027 may carry on until their permit expires (Art 21). If you extend your contract after that date, you must meet the new teaching standards, so check your degree and certificate now."
   }
  ],
  "sources": [
   {
-   "title": "Decree 219/2025/ND-CP on foreign workers in Vietnam",
+   "title": "Decree 393/2026/ND-CP on foreign workers in Vietnam (English text)",
    "publisher": "LuatVietnam",
-   "url": "https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html"
+   "url": "https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html"
+  },
+  {
+   "title": "Decree 411/2026/ND-CP: conditions for foreigners working at preschools and general schools",
+   "publisher": "Tạp chí Luật sư Việt Nam",
+   "url": "https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html"
+  },
+  {
+   "title": "Conditions for foreigners working at education institutions from 15 January 2027",
+   "publisher": "FDVN Law Firm",
+   "url": "https://fdvn.vn/quy-dinh-ve-dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-cac-co-so-giao-duc-o-viet-nam-tu-ngay-15-01-2027/"
+  },
+  {
+   "title": "Foreign teachers from 15 January 2027: conditions and transition under Decree 411",
+   "publisher": "FIWO Law",
+   "url": "https://www.fiwolaw.com/fiwolaw/giay-phep-lao-dong/nghi-dinh-393-2026-thay-the-nghi-dinh-219/dieu-kien-giao-vien-nuoc-ngoai-tu-15-01-2027"
   },
   {
    "title": "Circular 21/2018/TT-BGDĐT on the organisation and operation of foreign-language and IT centres",
@@ -445,19 +562,9 @@
    "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/293_2026_nd-cp_23072026_1-signed.signed.pdf"
   },
   {
-   "title": "Status table: Apostille Convention",
-   "publisher": "HCCH",
-   "url": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41"
-  },
-  {
    "title": "Apostille Convention notifications: objections to Viet Nam's accession",
    "publisher": "HCCH",
    "url": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1557&disp=type"
-  },
-  {
-   "title": "New rules on work permits for foreign workers in Vietnam",
-   "publisher": "Báo Chính phủ (Government news portal)",
-   "url": "https://baochinhphu.vn/quy-dinh-moi-ve-cap-giay-phep-cho-lao-dong-nuoc-ngoai-tai-viet-nam-102250807172724025.htm"
   },
   {
    "title": "Conditions for language centres hiring foreign teachers",
@@ -533,11 +640,6 @@
    "title": "CELTA course in Ho Chi Minh City",
    "publisher": "Apollo IH (International House)",
    "url": "https://ihteachenglish.com/?p=13232"
-  },
-  {
-   "title": "Saigon South International School profile",
-   "publisher": "OpenApply",
-   "url": "https://search.openapply.com/schools/saigon-south-international-school"
   },
   {
    "title": "Retirement age in 2026",
