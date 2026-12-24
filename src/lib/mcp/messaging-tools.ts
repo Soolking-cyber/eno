@@ -547,9 +547,9 @@ export const MESSAGING_TOOLS: McpTool[] = [
   },
   {
     name: 'send_message',
-    title: 'Reply in a conversation',
+    title: 'Reply to a message',
     retired: { offer_amount: OFFER_MOVED, amount: OFFER_MOVED },
-    description: `Reply in a conversation for the person you act for. Use it to answer the other side or ask them something; for an offer use make_offer, for a first message to a seller contact_seller.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.sendsPerDay} messages a day).\n\nReturns \`message_id\` (get_conversation lists the message under it) and \`app_url\`, the conversation's page to give the person.`,
+    description: `Reply in one of the conversations of the person you act for. Use it when they want to answer the other side or ask them something; contact_seller starts a new conversation, and make_offer names a price.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.sendsPerDay} messages a day).\n\nReturns \`message_id\` (get_conversation lists the message under it) and \`app_url\`, the conversation's page to give the person.`,
     scope: scopeWrite,
     annotations: SEND,
     input: z.object({
@@ -575,10 +575,10 @@ export const MESSAGING_TOOLS: McpTool[] = [
     scope: scopeWrite,
     annotations: SEND,
     input: z.object({
-      amount: z.number().describe('The price the person offers or counters with, in Vietnamese đồng, e.g. 4500000 for 4.5 million'),
-      conversation_id: z.string().optional().describe('The conversation to offer or counter in, from list_conversations or contact_seller; or give listing_id instead'),
-      listing_id: z.string().optional().describe('The listing for a first offer, from search_listings; or give conversation_id instead'),
-      message: z.string().optional().describe('A short note with the offer, in the person\'s words, e.g. "I can pick it up on Saturday"'),
+      amount: z.number().describe('The price to offer in Vietnamese đồng, as the person confirmed it, e.g. 4500000 for 4.5 million'),
+      conversation_id: z.string().optional().describe('The conversation to offer or counter in: its id, from list_conversations or contact_seller. Omit when there is no conversation yet, and give listing_id'),
+      listing_id: z.string().optional().describe('The listing to make a first offer on: its id, from search_listings. Omit when you give conversation_id'),
+      message: z.string().optional().describe('A short note sent with the offer, in the person\'s words, e.g. "I can pick it up on Saturday". Omit to send the price alone'),
     }),
     output: z.strictObject({
       conversation_id: z.string().describe('The conversation the offer is in: get_conversation shows whether it was accepted, declined or countered'),

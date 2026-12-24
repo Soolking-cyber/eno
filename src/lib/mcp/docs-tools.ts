@@ -141,7 +141,7 @@ export type DocsTool = {
 export const DOCS_TOOLS: DocsTool[] = [
   {
     name: 'search_docs',
-    title: 'Search documentation',
+    title: `Search ${SITE_NAME} documentation`,
     description: `Search ${SITE_NAME}'s documentation for agents and developers by keyword: what the site is, this MCP server, the Partner API, sign-in and OAuth scopes, limits, rules and pricing. Needs no sign-in.\n\nUse it to answer a question about using ${SITE_NAME} from code or an agent; read a whole document with get_doc.\n\nReturns \`results\`, up to 5 matching sections, best first, each with \`doc_id\`, \`doc_title\`, \`section\`, \`url\` and a \`snippet\`; empty when nothing matches.`,
     annotations: READ,
     input: z.object({
@@ -168,7 +168,7 @@ export const DOCS_TOOLS: DocsTool[] = [
   },
   {
     name: 'get_doc',
-    title: 'Get documentation page',
+    title: `Get ${SITE_NAME} documentation page`,
     description: `Read a whole document from ${SITE_NAME}'s documentation for agents and developers, as markdown.\n\nUse it when the person needs the full rules or setup steps, not one passage: "llms" maps the site, "agents" covers this MCP server and the Partner API with their limits and rules, "auth" covers sign-in, API keys and OAuth scopes, and "pricing" covers prices. For a single passage, search_docs is faster; each of its results carries the \`doc_id\` to pass here. Fails with \`not_found\` when this site does not publish that document.\n\nReturns \`id\`, \`title\`, \`url\`, \`text\` and \`truncated\`.`,
     annotations: READ,
     input: z.object({

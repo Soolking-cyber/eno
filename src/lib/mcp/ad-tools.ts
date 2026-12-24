@@ -60,7 +60,7 @@ const STATS_OUT = z.strictObject({
   listing_id: z.string().nullable().describe('The advertised listing; null for a creative ad'),
   creative_id: z.string().nullable().describe('The ad creative it shows; null for a listing ad'),
   status: AD_STATUS.describe('"active" (running or booked), "pending" or "unknown" (payment sent, not yet confirmed: eno checks it every 10 minutes, so do not pay for it again; one that never settles drops off this list) or "review" (being checked by hand)'),
-  hours: z.number().describe('How many hours it runs, as bought'),
+  hours: z.number().describe('How many hours the ad was bought for; it runs from starts_at to ends_at'),
   starts_at: z.string().nullable().describe('When it started or starts (ISO 8601); null until paid'),
   ends_at: z.string().nullable().describe('When it ends or ended (ISO 8601); null until paid'),
   // The same counters get_ad_stats reads (stats.ts: once per browser session per 30 minutes). This said "per visitor per
