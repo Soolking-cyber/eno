@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { AdminDenied } from '@/components/admin/admin-denied'
-import { AdminSectionShell } from '@/components/admin/section-shell'
+import { AdminSectionShell, pickTab } from '@/components/admin/section-shell'
 import { SupportInbox, type SupportMsg, type SupportThreadRow } from '@/components/admin/sections/support-inbox'
 import { db } from '@/lib/db'
 import { getAdmin } from '@/lib/admin'
 import { SUPPORT_SELLER_ID } from '@/lib/support-thread'
+import { deskThreadIds } from '@/lib/support-desk-list'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Support — eno.vn admin', robots: { index: false, follow: false } }
@@ -46,18 +47,22 @@ export const metadata: Metadata = { title: 'Support — eno.vn admin', robots: {
  * two-party chat; the only stable question is "is this the customer", and `senderProfileId ===
  * buyerProfileId` is it.
  */
-export default async function AdminSupportPage({ searchParams }: { searchParams: Promise<{ t?: string }> }) {
+export default async function AdminSupportPage({ searchParams }: { searchParams: Promise<{ t?: string; tab?: string }> }) {
   const admin = await getAdmin()
   if (!admin) return <AdminDenied />
-  const { t: openId } = await searchParams
+  const { t: openId, tab: rawTab } = await searchParams
+  const tab = pickTab(rawTab, ['inbox', 'sent'] as const, 'inbox')
+
+  // Only threads with text in them (support-desk-list.ts): people who wrote to us, and what we sent that nobody answered.
+  const [inboxIds, sentIds] = await Promise.all([deskThreadIds(db, SUPPORT_SELLER_ID, 'inbox'), deskThreadIds(db, SUPPORT_SELLER_ID, 'sent')])
 
   const convos = await db.conversation.findMany({
-    where: { sellerId: SUPPORT_SELLER_ID },
+    where: { sellerId: SUPPORT_SELLER_ID, id: { in: tab === 'sent' ? sentIds : inboxIds } },
     orderBy: { lastMessageAt: 'desc' },
-    take: 100,
     select: {
-      id: true, lastMessageText: true, lastMessageAt: true, sellerUnread: true,
-      buyer: { select: { displayName: true, phone: true } },
+      id: true, buyerProfileId: true, lastMessageText: true, lastMessageAt: true, sellerUnread: true,
+      buyer: { select: { displayName: true } },
+      messages: { where: { deletedAt: null }, orderBy: { createdAt: 'desc' }, take: 1, select: { senderProfileId: true, body: true } },
     },
   })
 
@@ -86,7 +91,9 @@ export default async function AdminSupportPage({ searchParams }: { searchParams:
       // we recorded. It is here so an operator understands a rejected relay, never as a gate — the
       // in-app message stands either way, and only Meta can actually decide.
       lastInboundAt: wa ? wa.at.toISOString() : null,
-      preview: c.lastMessageText ?? '',
+      // The same row says the words and who wrote them: lastMessageText may still hold a message that was removed.
+      preview: c.messages[0] ? c.messages[0].body || (c.lastMessageText ?? '') : 'Message removed',
+      answered: !!c.messages[0] && c.messages[0].senderProfileId !== c.buyerProfileId,
       lastAt: c.lastMessageAt ? c.lastMessageAt.toISOString() : null,
       unread: c.sellerUnread,
     }
@@ -117,6 +124,7 @@ export default async function AdminSupportPage({ searchParams }: { searchParams:
         waId: wa?.waId ?? null,
         lastInboundAt: wa ? wa.createdAt.toISOString() : null,
         preview: extra.lastMessageText ?? '',
+        answered: false,
         lastAt: extra.lastMessageAt ? extra.lastMessageAt.toISOString() : null,
         unread: extra.sellerUnread,
       }
@@ -186,19 +194,17 @@ export default async function AdminSupportPage({ searchParams }: { searchParams:
   return (
     <AdminSectionShell
       title="Support"
-      description="Threads people opened with the desk — in the app, or over WhatsApp. A reply here goes back to WhatsApp when they arrived that way."
+      description="People who wrote to eno. A reply goes back to WhatsApp when they arrived that way."
+      basePath="/admin/support"
+      active={tab}
+      tabs={[
+        { key: 'inbox', label: 'Inbox', count: inboxIds.length },
+        { key: 'sent', label: 'Sent, no reply yet', count: sentIds.length },
+      ]}
     >
-      {/**
-        * ⛔ THE `key` IS THE FIX, AND ITS ABSENCE WAS A REAL WRONG-RECIPIENT BUG. An earlier
-        * version argued that moving selection into `?t=` made a leaked draft unrepresentable
-        * because navigating unmounts the component. That is false, and all four reviewers said so
-        * independently: `?t=A → ?t=B` is a SOFT navigation inside the SAME route segment, so React
-        * reconciles `SupportInbox` — same type, same position, no key — and `useState` SURVIVES.
-        * The operator could still type to A, click B and send A's words to B over WhatsApp.
-        * Keying on the thread id gives React a different element identity, which is what actually
-        * discards the draft. A comment asserting a property the code lacks is worse than the bug.
-        */}
-      <SupportInbox key={open?.id ?? 'none'} rows={rows} open={open} messages={messages} />
+      {/* ⛔ The open thread is keyed on its id INSIDE SupportInbox (SupportThreadPane), not here: keying the whole inbox
+          also threw away the list, which jumped back to its top on every click. The tab IS a key: another list starts at its top. */}
+      <SupportInbox key={tab} tab={tab} rows={rows} open={open} messages={messages} />
     </AdminSectionShell>
   )
 }
