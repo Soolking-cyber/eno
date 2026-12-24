@@ -333,7 +333,7 @@ export const AD_TOOLS: McpTool[] = [
     name: 'list_ads',
     title: 'List this shop\'s ads',
     // Names what each row holds (Manufact 2026-11-27, description 77 / output 73: it named 6 of the 16 fields it returns).
-    description: 'List this shop\'s ads, newest first (up to 50), with how each is doing. Use it to compare ads or find an ad\'s id; get_ad_stats has one ad\'s reach and hourly figures.\n\nReturns `ads`, each with its `id`, `status`, run dates, `impressions`, `clicks`, `listing_views`, `listing_contacts` and price paid.',
+    description: 'List this shop\'s ads, newest first (up to 50), with how each is doing. Use it to compare ads or find an ad\'s id; get_ad_stats has one ad\'s reach and hourly figures.\n\nReturns `ads`, each with its `id`, `listing_id` or `creative_id`, `status`, `hours`, `starts_at`, `ends_at`, `impressions`, `clicks`, `listing_views`, `listing_contacts`, and the payment.',
     scope: 'analytics:read',
     annotations: READ_ONLY,
     input: z.object({}),

@@ -468,7 +468,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'update_shop',
     title: 'Update shop',
-    description: 'Update this shop\'s profile: the name, bio, location and logo on its page, and the contact phone eno shares with a buyer inside its chat. Use it when the seller asks to rename the shop, rewrite its bio or change its logo or phone.\n\nSend only the fields to change; changes are saved at once, and overlong text is shortened, not refused. A phone number another shop uses is refused with `phone_taken`, and nothing changes.\n\nReturns `shop`, the saved profile with get_shop\'s fields.',
+    description: 'Update this shop\'s profile: the name, bio, location and logo on its page, and the contact phone eno shares with a buyer inside its chat. Use it when the seller asks to rename the shop, rewrite its bio, or change its location, logo or phone.\n\nSend only the fields to change; changes are saved at once, and overlong text is shortened, not refused. A phone number another shop uses is refused with `phone_taken`, and nothing changes.\n\nReturns `shop`, the saved profile with get_shop\'s fields.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ shop: SHOP_OUT.nullable().describe('The saved shop profile after the update, the same fields get_shop returns; null only if it could not be read back, and the change is saved either way') }).describe('The saved shop profile after the update'),
@@ -762,7 +762,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'sync_catalogue',
     title: 'Sync shop catalogue',
-    description: 'Sync this shop\'s listings with your own catalogue, matched by your external_id: a new external_id creates a listing, a known one updates it in place, and a row\'s status can mark it sold or hidden.\n\nIn mode "full", every active listing whose external_id is missing from this payload is also hidden; listings without an external_id are never touched. Each row follows create_listing\'s rules. When the account may not publish, new rows are refused while edits still apply.\n\nReturns counts of `created`, `updated`, `retired` and `failed` rows; `results`, one per row, with its `external_id`, the listing `id`, the `action` taken and any `error` and `detail`; and `publish_blocked` when new rows were refused, null otherwise. Not for a one-off post (use create_listing) or new listings without your own ids (use bulk_create_listings).',
+    description: 'Sync this shop\'s listings with your own catalogue, matched by your external_id: a new external_id creates a listing, a known one updates it in place, and a row\'s status can mark it sold or hidden.\n\nIn mode "full", every active listing whose external_id is missing from this payload is also hidden; listings without an external_id are never touched. Each row follows create_listing\'s rules. When the account may not publish, new rows are refused while edits still apply.\n\nReturns counts of `created`, `updated`, `retired` and `failed` rows; `results`, one per row, with its `external_id`, the listing `id`, the `action` taken and any `error` and `detail`; and `publish_blocked` when new rows were refused, null otherwise. For listings without your own ids, use create_listing or bulk_create_listings.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({
@@ -811,7 +811,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'analytics_summary',
     title: 'Get shop analytics summary',
-    description: 'Read this shop\'s totals in one call: its listings counted by status, and their views and leads.\n\nTotals cover each listing\'s whole life; deleted listings are not counted.\n\nReturns `summary` with `total_listings`, `active`, `sold`, `hidden`, `held`, `total_views` and `total_leads`. For per-listing, per-day figures over a date range, use analytics_listings.',
+    description: 'Read this shop\'s totals: its listings counted by status, and their views and leads. Use it to see how the shop is doing.\n\nTotals cover each listing\'s whole life; deleted listings are not counted.\n\nReturns `summary` with `total_listings`, `active`, `sold`, `hidden`, `held`, `total_views` and `total_leads`. For per-listing, per-day figures over a date range, use analytics_listings.',
     scope: 'analytics:read',
     annotations: READ_ONLY,
     output: z.strictObject({ summary: z.strictObject({
@@ -877,7 +877,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'register_webhook',
     title: 'Register webhook',
-    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. A shop can have up to 10 webhooks (`limit_reached` after that), and each call registers a new one, even for an address already registered.\n\nConfirm the address and the events with the shop owner before calling: eno sends every matching event there, and a sent delivery cannot be recalled.\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and `secret_page`, where the shop owner copies the signing secret that verifies each event; the secret is never given to you. delete_webhook removes one.',
+    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. Each call registers a new one, even for an address already registered, up to 10 a shop (`limit_reached`).\n\nConfirm the address and the events with the shop owner before calling: eno sends every matching event there, and a sent delivery cannot be recalled.\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and `secret_page`, where the shop owner copies the signing secret that verifies each event; the secret is never given to you. delete_webhook removes one.',
     scope: 'listings:write',
     // destructiveHint true (Manufact policy review 2026-12-01, OpenAI guideline 6.3): deliveries to an outside address cannot be
     // recalled, so this is not a purely additive write; a client asks before calling.

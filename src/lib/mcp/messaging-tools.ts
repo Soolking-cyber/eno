@@ -549,7 +549,7 @@ export const MESSAGING_TOOLS: McpTool[] = [
     name: 'send_message',
     title: 'Reply to a message',
     retired: { offer_amount: OFFER_MOVED, amount: OFFER_MOVED },
-    description: `Reply in one of the conversations of the person you act for. Use it when they want to answer the other side or ask them something; contact_seller starts a new conversation, and make_offer names a price.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.sendsPerDay} messages a day).\n\nReturns \`message_id\` (get_conversation lists the message under it) and \`app_url\`, the conversation's page to give the person.`,
+    description: `Reply in a conversation for the person you act for. Use it when they want to answer the other side or ask something in a conversation they already have; contact_seller starts a new one. For an offer, use make_offer.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.sendsPerDay} messages a day).\n\nReturns the sent message's \`message_id\` and the conversation's \`app_url\`; get_conversation then reads the other side's answer.`,
     scope: scopeWrite,
     annotations: SEND,
     input: z.object({

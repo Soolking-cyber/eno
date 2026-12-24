@@ -174,7 +174,7 @@ export const DOCS_TOOLS: DocsTool[] = [
     input: z.object({
       // A described string, NOT an enum: as an enum it scored 75 against 94 as this string (Manufact 2026-11-24, "Remove
       // validation rules already expressed in this field's schema"). The handler answers not_found for any other id.
-      id: z.string().describe('Which document to read: "llms", "agents", "auth" or "pricing", or the `doc_id` of a search_docs result'),
+      id: z.string().describe('The document to read: the `doc_id` of a search_docs result, or one of the names above, e.g. "auth"'),
     }),
     output: z.strictObject({
       id: z.string().describe('The document\'s id, as passed'),
