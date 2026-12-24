@@ -1,0 +1,35 @@
+# Deploy gate and the watch after a deploy
+
+Both are called by `../eno-deploy.sh` from the checkout. Nothing to install, no secret.
+
+## Before the build: step 2c
+
+| Gate | Refuses when | What to do |
+|---|---|---|
+| CI | the `CI` run of the push of exactly this commit to main is red, missing, still running after 15 minutes, or GitHub cannot be read | the message says it |
+| Nightly crawl | 21:15–22:00 UTC (04:15–05:00 in Vietnam): `affiliate-crawl` starts 21:31 and a swap cuts it; asked again after the build, from 21:30 | deploy after 05:00 |
+
+Emergency: `eno-deploy.sh --override-gates="why"`. It needs a reason, does not wait for CI, and is written to
+`/opt/eno/deploy-overrides.log` (time, commit, gate, reason). It skips these two gates and no other check. `--rollback` never meets them.
+
+## After the deploy: `eno-deploy-watch.service`, 15 minutes
+
+Compares 5xx answers, health, restarts and the app's error lines with the hour before the deploy (limits: the constants in
+`eno-deploy-watch.py`). A problem is emailed to support@eno.vn with eno-job-watch's mail code. A newer deploy or a rollback ends it.
+
+**The one setting: automatic rollback. OFF unless the owner turns it on.**
+
+```bash
+echo on > /opt/eno/deploy-auto-rollback     # on: a clear regression runs eno-deploy.sh --rollback, then emails
+rm /opt/eno/deploy-auto-rollback            # off: email only
+```
+
+Even when on, it only emails if the deploy changed the database (`prisma/`, `supabase/`, any `-ddl`, `.sql` or migration file) or legal
+rules and dates (`src/lib/compliance/`), if another deploy is running, or if the baseline is missing or already had the same fault.
+It cannot tell a bad release from an outage somewhere else that starts in the same 15 minutes.
+
+- What it saw: `journalctl -u eno-deploy-watch`. Stop it: `systemctl stop eno-deploy-watch`.
+- It cannot report the whole server, or the mail server on it, being down.
+
+Tests: `python3 -B test_deploy_gate.py` (stubs only, no network). `--compare <git ref>` prints what the deploy runs now and did not
+run at that ref, for a normal deploy, one whose check fails, and `--rollback`.
