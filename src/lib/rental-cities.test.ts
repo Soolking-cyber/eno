@@ -18,7 +18,7 @@ describe('RENTAL_CITIES — the rentals city pages (owner 2026-11-30)', () => {
   })
 
   it('names Saigon on the HCMC page, the other half of the search it exists for', () => {
-    expect(RENTAL_CITIES[0].search).toEqual({ en: 'Ho Chi Minh City (Saigon)', vi: 'TP. Hồ Chí Minh (Sài Gòn)' })
+    expect(RENTAL_CITIES[0].search).toEqual({ en: 'Ho Chi Minh City (HCMC, Saigon)', vi: 'TP. Hồ Chí Minh (Sài Gòn)' })
   })
 
   it('no city slug or alias is a curated district, a curated alias, or rewritten by the district canonicaliser', () => {

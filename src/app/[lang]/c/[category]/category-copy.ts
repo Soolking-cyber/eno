@@ -670,6 +670,7 @@ export function homesDescription(
   linked: LinkedTier,
   lang: PageLang,
   rent: readonly RentCell[] = [],
+  longPlace = false,
 ): string {
   const n = formatCountFull(h.total, lang)
   const tail = rentalsLinkedSentence(linked, h.total, lang)
@@ -683,6 +684,14 @@ export function homesDescription(
       ? `${n} chỗ ở cho thuê ${where} — ${homeKindsList(h.kinds, 'vi')}.`
       : `${n} ${h.total === 1 ? 'home' : 'homes'} for rent ${where} — ${homeKindsList(h.kinds, 'en')}.`
   const join = (...parts: string[]) => parts.filter(Boolean).join(' ')
+  // The HCMC page (DistrictFacts.longPlace): as many medians as fit rather than the kinds, which the page itself lists (owner, 2026-12-25).
+  if (longPlace && rent.length) {
+    const count = lang === 'vi' ? `${n} chỗ ở cho thuê ${where}.` : `${n} ${h.total === 1 ? 'home' : 'homes'} for rent ${where}.`
+    for (let k = rent.length; k > 1; k--) {
+      const s = join(count, districtRentSentence(rent, lang, k), tail)
+      if (fitsDescription(s)) return s
+    }
+  }
   for (let k = rent.length; k > 0; k--) {
     const s = join(head, districtRentSentence(rent, lang, k), tail)
     if (fitsDescription(s)) return s
@@ -710,6 +719,8 @@ export type DistrictFacts = {
    */
   homes?: HomeFacts | null
   homesLinked?: LinkedTier
+  /** The Ho Chi Minh City page, whose place says three names: its title may leave "& Houses" out to keep them all. */
+  longPlace?: boolean
   /** Rentals in HCMC: the rent block's figures (district-rent-cells.ts publishableCells), rounded as it prints them. */
   rent?: readonly RentCell[]
 }
@@ -773,12 +784,17 @@ export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: str
     const named = f.inHcmc ? HCMC_SHORT : f.city ?? null
     const short = named ? { en: `, ${named.en}`, vi: `, ${named.vi}` } : { en: '', vi: '' }
     const headline = districtRentalsHeadline(homes)
-    const description = homesDescription(homes, f.place, short, f.homesLinked ?? 'none', lang, f.rent)
+    const description = homesDescription(homes, f.place, short, f.homesLinked ?? 'none', lang, f.rent, f.longPlace)
     if (headline) {
       const place = lang === 'vi' ? f.place.vi : f.place.en
       // Within ~60 characters: the site's name goes first, then ", HCMC" (Seobility, 2026-11-23: 621 px against ~580).
       const head = `${DISTRICT_RENTALS_TITLE[headline][lang]} ${place}`
-      return { title: firstThatFits([`${head}${short[lang]} | ${siteName}`, `${head}${short[lang]}`, head]), description }
+      /**
+       * ⛔ THE HCMC PAGE KEEPS ITS PLACE, NOT "& HOUSES" (owner, 2026-12-25): "apartment hcmc" alone is searched 1,900 times a month and the
+       * page never said HCMC; 5,105 of its 5,177 homes are apartments. The H1 still names both. English only: the Vietnamese fits.
+       */
+      const last = f.longPlace && lang === 'en' ? `${DISTRICT_RENTALS_TITLE.apartments.en} ${place}` : head
+      return { title: firstThatFits([`${head}${short[lang]} | ${siteName}`, `${head}${short[lang]}`, head, last]), description }
     }
     return { title: districtMetadata({ ...f, homes: null }, lang, siteName).title, description }
   }

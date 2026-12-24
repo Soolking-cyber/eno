@@ -76,6 +76,18 @@ describe('rentals district titles (D-a)', () => {
     expect(districtMetadata(facts(D7_STOCK, { inHcmc: true, city: hanoi, place: { en: 'District 1', vi: 'Quận 1' } }), 'en', 'eno.vn').title).toBe('Apartments & Houses for Rent in District 1, HCMC | eno.vn')
   })
 
+  it('the HCMC page keeps all three names in its title and the median rents in its description (owner, 2026-12-25)', () => {
+    const rent = [{ kind: 'studio', median: 4_500_000, n: 900 }, { kind: 'br1', median: 9_500_000, n: 400 }, { kind: 'br2', median: 22_000_000, n: 300 }, { kind: 'br3plus', median: 35_000_000, n: 90 }] as const
+    const hcmc = { ...facts({ 'apartment-rental': 5105, 'house-rental': 69, 'room-rental': 3 }, { inHcmc: false, place: { en: 'Ho Chi Minh City (HCMC, Saigon)', vi: 'TP. Hồ Chí Minh (Sài Gòn)' } }), homesLinked: 'none' as const, longPlace: true, rent }
+    const en = districtMetadata(hcmc, 'en', 'eno.vn'), vi = districtMetadata(hcmc, 'vi', 'eno.vn')
+    expect(en.title).toBe('Apartments for Rent in Ho Chi Minh City (HCMC, Saigon)')
+    expect(en.description).toMatch(/^5,177 homes for rent in Ho Chi Minh City \(HCMC, Saigon\)\. Median asking rent a month: studio .+, 1 bedroom 9\.5 million đ\.$/)
+    expect(vi.title).toBe(districtMetadata({ ...hcmc, longPlace: false }, 'vi', 'eno.vn').title)
+    expect(vi.description).toMatch(/Giá thuê chào trung vị mỗi tháng: studio .+, 1 phòng ngủ .+\.$/)
+    // No snapshot: the kinds, as before.
+    expect(districtMetadata({ ...hcmc, rent: [] }, 'en', 'eno.vn').description).toContain('5,105 apartments, 69 houses and 3 rooms')
+    for (const m of [en, vi]) expect(m.description.length).toBeLessThanOrEqual(160)
+  })
   it('names the city only for an HCMC district', () => {
     expect(districtMetadata(facts(D7_STOCK, { inHcmc: false, place: { en: 'Binh Trung', vi: 'Bình Trưng' } }), 'en', 'eno.vn').title).toBe('Apartments & Houses for Rent in Binh Trung | eno.vn')
   })

@@ -34,6 +34,14 @@ export function publishableCells(row: Pick<DistrictRow, 'cells' | 'bands'>): Ren
   return out
 }
 
+/** The whole city's publishable apartment bands, smallest first (the city page's description). */
+export function cityBandCells(index: Pick<RentIndex, 'cityBands'>): RentCell[] {
+  return APARTMENT_BANDS.flatMap((kind) => {
+    const s = index.cityBands[kind]
+    return publishes(s) ? [{ kind, median: s.median, n: s.n }] : []
+  })
+}
+
 export type CityRentRow = { slug: string; place: { en: string; vi: string }; studio: number | null; br1: number | null; br2: number | null }
 
 /** The longest table the city page draws, its first line (the whole city) aside; every other district is on the index. */
