@@ -9,7 +9,11 @@
  *      Reads the database read-only, writes nothing: what would be created or updated, and why anything is held.
  *   3. APPLY    … import-premier-realty.ts apply --journal-dir <durable dir> --identity-gate on|off
  *      New codes are created. A listing NOBODY HAS EDITED since the last run takes the sheet's new price and text; an edited one
- *      is listed and left alone. A live listing the file no longer names is REPORTED, never taken down: a part file is normal.
+ *      is listed and left alone. A live listing the file no longer names is REPORTED, not taken down: a part file is normal.
+ *
+ *      --take-down-missing: the file is the agency's WHOLE list (owner, 2026-12-24: "use this to import the offerings and remove
+ *      else"), so its other live homes, sales and rentals alike, go to 'stale' — only once every home in the file is live, never a delete (a chat may hang
+ *      off a row). check prints what it would take down.
  *
  *   --research-dir <dir>   default ~/eno-premierrealty-partner-2026-12-24 (raw/logo/avatar.png is the storefront's logo)
  *
@@ -38,7 +42,7 @@ import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
 import { PARTNER_AVATAR_MIN_VISIBLE_PCT, renderPartnerAvatar } from '../src/lib/partner-avatar'
 import { tombstonePdps } from '../src/lib/pdp-tombstone'
 import {
-  PREMIER, copyProblem, premierExternalId, premierSellerRefusal, readUnit, sheetWarning, stagePremier,
+  PREMIER, PREMIER_CATEGORY, copyProblem, premierExternalId, premierSellerRefusal, readUnit, sheetWarnings, stagePremier,
   type PremierCopy, type PremierPage, type PremierRow, type PremierSeller, type SheetRow,
 } from '../src/lib/premier-realty'
 import { parseAgencyPage, parseSheet } from '../src/lib/premier-realty-source'
@@ -50,6 +54,7 @@ const MODE = argv[0]
 const str = (k: string) => { const i = argv.indexOf(k); return i > -1 ? argv[i + 1] ?? null : null }
 const RESEARCH = resolve(str('--research-dir') ?? join(homedir(), 'eno-premierrealty-partner-2026-12-24'))
 const APPLY = MODE === 'apply'
+const TAKE_DOWN = argv.includes('--take-down-missing')
 /** One place for every file and research folder, or a later run would take its own rows for edited ones. */
 const APPLIED_DIR = join(homedir(), 'eno-import-journals', 'premierrealty')
 const APPLIED = join(APPLIED_DIR, 'applied.json')
@@ -59,7 +64,7 @@ if (!['read', 'check', 'apply'].includes(MODE)) throw new Error('say read <file.
 if (APPLY && !JOURNAL_DIR) throw new Error('apply needs --journal-dir <durable dir>')
 if (APPLY && GATE_ARG !== 'on' && GATE_ARG !== 'off') throw new Error('apply needs --identity-gate on|off: production\'s IDENTITY_GATE_ENFORCED, stated')
 const MAX_PHOTOS = 15
-const FLOOR = Math.max(3, minPhotosFor('property', 'apartment'))
+const FLOOR = Math.max(3, minPhotosFor('property', 'apartment'), minPhotosFor('rentals', 'apartment-rental'))
 const PHOTO_FLOOR = { minShortEdge: 600 }
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36'
 
@@ -106,7 +111,7 @@ async function read(file: string) {
   console.log(`\n${out.rows.length} rows → ${join(RESEARCH, 'data.json')}\nNEXT: look at the photos, then photo-order.json and copy.json, then check.`)
 }
 
-type Todo = { code: string; row: PremierRow; photos: string[] }
+type Todo = { code: string; category: string; row: PremierRow; photos: string[] }
 /** Every row that may be listed, and why the others may not. Nothing here writes. */
 async function plan(): Promise<{ todo: Todo[]; held: string[]; named: Set<string>; unread: number }> {
   const data = readJson<Data | null>('data.json', null)
@@ -137,9 +142,8 @@ async function plan(): Promise<{ todo: Todo[]; held: string[]; named: Set<string
     try { assertCleanTexts([staged.title, staged.titleVi, staged.location, staged.description, staged.descriptionVi]) } catch (e) {
       held.push(`${who}: the text has a word or contact eno does not publish (${e instanceof Error ? e.message : e})`); continue
     }
-    const warn = sheetWarning(row, u)
-    if (warn) console.warn(`  ? ${who}: ${warn} — ask the agency`)
-    todo.push({ code: u.code, row: staged, photos: usable.slice(0, MAX_PHOTOS) })
+    for (const w of sheetWarnings(row, u, page)) console.warn(`  ? ${who}: ${w} — ask the agency`)
+    todo.push({ code: u.code, category: PREMIER_CATEGORY[u.deal], row: staged, photos: usable.slice(0, MAX_PHOTOS) })
   }
   // Every home the file names, held ones too: a held home is still for sale, so it is never reported as gone.
   const named = new Set(data.rows.flatMap((r) => (r.page?.code ? [premierExternalId(r.page.code)] : [])))
@@ -170,13 +174,13 @@ async function main() {
   // ⛔ A check is read-only at the database: a bug that reaches a write fails.
   const db = new PrismaClient({ adapter: new PrismaPg(APPLY ? { connectionString } : { connectionString, options: '-c default_transaction_read_only=on' }), log: ['warn', 'error'] })
   try {
-    const category = await db.category.findUnique({ where: { slug: 'property' }, select: { id: true } })
-    if (!category) throw new Error('no property category')
+    const categories = new Map((await db.category.findMany({ where: { slug: { in: Object.values(PREMIER_CATEGORY) } }, select: { id: true, slug: true } })).map((c) => [c.slug, c.id]))
+    for (const slug of Object.values(PREMIER_CATEGORY)) if (!categories.has(slug)) throw new Error(`no ${slug} category`)
     const h = await db.handle.findUnique({ where: { handle: PREMIER.handle }, select: { sellerId: true } })
     const s = h?.sellerId ? await db.seller.findUnique({ where: { id: h.sellerId }, select: { id: true, ownerId: true, officialPartner: true, trustScore: true, avatarUrl: true, owner: { select: { email: true, createdAt: true } } } }) : null
     const seller: PremierSeller | null = s ? { id: s.id, ownerId: s.ownerId, ownerEmail: s.owner?.email ?? null, officialPartner: s.officialPartner, trustScore: s.trustScore } : null
     const refusal = premierSellerRefusal(seller)
-    const rows = seller ? await db.listing.findMany({ where: { sellerId: seller.id, externalId: { startsWith: `${PREMIER.handle}:` } }, select: { id: true, externalId: true, status: true, updatedAt: true, title: true, titleVi: true, description: true, descriptionVi: true, price: true, areaM2: true, attributes: true, searchText: true } }) : []
+    const rows = seller ? await db.listing.findMany({ where: { sellerId: seller.id, externalId: { startsWith: `${PREMIER.handle}:` } }, select: { id: true, externalId: true, status: true, listingType: true, updatedAt: true, title: true, titleVi: true, description: true, descriptionVi: true, price: true, areaM2: true, attributes: true, searchText: true } }) : []
     const have = new Map(rows.map((r) => [r.externalId!, r]))
     const applied = existsSync(APPLIED) ? JSON.parse(readFileSync(APPLIED, 'utf8')) as Record<string, string> : {}
     const create = todo.filter((t) => !have.has(t.row.externalId))
@@ -186,6 +190,7 @@ async function main() {
       const r = have.get(t.row.externalId)
       if (!r) { console.log(`  create   ${t.row.title}  ${t.row.price.toLocaleString('en-US')} đ  ${t.photos.length} photos`); continue }
       if (r.status !== 'active') { console.log(`  in this file but ${r.status} on eno.vn, left alone   ${r.id}  ${t.row.title}`); continue }
+      if (r.listingType !== t.row.listingType) { console.log(`  live as "${r.listingType}", the file says "${t.row.listingType}", left alone   ${r.id}  ${t.row.title}`); continue }
       const changed = UPDATABLE.filter((k) => r[k] !== t.row[k])
       // The search text follows the titles only: alone, a difference is another job's work on it (import-i18n.ts), not the sheet's.
       const data = (changed.some((k) => k !== 'searchText') ? Object.fromEntries(changed.filter((k) => k !== 'searchText' || changed.includes('title') || changed.includes('titleVi')).map((k) => [k, t.row[k]])) : {}) as Partial<PremierRow>
@@ -200,7 +205,8 @@ async function main() {
     for (const r of rows) if (r.status === 'active' && named.has(r.externalId!) && !ready.has(r.externalId!)) console.log(`  ⚠️ held above but LIVE with its old price and text: ${r.id}  ${r.title}`)
     // A page that did not load could be any of the live homes, so nothing is called missing until every row has its page.
     if (unread) console.log(`  ${unread} row(s) without a readable page: not checked which live homes the file leaves out — run read again`)
-    else for (const r of rows) if (r.status === 'active' && !named.has(r.externalId!)) console.log(`  not in this file, still live: ${r.id}  ${r.title}`)
+    const missing = unread ? [] : rows.filter((r) => r.status === 'active' && !named.has(r.externalId!))
+    for (const r of missing) console.log(`  not in this file, ${TAKE_DOWN ? 'to take down' : 'still live'}: ${r.id}  ${r.title}`)
     if (!APPLY) { console.log(`\nCHECK — nothing written. create ${create.length} · update ${update.length} · held ${held.length}`); return }
     if (refusal) throw new Error(refusal)
 
@@ -223,7 +229,7 @@ async function main() {
     const J = join(prepareJournalDir(JOURNAL_DIR!), `premier-rows-${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`)
     console.log(`\njournal  ${J}`)
     const remember = (id: string, at: Date) => { applied[id] = at.toISOString(); writeFileSync(APPLIED, JSON.stringify(applied, null, 1)) }
-    let failed = 0
+    let failed = 0, down = 0
     const newIds: string[] = [], changedIds: string[] = []
     try {
       // The file's first row is posted last, so the shop shows the homes in the agency's own order.
@@ -242,7 +248,7 @@ async function main() {
         recordDurably(J, JSON.stringify({ planned: t.row.externalId }))
         const made = await db.listing.create({
           data: {
-            ...t.row, categoryId: category.id, sellerId: seller!.id,
+            ...t.row, categoryId: categories.get(t.category)!, sellerId: seller!.id,
             // ⛔ `verified` is the publication gate (feed-query pins it), asked above; the badge is Seller.verified.
             status: 'active', verified: true, images: JSON.stringify(distinct),
             postedAt, availabilityConfirmedAt: new Date(), sellerTrustScore: seller!.trustScore,
@@ -263,6 +269,17 @@ async function main() {
         remember(r.id, at); changedIds.push(r.id)
         console.log(`  updated  ${r.id}  ${t.row.title}`)
       }
+      if (TAKE_DOWN && missing.length) {
+        const live = await db.listing.count({ where: { sellerId: seller!.id, status: 'active', listingType: { in: [...new Set(todo.map((t) => t.row.listingType))] }, externalId: { in: [...named] } } })
+        // A home named again after a take-down is "left alone" above: a person relists it first, or this could empty the shop.
+        if (!named.size || live !== named.size) { failed++; console.warn(`  ⛔ nothing taken down: ${live} of the file's ${named.size} homes are live`) } else for (const r of missing) {
+          recordDurably(J, JSON.stringify({ takingDown: r.id, before: { status: r.status } }))
+          const res = await db.listing.updateMany({ where: { id: r.id, status: 'active', updatedAt: r.updatedAt }, data: { status: 'stale' } })
+          if (res.count !== 1) { failed++; console.warn(`  ! ${r.id} changed while this ran — left live`); continue }
+          changedIds.push(r.id); down++
+          console.log(`  taken down  ${r.id}  ${r.title}`)
+        }
+      }
     } finally {
       if (APPLY) await enqueuePhotoChecks(db, newIds) // never throws, so the refresh below always runs
       if (changedIds.length) console.log(`  pages refreshed: ${await tombstonePdps(db, changedIds)}`)
@@ -281,7 +298,7 @@ async function main() {
         }
       }
     }
-    console.log(`\ncreated ${newIds.length} · updated ${changedIds.length} · held ${held.length} · failed ${failed}`)
+    console.log(`\ncreated ${newIds.length} · updated ${changedIds.length - down} · taken down ${down} · held ${held.length} · failed ${failed}`)
     if (failed) process.exitCode = 1
   } finally {
     await db.$disconnect()

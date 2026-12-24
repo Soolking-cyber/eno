@@ -2,7 +2,7 @@
  * Reading what Premier Realty sends: its spreadsheet's XML and its own listing pages (scripts/import-premier-realty.ts does the
  * unzipping and the fetching). Pure string work, so the parsing is tested without a file or a network.
  */
-import type { PremierPage, SheetRow } from './premier-realty'
+import { PRICE_COLUMNS, type PremierPage, type SheetRow } from './premier-realty'
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
 export const decodeXml = (s: string) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
@@ -13,8 +13,8 @@ export const decodeXml = (s: string) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/g
 const attr = (tag: string, name: string) => { const m = new RegExp(`(?:^|\\s)${name}="([^"]*)"`).exec(tag); return m ? decodeXml(m[1]) : null }
 const textOf = (xml: string) => [...xml.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map((m) => decodeXml(m[1])).join('')
 
-/** The column that marks the header row, and the one with the agency page. */
-const HEADER = 'Giá bán (tỷ đồng)'
+/** The columns that mark the header row (one per deal), and the one with the agency page. */
+const HEADERS: string[] = [PRICE_COLUMNS.sale.column, PRICE_COLUMNS.rent.column]
 const LINK = 'Link website Premier Realty'
 const clean = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim()
 
@@ -27,6 +27,7 @@ export function parseSheet(file: (name: string) => string | null): { row: SheetR
   // A shown text such as "Xem bài đăng" hides its address in the hyperlink, so the link wins over the text.
   const links = new Map([...sheet.matchAll(/<hyperlink\s[^>]*>/g)].map((m) => [attr(m[0], 'ref'), targets.get(attr(m[0], 'r:id')) ?? null]))
   let head: Map<string, string> | null = null
+  let header = ''
   const out: { row: SheetRow; link: string | null }[] = []
   for (const r of sheet.matchAll(/<row\s[^>]*>([\s\S]*?)<\/row>/g)) {
     const cells = new Map<string, { ref: string; value: string }>()
@@ -38,10 +39,12 @@ export function parseSheet(file: (name: string) => string | null): { row: SheetR
       cells.set(ref.replace(/\d+$/, ''), { ref, value })
     }
     if (!head) {
-      if ([...cells.values()].some((c) => clean(c.value) === HEADER)) head = new Map([...cells].map(([col, c]) => [col, clean(c.value)]))
+      const found = [...cells.values()].map((c) => clean(c.value)).filter((v) => HEADERS.includes(v))
+      if (found.length > 1) throw new Error(`one sheet with ${found.join(' and ')}: split it, a row must be a sale or a rental`)
+      if (found.length) { header = found[0]; head = new Map([...cells].map(([col, c]) => [col, clean(c.value)])) }
       continue
     }
-    const row: SheetRow = {}
+    const row: SheetRow = { [header]: '' } // always there: it says sale or rent
     let link: string | null = null
     for (const [col, c] of cells) {
       const name = head.get(col)
@@ -50,9 +53,9 @@ export function parseSheet(file: (name: string) => string | null): { row: SheetR
       if (name === LINK) link = links.get(c.ref) ?? (/^https:\/\/\S+$/.test(c.value.trim()) ? c.value.trim() : null)
     }
     // A home whose price cell is empty is still a home: readUnit holds it and says so. Only a row with nothing but notes is skipped.
-    if (row[HEADER] || link || row['Tòa']) out.push({ row, link: link?.trim() ?? null })
+    if (row[header] || link || row['Tòa']) out.push({ row, link: link?.trim() ?? null })
   }
-  if (!head) throw new Error(`no header row with "${HEADER}" — has the sheet's layout changed?`)
+  if (!head) throw new Error(`no header row with "${HEADERS.join('" or "')}" — has the sheet's layout changed?`)
   return out
 }
 
@@ -68,7 +71,8 @@ export function parseAgencyPage(html: string, url: string): { page: PremierPage;
   const from = lines.indexOf('Mã căn:')
   const at = (label: string) => { const i = from < 0 ? -1 : lines.indexOf(label, Math.max(0, from - 4)); return i < 0 ? null : lines[i + 1] ?? null }
   const code = at('Mã căn:')
-  const price = /^([\d.,]+)\s*tỷ$/.exec(at('Giá bán') ?? '')
+  const sale = at('Giá bán'), rent = at('Giá thuê')
+  const price = /^([\d.,]+)\s*(tỷ|triệu)$/.exec(sale ?? rent ?? '')
   const facts = from < 0 ? [] : lines.slice(from)
   // ⛔ A title deed is NEVER read off the page: "chưa có sổ hồng", "sổ hồng đang chờ cấp" and "sổ hồng" differ by words no pattern
   // covers. The contract is read only where it is the whole value of the page's own "Pháp lý" line; any other value, or a deed named
@@ -89,7 +93,9 @@ export function parseAgencyPage(html: string, url: string): { page: PremierPage;
       url, code: code && /^[\d-]{6,}$/.test(code) ? code : null,
       bathrooms: /^\d$/.test(at('Phòng tắm:') ?? '') ? Number(at('Phòng tắm:')) : null,
       bedroomsLabel: at('Phòng ngủ:'),
-      priceTy: price ? Number(price[1].replace(',', '.')) : null,
+      priceVnd: price ? Math.round(Number(price[1].replace(',', '.')) * (price[2] === 'tỷ' ? 1e9 : 1e6)) : null,
+      deal: sale && !rent ? 'sale' : rent && !sale ? 'rent' : null,
+      leaseMonths: Number(/hợp đồng thuê (\d{1,2}) tháng/iu.exec(facts.join(' '))?.[1]) || null,
       papers,
       title: decodeXml(/<title>([^<]*)<\/title>/i.exec(html)?.[1] ?? '').trim(),
     },
