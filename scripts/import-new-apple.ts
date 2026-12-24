@@ -36,7 +36,7 @@ import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
 import { trackingLink } from '../src/lib/accesstrade-crawl-feed'
 import { accessTradeGet } from '../src/lib/affiliate-price-refresh'
 import { mkdirDurably, writeFileDurably } from '../src/lib/durable-file'
-import { NEW_APPLE_PREFIX, NEW_APPLE_SHOPS, brandOfLine, newAppleLine, shopCarriesLine, type NewAppleShop } from '../src/lib/new-apple'
+import { NEW_APPLE_PREFIX, NEW_APPLE_SHOPS, SHELVES_OF_KIND, brandOfLine, newAppleLine, shopCarriesLine, type NewAppleShop } from '../src/lib/new-apple'
 import { fetchProductPage, readProduct, shopDunkCards } from '../src/lib/new-apple-read'
 import { newAppleText, plausibleNewPrice } from '../src/lib/new-apple-text'
 
@@ -64,15 +64,23 @@ function servingHasExclusion(serving: string): string | null {
   if (!/^[0-9a-f]{7,40}$/.test(serving)) return `--serving must be a commit sha, got "${serving}"`
   const run = (args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim()
   try { run(['fetch', '-q', 'origin', 'main']) } catch { /* offline: the local objects may still answer */ }
-  const added = run(['log', '-S', 'NOT_NEW_APPLE', '--format=%H', '--reverse', 'origin/main', '--', 'src/lib/affiliate-night.ts']).split('\n')[0]
-  if (!added) return 'the exclusion commit is not on origin/main yet — push and deploy first'
-  try { execFileSync('git', ['merge-base', '--is-ancestor', added, serving]) } catch { return `the box serves ${serving}, which does not contain ${added.slice(0, 9)} (the held exclusion) — deploy it first` }
+  // ⛔ AND THE LINES THEMSELVES (Opus review 2026-12-24): a nightly that does not know the TVs reads every one of them as UNKNOWN, and past a
+  // quarter of the shop's rows it stops writing the whole shop — its phones and Macs too — until they all age out.
+  // The list by its LATEST commit: a model added to it later must be live too.
+  const needed = [
+    ['NOT_NEW_APPLE', run(['log', '-S', 'NOT_NEW_APPLE', '--format=%H', '--reverse', 'origin/main', '--', 'src/lib/affiliate-night.ts']).split('\n')[0]],
+    ['the TV and headphone list', run(['log', '-1', '--format=%H', 'origin/main', '--', 'src/lib/new-home-lines.ts'])],
+  ] as const
+  for (const [word, added] of needed) {
+    if (!added) return `the commit that added ${word} is not on origin/main yet — push and deploy first`
+    try { execFileSync('git', ['merge-base', '--is-ancestor', added, serving]) } catch { return `the box serves ${serving}, which does not contain ${added.slice(0, 9)} (${word}) — deploy it first` }
+  }
   return null
 }
 const APPLY = process.argv.includes('--apply')
 const UNDO = arg('undo')
 const JOURNAL_DIR = arg('journal-dir')
-/** `--only galaxy`: one kind of line (iphone, mac, galaxy); without it, every line the shop carries. */
+/** `--only tv`: one kind of line (iphone, mac, galaxy, tv, headphones); without it, every line the shop carries. */
 const ONLY = arg('only')
 const LIMIT = Number(arg('limit') ?? 0)
 const PACE_MS = 1_200
@@ -158,7 +166,7 @@ async function main() {
     if (!line || !shopCarriesLine(shop.campaign, line)) return []
     if (ONLY && line.kind !== ONLY) return []
     const key = c.url.replace(/[?#].*$/, '')
-    const title = newAppleText.englishTitle(c.name).toLowerCase()
+    const title = newAppleText.titleOf(c.name, line).toLowerCase()
     if (seenUrl.has(key) || seenTitle.has(title)) return []
     seenUrl.add(key); seenTitle.add(title)
     return [{ ...c, url: key, line }]
@@ -192,7 +200,7 @@ async function main() {
       const slug = categoryFor(name)
       const sub = subcategoryFor(slug, name)
       const categoryId = catId.get(slug)
-      if (!categoryId || (sub !== 'phones-tablets' && sub !== 'laptops-pcs')) { counts.screened++; console.log(`  · ${name.slice(0, 60)}: filed ${slug}/${sub}`); continue }
+      if (!categoryId || !sub || !SHELVES_OF_KIND[c.line.kind].includes(sub)) { counts.screened++; console.log(`  · ${name.slice(0, 60)}: filed ${slug}/${sub}`); continue }
       const text = newAppleText.describe({ name, line: c.line, shop })
       // The FINAL title (from the page's own name) against every title held and created (commit gate rounds 2 and 5, opus).
       if (heldTitles.has(text.title.toLowerCase())) { counts.held++; continue }

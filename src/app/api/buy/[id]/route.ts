@@ -8,7 +8,7 @@ import { EDITION } from '@/lib/edition'
 import { ENO_RUN_PARTNERS } from '@/lib/eno-run-partners'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { trackingLink } from '@/lib/accesstrade-crawl-feed'
-import { KLOOK_CAMPAIGN_ID, ticketByKey } from '@/lib/guide-tickets'
+import { ticketByKey } from '@/lib/guide-tickets'
 import { logError } from '@/lib/log'
 import { PARTNER_BUY_SELECT, partnerBuyUrlOf } from '@/lib/partner-buy'
 import { allowBeacon, limiterKey, recordRumOps } from '@/lib/rum/store'
@@ -47,7 +47,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const ticket = ticketByKey(id)
   if (ticket) {
     if (await counts(req)) recordRumOps(vnDay(Date.now()), EDITION, [{ family: 'buy', dims: `${from}|${ticket.key}`, bucket: 0, delta: 1 }])
-    return go(withSubIds(trackingLink(KLOOK_CAMPAIGN_ID, ticket.page), ticket.key, from))
+    return go(withSubIds(trackingLink(ticket.campaignId, ticket.page), ticket.key, from))
   }
   if (!/^[a-z0-9]{10,40}$/i.test(id)) return go('/')
   try {

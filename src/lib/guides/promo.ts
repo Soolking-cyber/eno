@@ -133,6 +133,12 @@ const RULES: readonly Rule[] = [
  * ⚠️ NO PRICE FOR THE WORD "CHEAP" ALONE: the number is the guide's own subject (a button phone after 2G, a budget phone).
  */
 const PICKS: Partial<Record<PromoTopic, readonly { test: RegExp; picks: readonly GuidePick[] }[]>> = {
+  // The brand or size the reader came for; any TV while there are too few of those.
+  tvs: [
+    { test: w('tcl'), picks: [{ brand: 'tcl' }, {}] },
+    { test: w('55-inch'), picks: [{ word: '55-inch' }, {}] },
+    { test: w('42-inch'), picks: [{ word: '43-inch' }, {}] },
+  ],
   phones: [
     { test: w('s26'), picks: [{ brand: 'samsung', line: 'Galaxy S26' }, { brand: 'samsung' }] },
     { test: w('s25'), picks: [{ brand: 'samsung', line: 'Galaxy S25' }, { brand: 'samsung' }] },

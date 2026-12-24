@@ -31,8 +31,9 @@ import { plausibleMove, plausibleNewPrice } from '@/lib/new-apple-text'
  */
 
 const PACE_MS = 1_500
-/** Per SHOP, not per night (commit gate round 4): one shop whose pages hang never starves the shops read after it. */
-const SHOP_BUDGET_MS = 5 * 60_000
+/** Per SHOP, not per night (commit gate round 4): one shop whose pages hang never starves the shops read after it.
+ * Three shops at six minutes stay inside the route's 20 (CellphoneS holds about 120 rows since the TVs and headphones, 2026-12-24). */
+const SHOP_BUDGET_MS = 6 * 60_000
 const UNKNOWN_RED_FRACTION = 0.25
 /** …and at least this many: one flaky page of a three-row shop is not a broken reader (commit gate round 3). */
 const UNKNOWN_RED_MIN = 3

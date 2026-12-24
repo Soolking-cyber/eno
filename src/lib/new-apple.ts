@@ -1,5 +1,6 @@
 import { isUsedTitle } from '@/lib/used-signal'
 import { decodeEntities } from '@/lib/feed-text'
+import { HEADPHONE_LINES, TV_LINES, headphoneTest, homeLineOf, tvTest } from '@/lib/new-home-lines'
 
 /**
  * ── NEW iPHONE 18 AND CURRENT MACS FROM THE AccessTrade PARTNER SHOPS ─────────────────────────────────────
@@ -74,7 +75,12 @@ const GALAXY_LINES: readonly Line[] = [
   'Galaxy S26 Ultra', 'Galaxy S26 Plus', 'Galaxy S26 FE', 'Galaxy S26', 'Galaxy S25 Ultra', 'Galaxy S25 Plus', 'Galaxy S25 FE',
   'Galaxy Z Fold8 Ultra', 'Galaxy Z Fold8', 'Galaxy Z Fold7', 'Galaxy Z Flip8', 'Galaxy A57', 'Galaxy A27', 'Galaxy A17',
 ].map(galaxy)
-const ALL_LINES: readonly Line[] = [...LINES, ...GALAXY_LINES]
+/** TVs and headphones (new-home-lines.ts): named in full by the list, so no storage tier is asked of them. */
+const HOME_LINES: readonly Line[] = [
+  ...TV_LINES.map((l): Line => ({ model: l.model, kind: 'tv', test: tvTest(l) })),
+  ...HEADPHONE_LINES.map((l): Line => ({ model: l.model, kind: 'headphones', test: headphoneTest(l) })),
+]
+const ALL_LINES: readonly Line[] = [...LINES, ...GALAXY_LINES, ...HOME_LINES]
 
 /** The line a stored `Listing.model` names (exact), or null. */
 export function lineOfModel(model: string | null | undefined): NewAppleLine | null {
@@ -93,19 +99,29 @@ export const NEW_APPLE_IPHONE_MODELS = LINES.filter((l) => l.kind === 'iphone').
  */
 const NOT_THE_DEVICE = /(?<![\p{L}\p{N}])(?:applecare|care\s*\+|bảo hành mở rộng|đặt cọc|đặt trước|pre-?order|thu\s*cũ|đổi\s*cũ|thu\s*đổi|buyback|đã\s*kích\s*hoạt|đổi\s*bảo\s*hành|trầy|xước|trả góp 0đ|vỏ|ốp|bao da|dán|kính|cường lực|cáp|adapter|hub|đế|giá đỡ|phụ kiện|combo)(?![\p{L}\p{N}])/iu
 
-/** A storage or memory figure — every device row names its tier ("256GB", "1TB", "16GB/512GB"). */
+/** A storage or memory figure — every phone and Mac row names its tier ("256GB", "1TB", "16GB/512GB"). */
 const HAS_TIER = /(?<![\p{L}\p{N}])\d+\s*(?:GB|TB)(?![\p{L}])/iu
 
-/** `galaxy` since 2026-12-24 (owner): new Samsung phones, from CellphoneS alone (NEW_LINE_CAMPAIGNS). */
-export type NewLineKind = 'iphone' | 'mac' | 'galaxy'
+/** `galaxy`, `tv` and `headphones` since 2026-12-24 (owner), from CellphoneS alone (shopCarriesLine). */
+export type NewLineKind = 'iphone' | 'mac' | 'galaxy' | 'tv' | 'headphones'
 export type NewAppleLine = { model: string; kind: NewLineKind }
-export const brandOfLine = (l: Pick<NewAppleLine, 'kind'>) => (l.kind === 'galaxy' ? 'samsung' : 'apple')
+export function brandOfLine(l: NewAppleLine): string {
+  if (l.kind === 'galaxy') return 'samsung'
+  if (l.kind !== 'tv' && l.kind !== 'headphones') return 'apple'
+  const brand = homeLineOf(l.model)[l.kind]?.brand
+  if (!brand) throw new Error(`no brand for ${l.kind} ${l.model}`)
+  return brand
+}
+/** The shelves a line's rows may be filed on: the taxonomy's guess is checked against these before anything is created. */
+export const SHELVES_OF_KIND: Readonly<Record<NewLineKind, readonly string[]>> = {
+  iphone: ['phones-tablets', 'laptops-pcs'], mac: ['phones-tablets', 'laptops-pcs'], galaxy: ['phones-tablets'], tv: ['tv-monitors'], headphones: ['audio'],
+}
 
 /**
- * ⛔ NEW SAMSUNG PHONES COME FROM CellphoneS ONLY (owner, 2026-12-24): its campaign pays 3.24 % / 2.59 % on them (AccessTrade terms read
+ * ⛔ NEW SAMSUNG PHONES, TVs AND HEADPHONES COME FROM CellphoneS ONLY (owner, 2026-12-24): its campaign pays 3.24 % / 2.59 % on them (AccessTrade terms read
  * that day) and its feed names them cleanly. The other two shops' new Samsungs stay off the site, as every other new good of theirs.
  */
-export const shopCarriesLine = (campaign: NewAppleShop['campaign'], l: Pick<NewAppleLine, 'kind'>) => l.kind !== 'galaxy' || campaign === 'cellphones_cps'
+export const shopCarriesLine = (campaign: NewAppleShop['campaign'], l: Pick<NewAppleLine, 'kind'>) => l.kind === 'iphone' || l.kind === 'mac' || campaign === 'cellphones_cps'
 
 /**
  * The line a shop's product title belongs to, or null when it is not one of them, not the device itself, or second-hand.
@@ -113,9 +129,10 @@ export const shopCarriesLine = (campaign: NewAppleShop['campaign'], l: Pick<NewA
  */
 export function newAppleLine(rawTitle: string | null | undefined, url?: string | null): NewAppleLine | null {
   const title = decodeEntities(String(rawTitle ?? '')).normalize('NFC').replace(/\s+/g, ' ').trim()
-  if (!title || !HAS_TIER.test(title)) return null
+  if (!title) return null
   if (NOT_THE_DEVICE.test(title) || isUsedTitle(title, null, url ?? null)) return null
-  for (const l of ALL_LINES) if (l.test.test(title)) return { model: l.model, kind: l.kind }
+  const tier = HAS_TIER.test(title)
+  for (const l of ALL_LINES) if ((tier || l.kind === 'tv' || l.kind === 'headphones') && l.test.test(title)) return { model: l.model, kind: l.kind }
   return null
 }
 

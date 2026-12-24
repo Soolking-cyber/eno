@@ -1,5 +1,6 @@
 import { decodeEntities } from '@/lib/feed-text'
 import type { NewAppleLine, NewAppleShop } from '@/lib/new-apple'
+import { homeLineOf, screenCm, tvFacts } from '@/lib/new-home-lines'
 
 /**
  * ── THE WORDS OF A NEW-APPLE LISTING, WRITTEN BY CODE ───────────────────────────────────────────────────────────────
@@ -41,31 +42,63 @@ function englishTitle(rawName: string): string {
   return t
 }
 
+const EARS = {
+  over: { en: 'headphones', vi: 'tai nghe chụp tai' }, buds: { en: 'wireless earbuds', vi: 'tai nghe không dây' }, open: { en: 'open-ear headphones', vi: 'tai nghe mở' },
+} as const
+
+/**
+ * A TV's or headphones' English title, and the one sentence of our own beside the shop's facts. ⛔ ONLY WHAT THE SHOP'S NAME STATES, plus the
+ * picture's size in cm, which is geometry: no sound, battery or picture claim nobody here has checked.
+ */
+function homeWords(name: string, line: NewAppleLine): { title: string; en: string; vi: string } | null {
+  if (line.kind === 'headphones') {
+    const h = homeLineOf(line.model).headphones
+    if (!h) return null
+    const what = EARS[h.type]
+    // "Bose Ultra Open Earbuds" already says what it is.
+    const title = /earbuds/i.test(h.model) ? `${h.name} ${h.model}` : `${h.name} ${h.model} ${what.en}`
+    return { title, en: `Brand: ${h.name}. Model: ${h.model}. Type: ${what.en}.`, vi: `Hãng: ${h.name}. Mẫu: ${h.model}. Loại: ${what.vi}.` }
+  }
+  const t = homeLineOf(line.model).tv
+  const f = tvFacts(name)
+  if (!t || !f) return null
+  const cm = screenCm(f.inches)
+  return {
+    title: `${t.name} ${f.inches}-inch ${f.panel} ${f.os}${f.year ? ` ${f.year}` : ''} (${t.model})`,
+    en: `The ${f.inches}-inch picture is about ${cm.w} cm wide and ${cm.h} cm high. The frame and the stand add to that, so check the full size on the shop's page and measure your wall or cabinet first.`,
+    vi: `Phần hình ${f.inches} inch rộng khoảng ${cm.w} cm và cao khoảng ${cm.h} cm. Viền và chân đế chiếm thêm chỗ, vì vậy hãy xem kích thước đầy đủ trên trang của cửa hàng và đo tường hoặc kệ trước.`,
+  }
+}
+
+/** The one place a line's English title is made: the importer compares it before it reads a page. */
+const titleOf = (name: string, line: NewAppleLine) => homeWords(clean(name), line)?.title ?? englishTitle(name)
+
 export type NewAppleText = { title: string; titleVi: string; description: string; descriptionVi: string }
 
 function describe(input: { name: string; line: NewAppleLine; shop: Pick<NewAppleShop, 'name'> }): NewAppleText {
   const { line, shop } = input
   const name = clean(input.name)
-  const title = englishTitle(name).slice(0, 180)
+  const home = homeWords(name, line)
+  const title = titleOf(name, line).slice(0, 180)
   const titleVi = name.slice(0, 180)
   const genuine = saysGenuine(name)
-  const thing = line.kind === 'mac' ? 'Mac' : 'phone'
-  const stock = line.kind === 'galaxy' ? { en: '', vi: ', hàng chính hãng' } : { en: ', Apple Vietnam (VN/A) stock', vi: ', chính hãng Apple Việt Nam (VN/A)' }
-  const thingVi = line.kind === 'iphone' ? 'máy' : 'máy'
+  const thing = ({ iphone: 'phone', galaxy: 'phone', mac: 'Mac', tv: 'TV', headphones: 'product' } as const)[line.kind]
+  const stock = line.kind !== 'iphone' && line.kind !== 'mac' ? { en: '', vi: ', hàng chính hãng' } : { en: ', Apple Vietnam (VN/A) stock', vi: ', chính hãng Apple Việt Nam (VN/A)' }
+  const thingVi = line.kind === 'tv' ? 'tivi' : line.kind === 'headphones' ? 'sản phẩm' : 'máy'
   const description = [
-    `${title}: new${genuine ? stock.en : ''}, listed by ${shop.name}.`,
+    `${title}: new${genuine ? stock.en : ''}, listed by ${shop.name}.${home ? ` ${home.en}` : ''}`,
     `To buy it, use the Buy button on this page: it opens ${shop.name}'s own page for this ${thing}. You can also message ${shop.name} here to ask about colours, stock and delivery.`,
     `The price is the shop's and it can change: the shop's page shows the current one. We may earn a commission when you buy through that button.`,
   ].join('\n\n')
   const descriptionVi = [
-    `${titleVi}: hàng mới${genuine ? stock.vi : ''}, do ${shop.name} đăng bán.`,
+    `${titleVi}: hàng mới${genuine ? stock.vi : ''}, do ${shop.name} đăng bán.${home ? ` ${home.vi}` : ''}`,
     `Để mua, hãy bấm nút Mua trên trang này: nút mở trang của ${shop.name} cho ${thingVi} này. Bạn cũng có thể nhắn tin cho ${shop.name} tại đây để hỏi về màu, tồn kho và giao hàng.`,
     `Giá do cửa hàng đặt và có thể thay đổi: giá hiện tại có trên trang của cửa hàng. Chúng tôi có thể nhận hoa hồng khi bạn mua qua nút đó.`,
   ].join('\n\n')
   return { title, titleVi, description, descriptionVi }
 }
 
-export const newAppleText = { englishTitle, describe, saysGenuine }
+export const newAppleText = { englishTitle, titleOf, describe, saysGenuine }
 
 /**
  * Apple Vietnam's entry price per iPhone line (src/app/[lang]/iphone-18-vietnam/price-guard.ts APPLE_VN_FROM_PRICE — a test
@@ -97,6 +130,10 @@ export function plausibleNewPrice(line: NewAppleLine, price: number): boolean {
   if (line.kind === 'galaxy') {
     const g = GALAXY_FROM[line.model]
     return !!g && price >= g * 0.6 && price <= g * 2
+  }
+  if (line.kind === 'tv' || line.kind === 'headphones') {
+    const h = homeLineOf(line.model)[line.kind]
+    return !!h && price >= h.from * 0.5 && price <= h.from * 2
   }
   const from = APPLE_VN_FROM[line.model]
   return !!from && price >= from * 0.8 && price <= from * 3
