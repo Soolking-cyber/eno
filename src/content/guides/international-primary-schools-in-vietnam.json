@@ -4,11 +4,11 @@
   "description": "Grade 1 fees at seven Ho Chi Minh City schools, the five-year cost, options in Go Vap and Hanoi, and the draft decree to ask about before you pay a deposit.",
   "h1": "International primary schools in Vietnam: types, 2026-2027 fees and what to check",
   "eyebrow": "Choosing a school",
-  "intro": "An international primary school in Vietnam teaches children of about 5 to 11 a foreign curriculum, such as Cambridge or the IB, mainly in English. Many schools using the name are private bilingual schools that keep the Vietnamese curriculum. Fees for 2026-2027 differ about fourfold between the two types in Ho Chi Minh City. The education ministry's draft decree, explained on 4 December 2026, could end full foreign programmes for Vietnamese pupils before Grade 10, so ask about Grade 6 too.",
+  "intro": "An international primary school in Vietnam teaches children of about 5 to 11 a foreign curriculum, such as Cambridge or the IB, mainly in English. Many schools using the name are private bilingual schools that keep the Vietnamese curriculum. Fees for 2026-2027 differ by up to about four times between the two types in Ho Chi Minh City. The education ministry's draft decree, explained on 4 December 2026, could end full foreign programmes for Vietnamese pupils before Grade 10, so ask about Grade 6 too.",
   "keyPoints": [
     "Among the seven Ho Chi Minh City schools compared here, Grade 1 tuition for 2026-2027 runs from {{vnd:109857000}} a year at [Viet Anh](https://truongvietanh.com/hoc-phi/), a Vietnamese curriculum with extra English, to {{vnd:769900000}} at [ISHCMC](https://www.ishcmc.com/admission/tuition-fees), according to the schools, as read in December 2026. The [VAS](https://www.vas.edu.vn/tin-tuc/hoc-phi-truong-quoc-te-tphcm-bao-gom-nhung-hang-muc-nao-kham-pha-hoc-phi-truong-quoc-te-vas) bilingual route starts at {{vnd:188000000}}.",
     "Compare totals, not tuition. Lunch is included at BVIS and ABCIS, and charged on top at ISHCMC, SNA and VAS.",
-    "In Go Vap, the main choices are bilingual or integrated: VAS Garden Hills, UTS and Viet Anh.",
+    "In Go Vap, the main choices are VAS Garden Hills and UTS, which are bilingual or integrated, and Viet Anh, which teaches the Vietnamese curriculum with extra English.",
     "A draft decree would keep full foreign programmes for Vietnamese pupils to upper secondary. Pupils already enrolled could finish their current level, according to [VietnamPlus](https://www.vietnamplus.vn/bo-gd-dt-khong-cam-truong-tu-thuc-day-tich-hop-chuong-trinh-quoc-te-post1152456.vnp), as of 4 December 2026.",
     "The word \"international\" in a name proves little. Schools whose names could mislead have been told to review them under Decree 360/2026."
   ],
@@ -266,7 +266,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Three names come up most in Go Vap: VAS Garden Hills, UTS and Viet Anh. All three offer bilingual or integrated study, and VAS also has a route taught mostly in English."
+          "text": "Three names come up most in Go Vap: VAS Garden Hills, UTS and Viet Anh. VAS and UTS offer bilingual or integrated study, and VAS also has a route taught mostly in English. Viet Anh teaches the Vietnamese curriculum with extra English."
         },
         {
           "type": "table",
