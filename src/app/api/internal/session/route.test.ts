@@ -51,7 +51,7 @@ type Session = { id: string; active: string; parent: string | null; rotatedAt: n
 let keys: CryptoKeyPair
 let sessions: Session[]
 let calls: string[]
-let outage: { status: number; paths: string[] } | null = null
+let outage: { status: number; paths: string[]; html?: boolean } | null = null
 let issued: string[]
 const REUSE_MS = 10_000
 const user = (big = false) => ({ id: PID, aud: 'authenticated', email: 'person@example.com', app_metadata: {}, user_metadata: big ? { note: 'n'.repeat(5000) } : {}, created_at: '2026-01-01T00:00:00Z' })
@@ -72,6 +72,7 @@ const authServer = async (input: unknown, init?: RequestInit): Promise<Response>
   const url = new URL(String(input))
   calls.push(url.pathname.replace('/auth/v1', ''))
   if (url.pathname.endsWith('/jwks.json')) return json({ keys: [{ ...(await crypto.subtle.exportKey('jwk', keys.publicKey)), kid: 'k1', alg: 'ES256' }] })
+  if (outage?.html && outage.paths.some((p) => url.pathname.endsWith(p))) return new Response('<html>slow down</html>', { status: outage.status, headers: { 'content-type': 'text/html' } })
   if (outage?.paths.some((p) => url.pathname.endsWith(p))) return json({ code: 'unexpected_failure', message: 'not now' }, outage.status)
   if (url.pathname.endsWith('/token')) {
     const { refresh_token: sent } = JSON.parse(String(init?.body)) as { refresh_token: string }
@@ -164,6 +165,17 @@ describe('a signed-in visitor', () => {
     expect(refreshes()).toBe(1)
   })
 
+  it('a token that runs into the refresh margin during the call: the refresh is sent on', async () => {
+    const { jar } = await signedIn(3600)
+    const real = Date.now
+    // Past the margin once the account has been checked (two GET /user), before the claims are read.
+    vi.spyOn(Date, 'now').mockImplementation(() => real() + (calls.filter((c) => c === '/user').length >= 2 ? 3_550_000 : 0))
+    const res = await ask(jar)
+    vi.mocked(Date.now).mockRestore()
+    expect([res.status, refreshes()]).toEqual([200, 1])
+    expect(res.headers.getSetCookie()).toHaveLength(1)
+  })
+
   it('a session too long for one cookie: the parts replace the old single cookie, which is cleared', async () => {
     const { jar } = await signedIn(-60)
     bigUser = true
@@ -220,13 +232,19 @@ describe('nobody is signed in', () => {
 
 describe('⛔ "could not ask" is never "signed out"', () => {
   // A 500 on a refresh is retried for 30 s (auth-js), then ends the same way as the 429.
-  it.each([[429, 3600], [429, -60], [500, 3600]])('the auth server answers %i, the access token has %i s left: 503, and no cookie is cleared', async (status, left) => {
+  it.each([[429, 3600], [429, -60], [409, -60], [422, -60], [500, 3600]])('the auth server answers %i, the access token has %i s left: 503, and no cookie is cleared', async (status, left) => {
     const { jar } = await signedIn(left)
     outage = { status, paths: ['/token', '/user'] }
     const res = await ask(jar)
     expect([res.status, await res.json(), res.headers.getSetCookie()]).toEqual([503, { error: 'session_unavailable' }, []])
     outage = null
     expect(await (await ask(jar)).json()).toEqual({ userId: PID })
+  })
+  it('a proxy answers with a page instead of the auth server: 503, and no cookie is cleared', async () => {
+    const { jar } = await signedIn(-60)
+    outage = { status: 429, paths: ['/token'], html: true }
+    const res = await ask(jar)
+    expect([res.status, res.headers.getSetCookie()]).toEqual([503, []])
   })
   it('it refreshes the session and then cannot say whose it is: 503, with the new cookies', async () => {
     const { jar } = await signedIn(-60)

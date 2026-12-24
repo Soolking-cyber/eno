@@ -1,6 +1,6 @@
 import { isIP } from 'node:net'
 import { cookies } from 'next/headers'
-import { isAuthApiError, isAuthRetryableFetchError } from '@supabase/supabase-js'
+import { isAuthApiError } from '@supabase/supabase-js'
 import { getCurrentProfile, sessionRefused } from '@/lib/admin'
 import { ApiError, route } from '@/lib/api/handler'
 import { neverStored } from '@/lib/api/internal-caller'
@@ -36,23 +36,26 @@ export const POST = neverStored(route({ auth: 'internal' }, async ({ req }) => {
   }
   const supabase = await createSupabaseServer((list) => { held.push(list) })
   const { data, error } = await supabase.auth.getUser().catch(async (e) => { await setHeld(); throw e })
-  // ⛔ auth-js clears an expired session on ANY refused refresh, a 429 or a 500 too: those say nothing about the session.
-  const cleared = !!held.at(-1)?.every((c) => !c.value)
-  const notAsked = couldNotAsk(error)
-  if (!(cleared && notAsked)) await setHeld()
   if (!data.user) {
-    if (!notAsked && (cleared || sessionRefused(error))) return { userId: null }
+    // ⛔ auth-js clears an expired session after ANY failed refresh it does not retry: a 429, a 409 for two at once, a proxy's
+    // error page. Only an answer about the token itself ends the session; otherwise the clearing is dropped.
+    const over = sessionOver(error)
+    if (over || held.at(-1)?.some((c) => c.value)) await setHeld()
+    if (over) return { userId: null }
     throw new ApiError('session_unavailable', 503)
   }
+  await setHeld()
   const profile = await getCurrentProfile()
   if (!profile) throw new ApiError('session_unavailable', 503)
   const { data: verified } = await supabase.auth.getClaims()
+  await setHeld() // a token that came within auth-js's 90 seconds since getUser() was refreshed just now
   await noteSession(verified?.claims, ip)
   return { userId: profile.id }
 }))
 
 type Hold = NonNullable<Parameters<typeof createSupabaseServer>[0]>
 
-function couldNotAsk(error: unknown): boolean {
-  return isAuthRetryableFetchError(error) || (isAuthApiError(error) && (error.status === 429 || error.status === 408 || error.status >= 500))
+/** The auth server refused this session. A 400 is its answer about the refresh token: unknown, malformed, or used before. */
+function sessionOver(error: unknown): boolean {
+  return sessionRefused(error) || (isAuthApiError(error) && error.status === 400)
 }
