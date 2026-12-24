@@ -44,6 +44,16 @@ describe('serializeListingCard — jobType', () => {
     expect(row({ attributes: '{not json' }).jobEmployer).toBeNull()
   })
 
+  it('carries a stated pay as numbers, only where the price does not say it, never the line itself', () => {
+    const pay = (salaryText: string, patch = {}) => row({ attributes: JSON.stringify({ employer: 'VUS', salaryText }), ...patch })
+    expect(pay('1800 - 2000USD/month').jobPay).toEqual({ lo: 1800, hi: 2000, usd: true, per: 'month' })
+    expect(JSON.stringify(pay('1800 - 2000USD/month'))).not.toContain('USD/month')
+    expect(pay('Competitive')).not.toHaveProperty('jobPay')
+    expect(pay('25–28 million VND/month', { affiliateUrl: null })).not.toHaveProperty('jobPay')
+    expect(pay('20,000,000 VND / month', { price: 20_000_000 })).not.toHaveProperty('jobPay')
+    expect(row({ listingType: 'rent', title: 'Room – $400/month' })).not.toHaveProperty('jobPay')
+  })
+
   it('is null for a job with no type, junk, or unparseable attributes', () => {
     expect(row({ attributes: JSON.stringify({ employer: 'X' }) }).jobType).toBeNull()
     expect(row({ attributes: JSON.stringify({ jobtype: 7 }) }).jobType).toBeNull()

@@ -1,3 +1,4 @@
+import { cardJobPay, type JobPayLabel } from './job-pay-label'
 import type { Listing, Category, Seller, Prisma } from '@/generated/prisma/client'
 import { listedAt } from './stale'
 import { displayPriceUnit } from './price-unit'
@@ -264,18 +265,22 @@ type ListingCardRow = {
 }
 
 /**
- * A job card's two facts from its attributes JSON — never the whole object:
+ * A job card's facts from its attributes JSON — never the whole object:
  *   · `jobType`, the `jobtype` facet slug (the info line prints it after the place), or null;
  *   · `jobEmployer`, a LINKED job's employer as the importer stored it (job-listing.ts `attributes.employer`: the board's
  *     own line, past its person-name screen — a public fact the listing's title and Details already print), or null.
  *     The card's price slot prints it when the posting gives no figure (UI climb 2026-11-09, owner "resolve with
- *     recommended" on the all21 hunt's #4). ⛔ Linked jobs only: an employer's OWN job keeps "Salary: negotiable".
+ *     recommended" on the all21 hunt's #4). ⛔ Linked jobs only: an employer's OWN job keeps "Salary: negotiable";
+ *   · `jobPay`, the pay the posting states where `price` cannot say it (job-pay-label.ts), as numbers, never the posting's text.
  */
-function cardJobFacts(attributes: string | null | undefined, linked: boolean): { jobType: string | null; jobEmployer: string | null } {
-  const a = safeParse<Record<string, unknown> | null>(attributes ?? null, null)
+function cardJobFacts(l: ListingCardRow): { jobType: string | null; jobEmployer: string | null; jobPay?: JobPayLabel } {
+  const linked = Boolean(l.affiliateUrl)
+  const a = safeParse<Record<string, unknown> | null>(l.attributes ?? null, null)
+  // An employer's own job at 0 is "Negotiable", whatever an older line or title says; a linked one at 0 has only the line.
+  const jobPay = !linked && l.price === 0 ? null : cardJobPay({ title: l.title, salaryText: a?.salaryText, price: l.price, priceUnit: l.priceUnit })
   const t = a?.jobtype
   const e = linked && typeof a?.employer === 'string' ? a.employer.replace(/\s+/g, ' ').trim() : ''
-  return { jobType: typeof t === 'string' && t.length <= 32 ? t : null, jobEmployer: e && e.length <= 120 ? e : null }
+  return { jobType: typeof t === 'string' && t.length <= 32 ? t : null, jobEmployer: e && e.length <= 120 ? e : null, ...(jobPay ? { jobPay } : {}) }
 }
 
 /**
@@ -336,7 +341,7 @@ export function serializeListingCard(l: ListingCardRow): SerializedListingCard {
     isSponsored: isCommissionLink(l.affiliateUrl),
     listingType: l.listingType,
     // Only a job carries them, so no other card's payload grows (see LISTING_CARD_SELECT.attributes).
-    ...(l.listingType === 'job' ? cardJobFacts(l.attributes, Boolean(l.affiliateUrl)) : {}),
+    ...(l.listingType === 'job' ? cardJobFacts(l) : {}),
     /**
      * ⛔ "IDENTITY VERIFIED" — A BOOLEAN, AND ONLY ON A TEACHER CARD HOLDING TODAY'S VALUE (owner, 2026-10-15; AUTOMATIC
      * since 2026-10-16). The cache holds the rule version the mark was last computed SHOWN under (identity-mark-card.ts,

@@ -9,6 +9,8 @@ import { Tr, useLanguage } from '@/context/language-context'
 import { useAuth } from '@/context/auth-context'
 import { useRowPress } from '@/hooks/use-row-press'
 import { cardJobType, cardTitle, rowTitle } from '@/lib/card-title'
+import { jobPlaceEn } from '@/lib/city-short'
+import { jobPayText, type JobPayLabel } from '@/lib/job-pay-label'
 import { priceUnitSuffix } from '@/lib/price-unit'
 import { quickActionSignIn, stashQuickCompose } from '@/lib/quick-contact'
 import { openerVoice, quickChatOpener } from '@/lib/teachers/first-message'
@@ -61,7 +63,7 @@ function EmployerTile({ name }: { name: string | null | undefined }) {
 }
 
 /** The tag a stated pay (or an employer's own "Negotiable") sits in: the field fill, 8px corners — the job page's Details tags. */
-const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
+const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1 text-sm leading-5'
 
 /**
  * ⛔ A JOB IS ONE CARD (owner-approved 2026-11-14, cook r06 jobs — /c/jobs below sm and the two rails under a job page on a phone;
@@ -73,7 +75,7 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
  *   · NO TILE: no thumbnail, no initials, no glyph. The role is the strongest line. ⛔ BELOW md ONLY SINCE 2026-12-24 (owner-approved,
  *     hub question 71: a small tile with the employer's initial, on a computer): from md, where two cards stand abreast, a 48px
  *     tile (EmployerTile) opens the card. ONE letter, never two: judges read "AI" for ASQ International as a word.
- *   · ONE MEANING OF "LINKED" — the flag. The slot prints the EMPLOYER of a no-pay linked job (`jobMeta`) and the title then
+ *   · ONE MEANING OF "LINKED" — the flag. The slot line prints a linked job's EMPLOYER (beside its pay too since 2026-12-24) and the title then
  *     drops the importer's " — <employer>" tail (card-title.ts); a linked job with no pay and no employer prints NO slot; an
  *     employer's own job keeps <Price>'s "Negotiable" (cardWords).
  *   · The type ends the meta line ("Hanoi · 5d ago · Full-time"); the chat (with sign-in) only where there is someone to message.
@@ -96,20 +98,24 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
   const { lang, tr } = useLanguage()
   const router = useRouter()
   const displayTitle = useLocalized(l.title, l.titleVi, l.titleI18n, 'title', mayHaveSavedRow(l.postedAt, l.sellerId))
-  const place = l.district || l.city || ''
+  const stored = l.district || l.city || ''
+  // The "By city" buttons' own spelling (hub question 73); a Vietnamese reader keeps the Vietnamese name.
+  const place = lang === 'vi' ? stored : jobPlaceEn(stored)
   const linkedJob = l.isPartnerBooking === true
-  const jobMeta = linkedJob && l.price === 0 ? (l.jobEmployer || null) : undefined
+  // ⛔ THE EMPLOYER HAS ITS OWN WORDS WHETHER OR NOT A PAY IS STATED (owner-approved 2026-12-24, hub question 72: "show every pay the
+  // ad states"): the employer, then the pay's tag, on one line that wraps; the title drops both where they only repeat.
+  const employer = linkedJob ? (l.jobEmployer || null) : null
+  const payStated = !!l.jobPay || l.price > 0
+  const unit = priceUnitSuffix(l.priceUnit)
+  const shownPay: JobPayLabel | null = l.jobPay ?? (l.price > 0 && (unit === 'hour' || unit === 'month') ? { lo: l.price, per: unit } : null)
   const titleInput = { title: displayTitle, lang, sellerId: l.sellerId, categorySlug: l.category?.slug, listingType: l.listingType, condition: l.condition, location: l.location }
-  const lineTitle = jobMeta ? cardTitle({ ...titleInput, employer: jobMeta }) : rowTitle(titleInput)
+  const lineTitle = employer || shownPay ? cardTitle({ ...titleInput, employer, shownPay }) : rowTitle(titleInput)
   const jobTypeText = cardJobType(l.jobType, tr)
-  // `null` is exactly a linked job at 0 with no employer stored: no slot (compact-listing-row.tsx `salaryLine`).
-  const salaryLine = jobMeta !== null
-  const hideEmployer = typeof jobMeta === 'string' && !!hideEmployerNamed && nameKey(jobMeta) === nameKey(hideEmployerNamed)
-  const slot: 'employer' | 'pay' | 'words' | null = !salaryLine ? null
-    : typeof jobMeta === 'string' ? (hideEmployer ? null : 'employer')
-    : l.price > 0 ? 'pay' : 'words'
+  const showEmployer = !!employer && !(!!hideEmployerNamed && nameKey(employer) === nameKey(hideEmployerNamed))
+  // A linked job that states no pay prints no pay slot at all; an employer's own says "Negotiable".
+  const slot: 'pay' | 'words' | null = payStated ? 'pay' : linkedJob ? null : 'words'
   const drop = l.prevPrice != null ? dropPercent(l.prevPrice, l.price) : null
-  const slotLine = slot !== null || l.urgent || !!drop || l.isSponsored || l.seller.officialPartner
+  const slotLine = showEmployer || slot !== null || l.urgent || !!drop || l.isSponsored || l.seller.officialPartner
   const { user, loading: authLoading, openSignIn, accountType } = useAuth()
   const quickChat = () => {
     const opts = { body: quickChatOpener(l.listingType, tr, openerVoice(accountType)) }
@@ -151,10 +157,10 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       <FavoriteHeart id={l.id} className="relative z-[2] col-start-2 row-start-1 -my-2.5 size-11" />
       {slotLine && (
         <div className="col-span-2 row-start-2 mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pr-3">
-          {slot === 'employer' && <span className="min-w-0 text-t-card text-body [overflow-wrap:anywhere]">{jobMeta}</span>}
+          {showEmployer && <span className="min-w-0 text-t-card text-body [overflow-wrap:anywhere]">{employer}</span>}
           {/* The figure in the cards' form (batch 94: "80M đ / month", "8,5 triệu / tháng"); its unit always (a rate). It may wrap
               inside its tag (at <Price>'s own break), never clip. */}
-          {slot === 'pay' && <span className={PAY_TAG}><Price {...priceProps} className="text-sm leading-5 font-bold" /></span>}
+          {slot === 'pay' && <span className={PAY_TAG}>{l.jobPay ? <span data-job-pay="" className="text-sm leading-5 font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}</span> : <Price {...priceProps} className="text-sm leading-5 font-bold" />}</span>}
           {slot === 'words' && <span className={PAY_TAG}><Price {...priceProps} className="text-sm leading-5 font-normal text-body" /></span>}
           {l.urgent && (
             <span className="inline-flex items-center gap-0.5 text-t-meta font-bold text-foreground">

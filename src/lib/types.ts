@@ -1,3 +1,4 @@
+import type { JobPayLabel } from './job-pay-label'
 import type { MapGlyph } from './listing-map-glyph'
 import type { HomeFacts } from './home-facts'
 import { isLanguage, localeForLanguage } from './languages'
@@ -86,6 +87,8 @@ export type SerializedListingCard = {
   /** A LINKED job's employer (serialize.ts cardJobFacts) — the price slot prints it when the posting gives no figure; null
    *  when the importer stored none; absent on every other card. */
   jobEmployer?: string | null
+  /** A JOB's stated pay where `price` does not say it whole (job-pay-label.ts cardJobPay): dollars, a range, a ceiling. Absent otherwise. */
+  jobPay?: JobPayLabel
   /**
    * "IDENTITY VERIFIED" (owner, 2026-10-15; AUTOMATIC since 2026-10-16) — a TEACHER card whose teacher's identity check
    * is live with the profile's name within the ID's, and who has not hidden the mark (src/lib/teachers/identity-mark.ts),

@@ -145,12 +145,34 @@ describe('the slot', () => {
     expect(s.firstElementChild!.className.split(' ')).toEqual(expect.arrayContaining(['text-t-card', 'text-body']))
   })
 
-  it('a stated pay: a filled tag, bold — and the title keeps its own words', () => {
+  it('a stated pay: a filled tag, bold, after the employer — which then leaves the title', () => {
     const c = card({ price: 80_000_000 })
     const tag = slot(c)!.querySelector('[data-price]')!.parentElement!
     expect(tag.className.split(' ')).toEqual(expect.arrayContaining(['rounded-lg', 'bg-muted', 'px-2.5', 'py-1']))
     expect(tag.firstElementChild!.className).toContain('font-bold')
-    expect(c.querySelector('[role="heading"]')!.textContent).toBe('Primary PE Teacher — Nord Anglia Education')
+    expect(slot(c)!.textContent!.startsWith('Nord Anglia Education')).toBe(true)
+    expect(c.querySelector('[role="heading"]')!.textContent).toBe('Primary PE Teacher')
+  })
+
+  // ⛔ owner-approved 2026-12-24, hub question 72: every pay the ad states, in its own terms; the title does not say it twice.
+  it('a pay `price` cannot hold: employer, then the tag; the title loses the parts that repeat it', () => {
+    const c = card({ title: 'Secondary Math teacher – Up to VND 650K/hour – Up to VND 650K/hour — Nord Anglia Education', jobPay: { lo: 650_000, per: 'hour', bound: 'max' } })
+    expect(slot(c)!.textContent).toBe('Nord Anglia EducationUp to 650,000 đ / hour')
+    expect(slot(c)!.querySelector('[data-job-pay]')!.parentElement!.className).toContain('bg-muted')
+    expect(c.querySelector('[data-price]')).toBeNull()
+    expect(c.querySelector('[role="heading"]')!.textContent).toBe('Secondary Math teacher')
+    expect(c.querySelector('a[data-row-link]')!.getAttribute('aria-label')).toContain('650K/hour – Up to')
+  })
+  it('an employer\'s own job shows its range too, with no employer line', () => {
+    const c = card({ title: 'Preschool English Teacher – 25-28 million VND/month', isPartnerBooking: false, price: 25_000_000, jobPay: { lo: 25e6, hi: 28e6, per: 'month' } })
+    expect(slot(c)!.textContent).toBe('25–28M đ / month')
+    expect(c.querySelector('[role="heading"]')!.textContent).toBe('Preschool English Teacher')
+  })
+  // Hub question 73: the "By city" buttons' spelling.
+  it('names the place in English', () => {
+    expect(card({ city: 'Hồ Chí Minh' }).querySelector('p')!.textContent).toMatch(/^Ho Chi Minh City · /)
+    cleanup()
+    expect(card({ district: 'Bình Thạnh', city: 'Hồ Chí Minh' }).querySelector('p')!.textContent).toMatch(/^Binh Thanh · /)
   })
 
   it('an employer\'s own job with no figure: <Price>\'s "Negotiable" in the same tag, regular body ink', () => {

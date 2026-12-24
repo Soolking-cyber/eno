@@ -1,3 +1,4 @@
+import { dropStatedPay, type JobPayLabel } from './job-pay-label'
 import { isImportSeller } from './import-sellers'
 import { isHcmc } from './city-short'
 import { PROVINCES } from '@/components/marketplace/listings-explorer.constants'
@@ -140,6 +141,8 @@ export type CardTitleInput = {
    * it and push the role past the ellipsis on a phone — it goes, and only an exact " — <employer>" tail.
    */
   employer?: string | null
+  /** The pay a job card's tag shows: a title part that only repeats it goes (job-pay-label.ts dropStatedPay). */
+  shownPay?: JobPayLabel | null
 }
 
 /**
@@ -301,11 +304,11 @@ export function dropEmployerTail(title: string, employer: string | null | undefi
   return words(out) >= 2 ? out : title
 }
 
-function cardTitleBase({ title, lang, sellerId, categorySlug, listingType, condition, location, employer }: CardTitleInput): string {
+function cardTitleBase({ title, lang, sellerId, categorySlug, listingType, condition, location, employer, shownPay }: CardTitleInput): string {
   const src = title.normalize('NFC')
   let out = src
-  if (employer && listingType === 'job') {
-    return dropEmployerTail(title, employer)
+  if ((employer || shownPay) && listingType === 'job') {
+    return dropStatedPay(dropEmployerTail(title, employer), shownPay ?? null)
   } else if (categorySlug === 'rentals') {
     if (sellerId === GOPLUS_SELLER_ID) {
       const rooms = src.replace(GOPLUS_BEDROOMS_EN, '$1-bed apartment').replace(GOPLUS_BEDROOMS_VI, 'Căn hộ $1PN')

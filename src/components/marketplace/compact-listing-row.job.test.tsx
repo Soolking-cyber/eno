@@ -98,7 +98,7 @@ describe('a linked job with no figure', () => {
 
   it('ends the phone line with the job type — any type but Full-time, the default (batch 87, cardJobType)', () => {
     const line = row({ jobType: 'parttime' }).querySelector('p.sm\\:hidden')!.textContent!
-    expect(line.startsWith('Hà Nội · ')).toBe(true)
+    expect(line.startsWith('Hanoi · ')).toBe(true) // the city buttons' spelling (hub question 73)
     expect(line.endsWith(' · Part-time')).toBe(true)
     cleanup()
     expect(row().querySelector('p.sm\\:hidden')!.textContent!).not.toMatch(/Full-time/)
@@ -129,7 +129,7 @@ describe('a linked job with no figure', () => {
     // with no divider standing beside nothing.
     expect(metaLine(c).className.split(' ')).toContain('max-sm:hidden')
     expect(metaLine(c).querySelector('.w-px')).toBeNull()
-    expect(metaLine(c).textContent).toBe('Hà Nội')
+    expect(metaLine(c).textContent).toBe('Hanoi')
     // The phone's place · time · type line is untouched.
     expect(c.querySelector('p.sm\\:hidden')!.textContent!).not.toMatch(/Full-time/) // the default type is not printed (batch 87)
   })
@@ -210,6 +210,14 @@ describe('the chat slot follows the same flag', () => {
 })
 
 describe('what the job rule must not touch', () => {
+  // ⛔ owner-approved 2026-12-24, hub question 72: a pay the posting states goes before the employer.
+  it('a stated pay `price` cannot hold: the posting\'s terms, bold, and the whole title', () => {
+    const c = row({ jobPay: { lo: 1800, hi: 2000, usd: true, per: 'month' } })
+    expect(c.querySelector('[data-job-pay]')!.textContent).toBe('$1,800–2,000 / month')
+    expect(c.querySelector('[data-price]')).toBeNull()
+    expect(c.querySelector('h4')!.textContent).toBe('Primary PE Teacher — Nord Anglia Education')
+  })
+
   it('a paying linked job keeps its figure (bold price ink, at the slot\'s size) and its whole title', () => {
     const c = row({ price: 80_000_000, title: 'Chemistry teacher — Nguyen Sieu School', jobEmployer: 'Nguyen Sieu School' })
     expect(c.querySelector('[data-price]')!.getAttribute('data-job-meta')).toBe('unset')
