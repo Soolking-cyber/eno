@@ -151,7 +151,7 @@ function SupportThreadPane({ open, messages, base }: { open: SupportThreadRow; m
   return (
     <Card className="flex h-[70vh] flex-col p-0">
       <div className="border-b border-border px-4 py-3">
-        <Link href={base} scroll={false} className="text-sm font-semibold text-accent lg:hidden">Back to all</Link>
+        <Link href={base} scroll={false} className="text-sm font-semibold text-accent-foreground lg:hidden">Back to all</Link>
         <div className="font-semibold text-foreground">{open.who}</div>
         <div className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
           {open.waId ? `WhatsApp +${open.waId}` : 'In-app only — a reply stays in the app'}
