@@ -59,7 +59,7 @@ function SampleFigure({ text, drawn }: { text: string; drawn: boolean }) {
  */
 export function ContactComposer({
   listingId, listingTitle, listingTitleVi = null, listingTitleI18n = null, listingImage, sellerName, price, currency, negotiable = true,
-  intent = 'buy', listingType = null, homeRental = false, sellerIsPartner = false, pinned = false, barPrice, lineInPage = false, noPersonLine = false,
+  intent = 'buy', listingType = null, homeRental = false, sellerIsPartner = false, pinned = false, barPrice, lineInPage = false, noPersonLine = false, secondary = false,
 }: {
   listingId: string
   listingTitle?: string
@@ -107,6 +107,8 @@ export function ContactComposer({
    * the same reason (`sellerIsPartner`, messages/[id]/page.tsx).
    */
   sellerIsPartner?: boolean
+  /** The page's first action is the shop's Buy button (shop-buy-button.tsx): Chat now is the outlined second one. */
+  secondary?: boolean
   /**
    * ⛔ THE GOODS SHEET'S PINNED TIER, BELOW md (owner-approved 2026-11-14, cook r06 "item"; src/lib/goods-sheet.ts
    * pinsAction): passed only where there is no offer panel (a fixed-price or unpriced listing), so the box is Chat now and
@@ -479,7 +481,7 @@ export function ContactComposer({
   const chatButton = (
     <Button
       type="button"
-      variant="cta"
+      variant={secondary ? 'outline' : 'cta'}
       size="none"
       ref={chatRef}
       onClick={chatNow}
@@ -504,7 +506,7 @@ export function ContactComposer({
       aria-disabled={busy}
       // `aria-disabled:cursor-wait` — a reviewer noted an inert control still offering a click-me
       // cursor. The button stays visually undimmed on purpose: it is not disabled, it is working.
-      className={cn('press flex min-h-11 w-full items-center justify-center gap-1.5 py-2.5 cursor-pointer aria-disabled:cursor-wait', pinned && 'max-md:min-h-12 max-md:gap-2 max-md:rounded-xl max-md:text-base max-md:[&_svg:not([class*=size-])]:size-5', besidePrice && 'max-md:w-auto max-md:min-w-38 max-md:shrink-0 max-md:px-5.5')}
+      className={cn('press flex min-h-11 w-full items-center justify-center gap-1.5 py-2.5 cursor-pointer aria-disabled:cursor-wait', secondary && 'whitespace-normal leading-tight', pinned && 'max-md:min-h-12 max-md:gap-2 max-md:rounded-xl max-md:text-base max-md:[&_svg:not([class*=size-])]:size-5', besidePrice && 'max-md:w-auto max-md:min-w-38 max-md:shrink-0 max-md:px-5.5')}
     >
       {busy
         // ⚠️ THE LABEL CHANGES, NOT JUST THE ICON. A spinner beside an unchanged "Chat now" reads

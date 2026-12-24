@@ -139,7 +139,7 @@ describe('the class contract: below md only', () => {
     expect(PAGE).toContain('lineInPage={tierLineInPage}')
     // The seller's line: a partner's always; a person's only where the safety strip is not the one-line form (hub question 48,
     // owner 2026-12-21: src/lib/pdp-safety-note.ts `safetyOneLine`, the one rule for the strip and this line).
-    expect(PAGE).toContain("listing.seller.officialPartner ? contactLine('partner', tr)")
+    expect(PAGE).toContain("listing.seller.officialPartner || staffPurchaseLink ? contactLine('partner', tr)")
     expect(PAGE).toContain(": noPersonLine ? null\n    : contactLine('person', tr)")
     expect(PAGE).toContain("sourceLine={provenanceInInfo ? counselProvenance('text-sm md:hidden') : undefined}")
     expect(PAGE).toContain('caption={tierLine}')

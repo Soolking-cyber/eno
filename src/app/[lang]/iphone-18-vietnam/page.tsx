@@ -210,7 +210,7 @@ function content(rows: PriceRow[], rows17: PriceRow[], known: boolean, fresh: Pr
       {
         title: 'Where these prices come from',
         body:
-          'The tables read live listings on this marketplace and show the lowest price per storage tier: new units from the phone shops that sell them here, when they list one — the shop sells it, and you message the shop here for its Buy now button — and second-hand units from the used-phone shops. A price far out of line with the other listings of the same model, or with Apple’s own price, is left out as a likely typo. Apple Vietnam’s own prices are quoted as Apple’s, never as a listing. Second-hand prices follow new ones down: the usual pattern after an iPhone launch is a 1–3 million đồng slide over the first two months as the pre-order rush clears, and a used unit lists below that.',
+          'The tables read live listings on this marketplace and show the lowest price per storage tier: new units from the phone shops that sell them here, when they list one — the shop sells it, and Buy opens the shop’s own page — and second-hand units from the used-phone shops. A price far out of line with the other listings of the same model, or with Apple’s own price, is left out as a likely typo. Apple Vietnam’s own prices are quoted as Apple’s, never as a listing. Second-hand prices follow new ones down: the usual pattern after an iPhone launch is a 1–3 million đồng slide over the first two months as the pre-order rush clears, and a used unit lists below that.',
       },
     ],
     related: [

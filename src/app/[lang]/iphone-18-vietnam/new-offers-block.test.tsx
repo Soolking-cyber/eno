@@ -39,7 +39,7 @@ describe('NewIphoneBlock', () => {
     expect(t).toContain('iPhone 18 Pro : new from 37,990,000 đ for 256GB at ShopDunk')
     expect(t).toContain('iPhone Duo : new from 64,999,000 đ for 256GB at CellphoneS')
     expect(hrefs(html)).toEqual(['/iphone-18-pro-vietnam', '/listings/n1', '/iphone-duo-vietnam', '/listings/n9'])
-    expect(t).toMatch(/The shops sell these new: message one on \S+ and you get a Buy now button that orders from the shop\. \S+ may earn a commission when you buy through it, at no extra cost to you\./)
+    expect(t).toMatch(/Ad · The shops sell these new: open a listing and its Buy button takes you to the shop to order\. \S+ may earn a commission when you buy through it, at no extra cost to you\./)
   })
 
   it('Vietnamese: Vietnamese words, Vietnamese thousands separators', () => {

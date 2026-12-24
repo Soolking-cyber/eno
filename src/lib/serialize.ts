@@ -3,6 +3,7 @@ import { listedAt } from './stale'
 import { displayPriceUnit } from './price-unit'
 import { isUnratedStorefront, partnerShown } from './linked-seller'
 import { isCommissionLink } from './affiliate-commission'
+import { isShopLinkSeller } from './eno-run-sellers'
 import { categoryDescriptionFor, takesOffers } from './taxonomy'
 import { NEW_LISTING_MS, type SerializedListing, type SerializedListingCard, type SerializedCategory, type CategoryColor } from './types'
 import { storefrontAvatarUrl } from '@/lib/storefront-avatar'
@@ -44,7 +45,7 @@ export function serializeListing(
   l: Listing & { category: Category; seller: Seller & { owner?: { accountType: string | null; avatarUrl?: string | null } | null } },
 ): SerializedListing {
   // The partner flag AS THIS LISTING SHOWS IT — never on a row that links out (linked-seller.ts partnerShown).
-  const officialPartner = partnerShown(l.seller.officialPartner, !!l.affiliateUrl)
+  const officialPartner = partnerShown(l.seller.officialPartner, !!l.affiliateUrl || isShopLinkSeller(l.sellerId))
   return {
     id: l.id,
     title: l.title,
@@ -55,7 +56,7 @@ export function serializeListing(
     // ⚠️ THE DISPLAY UNIT (price-unit.ts): Batdongsan/Rever's bare 'VND' reads 'VND/month'.
     priceUnit: displayPriceUnit(l.priceUnit, l.sellerId),
     isPartnerBooking: Boolean(l.affiliateUrl),
-    isSponsored: isCommissionLink(l.affiliateUrl),
+    isSponsored: isCommissionLink(l.affiliateUrl) || isShopLinkSeller(l.sellerId),
     currency: l.currency,
     // ⛔ What the CLIENT is told about offers, not the raw column: a job never takes one (taxonomy.ts
     // takesOffers), even a job row stored before that rule with negotiable=true — so the offer slider,
@@ -134,7 +135,7 @@ export function serializeListing(
       isBusiness: l.seller.owner?.accountType === 'business',
       // No owner and not an official partner → no trust chip anywhere (src/lib/linked-seller.ts).
       // A BOOLEAN, never the ownerId: that is a real person's account UUID on every other row.
-      unrated: isUnratedStorefront({ ownerId: l.seller.ownerId, officialPartner }),
+      unrated: isUnratedStorefront({ ownerId: l.seller.ownerId, officialPartner }) || isShopLinkSeller(l.sellerId),
     },
     verified: l.verified,
     status: l.status,
@@ -308,7 +309,7 @@ function homeFactsEntry(l: ListingCardRow): { homeFacts?: HomeFacts } {
 
 export function serializeListingCard(l: ListingCardRow): SerializedListingCard {
   // The partner flag AS THIS CARD SHOWS IT — never on a row that links out (linked-seller.ts partnerShown).
-  const officialPartner = partnerShown(l.seller.officialPartner, !!l.affiliateUrl)
+  const officialPartner = partnerShown(l.seller.officialPartner, !!l.affiliateUrl || isShopLinkSeller(l.sellerId))
   return {
     id: l.id,
     /**
@@ -333,7 +334,7 @@ export function serializeListingCard(l: ListingCardRow): SerializedListingCard {
     priceUnit: displayPriceUnit(l.priceUnit, l.sellerId),
     isPartnerBooking: Boolean(l.affiliateUrl),
     // The commission-bearing subset (the card's "Ad" marker) — computed here so the link never ships.
-    isSponsored: isCommissionLink(l.affiliateUrl),
+    isSponsored: isCommissionLink(l.affiliateUrl) || isShopLinkSeller(l.sellerId),
     listingType: l.listingType,
     // Only a job carries them, so no other card's payload grows (see LISTING_CARD_SELECT.attributes).
     ...(l.listingType === 'job' ? cardJobFacts(l.attributes, Boolean(l.affiliateUrl)) : {}),
@@ -393,7 +394,7 @@ export function serializeListingCard(l: ListingCardRow): SerializedListingCard {
       trustScore: l.seller.trustScore,
       isBusiness: l.seller.owner?.accountType === 'business',
       officialPartner,
-      unrated: isUnratedStorefront({ ownerId: l.seller.ownerId, officialPartner }),
+      unrated: isUnratedStorefront({ ownerId: l.seller.ownerId, officialPartner }) || isShopLinkSeller(l.sellerId),
     },
   }
 }

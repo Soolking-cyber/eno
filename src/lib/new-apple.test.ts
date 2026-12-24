@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { NEW_APPLE_IPHONE_MODELS, isNewAppleExternalId, newAppleLine } from './new-apple'
+import { NEW_APPLE_IPHONE_MODELS, isNewAppleExternalId, newAppleLine, shopCarriesLine } from './new-apple'
 
 const model = (t: string, url?: string) => newAppleLine(t, url)?.model ?? null
 
@@ -52,6 +52,29 @@ describe('newAppleLine — the device rows of the 2026-11-26 feeds and pages', (
     // no tier
     'Mac Studio M2 Ultra',
   ])('%s → null', (title) => expect(model(title)).toBeNull())
+
+  it.each([
+    ['Samsung Galaxy S26 Ultra 5G 12GB 256GB', 'Galaxy S26 Ultra'],
+    ['Samsung Galaxy S26 5G 12GB 512GB', 'Galaxy S26'],
+    ['Samsung Galaxy S26 Plus 5G 12GB 256GB', 'Galaxy S26 Plus'],
+    ['Samsung Galaxy S26 FE 5G 8GB 128GB', 'Galaxy S26 FE'],
+    ['Samsung Galaxy S25 Ultra 512GB', 'Galaxy S25 Ultra'],
+    ['Samsung Galaxy Z Fold8 5G 12GB 256GB', 'Galaxy Z Fold8'],
+    ['Samsung Galaxy Z Fold8 Ultra 5G 12GB 256GB', 'Galaxy Z Fold8 Ultra'],
+    ['Samsung Galaxy Z Fold7 12GB 512GB', 'Galaxy Z Fold7'],
+    ['Samsung Galaxy A17 5G 8GB 128GB', 'Galaxy A17'],
+    ['Samsung Galaxy S26 Edge 12GB 256GB', null],
+    ['Samsung Galaxy S26 Ultra 12GB 256GB - Cũ đẹp', null],
+    ['Samsung Galaxy S26 Ultra 12GB 256GB - Đã kích hoạt', null],
+    ['Ốp lưng Samsung Galaxy S26 Ultra 256GB', null],
+    ['Samsung Galaxy Watch8 44mm 32GB', null],
+  ])('Samsung (2026-12-24): %s → %s', (title, want) => expect(model(title)).toBe(want))
+
+  it('new Samsungs come from CellphoneS alone', () => {
+    expect(shopCarriesLine('cellphones_cps', { kind: 'galaxy' })).toBe(true)
+    expect(shopCarriesLine('hoanghamobile', { kind: 'galaxy' })).toBe(false)
+    expect(shopCarriesLine('hoanghamobile', { kind: 'iphone' })).toBe(true)
+  })
 
   it('a used product URL disqualifies the row', () => {
     expect(model('iPhone 18 Pro 256GB', 'https://cellphones.com.vn/iphone-18-pro-256gb-cu-dep.html')).toBeNull()

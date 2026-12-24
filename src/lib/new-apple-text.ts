@@ -49,17 +49,18 @@ function describe(input: { name: string; line: NewAppleLine; shop: Pick<NewApple
   const title = englishTitle(name).slice(0, 180)
   const titleVi = name.slice(0, 180)
   const genuine = saysGenuine(name)
-  const thing = line.kind === 'iphone' ? 'phone' : 'Mac'
+  const thing = line.kind === 'mac' ? 'Mac' : 'phone'
+  const stock = line.kind === 'galaxy' ? { en: '', vi: ', hàng chính hãng' } : { en: ', Apple Vietnam (VN/A) stock', vi: ', chính hãng Apple Việt Nam (VN/A)' }
   const thingVi = line.kind === 'iphone' ? 'máy' : 'máy'
   const description = [
-    `${title}: new${genuine ? ', Apple Vietnam (VN/A) stock' : ''}, listed by ${shop.name}.`,
-    `To buy it, message ${shop.name} on this page. The chat gives you a Buy now link to ${shop.name}'s own page for this ${thing}, and you can ask there about colours, stock and delivery.`,
-    `The price is the shop's and it can change: the chat and the shop's page show the current one. We may earn a commission when you buy through the Buy now link.`,
+    `${title}: new${genuine ? stock.en : ''}, listed by ${shop.name}.`,
+    `To buy it, use the Buy button on this page: it opens ${shop.name}'s own page for this ${thing}. You can also message ${shop.name} here to ask about colours, stock and delivery.`,
+    `The price is the shop's and it can change: the shop's page shows the current one. We may earn a commission when you buy through that button.`,
   ].join('\n\n')
   const descriptionVi = [
-    `${titleVi}: hàng mới${genuine ? ', chính hãng Apple Việt Nam (VN/A)' : ''}, do ${shop.name} đăng bán.`,
-    `Để mua, hãy nhắn tin cho ${shop.name} ngay trên trang này. Trong cuộc trò chuyện bạn sẽ nhận được nút Mua ngay dẫn tới trang của ${shop.name} cho ${thingVi} này, và có thể hỏi thêm về màu, tồn kho và giao hàng.`,
-    `Giá do cửa hàng đặt và có thể thay đổi: giá hiện tại có trong cuộc trò chuyện và trên trang của cửa hàng. Chúng tôi có thể nhận hoa hồng khi bạn mua qua nút Mua ngay.`,
+    `${titleVi}: hàng mới${genuine ? stock.vi : ''}, do ${shop.name} đăng bán.`,
+    `Để mua, hãy bấm nút Mua trên trang này: nút mở trang của ${shop.name} cho ${thingVi} này. Bạn cũng có thể nhắn tin cho ${shop.name} tại đây để hỏi về màu, tồn kho và giao hàng.`,
+    `Giá do cửa hàng đặt và có thể thay đổi: giá hiện tại có trên trang của cửa hàng. Chúng tôi có thể nhận hoa hồng khi bạn mua qua nút đó.`,
   ].join('\n\n')
   return { title, titleVi, description, descriptionVi }
 }
@@ -79,9 +80,24 @@ export const APPLE_VN_FROM: Readonly<Record<string, number>> = {
 /** Macs: the cheapest current Mac is the MacBook Neo (18,490,000 ₫ at Hoàng Hà), the dearest a Mac Studio M5 Ultra (158,990,000 ₫). */
 const MAC_BAND = { min: 12_000_000, max: 250_000_000 }
 
+/**
+ * Samsung: CellphoneS' own price for the smallest tier in stock on 2026-12-24 (its feed). A row outside [0.6×, 2×] is a typo, a deposit or an
+ * accessory. ⚠️ A line reads UNKNOWN, never wrong, once a real price leaves its band: refresh the figure then.
+ */
+export const GALAXY_FROM: Readonly<Record<string, number>> = {
+  'Galaxy S26 Ultra': 31_990_000, 'Galaxy S26 Plus': 24_490_000, 'Galaxy S26': 24_120_000, 'Galaxy S26 FE': 16_490_000,
+  'Galaxy S25 Ultra': 29_990_000, 'Galaxy S25 Plus': 19_990_000, 'Galaxy S25 FE': 13_590_000,
+  'Galaxy Z Fold8 Ultra': 47_490_000, 'Galaxy Z Fold8': 41_190_000, 'Galaxy Z Fold7': 39_990_000, 'Galaxy Z Flip8': 26_490_000,
+  'Galaxy A57': 11_490_000, 'Galaxy A27': 8_490_000, 'Galaxy A17': 7_290_000,
+}
+
 export function plausibleNewPrice(line: NewAppleLine, price: number): boolean {
   if (!Number.isFinite(price) || price <= 0) return false
   if (line.kind === 'mac') return price >= MAC_BAND.min && price <= MAC_BAND.max
+  if (line.kind === 'galaxy') {
+    const g = GALAXY_FROM[line.model]
+    return !!g && price >= g * 0.6 && price <= g * 2
+  }
   const from = APPLE_VN_FROM[line.model]
   return !!from && price >= from * 0.8 && price <= from * 3
 }

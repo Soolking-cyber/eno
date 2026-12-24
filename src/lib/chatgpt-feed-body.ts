@@ -1,6 +1,7 @@
 import 'server-only'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { db } from '@/lib/db'
+import { ENO_RUN_SELLER_IDS } from '@/lib/eno-run-sellers'
 import { LISTING_FEED_SELECT, serializeFeedListing } from '@/lib/serialize'
 import { feedCategories, feedListingTypes, FEED_EXCLUDED_PRICE_UNITS } from '@/lib/product-feed'
 import { chatgptFeedItem } from '@/lib/chatgpt-feed'
@@ -23,6 +24,8 @@ async function buildBody(excludeMock: boolean): Promise<string> {
       verified: true,
       status: 'active',
       affiliateUrl: null,
+      // The shops with a public Buy button, as in the Google feed (owner, 2026-12-24): their sale happens on the shop's own page.
+      sellerId: { notIn: [...ENO_RUN_SELLER_IDS] },
       listingType: { in: feedListingTypes() },
       category: { slug: { in: feedCategories() } },
       priceUnit: { notIn: [...FEED_EXCLUDED_PRICE_UNITS] },

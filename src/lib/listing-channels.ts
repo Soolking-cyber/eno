@@ -41,6 +41,8 @@ export type ChannelRow = {
   status: string
   verified: boolean
   affiliateUrl: string | null
+  /** A shop with a public Buy button (eno-run-sellers.ts): still reported, so an offer already synced is withdrawn, never eligible. */
+  shopLink?: boolean
   /** Inside this edition's scope (edition-scope.ts: not the visa desk, not a teacher profile). */
   inScope: boolean
   /** The sitemap's own rule takes this row NOW (submittedListingWhere). Required, so a caller that forgot to ask fails the build. */
@@ -111,7 +113,7 @@ export function listingChannels(r: ChannelRow): ListingChannels {
   const offer = ld && typeof ld.offers === 'object' && ld.offers ? (ld.offers as Record<string, unknown>) : null
   const ldOffered = !!offer && offer.availability === 'https://schema.org/InStock'
 
-  const feedEligible = active && !r.affiliateUrl && feedListingTypes().includes(r.listingType) && feedCategories().includes(r.categorySlug)
+  const feedEligible = active && !r.affiliateUrl && !r.shopLink && feedListingTypes().includes(r.listingType) && feedCategories().includes(r.categorySlug)
     && !FEED_EXCLUDED_PRICE_UNITS.includes(r.priceUnit ?? '') && r.price > 0 && goodsFeedExcluded(r.title) === null
   const inSitemap = active && r.inSitemap // the sitemap's rule never takes a row that is not live; a caller's slip cannot say it does
   const removalDue = !inSitemap && r.inLastSitemap === true

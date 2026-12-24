@@ -40,6 +40,7 @@ import { getEnforcement } from '@/lib/enforcement'
 import { isBusinessVerified } from '@/lib/business-verification'
 import { storefrontDescription } from '@/lib/storefront-description'
 import { isLinkedShop, isUnratedStorefront, partnerShown } from '@/lib/linked-seller'
+import { isShopLinkSeller } from '@/lib/eno-run-sellers'
 import { SellerInfo } from '@/components/marketplace/seller-info'
 import { buildSellerInfo } from '@/lib/seller-info'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
@@ -166,7 +167,7 @@ export async function storefrontMetaDescription(id: string): Promise<string | nu
     : null
   // The trust chip AS THE PAGE SHOWS IT (storefrontCard below): a partner shown as one carries its badge
   // instead of a score, and an ownerless storefront is unrated — neither earns the tier word.
-  const partner = partnerShown(seller.officialPartner, seller.listings.some((l) => !!l.affiliateUrl))
+  const partner = partnerShown(seller.officialPartner, carriesLinks(seller))
   // ⛔ NEVER A NAME AND NOTHING ELSE (Bing, 2026-11-20: "Fatima Zahra Tarad on eno.vn", 28 characters): a short line gets the
   // page's own next step and the site line (src/lib/meta-description.ts) — what a visitor can do here, nothing invented.
   return fillDescription(storefrontDescription({
@@ -178,7 +179,7 @@ export async function storefrontMetaDescription(id: string): Promise<string | nu
     reviewCount: seller.reviewCount,
     rating: seller.rating,
     ownListing: !!own,
-    trustShown: !partner && !isUnratedStorefront({ ownerId: seller.ownerId, officialPartner: partner }),
+    trustShown: !partner && !isShopLinkSeller(seller.id) && !isUnratedStorefront({ ownerId: seller.ownerId, officialPartner: partner }),
     siteName: SITE_NAME,
   }), [
     // Only what the page offers: its listings, and a seller to message when one of them is the seller's own and an account owns the storefront. ⛔ Nothing
@@ -243,13 +244,17 @@ const loadReviews = cache(async (sellerId: string) => {
  * and the subdomain storefront (s/[handle]/page.tsx), which used to print the shop's name as a bare
  * 18px <p> with no avatar, badge or metrics while this one had the whole card (ST-HEADER, 2026-09-29).
  */
+/** Does this storefront's catalogue link out: a link on a loaded row, or a shop whose links are behind its Buy button. */
+const carriesLinks = (seller: { id: string; listings: { affiliateUrl: string | null }[] }) =>
+  isShopLinkSeller(seller.id) || seller.listings.some((l) => !!l.affiliateUrl)
+
 export function storefrontCard(seller: NonNullable<Awaited<ReturnType<typeof loadSeller>>>, convoCount: number) {
   // Honest, decomposed display metrics for the shared SellerCard (raw responseRate stays server-side;
   // only the bucketed label escapes).
   const metrics = sellerMetrics({ ...seller, lastSeenAt: seller.owner?.lastSeenAt ?? null }, convoCount)
   // "Links out" is read off the rows this page already loaded: an ownerless storefront only ever holds
   // imported rows, so its first page answers for all.
-  const carriesLinked = seller.listings.some((l) => !!l.affiliateUrl)
+  const carriesLinked = carriesLinks(seller)
   // ⛔ The partner flag AS SHOWN (src/lib/linked-seller.ts partnerShown): a storefront still flagged but
   // whose catalogue links out is a stale import-shop grant, never a signed partner — no badge, and it is
   // then the unrated linked shop it really is. The grid's cards apply the same rule (serialize.ts).
@@ -266,7 +271,8 @@ export function storefrontCard(seller: NonNullable<Awaited<ReturnType<typeof loa
     officialPartner: shown.officialPartner,
     // No owner + not a partner → no trust chip; and when its listings link out, the "Linked shop" chip
     // (owner, 2026-10-01 — src/lib/linked-seller.ts).
-    unrated: isUnratedStorefront(shown),
+    // …nor for a shop eno runs that links out: its score is the default on a login eno holds, nobody's record.
+    unrated: isUnratedStorefront(shown) || isShopLinkSeller(seller.id),
     linkedShop: isLinkedShop(shown, carriesLinked),
   }
   // "Seller information" (Decree 248 Art 18.1.c; owner, 2026-10-01) — the same builder as the PDP: a linked
@@ -279,7 +285,7 @@ export function storefrontCard(seller: NonNullable<Awaited<ReturnType<typeof loa
     isBusiness: cardSeller.isBusiness,
     storefrontName: seller.name,
     identity: seller,
-    linkedListingTypes: seller.listings.filter((l) => !!l.affiliateUrl).map((l) => l.listingType),
+    linkedListingTypes: seller.listings.filter((l) => !!l.affiliateUrl || isShopLinkSeller(seller.id)).map((l) => l.listingType),
   })
   return { cardSeller, metrics, sellerInfo }
 }

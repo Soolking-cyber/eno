@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { OAUTH_ISSUER } from '@/lib/api/oauth'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { TAXONOMY, isPostableSubcategory, migrateLegacyCategoryParams } from '@/lib/taxonomy'
+import { isShopLinkSeller } from '@/lib/eno-run-sellers'
 import { isCommissionLink } from '@/lib/affiliate-commission'
 import { redactContact } from '@/lib/vehicle-rental-listing'
 import { stripMarkdown } from '@/lib/strip-md'
@@ -317,12 +318,12 @@ export const SEARCH_TOOLS: SearchTool[] = [
         select: {
           id: true, title: true, description: true, price: true, priceUnit: true, negotiable: true, listingType: true, condition: true,
           brandSlug: true, model: true, location: true, district: true, city: true, subcategorySlug: true, images: true, postedAt: true,
-          status: true, verified: true, affiliateUrl: true, category: { select: { slug: true } },
+          status: true, verified: true, affiliateUrl: true, sellerId: true, category: { select: { slug: true } },
         },
       })
       if (!l || !listingIsViewable(l) || withheld(l.category.slug, l.subcategorySlug)) throw new SearchToolError('not_found', 'No live listing has that id.')
       // A commission listing is not served by the MCP server (`organic`): the answer is the one any unserved id gets.
-      const sponsored = isCommissionLink(l.affiliateUrl)
+      const sponsored = isCommissionLink(l.affiliateUrl) || isShopLinkSeller(l.sellerId)
       if (opts.organic && sponsored) throw new SearchToolError('not_found', 'No live listing has that id.')
       const text = redactContact(stripMarkdown(l.description))
       const description = text.length > DESCRIPTION_MAX ? `${text.slice(0, DESCRIPTION_MAX)}…` : text

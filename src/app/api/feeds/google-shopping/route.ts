@@ -1,3 +1,4 @@
+import { ENO_RUN_SELLER_IDS } from '@/lib/eno-run-sellers'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { db } from '@/lib/db'
 import { LISTING_FEED_SELECT, serializeFeedListing } from '@/lib/serialize'
@@ -87,9 +88,10 @@ export async function GET(req: Request) {
         verified: true,
         status: 'active',
         affiliateUrl: null,
-        // ✅ An eno-run partner's chat-only row (CellphoneS, Điện Thoại Vui — public link NULL, the purchase link in the
-        // staff-only table, src/lib/partner-purchase-link.ts) IS in this feed: owner 2026-11-15, asked with this file's
-        // Merchant Center history in front of them — "Home and Google". Do not add a `purchaseLink` filter here.
+        // ⛔ NOR A SHOP WITH A PUBLIC "Buy at <shop>" BUTTON (owner, 2026-12-24; it reverses the 2026-11-15 "Home and Google"):
+        // its page now hands the buyer to the shop for a commission, which Merchant Center does not allow in free listings
+        // ("You're not allowed to use Shopping to promote affiliate … links"). By storefront, never by purchase link.
+        sellerId: { notIn: [...ENO_RUN_SELLER_IDS] },
         listingType: { in: feedListingTypes() },
         category: { slug: { in: feedCategories() } },
         // A rate (an hourly service) is not a product price — product-feed.ts FEED_EXCLUDED_PRICE_UNITS.

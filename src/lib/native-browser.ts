@@ -61,6 +61,8 @@ export function isExternalUrl(url: string): boolean {
     const u = new URL(url, window.location.href)
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return false
     const host = u.hostname.toLowerCase()
+    // The counted shop link (GET /api/buy/<id>) is ours by address and the shop's by destination: the in-app browser opens it.
+    if (u.pathname.startsWith('/api/buy/')) return true
     if (host === window.location.hostname.toLowerCase()) return false
     return !APP_HOSTS.has(host) && !SISTER_SITE_HOSTS.has(host)
   } catch {

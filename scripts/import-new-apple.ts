@@ -36,7 +36,7 @@ import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
 import { trackingLink } from '../src/lib/accesstrade-crawl-feed'
 import { accessTradeGet } from '../src/lib/affiliate-price-refresh'
 import { mkdirDurably, writeFileDurably } from '../src/lib/durable-file'
-import { NEW_APPLE_PREFIX, NEW_APPLE_SHOPS, newAppleLine, type NewAppleShop } from '../src/lib/new-apple'
+import { NEW_APPLE_PREFIX, NEW_APPLE_SHOPS, brandOfLine, newAppleLine, shopCarriesLine, type NewAppleShop } from '../src/lib/new-apple'
 import { fetchProductPage, readProduct, shopDunkCards } from '../src/lib/new-apple-read'
 import { newAppleText, plausibleNewPrice } from '../src/lib/new-apple-text'
 
@@ -72,6 +72,8 @@ function servingHasExclusion(serving: string): string | null {
 const APPLY = process.argv.includes('--apply')
 const UNDO = arg('undo')
 const JOURNAL_DIR = arg('journal-dir')
+/** `--only galaxy`: one kind of line (iphone, mac, galaxy); without it, every line the shop carries. */
+const ONLY = arg('only')
 const LIMIT = Number(arg('limit') ?? 0)
 const PACE_MS = 1_200
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -153,7 +155,8 @@ async function main() {
   const heldTitles = new Set<string>(stored.map((r) => r.title.toLowerCase()))
   const lines = listed.rows.flatMap((c) => {
     const line = newAppleLine(c.name, c.url)
-    if (!line) return []
+    if (!line || !shopCarriesLine(shop.campaign, line)) return []
+    if (ONLY && line.kind !== ONLY) return []
     const key = c.url.replace(/[?#].*$/, '')
     const title = newAppleText.englishTitle(c.name).toLowerCase()
     if (seenUrl.has(key) || seenTitle.has(title)) return []
@@ -214,9 +217,9 @@ async function main() {
               sellerId: shop.sellerId, externalId,
               title: text.title, titleVi: text.titleVi, description: text.description, descriptionVi: text.descriptionVi,
               price: page.price, priceUnit: '', currency: '₫', negotiable: false, condition: 'new',
-              images: JSON.stringify(hosted), categoryId, subcategorySlug: sub, brandSlug: 'apple', model: c.line.model,
+              images: JSON.stringify(hosted), categoryId, subcategorySlug: sub, brandSlug: brandOfLine(c.line), model: c.line.model,
               location: city, city,
-              searchText: buildSearchText([text.title, text.titleVi, text.description, text.descriptionVi, city, slug, 'apple', c.line.model]),
+              searchText: buildSearchText([text.title, text.titleVi, text.description, text.descriptionVi, city, slug, brandOfLine(c.line), c.line.model]),
               affiliateUrl: null, verified: true, status: 'active',
               rankScore: browseRankScore({ sellerTrustScore: seller!.trustScore ?? 100, postedAt: now, featured: false }),
             },

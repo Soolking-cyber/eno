@@ -1,3 +1,4 @@
+import { isShopLinkSeller } from '@/lib/eno-run-sellers'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
@@ -34,7 +35,7 @@ const fetchRows: FetchRows = async (after, since, take) => {
     take,
     select: {
       id: true, title: true, description: true, images: true, price: true, currency: true, priceUnit: true, listingType: true, subcategorySlug: true,
-      condition: true, status: true, verified: true, affiliateUrl: true, updatedAt: true, postedAt: true, category: { select: { slug: true, name: true } },
+      condition: true, status: true, verified: true, affiliateUrl: true, sellerId: true, updatedAt: true, postedAt: true, category: { select: { slug: true, name: true } },
     },
   })
   // Two facts about the sitemap, each read from its owner. (1) Its own rule, asked for this page's live rows: it also leaves out thin and
@@ -46,7 +47,7 @@ const fetchRows: FetchRows = async (after, since, take) => {
   return rows.map((l) => ({
     id: l.id, title: l.title, description: l.description, images: imagesOf(l.images), price: l.price, currency: l.currency === '₫' ? 'VND' : l.currency,
     priceUnit: l.priceUnit, listingType: l.listingType, categorySlug: l.category.slug, categoryName: l.category.name, subcategorySlug: l.subcategorySlug,
-    condition: l.condition, status: l.status, verified: l.verified, affiliateUrl: l.affiliateUrl, inScope: true,
+    condition: l.condition, status: l.status, verified: l.verified, affiliateUrl: l.affiliateUrl, shopLink: isShopLinkSeller(l.sellerId), inScope: true,
     inSitemap: submitted.has(l.id), inLastSitemap: listed && listingPublicUrl(l.id, 'https://eno.vn') in listed, updatedAt: l.updatedAt, postedAt: l.postedAt,
   }))
 }

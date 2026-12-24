@@ -23,7 +23,7 @@ describe('EVisaSellerNote', () => {
     const page = readFileSync(join(process.cwd(), 'src/app/[lang]/listings/[id]/(pdp)/page.tsx'), 'utf8')
     const desk = page.indexOf(': isVisaProduct')
     const note = page.indexOf('{isVisaProductSlot(catSlug, rawListing.subcategorySlug) && <EVisaSellerNote seller={listing.seller.name} className="mb-4" />}')
-    const composer = page.indexOf('<IosAppHidden when={iosHideContact}><ContactComposer')
+    const composer = page.indexOf('<IosAppHidden when={iosHideContact}><ShopBuyBox')
     expect(desk).toBeGreaterThan(-1)
     expect(note).toBeGreaterThan(desk)
     expect(composer).toBeGreaterThan(note)

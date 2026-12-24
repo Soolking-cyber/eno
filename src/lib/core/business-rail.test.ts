@@ -25,6 +25,7 @@ function matches(row: Record<string, unknown>, where: Record<string, unknown>): 
   return Object.entries(where).every(([k, v]) => {
     if (k === 'AND') return (v as Record<string, unknown>[]).every((w) => matches(row, w))
     if (k === 'OR') return (v as Record<string, unknown>[]).some((w) => matches(row, w))
+    if (v && typeof v === 'object' && 'notIn' in (v as object)) return !(v as { notIn: unknown[] }).notIn.includes(row[k])
     if (v && typeof v === 'object' && 'not' in (v as object)) return row[k] !== (v as { not: unknown }).not
     return row[k] === v
   })

@@ -20,7 +20,7 @@ describe('PDP × ios-hide-visa', () => {
 
   it('hides the desk start button and the partner chat, not the disclosure', () => {
     expect(PAGE).toContain('<IosAppHidden when={iosHideContact}><VisaStart listingId={listing.id} className="mt-4 w-full" /></IosAppHidden>')
-    expect(PAGE).toMatch(/<IosAppHidden when=\{iosHideContact\}><ContactComposer\n/)
+    expect(PAGE).toMatch(/<IosAppHidden when=\{iosHideContact\}><ShopBuyBox [^>]+><ContactComposer\n/)
     // The non-government disclosure is not wrapped.
     expect(PAGE).not.toMatch(/<IosAppHidden[^>]*>\s*<VisaDisclosure/)
   })

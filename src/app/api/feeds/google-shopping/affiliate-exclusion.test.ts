@@ -59,9 +59,9 @@ describe('the Google Shopping feed', () => {
       .toContain('affiliateUrl: null')
   })
 
-  it('admits an eno-run partner\'s chat-only rows — owner 2026-11-15 "Home and Google": no purchaseLink filter', () => {
+  it('leaves out the shops with a public Buy button — owner 2026-12-24, reversing 2026-11-15 "Home and Google"', () => {
     const where = feedSelector('src/app/api/feeds/google-shopping/route.ts')
-    expect(where).not.toContain('purchaseLink')
+    expect(where).toContain('sellerId: { notIn: [...ENO_RUN_SELLER_IDS] }')
   })
 
   it('still restricts itself to verified, active, sale-type product rows', () => {

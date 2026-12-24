@@ -18,6 +18,8 @@ import { GuideMoreShelf, GuidePromoShelf, guideLiveLine } from './guide-promo'
 import { RENTAL_JOURNEY_GUIDES, RentalJourneyLinks } from './rental-journey-links'
 import { SELLER_JOURNEY_GUIDES, SellerJourneyLinks } from './seller-journey-links'
 import { guidePromo } from '@/lib/guides/promo'
+import { guideTicket } from '@/lib/guide-tickets'
+import { GuideTicket } from './guide-ticket'
 import { guideRelated } from '@/lib/guides/related'
 import { GUIDE_SEARCH } from '@/lib/guides/search-titles'
 import { openWithLine } from '@/lib/guides/live-line'
@@ -360,8 +362,8 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
     intro: guide.intro,
     // The two HCMC rental guides also open the rental journey (rent check + what is listed now): marketplace only, English and Vietnamese pages.
     // The two "where to sell used items" guides open the seller journey (price it, or post directly): the same rule, task 17.
-    ...(promo || (!IS_SERVICES && (RENTAL_JOURNEY_GUIDES.includes(slug) || SELLER_JOURNEY_GUIDES.includes(slug)) && (shown === 'en' || shown === 'vi'))
-      ? { promo: <>{promo ? <GuidePromoShelf promo={promo} slug={slug} liveLine={takesLiveLine(slug, folder)} /> : null}{!IS_SERVICES && RENTAL_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <RentalJourneyLinks lang={shown} /> : null}{!IS_SERVICES && SELLER_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <SellerJourneyLinks lang={shown} /> : null}</> }
+    ...(promo || (!IS_SERVICES && guideTicket(slug) && (shown === 'en' || shown === 'vi')) || (!IS_SERVICES && (RENTAL_JOURNEY_GUIDES.includes(slug) || SELLER_JOURNEY_GUIDES.includes(slug)) && (shown === 'en' || shown === 'vi'))
+      ? { promo: <>{promo ? <GuidePromoShelf promo={promo} slug={slug} liveLine={takesLiveLine(slug, folder)} /> : null}{!IS_SERVICES && RENTAL_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <RentalJourneyLinks lang={shown} /> : null}{!IS_SERVICES && SELLER_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <SellerJourneyLinks lang={shown} /> : null}{!IS_SERVICES && guideTicket(slug) && (shown === 'en' || shown === 'vi') ? <GuideTicket slug={slug} lang={shown} /> : null}</> }
       : {}),
     canonical: at(guidePath(entry)),
     lang: shown,

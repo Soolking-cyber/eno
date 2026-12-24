@@ -1,3 +1,4 @@
+import { ShopBuyLink } from '@/components/marketplace/shop-buy-button'
 import Link from 'next/link'
 import { LocalizedLink } from '@/components/marketplace/localized-link'
 import type { ReactNode } from 'react'
@@ -107,7 +108,7 @@ export function PriceTable({ rows, known, updated, heading, id, seeAll: seeAllPr
             ⛔ A NEW TABLE SAYS WHO SELLS (2026-11-26): the shop does — eno.vn sells nothing; the visitor messages the shop
             and gets its Buy now (partner-buy.ts). */}
         {condition === 'new'
-          ? <Tr text="The lowest price for each storage tier among the new phones these shops list here; a price far out of line with the others, or with Apple's own price, is left out as a likely typo. The shop sells the phone: message it here and you get a Buy now button that opens the shop's own page to order. Tap a price to open the listing." />
+          ? <Tr text="The lowest price for each storage tier among the new phones these shops list here; a price far out of line with the others, or with Apple's own price, is left out as a likely typo. The shop sells the phone: Buy opens the shop's own page to order. Tap a price to open the listing." />
           : <Tr text="The lowest price among the second-hand phone shops' live listings here, for each storage tier. A price far out of line with the other listings of the same model, or with Apple's own price, is left out as a likely typo. Tap a price to open the listing." />}{' '}
         {/* ⚠️ THE NOUN IS TRANSLATED, THE NUMBER AND DATE ARE NOT. An English "24 listings" baked
             into the stamp is the one fragment a Vietnamese reader would still see in English. */}
@@ -142,6 +143,7 @@ export function PriceTable({ rows, known, updated, heading, id, seeAll: seeAllPr
                     <td className="py-2 text-body">
                       {r.seller}
                       {r.offers > 1 && <span className="text-muted-foreground"> +{r.offers - 1}</span>}
+                      {condition === 'new' && <ShopBuyLink listingId={r.listingId} shop={r.seller} from="price" short className="block" />}
                     </td>
                   </tr>
                 ))}
@@ -195,8 +197,8 @@ export function AffiliateNote({ condition = 'used' }: { condition?: 'used' | 'ne
     <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
       {condition === 'new'
         ? tr(
-            "We may earn a commission when you buy through the shop's Buy now button, at no extra cost to you. The price you pay is the shop's.",
-            'Chúng tôi có thể nhận hoa hồng khi bạn mua qua nút Mua ngay của cửa hàng, bạn không phải trả thêm chi phí nào. Mức giá bạn thanh toán là giá của cửa hàng.',
+            "Ad · We may earn a commission when you buy through a Buy link here, at no extra cost to you. The price you pay is the shop's.",
+            'Quảng cáo · Chúng tôi có thể nhận hoa hồng khi bạn mua qua liên kết Mua tại đây, bạn không phải trả thêm chi phí nào. Mức giá bạn thanh toán là giá của cửa hàng.',
           )
         : tr(
             "Some listings reach the shop through a tracked affiliate link, which may earn this site a commission at no cost to you. The lowest price always wins; when two listings ask exactly the same, the one with the tracked link is shown. The price you pay is the shop's.",

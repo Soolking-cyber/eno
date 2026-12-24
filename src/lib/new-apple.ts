@@ -43,7 +43,7 @@ export const isNewAppleExternalId = (externalId: string | null | undefined) => (
  * ⚠️ A GENERATION TOKEN IS REQUIRED for a Mac: "MacBook Pro 14 inch M5 2025" (the base M5, last year's) is not a current
  * line; its M5 Pro / M5 Max and the M6 are.
  */
-type Line = { model: string; kind: 'iphone' | 'mac'; test: RegExp }
+type Line = { model: string; kind: NewLineKind; test: RegExp }
 const LEAD = String.raw`^(?:apple\s+)?`
 const LINES: readonly Line[] = [
   { model: 'iPhone 18 Pro Max', kind: 'iphone', test: new RegExp(`${LEAD}iphone\\s*18\\s*pro\\s*max(?![\\p{L}])`, 'iu') },
@@ -61,9 +61,24 @@ const LINES: readonly Line[] = [
   { model: 'Mac Studio M5 Max', kind: 'mac', test: new RegExp(`${LEAD}mac\\s*studio(?![\\p{L}]).*?(?<![\\p{L}\\p{N}])m5\\s*max(?![\\p{L}\\p{N}])`, 'iu') },
 ]
 
+/**
+ * Samsung's current phones as CellphoneS titles them ("Samsung Galaxy S26 Ultra 5G 12GB 256GB", feed of 2026-12-24). `model` is the
+ * spelling the Galaxy price pages already read ("Galaxy Z Fold8"), so a new phone lands on its own model's page. The name must END at the
+ * model: only "5G" and the memory may follow, so "S26" never swallows an "S26 Edge" nobody has listed yet.
+ */
+const galaxy = (model: string): Line => ({
+  model, kind: 'galaxy',
+  test: new RegExp(`^(?:điện thoại\\s+)?samsung\\s+${model.replace(/(Fold|Flip)(\d)/, '$1\\s*$2').replace(/ /g, '\\s+')}(?:\\s+5G)?\\s+\\d+\\s*(?:GB|TB)`, 'iu'),
+})
+const GALAXY_LINES: readonly Line[] = [
+  'Galaxy S26 Ultra', 'Galaxy S26 Plus', 'Galaxy S26 FE', 'Galaxy S26', 'Galaxy S25 Ultra', 'Galaxy S25 Plus', 'Galaxy S25 FE',
+  'Galaxy Z Fold8 Ultra', 'Galaxy Z Fold8', 'Galaxy Z Fold7', 'Galaxy Z Flip8', 'Galaxy A57', 'Galaxy A27', 'Galaxy A17',
+].map(galaxy)
+const ALL_LINES: readonly Line[] = [...LINES, ...GALAXY_LINES]
+
 /** The line a stored `Listing.model` names (exact), or null. */
 export function lineOfModel(model: string | null | undefined): NewAppleLine | null {
-  const l = LINES.find((x) => x.model === model)
+  const l = ALL_LINES.find((x) => x.model === model)
   return l ? { model: l.model, kind: l.kind } : null
 }
 
@@ -81,7 +96,16 @@ const NOT_THE_DEVICE = /(?<![\p{L}\p{N}])(?:applecare|care\s*\+|bảo hành mở
 /** A storage or memory figure — every device row names its tier ("256GB", "1TB", "16GB/512GB"). */
 const HAS_TIER = /(?<![\p{L}\p{N}])\d+\s*(?:GB|TB)(?![\p{L}])/iu
 
-export type NewAppleLine = { model: string; kind: 'iphone' | 'mac' }
+/** `galaxy` since 2026-12-24 (owner): new Samsung phones, from CellphoneS alone (NEW_LINE_CAMPAIGNS). */
+export type NewLineKind = 'iphone' | 'mac' | 'galaxy'
+export type NewAppleLine = { model: string; kind: NewLineKind }
+export const brandOfLine = (l: Pick<NewAppleLine, 'kind'>) => (l.kind === 'galaxy' ? 'samsung' : 'apple')
+
+/**
+ * ⛔ NEW SAMSUNG PHONES COME FROM CellphoneS ONLY (owner, 2026-12-24): its campaign pays 3.24 % / 2.59 % on them (AccessTrade terms read
+ * that day) and its feed names them cleanly. The other two shops' new Samsungs stay off the site, as every other new good of theirs.
+ */
+export const shopCarriesLine = (campaign: NewAppleShop['campaign'], l: Pick<NewAppleLine, 'kind'>) => l.kind !== 'galaxy' || campaign === 'cellphones_cps'
 
 /**
  * The line a shop's product title belongs to, or null when it is not one of them, not the device itself, or second-hand.
@@ -91,7 +115,7 @@ export function newAppleLine(rawTitle: string | null | undefined, url?: string |
   const title = decodeEntities(String(rawTitle ?? '')).normalize('NFC').replace(/\s+/g, ' ').trim()
   if (!title || !HAS_TIER.test(title)) return null
   if (NOT_THE_DEVICE.test(title) || isUsedTitle(title, null, url ?? null)) return null
-  for (const l of LINES) if (l.test.test(title)) return { model: l.model, kind: l.kind }
+  for (const l of ALL_LINES) if (l.test.test(title)) return { model: l.model, kind: l.kind }
   return null
 }
 

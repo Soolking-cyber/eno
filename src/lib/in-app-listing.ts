@@ -1,4 +1,5 @@
 import type { Prisma } from '@/generated/prisma/client'
+import { ENO_RUN_SELLER_IDS } from './eno-run-sellers'
 
 /**
  * ⛔ THE HOME PAGE SHOWS ONLY LISTINGS DEALT ON eno (owner, 2026-10-28: "rearrange the home page of eno.vn so no product
@@ -18,9 +19,12 @@ import type { Prisma } from '@/generated/prisma/client'
  * (2026-11-09) — it sits under search results, which show them too.
  * ⚠️ `''` COUNTS AS NO LINK, as `Boolean(affiliateUrl)` reads it — the predicate is the serializer's flag, not the column's
  * nullness, so a card the home page shows can never carry the "partner booking" CTA.
+ * ⛔ …AND THE SHOPS WITH A "Buy at <shop>" BUTTON (owner, 2026-12-24): their column is NULL, their page still links out.
  * ⚖️ /legal/ranking (#home) and the Quy chế's Article 14 state this rule; change one, change the others.
  */
-export const IN_APP_ONLY: Prisma.ListingWhereInput = { OR: [{ affiliateUrl: null }, { affiliateUrl: '' }] }
+export const IN_APP_ONLY: Prisma.ListingWhereInput = {
+  AND: [{ OR: [{ affiliateUrl: null }, { affiliateUrl: '' }] }, { sellerId: { notIn: [...ENO_RUN_SELLER_IDS] } }],
+}
 
 /**
  * `where` narrowed to listings dealt on eno. ⛔ ITS OWN AND ELEMENT, never spread beside the caller's keys: `IN_APP_ONLY`

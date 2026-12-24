@@ -94,6 +94,8 @@ import { AffiliateBooking, AffiliateCtaRepeat } from '@/components/marketplace/a
 import { ImportProvenance } from '@/components/marketplace/import-provenance'
 import { GoplusRoomLink } from '@/components/marketplace/goplus-room-link'
 import { isEnoRunPartner } from '@/lib/eno-run-partners'
+import { partnerBuyUrl } from '@/lib/partner-buy'
+import { ShopBuyBox } from '@/components/marketplace/shop-buy-button'
 import { goplusRoomPageUrl, goplusTitleNamesAptType, isGoplusTemplateDescription } from '@/lib/goplus-listing'
 import { blvckIntroSentences } from '@/lib/blvck-listing'
 import { factSeparators, headingNamesEmployer, periodRestatedByUnit, roleOnlyHeading } from '@/lib/pdp-repeat-rows'
@@ -622,6 +624,9 @@ export default async function ListingPage({ params }: Props) {
   // An eno-run partner's listing (a pinned pair, src/lib/eno-run-partners.ts — owner 2026-11-14) mounts the same staff-only
   // link: its purchase link is asked for by the signed-in viewer, never carried by this cached page.
   const staffPurchaseLink = isEnoRunPartner({ id: rawListing.sellerId, ownerId: rawListing.seller.ownerId, officialPartner: rawListing.seller.officialPartner })
+  // "Buy at <shop>" beside Chat now (owner, 2026-12-24 — src/lib/eno-run-sellers.ts isShopLinkSeller). ⛔ ONLY THIS YES/NO is in the
+  // page: the button's address is GET /api/buy/<id>, which holds the tracked link. A failed read fails the render (the last good page stays): swallowed, it would cache a page without Buy.
+  const shopBuy = staffPurchaseLink && !!(await partnerBuyUrl(rawListing.id))
   const provenance = importProvenance({
     sellerId: listing.sellerId,
     sellerName: listing.seller.name,
@@ -1197,7 +1202,7 @@ export default async function ListingPage({ params }: Props) {
   const noPersonLine = goodsSheet && safetyOneLine(rawListing.category.slug, rawListing.subcategorySlug, listing.listingType === 'job', !!affiliateUrl)
   const tierLine = !tierLineInPage ? null
     : affiliateUrl ? (provenanceInInfo ? null : counselProvenance(''))
-    : listing.seller.officialPartner ? contactLine('partner', tr)
+    : listing.seller.officialPartner || staffPurchaseLink ? contactLine('partner', tr)
     : noPersonLine ? null
     : contactLine('person', tr)
   const socialProof = (
@@ -2136,7 +2141,7 @@ export default async function ListingPage({ params }: Props) {
                         after a licence check): who the site is not, and the official portal. The desk's page carries its
                         own disclosure in the branch above, so this never doubles it. */}
                     {isVisaProductSlot(catSlug, rawListing.subcategorySlug) && <EVisaSellerNote seller={listing.seller.name} className="mb-4" />}
-                    <IosAppHidden when={iosHideContact}><ContactComposer
+                    <IosAppHidden when={iosHideContact}><ShopBuyBox shop={shopBuy ? listing.seller.name : null} listingId={listing.id} pinned={pinned}><ContactComposer
                       listingId={listing.id}
                       listingTitle={displayTitle}
                       listingTitleVi={listing.titleVi}
@@ -2156,7 +2161,8 @@ export default async function ListingPage({ params }: Props) {
                       listingType={listing.listingType}
                       homeRental={rawListing.category.slug === 'rentals' && (HOME_RENTAL_SUBCATS as readonly string[]).includes(rawListing.subcategorySlug ?? '')}
                       /* A partner shares no number (phoneForSeller) — the footnote must not offer one. */
-                      sellerIsPartner={listing.seller.officialPartner}
+                      sellerIsPartner={listing.seller.officialPartner || staffPurchaseLink}
+                      secondary={shopBuy}
                       pinned={pinned}
                       /* The goods tier is the button alone below md; its line is the seller band's last line (`tierLine`, build 7). */
                       lineInPage={tierLineInPage}
@@ -2165,7 +2171,7 @@ export default async function ListingPage({ params }: Props) {
                       /* ⛔ The rental sheet's tier (owner-approved 2026-11-15 (build 7), cook r07 "rental"): the head's price beside Chat now,
                          every digit, its unit and "≈ $" under it (SHEET_TIER_*, src/lib/rental-sheet.ts). */
                       barPrice={pinned && rentalSheet ? <Price price={listing.price} currency={listing.currency} priceUnit={listing.priceUnit} listingType={listing.listingType} className={SHEET_TIER_PRICE} unitClassName={SHEET_TIER_UNIT} approxClassName={SHEET_TIER_APPROX} /> : undefined}
-                    /></IosAppHidden>
+                    /></ShopBuyBox></IosAppHidden>
                     </>}
                 {iosHideContact && <VisaInAppNote kind="apply" className="ios-app-only mt-4" />}
               </ContactBlock>

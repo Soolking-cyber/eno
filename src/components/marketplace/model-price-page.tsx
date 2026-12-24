@@ -16,6 +16,7 @@ import { compactVndRange, formatInteger } from '@/lib/vnd'
 import { modelColours } from '@/lib/model-colours'
 import { joinNames } from '@/lib/join-names'
 import { AdSenseSlot } from './adsense-slot'
+import { CheapestOffers } from './cheapest-offers'
 
 /**
  * A model's price page — /price/<slug> in English, /gia/<slug> in Vietnamese (src/lib/model-pages.ts has the rules).
@@ -55,6 +56,7 @@ export async function ModelPricePage({ slug, lang }: { slug: string; lang: Model
             />
           </p>
         )}
+        <CheapestOffers listings={listings} lang={lang} low={page.band?.p25} />
         <h2 className="sr-only"><Tr text="Listings" /></h2>
         <div className="mt-6">
           <SellerListings listings={listings} serverScope={{ params, total, pageSize: MODEL_PAGE_SIZE }} initialSort="price-low" look="goods" quietCount={band ? 'always' : undefined} />

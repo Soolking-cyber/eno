@@ -1,3 +1,4 @@
+import { ShopBuyLink } from '@/components/marketplace/shop-buy-button'
 import Link from 'next/link'
 import { Tr } from '@/context/language-context'
 import Image from 'next/image'
@@ -160,8 +161,8 @@ export async function loadSeoRail(target: SeoRailTarget): Promise<{ listings: Ra
  * vi-overrides.ts (seo-listing-rail.browse-link.test.tsx holds the two equal).
  */
 export const ACCESSTRADE_DISCLOSURE = {
-  en: 'Ad · Open a product and use Buy now in the shop chat. We may earn a commission through AccessTrade.',
-  vi: 'Quảng cáo · Mở sản phẩm rồi chọn Mua ngay trong cuộc trò chuyện với cửa hàng. Chúng tôi có thể nhận hoa hồng qua AccessTrade.',
+  en: 'Ad · Buy opens the shop’s own page. We may earn a commission through AccessTrade, at no extra cost to you.',
+  vi: 'Quảng cáo · Nút Mua mở trang của chính cửa hàng. Chúng tôi có thể nhận hoa hồng qua AccessTrade, bạn không phải trả thêm.',
 } as const
 
 /**
@@ -217,12 +218,13 @@ export function SeoListingGrid({
           article never carries an English disclosure under its Vietnamese heading; without `lang` (the iPhone 18 hub), the reader's. */}
       {accessTradePhones && (
         <p lang={lang} className="mb-4 text-sm text-body">
-          {lang ? ACCESSTRADE_DISCLOSURE[lang] : <Tr text="Ad · Open a product and use Buy now in the shop chat. We may earn a commission through AccessTrade." />}
+          {lang ? ACCESSTRADE_DISCLOSURE[lang] : <Tr text="Ad · Buy opens the shop’s own page. We may earn a commission through AccessTrade, at no extra cost to you." />}
         </p>
       )}
       <div className={LISTING_GRID}>
         {listings.map((l) => (
-          <Link key={l.id} data-sid={l.sellerId} href={`/listings/${l.id}`} className="group flex flex-col">
+          <div key={l.id} data-sid={l.sellerId} className="flex flex-col">
+          <Link href={`/listings/${l.id}`} className="group flex flex-1 flex-col">
             {/* The card photo's own corner, hairline and sizes (owner, 2026-10-18 — see ListingCard's media
                 box): `rounded-media`, `media-hairline` over an `isolate` box so its z-1 line stays inside
                 the tile, and the grid's derived `sizes`. */}
@@ -258,6 +260,8 @@ export function SeoListingGrid({
               <span className={`truncate ${CARD_META}`}>{l.location}</span>
             </div>
           </Link>
+          {accessTradePhones && l.seller?.name && <ShopBuyLink listingId={l.id} shop={l.seller.name} from="guide" lang={lang} className="mx-3 mt-1 sm:mx-0" />}
+          </div>
         ))}
       </div>
       {links ? (

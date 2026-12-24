@@ -59,8 +59,8 @@ export function NewIphoneBlock({ lang, rows }: { lang: 'en' | 'vi'; rows: PriceR
       </ul>
       <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
         {vi
-          ? `Máy mới do cửa hàng bán: nhắn tin cho cửa hàng trên ${SITE_NAME}, bạn sẽ nhận nút Mua ngay để đặt hàng tại cửa hàng. ${SITE_NAME} có thể nhận hoa hồng khi bạn mua qua nút này, bạn không phải trả thêm chi phí nào.`
-          : `The shops sell these new: message one on ${SITE_NAME} and you get a Buy now button that orders from the shop. ${SITE_NAME} may earn a commission when you buy through it, at no extra cost to you.`}
+          ? `Quảng cáo · Máy mới do cửa hàng bán: mở tin đăng rồi bấm nút Mua để đặt hàng tại cửa hàng. ${SITE_NAME} có thể nhận hoa hồng khi bạn mua qua nút này, bạn không phải trả thêm chi phí nào.`
+          : `Ad · The shops sell these new: open a listing and its Buy button takes you to the shop to order. ${SITE_NAME} may earn a commission when you buy through it, at no extra cost to you.`}
       </p>
     </section>
   )

@@ -1,6 +1,7 @@
 // GET /api/listings query machinery: the ids fast-path, filter/where building from
 // search params, the orderBy branches, and the subcategory facet-count cache.
 // Extracted verbatim from route.ts — the route keeps the exported handlers only.
+import { ENO_RUN_SELLER_IDS } from '@/lib/eno-run-sellers'
 import { HIDDEN_SELLERS_PARAM, parseHiddenSellersParam } from '@/lib/hidden-sellers'
 import { appReviewGate } from '@/lib/app-review-gates'
 import { marketplaceListingScope, teacherExclusion, scopedListingWhere } from '@/lib/edition-scope'
@@ -234,6 +235,8 @@ export type FeedFilterOptions = {
  * listing (they all have no outbound link).
  */
 export const NOT_COMMISSION_WHERE: Prisma.ListingWhereInput = {
+  // The shops whose tracked link is not in the column (owner, 2026-12-24 — src/lib/eno-run-sellers.ts isShopLinkSeller).
+  sellerId: { notIn: [...ENO_RUN_SELLER_IDS] },
   OR: [
     { affiliateUrl: null },
     { NOT: { OR: commissionUrlPrefixes.flatMap((p) => [p, p.replace(/^https:/, 'http:')]).map((startsWith) => ({ affiliateUrl: { startsWith, mode: 'insensitive' as const } })) } },

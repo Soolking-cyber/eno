@@ -90,7 +90,8 @@ export function isGoneListing(row: GoneCandidate | null | undefined): boolean {
   // fails safeAffiliateUrl.
   const linksOut = !!row.affiliateUrl
   const shown = { id: row.seller.id, ownerId: row.seller.ownerId, officialPartner: partnerShown(row.seller.officialPartner, linksOut) }
-  if (!isLinkedShop(shown, linksOut)) return false
+  // Ownerless only: a shop eno runs has an owner and is a linked shop since 2026-12-24 (eno-run-sellers.ts), and its hidden rows stay a 404.
+  if (row.seller.ownerId != null || !isLinkedShop(shown, linksOut)) return false
   // The fields scripts/hide-ad-banned.ts classifies with, so a row it hid can never pass here.
   return screenImportRow({
     title: row.title, titleVi: row.titleVi, description: row.description, descriptionVi: row.descriptionVi,

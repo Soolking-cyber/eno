@@ -49,12 +49,12 @@ describe('PriceTable condition="new"', () => {
   it('says who sells and how to buy, links every price to its listing, names each row’s shop, and discloses the commission', () => {
     const html = render(<PriceTable condition="new" rows={NEW_ROWS} known updated="26 November 2026" id="new-prices" />)
     const t = text(html)
-    expect(t).toContain("The shop sells the phone: message it here and you get a Buy now button that opens the shop's own page to order.")
+    expect(t).toContain("The shop sells the phone: Buy opens the shop's own page to order.")
     expect(t).not.toMatch(/second-hand/i)
     expect(hrefs(html)).toEqual(expect.arrayContaining(['/listings/n1', '/listings/n2']))
     expect(t).toContain('ShopDunk +2')
     expect(t).toContain('4 listings · 26 November 2026')
-    expect(t).toContain("We may earn a commission when you buy through the shop's Buy now button, at no extra cost to you.")
+    expect(t).toContain("Ad · We may earn a commission when you buy through a Buy link here, at no extra cost to you.")
     // ⛔ Not the used note: its tie-break sentence is false for a table whose ties go by the shop's rank.
     expect(t).not.toContain('the one with the tracked link is shown')
   })
@@ -94,7 +94,7 @@ describe('AffiliateNote', () => {
   it('the used note is unchanged; the new one is one line, both languages', () => {
     expect(text(render(<AffiliateNote />))).toContain('when two listings ask exactly the same, the one with the tracked link is shown.')
     LANG = 'vi'
-    expect(text(render(<AffiliateNote condition="new" />))).toBe('Chúng tôi có thể nhận hoa hồng khi bạn mua qua nút Mua ngay của cửa hàng, bạn không phải trả thêm chi phí nào. Mức giá bạn thanh toán là giá của cửa hàng.')
+    expect(text(render(<AffiliateNote condition="new" />))).toBe('Quảng cáo · Chúng tôi có thể nhận hoa hồng khi bạn mua qua liên kết Mua tại đây, bạn không phải trả thêm chi phí nào. Mức giá bạn thanh toán là giá của cửa hàng.')
   })
 })
 

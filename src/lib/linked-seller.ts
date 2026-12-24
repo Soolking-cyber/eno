@@ -1,4 +1,5 @@
 import { isImportSeller } from './import-sellers'
+import { isShopLinkSeller } from './eno-run-sellers'
 
 /**
  * WHICH STOREFRONTS SHOW NO TRUST SCORE, AND WHICH ONES ARE "LINKED SHOPS" (owner decisions, 2026-10-01).
@@ -59,6 +60,8 @@ export function isUnratedStorefront(s: { ownerId: string | null; officialPartner
 
 /** An unrated storefront whose listings link out — see LINKED SHOP above. */
 export function isLinkedShop(s: { id: string; ownerId: string | null; officialPartner: boolean }, carriesLinkedListings: boolean): boolean {
+  // A shop eno runs that links out (owner, 2026-12-24): eno holds its login, so it has an owner, and it signed nothing.
+  if (isShopLinkSeller(s.id)) return true
   return isUnratedStorefront(s) && (carriesLinkedListings || isImportSeller(s.id))
 }
 

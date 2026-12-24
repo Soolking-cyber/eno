@@ -30,6 +30,7 @@ import { ACCOUNT_CHANGED, actingAccountHeaders } from '@/lib/api/acting-account'
 import { haptic } from '@/lib/haptics'
 import { localizeOfferLine } from '@/lib/offer-lines'
 import { SERVICE_DEAL, isDealLineKind, localizeDealLine, type DealKind } from '@/lib/service-deal'
+import { buyPath } from '@/lib/shop-buy-link'
 import { isPartnerBuyMessage, localizePartnerWelcome } from '@/lib/partner-welcome-line'
 import { localizeChatText, localizeSystemLine } from '@/lib/chat-phrases'
 import { containsPhoneNumber } from '@/lib/phone'
@@ -3794,7 +3795,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
                     from the shop's login → "yes" to showing it there too): staff see what the customer gets, right-aligned under
                     their own bubble. Only the seller side can author these kinds (insertMessage), and `buyUrl` reaches only the
                     thread's two people. Before the phone chip. */}
-                {thread.buyUrl && !thread.closed && isPartnerBuyMessage(m) && <PartnerBuyButton href={thread.buyUrl} />}
+                {thread.buyUrl && !thread.closed && isPartnerBuyMessage(m) && <PartnerBuyButton href={thread.listing ? buyPath(thread.listing.id, 'chat') : thread.buyUrl} />}
                 {m.kind === 'partner_welcome' && !m.mine && !thread.closed && thread.iAmSeller === false && m.id === partnerPhoneAskId(thread.messages) && <PartnerPhoneChip myPhone={thread.myPhone ?? null} onSend={(t) => void send(t, undefined, null)} />}
                 {/* Reveal the original / re-hide it — only on an incoming message we translated. */}
                 {!m.mine && translate.translationFor(m.id) && (
