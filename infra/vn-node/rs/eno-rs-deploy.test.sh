@@ -123,11 +123,11 @@ accepts --rollback --expect="$A"; slots "$A" "$B"; state "$(active a "$A")$(prev
 not_called '^gh '; not_called ' up '
 accepts --rollback; state "$(active b "$B")$(previous a "$A")"; not_called ' up '
 
-fresh "the same commit again keeps the release before it"
-accepts --expect="$A"; accepts --expect="$A"; slots "$A" "$A"; state "$(active b "$A")"
-accepts --expect="$B"; accepts --expect="$B"; slots "$B" "$B"; state "$(active b "$B")$(previous a "$A")"
-[ "$(sort -u "$W/local" | xargs)" = "$A $B" ] || wrong "the images kept are: $(sort -u "$W/local" | xargs)"
-accepts --rollback --expect="$A"; slots "$A" "$B"; state "$(active a "$A")$(previous b "$B")"
+fresh "the active commit again only with --again; a rollback then returns to the container that was running"
+accepts --expect="$A"; accepts --expect="$B"
+refuses "already active in slot b" --expect="$B"; slots "$A" "$B"; state "$(active b "$B")$(previous a "$A")"
+accepts --expect="$B" --again; slots "$B" "$B"; state "$(active a "$B")$(previous b "$B")"
+: > "$W/calls"; accepts --rollback; not_called ' up '; state "$(active b "$B")$(previous a "$B")"
 
 fresh "rollback starts a slot that has stopped, and stops it again if it is not ready"
 accepts --expect="$A"; accepts --expect="$B"; rm "$W/slots/eno-rs-a"

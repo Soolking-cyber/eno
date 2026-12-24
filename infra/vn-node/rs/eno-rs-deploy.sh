@@ -3,6 +3,7 @@
 # eno · deploy the Rust service. Runs on the server; compiles nothing.
 #
 #   bash eno-rs-deploy.sh --expect=<commit>              · put the image CI built from this commit into the idle slot
+#   bash eno-rs-deploy.sh --expect=<commit> --again      · the active commit once more, for a changed env file
 #   bash eno-rs-deploy.sh --rollback [--expect=<commit>] · go back to the previous one (which must be <commit>, if given)
 #
 # <commit> is the full sha of a push to main that ran .github/workflows/rust.yml; other commits have no image.
@@ -11,7 +12,8 @@
 # This script does not update the checkout. The compose file is the one beside it, from the last eno-deploy.sh.
 #
 # Needs: docker with compose, curl, flock, and `gh` with a token (gh refuses to run without one; public read is enough).
-# Once, by hand: `install -m 600 /dev/null /opt/eno/secrets/eno-rs.env`
+# Once, by hand: `install -m 600 /dev/null /opt/eno/secrets/eno-rs.env`, and, if GitHub created the package eno-rs as private,
+# make it public in its settings (or `docker login ghcr.io` here with a token that may read packages).
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
@@ -156,14 +158,12 @@ drop_old_images(){
 }
 
 deploy(){
-  local active keep slot
+  local active slot
   active=$(read_state active)
-  keep=$active
-  if [ "$(cut -d' ' -f2 <<<"$active")" = "$SHA" ]; then
-    # The same commit again (new env file, say) is no release to go back to: keep the one before it, in the slot that
-    # is about to become idle.
-    keep=$(read_state previous)
-    keep=${keep:+${active%% *} ${keep#* }}
+  # It would replace the earlier release in the idle slot, so never by accident. A rollback then returns to the container
+  # that runs now, with the env file it was started with.
+  if [ "$(cut -d' ' -f2 <<<"$active")" = "$SHA" ] && [ "$AGAIN" = 0 ]; then
+    die "$SHA is already active in slot ${active%% *}; --again deploys it once more and gives up the release before it"
   fi
   if [ -n "$active" ]; then
     slot=$(other_slot "${active%% *}")
@@ -181,7 +181,7 @@ deploy(){
   start_slot "$slot"
   wait_ready "$slot"
   probe_slot "$slot"
-  make_active "$slot" deploy "$keep"
+  make_active "$slot" deploy "$active"
   drop_old_images
   say "$SHA is active in slot $slot${active:+; slot ${active%% *} keeps running}"
 }
@@ -210,16 +210,19 @@ rollback(){
   say "$SHA is active again in slot $slot"
 }
 
-SHA=''; DIGEST=''; MODE=deploy
+SHA=''; DIGEST=''; MODE=deploy; AGAIN=0
 for arg in "$@"; do case $arg in
   --expect=*) SHA=${arg#--expect=};;
   --rollback) MODE=rollback;;
+  --again) AGAIN=1;;
   *) die "unknown argument $arg";;
 esac; done
 if [ "$MODE" = deploy ] || [ -n "$SHA" ]; then
   is_sha "$SHA" || die "--expect needs the full 40-character commit"
 fi
-for tool in docker curl flock gh; do command -v "$tool" >/dev/null || die "$tool is not installed"; done
+tools='docker curl flock'
+[ "$MODE" = rollback ] || tools="$tools gh"
+for tool in $tools; do command -v "$tool" >/dev/null || die "$tool is not installed"; done
 [ -f "$ENO_RS_ENV_FILE" ] || die "$ENO_RS_ENV_FILE is missing (see the header)"
 mkdir -p "$STATE_DIR"
 exec 9>"$LOCK" || die "cannot open $LOCK"
