@@ -136,6 +136,7 @@ export function SellerListings({
   phoneOneRow,
   phoneWide = false,
   phoneHead,
+  deskLead,
   look,
   quietCount = false,
   ownShop = false,
@@ -236,6 +237,12 @@ export function SellerListings({
    * renders, without the controls. From sm none of it renders (`sm:hidden`) and everything is as it was.
    */
   phoneHead?: { heading: ReactNode; end?: ReactNode; subhead?: ReactNode }
+  /**
+   * ⛔ WHAT OPENS THE STRIP FROM sm, IN THE SORT TABS' PLACE (owner-approved 2026-12-24, hub question 70 — /c/jobs' city chips): the
+   * order moves into the sort select, as under `subcats`, with `stripEnd` after it, so cities, order and Filters are one pinned row.
+   * Below sm nothing changes (/c/jobs draws `phoneHead` there).
+   */
+  deskLead?: ReactNode
   /** The order `listings` is already in, so the strip opens on the truth. */
   initialSort?: SortKey
   /**
@@ -597,8 +604,9 @@ export function SellerListings({
       wrapperClassName="w-auto shrink-0 sm:hidden"
     />
   )
-  // `subcats` (hub question 47): from sm the same select after the subcategory tabs — the order's only control there.
-  const deskSortPill = subcatTabs ? (
+  // `subcats` (hub question 47) and `deskLead` (question 70): from sm the same select after the tabs or chips — the order's only
+  // control there.
+  const deskSortPill = subcatTabs || deskLead != null ? (
     <CustomSelect
       value={sort}
       onChange={(v) => { hapticSelection(); setSort(v as SortKey) }}
@@ -714,7 +722,7 @@ export function SellerListings({
           (sortTabClass is shared, E-SORT): the -1px that lays the underline over the root's hairline
           used to sit on every TAB, which made this scroller 1px taller inside than out — a live
           vertical scroller under the thumb (explorer-toolbar.tsx measured that trap). */}
-      <TabsList
+      {deskLead != null ? <div className="flex min-w-0 flex-1 items-center py-1.5 max-sm:hidden">{deskLead}</div> : <TabsList
         variant="line"
         activateOnFocus={false}
         // `max-sm:hidden`: a phone sorts with the pill above (2026-10-18).
@@ -756,7 +764,7 @@ export function SellerListings({
             : (salary ? tr('Salary low → high', 'Lương thấp → cao') : tr('Price low → high', 'Giá thấp → cao'))}
         </TabsTrigger>
         </>)}
-      </TabsList>
+      </TabsList>}
       {deskSortPill}
       {phoneOneRow?.deskEnd != null && <div className="flex shrink-0 items-center gap-2 max-lg:hidden">{phoneOneRow.deskEnd}</div>}
       {/* At the far end from sm (the tablist takes the rest); right after the pill on a phone. The short rule

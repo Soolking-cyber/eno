@@ -456,8 +456,9 @@ describe('cook r06 jobs: /c/jobs on a phone — the question lines after the lis
     expect(a).toBeLessThan(at('<CategoryGuides '))
     expect(a).toBeLessThan(at('<EmptyState'))
   })
-  it('the city row and the masthead hairline stand down below sm over a grid; the chips\' phone copy rides the heading line', () => {
-    expect(page).toContain("<JobCityChips cities={jobCities} total={total} className={jobsPhoneHead ? 'max-sm:hidden' : undefined} />")
+  it('over a grid the city row is gone: its phone copy rides the heading line, and from sm it opens the sort strip (owner-approved 2026-12-24, hub question 70)', () => {
+    expect(page).toContain('{jobCities.length > 1 && !jobsPhoneHead && <JobCityChips cities={jobCities} total={total} />}')
+    expect(page).toContain('deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="strip" /> : undefined}')
     expect(page).toContain('subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="phone" /> : undefined,')
     expect(page).toContain("end: <CategoryFiltersLink slug={cat.slug} query={homesQuery} iconOnly className={cn(PILL_BOX, PILL_REST, 'size-11 justify-center p-0 hover:no-underline')} glyphClassName=\"size-5\" />,")
   })

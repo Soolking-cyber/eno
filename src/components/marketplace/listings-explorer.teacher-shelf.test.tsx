@@ -164,7 +164,8 @@ const grid = () => document.querySelector('.feed-grid') as HTMLElement
 const gridOrder = (g: Element = grid()) => [...g.children].map((el) =>
   el.getAttribute('data-feed-card') ?? (el.hasAttribute('data-partner-band') ? 'band' : el.hasAttribute('data-teacher-shelf') ? 'shelf' : el.getAttribute('data-testid') === 'capture-row' ? 'capture' : el.tagName))
 /** The phone's lanes above the feed (2026-11-14): each lane's marker or heading, in document order. */
-const laneOrder = () => [...(document.querySelector('[data-home-lanes]')?.children ?? [])].map((el) =>
+const laneEls = (block = '[data-home-lanes]') => [...document.querySelectorAll(`${block} > *:not([data-home-lanes-phone]), ${block} > [data-home-lanes-phone] > *`)]
+const laneOrder = () => laneEls().map((el) =>
   el.getAttribute('data-rail') ?? (el.hasAttribute('data-partner-band') ? 'partners' : el.querySelector('h2')?.textContent ?? el.tagName))
 /** Every h2 on the page in document order, with whether it is the screen-reader-only kind. */
 const h2s = () => [...document.querySelectorAll('h2')].map((el) => `${el.textContent}${el.classList.contains('sr-only') ? ' (sr-only)' : ''}`)
@@ -349,12 +350,12 @@ describe('the server HTML and its hydration', () => {
     }
   })
 
-  it('feed card 0 keeps the desktop\'s LCP hint (media-scoped on the home, whose phone opens on its lanes); no shelf card takes priority or lcp', () => {
+  it('the home\'s LCP is Trending\'s first card at every width, so no feed card claims it (hub question 69); no shelf card takes priority or lcp', () => {
     mount(newClient(), { initialTrending: Array.from({ length: 3 }, (_, i) => row(`tr${i}`)) })
     const lcp = [...document.querySelectorAll('[data-testid="card"][data-lcp]')].map((c) => [c.getAttribute('data-id'), c.getAttribute('data-lcp')])
-    expect(lcp).toEqual([['r0', '(min-width: 40rem)']])
-    // The phone's half is the Trending lane's first card.
-    expect(document.querySelector('[data-home-lanes] [data-rail="trending"]')!.getAttribute('data-lcp-media')).toBe('(max-width: 39.99rem)')
+    expect(lcp).toEqual([])
+    expect(grid().querySelectorAll('[data-priority]')).toHaveLength(0) // …nor loads eagerly, screens down
+    expect(document.querySelector('[data-home-lanes] [data-rail="trending"]')!.getAttribute('data-lcp-media')).toBe('all')
     expect(shelfEl()!.querySelectorAll('[data-lcp], [data-priority]')).toHaveLength(0)
     cleanup()
     __resetExplorerCommittedForTests()
@@ -651,9 +652,9 @@ describe('the home page\'s phone lanes', () => {
   it('in order: Trending, the product category lanes in the server\'s order, Partners, Outstanding businesses, then Services', () => {
     mount(newClient(), homeProps)
     expect(laneOrder()).toEqual(['trending', 'rentals', 'fashion-beauty', 'furniture-appliances', 'partners', 'business', 'services'])
-    // Every lane in the lane look; Trending carries the phone's LCP and personalizes only on a phone.
+    // Every lane in the lane look; Trending is the one copy, so no media of its own.
     const trending = document.querySelector('[data-home-lanes] [data-rail="trending"]')!
-    expect([trending.getAttribute('data-look'), trending.getAttribute('data-live-media')]).toEqual(['lane', '(max-width: 39.99rem)'])
+    expect([trending.getAttribute('data-look'), trending.getAttribute('data-live-media')]).toEqual(['lane', null])
     expect(document.querySelector('[data-home-lanes] [data-rail="business"]')!.getAttribute('data-look')).toBe('lane')
     expect(document.querySelectorAll('[data-home-lanes] section[data-lane]')).toHaveLength(4) // the four category lanes
   })
@@ -688,11 +689,17 @@ describe('the home page\'s phone lanes', () => {
     await waitFor(() => expect(screen.queryAllByTestId('category-rail').some((r) => r.hasAttribute('data-pills'))).toBe(false))
   })
 
-  it('above the toolbar and the feed, phone-only; the shelves under the feed are desktop-only and draw the same lanes', () => {
+  it('above the toolbar and the feed: Trending and three product lanes at every width, the rest a phone\'s (hub question 69)', () => {
     mount(newClient(), homeProps)
     const lanes = document.querySelector('[data-home-lanes]')!
     // 40px between lanes and no top padding (build 8; the pills' own 12px margin is the space above the first lane).
-    expect(lanes.className.split(' ')).toEqual(expect.arrayContaining(['sm:hidden', 'flex', 'flex-col', 'gap-10']))
+    expect(lanes.className.split(' ')).toEqual(expect.arrayContaining(['flex', 'flex-col', 'gap-10']))
+    expect(lanes.className).not.toContain('sm:hidden')
+    const phoneOnly = lanes.querySelector(':scope > [data-home-lanes-phone]')!
+    expect(phoneOnly).toBe(lanes.lastElementChild)
+    expect(phoneOnly.className.split(' ')).toEqual(expect.arrayContaining(['flex', 'flex-col', 'gap-10', 'sm:hidden']))
+    expect([...lanes.children].slice(0, -1).map((el) => el.getAttribute('data-rail') ?? el.querySelector('h2')!.textContent)).toEqual(['trending', 'rentals', 'fashion-beauty', 'furniture-appliances'])
+    expect(phoneOnly.querySelector('h2')!.textContent).toBe('Partners')
     expect(lanes.className.split(' ')).not.toContain('pt-1')
     const toolbar = document.getElementById('explorer-toolbar')!
     expect(lanes.compareDocumentPosition(toolbar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -704,6 +711,17 @@ describe('the home page\'s phone lanes', () => {
     expect(laneSections[1].querySelectorAll('[data-testid="card"]')).toHaveLength(0)
     // No grid row for the partners any more.
     expect(grid().querySelector('[data-partner-band]')).toBeNull()
+  })
+
+  // A lane of three (Moving Sale, 2026-12-24) keeps its place on a phone; on a computer it would open the page with a hole, so
+  // there it is a shelf under the feed and the next full lane takes its place (home-lanes.ts deskLaneSlugs).
+  it('a thin product lane among the first keeps its phone place, off a computer\'s top', () => {
+    const thin = rails.map((r) => (r.slug === 'fashion-beauty' ? { ...r, listings: r.listings.slice(0, 3) } : r))
+    mount(newClient(), { ...homeProps, initialCategoryRails: thin })
+    const names = [...document.querySelectorAll('[data-home-lanes] section[data-lane] h2')].map((h2) => h2.textContent)
+    expect(names).toEqual(['rentals', 'fashion-beauty', 'furniture-appliances', 'services'])
+    const hidden = [...document.querySelectorAll('[data-home-lanes] section[data-lane]')].map((el) => el.closest('[class~="sm:hidden"]') !== null)
+    expect(hidden).toEqual([false, true, false, true])
   })
 
   // ⛔ Build 8: the pills pin under the header while the lanes scroll and let go with the last lane — their sticky box is the
@@ -813,7 +831,7 @@ describe('the home page\'s phone lanes', () => {
       expect(laneOrder()).toEqual(['trending', 'rentals', 'fashion-beauty', 'furniture-appliances', 'partners', 'business', 'services'])
     })
 
-    it('a young answer is checked too (no age gate on the browser clock); a desktop, where the phone block is display:none, asks nothing', async () => {
+    it('a young answer is checked too (no age gate on the browser clock); a desktop, which draws the first lanes too (hub question 69), asks once as well', async () => {
       onPhone()
       mount(newClient(), { ...homeProps, initialFetchedAt: Date.now() - 20_000 })
       await waitFor(() => expect(railsAsks()).toEqual(['?lang=en&depth=16']))
@@ -822,14 +840,15 @@ describe('the home page\'s phone lanes', () => {
       installDomStubs() // matchMedia: nothing matches — a desktop's widths for these queries
       const before = railsAsks().length
       mount(newClient(), { ...homeProps, initialFetchedAt: OLD() })
-      await act(async () => { await new Promise((r) => setTimeout(r, 800)) })
-      expect(railsAsks().slice(before)).toEqual([])
+      await waitFor(() => expect(railsAsks().slice(before)).toEqual(['?lang=en&depth=16']))
+      await act(async () => { await new Promise((r) => setTimeout(r, 300)) })
+      expect(railsAsks().slice(before)).toHaveLength(1)
     })
 
     // ⛔ THE SLIM PAGE ON A DESKTOP (commit gate, 2026-11-17 — src/lib/home-lanes.ts slimHomeRails): the lanes sent as ids fill in
     // the shelves under the feed too — DeferredCategoryRails → CategoryRails → each CategoryLane with `onDrawn={checkCategoryLanes}`
     // and no media of its own — from the same one check; the phone's copies (display:none here) ask nothing.
-    it('on a desktop: the shelves under the feed draw the lanes sent as ids, from one check', async () => {
+    it('on a desktop: the lanes above the feed and the shelves left under it draw the lanes sent as ids, from one check', async () => {
       const io = installFakeIntersectionObserver() // installDomStubs' matchMedia matches nothing: a desktop's widths
       vi.stubGlobal('requestIdleCallback', (cb: () => void) => setTimeout(cb, 0) as unknown as number)
       vi.stubGlobal('cancelIdleCallback', (id: number) => clearTimeout(id))
@@ -843,11 +862,38 @@ describe('the home page\'s phone lanes', () => {
         .map((s) => [...s.querySelectorAll('[data-testid="card"]')].map((c) => c.getAttribute('data-id')))
       expect(shelves()).toEqual([]) // deferred under the feed: not drawn yet
       io.scrollToSentinel() // the shelves' place is on screen: due (and armed at the next idle moment)
-      await waitFor(() => expect(shelves()).toHaveLength(4))
+      // Rentals, fashion and furniture stand above the feed (hub question 69), so Services alone is left under it.
+      await waitFor(() => expect(shelves()).toHaveLength(1))
       io.scrollToSentinel() // each shelf nears the screen: its gate opens
-      await waitFor(() => expect(shelves()).toEqual(rails.map((r) => r.listings.map((l) => l.id))))
+      const ids = (i: number) => rails[i].listings.map((l) => l.id)
+      await waitFor(() => expect(shelves()).toEqual([ids(1)]))
+      await waitFor(() => expect([laneCards(1), laneCards(2)]).toEqual([ids(2), ids(3)]))
       expect(railsAsks()).toEqual(['?lang=en&depth=16'])
     })
+  })
+
+  // ⛔ A pick that drops the lanes opens its results at the first one, wherever the reader was (measured 1,472px deep, 2026-12-24).
+  it('the lanes leaving above the reader bring the results\' top under the chrome; a cold directed link scrolls nothing', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    const jumps = () => scrollTo.mock.calls.map((c) => c[0] as ScrollToOptions).filter((o) => o?.behavior === 'instant').map((o) => o.top)
+    const rect = HTMLElement.prototype.getBoundingClientRect
+    const spy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return this.id === 'results' ? ({ top: -900, bottom: -860, left: 0, right: 0, width: 0, height: 40, x: 0, y: -900, toJSON: () => ({}) }) as DOMRect : rect.call(this)
+    })
+    try {
+      mount(newClient(), homeProps)
+      expect(jumps()).toEqual([])
+      await act(async () => { window.history.pushState({}, '', '/?condition=new'); window.dispatchEvent(new PopStateEvent('popstate')) })
+      await waitFor(() => expect(document.querySelector('[data-home-lanes]')).toBeNull())
+      expect(jumps()).toEqual([-912])
+      cleanup()
+      __resetExplorerCommittedForTests()
+      scrollTo.mockClear()
+      document.documentElement.setAttribute('data-home-lanes-off', '')
+      mount(newClient(), homeProps)
+      await waitFor(() => expect(document.querySelector('[data-home-lanes]')).toBeNull())
+      expect(jumps()).toEqual([])
+    } finally { spy.mockRestore(); scrollTo.mockRestore(); document.documentElement.removeAttribute('data-home-lanes-off') }
   })
 
   it('kept with a sort (not a filter), and never on a storefront', async () => {

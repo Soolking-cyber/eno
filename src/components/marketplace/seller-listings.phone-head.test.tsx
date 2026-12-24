@@ -86,6 +86,18 @@ describe('SellerListings phoneHead', () => {
     expect(live[1].className.split(' ')).toContain('max-sm:hidden')
   })
 
+  // ⛔ owner-approved 2026-12-24, hub question 70: from sm the cities open the pinned strip, then the order and Filters.
+  it('deskLead: the strip is cities → sort select → Filters, with no sort tabs, still pinned and still off the phone', () => {
+    const c = renderHead({ deskLead: <div data-desk-cities="" />, stripEnd: <a data-strip-filters="" href="/x" aria-label="Filters" /> })
+    const bar = c.querySelector('[data-pinned-strip]')!
+    expect(bar.className.split(' ')).toContain('max-sm:hidden')
+    expect(bar.querySelector('[role="tab"]')).toBeNull()
+    const order = Array.from(bar.querySelectorAll('[data-desk-cities], [role="combobox"], [data-strip-filters]')).map((e) =>
+      e.hasAttribute('data-desk-cities') ? 'cities' : e.getAttribute('role') === 'combobox' ? 'sort' : 'filters')
+    expect(order).toEqual(['cities', 'sort', 'filters'])
+    expect(bar.querySelector('[role="combobox"]')!.textContent).toContain('Relevance')
+  })
+
   it('with nothing to sort the heading still renders, without the controls', () => {
     const c = render(<SellerListings listings={[job('only')]} phoneRow={Row} pinStrip serverScope={{ params: { category: 'jobs' }, total: 1, pageSize: 8 }} phoneHead={HEAD} />).container
     expect(c.querySelector('[data-head]')).not.toBeNull()

@@ -592,9 +592,10 @@ export default async function CategoryPage({ params }: Props) {
 
       {/* /c/jobs: "Theo tỉnh/thành / By city" with counts, the jobs page's "By area" (rentals-11) — only
           with two cities or more, where there is a choice to make. */}
-      {/* ⛔ Not below sm over a grid (owner-approved 2026-11-14, cook r06 jobs): there its phone copy rides under the heading line
-          (`jobsPhoneHead`, SellerListings `phoneHead.subhead`). */}
-      {jobCities.length > 1 && <JobCityChips cities={jobCities} total={total} className={jobsPhoneHead ? 'max-sm:hidden' : undefined} />}
+      {/* ⛔ Not over a grid: below sm its phone copy rides under the heading line (owner-approved 2026-11-14, cook r06 jobs —
+          SellerListings `phoneHead.subhead`), and from sm it opens the sort strip (owner-approved 2026-12-24, hub question 70 —
+          `deskLead`), so the page has one control row, not two. */}
+      {jobCities.length > 1 && !jobsPhoneHead && <JobCityChips cities={jobCities} total={total} />}
 
       {/* N8 (nav audit): a teacher who came looking for WORK is pointed at the jobs, and a teacher browsing
           jobs at the profile form — one line each, above the grid or the empty state (teaching-links.tsx).
@@ -619,13 +620,14 @@ export default async function CategoryPage({ params }: Props) {
       {/* …and off a phone on a goods category (owner-approved 2026-11-14, cook r06 goods — `goods`): the H1 opens the list there. */}
       {/* …and off a phone on /c/teachers over a grid (owner-approved 2026-11-15, build 7 — cook r07 teachers: one line fewer, the
           title block's own hairline goes; the strip's rule under the controls stays), the controls 16px under the cover door. */}
-      {rentalsStrip || jobsPhoneHead || goods || (isTeachers && listings.length > 0) ? <div aria-hidden className="mt-4 border-t border-border max-sm:hidden sm:mt-5" /> : <div aria-hidden className="mt-4 border-t border-border sm:mt-5" />}
+      {/* …and at every width on /c/jobs where the city chips open the strip (hub question 70): the strip's hairline is the one. */}
+      {jobsPhoneHead && jobCities.length > 1 ? null : rentalsStrip || jobsPhoneHead || goods || (isTeachers && listings.length > 0) ? <div aria-hidden className="mt-4 border-t border-border max-sm:hidden sm:mt-5" /> : <div aria-hidden className="mt-4 border-t border-border sm:mt-5" />}
 
       {listings.length > 0 ? (
         <>
           {/* /c/jobs on a phone: nothing above draws there (the H1 is sr-only, the rest `max-sm:hidden`), so the heading line opens
               on <main>'s own 16px. */}
-          <div className={cn('mt-2 sm:mt-3', jobsPhoneHead && 'max-sm:mt-0', isTeachers && 'max-sm:mt-4')}>
+          <div className={cn('mt-2 sm:mt-3', jobsPhoneHead && 'max-sm:mt-0', jobsPhoneHead && jobCities.length > 1 && 'sm:mt-4', isTeachers && 'max-sm:mt-4')}>
             {/* sr-only h2: the card titles below are h3s, and without this the outline
                 jumps h1 → h3 (detector-confirmed skip; same fix as the home feed header). */}
             <h2 className="sr-only"><Tr text="Listings" /></h2>
@@ -706,6 +708,8 @@ export default async function CategoryPage({ params }: Props) {
                 end: <CategoryFiltersLink slug={cat.slug} query={homesQuery} iconOnly className={cn(PILL_BOX, PILL_REST, 'size-11 justify-center p-0 hover:no-underline')} glyphClassName="size-5" />,
                 subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="phone" /> : undefined,
               } : undefined}
+              // ⛔ /c/jobs from sm: the cities open the strip, the order and Filters end it (owner-approved 2026-12-24, hub question 70).
+              deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="strip" /> : undefined}
               // ⛔ A goods category's tabs pick a subcategory, the order moves into the sort select (owner, 2026-12-21, hub question 47).
               subcats={subcatTabs(cat.slug, subcatCountRows)}
               sortable={(homes?.total ?? total) > 1}

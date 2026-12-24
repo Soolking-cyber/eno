@@ -107,6 +107,8 @@ describe('JobCityChips — "Theo tỉnh/thành / By city"', () => {
  * chips in one swipe row that bleeds to the screen edges (the chip the edge clips is the cue); "By city:" is the group's name only (sr-only); the tap is
  * the row's hand-off, unchanged.
  */
+;(globalThis as { ResizeObserver?: unknown }).ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} }
+
 describe('JobCityChips variant="phone"', () => {
   const cities = jobCityChips([{ city: 'Hồ Chí Minh', count: 9 }, { city: 'Hà Nội', count: 6 }])
   beforeEach(() => { sessionStorage.clear(); LANG = 'en' })
@@ -146,6 +148,32 @@ describe('JobCityChips variant="phone"', () => {
     render(<JobCityChips cities={cities} variant="phone" />)
     fireEvent.click(screen.getByRole('link', { name: /Hanoi/ }), { button: 0 })
     expect(JSON.parse(sessionStorage.getItem('eno:pending-area')!)).toMatchObject({ province: { code: '01' } })
+  })
+
+  // ⛔ The strip's copy (owner-approved 2026-12-24, hub question 70): the same browse chips on one line that scrolls, never wraps.
+  it('variant="strip": the label is the name only, the browse chips, one line', () => {
+    render(<JobCityChips cities={cities} total={54} variant="strip" />)
+    const group = screen.getByRole('group', { name: 'By city:' })
+    expect(document.getElementById(group.getAttribute('aria-labelledby')!)!.className).toBe('sr-only')
+    expect(group.className.split(' ')).toEqual(expect.arrayContaining(['min-w-0', 'flex-nowrap', 'overflow-x-auto', 'overflow-y-hidden']))
+    expect(group.className).not.toMatch(/wrap-|sm:|-mx-/)
+    for (const a of within(group).getAllByRole('link')) expect(a.className.split(' ')).toEqual(expect.arrayContaining(['min-h-9', 'rounded-full', 'pill-rest', 'shrink-0']))
+  })
+
+  it('variant="strip": a mouse gets ‹ › when the cities outgrow the row, beside it and never without need', async () => {
+    const wide = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(900)
+    const view = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(400)
+    render(<JobCityChips cities={cities} total={54} variant="strip" />)
+    const next = await screen.findByRole('button', { name: 'Scroll right' })
+    expect(next.className).toContain('pointer-fine:inline-flex')
+    expect(screen.getByRole('group').contains(next)).toBe(false)
+    expect(screen.queryByRole('button', { name: 'Scroll left' })).toBeNull()
+    cleanup()
+    view.mockReturnValue(900)
+    render(<JobCityChips cities={cities} total={54} variant="strip" />)
+    await new Promise((r) => setTimeout(r, 60))
+    expect(screen.queryByRole('button', { name: 'Scroll right' })).toBeNull()
+    wide.mockRestore(); view.mockRestore()
   })
 
   it('the row copy takes the page\'s class (its `max-sm:hidden`) and keeps its look', () => {

@@ -6,6 +6,9 @@ import { chipVariants } from '@/components/ui/chip'
 import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/context/language-context'
+import { useScrollArrows } from '@/hooks/use-scroll-arrows'
+import { IconButton } from '@/components/ui/icon-button'
+import { ChevronLeft, ChevronRight } from '@/components/ui/icons'
 import { localizedHref } from '@/lib/lang-pinned'
 import type { JobCity } from './job-cities'
 
@@ -43,8 +46,12 @@ export function JobCityChips({ cities, total, variant = 'row', className }: {
    * of whole chips that bleeds to the screen edges, so the rest swipe in from under the edge. It reverses there the visible
    * "By city:" label (rentals-11, the 2026-11-06 audit): the label stays the group's name for a screen reader (`sr-only`), as
    * the judged mock has it. No edge fade, never touch-action on the scroller.
+   * ⛔ 'strip' — /c/jobs' copy from sm (owner-approved 2026-12-24, hub question 70: "cities, sort and filters in one row"): the same
+   * browse chips opening the pinned sort strip (SellerListings `deskLead`), the label again the group's name only. One line that
+   * scrolls sideways when it outgrows its share, so the strip never grows a second row — with a ‹ › beside it then, for a mouse
+   * has no sideways wheel (a mouse only; in the row, never over a chip).
    */
-  variant?: 'row' | 'phone'
+  variant?: 'row' | 'phone' | 'strip'
   /** Merged last (the page's `max-sm:hidden` on the row copy). */
   className?: string
 }) {
@@ -56,20 +63,25 @@ export function JobCityChips({ cities, total, variant = 'row', className }: {
   }
   const labelId = useId()
   const phone = variant === 'phone'
-  // The phone copy's chips: the browse chip (one chip style, ui/chip-style), 36px with its 44px hit area inside the row's py-1.
-  const chip = phone ? cn(PILL_BOX, PILL_REST, 'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap') : chipVariants({ size: 'sm', tone: 'neutral' })
-  return (
+  // The phone's and the strip's chips: the browse chip (one chip style, ui/chip-style), 36px with its 44px hit area inside the row's py-1.
+  const label = variant === 'row' ? 'shrink-0 whitespace-nowrap text-xs font-semibold text-ink-4' : 'sr-only'
+  const chip = variant !== 'row' ? cn(PILL_BOX, PILL_REST, 'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap') : chipVariants({ size: 'sm', tone: 'neutral' })
+  const { scrollerRef, canLeft, canRight, page } = useScrollArrows({ watch: cities.length })
+  const row = (
     <div
+      ref={variant === 'strip' ? scrollerRef : undefined}
       role="group"
       aria-labelledby={labelId}
       className={cn(
         phone
           ? 'scrollbar-none -mx-3 mt-3 flex flex-nowrap items-center gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-3 px-3 py-1'
+          : variant === 'strip'
+          ? 'scrollbar-none flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1'
           : 'scrollbar-none mt-3 flex flex-nowrap items-center gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:py-0',
         className,
       )}
     >
-      <span id={labelId} className={phone ? 'sr-only' : 'shrink-0 whitespace-nowrap text-xs font-semibold text-ink-4'}>{tr('By city:', 'Theo tỉnh/thành:')}</span>
+      <span id={labelId} className={label}>{tr('By city:', 'Theo tỉnh/thành:')}</span>
       {total != null && (
         <span aria-current="page" className={cn(chip, 'cursor-default', PILL_ON)}>
           {tr('All', 'Tất cả')}
@@ -91,6 +103,15 @@ export function JobCityChips({ cities, total, variant = 'row', className }: {
           <span className="font-normal tabular-nums text-muted-foreground">{c.count}</span>
         </Link>
       ))}
+    </div>
+  )
+  if (variant !== 'strip') return row
+  const arrow = 'hidden size-8 shrink-0 pointer-fine:inline-flex'
+  return (
+    <div className="flex min-w-0 items-center gap-1">
+      {canLeft && <IconButton size="sm" className={arrow} onClick={() => page(-1)} aria-label={tr('Scroll left', 'Cuộn trái')}><ChevronLeft className="size-4" /></IconButton>}
+      {row}
+      {canRight && <IconButton size="sm" className={arrow} onClick={() => page(1)} aria-label={tr('Scroll right', 'Cuộn phải')}><ChevronRight className="size-4" /></IconButton>}
     </div>
   )
 }

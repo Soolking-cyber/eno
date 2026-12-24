@@ -5,7 +5,8 @@ import { test, expect, waitForHydrated } from '../helpers'
  * `data-home-lanes` block). On a phone the undirected home reads category tiles → lanes → toolbar → Recommended → grid; a
  * lane is a 22/28 heading over a rail of same-size 220px square cards, 12 apart, the first on the 12px text edge and the
  * second peeking. A directed cold link never lays the lanes out (the pre-paint mark, explorer-url.ts LANES_OFF_ATTR), and a
- * sort keeps them. From `sm` the block is hidden and the shelves sit under the feed as before. GET only.
+ * sort keeps them. From `sm`, since 2026-12-24 (hub question 69), Trending and three product rows of the same block open the page
+ * too, four cards across; the rest of it is a phone's, its shelves under the feed. GET only.
  * Build 8 (owner-approved 2026-11-15, cook r08 home): the search pill and the category pills stay pinned while the lanes scroll.
  * Branches on the project's viewport: guest-mobile (Pixel 5, 393 px) and guest-desktop (1280 px).
  */
@@ -27,11 +28,29 @@ const watch = () => {
 }
 
 test.describe('Guest · home lanes', () => {
-  test('a phone opens on the lanes, above the toolbar and the feed; desktop keeps its shelves under the feed', async ({ page }) => {
+  test('the home opens on the lanes, above the toolbar and the feed; a computer shows Trending and three product rows', async ({ page }) => {
     await page.goto('/')
     const lanes = page.locator('[data-home-lanes]')
     if (!phone(page.viewportSize()?.width)) {
-      await expect(lanes).toBeHidden()
+      await expect(lanes).toBeVisible()
+      await expect(page.locator('[data-home-lanes-phone]')).toBeHidden()
+      const desk = await page.evaluate(() => {
+        const shown = [...document.querySelectorAll('[data-home-lanes] > section')].filter((s) => s.getClientRects().length > 0)
+        const bottom = document.querySelector('[data-home-lanes]')!.getBoundingClientRect().bottom
+        return {
+          rows: shown.length,
+          first: shown[0]?.querySelector('h2')?.textContent?.trim(),
+          aboveToolbar: bottom <= document.getElementById('explorer-toolbar')!.getBoundingClientRect().top,
+          overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        }
+      })
+      expect(desk.rows).toBeGreaterThanOrEqual(2)
+      expect(desk.rows).toBeLessThanOrEqual(4)
+      expect(desk.first).toBe('Trending now')
+      expect(desk.aboveToolbar).toBe(true)
+      expect(desk.overflow).toBe(false)
+      // The whole first row is cards, not placeholders, without a touch (shelf.tsx useLaneHead).
+      await expect(page.locator('[data-home-lanes] > section').first().locator('[data-shelf-items] > [data-sid]').nth(3)).toBeVisible()
       return
     }
     await expect(lanes).toBeVisible()
@@ -77,7 +96,6 @@ test.describe('Guest · home lanes', () => {
   })
 
   test('a directed cold link never lays the lanes out; a sort keeps them', async ({ page }) => {
-    test.skip(!phone(page.viewportSize()?.width), 'phone only — the lanes are hidden from sm')
     await page.addInitScript(watch)
     await page.goto('/?q=iphone')
     await expect(page.locator('#listings .feed-grid [data-feed-card]').first()).toBeVisible({ timeout: 20_000 })
@@ -106,7 +124,7 @@ test.describe('Guest · home lanes', () => {
       const sc = scroller.getBoundingClientRect()
       // Trending and Outstanding businesses are the two Shelf lanes (data-shelf), told apart by their place in the server's
       // fixed set: Trending leads, the businesses shelf comes after Partners (this spec runs in English).
-      const lanes = [...document.querySelectorAll('[data-home-lanes] > *')].map((el) => {
+      const lanes = [...document.querySelectorAll('[data-home-lanes] > section, [data-home-lanes] > .empty\\:hidden > section, [data-home-lanes-phone] > *')].map((el) => {
         if (el.hasAttribute('data-partner-band')) return 'partners'
         const name = el.querySelector('h2')?.textContent?.trim() ?? ''
         if (/^Trending/.test(name)) return 'trending'
@@ -173,8 +191,24 @@ test.describe('Guest · home lanes', () => {
     expect(await page.evaluate(() => document.querySelector('[data-category-rail]')!.getBoundingClientRect().bottom <= 0)).toBe(true)
   })
 
+  test('a filter picked under the lanes opens its results at the first one', async ({ page }) => {
+    await page.goto('/')
+    const bar = page.locator('#explorer-toolbar')
+    await waitForHydrated(bar.getByRole('combobox').first())
+    await page.evaluate(() => { const t = document.getElementById('explorer-toolbar')!; window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 200) })
+    const pill = bar.getByRole('combobox', { name: /Condition/ })
+    await pill.evaluate((el) => el.scrollIntoView({ inline: 'center', block: 'nearest' }))
+    await pill.click()
+    await page.getByRole('option').nth(1).click()
+    await expect(page.locator('[data-home-lanes]')).toHaveCount(0)
+    await expect.poll(() => page.evaluate(() => {
+      const first = document.querySelector('[data-feed-card]')?.getBoundingClientRect().top ?? -1
+      const bar = document.getElementById('explorer-toolbar')!.getBoundingClientRect().bottom
+      return first >= bar - 1 && first < innerHeight / 2
+    })).toBe(true)
+  })
+
   test('no layout shift on load and the first scroll', async ({ page }) => {
-    test.skip(!phone(page.viewportSize()?.width), 'phone only')
     await page.addInitScript(watch)
     await page.goto('/')
     await page.waitForTimeout(3000)

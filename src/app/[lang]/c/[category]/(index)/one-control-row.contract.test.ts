@@ -142,7 +142,8 @@ describe('the page: the phone heading line, the gates, the strip', () => {
       // …and on /c/jobs over a grid (owner-approved 2026-11-14, cook r06 jobs: its heading line opens the list on a phone), and on
       // every goods category (owner-approved 2026-11-14, cook r06 goods: the wrapping H1 opens the list there).
       // …and on /c/teachers over a grid (owner-approved 2026-11-15, build 7 — cook r07 teachers).
-      '{rentalsStrip || jobsPhoneHead || goods || (isTeachers && listings.length > 0) ? <div aria-hidden className="mt-4 border-t border-border max-sm:hidden sm:mt-5" /> : <div aria-hidden className="mt-4 border-t border-border sm:mt-5" />}',
+      // …and /c/jobs over a grid draws none: its strip carries the cities and the one hairline (owner-approved 2026-12-24, hub question 70).
+      '{jobsPhoneHead && jobCities.length > 1 ? null : rentalsStrip || jobsPhoneHead || goods || (isTeachers && listings.length > 0) ? <div aria-hidden className="mt-4 border-t border-border max-sm:hidden sm:mt-5" /> : <div aria-hidden className="mt-4 border-t border-border sm:mt-5" />}',
     )
     // "By area:" and "All" stay in the row (from sm), and nowhere else.
     expect(page.match(/<Tr text="By area:" \/>/g)).toHaveLength(1)
@@ -165,8 +166,9 @@ describe('the page: the phone heading line, the gates, the strip', () => {
     expect(block).toContain('<PlaceName en={d.label.en} vi={d.label.vi} />')
     // (/c/jobs' `phoneHead` sits between `phoneWide` and `sortable` since 2026-11-14, owner-approved, cook r06 jobs.)
     // (The free-check line that followed as the list's own header, `listHead`, went with the availability check, 2026-11-25.)
-    // (A goods category's `subcats` follows `phoneHead` since 2026-12-21, owner, hub question 47.)
-    expect(block).toMatch(/\) : null,\s*\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*phoneWide=\{cat\.slug === 'rentals'\}\s*(?:\/\/[^\n]*\n\s*)*phoneHead=\{jobsPhoneHead \? \{[^]*?\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*subcats=\{subcatTabs\(cat\.slug, subcatCountRows\)\}\s*$/)
+    // (/c/jobs' `deskLead` follows `phoneHead` since 2026-12-24, hub question 70.)
+    // (A goods category's `subcats` follows them since 2026-12-21, owner, hub question 47.)
+    expect(block).toMatch(/\) : null,\s*\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*phoneWide=\{cat\.slug === 'rentals'\}\s*(?:\/\/[^\n]*\n\s*)*phoneHead=\{jobsPhoneHead \? \{[^]*?\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*deskLead=\{[^\n]*\}\s*(?:\/\/[^\n]*\n\s*)*subcats=\{subcatTabs\(cat\.slug, subcatCountRows\)\}\s*$/)
     expect(page).not.toMatch(/<CategoryLedeLinks |listHead/)
     // The strip chip is the browse chip with Filters' resting look (one chip style, owner 2026-10-18).
     expect(page).toContain("const STRIP_CHIP = cn(PILL_BOX, PILL_REST, 'gap-1.5 py-0 hover:bg-accent hover:text-accent-foreground')")

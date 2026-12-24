@@ -4868,6 +4868,11 @@ html[data-has-recents] .recents-row {
 [data-feed-list="jobs"] > [data-feed-card] { contain-intrinsic-size: auto 118px; }
 [data-feed-list] > [data-feed-card]:nth-child(-n + 13) { content-visibility: visible; }
 
+/* The employer's initial on a job card, from md (owner-approved 2026-12-24, hub question 71; job-card-row.tsx EmployerTile sets
+   the hue): one lightness and strength for all six hues, ink on tint above 7:1 in both themes. */
+.employer-tile { background: oklch(95% 0.03 var(--tile-hue)); color: oklch(40% 0.1 var(--tile-hue)); }
+.dark .employer-tile { background: oklch(32% 0.05 var(--tile-hue)); color: oklch(90% 0.05 var(--tile-hue)); }
+
 /* ⛔ THE HOME PAGE'S PHONE LANES NEVER PAINT ON A LINK THAT WILL HIDE THEM (owner-approved 2026-11-14, cook r04 home-b "lanes
    as rails"; listings-explorer.tsx `data-home-lanes`). Every query string gets the same ISR document, whose phone view now
    OPENS on the lanes (Trending, the category lanes, Outstanding businesses, Partners — about three screens) above the

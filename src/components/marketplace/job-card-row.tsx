@@ -1,8 +1,8 @@
 'use client'
 
-import { memo } from 'react'
+import { memo, type CSSProperties } from 'react'
 import { useRouter } from 'next/navigation'
-import { MessageCircle, Zap } from '@/components/ui/icons'
+import { Briefcase, MessageCircle, Zap } from '@/components/ui/icons'
 import { Badge as UiBadge } from '@/components/ui/badge'
 import { IconButton } from '@/components/ui/icon-button'
 import { Tr, useLanguage } from '@/context/language-context'
@@ -33,7 +33,32 @@ export type JobCardRowProps = CompactListingRowProps & {
   hideEmployerNamed?: string
 }
 
-const nameKey = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim().toLocaleLowerCase()
+/** Not the locale's case rules: the tile's letter and hue are in the server's HTML, and a Turkish browser would print another. */
+const nameKey = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase()
+
+/** The first letter or digit of a name, past a leading "The" or a Vietnamese legal form ("Công ty TNHH", "Công ty Cổ phần"…): what a reader would look the employer up by. */
+export const employerLetter = (name: string | null | undefined) =>
+  (name ?? '').normalize('NFC').trim().replace(/^(?:the|(?:công ty|cty)(?:\s+(?:tnhh|cổ phần|cp|mtv|một thành viên|hai thành viên))*)\s+(?=\S)/i, '').match(/[\p{L}\p{N}]/u)?.[0].toUpperCase() ?? null
+/** One of six hues, the same for a name everywhere (globals.css `.employer-tile`). */
+const employerHue = (name: string) => [255, 150, 75, 25, 305, 205][[...nameKey(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6]
+
+/**
+ * The employer's initial on a soft tint, from md (hub question 71); a job whose employer the card does not know shows a grey
+ * briefcase, so every title starts on one line. Decorative: the card names the employer in words where it has one.
+ */
+function EmployerTile({ name }: { name: string | null | undefined }) {
+  const letter = employerLetter(name)
+  return (
+    <span
+      aria-hidden
+      data-employer-tile=""
+      style={letter ? ({ '--tile-hue': employerHue(name!) } as CSSProperties) : undefined}
+      className={cn('absolute left-4 top-4 flex size-12 items-center justify-center rounded-xl text-lg font-bold max-md:hidden', letter ? 'employer-tile' : 'bg-muted text-muted-foreground')}
+    >
+      {letter ?? <Briefcase className="size-5" />}
+    </span>
+  )
+}
 
 /** The tag a stated pay (or an employer's own "Negotiable") sits in: the field fill, 8px corners — the job page's Details tags. */
 const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
@@ -45,7 +70,9 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
  * border and 16px corners, 8px apart (JOB_CARD_LIST), Indeed's list. The explorer's /?category=jobs rows on a PHONE are
  * not this component: they keep CompactListingRow and the ruled list (listings-explorer.tsx; from `sm` it draws this, `jobCards`).
  * What batch 78 and b54 decided and this keeps, word for word (compact-listing-row.tsx has the record):
- *   · NO TILE: no thumbnail, no initials, no glyph. The role is the strongest line.
+ *   · NO TILE: no thumbnail, no initials, no glyph. The role is the strongest line. ⛔ BELOW md ONLY SINCE 2026-12-24 (owner-approved,
+ *     hub question 71: a small tile with the employer's initial, on a computer): from md, where two cards stand abreast, a 48px
+ *     tile (EmployerTile) opens the card. ONE letter, never two: judges read "AI" for ASQ International as a word.
  *   · ONE MEANING OF "LINKED" — the flag. The slot prints the EMPLOYER of a no-pay linked job (`jobMeta`) and the title then
  *     drops the importer's " — <employer>" tail (card-title.ts); a linked job with no pay and no employer prints NO slot; an
  *     employer's own job keeps <Price>'s "Negotiable" (cardWords).
@@ -102,7 +129,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       onMouseEnter={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // The press belongs to what was pressed (the row's `has-[button:active]` rule): the heart or the chat press themselves.
-      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
+      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-20 transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
     >
       <a
         href={`/listings/${l.id}`}
@@ -116,6 +143,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
             link (Seobility crawl 7, "empty links" to three job listings). The aria-label still names it; sr-only paints nothing. */}
         <span className="sr-only">{displayTitle}</span>
       </a>
+      <EmployerTile name={l.jobEmployer} />
       {/* ⛔ A LEVEL-3 HEADING BY ROLE, NOT AN <h3> TAG (owner, 2026-11-26: "ARIA headings"): screen readers still step through the
           roles by heading, but 48 cards made /c/jobs 58 document headings (Seobility's limit is ~25) and two imports of one job
           a "duplicate headline". Same look, same reading order. */}

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
 import { act } from 'react'
 
@@ -16,7 +16,23 @@ import { Shelf, LANE_HEAD } from './shelf'
  */
 const cards = Array.from({ length: 8 }, (_, i) => <div key={i} data-card={i}>{String(i)}</div>)
 
+/** A width in rem: what `(max-width: …)` answers here (after-load-idle.ts asks it whether this is a phone). */
+const width = (rem: number) => vi.stubGlobal('matchMedia', (q: string) => ({ matches: rem <= Number(/max-width: ([\d.]+)rem/.exec(q)?.[1] ?? 0), media: q, addEventListener() {}, removeEventListener() {} }))
+
 describe('Shelf headCards (phone lane)', () => {
+  beforeEach(() => width(24))
+  afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+
+  // ⛔ A computer's home opens on these lanes too (2026-12-24, hub question 69): its row shows four, so it fills without a touch.
+  it('on a computer every card is drawn at an idle moment, untouched', async () => {
+    width(80)
+    const { container } = render(<Shelf title="Trending" look="lane" headCards={LANE_HEAD}>{cards}</Shelf>)
+    expect(container.querySelectorAll('[data-card]')).toHaveLength(LANE_HEAD)
+    // The lane is on the page (jsdom lays nothing out, and queueIdleOpen skips a place with no box).
+    container.querySelector('[data-shelf-items]')!.getClientRects = () => [{}] as unknown as DOMRectList
+    await waitFor(() => expect(container.querySelectorAll('[data-card]')).toHaveLength(cards.length), { timeout: 3000 })
+  })
+
   it('the server HTML holds the first LANE_HEAD cards and a placeholder for each of the rest', () => {
     const html = renderToString(<Shelf title="Trending" look="lane" headCards={LANE_HEAD}>{cards}</Shelf>)
     expect(html.match(/data-card=/g)).toHaveLength(LANE_HEAD)

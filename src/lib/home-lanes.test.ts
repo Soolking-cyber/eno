@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SerializedCategory, SerializedListingCard } from '@/lib/types'
-import { allCards, HOME_RAIL_DEPTH, homeRailClaims, isCard, PER_LANE, slimHomeRails, visibleCategoryRails, withTitles } from './home-lanes'
+import { allCards, deskLaneSlugs, HOME_RAIL_DEPTH, homeRailClaims, isCard, PER_LANE, slimHomeRails, visibleCategoryRails, withTitles } from './home-lanes'
 
 /**
  * ⛔ THE HOME PAGE SENDS WHOLE ONLY THE RAIL CARDS ITS FIRST PAINT DRAWS (owner, 2026-11-17 — home-lanes.ts slimHomeRails): the
@@ -118,5 +118,14 @@ describe('visibleCategoryRails — a deep rail fills its lane after the dedup', 
   it('a rail of eight is unchanged by the cap', () => {
     const [lane] = visibleCategoryRails([rail('rentals', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h')], cats)
     expect(lane.items).toHaveLength(8)
+  })
+})
+
+// ⛔ owner-approved 2026-12-24, hub question 69: a computer's home opens on Trending and three product rows, each a full row.
+describe('deskLaneSlugs — the lanes a computer draws above the feed', () => {
+  const lane = (slug: string, n: number) => ({ slug, items: Array.from({ length: n }) })
+  it('the first three product lanes that fill four columns, in order: a thin one and Services wait under the feed', () => {
+    expect(deskLaneSlugs([lane('rentals', 8), lane('services', 8), lane('electronics', 8), lane('moving-sale', 3), lane('home', 4), lane('fashion', 8)])).toEqual(['rentals', 'electronics', 'home'])
+    expect(deskLaneSlugs([lane('moving-sale', 3), lane('services', 8)])).toEqual([])
   })
 })

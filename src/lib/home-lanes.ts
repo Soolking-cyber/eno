@@ -21,6 +21,19 @@ export const HOME_RAIL_DEPTH = 16
  */
 export const LATE_LANE_SLUGS: readonly string[] = ['services']
 
+/** The product lanes a computer draws above the feed, after Trending (owner-approved 2026-12-24, hub question 69), and its columns. */
+export const HOME_DESK_LANES = 3
+export const DESK_COLUMNS = 4
+/**
+ * WHICH product lanes those are: the first HOME_DESK_LANES, in the server's order, that fill a computer's row. A phone's lane may
+ * hold three cards; at the top of a computer's page three of four columns is a hole (Moving Sale, five ads live, was down to two
+ * once Trending and the feed had claimed theirs), so a thin lane stays under the feed there until it has the cards. By slug, from the
+ * server's lanes, so the freshness check after the paint never moves a lane from one place to the other.
+ */
+export function deskLaneSlugs(lanes: readonly { slug: string; items: readonly unknown[] }[]): string[] {
+  return lanes.filter((l) => !LATE_LANE_SLUGS.includes(l.slug) && l.items.length >= DESK_COLUMNS).slice(0, HOME_DESK_LANES).map((l) => l.slug)
+}
+
 /**
  * A rail card as the home page sends it: whole, or CUT TO ITS ID (slimHomeRails) when the first paint does not draw it. A
  * rail draws its cards only once every one is whole (`allCards`); until then it shows its same-size placeholders.

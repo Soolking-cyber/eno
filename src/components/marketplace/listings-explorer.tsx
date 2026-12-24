@@ -57,7 +57,7 @@ import { feedSnapshotPending, freezeHomeGridOnLoad } from './home-grid-freeze'
 import { MIN_RAIL_ITEMS, SECTION_HEADER_ROW, SECTION_TITLE, ShelfSkeleton } from './shelf'
 import { HOME_ORIGIN, homeItemListsJsonLd, jsonLdText } from '@/lib/home-item-lists'
 import { CategoryLane, CategoryRails, useFreshCategoryLanes, visibleCategoryRails, type CategoryLaneData, type CategoryRailData } from './category-rails'
-import { LATE_LANE_SLUGS, allCards, homeRailClaims, type HomeCard } from '@/lib/home-lanes'
+import { LATE_LANE_SLUGS, allCards, deskLaneSlugs, homeRailClaims, type HomeCard } from '@/lib/home-lanes'
 import { DISTRICTS, DISTRICTS_PROVINCE_CODE, districtSlugLabel, districtSurvivesArea } from './listings-explorer.constants'
 import { queryChips } from '@/lib/district-query'
 import { clearPlaceForTypedDistrict, queryAfterAreaPick } from './explorer-place'
@@ -343,7 +343,9 @@ function releaseFeedEntry() {
 // server-rendered on a phone, ABOVE the feed (the `data-home-lanes` block), from rails the home page reads into its ISR
 // document (category-rails.tsx has the record). Under the desktop feed the same rails stay deferred: DeferredCategoryRails.
 
-/** The home page's phone lanes are shown below `sm` (`sm:hidden`); these name the two sides for a media query in JS. */
+/** Every width: the home's one LCP preload (Trending's first card), and its feed grid's freeze under the lanes. */
+const ANY_MEDIA = 'all'
+/** The home page's later lanes are a phone's (`sm:hidden`); these name the two sides for a media query in JS. */
 const PHONE_MEDIA = '(max-width: 39.99rem)'
 /** A media query that never matches: FrozenUntilNear's `frozenWhen` for "never frozen". */
 const NEVER_MEDIA = 'not all'
@@ -4598,7 +4600,8 @@ export function ListingsExplorer({
    */
   const showHomeLanes = showDiscovery && !sellerId
   /**
-   * ⚡ THE PHONE HOME'S GRID IS FROZEN UNTIL THE READER NEARS IT (round 3, 2026-11-30; ui/frozen-until-near.tsx): there it sits two
+   * ⚡ THE HOME'S GRID IS FROZEN UNTIL THE READER NEARS IT (a phone since round 3, 2026-11-30; every width since 2026-12-24, when a
+   * computer's home opened on its lanes too — hub question 69; ui/frozen-until-near.tsx): it sits two
    * screens down, under the lanes, and hydrating its ~190 components at load was pure cost (and a tap DURING load waits for the
    * whole remaining hydration — measured 0.9–1.7 s at 4× CPU). A viewport ahead it renders, in the same element.
    * Only on a FRESH visit to the undirected home (`navigate`) with NO card-tap snapshot waiting: a Back/Forward, a reload, or a
@@ -4617,6 +4620,11 @@ export function ListingsExplorer({
    */
   const productLanes = useMemo(() => categoryLanes.filter((l) => !LATE_LANE_SLUGS.includes(l.slug)), [categoryLanes])
   const lateLanes = useMemo(() => categoryLanes.filter((l) => LATE_LANE_SLUGS.includes(l.slug)), [categoryLanes])
+  /** The lanes a computer draws above its feed (home-lanes.ts deskLaneSlugs, hub question 69); every other one is a shelf under it. */
+  const deskSlugs = useMemo(() => deskLaneSlugs(serverCategoryLanes), [serverCategoryLanes])
+  const deskShelves = useMemo(() => categoryLanes.filter((l) => !deskSlugs.includes(l.slug)), [categoryLanes, deskSlugs])
+  /** Where the lanes both sides share end: past the last one a computer draws. A thin lane among them is a phone's alone. */
+  const sharedLanes = productLanes.findLastIndex((l) => deskSlugs.includes(l.slug)) + 1
   /**
    * ⛔ THE HEADER STAYS PUT WHILE THE LANES ARE DRAWN (owner-approved 2026-11-15 (build 8), cook r08 home — use-header-pin.ts):
    * set in the commit that draws or drops them, before any scroll can hide the header; released when this explorer goes.
@@ -4625,9 +4633,13 @@ export function ListingsExplorer({
     setHeaderPinned(showHomeLanes)
   }, [showHomeLanes])
   useLayoutEffect(() => () => setHeaderPinned(false), [])
-  // The phone's LCP preload sits on Trending's first card only when Trending will draw (three seeds or more, MIN_RAIL_ITEMS);
-  // a thinner seed draws nothing there, so the grid's first card keeps the preload on every width (commit review).
-  const phoneTrendingSeeded = (initialTrending?.length ?? 0) >= MIN_RAIL_ITEMS
+  // The home's LCP preload sits on Trending's first card only when Trending will draw (three seeds or more, MIN_RAIL_ITEMS);
+  // a thinner seed draws nothing there, so the grid's first card keeps the preload (commit review).
+  const trendingSeeded = (initialTrending?.length ?? 0) >= MIN_RAIL_ITEMS
+  /** Trending opens the page, so the feed's first card is screens down at every width: neither preloaded nor eager. */
+  const lanesLead = showHomeLanes && trendingSeeded
+  /** The lanes were in this tree at the last commit (the effect below). */
+  const lanesDrawn = useRef(false)
   /**
    * The pre-paint mark that kept a directed cold link's lanes out of its first frame (explorer-url.ts LANES_OFF_ATTR) goes in
    * the commit that drops the lanes from this tree — before that frame paints, so nothing shows in between. Not on "the URL
@@ -4636,7 +4648,25 @@ export function ListingsExplorer({
    * lift); a client mount never had the mark (the mount effect clears it).
    */
   useLayoutEffect(() => {
-    if (!showHomeLanes) document.documentElement.removeAttribute(LANES_OFF_ATTR)
+    if (showHomeLanes) { lanesDrawn.current = true; return }
+    const root = document.documentElement
+    const neverPainted = root.hasAttribute(LANES_OFF_ATTR)
+    root.removeAttribute(LANES_OFF_ATTR)
+    const left = lanesDrawn.current && !neverPainted
+    lanesDrawn.current = false
+    /**
+     * ⛔ A FILTER PICKED UNDER THE LANES OPENS ITS RESULTS AT THE FIRST ONE (2026-12-24, hub question 69 brought the lanes to a
+     * computer, where this was measured: "New / Like new" from the toolbar took ~1,700px of lanes away above the reader and left them
+     * 1,472px into the answer; a phone, 4,202px). In the commit that drops the lanes, before it paints: when the results' top is now above the header
+     * and the toolbar's line, it is brought right under it. Not a cold directed link or its reload (its lanes never painted, so nothing moved), nor a
+     * card-tap return (the restore places the feed itself). The picks that scroll to #listings still do, after this.
+     */
+    const row = resultsRowRef.current
+    if (!left || !row || feedSnapshotPending()) return
+    // Header + toolbar by their heights: in this commit the toolbar is not at its pinned place yet, so pinnedChromeBottom misses it.
+    const chrome = (document.getElementById('app-header')?.offsetHeight ?? 0) + (document.getElementById('explorer-toolbar')?.offsetHeight ?? 0)
+    const top = row.getBoundingClientRect().top - chrome - 12
+    if (top < 0) window.scrollTo({ top: window.scrollY + top, behavior: 'instant' })
   }, [showHomeLanes])
   // The word-search mark (explorer-url.ts SEARCH_ATTR). Not before the URL is read: the pre-paint script's mark stands until then.
   // Both halves of the words, as the brand rail's guard: `debouncedQuery` alone trails a cold link's by 150ms.
@@ -5714,7 +5744,7 @@ export function ListingsExplorer({
               grid's first card keeps the desktop's (below). Each copy personalizes only where it is shown (`liveMedia`).
               ⛔ THE FIRST LANE LEADS (owner-approved 2026-11-15 (build 7), cook r07 home: "Trending leads"): its heading is the
               page's one display line (`lead`, shelf.tsx LEAD_TITLE, 28/34) — Trending's, or the first category lane's when
-              Trending has too few cards to draw (`phoneTrendingSeeded`).
+              Trending has too few cards to draw (`trendingSeeded`).
               Spacing (owner-approved 2026-11-15 (build 7), itself reversed by build 8 below; it reverses r04's 16 under the tiles and 32 between lanes): the
               pills 6px under the header and 12px over the first lane (category-rail.tsx `pills`), 8px from a heading to its
               cards (shelf.tsx LANE_HEADER_ROW), 24 between lanes, 48 to the toolbar (36 + the ladder's 12). The mock set 28
@@ -5729,26 +5759,38 @@ export function ListingsExplorer({
               removed. The first product lane keeps the server-drawn cards (`initialShow`) and the lead when Trending cannot
               draw. Spacing (build 8): 40 between lanes, 16 from a heading to its cards (shelf.tsx LANE_HEADER_ROW), the pills
               18px over the first lane (category-rail.tsx); the first screen at 390×844 shows the pills, Trending whole and the
-              next lane's heading over its photos — build 7's "the second lane's price above the tab bar" goes with the mock. */}
+              next lane's heading over its photos — build 7's "the second lane's price above the tab bar" goes with the mock.
+              ⛔ AND ON A COMPUTER SINCE 2026-12-24 (owner-approved, hub question 69: "Home opens with themed rows, as phones do"). It
+              reverses, from `sm`, the 2026-08-11 "DISCOVERY SHELVES — BELOW THE RESULTS": Trending and the first three
+              product lanes that fill its row (deskLaneSlugs) stand above the toolbar and the feed at every width, the SAME elements a phone draws (LANE_* is inert
+              from `sm`, so there they are the rails they always were). Everything after them is the phone's alone
+              (`data-home-lanes-phone`), its desktop copies still under the feed (`deskShelves`). One copy of each, so the page
+              did not grow, and Trending's first card is the LCP at every width. */}
           {showHomeLanes && (
-            // ⚡ FROZEN WHERE IT IS HIDDEN (round 3, 2026-11-30): from `sm` this whole block is display:none, yet a desktop hydrated it
-            // (~409 components, measured). There React never renders it (ui/frozen-until-near.tsx `frozenWhen`); a phone, where it
-            // is the first screen, hydrates it as before.
-            <FrozenUntilNear data-home-lanes="" className="flex flex-col gap-10 pb-9 sm:hidden" frozenWhen="(min-width: 40rem)">
+            <div data-home-lanes="" className="flex flex-col gap-10 pb-9 sm:gap-7 sm:pt-2 sm:pb-5">
               {/* `lead` only when seeded: a thin seed hands the lead to the first category lane, and a Trending that the client
                   draws later must not become a second display heading (review). */}
-              <ForYouRail initial={initialTrending} look="lane" lead={phoneTrendingSeeded} lcpMedia={PHONE_MEDIA} liveMedia={PHONE_MEDIA} />
-              {/* `onDrawn` + `liveMedia`: an old ISR answer is checked once a lane's cards are drawn, on a phone only (the block is
-                  display:none from sm, where the shelves under the feed ask instead) — useFreshCategoryLanes above. */}
-              {productLanes.map(({ cat, items, slug, lost }, i) => (
-                <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !phoneTrendingSeeded} initialShow={i === 0} onDrawn={checkCategoryLanes} liveMedia={PHONE_MEDIA} lost={lost} />
-              ))}
-              <PartnerStrip placement="feed" />
-              <BusinessRail initial={dedupedBusinesses} look="lane" />
-              {lateLanes.map(({ cat, items, slug, lost }) => (
-                <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" onDrawn={checkCategoryLanes} liveMedia={PHONE_MEDIA} lost={lost} />
-              ))}
-            </FrozenUntilNear>
+              <ForYouRail initial={initialTrending} look="lane" lead={trendingSeeded} lcpMedia={ANY_MEDIA} />
+              {/* `onDrawn`: an old ISR answer is checked once a lane's cards are drawn — useFreshCategoryLanes above, one ask however
+                  many lanes call it. */}
+              {productLanes.slice(0, sharedLanes).map(({ cat, items, slug, lost }, i) => {
+                const desk = deskSlugs.includes(slug)
+                const lane = <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !trendingSeeded} initialShow={i === 0} onDrawn={checkCategoryLanes} liveMedia={desk ? undefined : PHONE_MEDIA} lost={lost} />
+                return desk ? lane : <div key={slug} className="empty:hidden sm:hidden">{lane}</div>
+              })}
+              {/* ⚡ FROZEN WHERE IT IS HIDDEN (round 3, 2026-11-30, then the whole block): from `sm` these are display:none, so there React
+                  never renders them (ui/frozen-until-near.tsx `frozenWhen`). `liveMedia`: a hidden copy asks nothing. */}
+              <FrozenUntilNear data-home-lanes-phone="" className="flex flex-col gap-10 sm:hidden" frozenWhen={SM_UP_MEDIA}>
+                {productLanes.slice(sharedLanes).map(({ cat, items, slug, lost }, i) => (
+                  <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={sharedLanes + i === 0 && !trendingSeeded} initialShow={sharedLanes + i === 0} onDrawn={checkCategoryLanes} liveMedia={PHONE_MEDIA} lost={lost} />
+                ))}
+                <PartnerStrip placement="feed" />
+                <BusinessRail initial={dedupedBusinesses} look="lane" />
+                {lateLanes.map(({ cat, items, slug, lost }) => (
+                  <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" onDrawn={checkCategoryLanes} liveMedia={PHONE_MEDIA} lost={lost} />
+                ))}
+              </FrozenUntilNear>
+            </div>
           )}
           </div>
           )}
@@ -6375,7 +6417,7 @@ export function ListingsExplorer({
                 /* `drawnRows`: `gridListings`, its identical twins spread on a storefront's default order (S4, beside `gridListings`). */
                 /* ⛔ Every phone grid runs EDGE TO EDGE since 2026-11-24 (hub round 16 Q27; listing-grid.ts): it bleeds the whole 12px
                    gutter, so its full-width rows pad back by 12 (8 before; the wide rentals grid had no bleed, 0). */
-                <FrozenUntilNear data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')} frozenWhen={freezeGrid && showHomeLanes ? PHONE_MEDIA : NEVER_MEDIA}>
+                <FrozenUntilNear data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')} frozenWhen={freezeGrid && showHomeLanes ? ANY_MEDIA : NEVER_MEDIA}>
                   {/* The creative ad: one sibling BEFORE the rows, never one of them (see `showAdCreative`). */}
                   {showAdCreative && <AdCreativeCard ad={adCreative!} />}
                   {/* ⛔ flatMap, so each Google ad — the native card after a block's last product (`adCardBlock`), the native row
@@ -6449,21 +6491,18 @@ export function ListingsExplorer({
                             as="image" imageSrcSet=…>` for exactly that URL. So the hint is spent on
                             the element it names, on both viewports, even though the 280px category
                             grid now sits above the grid on a phone.
-                            ⛔ ON THE UNDIRECTED HOME IT IS SCOPED TO `sm` AND UP SINCE 2026-11-14 (owner-approved, cook r04
-                            home-b): on a phone the home's lanes now sit above this grid — full-width media, the condition the
-                            invariant above asks for — and the phone's LCP is the Trending lane's first card, which carries the
-                            phone's half of the preload (`lcpMedia`). Here the preload is media-scoped (ListingCard `lcp` as a
-                            media query) and the img is only eager; a directed feed and a storefront keep `lcp={true}`.
+                            ⛔ NOT ON THE UNDIRECTED HOME (`lanesLead`; a phone since 2026-11-14, cook r04 home-b, every width since
+                            2026-12-24, hub question 69): the home's lanes sit above this grid, so the LCP is the Trending
+                            lane's first card, which carries the preload (`lcpMedia`). A directed feed and a storefront keep it.
                             ⚠️ AN UNTHROTTLED RUN WITH JS COVERAGE ON SAID THE LOGO WAS THE LCP at
                             1,044 ms, and that reading is the harness, not the site: with no network
                             throttling the SVG logo paints before any photo arrives. Measure this on
                             the throttled profile or the answer inverts.
-                            ⚠️ `priority` STAYS UNCONDITIONAL. It is a different lever: without
-                            `lcp` it resolves to `loading="eager"` (listing-card.tsx ~435), so the
-                            first card still skips lazy-loading — it just stops claiming the preload. */}
+                            ⚠️ `priority` is a different lever: without `lcp` it resolves to `loading="eager"`, for a photo on
+                            the first screen. Under the lanes it is neither, so it goes with it. */}
                         {/* `ownShop`: a shop's own grid, so no partner shield on its cards — the header carries it once (owner,
                             2026-11-16, hub Q21b; listing-card.tsx). The same in the map and list views below. */}
-                        <ListingCard listing={l} onOpen={handleOpen} priority={index === 0} lcp={index === 0 && (showHomeLanes && phoneTrendingSeeded ? SM_UP_MEDIA : true)} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} onLocate={locateListing} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
+                        <ListingCard listing={l} onOpen={handleOpen} priority={index === 0 && !lanesLead} lcp={index === 0 && !lanesLead} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} onLocate={locateListing} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
                         {/* ⛔ THE CARD THAT WAS HERE, DISSOLVING (owner, 2026-11-30: "Ad fades in, stays first"; feed-cell-crossfade.tsx):
                             the first live answer put a paid card (or a replacement for a sold one) into this cell. Same look as the
                             card under it; eager, its photo is the one already on screen. */}
@@ -6471,7 +6510,7 @@ export function ListingsExplorer({
                           <FeedCellCrossfade key={cellFades.get(l.id)!.id} onDone={() => endCellFade(l.id)}>
                             {/* The same image props the cell drew it with (index for index), so the copy asks for the photo
                                 already on screen — never a second fetch or an earlier one (commit gate). */}
-                            <ListingCard listing={cellFades.get(l.id)!} onOpen={handleOpen} priority={index === 0} lcp={index === 0 && (showHomeLanes && phoneTrendingSeeded ? SM_UP_MEDIA : true)} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
+                            <ListingCard listing={cellFades.get(l.id)!} onOpen={handleOpen} priority={index === 0 && !lanesLead} lcp={index === 0 && !lanesLead} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
                           </FeedCellCrossfade>
                         )}
                       </div>
@@ -6922,7 +6961,9 @@ export function ListingsExplorer({
         </Collapsible>
 
         {/* ── DISCOVERY SHELVES — BELOW THE RESULTS, NOT ABOVE THEM ───────────────────────
-            ⛔ FROM `sm` UP ONLY SINCE 2026-11-14 (owner-approved, cook r04 home-b "lanes as rails"): on a phone Trending,
+            ⛔ WITHOUT TRENDING AND THE FIRST PRODUCT SHELVES SINCE 2026-12-24 (owner-approved, hub question 69): they open the page
+            above the feed at every width, which reverses for them the 2026-08-11 record below.
+            ⛔ FROM `sm` UP ONLY SINCE 2026-11-14 (owner-approved, cook r04 home-b "lanes as rails"): on a phone
             Outstanding businesses and the category shelves are the lanes ABOVE the feed (the `data-home-lanes` block in the
             ladder), so here they are `max-sm:hidden` — never intersected there, so never drawn. Recently viewed stays here
             at every width (its place is known only after hydration; above the feed it would push the first screen). The
@@ -6990,17 +7031,15 @@ export function ListingsExplorer({
             {/* Recently viewed — the returning buyer's own trail. Self-hides for new visitors (`empty:hidden`: no box then). */}
             <div className="empty:hidden max-sm:mt-8"><RecentlyViewedRail /></div>
 
-            {/* Trending now — the server's seed, never changed on the client. It LEADS, so it keeps first claim on its cards and
-                the two rails below are deduped against it (see dedupedBusinesses/railExcludeIds). */}
-            {deferShelf(initialTrending, <ForYouRail initial={initialTrending} liveMedia={SM_UP_MEDIA} />)}
-
+            {/* Trending now and the first product shelves are above the feed at every width since 2026-12-24 (hub question 69 —
+                the `data-home-lanes` block); what is left of the shelves stays here. */}
             {/* Outstanding businesses — the highest-trust business storefronts. Seeded with the
                 DEDUPED set (see railExcludeIds above) so it never repeats Trending card-for-card. */}
             {deferShelf(dedupedBusinesses, <BusinessRail initial={dedupedBusinesses} />)}
 
             {/* Browse by category — one horizontal rail per category, most-used first.
                 Tapping a heading / "See all" opens that category (same as a tile). */}
-            <DeferredCategoryRails lanes={categoryLanes} onCategory={onRailCategory} onDrawn={checkCategoryLanes} />
+            <DeferredCategoryRails lanes={deskShelves} onCategory={onRailCategory} onDrawn={checkCategoryLanes} />
 
             {/* ⛔ FOR YOU — ITS OWN RAIL, THE LAST ONE (owner, 2026-11-30: "make it trending and for you page move below so it
                 appears only for one who have info of prev website interaction", "i dont need any gittery swap actions on home

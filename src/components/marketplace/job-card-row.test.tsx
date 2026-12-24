@@ -16,7 +16,7 @@ import type { SerializedListingCard } from '@/lib/types'
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }))
 vi.mock('@/components/ui/icons', () => {
   const Icon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} />
-  return { MessageCircle: Icon, Zap: Icon, Heart: Icon, BadgeCheck: Icon, ShieldCheck: Icon }
+  return { Briefcase: Icon, MessageCircle: Icon, Zap: Icon, Heart: Icon, BadgeCheck: Icon, ShieldCheck: Icon }
 })
 vi.mock('@/context/language-context', () => ({
   useLanguage: () => ({ lang: 'en', t: (k: string) => k, tr: (en: string) => en }),
@@ -39,7 +39,7 @@ vi.mock('./price', () => ({
 }))
 vi.mock('@/lib/quick-contact', () => ({ stashQuickCompose: () => false, quickActionSignIn: () => ({}) }))
 
-import { JobCardRow } from './job-card-row'
+import { employerLetter, JobCardRow } from './job-card-row'
 
 const JOB = {
   id: 'j1',
@@ -79,7 +79,7 @@ const slot = (c: HTMLElement) => root(c).querySelector(':scope > div.row-start-2
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
 describe('the card', () => {
-  it('is one bordered white card under its seller id, with no tile', () => {
+  it('is one bordered white card under its seller id, with no picture', () => {
     const c = card()
     const cls = root(c).className.split(' ')
     expect(cls).toEqual(expect.arrayContaining(['rounded-2xl', 'border', 'border-line-strong', 'bg-background', 'py-4', 'pl-4', 'pr-1']))
@@ -89,8 +89,8 @@ describe('the card', () => {
 
   it('DOM order = reading and Tab order: link, role, heart, slot, meta (and the chat last)', () => {
     const own = card({ isPartnerBooking: false, price: 0 })
-    const kids = Array.from(root(own).children).map((e) => e.getAttribute('data-row-link') !== null ? 'link' : e.getAttribute('role') === 'heading' ? 'role' : e.hasAttribute('data-heart') ? 'heart' : e.classList.contains('row-start-2') ? 'slot' : e.tagName === 'P' ? 'meta' : e.getAttribute('aria-label') === 'Chat with seller' ? 'chat' : '?')
-    expect(kids).toEqual(['link', 'role', 'heart', 'slot', 'meta', 'chat'])
+    const kids = Array.from(root(own).children).map((e) => e.getAttribute('data-row-link') !== null ? 'link' : e.hasAttribute('data-employer-tile') ? 'tile' : e.getAttribute('role') === 'heading' ? 'role' : e.hasAttribute('data-heart') ? 'heart' : e.classList.contains('row-start-2') ? 'slot' : e.tagName === 'P' ? 'meta' : e.getAttribute('aria-label') === 'Chat with seller' ? 'chat' : '?')
+    expect(kids).toEqual(['link', 'tile', 'role', 'heart', 'slot', 'meta', 'chat'])
   })
 
   it('the role is a level-3 heading (role=heading since 2026-11-26), whole: never clamped or truncated, and the link keeps the full title as its name', () => {
@@ -108,6 +108,32 @@ describe('the card', () => {
     const p = card().querySelector('p')!
     expect(p.textContent).toMatch(/^Hanoi · .+ · Part-time$/)
     expect(p.className).not.toMatch(/truncate|line-clamp/)
+  })
+})
+
+// ⛔ owner-approved 2026-12-24, hub question 71: the employer's initial, on a computer only; one letter, never two.
+describe('the employer tile', () => {
+  const tile = (c: HTMLElement) => c.querySelector('[data-employer-tile]') as HTMLElement
+  it('one decorative letter in a 48px tile, from md, the card padded for it there only', () => {
+    const c = card()
+    expect(tile(c).textContent).toBe('N')
+    expect(tile(c).getAttribute('aria-hidden')).toBe('true')
+    expect(tile(c).className.split(' ')).toEqual(expect.arrayContaining(['absolute', 'size-12', 'max-md:hidden', 'employer-tile']))
+    expect(root(c).className.split(' ')).toEqual(expect.arrayContaining(['pl-4', 'md:pl-20']))
+  })
+  it('one name, one hue, whatever its spacing or case', () => {
+    const hue = (n: string) => tile(card({ jobEmployer: n })).style.getPropertyValue('--tile-hue')
+    expect(hue('Nord Anglia Education')).toMatch(/^\d+$/)
+    expect(hue(' nord  ANGLIA education')).toBe(hue('Nord Anglia Education'))
+  })
+  it('a job with no known employer: the grey briefcase, no hue', () => {
+    const t = tile(card({ jobEmployer: null }))
+    expect(t.querySelector('svg')).not.toBeNull()
+    expect(t.className).toContain('bg-muted')
+    expect(t.style.getPropertyValue('--tile-hue')).toBe('')
+  })
+  it('the letter a reader would look the employer up by', () => {
+    expect(['The British School', 'công ty Đại Việt', 'Công ty TNHH ABC', 'CÔNG TY CỔ PHẦN XYZ', 'Công ty TNHH Một Thành Viên Quốc Tế', 'Công ty CP Giáo dục', 'Công ty TNHH', '“ILA” Vietnam', '4Life', 'The', '…', null].map(employerLetter)).toEqual(['B', 'Đ', 'A', 'X', 'Q', 'G', 'T', 'I', '4', 'T', null, null])
   })
 })
 

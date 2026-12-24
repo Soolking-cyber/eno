@@ -11,7 +11,7 @@ export function feedSnapshotPending(): boolean {
 }
 
 /**
- * ⚡ May the phone home's feed grid stay frozen through this page load (round 3, 2026-11-30; listings-explorer `freezeGrid`)?
+ * ⚡ May the home's feed grid stay frozen through this page load (round 3, 2026-11-30; listings-explorer `freezeGrid`)?
  * Only on the undirected home, on a FRESH document load (`navigate`), with no card-tap snapshot waiting — anything that may
  * restore the feed to a card (a Back/Forward, a reload, a snapshot read on any mount within 30 min) needs that card's element
  * hydrated while the restore realigns it. Anything unknown (no navigation entry, no `performance`) answers no.

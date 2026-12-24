@@ -251,8 +251,11 @@ export function useLaneGate(scrollerRef: RefObject<HTMLDivElement | null>, initi
  * ~3,600 elements inside Lighthouse's window, and TBT did not move. The owner's own words were "they need to swipe to see 3rd",
  * so the swipe is the moment. The trade, accepted by the owner: the cards past the head are not in the home's HTML or DOM until a
  * swipe, so a crawler reads three links per lane there (every listing stays in /all-listings and the sitemap).
+ * ⛔ ON A COMPUTER THE ROW FILLS AT IDLE (2026-12-24, hub question 69: a computer's home opens on these lanes too): there it is the
+ * desktop rail and nothing past the head may wait for a touch; at hydration the fill cost the load ~0.3 s of blocking at 4x CPU. ⛔ LANE_HEAD IS A COMPUTER'S FIRST ROW, FOUR (3 until then): a
+ * fourth card left to the client came 0.5–1.2 s after its neighbours on the first screen (measured); a phone still shows two.
  */
-export const LANE_HEAD = 3
+export const LANE_HEAD = 4
 export function useLaneHead(scrollerRef: RefObject<HTMLDivElement | null>, active: boolean): boolean {
   const [full, setFull] = useState(!active)
   useEffect(() => {
@@ -262,7 +265,9 @@ export function useLaneHead(scrollerRef: RefObject<HTMLDivElement | null>, activ
     const go = () => { if (done) return; done = true; startTransition(() => setFull(true)) }
     const on = ['pointerdown', 'touchstart', 'scroll', 'focusin'] as const
     for (const t of on) el?.addEventListener(t, go, { passive: true, once: true })
-    return () => { done = true; for (const t of on) el?.removeEventListener(t, go) }
+    // A computer's row fills at an idle moment after `load`, one row at a time; queueIdleOpen does nothing on a phone or touch screen.
+    const leave = el ? queueIdleOpen(el, go) : undefined
+    return () => { done = true; leave?.(); for (const t of on) el?.removeEventListener(t, go) }
   }, [full, scrollerRef])
   return full
 }
@@ -525,7 +530,10 @@ export function Shelf({
     <section ref={sectionRef} data-shelf="" data-lane={lane ? '' : undefined} className={sectionClassName}>
       <div className={lane ? LANE_HEADER_ROW : SECTION_HEADER_ROW}>
         <div className="flex min-w-0 items-center gap-2">
-          {Icon && ((lane || phoneGrid === 'goods')
+          {/* The lead lane (Trending) opens a computer's page, and its glyph is in the core sprite every page loads: in the HTML. */}
+          {Icon && (lane && lead
+            ? <Icon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} />
+            : (lane || phoneGrid === 'goods')
             ? <SmUpIcon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} draw={() => <Icon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} />} />
             : <Icon className="h-4 w-4 shrink-0 text-accent-foreground" />)}
           {/* Rail titles wrap (e.g. same-seller's "Tin khác từ {sellerName}" can be long) — but to TWO lines,

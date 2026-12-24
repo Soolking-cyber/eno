@@ -10,11 +10,14 @@ import { Skeleton } from '@/components/ui/skeleton'
  *     ("Associate Lecturer/Lecturer, Computing Technologies (hourly)"); the common card is the one a CLS budget sees;
  *   · the slot line, mt-1: a pay tag's 28px box (py-1 around a 20px line), the tallest thing it holds;
  *   · the meta line, mt-1.5: text-t-meta on an 18px line.
+ *   · from md the employer's 48px tile stands left of them, in 80px of left padding (it sets no height).
  * → 16 + 48 + 4 + 28 + 6 + 18 + 16 + 2 (border) = 138px. The action column (44px boxes pulled into the lines' height) sets nothing.
  */
 export function JobCardRowSkeleton() {
   return (
-    <div className="rounded-2xl border border-line-strong py-4 pl-4 pr-1">
+    <div className="relative rounded-2xl border border-line-strong py-4 pl-4 pr-1 md:pl-20">
+      {/* the employer's tile, from md (job-card-row.tsx EmployerTile) */}
+      <Skeleton className="absolute left-4 top-4 size-12 rounded-xl max-md:hidden" />
       <div className="pr-12">
         {/* the role — two 24px lines */}
         <div className="flex h-6 items-center"><Skeleton className="h-4 w-11/12" /></div>
