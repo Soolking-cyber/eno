@@ -1,0 +1,19 @@
+# The addresses the Rust service answers instead of Next, one group per route group. infra/vn-node/rs/README.md has the commands.
+#
+#   name     what `eno-route.sh on <name>` takes
+#   owner    the lane that answers for the group
+#   on       what the server should have. A record for people: the switch is made on the server, and `eno-route.sh status` compares.
+#   methods  only these go to Rust. A file's GET can move before its POST.
+#   paths    exact, as a visitor asks for them (`/.well-known/ucp`, not what it is rewritten to). `{id}` is one segment of letters,
+#            digits and `.`, `_`, `~`, `-`. Any other spelling of an address (`%2e`, `//`, a trailing slash) stays with Next.
+#   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
+#
+# Only the host eno.vn is mapped. A group is added by the lane that ports it, with its routes.
+
+[[group]]
+name = "health"
+owner = "pipeline"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/rs/healthz"]
+probe = "/api/rs/healthz"

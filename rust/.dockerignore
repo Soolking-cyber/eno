@@ -4,4 +4,6 @@
 !Cargo.lock
 !rust-toolchain.toml
 !crates
+# Compiled into eno-guard.
+!contract/*.json
 crates/*/tests

@@ -2,7 +2,9 @@
 // next/experimental/testing: that helper throws on a path its own two matchers disagree about.
 import { buildCustomRoute } from 'next/dist/server/lib/router-utils/filesystem'
 import { matchHas, prepareDestination } from 'next/dist/shared/lib/router/utils/prepare-destination'
-import { getRedirectStatus } from 'next/dist/lib/redirect-status'
+import { getRedirectStatus, modifyRouteRegex } from 'next/dist/lib/redirect-status'
+import { pathToRegexp, type Key } from 'next/dist/compiled/path-to-regexp'
+import * as pageInfo from 'next/dist/build/analysis/get-page-static-info'
 import { normalizeRepeatedSlashes } from 'next/dist/shared/lib/utils'
 
 export type Rule = { source: string; destination: string; has?: unknown[]; missing?: unknown[]; permanent?: boolean; statusCode?: number; internal?: boolean }
@@ -39,3 +41,16 @@ export function firstMatch(rules: Rule[], kind: 'redirect' | 'rewrite', req: Req
 }
 
 export const repeatedSlashes = (path: string): string | null => (/\\|\/\//.test(path.split('?')[0]) ? normalizeRepeatedSlashes(path) : null)
+
+/** A rule with the expression Next's server compiles from its source (filesystem.js buildCustomRoute); it matches without regard to case. */
+export function withRegex<T extends { source: string }>(kind: 'header' | 'redirect' | 'rewrite', rule: T): T & { regex: string; params: string[] } {
+  const keys: Key[] = []
+  const { source } = pathToRegexp(rule.source, keys, { delimiter: '/', sensitive: false, strict: true })
+  return { ...rule, regex: modifyRouteRegex(source, kind === 'redirect' ? ['/_next'] : undefined), params: keys.map((k) => String(k.name)) }
+}
+
+// Next exports it, but not in its types.
+const { getMiddlewareMatchers } = pageInfo as unknown as { getMiddlewareMatchers: (matcher: unknown, config: object) => { regexp: string; has?: unknown[] }[] }
+
+/** The proxy's `config.matcher` as the server runs it; these do look at case. */
+export const matcherRegexes = (matcher: unknown) => getMiddlewareMatchers(matcher, {}).map(({ regexp, has }) => ({ regex: regexp, ...(has ? { has } : {}) }))

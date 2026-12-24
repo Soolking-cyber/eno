@@ -6,10 +6,11 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { compare, type Answer, type Rules } from './lib/compare'
+import { limitDrift, namedInRust, takePageLists } from './lib/content'
 import { baseEnv, OUT, ROOT } from './lib/env'
 import { parseJson, show } from './lib/json'
 import { isLive, refusal } from './lib/safety'
-import { edgeExemptions, limitSites, parseText } from './lib/source'
+import { edgeExemptions, limitSites, parseText, type LimitSite } from './lib/source'
 import { startUpstream } from './lib/upstream'
 import { checkFile, Refused, runFile, type CaseFile } from './run'
 
@@ -25,18 +26,51 @@ describe('the committed contract', () => {
     expect(r.status).toBe(0)
   }, 60_000)
 
-  it('--check fails on one changed value and names the file', () => {
+  const checkWith = (file: string, from: string | RegExp, to: string, ...args: string[]) => {
     cpSync(OUT, tmp, { recursive: true })
-    const f = join(tmp, 'rate-limits.json')
-    const text = readFileSync(f, 'utf8')
-    const changed = text.replace('"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":20', '"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":21')
-    expect(changed).not.toBe(text)
-    writeFileSync(f, changed)
-    const r = script('export.ts', '--check', `--dir=${tmp}`)
+    const text = readFileSync(join(tmp, file), 'utf8')
+    const changed = text.replace(from, to)
+    expect(changed, file).not.toBe(text)
+    writeFileSync(join(tmp, file), changed)
+    return script('export.ts', '--check', `--dir=${tmp}`, ...args)
+  }
+
+  it.each([
+    ['guard.json', '"access-control-max-age": "86400"', '"access-control-max-age": "3600"'],
+    ['http.json', '"value":"www.eno.vn"', '"value":"ww.eno.vn"'],
+    ['errors.json', 'payload_too_large', 'payload_large'],
+  ])('--check fails on a changed rule and names the file: %s', (file, from, to) => {
+    const r = checkWith(file, from, to)
     expect(r.status).toBe(1)
     expect(r.stderr.match(/✗ /g)).toHaveLength(1)
-    expect(r.stderr).toContain('rate-limits.json')
+    expect(r.stderr).toContain(file)
   }, 60_000)
+
+  it.each([
+    ['content-lists.json', /"pageLists": ?\[\s*\[\s*"/, '$&a-page-that-is-gone","'],
+    ['rate-limits.json', '"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":20', '"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":21'],
+  ])('--check names a change of content, or of a limit Rust does not have, and passes; --strict does not: %s', (file, from, to) => {
+    const plain = checkWith(file, from, to)
+    expect(plain.stdout + plain.stderr).toContain(file)
+    expect(plain.status).toBe(0)
+    expect(checkWith(file, from, to, '--strict').status).toBe(1)
+  }, 120_000)
+
+  it('a limit counts as a rule once Rust names its bucket, or when the bucket is only known at run time', () => {
+    const site = (bucket: LimitSite['bucket'], limit: number) => ({ file: 'x.ts', bucket, key: 'ip', limit, window: '1 m', strict: false }) as unknown as LimitSite
+    const sites = (...s: LimitSite[]) => ({ note: '', sites: s })
+    expect(limitDrift(sites(site('a', 1), site('b', 1)), sites(site('a', 2), site('c', 1)), new Set(['a']))).toEqual({ used: ['limit a changed'], unused: ['limit b is gone', 'limit c is new'] })
+    expect(limitDrift(sites(site({ expr: '`x-${n}`' }, 1)), sites(site({ expr: '`x-${n}`' }, 2)), new Set()).used).toHaveLength(1)
+    expect(limitDrift(sites(site('a', 1)), sites(site('a', 1)), new Set(['a']))).toEqual({ used: [], unused: [] })
+    expect(namedInRust().has('x-eno-edge') || namedInRust().size > 50).toBe(true)
+  })
+
+  it('takes page names out of a pattern and leaves its own alternatives', () => {
+    const lists: string[][] = []
+    const names = Array.from({ length: 11 }, (_, i) => `page-${i}`).join('|')
+    expect(takePageLists({ a: `/:p(?:${names})/(?:en|vi)` }, lists)).toEqual({ a: '/:p(?:<page list 0>)/(?:en|vi)' })
+    expect(lists).toEqual([names.split('|')])
+  })
 
   it('has a case for every /.well-known document the app serves', () => {
     const asked = new Set(read<CaseFile>('cases/well-known.json').cases.filter((c) => (c.method ?? 'GET') === 'GET' && c.status === 200).map((c) => c.path))

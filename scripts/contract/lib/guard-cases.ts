@@ -103,7 +103,7 @@ function requests(): Case[] {
     'cdn.eno.vn', 'sb.eno.vn', 'help.eno.vn', 'signin.eno.vn', 'sign-in.eno.vn', 'a.b.eno.vn', 'ab.eno.vn', '1shop.eno.vn', 'sdc_store.eno.vn', 'SDC_Store.ENO.VN:443', 'a_b_c_d.eno.vn', 'my_shop-two.eno.vn', 'x_y.eno.vn', 's_b.eno.vn', 'sign_in.eno.vn', 'a.b_c.eno.vn', 'sdc_store.eno.forum',
     'notreallyeno.vn', 'eno.vn.evil.com', 'localhost:3000', '127.0.0.1:3001']
   for (const host of hosts) for (const [method, path] of [['GET', '/api/listings?limit=1'], ['POST', '/api/listings'], ['GET', '/.well-known/ucp?v=1']]) add(H, method, host, path)
-  for (const host of ['sdc_store.eno.vn', 'cdn.eno.vn', 'www.eno.vn', 'apple.eno.vn']) for (const path of ['//evil.example/api/x', '/api//listings', '/api/%2e%2e/listings', '/api/listings/', '/api/listings,', '/api/t%C3%ACm']) add(H, 'GET', host, path)
+  for (const host of ['sdc_store.eno.vn', 'cdn.eno.vn', 'www.eno.vn', 'apple.eno.vn']) for (const path of ['//evil.example/api/x', '/api//listings', '/api/%2e%2e/listings', '/api/listings/', '/api/listings,', '/api/t%C3%ACm', '/api/:path', '/api/:path*/:path']) add(H, 'GET', host, path)
   for (const host of ['cdn.eno.vn', 'apple.eno.vn', 'ucp.eno.vn', 'sdc_store.eno.vn', 'www.eno.vn']) {
     add(H, 'GET', host, '/api/listings', {}, on)
     add(H, 'GET', host, '/api/listings', EDGE, on)

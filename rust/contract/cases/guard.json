@@ -1,0 +1,20 @@
+{
+ "note": "Answers the guard gives by itself, for any route: the same address on a server that holds no route must give them too. guard-cases.json has the decisions; this file has the whole answer, security headers and all.",
+ "host": "eno.vn",
+ "headers": {"x-eno-edge":"contract-edge-secret"},
+ "bytes": true,
+ "cases": [
+  {"name":"a write from another site","method":"POST","path":"/api/listings","headers":{"origin":"https://evil.example"},"status":403},
+  {"name":"without the edge secret","path":"/api/listings","headers":{"x-eno-edge":"wrong"},"status":403},
+  {"name":"without the edge secret, from the app","path":"/api/listings","headers":{"x-eno-edge":"wrong","origin":"capacitor://localhost"},"status":403},
+  {"name":"the app's preflight","method":"OPTIONS","path":"/api/listings","headers":{"origin":"https://localhost"},"status":204},
+  {"name":"trailing slash, a query to group","path":"/api/geo/?b=%20x&a=1&a=2&c&10=x&2=y","status":308},
+  {"name":"doubled slash","path":"//api//geo?b=%20x","status":308},
+  {"name":"on www, a query to group","path":"/api/geo?b=%20x&a=1&a=2&c&10=x&2=y&~=%27","headers":{"host":"www.eno.vn"},"status":308},
+  {"name":"on an underscore host, a query to group","path":"/api/geo?b=%20x&a=1&a=2&c&10=x&2=y&~=%27","headers":{"host":"sdc_store.eno.vn"},"status":308},
+  {"name":"on an underscore host, from the app","path":"/api/geo","headers":{"host":"sdc_store.eno.vn","origin":"capacitor://localhost"},"status":308},
+  {"name":"on an underscore host that is no shop","path":"/api/geo","headers":{"host":"x_y.eno.vn"},"status":404},
+  {"name":"a site file on a shop host","path":"/.well-known/ucp?b=%20x&a=1&a=2","headers":{"host":"apple.eno.vn"},"status":301},
+  {"name":"a site file on a shop host, HEAD","method":"HEAD","path":"/llms.txt","headers":{"host":"apple.eno.vn"},"status":301}
+ ]
+}

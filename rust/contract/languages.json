@@ -33,7 +33,7 @@
  "folderFamilies": [
   {"source":"^\\/guides(?:\\/[a-z0-9]+(?:-[a-z0-9]+)*)?$","flags":""},
   {"source":"^\\/teach-in-vietnam\\/[a-z0-9]+(?:-[a-z0-9]+)*$","flags":""},
-  {"source":"^\\/(?:vat-refund-phone-vietnam|best-place-to-buy-iphone-vietnam|samsung-galaxy-buying-guide-vietnam|phone-instalments-vietnam|buying-a-used-iphone-vietnam|phones-under-10-million-vietnam|budget-5g-phones-vietnam|best-value-phones-vietnam|chinh-hang-vs-xach-tay-vietnam|iphone-18-vs-iphone-17-vietnam|iphone-vs-samsung-vietnam|foldable-phones-vietnam|esim-vietnam-guide|ipad-buying-guide-vietnam|phone-warranty-repair-vietnam|selling-your-phone-vietnam|iphone-battery-replacement-vietnam|phone-accessories-vietnam)$","flags":""}
+  {"source":"^\\/(?:<page list 2>)$","flags":""}
  ],
  "folderExclude": [{"source":"^\\/help\\/(?!help-)","flags":""}],
  "viPrefixPaths": ["/","/c/furniture-appliances"],

@@ -11,7 +11,7 @@ fail(){ echo "smoke: $*" >&2; docker logs "$NAME" >&2 || true; exit 1; }
 [ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$SHA" ] || fail "the revision label is not $SHA"
 
 docker run -d --name "$NAME" --read-only --cap-drop ALL --security-opt no-new-privileges --memory 1g \
-  -p 127.0.0.1::8080 "$IMAGE" >/dev/null
+  -e EDGE_SECRET=smoke -e NEXT_PUBLIC_APP_REVIEW_GATES= -p 127.0.0.1::8080 "$IMAGE" >/dev/null
 PORT=$(docker port "$NAME" 8080/tcp | sed 's/.*://')
 health=
 for _ in $(seq 1 30); do
@@ -21,7 +21,9 @@ for _ in $(seq 1 30); do
 done
 [ "$health" = healthy ] || fail "the image's own health check says ${health:-nothing}"
 [ "$(curl -fsS -m 5 "http://127.0.0.1:$PORT/readyz")" = "{\"ok\":true,\"sha\":\"$SHA\",\"failing\":[]}" ] || fail "/readyz does not name $SHA"
-[ "$(curl -fsS -m 5 "http://127.0.0.1:$PORT/api/rs/healthz")" = '{"ok":true}' ] || fail "/api/rs/healthz is not the plain answer"
+[ "$(curl -fsS -m 5 -H 'x-eno-edge: smoke' "http://127.0.0.1:$PORT/api/rs/healthz")" = '{"ok":true}' ] || fail "/api/rs/healthz is not the plain answer"
+[ "$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/api/rs/healthz")" = 403 ] || fail "it answers without the edge secret"
+if docker run --rm -e NEXT_PUBLIC_APP_REVIEW_GATES= "$IMAGE" >/dev/null 2>&1; then fail "it starts without EDGE_SECRET"; fi
 docker stop -t 30 "$NAME" >/dev/null
 [ "$(docker inspect --format '{{.State.ExitCode}}' "$NAME")" = 0 ] || fail "it did not stop cleanly on SIGTERM"
 echo "smoke: ok ($(docker image inspect --format '{{.Size}}' "$IMAGE") bytes)"
