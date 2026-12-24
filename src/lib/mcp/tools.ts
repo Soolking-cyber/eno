@@ -85,7 +85,7 @@ const listingItem = z.object({
   price: z.number().describe('The asking price in Vietnamese đồng (VND); for a job, its monthly salary in VND'),
   description: z.string().optional().describe('The listing page\'s text, in the seller\'s words: what it is, its state and what comes with it. Leave it out for no text'),
   district: z.string().optional().describe('Where the item is, as a district or area buyers recognise, e.g. "Thảo Điền, Thủ Đức". A new listing needs it (else `location_required`)'),
-  condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used" (other words kept as written); ignored for a job. Leave it out when it does not apply'),
+  condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used" (other words are kept); ignored for a job. Leave it out when it does not apply'),
   images: z.array(z.string().describe('A public image URL')).optional().describe('Photos as public image URLs, in display order, the cover first; eno copies them. Too few is refused with `photos_min` (a service with none: `photo_required`); leave it out only for a job'),
   external_id: z.string().optional().describe('Your own id for this listing, such as your SKU, echoed back in the results so you can match each row to your system; leave it out if you have none'),
 })
@@ -468,7 +468,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'update_shop',
     title: 'Update shop',
-    description: 'Update this shop\'s profile: the name, bio, location and logo on its page, and the contact phone eno shares with a buyer inside its chat. Use it when the seller asks to rename the shop, rewrite its bio, or change its location, logo or phone.\n\nSend only the fields to change; changes are saved at once, and text longer than the page shows is shortened, not refused. A phone number another shop uses is refused with `phone_taken`, and nothing is changed.\n\nReturns `shop`, the saved profile with get_shop\'s fields.',
+    description: 'Update this shop\'s profile: the name, bio, location and logo on its page, and the contact phone eno shares with a buyer inside its chat. Use it when the seller asks to change any of them.\n\nSend only the fields to change; changes are saved at once, and overlong text is shortened, not refused. A phone number another shop uses is refused with `phone_taken`, and nothing changes.\n\nReturns `shop`, the saved profile with get_shop\'s fields.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ shop: SHOP_OUT.nullable().describe('The saved shop profile after the update, the same fields get_shop returns; null only if it could not be read back, and the change is saved either way') }).describe('The saved shop profile after the update'),
@@ -532,13 +532,13 @@ export const TOOLS: McpTool[] = [
   {
     name: 'create_listing',
     title: 'Create marketplace listing',
-    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job. It is a classified ad: eno takes no payment for it, and buyers contact and pay the shop directly.\n\nGive a category, a title, the price (a job\'s pay goes in `salary_m`) and the district. Photos: most goods and services need 1, vehicles, phones, rentals and property 3 of different angles, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; text longer than the page shows is shortened, not refused. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
+    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job. It is a classified ad: buyers pay the shop directly, never through eno.\n\nGive a category, a title, the price (a job\'s pay goes in `salary_m`) and the district. Photos: most goods and services need 1, vehicles, phones, rentals and property 3 of different angles, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; overlong text is shortened. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ listing: CREATED_OUT }).describe('The new listing\'s id and whether it is public yet'),
     input: listingItem.omit({ external_id: true }).extend({
       // Optional HERE because a job needs none; every other listing still has to send one (checked below).
-      price: z.number().optional().describe('The asking price in VND; needed except for a job, whose pay is `salary_m` (a job sent with only a price has it read as the monthly salary)'),
+      price: z.number().optional().describe('The asking price in VND; needed except for a job, whose pay is `salary_m` (a price sent alone is read as its monthly salary)'),
       negotiable: z.boolean().optional().describe('Whether buyers may send offers below the price (no unless you say yes); services and jobs never take offers'),
       listing_type: z.string().optional().describe('What the listing offers: "sell" or "rent" where the category allows it ("job" or "wanted" in jobs); otherwise the category\'s usual one is used'),
       brand: z.string().optional().describe('The brand, matched to eno\'s brand list even with typos; only for categories with brands'),
@@ -604,7 +604,7 @@ export const TOOLS: McpTool[] = [
     title: 'Update marketplace listing',
     // ⚠️ No aisle named here: tools/list is published to anonymous callers on both editions, and eno.vn's must carry no
     // visa vocabulary (src/app/api/mcp/discovery-auth.test.ts, the licensing pin).
-    description: 'Update one of this shop\'s listings: its title, text, price, district, condition, photos or a job\'s salary.\n\nSend its id and only the fields to change; changes are saved at once. A phone number in the title or contact details in the text are refused, and long text is shortened. A refused edit changes nothing and returns its reason code (e.g. `invalid_price`). It cannot change a subcategory or the licence values, nor the category or status (set_listing_status changes the status).\n\nReturns `held` and `unpublished`, which say when the saved edit is not public yet (`held: true` while the listing waits for eno\'s licence check), and `listing` as it now stands, with get_listing\'s fields.',
+    description: 'Update one of this shop\'s listings: its title, text, price, district, condition, photos or a job\'s salary.\n\nSend its id and only the fields to change; changes are saved at once. A phone number in the title or contact details in the text are refused, and long text is shortened. A refused edit changes nothing and returns its reason code (e.g. `invalid_price`). It cannot change a subcategory or the licence values, nor the category; set_listing_status changes the status.\n\nReturns `held` and `unpublished`, which say when the saved edit is not public yet (`held: true` while the listing waits for eno\'s licence check), and `listing` as it now stands, with get_listing\'s fields.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({
@@ -620,7 +620,7 @@ export const TOOLS: McpTool[] = [
       price: z.number().optional().describe('The new asking price in VND (for a job: its monthly salary in VND). Leave it out to keep the current price'),
       district: z.string().optional().describe('Where the item is, as a district or area. An empty string clears it; leave it out to keep it'),
       condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used". An empty string clears it; leave it out to keep it'),
-      images: z.array(z.string().describe('A public image URL')).optional().describe('Leave it out when the photos are not changing: the current set stays. Send it only to replace the set, as the complete new list of photo URLs in display order (to add one, read get_listing\'s `images` just before and send them plus it)'),
+      images: z.array(z.string().describe('A public image URL')).optional().describe('The complete new photo set, as URLs in display order; it replaces the current photos, so leave it out to keep them. To add one, read get_listing\'s `images` just before and send them plus it'),
       salary_m: z.number().nullable().optional().describe('A job\'s monthly salary in whole millions of VND (25 = 25.000.000 đ); it wins over `price`. Send null to remove it, or leave it out to keep it'),
       apply_by: z.string().optional().describe('A job\'s last day to apply, as in create_listing'),
     }),
@@ -730,7 +730,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'bulk_create_listings',
     title: 'Create listings in bulk',
-    description: 'Create many new listings in one call, one row each (category, title, price in VND, district, optional text, and photos by create_listing\'s rules).\n\nRows are independent: a bad row fails alone, with its reason, under create_listing\'s rules. When the account may not publish at all, nothing is created. A row repeating an active listing of this shop, or an earlier row of the call, fails as a duplicate.\n\nReturns `created` and `failed` counts and `results`, one per row in the order sent: its `row` number, the new `id`, your `external_id` and the `error`, if any. To keep eno matched to your system by your own ids, use sync_catalogue.',
+    description: 'Create many new listings in one call, one row each (category, title, price in VND, district, optional text, photos as in create_listing).\n\nRows are independent: a bad row fails alone, with its reason, under create_listing\'s rules. When the account may not publish at all, nothing is created. A row repeating an active listing of this shop, or an earlier row of the call, fails as a duplicate.\n\nReturns `created` and `failed` counts and `results`, one per row in the order sent: its `row` number, the new `id`, your `external_id` and the `error`, if any. To keep eno matched to your own ids, use sync_catalogue.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({
@@ -762,7 +762,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'sync_catalogue',
     title: 'Sync shop catalogue',
-    description: 'Sync this shop\'s listings with your own catalogue, matched by your external_id: a new external_id creates a listing, a known one updates it in place, and a row\'s status can mark it sold or hidden.\n\nIn mode "full", every active listing whose external_id is missing from this payload is also hidden; listings without an external_id are never touched. Each row follows create_listing\'s rules. When the account may not publish, new rows are refused while edits still apply.\n\nReturns counts of `created`, `updated`, `retired` and `failed` rows; `results`, one per row, with its `external_id`, the listing `id`, the `action` taken and any `error` and `detail`; and `publish_blocked` (its `code` and `message`) when new rows were refused, null otherwise. Not for a one-off post (use create_listing) or new listings without your own ids (use bulk_create_listings).',
+    description: 'Sync this shop\'s listings with your own catalogue, matched by your external_id: a new external_id creates a listing, a known one updates it in place, and a row\'s status can mark it sold or hidden.\n\nIn mode "full", every active listing whose external_id is missing from this payload is also hidden; listings without an external_id are never touched. Each row follows create_listing\'s rules. When the account may not publish, new rows are refused while edits still apply.\n\nReturns counts of `created`, `updated`, `retired` and `failed` rows; `results`, one per row, with its `external_id`, the listing `id`, the `action` taken and any `error` and `detail`; and `publish_blocked` when new rows were refused, null otherwise. Not for a one-off post (use create_listing) or new listings without your own ids (use bulk_create_listings).',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({
@@ -838,7 +838,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'analytics_listings',
     title: 'Get listing analytics by day',
-    description: 'Get the views and leads of each of this shop\'s listings, day by day (the last 30 days unless you set `from` and `to`), with their all-time totals. Returns `range` (`from`, `to`), `listings`, each with its `id`, `external_id`, `title`, `status`, `views_total`, `leads_total` and `daily` figures (`day`, `views`, `leads`), and `next_cursor` for the next page. For the shop\'s overall totals, use analytics_summary.',
+    description: 'Get the views and leads of each of this shop\'s listings, day by day (the last 30 days unless you set `from` and `to`), with their all-time totals. Returns `range`, `listings`, each with its `id`, `external_id`, `title`, `status`, `views_total`, `leads_total` and `daily` figures, and `next_cursor` for the next page. For the shop\'s overall totals, use analytics_summary.',
     scope: 'analytics:read',
     annotations: READ_ONLY,
     output: z.strictObject({
@@ -877,13 +877,13 @@ export const TOOLS: McpTool[] = [
   {
     name: 'register_webhook',
     title: 'Register webhook',
-    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. A shop can have up to 10 webhooks (`limit_reached` after that), and each call registers a new one, even for an address already registered.\n\nConfirm the address and the events with the shop owner before calling: eno sends every matching event to that address, and a delivery once sent cannot be recalled (deleting the webhook only stops later ones).\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and `secret_page`, where the shop owner copies the signing secret that verifies each event; the secret is never given to you. Use list_webhooks to see them all and delete_webhook to remove one.',
+    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. A shop can have up to 10 webhooks (`limit_reached` after that), and each call registers a new one, even for an address already registered.\n\nConfirm the address and the events with the shop owner before calling: eno sends every matching event there, and a sent delivery cannot be recalled.\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and `secret_page`, where the shop owner copies the signing secret that verifies each event; the secret is never given to you. delete_webhook removes one.',
     scope: 'listings:write',
     // destructiveHint true (Manufact policy review 2026-12-01, OpenAI guideline 6.3): deliveries to an outside address cannot be
     // recalled, so this is not a purely additive write; a client asks before calling.
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ webhook: REGISTERED_WEBHOOK_OUT }).describe('The new webhook, and where its owner finds the signing secret'),
-    input: z.object({ url: z.string().describe('Your public HTTPS address that will receive each event as a signed POST'), events: z.array(z.string().describe('An event name')).optional().describe('Which changes to be told about, by event name: listing.created, listing.updated, listing.status_changed (e.g. sold or hidden) or listing.deleted. Leave it out to receive every event') }),
+    input: z.object({ url: z.string().describe('Your public HTTPS address that will receive each event as a signed POST'), events: z.array(z.string().describe('One event name, e.g. "listing.created"')).optional().describe('Which changes to be told about, by event name: listing.created, listing.updated, listing.status_changed (e.g. sold or hidden) or listing.deleted. Leave it out to receive every event') }),
     handler: async (auth, args) => {
       const url = String(args.url || '').trim()
       // `events` is a list of described strings (no enum input): an unknown name is refused here, as /api/v1/webhooks does.

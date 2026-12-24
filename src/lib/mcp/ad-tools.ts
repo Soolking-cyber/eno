@@ -56,7 +56,7 @@ const AD_OUT = z.strictObject({
 })
 
 const STATS_OUT = z.strictObject({
-  id: z.string().describe('The ad\'s id'),
+  id: z.string().describe('The ad\'s id; pass it to get_ad_stats for its reach, costs and hourly figures'),
   listing_id: z.string().nullable().describe('The advertised listing; null for a creative ad'),
   creative_id: z.string().nullable().describe('The ad creative it shows; null for a listing ad'),
   status: AD_STATUS.describe('"active" (running or booked), "pending" or "unknown" (payment sent, not yet confirmed: eno checks it every 10 minutes, so do not pay for it again; one that never settles drops off this list) or "review" (being checked by hand)'),
@@ -316,11 +316,12 @@ export const AD_TOOLS: McpTool[] = [
   },
   {
     name: 'get_ad_stats',
-    title: 'Get ad figures',
-    description: 'One ad\'s live figures: impressions, clicks, CTR, reach, spend, eCPM, eCPC, hourly.\n\nReturns `totals` and `hourly`.',
+    title: 'Get ad performance',
+    // Manufact 2026-12-24: the one-line text scored 78 and the bare id field 75; the shop tools' shape (what, when, Returns) scores 94+.
+    description: 'Read how one of this shop\'s ads is performing, live. Use it when the seller asks about one ad; list_ads compares the latest ones.\n\nReturns the ad\'s `status` and run dates, `totals` (impressions, clicks, CTR, reach, spend, cost per click and per 1,000 impressions) and `hourly` figures.',
     scope: 'analytics:read',
     annotations: READ_ONLY,
-    input: z.object({ ad_id: z.string().describe('The ad\'s id from list_ads') }),
+    input: z.object({ ad_id: z.string().describe('The ad to report on: its id, from list_ads') }),
     output: FIGURES_OUT,
     handler: async (auth, args) => {
       const f = await shopAdFigures(String(args.ad_id || '').trim(), auth.sellerId)
@@ -331,8 +332,8 @@ export const AD_TOOLS: McpTool[] = [
   {
     name: 'list_ads',
     title: 'List this shop\'s ads',
-    // The whole row in one line (Manufact 2026-11-27, description 77 / output 73: it named 6 of the 16 fields it returns).
-    description: 'This shop\'s latest 50 ads, newest first, each with its status, run dates, impressions, clicks, listing views and contacts, and price paid.\n\nReturns `ads`.',
+    // Names what each row holds (Manufact 2026-11-27, description 77 / output 73: it named 6 of the 16 fields it returns).
+    description: 'List this shop\'s ads, newest first (up to 50), with how each is doing. Use it to compare ads or find an ad\'s id; get_ad_stats has one ad\'s reach and hourly figures.\n\nReturns `ads`, each with its `id`, `status`, run dates, `impressions`, `clicks`, `listing_views`, `listing_contacts` and price paid.',
     scope: 'analytics:read',
     annotations: READ_ONLY,
     input: z.object({}),

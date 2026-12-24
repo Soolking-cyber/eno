@@ -525,7 +525,7 @@ export const MESSAGING_TOOLS: McpTool[] = [
     name: 'contact_seller',
     title: 'Message a seller about a listing',
     retired: { offer_amount: OFFER_MOVED, amount: OFFER_MOVED },
-    description: `Message the seller of a listing for the person you act for. Use it when the person wants to ask about a listing found with search_listings; it opens or continues their conversation with that seller about it. To bid on the listing, use make_offer.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`not_available_to_agents\` (a teacher profile, or a listing with no seller to message) and \`rate_limited\` (${AGENT_LIMITS.newThreadsPerDay} new conversations a day).\n\nReturns the \`conversation_id\`, whether it was \`created\` just now, and its \`app_url\`; get_conversation then reads the seller's reply.`,
+    description: `Message the seller of a listing for the person you act for. Use it when the person wants to ask about a listing found with search_listings; it opens or continues their conversation. To bid on the listing, use make_offer.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`not_available_to_agents\` (a teacher profile, or a listing with no seller to message) and \`rate_limited\` (${AGENT_LIMITS.newThreadsPerDay} new conversations a day).\n\nReturns the \`conversation_id\`, whether it was \`created\` just now, and its \`app_url\`; get_conversation then reads the seller's reply.`,
     scope: scopeWrite,
     annotations: SEND,
     input: z.object({
@@ -547,9 +547,9 @@ export const MESSAGING_TOOLS: McpTool[] = [
   },
   {
     name: 'send_message',
-    title: 'Send a message',
+    title: 'Reply in a conversation',
     retired: { offer_amount: OFFER_MOVED, amount: OFFER_MOVED },
-    description: `Reply in a conversation for the person you act for, with a message. Use it to answer the other side or ask a question; for an offer, use make_offer.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.sendsPerDay} messages a day).\n\nReturns the \`message_id\` and the conversation's \`app_url\`.`,
+    description: `Reply in a conversation for the person you act for. Use it to answer the other side or ask them something; for an offer use make_offer, for a first message to a seller contact_seller.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.sendsPerDay} messages a day).\n\nReturns \`message_id\` (get_conversation lists the message under it) and \`app_url\`, the conversation's page to give the person.`,
     scope: scopeWrite,
     annotations: SEND,
     input: z.object({
