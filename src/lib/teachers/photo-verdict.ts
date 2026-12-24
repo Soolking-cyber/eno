@@ -5,6 +5,8 @@ import { listingObjectKey } from '@/lib/listing-image'
 import { kv, rateLimit } from '@/lib/ratelimit'
 import { logError } from '@/lib/log'
 import { getSupabaseAdmin, LISTINGS_BUCKET } from '@/lib/supabase-admin'
+import { getSharp } from '@/lib/sharp-lazy'
+import { photoFocusY, type HeadSpan } from '@/lib/teachers/photo-focus'
 import { checkTeacherPhoto, photoForCheck, type PhotoReason } from '@/lib/teachers/photo-check'
 
 /**
@@ -37,8 +39,9 @@ export const PHOTO_CHECK_BUDGETS = {
 } as const
 export type PhotoCheckBudget = keyof typeof PHOTO_CHECK_BUDGETS
 
-export type PhotoVerdictResult = { ok: true } | { ok: false; reason: PhotoReason }
-type Cached = { ok: true; model: string; at: string } | { ok: false; reason: PhotoReason; model: string; at: string }
+/** `focusY`: the card's crop for this photo (photo-focus.ts); absent when not tall, not found, or cached before 2026-12-25. */
+export type PhotoVerdictResult = { ok: true; focusY?: number } | { ok: false; reason: PhotoReason }
+type Cached = { ok: true; focusY?: number; model: string; at: string } | { ok: false; reason: PhotoReason; model: string; at: string }
 
 export class PhotoCheckUnavailable extends Error {
   status = 503
@@ -67,7 +70,7 @@ export async function cachedPhotoVerdict(objectKey: string): Promise<PhotoVerdic
   try {
     const c = await kv.get<Cached>(cacheKey(objectKey))
     if (!c || typeof c !== 'object') return null
-    return c.ok ? { ok: true } : { ok: false, reason: c.reason }
+    return c.ok ? (typeof c.focusY === 'number' ? { ok: true, focusY: c.focusY } : { ok: true }) : { ok: false, reason: c.reason }
   } catch {
     return null
   }
@@ -117,10 +120,23 @@ export async function teacherPhotoVerdict(profileId: string, url: string, budget
     throw new PhotoCheckUnavailable('model')
   }
   const at = new Date().toISOString()
-  const stored: Cached = answer.verdict.ok ? { ok: true, model: answer.model, at } : { ok: false, reason: answer.verdict.reason, model: answer.model, at }
+  const y = answer.verdict.ok && answer.verdict.head ? await focusOf(jpeg, answer.verdict.head) : null
+  const focus = y === null ? {} : { focusY: y }
+  const stored: Cached = answer.verdict.ok ? { ok: true, ...focus, model: answer.model, at } : { ok: false, reason: answer.verdict.reason, model: answer.model, at }
   // A cache that did not take: the next save checks again.
   await kv.set(cacheKey(objectKey), stored, { ex: CACHE_TTL_S }).catch((e) => logError(e, { op: 'teachers.photo.cache' }))
-  return answer.verdict
+  return answer.verdict.ok ? { ok: true, ...focus } : answer.verdict
+}
+
+/** The crop, from the head's place in the picture that was read. Never throws: a photo without one keeps the fixed cut. */
+async function focusOf(jpeg: Buffer, head: HeadSpan): Promise<number | null> {
+  try {
+    const { width, height } = await (await getSharp())(jpeg).metadata()
+    return photoFocusY(head, width ?? 0, height ?? 0)
+  } catch (e) {
+    logError(e, { op: 'teachers.photo.focus' })
+    return null
+  }
 }
 
 /**

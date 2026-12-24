@@ -29,6 +29,8 @@ import { conditionWhere } from '@/lib/listing-condition'
 import { splitConditionWords, splitIntentWords, type IntentType } from '@/lib/search-synonyms'
 import { provinceWhere, wardWhere } from '@/lib/province-match'
 import { PLACES_KIND_PARAM, RENTAL_PLACES } from '@/lib/rental-places'
+import { paidJobIds } from '@/lib/job-pay-first'
+import { JOB_PAY_PARAM, JOBS_CATEGORY_SLUG } from '@/lib/job-pay-param'
 import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
 
 // Subcategory facet counts are expensive (one multi-LIKE COUNT per subcategory)
@@ -565,6 +567,10 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
   if (homesOnlyView(category, subcategory, searchParams.get(HOMES_ONLY_PARAM.key))) {
     subcategoryFilter = { subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } }
     andFilters.push(subcategoryFilter)
+  }
+  // `pay=stated` on Jobs: only those whose card prints a pay (hub question 80). A fixed clause, like `kind=places`.
+  if (category === JOBS_CATEGORY_SLUG && searchParams.get(JOB_PAY_PARAM.key) === JOB_PAY_PARAM.value) {
+    andFilters.push({ id: { in: await paidJobIds() } })
   }
   const listingType = searchParams.get('type')?.trim()
   if (listingType && listingType !== 'all') {

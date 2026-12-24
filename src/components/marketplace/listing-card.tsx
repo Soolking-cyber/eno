@@ -57,7 +57,7 @@ const Slider = dynamic(() => import('@/components/ui/slider').then((m) => m.Slid
 
 import { quickActionSignIn, stashQuickCompose } from '@/lib/quick-contact'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
-import { teacherProofLine } from '@/lib/teachers/card-proof'
+import { teacherProofLine, teacherSubjectNames } from '@/lib/teachers/card-proof'
 import { openerVoice, quickChatOpener } from '@/lib/teachers/first-message'
 import { isModifiedClick } from '@/lib/plain-click'
 import { warmListing } from '@/lib/warm-listing'
@@ -343,6 +343,10 @@ function ListingCardImpl({
    * nothing to say, or on a payload that predates the key. Never computed for another card, whatever its payload says.
    */
   const proofLine = isTeacher ? teacherProofLine(listing.teacherProof, tr) : null
+  // What they teach, after it (hub question 79). Each piece is a flex item on a one-line box that wraps: a subject that does not fit
+  // whole goes to the hidden second line, so a phone shows one or none and a computer two, with nothing measured.
+  const subjects = isTeacher ? teacherSubjectNames(listing.teacherSubjects, tr) : []
+  const teacherLine = [...(proofLine ? [proofLine] : []), ...subjects.map((s, i) => `${i ? ', ' : proofLine ? ' · ' : ''}${s}`)]
   /**
    * ⚠️ ABBREVIATED ON THE CARD ONLY, AND ONLY FOR THE ONE CITY THAT NEEDS IT. Measured on the feed:
    * below `sm` this row renders just "New · Hồ Chí Minh", which needs 96px and had 67px at 320px
@@ -1135,6 +1139,8 @@ function ListingCardImpl({
                     // One <img> per slide again, so the photo itself is the LCP element and the only thing `slideLoad` holds.
                     // The goods phone card (`look`): multiplied onto its slide's grey tile in light mode only.
                     className={cn('object-cover card-img', isTeacher && 'object-[50%_18%]', tile && 'max-sm:mix-blend-multiply max-sm:dark:mix-blend-normal')}
+                    // Where THIS photo's face is, when the photo check found it (hub question 79, teachers/photo-focus.ts).
+                    style={isTeacher && i === 0 && listing.photoFocusY != null ? { objectPosition: `50% ${listing.photoFocusY}%` } : undefined}
                     quality={60}
                     // Mock/seed images (picsum) are already CDN-sized — bypass the Vercel
                     // optimizer (saves transformations AND removes a failure hop). No-op
@@ -1685,8 +1691,8 @@ function ListingCardImpl({
             read. ⚠️ THE ESCAPE '\u00a0', NEVER A TYPED CHARACTER: an editor that turns it into a plain space leaves the <p>
             holding collapsible whitespace — 0px tall, and the slot is gone (the teacher-order test pins the code point).
             Not inside `titleBlock`: on a teacher card that is the name slot, BEFORE the rate. */}
-        {isTeacher && (proofLine
-          ? <p data-teacher-proof="" className={TEACHER_PROOF}>{proofLine}</p>
+        {isTeacher && (teacherLine.length
+          ? <p data-teacher-proof="" className={TEACHER_PROOF}>{teacherLine.map((t) => <span key={t} className="max-w-full truncate whitespace-pre">{t}</span>)}</p>
           : <p data-teacher-proof-reserve="" aria-hidden className="text-sm">{'\u00a0'}</p>)}
 
         {/* SECONDARY on every card but a teacher's — the one-line title and its hidden full title (`titleBlock`, above

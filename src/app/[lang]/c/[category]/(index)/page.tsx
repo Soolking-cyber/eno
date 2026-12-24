@@ -4,6 +4,9 @@ import { folderPath, hasFolderTwin, liveFolderOf } from '@/lib/lang-pinned'
 import { folderText } from '@/lib/i18n/folder-copy'
 import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { scopedListingWhere } from '@/lib/edition-scope'
+import { paidJobIds, paidJobsFirstHead } from '@/lib/job-pay-first'
+import { JOBS_CATEGORY_SLUG } from '@/lib/job-pay-param'
+import { TeacherCoverLink } from '@/components/marketplace/category-lede'
 import { PLACES_KIND_PARAM, RENTAL_PLACES } from '@/lib/rental-places'
 import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
@@ -324,7 +327,9 @@ export default async function CategoryPage({ params }: Props) {
     // ⛔ `fresh` on /c/teachers (2026-10-15, feed-window.ts WindowOptions.fresh): the window memo is process-local and
     // no purge clears it, so a regeneration right after a teacher purge (an identity decision, a hide) re-baked the old
     // rows into this page's 6h ISR HTML. Every other category keeps the memo.
-    diverseFeedWindow(scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true, fresh: cat.slug === TEACHERS_CATEGORY_SLUG }),
+    // /c/jobs: the jobs that state their pay first, the API's own head (hub question 80, job-pay-first.ts).
+    cat.slug === JOBS_CATEGORY_SLUG ? paidJobsFirstHead(scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true })
+    : diverseFeedWindow(scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true, fresh: cat.slug === TEACHERS_CATEGORY_SLUG }),
     // ⛔ Not the shelves no browse surface links (src/lib/retired-categories.ts — the footer reads the same
     // set): the retired and the empty ones are noindex dead ends.
     db.category.findMany({ where: { NOT: { id: cat.id }, slug: { notIn: [...UNLINKED_CATEGORIES] } }, orderBy: { name: 'asc' } }),
@@ -368,7 +373,7 @@ export default async function CategoryPage({ params }: Props) {
   // ⚡ PAYLOAD (speed plan item 8): /vi embeds no titleI18n (vi renders from titleVi); /en embeds only `en`
   // (translate.ts PAGE_EMBED_LANGS, owner 2026-11-25); MT readers translate client-side. Same as the home + district feeds.
   // Page N ≥ 2 (src/lib/category-pages.ts) is the API's own offset (N−1)×PAGE_SIZE over the same dealt head (feedPageAfterHead).
-  const head = diversifyBySeller(raw, { sharedSeats })
+  const head = cat.slug === JOBS_CATEGORY_SLUG ? raw : diversifyBySeller(raw, { sharedSeats })
   const pageRows = page === 1
     ? head.slice(0, PAGE_SIZE)
     : await feedPageAfterHead(head, scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }, { teachers: true })
@@ -483,6 +488,8 @@ export default async function CategoryPage({ params }: Props) {
    * ⛔ THE LINES FOLLOW THE LIST AT EVERY WIDTH since 2026-12-23 (owner-approved, hub question 62): one server copy.
    */
   const isJobs = cat.slug === TEACHING_JOBS.category
+  // The "Shows pay" chip's count (hub question 80): the ids the order above put first.
+  const paidJobs = isJobs ? (await paidJobIds()).length : 0
   const jobsPhoneHead = isJobs && listings.length > 0
   // The H1's own words (the layout's), aria-hidden: the sr-only H1 is what a screen reader reads.
   const jobsHeading = <p aria-hidden className="text-t-display text-foreground [overflow-wrap:anywhere]"><Bilingual en={cat.name} vi={cat.nameVi || cat.name} /> <Tr text="in Vietnam" /></p>
@@ -600,7 +607,14 @@ export default async function CategoryPage({ params }: Props) {
       {/* N8 (nav audit): a teacher who came looking for WORK is pointed at the jobs, and a teacher browsing
           jobs at the profile form — one line each, above the grid or the empty state (teaching-links.tsx).
           /c/teachers' two lines (`teacherLines`, below): above the grid from sm, after it on a phone (batch 91). */}
-      {teacherLines && (listings.length > 0 ? <div className="max-sm:hidden">{teacherLines}</div> : teacherLines)}
+      {/* From sm the schools' cover door joins them and the three are ONE row (owner-approved 2026-12-25, hub question 79); its phone
+          copy stays in the layout, under the lede. */}
+      {isTeachers && (
+        <div className={cn('sm:mt-2 sm:flex sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:*:mt-0', listings.length > 0 && 'max-sm:hidden')}>
+          <TeacherCoverLink className="text-sm text-muted-foreground max-sm:hidden" />
+          {teacherLines}
+        </div>
+      )}
       {/* /c/jobs (`jobLines`): the teacher's profile line, then the teacher library's hub (teacher visibility plan, 2026-10-18;
           marketplace only — eno.forum 308s the library to eno.vn), then a school's door AFTER the teacher lines, so those stay
           together (teacher visibility plan §4 channel 6; copy approved in the plan, 2026-10-18): "Hiring? Post your job ad", to
@@ -706,10 +720,10 @@ export default async function CategoryPage({ params }: Props) {
               phoneHead={jobsPhoneHead ? {
                 heading: jobsHeading,
                 end: <CategoryFiltersLink slug={cat.slug} query={homesQuery} iconOnly className={cn(PILL_BOX, PILL_REST, 'size-11 justify-center p-0 hover:no-underline')} glyphClassName="size-5" />,
-                subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="phone" /> : undefined,
+                subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="phone" /> : undefined,
               } : undefined}
               // ⛔ /c/jobs from sm: the cities open the strip, the order and Filters end it (owner-approved 2026-12-24, hub question 70).
-              deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="strip" /> : undefined}
+              deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="strip" /> : undefined}
               // ⛔ A goods category's tabs pick a subcategory, the order moves into the sort select (owner, 2026-12-21, hub question 47).
               subcats={subcatTabs(cat.slug, subcatCountRows)}
               sortable={(homes?.total ?? total) > 1}

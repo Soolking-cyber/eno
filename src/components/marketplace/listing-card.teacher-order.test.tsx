@@ -125,7 +125,7 @@ afterEach(() => { cleanup(); titles.shorten = false; reader.lang = 'en' })
 const INFO_CLASS = 'mt-auto flex items-center gap-1.5 pt-0.5 text-t-meta text-muted-foreground lg:text-sm lg:text-body'
 /** A teacher's info line (2026-11-14): the same facts and type, top-aligned — no `mt-auto`, no top padding. */
 const TEACHER_INFO_CLASS = 'flex items-center gap-1.5 text-t-meta text-muted-foreground lg:text-sm lg:text-body pt-0'
-const PROOF_CLASS = 'truncate text-sm text-body'
+const PROOF_CLASS = 'flex h-5 flex-wrap overflow-hidden text-sm text-body'
 const proofOf = (c: HTMLElement) => c.querySelectorAll('[data-teacher-proof]')
 const reserveOf = (c: HTMLElement) => c.querySelectorAll('[data-teacher-proof-reserve]')
 /** The info line: the body's child holding the truncating facts span (the body's last child). */

@@ -105,6 +105,10 @@ export type SerializedListingCard = {
    * teacher will teach or cover).
    */
   teacherProof?: string[]
+  /** A TEACHER card's at most two subject slugs, best first (card-proof.ts `teacherSubjectFacts`), after the proof line. Absent otherwise. */
+  teacherSubjects?: string[]
+  /** A TEACHER card's photo crop: `object-position: 50% <this>%` (teachers/photo-focus.ts). Absent = the fixed cut. */
+  photoFocusY?: number
   /**
    * ⛔ A HOME'S STORED FACTS FOR THE RENTALS CARD'S FACTS LINE (owner-approved 2026-12-20, the 10/10 hub's question 43 —
    * src/lib/home-facts.ts): the bedroom count ('0' a studio), the bathroom count and the floor area, projected by

@@ -52,7 +52,7 @@ describe('serializeListingCard — teacherProof', () => {
   it('⛔ only the slugs leave: the JSON names neither the column nor any other token — where the teacher teaches or covers', () => {
     for (const card of [row(), row({ listingType: 'rent', facetTokens: '|amenity:pool|workIn:quan-go-vap|' })]) {
       const json = JSON.stringify(card)
-      for (const s of ['facetTokens', 'workIn', 'coverArea', 'coverSlot', 'quan-go-vap', 'quan-binh-tan', 'mon-am', 'cover:', 'ielts', 'fulltime', 'amenity', 'pool', '|']) {
+      for (const s of ['facetTokens', 'workIn', 'coverArea', 'coverSlot', 'quan-go-vap', 'quan-binh-tan', 'mon-am', 'cover:', 'general-english', 'fulltime', 'amenity', 'pool', '|']) {
         expect(json, s).not.toContain(s)
       }
     }
@@ -60,5 +60,21 @@ describe('serializeListingCard — teacherProof', () => {
     expect(JSON.stringify(row())).toContain('"teacherProof":["celta","5-10-years"]')
     expect(JSON.stringify(row())).not.toContain('master')
     expect(JSON.stringify(row())).not.toContain('tefl')
+  })
+
+  // Owner-approved 2026-12-25, hub question 79.
+  it('what they teach: at most two subjects, best first; none for the ones everybody teaches', () => {
+    expect(row({ facetTokens: '|subject:phonics|subject:general-english|subject:cambridge|subject:ielts|' }).teacherSubjects).toEqual(['ielts', 'cambridge'])
+    expect(row({ facetTokens: '|subject:general-english|subject:other-language|' })).not.toHaveProperty('teacherSubjects')
+    expect(row({ listingType: 'job' })).not.toHaveProperty('teacherSubjects')
+  })
+
+  it('the photo crop leaves only while the row still shows the photo it was read from', () => {
+    const images = JSON.stringify(['https://x.supabase.co/storage/v1/object/public/listings/u1/a.webp'])
+    const attributes = JSON.stringify({ photoFocus: { of: 'u1/a.webp', y: 12 } })
+    expect(row({ images, attributes }).photoFocusY).toBe(12)
+    expect(row({ images: images.replace('a.webp', 'b.webp'), attributes })).not.toHaveProperty('photoFocusY')
+    expect(row({ images })).not.toHaveProperty('photoFocusY')
+    expect(row({ images, attributes, listingType: 'rent' })).not.toHaveProperty('photoFocusY')
   })
 })

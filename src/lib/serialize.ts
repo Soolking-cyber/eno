@@ -9,7 +9,8 @@ import { categoryDescriptionFor, takesOffers } from './taxonomy'
 import { NEW_LISTING_MS, type SerializedListing, type SerializedListingCard, type SerializedCategory, type CategoryColor } from './types'
 import { storefrontAvatarUrl } from '@/lib/storefront-avatar'
 import { IDENTITY_MARK_NOTICE_VERSION, TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
-import { teacherProofFacts } from '@/lib/teachers/card-proof'
+import { teacherProofFacts, teacherSubjectFacts } from '@/lib/teachers/card-proof'
+import { storedPhotoFocusY } from '@/lib/teachers/photo-focus'
 import { cardHomeFacts } from '@/lib/rental-facts'
 import type { HomeFacts } from '@/lib/home-facts'
 
@@ -295,6 +296,16 @@ function teacherProofEntry(tokens: string | null | undefined): { teacherProof?: 
 }
 
 /**
+ * A teacher card's subjects and photo crop (owner-approved 2026-12-25, hub question 79): at most two subject slugs, best first
+ * (card-proof.ts), and the crop percentage read from the row's own first photo (photo-focus.ts). Absent keys, never the columns.
+ */
+function teacherCardEntry(l: ListingCardRow): { teacherSubjects?: string[]; photoFocusY?: number } {
+  const teacherSubjects = teacherSubjectFacts(l.facetTokens)
+  const y = storedPhotoFocusY(l.attributes, safeParse<string[]>(l.images, [])[0])
+  return { ...(teacherSubjects ? { teacherSubjects } : {}), ...(y !== null ? { photoFocusY: y } : {}) }
+}
+
+/**
  * A home's facts for the rentals card (rental-facts.ts cardHomeFacts): `{ homeFacts }` on a place rental priced in đồng with two of
  * bedrooms, bathrooms and area stored, or `{}` — the identityMark convention: an absent key costs no other card a byte, and the
  * attributes themselves never ship.
@@ -358,7 +369,7 @@ export function serializeListingCard(l: ListingCardRow): SerializedListingCard {
      */
     ...(l.listingType === TEACHER_LISTING_TYPE && l.identityMarkNotice === IDENTITY_MARK_NOTICE_VERSION ? { identityMark: true as const } : {}),
     // The proof line's facts (owner, 2026-11-12, "build 2"): a teacher card's ≤ 2 slugs, or no key — never the tokens.
-    ...(l.listingType === TEACHER_LISTING_TYPE ? teacherProofEntry(l.facetTokens) : {}),
+    ...(l.listingType === TEACHER_LISTING_TYPE ? { ...teacherProofEntry(l.facetTokens), ...teacherCardEntry(l) } : {}),
     // The rentals card's facts line (owner-approved 2026-12-20, hub question 43): a home's ≥ 2 stored facts, or no key.
     ...homeFactsEntry(l),
     currency: l.currency,

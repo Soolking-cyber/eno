@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildFacetTokens } from '@/lib/facet-tokens'
 import { TEACHER_OPTIONS } from '@/lib/teachers/profile'
-import { EXPERIENCE_BAND_PHRASE, NOT_PROOF, PROOF_MAX_CHARS, teacherProofFacts, teacherProofLine } from './card-proof'
+import { EXPERIENCE_BAND_PHRASE, NOT_PROOF, NOT_SUBJECT, PROOF_MAX_CHARS, teacherProofFacts, teacherProofLine, teacherSubjectFacts, teacherSubjectNames } from './card-proof'
 
 /**
  * THE TEACHER CARD'S PROOF LINE (owner, 2026-11-12, "build 2" — round-8 A/B test 4). Pinned here:
@@ -290,5 +290,20 @@ describe('EXPERIENCE_BAND_PHRASE — the profile\'s facts line reads it too', ()
     expect(Object.keys(EXPERIENCE_BAND_PHRASE).sort()).toEqual(TEACHER_OPTIONS.experience.map((o) => o.value).sort())
     expect(EXPERIENCE_BAND_PHRASE['under-1-year']).toEqual({ en: 'Under 1 year teaching', vi: 'Dạy dưới 1 năm' })
     expect(EXPERIENCE_BAND_PHRASE['over-10-years']).toEqual({ en: '10+ years teaching', vi: 'Dạy 10 năm trở lên' })
+  })
+})
+
+describe('what they teach (owner-approved 2026-12-25, hub question 79)', () => {
+  it('every subject of the taxonomy is printable XOR not worth printing', () => {
+    for (const o of TEACHER_OPTIONS.subject) {
+      const printed = teacherSubjectNames([o.value], en).length === 1
+      expect(printed !== (NOT_SUBJECT as readonly string[]).includes(o.value), o.value).toBe(true)
+      expect(teacherSubjectFacts(buildFacetTokens({ subject: o.value })) !== null, `${o.value} (server)`).toBe(printed)
+    }
+  })
+  it('two at most, best first, and only known strings', () => {
+    expect(teacherSubjectFacts(buildFacetTokens({ subject: ['phonics', 'stem', 'ielts'] }))).toEqual(['ielts', 'stem'])
+    expect(teacherSubjectNames(['business-english'], vi)).toEqual(['Thương mại'])
+    for (const shape of ['ielts', null, undefined, 3, ['__proto__', 7]]) expect(teacherSubjectNames(shape, en)).toEqual([])
   })
 })

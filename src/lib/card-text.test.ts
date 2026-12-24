@@ -74,7 +74,8 @@ describe('card-text — one block for the card, the SEO tile and the skeleton', 
     expect(TEACHER_RATE.split(' ')).toEqual(['text-base', 'leading-5.5', 'font-bold', 'sm:leading-5'])
     expect(TEACHER_NO_RATE.split(' ')).toEqual(['text-sm', 'leading-5.5', 'font-normal', 'sm:text-base', 'sm:leading-5', 'sm:font-bold'])
     expect(TEACHER_RATE_UNIT.split(' ')).toEqual(['max-sm:text-t-meta', 'max-sm:font-normal', 'max-sm:text-muted-foreground'])
-    expect(TEACHER_PROOF.split(' ')).toEqual(['truncate', 'text-sm', 'text-body'])
+    // One line of whole pieces: a subject that does not fit wraps out of sight (owner-approved 2026-12-25, hub question 79).
+    expect(TEACHER_PROOF.split(' ')).toEqual(['flex', 'h-5', 'flex-wrap', 'overflow-hidden', 'text-sm', 'text-body'])
     // The text block keeps CARD_BODY's left inset and runs to the photo's right edge on a phone.
     expect(cn(CARD_BODY, TEACHER_BODY).split(' ')).toEqual(expect.arrayContaining(['px-2', 'max-sm:pr-0', 'sm:px-0.5']))
   })

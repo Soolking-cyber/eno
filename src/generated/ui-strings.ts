@@ -3966,6 +3966,7 @@ export const UI_STRINGS: string[] = [
   "Showing…",
   "Shown on your profile",
   "Shows as “Chatted with this seller”",
+  "Shows pay",
   "Sign in",
   "Sign in again",
   "Sign in again to see your listings.",

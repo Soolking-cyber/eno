@@ -25,6 +25,9 @@ describe('photoVerdict', () => {
   })
   it('⛔ an answer that is not the shape asked for is "could not check" (null) — never a refusal', () => {
     expect(photoVerdict(null)).toBeNull()
+    // Where the head is (hub question 79) decides nothing: kept when usable, dropped when not.
+    expect(photoVerdict(facts({ headTop: 10, chin: 40 }))).toEqual({ ok: true, head: { top: 10, chin: 40 } })
+    for (const o of [{ headTop: -1, chin: -1 }, { headTop: 50, chin: 20 }, { headTop: '1', chin: 9 }, { headTop: 10, chin: 140 }]) expect(photoVerdict(facts(o))).toEqual({ ok: true })
     expect(photoVerdict([])).toBeNull()
     expect(photoVerdict({ photograph: 'yes', faceVisible: true, onlyYoungChildren: false })).toBeNull()
     expect(photoVerdict({ photograph: true, faceVisible: true })).toBeNull()
