@@ -101,6 +101,9 @@ export const PARTNER_STRIP: readonly StripPartner[] = [
   { handle: 'housingsaigon', name: 'Housing Saigon', logo: { src: '/partners/housingsaigon.webp', width: 282, height: 96 }, label: { en: 'Homes', vi: 'Nhà ở' }, size: 'wide' },
   // Central Vietnam Realty (owner, 2026-11-23; Đà Nẵng): cvr.com.vn's own /images/icons/logo.svg, rendered and trimmed.
   { handle: 'cvr', name: 'Central Vietnam Realty', logo: { src: '/partners/cvr.webp', width: 89, height: 96 }, label: { en: 'Homes', vi: 'Nhà ở' }, size: 'square' },
+  // Premier Realty (owner, 2026-12-24; homes for sale, src/lib/premier-realty.ts): the gold-and-navy PR mark of premierrealty.vn's
+  // own logo; its name and "Luxury Property Consultant" lines are cut (unreadable at strip height).
+  { handle: 'premierrealty', name: 'Premier Realty', logo: { src: '/partners/premierrealty.webp', width: 104, height: 96 }, label: { en: 'Homes', vi: 'Nhà ở' }, size: 'square' },
   // HAGA Smartech (owner, 2026-11-25; src/lib/haga-partner.ts): repairs and used devices in An Khánh (Thảo Điền). Its own
   // userfile/config/Logo.png, the "HAGA Smartech" wordmark only (the "Smart service, always!" line cut: unreadable at strip height).
   { handle: 'hagasmartech', name: 'HAGA Smartech', logo: { src: '/partners/hagasmartech.webp', width: 1023, height: 96 }, label: { en: 'Repairs', vi: 'Sửa chữa' }, size: 'wide' },

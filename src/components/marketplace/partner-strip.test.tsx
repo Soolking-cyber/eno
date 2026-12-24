@@ -163,7 +163,7 @@ describe('the partner roster', () => {
   it('leaves the visa partner off eno.forum, keeps every marketplace partner on both, and no longer lists GMBR', () => {
     // eno.forum is the same marketplace: the eno-run phone shops show there too (only the visa partner is left off).
     expect(stripPartners(true).map((p) => p.handle)).toEqual(['saigonmoving', 'vinwonders', 'cellphones', 'dienthoaivui', 'hoanghamobile', 'shopdunk',
-      'carbi', 'karplus', 'ankhanhtravel', 'quehuong', 'luathoangphi', 'saigoncribs', 'evisasaigon', 'theextramile', 'saigonscootercentre', 'otoluotsaigon', 'himoto', 'alphahousing', 'housingsaigon', 'cvr', 'hagasmartech', 'jhouse', 'fpttelecom'])
+      'carbi', 'karplus', 'ankhanhtravel', 'quehuong', 'luathoangphi', 'saigoncribs', 'evisasaigon', 'theextramile', 'saigonscootercentre', 'otoluotsaigon', 'himoto', 'alphahousing', 'housingsaigon', 'cvr', 'premierrealty', 'hagasmartech', 'jhouse', 'fpttelecom'])
     expect(PARTNER_STRIP.map((p) => p.handle)).not.toContain('gmbr')
     // Off the strip 2026-12-16 (owner: "hide all goplus listings"): every GoPlus room is hidden.
     expect(PARTNER_STRIP.map((p) => p.handle)).not.toContain('goplus')
