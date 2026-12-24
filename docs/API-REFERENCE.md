@@ -12,6 +12,7 @@ REST API for the eno.vn marketplace. All routes live under `/api`. Unless noted,
 | `business` | Signed-in with a **business-tier** Seller storefront. | **owner-scoped** |
 | `admin` | Platform admin only. | **owner-scoped** (privileged) |
 | `cron-bearer` | `Authorization: Bearer CRON_SECRET`, timing-safe compare. Cloud Scheduler only. | **server-to-server** |
+| `internal` | `x-eno-internal: ENO_INTERNAL_SECRET`, timing-safe compare, and never through the public proxy. The Rust service only. | **server-to-server** |
 | `supabase-hmac` | Standard-Webhooks HMAC signature from Supabase auth hook. | **server-to-server** |
 | `basic-auth` | HTTP Basic (feed user/password). Open until creds configured. | **server-to-server** |
 
@@ -303,6 +304,22 @@ Both cron routes are **server-to-server**, `cron-bearer` auth (`Authorization: B
 - **Rate limit:** none
 - **Purpose:** Cloud Scheduler — for each notify-on saved search, alert on new matches since `lastNotifiedAt` (notif + push).
 - **Response:** `{ ok, searches, notified, pushed }`; 401
+
+---
+
+## Internal (the Rust service only)
+
+`internal` auth, **EDGE-PIN EXEMPT**, `Cache-Control: private, no-store` on every answer. Invalid auth → 401. A public request is refused even with the right secret.
+
+### `POST /api/internal/purge`
+- **Body:** `{ paths?: string[], patterns?: { path, type }[], tags?: string[] }`: public paths without language or query, the patterns in `PURGE_PATTERNS`, the tags `browse-home` and `c-paged:<category>`.
+- **Purpose:** refresh the cached pages after a write, through `revalidatePublicPath`. Call it after the commit; repeating it is harmless.
+- **Response:** `{ purged }`, the entries purged, not the pages found; 400 (one bad entry refuses the whole call and nothing was purged: a fault in the caller, log it, never retry it unchanged), 401, 413
+
+### `POST /api/internal/session`
+- **Headers:** the visitor's `Cookie` as received; `x-eno-visitor-ip` (required).
+- **Purpose:** refresh the session if needed, create the profile if missing, keep the sign-in record.
+- **Response:** `{ userId }`, null when signed out; 400, 401, 503 `session_unavailable` (retry). Pass on every `Set-Cookie`, whatever the status. Wait at least 35 seconds: a refresh is retried for up to 30 while the auth server is down.
 
 ---
 

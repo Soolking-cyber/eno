@@ -87,8 +87,11 @@ function paused(e: unknown, op: string): void {
   logError(e, { op })
 }
 
-/** Called with the claims of every locally verified request. One Set lookup for a session already written. */
-export async function noteSession(claims: Claims): Promise<void> {
+/**
+ * Called with the claims of every locally verified request. One Set lookup for a session already written.
+ * `address`: the visitor's, when the caller knows it from elsewhere than this request's headers (api/internal/session).
+ */
+export async function noteSession(claims: Claims, address?: string): Promise<void> {
   if (!on() || Date.now() < pausedUntil) return
   const s = sessionOf(claims)
   if (!s || noted.has(s.sessionId)) return
@@ -97,7 +100,7 @@ export async function noteSession(claims: Claims): Promise<void> {
   noted.add(s.sessionId)
   try {
     // ⛔ READ HERE, NOT INSIDE after(): headers() throws there when the caller is a page render.
-    const ip = addressOf(await headers())
+    const ip = address ?? addressOf(await headers())
     if (!ip) { noted.delete(s.sessionId); return } // no address, nothing this table adds: the next request may have one
     after(async () => {
       try { await insertSignIn(prismaSql, s, ip) } catch (e) { noted.delete(s.sessionId); paused(e, 'sign-in-record.signIn') }
