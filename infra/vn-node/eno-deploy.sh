@@ -562,6 +562,8 @@ fi
 if [ "$ROLLBACK" = 1 ] && [ -n "$ONLY_IF" ] && { [ -f /opt/eno/deploy-incomplete ] || [ "$(cat /opt/eno/last-deployed-sha 2>/dev/null)" != "$ONLY_IF" ]; }; then
   bad "$ONLY_IF is not the deployed commit any more — nothing rolled back"; exit 3
 fi
+# A deploy waiting for CI (step 2c) reads this and stops. Never a reason not to roll back.
+[ "$ROLLBACK" = 1 ] && { echo "$$ $RANDOM$RANDOM" > /opt/eno/rollback-asked || warn "stop any deploy that is waiting for CI by hand"; }
 if [ "$ROLLBACK" = 1 ]; then restore; exit $?; fi
 
 # ⛔ NOTHING PUBLIC MAY STILL ROUTE TO THE RETIRED SERVICES CONTAINER (commit gate, 2026-11-26). It is no longer rebuilt, so a
@@ -694,9 +696,38 @@ override(){
     || { bad "could not write /opt/eno/deploy-overrides.log — an override that is not on record does not count"; return 1; }
   warn "gate '$1' OVERRIDDEN: $OVERRIDE (recorded in /opt/eno/deploy-overrides.log)"
 }
-CI_POLLS=16; [ -n "${OVERRIDE// /}" ] && CI_POLLS=1   # an emergency looks once and does not wait
-if /usr/bin/python3 -I -B "$GATES/eno-deploy-ci.py" --sha="$(git rev-parse HEAD)" --polls="$CI_POLLS"; then ok "CI is green"
-else bad "CI is not green for this commit — nothing built, users unaffected."; override ci || exit 1; fi
+ci(){ /usr/bin/python3 -I -B "$GATES/eno-deploy-ci.py" --sha="$HEAD_SHA" --polls="$1"; }   # 0 green, 1 no, 2 not known yet
+rollback_asked(){ cat /opt/eno/rollback-asked 2>/dev/null; }
+serving(){ cat /opt/eno/last-deployed-sha; docker inspect -f '{{.Id}}' eno-vn-app; [ ! -e /opt/eno/deploy-incomplete ] || echo incomplete; }
+# ⛔ THE WAIT DOES NOT HOLD THE DEPLOY LOCK, or a --rollback would be refused for a quarter of an hour. Nothing is pinned or built
+# yet. Everything the steps above decided on is compared once the lock is back; a difference stops this deploy, it never adapts.
+wait_for_ci(){
+  local asked was
+  asked=$(rollback_asked); was=$(serving 2>&1)
+  warn "CI has not finished: waiting up to 15 minutes WITHOUT the deploy lock, so a --rollback can start at once"
+  exec 9>&-
+  ci 16 || { bad "CI is not green for this commit — nothing built, users unaffected."; return 1; }
+  exec 9>"$LOCK" || { bad "cannot open $LOCK"; return 1; }
+  # 10 s: the nightly docker prune tries this lock for a moment.
+  flock -w 10 9 || { bad "another deploy or a rollback started during the wait — this deploy stops, nothing built"; return 1; }
+  [ "$(rollback_asked)" = "$asked" ] || { bad "a rollback was run during the wait — not deploying over it. Deploy again once you know why it was needed."; return 1; }
+  if [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ] || [ -n "$(git status --porcelain)" ]; then
+    bad "the checkout moved or was edited during the wait (approved: ${HEAD_SHA:0:9}, now: $(git rev-parse --short HEAD)) — nothing built, deploy again"; return 1
+  fi
+  [ "$(serving 2>&1)" = "$was" ] || { bad "another version went live during the wait — nothing built, deploy again if this commit is still wanted"; return 1; }
+  # The wait can cross midnight, and this gate is about today's date.
+  bash "$APP/infra/vn-node/legal-amendment-gate.sh" "$APP" "$LAST" || return 1
+  ci 1 || { bad "a last look did not confirm that CI is green — nothing built, deploy again"; return 1; }
+}
+HEAD_SHA=$(git rev-parse HEAD)
+ci 1; CI_SAYS=$?
+if [ "$CI_SAYS" = 2 ] && [ -z "${OVERRIDE// /}" ]; then   # an emergency looks once and does not wait
+  wait_for_ci || exit 1
+  ok "CI is green"
+elif [ "$CI_SAYS" = 0 ]; then ok "CI is green"
+else
+  bad "CI is not green for this commit — nothing built, users unaffected."; override ci || exit 1
+fi
 # ⛔ THE SWAP CUTS affiliate-crawl, which calls the app from 21:31 UTC (04:31 in Vietnam) to about 22:00. In UTC, like its
 # timer. Here from 21:15, because the swap comes some ten minutes later; asked again before step 6b. A rollback never waits.
 crawl_window(){   # $1 = closed from (HHMM, UTC)
@@ -707,11 +738,12 @@ crawl_window(){   # $1 = closed from (HHMM, UTC)
 }
 crawl_window 2115 || exit 1
 # What the older version must not come back over by itself: the watch then only reports.
-changed(){ local f; f=$(git diff --name-only "$LAST" HEAD -- "$@" 2>/dev/null) || return 0; [ -n "$f" ]; }   # unreadable = changed
+changed(){ local f; f=$(git --icase-pathspecs diff --name-only "$LAST" HEAD -- "$@" 2>/dev/null) || return 0; [ -n "$f" ]; }   # unreadable = changed
 KEEP=""
 # Broad on purpose: a needless email costs less than legal text or a licence rule going back unseen.
 changed src/lib/compliance src/generated/vi-overrides.ts '*licen[cs]e*' '*visa*' '*itinerary*' '*edition*' '*taxonomy*' '*sitemap*' '*feed*' \
-  '*/terms/*' '*/regulations/*' '*/returns/*' '*/prohibited/*' '*/privacy/*' '*/legal/*' && KEEP="a change to legal rules or dates"
+  '*paypal*' '*payment*' '*checkout*' \
+  '*/terms/*' '*/regulations/*' '*/returns/*' '*/prohibited/*' '*/privacy/*' '*/legal/*' && KEEP="a change in files that may carry legal or payment rules"
 changed prisma supabase '*-ddl.*' '*.sql' '*migration*' '*migrate*' && KEEP="a database change"
 /usr/bin/python3 -I -B "$GATES/eno-deploy-watch.py" baseline || warn "no numbers from before the deploy: the watch after it can only report"
 

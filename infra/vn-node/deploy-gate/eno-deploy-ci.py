@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 eno · may this commit be deployed? Exit 0 only when the CI run of a push to main is finished and successful for exactly this
-commit; 1 for everything else (red, missing, still running after the wait, unreadable). Called by eno-deploy.sh, step 2c.
+commit; 1 = no; 2 = not known yet at the last look (still running, not there yet, one lost answer), which is not a yes either.
+Called by eno-deploy.sh, step 2c.
 
   eno-deploy-ci.py --sha=<full sha> [--polls=N]      one look a minute, N looks at most
 
 The repository is public, so GitHub is read WITHOUT a login: there is no secret here. That allows 60 reads an hour for this
-server's address; a full wait uses 16. "Could not read" is never "green".
+server's address; one deploy uses 18 at most. "Could not read" is never "green".
 """
 import argparse
 import json
@@ -87,9 +88,11 @@ def main(argv):
         missing = missing + 1 if verdict == "missing" else 0
         bad = bad + 1 if verdict == "unreadable" else 0
         if verdict in ("red", "limited") or missing >= MISSING_LOOKS or bad >= BAD_LOOKS:
-            break
-    print(WHAT_TO_DO[verdict])
-    return 1
+            print(WHAT_TO_DO[verdict])
+            return 1
+    if a.polls > 1:
+        print(WHAT_TO_DO[verdict])
+    return 2
 
 
 if __name__ == "__main__":

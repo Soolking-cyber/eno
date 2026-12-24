@@ -173,8 +173,10 @@ def why_not_roll_back(kind, base, keep, setting_on, busy, older):
         out.append(f"this deploy came with {keep}, so going back to the older version needs a decision")
     if busy:
         out.append("another deploy is running right now")
-    if not older:
-        out.append("the version from before this deploy is not on the server, or that could not be read (a later deploy that began and stopped replaces it)")
+    if older is None:
+        out.append("it could not be read whether the version from before this deploy is still on the server")
+    elif not older:
+        out.append("the version from before this deploy is not on the server any more (a later deploy that began and stopped replaces it)")
     if not base:
         out.append("there are no numbers from before the deploy to compare with")
     elif kind == "health" and not base["healthy"]:
@@ -279,11 +281,13 @@ def deploy_running():
 
 
 def older_kept():
-    """Is :prev another image than the one serving? eno-deploy.sh pins it from the running container before every build, so a
+    """Is :prev another image than the one serving? None = could not be read. eno-deploy.sh pins it from the running container before every build, so a
     deploy that began after this one and stopped before its swap leaves :prev = the version being watched."""
     a, prev, _ = run("docker", "image", "inspect", "-f", "{{.Id}}", "eno-vn:prev")
     b, now, _ = run("docker", "inspect", "-f", "{{.Image}}", CONTAINER)
-    return a == 0 and b == 0 and bool(prev.strip()) and prev.strip() != now.strip()
+    if a == 1 and b == 0:   # docker answered: there is no such image
+        return False
+    return prev.strip() != now.strip() if a == 0 and b == 0 else None
 
 
 def regression(first, base, start, now, state):
@@ -359,7 +363,9 @@ def watch(a):
 
     kind, what = found
     print(f"deploy-watch: REGRESSION ({kind}): {what}", flush=True)
-    against = why_not_roll_back(kind, base, a.keep, read(SETTING) == "on", deploy_running(), older_kept())
+    busy = deploy_running()
+    older = older_kept()   # after the lock: a deploy that pins :prev in between is then seen
+    against = why_not_roll_back(kind, base, a.keep, read(SETTING) == "on", busy, older)
     code = None if against else roll_back(a.sha)
     if code == 3:
         print("deploy-watch: another deploy took over; stopping")
@@ -371,8 +377,11 @@ def watch(a):
     lines.append("")
     if against:
         subject = f"{name}: problem, NOT rolled back"
+        # Without an older image the script's rollback would start the same version again.
+        advice = ("decide whether to roll back (eno-deploy.sh --rollback)" if older is not False
+                  else "fix it with a new deploy: the server has no older version to go back to, unless one is built from an earlier commit")
         lines += ["It was not rolled back: " + "; ".join(against) + ".", "", "What to do: paste this to Claude:",
-                  f"  The eno.vn deploy {a.sha[:9]} made the site worse. Look at it now and decide whether to roll back (eno-deploy.sh --rollback)."]
+                  f"  The eno.vn deploy {a.sha[:9]} made the site worse. Look at it now and {advice}."]
     elif code == 0:
         subject = f"{name}: problem, rolled back"
         lines += ["The version from before the deploy is serving again.", "The new code is still on main, so the next deploy brings it back.", "",

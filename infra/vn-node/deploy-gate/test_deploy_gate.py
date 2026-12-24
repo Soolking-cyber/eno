@@ -30,7 +30,14 @@ has(){ case " $ARGS " in *"$1"*) return 0;; esac; return 1; }
 ARGS="$*"
 html(){ printf '<html lang="%s"> %s __next_f "%s","d",["listings","privacy"]' "$1" BUILDNEW "$2"; }
 case "$name" in
-  flock|sleep|ss) exit 0 ;;
+  sleep|ss) exit 0 ;;
+  flock) # the real thing on the caller's descriptor; -w waits 2 s here
+    [ "$1" = -w ] && tries=20 || tries=1
+    exec "$PY" -I -c 'import fcntl, sys, time
+for i in range(int(sys.argv[1])):
+    try: fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB); sys.exit(0)
+    except BlockingIOError: time.sleep(0.1)
+sys.exit(1)' "$tries" ;;
   nginx) echo "server {}" ;;
   timeout) while case "$1" in --*) true;; [0-9]*) true;; *) false;; esac; do shift; done; "$@" ;;
   mktemp) n="$SBX/tmp/m.$$.$RANDOM$RANDOM"; : > "$n"; echo "$n" ;;
@@ -48,8 +55,9 @@ case "$name" in
     case "$ARGS" in
       *RestartCount*) cat "$SBX/container" ;;
       logs*) cat "$SBX/app-log" >&2 ;;
+      "inspect -f {{.Id}} eno-vn-app") cat "$SBX/container-id" 2>/dev/null || echo c1 ;;
       *"{{.Image}}"*) echo sha256:0123456789abcdef ;;
-      "image inspect -f"*) cat "$SBX/prev-image" ;;
+      "image inspect -f"*) cat "$SBX/prev-image" 2>/dev/null || exit "$(cat "$SBX/prev-code")" ;;
       *"{{.Name}}"*) echo /eno-vn-app ;;
       *project*) echo app ;;
       *StartedAt*) echo 2026-12-01T00:00:00Z ;;
@@ -71,6 +79,8 @@ case "$name" in
     [ "$clean" = / ] && [ -f "$SBX/probe-fails" ] && code=500
     case "$url" in
       *api.github.com*) n=$(($(cat "$SBX/ci-n" 2>/dev/null || echo 0)+1)); echo $n > "$SBX/ci-n"
+        [ -f "$SBX/ci-hold" ] && { cat "$SBX/ci-hold"; exit 0; }
+        [ -f "$SBX/during.$n" ] && bash "$SBX/during.$n" >> "$SBX/during.out" 2>&1
         [ -f "$SBX/ci.$n" ] || { while [ ! -f "$SBX/ci.$n" ]; do n=$((n-1)); [ $n -gt 0 ] || exit 7; done; }; cat "$SBX/ci.$n" ;;
       *api.cloudflare.com*) echo '{"success": true}' ;;
       *:3001/api/v1/status) cat "$SBX/health" ;;
@@ -181,7 +191,7 @@ class Box:
         self.put("log/eno-vn.access.log", text)
 
     def env(self, **more):
-        return {"PATH": f"{self.dir}/bin:{os.environ['PATH']}", "HOME": str(self.dir), "SBX": str(self.dir), "ENO_CI_POLL_S": "0", "GIT_CONFIG_NOSYSTEM": "1", **more}
+        return {"PATH": f"{self.dir}/bin:{os.environ['PATH']}", "HOME": str(self.dir), "SBX": str(self.dir), "PY": sys.executable, "ENO_CI_POLL_S": "0", "GIT_CONFIG_NOSYSTEM": "1", **more}
 
     def deploy(self, *args, **env):
         self.put("uptime", "2000.0 1.0\n")
@@ -276,13 +286,79 @@ class Gate(Case):
         b.ci(200, [run_of(b.sha, status="in_progress", conclusion=None)])
         b.ci(200, [run_of(b.sha)], look=4)
         self.assertEqual(b.deploy(), 0, b.out)
-        self.assertEqual(sum("api.github.com" in c for c in b.calls()), 4)
+        self.assertEqual(sum("api.github.com" in c for c in b.calls()), 5)   # the last one with the lock back
 
     def test_pending_for_ever(self):
         b = self.box()
         b.ci(200, [run_of(b.sha, status="queued", conclusion=None)])
         self.refused(b, "still running")
-        self.assertEqual(sum("api.github.com" in c for c in b.calls()), 16)
+        self.assertEqual(sum("api.github.com" in c for c in b.calls()), 17)
+
+    def waiting(self, during):
+        """CI is running at the first look; `during` happens at the second, inside the wait; CI is green from then on."""
+        b = self.box()
+        b.ci(200, [run_of(b.sha, status="in_progress", conclusion=None)])
+        b.ci(200, [run_of(b.sha)], look=2)
+        script = b.dir / "opt/eno/app/infra/vn-node/eno-deploy.sh"
+        env = " ".join(f"{k}='{v}'" for k, v in b.env().items())
+        b.put("during.2", during.format(app=b.dir / "opt/eno/app", origin=b.dir / "origin", again=f"env -i {env} bash {script}", sbx=b.dir, state=b.dir / "opt/eno"))
+        return b
+
+    def test_rollback_during_the_wait(self):
+        b = self.waiting("{again} --rollback; echo rollback-exit=$?")
+        self.assertEqual(b.deploy(), 1, b.out)
+        during = (b.dir / "during.out").read_text()
+        self.assertIn("rollback-exit=0", during)
+        self.assertIn("rolled back and serving", during)
+        self.assertIn("a rollback was run during the wait", b.out)
+        self.assertFalse(b.built())
+        self.assertEqual(sum("up -d --force-recreate eno-vn" in c for c in b.calls()), 1, "the rollback's own swap only")
+
+    def test_rollback_still_running_when_ci_turns_green(self):
+        # Holds the lock past the wait for it, as a rollback in its probe does.
+        b = self.waiting("\"$PY\" -c 'import fcntl,sys,time; f=open(sys.argv[1],\"w\"); fcntl.flock(f,2); open(sys.argv[2],\"w\"); time.sleep(20)' "
+                         "{sbx}/run/eno-deploy.lock {sbx}/held > /dev/null 2>&1 &\nwhile [ ! -f {sbx}/held ]; do /bin/sleep 0.1; done")
+        self.assertEqual(b.deploy(), 1, b.out)
+        self.assertIn("another deploy or a rollback started during the wait", b.out)
+        self.assertFalse(b.built())
+
+    def test_the_checkout_moves_during_the_wait(self):
+        b = self.waiting("cd {origin} && echo x > src/new.ts && git add -A && git -c user.name=t -c user.email=t@t commit -qm three && git -C {app} pull -q --ff-only")
+        self.assertEqual(b.deploy(), 1, b.out)
+        self.assertIn("the checkout moved or was edited during the wait", b.out)
+        self.assertFalse(b.built())
+
+    def test_other_changes_during_the_wait(self):
+        for during, say in (("echo {{}} > /dev/null; echo ffff > {state}/last-deployed-sha", "another version went live"),
+                            ("echo 'c2 running 0 x' > {sbx}/container-id", "another version went live"), ("touch {state}/deploy-incomplete", "another version went live"),
+                            ("cp {sbx}/ci.1 {sbx}/ci.3", "did not confirm that CI is green")):
+            with self.subTest(during=during):
+                b = self.waiting(during)
+                self.assertEqual(b.deploy(), 1, b.out)
+                self.assertIn(say, b.out)
+                self.assertFalse(b.built())
+
+    def test_two_deploys_waiting_at_once(self):
+        b = self.box()
+        b.ci(200, [run_of(b.sha)])
+        b.put("ci-hold", json.dumps({"workflow_runs": [run_of(b.sha, status="in_progress", conclusion=None)]}) + "\n200")
+        b.put("uptime", "2000.0 1.0\n")
+        runs = []
+        for name in ("a", "b"):
+            out = open(b.dir / f"out.{name}", "w")
+            self.addCleanup(out.close)
+            runs.append(subprocess.Popen(["bash", str(b.dir / "opt/eno/app/infra/vn-node/eno-deploy.sh")], cwd=b.dir, env=b.env(ENO_CI_POLL_S="3"),
+                                         stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT))
+            until = time.time() + 40
+            while "WITHOUT the deploy lock" not in (b.dir / f"out.{name}").read_text() and time.time() < until:
+                time.sleep(0.1)
+        (b.dir / "ci-hold").unlink()
+        codes = sorted(r.wait(120) for r in runs)
+        said = "".join((b.dir / f"out.{n}").read_text() for n in "ab")
+        self.assertEqual(said.count("WITHOUT the deploy lock"), 2, said)
+        self.assertEqual(codes, [0, 1], said)
+        self.assertEqual(sum(c.startswith("eno-build ") for c in b.calls()), 1)
+        self.assertRegex(said, "started during the wait|went live during the wait")
 
     def test_missing(self):
         b = self.box()
@@ -386,6 +462,7 @@ class Watch(Case):
                 (subject, text), = b.mail()
                 self.assertIn("NOT rolled back", subject)
                 self.assertIn("automatic rollback is switched off", text)
+                self.assertIn("(eno-deploy.sh --rollback)", text)
                 self.assertIn("/api/listings (60)", text)
                 self.assertNotIn("private", text)
                 self.assertFalse(b.rolled_back())
@@ -401,14 +478,14 @@ class Watch(Case):
 
     def test_database_or_legal_change_is_never_rolled_back(self):
         for path in ("prisma/schema.prisma", "supabase/migrations/1.sql", "scripts/x-ddl.mjs", "scripts/sql/y.sql", "src/lib/compliance/legal-amendment.ts",
-                     "src/app/api/cron/licence-holds/route.ts", "src/app/[lang]/terms/page.tsx"):
+                     "src/app/api/cron/licence-holds/route.ts", "src/app/[lang]/terms/page.tsx", "src/components/PayPalButton.tsx", "src/app/api/payments/route.ts", "src/lib/checkout-x.ts"):
             with self.subTest(path=path):
                 b = self.box(change=path)
                 self.assertEqual(b.deploy(SCHEMA_OK=b.sha), 0, b.out)   # the real one: it decides what a database change is
                 (b.dir / "opt/eno/deploy-auto-rollback").write_text("on")
                 self.assertEqual(self.spike(b), 1, b.out)
                 self.assertFalse(b.rolled_back())
-                self.assertIn("legal rules" if path.startswith("src/") else "database change", b.mail()[0][1])
+                self.assertIn("legal or payment" if path.startswith("src/") else "database change", b.mail()[0][1])
 
     def test_restart_loop(self):
         for later in ("running 3", "restarting 1"):   # up between two crashes, and caught while down
@@ -460,6 +537,20 @@ class Watch(Case):
         self.assertEqual(b.watch(), 1, b.out)
         self.assertFalse(b.rolled_back())
         self.assertIn("is not on the server", b.mail()[0][1])
+        self.assertNotIn("--rollback", b.mail()[0][1])
+        self.assertIn("no older version to go back to", b.mail()[0][1])
+
+    def test_no_older_image_and_not_readable_are_told_apart(self):
+        for code, say, offers in ("1", "is not on the server any more", False), ("125", "it could not be read whether", True):
+            with self.subTest(code=code):
+                b = self.deployed()
+                b.put("health", "503")
+                (b.dir / "prev-image").unlink()
+                b.put("prev-code", code)
+                self.assertEqual(b.watch(), 1, b.out)
+                self.assertFalse(b.rolled_back())
+                self.assertIn(say, b.mail()[0][1])
+                self.assertEqual("--rollback" in b.mail()[0][1], offers)
 
     def test_a_short_baseline_only_reports(self):
         b = self.box()
