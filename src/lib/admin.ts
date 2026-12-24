@@ -137,6 +137,13 @@ const TOKEN_REFUSED_STATUSES = new Set([401, 403])
  */
 const SESSION_GONE_CODES = new Set(['session_not_found', 'session_expired', 'bad_jwt', 'refresh_token_not_found', 'user_not_found', 'no_authorization'])
 
+/** getUser() found nobody: is that the auth server's answer (true), or could it not be asked (false)? */
+export function sessionRefused(error: unknown): boolean {
+  if (!error || isAuthSessionMissingError(error)) return true
+  return isAuthApiError(error) &&
+    (TOKEN_REFUSED_STATUSES.has(error.status) || (!!error.code && SESSION_GONE_CODES.has(error.code)))
+}
+
 /**
  * WHY `getCurrentProfile()` CAME BACK NULL — the one distinction it discards (it ignores getUser()'s error).
  *   · 'none'        — there is no session to resolve: no cookie / bearer at all, or the auth server REFUSED
@@ -156,10 +163,7 @@ export async function missingProfileReason(): Promise<'none' | 'unavailable'> {
     const supabase = await createSupabaseServer()
     const { data, error } = await supabase.auth.getUser(await bearerToken())
     if (data.user) return 'unavailable' // the first look's miss was transient: retrying will work
-    if (!error || isAuthSessionMissingError(error)) return 'none'
-    const refused = isAuthApiError(error) &&
-      (TOKEN_REFUSED_STATUSES.has(error.status) || (!!error.code && SESSION_GONE_CODES.has(error.code)))
-    return refused ? 'none' : 'unavailable'
+    return sessionRefused(error) ? 'none' : 'unavailable'
   } catch {
     return 'unavailable'
   }

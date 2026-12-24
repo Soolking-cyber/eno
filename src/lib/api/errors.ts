@@ -80,6 +80,7 @@ export type SharedApiErrorCode =
   | 'forum_schema_not_ready'            // 3
   | 'invalid'                           // 3
   | 'invalid_status_transition'         // 3
+  | 'session_unavailable'               // /api/internal/session: the auth server could not be asked (503, retry)
   | 'missing_tokens'                    // /api/auth/native-session: an access token without its refresh token
   | 'missing_fields'                    // 3
   | 'shop_unavailable'                  // 3
@@ -755,6 +756,7 @@ const ALL = [
   'session_live',
   'session_not_found',
   'session_over',
+  'session_unavailable',
   'speech_unavailable',
   'stt_keys_spent',
   'teacher_profile_required',

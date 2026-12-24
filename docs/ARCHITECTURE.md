@@ -950,6 +950,7 @@ There is no committed secret: `.env` and all `.env*.local` / `.env.production` /
 **Edge ingress + cron auth** (see dedicated sections below)
 - `EDGE_SECRET` — shared secret for the Cloudflare→origin header pin (`src/middleware.ts:17`). No-op until set.
 - `CRON_SECRET` — Bearer token guarding `/api/cron/*`; Cloud Scheduler attaches `Authorization: Bearer $CRON_SECRET`. Verified with `timingSafeEqual` (`src/app/api/cron/daily-reminders/route.ts:19,32`; same in `saved-search-alerts`).
+- `ENO_INTERNAL_SECRET` — opens `/api/internal/purge` and `/api/internal/session` to the Rust service on the same machine, sent as `x-eno-internal`. 32 characters or more; unset means both refuse every call. The same value in both containers, and no other use (`src/lib/api/internal-caller.ts`).
 
 **Rate limiting — Supabase Postgres**
 - ~~`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`~~ — **removed 2026-07-20.** The limiter is Postgres and needs no extra credentials. The historical dual-name acceptance (`KV_REST_API_URL` / `KV_REST_API_TOKEN` (the names a KV/Marketplace integration formerly injected) — this dual-name acceptance existed specifically to avoid the "added the store but limiting still off" name-mismatch trap (`src/lib/ratelimit.ts:15-16`).
@@ -1007,6 +1008,8 @@ Three server-to-server routes are **exempt** because they legitimately hit the o
 - `/api/cron/*` — Cloud Scheduler, authed by `CRON_SECRET`.
 - `/api/auth/send-sms` — Supabase Auth hook, authed by Standard-Webhooks HMAC. (Killing it would break phone-OTP signup/login.)
 - `/api/feeds/*` — Google Merchant / Meta fetchers, authed by Basic-Auth.
+
+Also exempt: `/api/internal/purge` and `/api/internal/session`, called by the Rust service on the same machine, authed by `ENO_INTERNAL_SECRET`. They refuse any request that carries a header of the public proxy.
 
 It is a **no-op until `EDGE_SECRET` is configured** (`middleware.ts:18`), so it ships safely ahead of the Cloudflare rule. Full enable sequence (documented at `middleware.ts:11-15`): (1) add the Cloudflare Transform Rule setting `x-eno-edge`, (2) set `EDGE_SECRET` to the same value in Secret Manager (`eno-root-env`) so the Cloud Run revision has it, (3) turn on Cloud Run ingress restrictions so the raw `*.run.app` isn't publicly reachable at all.
 

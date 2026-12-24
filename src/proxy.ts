@@ -729,7 +729,10 @@ export function proxy(req: NextRequest) {
     // (verifyStripeSignature), the same posture as the Supabase send-sms hook above.
     // Services-only in practice — the route is `route.svc.ts`, so it does not exist in the
     // marketplace artifact at all; this list is shared, and naming it here is harmless there.
-    pathname === '/api/payments/stripe/webhook'
+    pathname === '/api/payments/stripe/webhook' ||
+    // The Rust service on this machine. It must NOT carry `x-eno-edge`: these two refuse any request that does, or that has any
+    // other mark of the public proxy, and want a secret of their own (src/lib/api/internal-caller.ts).
+    pathname === '/api/internal/purge' || pathname === '/api/internal/session'
   ) {
     return withCors(NextResponse.next(), origin)
   }
