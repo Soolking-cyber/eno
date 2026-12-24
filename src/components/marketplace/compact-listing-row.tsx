@@ -11,6 +11,8 @@ import { PartnerBadge } from './partner-badge'
 import { Badge } from './card-badges'
 import { Badge as UiBadge } from '@/components/ui/badge'
 import { Price } from './price'
+import { jobPlaceEn } from '@/lib/city-short'
+import { jobPayText } from '@/lib/job-pay-label'
 import { priceUnitSuffix } from '@/lib/price-unit'
 import { CategoryIcon } from './category-icons'
 import { FavoriteHeart } from './favorite-heart'
@@ -118,7 +120,10 @@ export const CompactListingRow = memo(function CompactListingRow({ listing: l, i
   // flag gets none of the LINKED treatment (the employer slot, the shortened title, the chat slot's width).
   // What every job row gets, linked or not, is no thumbnail, the type on its phone line and the role as the strongest line.
   const linkedJob = job && l.isPartnerBooking === true
-  const jobMeta = linkedJob && l.price === 0 ? (l.jobEmployer || null) : undefined
+  // A pay the posting states is shown before the employer, and the title then keeps its words, as on any paid row (hub question 72).
+  const jobMeta = linkedJob && l.price === 0 && !l.jobPay ? (l.jobEmployer || null) : undefined
+  // A job's place as the city buttons spell it (hub question 73): job-card-row.tsx has the rule.
+  const shownPlace = job && lang !== 'vi' ? jobPlaceEn(place) : place
   // Only when the slot really prints an employer does the card's shortening run: every other row keeps its stored title (commit
   // review) — in the card's display grammar since batch 87 (rowTitle: no shouting, no "[Job Opening]", no trailing ".").
   const titleInput = { title: displayTitle, lang, sellerId: l.sellerId, categorySlug: l.category?.slug, listingType: l.listingType, condition: l.condition, location: l.location }
@@ -352,7 +357,7 @@ export const CompactListingRow = memo(function CompactListingRow({ listing: l, i
               and a salary of a million or more read in millions — "12.8M đ", "8.5M đ / month", "8,5 triệu / tháng" (/c/jobs
               "80M đ / month" in the approved mock). Every digit under a million or when not a whole thousand; the PDP keeps
               them all. The unit, dual="sm", 16px and the wrap-never-clip above are unchanged. */}
-          {salaryLine && <Price native price={l.price} currency={l.currency} priceUnit={l.priceUnit} listingType={l.listingType} linked={l.isPartnerBooking} compact compactAbove={cardCompactAbove(l)} dual="sm" unit={l.listingType === 'rent' || priceUnitSuffix(l.priceUnit) ? true : 'sm'} jobMeta={jobMeta} cardWords className={job ? cn('text-sm leading-5 sm:shrink-0', l.price === 0 && 'font-normal text-ink-3') : 'text-base sm:shrink-0'} />}
+          {salaryLine && job && l.jobPay ? <span data-job-pay="" className="text-sm leading-5 font-bold text-price sm:shrink-0">{jobPayText(l.jobPay, lang, tr)}</span> : salaryLine && <Price native price={l.price} currency={l.currency} priceUnit={l.priceUnit} listingType={l.listingType} linked={l.isPartnerBooking} compact compactAbove={cardCompactAbove(l)} dual="sm" unit={l.listingType === 'rent' || priceUnitSuffix(l.priceUnit) ? true : 'sm'} jobMeta={jobMeta} cardWords className={job ? cn('text-sm leading-5 sm:shrink-0', l.price === 0 && 'font-normal text-ink-3') : 'text-base sm:shrink-0'} />}
           {/* Urgent — RIGHT of the price (user-picked 2026-07-14): the bare black
               bolt on EVERY breakpoint. The desktop chip (outline + "Urgent" word)
               is gone — one glyph reads the same everywhere and keeps the one-line
@@ -370,7 +375,7 @@ export const CompactListingRow = memo(function CompactListingRow({ listing: l, i
               beside the price on phones). Phones get it on its own line below instead.
               The divider only when something stands before it (`metaLead`). */}
           {place && metaLead && <span className="hidden h-3 w-px shrink-0 bg-border sm:block" />}
-          {place && <span className="hidden truncate sm:inline"><Tr text={place} /></span>}
+          {place && <span className="hidden truncate sm:inline"><Tr text={shownPlace} /></span>}
           {/* Demand proof (≥3 contact reveals) — desktop only: the one-line meta row
               can't spare the width on mobile. */}
           {l.contactCount >= 3 && (
@@ -391,7 +396,7 @@ export const CompactListingRow = memo(function CompactListingRow({ listing: l, i
             frame first. Same function, so the same string the card and the PDP print.
             ⚠️ …UNLESS THE ROW IS SERVER-RENDERED (`clockInHtml`, a category page's phone list): then <PostedAgo inHtml>, as on the card. */}
         <p className="mt-0.5 truncate text-xs text-muted-foreground sm:hidden">
-          {place ? <><Tr text={place} />{' · '}</> : null}
+          {place ? <><Tr text={shownPlace} />{' · '}</> : null}
           {clockInHtml ? <PostedAgo iso={l.postedAt} inHtml /> : timeAgo(l.postedAt, lang)}
           {jobTypeText ? <>{' · '}{jobTypeText}</> : null}
         </p>

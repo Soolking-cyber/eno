@@ -162,3 +162,14 @@ function areaSegmentEn(segment: string): string {
   // A number leads ("District 1", "Ward 5"), a name follows ("Binh Thanh District"), as the English chips write them.
   return /^\d+$/.test(m[2]) ? `${label} ${m[2]}` : `${unaccent(m[2])} ${label}`
 }
+
+/**
+ * A JOB CARD'S PLACE IN ENGLISH (owner-approved 2026-12-24, hub question 73): the stored province or district name as the "By
+ * city" buttons above the cards spell it ("Hồ Chí Minh" → Ho Chi Minh City, "Hà Nội" → Hanoi, "Đắk Lắk" → Dak Lak). For a value
+ * that IS a place name (`city`, `district`), never free text. Display only.
+ */
+export function jobPlaceEn(place: string): string {
+  if (isHcmc(place)) return 'Ho Chi Minh City'
+  if (/^(?:(?:thanh pho|tp)\s+)?(?:ha noi|hanoi)$/.test(fold(place))) return 'Hanoi'
+  return adminPlaceEn(place) ?? unaccent(place)
+}

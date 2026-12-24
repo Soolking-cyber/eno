@@ -21,7 +21,9 @@ vi.mock('@/lib/lang-pinned', async (importOriginal) => {
   return { ...m, localizedHref: (href: string, variant: string) => m.localizedHref(href, variant, { live: m.VI_PREFIX_PATHS, retired: [] }) }
 })
 
-import { JOB_CITY_CHIPS, jobCityChips } from './job-cities'
+import vnUnits from '@/data/vn-units.json'
+import { jobPlaceEn } from '@/lib/city-short'
+import { JOB_CITY_CHIPS, jobCityChips, jobCityOf } from './job-cities'
 import { JobCityChips } from './job-city-chips'
 
 describe('jobCityChips — city groups to province chips', () => {
@@ -108,6 +110,10 @@ describe('JobCityChips — "Theo tỉnh/thành / By city"', () => {
  * the row's hand-off, unchanged.
  */
 ;(globalThis as { ResizeObserver?: unknown }).ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} }
+
+it('a job card spells every province as its button does (hub question 73)', () => {
+  for (const u of vnUnits as { name: string; nameEn: string }[]) for (const stored of [u.name, u.nameEn]) expect(jobPlaceEn(stored)).toBe(jobCityOf(stored)!.label.en)
+})
 
 describe('JobCityChips variant="phone"', () => {
   const cities = jobCityChips([{ city: 'Hồ Chí Minh', count: 9 }, { city: 'Hà Nội', count: 6 }])
