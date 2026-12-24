@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Reads rust/routes.toml for eno-route.sh. Changes nothing.
+
+  eno-route-map.py map --port 3003 --on health,geo   the nginx file with these groups on (none by default)
+  eno-route-map.py probes <group>                    one line per request that proves the switch: METHOD PATH STATUS
+  eno-route-map.py prefixes <group>                  the edge purge for the group, as Cloudflare's JSON
+  eno-route-map.py list                              one line per group: NAME on|off OWNER
+
+Exit 1, with the reason, when the file breaks a rule in its own header.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+HOST = "eno.vn"
+NEXT = "127.0.0.1:3001"
+READS = {"GET", "HEAD"}
+METHODS = READS | {"POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
+# The guard (rust/crates/eno-guard) answers for these; everything else is a page or a file of Next's.
+ROOTS = ("/api/", "/.well-known/", "/feeds/")
+SEGMENT = r"[A-Za-z0-9_~-][A-Za-z0-9._~-]*"
+KEYS = {"name", "owner", "on", "methods", "paths", "probe"}
+
+
+REPO = Path(__file__).resolve().parents[3]
+
+
+class Refused(Exception):
+    pass
+
+
+def segments(path):
+    return path[1:].split("/")
+
+
+def pattern(path):
+    return "/" + "/".join(SEGMENT if s.startswith("{") else re.escape(s) for s in segments(path))
+
+
+def overlap(a, b):
+    """Could one address match both?"""
+    def fits(x, y):
+        return x == y or (x[0] == "{" and (y[0] == "{" or re.fullmatch(SEGMENT, y))) or (y[0] == "{" and re.fullmatch(SEGMENT, x))
+    a, b = segments(a), segments(b)
+    return len(a) == len(b) and all(fits(x, y) for x, y in zip(a, b))
+
+
+def check(group):
+    name = group.get("name")
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name):
+        raise Refused(f"a group is called {name!r}: lower-case letters, digits and - only")
+    unknown = group.keys() ^ KEYS
+    if unknown - {"probe"}:
+        raise Refused(f"{name}: missing or unknown keys: {', '.join(sorted(unknown))}")
+    if not isinstance(group["on"], bool) or not re.fullmatch(r"[a-z][a-z0-9-]*", str(group["owner"])):
+        raise Refused(f"{name}: `on` is true or false, `owner` one word")
+    methods, paths = group["methods"], group["paths"]
+    if not methods or len(set(methods)) != len(methods) or not METHODS.issuperset(methods):
+        raise Refused(f"{name}: methods {methods}")
+    if not paths:
+        raise Refused(f"{name}: no paths")
+    for path in paths:
+        fine = path.startswith(ROOTS) and all(
+            re.fullmatch(SEGMENT, s) or re.fullmatch(r"\{[a-z_]+\}", s) or (i == 0 and s == ".well-known") for i, s in enumerate(segments(path))
+        )
+        if not fine:
+            raise Refused(f"{name}: {path!r} is not a path this map can hold")
+    probe = group.get("probe")
+    if ("GET" in methods) != (probe is not None):
+        raise Refused(f"{name}: a probe is needed with GET, and only then")
+    if probe is not None:
+        if not re.fullmatch(r"[A-Za-z0-9/._~?&=%-]+", probe) or not any(re.fullmatch(pattern(p), probe.split("?")[0]) for p in paths):
+            raise Refused(f"{name}: the probe {probe!r} is not one of its own addresses")
+    if not probes(group):
+        raise Refused(f"{name}: no request could prove that a switch worked")
+
+
+def beside(paths):
+    """Next's own routes that a `{…}` of these paths would take with it. Rust would answer 404 for them, and nginx does not go on to
+    Next after a 404."""
+    app = REPO / "src/app"
+    plain = {re.sub(r"\{[a-z_]+\}", "{}", path) for path in paths}
+    found = set()
+    for file in app.glob("**/route.ts*"):
+        route = "/" + "/".join("{}" if s.startswith("[") else s for s in file.parent.relative_to(app).parts if not s.startswith("("))
+        if route not in plain and any(overlap(route, path) for path in paths if "{" in path):
+            found.add(route)
+    return sorted(found)
+
+
+def load(file):
+    groups = tomllib.loads(file.read_text(encoding="utf-8")).get("group", [])
+    taken = []
+    for group in groups:
+        check(group)
+        if missed := beside(group["paths"]):
+            raise Refused(f"{group['name']}: its patterns also take {', '.join(missed)}: port and list them in this group, or leave the pattern out")
+        for method in group["methods"]:
+            for path in group["paths"]:
+                for other, m, p in taken:
+                    # Inside one group it does no harm: both go to the same place.
+                    if m == method and overlap(p, path) and (other != group["name"] or p == path):
+                        raise Refused(f"{method} {path} is in {group['name']} and, as {p}, in {other}")
+                taken.append((group["name"], method, path))
+    names = [g["name"] for g in groups]
+    if len(set(names)) != len(names):
+        raise Refused("two groups have one name")
+    return {g["name"]: g for g in groups}
+
+
+def pick(groups, names):
+    missing = [n for n in names if n not in groups]
+    if missing:
+        raise Refused(f"no such group in routes.toml: {', '.join(missing)}")
+    return [groups[n] for n in names]
+
+
+def nginx_map(groups, port, on):
+    lines = []
+    for group in pick(groups, on):
+        paths = "|".join(pattern(p) for p in group["paths"])
+        for upstream, methods in (("eno_rs_read", READS.intersection(group["methods"])), ("eno_rs_write", set(group["methods"]) - READS)):
+            if methods:
+                lines.append(f'  "~^{re.escape(HOST)} (?:{"|".join(sorted(methods))}) (?:{paths})(?:\\?|$)" {upstream};   # {group["name"]}')
+    rows = "\n".join(lines) or "  # every group is off: all of it goes to Next"
+    return f"""# GENERATED by infra/vn-node/rs/eno-route.sh from rust/routes.toml. Do not edit: the script reads the next line back.
+# eno-route port={port} on={",".join(on)}
+
+# Rust down (nothing listens, or it closed the connection without an answer): a GET or HEAD goes to Next. Anything else ends as
+# nginx's 502, because the first server may already have done the work.
+upstream eno_rs_read {{
+  server 127.0.0.1:{port} max_fails=0;
+  server {NEXT} backup;
+}}
+upstream eno_rs_write {{
+  server 127.0.0.1:{port} max_fails=0;
+}}
+
+# The raw request line, so that only the plain spelling of an address leaves Next. Empty = Next.
+map "$host $request_method $request_uri" $eno_rs {{
+  default "";
+{rows}
+}}
+
+# Which server answered, told only to a probe from this machine: whatever comes through Cloudflare carries CF-Ray.
+map "$remote_addr|$http_cf_ray|$http_x_eno_probe" $eno_rs_probe {{
+  default "";
+  "127.0.0.1||1" $upstream_addr;
+}}
+"""
+
+
+def probes(group):
+    out = [f"GET {group['probe']} 200"] if "probe" in group else []
+    # A write is only proved to arrive. eno-route.sh sends it with a foreign Origin and without the edge secret, so the guard of
+    # either server refuses it before any route runs.
+    for method in group["methods"]:
+        if method not in READS and method != "OPTIONS":
+            out += [f"{method} {re.sub(r'{[a-z_]+}', 'probe', path)} 403" for path in group["paths"] if path.startswith("/api/")]
+    return out
+
+
+def prefixes(group):
+    found = {HOST + path.split("{")[0].rstrip("/") for path in group["paths"]}
+    if len(found) > 30:
+        raise Refused(f"{group['name']}: Cloudflare takes 30 prefixes at once, this group has {len(found)}")
+    return json.dumps({"prefixes": sorted(found)}, separators=(",", ":"))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("what", choices=["map", "probes", "prefixes", "list"])
+    parser.add_argument("group", nargs="?")
+    parser.add_argument("--port", type=int, choices=[3003, 3013], default=3003)
+    parser.add_argument("--on", default="")
+    args = parser.parse_args()
+    groups = load(Path(os.environ.get("ENO_ROUTES", REPO / "rust/routes.toml")))
+    if args.what == "map":
+        text = nginx_map(groups, args.port, [n for n in args.on.split(",") if n])
+    elif args.what == "list":
+        text = "".join(f"{g['name']} {'on' if g['on'] else 'off'} {g['owner']}\n" for g in groups.values())
+    else:
+        [group] = pick(groups, [args.group])
+        text = prefixes(group) + "\n" if args.what == "prefixes" else "".join(p + "\n" for p in probes(group))
+    sys.stdout.write(text)
+
+
+try:
+    main()
+except (Refused, OSError, tomllib.TOMLDecodeError) as error:
+    sys.exit(f"routes.toml: {error}")

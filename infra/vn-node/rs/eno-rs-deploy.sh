@@ -6,14 +6,14 @@
 #   bash eno-rs-deploy.sh --expect=<commit> --again      · the active commit once more, for a changed env file
 #   bash eno-rs-deploy.sh --rollback [--expect=<commit>] · go back to the previous one (which must be <commit>, if given)
 #
-# <commit> is the full sha of a push to main that ran .github/workflows/rust.yml; other commits have no image.
+# <commit> is the full sha of a push to main that changed rust/ or infra/vn-node/{rs,nginx}/; other commits have no image.
 # The running slot is never touched: a new image is checked in the idle slot first, and a refused one is stopped there.
-# ⚠️ NO TRAFFIC MOVES YET. nginx does not route here; switch_nginx_to_slot() below is where that will happen.
+# Which addresses nginx sends here is eno-route.sh's business; this script only tells it which slot is the active one.
 # This script does not update the checkout. The compose file is the one beside it, from the last eno-deploy.sh.
 #
 # Needs: docker with compose, curl, flock, and `gh` with a token (gh refuses to run without one; public read is enough).
-# Once, by hand: `install -m 600 /dev/null /opt/eno/secrets/eno-rs.env`, and, if GitHub created the package eno-rs as private,
-# make it public in its settings (or `docker login ghcr.io` here with a token that may read packages).
+# Once, by hand: `install -m 600 /dev/null /opt/eno/secrets/eno-rs.env`, then the lines README.md
+# names, and, if GitHub created the package eno-rs as private, make it public in its settings (or `docker login ghcr.io` here with a token that may read packages).
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
@@ -28,6 +28,9 @@ STATE=$STATE_DIR/state          # two lines: active|previous <slot> <commit> <di
 HISTORY=$STATE_DIR/deploys.log
 export ENO_RS_ENV_FILE=${ENO_RS_ENV_FILE:-/opt/eno/secrets/eno-rs.env}
 READY_TRIES=${ENO_RS_READY_TRIES:-60}
+export ENO_ROUTE_MAP=${ENO_ROUTE_MAP:-/etc/nginx/conf.d/eno-rs-map.conf}
+# shellcheck source=infra/vn-node/rs/edge-curl.sh
+. "$HERE/edge-curl.sh"
 
 say(){ printf '\n== %s\n' "$*"; }
 ok(){  printf '  [ok] %s\n' "$*"; }
@@ -120,18 +123,23 @@ wait_ready(){   # $1 = slot
 probe_slot(){   # $1 = slot
   local base body code
   base=http://127.0.0.1:$(port_of "$1")
-  body=$(curl -fsS -m 5 "$base/api/rs/healthz") || die "slot $1 does not answer /api/rs/healthz"
+  # With the secret from the env file: a container that holds another one would refuse every visitor.
+  body=$(edge_curl -fsS -m 5 "$base/api/rs/healthz") || die "slot $1 does not answer /api/rs/healthz"
   [ "$body" = '{"ok":true}' ] || die "slot $1 answers /api/rs/healthz with: $body"
-  code=$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "$base/api/rs/no-such-route") || die "slot $1 stopped answering"
+  code=$(edge_curl -sS -m 5 -o /dev/null -w '%{http_code}' "$base/api/rs/no-such-route") || die "slot $1 stopped answering"
   [ "$code" = 404 ] || die "slot $1 answers an unknown path with $code"
+  code=$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "$base/api/rs/healthz") || die "slot $1 stopped answering"
+  [ "$code" = 403 ] || die "slot $1 answers a caller without the edge secret with $code"
   ok "slot $1 passed the probes"
 }
 
-# ⛔ HOOK FOR LANE 0F (route map). Today it moves nothing: no nginx file names these ports.
-# Contract: point nginx at 127.0.0.1:$2, test, reload and probe through the edge; on any failure put the old upstream back
-# and return non-zero. The caller then stops the new slot and keeps the old record.
+# Points nginx at this slot and proves it. On a failure eno-route.sh has put the old slot back; the caller then stops the new one.
 switch_nginx_to_slot(){   # $1 = slot, $2 = port
-  ok "nginx is not routed to the Rust service yet; nothing to switch (slot $1, port $2)"
+  if [ ! -f "$ENO_ROUTE_MAP" ]; then
+    ok "nginx has no route map yet, so nothing is sent to the Rust service (slot $1, port $2)"
+    return 0
+  fi
+  ENO_ROUTE_LOCK_FD=9 bash "${ENO_ROUTE_SCRIPT:-$HERE/eno-route.sh}" slot "$1"
 }
 
 # The new state is on disk before nginx moves, so the record only needs a rename once it has.

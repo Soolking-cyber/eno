@@ -142,6 +142,9 @@ impl IntoResponse for ApiError {
 }
 
 /// The JSON body of a request, of at most [`JSON_BODY_CAP`] bytes unless the route's `DefaultBodyLimit` says otherwise.
+///
+/// Three bodies that `JSON.parse` takes are a 400 here: half a surrogate pair (`"\ud83d"`), a number beyond f64, and more than 128
+/// levels. A route whose clients send cut-off text must settle the first one before it moves.
 pub async fn read_json(request: Request) -> Result<Value, ApiError> {
     let bytes = Bytes::from_request(request, &())
         .await

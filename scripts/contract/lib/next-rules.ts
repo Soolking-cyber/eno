@@ -44,6 +44,10 @@ export const repeatedSlashes = (path: string): string | null => (/\\|\/\//.test(
 
 /** A rule with the expression Next's server compiles from its source (filesystem.js buildCustomRoute); it matches without regard to case. */
 export function withRegex<T extends { source: string }>(kind: 'header' | 'redirect' | 'rewrite', rule: T): T & { regex: string; params: string[] } {
+  // What eno-guard does not read must not reach it unseen.
+  const { statusCode, has = [], missing = [] } = rule as Partial<Rule>
+  const valued = [...has, ...missing].some((c) => (c as { type: string; value?: string }).type === 'query' && (c as { value?: string }).value !== undefined)
+  if (statusCode !== undefined || valued) throw new Error(`${rule.source}: a statusCode, or a query condition with a value, is not in rust/crates/eno-guard yet`)
   const keys: Key[] = []
   const { source } = pathToRegexp(rule.source, keys, { delimiter: '/', sensitive: false, strict: true })
   return { ...rule, regex: modifyRouteRegex(source, kind === 'redirect' ? ['/_next'] : undefined), params: keys.map((k) => String(k.name)) }

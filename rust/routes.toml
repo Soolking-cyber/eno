@@ -5,7 +5,8 @@
 #   on       what the server should have. A record for people: the switch is made on the server, and `eno-route.sh status` compares.
 #   methods  only these go to Rust. A file's GET can move before its POST.
 #   paths    exact, as a visitor asks for them (`/.well-known/ucp`, not what it is rewritten to). `{id}` is one segment of letters,
-#            digits and `.`, `_`, `~`, `-`. Any other spelling of an address (`%2e`, `//`, a trailing slash) stays with Next.
+#            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
+#            same group. Any other spelling of an address (`%2e`, `//`, a trailing slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #
 # Only the host eno.vn is mapped. A group is added by the lane that ports it, with its routes.

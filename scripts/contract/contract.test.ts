@@ -9,6 +9,7 @@ import { compare, type Answer, type Rules } from './lib/compare'
 import { limitDrift, namedInRust, takePageLists } from './lib/content'
 import { baseEnv, OUT, ROOT } from './lib/env'
 import { parseJson, show } from './lib/json'
+import { withRegex } from './lib/next-rules'
 import { isLive, refusal } from './lib/safety'
 import { edgeExemptions, limitSites, parseText, type LimitSite } from './lib/source'
 import { startUpstream } from './lib/upstream'
@@ -91,6 +92,11 @@ describe('the committed contract', () => {
 })
 
 describe('reading the source', () => {
+  it('refuses a rule eno-guard would read wrongly', () => {
+    expect(withRegex('redirect', { source: '/a/:b', has: [{ type: 'query', key: 'q' }] }).params).toEqual(['b'])
+    expect(() => withRegex('redirect', { source: '/a', statusCode: 301 })).toThrow(/not in rust/)
+    expect(() => withRegex('rewrite', { source: '/a', has: [{ type: 'query', key: 'q', value: '1' }] })).toThrow(/not in rust/)
+  })
   it('refuses an edge-pin list it does not fully understand', () => {
     const src = (extra: string) => parseText(`function proxy() { if (pathname.startsWith('/api/cron/') || pathname === '/api/mcp'${extra}) return 1 }`)
     expect(edgeExemptions(src(''))).toEqual([{ match: 'prefix', path: '/api/cron/' }, { match: 'exact', path: '/api/mcp' }])

@@ -23,7 +23,9 @@ done
 [ "$(curl -fsS -m 5 "http://127.0.0.1:$PORT/readyz")" = "{\"ok\":true,\"sha\":\"$SHA\",\"failing\":[]}" ] || fail "/readyz does not name $SHA"
 [ "$(curl -fsS -m 5 -H 'x-eno-edge: smoke' "http://127.0.0.1:$PORT/api/rs/healthz")" = '{"ok":true}' ] || fail "/api/rs/healthz is not the plain answer"
 [ "$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/api/rs/healthz")" = 403 ] || fail "it answers without the edge secret"
-if docker run --rm -e NEXT_PUBLIC_APP_REVIEW_GATES= "$IMAGE" >/dev/null 2>&1; then fail "it starts without EDGE_SECRET"; fi
+# A start that succeeds would run on, so it is cut off after 20 seconds, and the reason must be the secret.
+refusal=$(timeout 20 docker run --rm -e NEXT_PUBLIC_APP_REVIEW_GATES= "$IMAGE" 2>&1 || true)
+[[ $refusal == *'EDGE_SECRET is not set'* ]] || fail "it does not refuse to start without EDGE_SECRET"
 docker stop -t 30 "$NAME" >/dev/null
 [ "$(docker inspect --format '{{.State.ExitCode}}' "$NAME")" = 0 ] || fail "it did not stop cleanly on SIGTERM"
 echo "smoke: ok ($(docker image inspect --format '{{.Size}}' "$IMAGE") bytes)"
