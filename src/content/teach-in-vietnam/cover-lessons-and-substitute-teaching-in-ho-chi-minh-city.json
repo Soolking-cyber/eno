@@ -4,11 +4,11 @@
  "description": "How cover and substitute teaching works in Saigon in 2026: the work-permit rule for every school you teach at, real hourly rates, and how to be the one schools call.",
  "h1": "Cover lessons and substitute teaching in Ho Chi Minh City: the legal routes, the pay and how to get called",
  "eyebrow": "Teaching jobs",
- "intro": "You can do cover and part-time teaching in Ho Chi Minh City, but legally only for a school or company that holds a work permit for you. A permit covers one employer, so even one cover class for another school is unpermitted work unless that school has its own permit for you. The legal routes are covering inside your own employer, a part-time contract with a second employer that files its own permit, or an agency that employs you and places you in schools. Hourly rates sit in the same band as ordinary centre work.",
+ "intro": "You can do cover and part-time teaching in Ho Chi Minh City, but legally only for a school or company that holds a work permit for you. A permit covers one employer, so even one cover class for another school is illegal unless it has its own permit for you. The legal routes are covering inside your own employer, a part-time contract with a second employer that files its own permit, or an agency that employs you, holds your permit and can show its placements are legal. Hourly pay is in line with centre work.",
  "keyPoints": [
-  "A work permit belongs to one employer. Teaching for a second school or centre, even part-time or for one day, needs a separate permit filed by that second employer (Decree 219/2025/ND-CP, Art 20(1)).",
+  "A work permit belongs to one employer. Teaching for a second school or centre, even part-time or for one day, needs a separate permit filed by that second employer (Decree 393/2026/ND-CP, Art 21(1)).",
   "Since 10 September 2026, teaching without a permit for that employer costs the teacher {{vnd:15000000-25000000}} and can lead to deportation (Decree 283/2026/ND-CP). The school is fined too: as an organisation it generally pays double the individual-employer rate of {{vnd:30000000-45000000}} for 1–10 workers, so {{vnd:60000000-90000000}}.",
-  "A new employer files your permit 60 to 10 days before your start date, so true same-day cover is only legal with an employer that already holds a permit for you. Get on a school's books before it needs you.",
+  "A new employer files your permit between 60 days and 10 working days before your start date, so true same-day cover is only legal with an employer that already holds a permit for you. Get on a school's books before it needs you.",
   "In July–October 2026 job ads, centres offered {{vnd:390000-600000}} an hour, most new-teacher offers {{vnd:430000-560000}}. None of the 2026 ads we reviewed publishes a cover premium, and pay usually covers contact time only.",
   "On eno.vn you can mark the morning, afternoon and evening slots you are free for cover, set an hourly rate and the districts you will travel to, so schools can find and message you."
  ],
@@ -19,7 +19,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Yes, but only for an employer that holds a work permit for you. Under [Decree 219/2025/ND-CP](https://english.luatvietnam.vn/decree-no-219-2025-nd-cp-dated-august-07-2025-of-the-government-on-foreign-workers-in-vietnam-407607-doc1.html), in force since 7 August 2025, a permit is tied to one employer. Teaching for another employer, even in the same job, needs a new permit filed by that employer (Art 20(1)). Teaching for a second school or centre **part-time or alongside your main job** therefore needs [a separate work permit for that second employer](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html)."
+     "text": "Yes, but only for an employer that holds a work permit for you. Under [Decree 393/2026/ND-CP](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html), in force since 5 December 2026, a permit is tied to one employer. Teaching for another employer, even in the same job, needs a new permit filed by that employer (Art 21(1)). Teaching for a second school or centre **part-time or alongside your main job** therefore needs [a separate work permit for that second employer](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html)."
     },
     {
      "type": "p",
@@ -31,7 +31,7 @@
     },
     {
      "type": "table",
-     "caption": "The ways to do cover and part-time teaching in Ho Chi Minh City, and whether each is legal (Decree 219/2025 Art 20; Decree 283/2026; Labour Code)",
+     "caption": "The ways to do cover and part-time teaching in Ho Chi Minh City, and whether each is legal (Decree 393/2026 Arts 21 and 37; Decree 283/2026; Labour Code)",
      "headers": [
       "Route",
       "Who holds your permit",
@@ -55,7 +55,7 @@
        "Working for a teacher-supply agency that places you in schools",
        "The agency, as your employer",
        "Yes, once the agency's permit is in place",
-       "Yes"
+       "Ask: since 5 December 2026 employers may not lease out foreign workers"
       ],
       [
        "A cash cover class for a school that has no permit for you",
@@ -93,7 +93,7 @@
     },
     {
      "type": "p",
-     "text": "The big chains run many branches: VUS, for example, reports about 30 centres in the city ([VUS](https://teachenglish.vus.edu.vn/)). If you already teach for a chain, telling your academic manager that you want extra hours is the simplest route, because your permit is already with them. Before you cover somewhere unusual, check that your permit's job title and work location match. A change of position or form of work, even with the same employer, needs a new permit (Decree 219 Art 20(2)), and if your employer sends you to another province it must notify that province at least 3 days before you start there (Art 22(5))."
+     "text": "The big chains run many branches: VUS, for example, reports about 30 centres in the city ([VUS](https://teachenglish.vus.edu.vn/)). If you already teach for a chain, telling your academic manager that you want extra hours is the simplest route, because your permit is already with them. Before you cover somewhere unusual, check that your permit's job title and work location match. A change of position or form of work, even with the same employer, needs a new permit (Decree 393 Art 21(2)), and if your employer sends you to a new workplace it must notify the authorities at least 3 working days before you start there (Art 23(5))."
     },
     {
      "type": "h3",
@@ -101,7 +101,7 @@
     },
     {
      "type": "p",
-     "text": "A second school can put you on a part-time labour contract and file a permit of its own. Your timetable has to leave room for it: centres teach mostly on weekday evenings and weekends, and VUS defines part-time as 12–18 hours a week ([VUS](https://teachenglish.vus.edu.vn/?p=979)). In Ho Chi Minh City the [Department of Home Affairs](https://luatvietnam.vn/lao-dong/quyet-dinh-6093-qd-ubnd-tp-ho-chi-minh-2026-cong-bo-danh-muc-thu-tuc-hanh-chinh-sua-doi-bo-sung-448197-d2.html) issues permits for practically every language centre and school (Decision 6093/QĐ-UBND, 21 September 2026). The employer files 60 to 10 days before your start date, the decree allows up to 10 working days for a decision and the city publishes 5. The city fee is {{vnd:600000}} for a new permit, paid by the employer ([Resolution 09/2022/NQ-HĐND](https://luatvietnam.vn/thue/nghi-quyet-09-2022-nq-hdnd-239822-d2.html)). Since [Decision 526/QĐ-BNV](https://moha.gov.vn/Upload/a4c1b76d-88ab-49da-ac58-d23e8a518284Quyet%20dinh%20so%20526.QD-BNV.pdf) (13 May 2026), a permit for a second employer in the same role no longer asks for your degree and experience proof. Keep your certified copies and translations ready anyway, and ask the second school what it will file."
+     "text": "A second school can put you on a part-time labour contract and file a permit of its own. Your timetable has to leave room for it: centres teach mostly on weekday evenings and weekends, and VUS defines part-time as 12–18 hours a week ([VUS](https://teachenglish.vus.edu.vn/?p=979)). In Ho Chi Minh City the [Department of Home Affairs](https://luatvietnam.vn/lao-dong/quyet-dinh-6093-qd-ubnd-tp-ho-chi-minh-2026-cong-bo-danh-muc-thu-tuc-hanh-chinh-sua-doi-bo-sung-448197-d2.html) issues permits for practically every language centre and school (Decision 6093/QĐ-UBND, 21 September 2026). The employer files between 60 days and 10 working days before your start date, and the decree allows up to 10 working days for a decision. The city fee is {{vnd:600000}} for a new permit, paid by the employer ([Resolution 09/2022/NQ-HĐND](https://luatvietnam.vn/thue/nghi-quyet-09-2022-nq-hdnd-239822-d2.html)). Since [Decision 526/QĐ-BNV](https://moha.gov.vn/Upload/a4c1b76d-88ab-49da-ac58-d23e8a518284Quyet%20dinh%20so%20526.QD-BNV.pdf) (13 May 2026), a permit for a second employer in the same role no longer asks for your degree and experience proof, and Decree 393 keeps it that way. Keep your certified copies and translations ready anyway, and ask the second school what it will file."
     },
     {
      "type": "h3",
@@ -109,7 +109,7 @@
     },
     {
      "type": "p",
-     "text": "Agencies employ foreign teachers and supply them to schools and kindergartens, including part-time. The eno.vn [school directory](/schools) lists the city's teacher agencies alongside its schools and centres. For public schools the documents must be in place before you set foot in the classroom: a city education department directive reported in January 2024 requires centres that send foreign teachers into schools to provide each teacher's work permit before the teacher starts teaching there ([VOH](https://voh.com.vn/giao-duc/trung-tam-ngoai-ngu-tai-tphcm-khong-duoc-thu-hoc-phi-dai-han-510985.html)). Since January 2026, schools running linked English programmes must hold a full file for each foreign teacher, with a permit naming the English-teacher role and a work location in the city, and partner companies may not promise to supply missing documents after signing ([Đại biểu Nhân dân](https://daibieunhandan.vn/tp-ho-chi-minh-ra-soat-nang-luc-bang-cap-giao-vien-chuong-trinh-lien-ket-10402625.html))."
+     "text": "Agencies employ foreign teachers and supply them to schools and kindergartens, including part-time. Since 5 December 2026 an employer may not lease foreign workers out to others (Decree 393 Art 37(6)(b)). We found nothing published on which agency placements that covers, so ask the agency, in writing, how yours complies. The eno.vn [school directory](/schools) lists the city's teacher agencies alongside its schools and centres. For public schools the documents must be in place before you set foot in the classroom: a city education department directive reported in January 2024 requires centres that send foreign teachers into schools to provide each teacher's work permit before the teacher starts teaching there ([VOH](https://voh.com.vn/giao-duc/trung-tam-ngoai-ngu-tai-tphcm-khong-duoc-thu-hoc-phi-dai-han-510985.html)). Since January 2026, schools running linked English programmes must hold a full file for each foreign teacher, with a permit naming the English-teacher role and a work location in the city, and partner companies may not promise to supply missing documents after signing ([Đại biểu Nhân dân](https://daibieunhandan.vn/tp-ho-chi-minh-ra-soat-nang-luc-bang-cap-giao-vien-chuong-trinh-lien-ket-10402625.html))."
     },
     {
      "type": "h3",
@@ -191,7 +191,7 @@
     {
      "type": "ul",
      "items": [
-      "A **written labour contract signed before you start** (Decree 219 Art 22(4)), with an end date no later than the permit's (Labour Code Art 151(2)).",
+      "A **written labour contract signed before you start** (Decree 393 Art 23(4)), with an end date no later than the permit's (Labour Code Art 151(2)).",
       "Part-time status agreed in the contract. Part-time staff on a labour contract have the same rights as full-time staff ([Labour Code Art 32](https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-32)).",
       "A minimum number of hours or a minimum monthly amount in writing, if the school will give one. Some employers advertise guaranteed pay but none publishes the amount.",
       "Probation, if any, of at most 60 days at no less than 85% pay.",
@@ -349,9 +349,9 @@
  ],
  "sources": [
   {
-   "title": "Decree No. 219/2025/ND-CP on foreign workers in Vietnam",
+   "title": "Decree 393/2026/ND-CP on foreign workers in Vietnam (English text)",
    "publisher": "LuatVietnam",
-   "url": "https://english.luatvietnam.vn/decree-no-219-2025-nd-cp-dated-august-07-2025-of-the-government-on-foreign-workers-in-vietnam-407607-doc1.html"
+   "url": "https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html"
   },
   {
    "title": "Nghị định 283/2026/NĐ-CP (signed text)",

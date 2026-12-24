@@ -4,13 +4,13 @@
   "description": "Trung tâm, trường học tuyển giáo viên nước ngoài cần làm gì: giấy phép lao động, hồ sơ, thời gian, mức lương, mức phạt và thay đổi từ Nghị định 393.",
   "h1": "Tuyển giáo viên nước ngoài dạy tiếng Anh: quy định, giấy phép lao động và các bước",
   "eyebrow": "Tuyển giáo viên",
-  "intro": "Muốn tuyển giáo viên nước ngoài dạy tiếng Anh, trung tâm hoặc trường phải xin giấy phép lao động cho giáo viên trước ngày bắt đầu làm việc, nộp hồ sơ sớm nhất 60 ngày và muộn nhất 10 ngày trước ngày đó. Tại TP.HCM, Sở Nội vụ công bố thời hạn giải quyết là 5 ngày làm việc. Hiện tại vẫn áp dụng Nghị định 219/2025/NĐ-CP, cho tới khi Nghị định 393/2026/NĐ-CP thay thế từ ngày 5/12/2026. Theo Nghị định 283/2026/NĐ-CP, tổ chức sử dụng giáo viên không có giấy phép bị phạt gấp đôi mức phạt cá nhân.",
+  "intro": "Muốn tuyển giáo viên nước ngoài dạy tiếng Anh, trung tâm hoặc trường phải xin giấy phép lao động cho giáo viên trước ngày bắt đầu làm việc, nộp hồ sơ sớm nhất 60 ngày và muộn nhất 10 ngày làm việc trước ngày đó. Cơ quan có thẩm quyền có tối đa 10 ngày làm việc để giải quyết. Từ ngày 5/12/2026, Nghị định 393/2026/NĐ-CP đã thay thế Nghị định 219/2025/NĐ-CP. Theo Nghị định 283/2026/NĐ-CP, tổ chức sử dụng giáo viên không có giấy phép bị phạt gấp đôi mức phạt cá nhân.",
   "keyPoints": [
-    "Người xin giấy phép lao động là **đơn vị tuyển dụng**, không phải giáo viên. Hồ sơ nộp **sớm nhất 60 ngày, muộn nhất 10 ngày** trước ngày giáo viên bắt đầu làm việc. Nghị định 219/2025/NĐ-CP cho cơ quan có thẩm quyền 10 ngày làm việc để giải quyết, còn TP.HCM công bố 5 ngày.",
-    "Giáo viên được xin phép theo diện **chuyên gia**: có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp, hoặc có giấy tờ chứng minh đạt chuẩn trình độ theo pháp luật giáo dục. Đơn vị nên chốt sẽ nộp loại giấy tờ nào trước khi gửi thư mời làm việc.",
-    "Vị trí tuyển dụng phải được thông báo cho người lao động Việt Nam **ít nhất 5 ngày trước khi nộp hồ sơ**. Hợp đồng lao động bằng văn bản phải được ký trước ngày bắt đầu làm việc.",
+    "Người xin giấy phép lao động là **đơn vị tuyển dụng**, không phải giáo viên. Hồ sơ nộp **sớm nhất 60 ngày, muộn nhất 10 ngày làm việc** trước ngày giáo viên bắt đầu làm việc. Nghị định 393/2026/NĐ-CP cho cơ quan có thẩm quyền 10 ngày làm việc để giải quyết. Danh mục tháng 9/2026 của TP.HCM, công bố trước nghị định mới, ghi 5 ngày làm việc.",
+    "Giáo viên được xin phép theo diện **chuyên gia**: có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp, hoặc là chuyên gia giảng dạy được đơn vị xác nhận đáp ứng tiêu chuẩn chuyên môn theo quy định của Chính phủ. Đơn vị nên chốt sẽ nộp loại giấy tờ nào trước khi gửi thư mời làm việc.",
+    "Vị trí tuyển dụng phải được thông báo cho người lao động Việt Nam **ít nhất 5 ngày làm việc trước khi nộp hồ sơ**. Hợp đồng lao động bằng văn bản phải được ký sau khi có giấy phép và trước ngày bắt đầu làm việc.",
     "Theo Nghị định 283/2026/NĐ-CP, tổ chức sử dụng từ 1 tới 10 lao động nước ngoài không có giấy phép bị phạt {{vnd:60000000-90000000}}. Nộp giấy tờ giả hoặc đã bị sửa chữa thì tổ chức bị phạt {{vnd:80000000-120000000}}.",
-    "**Nghị định 393/2026/NĐ-CP có hiệu lực từ ngày 5/12/2026.** Giấy phép đã cấp vẫn còn giá trị tới khi hết hạn. Đơn vị tuyển dụng phải báo cáo tình hình sử dụng lao động nước ngoài trước ngày 5/6 và 5/12 hằng năm."
+    "**Nghị định 393/2026/NĐ-CP đã có hiệu lực từ ngày 5/12/2026.** Giấy phép đã cấp vẫn còn giá trị tới khi hết hạn. Đơn vị tuyển dụng phải báo cáo tình hình sử dụng lao động nước ngoài trước ngày 5/6 và 5/12 hằng năm."
   ],
   "sections": [
     {
@@ -30,31 +30,31 @@
           "items": [
             {
               "title": "Kiểm tra ứng viên theo điều kiện chuyên gia",
-              "text": "Theo điểm a khoản 3 Điều 3 [Nghị định 219/2025/NĐ-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html), chuyên gia phải có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp. Với chuyên gia làm việc trong lĩnh vực giáo dục, điểm đ khoản 3 Điều 19 còn chấp nhận giấy tờ chứng minh đạt chuẩn trình độ theo pháp luật giáo dục. Đơn vị nên chốt sẽ nộp loại giấy tờ nào và báo cho ứng viên bằng văn bản trước khi họ nhận lời."
+              "text": "Theo điểm a khoản 3 Điều 4 [Nghị định 393/2026/NĐ-CP](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), chuyên gia phải có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp. Điểm đ khoản 3 Điều 4 thêm diện chuyên gia giảng dạy, trong đó đơn vị xác nhận giáo viên đáp ứng tiêu chuẩn của Chính phủ. Các tiêu chuẩn này nằm trong [Nghị định 411/2026/NĐ-CP](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html), áp dụng từ ngày 15/1/2027. Đơn vị nên chốt sẽ nộp loại giấy tờ nào và báo cho ứng viên bằng văn bản trước khi họ nhận lời."
             },
             {
               "title": "Thông báo tuyển người lao động Việt Nam",
-              "text": "Văn bản giải trình nhu cầu (Mẫu số 03 ban hành kèm Nghị định 219) phải nêu rằng đơn vị đã thông báo tuyển người Việt Nam vào vị trí này **ít nhất 5 ngày trước khi nộp hồ sơ** nhưng không tuyển được người phù hợp."
+              "text": "Văn bản giải trình nhu cầu (Mẫu số 03 ban hành kèm Nghị định 393) phải nêu rằng đơn vị đã thông báo tuyển người Việt Nam vào vị trí này **ít nhất 5 ngày làm việc trước khi nộp hồ sơ** nhưng không tuyển được người phù hợp ([hướng dẫn cho doanh nghiệp](https://tcnnld.vn/news/detail/75287/Quy-dinh-ve-cap-cap-lai-va-gia-han-giay-phep-lao-dong-cho-nguoi-nuoc-ngoai-Huong-dan-thuc-hien-doi-voi-doanh-nghiep-tai-Ha-Noi.html))."
             },
             {
               "title": "Gom và chuẩn bị hồ sơ",
               "text": "Đơn vị cần đủ lý lịch tư pháp, giấy khám sức khỏe, bằng cấp và giấy tờ chứng minh kinh nghiệm. Giấy tờ nước ngoài phải được hợp pháp hóa và dịch. Xem bảng hồ sơ ở phần dưới."
             },
             {
-              "title": "Nộp hồ sơ sớm nhất 60 ngày, muộn nhất 10 ngày trước ngày làm việc",
-              "text": "Theo khoản 1 Điều 22 Nghị định 219, hồ sơ nộp sớm nhất 60 ngày và muộn nhất 10 ngày trước ngày giáo viên dự kiến bắt đầu làm việc. Có thể nộp trực tuyến qua Cổng Dịch vụ công quốc gia, nộp trực tiếp hoặc gửi qua bưu điện."
+              "title": "Nộp hồ sơ sớm nhất 60 ngày, muộn nhất 10 ngày làm việc trước ngày bắt đầu làm việc",
+              "text": "Theo khoản 1 Điều 23 Nghị định 393, hồ sơ nộp sớm nhất 60 ngày và muộn nhất 10 ngày làm việc trước ngày giáo viên dự kiến bắt đầu làm việc. Có thể nộp trực tuyến qua Cổng Dịch vụ công quốc gia, nộp trực tiếp hoặc gửi qua bưu điện."
             },
             {
               "title": "Chờ kết quả và nộp lệ phí",
-              "text": "Nghị định 219 cho cơ quan có thẩm quyền 10 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ, còn TP.HCM công bố 5 ngày. Nếu từ chối, cơ quan phải trả lời bằng văn bản trong 3 ngày làm việc."
+              "text": "Nghị định 393 cho cơ quan có thẩm quyền 10 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ. Danh mục tháng 9/2026 của TP.HCM, công bố trước nghị định mới, ghi 5 ngày làm việc. Nếu từ chối, cơ quan phải trả lời bằng văn bản trong 3 ngày làm việc."
             },
             {
               "title": "Ký hợp đồng lao động bằng văn bản",
-              "text": "Theo khoản 4 Điều 22 Nghị định 219, hợp đồng lao động bằng văn bản phải được ký trước ngày dự kiến làm việc."
+              "text": "Theo khoản 4 Điều 23 Nghị định 393, hợp đồng lao động bằng văn bản phải được ký sau khi có giấy phép và trước ngày dự kiến làm việc."
             },
             {
               "title": "Làm đúng nghĩa vụ sau khi tuyển",
-              "text": "Sau khi tuyển, đơn vị phải thông báo thay đổi đúng hạn, thu hồi giấy phép khi chấm dứt công việc và xin gia hạn trước khi giấy phép hết hạn."
+              "text": "Đơn vị phải thông báo cho cơ quan có thẩm quyền ít nhất 3 ngày làm việc trước khi giáo viên làm việc tại địa điểm mới, thu hồi và nộp lại giấy phép trong 10 ngày làm việc kể từ khi giấy phép hết hiệu lực, và xin gia hạn trước khi giấy phép hết hạn."
             }
           ]
         },
@@ -71,11 +71,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hồ sơ gồm văn bản giải trình nhu cầu của đơn vị và các giấy tờ cá nhân của giáo viên. Danh sách dưới đây lấy từ Điều 18 Nghị định 219 và trang thủ tục trên [Cổng Dịch vụ công quốc gia](https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-dung-chung.html?ma_thu_tuc=1.014199). Thành phần hồ sơ có thể khác nhau tùy trường hợp, nên đơn vị nên hỏi Sở Nội vụ trước khi nộp."
+          "text": "Hồ sơ gồm văn bản giải trình nhu cầu của đơn vị và các giấy tờ cá nhân của giáo viên. Danh sách dưới đây lấy từ Điều 19 Nghị định 393 và trang thủ tục trên [Cổng Dịch vụ công quốc gia](https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-dung-chung.html?ma_thu_tuc=1.014199). Thành phần hồ sơ có thể khác nhau tùy trường hợp, nên đơn vị nên hỏi Sở Nội vụ trước khi nộp."
         },
         {
           "type": "table",
-          "caption": "Hồ sơ xin giấy phép lao động cho giáo viên tiếng Anh theo Nghị định 219/2025/NĐ-CP (đọc ngày 11/11/2026)",
+          "caption": "Hồ sơ xin giấy phép lao động cho giáo viên tiếng Anh theo Nghị định 393/2026/NĐ-CP (đọc ngày 24/12/2026)",
           "headers": [
             "Giấy tờ",
             "Ai chuẩn bị",
@@ -85,17 +85,17 @@
             [
               "Văn bản giải trình nhu cầu sử dụng lao động (Mẫu 03)",
               "Đơn vị tuyển dụng",
-              "Phải nêu việc đã thông báo tuyển người Việt Nam ít nhất 5 ngày trước khi nộp"
+              "Phải nêu việc đã thông báo tuyển người Việt Nam ít nhất 5 ngày làm việc trước khi nộp"
             ],
             [
               "Phiếu lý lịch tư pháp",
               "Giáo viên",
-              "Cấp không quá **6 tháng** tính tới ngày nộp hồ sơ"
+              "Cấp không quá **6 tháng** tính tới ngày nộp hồ sơ; không phải nộp nếu nộp trực tuyến và cơ quan tra cứu được trong cơ sở dữ liệu"
             ],
             [
               "Giấy khám sức khỏe",
               "Giáo viên",
-              "Giấy của nước ngoài chỉ được chấp nhận khi có thỏa thuận công nhận lẫn nhau, nên trên thực tế giáo viên thường khám tại Việt Nam"
+              "Cấp ở Việt Nam hoặc nước ngoài, không quá 12 tháng tính tới ngày nộp hồ sơ. Giấy của nước ngoài phải được hợp pháp hóa và dịch"
             ],
             [
               "Hộ chiếu còn giá trị",
@@ -108,14 +108,14 @@
               "Theo quy cách cơ quan cấp phép yêu cầu"
             ],
             [
-              "Bằng cấp và xác nhận số năm kinh nghiệm, hoặc giấy tờ đạt chuẩn theo pháp luật giáo dục",
-              "Giáo viên",
-              "Theo điểm a hoặc điểm đ khoản 3 Điều 19. Phải hợp pháp hóa và dịch"
+              "Bằng cấp và xác nhận số năm kinh nghiệm, hoặc văn bản của đơn vị xác nhận giáo viên đạt tiêu chuẩn giảng dạy",
+              "Giáo viên, hoặc đơn vị nếu dùng văn bản xác nhận",
+              "Theo điểm a hoặc điểm đ khoản 3 Điều 20. Giấy tờ nước ngoài phải được hợp pháp hóa và dịch"
             ],
             [
               "Giấy tờ chứng minh hình thức làm việc",
               "Đơn vị tuyển dụng",
-              "Thường là hợp đồng lao động hoặc thư mời làm việc"
+              "Nếu tuyển theo hợp đồng lao động thì nghị định không liệt kê giấy tờ nào ở mục này (khoản 6 Điều 19); hợp đồng ký sau khi có giấy phép"
             ]
           ]
         },
@@ -127,7 +127,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Không nộp xác nhận kinh nghiệm sai sự thật",
-          "text": "Nhiều ứng viên chưa đủ 2 năm kinh nghiệm. TP.HCM chưa công bố cách áp dụng điểm đ khoản 3 Điều 19 cho những trường hợp này, vì vậy hãy hỏi Sở Nội vụ trước khi hứa với ứng viên một ngày bắt đầu. Đừng bao giờ nộp thư xác nhận kinh nghiệm không đúng sự thật. Theo khoản 4 Điều 13 [Nghị định 283/2026/NĐ-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-283-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-lao-dong-bao-hiem-xa-hoi-440485-d1.html), cá nhân sửa chữa giấy tờ trong hồ sơ hoặc dùng giấy tờ giả bị phạt {{vnd:40000000-60000000}}, còn tổ chức bị phạt gấp đôi. Vụ việc cũng có thể bị xem xét truy cứu trách nhiệm hình sự."
+          "text": "Nhiều ứng viên chưa đủ 2 năm kinh nghiệm. TP.HCM chưa công bố cách áp dụng diện chuyên gia giảng dạy (điểm đ khoản 3 Điều 4 Nghị định 393) cho những trường hợp này, vì vậy hãy hỏi Sở Nội vụ trước khi hứa với ứng viên một ngày bắt đầu. Đừng bao giờ nộp thư xác nhận kinh nghiệm không đúng sự thật. Theo khoản 4 Điều 13 [Nghị định 283/2026/NĐ-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-283-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-lao-dong-bao-hiem-xa-hoi-440485-d1.html), cá nhân sửa chữa giấy tờ trong hồ sơ hoặc dùng giấy tờ giả bị phạt {{vnd:40000000-60000000}}, còn tổ chức bị phạt gấp đôi. Vụ việc cũng có thể bị xem xét truy cứu trách nhiệm hình sự."
         },
         {
           "type": "h3",
@@ -135,7 +135,7 @@
         },
         {
           "type": "p",
-          "text": "TEFL, TESOL hay CELTA không thay được bằng đại học trong điều kiện cấp giấy phép lao động. Nếu chỉ có chứng chỉ này thì cũng không thay được yêu cầu kinh nghiệm. Chứng chỉ là yêu cầu bên phía giáo dục. LuatVietnam đã [tóm tắt Công văn 1105/HTQT của Bộ Giáo dục và Đào tạo](https://luatvietnam.vn/linh-vuc-khac/trung-tam-ngoai-ngu-thue-giao-vien-nuoc-ngoai-can-dieu-kien-gi-883-100926-article.html) về Thông tư 21/2018 cho trung tâm ngoại ngữ. Theo bản tóm tắt đó, giáo viên tiếng Anh cần chứng chỉ phương pháp giảng dạy ngoại ngữ được tổ chức kiểm định quốc tế có uy tín cấp hoặc công nhận, như TESOL, TEFL hay CELTA. Cũng theo công văn này, giấy chứng nhận hoàn thành khóa học không được coi là tương đương bằng đại học. Pháp luật không quy định số giờ học tối thiểu của chứng chỉ. Chi tiết có trong bài [TEFL, TESOL hay CELTA](/teach-in-vietnam/tefl-tesol-and-celta-for-vietnam)."
+          "text": "TEFL, TESOL hay CELTA không thay được bằng đại học trong điều kiện cấp giấy phép lao động. Nếu chỉ có chứng chỉ này thì cũng không thay được yêu cầu kinh nghiệm. Chứng chỉ là yêu cầu bên phía giáo dục. LuatVietnam đã [tóm tắt Công văn 1105/HTQT của Bộ Giáo dục và Đào tạo](https://luatvietnam.vn/linh-vuc-khac/trung-tam-ngoai-ngu-thue-giao-vien-nuoc-ngoai-can-dieu-kien-gi-883-100926-article.html) về Thông tư 21/2018 cho trung tâm ngoại ngữ. Theo bản tóm tắt đó, giáo viên tiếng Anh cần chứng chỉ phương pháp giảng dạy ngoại ngữ được tổ chức kiểm định quốc tế có uy tín cấp hoặc công nhận, như TESOL, TEFL hay CELTA. Cũng theo công văn này, giấy chứng nhận hoàn thành khóa học không được coi là tương đương bằng đại học. Pháp luật không quy định số giờ học tối thiểu của chứng chỉ. Từ ngày 15/1/2027, [Nghị định 411/2026/NĐ-CP](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html) yêu cầu giáo viên bản ngữ dạy ở trường phổ thông phải có bằng đại học và chứng chỉ dạy ngoại ngữ được Bộ Giáo dục và Đào tạo công nhận. Theo Điều 11, lớp ngoại ngữ cũng áp dụng tiêu chuẩn này ([FDVN](https://fdvn.vn/quy-dinh-ve-dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-cac-co-so-giao-duc-o-viet-nam-tu-ngay-15-01-2027/)). Chi tiết có trong bài [TEFL, TESOL hay CELTA](/teach-in-vietnam/tefl-tesol-and-celta-for-vietnam)."
         }
       ]
     },
@@ -145,11 +145,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Riêng khâu xét cấp thì nhanh. Theo Quyết định 6093/QĐ-UBND (tháng 9/2026), Sở Nội vụ TP.HCM giải quyết trong 5 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ. Khâu tốn nhiều tuần là gom giấy tờ từ nước ngoài, nên đơn vị cần tính ngược từ buổi dạy đầu tiên."
+          "text": "Riêng khâu xét cấp thì nhanh. Theo Quyết định 6093/QĐ-UBND (tháng 9/2026), Sở Nội vụ TP.HCM giải quyết trong 5 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ. Danh mục này có trước Nghị định 393, vốn cho phép 10 ngày làm việc, nên hãy tính theo mốc 10 ngày làm việc. Khâu tốn nhiều tuần là gom giấy tờ từ nước ngoài, nên đơn vị cần tính ngược từ buổi dạy đầu tiên."
         },
         {
           "type": "table",
-          "caption": "Thời hạn xin giấy phép lao động tại TP.HCM theo Nghị định 219/2025/NĐ-CP và Quyết định 6093/QĐ-UBND, tính tới tháng 11/2026",
+          "caption": "Thời hạn xin giấy phép lao động tại TP.HCM theo Nghị định 393/2026/NĐ-CP và Quyết định 6093/QĐ-UBND, tính tới tháng 12/2026",
           "headers": [
             "Mốc",
             "Thời hạn",
@@ -159,32 +159,32 @@
             [
               "Nộp sớm nhất",
               "60 ngày trước ngày làm việc",
-              "Khoản 1 Điều 22 Nghị định 219"
+              "Khoản 1 Điều 23 Nghị định 393"
             ],
             [
               "Nộp muộn nhất",
-              "10 ngày trước ngày làm việc",
-              "Khoản 1 Điều 22 Nghị định 219"
+              "10 ngày làm việc trước ngày bắt đầu làm việc",
+              "Khoản 1 Điều 23 Nghị định 393"
             ],
             [
               "Cấp giấy phép",
-              "10 ngày làm việc (nghị định); 5 ngày làm việc (TP.HCM)",
-              "Khoản 3 Điều 22 Nghị định 219; Quyết định 6093"
+              "10 ngày làm việc (nghị định); 5 ngày làm việc (danh mục của TP.HCM tháng 9/2026)",
+              "Khoản 3 Điều 23 Nghị định 393; Quyết định 6093"
             ],
             [
               "Từ chối, có nêu lý do",
               "3 ngày làm việc",
-              "Khoản 3 Điều 22 Nghị định 219; Quyết định 6093"
+              "Khoản 3 Điều 23 Nghị định 393; Quyết định 6093"
             ],
             [
               "Thời hạn giấy phép",
               "Tối đa 2 năm",
-              "Điều 21 Nghị định 219"
+              "Điều 22 Nghị định 393"
             ],
             [
               "Gia hạn",
-              "Nộp sớm nhất 45 ngày, muộn nhất 10 ngày trước khi hết hạn; gia hạn 1 lần, tối đa 2 năm",
-              "Điều 28 và Điều 29 Nghị định 219"
+              "Nộp sớm nhất 90 ngày, muộn nhất 10 ngày làm việc trước khi hết hạn, giải quyết trong 5 ngày làm việc; gia hạn 1 lần, tối đa 2 năm",
+              "Điều 29 và Điều 30 Nghị định 393"
             ]
           ]
         },
@@ -297,32 +297,32 @@
         },
         {
           "type": "p",
-          "text": "Giáo viên làm việc khi không có giấy phép, hoặc khi giấy phép đã hết hạn, bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất. Lỗi hay gặp nhất là cho giáo viên dạy thử việc hoặc ký hợp đồng ngắn hạn \"trong lúc chờ giấy phép\". Theo Nghị định 219, phải có giấy phép trước rồi giáo viên mới được bắt đầu làm việc."
+          "text": "Giáo viên làm việc khi không có giấy phép, hoặc khi giấy phép đã hết hạn, bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất. Lỗi hay gặp nhất là cho giáo viên dạy thử việc hoặc ký hợp đồng ngắn hạn \"trong lúc chờ giấy phép\". Theo Nghị định 393, phải có giấy phép trước rồi giáo viên mới được bắt đầu làm việc."
         }
       ]
     },
     {
       "id": "hien-tai-con-ap-dung-nghi-dinh-219-khong",
-      "title": "Hiện tại còn áp dụng Nghị định 219 không? Thay đổi từ ngày 5/12/2026",
+      "title": "Từ ngày 5/12/2026, quy định đã thay đổi thế nào?",
       "blocks": [
         {
           "type": "p",
-          "text": "Hiện tại vẫn áp dụng Nghị định 219/2025/NĐ-CP. Nghị định 393/2026/NĐ-CP, ban hành ngày 20/10/2026, sẽ thay thế nghị định này từ ngày 5/12/2026. Giấy phép lao động đã cấp theo Nghị định 219 vẫn còn giá trị tới khi hết hạn. Các điểm dưới đây lấy từ bản tóm tắt của [Sở Nội vụ Đồng Nai (23/10/2026)](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html) và [LuatVietnam (6/11/2026)](https://luatvietnam.vn/linh-vuc-khac/diem-moi-nghi-dinh-393-2026-nd-cp-ve-lao-dong-nuoc-ngoai-tai-viet-nam-883-115274-article.html). Đây đều là bản tóm tắt, nên hãy đối chiếu toàn văn nghị định trước khi dựa vào một chi tiết cụ thể."
+          "text": "Nghị định 393/2026/NĐ-CP, ban hành ngày 20/10/2026, đã thay thế Nghị định 219/2025/NĐ-CP từ ngày 5/12/2026. Giấy phép lao động đã cấp theo Nghị định 219 vẫn còn giá trị tới khi hết hạn (khoản 1 Điều 35, [toàn văn nghị định](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484)). Các điểm dưới đây lấy từ bản tóm tắt của [Sở Nội vụ Đồng Nai (23/10/2026)](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html) và [LuatVietnam (6/11/2026)](https://luatvietnam.vn/linh-vuc-khac/diem-moi-nghi-dinh-393-2026-nd-cp-ve-lao-dong-nuoc-ngoai-tai-viet-nam-883-115274-article.html). Đây đều là bản tóm tắt, nên hãy đối chiếu toàn văn nghị định trước khi dựa vào một chi tiết cụ thể."
         },
         {
           "type": "ul",
           "items": [
-            "**Chuyên gia:** nghị định mới bổ sung các diện chuyên gia, trong đó có chuyên gia giảng dạy, nghiên cứu khoa học và trao đổi học thuật tại cơ sở giáo dục, và người có ít nhất 5 năm kinh nghiệm phù hợp với vị trí dự kiến làm việc. Hai bản tóm tắt chưa nêu tiêu chí cụ thể của diện giảng dạy.",
+            "**Chuyên gia:** nghị định mới bổ sung các diện chuyên gia, trong đó có chuyên gia giảng dạy, nghiên cứu khoa học và trao đổi học thuật tại cơ sở giáo dục, và người có ít nhất 5 năm kinh nghiệm phù hợp với vị trí dự kiến làm việc. Tiêu chí của diện giảng dạy nằm trong [Nghị định 411/2026/NĐ-CP](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html), áp dụng từ ngày 15/1/2027.",
             "**Gia hạn:** thời gian giải quyết rút từ 10 xuống 5 ngày làm việc. Hồ sơ nộp sớm nhất 90 ngày và muộn nhất 10 ngày làm việc trước khi giấy phép hết hạn. Khi gia hạn không cần giấy khám sức khỏe và không cần thông báo tuyển dụng.",
             "**Báo cáo:** đơn vị báo cáo tình hình sử dụng lao động nước ngoài 6 tháng một lần, trước ngày 5/6 và 5/12 hằng năm.",
             "**Cấm cho thuê lại:** đơn vị không được cho tổ chức khác thuê lại lao động nước ngoài.",
-            "**Bớt giấy tờ:** không cần nộp lý lịch tư pháp, và chỉ cần bản sao trang thông tin hộ chiếu hoặc không cần nộp, nếu cơ quan cấp phép khai thác được thông tin từ cơ sở dữ liệu quốc gia."
+            "**Bớt giấy tờ:** không cần nộp lý lịch tư pháp (khi nộp hồ sơ trực tuyến), và chỉ cần bản sao trang thông tin hộ chiếu hoặc không cần nộp, nếu cơ quan cấp phép khai thác được thông tin từ cơ sở dữ liệu quốc gia."
           ]
         },
         {
           "type": "callout",
           "tone": "tip",
-          "text": "Cả hai bản tóm tắt đều chưa nói hồ sơ nộp trước ngày 5/12/2026 nhưng có kết quả sau ngày đó sẽ xử lý theo nghị định nào. Nếu ngày giáo viên bắt đầu làm việc rơi vào khoảng thời gian này, hãy hỏi Sở Nội vụ sẽ áp dụng nghị định nào và nộp hồ sơ sớm trong khung 60 ngày."
+          "text": "Hồ sơ nộp trước ngày 5/12/2026 vẫn được giải quyết theo Nghị định 219, kể cả khi có kết quả sau ngày đó (khoản 2 Điều 35 Nghị định 393). Riêng hồ sơ gia hạn đã nộp theo Nghị quyết 24/2026/NQ-CP trước ngày đó thì tiếp tục được giải quyết theo nghị quyết này (khoản 5 Điều 35). Mọi hồ sơ nộp từ ngày 5/12/2026, kể cả hồ sơ gia hạn giấy phép cũ, đều theo Nghị định 393."
         }
       ]
     },
@@ -364,7 +364,7 @@
   "faqs": [
     {
       "q": "Thủ tục tuyển giáo viên nước ngoài dạy tiếng Anh như thế nào?",
-      "a": "Để tuyển giáo viên nước ngoài dạy tiếng Anh, đơn vị chọn ứng viên đạt điều kiện chuyên gia và thông báo tuyển người Việt Nam ít nhất 5 ngày trước khi nộp hồ sơ. Sau đó đơn vị gom giấy tờ của giáo viên và nộp hồ sơ xin giấy phép lao động sớm nhất 60 ngày, muộn nhất 10 ngày trước ngày làm việc. Tại TP.HCM, Sở Nội vụ công bố thời hạn giải quyết là 5 ngày làm việc."
+      "a": "Để tuyển giáo viên nước ngoài dạy tiếng Anh, đơn vị chọn ứng viên đạt điều kiện chuyên gia và thông báo tuyển người Việt Nam ít nhất 5 ngày làm việc trước khi nộp hồ sơ. Sau đó đơn vị gom giấy tờ của giáo viên và nộp hồ sơ xin giấy phép lao động sớm nhất 60 ngày, muộn nhất 10 ngày làm việc trước ngày bắt đầu làm việc. Cơ quan có thẩm quyền có tối đa 10 ngày làm việc để giải quyết."
     },
     {
       "q": "Trung tâm ngoại ngữ có được thuê giáo viên nước ngoài không có giấy phép lao động không?",
@@ -372,19 +372,19 @@
     },
     {
       "q": "Xin giấy phép lao động cho giáo viên nước ngoài mất bao lâu?",
-      "a": "Theo Nghị định 219/2025/NĐ-CP, xin giấy phép lao động cho giáo viên nước ngoài mất tối đa 10 ngày làm việc. Tại TP.HCM, Sở Nội vụ công bố 5 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ. Khâu chuẩn bị giấy tờ lâu hơn nhiều, vì lý lịch tư pháp, hợp pháp hóa bằng cấp và dịch thuật có thể mất vài tuần. Hồ sơ nộp sớm nhất 60 ngày, muộn nhất 10 ngày trước ngày làm việc."
+      "a": "Theo Nghị định 393/2026/NĐ-CP, xin giấy phép lao động cho giáo viên nước ngoài mất tối đa 10 ngày làm việc kể từ khi cơ quan nhận đủ hồ sơ hợp lệ. Danh mục tháng 9/2026 của TP.HCM, công bố trước nghị định mới, ghi 5 ngày làm việc. Khâu chuẩn bị giấy tờ lâu hơn nhiều, vì lý lịch tư pháp, hợp pháp hóa bằng cấp và dịch thuật có thể mất vài tuần. Hồ sơ nộp sớm nhất 60 ngày, muộn nhất 10 ngày làm việc trước ngày bắt đầu làm việc."
     },
     {
       "q": "Hồ sơ xin giấy phép lao động cho giáo viên tiếng Anh gồm những gì?",
-      "a": "Hồ sơ xin giấy phép lao động cho giáo viên tiếng Anh gồm văn bản giải trình nhu cầu theo Mẫu 03 và phiếu lý lịch tư pháp cấp không quá 6 tháng. Kèm theo là giấy khám sức khỏe, hộ chiếu, hai ảnh 4x6 cm, bằng cấp kèm xác nhận kinh nghiệm hoặc giấy tờ đạt chuẩn theo pháp luật giáo dục, và giấy tờ chứng minh hình thức làm việc. Giấy tờ nước ngoài phải được hợp pháp hóa và dịch."
+      "a": "Hồ sơ xin giấy phép lao động cho giáo viên tiếng Anh gồm văn bản giải trình nhu cầu theo Mẫu 03 và phiếu lý lịch tư pháp cấp không quá 6 tháng. Kèm theo là giấy khám sức khỏe, hộ chiếu, hai ảnh 4x6 cm, bằng cấp kèm xác nhận kinh nghiệm hoặc văn bản của đơn vị xác nhận giáo viên đạt tiêu chuẩn giảng dạy. Nếu giáo viên không làm việc theo hợp đồng lao động thì cần thêm giấy tờ chứng minh hình thức làm việc. Giấy tờ nước ngoài phải được hợp pháp hóa và dịch."
     },
     {
       "q": "Giáo viên nước ngoài có cần chứng chỉ TEFL không?",
-      "a": "Điều kiện cấp giấy phép lao động không yêu cầu chứng chỉ TEFL. Chuyên gia cần bằng đại học và ít nhất 2 năm kinh nghiệm phù hợp, hoặc giấy tờ chứng minh đạt chuẩn theo pháp luật giáo dục. TEFL, TESOL hay CELTA là yêu cầu bên phía giáo dục. Theo Công văn 1105/HTQT do LuatVietnam tóm tắt, giáo viên tiếng Anh ở trung tâm ngoại ngữ cần chứng chỉ do tổ chức kiểm định quốc tế có uy tín cấp hoặc công nhận."
+      "a": "Điều kiện cấp giấy phép lao động không yêu cầu chứng chỉ TEFL. Chuyên gia thường cần bằng đại học và ít nhất 2 năm kinh nghiệm phù hợp. Nghị định 393 còn có diện chuyên gia giảng dạy được cơ sở giáo dục xác nhận đạt tiêu chuẩn của Chính phủ, và diện có ít nhất 5 năm kinh nghiệm phù hợp, nhưng quy định của ngành giáo dục vẫn yêu cầu giáo viên có bằng cấp. TEFL, TESOL hay CELTA là yêu cầu bên phía giáo dục. Theo Công văn 1105/HTQT do LuatVietnam tóm tắt, giáo viên tiếng Anh ở trung tâm ngoại ngữ cần chứng chỉ do tổ chức kiểm định quốc tế có uy tín cấp hoặc công nhận."
     },
     {
-      "q": "Hiện tại còn áp dụng Nghị định 219 về lao động nước ngoài không?",
-      "a": "Hiện tại Nghị định 219/2025/NĐ-CP vẫn được áp dụng. Từ ngày 5/12/2026, Nghị định 393/2026/NĐ-CP thay thế nghị định này, và giấy phép đã cấp vẫn còn giá trị tới khi hết hạn. Theo Sở Nội vụ Đồng Nai (tháng 10/2026), nghị định mới thêm diện chuyên gia giảng dạy, rút thời gian gia hạn còn 5 ngày làm việc, cấm cho thuê lại lao động nước ngoài và yêu cầu báo cáo trước ngày 5/6 và 5/12."
+      "q": "Từ ngày 5/12/2026, quy định về tuyển giáo viên nước ngoài thay đổi thế nào?",
+      "a": "Từ ngày 5/12/2026, Nghị định 393/2026/NĐ-CP đã thay thế Nghị định 219/2025/NĐ-CP, và giấy phép đã cấp vẫn còn giá trị tới khi hết hạn. Theo Sở Nội vụ Đồng Nai (tháng 10/2026), nghị định mới thêm diện chuyên gia giảng dạy, rút thời gian gia hạn còn 5 ngày làm việc, cấm cho thuê lại lao động nước ngoài và yêu cầu báo cáo trước ngày 5/6 và 5/12. Hồ sơ nộp trước ngày 5/12/2026 vẫn được giải quyết theo Nghị định 219."
     },
     {
       "q": "Tìm giáo viên nước ngoài dạy tiếng Anh ở đâu?",
@@ -393,9 +393,9 @@
   ],
   "sources": [
     {
-      "title": "Nghị định 219/2025/NĐ-CP quy định về người lao động nước ngoài làm việc tại Việt Nam",
-      "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html"
+      "title": "Nghị định 393/2026/NĐ-CP quy định về người lao động nước ngoài làm việc tại Việt Nam",
+      "publisher": "Cổng Pháp luật quốc gia",
+      "url": "https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484"
     },
     {
       "title": "Cấp giấy phép lao động",
@@ -456,7 +456,7 @@
     "english-teaching-contracts-in-vietnam",
     "tefl-tesol-and-celta-for-vietnam"
   ],
-  "lastChecked": "2026-11-11",
+  "lastChecked": "2026-12-24",
   "images": {
     "hero": {
       "id": "dad5485fec1ddd32a1b1231b656c1780348c79d0598778cd9e88efd086af348a",

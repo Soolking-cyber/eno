@@ -149,7 +149,7 @@ describe('teach guides: the edition rule (no visa / itinerary / PayPal / permiss
 
 describe('teach guides: the hub states the canonical positions (briefs/STYLE.md ⚖️)', () => {
   /**
-   * The work permit's experience test is "at least 2 years" (Decree 219/2025 Art 3(3)(a)), with an alternative proof
+   * The work permit's experience test is "at least 2 years" (Decree 393/2026 Art 4(3)(a)), with an alternative proof
    * to ask the employer about in writing — STYLE.md: never "normally". The hub's lead, the paragraph answer engines
    * quote, said "the permit rules normally also ask for two years" until 2026-10-18 (teacher visibility plan B1). The
    * hub is code, so this reads its visible text like the vocabulary rule above: a comment may name the word, a sentence

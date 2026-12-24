@@ -1,14 +1,14 @@
 {
   "slug": "giao-vien-ban-ngu-tieng-anh-tphcm",
   "title": "Giáo viên bản ngữ ở TP.HCM: là ai, tìm ở đâu, giá bao nhiêu",
-  "description": "Giáo viên bản ngữ theo cách hiểu của Bộ GD&ĐT, bằng cấp nên hỏi, giấy phép lao động trước và sau 05/12/2026, học phí dạy kèm ở TP.HCM đọc ngày 23/11/2026.",
+  "description": "Giáo viên bản ngữ theo cách hiểu của Bộ GD&ĐT, bằng cấp nên hỏi, giấy phép lao động theo Nghị định 393, học phí dạy kèm ở TP.HCM đọc ngày 23/11/2026.",
   "h1": "Giáo viên bản ngữ dạy tiếng Anh ở TP.HCM: là ai, tìm ở đâu và chi phí bao nhiêu",
   "eyebrow": "Học tiếng Anh",
   "intro": "Giáo viên bản ngữ là người nước ngoài dạy một ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ. Đây là cách Bộ Giáo dục và Đào tạo hiểu Thông tư 21/2018. Vì vậy tiêu chí là ngôn ngữ thứ nhất, không phải hộ chiếu. Khi thuê dạy kèm tại nhà hoặc online, bạn nên hỏi bằng cấp, chứng chỉ TEFL hoặc CELTA và giấy phép lao động. Học phí thì mỗi nơi tự đặt, các mức đọc được ngày 23/11/2026 nằm trong bảng ở phần chi phí.",
   "keyPoints": [
     "Theo cách hiểu của Bộ GD&ĐT về Thông tư 21/2018, **giáo viên bản ngữ** là người nước ngoài dạy ngoại ngữ mà ngôn ngữ đó là tiếng mẹ đẻ của họ. Văn bản không liệt kê quốc gia nào.",
     "Ở trung tâm ngoại ngữ, giáo viên bản ngữ phải có **bằng cao đẳng trở lên và chứng chỉ dạy ngoại ngữ phù hợp**, ví dụ TEFL, TESOL hay CELTA. Đây cũng là mức tối thiểu hợp lý khi bạn thuê dạy kèm.",
-    "Ngày 23/11/2026, **Nghị định 219/2025/NĐ-CP** vẫn quy định về giấy phép lao động. Từ 05/12/2026, Nghị định 393/2026/NĐ-CP thay thế nghị định này. Hồ sơ xin phép do người sử dụng lao động nộp, không phải gia đình thuê gia sư.",
+    "Giấy phép lao động hiện theo **Nghị định 393/2026/NĐ-CP**, thay thế Nghị định 219/2025/NĐ-CP từ ngày 05/12/2026. Hồ sơ xin phép do người sử dụng lao động nộp, không phải gia đình thuê gia sư.",
     "Một trang đăng ngày 07/09/2026 ghi giáo viên bản ngữ có chứng chỉ dạy kèm tại TP.HCM từ khoảng {{vnd:400000}} một giờ, đến tận nhà ở khu trung tâm có thể trên {{vnd:700000}} một giờ.",
     "Trên [hồ sơ giáo viên của eno.vn](/c/teachers) bạn xem được môn dạy, độ tuổi dạy và khu vực dạy, rồi nhắn tin sau khi đăng nhập. Lịch học và học phí bạn thỏa thuận trực tiếp với giáo viên."
   ],
@@ -101,7 +101,7 @@
         },
         {
           "type": "table",
-          "caption": "Giấy tờ nên hỏi khi thuê giáo viên tiếng Anh nước ngoài (theo Thông tư 21/2018, Nghị định 219/2025 và Cambridge English)",
+          "caption": "Giấy tờ nên hỏi khi thuê giáo viên tiếng Anh nước ngoài (theo Thông tư 21/2018, Nghị định 393/2026 và Cambridge English)",
           "headers": [
             "Giấy tờ",
             "Vì sao cần",
@@ -138,19 +138,19 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ngày 23/11/2026, văn bản đang áp dụng là **Nghị định 219/2025/NĐ-CP**, có hiệu lực từ 07/08/2025, thay cho Nghị định 152/2020 và Nghị định 70/2023, theo [toàn văn nghị định trên LuatVietnam](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html). Theo nghị định, hồ sơ xin giấy phép lao động do **người sử dụng lao động** nộp (Điều 22). Gia đình thuê gia sư không có trong danh sách người sử dụng lao động."
+          "text": "Văn bản đang áp dụng là **Nghị định 393/2026/NĐ-CP**, có hiệu lực từ 05/12/2026, thay cho Nghị định 219/2025/NĐ-CP, theo [toàn văn nghị định trên Cổng Pháp luật quốc gia](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484). Theo nghị định, hồ sơ xin giấy phép lao động do **người sử dụng lao động** nộp (Điều 23). Gia đình thuê gia sư không có trong danh sách người sử dụng lao động."
         },
         {
           "type": "p",
-          "text": "Điều 2 khoản 2 liệt kê người sử dụng lao động nước ngoài gồm doanh nghiệp, cơ quan, tổ chức, nhà thầu, cơ quan đại diện ngoại giao nước ngoài tại Việt Nam và cá nhân được phép kinh doanh theo pháp luật. Nghị định không có mục riêng cho người nước ngoài tự nhận dạy kèm. Giáo viên muốn được cấp phép theo diện chuyên gia cần có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp (Điều 3 khoản 3 điểm a)."
+          "text": "Điều 2 khoản 2 liệt kê người sử dụng lao động nước ngoài gồm doanh nghiệp, cơ quan, tổ chức, nhà thầu, cơ quan đại diện ngoại giao nước ngoài tại Việt Nam và cá nhân được phép kinh doanh theo pháp luật. Nghị định không có mục riêng cho người nước ngoài tự nhận dạy kèm. Giáo viên muốn được cấp phép theo diện chuyên gia thông thường cần có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp (Điều 4 khoản 3 điểm a)."
         },
         {
           "type": "h3",
-          "text": "Từ 05/12/2026 có gì thay đổi?"
+          "text": "Từ 05/12/2026 đã có gì thay đổi?"
         },
         {
           "type": "p",
-          "text": "Nghị định 393/2026/NĐ-CP ban hành ngày 20/10/2026 sẽ thay Nghị định 219/2025 từ ngày 05/12/2026. Giấy phép lao động đã cấp theo quy định cũ vẫn có giá trị đến khi hết hạn. Theo [Sở Nội vụ Đồng Nai](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html), nghị định mới bổ sung tiêu chí cho chuyên gia giảng dạy và cấm người sử dụng lao động cho thuê lại lao động nước ngoài. Bài tóm tắt đó chưa nêu chi tiết tiêu chí cho giáo viên."
+          "text": "Nghị định 393/2026/NĐ-CP ban hành ngày 20/10/2026 đã thay Nghị định 219/2025 từ ngày 05/12/2026. Giấy phép lao động đã cấp theo quy định cũ vẫn có giá trị đến khi hết hạn. Theo [Sở Nội vụ Đồng Nai](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html), nghị định mới bổ sung tiêu chí cho chuyên gia giảng dạy và cấm người sử dụng lao động cho thuê lại lao động nước ngoài. Theo điểm đ khoản 3 Điều 4 và điểm đ khoản 3 Điều 20 của [nghị định](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), diện này dành cho người giảng dạy tại cơ sở giáo dục, được cơ sở đó xác nhận bằng văn bản là đáp ứng tiêu chuẩn chuyên môn."
         },
         {
           "type": "callout",
@@ -327,7 +327,7 @@
           "items": [
             "Thủ tục cho trung tâm hoặc trường học tuyển giáo viên nước ngoài: xem [tuyển giáo viên nước ngoài dạy tiếng Anh](/huong-dan/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh).",
             "Giáo viên dạy online từ nước ngoài có chịu quy định về lao động của Việt Nam hay không: các nguồn đã đọc không nói đến trường hợp này.",
-            "Chi tiết tiêu chí chuyên gia giảng dạy theo Nghị định 393/2026/NĐ-CP: hãy đọc toàn văn nghị định sau khi có hiệu lực, hoặc hỏi cơ quan cấp giấy phép lao động.",
+            "Chi tiết tiêu chí chuyên gia giảng dạy theo Nghị định 393/2026/NĐ-CP: các tiêu chí này nằm trong [Nghị định 411/2026/NĐ-CP](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html), áp dụng từ ngày 15/01/2027. Hãy đọc toàn văn nghị định hoặc hỏi cơ quan cấp giấy phép lao động.",
             "Mức học phí ở Hà Nội, Đà Nẵng và các tỉnh khác."
           ]
         }
@@ -349,11 +349,11 @@
     },
     {
       "q": "Gia sư tiếng Anh người nước ngoài cần bằng cấp gì?",
-      "a": "Gia sư tiếng Anh người nước ngoài nên có bằng cao đẳng trở lên và chứng chỉ dạy ngoại ngữ như TEFL, TESOL hoặc CELTA. Thông tư 21/2018 đặt chuẩn này cho giáo viên bản ngữ ở trung tâm ngoại ngữ. Muốn được cấp giấy phép lao động theo diện chuyên gia, giáo viên cần bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp theo Nghị định 219/2025/NĐ-CP. Hãy xin xem bản gốc các giấy tờ."
+      "a": "Gia sư tiếng Anh người nước ngoài nên có bằng cao đẳng trở lên và chứng chỉ dạy ngoại ngữ như TEFL, TESOL hoặc CELTA. Thông tư 21/2018 đặt chuẩn này cho giáo viên bản ngữ ở trung tâm ngoại ngữ. Muốn được cấp giấy phép lao động theo diện chuyên gia thông thường, giáo viên cần bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp theo Nghị định 393/2026/NĐ-CP. Hãy xin xem bản gốc các giấy tờ."
     },
     {
       "q": "Giáo viên nước ngoài dạy tiếng Anh tại nhà có cần giấy phép lao động không?",
-      "a": "Theo Nghị định 219/2025/NĐ-CP, đang áp dụng đến hết ngày 04/12/2026, hồ sơ xin giấy phép lao động do người sử dụng lao động nộp, như doanh nghiệp, tổ chức hoặc cá nhân được phép kinh doanh. Nghị định không có mục riêng cho người nước ngoài tự nhận dạy kèm. Trước khi thuê, hãy hỏi giáo viên có giấy phép lao động không và giấy phép đó cấp cho công việc gì. Trường hợp chưa rõ thì hỏi cơ quan cấp phép."
+      "a": "Theo Nghị định 393/2026/NĐ-CP, có hiệu lực từ ngày 05/12/2026, hồ sơ xin giấy phép lao động do người sử dụng lao động nộp, như doanh nghiệp, tổ chức hoặc cá nhân được phép kinh doanh. Nghị định không có mục riêng cho người nước ngoài tự nhận dạy kèm. Trước khi thuê, hãy hỏi giáo viên có giấy phép lao động không và giấy phép đó cấp cho công việc gì. Trường hợp chưa rõ thì hỏi cơ quan cấp phép."
     },
     {
       "q": "TEFL và CELTA khác nhau thế nào?",
@@ -366,9 +366,9 @@
   ],
   "sources": [
     {
-      "title": "Nghị định 219/2025/NĐ-CP quy định về người lao động nước ngoài làm việc tại Việt Nam",
-      "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html"
+      "title": "Nghị định 393/2026/NĐ-CP quy định về người lao động nước ngoài làm việc tại Việt Nam",
+      "publisher": "Cổng Pháp luật quốc gia",
+      "url": "https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484"
     },
     {
       "title": "Những điểm mới của Nghị định số 393/2026/NĐ-CP về quy định người lao động nước ngoài làm việc tại Việt Nam",

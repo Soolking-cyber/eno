@@ -168,7 +168,7 @@ type ShortAnswer = {
  * ⚠️ So when a guide's facts are re-checked, that test fails on purpose: re-read the answer against the guide, fix
  * what moved, then re-date it.
  * ⚖️ The canonical positions are stated as STYLE.md states them (~/eno-teach-guides/briefs/STYLE.md), wording free,
- * substance fixed. The 2-year rule: "at least 2 years" (Decree 219/2025 Art 3(3)(a)) and, for less, ask the employer
+ * substance fixed. The 2-year rule: "at least 2 years" (Decree 393/2026 Art 4(3)(a)) and, for less, ask the employer
  * which proof they will file — never "normally", never "you can't without it", never "you can". It is said IN FULL
  * once, in the lead (decree, alternative proof, "in writing"); the first answer keeps the rule and a short caveat, so
  * the first screen does not say the same sentence twice. Pay: centres offered 390,000–600,000 đ an hour, most
@@ -190,14 +190,14 @@ function shortAnswers(rent: { median: number } | null): ShortAnswer[] {
         <>
           The work permit is the gate: a bachelor’s degree plus <strong className={strong}>at least 2 years of relevant
           experience</strong> (with less, ask your employer which proof they will file), a police check issued within 6
-          months of filing and a health check done in Vietnam. Language centres must also see a suitable teaching
+          months of filing and a health certificate no more than 12 months old. Language centres must also see a suitable teaching
           certificate; employers usually want a 120-hour TEFL, TESOL or CELTA. There is no legal maximum age, and
           non-native speakers are not barred, though language centres may need C1-level English proof from them. There is
           no established legal route without a degree.
         </>
       ),
       guides: ['requirements-to-teach-english-in-vietnam'],
-      checked: '2026-10-11',
+      checked: '2026-12-24',
     },
     {
       id: 'pay',
@@ -226,20 +226,20 @@ function shortAnswers(rent: { median: number } | null): ShortAnswer[] {
     {
       id: 'work-permit',
       q: 'How does the work permit work, and how long does it take?',
-      // work-permit guide: intro (the school applies; HCMC's Department of Home Affairs, 5 working days published, up to
+      // work-permit guide: intro (the school applies; HCMC's Department of Home Affairs, up to 10 working days, up to
       // 2 years), keyPoints[3] (filing window, fee paid by the employer), step-by-step (the decree's 10 working days;
       // 1 to 6 months end to end; no teaching before the permit), keyPoints[4] (one employer, one position).
       a: (
         <>
-          Your school applies for it, not you, and files 60 to 10 days before your start date. In Ho Chi Minh City the
-          Department of Home Affairs issues it, with 5 working days published for a decision (the decree allows up to 10),
+          Your school applies for it, not you, and files between 60 days and 10 working days before your start
+          date. In Ho Chi Minh City the Department of Home Affairs issues it, with up to 10 working days for a decision,
           and the <Money v={600_000} /> fee is the employer’s. End to end, with documents from abroad to authenticate,
           practitioners report <strong className={strong}>1 to 6 months</strong>. A permit lasts up to 2 years and covers
           one employer and one position, and you may not teach a paid class before it is issued.
         </>
       ),
       guides: ['vietnam-work-permit-for-english-teachers'],
-      checked: '2026-10-11',
+      checked: '2026-12-24',
     },
     {
       id: 'where-the-jobs-are',
@@ -486,13 +486,13 @@ export default async function TeachHubPage() {
     h1: TEACH_HUB_H1,
     intro:
       // ⚖️ The library's canonical position (briefs/STYLE.md): the permit's "expert" test is a degree plus AT LEAST 2
-      // years of relevant experience (Decree 219/2025 Art 3(3)(a)); Art 19(3)(đ) lists an alternative proof for
+      // years of relevant experience (Decree 393/2026 Art 4(3)(a)); Art 20(3)(đ) lists an alternative proof for
       // education, and how Ho Chi Minh City applies it to a teacher with less is unpublished — so: if you have less,
       // ask the employer in writing which proof they will file. The condition comes first, so the alternative never
       // reads as a way round the rule. Never "normally", never "you can't without it", never "you can".
       // This is the paragraph answer engines quote and the Article JSON-LD description (seo-article.tsx `intro`), and
       // the one place the hub says the 2-year rule in full (the first short answer shortens it).
-      'To teach English legally in Vietnam you need a bachelor’s degree, a teaching certificate, a clean criminal record and a work permit, which your employer applies for. For the permit you need at least 2 years of relevant experience (Decree 219/2025); if you have less, an alternative proof exists, so ask your employer in writing which one they will file. Most teaching jobs are at language centres paid by the hour, and Ho Chi Minh City is the biggest market. These guides take you from deciding to your first payday and beyond.',
+      'To teach English legally in Vietnam you need a bachelor’s degree, a teaching certificate, a clean criminal record and a work permit, which your employer applies for. For the permit you need at least 2 years of relevant experience (Decree 393/2026); if you have less, an alternative proof exists, so ask your employer in writing which one they will file. Most teaching jobs are at language centres paid by the hour, and Ho Chi Minh City is the biggest market. These guides take you from deciding to your first payday and beyond.',
     canonical: TEACH_BASE,
     // The Article JSON-LD `image`: the hub's card in Google's three shapes, 16x9, 4x3 and 1x1.
     image: teachCardPaths(null),

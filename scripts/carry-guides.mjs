@@ -50,6 +50,24 @@ const FIELDS = ['slug', 'lang', 'published', 'updated', 'released', 'reviewed', 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
 
+/**
+ * Texts Reach still holds that eno.vn has since corrected here, with the owner's approval (the Decree 393 corrections, 2026-12-24), by their exact digest. Reach has no way to take a
+ * finished correction to a live guide, so without this the next carry would put the old law back. Any other text approved in Reach is new and comes over as usual: read a rewrite of
+ * one of these against eno.vn's text first, because the writer started from the old one. Drop a line once Reach holds the corrected text.
+ */
+export const SUPERSEDED = new Set([
+  '3073f9623470ca53', // hire-a-foreign-english-teacher-in-vietnam
+  '0b7f32863b19c8c9', // tuyen-giao-vien-nuoc-ngoai-day-tieng-anh
+  'c0c86aa9ac6ddca7', // tuyen-giao-vien-nuoc-ngoai
+  '28d46b0b00dcec7b', // giao-vien-ban-ngu-tieng-anh-tphcm
+  'b727e408f72dd820', // danh-gia-noi-lam-viec-giao-vien-tphcm
+  '6661dcc4cdad6154', // best-schools-to-work-for-in-ho-chi-minh-city
+  '229782b7362a3831', // review-trung-tam-tieng-anh-tphcm
+  '2924fe538a017dbd', // english-teaching-jobs-in-vietnam
+  '79c6ac993a3fa679', // tim-viec-day-tieng-anh-o-viet-nam
+  '95003d6325e4d4c2', // hiring-foreign-teachers-work-permit-costs-vietnam
+  '9ad1f9c3f283a0e8', // native-english-tutor-ho-chi-minh-city
+])
 /** The same value as src/lib/teach-guides/digest.ts (carry.test.ts) and Reach's digestOf (its test/content.test.ts). */
 export const digestOf = (doc) => createHash('sha256').update(JSON.stringify(doc)).digest('hex').slice(0, 16)
 
@@ -83,9 +101,10 @@ export function renderRegistry(source, entries) {
  * src/content/guides: a new guide whose address already has one, owned by no registry line, stops the run rather than write over it. (Every registry line is a Reach
  * article and Reach's addresses are unique, so a line with the same address is the same guide.)
  */
-export function planCarry(rows, entries, { today, max = 6, files = new Set(), mergedSlugs = new Set() }) {
+export function planCarry(rows, entries, { today, max = 6, files = new Set(), mergedSlugs = new Set(), superseded = SUPERSEDED }) {
   const problems = []
   const mergedOut = []
+  const newerHere = []
   const rewriting = []
   const bySlug = new Map(rows.map((r) => [r.slug, r]))
   for (const e of entries) {
@@ -93,7 +112,7 @@ export function planCarry(rows, entries, { today, max = 6, files = new Set(), me
     if (!r) problems.push(`${e.slug} is in the registry but not in Reach.`)
     else if (r.status === 'approved' || r.status === 'published') continue
     // A live guide being rewritten: Reach kept the text that is live, and the registry holds that text, so it stays until a new version is approved. Any other text was carried and then sent back.
-    else if (BEING_WRITTEN.includes(r.status) && r.liveDigest && e.reviewedDigest === r.liveDigest) rewriting.push(e.slug)
+    else if (BEING_WRITTEN.includes(r.status) && r.liveDigest && (e.reviewedDigest === r.liveDigest || superseded.has(r.liveDigest))) rewriting.push(e.slug)
     else problems.push(`${e.slug} is in the registry, but Reach has it as "${r.status}": a person took it back. Decide whether to remove it.`)
   }
   const todo = []
@@ -110,6 +129,7 @@ export function planCarry(rows, entries, { today, max = 6, files = new Set(), me
     if (!r.digest || digestOf(r.doc) !== r.digest) { problems.push(`${r.slug}: its text is not what the person approved. Approve it again in Reach.`); continue }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(r.approvedOn || '') || r.approvedOn > today) { problems.push(`${r.slug}: no usable approval date (${r.approvedOn}).`); continue }
     if (held?.reviewedDigest === r.digest) continue // already carried
+    if (held && superseded.has(r.digest)) { newerHere.push(r.slug); continue }
     if (!held && files.has(r.slug)) {
       // Never removed here: whose text it is, is a person's call.
       problems.push(`${r.slug}: src/content/guides/${r.slug}.json already exists and no registry line owns it, so carrying this guide would write over it. No registry line means it is not live on eno.vn. If an earlier carry was killed before it could put its files back, that file is its leftover: delete it (git checkout it instead if git tracks it) and run this again. If it is someone's guide added by hand, the two need different addresses: change the Reach article's address (reject it in Reach and add the topic again under another one).`)
@@ -145,7 +165,7 @@ export function planCarry(rows, entries, { today, max = 6, files = new Set(), me
     merged[i] = want ? { ...line, pair: want } : line
     paired.push(e.slug)
   }
-  return { problems, rewriting, carry: carry.map((c) => c.row), waiting: todo.slice(max).map((c) => c.row.slug), entries: merged, paired, merged: mergedOut }
+  return { problems, rewriting, carry: carry.map((c) => c.row), waiting: todo.slice(max).map((c) => c.row.slug), entries: merged, paired, merged: mergedOut, newerHere }
 }
 
 export const guideAddress = (r) => `https://eno.vn/${r.lang === 'vi' ? 'huong-dan' : 'guides'}/${r.slug}`
@@ -316,6 +336,7 @@ async function main() {
   }
   if (plan.rewriting.length) console.log(`being rewritten, and their current text stays live: ${plan.rewriting.join(', ')}`)
   if (plan.merged.length) console.log(`approved in Reach but merged into another page on eno.vn (src/lib/guides/merged-guides.json), so not carried: ${plan.merged.join(', ')}`)
+  if (plan.newerHere.length) console.log(`corrected on eno.vn since (SUPERSEDED), so Reach's older text is not carried: ${plan.newerHere.join(', ')}`)
   if (!plan.carry.length && !plan.paired.length) {
     console.log('No approved guide waiting to be carried.')
     return

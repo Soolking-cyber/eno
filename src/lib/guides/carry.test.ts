@@ -35,6 +35,23 @@ describe('carrying approved guides from Reach', () => {
     expect(entries).toEqual(held)
   })
 
+  it('⛔ never puts a text eno.vn has corrected since back over the correction', () => {
+    const held = [{ slug: 'fixed-here', lang: 'en', published: '2026-10-01', reviewed: '2026-11-05', reviewedDigest: 'newer' }]
+    const old = row('fixed-here', { status: 'published', approvedOn: '2026-11-05' })
+    const superseded = new Set([old.digest])
+    const plan = planCarry([old], held, { today: TODAY, superseded })
+    expect(plan.problems).toEqual([])
+    expect(plan.carry).toEqual([])
+    expect(plan.newerHere).toEqual(['fixed-here'])
+    expect(plan.entries).toEqual(held)
+    // Being rewritten from that text is not "taken back": the correction stays live.
+    const rewriting = planCarry([{ slug: 'fixed-here', lang: 'en', status: 'draft', liveDigest: old.digest }], held, { today: TODAY, superseded })
+    expect([rewriting.problems, rewriting.rewriting]).toEqual([[], ['fixed-here']])
+    // Another text a person approved, whatever its date, comes over.
+    const other = row('fixed-here', { approvedOn: '2026-11-01', doc: doc('fixed-here', { title: 'A new text' }) })
+    expect(planCarry([other], held, { today: TODAY, superseded }).carry).toHaveLength(1)
+  })
+
   it('⛔ refuses text that is not what the person approved', () => {
     const { problems } = planCarry([row('edited', { doc: doc('edited', { title: 'Changed since' }), digest: digestOf(doc('edited')) })], [], { today: TODAY })
     expect(problems[0]).toMatch(/not what the person approved/)

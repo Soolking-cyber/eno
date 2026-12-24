@@ -1,14 +1,14 @@
 {
   "slug": "tuyen-giao-vien-nuoc-ngoai",
   "title": "Tuyển giáo viên nước ngoài: giấy tờ, quy trình, chi phí 2026",
-  "description": "Trung tâm tuyển giáo viên nước ngoài cần gì: hồ sơ giấy phép lao động, mốc 5/12/2026 khi Nghị định 393 thay Nghị định 219, mức phạt, lương theo giờ.",
+  "description": "Trung tâm tuyển giáo viên nước ngoài cần gì: hồ sơ giấy phép lao động, quy định mới của Nghị định 393 từ 5/12/2026, mức phạt, lương theo giờ.",
   "h1": "Tuyển giáo viên nước ngoài cho trung tâm: giấy phép lao động, thời gian, mức phạt và lương",
   "eyebrow": "Tuyển giáo viên",
-  "intro": "Muốn tuyển giáo viên nước ngoài, trung tâm phải xin giấy phép lao động cho từng người: nộp hồ sơ trong khoảng 60 đến 10 ngày trước ngày bắt đầu làm việc, và cơ quan có tối đa 10 ngày làm việc để giải quyết. Hiện Nghị định 219/2025/NĐ-CP vẫn áp dụng. Từ ngày 5/12/2026, Nghị định 393/2026/NĐ-CP thay thế nghị định này, còn hồ sơ nộp trước ngày đó vẫn được giải quyết theo Nghị định 219.",
+  "intro": "Muốn tuyển giáo viên nước ngoài, trung tâm phải xin giấy phép lao động cho từng người: nộp hồ sơ trong khoảng từ 60 ngày đến 10 ngày làm việc trước ngày bắt đầu làm việc, và cơ quan có tối đa 10 ngày làm việc để giải quyết. Từ ngày 5/12/2026, Nghị định 393/2026/NĐ-CP đã thay thế Nghị định 219/2025/NĐ-CP. Hồ sơ nộp trước ngày đó vẫn được giải quyết theo Nghị định 219.",
   "keyPoints": [
-    "Nghị định 219/2025/NĐ-CP áp dụng đến hết ngày 4/12/2026. Từ ngày 5/12/2026, **Nghị định 393/2026/NĐ-CP** áp dụng, với 37 điều và nhiều thay đổi về hồ sơ, gia hạn và báo cáo.",
+    "**Nghị định 393/2026/NĐ-CP** có hiệu lực từ ngày 5/12/2026 và thay thế Nghị định 219/2025/NĐ-CP, với 37 điều và nhiều thay đổi về hồ sơ, gia hạn và báo cáo.",
     "Muốn được xếp là chuyên gia, giáo viên cần có bằng đại học và ít nhất 2 năm kinh nghiệm phù hợp. Nghị định 393 thêm diện có ít nhất 5 năm kinh nghiệm phù hợp và diện giảng dạy, nghiên cứu tại cơ sở giáo dục.",
-    "Trung tâm phải đăng thông báo tuyển lao động Việt Nam trước khi nộp hồ sơ: ít nhất 5 ngày theo mẫu số 03 của Nghị định 219, ít nhất 5 ngày làm việc theo Nghị định 393.",
+    "Trung tâm phải đăng thông báo tuyển lao động Việt Nam trước khi nộp hồ sơ: ít nhất 5 ngày làm việc theo mẫu số 03 của Nghị định 393.",
     "Theo AZVLAW (cập nhật tháng 8/2026), lệ phí cấp mới giấy phép tại TP.HCM là {{vnd:600000}} mỗi giấy phép. Phần tốn nhất vẫn là lương: các tin tuyển của ILA năm 2026 trả đến {{vnd:500000-600000}} một giờ cho giáo viên mới.",
     "Tổ chức dùng 1 đến 10 người nước ngoài không có giấy phép bị phạt {{vnd:60000000-90000000}}. Người lao động bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất."
   ],
@@ -23,7 +23,7 @@
         },
         {
           "type": "p",
-          "text": "Căn cứ pháp lý hiện nay là [Nghị định 219/2025/NĐ-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html), có hiệu lực từ ngày 7/8/2025. Nghị định này thay các quy định của Nghị định 152/2020 và Nghị định 70/2023. Chính phủ đã ban hành [Nghị định 393/2026/NĐ-CP](https://hungyen.gov.vn/quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-c287882.html) ngày 20/10/2026. Nghị định 393 có hiệu lực từ ngày 5/12/2026, và kể từ ngày đó Nghị định 219 hết hiệu lực."
+          "text": "Căn cứ pháp lý hiện nay là [Nghị định 393/2026/NĐ-CP](https://hungyen.gov.vn/quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-c287882.html), ban hành ngày 20/10/2026 và có hiệu lực từ ngày 5/12/2026 ([toàn văn](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484)). Nghị định này thay thế [Nghị định 219/2025/NĐ-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html), vốn áp dụng từ ngày 7/8/2025."
         },
         {
           "type": "h3",
@@ -32,10 +32,10 @@
         {
           "type": "ul",
           "items": [
-            "**Báo cáo giải trình nhu cầu** sử dụng lao động nước ngoài (mẫu số 03, Điều 18 Nghị định 219). Báo cáo này phải cho thấy trung tâm đã đăng tuyển lao động Việt Nam ít nhất 5 ngày trước khi nộp nhưng không tuyển được.",
-            "**Giấy khám sức khỏe** do cơ sở y tế có giấy phép cấp. Giấy khám ở nước ngoài chỉ được nhận khi có điều ước hoặc thỏa thuận công nhận lẫn nhau, và còn trong hạn 12 tháng. Vì vậy, trên thực tế giáo viên thường khám tại Việt Nam.",
-            "**Phiếu lý lịch tư pháp** của nước ngoài hoặc của Việt Nam, cấp không quá 6 tháng trước ngày nộp hồ sơ. Xem [hướng dẫn lý lịch tư pháp](/teach-in-vietnam/criminal-record-check-for-a-vietnam-work-permit).",
-            "**Giấy tờ chứng minh là chuyên gia**: bằng đại học, kèm xác nhận số năm kinh nghiệm của nơi làm việc cũ ở nước ngoài. Với chuyên gia làm việc trong ngành giáo dục, điểm đ khoản 3 Điều 19 còn cho phép một cách chứng minh khác: giấy tờ cho thấy người đó đáp ứng tiêu chuẩn trình độ theo pháp luật giáo dục.",
+            "**Báo cáo giải trình nhu cầu** sử dụng lao động nước ngoài (mẫu số 03, Điều 19 Nghị định 393). Báo cáo này phải cho thấy trung tâm đã đăng tuyển lao động Việt Nam ít nhất 5 ngày làm việc trước khi nộp nhưng không tuyển được.",
+            "**Giấy khám sức khỏe** do cơ sở khám chữa bệnh đủ điều kiện ở Việt Nam hoặc ở nước ngoài cấp, không quá 12 tháng trước ngày nộp hồ sơ. Giấy cấp ở nước ngoài phải được hợp pháp hóa lãnh sự hoặc apostille và dịch có chứng thực, nên khám tại Việt Nam vẫn có thể đơn giản hơn.",
+            "**Phiếu lý lịch tư pháp** của nước ngoài hoặc của Việt Nam, cấp không quá 6 tháng trước ngày nộp hồ sơ. Nếu trung tâm nộp trực tuyến và cơ quan tra cứu được thông tin trong cơ sở dữ liệu lý lịch tư pháp thì không phải nộp phiếu này. Xem [hướng dẫn lý lịch tư pháp](/teach-in-vietnam/criminal-record-check-for-a-vietnam-work-permit).",
+            "**Giấy tờ chứng minh là chuyên gia**: bằng đại học, kèm xác nhận số năm kinh nghiệm của nơi làm việc cũ ở nước ngoài. Với chuyên gia giảng dạy tại cơ sở giáo dục, điểm đ khoản 3 Điều 20 yêu cầu văn bản của cơ sở giáo dục xác nhận người đó đáp ứng đầy đủ tiêu chuẩn chuyên môn theo quy định của Chính phủ.",
             "Bản sao hộ chiếu, ảnh, và bản dịch có chứng thực chữ ký người dịch. Giấy tờ cấp ở nước ngoài phải được hợp pháp hóa lãnh sự hoặc apostille, tùy nước cấp. Xem [hướng dẫn hợp pháp hóa bằng cấp](/teach-in-vietnam/getting-your-degree-authenticated-for-vietnam)."
           ]
         },
@@ -43,11 +43,11 @@
           "type": "callout",
           "tone": "warning",
           "title": "Giáo viên có dưới 2 năm kinh nghiệm",
-          "text": "Theo khoản 3 Điều 3 Nghị định 219, chuyên gia là người có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp. Chứng chỉ TEFL, TESOL hay CELTA không thay được bằng đại học, và tự nó cũng không thay được số năm kinh nghiệm. Hiện chưa có văn bản công bố TP.HCM áp dụng điểm đ khoản 3 Điều 19 thế nào cho giáo viên có dưới 2 năm kinh nghiệm. Hãy hỏi Sở Nội vụ trước khi nhận người. Tuyệt đối không nộp thư xác nhận kinh nghiệm không đúng sự thật."
+          "text": "Theo điểm a khoản 3 Điều 4 Nghị định 393, chuyên gia là người có bằng đại học trở lên và ít nhất 2 năm kinh nghiệm phù hợp. Chứng chỉ TEFL, TESOL hay CELTA không thay được bằng đại học, và tự nó cũng không thay được số năm kinh nghiệm. Hiện chưa có văn bản công bố TP.HCM áp dụng diện chuyên gia giảng dạy (điểm đ khoản 3 Điều 4) thế nào cho giáo viên có dưới 2 năm kinh nghiệm. Hãy hỏi Sở Nội vụ trước khi nhận người. Tuyệt đối không nộp thư xác nhận kinh nghiệm không đúng sự thật."
         },
         {
           "type": "table",
-          "caption": "Những điểm trung tâm cần biết khi chuyển từ Nghị định 219 sang Nghị định 393 (theo văn bản và các bài phân tích đã đọc ngày 16/11/2026)",
+          "caption": "Những điểm trung tâm cần biết khi Nghị định 393 thay Nghị định 219 (theo văn bản và các bài phân tích, kiểm tra ngày 24/12/2026)",
           "headers": [
             "Nội dung",
             "Nghị định 219/2025 (đến 4/12/2026)",
@@ -72,12 +72,12 @@
             [
               "Lý lịch tư pháp",
               "Cấp không quá 6 tháng trước ngày nộp",
-              "Không phải nộp nếu cơ quan tra cứu được trong cơ sở dữ liệu lý lịch tư pháp"
+              "Vẫn không quá 6 tháng; không phải nộp nếu nộp hồ sơ trực tuyến và cơ quan tra cứu được trong cơ sở dữ liệu lý lịch tư pháp"
             ],
             [
               "Gia hạn",
               "Một lần, tối đa 2 năm. Nộp từ 45 ngày đến ít nhất 10 ngày trước khi hết hạn",
-              "Nộp từ 90 ngày đến ít nhất 10 ngày làm việc trước khi hết hạn. Giải quyết trong 5 ngày làm việc, không cần giấy khám sức khỏe"
+              "Một lần, tối đa 2 năm. Nộp từ 90 ngày đến ít nhất 10 ngày làm việc trước khi hết hạn. Giải quyết trong 5 ngày làm việc, không cần giấy khám sức khỏe"
             ],
             [
               "Báo cáo định kỳ",
@@ -88,7 +88,7 @@
         },
         {
           "type": "p",
-          "text": "Nguồn cho bảng trên: [văn bản Nghị định 219](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html) trên LuatVietnam, cùng bài phân tích Nghị định 393 của [CNC Counsel](https://cnccounsel.com/an-pham/10-diem-moi-cua-nghi-dinh-393-2026-nd-cp), [LawPro](https://lawpro.com.vn/nghi-dinh-393-2026-nd-cp-nguoi-lao-dong-nuoc-ngoai.html) và [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/diem-moi-nghi-dinh-393-2026-nd-cp-ve-lao-dong-nuoc-ngoai-tai-viet-nam-883-115274-article.html). Theo [EY](https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-decree-393-about-foreign-worker-working-in-vietnam-vi.pdf), hồ sơ nộp trước ngày 5/12/2026 tiếp tục được giải quyết theo Nghị định 219, và giấy phép đã cấp vẫn có hiệu lực đến hết thời hạn."
+          "text": "Nguồn cho bảng trên: [văn bản Nghị định 219](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html) trên LuatVietnam, [văn bản Nghị định 393](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484) trên Cổng Pháp luật quốc gia, cùng bài phân tích Nghị định 393 của [CNC Counsel](https://cnccounsel.com/an-pham/10-diem-moi-cua-nghi-dinh-393-2026-nd-cp), [LawPro](https://lawpro.com.vn/nghi-dinh-393-2026-nd-cp-nguoi-lao-dong-nuoc-ngoai.html) và [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/diem-moi-nghi-dinh-393-2026-nd-cp-ve-lao-dong-nuoc-ngoai-tai-viet-nam-883-115274-article.html). Theo [EY](https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-decree-393-about-foreign-worker-working-in-vietnam-vi.pdf), hồ sơ nộp trước ngày 5/12/2026 tiếp tục được giải quyết theo Nghị định 219, và giấy phép đã cấp vẫn có hiệu lực đến hết thời hạn."
         }
       ]
     },
@@ -105,19 +105,19 @@
           "items": [
             {
               "title": "Đăng thông báo tuyển lao động Việt Nam",
-              "text": "Theo mẫu số 03 Nghị định 219, trung tâm phải đăng tuyển vị trí đó cho người Việt ít nhất 5 ngày trước khi nộp hồ sơ. Theo [Vietlink](https://www.vietlinklaw.vn/post/nghi-dinh-393-2026-nd-cp-lao-dong-nuoc-ngoai), Nghị định 393 yêu cầu thông báo ít nhất 5 ngày làm việc. Nghị định 393 còn cấm tuyển người có trình độ hoặc kinh nghiệm thấp hơn mức đã ghi trong thông báo, nên hãy ghi yêu cầu đúng với người định tuyển."
+              "text": "Trung tâm phải đăng tuyển vị trí đó cho người Việt ít nhất 5 ngày làm việc trước khi nộp hồ sơ ([Vietlink](https://www.vietlinklaw.vn/post/nghi-dinh-393-2026-nd-cp-lao-dong-nuoc-ngoai)). Nghị định 393 còn cấm tuyển người có trình độ hoặc kinh nghiệm thấp hơn mức đã ghi trong thông báo, nên hãy ghi yêu cầu đúng với người định tuyển."
             },
             {
               "title": "Gom giấy tờ của giáo viên",
               "text": "Bằng đại học và lý lịch tư pháp phải được hợp pháp hóa hoặc apostille ở nước cấp, việc này mất nhiều tuần. Yêu cầu giáo viên làm ngay khi nhận lời mời. Lý lịch tư pháp chỉ có giá trị 6 tháng tính đến ngày nộp."
             },
             {
-              "title": "Khám sức khỏe tại Việt Nam",
-              "text": "Hẹn giáo viên khám ở cơ sở y tế có giấy phép ngay khi họ đến. Theo Nghị định 393, giấy khám sức khỏe dùng được nếu chưa quá 12 tháng tính từ ngày cấp đến ngày nộp."
+              "title": "Khám sức khỏe",
+              "text": "Nếu giáo viên chưa có giấy khám sức khỏe cấp ở nước ngoài đã hợp pháp hóa và dịch, hãy hẹn họ khám ở cơ sở y tế đủ điều kiện ngay khi họ đến. Theo Nghị định 393, giấy khám sức khỏe dùng được nếu chưa quá 12 tháng tính từ ngày cấp đến ngày nộp."
             },
             {
-              "title": "Nộp hồ sơ trong khung 60 đến 10 ngày",
-              "text": "Nộp chậm nhất 10 ngày (theo Nghị định 393 là 10 ngày làm việc) trước ngày dự kiến đi làm. Theo [CNC Counsel](https://cnccounsel.com/an-pham/10-diem-moi-cua-nghi-dinh-393-2026-nd-cp), từ ngày 5/12/2026 hồ sơ có thể nộp trực tuyến qua Cổng Dịch vụ công quốc gia, qua bưu chính công ích hoặc tại Trung tâm phục vụ hành chính công."
+              "title": "Nộp hồ sơ từ 60 ngày đến 10 ngày làm việc trước",
+              "text": "Nộp sớm nhất 60 ngày và chậm nhất 10 ngày làm việc trước ngày dự kiến đi làm. Theo [CNC Counsel](https://cnccounsel.com/an-pham/10-diem-moi-cua-nghi-dinh-393-2026-nd-cp), hồ sơ có thể nộp trực tuyến qua Cổng Dịch vụ công quốc gia, qua bưu chính công ích hoặc tại Trung tâm phục vụ hành chính công."
             },
             {
               "title": "Nhận giấy phép, ký hợp đồng, rồi mới xếp lớp",
@@ -127,7 +127,7 @@
         },
         {
           "type": "p",
-          "text": "Nếu giáo viên chuyển từ trung tâm khác sang, trung tâm mới vẫn phải xin giấy phép mới, kể cả khi vị trí công việc giống hệt. Hãy hỏi Sở Nội vụ những giấy tờ nào phải nộp lại. Những điều khoản nên đưa vào hợp đồng có trong [hướng dẫn hợp đồng giảng dạy](/teach-in-vietnam/english-teaching-contracts-in-vietnam) (tiếng Anh, có thể gửi cho giáo viên đọc)."
+          "text": "Nếu giáo viên chuyển từ trung tâm khác sang, trung tâm mới vẫn phải xin giấy phép mới, kể cả khi vị trí công việc giống hệt. Nếu cùng vị trí, cùng lĩnh vực và giấy phép cũ còn hạn, khoản 1 Điều 21 Nghị định 393 cho nộp hồ sơ rút gọn, không cần nộp lại bằng cấp, lý lịch tư pháp hay giấy khám sức khỏe. Hãy hỏi Sở Nội vụ để biết chính xác cần nộp gì. Những điều khoản nên đưa vào hợp đồng có trong [hướng dẫn hợp đồng giảng dạy](/teach-in-vietnam/english-teaching-contracts-in-vietnam) (tiếng Anh, có thể gửi cho giáo viên đọc)."
         }
       ]
     },
@@ -141,7 +141,7 @@
         },
         {
           "type": "table",
-          "caption": "Các mốc thời gian chính khi tuyển giáo viên nước ngoài (Nghị định 219 và 393, cùng ước tính của Tân Văn Lang tháng 3/2026)",
+          "caption": "Các mốc thời gian chính khi tuyển giáo viên nước ngoài (Nghị định 393, cùng ước tính của Tân Văn Lang tháng 3/2026)",
           "headers": [
             "Việc",
             "Thời gian",
@@ -150,12 +150,12 @@
           "rows": [
             [
               "Đăng tuyển lao động Việt Nam",
-              "Ít nhất 5 ngày (theo Nghị định 393 là 5 ngày làm việc)",
+              "Ít nhất 5 ngày làm việc",
               "Làm trước khi nộp hồ sơ"
             ],
             [
               "Nộp hồ sơ cấp mới",
-              "Từ 60 ngày đến 10 ngày trước ngày đi làm",
+              "Từ 60 ngày đến 10 ngày làm việc trước ngày đi làm",
               "Nộp quá sớm hoặc quá muộn đều không được"
             ],
             [
@@ -169,7 +169,7 @@
               "Theo thời hạn hợp đồng dự kiến"
             ],
             [
-              "Nộp hồ sơ gia hạn từ 5/12/2026",
+              "Nộp hồ sơ gia hạn",
               "Từ 90 ngày đến ít nhất 10 ngày làm việc trước khi hết hạn",
               "Giải quyết trong 5 ngày làm việc (CNC Counsel)"
             ]
@@ -231,7 +231,7 @@
         {
           "type": "ul",
           "items": [
-            "**Lệ phí giấy phép**: xem mức ở trên. Theo Nghị định 219, trung tâm là bên nộp hồ sơ, nên trung tâm cũng nên là bên trả lệ phí.",
+            "**Lệ phí giấy phép**: xem mức ở trên. Theo Nghị định 393, trung tâm là bên nộp hồ sơ, nên trung tâm cũng nên là bên trả lệ phí.",
             "**Khám sức khỏe, dịch thuật, chứng thực chữ ký người dịch**: giá tùy nơi làm, nên hỏi báo giá trước.",
             "**Bảo hiểm xã hội và thuế thu nhập cá nhân**: tùy loại hợp đồng và thời gian giáo viên ở Việt Nam. Xem [bảo hiểm cho giáo viên nước ngoài](/teach-in-vietnam/social-and-health-insurance-for-foreign-teachers-in-vietnam) và [thuế thu nhập cá nhân](/teach-in-vietnam/personal-income-tax-for-teachers-in-vietnam).",
             "**Phí đơn vị dịch vụ**, nếu trung tâm thuê làm hồ sơ: mỗi nơi báo một giá, đó không phải lệ phí nhà nước."
@@ -281,7 +281,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Không thuê lại giáo viên của đơn vị khác",
-          "text": "Theo [CNC Counsel](https://cnccounsel.com/an-pham/10-diem-moi-cua-nghi-dinh-393-2026-nd-cp), từ ngày 5/12/2026 Nghị định 393 cấm cho thuê lại lao động nước ngoài: người sử dụng lao động phải tự tuyển và dùng họ cho nhu cầu của chính mình. Nếu trung tâm nhận giáo viên qua agency, hãy hỏi rõ giấy phép lao động đứng tên ai và ghi nơi làm việc nào."
+          "text": "Theo [CNC Counsel](https://cnccounsel.com/an-pham/10-diem-moi-cua-nghi-dinh-393-2026-nd-cp), Nghị định 393 cấm cho thuê lại lao động nước ngoài: người sử dụng lao động phải tự tuyển và dùng họ cho nhu cầu của chính mình. Nếu trung tâm nhận giáo viên qua agency, hãy hỏi rõ giấy phép lao động đứng tên ai và ghi nơi làm việc nào."
         }
       ]
     },
@@ -312,19 +312,19 @@
   "faqs": [
     {
       "q": "Tuyển giáo viên nước ngoài cần những giấy tờ gì?",
-      "a": "Để tuyển giáo viên nước ngoài, trung tâm cần nộp báo cáo giải trình nhu cầu, giấy khám sức khỏe, phiếu lý lịch tư pháp cấp không quá 6 tháng, bằng đại học kèm xác nhận kinh nghiệm, bản sao hộ chiếu, ảnh và bản dịch có chứng thực. Giấy tờ cấp ở nước ngoài phải được hợp pháp hóa lãnh sự hoặc apostille. Từ ngày 5/12/2026, theo Nghị định 393, không phải nộp lý lịch tư pháp nếu cơ quan tra cứu được trong cơ sở dữ liệu."
+      "a": "Để tuyển giáo viên nước ngoài, trung tâm cần nộp báo cáo giải trình nhu cầu, giấy khám sức khỏe, phiếu lý lịch tư pháp cấp không quá 6 tháng, bằng đại học kèm xác nhận kinh nghiệm, bản sao hộ chiếu, ảnh và bản dịch có chứng thực. Giấy tờ cấp ở nước ngoài phải được hợp pháp hóa lãnh sự hoặc apostille. Theo Nghị định 393, không phải nộp lý lịch tư pháp nếu trung tâm nộp hồ sơ trực tuyến và cơ quan tra cứu được trong cơ sở dữ liệu."
     },
     {
       "q": "Xin giấy phép lao động cho giáo viên nước ngoài mất bao lâu?",
-      "a": "Theo Nghị định 219/2025/NĐ-CP, cơ quan có tối đa 10 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ để cấp giấy phép lao động. Tại TP.HCM, đơn vị tư vấn Tân Văn Lang ghi nhận thường mất khoảng 5 đến 7 ngày làm việc. Trung tâm phải nộp hồ sơ trong khoảng 60 đến 10 ngày trước ngày giáo viên bắt đầu làm việc."
+      "a": "Theo Nghị định 393/2026/NĐ-CP, cơ quan có tối đa 10 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ để cấp giấy phép lao động. Tại TP.HCM, đơn vị tư vấn Tân Văn Lang ghi nhận thường mất khoảng 5 đến 7 ngày làm việc. Trung tâm phải nộp hồ sơ trong khoảng từ 60 ngày đến 10 ngày làm việc trước ngày giáo viên bắt đầu làm việc."
     },
     {
-      "q": "Nghị định 393/2026 về lao động nước ngoài có hiệu lực khi nào?",
-      "a": "Nghị định 393/2026/NĐ-CP do Chính phủ ban hành ngày 20/10/2026 và có hiệu lực từ ngày 5/12/2026. Kể từ ngày đó, nghị định này thay thế Nghị định 219/2025/NĐ-CP. Nghị định 393 thêm diện chuyên gia có ít nhất 5 năm kinh nghiệm, cấm cho thuê lại lao động nước ngoài và yêu cầu báo cáo trước ngày 5/6 và ngày 5/12 hằng năm."
+      "q": "Nghị định 393/2026 về lao động nước ngoài có hiệu lực từ khi nào?",
+      "a": "Nghị định 393/2026/NĐ-CP do Chính phủ ban hành ngày 20/10/2026 và có hiệu lực từ ngày 5/12/2026. Kể từ ngày đó, nghị định này đã thay thế Nghị định 219/2025/NĐ-CP. Nghị định 393 thêm diện chuyên gia có ít nhất 5 năm kinh nghiệm, cấm cho thuê lại lao động nước ngoài và yêu cầu báo cáo trước ngày 5/6 và ngày 5/12 hằng năm."
     },
     {
       "q": "Giáo viên nước ngoài chưa đủ 2 năm kinh nghiệm có xin được giấy phép lao động không?",
-      "a": "Theo Nghị định 219, chuyên gia là người có bằng đại học và ít nhất 2 năm kinh nghiệm phù hợp. Với ngành giáo dục, Điều 19 còn cho phép một cách chứng minh khác: giấy tờ đáp ứng tiêu chuẩn trình độ theo pháp luật giáo dục. Hiện chưa có văn bản công bố TP.HCM áp dụng cách này thế nào cho giáo viên có dưới 2 năm kinh nghiệm, nên trung tâm cần hỏi Sở Nội vụ trước khi tuyển."
+      "a": "Theo diện thông thường thì không: Nghị định 393 yêu cầu chuyên gia có bằng đại học và ít nhất 2 năm kinh nghiệm phù hợp. Nghị định này còn có diện chuyên gia giảng dạy tại cơ sở giáo dục, trong đó cơ sở giáo dục xác nhận người đó đáp ứng tiêu chuẩn của Chính phủ. Hiện chưa có văn bản công bố TP.HCM áp dụng diện này thế nào cho giáo viên có dưới 2 năm kinh nghiệm, nên trung tâm cần hỏi Sở Nội vụ trước khi tuyển."
     },
     {
       "q": "Trung tâm dùng giáo viên nước ngoài không có giấy phép lao động bị phạt bao nhiêu?",
@@ -418,7 +418,7 @@
     "getting-your-degree-authenticated-for-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-11-18",
+  "lastChecked": "2026-12-24",
   "images": {
     "hero": {
       "id": "481c9b98f7ab329d5a732495d6bbe1a21f0d048ed5278f6b518168fafc693935",

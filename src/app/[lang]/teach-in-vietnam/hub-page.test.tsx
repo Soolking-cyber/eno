@@ -212,7 +212,7 @@ describe('the hub is one national page (plan B1)', () => {
   it('the lead states the 2-year rule in full, as the library does: at least 2 years, then the condition, the alternative proof, ask in writing — never "normally"', async () => {
     const { content, answers } = await render()
     expect(content.intro).toContain(
-      'at least 2 years of relevant experience (Decree 219/2025); if you have less, an alternative proof exists, so ask your employer in writing which one they will file',
+      'at least 2 years of relevant experience (Decree 393/2026); if you have less, an alternative proof exists, so ask your employer in writing which one they will file',
     )
     expect(content.intro).not.toMatch(/\bnormally\b/i)
     // Said in full ONCE: the first answer keeps the rule and a short caveat, and no answer repeats the alternative proof.
@@ -448,8 +448,8 @@ describe('the short answers come first (plan B1, "answer first")', () => {
       ],
       'work-permit': [
         'Your school applies for it, not you',
-        'files 60 to 10 days before your start date',
-        '5 working days published for a decision (the decree allows up to 10)',
+        'files between 60 days and 10 working days before your start date',
+        'up to 10 working days for a decision',
         '1 to 6 months',
         'A permit lasts up to 2 years and covers one employer and one position',
         'you may not teach a paid class before it is issued',
@@ -506,7 +506,7 @@ describe('the short answers come first (plan B1, "answer first")', () => {
     // It bites: the first draft's cost answer repeated the facts box's rent sentence, and its first answer the lead's decree.
     const copies = [
       `A one-bedroom apartment has a median asking rent of ${moneyText(RENT.median)} a month (${RENT.n.toLocaleString('en-US')} listings, eno.vn Rent Index, ${formatArticleDate('2026-10-18', 'en')}).`,
-      'The work permit is the gate: a bachelor’s degree plus at least 2 years of relevant experience (Decree 219/2025), a police check.',
+      'The work permit is the gate: a bachelor’s degree plus at least 2 years of relevant experience (Decree 393/2026), a police check.',
     ]
     for (const c of copies) expect([...runs(c)].some((r) => above.has(r)), c).toBe(true)
   })

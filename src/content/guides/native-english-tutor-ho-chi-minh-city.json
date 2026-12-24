@@ -8,7 +8,7 @@
   "keyPoints": [
     "As the Ministry of Education and Training reads Circular 21/2018, a **native-speaker teacher** is a foreign teacher of a language that is their first language. The rule names no countries.",
     "At language centres, Circular 21/2018 asks native-speaker teachers for **a college degree or higher and a suitable teaching certificate**, such as TEFL, TESOL or CELTA. It is a sensible minimum for a private tutor too.",
-    "On 2 December 2026, work permits still fall under **Decree 219/2025/ND-CP**. Decree 393/2026/ND-CP replaces it from 5 December 2026. The employer applies for the permit. A family hiring a tutor does not.",
+    "Work permits fall under **Decree 393/2026/ND-CP**, which replaced Decree 219/2025/ND-CP on 5 December 2026. The employer applies for the permit. A family hiring a tutor does not.",
     "According to Ngoại Ngữ Gia Sư, in an article dated 7 September 2026, certified native-speaker tutors in Ho Chi Minh City charge from about {{vnd:400000}} an hour. Home visits in central districts can cost more than {{vnd:700000}} an hour.",
     "[Teacher profiles on eno.vn](/c/teachers) show subjects, ages taught and districts. You can message a teacher once you are signed in. You agree times and fees directly with the teacher, because eno.vn has no booking or payment."
   ],
@@ -101,7 +101,7 @@
         },
         {
           "type": "table",
-          "caption": "Documents to ask a foreign English tutor for (based on Circular 21/2018, Decree 219/2025 and Cambridge English)",
+          "caption": "Documents to ask a foreign English tutor for (based on Circular 21/2018, Decree 393/2026 and Cambridge English)",
           "headers": [
             "Document",
             "Why it matters",
@@ -138,11 +138,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "As of 2 December 2026, the rules are in **Decree 219/2025/ND-CP**, in force since 7 August 2025. It replaced the foreign-worker rules of Decrees 152/2020 and 70/2023, according to [the full text on LuatVietnam](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html). Under Article 22, **the employer** files the work-permit application. A family hiring a tutor is not among the employers the decree lists."
+          "text": "The rules are in **Decree 393/2026/ND-CP**, in force since 5 December 2026. It replaced Decree 219/2025/ND-CP, according to [the English text on LuatVietnam](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html). Under Article 23, **the employer** files the work-permit application. A family hiring a tutor is not among the employers the decree lists."
         },
         {
           "type": "p",
-          "text": "Article 2(2) lists the employers of foreign workers: businesses, agencies and organisations, contractors, foreign diplomatic missions in Vietnam, and individuals legally permitted to do business. The decree has no separate category for a foreigner who freelances as a private tutor. To get a permit as an expert, a teacher needs a bachelor's degree or higher and at least 2 years of relevant work experience (Article 3(3)(a))."
+          "text": "Article 2(2) lists the employers of foreign workers: businesses, agencies and organisations, contractors, foreign diplomatic missions in Vietnam, and individuals legally permitted to do business. The decree has no separate category for a foreigner who freelances as a private tutor. To get a permit as an expert, a teacher normally needs a bachelor's degree or higher and at least 2 years of relevant work experience (Article 4(3)(a))."
         },
         {
           "type": "h3",
@@ -150,7 +150,7 @@
         },
         {
           "type": "p",
-          "text": "Decree 393/2026/ND-CP was issued on 20 October 2026 and replaces Decree 219/2025 from 5 December 2026. Permits issued under the earlier rules stay valid until they expire. According to the [Đồng Nai Department of Home Affairs](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html), the new decree adds criteria for teaching experts. It also bans employers from subleasing foreign workers to other parties. Under Article 4(3)(đ) of [the decree's text on the National Legal Portal](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), an expert in teaching, research or academic exchange at an education institution who meets the standards set by the Government or by education law counts as an expert, and Article 20(3)(đ) accepts a letter from the education institution confirming this as proof. The other routes include a bachelor's degree plus at least 2 years of relevant experience (Article 4(3)(a)) or at least 5 years of relevant experience (Article 4(3)(e))."
+          "text": "Decree 393/2026/ND-CP was issued on 20 October 2026 and replaced Decree 219/2025 on 5 December 2026. Permits issued under the earlier rules stay valid until they expire. According to the [Đồng Nai Department of Home Affairs](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html), the new decree adds criteria for teaching experts. It also bans employers from subleasing foreign workers to other parties. Under Article 4(3)(đ) of [the decree's text on the National Legal Portal](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), an expert in teaching, research or academic exchange at an education institution who meets the standards set by the Government or by education law counts as an expert, and Article 20(3)(đ) accepts a letter from the education institution confirming this as proof. The other routes include a bachelor's degree plus at least 2 years of relevant experience (Article 4(3)(a)) or at least 5 years of relevant experience (Article 4(3)(e))."
         },
         {
           "type": "callout",
@@ -327,7 +327,7 @@
           "items": [
             "How a centre or school employs a foreign teacher: see [hiring a foreign English teacher in Vietnam](/guides/hire-a-foreign-english-teacher-in-vietnam).",
             "Whether Vietnam's labour rules apply to a tutor teaching online from abroad. The sources we read do not cover that case.",
-            "The detailed criteria for teaching experts under Decree 393/2026/ND-CP: read the full decree, or ask the authority that issues work permits.",
+            "The detailed criteria for teaching experts under Decree 393/2026/ND-CP: they are in [Decree 411/2026](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html) from 15 January 2027. Read the full decree, or ask the authority that issues work permits.",
             "Tutoring rates in Hanoi, Da Nang and other provinces."
           ]
         }
@@ -353,11 +353,11 @@
     },
     {
       "q": "What qualifications should a private English tutor have in Vietnam?",
-      "a": "A private English tutor in Vietnam should have a college degree or higher and an English-teaching certificate such as TEFL, TESOL or CELTA. Circular 21/2018 sets that standard for native-speaker teachers at language centres. Under Decree 219/2025/ND-CP, a work permit as an expert needs a bachelor's degree or higher and at least 2 years of relevant experience. Ask to see the original documents."
+      "a": "A private English tutor in Vietnam should have a college degree or higher and an English-teaching certificate such as TEFL, TESOL or CELTA. Circular 21/2018 sets that standard for native-speaker teachers at language centres. Under Decree 393/2026/ND-CP, a work permit as an expert normally needs a bachelor's degree or higher and at least 2 years of relevant experience. Ask to see the original documents."
     },
     {
       "q": "Does a foreign English tutor need a work permit in Vietnam?",
-      "a": "Until 4 December 2026, Vietnam's work-permit rules are in Decree 219/2025/ND-CP. Under that decree an employer, such as a business, an organisation or a person licensed to do business, files the application. The decree has no separate category for a foreigner freelancing as a tutor. Decree 393/2026/ND-CP takes over from 5 December 2026. Ask a tutor which organisation holds their permit and for what job."
+      "a": "Yes, unless they are exempt. Vietnam's work-permit rules are in Decree 393/2026/ND-CP, in force since 5 December 2026. An employer, such as a business, an organisation or a person licensed to do business, files the application. The decree has no separate category for a foreigner freelancing as a tutor. Ask a tutor which organisation holds their permit and for what job."
     },
     {
       "q": "What is the difference between TEFL and CELTA?",
@@ -380,9 +380,9 @@
       "url": "https://luatvietnam.vn/giao-duc/thong-tu-21-2018-tt-bgddt-quy-che-to-chuc-hoat-dong-cua-trung-tam-ngoai-ngu-tin-hoc-166595-d1.html"
     },
     {
-      "title": "Nghị định 219/2025/NĐ-CP quy định về người lao động nước ngoài làm việc tại Việt Nam",
+      "title": "Decree 393/2026/ND-CP on foreign workers in Vietnam (English text)",
       "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html"
+      "url": "https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html"
     },
     {
       "title": "Nghị định số 393/2026/NĐ-CP Quy định về người lao động nước ngoài làm việc tại Việt Nam",

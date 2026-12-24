@@ -1,5 +1,5 @@
 {
- "source": "1f8117713380092a",
+ "source": "7af73aeb4b9d7ec0",
  "strings": {
   "Leaving Vietnam checklist for teachers (2026)": "教师离开越南清单（2026 年）",
   "An 8-week plan for teachers leaving Vietnam: notice, final pay, tax finalisation before you fly, the social insurance lump sum, moving money and references.": "面向离开越南教师的 8 周计划：通知、最终工资、登机前的税务结算、社会保险一次性领取金、转移资金以及推荐信。",
@@ -90,7 +90,7 @@
   "References and documents to take with you": "随身携带的推荐信与文件",
   "The papers you collect in your last week are hard to get once you are gone, and your next job will ask for them.": "你在最后一周收集的文件，离开后很难再获取，而你的下一份工作也会要求提供这些文件。",
   "**An experience letter from each employer**: signed and stamped on letterhead, stating your job title, start and end dates and whether you were full-time. Employers abroad and examining bodies use it to check your experience.": "**每位雇主出具的工作经历证明**：需在信头纸上签字并盖章，注明你的职位、入职与离职日期，以及是否为全职。境外雇主和考试机构会用它来核实你的工作经历。",
-  "**Copies of every Vietnamese work permit and contract.** If you come back to work in Vietnam, [earlier Vietnamese work permits](/teach-in-vietnam/vietnam-work-permit-for-english-teachers) are how your Vietnamese experience is proved under [Decree 219/2025/ND-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html) (Art. 19.3). Hand any permit card to HR when you leave: the employer must return the permit to the authority within 15 days.": "**每一份越南工作许可和合同的副本。** 如果你日后重返越南工作，那么[此前的越南工作许可](/teach-in-vietnam/vietnam-work-permit-for-english-teachers)就是依照[第 219/2025/ND-CP 号法令](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html)（第 19.3 条）证明你越南工作经历的凭据。离职时，请把任何工作许可卡交给人力资源部：雇主必须在 15 天内将许可交还主管机关。",
+  "**Copies of every Vietnamese work permit and contract.** If you come back to work in Vietnam, [earlier Vietnamese work permits](/teach-in-vietnam/vietnam-work-permit-for-english-teachers) are how your Vietnamese experience is proved under [Decree 393/2026/ND-CP](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) (Art. 20(5)). Hand any permit card to HR when you leave: the employer must return the permit to the authority within 10 working days.": "**每一份越南工作许可和合同的副本。**如果你以后回越南工作，根据[第 393/2026/ND-CP 号法令](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html)（第 20(5) 条），[以往的越南工作许可](/teach-in-vietnam/vietnam-work-permit-for-english-teachers)就是证明你在越南工作经历的凭证。离职时，请将任何许可卡交给人事部门：雇主必须在 10 个工作日内将工作许可交还主管机关。",
   "**Your teaching-hours log**, signed off where possible. Cambridge asks speaking examiners for teaching experience ideally equivalent to at least [1,800 hours](https://www.cambridgeenglish.org/teaching-english/professional-development/become-a-cambridge-english-examiner/), so hours are worth more than a vague 'two years'.": "**你的授课时长记录**，尽量请相关人员签字确认。剑桥考试要求口语考官的教学经验最好至少相当于 [1,800 小时](https://www.cambridgeenglish.org/teaching-english/professional-development/become-a-cambridge-english-examiner/)，因此具体的小时数比笼统的“两年”更有分量。",
   "**Your payslips, tax certificates and social insurance record**, for your home tax return and for the bank.": "**你的工资单、完税证明和社保记录**，用于国内纳税申报和银行业务。",
   "**Any originals the school holds.** An employer may not keep your passport, degree or certificates, and must return them when you leave.": "**学校持有的任何原件。** 雇主不得扣留你的护照、学位或证书，并须在你离职时归还。",
@@ -105,6 +105,10 @@
   "Can my school charge me a fee for leaving early?": "学校能否因我提前离职向我收费？",
   "The Labour Code sets what you owe for quitting without the required notice: half a month's salary plus pay for the missing notice days, and training costs only under a written training contract. It has no provision for other exit fees, bonds or deposits, and deposits are banned outright.": "《劳动法典》规定了你未按要求提前通知而离职时应承担的费用：半个月工资，加上缺失通知期对应的工资，以及仅在书面培训合同下的培训费用。该法典没有规定其他离职费、保证金或押金，且押金一律禁止收取。",
   "Will my embassy help if my school does not pay my final salary?": "如果学校不支付我的最后一期工资，我的大使馆会提供帮助吗？",
-  "Embassies do not resolve employment disputes; they give guidance and lists of local lawyers. The legal route is to request a labour mediator within 6 months, then go to arbitration or a regional court; court claims must be filed within a year, and wage claims carry no court fees.": "大使馆不处理劳动争议，只提供指引和当地律师名单。法律途径是在 6 个月内申请劳动调解员，然后提交仲裁或地区法院；向法院提起诉讼须在一年内提出，而工资索赔不收取诉讼费。"
+  "Embassies do not resolve employment disputes; they give guidance and lists of local lawyers. The legal route is to request a labour mediator within 6 months, then go to arbitration or a regional court; court claims must be filed within a year, and wage claims carry no court fees.": "大使馆不处理劳动争议，只提供指引和当地律师名单。法律途径是在 6 个月内申请劳动调解员，然后提交仲裁或地区法院；向法院提起诉讼须在一年内提出，而工资索赔不收取诉讼费。",
+  "An open suitcase sits beside blank papers and a folder, with a Vietnamese cityscape and a departing plane behind.": "一只打开的行李箱，旁边放着空白纸张和一个文件夹，背景是越南城市景观和一架起飞的飞机。",
+  "Preparing to leave Vietnam at the end of a teaching job.": "教学工作结束后，准备离开越南。",
+  "Two hands exchange a key beside packed boxes of household belongings and an empty bookshelf.": "两只手在装好家居用品的纸箱和空书架旁交接一把钥匙。",
+  "Packing belongings and handing back your flat before departure.": "离境前打包行李并交还公寓。"
  }
 }
