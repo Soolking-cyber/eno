@@ -1,0 +1,10 @@
+{
+  "//": "What the comparers may overlook. text: a pattern rewritten on both sides, so only the matched part is hidden. masks: areas left blank in pictures; a masked area proves nothing.",
+  "text": [
+    { "name": "age of a listing", "fields": ["text"], "pattern": "\\b\\d+(?:m|h|d|w|mo|y) ago\\b|\\d+ (?:phút|giờ|ngày|tuần|tháng|năm) trước", "to": "<age>", "why": "“3h ago” is worked out when the page is made, so it moves with the clock." },
+    { "name": "hour the home page was made", "pages": ["home"], "fields": ["jsonld"], "pattern": "^(\\d{4}-\\d\\d-\\d\\d)T[\\d:.]+Z$", "to": "$1", "why": "WebPage.dateModified is the moment of rendering. The day is still compared." }
+  ],
+  "masks": [
+    { "name": "map", "selector": ".leaflet-container", "why": "Tiles come from another company's server, which these tools do not call." }
+  ]
+}
