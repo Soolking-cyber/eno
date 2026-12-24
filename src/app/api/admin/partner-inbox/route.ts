@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getAdmin } from '@/lib/admin'
+import { getAdminForCount } from '@/lib/admin'
 import { partnerInboxCounts } from '@/lib/partner-inbox'
 
 export const dynamic = 'force-dynamic'
@@ -11,7 +11,7 @@ const NO_STORE = { 'Cache-Control': 'private, no-store' }
  * nothing else (owner, 2026-11-12: "Counter only, no reading" — src/lib/partner-inbox.ts). Admins only; never cached.
  */
 export async function GET() {
-  if (!(await getAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE })
+  if (!(await getAdminForCount())) return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE })
   const { unreadChats } = await partnerInboxCounts()
   return NextResponse.json({ unreadChats }, { headers: NO_STORE })
 }

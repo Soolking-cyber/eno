@@ -44,6 +44,18 @@ export async function getAdmin(): Promise<string | null> {
 }
 
 /**
+ * getAdmin() for the native app's staff badges, which signs in with a bearer token and has no cookie. The same gate: the auth server
+ * is asked, so a demoted or signed-out admin is refused at once. ⛔ ONLY FOR A ROUTE THAT ANSWERS A NUMBER (the two partner
+ * counters): every admin action keeps getAdmin(), so a token alone never opens one.
+ */
+export async function getAdminForCount(): Promise<string | null> {
+  const supabase = await createSupabaseServer()
+  const { data } = await supabase.auth.getUser(await bearerToken())
+  const email = data.user?.email ?? null
+  return isAdminEmail(email) ? email!.toLowerCase() : null
+}
+
+/**
  * The caller's AUTH-CONFIRMED phone in canonical +84… form, or null.
  *
  * ⚠️ USE THIS — NOT `Profile.phone`, AND NEVER A NUMBER OUT OF A REQUEST BODY — WHENEVER A PHONE

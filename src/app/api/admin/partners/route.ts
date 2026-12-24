@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdmin } from '@/lib/admin'
+import { getAdmin, getAdminForCount } from '@/lib/admin'
 import { db } from '@/lib/db'
 import { isLeadStatus, PARTNER_LEAD_KIND } from '@/lib/partner-leads'
 
@@ -16,7 +16,7 @@ const NO_STORE = { 'Cache-Control': 'private, no-store' }
  * Admins only; never cached.
  */
 export async function GET() {
-  if (!(await getAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE })
+  if (!(await getAdminForCount())) return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE })
   const newLeads = await db.feedback.count({ where: { kind: PARTNER_LEAD_KIND, status: 'open' } })
   return NextResponse.json({ newLeads }, { headers: NO_STORE })
 }

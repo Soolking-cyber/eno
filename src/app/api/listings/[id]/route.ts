@@ -19,6 +19,10 @@ import { nativeFormClient } from '@/lib/apply-by'
 import { getPriceBand } from '@/lib/price-stat'
 import { topSellerReviews, sameSellerListings } from '@/lib/seller-metrics'
 import { apiReviewsPayload } from '@/lib/service-deal'
+import { isThinImport } from '@/lib/thin-import'
+import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
+import { getTeacherPageRow } from '@/lib/teachers/page-row'
+import { appTeacherListing, appTeacherProfile } from '@/lib/teachers/app-profile'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -64,16 +68,28 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   // findFirst, not findUnique — see the PDP. The existing null/verified/status check below already
   // turns an excluded row into the same 404 a missing one gets, so nothing downstream changes.
   const listing = await db.listing.findFirst({
-    where: await scopedListingWhere({ id }),
+    // `{ teachers: true }`: pinned to ONE id, as the page's own read is (get-listing.ts).
+    where: await scopedListingWhere({ id }, { teachers: true }),
     include: { category: true, seller: { include: { owner: { select: { accountType: true, avatarUrl: true } } } } },
   })
   if (!listing || !listing.verified || listing.status !== 'active') {
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
+  // A TEACHER is a person, not a product: the profile the page prints, and none of the product's bands, reviews or shelf.
+  // ⛔ NOT CACHED, unlike the rest: a profile taken down, or a mark that lapsed, must not live on in a shared cache.
+  if (listing.listingType === TEACHER_LISTING_TYPE) {
+    const row = await getTeacherPageRow(id)
+    if (!row) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    const shown = serializeListing(listing)
+    return NextResponse.json(
+      { listing: appTeacherListing(shown, await appTeacherProfile(row, shown)), priceBand: null, reviews: null, sameSellerListings: [] },
+      { headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } },
+    )
+  }
   // Parallelize the three PDP-parity reads (all cache()-wrapped / cheap):
   //  - the market-price gauge (fail-safe null below the sample floor),
   //  - the top seller reviews (#31: avg + verified-first snippets), and
-  //  - the same-seller shelf (#92: other active listings, newest first).
+  //  - the same-seller shelf (#92: other active listings, as the page picks them).
   // Native decoders ignore unknown keys, so these are additive/back-compatible.
   const [priceBand, reviews, moreFromSeller] = await Promise.all([
     getPriceBand({
@@ -86,7 +102,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
       year: listing.year,
     }),
     topSellerReviews(listing.sellerId, 2, { total: listing.seller.reviewCount, avg: listing.seller.rating }),
-    sameSellerListings(listing.sellerId, listing.id, 10),
+    // The page's own shelf: the ones posted just before this one (seller-metrics.ts says why), so app and site show the same ten.
+    sameSellerListings(listing.sellerId, listing.id, 10, listing.affiliateUrl || isThinImport(listing) ? null : listing.postedAt),
   ])
   // ⚠️ BRAND+MODEL BANDS ONLY. A fallback band (`basis: 'similar'`, src/lib/price-fallback.ts) is a
   // weaker, similar-items comparison, and the shipped native builds ignore unknown keys — they would

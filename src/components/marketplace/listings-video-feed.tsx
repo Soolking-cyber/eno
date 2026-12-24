@@ -430,7 +430,7 @@ function VideoFeedItem({
             </a>
           </Button>
           <div className="mt-1">
-            <Price native price={listing.price} currency={listing.currency} priceUnit={listing.priceUnit} listingType={listing.listingType} linked={listing.isPartnerBooking} compact className="text-xl text-white drop-shadow" />
+            <Price native price={listing.price} currency={listing.currency} priceUnit={listing.priceUnit} listingType={listing.listingType} linked={listing.isPartnerBooking} compact className="text-xl text-white drop-shadow" approxClassName="text-white/80" />
           </div>
           {(location || listing.model) && (
             <p className="mt-0.5 truncate text-sm text-white/80 drop-shadow">{[location, listing.model].filter(Boolean).join(' · ')}</p>

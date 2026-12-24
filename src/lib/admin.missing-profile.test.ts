@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthApiError, AuthRetryableFetchError, AuthSessionMissingError } from '@supabase/supabase-js'
 
 /**
@@ -34,7 +34,7 @@ vi.mock('@/lib/profile', () => ({ ensureProfile: async () => null }))
 vi.mock('@/lib/trust', () => ({ recordPhoneVerified: async () => {}, BASE_SCORE: 60, PHONE_VERIFIED_BONUS: 10 }))
 vi.mock('@/lib/log', () => ({ logError: () => {} }))
 
-const { missingProfileReason } = await import('./admin')
+const { getAdminForCount, missingProfileReason } = await import('./admin')
 
 beforeEach(() => {
   h.result = { data: { user: null }, error: null }
@@ -108,4 +108,29 @@ it('asks with the same identity getCurrentProfile() used — the bearer token wh
   h.bearer = 'jwt-1'
   await missingProfileReason()
   expect(h.getUserArgs).toEqual(['jwt-1'])
+})
+
+describe("getAdminForCount — the app's staff badges, by bearer token", () => {
+  const as = (email: string | null) => { h.result = { data: { user: email ? { id: 'u', email } : null }, error: null } }
+  beforeEach(() => vi.stubEnv('ADMIN_EMAILS', 'staff@example.com'))
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('asks the auth server about the token itself, and lets an admin through', async () => {
+    h.bearer = 'app-token'
+    as('Staff@example.com')
+    expect(await getAdminForCount()).toBe('staff@example.com')
+    expect(h.getUserArgs).toEqual(['app-token'])
+  })
+  it("refuses a member's token, and one the auth server no longer knows", async () => {
+    h.bearer = 'app-token'
+    as('member@example.com')
+    expect(await getAdminForCount()).toBeNull()
+    as(null)
+    expect(await getAdminForCount()).toBeNull()
+  })
+  it('without a token it reads the cookie session, as the web page needs', async () => {
+    as('staff@example.com')
+    expect(await getAdminForCount()).toBe('staff@example.com')
+    expect(h.getUserArgs).toEqual([undefined])
+  })
 })

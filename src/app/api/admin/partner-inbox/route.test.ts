@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 /** Admin › Partner inbox's badge count (route.ts): admins only, a number only, never cached. */
 const admin = { value: null as null | { id: string } }
-vi.mock('@/lib/admin', () => ({ getAdmin: vi.fn(async () => admin.value) }))
+vi.mock('@/lib/admin', () => ({ getAdminForCount: vi.fn(async () => admin.value) }))
 vi.mock('@/lib/partner-inbox', () => ({ partnerInboxCounts: vi.fn(async () => ({ shops: [{ name: 'GoPlus', unreadChats: 2 }], unreadChats: 2, unreadMessages: 4 })) }))
 const { partnerInboxCounts } = await import('@/lib/partner-inbox')
 const { GET } = await import('./route')

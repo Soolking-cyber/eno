@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // ── /api/admin/partners — Admin › Partners' badge count and status moves ─────────────────────────────────────────────
 
-const h = vi.hoisted(() => ({ admin: 'admin@eno.vn' as string | null, count: vi.fn(), updateMany: vi.fn() }))
-vi.mock('@/lib/admin', () => ({ getAdmin: async () => h.admin }))
+const h = vi.hoisted(() => ({ admin: 'admin@eno.vn' as string | null, counter: 'admin@eno.vn' as string | null, count: vi.fn(), updateMany: vi.fn() }))
+vi.mock('@/lib/admin', () => ({ getAdmin: async () => h.admin, getAdminForCount: async () => h.counter }))
 vi.mock('@/lib/db', () => ({ db: { feedback: { count: h.count, updateMany: h.updateMany } } }))
 
 import { GET, PATCH } from './route'
@@ -14,7 +14,7 @@ const patch = (body: unknown) => PATCH(new NextRequest('https://eno.vn/api/admin
 }))
 
 beforeEach(() => {
-  h.admin = 'admin@eno.vn'
+  h.admin = h.counter = 'admin@eno.vn'
   h.count.mockReset().mockResolvedValue(3)
   h.updateMany.mockReset().mockResolvedValue({ count: 1 })
 })
@@ -28,13 +28,18 @@ describe('GET /api/admin/partners', () => {
   })
 
   it('refuses anyone who is not an admin', async () => {
-    h.admin = null
+    h.counter = null
     expect((await GET()).status).toBe(403)
     expect(h.count).not.toHaveBeenCalled()
   })
 })
 
 describe('PATCH /api/admin/partners', () => {
+  it('⛔ the counter’s token gate opens no change: a move still asks getAdmin()', async () => {
+    h.admin = null
+    expect((await patch({ id: 'c1', status: 'contacted' })).status).toBe(403)
+    expect(h.updateMany).not.toHaveBeenCalled()
+  })
   it('moves a business row, and only a business row', async () => {
     const res = await patch({ id: 'c1', status: 'contacted' })
     expect(res.status).toBe(200)
