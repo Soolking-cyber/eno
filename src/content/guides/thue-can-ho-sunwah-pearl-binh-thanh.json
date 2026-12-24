@@ -1,0 +1,526 @@
+{
+  "slug": "thue-can-ho-sunwah-pearl-binh-thanh",
+  "title": "Thuê căn hộ Sunwah Pearl: giá thuê, các tòa tháp và chi phí",
+  "description": "Giá thuê Sunwah Pearl theo diện tích so với trung vị Bình Thạnh, White, Silver và Golden House khác gì, giá net chưa gồm gì và điều cần kiểm tra trước khi ký.",
+  "h1": "Thuê căn hộ Sunwah Pearl: giá theo diện tích, ba tòa tháp và những điều cần kiểm tra trước khi ký",
+  "eyebrow": "Thuê nhà ở Bình Thạnh",
+  "intro": "Ngày 24 tháng 12 năm 2026, căn một phòng ngủ tại Sunwah Pearl đăng trên eno.vn có giá chào thuê gấp khoảng 2,5 đến 2,8 lần trung vị Bình Thạnh trong Chỉ số giá thuê eno.vn. Căn hai phòng ngủ còn cao hơn trung vị nhiều hơn nữa, trong khi một căn ba phòng ngủ thấp hơn trung vị quận một chút. Sunwah Pearl là khu ba tòa tháp ven sông tại 90 Nguyễn Hữu Cảnh, do Sunwah Group của Hồng Kông phát triển. Giá nêu ở đây là giá net, nên phí quản lý, gửi xe và điện nước có thể tính thêm.",
+  "keyPoints": [
+    "Ngày 24 tháng 12 năm 2026, căn hộ có nội thất tại Sunwah Pearl trên eno.vn có giá chào thuê {{vnd:24000000-27000000}} một tháng cho căn một phòng ngủ, {{vnd:36000000-54000000}} cho căn hai phòng ngủ và {{vnd:54000000}} cho căn ba phòng ngủ.",
+    "White House hợp với người tìm căn một phòng ngủ, Golden House chỉ có căn hai và ba phòng ngủ, còn Silver House có cả ba loại, theo [danh sách căn hộ của chủ đầu tư](https://sunwahpearl.com/can-ho.html), xem vào tháng 12 năm 2026.",
+    "Đây là giá net. Phí quản lý {{vnd:22500}} mỗi m² một tháng, mức [Infocanho](https://infocanho.com/can-ho-sunwah-pearl-apartment-90-nguyen-huu-canh.html) đưa ra vào tháng 12 năm 2026, sẽ cộng thêm khoảng 5% đến 6% vào giá các căn được so sánh ở đây.",
+    "Chủ nhà là cá nhân có tổng doanh thu cho thuê từ {{vnd:1000000000}} một năm trở xuống không phải nộp thuế GTGT hay thuế thu nhập cá nhân cho khoản đó, [Nhân Dân đưa tin vào tháng 6 năm 2026](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html). Nếu tiền thuê bị cộng thêm khoản \"thuế\", hãy hỏi đó là thuế gì.",
+    "Hãy chọn từng căn cụ thể, đừng chỉ chọn tòa: hướng ban công, cửa sổ phòng ngủ và tiếng ồn từ đường vào giờ cao điểm có thể khác nhau ngay trong cùng một tòa."
+  ],
+  "sections": [
+    {
+      "id": "rent-by-size",
+      "title": "Giá thuê Sunwah Pearl theo diện tích là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mức khởi điểm vào khoảng {{vnd:24000000}} một tháng cho căn một phòng ngủ có nội thất, dựa trên giá chào thuê chúng tôi xem trên eno.vn ngày 24 tháng 12 năm 2026. Các căn dưới đây đều do [Premier Realty](/premierrealty), đối tác chính thức của eno.vn, chào thuê. Đây là ví dụ trong một ngày, không phải mức trung bình của cả khu."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê net tại Sunwah Pearl so với trung vị Bình Thạnh ở [Chỉ số giá thuê eno.vn](/hcmc-rent-index), xem ngày 24 tháng 12 năm 2026. Giá mỗi m² do chúng tôi tính.",
+          "headers": [
+            "Căn hộ",
+            "Hướng ban công",
+            "Giá thuê net một tháng",
+            "Giá thuê mỗi m²",
+            "Trung vị Bình Thạnh, cùng số phòng ngủ"
+          ],
+          "rows": [
+            [
+              "1 phòng ngủ, 52,3 m², White House",
+              "Đông Nam",
+              "{{vnd:24000000}}",
+              "{{vnd:459000}}",
+              "{{vnd:9700000}}"
+            ],
+            [
+              "1 phòng ngủ, 56,5 m², Silver House",
+              "Đông Bắc",
+              "{{vnd:27000000}}",
+              "{{vnd:478000}}",
+              "{{vnd:9700000}}"
+            ],
+            [
+              "2 phòng ngủ, 101,1 m², Golden House",
+              "Đông Bắc",
+              "{{vnd:36000000}}",
+              "{{vnd:356000}}",
+              "{{vnd:10400000}}"
+            ],
+            [
+              "2 phòng ngủ, 110,4 m², tầng cao, Silver House",
+              "Tây Nam",
+              "{{vnd:54000000}}",
+              "{{vnd:489000}}",
+              "{{vnd:10400000}}"
+            ],
+            [
+              "3 phòng ngủ, 131,6 m², căn góc, Golden House",
+              "Tây Nam",
+              "{{vnd:54000000}}",
+              "{{vnd:410000}}",
+              "{{vnd:58000000}} (3 phòng trở lên)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Ở đây, diện tích không phải yếu tố duy nhất quyết định giá.** Hai căn hai phòng ngủ chênh nhau khoảng 9 m² nhưng giá chênh tới {{vnd:18000000}} một tháng, và căn đắt hơn có giá bằng căn góc ba phòng ngủ. Trước khi trả mức cao hơn, hãy hỏi bạn được gì thêm: tầm nhìn, tầng, nội thất hay chất lượng hoàn thiện."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao trung vị Bình Thạnh thấp hơn nhiều như vậy?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số này tính cho cả quận, không riêng các tòa tháp ven sông. Ngày 24 tháng 12 năm 2026, nửa ở giữa của giá thuê căn một phòng ngủ tại Bình Thạnh nằm trong khoảng {{vnd:7000000}} đến {{vnd:14200000}} một tháng, còn căn hai phòng ngủ từ {{vnd:7900000}} đến {{vnd:24700000}}. Đây là giá chào thuê, không phải giá đã ký. Nếu ngân sách của bạn nằm trong các khoảng đó, hãy xem [giá thuê Bình Thạnh theo diện tích](/huong-dan/gia-thue-can-ho-binh-thanh-theo-dien-tich) ở ngoài khu này."
+        }
+      ]
+    },
+    {
+      "id": "premier-realty",
+      "title": "Premier Realty là ai và có thể cho bạn xem những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Premier Realty](/premierrealty) là công ty môi giới bất động sản tại TP. Hồ Chí Minh và là đối tác chính thức của eno.vn. Văn phòng nằm trong khu biệt thự Saigon Pearl, 92 Nguyễn Hữu Cảnh, ngay cạnh Sunwah Pearl, theo [trang web của công ty](https://premierrealty.vn/gioi-thieu/), xem vào tháng 12 năm 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Mảng hoạt động:** bán và cho thuê căn hộ tại Sunwah Pearl, Saigon Pearl, Opal Tower, Pearl Plaza và một số dự án khác.",
+            "**Hiện có trên eno.vn:** năm căn Sunwah Pearl có nội thất, chính là các căn trong bảng giá thuê ở trên, từ một đến ba phòng ngủ.",
+            "**Nên đọc:** [cẩm nang chi phí hằng tháng tại Sunwah Pearl](https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/) của công ty, viết bằng tiếng Việt, nêu các khoản phí theo diện tích căn hộ."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy nhắn cho Premier Realty từ gian hàng của họ trên eno.vn và hỏi năm điều: tổng tiền hằng tháng gồm cả phí, tiền cọc, thời hạn thuê, hướng ban công và danh sách nội thất. Với các tòa nhà khác, hãy so sánh [nhà cho thuê](/c/rentals) hoặc đọc [đặc điểm của từng quận](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "which-tower",
+      "title": "White House, Silver House hay Golden House: nên chọn tòa nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước hết hãy dựa vào số phòng ngủ để chọn tòa, rồi so sánh tầm nhìn và tiếng ồn của từng căn. Các loại căn và số tầng dưới đây lấy từ [trang căn hộ của chủ đầu tư](https://sunwahpearl.com/can-ho.html) và [trang giới thiệu dự án](https://sunwahpearl.com/gioi-thieu.html), xem vào tháng 12 năm 2026. Nhận xét về tầm nhìn là ý kiến của một người đánh giá, đăng trên [Người Mua Nhà vào tháng 8 năm 2024](https://nguoimuanha.vn/review-du-an-sunwah-pearl-du-an-voi-80-can-ho-view-song-sai-gon-voi-gia-duoi-120-trieum2-co-on-a115223.html)."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh ba tòa: loại căn và số tầng theo chủ đầu tư, tầm nhìn theo Người Mua Nhà (tháng 8 năm 2024)",
+          "headers": [
+            "Tòa",
+            "Số tầng",
+            "Loại căn chủ đầu tư liệt kê",
+            "Nhận xét của người đánh giá về tầm nhìn",
+            "Nên xem trước nếu bạn muốn"
+          ],
+          "rows": [
+            [
+              "White House",
+              "50",
+              "6 mẫu một phòng ngủ, 4 mẫu hai phòng ngủ",
+              "Nhìn thoáng ra thành phố, hơi nắng; một số căn một phòng ngủ hướng sông",
+              "Căn một phòng ngủ"
+            ],
+            [
+              "Silver House",
+              "45",
+              "1 mẫu một phòng ngủ, 4 mẫu hai phòng ngủ, 4 mẫu ba phòng ngủ",
+              "Nhìn dọc sông về phía Quận 1; tòa người đánh giá thích nhất",
+              "Tầm nhìn sông và thành phố, diện tích rộng hơn"
+            ],
+            [
+              "Golden House",
+              "50",
+              "10 mẫu hai phòng ngủ, 4 mẫu ba phòng ngủ",
+              "Hướng sông, nhìn thấy Landmark 81",
+              "Căn hộ đủ rộng cho gia đình"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong cùng một tòa, tầm nhìn mỗi căn mỗi khác. Cũng theo bài đánh giá này, ở White House các căn một phòng ngủ số 7, 8 và 9 hướng sông, còn căn số 3, 4 và 5 hướng thành phố. Hãy hỏi số căn, rồi đến tận nơi xem tầm nhìn."
+        },
+        {
+          "type": "h3",
+          "text": "Ban công hướng nào tốt hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Ban công hướng Tây Nam đón nắng chiều, tức là phía nóng ở TP. Hồ Chí Minh. Ban công hướng Đông Bắc và Đông Nam có nắng sớm hơn trong ngày. Trong các căn ở trên, ban công Tây Nam nhìn ra Quận 1 và sông, còn ban công Đông Bắc ở Golden House nhìn về Landmark 81, Saigon Pearl và Thủ Thiêm. Thường thì bạn phải chọn giữa tầm nhìn thành phố và phòng khách mát hơn."
+        },
+        {
+          "type": "h3",
+          "text": "Đường Nguyễn Hữu Cảnh ồn đến mức nào?"
+        },
+        {
+          "type": "p",
+          "text": "Đây là tuyến đường đông người đi làm, nên hãy cân nhắc kỹ nếu phòng ngủ quay ra đường. Ngày 30 tháng 9 năm 2026, [VnExpress đưa tin](https://vnexpress.net/mua-lon-gay-ngap-ket-xe-khap-tp-hcm-5126477.html) dòng xe ùn dài hơn 1 km tại đây, cạnh cầu Thủ Thiêm, trong giờ cao điểm một buổi sáng mưa. Chúng tôi không tìm thấy số liệu đo tiếng ồn độc lập theo từng tòa. Hãy đứng trong phòng ngủ vào giờ cao điểm, lúc mở cửa sổ rồi lúc đóng."
+        }
+      ]
+    },
+    {
+      "id": "facilities",
+      "title": "Cư dân dùng chung những tiện ích nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Các tiện ích ngoài trời tập trung ở khối đế tầng sáu: hồ bơi, khu nướng BBQ, sân chơi trẻ em và khu thư giãn, theo [trang tiện ích của chủ đầu tư](https://sunwahpearl.com/tien-ich.html), xem vào tháng 12 năm 2026. Trang này cũng liệt kê trung tâm thể dục và spa, siêu thị, trung tâm hội nghị và nhà trẻ trong khu."
+        },
+        {
+          "type": "p",
+          "text": "Các phòng tiện ích trong nhà nằm rải ở các tòa. [Thư Viện Nhà Đất](https://thuviennhadat.vn/du-an-bat-dong-san/sunwah-pearl-1598.html), xem vào tháng 12 năm 2026, ghi vị trí như sau:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Silver House:** phòng gym, hai phòng yoga, bida, bóng bàn, karaoke và phòng tiệc gia đình.",
+            "**White House:** khu vui chơi trẻ em trong nhà và ngoài trời, cùng phòng đọc sách.",
+            "**Golden House:** không gian làm việc chung."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy hỏi thẻ cư dân của bạn dùng được những tiện ích nào, hợp đồng thuê kèm bao nhiêu thẻ, và khách đến chơi hay đặt phòng có mất thêm tiền không. Nếu bạn bơi để tập luyện, hãy xem hồ bơi trước: người đánh giá năm 2024 thấy hồ rộng nhưng nông."
+        }
+      ]
+    },
+    {
+      "id": "getting-around",
+      "title": "Từ đây đến Quận 1 và Thủ Thiêm bao xa?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo ước tính của chính chủ đầu tư, Quận 1 cách khoảng 10 phút, còn Thủ Thiêm nằm bên kia cây cầu cạnh khu căn hộ. Các mốc thời gian dưới đây lấy từ [trang vị trí của chủ đầu tư](https://sunwahpearl.com/vi-tri.html), xem vào tháng 12 năm 2026. Trang này không nói rõ tính theo phương tiện nào hay thời điểm nào trong ngày."
+        },
+        {
+          "type": "table",
+          "caption": "Thời gian di chuyển từ Sunwah Pearl do chủ đầu tư công bố",
+          "headers": [
+            "Điểm đến",
+            "Ước tính của chủ đầu tư"
+          ],
+          "rows": [
+            [
+              "Ga metro Ba Son (Tuyến số 1)",
+              "3 phút"
+            ],
+            [
+              "Phố đi bộ Nguyễn Huệ, Quận 1",
+              "10 phút"
+            ],
+            [
+              "Chợ Bến Thành, Quận 1",
+              "12 phút"
+            ],
+            [
+              "Sân bay Tân Sơn Nhất",
+              "30 phút"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy đi thử quãng đường đi làm của bạn trước khi ký, xuất phát đúng giờ bạn sẽ đi hằng ngày. Đoạn kẹt xe mà VnExpress mô tả là theo hướng vào trung tâm, cùng chiều với người đi làm ở Quận 1. Với metro, hãy đi bộ thử một lần ra ga thay vì tin vào con số 3 phút. Xem [cách đi lại ở TP. Hồ Chí Minh](/teach-in-vietnam/getting-around-ho-chi-minh-city) để biết các lựa chọn khác."
+        },
+        {
+          "type": "p",
+          "text": "Địa chỉ chính thức đã dùng tên phường mới từ tháng 7 năm 2025. Thư Viện Nhà Đất ghi khu này thuộc phường Thạnh Mỹ Tây, nhưng tin đăng vẫn ghi quận Bình Thạnh."
+        }
+      ]
+    },
+    {
+      "id": "net-rent-and-costs",
+      "title": "Giá thuê net nghĩa là gì và còn phải trả thêm những khoản nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá thuê net là số tiền chào thuê khi chưa tính các khoản thêm. Với các căn ở trên, tin đăng khuyên bạn hỏi những loại thuế và phí nào được cộng thêm, chẳng hạn phí quản lý. Không phải môi giới nào cũng dùng từ này theo cùng một nghĩa, nên hãy yêu cầu **một tổng số tiền hằng tháng bằng văn bản**, ghi rõ từng khoản."
+        },
+        {
+          "type": "h3",
+          "text": "Phí quản lý là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Các con số được công bố không giống nhau. [Infocanho](https://infocanho.com/can-ho-sunwah-pearl-apartment-90-nguyen-huu-canh.html), trong trang cập nhật ngày 19 tháng 12 năm 2026, ghi {{vnd:22500}} mỗi m² đã gồm thuế GTGT. Cẩm nang của Premier Realty ghi {{vnd:22550}}, cũng đã gồm thuế GTGT. [Người Mua Nhà](https://nguoimuanha.vn/review-du-an-sunwah-pearl-du-an-voi-80-can-ho-view-song-sai-gon-voi-gia-duoi-120-trieum2-co-on-a115223.html) ghi {{vnd:20500}} vào tháng 8 năm 2024. Không con số nào là biểu phí của chính tòa nhà, nên hãy đề nghị xem hóa đơn phí quản lý mới nhất."
+        },
+        {
+          "type": "table",
+          "caption": "Khoản cộng thêm nếu phí quản lý là {{vnd:22500}} mỗi m² một tháng. Chúng tôi tính theo mức tháng 12 năm 2026 của Infocanho, đã làm tròn.",
+          "headers": [
+            "Căn hộ",
+            "Giá thuê net một tháng",
+            "Phí quản lý một tháng",
+            "Tiền thuê cộng phí"
+          ],
+          "rows": [
+            [
+              "1 phòng ngủ, 52,3 m²",
+              "{{vnd:24000000}}",
+              "{{vnd:1177000}}",
+              "{{vnd:25177000}}"
+            ],
+            [
+              "1 phòng ngủ, 56,5 m²",
+              "{{vnd:27000000}}",
+              "{{vnd:1271000}}",
+              "{{vnd:28271000}}"
+            ],
+            [
+              "2 phòng ngủ, 101,1 m²",
+              "{{vnd:36000000}}",
+              "{{vnd:2275000}}",
+              "{{vnd:38275000}}"
+            ],
+            [
+              "2 phòng ngủ, 110,4 m²",
+              "{{vnd:54000000}}",
+              "{{vnd:2484000}}",
+              "{{vnd:56484000}}"
+            ],
+            [
+              "3 phòng ngủ, 131,6 m²",
+              "{{vnd:54000000}}",
+              "{{vnd:2961000}}",
+              "{{vnd:56961000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Gửi xe và tiền điện tốn bao nhiêu?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ô tô:** {{vnd:2000000}} một tháng, theo Infocanho, tính đến tháng 12 năm 2026. Hãy hỏi hiện có còn chỗ đậu không.",
+            "**Xe máy:** {{vnd:200000}} một tháng theo Infocanho, tính đến tháng 12 năm 2026. Người Mua Nhà ghi {{vnd:250000}} vào tháng 8 năm 2024.",
+            "**Điện:** từ {{vnd:1901}} đến {{vnd:3844}} mỗi kWh chưa gồm thuế GTGT, chia năm bậc, theo [Tổng công ty Điện lực miền Nam của EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), áp dụng từ ngày 1 tháng 11 năm 2026. Theo cách tính của chúng tôi, dùng 500 kWh trong một tháng hết {{vnd:1343400}} chưa gồm thuế GTGT.",
+            "**Nước và internet:** hãy xin xem hóa đơn gần đây của từng khoản và hỏi tài khoản đứng tên ai."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Bạn có nên trả thuế thay chủ nhà không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ khi bạn đã đồng ý, và trước hết hãy hỏi có khoản thuế nào phải nộp không. Theo Nghị định 141/2026/NĐ-CP, cá nhân có tổng doanh thu cho thuê từ {{vnd:1000000000}} một năm trở xuống không phải nộp thuế GTGT hay thuế thu nhập cá nhân cho khoản đó, dù vẫn phải kê khai, [Nhân Dân đưa tin vào tháng 6 năm 2026](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html)."
+        },
+        {
+          "type": "p",
+          "text": "Ngay cả mức {{vnd:54000000}} một tháng cũng chỉ là {{vnd:648000000}} một năm, dưới ngưỡng đó. Tuy nhiên, ngưỡng này tính trên toàn bộ doanh thu cho thuê của chủ nhà, nên người có nhiều căn có thể vượt ngưỡng. Chủ nhà là công ty lại là trường hợp khác. Nếu công ty bạn cần hóa đơn tiền thuê, hãy nêu điều đó trước khi chốt giá."
+        }
+      ]
+    },
+    {
+      "id": "deposit-and-lease",
+      "title": "Tiền cọc và thời hạn thuê thường là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở Việt Nam, tiền cọc thường là một tháng tiền thuê và hợp đồng thuê tiêu chuẩn kéo dài 12 tháng, theo các bài hướng dẫn của eno.vn về [tiền cọc thuê nhà](/rental-deposit-vietnam) và [người nước ngoài thuê nhà](/renting-an-apartment-vietnam-foreigner), xem vào tháng 12 năm 2026. Mức cọc hai tháng cũng phổ biến với căn có nội thất đắt tiền. Đây là thông lệ chứ không phải quy định cứng, nên có thể thương lượng."
+        },
+        {
+          "type": "p",
+          "text": "Với các mức giá ở trên, một tháng tiền cọc nghĩa là chủ nhà giữ {{vnd:24000000-54000000}}, cộng thêm tháng tiền thuê đầu tiên trả trước. Trong các căn được so sánh ở đây, chỉ căn hai phòng ngủ ở Silver House ghi rõ thời hạn, là 12 tháng. Với các căn còn lại, hãy yêu cầu ghi tiền cọc, thời hạn và ngày dọn vào bằng văn bản."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trả nhà sớm:** chấm dứt hợp đồng 12 tháng trước hạn thường mất toàn bộ tiền cọc, trừ khi hợp đồng quy định khác. Hãy đề nghị có điều khoản chấm dứt sớm với thông báo bằng văn bản trước 30 ngày.",
+            "**Nhận lại tiền cọc:** ghi vào hợp đồng số ngày phải hoàn cọc và những khoản được phép khấu trừ.",
+            "**Khai báo chỗ ở:** thống nhất ai sẽ làm phần khai báo người ở của chủ nhà khi bạn dọn vào, và giữ một bản xác nhận."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng trả tiền giữ chỗ cho căn bạn chưa xem",
+          "text": "Hãy đến xem tận nơi và kiểm tra giấy tờ của chủ nhà trước khi đặt cọc. Tên trên giấy tờ sở hữu, hợp đồng thuê và tài khoản ngân hàng phải khớp nhau, nếu không người ký phải cho bạn xem giấy ủy quyền bằng văn bản."
+        }
+      ]
+    },
+    {
+      "id": "viewing-checklist",
+      "title": "Cần kiểm tra gì khi đi xem nhà?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra những thứ ảnh không cho thấy: tiếng ồn, độ nóng, nước, tầm nhìn thật và tổng chi phí hằng tháng. Nếu được, hãy đến một lần vào giờ cao điểm và một lần vào cuối buổi chiều."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xác nhận đúng căn",
+              "text": "Đối chiếu tòa, số căn và diện tích với giấy tờ sở hữu. Hỏi xem ảnh chụp chính căn này hay một căn tương tự."
+            },
+            {
+              "title": "Kiểm tra ban công và cửa sổ",
+              "text": "Dùng ứng dụng la bàn ngoài ban công. Nhìn thử cả từ ghế sofa và từ giường, đồng thời hỏi gần đó có công trình nào sắp xây không."
+            },
+            {
+              "title": "Lắng nghe trong phòng ngủ",
+              "text": "Đóng hết cửa sổ và chờ hai phút. Sau đó lắng nghe tiếng thang máy, hành lang và cục nóng, cục lạnh máy lạnh."
+            },
+            {
+              "title": "Bật thử mọi thứ",
+              "text": "Bật cùng lúc tất cả máy lạnh, vòi sen và vòi nước bếp. Thử bếp nấu, lò nướng, máy giặt và từng ổ khóa."
+            },
+            {
+              "title": "Xin xem hóa đơn",
+              "text": "Xem hóa đơn phí quản lý, điện và nước mới nhất. Xác nhận người thuê trước không còn nợ khoản nào."
+            },
+            {
+              "title": "Hỏi về nội quy tòa nhà",
+              "text": "Hãy hỏi ban quản lý tòa nhà, đừng chỉ hỏi môi giới, về quy định nuôi thú cưng, khách đến chơi, giờ chuyển đồ và gửi xe."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Danh sách nội thất nên có những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Danh sách nên ghi từng món để lại, kèm tình trạng và ảnh có ngày chụp, và cả hai bên cùng ký. \"Đầy đủ nội thất\" không có một nghĩa thống nhất, và các tin đăng ở trên cũng khuyên nên có danh sách bằng văn bản."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sofa, bàn, ghế, giường, nệm, tủ quần áo và rèm cửa.",
+            "Tủ lạnh, máy giặt, lò nướng, bếp nấu, lò vi sóng, tivi và máy lạnh, kèm nhãn hiệu và mẫu máy.",
+            "Chìa khóa, thẻ ra vào, thẻ gửi xe và điều khiển từ xa, có đếm số lượng.",
+            "Vết trầy, vết ố và vết mẻ có sẵn, nhất là trên sàn và mặt đá.",
+            "Ai trả tiền sửa chữa và vệ sinh máy lạnh trong thời gian thuê."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Mua căn hộ Sunwah Pearl:** giá bán và quy định về sở hữu của người nước ngoài cần được kiểm tra riêng với chủ đầu tư và luật sư.",
+            "**Thuê theo đêm:** giá thuê ở đây tính theo tháng. Nếu cần ở từ một đến ba tháng, hãy xem [thuê căn hộ ngắn hạn ở TP. Hồ Chí Minh](/huong-dan/thue-can-ho-ngan-han-sai-gon-1-3-thang).",
+            "**Biểu phí chính thức của tòa nhà:** chúng tôi không tìm thấy bản nào được công bố. Hãy hỏi văn phòng ban quản lý về biểu phí hiện hành.",
+            "**Thuế với chủ nhà có nhiều căn hoặc là công ty:** cơ quan thuế hoặc kế toán có thể xác nhận khoản phải nộp."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ai phát triển Sunwah Pearl và khu này đi vào hoạt động khi nào?",
+      "a": "Sunwah Pearl do Sunwah Group, có trụ sở tại Hồng Kông, phát triển. Việc bàn giao căn hộ bắt đầu vào tháng 7 năm 2020, theo trang bất động sản Thư Viện Nhà Đất, xem vào tháng 12 năm 2026. Cũng trang này cho biết Savills điều hành văn phòng quản lý tòa nhà."
+    },
+    {
+      "q": "Căn hộ Sunwah Pearl rộng bao nhiêu?",
+      "a": "Chủ đầu tư đưa ra diện tích thông thủy khoảng 53 đến 56 m² cho căn một phòng ngủ, 88 đến 113 m² cho căn hai phòng ngủ và 122 đến 133 m² cho căn ba phòng ngủ, theo trang web của họ, xem vào tháng 12 năm 2026. Hãy kiểm tra diện tích trên giấy tờ sở hữu, vì phí quản lý tính theo mét vuông."
+    },
+    {
+      "q": "Sunwah Pearl và Saigon Pearl có phải là một không?",
+      "a": "Không. Saigon Pearl là một khu riêng nằm ngay bên cạnh. Hãy kiểm tra tên và địa chỉ, 90 Nguyễn Hữu Cảnh, trước khi đi xem nhà, vì tin đăng của hai khu có thể xuất hiện cạnh nhau."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Giới thiệu dự án: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/gioi-thieu.html"
+    },
+    {
+      "title": "Thông tin căn hộ: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/can-ho.html"
+    },
+    {
+      "title": "Tiện ích: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/tien-ich.html"
+    },
+    {
+      "title": "Vị trí: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/vi-tri.html"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Household electricity tariff from 1 November 2026",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Doanh thu cho thuê bất động sản dưới 1 tỷ đồng/năm vẫn phải kê khai",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html"
+    },
+    {
+      "title": "Mưa lớn gây ngập, kẹt xe khắp TP HCM",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/mua-lon-gay-ngap-ket-xe-khap-tp-hcm-5126477.html"
+    },
+    {
+      "title": "Căn hộ Sunwah Pearl, 90 Nguyễn Hữu Cảnh",
+      "publisher": "Infocanho",
+      "url": "https://infocanho.com/can-ho-sunwah-pearl-apartment-90-nguyen-huu-canh.html"
+    },
+    {
+      "title": "Review dự án Sunwah Pearl",
+      "publisher": "Người Mua Nhà",
+      "url": "https://nguoimuanha.vn/review-du-an-sunwah-pearl-du-an-voi-80-can-ho-view-song-sai-gon-voi-gia-duoi-120-trieum2-co-on-a115223.html"
+    },
+    {
+      "title": "Tổng quan Sunwah Pearl",
+      "publisher": "Thư Viện Nhà Đất",
+      "url": "https://thuviennhadat.vn/du-an-bat-dong-san/sunwah-pearl-1598.html"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "Giới thiệu",
+      "publisher": "Premier Realty",
+      "url": "https://premierrealty.vn/gioi-thieu/"
+    },
+    {
+      "title": "Cẩm nang thuê căn hộ Sunwah Pearl Bình Thạnh: Các khoản phí cư dân cần lưu ý bên cạnh tiền thuê nhà",
+      "publisher": "Premier Realty",
+      "url": "https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "getting-around-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-24"
+}

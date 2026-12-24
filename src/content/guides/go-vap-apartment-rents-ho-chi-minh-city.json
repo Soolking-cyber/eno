@@ -9,7 +9,7 @@
     "The median asking rent for a Go Vap apartment was {{vnd:4400000}} a month, and the middle half ran from {{vnd:3600000}} to {{vnd:5500000}}, according to the [eno.vn Rent Index](/hcmc-rent-index) on 23 December 2026.",
     "By size, the medians on 23 December 2026 were {{vnd:4200000}} for a studio, {{vnd:5800000}} for a 1-bedroom and {{vnd:7000000}} for a 2-bedroom, according to the [eno.vn Rent Index](/hcmc-rent-index).",
     "The gap with the city widens with size: on 23 December 2026 Go Vap studios were about 7% below the city median, 1-bedrooms about 38% and 2-bedrooms about 68%, worked out from the [eno.vn Rent Index](/hcmc-rent-index).",
-    "The catch is the building. [Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh) showed 2-bedroom flats in Go Vap at {{vnd:8000000-13000000}} a month when read on 23 December 2026.",
+    "The catch is the building. [Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh) gave {{vnd:8000000-13000000}} a month as the range for 2-bedroom flats in Go Vap in its own summary when read on 23 December 2026, and individual ads read the same day ran from {{vnd:7500000}} to {{vnd:14000000}}.",
     "These are asking prices on one date, not signed leases. Today's medians are on the [Go Vap rentals page](/c/rentals/go-vap)."
   ],
   "sections": [
@@ -169,7 +169,7 @@
         },
         {
           "type": "p",
-          "text": "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh), a Vietnamese property portal, showed Go Vap flats at {{vnd:5000000-6750000}} a month for 1 bedroom, {{vnd:8000000-13000000}} for 2 and {{vnd:13000000-17000000}} for 3, as read on 23 December 2026. [FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap) gave an average of {{vnd:12200000}} for a 2-bedroom and {{vnd:14600000}} for a 3-bedroom on the same day, with houses included."
+          "text": "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh), a Vietnamese property portal, showed Go Vap flats at {{vnd:5000000-6750000}} a month for 1 bedroom, {{vnd:8000000-13000000}} for 2 and {{vnd:13000000-17000000}} for 3, as read on 23 December 2026. The 2-bedroom range is the one Homedy gives in its own summary; individual 2-bedroom ads read the same day ran from {{vnd:7500000}} to {{vnd:14000000}}. [FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap) gave an average of {{vnd:12200000}} for a 2-bedroom and {{vnd:14600000}} for a 3-bedroom on the same day, with houses included."
         },
         {
           "type": "table",
@@ -341,7 +341,7 @@
         },
         {
           "type": "p",
-          "text": "If you would rather give someone a brief, [Housing Saigon](/housingsaigon), an official eno.vn partner, has apartments and houses to rent in Ho Chi Minh City. Ask what it has in Go Vap at the moment."
+          "text": "If you would rather give someone a brief, [JHouse](/jhouse), an official eno.vn partner, has apartments and houses to rent in Ho Chi Minh City. The homes we saw on its storefront on 24 December 2026 were in District 1 and District 2, so it suits a search beyond Go Vap better. Ask whether it has anything in Go Vap at the moment."
         }
       ]
     },
@@ -449,7 +449,7 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-23",
+  "lastChecked": "2026-12-24",
   "images": {
     "hero": {
       "id": "a1b7739812608bd7a5925459e30becd11b8fcb3482bc85d64400d9af0ff0d6f7",

@@ -1,0 +1,526 @@
+{
+  "slug": "sunwah-pearl-apartments-for-rent",
+  "title": "Sunwah Pearl apartments for rent: rents, towers and fees",
+  "description": "Sunwah Pearl rents by size against the Binh Thanh median, how White, Silver and Golden House differ, what net rent leaves out, and checks before you sign.",
+  "h1": "Sunwah Pearl apartments for rent: rents by size, the three towers and what to check before you sign",
+  "eyebrow": "Renting in Binh Thanh",
+  "intro": "On 24 December 2026, one-bedroom homes at Sunwah Pearl listed on eno.vn asked about 2.5 to 2.8 times the Binh Thanh median in the eno.vn Rent Index. Two-bedroom homes sat further above it, while a three-bedroom asked slightly less than the district median. Sunwah Pearl is a riverside complex of three towers at 90 Nguyen Huu Canh, developed by Hong Kong's Sunwah Group. The rents quoted are net, so the management fee, parking and utilities can come on top.",
+  "keyPoints": [
+    "On 24 December 2026, furnished homes at Sunwah Pearl on eno.vn asked {{vnd:24000000-27000000}} a month for one bedroom, {{vnd:36000000-54000000}} for two and {{vnd:54000000}} for three.",
+    "White House suits one-bedroom searches, Golden House has only two and three-bedroom layouts, and Silver House has all three sizes, according to [the developer's unit list](https://sunwahpearl.com/can-ho.html), read in December 2026.",
+    "These rents are net. A management fee of {{vnd:22500}} per m² a month, the figure [Infocanho](https://infocanho.com/can-ho-sunwah-pearl-apartment-90-nguyen-huu-canh.html) gave in December 2026, would add roughly 5% to 6% to the homes compared here.",
+    "An individual owner whose rental income totals {{vnd:1000000000}} a year or less owes no VAT or personal income tax on it, [Nhân Dân reported in June 2026](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html). Ask what any \"tax\" added to your rent is for.",
+    "Choose the individual home, not only the tower: balcony direction, the bedroom window and the road noise at rush hour can differ within one building."
+  ],
+  "sections": [
+    {
+      "id": "rent-by-size",
+      "title": "How much is rent at Sunwah Pearl by size?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Expect to start at about {{vnd:24000000}} a month for a furnished one-bedroom, going by the asking rents we read on eno.vn on 24 December 2026. The homes below are all offered by [Premier Realty](/premierrealty), an official eno.vn partner. They are examples from one day, not an average for the complex."
+        },
+        {
+          "type": "table",
+          "caption": "Net asking rents at Sunwah Pearl on eno.vn against Binh Thanh medians in the [eno.vn Rent Index](/hcmc-rent-index), both read on 24 December 2026. Rent per m² is our calculation.",
+          "headers": [
+            "Home",
+            "Balcony faces",
+            "Net rent a month",
+            "Rent per m²",
+            "Binh Thanh median, same bedrooms"
+          ],
+          "rows": [
+            [
+              "1 bedroom, 52.3 m², White House",
+              "Southeast",
+              "{{vnd:24000000}}",
+              "{{vnd:459000}}",
+              "{{vnd:9700000}}"
+            ],
+            [
+              "1 bedroom, 56.5 m², Silver House",
+              "Northeast",
+              "{{vnd:27000000}}",
+              "{{vnd:478000}}",
+              "{{vnd:9700000}}"
+            ],
+            [
+              "2 bedrooms, 101.1 m², Golden House",
+              "Northeast",
+              "{{vnd:36000000}}",
+              "{{vnd:356000}}",
+              "{{vnd:10400000}}"
+            ],
+            [
+              "2 bedrooms, 110.4 m², high floor, Silver House",
+              "Southwest",
+              "{{vnd:54000000}}",
+              "{{vnd:489000}}",
+              "{{vnd:10400000}}"
+            ],
+            [
+              "3 bedrooms, 131.6 m², corner, Golden House",
+              "Southwest",
+              "{{vnd:54000000}}",
+              "{{vnd:410000}}",
+              "{{vnd:58000000}} (3 or more)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Size alone does not set the price here.** The two-bedroom homes differ by about 9 m² but by {{vnd:18000000}} a month, and the dearer one costs the same as the three-bedroom corner home. Before paying the higher figure, ask what it buys: the view, the floor, the furniture or the finish."
+        },
+        {
+          "type": "h3",
+          "text": "Why is the Binh Thanh median so much lower?"
+        },
+        {
+          "type": "p",
+          "text": "The index covers the whole district, not only riverside towers. On 24 December 2026 the middle half of its Binh Thanh one-bedroom rents ran from {{vnd:7000000}} to {{vnd:14200000}} a month, and its two-bedroom rents from {{vnd:7900000}} to {{vnd:24700000}}. These are asking rents, not signed ones. If your limit sits inside those ranges, look at [Binh Thanh rents by size](/guides/binh-thanh-apartment-rents-ho-chi-minh-city) beyond this complex."
+        }
+      ]
+    },
+    {
+      "id": "premier-realty",
+      "title": "Who is Premier Realty, and what can they show you?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Premier Realty](/premierrealty) is a Ho Chi Minh City property agency and an official eno.vn partner. Its office is in Saigon Pearl Villas at 92 Nguyen Huu Canh, next door to Sunwah Pearl, according to [its website](https://premierrealty.vn/gioi-thieu/), read in December 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**What it handles:** apartments for sale and rent at Sunwah Pearl, Saigon Pearl, Opal Tower and Pearl Plaza, among others.",
+            "**On eno.vn now:** five furnished Sunwah Pearl homes, the ones in the rent table above, from one to three bedrooms.",
+            "**Useful to read:** its [guide to Sunwah Pearl's monthly costs](https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/), in Vietnamese, sets out the fees by apartment size."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Message Premier Realty from its eno.vn shop and ask for five things: the monthly total with fees, the deposit, the lease length, the balcony direction and the furniture list. For other buildings, compare [homes for rent](/c/rentals) or read [what each district is like](/guides/ho-chi-minh-city-districts)."
+        }
+      ]
+    },
+    {
+      "id": "which-tower",
+      "title": "White House, Silver House or Golden House: which should you choose?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Let the number of bedrooms narrow the tower first, then compare views and noise home by home. The layouts and floor counts below come from [the developer's apartment page](https://sunwahpearl.com/can-ho.html) and [project page](https://sunwahpearl.com/gioi-thieu.html), read in December 2026. The view notes are one reviewer's opinion, published by [Người Mua Nhà in August 2024](https://nguoimuanha.vn/review-du-an-sunwah-pearl-du-an-voi-80-can-ho-view-song-sai-gon-voi-gia-duoi-120-trieum2-co-on-a115223.html)."
+        },
+        {
+          "type": "table",
+          "caption": "The three towers compared: layouts and storeys from the developer, views from Người Mua Nhà (August 2024)",
+          "headers": [
+            "Tower",
+            "Storeys",
+            "Layouts the developer lists",
+            "Reviewer's note on views",
+            "Start here if you want"
+          ],
+          "rows": [
+            [
+              "White House",
+              "50",
+              "6 one-bedroom, 4 two-bedroom",
+              "Open city views, somewhat sunny; some one-bedrooms face the river",
+              "A one-bedroom"
+            ],
+            [
+              "Silver House",
+              "45",
+              "1 one-bedroom, 4 two-bedroom, 4 three-bedroom",
+              "Along the river towards District 1; the reviewer's favourite",
+              "A river and city view with more space"
+            ],
+            [
+              "Golden House",
+              "50",
+              "10 two-bedroom, 4 three-bedroom",
+              "Faces the river, with Landmark 81 in view",
+              "A family-size home"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Views change from one home to the next in the same tower. In White House, the same review says one-bedroom units 7, 8 and 9 face the river, while units 3, 4 and 5 face the city. Ask for the unit number, then check the view in person."
+        },
+        {
+          "type": "h3",
+          "text": "Which balcony direction is better?"
+        },
+        {
+          "type": "p",
+          "text": "Southwest balconies take the afternoon sun, which is the hot side in Ho Chi Minh City. Northeast and southeast balconies get their sun earlier in the day. In the homes above, the southwest balconies come with District 1 and river views, while the northeast one in Golden House looks towards Landmark 81, Saigon Pearl and Thu Thiem. The choice is often a city view against a cooler living room."
+        },
+        {
+          "type": "h3",
+          "text": "How noisy is Nguyen Huu Canh?"
+        },
+        {
+          "type": "p",
+          "text": "It is a busy commuter road, so treat a road-facing bedroom with care. On 30 September 2026, [VnExpress reported](https://vnexpress.net/mua-lon-gay-ngap-ket-xe-khap-tp-hcm-5126477.html) a queue of more than 1 km there, by Thu Thiem Bridge, during a rainy morning rush. We found no independent noise readings by tower. Stand in the bedroom at rush hour with the window open, then closed."
+        }
+      ]
+    },
+    {
+      "id": "facilities",
+      "title": "What facilities do residents share?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The outdoor facilities are together on the sixth-floor podium: a pool, a barbecue area, a children's playground and a relaxation area, according to [the developer's facilities page](https://sunwahpearl.com/tien-ich.html), read in December 2026. It also lists a fitness centre and spa, a supermarket, a conference centre and a nursery within the complex."
+        },
+        {
+          "type": "p",
+          "text": "Indoor rooms are spread between towers. [Thư Viện Nhà Đất](https://thuviennhadat.vn/du-an-bat-dong-san/sunwah-pearl-1598.html), read in December 2026, places them as follows:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Silver House:** gym, two yoga rooms, billiards, table tennis, karaoke and a family party room.",
+            "**White House:** indoor and outdoor children's play areas and a reading room.",
+            "**Golden House:** a co-working space."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ask which facilities your resident card opens, how many cards come with the lease, and whether guests or room bookings cost extra. If you swim for exercise, look at the pool first: the 2024 reviewer found it large but shallow."
+        }
+      ]
+    },
+    {
+      "id": "getting-around",
+      "title": "How far is it from District 1 and Thu Thiem?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "District 1 is about 10 minutes away by the developer's own estimate, and Thu Thiem is across the bridge beside the complex. The times below are from [the developer's location page](https://sunwahpearl.com/vi-tri.html), read in December 2026. It does not say which transport or time of day they assume."
+        },
+        {
+          "type": "table",
+          "caption": "Travel times from Sunwah Pearl as published by the developer",
+          "headers": [
+            "Destination",
+            "Developer's estimate"
+          ],
+          "rows": [
+            [
+              "Ba Son metro station (Line 1)",
+              "3 minutes"
+            ],
+            [
+              "Nguyen Hue walking street, District 1",
+              "10 minutes"
+            ],
+            [
+              "Ben Thanh Market, District 1",
+              "12 minutes"
+            ],
+            [
+              "Tan Son Nhat Airport",
+              "30 minutes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Test your own commute before you sign, leaving at the hour you would really leave. The jam VnExpress described was heading towards the city centre, the same way as a District 1 commute. For the metro, walk the route to the station once rather than relying on the 3-minute figure. See [getting around Ho Chi Minh City](/teach-in-vietnam/getting-around-ho-chi-minh-city) for the other options."
+        },
+        {
+          "type": "p",
+          "text": "Official addresses have used new ward names since July 2025. Thư Viện Nhà Đất puts the complex in Thanh My Tay Ward, but adverts still say Binh Thanh District."
+        }
+      ]
+    },
+    {
+      "id": "net-rent-and-costs",
+      "title": "What does net rent mean, and which costs come on top?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Net rent is the amount quoted before the extras. In the homes above, the listings say to ask which taxes and fees, such as the management fee, are added. Agents do not all use the word in the same way, so ask for **one monthly total in writing**, with each item named."
+        },
+        {
+          "type": "h3",
+          "text": "How much is the management fee?"
+        },
+        {
+          "type": "p",
+          "text": "Published figures differ. [Infocanho](https://infocanho.com/can-ho-sunwah-pearl-apartment-90-nguyen-huu-canh.html), in a page updated on 19 December 2026, gives {{vnd:22500}} per m² including VAT. Premier Realty's guide gives {{vnd:22550}}, also with VAT. [Người Mua Nhà](https://nguoimuanha.vn/review-du-an-sunwah-pearl-du-an-voi-80-can-ho-view-song-sai-gon-voi-gia-duoi-120-trieum2-co-on-a115223.html) gave {{vnd:20500}} in August 2024. None of these is the building's own tariff, so ask to see the latest management invoice."
+        },
+        {
+          "type": "table",
+          "caption": "What a management fee of {{vnd:22500}} per m² a month would add. Our calculation from Infocanho's December 2026 rate, rounded.",
+          "headers": [
+            "Home",
+            "Net rent a month",
+            "Management fee a month",
+            "Rent plus fee"
+          ],
+          "rows": [
+            [
+              "1 bedroom, 52.3 m²",
+              "{{vnd:24000000}}",
+              "{{vnd:1177000}}",
+              "{{vnd:25177000}}"
+            ],
+            [
+              "1 bedroom, 56.5 m²",
+              "{{vnd:27000000}}",
+              "{{vnd:1271000}}",
+              "{{vnd:28271000}}"
+            ],
+            [
+              "2 bedrooms, 101.1 m²",
+              "{{vnd:36000000}}",
+              "{{vnd:2275000}}",
+              "{{vnd:38275000}}"
+            ],
+            [
+              "2 bedrooms, 110.4 m²",
+              "{{vnd:54000000}}",
+              "{{vnd:2484000}}",
+              "{{vnd:56484000}}"
+            ],
+            [
+              "3 bedrooms, 131.6 m²",
+              "{{vnd:54000000}}",
+              "{{vnd:2961000}}",
+              "{{vnd:56961000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What do parking and electricity cost?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Car:** {{vnd:2000000}} a month, according to Infocanho, as of December 2026. Ask whether a space is available now.",
+            "**Motorbike:** {{vnd:200000}} a month according to Infocanho, as of December 2026. Người Mua Nhà gave {{vnd:250000}} in August 2024.",
+            "**Electricity:** from {{vnd:1901}} to {{vnd:3844}} per kWh before VAT, in five tiers, according to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), in force since 1 November 2026. By our calculation, 500 kWh in a month comes to {{vnd:1343400}} before VAT.",
+            "**Water and internet:** ask for a recent bill for each and whose name the account is in."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Should you pay the landlord's tax?"
+        },
+        {
+          "type": "p",
+          "text": "Only if you agreed to it, and first ask whether any is due. Under Decree 141/2026/ND-CP, an individual whose rental income totals {{vnd:1000000000}} a year or less owes no VAT or personal income tax on it, though they must still declare it, [Nhân Dân reported in June 2026](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html)."
+        },
+        {
+          "type": "p",
+          "text": "Even {{vnd:54000000}} a month is {{vnd:648000000}} a year, below that line. The limit counts all of the owner's rental income, however, so someone with several homes may be above it. A company landlord is a separate case. If your employer needs an invoice for the rent, raise it before you agree a price."
+        }
+      ]
+    },
+    {
+      "id": "deposit-and-lease",
+      "title": "What deposit and lease length should you expect?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "One month's rent is the usual deposit in Vietnam and a standard lease runs 12 months, according to eno.vn's guides to [rental deposits](/rental-deposit-vietnam) and [renting as a foreigner](/renting-an-apartment-vietnam-foreigner), read in December 2026. Two months is also common for furnished homes with expensive contents. This is custom rather than a fixed rule, so it is open to negotiation."
+        },
+        {
+          "type": "p",
+          "text": "At the rents above, one month means {{vnd:24000000-54000000}} held by the landlord, plus the first month's rent in advance. Of the homes compared here, only the Silver House two-bedroom states a term, which is 12 months. For the others, ask for the deposit, term and move-in date in writing."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Leaving early:** ending a 12-month lease early usually costs the whole deposit unless the contract says otherwise. Ask for a break clause with 30 days' written notice.",
+            "**Getting it back:** write in the number of days for the refund and which deductions are allowed.",
+            "**Registering your stay:** agree who makes the landlord's residence declaration when you move in, and keep a copy of the confirmation."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not pay to hold a home you have not seen",
+          "text": "Visit in person and check the owner's papers before any deposit. The name on the ownership document, the lease and the bank account should match, or the person signing should show you a written authorisation."
+        }
+      ]
+    },
+    {
+      "id": "viewing-checklist",
+      "title": "What should you check at the viewing?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the things a photo cannot show: noise, heat, water, the real view and the full monthly cost. If possible, go once at rush hour and once in the late afternoon."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Confirm the exact home",
+              "text": "Match the tower, unit and size to the ownership document. Ask whether the photos show this home or a similar one."
+            },
+            {
+              "title": "Check the balcony and windows",
+              "text": "Use a compass app on the balcony. Look at the view from the sofa and the bed too, and ask about any building work planned nearby."
+            },
+            {
+              "title": "Listen in the bedroom",
+              "text": "Close every window and wait for two minutes. Then listen for lifts, the corridor and the air-conditioning units."
+            },
+            {
+              "title": "Run everything",
+              "text": "Turn on all the air conditioners, the shower and the kitchen tap together. Try the hob, oven, washing machine and every lock."
+            },
+            {
+              "title": "Ask for the bills",
+              "text": "See the latest management, electricity and water bills. Confirm that nothing is unpaid from the last tenant."
+            },
+            {
+              "title": "Ask about the house rules",
+              "text": "Get the rules on pets, guests, moving hours and parking from the building management, not only from the agent."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What should the furniture list include?"
+        },
+        {
+          "type": "p",
+          "text": "It should name every item that stays, with its condition and a dated photo, and both sides should sign it. \"Fully furnished\" has no single meaning, and the listings above also advise getting the list in writing."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sofa, tables, chairs, beds, mattresses, wardrobes and curtains.",
+            "Fridge, washing machine, oven, hob, microwave, television and air conditioners, with brand and model.",
+            "Keys, access cards, parking cards and remote controls, counted.",
+            "Existing scratches, stains and chips, especially on floors and stone surfaces.",
+            "Who pays for repairs and air-conditioner cleaning during the lease."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Buying at Sunwah Pearl:** sale prices and foreign ownership rules need a separate check with the developer and a lawyer.",
+            "**Nightly stays:** the rents here are monthly. For a stay of one to three months, see [short-term rentals in Ho Chi Minh City](/guides/short-term-apartment-rental-ho-chi-minh-city).",
+            "**The building's official fee list:** we did not find one published. Ask the management office for the current tariff.",
+            "**Tax for landlords with several homes or a company:** the tax office or an accountant can confirm what is due."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Who developed Sunwah Pearl and when did it open?",
+      "a": "Sunwah Pearl was developed by Sunwah Group, which is based in Hong Kong. Handover of the apartments began in July 2020, according to the property site Thư Viện Nhà Đất, read in December 2026. The same page says Savills runs the building management office."
+    },
+    {
+      "q": "How big are the apartments at Sunwah Pearl?",
+      "a": "The developer gives net areas of about 53 to 56 m² for one bedroom, 88 to 113 m² for two bedrooms and 122 to 133 m² for three bedrooms, as read on its website in December 2026. Check the size on the ownership document, because the management fee is charged per square metre."
+    },
+    {
+      "q": "Is Sunwah Pearl the same as Saigon Pearl?",
+      "a": "No. Saigon Pearl is a separate complex next door. Check the name and the address, 90 Nguyen Huu Canh, before you travel to a viewing, because adverts for the two can appear side by side."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Giới thiệu dự án: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/gioi-thieu.html"
+    },
+    {
+      "title": "Thông tin căn hộ: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/can-ho.html"
+    },
+    {
+      "title": "Tiện ích: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/tien-ich.html"
+    },
+    {
+      "title": "Vị trí: Sunwah Pearl",
+      "publisher": "Sunwah Pearl (developer)",
+      "url": "https://sunwahpearl.com/vi-tri.html"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Household electricity tariff from 1 November 2026",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Doanh thu cho thuê bất động sản dưới 1 tỷ đồng/năm vẫn phải kê khai",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html"
+    },
+    {
+      "title": "Mưa lớn gây ngập, kẹt xe khắp TP HCM",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/mua-lon-gay-ngap-ket-xe-khap-tp-hcm-5126477.html"
+    },
+    {
+      "title": "Căn hộ Sunwah Pearl, 90 Nguyễn Hữu Cảnh",
+      "publisher": "Infocanho",
+      "url": "https://infocanho.com/can-ho-sunwah-pearl-apartment-90-nguyen-huu-canh.html"
+    },
+    {
+      "title": "Review dự án Sunwah Pearl",
+      "publisher": "Người Mua Nhà",
+      "url": "https://nguoimuanha.vn/review-du-an-sunwah-pearl-du-an-voi-80-can-ho-view-song-sai-gon-voi-gia-duoi-120-trieum2-co-on-a115223.html"
+    },
+    {
+      "title": "Tổng quan Sunwah Pearl",
+      "publisher": "Thư Viện Nhà Đất",
+      "url": "https://thuviennhadat.vn/du-an-bat-dong-san/sunwah-pearl-1598.html"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "Giới thiệu",
+      "publisher": "Premier Realty",
+      "url": "https://premierrealty.vn/gioi-thieu/"
+    },
+    {
+      "title": "Cẩm nang thuê căn hộ Sunwah Pearl Bình Thạnh: Các khoản phí cư dân cần lưu ý bên cạnh tiền thuê nhà",
+      "publisher": "Premier Realty",
+      "url": "https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "getting-around-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-24"
+}

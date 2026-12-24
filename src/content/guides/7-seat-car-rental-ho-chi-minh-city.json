@@ -4,7 +4,7 @@
   "description": "7-seat car rental prices in Ho Chi Minh City, read 22 December 2026: self-drive or with a driver, deposits, licence, airport pickup and day trips.",
   "h1": "Renting a 7-seat car in Ho Chi Minh City: self-drive or with a driver",
   "eyebrow": "Car rental",
-  "intro": "A 7-seat car in Ho Chi Minh City is rented by the day: on eno.vn, listings that offer both choices allow 400 km a day self-drive, or add a driver for 10 hours, as of 22 December 2026. Self-drive needs a class B licence and a deposit. With a driver you need neither, but fuel, tolls, extra hours and the driver's room are priced differently by each operator. For an airport run alone, book a one-way transfer rather than a full day.",
+  "intro": "A 7-seat car in Ho Chi Minh City is rented by the day: on eno.vn, listings that offer both choices allow 400 km a day self-drive, or add a driver for 10 hours, as of 22 December 2026. Self-drive needs a class B licence and a deposit. With a driver you need no licence and usually no deposit, though an operator may ask for one at Tết. Fuel, tolls, extra hours and the driver's room are priced differently by each operator. For an airport run alone, book a one-way transfer rather than a full day.",
   "keyPoints": [
     "Self-drive 7-seat cars were listed at {{vnd:800000-2200000}} a day on [eno.vn](/car-rental-ho-chi-minh-city) on 22 December 2026, from a Suzuki XL7 to a Kia Carnival.",
     "Where those listings offer a driver, it adds {{vnd:500000}} for 10 hours. They do not say who pays for fuel and tolls, so ask before comparing with an all-in quote.",
@@ -110,6 +110,10 @@
         {
           "type": "p",
           "text": "[KarPlus](/karplus), an official eno.vn partner, is the shop whose 7-seat listings show both choices. Its listings also take 10% off for 3 days or more and 15% off for 7 days or more."
+        },
+        {
+          "type": "p",
+          "text": "For self-drive, [Carbi](/carbi), also an official eno.vn partner, lists 7-seat cars in Ho Chi Minh City that include the Kia Sorento, Kia Sedona and Kia Carnival."
         },
         {
           "type": "callout",
@@ -553,7 +557,7 @@
     "moving-to-vietnam-with-family-as-a-teacher",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-22",
+  "lastChecked": "2026-12-24",
   "images": {
     "hero": {
       "id": "0632ccb50431dfeb2685b999a97337f07ecec4e46ad5a3657d340e1b88f6e666",

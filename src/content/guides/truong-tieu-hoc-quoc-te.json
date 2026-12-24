@@ -1,0 +1,632 @@
+{
+  "slug": "truong-tieu-hoc-quoc-te",
+  "title": "Trường tiểu học quốc tế ở Việt Nam: học phí (2026-2027)",
+  "description": "Học phí lớp 1 tại bảy trường ở TP. Hồ Chí Minh, chi phí 5 năm, trường tiểu học quốc tế ở Gò Vấp, Hà Nội và dự thảo nghị định cần hỏi trước khi đặt cọc.",
+  "h1": "Trường tiểu học quốc tế ở Việt Nam: các loại hình, học phí 2026-2027 và những điều cần kiểm tra",
+  "eyebrow": "Chọn trường",
+  "intro": "Trường tiểu học quốc tế ở Việt Nam dạy trẻ khoảng 5 đến 11 tuổi theo chương trình nước ngoài, như Cambridge hoặc IB, chủ yếu bằng tiếng Anh. Nhiều trường mang tên này là trường tư thục song ngữ vẫn giữ chương trình Việt Nam. Học phí 2026-2027 ở TP. Hồ Chí Minh giữa hai loại chênh nhau khoảng bốn lần. Dự thảo nghị định của Bộ Giáo dục và Đào tạo, được giải thích ngày 4/12/2026, có thể chấm dứt chương trình nước ngoài toàn phần cho học sinh Việt Nam trước lớp 10, nên hãy hỏi cả về lớp 6.",
+  "keyPoints": [
+    "Trong bảy trường ở TP. Hồ Chí Minh được so sánh tại đây, học phí lớp 1 năm học 2026-2027 dao động từ {{vnd:109857000}} một năm tại [Việt Anh](https://truongvietanh.com/hoc-phi/), dạy chương trình Việt Nam có tăng cường tiếng Anh, đến {{vnd:769900000}} tại [ISHCMC](https://www.ishcmc.com/admission/tuition-fees), theo thông tin của các trường, truy cập tháng 12/2026. Hệ song ngữ của [VAS](https://www.vas.edu.vn/tin-tuc/hoc-phi-truong-quoc-te-tphcm-bao-gom-nhung-hang-muc-nao-kham-pha-hoc-phi-truong-quoc-te-vas) bắt đầu từ {{vnd:188000000}}.",
+    "Hãy so sánh tổng chi phí, đừng chỉ so học phí. Bữa trưa đã gồm trong học phí tại BVIS và ABCIS, còn ISHCMC, SNA và VAS thu thêm.",
+    "Ở Gò Vấp, các lựa chọn chính là trường song ngữ hoặc tích hợp: VAS Garden Hills, UTS và Việt Anh.",
+    "Một dự thảo nghị định sẽ chỉ cho phép dạy chương trình nước ngoài toàn phần cho học sinh Việt Nam ở bậc trung học phổ thông. Học sinh đang theo học có thể học hết cấp học hiện tại, theo [VietnamPlus](https://www.vietnamplus.vn/bo-gd-dt-khong-cam-truong-tu-thuc-day-tich-hop-chuong-trinh-quoc-te-post1152456.vnp), tính đến ngày 4/12/2026.",
+    "Chữ \"quốc tế\" trong tên trường không chứng minh được nhiều. Các trường có tên dễ gây hiểu nhầm đã được yêu cầu rà soát lại tên theo Nghị định 360/2026."
+  ],
+  "sections": [
+    {
+      "id": "what-is-an-international-primary-school",
+      "title": "Thế nào là trường tiểu học quốc tế?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trong cách gọi hằng ngày, trường tiểu học quốc tế có thể là một trong ba loại: trường có vốn đầu tư nước ngoài dạy chương trình nước ngoài, trường tư thục song ngữ, hoặc trường chỉ có chữ này trong tên. Giấy phép và thời khóa biểu sẽ cho bạn biết mình đang xem loại nào."
+        },
+        {
+          "type": "table",
+          "caption": "Bốn hướng học phụ huynh thường so sánh và mỗi hướng hợp với ai",
+          "headers": [
+            "Loại hình",
+            "Con bạn học gì",
+            "Phù hợp với",
+            "Điểm cần lưu ý"
+          ],
+          "rows": [
+            [
+              "Trường quốc tế có vốn đầu tư nước ngoài",
+              "Chương trình nước ngoài, chủ yếu bằng tiếng Anh",
+              "Gia đình có khả năng chuyển sang nước khác hoặc đã chọn hướng học nước ngoài",
+              "Học phí cao nhất; quy định đối với học sinh Việt Nam có thể thay đổi"
+            ],
+            [
+              "Trường tư thục song ngữ hoặc tích hợp",
+              "Chương trình Việt Nam kết hợp với một chương trình nước ngoài",
+              "Gia đình muốn con giỏi tiếng Anh mà vẫn có đường quay lại trường Việt Nam",
+              "Tỷ lệ tiếng Anh chênh lệch nhiều giữa các chương trình"
+            ],
+            [
+              "Trường tư thục tăng cường tiếng Anh",
+              "Chương trình Việt Nam cộng thêm giờ tiếng Anh",
+              "Gia đình muốn học phí thấp hơn và nền tảng chương trình Việt Nam đầy đủ",
+              "Không phải chương trình nước ngoài, dù tên trường là gì"
+            ],
+            [
+              "Trường công lập có tiếng Anh tích hợp",
+              "Chương trình Việt Nam, có Toán, Khoa học và tiếng Anh theo Đề án 5695",
+              "Gia đình muốn học tiếng Anh tích hợp trong hệ thống công lập",
+              "Chỉ có ở các trường trong danh sách, thời gian đăng ký ngắn"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Học phí cao có nghĩa là trường quốc tế không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Tháng 4/2024, giám đốc Sở Giáo dục và Đào tạo thành phố cho biết một trường thu hàng trăm triệu đồng mỗi năm là trường tư thục dạy chương trình tú tài IB, không phải trường quốc tế, theo [Dân trí](https://dantri.com.vn/giao-duc/hoc-phi-ca-ty-dong-truong-quoc-te-my-co-phai-la-truong-quoc-te-20240403110351429.htm)."
+        },
+        {
+          "type": "p",
+          "text": "Tên trường hiện đang được rà soát. Nghị định 360/2026 cho các trường 12 tháng để đổi tên nếu tên có thể khiến người khác hiểu nhầm về tư cách của trường, và Sở Giáo dục và Đào tạo TP. Hồ Chí Minh đã chuyển yêu cầu này đến các trường trong văn bản ký ngày 30/10/2026, theo [Giáo dục Việt Nam](https://giaoduc.net.vn/tphcm-so-gddt-yeu-cau-truong-ten-goi-co-chua-cum-tu-quoc-te-quoc-gia-ra-soat-doi-ten-post263866.gd). Ngôi trường bạn đến xem năm nay có thể mang tên khác trước tháng 9/2027."
+        }
+      ]
+    },
+    {
+      "id": "fees-ho-chi-minh-city",
+      "title": "Học phí trường tiểu học quốc tế ở TP. Hồ Chí Minh là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trong bảy trường dưới đây, học phí lớp 1 là {{vnd:109857000-769900000}} một năm cho năm học 2026-2027. Số liệu lấy từ trang web của từng trường, truy cập tháng 12/2026, theo mức đóng cả năm nếu trường có áp dụng."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí tiểu học 2026-2027 từ trang web của các trường. Cột cuối là tổng do chúng tôi cộng từ mức phí năm nay của lớp 1 đến lớp 5 (Year 1 đến Year 5 tại ABCIS), chưa tính các lần tăng.",
+          "headers": [
+            "Trường và chương trình",
+            "Học phí lớp 1 một năm",
+            "Phí đóng một lần cho học sinh mới",
+            "Bữa trưa",
+            "Học phí năm năm"
+          ],
+          "rows": [
+            [
+              "[ISHCMC](https://www.ishcmc.com/admission/tuition-fees), IB",
+              "{{vnd:769900000}}",
+              "{{vnd:50000000}}",
+              "Thu thêm",
+              "{{vnd:4010500000}}"
+            ],
+            [
+              "[The American School (TAS)](https://tas.edu.vn/admissions-page/fee-schedule), chương trình Mỹ",
+              "{{vnd:564600000}}",
+              "{{vnd:45800000}}",
+              "Niêm yết riêng",
+              "{{vnd:2835500000}}"
+            ],
+            [
+              "[ABCIS](https://www.theabcis.com/admission/school-fees/), chương trình Anh",
+              "{{vnd:531190000}} (Year 1)",
+              "{{vnd:24000000}}",
+              "Đã gồm",
+              "{{vnd:2916630000}}"
+            ],
+            [
+              "[SNA, Nam Sài Gòn](https://sna.edu.vn/vi/hoc-phi-truong-tieu-hoc-quoc-te/), IB",
+              "{{vnd:514560000}}",
+              "{{vnd:45600000}}",
+              "Thu thêm",
+              "{{vnd:2572800000}}"
+            ],
+            [
+              "[BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees), chương trình Anh và Việt Nam",
+              "{{vnd:489400000}}",
+              "{{vnd:77000000}}, cộng tiền đặt cọc được hoàn lại {{vnd:36700000}}",
+              "Đã gồm",
+              "{{vnd:2521700000}}"
+            ],
+            [
+              "[VAS](https://www.vas.edu.vn/tin-tuc/hoc-phi-truong-quoc-te-tphcm-bao-gom-nhung-hang-muc-nao-kham-pha-hoc-phi-truong-quoc-te-vas), hệ song ngữ CEP, các cơ sở ngoài Sala",
+              "{{vnd:188000000}}",
+              "{{vnd:18000000}}",
+              "{{vnd:32992000}} một năm",
+              "{{vnd:1123400000}}"
+            ],
+            [
+              "[Việt Anh](https://truongvietanh.com/hoc-phi/), chương trình Việt Nam tăng cường tiếng Anh",
+              "{{vnd:109857000}}",
+              "{{vnd:5000000}} phí cơ sở vật chất, cộng đồng phục và đồ dùng",
+              "{{vnd:19836000}} một năm",
+              "{{vnd:581585000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Các trường có tiếng khác thu bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Học phí tiểu học của các trường này lấy từ khảo sát của báo chí, vì số liệu của chính trường nằm trong tệp hoặc trang mà chúng tôi không đọc được. Hãy xác nhận lại với phòng tuyển sinh."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí tiểu học một năm cho năm học 2026-2027, theo báo chí",
+          "headers": [
+            "Trường",
+            "Học phí tiểu học một năm",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "British International School (BIS)",
+              "{{vnd:679900000-759600000}}",
+              "[Tuổi Trẻ](https://tuoitre.vn/hoc-phi-cac-truong-day-chuong-trinh-quoc-te-tai-tphcm-100261204154205548.htm), tháng 12/2026"
+            ],
+            [
+              "Saigon South International School (SSIS)",
+              "{{vnd:730808000}}, hoặc {{vnd:686960000}} nếu đóng một lần",
+              "[Tuổi Trẻ](https://tuoitre.vn/hoc-phi-cac-truong-day-chuong-trinh-quoc-te-tai-tphcm-100261204154205548.htm), tháng 12/2026"
+            ],
+            [
+              "Australian International School (AIS)",
+              "{{vnd:597100000-689800000}}, đã gồm bữa ăn",
+              "[Tuổi Trẻ](https://tuoitre.vn/hoc-phi-cac-truong-day-chuong-trinh-quoc-te-tai-tphcm-100261204154205548.htm), tháng 12/2026"
+            ],
+            [
+              "European International School (EIS)",
+              "{{vnd:594600000-647400000}}",
+              "[Tuổi Trẻ](https://tuoitre.vn/hoc-phi-cac-truong-day-chuong-trinh-quoc-te-tai-tphcm-100261204154205548.htm), tháng 12/2026"
+            ],
+            [
+              "Canadian International School (CIS)",
+              "{{vnd:558000000-587500000}}",
+              "[VnExpress](https://vnexpress.net/hoc-phi-truong-quoc-te-o-tp-hcm-cham-moc-1-ty-moi-nam-5053748.html), tháng 5/2026"
+            ],
+            [
+              "Renaissance International School Saigon",
+              "{{vnd:522500000-656400000}}",
+              "[VnExpress](https://vnexpress.net/hoc-phi-truong-quoc-te-o-tp-hcm-cham-moc-1-ty-moi-nam-5053748.html), tháng 5/2026"
+            ],
+            [
+              "Scotch AGS",
+              "{{vnd:317000000-404600000}}",
+              "[VnExpress](https://vnexpress.net/hoc-phi-truong-quoc-te-o-tp-hcm-cham-moc-1-ty-moi-nam-5053748.html), tháng 5/2026"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Vì sao hai trang web đưa hai mức phí khác nhau cho cùng một trường",
+          "text": "Mức phí lớp 1 của ISHCMC đã gồm phí phát triển hằng năm {{vnd:67500000}}. Một số bảng trên báo bỏ khoản này và ghi {{vnd:702400000}}. Hãy hỏi mọi trường xem phí phát triển hoặc phí cơ sở vật chất đã nằm trong con số đó chưa."
+        },
+        {
+          "type": "p",
+          "text": "Để xem học phí và chương trình từ mẫu giáo đến lớp 12 trong thành phố, hãy đọc bài hướng dẫn về [học phí trường quốc tế ở TP. Hồ Chí Minh](/huong-dan/truong-quoc-te-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "real-first-year-cost",
+      "title": "Năm học đầu tiên thực sự tốn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở trường song ngữ, tổng chi phí thực tế của năm đầu có thể cao hơn học phí khoảng một nửa. Ở trường đã gồm bữa trưa, phần chênh lệch chủ yếu đến từ các khoản phí nhập học."
+        },
+        {
+          "type": "table",
+          "caption": "Ví dụ tính: học sinh mới vào lớp 1 tại VAS theo hệ CEP, ngoài cơ sở Sala, theo bảng giá 2026-2027 của trường",
+          "headers": [
+            "Khoản mục",
+            "Số tiền"
+          ],
+          "rows": [
+            [
+              "Học phí",
+              "{{vnd:188000000}}"
+            ],
+            [
+              "Phí ghi danh và nhập học",
+              "{{vnd:18000000}}"
+            ],
+            [
+              "Bữa ăn, cả năm",
+              "{{vnd:32992000}}"
+            ],
+            [
+              "Sách và học liệu (tạm tính)",
+              "{{vnd:5000000}}"
+            ],
+            [
+              "Xe đưa đón hai chiều, 4,1 đến 6 km",
+              "{{vnd:37888000}}"
+            ],
+            [
+              "**Tổng cộng chưa gồm đồng phục**",
+              "**{{vnd:281880000}}**"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thời điểm đóng:** đóng theo học kỳ tốn hơn. Tại [BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees), học phí lớp 1 năm học 2026-2027 là {{vnd:575760000}} nếu đóng theo ba học kỳ, so với {{vnd:489400000}} nếu đóng cả năm.",
+            "**Đóng sớm:** [SNA](https://sna.edu.vn/vi/hoc-phi-truong-tieu-hoc-quoc-te/) niêm yết mức giảm 10% khi đóng cả năm trước ngày 30/4 và 5% khi đóng trước ngày 31/5.",
+            "**Thôi học:** BVIS chỉ hoàn tiền đặt cọc khi có thông báo bằng văn bản 90 ngày trước ngày học cuối cùng. Phí nhập học thường không được hoàn lại.",
+            "**Mức tăng hằng năm:** [VAS](https://www.vas.edu.vn/en/tuition-fees) cho biết học phí của trường thường tăng 5-8% một năm, và quy định của thành phố giới hạn mức tăng của trường tư thục ở 10%, truy cập tháng 12/2026."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go-vap",
+      "title": "Gò Vấp có những trường tiểu học quốc tế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ba cái tên được nhắc đến nhiều nhất ở Gò Vấp là VAS Garden Hills, UTS và Việt Anh. Cả ba đều có chương trình song ngữ hoặc tích hợp, và VAS còn có một hệ học chủ yếu bằng tiếng Anh."
+        },
+        {
+          "type": "table",
+          "caption": "Các lựa chọn lớp 1 ở Gò Vấp năm học 2026-2027. Địa chỉ và chỉ tiêu theo danh sách của Việt Anh, cũng là một trong các trường này, dẫn Quyết định 1883 của Sở Giáo dục và Đào tạo.",
+          "headers": [
+            "Trường",
+            "Địa chỉ",
+            "Chương trình",
+            "Học phí một năm",
+            "Chỉ tiêu lớp 1"
+          ],
+          "rows": [
+            [
+              "VAS Garden Hills",
+              "168 Phan Văn Trị, phường An Nhơn",
+              "[Ba hệ học](https://www.vas.edu.vn/en/garden-hills-campus), từ song ngữ đến Cambridge toàn phần",
+              "{{vnd:188000000-278600000}} ở lớp 1",
+              "186"
+            ],
+            [
+              "UTS (Nam Mỹ)",
+              "80/68 Dương Quảng Hàm, phường An Nhơn",
+              "Hệ song ngữ và hệ quốc tế",
+              "{{vnd:227800000-290600000}} cho bậc tiểu học hệ quốc tế, theo [Việt Giải Trí](https://vietgiaitri.com/hoc-phi-truong-quoc-te-tphcm-nam-2026-2027-co-truong-gan-1-ti-dongnam-20260827i7760021), tháng 8/2026",
+              "200"
+            ],
+            [
+              "Việt Anh",
+              "160/72 Phan Huy Ích, phường An Hội Tây",
+              "Chương trình Việt Nam; tiếng Anh chiếm khoảng 40% thời lượng, theo [nhà trường](https://truongvietanh.com/hoc-phi/)",
+              "{{vnd:109857000}} ở lớp 1",
+              "90"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chỉ tiêu và địa chỉ lấy từ [trang về Gò Vấp của Việt Anh](https://truongvietanh.com/blog/tieu-hoc-go-vap/). Gò Vấp không còn là quận chính thức từ tháng 7/2025, nên giấy tờ của trường nay dùng tên phường như An Nhơn và An Hội Tây."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn muốn chương trình nước ngoài toàn phần trong cả trường, hãy tính đến việc tìm ngoài Gò Vấp. Trước khi quyết định, hãy đo thời gian xe đưa đón chạy lúc 7 giờ sáng, đừng đo vào một buổi tham quan Chủ nhật."
+        }
+      ]
+    },
+    {
+      "id": "hanoi",
+      "title": "Học phí trường tiểu học quốc tế ở Hà Nội là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo khảo sát của báo chí, học phí tiểu học ở Hà Nội có mức cao nhất vượt TP. Hồ Chí Minh, với {{vnd:878000000}} một năm tại UNIS Hanoi cho năm học 2026-2027. Các hệ song ngữ có mức khởi điểm thấp hơn nhiều."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí tiểu học một năm ở Hà Nội, 2026-2027. Số liệu BIS Hanoi lấy từ trang web của trường; còn lại từ VnExpress International, tháng 5/2026, theo tỷ giá tháng đó nếu trường thu bằng đô la.",
+          "headers": [
+            "Trường",
+            "Học phí tiểu học một năm"
+          ],
+          "rows": [
+            [
+              "UNIS Hanoi",
+              "{{vnd:878000000}}"
+            ],
+            [
+              "Brighton College Vietnam",
+              "{{vnd:735900000-755700000}}"
+            ],
+            [
+              "[BIS Hanoi](https://www.nordangliaeducation.com/bis-hanoi/admissions/tuition-fees)",
+              "{{vnd:657600000-734600000}}, đã gồm bữa trưa và đồng phục"
+            ],
+            [
+              "Hanoi International School (HIS)",
+              "{{vnd:613000000-624000000}}"
+            ],
+            [
+              "BVIS Hanoi",
+              "{{vnd:489400000-513500000}}"
+            ],
+            [
+              "Singapore International School",
+              "{{vnd:255200000-256400000}} hệ song ngữ; {{vnd:487400000-500700000}} hệ quốc tế"
+            ],
+            [
+              "Horizon",
+              "{{vnd:300000000-311900000}} hệ song ngữ; {{vnd:514100000-551500000}} hệ quốc tế"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Xem [danh sách đầy đủ của VnExpress International](https://e.vnexpress.net/news/news/education/hanoi-international-school-tuition-reaches-38-000-a-year-5074942.html) để biết các trường khác ở Hà Nội. Danh sách này không tính phí nhập học, tiền đặt cọc, bữa ăn và xe đưa đón."
+        }
+      ]
+    },
+    {
+      "id": "rules-for-vietnamese-pupils",
+      "title": "Trẻ em Việt Nam có được theo học không, và điều gì có thể thay đổi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, hiện nay các em được theo học. Học sinh Việt Nam có thể học chương trình nước ngoài tại trường có vốn đầu tư nước ngoài ở mọi cấp học, miễn là chiếm dưới 50% số học sinh của trường, theo [Nghị định 86/2018](https://luatvietnam.vn/tin-van-ban-moi/bo-quy-dinh-tre-duoi-5-tuoi-khong-duoc-hoc-truong-quoc-te-186-16738-article.html)."
+        },
+        {
+          "type": "p",
+          "text": "Các em cũng phải học một số nội dung Việt Nam. [Thông tư 04/2020](https://english.luatvietnam.vn/giao-duc/thong-tu-04-2020-tt-bgddt-huong-dan-nghi-dinh-86-2018-dau-tu-nuoc-ngoai-trong-giao-duc-181675-d1.html) quy định ít nhất 140 phút tiếng Việt mỗi tuần ở mọi lớp tiểu học, cộng ít nhất 70 phút Việt Nam học mỗi tuần ở lớp 4 và lớp 5."
+        },
+        {
+          "type": "h3",
+          "text": "Dự thảo nghị định sẽ thay đổi điều gì?"
+        },
+        {
+          "type": "p",
+          "text": "Theo dự thảo, trường tư thục sẽ chỉ được dạy chương trình nước ngoài toàn phần cho học sinh Việt Nam từ bậc trung học phổ thông. Trường tiểu học vẫn có thể dạy các em chương trình tích hợp, không giới hạn số lượng, theo [VietnamPlus](https://www.vietnamplus.vn/bo-gd-dt-khong-cam-truong-tu-thuc-day-tich-hop-chuong-trinh-quoc-te-post1152456.vnp) và [Báo Tin tức](https://baotintuc.vn/bo-giao-duc-va-dao-tao-lam-ro-phuong-an-to-chuc-chuong-trinh-tich-hop-tai-truong-tu-thuc-post1408437.html), tính đến ngày 4/12/2026."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Điểm cần lưu ý là lớp 6, không chỉ lớp 1",
+          "text": "Dự thảo cho phép học sinh đang theo học học hết cấp học hiện tại. Khi đó, một em học sinh Việt Nam trong chương trình nước ngoài có thể học xong lớp 5, nhưng có thể phải chuyển sang chương trình khác ở lớp 6. Các bài báo không nêu ngày bắt đầu áp dụng và nội dung có thể thay đổi, nên hãy đề nghị trường cho biết phương án bằng văn bản."
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose-and-apply",
+      "title": "Chọn trường và nộp hồ sơ như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chốt chương trình học trước, rồi đến tổng chi phí, sau đó là quãng đường đi học. Phần lớn số tiền không lấy lại được sẽ phải đóng khi bạn nhận chỗ học, nên hãy kiểm tra kỹ trước thời điểm đó."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xác định con sẽ học lớp 6 ở đâu",
+              "text": "Nếu con có thể quay lại trường Việt Nam, hãy ưu tiên chương trình tích hợp. Nếu gia đình dự kiến chuyển sang nước khác, chương trình nước ngoài toàn phần sẽ dễ chuyển tiếp hơn."
+            },
+            {
+              "title": "Hỏi giấy phép và chương trình đã được phê duyệt",
+              "text": "Hãy hỏi trường xem Sở Giáo dục và Đào tạo đã phê duyệt chương trình nào cho bậc tiểu học, và dưới tên pháp lý nào. Các trường phải công khai trên mạng chương trình học, kết quả kiểm định cùng số giáo viên và học sinh nước ngoài, theo [Nghị định 124/2024](https://english.luatvietnam.vn/dau-tu/decree-124-2024-nd-cp-amend-86-2018-nd-cp-on-foreign-cooperation-and-investment-in-education-368608-d1.html)."
+            },
+            {
+              "title": "Xin xem thời khóa biểu lớp 1",
+              "text": "Hãy đếm số tiết dạy bằng tiếng Anh và hỏi ai dạy các tiết đó. Chẳng hạn, [VAS](https://www.vas.edu.vn/en/tuition-fees) cho biết phần Cambridge chiếm khoảng 45-50%, 50-65% hoặc 70-85%, tùy hệ học."
+            },
+            {
+              "title": "Lấy một bảng tổng chi phí bằng văn bản",
+              "text": "Hãy đề nghị trường ghi học phí, phí phát triển, bữa ăn, xe đưa đón, sách, đồng phục và dã ngoại trên cùng một trang, kèm quy định hoàn phí."
+            },
+            {
+              "title": "Nộp hồ sơ và làm bài đánh giá",
+              "text": "Chẳng hạn, [ISHCMC](https://www.ishcmc.com/admission/admissions-process) yêu cầu học bạ, phiếu giới thiệu, hồ sơ sức khỏe và bản sao hộ chiếu, sau đó là bài đánh giá phù hợp với độ tuổi của trẻ."
+            },
+            {
+              "title": "Chỉ đóng tiền sau khi được nhận",
+              "text": "Hãy xem hạn đóng trước. [TAS](https://tas.edu.vn/admissions-page/fee-schedule) yêu cầu đóng phí ghi danh không hoàn lại trong vòng 5 ngày làm việc kể từ khi được nhận."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có danh sách chính thức để tra cứu không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, đối với chương trình tích hợp và chương trình nước ngoài. Sở Giáo dục và Đào tạo thành phố đã công bố 160 trường cho năm học 2026-2027, trong đó có 89 trường tiểu học, theo [Tuổi Trẻ](https://tuoitre.vn/giaoduc/tp-hcm-cong-bo-danh-sach-160-truong-tieu-hoc-thcs-thpt-tuyen-sinh-tich-hop-chuong-trinh-nuoc-ngoai-108929007.htm) vào tháng 5/2026. Năm đó, đăng ký trực tuyến diễn ra từ ngày 27/5 đến ngày 7/6, nên hãy theo dõi đợt tiếp theo vào tháng 5/2027."
+        },
+        {
+          "type": "p",
+          "text": "Để lập danh sách rút gọn, [danh bạ trường học của eno.vn](/schools) có các thẻ riêng cho trường quốc tế và trường song ngữ ở TP. Hồ Chí Minh, kèm khu vực của từng trường. Danh bạ này được viết cho giáo viên, và phần lớn các trường có ít hoặc chưa có đánh giá. Hãy dùng nó để tìm tên trường, rồi tự đánh giá khi đến thăm. Nếu bạn sẽ chuyển nhà để gần trường, hãy so sánh [giá thuê theo quận](/hcmc-rent-index) trước khi ký."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Bảng xếp hạng các trường tốt nhất.** Chúng tôi không tìm thấy bảng xếp hạng chính thức nào, và nhiều danh sách đã đăng do chính một trường có tên trong đó viết.",
+            "**Trẻ có hai quốc tịch.** Các bài báo về dự thảo nghị định chưa làm rõ các em sẽ được áp dụng quy định thế nào. Hãy hỏi trường và Sở Giáo dục và Đào tạo thành phố.",
+            "**Học phí tại trường công lập có tiếng Anh tích hợp.** Chúng tôi không tìm thấy số liệu chính thức cho năm học 2026-2027. Hãy hỏi trường bạn định nộp hồ sơ.",
+            "**Học phí trung học và mẫu giáo.** [Bài hướng dẫn về trường quốc tế ở TP. Hồ Chí Minh](/huong-dan/truong-quoc-te-tphcm) có đề cập các mức này."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Year 1 ở trường Anh có tương đương lớp 1 ở Việt Nam không?",
+      "a": "Không phải lúc nào cũng vậy. Year 1 của Anh có thể nhỏ hơn một tuổi: Year 1 năm học 2026-2027 của BIS Hanoi nhận trẻ sinh từ ngày 1/9/2020 đến ngày 31/8/2021. Một khảo sát của báo chí vào tháng 8/2026 coi Year 2 tại BIS TP. Hồ Chí Minh là tương đương lớp 1, trong khi BVIS ghi Year 1 của mình là lớp 1. Hãy cho trường biết ngày sinh của con và hỏi con thuộc khối lớp nào trước khi so sánh học phí."
+    },
+    {
+      "q": "Trường Tiểu học Quốc tế ở Buôn Ma Thuột có phải là trường quốc tế không?",
+      "a": "\"Tiểu học Quốc tế\" là tên do trường tự đặt. Trường ở số 47 Nguyễn Sơn, Buôn Ma Thuột, tỉnh Đắk Lắk. Trang web của trường, truy cập tháng 12/2026, giới thiệu các lớp tiểu học, khối mẫu giáo và hoạt động tiếng Anh, nhưng trang chủ không đưa học phí và không nêu tên chương trình nước ngoài nào. Hãy hỏi trường về học phí 2026-2027 và chương trình đã được phê duyệt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tuition fees 2026-27",
+      "publisher": "International School Ho Chi Minh City (ISHCMC)",
+      "url": "https://www.ishcmc.com/admission/tuition-fees"
+    },
+    {
+      "title": "Tuition fees at BVIS Ho Chi Minh City (Vietnamese)",
+      "publisher": "British Vietnamese International School (BVIS)",
+      "url": "https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees"
+    },
+    {
+      "title": "School fees 2026-2027",
+      "publisher": "ABC International School (ABCIS)",
+      "url": "https://www.theabcis.com/admission/school-fees/"
+    },
+    {
+      "title": "Fee schedule",
+      "publisher": "The American School (TAS)",
+      "url": "https://tas.edu.vn/admissions-page/fee-schedule"
+    },
+    {
+      "title": "Primary school fees (Vietnamese)",
+      "publisher": "School of North America (SNA)",
+      "url": "https://sna.edu.vn/vi/hoc-phi-truong-tieu-hoc-quoc-te/"
+    },
+    {
+      "title": "What VAS school fees include, 2026-2027 (Vietnamese)",
+      "publisher": "Vietnam Australia International School (VAS)",
+      "url": "https://www.vas.edu.vn/tin-tuc/hoc-phi-truong-quoc-te-tphcm-bao-gom-nhung-hang-muc-nao-kham-pha-hoc-phi-truong-quoc-te-vas"
+    },
+    {
+      "title": "Tuition fees and pathways",
+      "publisher": "Vietnam Australia International School (VAS)",
+      "url": "https://www.vas.edu.vn/en/tuition-fees"
+    },
+    {
+      "title": "Garden Hills Campus",
+      "publisher": "Vietnam Australia International School (VAS)",
+      "url": "https://www.vas.edu.vn/en/garden-hills-campus"
+    },
+    {
+      "title": "School fees 2026-2027 (Vietnamese)",
+      "publisher": "Viet Anh School",
+      "url": "https://truongvietanh.com/hoc-phi/"
+    },
+    {
+      "title": "Private primary schools in Go Vap (Vietnamese)",
+      "publisher": "Viet Anh School",
+      "url": "https://truongvietanh.com/blog/tieu-hoc-go-vap/"
+    },
+    {
+      "title": "Tuition fees 2026-27",
+      "publisher": "British International School Hanoi",
+      "url": "https://www.nordangliaeducation.com/bis-hanoi/admissions/tuition-fees"
+    },
+    {
+      "title": "Admissions process",
+      "publisher": "International School Ho Chi Minh City (ISHCMC)",
+      "url": "https://www.ishcmc.com/admission/admissions-process"
+    },
+    {
+      "title": "Circular 04/2020/TT-BGDDT detailing Decree 86/2018/ND-CP",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/giao-duc/thong-tu-04-2020-tt-bgddt-huong-dan-nghi-dinh-86-2018-dau-tu-nuoc-ngoai-trong-giao-duc-181675-d1.html"
+    },
+    {
+      "title": "Decree 124/2024/ND-CP amending Decree 86/2018/ND-CP",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/dau-tu/decree-124-2024-nd-cp-amend-86-2018-nd-cp-on-foreign-cooperation-and-investment-in-education-368608-d1.html"
+    },
+    {
+      "title": "Decree 86/2018 and Vietnamese pupils at foreign-invested schools (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/bo-quy-dinh-tre-duoi-5-tuoi-khong-duoc-hoc-truong-quoc-te-186-16738-article.html"
+    },
+    {
+      "title": "Ministry: private schools not banned from integrated international programmes (Vietnamese)",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/bo-gd-dt-khong-cam-truong-tu-thuc-day-tich-hop-chuong-trinh-quoc-te-post1152456.vnp"
+    },
+    {
+      "title": "Ministry clarifies integrated programmes at private schools (Vietnamese)",
+      "publisher": "Báo Tin tức",
+      "url": "https://baotintuc.vn/bo-giao-duc-va-dao-tao-lam-ro-phuong-an-to-chuc-chuong-trinh-tich-hop-tai-truong-tu-thuc-post1408437.html"
+    },
+    {
+      "title": "Ho Chi Minh City schools told to review names containing \"international\" (Vietnamese)",
+      "publisher": "Giáo dục Việt Nam",
+      "url": "https://giaoduc.net.vn/tphcm-so-gddt-yeu-cau-truong-ten-goi-co-chua-cum-tu-quoc-te-quoc-gia-ra-soat-doi-ten-post263866.gd"
+    },
+    {
+      "title": "Fees at schools teaching international programmes in Ho Chi Minh City (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/hoc-phi-cac-truong-day-chuong-trinh-quoc-te-tai-tphcm-100261204154205548.htm"
+    },
+    {
+      "title": "List of 160 schools with integrated or foreign programmes (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/giaoduc/tp-hcm-cong-bo-danh-sach-160-truong-tieu-hoc-thcs-thpt-tuyen-sinh-tich-hop-chuong-trinh-nuoc-ngoai-108929007.htm"
+    },
+    {
+      "title": "International school fees in Ho Chi Minh City, 2026-2027 (Vietnamese)",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/hoc-phi-truong-quoc-te-o-tp-hcm-cham-moc-1-ty-moi-nam-5053748.html"
+    },
+    {
+      "title": "Hanoi international school tuition reaches $38,000 a year",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/news/education/hanoi-international-school-tuition-reaches-38-000-a-year-5074942.html"
+    },
+    {
+      "title": "International school fees in Ho Chi Minh City 2026-2027 (Vietnamese)",
+      "publisher": "Việt Giải Trí",
+      "url": "https://vietgiaitri.com/hoc-phi-truong-quoc-te-tphcm-nam-2026-2027-co-truong-gan-1-ti-dongnam-20260827i7760021"
+    },
+    {
+      "title": "High fees do not make a school international (Vietnamese)",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/giao-duc/hoc-phi-ca-ty-dong-truong-quoc-te-my-co-phai-la-truong-quoc-te-20240403110351429.htm"
+    },
+    {
+      "title": "International Primary School, Buon Ma Thuot (Vietnamese)",
+      "publisher": "Trường Tiểu học Quốc tế",
+      "url": "https://quocteschoolbmt.edu.vn/"
+    }
+  ],
+  "related": [
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "international-school-jobs-in-vietnam"
+  ],
+  "lastChecked": "2026-12-24",
+  "images": {
+    "hero": {
+      "id": "63792e231f5f832d73eaf03f947bd5b92d149ed63a25681b3663b11167280059",
+      "w": 1672,
+      "h": 941,
+      "alt": "Trẻ em và một phụ huynh đi về phía sân trường rợp bóng cây, phía trước là sách và những chồng tiền xu.",
+      "caption": "Trường tiểu học quốc tế ở Việt Nam và việc chuẩn bị học phí."
+    },
+    "figures": [
+      {
+        "id": "2c23acc01a87638ece8841b3b4bea5df6cc0c0bc6c981a26169bc54b54168bea",
+        "w": 1448,
+        "h": 1086,
+        "after": "real-first-year-cost",
+        "alt": "Một chiếc ba lô lớn nằm giữa sách, hộp bút, mô hình trường học tượng trưng và các chồng tiền xu riêng biệt.",
+        "caption": "Lên kế hoạch cho toàn bộ chi phí của năm học đầu tiên."
+      },
+      {
+        "id": "ad049dcfdc21abe124233e932ca20b993ad008a9c38c74ed7769ee57031587eb",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-choose-and-apply",
+        "alt": "Một phụ huynh và con cân nhắc hai ngôi trường tượng trưng, phía trên là cuốn sách mở, kính lúp và các bong bóng lời thoại trống.",
+        "caption": "So sánh các trường và đặt câu hỏi trước khi nộp hồ sơ."
+      }
+    ]
+  }
+}

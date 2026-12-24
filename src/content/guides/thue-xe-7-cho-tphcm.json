@@ -1,16 +1,16 @@
 {
   "slug": "thue-xe-7-cho-tphcm",
-  "title": "Thuê xe 7 chỗ TPHCM: bảng giá thuê theo ngày (2026)",
-  "description": "Giá thuê xe 7 chỗ TPHCM, xem ngày 22 tháng 12 năm 2026: tự lái hoặc có tài xế, tiền cọc, bằng lái, đón sân bay và các chuyến đi trong ngày.",
+  "title": "Thuê xe 7 chỗ TPHCM: giá thuê theo ngày (2026)",
+  "description": "Giá thuê xe 7 chỗ TPHCM, xem ngày 22/12/2026: xe tự lái hoặc có tài xế, tiền cọc, bằng lái, đón sân bay và các chuyến đi trong ngày.",
   "h1": "Thuê xe 7 chỗ ở TP. Hồ Chí Minh: tự lái hay có tài xế",
-  "eyebrow": "Thuê xe ô tô",
-  "intro": "Xe 7 chỗ ở TP. Hồ Chí Minh được cho thuê theo ngày: trên eno.vn, các tin có cả hai lựa chọn cho đi 400 km một ngày nếu tự lái, hoặc thêm tài xế trong 10 giờ, tính đến ngày 22 tháng 12 năm 2026. Tự lái cần bằng lái hạng B và tiền cọc. Thuê có tài xế thì không cần cả hai, nhưng xăng dầu, phí cầu đường, giờ phát sinh và phòng nghỉ của tài xế thì mỗi đơn vị tính một kiểu. Nếu chỉ cần đi sân bay, hãy đặt xe một chiều thay vì thuê cả ngày.",
+  "eyebrow": "Thuê ô tô",
+  "intro": "Xe 7 chỗ ở TP. Hồ Chí Minh được cho thuê theo ngày: trên eno.vn, các tin có cả hai lựa chọn cho chạy 400 km một ngày nếu tự lái, hoặc thêm tài xế trong 10 giờ, tính đến 22/12/2026. Tự lái cần bằng lái hạng B và tiền cọc. Có tài xế thì không cần bằng lái và thường không phải cọc, dù nhà xe có thể yêu cầu cọc dịp Tết. Xăng dầu, phí cầu đường, giờ phát sinh và chỗ ngủ của tài xế mỗi nhà xe tính một kiểu. Nếu chỉ đi sân bay, hãy đặt xe một chiều thay vì thuê cả ngày.",
   "keyPoints": [
-    "Xe 7 chỗ tự lái được đăng với giá {{vnd:800000-2200000}} một ngày trên [eno.vn](/car-rental-ho-chi-minh-city) vào ngày 22 tháng 12 năm 2026, từ Suzuki XL7 đến Kia Carnival.",
-    "Với những tin có kèm tài xế, phí tài xế là thêm {{vnd:500000}} cho 10 giờ. Các tin này không ghi ai trả xăng dầu và phí cầu đường, nên hãy hỏi rõ trước khi so với một báo giá trọn gói.",
-    "Website của bốn đơn vị, xem ngày 22 tháng 12 năm 2026, ghi giá đưa đón Tân Sơn Nhất một chiều bằng xe 7 chỗ là {{vnd:400000-790000}}, hoặc hoàn toàn không niêm yết giá sân bay.",
-    "Người nước ngoài được tự lái bằng bằng lái Việt Nam, hoặc bằng giấy phép lái xe quốc tế theo Công ước 1968 mang kèm bằng lái gốc. Giấy phép quốc tế của Mỹ, Canada hay Úc không hợp lệ.",
-    "Khi có tài xế, xe 7 chỗ chở tối đa 6 khách, và ít hơn nếu có vali lớn."
+    "Xe 7 chỗ tự lái được đăng với giá {{vnd:800000-2200000}} một ngày trên [eno.vn](/car-rental-ho-chi-minh-city) vào ngày 22/12/2026, từ Suzuki XL7 đến Kia Carnival.",
+    "Tin nào có kèm tài xế thì cộng thêm {{vnd:500000}} cho 10 giờ. Các tin này không ghi ai trả xăng dầu và phí cầu đường, nên hãy hỏi rõ trước khi so với báo giá trọn gói.",
+    "Trang web của bốn nhà xe, xem ngày 22/12/2026, ghi giá đưa đón Tân Sơn Nhất một chiều bằng xe 7 chỗ là {{vnd:400000-790000}}, hoặc hoàn toàn không ghi giá sân bay.",
+    "Người nước ngoài có thể tự lái bằng giấy phép lái xe Việt Nam, hoặc bằng giấy phép lái xe quốc tế theo Công ước 1968 mang kèm bằng lái của nước mình. Giấy phép quốc tế do Mỹ, Canada hoặc Úc cấp không đáp ứng.",
+    "Khi có tài xế, xe 7 chỗ chở nhiều nhất 6 khách, và ít hơn nếu có vali lớn."
   ],
   "sections": [
     {
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Tự lái có giá {{vnd:800000-2200000}} một ngày, còn cùng loại xe có tài xế có giá {{vnd:1300000-2500000}} cho 10 giờ, theo [các tin xe 7 chỗ trên eno.vn](/car-rental-ho-chi-minh-city), tính đến ngày 22 tháng 12 năm 2026. Phần lớn chênh lệch là do mẫu xe."
+          "text": "Tự lái có giá {{vnd:800000-2200000}} một ngày, còn cùng loại xe có tài xế có giá {{vnd:1300000-2500000}} cho 10 giờ, theo [các tin xe 7 chỗ trên eno.vn](/car-rental-ho-chi-minh-city), tính đến 22/12/2026. Chênh lệch chủ yếu do mẫu xe."
         },
         {
           "type": "table",
-          "caption": "Xe 7 chỗ đăng trên eno.vn, xem ngày 22 tháng 12 năm 2026. Cột có tài xế là giá tự lái của tin có kèm tài xế, cộng phí tài xế.",
+          "caption": "Xe 7 chỗ đăng trên eno.vn, xem ngày 22/12/2026. Cột có tài xế là giá tự lái của tin có kèm tài xế, cộng phí tài xế của tin đó.",
           "headers": [
             "Mẫu xe",
             "Tự lái, một ngày",
@@ -63,7 +63,7 @@
             [
               "Mitsubishi Outlander",
               "{{vnd:1000000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Hyundai Custin",
@@ -73,32 +73,32 @@
             [
               "Peugeot 5008",
               "{{vnd:1200000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Ford Everest",
               "{{vnd:1200000-1300000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Honda CR-V",
               "{{vnd:1300000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Kia Sorento",
               "{{vnd:1200000-1500000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Mazda CX-8",
               "{{vnd:1400000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Kia Sedona",
               "{{vnd:1400000-1600000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Kia Carnival",
@@ -109,32 +109,36 @@
         },
         {
           "type": "p",
-          "text": "[KarPlus](/karplus), đối tác chính thức của eno.vn, là đơn vị có các tin xe 7 chỗ ghi cả hai lựa chọn. Các tin này còn giảm 10% khi thuê từ 3 ngày và giảm 15% khi thuê từ 7 ngày."
+          "text": "[KarPlus](/karplus), đối tác chính thức của eno.vn, là cửa hàng có tin xe 7 chỗ ghi cả hai lựa chọn. Các tin này cũng giảm 10% khi thuê từ 3 ngày và 15% khi thuê từ 7 ngày."
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn tự lái, [Carbi](/carbi), cũng là đối tác chính thức của eno.vn, có đăng các xe 7 chỗ ở TP. Hồ Chí Minh, trong đó có Kia Sorento, Kia Sedona và Kia Carnival."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Kiểm tra giá đã cũ hay chưa",
-          "text": "Một số tin vẫn ghi giá cũ. Các tin của An Khánh Travel cho biết giá lấy từ trang của chính đơn vị này, đề tháng 4 năm 2024. Hãy hỏi giá hôm nay bằng tin nhắn hoặc văn bản trước khi lên kế hoạch."
+          "title": "Kiểm tra giá đã cũ chưa",
+          "text": "Một số tin vẫn để giá cũ. Tin của An Khánh Travel ghi rằng số liệu lấy từ trang riêng của cửa hàng, đề tháng 4/2024. Hãy hỏi giá hôm nay bằng văn bản trước khi tính toán theo giá đó."
         }
       ]
     },
     {
       "id": "with-a-driver",
-      "title": "Thuê xe 7 chỗ có tài xế bao gồm những gì?",
+      "title": "Thuê xe 7 chỗ có tài xế gồm những gì?",
       "blocks": [
         {
           "type": "p",
-          "text": "Giá thuê đi nội thành trong ngày thường gồm xe, tài xế và xăng dầu cho 8 đến 10 giờ và khoảng 100 km. Phí cầu đường, phí đậu xe, VAT và những đêm tài xế ngủ xa nhà là chỗ các báo giá khác nhau, nên giá ngày thấp vẫn có thể thành hóa đơn cao hơn."
+          "text": "Phần lớn giá thuê một ngày trong thành phố gồm xe, tài xế và xăng dầu cho 8 đến 10 giờ và khoảng 100 km. Các báo giá khác nhau ở phí cầu đường, phí đỗ xe, VAT và những đêm tài xế ngủ xa nhà, nên giá ngày thấp có thể thành hóa đơn cao hơn."
         },
         {
           "type": "table",
-          "caption": "Xe 7 chỗ có tài xế ở TP. Hồ Chí Minh: giá do từng đơn vị tự công bố, xem ngày 22 tháng 12 năm 2026",
+          "caption": "Xe 7 chỗ có tài xế ở TP. Hồ Chí Minh: giá do chính từng nhà xe công bố, xem ngày 22/12/2026",
           "headers": [
-            "Đơn vị",
-            "Nội thành, một ngày",
+            "Nhà xe",
+            "Một ngày trong thành phố",
             "Sân bay, một chiều",
-            "Đã bao gồm",
+            "Đã gồm",
             "Tính thêm hoặc không ghi rõ"
           ],
           "rows": [
@@ -142,58 +146,58 @@
               "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)",
               "{{vnd:1800000}} (10 giờ, 100 km)",
               "{{vnd:400000}}",
-              "Xăng dầu, phí cầu đường, đậu xe, tiền ăn và phòng nghỉ của tài xế",
-              "VAT 8% nếu cần hóa đơn"
+              "Xăng dầu, phí cầu đường, phí đỗ xe, tiền ăn và chỗ ngủ của tài xế",
+              "8% VAT nếu cần hóa đơn"
             ],
             [
               "[Thuê Xe Khách](https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/)",
               "{{vnd:1000000}} (8 giờ, 100 km)",
               "{{vnd:400000}} (20 km)",
               "Xăng dầu, phí cầu đường, bảo hiểm hành khách",
-              "VAT, đậu xe, tiền ăn và phòng nghỉ của tài xế"
+              "VAT, phí đỗ xe, tiền ăn và chỗ ngủ của tài xế"
             ],
             [
               "[Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/)",
               "{{vnd:1400000-1600000}} (8–10 giờ, 100 km)",
-              "Không niêm yết",
+              "Không ghi",
               "Xăng dầu, phí cầu đường cơ bản",
-              "VAT 10%, tiền ăn và phòng nghỉ của tài xế"
+              "10% VAT, tiền ăn và chỗ ngủ của tài xế"
             ],
             [
               "[Saigon Star Travel](https://saigonstartravel.com/thue-xe-7-cho-tai-tphcm/)",
               "{{vnd:1890000}} (100–120 km)",
               "{{vnd:790000}} (tối đa 20 km)",
               "Xăng dầu trong quãng đường đã thỏa thuận",
-              "Phí cầu đường, đậu xe và phòng nghỉ của tài xế tùy báo giá"
+              "Phí cầu đường, phí đỗ xe và chỗ ngủ của tài xế tùy báo giá"
             ],
             [
-              "[Các tin trên eno.vn](/car-rental-ho-chi-minh-city) có lựa chọn tài xế",
+              "[Tin trên eno.vn](/car-rental-ho-chi-minh-city) có lựa chọn kèm tài xế",
               "{{vnd:1300000-2500000}} (10 giờ)",
-              "Không niêm yết",
+              "Không ghi",
               "Xe và tài xế",
-              "Xăng dầu, phí cầu đường và giờ phát sinh không ghi rõ: hỏi qua chat"
+              "Không ghi xăng dầu, phí cầu đường và giờ phát sinh: hãy hỏi qua chat"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Nếu muốn một con số trọn gói cho chuyến đi có ngủ lại, hãy tìm báo giá đã gồm phòng nghỉ của tài xế, như của Saigon Car. Nếu muốn chọn đúng mẫu xe và đời xe, các tin đăng từng xe sẽ hợp với bạn hơn."
+          "text": "Nếu muốn một con số trọn gói cho chuyến đi có ngủ lại, hãy tìm báo giá đã gồm chỗ ngủ của tài xế, như của Saigon Car. Nếu muốn chọn đúng mẫu xe và đời xe, các tin đăng từng xe sẽ hợp với bạn hơn."
         },
         {
           "type": "h3",
-          "text": "Phí quá giờ và phí chờ là bao nhiêu?"
+          "text": "Quá giờ và thời gian chờ tính bao nhiêu?"
         },
         {
           "type": "p",
-          "text": "Mỗi giờ phát sinh thường tốn {{vnd:100000-300000}} và mỗi km phát sinh {{vnd:10000-30000}}, tùy loại xe, theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12 năm 2026. Thời gian chờ trong số giờ đã đặt là một phần của giá thuê ngày. Thuê Xe Khách tính khoảng {{vnd:100000-150000}} một giờ ngoài khung khoảng 6:00 đến 21:00, nên các chuyến bay sớm và bữa tối muộn sẽ bị tính thêm."
+          "text": "Hãy dự tính {{vnd:100000-300000}} cho mỗi giờ phát sinh và {{vnd:10000-30000}} cho mỗi km phát sinh, tùy loại xe, theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12/2026. Thời gian chờ trong số giờ đã đặt nằm trong giá thuê ngày. Thuê Xe Khách tính khoảng {{vnd:100000-150000}} một giờ khi ngoài khung khoảng 6:00 đến 21:00, nên các chuyến bay sớm và bữa tối muộn sẽ bị tính thêm."
         },
         {
           "type": "h3",
-          "text": "Ai trả tiền phòng khi tài xế ngủ lại?"
+          "text": "Ai trả tiền những đêm tài xế ngủ xa nhà?"
         },
         {
           "type": "p",
-          "text": "Thường là bạn. [Thuê Xe Khách](https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/) gợi ý {{vnd:300000-500000}} một đêm nếu tài xế tự tìm phòng, và không tính thêm nếu đoàn của bạn lo phòng, tính đến tháng 12 năm 2026."
+          "text": "Thường là bạn. [Thuê Xe Khách](https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/) gợi ý {{vnd:300000-500000}} một đêm nếu tài xế tự tìm phòng, và không tính thêm nếu đoàn của bạn lo phòng, tính đến tháng 12/2026."
         },
         {
           "type": "p",
@@ -207,7 +211,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn cần bằng lái ô tô hạng B có hiệu lực tại Việt Nam, giấy tờ tùy thân và tiền cọc. [Điều 57 Luật Trật tự, an toàn giao thông đường bộ](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/khoan-1-dieu-57) cho người có bằng hạng B lái xe chở người đến 8 chỗ, không kể chỗ của người lái, nên xe 7 chỗ không cần hạng cao hơn."
+          "text": "Bạn cần bằng lái ô tô hạng B có hiệu lực tại Việt Nam, giấy tờ tùy thân và tiền cọc. [Điều 57 Luật Trật tự, an toàn giao thông đường bộ](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/khoan-1-dieu-57) cho phép người có bằng hạng B lái ô tô chở người đến 8 chỗ, không kể chỗ của người lái, nên xe 7 chỗ không cần hạng cao hơn."
         },
         {
           "type": "h3",
@@ -215,7 +219,7 @@
         },
         {
           "type": "p",
-          "text": "Khoảng {{vnd:15000000-20000000}}, hoặc để lại một xe máy kèm giấy đăng ký xe bản gốc. Các tin trên eno.vn có ghi tiền cọc yêu cầu {{vnd:20000000}} tiền mặt hoặc xe máy, tính đến ngày 22 tháng 12 năm 2026. [Picar](https://picar.com.vn/gia-thue-xe-7-cho-1-ngay/) yêu cầu {{vnd:15000000}} hoặc một xe máy có giá trị tương đương, tính đến tháng 12 năm 2026. Các tin khác để hai bên tự thỏa thuận mức cọc."
+          "text": "Hãy dự tính khoảng {{vnd:15000000-20000000}}, hoặc để lại một xe máy kèm giấy đăng ký xe bản gốc. Các tin trên eno.vn có ghi tiền cọc yêu cầu {{vnd:20000000}} tiền mặt hoặc xe máy, tính đến 22/12/2026. [Picar](https://picar.com.vn/gia-thue-xe-7-cho-1-ngay/) yêu cầu {{vnd:15000000}} hoặc xe máy có giá trị tương đương, tính đến tháng 12/2026. Các tin khác để hai bên tự thỏa thuận số tiền."
         },
         {
           "type": "h3",
@@ -223,21 +227,21 @@
         },
         {
           "type": "p",
-          "text": "Bạn cần một trong hai thứ: bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế cấp theo Công ước 1968 và mang kèm bằng lái gốc. Chỉ có giấy phép quốc tế thì chưa đủ."
+          "text": "Bạn cần một trong hai thứ: giấy phép lái xe Việt Nam, hoặc giấy phép lái xe quốc tế cấp theo Công ước 1968 mang kèm bằng lái của nước mình. Chỉ có giấy phép quốc tế thì chưa đủ."
         },
         {
           "type": "ul",
           "items": [
-            "**Nước của bạn có tham gia công ước không?** [Danh sách điều ước của Liên Hợp Quốc](https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11) cho thấy Việt Nam và Vương quốc Anh là thành viên. Mỹ, Canada, Úc, Nhật Bản và New Zealand không có trong danh sách.",
-            "**Có giấy phép quốc tế nhưng không mang bằng lái gốc:** mức phạt là {{vnd:8000000-10000000}} theo [Điều 18 Nghị định 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-trong-linh-vuc-giao-thong-duong-bo-119241231164556785.htm).",
+            "**Nước của bạn có tham gia công ước không?** [Danh sách điều ước của Liên Hợp Quốc](https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11) ghi Việt Nam và Anh là thành viên. Mỹ, Canada, Úc, Nhật Bản và New Zealand không có trong danh sách.",
+            "**Có giấy phép quốc tế nhưng không mang bằng lái của nước mình:** mức phạt là {{vnd:8000000-10000000}} theo [Điều 18 Nghị định 168/2024/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-trong-linh-vuc-giao-thong-duong-bo-119241231164556785.htm).",
             "**Không có bằng lái hợp lệ:** cũng điều này quy định mức phạt {{vnd:18000000-20000000}} đối với người lái ô tô.",
-            "**Giấy tờ tùy thân:** nhiều tin yêu cầu căn cước công dân Việt Nam, và các tin của An Khánh Travel còn yêu cầu sổ hộ khẩu. Hãy hỏi đơn vị cho thuê chấp nhận giấy tờ nào của người nước ngoài trước khi đến nhận xe.",
-            "**Hộ chiếu của bạn:** Picar cho biết họ giữ hộ chiếu nếu dùng hộ chiếu để thuê xe. Nếu có thể cần đến hộ chiếu trong chuyến đi, hãy thỏa thuận hình thức bảo đảm khác trước."
+            "**Giấy tờ tùy thân:** nhiều tin yêu cầu căn cước Việt Nam, và tin của An Khánh Travel còn yêu cầu sổ hộ khẩu. Hãy hỏi cửa hàng nhận giấy tờ nào của người nước ngoài trước khi đến lấy xe.",
+            "**Hộ chiếu của bạn:** Picar cho biết họ giữ hộ chiếu được dùng để thuê xe. Nếu có thể cần đến hộ chiếu trong chuyến đi, hãy thỏa thuận trước một hình thức bảo đảm khác."
           ]
         },
         {
           "type": "p",
-          "text": "[Hướng dẫn về bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) trình bày cách đổi bằng lái nước ngoài. [Hướng dẫn về KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to) và [hướng dẫn về Quê Hương](/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien) đi qua điều kiện thuê xe tự lái trong thành phố của từng đơn vị."
+          "text": "[Hướng dẫn về giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) nói về việc đổi bằng lái của nước mình. [Hướng dẫn về KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to) và [hướng dẫn về Quê Hương](/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien) trình bày điều kiện thuê xe tự lái trong thành phố theo từng cửa hàng."
         }
       ]
     },
@@ -247,11 +251,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy đặt xe một chiều, báo số hiệu chuyến bay và nhà ga, rồi chốt điểm đón bằng tin nhắn hoặc văn bản. Giá xe 7 chỗ được công bố từ {{vnd:350000}}, theo [VietnamTourism.com](https://www.vietnamtourism.com/vi/airports/tan-son-nhat/transfer), kiểm tra ngày 3 tháng 12 năm 2026, đến {{vnd:790000}}, theo [Saigon Star Travel](https://saigonstartravel.com/thue-xe-7-cho-tai-tphcm/), tính đến tháng 12 năm 2026."
+          "text": "Hãy đặt xe một chiều, báo số hiệu chuyến bay và nhà ga, và thống nhất điểm đón bằng văn bản. Giá xe 7 chỗ được công bố từ {{vnd:350000}}, theo [VietnamTourism.com](https://www.vietnamtourism.com/vi/airports/tan-son-nhat/transfer), kiểm tra ngày 3/12/2026, đến {{vnd:790000}}, theo [Saigon Star Travel](https://saigonstartravel.com/thue-xe-7-cho-tai-tphcm/), tính đến tháng 12/2026."
         },
         {
           "type": "table",
-          "caption": "Các nhà ga Tân Sơn Nhất, theo hướng dẫn của VNPAY ngày 1 tháng 12 năm 2026. Hãy xem lại vé vì các hãng có thể đổi nhà ga.",
+          "caption": "Các nhà ga Tân Sơn Nhất, theo hướng dẫn của VNPAY đề ngày 1/12/2026. Hãy xem lại vé, vì các hãng bay có thể đổi nhà ga.",
           "headers": [
             "Nhà ga",
             "Chuyến bay",
@@ -261,12 +265,12 @@
             [
               "T1",
               "Vietjet nội địa",
-              "Đúng cửa ra hoặc tầng nhà xe: hướng dẫn không công bố điểm đón cho xe hợp đồng"
+              "Cửa hoặc tầng bãi xe cụ thể: hướng dẫn không ghi điểm đón của xe hợp đồng"
             ],
             [
               "T2",
               "Quốc tế",
-              "Bảng tên ở khu vực ga đến, sau cửa hải quan"
+              "Bảng tên ở khu vực ga đến, sau hải quan"
             ],
             [
               "T3",
@@ -277,13 +281,13 @@
         },
         {
           "type": "p",
-          "text": "Thông tin nhà ga lấy từ [VNPAY](https://vnpayapp.vn/blog/san-bay-tan-son-nhat). Hãy hỏi tài xế chờ được bao lâu: [NhieuXe](https://nhieuxe.vn/thue-xe-7-cho) đã tính sẵn 30 phút chờ đầu tiên trong giá, tính đến tháng 12 năm 2026. Khi đi ra sân bay, hãy hỏi xuất phát trước 6:00 có tính thêm tiền không."
+          "text": "Thông tin nhà ga lấy từ [VNPAY](https://vnpayapp.vn/blog/san-bay-tan-son-nhat). Hãy hỏi tài xế chờ được bao lâu: [NhieuXe](https://nhieuxe.vn/thue-xe-7-cho) đã gồm 30 phút chờ đầu tiên, tính đến tháng 12/2026. Nếu đi ra sân bay, hãy hỏi khởi hành trước 6:00 có đắt hơn không."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Xem kỹ vé ghi sân bay nào",
-          "text": "Sân bay Long Thành dự kiến bắt đầu khai thác chuyến bay thương mại vào ngày 24 tháng 12 năm 2026, theo [SGGP](https://en.sggp.org.vn/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post130656.html). Đây là một sân bay khác, nằm ở Đồng Nai, nên giá đưa đón Tân Sơn Nhất sẽ không áp dụng."
+          "title": "Kiểm tra vé ghi sân bay nào",
+          "text": "Sân bay Long Thành dự kiến bắt đầu khai thác các chuyến bay thương mại vào ngày 24/12/2026, theo [SGGP](https://en.sggp.org.vn/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post130656.html). Đây là một sân bay khác, ở Đồng Nai, nên giá đưa đón Tân Sơn Nhất sẽ không áp dụng."
         }
       ]
     },
@@ -293,11 +297,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Có tài xế, đi Vũng Tàu một ngày tốn {{vnd:1400000-2560000}}, còn ba ngày ở Đà Lạt tốn {{vnd:5500000-8620000}}, theo bảng giá của bốn đơn vị xem ngày 22 tháng 12 năm 2026. Giá được tính theo quãng đường và số đêm ngủ lại thay cho giá ngày nội thành."
+          "text": "Với xe có tài xế, một ngày đi Vũng Tàu có giá {{vnd:1400000-2560000}}, và ba ngày đi Đà Lạt có giá {{vnd:5500000-8620000}}, theo bảng giá của bốn nhà xe xem ngày 22/12/2026. Giá được tính theo quãng đường và số đêm ngủ lại, thay cho giá ngày trong thành phố."
         },
         {
           "type": "table",
-          "caption": "Giá khứ hồi từ TP. Hồ Chí Minh, xe 7 chỗ có tài xế, xem ngày 22 tháng 12 năm 2026. Mỗi cột tính VAT và phòng nghỉ của tài xế một khác.",
+          "caption": "Chuyến khứ hồi từ TP. Hồ Chí Minh, xe 7 chỗ có tài xế, xem ngày 22/12/2026. VAT và chỗ ngủ của tài xế mỗi cột tính mỗi khác.",
           "headers": [
             "Chuyến đi",
             "Saigon Car",
@@ -325,13 +329,13 @@
               "{{vnd:2500000}}",
               "{{vnd:2200000}} (Phan Thiết)",
               "{{vnd:2700000}}",
-              "Không niêm yết"
+              "Không ghi"
             ],
             [
               "Phan Thiết hoặc Mũi Né, 2 ngày 1 đêm",
               "{{vnd:3800000}}",
               "{{vnd:3000000}}",
-              "Không niêm yết",
+              "Không ghi",
               "{{vnd:5410000}} (Phan Thiết)"
             ],
             [
@@ -345,7 +349,7 @@
         },
         {
           "type": "p",
-          "text": "Nguồn: [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), [Thuê Xe Khách](https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/), [NhieuXe](https://nhieuxe.vn/thue-xe-7-cho) và [Saigon Star Travel](https://saigonstartravel.com/thue-xe-7-cho-tai-tphcm/). Giá của Saigon Car đã gồm tiền ăn và phòng nghỉ của tài xế. Giá của Thuê Xe Khách và NhieuXe thì chưa."
+          "text": "Nguồn: [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), [Thuê Xe Khách](https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/), [NhieuXe](https://nhieuxe.vn/thue-xe-7-cho) và [Saigon Star Travel](https://saigonstartravel.com/thue-xe-7-cho-tai-tphcm/). Giá của Saigon Car đã gồm tiền ăn và chỗ ngủ của tài xế. Giá của Thuê Xe Khách và NhieuXe thì không."
         },
         {
           "type": "h3",
@@ -353,7 +357,7 @@
         },
         {
           "type": "p",
-          "text": "Có nơi bán chuyến này, nhưng đó không phải là kế hoạch hay. NhieuXe tính quãng đường khứ hồi là 640 km. Tài xế kinh doanh vận tải chỉ được lái tối đa 4 giờ liên tục không nghỉ và 10 giờ một ngày, theo [VOV](https://vov.vn/o-to-xe-may/quy-dinh-tai-xe-lai-xe-lien-tuc-4-gio-phai-nghi-nhung-doi-tuong-nao-buoc-phai-ap-post1309525.vov), tính đến tháng 6 năm 2026. Một tài xế sẽ phải chạy trung bình 64 km một giờ suốt đủ 10 giờ mới không vượt giới hạn."
+          "text": "Có nơi bán chuyến này, nhưng không nên đi như vậy. NhieuXe ghi quãng đường khứ hồi là 640 km. Tài xế kinh doanh vận tải chỉ được lái tối đa 4 giờ liên tục và 10 giờ một ngày, theo [VOV](https://vov.vn/o-to-xe-may/quy-dinh-tai-xe-lai-xe-lien-tuc-4-gio-phai-nghi-nhung-doi-tuong-nao-buoc-phai-ap-post1309525.vov), tính đến tháng 6/2026. Một tài xế sẽ phải chạy trung bình 64 km một giờ suốt cả 10 giờ mới không vượt giới hạn."
         },
         {
           "type": "h3",
@@ -361,24 +365,24 @@
         },
         {
           "type": "p",
-          "text": "Thường là đủ, nếu giới hạn là 400 km một ngày và được cộng dồn cho cả kỳ thuê, như các tin trên eno.vn có ghi giới hạn. Vũng Tàu khứ hồi khoảng 200 km, còn ba ngày đi Đà Lạt hết khoảng 800 km trong hạn mức 1.200 km. Chuyến Mũi Né một ngày, khoảng 400 km, dùng hết hạn mức, nên hãy hỏi giá km phát sinh. Nhớ cộng xăng dầu và phí cầu đường vào giá thuê."
+          "text": "Thường là đủ, nếu giới hạn là 400 km một ngày và được cộng dồn cho cả thời gian thuê, như ở các tin trên eno.vn có ghi giới hạn. Vũng Tàu khứ hồi khoảng 200 km, và ba ngày đi Đà Lạt hết khoảng 800 km trong hạn mức 1.200 km. Chuyến Mũi Né một ngày, khoảng 400 km, dùng hết hạn mức, nên hãy hỏi giá km phát sinh. Nhớ cộng xăng dầu và phí cầu đường vào giá thuê."
         }
       ]
     },
     {
       "id": "which-to-choose",
-      "title": "Nên tự lái hay thuê tài xế?",
+      "title": "Nên tự lái hay thuê có tài xế?",
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy thuê tài xế khi đi trong thành phố, đi sân bay và khi đoàn không ai có bằng lái hợp lệ. Hãy tự lái cho những chuyến nhiều ngày, khi phí tài xế mỗi ngày và tiền phòng cộng dồn lại."
+          "text": "Hãy thuê có tài xế khi đi trong thành phố, đi sân bay và khi cả nhóm không ai có bằng lái hợp lệ. Hãy tự lái cho các chuyến đi nhiều ngày, khi phí tài xế mỗi ngày và chỗ ngủ của tài xế cộng dồn lại."
         },
         {
           "type": "ul",
           "items": [
-            "**Một ngày trong thành phố:** ở tin Toyota Innova trên eno.vn có cả hai lựa chọn, mức chênh là {{vnd:500000}}. Đổi lại, bạn khỏi lo chỗ đậu xe, khoản cọc lớn và nguy cơ bị phạt vì bằng lái.",
+            "**Một ngày trong thành phố:** ở tin Toyota Innova trên eno.vn có cả hai lựa chọn, mức chênh là {{vnd:500000}}. Đổi lại, bạn tránh được chuyện đỗ xe, khoản cọc lớn và rủi ro bị phạt về bằng lái.",
             "**Ba ngày ở biển:** tài xế có thể ngồi không trong khi bạn vẫn trả tiền ngày công và tiền phòng. Tự lái hợp với chuyến này nếu bằng lái của bạn hợp lệ.",
-            "**Bảy người:** chỉ có tự lái mới dùng được cả 7 chỗ, vì tài xế chiếm một chỗ."
+            "**Bảy người:** chỉ tự lái mới dùng được cả 7 chỗ, vì tài xế chiếm một chỗ."
           ]
         },
         {
@@ -393,60 +397,60 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Kiểm tra xe, rồi đến hợp đồng, rồi mới trả tiền. Đừng chuyển cọc qua đường link khi chưa xem xe và giấy tờ xe."
+          "text": "Kiểm tra xe, rồi đến hợp đồng, sau đó mới trả tiền. Đừng chuyển tiền cọc qua đường link khi chưa xem xe và giấy tờ xe."
         },
         {
           "type": "steps",
           "items": [
             {
-              "title": "Chốt giá đầy đủ bằng văn bản",
-              "text": "Yêu cầu ghi số giờ, số km, xăng dầu, phí cầu đường, đậu xe, VAT, giá quá giờ và phòng nghỉ của tài xế trong cùng một tin nhắn. Mục nào bỏ trống là khoản có thể bị tính thêm về sau."
+              "title": "Lấy giá đầy đủ bằng văn bản",
+              "text": "Yêu cầu ghi số giờ, số km, xăng dầu, phí cầu đường, phí đỗ xe, VAT, giá quá giờ và chỗ ngủ của tài xế trong cùng một tin nhắn. Mục nào bỏ trống thì sau này sẽ thành khoản phải trả thêm."
             },
             {
               "title": "Đối chiếu xe với giấy tờ",
-              "text": "So biển số và số khung với giấy đăng ký xe. Yêu cầu xem giấy chứng nhận đăng kiểm và bảo hiểm bắt buộc, rồi ghi lại ngày hết hạn."
+              "text": "So biển số và số khung với giấy đăng ký xe. Yêu cầu xem giấy chứng nhận đăng kiểm và bảo hiểm bắt buộc, và ghi lại ngày hết hạn."
             },
             {
               "title": "Thử hàng ghế thứ ba",
-              "text": "Ngồi thử, bật điều hòa phía sau và kiểm tra từng dây an toàn. Sau đó xếp vali lên khi hàng ghế thứ ba đang dựng, vì đó là lúc cốp xe hết chỗ."
+              "text": "Ngồi thử, bật điều hòa phía sau và kiểm tra từng dây an toàn. Sau đó xếp vali lên xe khi hàng ghế thứ ba đang dựng, vì đó là lúc cốp xe hết chỗ."
             },
             {
               "title": "Quay video lúc nhận xe",
-              "text": "Quay lại thân xe, bánh xe, kính chắn gió, đồng hồ xăng và đồng hồ km. Làm lại như vậy khi trả xe."
+              "text": "Quay lại thân vỏ, bánh xe, kính chắn gió, đồng hồ xăng và đồng hồ km. Làm lại như vậy khi trả xe."
             },
             {
               "title": "Đọc bốn điều khoản trong hợp đồng",
-              "text": "Tìm phí trả xe trễ, mức tối đa bạn phải trả khi xe hư hỏng, cách chuyển tiền phạt nguội cho người thuê, và ngày cùng cách hoàn cọc."
+              "text": "Tìm phí trả xe trễ, mức tối đa bạn phải đền khi xe hư hỏng, cách chuyển tiền phạt nguội cho người thuê, và ngày cùng cách hoàn tiền cọc."
             },
             {
               "title": "Hỏi về thẻ thu phí không dừng",
-              "text": "Với xe tự lái, hãy hỏi xe đã dán thẻ thu phí điện tử chưa, ai nạp tiền và phí cầu đường được thanh toán ra sao."
+              "text": "Với xe tự lái, hãy hỏi xe có dán thẻ thu phí không dừng chưa, ai nạp tiền và phí cầu đường được quyết toán thế nào."
             }
           ]
         },
         {
           "type": "callout",
           "tone": "tip",
-          "title": "Gói bảo hiểm trầy xước không phải bảo hiểm toàn bộ",
-          "text": "Một số tin trên eno.vn có gói bảo hiểm trầy xước, móp méo với giá bằng 20% giá thuê một ngày, tính đến ngày 22 tháng 12 năm 2026. Các tin này không ghi điều gì xảy ra sau một vụ tai nạn nghiêm trọng, nên hãy hỏi riêng chuyện đó."
+          "title": "Gói bảo vệ trầy xước không phải bảo hiểm toàn bộ",
+          "text": "Một số tin trên eno.vn có gói bảo vệ trầy xước, móp méo với giá bằng 20% giá thuê một ngày, tính đến 22/12/2026. Các tin này không nói chuyện gì xảy ra sau một vụ tai nạn nghiêm trọng, nên hãy hỏi riêng điều đó."
         },
         {
           "type": "p",
-          "text": "Những bẫy khác được liệt kê trong bài [thuê ô tô ở Việt Nam: các lỗi cần tránh](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap)."
+          "text": "Những cái bẫy khác được liệt kê trong bài [thuê ô tô ở Việt Nam: các lỗi cần tránh](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap)."
         }
       ]
     },
     {
       "id": "not-covered",
-      "title": "Những gì bài này không đề cập",
+      "title": "Những gì hướng dẫn này không đề cập",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "**Hợp đồng thuê tháng và hợp đồng công ty:** giá được báo theo từng trường hợp, dựa trên quãng đường và số giờ, nên hãy xin các đơn vị báo giá bằng văn bản.",
+            "**Hợp đồng theo tháng và hợp đồng công ty:** được báo giá theo từng trường hợp, dựa trên quãng đường và số giờ, nên hãy yêu cầu nhà xe báo giá bằng văn bản.",
             "**Hà Nội:** xem [thuê xe tự lái ở Hà Nội](/huong-dan/thue-xe-tu-lai-ha-noi).",
-            "**Bằng lái của riêng bạn có được chấp nhận không:** cảnh sát giao thông là bên quyết định cuối cùng, và đơn vị cho thuê vẫn có thể từ chối.",
-            "**Giá chính xác dịp Tết:** các đơn vị báo giá riêng, còn các mức giá ở trên là giá ngày thường."
+            "**Bằng lái của riêng bạn có được chấp nhận hay không:** cảnh sát giao thông là bên quyết định cuối cùng, và cửa hàng cho thuê vẫn có thể từ chối.",
+            "**Giá Tết chính xác:** nhà xe báo giá riêng, còn các con số ở trên là giá ngày thường."
           ]
         }
       ]
@@ -455,19 +459,19 @@
   "faqs": [
     {
       "q": "Xe 7 chỗ có tài xế chở được bao nhiêu khách?",
-      "a": "Nhiều nhất là sáu người, vì tài xế dùng một trong 7 chỗ. Saigon Star Travel khuyên đi từ 4 đến 6 khách khi có hành lý. Với 6 người mang vali lớn, hãy hỏi thuê xe lớn hơn."
+      "a": "Nhiều nhất là sáu người, vì tài xế dùng một trong 7 chỗ. Saigon Star Travel khuyên nên đi 4 đến 6 khách khi có hành lý. Nếu có 6 người mang vali lớn, hãy hỏi thuê xe lớn hơn."
     },
     {
       "q": "Thuê xe 7 chỗ có cần ghế trẻ em không?",
-      "a": "Với xe tự lái thì có, nếu trẻ dưới 10 tuổi và cao dưới 1,35 m. Từ ngày 15 tháng 8 năm 2026, lái xe mà không có thiết bị an toàn phù hợp cho trẻ sẽ bị cảnh cáo, theo VietnamPlus. Xe kinh doanh vận tải hành khách được miễn quy định về thiết bị này. Cho trẻ như vậy ngồi hàng ghế trước sẽ bị phạt tiền, nên hãy dùng các hàng ghế sau và hỏi đơn vị cho thuê có sẵn ghế trẻ em không."
+      "a": "Với xe tự lái thì có, nếu trẻ dưới 10 tuổi và đồng thời cao dưới 1,35 m. Từ ngày 15/8/2026, lái xe mà không có thiết bị phù hợp sẽ bị cảnh cáo, theo VietnamPlus. Xe kinh doanh vận tải hành khách được miễn quy định về thiết bị này. Cho trẻ như vậy ngồi hàng ghế trước sẽ bị phạt tiền, nên hãy dùng các hàng ghế sau và hỏi cửa hàng có cung cấp ghế trẻ em không."
     },
     {
       "q": "Thuê xe 7 chỗ có tài xế dịp Tết có đắt hơn không?",
-      "a": "Thường là có, và bạn nên xin báo giá riêng. Thuê Xe Khách cho biết giá niêm yết không áp dụng cho ngày lễ, Tết hay mùa cao điểm. Saigon Car, bình thường không thu cọc của khách quốc tế, yêu cầu cọc 20% cho các chuyến từ ngày 1 đến ngày 11 tháng 2 năm 2027."
+      "a": "Thường là có, và bạn nên lấy báo giá riêng. Thuê Xe Khách cho biết giá niêm yết không áp dụng vào ngày lễ, Tết hoặc mùa cao điểm. Saigon Car, vốn thường không nhận cọc của khách quốc tế, yêu cầu cọc 20% cho các chuyến từ ngày 1 đến 11/2/2027."
     },
     {
-      "q": "Thuê xe 7 chỗ có tài xế có cần xuất trình bằng lái không?",
-      "a": "Không, tài xế là người có bằng lái. NhieuXe cho biết thuê xe có tài xế không cần giấy tờ của khách, chỉ cần xác nhận đặt xe và thanh toán. Hãy giữ lại xác nhận đặt xe, biển số xe và số điện thoại của tài xế."
+      "q": "Thuê xe 7 chỗ có tài xế có phải xuất trình bằng lái không?",
+      "a": "Không, tài xế là người có bằng lái. NhieuXe cho biết thuê xe có tài xế không cần giấy tờ gì của khách, chỉ cần xác nhận đặt xe và thanh toán. Hãy giữ lại xác nhận đặt xe, biển số xe và số điện thoại của tài xế."
     }
   ],
   "sources": [
@@ -553,14 +557,14 @@
     "moving-to-vietnam-with-family-as-a-teacher",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-22",
+  "lastChecked": "2026-12-24",
   "images": {
     "hero": {
       "id": "0632ccb50431dfeb2685b999a97337f07ecec4e46ad5a3657d340e1b88f6e666",
       "w": 1672,
       "h": 941,
-      "alt": "Một chiếc xe 7 chỗ đậu trên con đường rợp bóng cây ở TP. Hồ Chí Minh, bên cạnh là người thuê đang cầm chìa khóa và một tài xế.",
-      "caption": "Thuê xe 7 chỗ theo ngày ở TP. Hồ Chí Minh, tự lái hoặc có tài xế."
+      "alt": "Một chiếc xe bảy chỗ đỗ trên con phố rợp bóng cây ở TP. Hồ Chí Minh, bên cạnh là người thuê cầm chìa khóa và một tài xế.",
+      "caption": "Thuê xe bảy chỗ theo ngày ở TP. Hồ Chí Minh, tự lái hoặc có tài xế."
     },
     "figures": [
       {
@@ -568,7 +572,7 @@
         "w": 1448,
         "h": 1086,
         "after": "checks-before-paying",
-        "alt": "Hai người kiểm tra một chiếc xe 7 chỗ, kèm hình phóng to vết xước thân xe, gai lốp và khoang hành lý.",
+        "alt": "Hai người kiểm tra một chiếc xe bảy chỗ, kèm hình phóng to vết xước thân xe, gai lốp và khoang hành lý.",
         "caption": "Kiểm tra xe thuê trước khi thanh toán."
       }
     ]

@@ -9,7 +9,7 @@
     "Giá thuê chào trung vị của căn hộ Gò Vấp là {{vnd:4400000}} mỗi tháng, nửa ở giữa nằm trong khoảng từ {{vnd:3600000}} đến {{vnd:5500000}}, theo [eno.vn Rent Index](/hcmc-rent-index) ngày 23 tháng 12 năm 2026.",
     "Theo cỡ căn, trung vị ngày 23 tháng 12 năm 2026 là {{vnd:4200000}} cho studio, {{vnd:5800000}} cho căn 1 phòng ngủ và {{vnd:7000000}} cho căn 2 phòng ngủ, theo [eno.vn Rent Index](/hcmc-rent-index).",
     "Căn càng lớn thì chênh lệch với toàn thành phố càng rộng: ngày 23 tháng 12 năm 2026, studio ở Gò Vấp thấp hơn trung vị thành phố khoảng 7%, căn 1 phòng ngủ khoảng 38% và căn 2 phòng ngủ khoảng 68%, tính từ [eno.vn Rent Index](/hcmc-rent-index).",
-    "Điểm cần lưu ý là tòa nhà. [Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh) hiển thị căn 2 phòng ngủ ở Gò Vấp với giá {{vnd:8000000-13000000}} mỗi tháng khi xem ngày 23 tháng 12 năm 2026.",
+    "Điều cần cân nhắc là tòa nhà. [Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh) đưa ra mức {{vnd:8000000-13000000}} một tháng cho căn hộ 2 phòng ngủ ở Gò Vấp trong phần tóm tắt của chính trang này, xem ngày 23 tháng 12 năm 2026, còn các tin đăng riêng lẻ xem cùng ngày có giá từ {{vnd:7500000}} đến {{vnd:14000000}}.",
     "Đây là giá chào tại một ngày, không phải giá trên hợp đồng đã ký. Trung vị hôm nay có trên [trang cho thuê Gò Vấp](/c/rentals/go-vap)."
   ],
   "sections": [
@@ -169,7 +169,7 @@
         },
         {
           "type": "p",
-          "text": "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh), một trang bất động sản Việt Nam, hiển thị căn hộ Gò Vấp với giá {{vnd:5000000-6750000}} mỗi tháng cho 1 phòng ngủ, {{vnd:8000000-13000000}} cho 2 và {{vnd:13000000-17000000}} cho 3, xem ngày 23 tháng 12 năm 2026. [FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap) đưa ra mức trung bình {{vnd:12200000}} cho 2 phòng ngủ và {{vnd:14600000}} cho 3 phòng ngủ trong cùng ngày, tính cả nhà riêng."
+          "text": "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh), một trang bất động sản của Việt Nam, hiển thị căn hộ ở Gò Vấp với giá {{vnd:5000000-6750000}} một tháng cho loại 1 phòng ngủ, {{vnd:8000000-13000000}} cho loại 2 phòng ngủ và {{vnd:13000000-17000000}} cho loại 3 phòng ngủ, xem ngày 23 tháng 12 năm 2026. Khoảng giá căn 2 phòng ngủ là con số Homedy đưa ra trong phần tóm tắt của chính trang này; các tin đăng căn 2 phòng ngủ riêng lẻ xem cùng ngày có giá từ {{vnd:7500000}} đến {{vnd:14000000}}. [FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap) đưa ra mức trung bình {{vnd:12200000}} cho loại 2 phòng ngủ và {{vnd:14600000}} cho loại 3 phòng ngủ trong cùng ngày, tính cả nhà riêng."
         },
         {
           "type": "table",
@@ -341,7 +341,7 @@
         },
         {
           "type": "p",
-          "text": "Nếu bạn muốn gửi yêu cầu để người khác tìm giúp, [Housing Saigon](/housingsaigon), đối tác chính thức của eno.vn, có căn hộ và nhà cho thuê ở TP. Hồ Chí Minh. Hãy hỏi xem hiện họ có gì ở Gò Vấp."
+          "text": "Nếu bạn muốn gửi yêu cầu để người khác tìm giúp, [JHouse](/jhouse), đối tác chính thức của eno.vn, có căn hộ và nhà cho thuê tại TP. Hồ Chí Minh. Những căn chúng tôi thấy trên gian hàng của họ ngày 24 tháng 12 năm 2026 nằm ở Quận 1 và Quận 2, nên nơi này hợp hơn khi bạn tìm nhà ngoài Gò Vấp. Hãy hỏi xem hiện họ có căn nào ở Gò Vấp không."
         }
       ]
     },
@@ -449,7 +449,7 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-23",
+  "lastChecked": "2026-12-24",
   "images": {
     "hero": {
       "id": "a1b7739812608bd7a5925459e30becd11b8fcb3482bc85d64400d9af0ff0d6f7",
