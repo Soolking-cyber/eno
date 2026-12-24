@@ -77,6 +77,7 @@ def check(group):
             raise Refused(f"{name}: the probe {probe!r} is not one of its own addresses")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
+    prefixes(group)
 
 
 def beside(paths):
@@ -119,9 +120,16 @@ def pick(groups, names):
     return [groups[n] for n in names]
 
 
+def example(path):
+    return re.sub(r"{[a-z_]+}", "probe", path)
+
+
 def nginx_map(groups, port, on):
     lines = []
     for group in pick(groups, on):
+        # What eno-route.sh asks a container for before it sends it this map. Not OPTIONS: the guard answers that, not a route.
+        asked = " ".join(m for m in group["methods"] if m != "OPTIONS")
+        lines += [f"  # route {group['name']} {example(path)} {asked}" for path in group["paths"]]
         paths = "|".join(pattern(p) for p in group["paths"])
         for upstream, methods in (("eno_rs_read", READS.intersection(group["methods"])), ("eno_rs_write", set(group["methods"]) - READS)):
             if methods:
@@ -156,11 +164,11 @@ map "$remote_addr|$http_cf_ray|$http_x_eno_probe" $eno_rs_probe {{
 
 def probes(group):
     out = [f"GET {group['probe']} 200"] if "probe" in group else []
-    # A write is only proved to arrive. eno-route.sh sends it with a foreign Origin and without the edge secret, so the guard of
+    # A write is only proved to arrive; that the route is there, eno-route.sh asks the container. eno-route.sh sends it with a foreign Origin and without the edge secret, so the guard of
     # either server refuses it before any route runs.
     for method in group["methods"]:
         if method not in READS and method != "OPTIONS":
-            out += [f"{method} {re.sub(r'{[a-z_]+}', 'probe', path)} 403" for path in group["paths"] if path.startswith("/api/")]
+            out += [f"{method} {example(path)} 403" for path in group["paths"] if path.startswith("/api/")]
     return out
 
 

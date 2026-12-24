@@ -18,6 +18,10 @@ Only the host `eno.vn` is mapped, only the plain spelling of an address, and onl
 HEAD goes to Next. A write gets a 502 and is never sent twice. Exit code 3 means: switched, but the edge purge failed, so repeat
 it with `eno-route.sh purge <group>`.
 
+`on` and `slot` first ask the container itself, with the method `PROBE`, for every path the map sends it. So a route's 405 must keep axum's
+`Allow` header, at least for a method nobody uses; without it the group cannot be switched on.
+A rollback to a release that lacks a route of a group that is on is refused for the same reason: switch the group off first.
+
 Tests: `bash eno-rs-deploy.test.sh`, and `python3 -B test_route.py` (a real nginx with `../nginx/eno.conf`, stub servers, no root).
 
 ## First installation, by a person, once

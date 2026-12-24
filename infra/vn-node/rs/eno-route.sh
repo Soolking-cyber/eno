@@ -9,7 +9,7 @@
 #   bash eno-route.sh purge <group>   · only the edge purge, if a switch said it failed
 #   bash eno-route.sh slot <a|b>      · called by eno-rs-deploy.sh: the same groups, the other container
 #
-# A switch writes the map, tests nginx, reloads it, asks through nginx who answers now, and purges the group at the edge. If nginx
+# A switch asks the container for every route of the group, writes the map, tests nginx, reloads it, asks through nginx who answers now, and purges the group at the edge. If nginx
 # refuses the map or the wrong server answers, the previous map is put back (after all-off never: off is the safe side).
 #
 # Exit 0: done. 1: nothing changed, or put back; after all-off: the map is off, but not proved to be loaded. 3: switched, but the edge may still hold the other server's answers.
@@ -78,6 +78,19 @@ expect(){   # $1 = host, $2 = method, $3 = path, $4 = status or '-', $5 = server
   return 1
 }
 
+# Does the container have every route that this map sends to it? Asked directly, before any visitor is sent there, with a method no route has:
+# the router answers 405 with the methods it knows, or 404, and no handler runs.
+has_routes(){   # $1 = the map, $2 = port
+  local path methods method said
+  while read -r path methods; do
+    said=$(edge_curl -sS -m 10 -o /dev/null -D - -X PROBE -H 'Host: eno.vn' "http://127.0.0.1:$2$path" | tr -d '\r') || said='no answer'
+    said=$(awk 'NR == 1 { print $2 } tolower($1) == "allow:" { $1 = ""; gsub(/ /, ""); print "," $0 "," }' <<<"$said" | paste -sd' ' -)
+    for method in $methods; do
+      case $said in '405 '*",$method,"*) ;; *) warn "127.0.0.1:$2 does not have $method $path (it said: $said)"; return 1;; esac
+    done
+  done < <(sed -n 's/^  # route [^ ]* //p' "$1")
+}
+
 prove_on(){   # $1 = group, $2 = port
   local method path status list
   list=$(routes probes "$1") || return 1
@@ -122,9 +135,10 @@ load_map(){
   said=$(nginx_test 2>&1) || { warn "nginx refuses its configuration: $said"; return 1; }
   nginx_reload || { warn "nginx did not reload"; return 1; }
 }
-restore(){
+restore(){   # $1 = what went wrong, $2 = 'served' when the refused map has been live
   cp "$PREVIOUS" "$MAP.new" && mv -f "$MAP.new" "$MAP" && load_map \
     || die "THE PREVIOUS MAP COULD NOT BE LOADED AGAIN. It is $PREVIOUS; run 'all-off'"
+  if [ "${2:-}" = served ]; then cf_purge "$ALL_TAGS" || die "$1; the previous map is back, but the edge may hold answers of the refused one: purge it"; fi
   die "$1; the previous map is back"
 }
 
@@ -150,29 +164,33 @@ turn_on(){
   [ "$(rules "$NEW")" = "$(rules "$MAP")" ] || die "routes.toml has changed for a group that is on here ($ON): switch that one off and on first"
   is_on "$1" || ON=${ON:+$ON,}$1
   routes map --port "$port" --on "$ON" > "$NEW" || die "nothing was changed"
+  has_routes "$NEW" "$port" || die "nothing was changed"
   switch "$NEW"
   # All of them: whatever is on moves to the active container too, if it was not there already.
-  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$1 was not switched on"; done
+  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$1 was not switched on" served; done
   ok "$1 is answered by Rust (127.0.0.1:$port)"
   purge_group "$1" || exit 3
 }
 
 # From the map itself, not from routes.toml: that may have changed, or have lost the group.
 turn_off(){
+  local same=1
   read_map
   is_on "$1" || die "$1 is not on"
+  WAS=$ON
   ON=$(tr ',' '\n' <<<"$ON" | { grep -vxF -- "$1" || true; } | paste -sd, -)
   new_file
-  sed -e "/;   # $1\$/d" -e "2s/ on=.*/ on=$ON/" "$MAP" > "$NEW"
+  { routes map --port "$PORT" --on "$WAS" > "$NEW" && [ "$(rules "$NEW")" = "$(rules "$MAP")" ]; } || same=0
+  sed -e "/;   # $1\$/d" -e "/^  # route $1 /d" -e "2s/ on=.*/ on=$ON/" "$MAP" > "$NEW"
   switch "$NEW"
   if routes probes "$1" >/dev/null; then
-    prove_off "$1" || restore "$1 was not switched off"
+    prove_off "$1" || restore "$1 was not switched off" served
     ok "$1 is answered by Next"
-    purge_group "$1" || exit 3
   else
     warn "$1 is off, but routes.toml cannot say how to prove it"
-    cf_purge "$ALL_TAGS" || exit 3
   fi
+  # The group's own addresses only if routes.toml still names the ones that were on.
+  if [ "$same" = 1 ]; then purge_group "$1" || exit 3; else cf_purge "$ALL_TAGS" || exit 3; fi
 }
 
 all_off(){
@@ -193,11 +211,12 @@ to_slot(){
   local port group
   port=$(port_of "$1") || die "slot a or b"
   read_map
+  has_routes "$MAP" "$port" || die "slot $1 cannot take over; nothing was changed"
   new_file
   # The same rules with the other port: a deploy must not switch anything on that was not.
   sed -e "2s/port=$PORT /port=$port /" -e "s/server 127\.0\.0\.1:$PORT /server 127.0.0.1:$port /" "$MAP" > "$NEW"
   switch "$NEW"
-  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$group is not answered by slot $1"; done
+  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$group is not answered by slot $1" served; done
   ok "nginx sends ${ON:-nothing yet} to slot $1"
   # The traffic has moved, so a purge that fails must not make the caller stop this slot.
   for group in ${ON//,/ }; do purge_group "$group" || warn "run: bash $HERE/eno-route.sh purge $group"; done

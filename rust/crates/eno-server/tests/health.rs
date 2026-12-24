@@ -101,3 +101,20 @@ async fn every_group_of_routes_toml_has_its_probe_here() {
         );
     }
 }
+
+/// infra/vn-node/rs/eno-route.sh asks this way whether a route is here before it sends anyone to it.
+#[tokio::test]
+async fn a_method_nobody_uses_tells_a_known_path_from_an_unknown_one() {
+    let probe = async |path: &str| {
+        let request = Request::builder().method("PROBE").uri(path);
+        let request = request
+            .header("host", "eno.vn")
+            .header("x-eno-edge", SECRET);
+        let request = request.body(Body::empty()).unwrap();
+        app(guard()).oneshot(request).await.unwrap()
+    };
+    let known = probe("/api/rs/healthz").await;
+    assert_eq!(known.status(), StatusCode::METHOD_NOT_ALLOWED);
+    assert_eq!(known.headers()["allow"], "GET,HEAD");
+    assert_eq!(probe("/api/rs/nope").await.status(), StatusCode::NOT_FOUND);
+}

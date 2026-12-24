@@ -31,7 +31,7 @@ ROUTES = """
 name = "demo"
 owner = "test"
 on = false
-methods = ["GET", "HEAD"]
+methods = ["GET", "HEAD", "OPTIONS"]
 paths = ["/api/demo", "/api/demo/{id}/x", "/.well-known/demo"]
 probe = "/api/demo?probe=1"
 
@@ -65,6 +65,14 @@ class H(socketserver.StreamRequestHandler):
             k, v = h.split(":", 1); headers[k.lower()] = v.strip()
         body = self.rfile.read(int(headers.get("content-length", 0)))
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
+        if method == "PROBE":
+            # As axum does for a path it has.
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE"}.get(path)
+            if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
+            if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
+            if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
+            else: self.wfile.write(("HTTP/1.1 405 Method Not Allowed\r\nallow: %s\r\ncontent-length: 0\r\n\r\n" % allow).encode())
+            return
         api = path.startswith("/api")
         status = "200 OK"
         if headers.get("origin", "https://eno.vn") != "https://eno.vn" or (api and headers.get("x-eno-edge") != "''' + SECRET + r'''"): status = "403 Forbidden"
@@ -191,7 +199,7 @@ class Route(unittest.TestCase):
         (self.dir / "routes.toml").write_text(ROUTES)
         (self.dir / "eno-rs.env").write_text(f"OTHER=1\nEDGE_SECRET={SECRET}\n")
         (self.dir / "state/state").write_text("active a x y\nprevious b x y\n")
-        for extra in ("purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404"):
+        for extra in ("purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404", "requests.rust-a.read-only", "requests.rust-b.no-x"):
             (self.dir / extra).unlink(missing_ok=True)
         self.load(self.off_map)
         self.log.write_text("")
@@ -253,7 +261,7 @@ class Route(unittest.TestCase):
         self.fail(f"{method} {path} is not back at {server}")
 
     def requests(self):
-        return [json.loads(line) for line in self.log.read_text().splitlines()]
+        return [r for r in map(json.loads, self.log.read_text().splitlines()) if r[1] != "PROBE"]
 
     def on(self):
         return re.search(r"port=\d+ on=(.*)", self.map.read_text())[1]
@@ -310,7 +318,7 @@ class Route(unittest.TestCase):
 
     def test_only_the_named_methods_and_the_apex_move(self):
         self.switch("on", "demo")
-        for method, server in (("GET", "rust-a"), ("HEAD", "rust-a"), ("POST", "next"), ("PUT", "next"), ("DELETE", "next"), ("OPTIONS", "next"), ("PATCH", "next")):
+        for method, server in (("GET", "rust-a"), ("HEAD", "rust-a"), ("POST", "next"), ("PUT", "next"), ("DELETE", "next"), ("OPTIONS", "rust-a"), ("PATCH", "next")):
             self.assertEqual(self.who(method, "/api/demo"), server, method)
         for host, server in (("ENO.VN", "rust-a"), ("eno.vn:443", "rust-a"), ("www.eno.vn", "next"), ("apple.eno.vn", "next"), ("sdc_store.eno.vn", "next")):
             self.assertEqual(self.who("GET", "/api/demo", host=host), server, host)
@@ -386,18 +394,27 @@ class Route(unittest.TestCase):
             (self.dir / "conf.d/zz.conf").unlink()
             self.settles("rust-a", "GET", "/api/demo")
             self.settles("next", "POST", "/api/demo")
-        with self.subTest("Rust does not have the route"):
+        with self.subTest("Rust has the path but not the method: refused before anything moves"):
+            (self.dir / "requests.rust-a.read-only").touch()
+            self.log.write_text("")
+            self.assertIn("does not have POST /api/demo (it said: 405 ,GET,HEAD,)", self.switch("on", "demo-write", code=1))
+            self.assertEqual((self.map.read_text(), self.requests()), (good, []))
+            (self.dir / "requests.rust-a.read-only").unlink()
+        with self.subTest("Rust has the route and answers it wrongly"):
             self.switch("off", "demo")
             off = self.map.read_text()
+            (self.dir / "purges").write_text("")
             (self.dir / "requests.rust-a.404").touch()
             self.assertIn("wanted 200 from 127.0.0.1:43003, got: 404", self.switch("on", "demo", code=1))
             self.assertEqual(self.map.read_text(), off)
             self.settles("next", "GET", "/api/demo")
+            # Visitors may have had the wrong answer for a moment, and the edge with them.
+            self.assertEqual((self.dir / "purges").read_text().splitlines(), ['{"tags":["eno-public","eno-html"]}'])
             (self.dir / "requests.rust-a.404").unlink()
-        with self.subTest("Rust is down, so Next would answer for it"):
+        with self.subTest("Rust is down"):
             self.stop("rust-a")
             try:
-                self.assertIn("got: 200 127.0.0.1:43003, 127.0.0.1:43001", self.switch("on", "demo", code=1))
+                self.assertIn("does not have GET /api/demo", self.switch("on", "demo", code=1))
                 self.assertEqual(self.map.read_text(), off)
             finally:
                 self.start("rust-a", 43003)
@@ -408,7 +425,7 @@ class Route(unittest.TestCase):
         with self.subTest("another secret in the container's file"):
             self.load(self.off_map)
             (self.dir / "eno-rs.env").write_text("EDGE_SECRET=other\n")
-            self.assertIn("got: 403", self.switch("on", "demo", code=1))
+            self.assertIn("nothing was changed", self.switch("on", "demo", code=1))
             self.assertEqual(self.on(), "")
 
     def test_routes_toml_changes_under_a_group_that_is_on(self):
@@ -418,9 +435,18 @@ class Route(unittest.TestCase):
         (self.dir / "routes.toml").write_text(ROUTES.replace('"/api/demo/{id}/x"', '"/api/new"'))
         self.assertIn("off and on first", self.switch("on", "hang", code=1))
         self.assertEqual(self.map.read_text(), before)
+        # The other slot is asked for what this map sends: for /x, which the file has dropped, and not for /api/new, which it has gained.
+        (self.dir / "requests.rust-b.no-x").touch()
+        self.assertIn("does not have GET /api/demo/probe/x", self.switch("slot", "b", code=1))
+        (self.dir / "requests.rust-b.no-x").unlink()
         self.switch("slot", "b")
         self.switch("off", "demo-write")
         self.assertEqual((self.who("GET", "/api/demo/7/x"), self.who("GET", "/api/new"), self.who("POST", "/api/demo")), ("rust-b", "next", "next"))
+        # Its addresses are not the ones that were on, so everything is purged, not the new ones.
+        self.switch("off", "demo")
+        self.assertEqual((self.dir / "purges").read_text().splitlines()[-1], '{"tags":["eno-public","eno-html"]}')
+        (self.dir / "routes.toml").write_text(ROUTES)
+        self.switch("on", "demo")
         # The group has another name now.
         (self.dir / "routes.toml").write_text(ROUTES.replace('name = "demo"', 'name = "other"'))
         self.assertIn("cannot say how to prove it", self.switch("off", "demo"))
@@ -470,7 +496,11 @@ class Route(unittest.TestCase):
         self.switch("slot", "b")
         self.assertEqual((self.on(), self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), ("demo,demo-write", "rust-b", "rust-b"))
         good = self.map.read_text()
+        (self.dir / "requests.rust-a.read-only").touch()
+        self.assertIn("slot a cannot take over", self.switch("slot", "a", code=1))
+        self.assertEqual(self.map.read_text(), good)
         (self.dir / "requests.rust-a.404").touch()
+        (self.dir / "requests.rust-a.read-only").unlink()
         self.assertIn("demo is not answered by slot a", self.switch("slot", "a", code=1))
         self.assertEqual(self.map.read_text(), good)
         self.settles("rust-b", "GET", "/api/demo")
@@ -532,7 +562,7 @@ class Routes(unittest.TestCase):
             ('"/api/demo",', '"/listings",'), ('"/api/demo",', '"/api/demo/",'), ('"/api/demo",', '"/api//demo",'), ('"/api/demo",', '"/api/../demo",'),
             ('"/api/demo",', '"/api/(.*)",'), ('"/api/demo",', '"/api/a b",'), ('"/api/demo",', '"/api/demo?x",'), ('"/api/demo",', '"/api/demo\\n",'),
             ('"/api/demo",', '"/api/x{id}",'), ('"/api/demo",', '"/api/demo", "/api/demo",'), ('"/api/demo",', '"/api/demo", "/api/{any}",'),
-            ('"GET", "HEAD"', '"GET", "TRACE"'), ('"GET", "HEAD"', '"get"'), ('"GET", "HEAD"', ""), ('"GET", "HEAD"', '"HEAD"'),
+            ('"GET", "HEAD", "OPTIONS"', '"GET", "TRACE"'), ('"GET", "HEAD", "OPTIONS"', '"get"'), ('"GET", "HEAD", "OPTIONS"', ""), ('"GET", "HEAD", "OPTIONS"', '"HEAD"'),
             ('probe = "/api/demo?probe=1"', ""), ('probe = "/api/demo', 'probe = "/api/other'), ("on = false", 'on = "no"'), ('owner = "test"', ""),
             ('name = "demo"', 'name = "de,mo"'), ("on = false", "on = false\nofff = true"),
         ):
@@ -541,6 +571,8 @@ class Routes(unittest.TestCase):
                 result = self.tool("list", routes=good.replace(old, new))
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("routes.toml: ", result.stderr)
+        many = ", ".join(f'"/api/x/a{i}"' for i in range(31))
+        self.assertIn("30 prefixes", self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", ' + many + ",")).stderr)
         # Next's own routes beside a pattern.
         beside = good.replace('"/api/demo/{id}/x"', '"/api/geocode/{what}"')
         self.assertIn("/api/geocode/search", self.tool("list", routes=beside).stderr)
