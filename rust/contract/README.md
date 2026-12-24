@@ -21,7 +21,8 @@ What a server answering for eno.vn must do, taken from the TypeScript app. Both 
     bun scripts/contract/local.ts --serve      # keep one TypeScript server up and print what a second server needs
     bun scripts/contract/run.ts <A> <B> rust/contract/cases/geo-fx.json --upstream-a=<url> --upstream-b=<url>
 
-`local.ts` runs one Next server at a time. It needs `initdb` and `pg_ctl`, makes its own database per side, and stops and removes everything at the end. It refuses to start beside a `.env`.
+`local.ts` runs one Next server at a time. It needs `initdb` and `pg_ctl`, makes its own database per side, and at the end stops both and removes the
+database (Next's build folders stay). `fetch()` reaches only the recorded answers. It covers `/api` and `/.well-known`, not pages. It refuses to start beside a `.env`.
 
 To test another server: `--serve`, start it with B's database and `<B's upstream>/<fx|nominatim|google|photon>` as the base
 address of each outside service, then `run.ts` with A's address and its own. Restart both for every run: the cases build on each other.

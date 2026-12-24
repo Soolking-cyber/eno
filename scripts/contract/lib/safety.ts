@@ -1,8 +1,8 @@
 // What the runner refuses to send to a server that visitors use. Refusals are thrown before any request of the run is made.
 export type Outgoing = { method: string; path: string; headers: Record<string, string>; repeat?: number; upstream?: unknown }
 
-/** The box's own app ports: a loopback address there is production, seen from the box or through a tunnel. */
-const LIVE_PORTS = new Set(['3001', '3003', '3013'])
+/** The box's own ports, nginx's and the app's: a loopback address there is production, seen from the box or through a tunnel. '' = none given. */
+const LIVE_PORTS = new Set(['', '80', '443', '3001', '3003', '3013'])
 
 /** Everything is live unless it is this machine, on a port production does not use. */
 export function isLive(base: string): boolean {

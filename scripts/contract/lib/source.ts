@@ -17,7 +17,7 @@ export function parse(file: string): ts.SourceFile {
 
 /** Source given as text, for tests. */
 export function parseText(text: string): ts.SourceFile {
-  return ts.createSourceFile('inline.ts', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  return ts.createSourceFile(`${ROOT}/src/lib/inline.ts`, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
 }
 
 function unwrap(e: ts.Expression): ts.Expression {
@@ -129,7 +129,33 @@ const known = (sf: ts.SourceFile, e: ts.Expression | null | undefined, fallback:
   return evaluate(sf, e) ?? { expr: e.getText().replace(/\s+/g, ' ') }
 }
 
-const importsRoute = (sf: ts.SourceFile) => /import \{[^}]*\broute\b[^}]*\} from '@\/lib\/api\/handler'/.test(sf.text)
+const LIMITERS = new Set(['rateLimit', 'escalatingCooldown', 'route'])
+const limiterModule = (sf: ts.SourceFile, n: ts.Expression | undefined) =>
+  !!n && ts.isStringLiteral(n) && /^src\/lib\/(?:ratelimit|api\/handler)\.ts$/.test(relative(ROOT, resolveModule(sf.fileName, n.text) ?? ''))
+const imports = (sf: ts.SourceFile) => sf.statements.filter(ts.isImportDeclaration).filter((s) => limiterModule(sf, s.moduleSpecifier))
+const importsRoute = (sf: ts.SourceFile) => imports(sf).some((s) => s.importClause?.namedBindings && ts.isNamedImports(s.importClause.namedBindings) && s.importClause.namedBindings.elements.some((e) => e.name.text === 'route'))
+
+/** The calls are found by name, so any other name for the limiter or route() must stop the export. */
+function refuseOtherNames(sf: ts.SourceFile, file: string): void {
+  const stop = (n: ts.Node) => { throw new Error(`${file}: the limiter or route() under another name, which this export would miss: ${n.getText().slice(0, 100)}`) }
+  for (const s of imports(sf)) {
+    const b = s.importClause?.namedBindings
+    if (b && (ts.isNamespaceImport(b) || b.elements.some((e) => e.propertyName && LIMITERS.has(e.propertyName.text)))) stop(s)
+  }
+  const visit = (n: ts.Node): void => {
+    if (ts.isExportDeclaration(n) && limiterModule(sf, n.moduleSpecifier)) stop(n)
+    if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword && limiterModule(sf, n.arguments[0]) && !/^\{[^:]*\}$/.test(boundTo(n))) stop(n.parent)
+    if (ts.isVariableDeclaration(n) && n.initializer && ts.isIdentifier(n.initializer) && LIMITERS.has(n.initializer.text) && n.initializer.text !== 'route') stop(n)
+    ts.forEachChild(n, visit)
+  }
+  visit(sf)
+}
+
+/** What `const … = await import(…)` binds. */
+function boundTo(n: ts.Node): string {
+  const p = ts.isAwaitExpression(n.parent) ? n.parent.parent : n.parent
+  return ts.isVariableDeclaration(p) ? p.name.getText() : ''
+}
 
 /** An object whose every field is visible where it is written: no spread, no variable in its place. */
 function plainObject(file: string, e: ts.Expression | undefined): ts.ObjectLiteralExpression {
@@ -140,6 +166,7 @@ function plainObject(file: string, e: ts.Expression | undefined): ts.ObjectLiter
 
 /** Every call of the limiter and every route() that names a bucket, in one file. */
 export function limitSites(sf: ts.SourceFile, file: string): LimitSite[] {
+  refuseOtherNames(sf, file)
   const out: LimitSite[] = []
   const add = (s: Omit<LimitSite, 'file' | 'servicesOnly'>) => out.push({ file, ...s, ...(/\.svc\.tsx?$/.test(file) ? { servicesOnly: true as const } : {}) })
   const visit = (n: ts.Node): void => {

@@ -73,6 +73,15 @@ describe('reading the source', () => {
   })
 })
 
+describe('a limiter call the export would not see', () => {
+  it.each(["import { rateLimit as rl } from '@/lib/ratelimit'", "import * as limiter from './ratelimit'", "const { rateLimit: rl } = await import('@/lib/ratelimit')", "export { rateLimit as rl } from './ratelimit'", 'const rl = rateLimit', "import { route as r } from '@/lib/api/handler'"])('%s throws', (line) => {
+    expect(() => limitSites(parseText(line), 'x.ts')).toThrow(/under another name/)
+  })
+  it('a comment is not an import', () => {
+    expect(limitSites(parseText("// important: treat this route as a public one\nconst { rateLimit } = await import('@/lib/ratelimit')"), 'x.ts')).toEqual([])
+  })
+})
+
 describe('a route() option the export cannot see through', () => {
   it.each(['route(OPTS, f)', "route({ ...BASE, auth: 'profile' }, f)", "route({ auth: 'userId', rateLimit: { ...L, limit: 3 } }, f)", "route({ auth: MODE, rateLimit: { bucket: 'x', limit: 3, window: '1 m' } }, f)"])('%s throws', (call) => {
     expect(() => limitSites(parseText(`import { route } from '@/lib/api/handler'\n${call}`), 'x.ts')).toThrow(/cannot read/)
@@ -206,7 +215,7 @@ describe('planted differences', () => {
 describe('what is never sent to a live server', () => {
   const get = (path: string, headers = {}) => ({ method: 'GET', path, headers })
   it('knows a live server, the box\'s own ports included', () => {
-    for (const b of ['https://eno.vn', 'https://www.eno.vn', 'https://apple.eno.vn', 'http://203.0.113.9:3000', 'http://127.0.0.1:3001', 'http://localhost:3003', 'http://127.0.0.1:3013', 'https://localhost.evil.com']) expect(isLive(b), b).toBe(true)
+    for (const b of ['https://eno.vn', 'https://www.eno.vn', 'https://apple.eno.vn', 'http://203.0.113.9:3000', 'http://127.0.0.1', 'https://localhost', 'http://[::1]', 'http://127.0.0.1:80', 'https://127.0.0.1:443', 'https://127.0.0.1:80', 'http://127.0.0.1:3001', 'http://localhost:3003', 'http://127.0.0.1:3013', 'https://localhost.evil.com']) expect(isLive(b), b).toBe(true)
     for (const b of ['http://127.0.0.1:4100', 'http://localhost:3000', 'http://[::1]:4100']) expect(isLive(b), b).toBe(false)
   })
   it('refuses writes, sessions, limiter tests, paid and signed-in paths, and other spellings of them', () => {

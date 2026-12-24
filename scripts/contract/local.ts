@@ -5,7 +5,7 @@
 //   bun scripts/contract/local.ts --guard        check guard-cases.json against the running server instead
 //   bun scripts/contract/local.ts --serve        start one TypeScript server and what another server needs, wait for Ctrl-C
 // Each side has its own throwaway Postgres database, its own fake upstream and its own process memory, so one side's rate
-// limits and caches never answer for the other. No .env is read, no key is real, no request leaves the machine.
+// limits and caches never answer for the other. No .env is read, no key is real, fetch() reaches only this machine.
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { closeSync, existsSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type AddressInfo } from 'node:net'
