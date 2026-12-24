@@ -1,0 +1,131 @@
+{
+ "writeOrigin": {
+  "methods": ["POST","PUT","PATCH","DELETE"],
+  "browserOrigins": ["https://eno.vn","https://www.eno.vn"],
+  "loopbackHosts": ["localhost","127.0.0.1","[::1]","::1"],
+  "anyOriginPost": ["/api/csp-report"],
+  "ownSubdomainPost": ["/api/site-stats","/api/translate","/api/consent","/api/signup-prompt","/api/page-speed","/api/business-intake","/api/page-visits"]
+ },
+ "appCors": {
+  "origins": ["capacitor://localhost","https://localhost"],
+  "preflightStatus": 204,
+  "headers": {
+   "access-control-allow-headers": "authorization, content-type, x-eno-acting-account",
+   "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,OPTIONS",
+   "access-control-max-age": "86400",
+   "vary": "Origin"
+  }
+ },
+ "edgePin": {
+  "header": "x-eno-edge",
+  "env": "EDGE_SECRET",
+  "pathPrefix": "/api",
+  "exempt": [
+   {"match":"prefix","path":"/api/cron/"},
+   {"match":"exact","path":"/api/auth/send-sms"},
+   {"match":"prefix","path":"/api/feeds/"},
+   {"match":"prefix","path":"/api/v1/"},
+   {"match":"exact","path":"/api/mcp"},
+   {"match":"exact","path":"/api/mcp/chatgpt"},
+   {"match":"exact","path":"/api/mcp/ads"},
+   {"match":"exact","path":"/api/mcp/pilot"},
+   {"match":"exact","path":"/api/payments/stripe/webhook"}
+  ]
+ },
+ "clientIp": {"offEdgeKey":"off-edge"},
+ "iosGates": {
+  "env": "NEXT_PUBLIC_APP_REVIEW_GATES",
+  "known": ["ios-hide-google","ios-hide-wallet","app-signin-tidy","app-no-gtm","site-brand-copy","ugc-safety","app-ai-notice","ios-hide-visa","ios-hide-kyc"],
+  "passMethods": ["GET","HEAD","OPTIONS","DELETE"],
+  "refuses": {
+   "ios-hide-visa": ["/api/visa/applications","/api/visa/cards","/api/seller/identity","/api/seller/verification"],
+   "ios-hide-kyc": ["/api/seller/identity","/api/seller/verification"]
+  },
+  "refusal": {"status":403,"body":{"error":"ios_app_unavailable"}}
+ },
+ "hosts": {
+  "base": "eno.vn",
+  "named": {"teacher":"teacher","ucp":"ucp","schools":"schools","classroom":"classroom","classroomPath":"/classroom","docs":["docs","api"]},
+  "infrastructureLabels": [
+   "www",
+   "sb",
+   "teacher",
+   "ucp",
+   "api",
+   "cdn",
+   "static",
+   "assets",
+   "img",
+   "images",
+   "media",
+   "mail",
+   "smtp",
+   "imap",
+   "mx",
+   "ns",
+   "ns1",
+   "ns2",
+   "dns",
+   "vpn",
+   "ssh",
+   "ftp",
+   "db",
+   "admin",
+   "internal",
+   "staging",
+   "stage",
+   "dev",
+   "test",
+   "preview",
+   "status",
+   "metrics",
+   "grafana",
+   "edge",
+   "origin",
+   "proxy",
+   "link",
+   "go",
+   "email",
+   "autodiscover",
+   "autoconfig",
+   "_domainkey"
+  ],
+  "handlePattern": {"source":"^[a-z][a-z0-9_-]{1,28}[a-z0-9]$","flags":""},
+  "handleLabel": "lower case, underscores removed; refused when it is an infrastructure label, longer than 63, does not match the pattern, or is reserved (content-lists.json) as written or with - and _ removed"
+ },
+ "siteFiles": {
+  "source": "^\\/(?:llms(?:-full)?\\.txt|openapi\\.json|sitemap\\.xml|sitemaps\\/.+|schemamap\\.xml|schema-feed\\.jsonl|feeds\\/.+|\\.well-known\\/(?!acme-challenge\\/|apple-app-site-association$|assetlinks\\.json$).+|.+\\.(?:md|csv))$",
+  "flags": ""
+ },
+ "linkJunk": {
+  "raw": [",",".",";",":","!","'","\"",")","]","}",">"],
+  "encoded": [
+   "%21",
+   "%22",
+   "%27",
+   "%29",
+   "%2C",
+   "%2E",
+   "%3A",
+   "%3B",
+   "%3E",
+   "%5D",
+   "%7D",
+   "%E2%80%98",
+   "%E2%80%99",
+   "%E2%80%9C",
+   "%E2%80%9D",
+   "%E2%80%A6",
+   "%E3%80%81",
+   "%E3%80%82",
+   "%EF%BC%8C"
+  ]
+ },
+ "proxyMatcher": [
+  "/api/:path*",
+  "/((?!_next/|api(?:/|$)|md(?:/|$)|app$|ask/?$|listing-images(?:/|$)|sitemaps(?:/|$)|og(?:/|$)|.*\\.).*)",
+  {"source":"/:path*","has":[{"type":"host","value":".*_.*"}]},
+  "/((?!_next/).*(?:[,.;:!'\"\\)\\]}>]|%2[127CEce]|%29|%3[ABEabe]|%5[Dd]|%7[Dd]|%[Ee]2%80%(?:9[89CDcd]|[Aa]6)|%[Ee][Ff]%[Bb][Cc]%8[Cc]|%[Ee]3%80%8[12]))",
+  {"source":"/((?:llms(?:-full)?\\.txt|openapi\\.json|sitemap\\.xml|sitemaps/.+|schemamap\\.xml|schema-feed\\.jsonl|feeds/.+|\\.well-known/(?!acme-challenge/|apple-app-site-association$|assetlinks\\.json$).+|.+\\.(?:md|csv)))","has":[{"type":"host","value":"(?!www\\.)[^.]+\\.[^.]+\\.[^.]+"}]}
+ ]
+}

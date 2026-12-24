@@ -1,0 +1,5 @@
+{
+ "note":"Shape of open.er-api.com/v6/latest/VND; invented rates, small and large ones included for their number format.",
+ "answers":  [
+ {"status":200,"body":{"result":"success","provider":"https://www.exchangerate-api.com","time_last_update_unix":1766620951,"time_last_update_utc":"Thu, 25 Dec 2025 00:02:31 +0000","base_code":"VND","rates":{"VND":1,"USD":0.000038,"EUR":0.0000324,"KRW":0.0563,"JPY":0.00594,"BTC":4.1e-10,"IDR":0.6351,"LBP":3.402}}}
+]}

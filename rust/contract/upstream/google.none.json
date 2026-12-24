@@ -1,0 +1,5 @@
+{
+ "note":"Google knows nothing there.",
+ "answers":  [
+ {"status":200,"body":{"results":[],"status":"ZERO_RESULTS"}}
+]}
