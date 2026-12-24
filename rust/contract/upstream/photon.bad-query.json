@@ -1,0 +1,5 @@
+{
+ "note":"Photon refuses the query itself; that is not an outage.",
+ "answers":  [
+ {"status":400,"body":{"message":"bad parameter"}}
+]}

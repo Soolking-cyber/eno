@@ -1,0 +1,41 @@
+// next.config's redirects and rewrites, matched by the functions Next's server itself uses (resolve-routes.js), not by
+// next/experimental/testing: that helper throws on a path its own two matchers disagree about.
+import { buildCustomRoute } from 'next/dist/server/lib/router-utils/filesystem'
+import { matchHas, prepareDestination } from 'next/dist/shared/lib/router/utils/prepare-destination'
+import { getRedirectStatus } from 'next/dist/lib/redirect-status'
+import { normalizeRepeatedSlashes } from 'next/dist/shared/lib/utils'
+
+export type Rule = { source: string; destination: string; has?: unknown[]; missing?: unknown[]; permanent?: boolean; statusCode?: number; internal?: boolean }
+export type Request = { url: string; headers: Record<string, string> }
+
+/** The rule Next adds by itself (lib/load-custom-routes.js) while next.config leaves `trailingSlash` alone. */
+export const TRAILING_SLASH: Rule = { source: '/:path+/', destination: '/:path+', permanent: true, internal: true }
+
+type Built = { match: (path: string) => false | Record<string, unknown> }
+const built = new Map<Rule, Built>()
+
+/** The first rule that takes the request, with the address it leads to: `/path?query`, or absolute when the rule names a host. */
+export function firstMatch(rules: Rule[], kind: 'redirect' | 'rewrite', req: Request): { to: string; status: number } | null {
+  const u = new URL(req.url)
+  const query: Record<string, string | string[]> = {}
+  for (const k of new Set(u.searchParams.keys())) { const all = u.searchParams.getAll(k); query[k] = all.length > 1 ? all : all[0] }
+  for (const rule of rules) {
+    let b = built.get(rule)
+    if (!b) built.set(rule, b = buildCustomRoute(kind, rule as never) as unknown as Built)
+    let params = b.match(u.pathname)
+    if (params && (rule.has || rule.missing)) {
+      const has = matchHas({ headers: req.headers, cookies: {} } as never, query, rule.has as never, rule.missing as never)
+      params = has ? { ...params, ...has } : false
+    }
+    if (!params) continue
+    const { parsedDestination: d } = prepareDestination({ appendParamsToQuery: false, destination: rule.destination, params: params as never, query: query as never })
+    // The query goes on as the visitor wrote it unless the rule adds to it.
+    const own = Object.keys(d.query).some((k) => !(k in query))
+    const search = own ? `?${new URLSearchParams(d.query as Record<string, string>)}` : u.search
+    const path = `${kind === 'redirect' ? normalizeRepeatedSlashes(d.pathname ?? '') : d.pathname}${search}`
+    return { to: d.hostname ? `${d.protocol}//${d.hostname}${path}` : path, status: getRedirectStatus(rule as never) }
+  }
+  return null
+}
+
+export const repeatedSlashes = (path: string): string | null => (/\\|\/\//.test(path.split('?')[0]) ? normalizeRepeatedSlashes(path) : null)

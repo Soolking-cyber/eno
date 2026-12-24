@@ -1,0 +1,5 @@
+{
+ "note":"Shape of Nominatim /search?format=jsonv2; the third is outside the box, the fourth has no name.",
+ "answers":  [
+ {"status":200,"body":[{"place_id":1,"osm_type":"way","osm_id":11,"lat":"10.8016000","lon":"106.7371","category":"highway","type":"secondary","display_name":"Song Hành, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam"},{"place_id":2,"osm_type":"way","osm_id":12,"lat":"10.5","lon":"107","category":"highway","type":"residential","display_name":"Song Hành, Đồng Nai, Vietnam"},{"place_id":3,"lat":"48.85","lon":"2.35","display_name":"Somewhere else"},{"place_id":4,"lat":"10.8","lon":"106.7","display_name":""}]}
+]}

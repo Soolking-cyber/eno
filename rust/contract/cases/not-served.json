@@ -1,0 +1,15 @@
+{
+ "note": "Services eno.vn does not offer: their routes are not in this build and answer as any unknown /api path does.",
+ "host": "eno.vn",
+ "headers": {"x-eno-edge":"contract-edge-secret"},
+ "bytes": true,
+ "allow": [{"at":"header:x-request-id","as":"uuid","why":"made for each request"}],
+ "cases": [
+  {"name":"an unknown path","method":"GET","path":"/api/no-such-route","status":404},
+  {"name":"visa applications","method":"GET","path":"/api/visa/applications","status":404},
+  {"name":"visa application, POST","method":"POST","path":"/api/visa/applications/start","status":404},
+  {"name":"itineraries","method":"GET","path":"/api/itineraries","status":404},
+  {"name":"wallet","method":"GET","path":"/api/wallet","status":404},
+  {"name":"stripe webhook, POST","method":"POST","path":"/api/payments/stripe/webhook","status":404}
+ ]
+}
