@@ -139,7 +139,11 @@ switch_nginx_to_slot(){   # $1 = slot, $2 = port
     ok "nginx has no route map yet, so nothing is sent to the Rust service (slot $1, port $2)"
     return 0
   fi
-  ENO_ROUTE_LOCK_FD=9 bash "${ENO_ROUTE_SCRIPT:-$HERE/eno-route.sh}" slot "$1"
+  local rc=0
+  ENO_ROUTE_LOCK_FD=9 bash "${ENO_ROUTE_SCRIPT:-$HERE/eno-route.sh}" slot "$1" || rc=$?
+  # Switched, but the edge purge is still owed: the deploy stands, and this script ends with the same code.
+  [ "$rc" != 3 ] || { PURGE_OWED=1; rc=0; }
+  return "$rc"
 }
 
 # The new state is on disk before nginx moves, so the record only needs a rename once it has.
@@ -218,7 +222,7 @@ rollback(){
   say "$SHA is active again in slot $slot"
 }
 
-SHA=''; DIGEST=''; MODE=deploy; AGAIN=0
+SHA=''; DIGEST=''; MODE=deploy; AGAIN=0; PURGE_OWED=0
 for arg in "$@"; do case $arg in
   --expect=*) SHA=${arg#--expect=};;
   --rollback) MODE=rollback;;
@@ -236,3 +240,7 @@ mkdir -p "$STATE_DIR"
 exec 9>"$LOCK" || die "cannot open $LOCK"
 flock -n 9 || die "another deploy is running (holding $LOCK)"
 "$MODE"
+if [ "$PURGE_OWED" = 1 ]; then
+  echo "  [!!] the release is active, but the edge may hold answers of the one before. In a few minutes: bash $HERE/eno-route.sh purge" >&2
+  exit 3
+fi

@@ -12,6 +12,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from http.client import HTTPConnection
@@ -53,7 +54,7 @@ probe = "/api/hang?fine"
 
 # Next or Rust: the same answer but for `x-stub`. Every request is written down as it arrived.
 STUB = r'''
-import socketserver, sys, json, os
+import socketserver, sys, json, os, time
 name, port, log = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 class H(socketserver.StreamRequestHandler):
     def handle(self):
@@ -67,12 +68,13 @@ class H(socketserver.StreamRequestHandler):
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
         if method == "PROBE":
             # As axum does for a path it has.
-            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE"}.get(path)
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD"}.get(path)
             if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
             if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
             if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
             else: self.wfile.write(("HTTP/1.1 405 Method Not Allowed\r\nallow: %s\r\ncontent-length: 0\r\n\r\n" % allow).encode())
             return
+        while path.endswith("?slow") and os.path.exists(log + ".hold"): time.sleep(0.02)
         api = path.startswith("/api")
         status = "200 OK"
         if headers.get("origin", "https://eno.vn") != "https://eno.vn" or (api and headers.get("x-eno-edge") != "''' + SECRET + r'''"): status = "403 Forbidden"
@@ -90,7 +92,7 @@ CURL = """#!/bin/bash
 case "$*" in *api.cloudflare.com*) ;; *) exec {curl} "$@";; esac
 while [ $# -gt 0 ]; do [ "$1" = --data ] && echo "$2" >> {dir}/purges; shift; done
 grep -q 'Bearer test-token' || exit 9
-if [ -e {dir}/purge-fails ]; then echo '{{"success": false}}'; else echo '{{"success": true}}'; fi
+if [ -e {dir}/purge-fails ]; then echo '{{"success": false}}'; else rm -f {dir}/edge/*; echo '{{"success": true}}'; fi
 """
 FLOCK = """#!/usr/bin/env perl
 use Fcntl ':flock';
@@ -110,7 +112,7 @@ class Route(unittest.TestCase):
         cls.log = cls.dir / "requests"
         cls.stubs = {}
         cls.addClassCleanup(cls.clean_up)
-        for name in ("bin", "rs", "snippets", "conf.d", "sites", "state", "logs", "tmp"):
+        for name in ("bin", "rs", "snippets", "conf.d", "sites", "state", "logs", "tmp", "edge"):
             (cls.dir / name).mkdir()
         (cls.dir / "stub.py").write_text(STUB)
         cls.script("bin/curl", CURL.format(curl=shutil.which("curl"), dir=cls.dir))
@@ -120,7 +122,7 @@ class Route(unittest.TestCase):
             (cls.dir / "rs" / file).write_text(moved((HERE / file).read_text()))
         (cls.dir / "cf-token").write_text("test-token\n")
         cls.write_nginx()
-        for name, port in (("next", 43001), ("rust-a", 43003), ("rust-b", 43013)):
+        for name, port in (("next", 43001), ("rust-a", 43003), ("rust-b", 43013), ("supabase", 48000)):
             cls.start(name, port)
         started = subprocess.run(cls.nginx(), capture_output=True, text=True)
         assert started.returncode == 0, started.stderr
@@ -199,7 +201,8 @@ class Route(unittest.TestCase):
         (self.dir / "routes.toml").write_text(ROUTES)
         (self.dir / "eno-rs.env").write_text(f"OTHER=1\nEDGE_SECRET={SECRET}\n")
         (self.dir / "state/state").write_text("active a x y\nprevious b x y\n")
-        for extra in ("purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404", "requests.rust-a.read-only", "requests.rust-b.no-x"):
+        for extra in ("purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404", "requests.rust-a.read-only", "requests.rust-b.no-x",
+                      "requests.hold", "state/edge-purge-owed", "state/nginx-workers-old", "edge/answer"):
             (self.dir / extra).unlink(missing_ok=True)
         self.load(self.off_map)
         self.log.write_text("")
@@ -225,7 +228,8 @@ class Route(unittest.TestCase):
         return subprocess.run(["bash", str(self.dir / "rs/eno-route.sh"), *args], capture_output=True, text=True, env={
             "PATH": path, "ENO_ROUTES": str(self.dir / "routes.toml"), "ENO_ROUTE_MAP": str(self.map), "ENO_RS_STATE_DIR": str(self.dir / "state"),
             "ENO_DEPLOY_LOCK": str(self.dir / "lock"), "ENO_ROUTE_THROUGH": f"http://127.0.0.1:{ENTRY}", "CF_TOKEN_FILE": str(self.dir / "cf-token"),
-            "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env"), "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_ROUTE_PURGE_WAIT": "0", **env})
+            "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env"), "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_ROUTE_PURGE_WAIT": "0",
+            "ENO_ROUTE_NGINX_PID": str(self.dir / "nginx.pid"), **env})
 
     def switch(self, *args, code=0, **env):
         result = self.run_script(*args, **env)
@@ -235,7 +239,7 @@ class Route(unittest.TestCase):
 
     def ask(self, method, path, host="eno.vn", body=None, **headers):
         """Status, headers in order, body. The path goes out as it is written."""
-        c = HTTPConnection("127.0.0.1", ENTRY, timeout=10)
+        c = HTTPConnection("127.0.0.1", ENTRY, timeout=60)
         c.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
         sent = {"Host": host, "x-eno-edge": SECRET, "CF-Ray": "a6f2ee7e9a945167-HKG", "CF-Connecting-IP": "203.0.113.7", **headers}
         if body is not None:
@@ -253,7 +257,7 @@ class Route(unittest.TestCase):
         return dict(self.ask(method, path, **kw)[1]).get("x-stub")
 
     def settles(self, server, method, path):
-        """The script does not wait for a map it has put back, and an old worker may answer once more."""
+        """An old worker may answer once more where the script did not wait for it."""
         for _ in range(50):
             if self.who(method, path) == server:
                 return
@@ -262,6 +266,45 @@ class Route(unittest.TestCase):
 
     def requests(self):
         return [r for r in map(json.loads, self.log.read_text().splitlines()) if r[1] != "PROBE"]
+
+    def purges(self):
+        return [next(iter(json.loads(line).values())) for line in (self.dir / "purges").read_text().splitlines()]
+
+    ALL = ["eno-public", "eno-html"]
+
+    def visitor(self, path, host="eno.vn"):
+        """A request that its server holds until `requests.hold` is gone. Then the edge keeps the answer: `edge/answer`, which a purge removes."""
+        (self.dir / "requests.hold").touch()
+        self.log.write_text("")
+        def visit():
+            self.ask("GET", path + "?slow", host=host)
+            (self.dir / "edge/answer").touch()
+        thread = threading.Thread(target=visit)
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup((self.dir / "requests.hold").unlink, missing_ok=True)
+        self.until(lambda: any(r[2].endswith("?slow") for r in self.requests()))
+        return thread
+
+    def until(self, done):
+        for _ in range(1500):
+            if done():
+                return
+            time.sleep(0.02)
+        self.fail("waited 30 s")
+
+    def release(self, when, after=1.5):
+        def wait():
+            self.until(when)
+            time.sleep(after)
+            (self.dir / "requests.hold").unlink()
+        thread = threading.Thread(target=wait)
+        thread.start()
+        self.addCleanup(thread.join)
+
+    def edge_keeps_nothing(self, visit):
+        visit.join()
+        self.assertFalse((self.dir / "edge/answer").exists(), "the edge was filled again after the purge")
 
     def on(self):
         return re.search(r"port=\d+ on=(.*)", self.map.read_text())[1]
@@ -374,15 +417,129 @@ class Route(unittest.TestCase):
         self.assertIn("answered by Next", self.switch("off", "demo"))
         self.assertEqual((self.on(), self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), ("demo-write", "next", "rust-a"))
         self.assertIn("is not on", self.switch("off", "demo", code=1))
-        demo, write = '{"prefixes":["eno.vn/.well-known/demo","eno.vn/api/demo"]}', '{"prefixes":["eno.vn/api/demo","eno.vn/api/hang"]}'
-        self.assertEqual((self.dir / "purges").read_text().splitlines(), [demo, write, demo])
+        # Each time what the old and the new map send to Rust.
+        demo, both = ["eno.vn/.well-known/demo", "eno.vn/api/demo"], ["eno.vn/.well-known/demo", "eno.vn/api/demo", "eno.vn/api/hang"]
+        self.assertEqual(self.purges(), [demo, both, both])
 
     def test_a_purge_that_fails_is_told_and_the_switch_stays(self):
         (self.dir / "purge-fails").touch()
-        self.assertIn("edge purge failed", self.switch("on", "demo", code=3))
+        self.assertIn("A PURGE IS STILL OWED", self.switch("on", "demo", code=3))
         self.assertEqual((self.on(), self.who("GET", "/api/demo")), ("demo", "rust-a"))
+        self.assertIn("still owed", self.switch("status"))
+        self.switch("purge", code=3)
         (self.dir / "purge-fails").unlink()
-        self.switch("purge", "demo")
+        # Another switch does not forget it, whatever its own addresses are.
+        self.switch("off", "demo")
+        self.switch("purge")
+        self.assertNotIn("still owed", self.switch("status"))
+        self.assertIn("no purge is owed", self.switch("purge"))
+
+    def test_an_address_that_only_the_old_map_has_is_purged(self):
+        old, new = (ROUTES.replace('"/api/demo/{id}/x"', path) for path in ('"/api/old"', '"/api/new"'))
+        for step in (["slot", "b"], ["off", "demo"]):
+            with self.subTest(step[0]):
+                (self.dir / "routes.toml").write_text(old)
+                self.switch("all-off")
+                self.switch("on", "demo")
+                (self.dir / "routes.toml").write_text(new)
+                self.switch(*step)
+                self.assertEqual(self.purges()[-1], ["eno.vn/.well-known/demo", "eno.vn/api/demo", "eno.vn/api/old"])
+
+    def test_more_addresses_than_one_purge_takes(self):
+        paths = ", ".join(f'"/api/x/a{i}"' for i in range(31))
+        (self.dir / "routes.toml").write_text(ROUTES.replace('"/api/demo/{id}/x"', paths))
+        # The stub has none of them, so the map goes in by hand; the container is not asked for `off`.
+        made = subprocess.run([sys.executable, str(self.dir / "rs/eno-route-map.py"), "map", "--port", "43003", "--on", "demo"], capture_output=True, text=True,
+                              env={**os.environ, "ENO_ROUTES": str(self.dir / "routes.toml")})
+        self.load(made.stdout)
+        self.switch("off", "demo")
+        self.assertEqual([len(batch) for batch in self.purges()], [30, 3])
+
+    def test_an_answer_that_an_old_worker_still_holds_is_purged_too(self):
+        with self.subTest("on"):
+            visit = self.visitor("/api/demo")
+            self.release(lambda: self.on() == "demo")
+            self.switch("on", "demo")
+            self.edge_keeps_nothing(visit)
+        with self.subTest("slot"):
+            visit = self.visitor("/api/demo/7/x")
+            self.release(lambda: "port=43013" in self.map.read_text())
+            self.switch("slot", "b")
+            self.edge_keeps_nothing(visit)
+        with self.subTest("all-off"):
+            visit = self.visitor("/api/demo")
+            self.release(lambda: self.on() == "")
+            self.switch("all-off")
+            self.edge_keeps_nothing(visit)
+        with self.subTest("a refused switch: asked while the refused map was live"):
+            self.switch("slot", "a")
+            off = self.map.read_text()
+            (self.dir / "requests.rust-a.404").touch()
+            visits = []
+            def come():
+                self.until(lambda: self.on() == "demo")
+                self.settles("rust-a", "GET", "/api/demo")
+                visits.append(self.visitor("/api/demo"))
+                self.release(lambda: self.map.read_text() == off)
+            coming = threading.Thread(target=come)
+            coming.start()
+            self.assertIn("the previous map is back", self.switch("on", "demo", code=1))
+            coming.join()
+            self.assertEqual([r[0] for r in self.requests() if r[2].endswith("?slow")], ["rust-a"])
+            self.edge_keeps_nothing(visits[0])
+
+    def test_the_wait_for_old_workers_has_a_limit(self):
+        self.visitor("/api/demo")
+        started = time.monotonic()
+        said = self.switch("on", "demo", code=3, ENO_ROUTE_DRAIN="2")
+        self.assertLess(time.monotonic() - started, 25)
+        self.assertIn("still answering after 2 s", said)
+        self.assertIn("A PURGE IS STILL OWED", said)
+        # Purged all the same, and the switch stands.
+        self.assertEqual((len(self.purges()), self.on()), (2, "demo"))
+        self.switch("purge", code=3, ENO_ROUTE_DRAIN="1")
+        (self.dir / "requests.hold").unlink()
+        self.until((self.dir / "edge/answer").exists)
+        self.switch("purge")
+        self.assertFalse((self.dir / "edge/answer").exists())
+        self.assertFalse((self.dir / "state/edge-purge-owed").exists())
+
+    def test_a_wrong_answer_does_not_wait_for_the_old_workers_and_the_wait_can_be_broken_off(self):
+        self.switch("on", "demo")
+        (self.dir / "purges").unlink()
+        self.visitor("/api/demo")
+        script = threading.Thread(target=lambda: said.append(self.run_script("all-off")))
+        said = []
+        script.start()
+        self.until((self.dir / "purges").exists)
+        # Purged while the old worker is still held, tags and addresses; and the script goes on waiting.
+        self.assertTrue(script.is_alive())
+        self.assertTrue((self.dir / "requests.hold").exists())
+        self.until(lambda: self.purges() == [self.ALL, ["eno.vn/.well-known/demo", "eno.vn/api/demo"]])
+        time.sleep(1)
+        pid = subprocess.run(["pgrep", "-f", f"{self.dir}/rs/eno-route.sh all-off"], capture_output=True, text=True).stdout.split()[0]
+        os.kill(int(pid), signal.SIGTERM)
+        script.join(20)
+        self.assertEqual((script.is_alive(), said[0].returncode), (False, -signal.SIGTERM))
+        self.assertIn("still owed", self.switch("status"))
+        (self.dir / "requests.hold").unlink()
+        self.until((self.dir / "edge/answer").exists)
+        self.switch("purge")
+        self.assertFalse((self.dir / "edge/answer").exists())
+
+    def test_a_websocket_like_connection_does_not_hold_a_switch_up(self):
+        visit = self.visitor("/realtime", host="sb.eno.vn")
+        self.assertEqual(self.requests()[-1][0], "supabase")
+        self.switch("on", "demo", ENO_ROUTE_DRAIN="15")
+        self.assertTrue(visit.is_alive())
+
+    def test_nginx_workers_that_cannot_be_seen(self):
+        gone = str(self.dir / "no.pid")
+        self.assertIn("cannot list the nginx workers", self.switch("on", "demo", code=1, ENO_ROUTE_NGINX_PID=gone))
+        self.assertEqual(self.map.read_text(), self.off_map)
+        # all-off goes on, and says that it could not wait.
+        self.assertIn("A PURGE IS STILL OWED", self.switch("all-off", code=3, ENO_ROUTE_NGINX_PID=gone))
+        self.switch("purge")
 
     def test_the_previous_map_comes_back(self):
         self.switch("on", "demo")
@@ -409,7 +566,7 @@ class Route(unittest.TestCase):
             self.assertEqual(self.map.read_text(), off)
             self.settles("next", "GET", "/api/demo")
             # Visitors may have had the wrong answer for a moment, and the edge with them.
-            self.assertEqual((self.dir / "purges").read_text().splitlines(), ['{"tags":["eno-public","eno-html"]}'])
+            self.assertEqual(self.purges(), [["eno.vn/.well-known/demo", "eno.vn/api/demo"]])
             (self.dir / "requests.rust-a.404").unlink()
         with self.subTest("Rust is down"):
             self.stop("rust-a")
@@ -442,16 +599,14 @@ class Route(unittest.TestCase):
         self.switch("slot", "b")
         self.switch("off", "demo-write")
         self.assertEqual((self.who("GET", "/api/demo/7/x"), self.who("GET", "/api/new"), self.who("POST", "/api/demo")), ("rust-b", "next", "next"))
-        # Its addresses are not the ones that were on, so everything is purged, not the new ones.
         self.switch("off", "demo")
-        self.assertEqual((self.dir / "purges").read_text().splitlines()[-1], '{"tags":["eno-public","eno-html"]}')
         (self.dir / "routes.toml").write_text(ROUTES)
         self.switch("on", "demo")
         # The group has another name now.
         (self.dir / "routes.toml").write_text(ROUTES.replace('name = "demo"', 'name = "other"'))
         self.assertIn("cannot say how to prove it", self.switch("off", "demo"))
         self.assertEqual((self.on(), self.who("GET", "/api/demo")), ("", "next"))
-        self.assertEqual((self.dir / "purges").read_text().splitlines()[-1], '{"tags":["eno-public","eno-html"]}')
+        self.assertEqual(self.purges()[-1], ["eno.vn/.well-known/demo", "eno.vn/api/demo"])
 
     def test_no_switch_without_a_copy_to_go_back_to(self):
         (self.dir / "state/eno-rs-map.previous.new").mkdir()
@@ -473,7 +628,7 @@ class Route(unittest.TestCase):
             self.switch("all-off")
             self.assertEqual(self.map.read_text(), self.off_map)
             self.assertEqual((self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), ("next", "next"))
-            self.assertEqual((self.dir / "purges").read_text().splitlines()[-1], '{"tags":["eno-public","eno-html"]}')
+            self.assertEqual(self.purges()[-2], self.ALL)
             # A damaged record stops on and off, never this.
             self.map.write_text(self.map.read_text().replace("on=", "on=?"))
             self.assertIn("does not say what is on", self.switch("off", "demo", code=1))
@@ -507,7 +662,8 @@ class Route(unittest.TestCase):
         # The traffic has moved: the caller must not stop the slot because of the edge.
         (self.dir / "requests.rust-a.404").unlink()
         (self.dir / "purge-fails").touch()
-        self.assertIn("eno-route.sh purge demo", self.switch("slot", "a"))
+        self.assertIn("eno-route.sh purge", self.switch("slot", "a", code=3))
+        self.assertIn("port=43003", self.map.read_text())
 
     def test_on_uses_the_active_slot_and_needs_one(self):
         (self.dir / "state/state").write_text("active b x y\n")
@@ -521,7 +677,7 @@ class Route(unittest.TestCase):
         script = f'exec 9>"{self.dir}/lock"; PATH="{self.dir}/bin:$PATH"; flock -n 9; "$@"'
         def held(*args, **env):
             route = {"ENO_ROUTE_MAP": str(self.map), "ENO_DEPLOY_LOCK": str(self.dir / "lock"), "ENO_RS_STATE_DIR": str(self.dir / "state"),
-                     "ENO_ROUTES": str(self.dir / "routes.toml"), "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env")}
+                     "ENO_ROUTES": str(self.dir / "routes.toml"), "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_ROUTE_NGINX_PID": str(self.dir / "nginx.pid"), "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env")}
             return subprocess.run(["bash", "-c", script, "x", "bash", str(self.dir / "rs/eno-route.sh"), *args], capture_output=True, text=True, env={**os.environ, **route, **env})
         refused = held("all-off")
         self.assertEqual(refused.returncode, 1)
@@ -571,8 +727,6 @@ class Routes(unittest.TestCase):
                 result = self.tool("list", routes=good.replace(old, new))
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("routes.toml: ", result.stderr)
-        many = ", ".join(f'"/api/x/a{i}"' for i in range(31))
-        self.assertIn("30 prefixes", self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", ' + many + ",")).stderr)
         # Next's own routes beside a pattern.
         beside = good.replace('"/api/demo/{id}/x"', '"/api/geocode/{what}"')
         self.assertIn("/api/geocode/search", self.tool("list", routes=beside).stderr)

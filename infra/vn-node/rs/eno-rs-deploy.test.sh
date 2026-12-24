@@ -87,6 +87,7 @@ chmod +x "$T"/bin/*
 cat > "$T/route.sh" <<'STUB'
 flock -n "$ENO_ROUTE_LOCK_FD" || exit 1
 echo "route $*" >> "$W/calls"
+[ ! -e "$W/purge-owed" ] || exit 3
 [ ! -e "$W/no-switch" ]
 STUB
 
@@ -104,7 +105,8 @@ run(){ PATH="$T/bin:$PATH" ENO_DEPLOY_LOCK="$W/lock" ENO_RS_STATE_DIR="$W/state"
 wrong(){ echo "  FAILED: $*"; sed 's/^/    | /' "$W/out"; FAILED=1; }
 accepts(){ run "$@" || wrong "refused: $*"; }
 refuses(){ local why=$1; shift
-  if run "$@"; then wrong "accepted: $*"; elif ! grep -qF -- "$why" "$W/out"; then wrong "refused without saying '$why'"; fi; }
+  CODE=0; run "$@" || CODE=$?
+  if [ "$CODE" = 0 ]; then wrong "accepted: $*"; elif ! grep -qF -- "$why" "$W/out"; then wrong "refused without saying '$why'"; fi; }
 slots(){   # $1 = commit in slot a, $2 = in slot b; '-' = stopped
   local s want have
   for s in a b; do
@@ -188,6 +190,11 @@ accepts --expect="$B"; called '^route slot b$'
 touch "$W/no-switch"; refuses "nginx was not switched" --expect="$C"; slots - "$B"; called '^route slot a$'
 state "$(active b "$B")$(previous a "$A")"
 rm "$W/no-switch"; accepts --rollback; slots "$A" "$B"
+
+fresh "a purge that is still owed: the release stands, and the exit code says so"
+: > "$W/map"; touch "$W/purge-owed"
+refuses "eno-route.sh purge" --expect="$A"; [ "$CODE" = 3 ] || wrong "exit code $CODE, not 3"
+slots "$A" -; state "$(active a "$A")"
 
 fresh "a slot with another edge secret, or that lets a stranger in, never becomes active"
 touch "$W/other-secret"; refuses "answers /api/rs/healthz with: 403" --expect="$A"; rm "$W/other-secret"

@@ -6,13 +6,15 @@
 #   bash eno-route.sh on  <group>     · send one group to Rust
 #   bash eno-route.sh off <group>     · send it back to Next
 #   bash eno-route.sh all-off         · send everything back to Next. Needs neither python3, routes.toml nor a Rust server
-#   bash eno-route.sh purge <group>   · only the edge purge, if a switch said it failed
+#   bash eno-route.sh purge           · the edge purge that a switch said is still owed
 #   bash eno-route.sh slot <a|b>      · called by eno-rs-deploy.sh: the same groups, the other container
 #
-# A switch asks the container for every route of the group, writes the map, tests nginx, reloads it, asks through nginx who answers now, and purges the group at the edge. If nginx
-# refuses the map or the wrong server answers, the previous map is put back (after all-off never: off is the safe side).
+# A switch asks the container for every route of the new map, installs the map, tests and reloads nginx, asks through nginx who
+# answers now, waits until the old nginx workers have finished, and purges the addresses of the old and the new map at the edge.
+# If nginx refuses the map or the wrong server answers, the previous map is put back (after all-off never: off is the safe side).
 #
-# Exit 0: done. 1: nothing changed, or put back; after all-off: the map is off, but not proved to be loaded. 3: switched, but the edge may still hold the other server's answers.
+# Exit 0: done. 1: nothing changed, or put back; after all-off: the map is off, but not proved to be loaded. 3: switched, but a
+# purge is still owed, because it failed or an old worker outlived the wait. Then, and whenever it says so: `purge`, later.
 #
 # The map file is also the record of what is on, so there is no second one to disagree with it.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -27,6 +29,7 @@ THROUGH=${ENO_ROUTE_THROUGH:-http://127.0.0.1:8181}
 NEXT=127.0.0.1:3001
 ZONE=55e558b62f68a44f8177d7d98cb5369e   # eno.vn
 ALL_TAGS='{"tags":["eno-public","eno-html"]}'
+DRAIN=${ENO_ROUTE_DRAIN:-120}   # seconds to wait for the old workers
 TOKEN_FILE=${CF_TOKEN_FILE:-/opt/eno/secrets/cf-token}
 export ENO_RS_ENV_FILE=${ENO_RS_ENV_FILE:-/opt/eno/secrets/eno-rs.env}
 # shellcheck source=infra/vn-node/rs/edge-curl.sh
@@ -78,17 +81,23 @@ expect(){   # $1 = host, $2 = method, $3 = path, $4 = status or '-', $5 = server
   return 1
 }
 
-# Does the container have every route that this map sends to it? Asked directly, before any visitor is sent there, with a method no route has:
-# the router answers 405 with the methods it knows, or 404, and no handler runs.
+# The map's own list of what it sends to Rust: PATTERN METHOD...
+routes_of(){ sed -n 's/^  # route [^ ]* //p' "$1"; }
+knows_its_routes(){ [ -n "$(routes_of "$1")" ] || ! grep -q '^  "~' "$1"; }
+
+# Does the container have every route that this map sends to it? Asked directly, before any visitor is sent there, with a method no
+# route has: the router answers 405 with the methods it knows, or 404, and no handler runs.
 has_routes(){   # $1 = the map, $2 = port
   local path methods method said
+  knows_its_routes "$1" || { warn "$1 does not list its routes"; return 1; }
   while read -r path methods; do
+    path=$(sed -E 's/\{[a-z_]+\}/probe/g' <<<"$path")
     said=$(edge_curl -sS -m 10 -o /dev/null -D - -X PROBE -H 'Host: eno.vn' "http://127.0.0.1:$2$path" | tr -d '\r') || said='no answer'
     said=$(awk 'NR == 1 { print $2 } tolower($1) == "allow:" { $1 = ""; gsub(/ /, ""); print "," $0 "," }' <<<"$said" | paste -sd' ' -)
     for method in $methods; do
       case $said in '405 '*",$method,"*) ;; *) warn "127.0.0.1:$2 does not have $method $path (it said: $said)"; return 1;; esac
     done
-  done < <(sed -n 's/^  # route [^ ]* //p' "$1")
+  done <<<"$(routes_of "$1")"
 }
 
 prove_on(){   # $1 = group, $2 = port
@@ -121,24 +130,83 @@ cf_purge(){   # $1 = JSON
   warn "edge purge failed: $(head -c 300 <<<"$out")"
   return 1
 }
-purge_group(){ local json; json=$(routes prefixes "$1") && cf_purge "$json"; }
+# What the edge may hold wrongly, one address prefix per line, or `tags` for everything. Written before nginx is told to reload and
+# removed after a purge that no old worker can undo, so an interrupted or failed one is made good by the next.
+OWED=$STATE_DIR/edge-purge-owed
+OLD_WORKERS=$STATE_DIR/nginx-workers-old
+owe(){   # $@ = maps
+  local map
+  for map in "$@"; do
+    if knows_its_routes "$map"; then routes_of "$map" | sed -E -e 's/ .*//' -e 's/\{.*//' -e 's|/$||' -e 's/^/eno.vn/'; else echo tags; fi \
+      >> "$OWED" || return 1
+  done
+}
+purge_owed(){
+  local rc=0 batch
+  if grep -qx tags "$OWED"; then cf_purge "$ALL_TAGS" || rc=1; fi
+  # Cloudflare takes 30 prefixes at once.
+  while read -r batch; do
+    [ -z "$batch" ] || cf_purge "{\"prefixes\":[\"${batch// /\",\"}\"]}" || rc=1
+  done <<<"$(grep -vx tags "$OWED" | sort -u | xargs -n 30)"
+  return "$rc"
+}
 
-# Puts a new map in place and asks nginx to load it. PREVIOUS is what `restore` goes back to.
+workers(){ pgrep -P "$(cat "${ENO_ROUTE_NGINX_PID:-/run/nginx.pid}")"; }
+# A worker that got the request before the reload can hand its answer to the edge after the purge. It has finished when it is gone, or
+# when it no longer listens and holds no connection to Next or Rust: Realtime's websockets keep a worker for hours and are not cached.
+# (proxy_buffering is off, so the connection to Next or Rust stays until the answer has been passed on.)
+busy(){   # the workers of $OLD_WORKERS that have not finished
+  local pid held
+  for pid in $(workers | grep -xFf "$OLD_WORKERS"); do
+    held=$(lsof -nP -a -p "$pid" -iTCP 2>/dev/null) || true
+    # Nothing seen is not proof: lsof may be missing, or the worker about to go.
+    if [ -z "$held" ] || grep -qE '\(LISTEN\)|->[^ ]*:(3001|3003|3011|3013) ' <<<"$held"; then echo "$pid"; fi
+  done
+}
+drain(){   # $1 = seconds
+  local end=$((SECONDS + $1)) quiet=0
+  [ -s "$OLD_WORKERS" ] && workers >/dev/null || { warn "cannot see the nginx workers"; return 1; }
+  while :; do
+    # Twice in a row: the last bytes may still be on their way to the edge.
+    if [ -z "$(busy)" ]; then quiet=$((quiet + 1)); else quiet=0; fi
+    [ "$quiet" -lt 2 ] || return 0
+    [ "$SECONDS" -lt "$end" ] || return 1
+    sleep 0.5
+  done
+}
+
+settle_edge(){   # waits, purges; false if a purge is still owed
+  local late=0
+  [ -s "$OWED" ] || { rm -f "$OWED" "$OLD_WORKERS"; return 0; }
+  # The switch is proved and the debt is on disk, so from here an interrupt does no harm.
+  trap - HUP INT TERM
+  command -v lsof >/dev/null || warn "lsof is not installed, so an old worker counts as busy until it is gone"
+  if ! drain "$((DRAIN < 5 ? DRAIN : 5))"; then
+    # Not later than now for what is there already; what the old workers still hold needs the second one.
+    purge_owed || true
+    echo "  waiting up to $DRAIN s for the old nginx workers (Ctrl-C is safe: the second purge stays owed)"
+    drain "$DRAIN" || { late=1; warn "an nginx worker from before the switch is still answering after $DRAIN s"; }
+  fi
+  if purge_owed && [ "$late" = 0 ]; then rm -f "$OWED" "$OLD_WORKERS"; return 0; fi
+  warn "A PURGE IS STILL OWED. In a few minutes: bash $HERE/eno-route.sh purge"
+  return 1
+}
+
 PREVIOUS=$STATE_DIR/eno-rs-map.previous
-install_map(){   # $1 = the new file
+put_map(){   # $1 = the new file; false if nginx would not take it
+  local said
   # Same folder, so that the rename is one step; not *.conf, so that nginx never reads it half written.
   cp "$1" "$MAP.new" && chmod 644 "$MAP.new" && mv -f "$MAP.new" "$MAP" || return 1
-  load_map
-}
-load_map(){
-  local said
   said=$(nginx_test 2>&1) || { warn "nginx refuses its configuration: $said"; return 1; }
+}
+reload(){
+  # Those of an earlier switch that is not settled stay in the list.
+  workers >> "$OLD_WORKERS" || { warn "cannot list the nginx workers"; [ "${1:-}" = anyway ] || return 1; }
   nginx_reload || { warn "nginx did not reload"; return 1; }
 }
-restore(){   # $1 = what went wrong, $2 = 'served' when the refused map has been live
-  cp "$PREVIOUS" "$MAP.new" && mv -f "$MAP.new" "$MAP" && load_map \
-    || die "THE PREVIOUS MAP COULD NOT BE LOADED AGAIN. It is $PREVIOUS; run 'all-off'"
-  if [ "${2:-}" = served ]; then cf_purge "$ALL_TAGS" || die "$1; the previous map is back, but the edge may hold answers of the refused one: purge it"; fi
+restore(){   # $1 = what went wrong
+  { put_map "$PREVIOUS" && reload anyway; } || die "THE PREVIOUS MAP COULD NOT BE LOADED AGAIN. It is $PREVIOUS; run 'all-off'"
+  settle_edge || die "$1; the previous map is back, but the edge may hold answers of the refused one"
   die "$1; the previous map is back"
 }
 
@@ -147,7 +215,7 @@ switch(){   # $1 = the new file, a temporary one
   cp "$MAP" "$PREVIOUS.new" && mv -f "$PREVIOUS.new" "$PREVIOUS" || die "cannot save the present map; nothing was changed"
   # From here to the end of the proof an interrupt would leave a map that nobody has checked.
   trap '' HUP INT TERM
-  install_map "$1" || restore "not switched"
+  { put_map "$1" && owe "$PREVIOUS" "$1" && reload; } || restore "not switched"
 }
 
 new_file(){ NEW=$(mktemp "$STATE_DIR/map.XXXXXX"); trap 'rm -f "$NEW"' EXIT; }
@@ -167,42 +235,45 @@ turn_on(){
   has_routes "$NEW" "$port" || die "nothing was changed"
   switch "$NEW"
   # All of them: whatever is on moves to the active container too, if it was not there already.
-  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$1 was not switched on" served; done
+  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$1 was not switched on"; done
   ok "$1 is answered by Rust (127.0.0.1:$port)"
-  purge_group "$1" || exit 3
+  settle_edge || exit 3
 }
 
 # From the map itself, not from routes.toml: that may have changed, or have lost the group.
 turn_off(){
-  local same=1
   read_map
   is_on "$1" || die "$1 is not on"
-  WAS=$ON
   ON=$(tr ',' '\n' <<<"$ON" | { grep -vxF -- "$1" || true; } | paste -sd, -)
   new_file
-  { routes map --port "$PORT" --on "$WAS" > "$NEW" && [ "$(rules "$NEW")" = "$(rules "$MAP")" ]; } || same=0
   sed -e "/;   # $1\$/d" -e "/^  # route $1 /d" -e "2s/ on=.*/ on=$ON/" "$MAP" > "$NEW"
   switch "$NEW"
   if routes probes "$1" >/dev/null; then
-    prove_off "$1" || restore "$1 was not switched off" served
+    prove_off "$1" || restore "$1 was not switched off"
     ok "$1 is answered by Next"
   else
     warn "$1 is off, but routes.toml cannot say how to prove it"
   fi
-  # The group's own addresses only if routes.toml still names the ones that were on.
-  if [ "$same" = 1 ]; then purge_group "$1" || exit 3; else cf_purge "$ALL_TAGS" || exit 3; fi
+  settle_edge || exit 3
 }
 
 all_off(){
-  local proved=1
+  local proved=1 noted=1
   [ -f "$MAP" ] || die "$MAP is not installed, so nothing is on"
   trap '' HUP INT TERM
-  install_map "$HERE/eno-rs-map.off.conf" \
+  # Its own addresses as well as the tags, though every answer from `location /` carries one.
+  { owe "$MAP" && echo tags >> "$OWED"; } || noted=0
+  put_map "$HERE/eno-rs-map.off.conf" && reload anyway \
     || die "the map in $MAP is off, but nginx has NOT loaded it and still runs the old one. Fix what it says above, then: nginx -t && systemctl reload nginx"
   # Without the secret on purpose: the env file may be what is broken. Next refuses such a caller, and says who refused.
   expect eno.vn GET /api/rs/healthz 403 "$NEXT" || proved=0
-  # By tag, not by group: this must work when routes.toml cannot be read.
-  cf_purge "$ALL_TAGS" || [ "$proved" = 0 ] || exit 3
+  # Everything, whatever the old map listed: it may be what is broken.
+  if [ "$noted" = 0 ]; then
+    drain "$DRAIN" || true
+    cf_purge "$ALL_TAGS" || true
+    die "everything is off, but $OWED cannot be written, so a purge that is still owed would be forgotten: purge the edge by hand in a few minutes"
+  fi
+  settle_edge || [ "$proved" = 0 ] || exit 3
   [ "$proved" = 1 ] || die "the map in $MAP is off and nginx was told to load it, but Next was not seen to answer: look at its error log"
   ok "everything is answered by Next"
 }
@@ -216,16 +287,17 @@ to_slot(){
   # The same rules with the other port: a deploy must not switch anything on that was not.
   sed -e "2s/port=$PORT /port=$port /" -e "s/server 127\.0\.0\.1:$PORT /server 127.0.0.1:$port /" "$MAP" > "$NEW"
   switch "$NEW"
-  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$group is not answered by slot $1" served; done
+  for group in ${ON//,/ }; do prove_on "$group" "$port" || restore "$group is not answered by slot $1"; done
   ok "nginx sends ${ON:-nothing yet} to slot $1"
-  # The traffic has moved, so a purge that fails must not make the caller stop this slot.
-  for group in ${ON//,/ }; do purge_group "$group" || warn "run: bash $HERE/eno-route.sh purge $group"; done
+  # 3, not 1: the traffic has moved, so the caller must not stop this slot.
+  settle_edge || exit 3
 }
 
 status(){
   local name wanted owner
   read_map
   echo "  Rust is 127.0.0.1:$PORT; on here: ${ON:-nothing}"
+  [ ! -s "$OWED" ] || warn "a purge is still owed: bash $HERE/eno-route.sh purge"
   while read -r name wanted owner; do
     printf '  %-20s here %-4s routes.toml %-4s (%s)\n' "$name" "$(is_on "$name" && echo on || echo off)" "$wanted" "$owner"
   done <<<"$(routes list)"
@@ -233,7 +305,7 @@ status(){
 
 case "${1:-} $#" in
   'status 1') status; exit;;
-  'on 2'|'off 2'|'purge 2'|'slot 2'|'all-off 1') ;;
+  'on 2'|'off 2'|'slot 2'|'all-off 1'|'purge 1') ;;
   *) sed -n '5,10p' "$0"; exit 1;;
 esac
 if [ -n "${ENO_ROUTE_LOCK_FD:-}" ]; then
@@ -249,5 +321,9 @@ case $1 in
   off) turn_off "$2";;
   all-off) all_off;;
   slot) to_slot "$2";;
-  purge) purge_group "$2" || exit 3;;
+  purge)
+    [ -s "$OWED" ] || ok "no purge is owed"
+    # No list: the workers could not be seen at the time, and this later purge is the second one.
+    [ -s "$OLD_WORKERS" ] || echo none > "$OLD_WORKERS"
+    settle_edge || exit 3;;
 esac

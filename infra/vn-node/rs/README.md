@@ -15,8 +15,11 @@
     bash infra/vn-node/rs/eno-route.sh all-off        # works without Python, routes.toml, the secret or a running Rust server
 
 Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names. When Rust is down a GET or
-HEAD goes to Next. A write gets a 502 and is never sent twice. Exit code 3 means: switched, but the edge purge failed, so repeat
-it with `eno-route.sh purge <group>`.
+HEAD goes to Next. A write gets a 502 and is never sent twice.
+
+After a reload the script waits up to 120 seconds for the nginx workers from before it, then purges the addresses of the old and the
+new map (at once too, if one is still busy after 5 seconds). Exit code 3 (also from `eno-rs-deploy.sh`) means: switched, but a purge is still owed, because it failed or an old worker was
+still answering. Run `eno-route.sh purge` a few minutes later; `status` shows whether one is owed.
 
 `on` and `slot` first ask the container itself, with the method `PROBE`, for every path the map sends it. So a route's 405 must keep axum's
 `Allow` header, at least for a method nobody uses; without it the group cannot be switched on.
@@ -38,7 +41,8 @@ Look first, and stop if an answer differs:
 4. `curl -sI -H 'Host: eno.vn' http://127.0.0.1:8181/api/geo`: answers with Next's 403. If it redirects or goes elsewhere, the probes cannot work.
 5. `grep -rn 'real_ip_header\|set_real_ip_from 127' /etc/nginx/`: a request from this machine without `CF-Connecting-IP` must keep the address 127.0.0.1.
 6. `ss -ltnp | grep -E ':(3003|3013) '`: free, or our own containers.
-7. `nginx -v` (tested with 1.31 on a Mac; CI runs Ubuntu's), `python3 --version` (3.11 or newer), `command -v flock curl gh`.
+7. `nginx -v` (tested with 1.31 on a Mac; CI runs Ubuntu's), `python3 --version` (3.11 or newer), `command -v flock curl gh pgrep lsof`, and `/run/nginx.pid`
+   names the nginx master. Without `lsof` an old worker counts as busy until it is gone, and Realtime's websockets keep it for hours.
 8. `/opt/eno/secrets/eno-rs.env`, mode 600, holds these lines with exactly the values the Next container runs with, no quotes:
    `EDGE_SECRET=…` and `NEXT_PUBLIC_APP_REVIEW_GATES=…` (nothing after `=` when Next was built with none). ⚠️ The second one is a build value
    of Next: read it from the build's env, not from the running container. Without both lines the container does not start. After a change of either: deploy `--again`.
@@ -52,5 +56,5 @@ Then:
 3. In both `location / {` blocks add as the last line: `include /etc/nginx/snippets/eno-rs-route.conf;`
 4. `nginx -t`, then `systemctl reload nginx`. Compare the headers of a page and of `/api/geo` with those from before.
    Undo: put `/root/eno.conf.before-rs` back, remove the file from `conf.d`, `nginx -t`, reload.
-5. `eno-route.sh purge health`, `eno-route.sh on health`, `eno-route.sh off health`.
+5. `eno-route.sh on health`, `eno-route.sh off health`. Both must end with code 0 and `edge purged`.
 6. `bash infra/vn-node/nginx/check-static-boundary.sh /etc/nginx/sites-enabled/eno.conf`, and copy the two new lines into `../nginx/eno.conf` in the repo.

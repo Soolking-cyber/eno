@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Sourced by eno-rs-deploy.sh and eno-route.sh. curl with the edge secret of the Rust container, which goes in on stdin: never in
 # the process list, never printed.
 edge_curl(){

@@ -3,13 +3,11 @@
 
   eno-route-map.py map --port 3003 --on health,geo   the nginx file with these groups on (none by default)
   eno-route-map.py probes <group>                    one line per request that proves the switch: METHOD PATH STATUS
-  eno-route-map.py prefixes <group>                  the edge purge for the group, as Cloudflare's JSON
   eno-route-map.py list                              one line per group: NAME on|off OWNER
 
 Exit 1, with the reason, when the file breaks a rule in its own header.
 """
 import argparse
-import json
 import os
 import re
 import sys
@@ -77,7 +75,6 @@ def check(group):
             raise Refused(f"{name}: the probe {probe!r} is not one of its own addresses")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
-    prefixes(group)
 
 
 def beside(paths):
@@ -127,9 +124,10 @@ def example(path):
 def nginx_map(groups, port, on):
     lines = []
     for group in pick(groups, on):
-        # What eno-route.sh asks a container for before it sends it this map. Not OPTIONS: the guard answers that, not a route.
+        # For eno-route.sh: what it asks a container for before it sends it this map, and what it purges at the edge. Not OPTIONS: the
+        # guard answers that, not a route.
         asked = " ".join(m for m in group["methods"] if m != "OPTIONS")
-        lines += [f"  # route {group['name']} {example(path)} {asked}" for path in group["paths"]]
+        lines += [f"  # route {group['name']} {path} {asked}" for path in group["paths"]]
         paths = "|".join(pattern(p) for p in group["paths"])
         for upstream, methods in (("eno_rs_read", READS.intersection(group["methods"])), ("eno_rs_write", set(group["methods"]) - READS)):
             if methods:
@@ -164,24 +162,17 @@ map "$remote_addr|$http_cf_ray|$http_x_eno_probe" $eno_rs_probe {{
 
 def probes(group):
     out = [f"GET {group['probe']} 200"] if "probe" in group else []
-    # A write is only proved to arrive; that the route is there, eno-route.sh asks the container. eno-route.sh sends it with a foreign Origin and without the edge secret, so the guard of
-    # either server refuses it before any route runs.
+    # A write is only proved to arrive; whether the route is there, eno-route.sh asks the container. It sends the write with a foreign
+    # Origin and without the edge secret, so the guard of either server refuses it before any route runs.
     for method in group["methods"]:
         if method not in READS and method != "OPTIONS":
             out += [f"{method} {example(path)} 403" for path in group["paths"] if path.startswith("/api/")]
     return out
 
 
-def prefixes(group):
-    found = {HOST + path.split("{")[0].rstrip("/") for path in group["paths"]}
-    if len(found) > 30:
-        raise Refused(f"{group['name']}: Cloudflare takes 30 prefixes at once, this group has {len(found)}")
-    return json.dumps({"prefixes": sorted(found)}, separators=(",", ":"))
-
-
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("what", choices=["map", "probes", "prefixes", "list"])
+    parser.add_argument("what", choices=["map", "probes", "list"])
     parser.add_argument("group", nargs="?")
     parser.add_argument("--port", type=int, choices=[3003, 3013], default=3003)
     parser.add_argument("--on", default="")
@@ -193,7 +184,7 @@ def main():
         text = "".join(f"{g['name']} {'on' if g['on'] else 'off'} {g['owner']}\n" for g in groups.values())
     else:
         [group] = pick(groups, [args.group])
-        text = prefixes(group) + "\n" if args.what == "prefixes" else "".join(p + "\n" for p in probes(group))
+        text = "".join(p + "\n" for p in probes(group))
     sys.stdout.write(text)
 
 
