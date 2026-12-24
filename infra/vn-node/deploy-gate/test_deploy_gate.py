@@ -49,6 +49,7 @@ case "$name" in
       *RestartCount*) cat "$SBX/container" ;;
       logs*) cat "$SBX/app-log" >&2 ;;
       *"{{.Image}}"*) echo sha256:0123456789abcdef ;;
+      "image inspect -f"*) cat "$SBX/prev-image" ;;
       *"{{.Name}}"*) echo /eno-vn-app ;;
       *project*) echo app ;;
       *StartedAt*) echo 2026-12-01T00:00:00Z ;;
@@ -115,6 +116,7 @@ class Box:
         self.put("health", "200")
         self.put("container", "c1 running 0 2026-12-01T00:00:00.123456789Z\n")
         self.put("app-log", "")
+        self.put("prev-image", "sha256:older\n")
         (d / "opt/eno/secrets/cf-token").write_text("t")
         for name, text in (("eno-build.sh", LOGGED % "eno-build" + '[ ! -f "$SBX/clock-after-build" ] || cat "$SBX/clock-after-build" > "$SBX/clock"\n'), ("eno-static-sync.sh", STATIC_SYNC), ("eno-cron.sh", LOGGED % "eno-cron")):
             (d / "opt/eno/bin" / name).write_text(text)
@@ -320,7 +322,7 @@ class Gate(Case):
                     self.refused(b, "nightly crawl")
 
     def test_window_after_a_slow_build(self):
-        for clock, code in (("2129", 0), ("2130", 1)):
+        for clock, code in (("2124", 0), ("2125", 1)):
             with self.subTest(clock=clock):
                 b = self.box()
                 b.put("clock", "2114")
@@ -398,14 +400,15 @@ class Watch(Case):
         self.assertEqual(b.state("last-deployed-sha"), b.old)
 
     def test_database_or_legal_change_is_never_rolled_back(self):
-        for path in ("prisma/schema.prisma", "supabase/migrations/1.sql", "scripts/x-ddl.mjs", "scripts/sql/y.sql", "src/lib/compliance/legal-amendment.ts"):
+        for path in ("prisma/schema.prisma", "supabase/migrations/1.sql", "scripts/x-ddl.mjs", "scripts/sql/y.sql", "src/lib/compliance/legal-amendment.ts",
+                     "src/app/api/cron/licence-holds/route.ts", "src/app/[lang]/terms/page.tsx"):
             with self.subTest(path=path):
                 b = self.box(change=path)
                 self.assertEqual(b.deploy(SCHEMA_OK=b.sha), 0, b.out)   # the real one: it decides what a database change is
                 (b.dir / "opt/eno/deploy-auto-rollback").write_text("on")
                 self.assertEqual(self.spike(b), 1, b.out)
                 self.assertFalse(b.rolled_back())
-                self.assertIn("legal rules" if "legal" in path else "database change", b.mail()[0][1])
+                self.assertIn("legal rules" if path.startswith("src/") else "database change", b.mail()[0][1])
 
     def test_restart_loop(self):
         for later in ("running 3", "restarting 1"):   # up between two crashes, and caught while down
@@ -450,6 +453,23 @@ class Watch(Case):
         self.assertFalse(b.rolled_back())
         self.assertIn("another deploy is running", b.mail()[0][1])
 
+    def test_a_later_deploy_that_stopped_leaves_no_older_version(self):
+        b = self.deployed()
+        b.put("health", "503")
+        b.put("prev-image", "sha256:0123456789abcdef\n")   # what pin_prev left: the version being watched
+        self.assertEqual(b.watch(), 1, b.out)
+        self.assertFalse(b.rolled_back())
+        self.assertIn("is not on the server", b.mail()[0][1])
+
+    def test_a_short_baseline_only_reports(self):
+        b = self.box()
+        b.put("container", f"c1 running 0 {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 120))}\n")
+        b.after_deploy()
+        (b.dir / "opt/eno/deploy-auto-rollback").write_text("on")
+        self.assertEqual(self.spike(b), 1, b.out)
+        self.assertFalse(b.rolled_back())
+        self.assertIn("too short to compare", b.mail()[0][1])
+
     def test_an_old_baseline_does_not_stand_in(self):
         b = self.deployed()
         f = b.dir / "run/eno-deploy-watch/baseline.json"
@@ -467,8 +487,8 @@ class Watch(Case):
         self.assertFalse(b.rolled_back())
 
     def test_a_newer_deploy_ends_it(self):
-        for name, text in (("last-deployed-sha", "f" * 40), ("deploy-incomplete", "")):
-            b = self.deployed()
+        for name, text, setting in (("last-deployed-sha", "f" * 40, "on"), ("deploy-incomplete", "", None), ("last-deployed-sha", "f" * 40, None)):
+            b = self.deployed(setting=setting)
             b.put("health", "503")
             (b.dir / "opt/eno" / name).write_text(text)
             self.assertEqual(b.watch(), 0, b.out)

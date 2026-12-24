@@ -709,7 +709,9 @@ crawl_window 2115 || exit 1
 # What the older version must not come back over by itself: the watch then only reports.
 changed(){ local f; f=$(git diff --name-only "$LAST" HEAD -- "$@" 2>/dev/null) || return 0; [ -n "$f" ]; }   # unreadable = changed
 KEEP=""
-changed src/lib/compliance && KEEP="a change to legal rules or dates"
+# Broad on purpose: a needless email costs less than legal text or a licence rule going back unseen.
+changed src/lib/compliance src/generated/vi-overrides.ts '*licen[cs]e*' '*visa*' '*itinerary*' '*edition*' '*taxonomy*' '*sitemap*' '*feed*' \
+  '*/terms/*' '*/regulations/*' '*/returns/*' '*/prohibited/*' '*/privacy/*' '*/legal/*' && KEEP="a change to legal rules or dates"
 changed prisma supabase '*-ddl.*' '*.sql' '*migration*' '*migrate*' && KEEP="a database change"
 /usr/bin/python3 -I -B "$GATES/eno-deploy-watch.py" baseline || warn "no numbers from before the deploy: the watch after it can only report"
 
@@ -1001,7 +1003,7 @@ esac
 # eno.forum is Reach and storage-tombstones / visa-retention run on eno.vn, so no services image is built to check.
 # The pipefail here-string rule it taught, src/lib/deploy-script.test.ts, still holds for every grep -q in this file.)
 
-crawl_window 2130 || { untag_bad; exit 1; }   # a slow build: nothing is swapped yet
+crawl_window 2125 || { untag_bad; exit 1; }   # a slow build: nothing is swapped yet
 
 say "6b. publish static from disk — old builds stay servable (speed plan item 2)"
 # ⛔ BEFORE THE SWAP, AFTER EVERY EDITION GATE ABOVE. A build that failed step 6 never reaches disk, and once the

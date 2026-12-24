@@ -41,7 +41,7 @@ INCOMPLETE = "/opt/eno/deploy-incomplete"
 DEPLOY = "/opt/eno/app/infra/vn-node/eno-deploy.sh"
 JOB_WATCH = ("/opt/eno/bin/eno-job-watch.py", "/opt/eno/app/infra/vn-node/job-watch/eno-job-watch.py")
 
-BASE_S = 3600
+BASE_S, ENOUGH_S = 3600, 600
 RECENT_S = 300
 FACTOR = 5
 MINUTES = 3
@@ -164,7 +164,7 @@ def too_many_errors(base, times, seconds):
     return len(times) >= MIN_ERRORS and len(times) / seconds >= FACTOR * before and spread(times) >= MINUTES
 
 
-def why_not_roll_back(kind, base, keep, setting_on, busy):
+def why_not_roll_back(kind, base, keep, setting_on, busy, older):
     """Every reason against an automatic rollback; an empty list allows it."""
     out = []
     if not setting_on:
@@ -173,6 +173,8 @@ def why_not_roll_back(kind, base, keep, setting_on, busy):
         out.append(f"this deploy came with {keep}, so going back to the older version needs a decision")
     if busy:
         out.append("another deploy is running right now")
+    if not older:
+        out.append("the version from before this deploy is not on the server, or that could not be read (a later deploy that began and stopped replaces it)")
     if not base:
         out.append("there are no numbers from before the deploy to compare with")
     elif kind == "health" and not base["healthy"]:
@@ -181,6 +183,8 @@ def why_not_roll_back(kind, base, keep, setting_on, busy):
         out.append("the app was already restarting before the deploy")
     elif (kind == "5xx" and base["total"] is None) or (kind == "errors" and base["errors"] is None):
         out.append("this number could not be read before the deploy")
+    elif kind in ("5xx", "errors") and base["seconds"] < ENOUGH_S:
+        out.append("the app had started less than ten minutes before the deploy, too short to compare with")
     return out
 
 
@@ -274,6 +278,14 @@ def deploy_running():
     return False
 
 
+def older_kept():
+    """Is :prev another image than the one serving? eno-deploy.sh pins it from the running container before every build, so a
+    deploy that began after this one and stopped before its swap leaves :prev = the version being watched."""
+    a, prev, _ = run("docker", "image", "inspect", "-f", "{{.Id}}", "eno-vn:prev")
+    b, now, _ = run("docker", "inspect", "-f", "{{.Image}}", CONTAINER)
+    return a == 0 and b == 0 and bool(prev.strip()) and prev.strip() != now.strip()
+
+
 def regression(first, base, start, now, state):
     """(kind, what happened) or None."""
     state["sick"] = 0 if healthy() else state["sick"] + 1
@@ -347,7 +359,7 @@ def watch(a):
 
     kind, what = found
     print(f"deploy-watch: REGRESSION ({kind}): {what}", flush=True)
-    against = why_not_roll_back(kind, base, a.keep, read(SETTING) == "on", deploy_running())
+    against = why_not_roll_back(kind, base, a.keep, read(SETTING) == "on", deploy_running(), older_kept())
     code = None if against else roll_back(a.sha)
     if code == 3:
         print("deploy-watch: another deploy took over; stopping")

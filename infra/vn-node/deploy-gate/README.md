@@ -7,7 +7,7 @@ Both are called by `../eno-deploy.sh` from the checkout. Nothing to install, no 
 | Gate | Refuses when | What to do |
 |---|---|---|
 | CI | the `CI` run of the push of exactly this commit to main is red, missing, still running after 15 minutes, or GitHub cannot be read | the message says it |
-| Nightly crawl | 21:15–22:00 UTC (04:15–05:00 in Vietnam): `affiliate-crawl` starts 21:31 and a swap cuts it; asked again after the build, from 21:30 | deploy after 05:00 |
+| Nightly crawl | 21:15–22:00 UTC (04:15–05:00 in Vietnam): `affiliate-crawl` starts 21:31 and a swap cuts it; asked again after the build, from 21:25 | deploy after 05:00 |
 
 Emergency: `eno-deploy.sh --override-gates="why"`. It needs a reason, does not wait for CI, and is written to
 `/opt/eno/deploy-overrides.log` (time, commit, gate, reason). It skips these two gates and no other check. `--rollback` never meets them.
@@ -25,7 +25,9 @@ rm /opt/eno/deploy-auto-rollback            # off: email only
 ```
 
 Even when on, it only emails if the deploy changed the database (`prisma/`, `supabase/`, any `-ddl`, `.sql` or migration file) or legal
-rules and dates (`src/lib/compliance/`), if another deploy is running, or if the baseline is missing or already had the same fault.
+rules, dates or pages (the list is in step 2c), if another deploy is running, if a later deploy began and stopped (`eno-vn:prev` is then
+the bad version itself), or if the baseline is missing, already had the same fault, or (5xx and error lines) covers less than ten minutes.
+The legal list goes by file name: a legal fix in a file with an ordinary name is not recognised.
 It cannot tell a bad release from an outage somewhere else that starts in the same 15 minutes.
 
 - What it saw: `journalctl -u eno-deploy-watch`. Stop it: `systemctl stop eno-deploy-watch`.
