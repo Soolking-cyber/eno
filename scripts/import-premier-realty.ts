@@ -195,6 +195,9 @@ async function main() {
       update.push({ t, r, data })
     }
     for (const x of held) console.log(`  HELD     ${x}`)
+    // A held home that is already live keeps its old price and text: said, or a price change in the sheet looks done.
+    const ready = new Set(todo.map((t) => t.row.externalId))
+    for (const r of rows) if (r.status === 'active' && named.has(r.externalId!) && !ready.has(r.externalId!)) console.log(`  ⚠️ held above but LIVE with its old price and text: ${r.id}  ${r.title}`)
     // A page that did not load could be any of the live homes, so nothing is called missing until every row has its page.
     if (unread) console.log(`  ${unread} row(s) without a readable page: not checked which live homes the file leaves out — run read again`)
     else for (const r of rows) if (r.status === 'active' && !named.has(r.externalId!)) console.log(`  not in this file, still live: ${r.id}  ${r.title}`)
@@ -224,6 +227,7 @@ async function main() {
     const newIds: string[] = [], changedIds: string[] = []
     try {
       // The file's first row is posted last, so the shop shows the homes in the agency's own order.
+      const base = Date.now()
       for (const [i, t] of create.entries()) {
         const urls: string[] = []
         for (const [n, path] of t.photos.entries()) {
@@ -234,7 +238,7 @@ async function main() {
         }
         const distinct = [...new Set(urls)]
         if (distinct.length < FLOOR) { failed++; console.warn(`  ⛔ ${t.code}: only ${distinct.length} photos hosted, not created`); continue }
-        const postedAt = new Date(Date.now() - i * 60_000)
+        const postedAt = new Date(base - i * 60_000)
         recordDurably(J, JSON.stringify({ planned: t.row.externalId }))
         const made = await db.listing.create({
           data: {
@@ -260,8 +264,8 @@ async function main() {
         console.log(`  updated  ${r.id}  ${t.row.title}`)
       }
     } finally {
+      if (APPLY) await enqueuePhotoChecks(db, newIds) // never throws, so the refresh below always runs
       if (changedIds.length) console.log(`  pages refreshed: ${await tombstonePdps(db, changedIds)}`)
-      if (newIds.length) await enqueuePhotoChecks(db, newIds)
     }
     await db.seller.updateMany({ where: { id: seller!.id, location: null }, data: { location: PREMIER.address } })
     const logo = join(RESEARCH, 'raw', 'logo', 'avatar.png')
