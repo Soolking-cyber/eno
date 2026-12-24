@@ -20,6 +20,11 @@ import { whenVisitorEngaged } from '@/lib/visitor-engaged'
 import { releaseVelocity, rubberBand, SWIPE_FLICK_MIN_PX, SWIPE_FLICK_VELOCITY } from '@/hooks/use-swipe-dismiss'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 
+/** The rental mosaic's row by its count: every row about as tall as four 5:4 tiles across. */
+const MOSAIC_COLS: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' }
+const MOSAIC_TILE: Record<number, string> = { 2: 'aspect-[5/2]', 3: 'aspect-[5/3]', 4: 'aspect-[5/4]' }
+const MOSAIC_SIZES: Record<number, string> = { 2: '(max-width:1024px) 25vw, 30vw', 3: '(max-width:1024px) 17vw, 20vw', 4: '(max-width:1024px) 13vw, 15vw' }
+
 type Props = {
   /** 'mobile'/'desktop' render just that branch (dual-mount pages); 'auto' = both, CSS-split. */
   variant?: 'auto' | 'mobile' | 'desktop'
@@ -43,6 +48,14 @@ type Props = {
    * compete), and the cover video, its eager overlay and its no-`poster` rule are exactly as they were.
    */
   sheet?: boolean
+  /**
+   * ⛔ FIVE PHOTOS AT ONCE ON A HOME TO RENT, ON A COMPUTER (owner-approved 2026-12-24, hub question 75; blind score 7.2 → 8.2).
+   * Passed on the DESKTOP mount of a rental sheet only. One wide photo and a row of up to four under it, every one FILLED
+   * (`object-cover`): it reverses there "full-width square, nothing is cropped" (owner 2026-07-23, P-GALLERY-DESKTOP 2026-09-30),
+   * as `sheet` did on a phone; a click opens the lightbox, which shows the photo whole. A listing with one or two photos keeps
+   * the framed gallery. With a video the wide place is the video's, and "All n photos" opens the first photo.
+   */
+  mosaic?: boolean
   /**
    * ⛔ THE GOODS SHEET'S PHOTO, ON A PHONE (owner-approved 2026-11-14, cook r06 "item": "after this cook round build all best
    * options and deploy"; src/lib/goods-sheet.ts). Passed on the MOBILE mount of a goods or vehicle listing only. Each photo is
@@ -316,7 +329,8 @@ export function isShowing(el: HTMLImageElement, img: string): boolean {
 function BlurFillImage({ img, alt, sizes, mock, priority, eager, cover = false, plain = false }: {
   img: string; alt: string; sizes: string; mock?: boolean; priority?: boolean; eager?: boolean
   /** The rental sheet (ListingGallery `sheet`): the photo fills the frame — only the sharp layer renders. */
-  cover?: boolean
+  /** `'flush'`: filled, with no sheet edge over its bottom (the computer's rental mosaic), so the mark keeps its own corner. */
+  cover?: boolean | 'flush'
   /** The goods sheet (ListingGallery `plain`): the whole photo on the frame's own white — only the sharp layer renders. */
   plain?: boolean
 }) {
@@ -406,7 +420,7 @@ function BlurFillImage({ img, alt, sizes, mock, priority, eager, cover = false, 
       />
       {/* Both phone sheets lay a 16px white edge over the photo's bottom: the mark rides above it — 28px up on the rental
           sheet (the counter's line; the counter moved to the centre for it), 16px up on the goods sheet's whole photo. */}
-      {failedSrc !== img && <ImageMark src={img} fit={cover ? 'cover' : 'contain'} className={cover ? 'bottom-7' : plain ? '-translate-y-4' : undefined} />}
+      {failedSrc !== img && <ImageMark src={img} fit={cover ? 'cover' : 'contain'} className={cover === true ? 'bottom-7' : plain ? '-translate-y-4' : undefined} />}
       <span className="img-watermark" aria-hidden />
     </>
   )
@@ -415,7 +429,7 @@ function BlurFillImage({ img, alt, sizes, mock, priority, eager, cover = false, 
 /** Photo gallery: full-width swipe carousel on mobile (buyers judge condition
  *  from photos — 45%-wide mosaic tiles were too small on a phone), Airbnb-style
  *  mosaic ≥md, and a full-screen lightbox with swipe nav + double-tap zoom. */
-export function ListingGallery({ images, title, video, showAllLabel = 'Show all photos', variant = 'auto', sheet = false, plain = false }: Props) {
+export function ListingGallery({ images, title, video, showAllLabel = 'Show all photos', variant = 'auto', sheet = false, plain = false, mosaic = false }: Props) {
   // The lightbox chrome (Close/Previous/Next) and the video thumb are icon-only, so their
   // aria-label IS their whole accessible name — it has to follow the viewer's language.
   // eslint's i18n rule is configured with ignoreProps:true / noAttributeStrings:false and
@@ -428,6 +442,8 @@ export function ListingGallery({ images, title, video, showAllLabel = 'Show all 
     : fillBilingual(tr('{title} — photo {n}', '{title} — ảnh {n}'), '{title} — photo {n}', { title, n: String(n) })
   const hasVideo = !!video && images.length > 0
   const mediaCount = images.length + (hasVideo ? 1 : 0)
+  // The computer's rental mosaic (`mosaic`): the photos under the wide one — 2 to 4; with fewer the gallery is the framed one.
+  const tiles = mosaic && variant !== 'mobile' && images.length >= 3 ? images.slice(1, 5) : []
   const [open, setOpen] = useState(false)
   /**
    * ⛔ THE LIGHTBOX HAD AN ENTRANCE AND NO EXIT, WHICH IS THE MOST JARRING THING ON THE PAGE. A
@@ -799,6 +815,32 @@ export function ListingGallery({ images, title, video, showAllLabel = 'Show all 
               also re-seats the page's Share/Save overlay (absolute right-3 top-3 on the
               WRAPPER) onto the image's own corner — the centered cap left them floating
               beside the hero. */}
+          {tiles.length > 0 ? (
+          <div data-protected data-mosaic="" className="hidden w-full overflow-hidden rounded-2xl md:block">
+            {/* The cap keeps the row of photos under it on a short window, as the square frame's does (P-GALLERY-DESKTOP, below). */}
+            <div className="relative aspect-[8/5] max-h-[max(20rem,calc(100dvh-26rem))] w-full overflow-hidden bg-tint">
+              {hasVideo ? (
+                <GalleryVideo src={video!} poster={images[0]} alt={photoAlt(1)} className="rounded-none" />
+              ) : (
+                <Button variant="bare" size="none" onClick={() => openAt(0)} className="relative block h-full w-full overflow-hidden rounded-none cursor-pointer active:scale-100">
+                  <BlurFillImage img={images[0]} alt={photoAlt(1)} sizes="(max-width:1024px) 100vw, 60vw" mock={isMockImageUrl(images[0])} eager cover="flush" />
+                </Button>
+              )}
+            </div>
+            <div className={cn('relative mt-2 grid gap-2', MOSAIC_COLS[tiles.length])}>
+              {tiles.map((img, i) => (
+                <Button key={i} variant="bare" size="none" onClick={() => openAt(i + 1)} className={cn('relative block w-full overflow-hidden rounded-none bg-tint cursor-pointer active:scale-100', MOSAIC_TILE[tiles.length])}>
+                  {/* The gallery's own photo, so a tile carries the eno.vn mark and a photo that fails takes its mark with it. */}
+                  <BlurFillImage img={img} alt={photoAlt(i + 2, images.length)} sizes={MOSAIC_SIZES[tiles.length]} mock={isMockImageUrl(img)} cover="flush" />
+                </Button>
+              ))}
+              <Button variant="bare" size="none" onClick={() => openAt(0)} /* Below lg a tile is narrower than the label: there it sits bottom-centre on the wide photo, the framed gallery's place. */
+                className="absolute bottom-2 right-2 max-lg:-top-12 max-lg:right-auto max-lg:bottom-auto max-lg:left-1/2 max-lg:-translate-x-1/2 flex min-h-8 items-center rounded-full bg-plate-fill px-3 text-t-meta font-semibold text-on-plate shadow-plate cursor-pointer active:scale-100">
+                {fillBilingual(tr('All {n} photos', 'Tất cả {n} ảnh'), 'All {n} photos', { n: String(images.length) })}
+              </Button>
+            </div>
+          </div>
+          ) : (
           <div data-protected className="hidden w-full md:block">
             {/* ⚠️ CAPPED AT max(24rem, 100dvh − 19rem) (owner, 2026-09-30, P-GALLERY-DESKTOP). A full-width
                 square in the col-7 column was ~720px tall at 1440x900, so the thumbnail rail and the
@@ -890,6 +932,7 @@ export function ListingGallery({ images, title, video, showAllLabel = 'Show all 
               )}
             </Carousel>
           </div>
+          )}
           </>)}
         </>
       )}

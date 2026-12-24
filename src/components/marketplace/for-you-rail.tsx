@@ -33,7 +33,7 @@ const FILTER_KEYS = ['category', 'q', 'brand', 'subcategory', 'type', 'district'
 export const locateFromRail = (l: SerializedListingCard) => { window.dispatchEvent(new CustomEvent('eno:locate', { detail: { id: l.id, listing: l } })) }
 
 /** ⚠️ MEMO: the explorer above re-renders on its own state, and each pass re-rendered these cards in full (speed audit, 2026-11-03). */
-export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, look = 'rail', lead = false, lcpMedia, liveMedia, goods = false, forYou = false }: {
+export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, look = 'rail', lead = false, lcpMedia, liveMedia, goods = false, forYou = false, sectionClassName }: {
   initial?: SerializedListingCard[]
   /** The separate "For you" rail (see the header): unseeded, drawn only once a history-ranked answer exists. */
   forYou?: boolean
@@ -67,6 +67,7 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
    * `look`). From sm, and without it, the rail as before.
    */
   goods?: boolean
+  sectionClassName?: string
 }) {
   const { tr } = useLanguage()
   const router = useRouter()
@@ -159,6 +160,8 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
       icon={forYou ? Sparkles : TrendingUp}
       title={forYou ? tr('For you', 'Dành cho bạn') : tr('Trending now', 'Đang thịnh hành')}
       look={look}
+      plain={!recovery}
+      sectionClassName={sectionClassName}
       lead={lead}
       watch={listings?.length ?? 0}
       phoneGrid={goods ? 'goods' : undefined}

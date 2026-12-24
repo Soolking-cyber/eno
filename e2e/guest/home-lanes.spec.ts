@@ -5,7 +5,7 @@ import { test, expect, waitForHydrated } from '../helpers'
  * `data-home-lanes` block). On a phone the undirected home reads category tiles → lanes → toolbar → Recommended → grid; a
  * lane is a 22/28 heading over a rail of same-size 220px square cards, 12 apart, the first on the 12px text edge and the
  * second peeking. A directed cold link never lays the lanes out (the pre-paint mark, explorer-url.ts LANES_OFF_ATTR), and a
- * sort keeps them. From `sm`, since 2026-12-24 (hub question 69), Trending and three product rows of the same block open the page
+ * sort keeps them. From `sm`, since 2026-12-24 (hub question 69), three product rows of the same block and then Trending open the page
  * too, four cards across; the rest of it is a phone's, its shelves under the feed. GET only.
  * Build 8 (owner-approved 2026-11-15, cook r08 home): the search pill and the category pills stay pinned while the lanes scroll.
  * Branches on the project's viewport: guest-mobile (Pixel 5, 393 px) and guest-desktop (1280 px).
@@ -36,21 +36,25 @@ test.describe('Guest · home lanes', () => {
       await expect(page.locator('[data-home-lanes-phone]')).toBeHidden()
       const desk = await page.evaluate(() => {
         const shown = [...document.querySelectorAll('[data-home-lanes] > section')].filter((s) => s.getClientRects().length > 0)
+          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
         const bottom = document.querySelector('[data-home-lanes]')!.getBoundingClientRect().bottom
         return {
           rows: shown.length,
           first: shown[0]?.querySelector('h2')?.textContent?.trim(),
+          last: shown.at(-1)?.querySelector('h2')?.textContent?.trim(),
           aboveToolbar: bottom <= document.getElementById('explorer-toolbar')!.getBoundingClientRect().top,
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
         }
       })
       expect(desk.rows).toBeGreaterThanOrEqual(2)
       expect(desk.rows).toBeLessThanOrEqual(4)
-      expect(desk.first).toBe('Trending now')
+      // Trending is drawn below the product rows there (hub question 74); a phone keeps it first.
+      expect(desk.last).toBe('Trending now')
+      expect(desk.first).not.toBe('Trending now')
       expect(desk.aboveToolbar).toBe(true)
       expect(desk.overflow).toBe(false)
       // The whole first row is cards, not placeholders, without a touch (shelf.tsx useLaneHead).
-      await expect(page.locator('[data-home-lanes] > section').first().locator('[data-shelf-items] > [data-sid]').nth(3)).toBeVisible()
+      await expect(page.locator('[data-home-lanes] > section').nth(1).locator('[data-sid]').nth(3)).toBeVisible()
       return
     }
     await expect(lanes).toBeVisible()

@@ -37,7 +37,7 @@ const SLUG = 'best-value-phones-vietnam'
  */
 export async function generateMetadata({ params }: PhoneGuideRouteProps): Promise<Metadata> {
   const folder = phoneGuideFolder((await params).lang, SLUG)
-  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG)
+  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG, { searchTitle: 'Best-value phones in Vietnam: mid-range or flagship?' })
 }
 
 export default async function BestValuePhonesVietnamPage({ params }: PhoneGuideRouteProps) {

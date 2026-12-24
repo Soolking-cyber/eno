@@ -114,9 +114,14 @@ describe('CategoryLane — the phone lane look and its gate', () => {
 
   // ⛔ Build 7 (owner-approved 2026-11-15, cook r07 home): a phone lane has no swipe beam, holds each card at its own height, puts
   // its heading 8px over the cards, and the lead lane's heading is the display line. The rail look keeps its beam everywhere.
-  it('build 7: no beam on a phone lane, cards at their own height; build 8: 16px under the heading; the lead heading is the display line', () => {
+  it('no beam and no heading icon at any width (hub question 74), cards at their own height; build 8: 16px under the heading; the lead heading is the display line', () => {
     const html = renderToString(<CategoryLane cat={lane.cat} listings={lane.items} onCategory={() => {}} look="lane" initialShow />)
-    expect(html).toMatch(/class="rail-beam pointer-events-none max-sm:hidden"/)
+    for (const look of ['lane', 'rail'] as const) {
+      const host = document.createElement('div')
+      host.innerHTML = renderToString(<CategoryLane cat={lane.cat} listings={lane.items} onCategory={() => {}} look={look} initialShow />)
+      expect(host.querySelector('.rail-beam')).toBeNull()
+      expect(host.querySelector('h2 svg, h2 [aria-hidden]')).toBeNull()
+    }
     expect(html).toContain('max-sm:items-start')
     expect(html).toMatch(/class="mb-3 [^"]*max-sm:mb-4 max-sm:min-h-8[^"]*"/)
     expect(html).not.toContain('max-sm:text-t-display')
@@ -124,7 +129,6 @@ describe('CategoryLane — the phone lane look and its gate', () => {
     expect(lead).toContain('max-sm:text-t-display')
     expect(lead).not.toContain('max-sm:text-t-h2')
     const railHtml = renderToString(<CategoryLane cat={lane.cat} listings={lane.items} onCategory={() => {}} lead initialShow />)
-    expect(railHtml).toMatch(/class="rail-beam pointer-events-none"/)
     expect(railHtml).not.toContain('max-sm:text-t-display')
   })
 

@@ -117,6 +117,7 @@ export const BusinessRail = memo(function BusinessRail({ initial, look = 'rail' 
   return (
     <Shelf
       icon={Award}
+      plain
       title={tr('Outstanding businesses', 'Doanh nghiệp nổi bật')}
       watch={missing ? -1 : listings?.length ?? 0}
       look={look}

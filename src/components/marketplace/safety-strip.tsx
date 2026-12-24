@@ -14,7 +14,7 @@ const LICENSED_VEHICLE_HIRE = ['car-rental', 'motorbike-rental']
 // #1 marketplace scam, so the warning must be read BEFORE the buyer contacts the
 // seller, not buried in the footer note. Copy is category-aware: vehicles get the
 // papers/chassis check, property & rentals get the visit-before-deposit rule.
-export function SafetyStrip({ categorySlug, subcategorySlug = null, action, protections, className, variant, job = false, quiet = false, flow = false }: { categorySlug: string; /** A job listing, whatever its category: the PDP's bottom note left every listingType 'job', so the ID line keys on the same fact (2026-11-06 review). */ job?: boolean; /**
+export function SafetyStrip({ categorySlug, subcategorySlug = null, action, protections, className, variant, job = false, quiet = false, flow = false, homeRental = false }: { categorySlug: string; /** A job listing, whatever its category: the PDP's bottom note left every listingType 'job', so the ID line keys on the same fact (2026-11-06 review). */ job?: boolean; /**
    * The listing's subcategory. Only VEHICLE HIRE inside `rentals` reads it (2026-10-01): a car or a
    * motorbike is not a home, so the housing lines ("meet the landlord or agent", "hold a place") are
    * swapped for vehicle ones, and a car or motorbike adds the driving-licence line. And Vehicles › Parts
@@ -45,7 +45,11 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
    * 28px in (14/20 in body ink, 8px apart, every word), and the two link rows hang back out to the edge under the shield:
    * "Reports & disputes ›" (ProtectionsRow, the accent link the guide is) and the guide / Report / Block row, flush with no
    * line over it — each still its own 44px line, wrapping rather than cutting a word. Every class is `max-md:`.
-   */ flow?: boolean }) {
+   */ flow?: boolean; /**
+   * ⛔ A HOME TO RENT, FROM md (owner-approved 2026-12-24, hub question 75): one short line with the guide as its link, then Report /
+   * Block, as a goods listing has at every width (`oneLine`). A phone keeps the long line, the disputes row and the guide link.
+   * Never on a listing that links out (`variant`): its own line stands at every width.
+   */ homeRental?: boolean }) {
   const { tr } = useLanguage()
   // Vehicle hire inside the one rentals category (taxonomy.ts: vehicle hire is the tail of its list).
   const vehicleHire = categorySlug === 'rentals' && !!subcategorySlug && VEHICLE_RENTAL_SUBCATS.includes(subcategorySlug)
@@ -65,6 +69,7 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
    * fee-to-get-hired scam), and a service (the e-Visa and legal aisles among them) keeps its long line and the disputes row.
    */
   const oneLine = safetyOneLine(categorySlug, subcategorySlug, job, !!variant)
+  const deskShort = homeRental && !variant && ownLine === 'housing'
 
   // ⚠️ "partner tickets" IS WRONG ON A PHONE. The affiliate line was written for VinWonders and
   // then inherited by an imported electronics catalogue, where it told a reader buying a laptop
@@ -216,7 +221,16 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
         {/* Ink and weight, not amber (2026-11-06; see the note on the container): `font-semibold` in the darkest ink, over
             the quiet lines below it, is what makes it the warning. */}
         {/* `quiet` (the rental sheet, below md): regular, body ink — still first, still the whole sentence. */}
-        <p className={cn('font-semibold text-foreground', quiet && 'max-md:font-normal max-md:text-body max-md:text-pretty')}>
+        {deskShort && (
+          <p className="font-semibold text-foreground max-md:hidden">
+            {tr("Visit in person and check the owner's papers. Never pay a deposit through a link.", 'Hãy đến xem tận nơi và kiểm tra giấy tờ của chủ sở hữu. Đừng bao giờ đặt cọc qua đường link.')}{' '}
+            <Link href="/safety" className="relative tap-44 inline-flex items-center font-semibold text-accent-foreground hover:underline active:opacity-60">
+              {tr('How renting safely works', 'Cách thuê nhà an toàn')}
+              <ChevronRight aria-hidden className="size-4 shrink-0" />
+            </Link>
+          </p>
+        )}
+        <p className={cn('font-semibold text-foreground', quiet && 'max-md:font-normal max-md:text-body max-md:text-pretty', deskShort && 'md:hidden')}>
           {line}
           {/* `oneLine`: the guide, as the sentence's own link — the one accent on the line. `relative tap-44`: the 44px hit area
               the separate guide link had (`tap-44` needs its host positioned, globals.css). */}
@@ -271,7 +285,7 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
             it", which is the sentence the two boxes were circling separately. */}
         {/* `flow`: the row hangs out to the 12px edge under the shield (its 20px + the 8px gap), flush on the actions row. */}
         {/* `oneLine`: no reports-and-disputes row (the guide link above covers it). */}
-        {oneLine ? null : flow && protections ? <div className="max-md:-ml-7 max-md:mb-0">{protections}</div> : protections}
+        {oneLine ? null : flow && protections ? <div className="max-md:-ml-7 max-md:mb-0">{protections}</div> : deskShort && protections ? <div className="md:hidden">{protections}</div> : protections}
         {/* Guide link left, Report right (user-picked 2026-07-14) — the old
             standalone tips|report footer was a duplicate of this same link. */}
         {/* Guide left, Report right (user-picked 2026-07-14). `-mb-1` pulls the row back into
@@ -288,7 +302,7 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
         <div className={cn('-mb-1 mt-0.5 flex items-center justify-between gap-3', quiet && 'max-md:m-0 max-md:min-h-11 max-md:flex-wrap max-md:gap-x-2 max-md:gap-y-0 max-md:border-t max-md:border-line-strong', flow && 'max-md:-ml-7 max-md:border-t-0')}>
           {/* `oneLine`: the guide is the warning's own link (above), so this row is Report / Block alone. */}
           {!oneLine && (
-          <Link href="/safety" className={cn('relative tap-44 font-semibold text-accent-foreground hover:underline active:opacity-60', quiet && 'max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:whitespace-nowrap max-md:font-bold')}>
+          <Link href="/safety" className={cn('relative tap-44 font-semibold text-accent-foreground hover:underline active:opacity-60', deskShort && 'md:hidden', quiet && 'max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:whitespace-nowrap max-md:font-bold')}>
             {/* Nothing is TRADED on a job post, so its link is the safety page by a plain name — on a linked job too
                 (2026-11-06 audit: the `affiliate-job` strip still read "Safe trading guide"). "Safety tips", not "Safety guide":
                 a teach guide's text links "safety guide" to is-ho-chi-minh-city-safe (Seobility crawl 5: one anchor, two pages). */}

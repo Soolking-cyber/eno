@@ -7,7 +7,11 @@ import { compactVndRange } from '@/lib/vnd'
  * fails if the guide stops saying it), in the compact form the price pages use.
  */
 export const SEARCH_TITLE: Readonly<Record<string, { text: string; figure: string; description?: string; says?: readonly string[] }>> = {
-  'english-teacher-salary-in-vietnam': { text: `English Teacher Salary in Vietnam: ${compactVndRange(35_000_000, 52_000_000)} a Month`, figure: '{{vnd:35000000-52000000}}' },
+  'english-teacher-salary-in-vietnam': { text: `English Teacher Salary in Vietnam: ${compactVndRange(35_000_000, 52_000_000)} a Month`, figure: '{{vnd:35000000-52000000}}',
+    // The answer first in the result (owner, 2026-12-24, hub question 76); each figure is the guide's own.
+    description: `Most new teachers are offered ${compactVndRange(430_000, 560_000)} an hour, about ${compactVndRange(35_000_000, 52_000_000)} a month full-time before tax. Pay by type of school, and what you keep.`,
+    says: ['{{vnd:430000-560000}}'],
+  },
   // 2,751 views and 47 clicks in the 28 days to 2026-12-18 (owner, 2026-12-20): most visible searches ask about a passport, an age or no degree.
   'requirements-to-teach-english-in-vietnam': {
     text: 'Requirements to teach English in Vietnam: degree, age, TEFL',

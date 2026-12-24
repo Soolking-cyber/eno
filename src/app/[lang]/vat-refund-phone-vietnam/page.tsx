@@ -45,7 +45,7 @@ const SLUG = 'vat-refund-phone-vietnam'
  */
 export async function generateMetadata({ params }: PhoneGuideRouteProps): Promise<Metadata> {
   const folder = phoneGuideFolder((await params).lang, SLUG)
-  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG)
+  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG, { searchTitle: 'VAT refund on a phone in Vietnam: who can claim it' })
 }
 
 export default async function VatRefundPhoneVietnamPage({ params }: PhoneGuideRouteProps) {

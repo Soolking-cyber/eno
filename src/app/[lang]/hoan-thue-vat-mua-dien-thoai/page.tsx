@@ -32,7 +32,7 @@ import { PhoneGuidePage, phoneGuideMetadata } from '@/components/marketplace/pho
 
 const SLUG = 'hoan-thue-vat-mua-dien-thoai'
 
-export const metadata: Metadata = phoneGuideMetadata(SLUG)
+export const metadata: Metadata = phoneGuideMetadata(SLUG, { searchTitle: 'Hoàn thuế VAT mua điện thoại: ai được hoàn?' })
 
 export default function HoanThueVatMuaDienThoaiPage() {
   return <PhoneGuidePage slug={SLUG} />

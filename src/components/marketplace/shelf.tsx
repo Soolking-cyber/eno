@@ -437,6 +437,7 @@ export function Shelf({
   onShown,
   sectionRef,
   phoneGrid = false,
+  plain = false,
   children,
 }: {
   title: React.ReactNode
@@ -472,6 +473,12 @@ export function Shelf({
   headCards?: number
   /** Told once the cards are due (the gate open; at once without `deferCards`): a rail whose cards come later asks for them then. */
   onShown?: () => void
+  /**
+   * ⛔ THE HOME PAGE'S HEADINGS ARE PLAIN AT EVERY WIDTH (owner-approved 2026-12-24, hub question 74): no icon beside the title and
+   * no beam over the cards. It takes to a computer what a phone lane already did (LANE_ICON_HIDE, RAIL_BEAM_LANE), and reverses
+   * there, on the home page only, the beam above every carousel (owner, 2026-08-27); the ← / → arrows stay the cue.
+   */
+  plain?: boolean
   /** The rail's `<section>`, for a caller that watches where it is (useLostPlace). */
   sectionRef?: Ref<HTMLElement>
   /**
@@ -531,7 +538,7 @@ export function Shelf({
       <div className={lane ? LANE_HEADER_ROW : SECTION_HEADER_ROW}>
         <div className="flex min-w-0 items-center gap-2">
           {/* The lead lane (Trending) opens a computer's page, and its glyph is in the core sprite every page loads: in the HTML. */}
-          {Icon && (lane && lead
+          {Icon && !plain && (lane && lead
             ? <Icon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} />
             : (lane || phoneGrid === 'goods')
             ? <SmUpIcon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} draw={() => <Icon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} />} />
@@ -547,7 +554,7 @@ export function Shelf({
       {/* ONE tree position for the rail, rows or not, so the scroller never remounts under useScrollArrows when `phoneRows`
           comes or goes (review, batch 67). A plain block box without them: the layout is the one it always was. */}
       <div className={phoneRows ? 'max-sm:hidden' : phoneGrid ? 'max-sm:[&_.rail-beam]:hidden' : undefined}>
-        <RailBeam scrollerRef={scrollerRef} canRight={canRight} seedItems={deferCards ?? Children.count(children)} className={lane ? RAIL_BEAM_LANE : undefined} />
+        {!plain && <RailBeam scrollerRef={scrollerRef} canRight={canRight} seedItems={deferCards ?? Children.count(children)} className={lane ? RAIL_BEAM_LANE : undefined} />}
         <div className="relative">
           <div ref={scrollerRef} data-shelf-items="" className={lane ? LANE_SCROLLER : phoneGrid ? `${RAIL_SCROLLER} ${phoneGrid === 'goods' ? GOODS_PHONE_GRID : PHONE_GRID}` : RAIL_SCROLLER}>{items}</div>
           <ScrollArrows canLeft={canLeft} canRight={canRight} page={page} arrowTop={arrowTop} />

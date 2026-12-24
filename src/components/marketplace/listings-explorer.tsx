@@ -5765,17 +5765,22 @@ export function ListingsExplorer({
               product lanes that fill its row (deskLaneSlugs) stand above the toolbar and the feed at every width, the SAME elements a phone draws (LANE_* is inert
               from `sm`, so there they are the rails they always were). Everything after them is the phone's alone
               (`data-home-lanes-phone`), its desktop copies still under the feed (`deskShelves`). One copy of each, so the page
-              did not grow, and Trending's first card is the LCP at every width. */}
+              did not grow.
+              ⛔ ON A COMPUTER TRENDING COMES AFTER THE PRODUCT ROWS (owner-approved 2026-12-24, hub question 74): it mixes a home with
+              a desk power box, so as the first row it read as random; Rentals, Electronics and Home open the page and Trending is
+              fourth. A phone keeps Trending first. One copy of each, so the place is CSS `order` from `sm`; `reading-flow` keeps the
+              Tab order with the screen where the browser has it. The first card painted — the LCP — is Trending's on a phone and
+              the first product row's from `sm`, each preloaded for its own width only. */}
           {showHomeLanes && (
-            <div data-home-lanes="" className="flex flex-col gap-10 pb-9 sm:gap-7 sm:pt-2 sm:pb-5">
+            <div data-home-lanes="" className="flex flex-col gap-10 pb-9 sm:gap-7 sm:pt-2 sm:pb-5 sm:[reading-flow:flex-visual]">
               {/* `lead` only when seeded: a thin seed hands the lead to the first category lane, and a Trending that the client
                   draws later must not become a second display heading (review). */}
-              <ForYouRail initial={initialTrending} look="lane" lead={trendingSeeded} lcpMedia={ANY_MEDIA} />
+              <ForYouRail initial={initialTrending} look="lane" lead={trendingSeeded} lcpMedia={deskSlugs.length ? PHONE_MEDIA : ANY_MEDIA} sectionClassName="sm:order-1" />
               {/* `onDrawn`: an old ISR answer is checked once a lane's cards are drawn — useFreshCategoryLanes above, one ask however
                   many lanes call it. */}
               {productLanes.slice(0, sharedLanes).map(({ cat, items, slug, lost }, i) => {
                 const desk = deskSlugs.includes(slug)
-                const lane = <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !trendingSeeded} initialShow={i === 0} onDrawn={checkCategoryLanes} liveMedia={desk ? undefined : PHONE_MEDIA} lost={lost} />
+                const lane = <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !trendingSeeded} initialShow={i === 0 || slug === deskSlugs[0]} onDrawn={checkCategoryLanes} liveMedia={desk ? undefined : PHONE_MEDIA} lost={lost} lcpMedia={slug === deskSlugs[0] ? SM_UP_MEDIA : undefined} />
                 return desk ? lane : <div key={slug} className="empty:hidden sm:hidden">{lane}</div>
               })}
               {/* ⚡ FROZEN WHERE IT IS HIDDEN (round 3, 2026-11-30, then the whole block): from `sm` these are display:none, so there React

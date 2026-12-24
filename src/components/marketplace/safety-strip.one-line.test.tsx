@@ -65,4 +65,22 @@ describe('SafetyStrip on a goods listing', () => {
     expect(el.textContent).toContain('Safe trading guide')
     expect(el.textContent).not.toContain('How buying safely works')
   })
+
+  it('a home to rent (hub question 75): the short line from md, the long one, the disputes row and the guide link below it', () => {
+    const el = dom({ categorySlug: 'rentals', subcategorySlug: 'apartments', homeRental: true, flow: false })
+    const [short, long] = [...el.querySelectorAll('p')]
+    expect(short.textContent).toBe("Visit in person and check the owner's papers. Never pay a deposit through a link. How renting safely works")
+    expect(short.className).toContain('max-md:hidden')
+    expect(long.textContent).toContain('eno never asks for one')
+    expect(long.className.split(/\s+/)).toContain('md:hidden')
+    expect(el.querySelectorAll('[data-protections-row]')).toHaveLength(1)
+    expect(el.querySelector('[data-protections-row]')!.closest('.md\\:hidden')).not.toBeNull()
+    expect([...el.querySelectorAll('a')].find((a) => a.textContent === 'Safe trading guide')!.className.split(/\s+/)).toContain('md:hidden')
+  })
+
+  it('a home that links out keeps its own line at every width', () => {
+    const el = dom({ categorySlug: 'rentals', subcategorySlug: 'apartments', homeRental: true, variant: 'affiliate-rental', protections: undefined })
+    expect(el.textContent).not.toContain('How renting safely works')
+    expect(el.textContent).toContain('Safe trading guide')
+  })
 })

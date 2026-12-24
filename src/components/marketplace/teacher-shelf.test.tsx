@@ -111,7 +111,8 @@ describe('TeacherShelf', () => {
   it('look="lane": phone-only lane classes on its heading, scroller and cards; the cards are lane cards with 220px phone sizes', () => {
     const { container } = shelf({ look: 'lane' })
     expect(container.querySelector('h2')!.className).toContain('max-sm:text-t-h2')
-    expect(container.querySelector('h2')!.previousElementSibling!.getAttribute('class')).toContain('max-sm:hidden') // the icon
+    expect(container.querySelector('h2')!.previousElementSibling).toBeNull() // no icon, at any width (hub question 74)
+    expect(container.querySelector('.rail-beam')).toBeNull()
     expect(container.querySelector('[data-shelf-items]')!.className).toContain('max-sm:-mx-3 max-sm:gap-3 max-sm:px-3')
     expect(container.querySelector('[data-shelf-items] > div')!.className).toContain('max-sm:w-55')
     for (const props of h.cards) {

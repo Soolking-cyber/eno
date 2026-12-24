@@ -6,12 +6,10 @@ import { ChevronRight } from '@/components/ui/icons'
 import type { SerializedCategory, SerializedListingCard } from '@/lib/types'
 import { fetchTimeLimit } from '@/lib/fetch-time-limit'
 import { ListingCard } from './listing-card'
-import { CategoryIcon } from './category-icons'
 import {
-  RAIL_CARD_W, RAIL_SCROLLER, RAIL_SKELETON_COUNT, SECTION_HEADER_ROW, SECTION_TITLE, SECTION_SEE_ALL, RailBeam,
-  LANE_CARD_W, LANE_SCROLLER, LANE_CARD_SIZES, LANE_HEADER_ROW, LANE_TITLE, LANE_ICON_HIDE, LANE_SEE_ALL, SmUpIcon, LANE_HEAD, useLaneHead, LaneSeeAllFace, LEAD_TITLE, RAIL_BEAM_LANE, useLaneGate, useLostPlace, type RailLook,
+  RAIL_CARD_W, RAIL_SCROLLER, RAIL_SKELETON_COUNT, SECTION_HEADER_ROW, SECTION_TITLE, SECTION_SEE_ALL,
+  LANE_CARD_W, LANE_SCROLLER, LANE_CARD_SIZES, LANE_HEADER_ROW, LANE_TITLE, LANE_SEE_ALL, LANE_HEAD, useLaneHead, LaneSeeAllFace, LEAD_TITLE, useLaneGate, useLostPlace, type RailLook,
 } from './shelf'
-import { STROKE_UI } from '@/lib/icon-tokens'
 import { useLanguage } from '@/context/language-context'
 import { Bilingual } from './bilingual'
 import { useScrollArrows, ScrollArrows } from '@/hooks/use-scroll-arrows'
@@ -207,7 +205,7 @@ export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], render
  * `lead`: the home page's first lane when Trending does not draw — its heading the page's one display line (shelf.tsx
  * LEAD_TITLE, owner-approved 2026-11-15 (build 7)).
  */
-function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = false, initialShow = false, onDrawn, liveMedia, lost = false }: {
+function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = false, initialShow = false, onDrawn, liveMedia, lost = false, lcpMedia }: {
   cat: SerializedCategory
   listings: readonly HomeCard[]
   onCategory: (slug: string) => void
@@ -217,6 +215,8 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
   onDrawn?: () => void
   liveMedia?: string
   lost?: boolean
+  /** Where this lane's first card is the page's largest paint (listing-card.tsx `lcp`): the first row of a computer's home. */
+  lcpMedia?: string
 }) {
   const { tr } = useLanguage()
   const lane = look === 'lane'
@@ -249,20 +249,8 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
         <h2 className="min-w-0">
           {/* `relative tap-44`: the 28px title line taps as 44 (owner 2026-11-29: "native mobile" — a 44px tap area (globals.css .tap-44), the visual unchanged). */}
           <Button variant="bare" size="none" onClick={() => onCategory(cat.slug)} className="group relative flex items-center gap-2 tap-44">
-            {/* Header size = the 16px UI tier, so the baked display stroke (1.5, tuned for
-                h-11 tiles) reads wispy beside the stroke-2 Clock/Award/History headers of
-                the sibling rails — re-tier the ink line to the UI weight (icon-language §2). */}
-            {/* ⛔ NO `selected` HERE, DELIBERATELY. Fill means "you are here" (owner,
-                2026-08-07: "use icons filling only when selected, not as default"), and these
-                rails all render at once on the UNFILTERED home view — nothing is chosen, so
-                nothing may fill. The header is a shortcut INTO the category, exactly like the
-                home grid tile; the filled state belongs to the browse rail you land on. If a
-                later pass wants a fill here it needs a real boolean to hang it on, and this
-                component has none. (A phone lane draws no heading icon at all — shelf.tsx.) */}
-            {/* A phone lane's icon is never referenced on a phone (shelf.tsx SmUpIcon): hidden, it still fetched the deferred sprite. */}
-            {lane
-              ? <SmUpIcon className={cn('h-4 w-4 text-accent-foreground', LANE_ICON_HIDE)} draw={() => <CategoryIcon name={cat.icon} stroke={STROKE_UI} className={cn('h-4 w-4 text-accent-foreground', LANE_ICON_HIDE)} />} />
-              : <CategoryIcon name={cat.icon} stroke={STROKE_UI} className="h-4 w-4 text-accent-foreground" />}
+            {/* ⛔ NO ICON BESIDE THE NAME AND NO SWIPE BEAM OVER THE CARDS, at any width (owner-approved 2026-12-24, hub question 74;
+                shelf.tsx `plain` has the rule): these rails are the home page's only. */}
             <span className={cn(lane ? (lead ? LEAD_TITLE : LANE_TITLE) : SECTION_TITLE, 'transition-colors group-hover:text-accent-foreground')}>
               <Bilingual en={cat.name} vi={cat.nameVi || cat.name} />
             </span>
@@ -273,16 +261,12 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
           {lane ? <LaneSeeAllFace label={tr('See all', 'Xem tất cả')} /> : <>{tr('See all', 'Xem tất cả')}<ChevronRight className="h-4 w-4" /></>}
         </Button>
       </div>
-      {/* ⚠️ THE SWIPE BEAM BELONGS HERE TOO — this rail does NOT go through <Shelf>, which is
-          exactly why the first version of the hint missed Services, Travel, Home and Fashion.
-          ⛔ …except on a phone lane (owner-approved 2026-11-15 (build 7) — shelf.tsx RAIL_BEAM_LANE). */}
-      <RailBeam scrollerRef={scrollerRef} canRight={canRight} seedItems={lane ? listings.length : undefined} className={lane ? RAIL_BEAM_LANE : undefined} />
       {/* Cards pixel-match the feed grid (RAIL_SCROLLER / RAIL_CARD_W: its bleed and gaps, one card == one grid column) —
           or, as a phone lane, 220px cards bled to the screen edges (LANE_*). */}
       <div className="relative">
         <div ref={scrollerRef} className={lane ? LANE_SCROLLER : RAIL_SCROLLER}>
           {show && whole
-            ? <LaneCards listings={listings} lane={lane} cardW={cardW} head={full ? undefined : LANE_HEAD} />
+            ? <LaneCards listings={listings} lane={lane} cardW={cardW} head={full ? undefined : LANE_HEAD} lcpMedia={lcpMedia} />
             : // Same-size skeletons hold the row height until it mounts (no images, no shift).
               // ⚡ `skeleton-still` (owner, 2026-11-19): the colour without the sweep, like shelf.tsx's held places. Measured on
               // the live home page (Playwright, 4x CPU, slow 4G, 8-run interleaved medians): stopping these placeholders'
@@ -309,13 +293,13 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
  */
 export const CategoryLane = memo(CategoryLaneView)
 
-const LaneCards = memo(function LaneCards({ listings, lane, cardW, head }: { listings: readonly SerializedListingCard[]; lane: boolean; cardW: string; head?: number }) {
+const LaneCards = memo(function LaneCards({ listings, lane, cardW, head, lcpMedia }: { listings: readonly SerializedListingCard[]; lane: boolean; cardW: string; head?: number; lcpMedia?: string }) {
   const router = useRouter()
   // Past the lane's head: placeholders at the card's own geometry until the lane is touched (useLaneHead), as ONE component
   // (round 3, 2026-11-30: one fiber for the run, not one per card). The head cards keep their `l.id` keys in both states.
   const tail = head !== undefined && listings.length > head ? listings.length - head : 0
   const cards = tail ? listings.slice(0, head) : listings
-  const drawn = cards.map((l) => (
+  const drawn = cards.map((l, i) => (
     <div key={l.id} data-sid={l.sellerId} className={cardW}>
       <ListingCard
         listing={l}
@@ -323,6 +307,7 @@ const LaneCards = memo(function LaneCards({ listings, lane, cardW, head }: { lis
         onLocate={() => window.dispatchEvent(new CustomEvent('eno:locate', { detail: { id: l.id, listing: l } }))}
         lane={lane}
         sizes={lane ? LANE_CARD_SIZES : undefined}
+        {...(lcpMedia && i === 0 ? { lcp: lcpMedia } : {})}
       />
     </div>
   ))

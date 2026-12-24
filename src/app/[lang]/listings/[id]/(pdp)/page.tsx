@@ -1303,7 +1303,13 @@ export default async function ListingPage({ params }: Props) {
     // Freshness, last (showPosted says where it is true).
     if (showPosted) facts.push({ key: 'posted', node: <><Tr text="Posted" /> <PostedAgo iso={listing.postedAt} /></> })
   }
-  const factSeps = factSeparators(facts.map((f) => !!f.phoneOnly))
+  /**
+   * ⛔ THE RENTAL SHEET'S PAGE FROM md (owner-approved 2026-12-24, hub question 75): bedrooms, bathrooms and area stand in ink
+   * first under the title (`deskHomeFacts` below), so the grey line there drops the bedroom fact, and the view count
+   * with it. This line is display:none below md on the sheet, so nothing here is a phone's. Every other page prints `facts` whole.
+   */
+  const lineFacts = rentalSheet ? facts.filter((f) => f.key !== 'bedrooms' && f.key !== 'views') : facts
+  const factSeps = factSeparators(lineFacts.map((f) => !!f.phoneOnly))
   /**
    * ⛔ THE RENTAL SHEET'S HEAD FACTS BELOW md (owner-approved 2026-11-15 (build 7), cook r07 "rental"; it reverses there batch 89's
    * ONE facts line — src/lib/rental-sheet.ts SHEET_FACTS has the whole rule): the SAME `facts`, each printed once, split three
@@ -1354,6 +1360,10 @@ export default async function ListingPage({ params }: Props) {
       sheetHomeFacts.push({ key: 'furnishing', node: <FacetValue facet={furnishingFacet} value={furnishing} pageLang={pageVariant} /> })
     }
   }
+  /** From md: the bedroom fact (or Studio), the bathrooms and the area, each only where the listing stores it. */
+  const deskHomeFacts = rentalSheet
+    ? [...facts.filter((f) => f.key === 'bedrooms'), ...sheetHomeFacts.filter((f) => f.key === 'bathrooms' || f.key === 'area')]
+    : []
   const sheetLine = [
     ...sheetQuiet.filter((f) => f.key === 'bedrooms'),
     ...sheetHomeFacts,
@@ -1412,9 +1422,19 @@ export default async function ListingPage({ params }: Props) {
           wraps and is never cut (the ⛔ above holds: no nowrap, no truncate).
           ⛔ NOT DRAWN BELOW md ON THE RENTAL SHEET (owner-approved 2026-11-15 (build 7), cook r07 "rental"): there the same facts are
           split into the quiet line, the row of figures and the Location line (`sheetStats` above); from md this is the line. */}
-      {factsLine ? facts.length > 0 && (
-        <div data-facts-line="" data-fab-avoid className={cn('text-base text-muted-foreground [overflow-wrap:anywhere]', facts.every((f) => f.phoneOnly) && 'md:hidden', rentalSheet && 'max-md:hidden', goodsSheet && GOODS_FACTS)}>
-          {facts.map((f, i) => {
+      {factsLine ? lineFacts.length + deskHomeFacts.length > 0 && (
+        <div data-facts-line="" data-fab-avoid className={cn('text-base text-muted-foreground [overflow-wrap:anywhere]', !deskHomeFacts.length && lineFacts.every((f) => f.phoneOnly) && 'md:hidden', rentalSheet && 'max-md:hidden', goodsSheet && GOODS_FACTS)}>
+          {/* The rental's home facts: a line of their own from lg; below it they lead the grey line, because one line more pushed Chat
+              off the first screen of a phone held sideways (e2e/guest/pdp-fold.spec.ts). */}
+          {deskHomeFacts.length > 0 && (
+            <>
+              <span data-home-facts="" className="font-semibold text-foreground lg:block">
+                {deskHomeFacts.map((f, i) => <Fragment key={f.key}>{f.node}{i < deskHomeFacts.length - 1 ? FACT_SEP : null}</Fragment>)}
+              </span>
+              {lineFacts.some((f) => !f.phoneOnly) && <span className="lg:hidden">{FACT_SEP}</span>}
+            </>
+          )}
+          {lineFacts.map((f, i) => {
             const tail = factSeps[i] === 'all' ? FACT_SEP : factSeps[i] === 'phone' ? <span className="md:hidden">{FACT_SEP}</span> : null
             if (goodsSheet && f.key !== 'condition') {
               // The dot (no-break space + '·') inside the box, the breaking space after it outside.
@@ -2297,6 +2317,7 @@ export default async function ListingPage({ params }: Props) {
                   className={rentalSheet ? SHEET_WELL : goodsSheet ? COUNSEL_STRIP : isJob ? JOB_COUNSEL_STRIP : PAGE_WELL}
                   quiet={rentalSheet || goodsSheet || isJob}
                   flow={goodsSheet}
+                  homeRental={rentalSheet}
                   categorySlug={rawListing.category.slug}
                   subcategorySlug={rawListing.subcategorySlug}
                   job={listing.listingType === 'job'}
@@ -2340,7 +2361,7 @@ export default async function ListingPage({ params }: Props) {
                 linked job — see the mobile mount. */}
             {!noGallery && (
             <div className="relative order-2 hidden md:block">
-              <ListingGallery variant="desktop" images={listing.images} title={galleryTitle} video={listing.video} showAllLabel="View all photos" />
+              <ListingGallery variant="desktop" images={listing.images} title={galleryTitle} video={listing.video} showAllLabel="View all photos" mosaic={rentalSheet} />
               {/* `plate-lg`: the same 32px white plates as the phone's (2026-11-14, owner-approved). */}
               <div className="plate-lg absolute right-3 top-3 z-10 flex items-center gap-2">
                 <ShareButton url={canonicalUrl} title={displayTitle} price={listing.listingType === 'job' ? undefined : listing.price} currency={listing.currency} priceUnit={listing.priceUnit} compact />

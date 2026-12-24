@@ -86,7 +86,7 @@ export function RecentlyViewedRail({ excludeId, sectionClassName }: { excludeId?
   if (allowed && expected && !answered && listings.length < MIN_HISTORY_ITEMS) {
     return (
       <div ref={ref} data-rv-loading="">
-        <Shelf icon={History} title={tr('Recently viewed', 'Đã xem gần đây')} sectionClassName={sectionClassName}>
+        <Shelf icon={History} title={tr('Recently viewed', 'Đã xem gần đây')} plain={!excludeId} sectionClassName={sectionClassName}>
           {Array.from({ length: RAIL_SKELETON_COUNT }).map((_, i) => <ListingCardSkeleton key={i} className={RAIL_CARD_W} />)}
         </Shelf>
       </div>
@@ -95,7 +95,7 @@ export function RecentlyViewedRail({ excludeId, sectionClassName }: { excludeId?
   if (!allowed || listings.length < MIN_HISTORY_ITEMS) return <div ref={ref} aria-hidden="true" className="absolute h-0 w-0" />
 
   return (
-    <Shelf icon={History} title={tr('Recently viewed', 'Đã xem gần đây')} sectionClassName={sectionClassName} watch={listings.length}>
+    <Shelf icon={History} title={tr('Recently viewed', 'Đã xem gần đây')} plain={!excludeId} sectionClassName={sectionClassName} watch={listings.length}>
       {listings.map((l) => (
         <div key={l.id} data-sid={l.sellerId} className={RAIL_CARD_W}>
           <ListingCard

@@ -27,7 +27,7 @@ describe('batch 89 — the facts line', () => {
     expect(PAGE).toContain("const factsLine = listing.listingType !== 'job' && rawListing.category.slug !== 'jobs'")
     expect(BUILD.indexOf('  if (factsLine) {')).toBeGreaterThan(0)
     expect(BUILD.indexOf('  if (factsLine) {')).toBeLessThan(BUILD.indexOf('facts.push('))
-    expect(PAGE).toContain('{factsLine ? facts.length > 0 && (')
+    expect(PAGE).toContain('{factsLine ? lineFacts.length + deskHomeFacts.length > 0 && (')
     // The job's row: its place, Posted and proof, as before.
     const jobRow = PAGE.slice(PAGE.indexOf("/* A JOB'S META ROW"), PAGE.indexOf('{/* 4 — Enforcement caution'))
     expect(jobRow).toContain('<span className="truncate">{placeName}</span>')
@@ -93,9 +93,16 @@ describe('batch 89 — the facts line', () => {
     expect(BUILD.indexOf('if (showProof) {')).toBeLessThan(BUILD.indexOf('if (listing.savedCount >= 3)'))
   })
 
+  it('⛔ a home to rent from md: bedrooms, bathrooms and area in ink under the title, never twice (hub question 75)', () => {
+    expect(PAGE).toContain("const lineFacts = rentalSheet ? facts.filter((f) => f.key !== 'bedrooms' && f.key !== 'views') : facts")
+    expect(LINE).toMatch(/data-home-facts="" className="[^"]*lg:block"/)
+    // The grey line of the sheet is not a phone's, so the filter takes nothing from one.
+    expect(LINE).toContain("rentalSheet && 'max-md:hidden'")
+  })
+
   it('separators come from the data: one constant, glued to the fact before it, placed by factSeparators', () => {
     expect(PAGE).toContain("const FACT_SEP = '\\u00a0· '")
-    expect(PAGE).toContain('const factSeps = factSeparators(facts.map((f) => !!f.phoneOnly))')
+    expect(PAGE).toContain('const factSeps = factSeparators(lineFacts.map((f) => !!f.phoneOnly))')
     expect(LINE).toContain("factSeps[i] === 'phone' ? <span className=\"md:hidden\">{FACT_SEP}</span>")
     // No vehicle "ID + cash deposit" fact: it would be a regex of the description's words.
     expect(BUILD).not.toMatch(/cash deposit|description/i)
