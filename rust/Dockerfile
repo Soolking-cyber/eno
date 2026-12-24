@@ -1,0 +1,27 @@
+# The eno.vn axum service. Built by .github/workflows/rust.yml only; the server pulls the result and never compiles.
+#   docker build --build-arg ENO_BUILD_SHA=<commit> -t eno-rs:local rust/
+# ⛔ The image is public: no secret, .env or private content may enter it.
+
+# The official image lags a new Rust release by days, so it only brings rustup and the C linker.
+# The compiler version comes from rust-toolchain.toml, the same file cargo reads everywhere else.
+FROM rust:1.100.1-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS build
+WORKDIR /src
+COPY rust-toolchain.toml ./
+RUN rustup toolchain install
+COPY . .
+ARG ENO_BUILD_SHA
+RUN test -n "$ENO_BUILD_SHA" || { echo "ENO_BUILD_SHA is required" >&2; exit 1; }
+RUN ENO_BUILD_SHA="$ENO_BUILD_SHA" cargo build --release --locked --package eno-server
+
+# glibc and CA certificates, no shell and no package manager. Debian 13, like the build stage: the glibc must not be older.
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
+ARG ENO_BUILD_SHA
+LABEL org.opencontainers.image.source="https://github.com/Soolking-cyber/eno" \
+      org.opencontainers.image.revision="$ENO_BUILD_SHA"
+COPY --from=build /src/target/release/eno-server /eno-server
+# Every address inside the container; the compose file publishes it on the host's loopback only.
+ENV ENO_RS_ADDR=0.0.0.0:8080
+EXPOSE 8080
+USER 65532:65532
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=20s --start-interval=1s CMD ["/eno-server", "healthcheck"]
+ENTRYPOINT ["/eno-server"]

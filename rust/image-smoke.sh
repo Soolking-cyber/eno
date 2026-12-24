@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Runs a built image the way the server does (read-only, no capabilities, no extra rights) and checks what the deploy relies on.
+#   bash rust/image-smoke.sh <image> <commit>
+set -euo pipefail
+IMAGE=${1:?image} SHA=${2:?commit}
+NAME=eno-rs-smoke-$$
+trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
+fail(){ echo "smoke: $*" >&2; docker logs "$NAME" >&2 || true; exit 1; }
+
+[ "$(docker image inspect --format '{{.Config.User}}' "$IMAGE")" = 65532:65532 ] || fail "the image does not run as 65532"
+[ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$SHA" ] || fail "the revision label is not $SHA"
+
+docker run -d --name "$NAME" --read-only --cap-drop ALL --security-opt no-new-privileges --memory 1g \
+  -p 127.0.0.1::8080 "$IMAGE" >/dev/null
+PORT=$(docker port "$NAME" 8080/tcp | sed 's/.*://')
+health=
+for _ in $(seq 1 30); do
+  health=$(docker inspect --format '{{.State.Health.Status}}' "$NAME")
+  [ "$health" = healthy ] && break
+  sleep 1
+done
+[ "$health" = healthy ] || fail "the image's own health check says ${health:-nothing}"
+[ "$(curl -fsS -m 5 "http://127.0.0.1:$PORT/readyz")" = "{\"ok\":true,\"sha\":\"$SHA\",\"failing\":[]}" ] || fail "/readyz does not name $SHA"
+[ "$(curl -fsS -m 5 "http://127.0.0.1:$PORT/api/rs/healthz")" = '{"ok":true}' ] || fail "/api/rs/healthz is not the plain answer"
+docker stop -t 30 "$NAME" >/dev/null
+[ "$(docker inspect --format '{{.State.ExitCode}}' "$NAME")" = 0 ] || fail "it did not stop cleanly on SIGTERM"
+echo "smoke: ok ($(docker image inspect --format '{{.Size}}' "$IMAGE") bytes)"

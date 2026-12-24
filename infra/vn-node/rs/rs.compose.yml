@@ -1,0 +1,44 @@
+# The Rust service, in two slots. eno-rs-deploy.sh starts the idle one, checks it, then makes it the active one.
+#
+# ⛔ ITS OWN PROJECT (`eno-rs`), apart from ../apps.compose.yml and Supabase. Never `--remove-orphans`, never a bare `up`:
+# the script always names one service.
+name: eno-rs
+
+x-slot: &slot
+  # Always repository@sha256:…, set by the script after it has verified that digest. Never a tag.
+  image: ${ENO_RS_IMAGE:?set by eno-rs-deploy.sh}
+  # The script pulls and verifies; compose must not fetch anything by itself.
+  pull_policy: never
+  # Only the keys the Rust routes need. Never eno-vn.env.
+  env_file: ["${ENO_RS_ENV_FILE:-/opt/eno/secrets/eno-rs.env}"]
+  environment:
+    ENO_RS_ADDR: 0.0.0.0:8080
+  user: "65532:65532"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 256
+  mem_limit: 1g
+  memswap_limit: 1g
+  # Longer than DRAIN_LIMIT in rust/crates/eno-server/src/serve.rs, or Docker kills requests the service is still finishing.
+  stop_grace_period: 30s
+  restart: unless-stopped
+  networks: [supabase_default]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  # ⛔ LOOPBACK ONLY: Docker publishes past ufw. Not 3002, which eno-deploy.sh refuses to see in nginx.
+  eno-rs-a:
+    <<: *slot
+    container_name: eno-rs-a
+    ports: ["127.0.0.1:3003:8080"]
+  eno-rs-b:
+    <<: *slot
+    container_name: eno-rs-b
+    ports: ["127.0.0.1:3013:8080"]
+
+networks:
+  supabase_default:
+    external: true

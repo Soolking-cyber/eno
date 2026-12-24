@@ -3,6 +3,7 @@ use axum::{
     body::{Body, to_bytes},
     http::{Request, StatusCode},
 };
+use eno_server::BUILD_SHA;
 use tower::ServiceExt;
 
 async fn get(path: &str) -> (StatusCode, String, String) {
@@ -17,13 +18,27 @@ async fn get(path: &str) -> (StatusCode, String, String) {
 }
 
 #[tokio::test]
-async fn health_answers_on_both_paths() {
-    for path in ["/healthz", "/api/rs/healthz"] {
-        let (status, cache, body) = get(path).await;
-        assert_eq!(status, StatusCode::OK);
-        assert_eq!(cache, "no-store");
-        assert_eq!(body, r#"{"ok":true,"sha":"dev"}"#);
-    }
+async fn internal_health_names_the_build() {
+    let (status, cache, body) = get("/healthz").await;
+    assert_eq!((status, cache.as_str()), (StatusCode::OK, "no-store"));
+    assert_eq!(body, format!(r#"{{"ok":true,"sha":"{BUILD_SHA}"}}"#));
+}
+
+#[tokio::test]
+async fn readiness_names_the_build_and_what_fails() {
+    let (status, cache, body) = get("/readyz").await;
+    assert_eq!((status, cache.as_str()), (StatusCode::OK, "no-store"));
+    assert_eq!(
+        body,
+        format!(r#"{{"ok":true,"sha":"{BUILD_SHA}","failing":[]}}"#)
+    );
+}
+
+#[tokio::test]
+async fn public_health_does_not_name_the_build() {
+    let (status, cache, body) = get("/api/rs/healthz").await;
+    assert_eq!((status, cache.as_str()), (StatusCode::OK, "no-store"));
+    assert_eq!(body, r#"{"ok":true}"#);
 }
 
 #[tokio::test]
