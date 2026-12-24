@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { TOOLS } from '@/lib/mcp/tools'
+import { toolAccess } from '@/lib/mcp/tool-types'
 
 /**
  * /developers/mcp is the page a search for "<site> MCP server" should land on (page.tsx's header note): its title and
@@ -25,6 +27,13 @@ describe('/developers/mcp', () => {
     expect(PAGE).toContain('{TOOLS.map((t) => (')
     expect(PAGE).toContain('{t.scope}')
     expect(PAGE).not.toMatch(/'get_shop'/)
+  })
+
+  it('marks each tool Read, Write or Sensitive write from its own hints: whatever sends, spends or binds is sensitive', () => {
+    expect(PAGE).toContain('{toolAccess(t.annotations)}')
+    const cls = Object.fromEntries(TOOLS.map((t) => [t.name, toolAccess(t.annotations)]))
+    for (const n of ['send_message', 'contact_seller', 'make_offer', 'promote_listing', 'delete_listing']) expect(cls[n], n).toBe('Sensitive write')
+    for (const t of TOOLS) expect(cls[t.name] === 'Read', t.name).toBe(t.scope.endsWith(':read'))
   })
 
   it('Grok: the steps name the server URL and the client ID eno publishes for Grok, never a literal copy of it', () => {

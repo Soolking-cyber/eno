@@ -12,6 +12,12 @@ export class ToolError extends Error {
 /** MCP tool annotations: hints only — the scopes are what enforce (tools.ts says what each one means here). */
 export type ToolAnnotations = { readOnlyHint: boolean; destructiveHint: boolean; idempotentHint: boolean; openWorldHint: boolean }
 
+/** The three classes a directory reviews tools by (Muse connector guidelines 3.2), read off the hints so the docs page
+ *  cannot say one thing and tools/list another. */
+export function toolAccess(a: ToolAnnotations): 'Read' | 'Write' | 'Sensitive write' {
+  return a.readOnlyHint ? 'Read' : a.destructiveHint ? 'Sensitive write' : 'Write'
+}
+
 export type McpTool = {
   name: string
   /** Short display label (MCP `Tool.title`): Claude's directory requires one on every tool. */

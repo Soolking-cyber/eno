@@ -306,6 +306,15 @@ export async function connectTarget(profileId: string, asked: string[]): Promise
   return { ok: false, reason: elig.reason }
 }
 
+/**
+ * "Allow read-only" (Muse connector guidelines 3.1, 2026-12-24): the listed scopes that only read. Nothing to offer when
+ * the app asked for no read scope, or for nothing but reads (plain Allow already is read-only then) — null.
+ */
+export function readOnlyScopes(listed: string[]): string[] | null {
+  const read = listed.filter((s) => s.endsWith(':read'))
+  return read.length && read.length < listed.length ? read : null
+}
+
 /** Is a grant still allowed to act — at redemption, at every refresh and on every call? A shop grant while its person
  *  still has THAT connectable shop; a person-only grant while the account may connect at all. */
 export async function grantEligible(profileId: string, sellerId: string | null): Promise<boolean> {
@@ -332,6 +341,19 @@ export async function alreadyGranted(profileId: string, clientId: string, seller
     take: LIVE_GRANTS_PER_APP,
   })
   return rows.some((r) => { const has = new Set(r.scopes.split(/\s+/)); return scopes.every((s) => has.has(s)) })
+}
+
+/**
+ * Does this app hold a live grant from this person — for any shop or for the person alone — that can do more than read?
+ * Then "Allow read-only" would promise what is not true: the wider grant keeps working beside the new one (review
+ * 2026-12-24). The screen leaves the button out and the POST refuses it; disconnecting in Settings comes first.
+ */
+export async function hasWriteGrant(profileId: string, clientId: string): Promise<boolean> {
+  const rows = await db.apiKey.findMany({
+    where: { profileId, revokedAt: null, prefix: { startsWith: `${GRANT_PREFIX}${clientBinding(clientId)}` }, createdAt: { gt: new Date(Date.now() - GRANT_MAX_AGE_SECONDS * 1000) } },
+    select: { scopes: true },
+  })
+  return rows.some((r) => r.scopes.split(/\s+/).some((s) => s && !s.endsWith(':read')))
 }
 
 // ── Consent ticket: binds what was SHOWN to who saw it ────────────────────────────────────────────────────────────────

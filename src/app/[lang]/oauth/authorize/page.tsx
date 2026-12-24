@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Tr } from '@/context/language-context'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { consentIdentityHost } from '@/lib/api/oauth-hosted-clients'
-import { alreadyGranted, checkAuthRequest, connectTarget, issueConsentTicket, verifiedProfileId } from '@/lib/api/oauth-grant'
+import { alreadyGranted, checkAuthRequest, connectTarget, hasWriteGrant, issueConsentTicket, readOnlyScopes, verifiedProfileId } from '@/lib/api/oauth-grant'
 import { db } from '@/lib/db'
 import { emailLoginHint, wrongAccountForHint } from '@/lib/api/oauth-login-hint'
 import { SwitchAccountButton } from '@/components/marketplace/switch-account-button'
@@ -112,6 +112,8 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
   // ONE TAP when this app already holds all of it for this account (a reconnect): the same sealed form, shorter words.
   // ⛔ Never skipped altogether — alreadyGranted says why.
   const again = target.ok ? await alreadyGranted(profileId, client.clientId, shop ? shop.id : null, target.scopes) : false
+  // Left out while the app holds any wider grant: that one would stay live beside it (hasWriteGrant).
+  const offerRead = target.ok && !again && !!readOnlyScopes(target.scopes) && !(await hasWriteGrant(profileId, client.clientId))
 
   return (
     <Shell>
@@ -146,6 +148,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
           {/* Each button carries the sealed ticket as its own value, so the form needs no hidden field. */}
           <form method="post" action="/api/oauth/authorize" className="mt-6 flex flex-wrap gap-3">
             <Button type="submit" name="allow" value={ticket} variant="cta">{again ? <Tr text="Continue" /> : <Tr text="Allow" />}</Button>
+            {offerRead ? <Button type="submit" name="allow_read" value={ticket} variant="outline"><Tr text="Allow read-only" /></Button> : null}
             <Button type="submit" name="deny" value={ticket} variant="outline"><Tr text="Cancel" /></Button>
           </form>
         </>

@@ -10,10 +10,10 @@ import crypto from 'crypto'
 
 process.env.SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY || 'test-secret-for-oauth-grant'
 
-const h = vi.hoisted(() => ({ user: 'p1' as string | null, created: 0, shop: { id: 'shop1', name: 'My shop' } as { id: string; name: string } | null, kv: new Map<string, unknown>(), dbDown: false, accountType: 'business' }))
+const h = vi.hoisted(() => ({ user: 'p1' as string | null, created: 0, scopes: '', live: [] as string[], shop: { id: 'shop1', name: 'My shop' } as { id: string; name: string } | null, kv: new Map<string, unknown>(), dbDown: false, accountType: 'business' }))
 vi.mock('@/lib/db', () => ({
   db: {
-    apiKey: { create: async () => { if (h.dbDown) throw new Error('db down'); h.created++; return { id: 'c' + h.created } }, deleteMany: async () => ({ count: 0 }) },
+    apiKey: { create: async ({ data }: { data: { scopes: string } }) => { if (h.dbDown) throw new Error('db down'); h.created++; h.scopes = data.scopes; return { id: 'c' + h.created } }, deleteMany: async () => ({ count: 0 }), findMany: async () => h.live.map((scopes) => ({ scopes })) },
     seller: { findUnique: async () => h.shop },
     profile: { findUnique: async () => ({ accountType: h.accountType, enforcementState: 'good_standing' }) },
   },
@@ -57,7 +57,7 @@ const post = (fields: Record<string, string>, origin: string | null = new URL(OA
   }))
 }
 
-beforeEach(() => { h.user = 'p1'; h.created = 0; h.shop = { id: 'shop1', name: 'My shop' }; h.kv.clear(); h.dbDown = false; h.accountType = 'business' })
+beforeEach(() => { h.user = 'p1'; h.created = 0; h.scopes = ''; h.live = []; h.shop = { id: 'shop1', name: 'My shop' }; h.kv.clear(); h.dbDown = false; h.accountType = 'business' })
 
 describe('POST /api/oauth/authorize', () => {
   it('a forward address is HTML-escaped: a state with markup cannot break out of the page', async () => {
@@ -92,6 +92,50 @@ describe('POST /api/oauth/authorize', () => {
     expect(to.searchParams.get('state')).toBe('st')
     expect(to.searchParams.get('iss')).toBe(OAUTH_ISSUER)
     expect(h.created).toBe(1)
+  })
+
+  it('Allow read-only grants the read scopes alone; plain Allow still grants every scope listed', async () => {
+    expect((await forward(await post({ allow_read: await ticket() }))).searchParams.get('code')).toBeTruthy()
+    expect(h.scopes.split(' ').sort()).toEqual(['analytics:read', 'listings:read'])
+    await post({ allow: await ticket() })
+    expect(h.scopes.split(' ').sort()).toEqual(['analytics:read', 'listings:read', 'listings:write'])
+  })
+
+  it('Allow read-only shares the screen\'s one answer, and is refused where the screen had nothing to narrow', async () => {
+    const t = await ticket()
+    const first = await forward(await post({ allow_read: t }))
+    expect((await forward(await post({ allow: t }))).toString()).toBe(first.toString())
+    expect(h.created).toBe(1)
+    expect(G.readOnlyScopes(['messages:read'])).toBeNull()
+    expect(G.readOnlyScopes(['listings:write'])).toBeNull()
+    const c = await G.checkAuthRequest(new URLSearchParams({ client_id: CLIENT, redirect_uri: REDIRECT, response_type: 'code', code_challenge: challenge, code_challenge_method: 'S256', state: 'st', scope: 'listings:write' }))
+    if (!c.ok) throw new Error('refused')
+    expect((await post({ allow_read: G.issueConsentTicket(c.req, 'p1', ['shop1'], now())! })).status).toBe(400)
+    expect(h.created).toBe(1)
+  })
+
+  it('Allow read-only is refused while the app holds ANY live grant that can write, even one with fewer scopes', async () => {
+    h.live = ['listings:read', 'messages:write']
+    expect((await post({ allow_read: await ticket() })).status).toBe(409)
+    expect(h.created).toBe(0)
+    h.live = ['listings:read analytics:read']
+    expect((await forward(await post({ allow_read: await ticket() }))).searchParams.get('code')).toBeTruthy()
+  })
+
+  it('Allow, then Back, then Allow read-only: never answered with the full grant\'s code', async () => {
+    const t = await ticket()
+    await post({ allow: t })
+    h.live = ['listings:read listings:write analytics:read']
+    expect((await post({ allow_read: t })).status).toBe(409)
+    expect(h.created).toBe(1)
+  })
+
+  it('Allow read-only pressed while the full Allow is still being made is refused, not shown the full code', async () => {
+    const t = await ticket()
+    await post({ allow: t }) // h.live stays empty: the full grant is not live yet
+    const res = await post({ allow_read: t })
+    expect(res.status).toBe(409)
+    expect(await res.text()).not.toContain('code=')
   })
 
   it('one consent says Allow once: a double-click makes no second grant and shows the SAME answer', async () => {

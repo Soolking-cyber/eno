@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { OAUTH_ISSUER } from '@/lib/api/oauth'
 import { consentIdentityHost } from '@/lib/api/oauth-hosted-clients'
-import { approve, connectTarget, consumeConsent, CONSENT_TTL_SECONDS, releaseConsent, loadClient, openConsentTicket, redirectMatches, verifiedProfileId } from '@/lib/api/oauth-grant'
+import { approve, connectTarget, consumeConsent, CONSENT_TTL_SECONDS, hasWriteGrant, releaseConsent, loadClient, openConsentTicket, readOnlyScopes, redirectMatches, verifiedProfileId } from '@/lib/api/oauth-grant'
 import { kv, rateLimit } from '@/lib/ratelimit'
 import { logError } from '@/lib/log'
 
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
   const rl = await rateLimit('oauth-consent', profileId, 20, '1 m')
   if (!rl.success) return stop(429, 'Too many attempts. Wait a minute.', 'Quá nhiều lần thử. Hãy đợi một phút.')
 
-  // The pressed button names the decision and carries the value (page.tsx): `allow` / `deny` the sealed ticket, or
+  // The pressed button names the decision and carries the value (page.tsx): `allow` / `allow_read` / `deny` the sealed ticket, or
   // `cancel` the request of a person with no shop, whose return address is proven afresh.
   const cancel = form.get('cancel')
   if (typeof cancel === 'string') {
@@ -61,7 +61,10 @@ export async function POST(req: Request) {
     if (!client || !redirectMatches(client.redirectUris, redirectUri)) return stop(400, 'Bad request.', 'Yêu cầu không hợp lệ.')
     return back(redirectUri, { error: 'access_denied', state: c.get('state') || '' })
   }
-  const allow = form.get('allow'), deny = form.get('deny')
+  // `allow_read` = "Allow read-only": the SAME ticket, so one screen still has one answer; only the grant is narrower.
+  const full = form.get('allow'), read = form.get('allow_read'), deny = form.get('deny')
+  const readOnly = typeof full !== 'string' && typeof read === 'string'
+  const allow = readOnly ? read : full
   const sealed = typeof allow === 'string' ? allow : typeof deny === 'string' ? deny : ''
   const now = Math.floor(Date.now() / 1000)
   const t = openConsentTicket(sealed, now)
@@ -71,17 +74,19 @@ export async function POST(req: Request) {
   // navigation, so a 409 for the second press would hide the first press's code. The answer is kept per consent screen
   // and shown again — only to this same signed-in person with this same ticket (checked above). The second press may
   // arrive while the first is still creating the grant, so it waits up to 3 s for that answer.
-  const answerKey = `oauth:consent-answer:${t.nonce}`
+  // `full` = a plain Allow's answer: a later "Allow read-only" press must never be shown it (review 2026-12-24).
+  const answerKey = `oauth:consent-kept:${t.nonce}`
   const answered = async () => {
     for (let i = 0; i < 15; i++) {
-      const url = await kv.get<string>(answerKey).catch(() => null)
-      if (url) return forwardPage(url)
+      const kept = await kv.get<{ url: string; full: boolean }>(answerKey).catch(() => null)
+      if (kept && kept.full && readOnly) break
+      if (kept) return forwardPage(kept.url)
       await new Promise((r) => setTimeout(r, 200))
     }
     return stop(409, 'This sign-in was already answered. Start again from the app if you need to.', 'Phiên đăng nhập này đã được trả lời. Hãy bắt đầu lại từ ứng dụng nếu cần.')
   }
   const answer = async (url: string) => {
-    await kv.set(answerKey, url, { ex: CONSENT_TTL_SECONDS + 60 }).catch((e) => logError(e, { op: 'oauth.consentAnswer' }))
+    await kv.set(answerKey, { url, full: typeof full === 'string' }, { ex: CONSENT_TTL_SECONDS + 60 }).catch((e) => logError(e, { op: 'oauth.consentAnswer' }))
     return forwardPage(url)
   }
   if (typeof allow !== 'string') {
@@ -95,6 +100,12 @@ export async function POST(req: Request) {
   const same = target.ok && target.scopes.length === t.scopes.length
     && (target.kind === 'shop' ? t.sellers.includes(target.shop.id) : t.sellers.length === 0)
   if (!same || !target.ok) return stop(403, 'This connection is no longer possible. Start again from the app.', 'Không thể kết nối nữa. Hãy bắt đầu lại từ ứng dụng.')
+  // Never wider than the screen: a ticket with nothing to narrow has no read-only button, so a posted one is refused.
+  const granted = readOnly ? readOnlyScopes(t.scopes) : t.scopes
+  if (!granted) return stop(400, 'Bad request.', 'Yêu cầu không hợp lệ.')
+  // Asked again here, before the kept answer is shown: a tab left open, or Allow and then Back, must not end in a
+  // "read-only" that the app's full permission outlives.
+  if (readOnly && (await hasWriteGrant(profileId, t.clientId))) return stop(409, 'This app already has more than read-only access. Disconnect it in Settings › Privacy, then connect again.', 'Ứng dụng này đã có quyền rộng hơn quyền xem. Hãy ngắt kết nối trong Cài đặt › Quyền riêng tư, rồi kết nối lại.')
   const client = await loadClient(t.clientId)
   if (!client || !redirectMatches(client.redirectUris, t.redirectUri)) return stop(400, 'The app could not be confirmed. Start again from the app.', 'Không xác nhận được ứng dụng. Hãy bắt đầu lại từ ứng dụng.')
   // Consumed only now, right before the grant: a check that fails above (a metadata blip) leaves the screen usable.
@@ -107,7 +118,7 @@ export async function POST(req: Request) {
     const ret = new URL(t.redirectUri)
     const returnHost = ['localhost', '127.0.0.1', '[::1]'].includes(ret.hostname) ? null : ret.host
     const label = `${client.name} · ${consentIdentityHost(client.clientId, client.host, returnHost)}`.slice(0, 90)
-    const code = await approve(t, target.kind === 'shop' ? target.shop.id : null, label, now)
+    const code = await approve({ ...t, scopes: granted }, target.kind === 'shop' ? target.shop.id : null, label, now)
     if (!code) return unavailable()
     return answer(forwardUrl(t.redirectUri, { code, state: t.state }))
   } catch (e) {

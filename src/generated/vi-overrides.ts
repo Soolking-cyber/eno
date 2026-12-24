@@ -23,6 +23,7 @@ export const VI_OVERRIDES: Record<string, string> = {
   "Wait a minute, then start the connection again from the app.": "Hãy đợi một phút, rồi bắt đầu kết nối lại từ ứng dụng.",
   "Your account cannot connect apps right now.": "Tài khoản của bạn hiện không thể kết nối ứng dụng.",
   "Allow": "Cho phép",
+  "Allow read-only": "Chỉ cho phép xem",
   "Sign in with eno": "Đăng nhập bằng eno",
   "This sign-in link does not work": "Liên kết đăng nhập này không dùng được",
   "Go back to the app and start the connection again.": "Hãy quay lại ứng dụng và bắt đầu kết nối lại.",
