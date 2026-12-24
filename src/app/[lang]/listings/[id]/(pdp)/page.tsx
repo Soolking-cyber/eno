@@ -1790,13 +1790,13 @@ export default async function ListingPage({ params }: Props) {
             <Link href={localizedHref('/', pageVariant)} prefetch={false} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60">{SITE_NAME}</Link>
             <span className="mx-1.5 text-line-strong">/</span>
             <Link href={localizedHref(categoryBrowsePath(rawListing.category.slug), pageVariant)} prefetch={false} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60"><Bilingual en={listing.category.name} vi={listing.category.nameVi || listing.category.name} /></Link>
-            {/* The subcategory (NAV-10): a car or motorbike hire listing in HCMC goes up to its hub, anything
+            {/* The subcategory (NAV-10): a car or motorbike hire listing in HCMC goes up to its hub, a home for rent to its city page, anything
                 else to the explorer filtered to category + subcategory — `nofollow` there, like every explorer
                 link on /c (it canonicalises to `/`); the hub is a page to rank, so it is followed. */}
             {subcategory && (
               <>
                 <span className="mx-1.5 text-line-strong">/</span>
-                <Link href={localizedHref(subcategory.href, pageVariant)} prefetch={false} rel={subcategory.hub ? undefined : 'nofollow'} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60"><Bilingual en={subcategory.name} vi={subcategory.nameVi || subcategory.name} /></Link>
+                <Link href={localizedHref(subcategory.href, pageVariant)} prefetch={false} rel={subcategory.hub ? undefined : 'nofollow'} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60">{subcategory.place ? <PlaceName en={subcategory.name} vi={subcategory.nameVi} /> : <Bilingual en={subcategory.name} vi={subcategory.nameVi || subcategory.name} />}</Link>
               </>
             )}
             <span className="mx-1.5 hidden text-line-strong md:inline">/</span>

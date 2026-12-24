@@ -4,7 +4,7 @@ import { liveFolderOf } from '@/lib/lang-pinned'
 import { isRetiredNavCategory } from '@/lib/retired-categories'
 import { loadRentIndex, type RentIndexLookup } from '../../../hcmc-rent-index/load-rent-index'
 import { roundForDisplay } from '@/lib/rent-index'
-import { cityRentRows, publishableCells, type RentCell } from '@/lib/district-rent-cells'
+import { cityBandCells, cityRentRows, publishableCells, type RentCell } from '@/lib/district-rent-cells'
 import { rentIndexRetrySoon } from '@/lib/rent-index-retry'
 import { formatCalendarDay } from '@/lib/calendar-day'
 import { CityRent, DistrictRent } from './district-rent'
@@ -342,12 +342,15 @@ async function baseMetadata({ params }: Props): Promise<Metadata> {
   // The rent block's figures for the description (OpenSEO audit 2026-12-07): the page's own read, shared through
   // loadRentIndex's cache. A miss leaves the description as it was.
   const rent = data.cat.slug === 'rentals' && data.inHcmc && data.homes && !IS_SERVICES ? await districtRent(district) : null
+  // The Ho Chi Minh City page's own: the whole-city line of its table.
+  const cityCells = data.cat.slug === 'rentals' && data.cityPage && data.city?.slug === HCMC_RENTAL_CITY.slug && data.homes && !IS_SERVICES ? await cityRentCells() : []
   // ⚠️ "— Trusted" IS GONE from the title: over linked stock it was a claim the page cannot make.
   const { title, description } = districtMetadata(
     {
       category: { slug: data.cat.slug, name: data.cat.name, nameVi: data.cat.nameVi }, place: data.searchPlace, inHcmc: data.inHcmc, city: data.cityShort,
       total: data.total, linked: data.linked, homes: data.homes, homesLinked: data.homesLinked,
-      rent: (rent?.cells ?? []).map((c) => ({ ...c, median: roundForDisplay(c.median) })),
+      longPlace: data.cityPage && data.city?.slug === HCMC_RENTAL_CITY.slug,
+      rent: (rent?.cells ?? cityCells).map((c) => ({ ...c, median: roundForDisplay(c.median) })),
     },
     lang,
     SITE_NAME,
@@ -418,6 +421,12 @@ async function districtRent(slug: string): Promise<{ cells: RentCell[]; asOf: { 
   const row = snapshot?.index.districts.find((d) => d.slug === slug)
   const cells = row ? publishableCells(row) : []
   return snapshot && cells.length > 0 ? { cells, asOf: snapshot.asOf } : null
+}
+
+/** The whole city's medians by apartment size, for the city page's description; [] when the snapshot is missing. */
+async function cityRentCells(): Promise<RentCell[]> {
+  const snapshot = await rentSnapshot()
+  return snapshot ? cityBandCells(snapshot.index) : []
 }
 
 /** The Ho Chi Minh City page's table (district-rent.tsx CityRent): the whole city, then its districts. */
@@ -544,7 +553,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
         <h1 className="h-display text-foreground max-sm:[--text-display:var(--text-title)]">
           {/* The rentals H1 names the city the <title> names (", HCMC" / ", TP.HCM", districtMetadata): Seobility crawl 3 found the
               title's "HCMC" nowhere in the text of 43 district pages ("title words not in the body"). */}
-          {headline ? <RentalsDistrictHeading headline={headline} place={data.inHcmc ? { en: `${searchPlace.en}, ${HCMC_SHORT.en}`, vi: `${searchPlace.vi}, ${HCMC_SHORT.vi}` } : cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} /> : <DistrictHeading name={cat.name} nameVi={cat.nameVi} place={cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} />}
+          {headline ? <RentalsDistrictHeading headline={headline} place={data.inHcmc ? { en: `${searchPlace.en}, ${HCMC_SHORT.en}`, vi: `${searchPlace.vi}, ${HCMC_SHORT.vi}` } : cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : (cityPage && city?.heading) || searchPlace} /> : <DistrictHeading name={cat.name} nameVi={cat.nameVi} place={cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} />}
         </h1>
         {/* Map and bedrooms at the top (rentals-03), scoped to this page. Filters rides the sort strip's end below, as on /c
             (2026-11-06 audit: on a phone Filters, Map and the bedroom chips took two rows over the grid); the row keeps it only

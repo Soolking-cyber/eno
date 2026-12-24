@@ -1,5 +1,8 @@
 import { POST_HIDDEN_ON_MARKETPLACE, subcategoriesFor } from '@/lib/taxonomy'
 import { isRetiredNavCategory } from '@/lib/retired-categories'
+import { localizedHref } from '@/lib/lang-pinned'
+import { rentalCityOfName } from '@/lib/rental-cities'
+import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { vehicleHubPathFor } from '@/lib/vehicle-hub-slugs'
 
 /**
@@ -19,6 +22,10 @@ import { vehicleHubPathFor } from '@/lib/vehicle-hub-slugs'
  *   · a car or motorbike hire listing in Ho Chi Minh City → its hub, in the page's language
  *     (/thue-xe-may-tphcm, /motorbike-rental-ho-chi-minh-city …) — a real, indexable page, so the JSON-LD
  *     carries it. Marketplace only: no eno.forum surface links the hubs (their route files say so).
+ *   · a home for rent (apartment, house, room) in Ho Chi Minh City, Hanoi or Da Nang → its CITY PAGE
+ *     (/c/rentals/ho-chi-minh-city …), named by the city (owner, 2026-12-25). 5,177 homes linked only the all-Vietnam
+ *     /c/rentals and a `nofollow` filter, so the page that lists them had the footer's link and little else, and Google
+ *     showed it 8 times in a month. Marketplace only, like the hubs.
  *   · anything else → the explorer filtered to category + subcategory. That URL canonicalises to `/`, so
  *     it is a visible crumb only — the same rule as a retired shelf's category crumb below: a
  *     BreadcrumbList item whose canonical is another page is a claim the page does not make.
@@ -30,8 +37,10 @@ export type SubcategoryCrumb = {
   nameVi: string
   /** A path, before localizedHref: the hub (already in the page's language) or the explorer. */
   href: string
-  /** True for a hub: an indexable page, so a BreadcrumbList item too. */
+  /** True for a hub or a city page: an indexable page, so a BreadcrumbList item too. */
   hub: boolean
+  /** A city's name, which is never machine-translated: the visible crumb renders `<PlaceName>`. */
+  place?: true
 }
 
 export function subcategoryCrumb(
@@ -49,6 +58,8 @@ export function subcategoryCrumb(
   if (marketplace && POST_HIDDEN_ON_MARKETPLACE.has(`${l.categorySlug}/${l.subcategorySlug}`)) return null
   const sub = subcategoriesFor(l.categorySlug).find((s) => s.slug === l.subcategorySlug)
   if (!sub) return null
+  const city = marketplace && l.categorySlug === 'rentals' && (HOME_RENTAL_SUBCATS as readonly string[]).includes(sub.slug) ? rentalCityOfName(l.city) : null
+  if (city) return { name: city.label.en, nameVi: city.label.vi, href: `/c/rentals/${city.slug}`, hub: true, place: true }
   const hub = marketplace ? vehicleHubPathFor(l, lang) : null
   const explorer = `/?${new URLSearchParams({ category: l.categorySlug, subcategory: sub.slug }).toString()}`
   return { name: sub.name, nameVi: sub.nameVi, href: hub ?? explorer, hub: hub !== null }
@@ -76,7 +87,7 @@ export function pdpBreadcrumbLd(input: {
   const levels: Omit<LdItem, '@type' | 'position'>[] = [
     { name: siteName, item: hostUrl },
     ...(isRetiredNavCategory(category.slug) ? [] : [{ name: named(category.name, category.nameVi), item: `${hostUrl}/c/${category.slug}` }]),
-    ...(subcategory?.hub ? [{ name: named(subcategory.name, subcategory.nameVi), item: `${hostUrl}${subcategory.href}` }] : []),
+    ...(subcategory?.hub ? [{ name: named(subcategory.name, subcategory.nameVi), item: `${hostUrl}${localizedHref(subcategory.href, lang)}` }] : []),
     { name: title, item: canonicalUrl },
   ]
   return {

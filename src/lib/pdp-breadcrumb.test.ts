@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { pdpBreadcrumbLd, subcategoryCrumb } from './pdp-breadcrumb'
+import { localizedHref } from './lang-pinned'
+import { matchesProvinceRow } from './province-match'
+import { rentalCityOfName } from './rental-cities'
 import { POST_HIDDEN_ON_MARKETPLACE, TAXONOMY } from './taxonomy'
 import { isHubCity, vehicleHubPathFor } from './vehicle-hub-slugs'
 
@@ -54,9 +57,23 @@ describe('subcategoryCrumb', () => {
       name: 'Motorbike', nameVi: 'Xe máy', href: '/?category=rentals&subcategory=motorbike-rental', hub: false,
     })
   })
+  it('a home for rent climbs to its city page, a followed link and a BreadcrumbList item (owner, 2026-12-25)', () => {
+    const home = (city: string, sub = 'apartment-rental') => subcategoryCrumb({ categorySlug: 'rentals', subcategorySlug: sub, city }, 'en', true)
+    expect(home('Hồ Chí Minh')).toEqual({ name: 'Ho Chi Minh City', nameVi: 'TP. Hồ Chí Minh', href: '/c/rentals/ho-chi-minh-city', hub: true, place: true })
+    for (const c of ['Ho Chi Minh City', 'TP. Hồ Chí Minh', 'Hồ Chí Minh'.normalize('NFD')]) expect(home(c, 'house-rental')?.href).toBe('/c/rentals/ho-chi-minh-city')
+    for (const c of ['Hà Nội', 'Hanoi', 'Ha Noi']) expect(home(c, 'room-rental')?.href).toBe('/c/rentals/hanoi')
+    expect(home('Đà Nẵng')?.href).toBe('/c/rentals/da-nang')
+    // An office is on no city page's grid; eno.forum links none.
+    expect(home('Hồ Chí Minh', 'office-rental')?.hub).toBe(false)
+    expect(subcategoryCrumb({ categorySlug: 'rentals', subcategorySlug: 'apartment-rental', city: 'Hồ Chí Minh' }, 'en', false)?.hub).toBe(false)
+  })
+  it('the city a crumb names is one the city page lists: the area filter matches the same spellings', () => {
+    for (const c of ['Hồ Chí Minh', 'Ho Chi Minh City', 'TP. Hồ Chí Minh', 'Hà Nội', 'Hanoi', 'Đà Nẵng', 'Da Nang']) expect(matchesProvinceRow({ city: c }, rentalCityOfName(c)!.province)).toBe(true)
+    for (const c of ['Bình Dương', 'Đồng Nai', '', null, undefined]) expect(rentalCityOfName(c)).toBeNull()
+  })
   it('anything without a hub → the explorer filtered to category + subcategory', () => {
     expect(subcategoryCrumb(bike('Hà Nội'), 'vi', true)?.href).toBe('/?category=rentals&subcategory=motorbike-rental')
-    expect(subcategoryCrumb({ categorySlug: 'rentals', subcategorySlug: 'apartment-rental', city: 'Hồ Chí Minh' }, 'en', true))
+    expect(subcategoryCrumb({ categorySlug: 'rentals', subcategorySlug: 'apartment-rental', city: 'Bình Dương' }, 'en', true))
       .toEqual({ name: 'Apartment', nameVi: 'Căn hộ', href: '/?category=rentals&subcategory=apartment-rental', hub: false })
   })
   it('no crumb without a subcategory, or for one the taxonomy does not know', () => {
@@ -121,6 +138,12 @@ describe('subcategoryCrumb', () => {
 })
 
 describe('pdpBreadcrumbLd — in step with the visible trail', () => {
+  it.each([['en', 'Ho Chi Minh City', localizedHref('/c/rentals/ho-chi-minh-city', 'en')], ['vi', 'TP. Hồ Chí Minh', localizedHref('/c/rentals/ho-chi-minh-city', 'vi')]] as const)('%s: a home carries its city page, at the address the visible crumb links', (lang, name, path) => {
+    const subcategory = subcategoryCrumb({ categorySlug: 'rentals', subcategorySlug: 'apartment-rental', city: 'Hồ Chí Minh' }, lang, true)
+    const ld = pdpBreadcrumbLd({ hostUrl: HOST, siteName: 'eno.vn', lang, category: { slug: 'rentals', name: 'Rentals', nameVi: 'Cho thuê' }, subcategory, title: 'Flat', canonicalUrl: `${HOST}/listings/x` })
+    expect(ld.itemListElement.map((x) => x.position)).toEqual([1, 2, 3, 4])
+    expect(ld.itemListElement[2]).toMatchObject({ name, item: `${HOST}${path}` })
+  })
   const home = { slug: 'furniture-appliances', name: 'Home', nameVi: 'Nhà cửa' }
   const ld = (o: Partial<Parameters<typeof pdpBreadcrumbLd>[0]>) =>
     pdpBreadcrumbLd({ hostUrl: HOST, siteName: 'eno.vn', lang: 'en', category: home, subcategory: null, title: 'Sofa', canonicalUrl: `${HOST}/listings/x`, ...o })

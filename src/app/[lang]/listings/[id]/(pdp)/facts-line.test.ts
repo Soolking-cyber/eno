@@ -69,7 +69,8 @@ describe('batch 89 — the facts line', () => {
 
   it('the place is the one existing expression (never split on commas), and always printed — never dropped for the title', () => {
     expect(PAGE).toContain('const placeName = locationEn ? <PlaceName en={collapseRepeatedName(pinShortEn ? cardArea(locationEn) : locationEn)} vi={collapseRepeatedName(pinShortVi ? cardArea(listing.location) : listing.location)} /> : <LocalizedText ')
-    expect(PAGE.match(/<PlaceName /g)).toHaveLength(1)
+    // The breadcrumb's city (pdp-breadcrumb.ts, 2026-12-25) is the only other one: a city page's name, not the listing's place.
+    expect(PAGE.match(/<PlaceName (?!en=\{subcategory\.name\})/g)).toHaveLength(1)
     expect(BUILD).toContain("if (listing.location?.trim()) facts.push({ key: 'place', node: placeName })")
     expect(PAGE).not.toMatch(/location\.split\(/)
   })

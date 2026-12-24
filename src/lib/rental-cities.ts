@@ -26,14 +26,17 @@ export type RentalCity = {
   label: { en: string; vi: string }
   search: { en: string; vi: string }
   short: { en: string; vi: string }
+  /** The H1's place where `search` would wrap it onto a second line on a desktop (owner: never add a line). */
+  heading?: { en: string; vi: string }
 }
 
 export const RENTAL_CITIES: readonly RentalCity[] = [
   {
     slug: 'ho-chi-minh-city', province: 'Ho Chi Minh', code: '79',
     label: { en: 'Ho Chi Minh City', vi: 'TP. Hồ Chí Minh' },
-    search: { en: 'Ho Chi Minh City (Saigon)', vi: 'TP. Hồ Chí Minh (Sài Gòn)' },
+    search: { en: 'Ho Chi Minh City (HCMC, Saigon)', vi: 'TP. Hồ Chí Minh (Sài Gòn)' },
     short: { en: 'HCMC', vi: 'TP.HCM' },
+    heading: { en: 'Ho Chi Minh City (HCMC)', vi: 'TP. Hồ Chí Minh (Sài Gòn)' },
   },
   {
     slug: 'hanoi', province: 'Ha Noi', code: '01',
@@ -64,6 +67,16 @@ export function rentalCityForSlug(raw: string): RentalCity | null {
   const s = slugify(raw)
   const slug = CITY_ALIASES.get(s) ?? s
   return RENTAL_CITIES.find((c) => c.slug === slug) ?? null
+}
+
+/**
+ * The city page a stored `Listing.city` names, without the vn-units table (the listing page's breadcrumb, pdp-breadcrumb.ts, also
+ * ships with the teacher profile): accents, case and spaces aside, so 'Hồ Chí Minh', 'Ho Chi Minh City', 'Hà Nội' and 'Hanoi' all
+ * read. Each is a spelling `provinceWhere` matches, so the page linked does list the home (pdp-breadcrumb.test.ts).
+ */
+export function rentalCityOfName(city: string | null | undefined): RentalCity | null {
+  const s = slugify(city ?? '').replaceAll('-', '')
+  return RENTAL_CITIES.find((c) => s.includes(slugify(c.province).replaceAll('-', ''))) ?? null
 }
 
 /** Is this slug (as it arrived) a rentals city page or one of its aliases? The district chips leave these out. */
