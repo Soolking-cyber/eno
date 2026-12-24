@@ -43,6 +43,7 @@ import { HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS } from '../src/lib/haga-part
 import { EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN } from '../src/lib/moto-partners'
 import { OTOLUOT, OTOLUOT_CARS } from '../src/lib/otoluot-partner'
 import { PARTNER_SOURCES, partnerSourceUrlOk } from '../src/lib/partner-source-link'
+import { premierExternalId } from '../src/lib/premier-realty'
 import { saigoncribsExternalId } from '../src/lib/saigoncribs-listing'
 
 const argv = process.argv.slice(2)
@@ -95,6 +96,11 @@ function researchPages(): Map<string, Map<string, string>> {
     const d = readJson(join(H, 'eno-otoluot-partner-2026-12-07', 'data.json')) as { cars?: { key: string; url?: string }[] }
     const byKey = new Map((d.cars ?? []).map((c) => [c.key, c.url]))
     for (const c of OTOLUOT_CARS) put('otoluotsaigon', `${OTOLUOT.handle}:${c.key}`, byKey.get(c.key))
+  }
+  if (wanted.includes('premierrealty')) {
+    // Premier Realty (scripts/import-premier-realty.ts): the page its spreadsheet links for each home.
+    const d = readJson(join(H, 'eno-premierrealty-partner-2026-12-24', 'data.json')) as { rows?: { page: { code: string | null; url: string } | null }[] }
+    for (const r of d.rows ?? []) if (r.page?.code) put('premierrealty', premierExternalId(r.page.code), r.page.url)
   }
   if (wanted.includes('himoto')) {
     for (const m of HIMOTO_MODELS) put('himoto', `himoto:${m.slug}`, 'https://himoto.com.vn/bang-gia-thue-xe-may/')

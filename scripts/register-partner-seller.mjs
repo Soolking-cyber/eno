@@ -308,6 +308,21 @@ const PARTNERS = {
     avatarColor: '#403090',
     dailyReminderOptIn: false,
   },
+  // ── HIGH-END APARTMENTS FOR SALE (owner, 2026-12-24: "onboard a new partner, this is a high end real estate company"). An
+  // eno-held login like the other agencies; scripts/import-premier-realty.ts writes its homes from the agency's own spreadsheets
+  // (src/lib/premier-realty.ts).
+  premierrealty: {
+    email: 'support+premierrealty@eno.vn',
+    handle: 'premierrealty',
+    name: 'Premier Realty',
+    // Its about page and footer (read 2026-12-24): "CÔNG TY TNHH DV BĐS PREMIER VIỆT NAM", spelled out as its own news posts do.
+    legalName: 'CÔNG TY TNHH DỊCH VỤ BẤT ĐỘNG SẢN PREMIER VIỆT NAM',
+    bio: 'Luxury property consultants in Ho Chi Minh City, specialising in riverside homes at Sunwah Pearl, Saigon Pearl, Opal Tower and Thủ Thiêm. Every home comes with clear facts and clear price terms. Message Premier Realty here on eno to arrange a private viewing.',
+    avatarUrl: null,
+    // The navy of its logo's "R".
+    avatarColor: '#0F2350',
+    dailyReminderOptIn: false,
+  },
   saigonscootercentre: {
     email: 'support+saigonscootercentre@eno.vn',
     handle: 'saigonscootercentre',

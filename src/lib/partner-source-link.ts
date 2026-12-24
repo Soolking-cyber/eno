@@ -33,6 +33,7 @@ export const PARTNER_SOURCES: Readonly<Record<string, PartnerSource>> = {
   cvr: { hosts: ['cvr.com.vn'], home: 'https://cvr.com.vn/' },
   jhouse: { hosts: ['jhouse.vn'], home: 'https://jhouse.vn/' },
   saigoncribs: { hosts: ['saigoncribs.com'], home: 'https://saigoncribs.com/' },
+  premierrealty: { hosts: ['premierrealty.vn'], home: 'https://premierrealty.vn/ban/' },
   // Cars (cars[src].pageUrl in the import research)
   karplus: { hosts: ['karplus.vn'], home: 'https://karplus.vn/' },
   carbi: { hosts: ['chothuexecarbihcm.com'], home: 'https://chothuexecarbihcm.com/cho-thue-xe-tu-lai' },

@@ -54,6 +54,8 @@ export const PARTNER_INBOX_HANDLES = [
   // FPT Telecom (owner, 2026-11-27; src/lib/fpt-internet-partner.ts): home internet, official, chat-only, an eno-held login —
   // eno's staff answer here and hand the lead to FPT.
   'fpttelecom',
+  // Premier Realty (owner, 2026-12-24; src/lib/premier-realty.ts): apartments for sale, official, chat-only, an eno-held login.
+  'premierrealty',
 ] as const
 export const ENO_OWN_STORE = 'eno-trading'
 
