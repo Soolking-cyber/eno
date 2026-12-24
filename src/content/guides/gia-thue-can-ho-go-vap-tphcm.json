@@ -1,0 +1,472 @@
+{
+  "slug": "gia-thue-can-ho-go-vap-tphcm",
+  "title": "Giá thuê căn hộ Gò Vấp: trung vị theo cỡ căn (12/2026)",
+  "description": "Giá thuê căn hộ Gò Vấp theo eno.vn Rent Index ngày 23 tháng 12 năm 2026: trung vị studio, 1 và 2 phòng ngủ, giá mỗi m², các quận lân cận và chung cư cụ thể.",
+  "h1": "Giá thuê căn hộ Gò Vấp: giá trung vị theo cỡ căn và theo m²",
+  "eyebrow": "Dữ liệu giá thuê",
+  "intro": "Giá thuê căn hộ Gò Vấp có trung vị thấp hơn khoảng 20% so với toàn TP. Hồ Chí Minh, theo eno.vn Rent Index ngày 23 tháng 12 năm 2026, tính trên 997 căn hộ đăng cho thuê trong quận. Gần chín phần mười trong số đó là studio, nên con số chung chủ yếu phản ánh các căn nhỏ. Căn hai phòng ngủ trong các chung cư được nêu tên thường rao cao hơn hẳn trung vị của quận. Các bảng dưới đây có cả hai nhóm giá.",
+  "keyPoints": [
+    "Giá thuê chào trung vị của căn hộ Gò Vấp là {{vnd:4400000}} mỗi tháng, nửa ở giữa nằm trong khoảng từ {{vnd:3600000}} đến {{vnd:5500000}}, theo [eno.vn Rent Index](/hcmc-rent-index) ngày 23 tháng 12 năm 2026.",
+    "Theo cỡ căn, trung vị ngày 23 tháng 12 năm 2026 là {{vnd:4200000}} cho studio, {{vnd:5800000}} cho căn 1 phòng ngủ và {{vnd:7000000}} cho căn 2 phòng ngủ, theo [eno.vn Rent Index](/hcmc-rent-index).",
+    "Căn càng lớn thì chênh lệch với toàn thành phố càng rộng: ngày 23 tháng 12 năm 2026, studio ở Gò Vấp thấp hơn trung vị thành phố khoảng 7%, căn 1 phòng ngủ khoảng 38% và căn 2 phòng ngủ khoảng 68%, tính từ [eno.vn Rent Index](/hcmc-rent-index).",
+    "Điểm cần lưu ý là tòa nhà. [Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh) hiển thị căn 2 phòng ngủ ở Gò Vấp với giá {{vnd:8000000-13000000}} mỗi tháng khi xem ngày 23 tháng 12 năm 2026.",
+    "Đây là giá chào tại một ngày, không phải giá trên hợp đồng đã ký. Trung vị hôm nay có trên [trang cho thuê Gò Vấp](/c/rentals/go-vap)."
+  ],
+  "sections": [
+    {
+      "id": "average-rent-apartment-go-vap",
+      "title": "Giá thuê căn hộ trung bình ở Gò Vấp là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá thuê chào trung vị là {{vnd:4400000}} mỗi tháng, tức {{vnd:225000}} mỗi m², theo [eno.vn Rent Index](/hcmc-rent-index) ngày 23 tháng 12 năm 2026. Trung vị là mức giá nằm chính giữa: một nửa số căn hộ rao thấp hơn và một nửa rao cao hơn. Vài căn đắt tiền có thể kéo số trung bình lên, nhưng hầu như không làm trung vị thay đổi."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê chào theo tháng ở Quận Gò Vấp, số liệu eno.vn Rent Index chốt ngày 23 tháng 12 năm 2026: 997 căn hộ, gồm 891 studio, 57 căn một phòng ngủ và 45 căn hai phòng ngủ",
+          "headers": [
+            "Loại căn",
+            "Trung vị Gò Vấp",
+            "Nửa ở giữa",
+            "Trung vị mỗi m²",
+            "Trung vị thành phố"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "{{vnd:4400000}}",
+              "{{vnd:3600000-5500000}}",
+              "{{vnd:225000}}",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Studio",
+              "{{vnd:4200000}}",
+              "{{vnd:3500000-5200000}}",
+              "{{vnd:230000}}",
+              "{{vnd:4500000}}"
+            ],
+            [
+              "1 phòng ngủ",
+              "{{vnd:5800000}}",
+              "{{vnd:4700000-7500000}}",
+              "{{vnd:200000}}",
+              "{{vnd:9300000}}"
+            ],
+            [
+              "2 phòng ngủ",
+              "{{vnd:7000000}}",
+              "{{vnd:6500000-8000000}}",
+              "{{vnd:188000}}",
+              "{{vnd:21920000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bảng không có dòng 3 phòng ngủ vì số liệu chốt ngày đó chỉ có 2 căn từ 3 phòng ngủ trở lên ở Gò Vấp, trong khi mỗi loại cần ít nhất 10 tin đăng mới có trung vị. Giá căn 3 phòng ngủ trên các trang bất động sản nằm ở phần về chung cư bên dưới."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Bạn cần số liệu hôm nay?",
+          "text": "Số liệu trong bài này tính đến ngày 23 tháng 12 năm 2026 và được giữ cố định. [Trang cho thuê Gò Vấp](/c/rentals/go-vap) hiển thị cùng các trung vị này, được tính lại mỗi ngày, ngay cạnh các căn đang cho thuê."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê căn hộ 1 phòng ngủ ở Gò Vấp giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Trung vị căn 1 phòng ngủ là {{vnd:5800000}} mỗi tháng vào ngày 23 tháng 12 năm 2026, nửa ở giữa nằm trong khoảng từ {{vnd:4700000}} đến {{vnd:7500000}}, theo [eno.vn Rent Index](/hcmc-rent-index). Mức này cao hơn trung vị studio {{vnd:1600000}}. Con số dựa trên 57 tin đăng, so với 891 tin của studio, nên có thể biến động nhiều hơn giữa các lần chốt số liệu."
+        }
+      ]
+    },
+    {
+      "id": "go-vap-compared-with-city-and-nearby-districts",
+      "title": "Gò Vấp có rẻ hơn các nơi khác ở TP. Hồ Chí Minh không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nếu xét theo trung vị. Ngày 23 tháng 12 năm 2026, con số cho tất cả căn hộ ở Gò Vấp là {{vnd:4400000}} mỗi tháng, so với {{vnd:5500000}} trên toàn thành phố, theo [eno.vn Rent Index](/hcmc-rent-index). Tính theo m², chênh lệch nhỏ hơn, khoảng 13%."
+        },
+        {
+          "type": "p",
+          "text": "Với studio, vị trí ít tạo ra khác biệt: trung vị Gò Vấp chỉ thấp hơn toàn thành phố {{vnd:300000}} mỗi tháng. Chênh lệch nằm ở các căn lớn hơn. Trên toàn thành phố, nửa ở giữa của căn 2 phòng ngủ trải từ {{vnd:10500000}} đến {{vnd:32000000}} trong cùng số liệu, nên trung vị thành phố bao gồm cả một phân khúc căn hộ đắt hơn nhiều."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê chào trung vị theo tháng ở Gò Vấp và các quận lân cận, số liệu eno.vn Rent Index chốt ngày 23 tháng 12 năm 2026. Dấu gạch ngang nghĩa là có dưới 10 tin đăng",
+          "headers": [
+            "Quận",
+            "Tất cả căn hộ",
+            "Studio",
+            "1 phòng ngủ",
+            "2 phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Quận 12",
+              "{{vnd:3800000}}",
+              "{{vnd:3800000}}",
+              "–",
+              "–"
+            ],
+            [
+              "**Gò Vấp**",
+              "{{vnd:4400000}}",
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:7000000}}"
+            ],
+            [
+              "Tân Phú",
+              "{{vnd:4800000}}",
+              "{{vnd:4500000}}",
+              "–",
+              "{{vnd:8150000}}"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:5700000}}",
+              "{{vnd:5400000}}",
+              "{{vnd:9200000}}",
+              "{{vnd:10250000}}"
+            ],
+            [
+              "Tân Bình",
+              "{{vnd:5800000}}",
+              "{{vnd:5000000}}",
+              "{{vnd:6800000}}",
+              "{{vnd:8650000}}"
+            ],
+            [
+              "Phú Nhuận",
+              "{{vnd:6500000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:7500000}}",
+              "{{vnd:9800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong bảng này, Tân Bình là nơi có giá căn 1 phòng ngủ gần nhất: trung vị cao hơn Gò Vấp {{vnd:1000000}} mỗi tháng. Lên Bình Thạnh thì chênh {{vnd:3400000}}. Mỗi quận có trang riêng: [Tân Bình](/huong-dan/gia-thue-can-ho-tan-binh-tphcm), [Bình Thạnh](/huong-dan/gia-thue-can-ho-binh-thanh-theo-dien-tich), [Phú Nhuận](/huong-dan/gia-thue-can-ho-phu-nhuan-tphcm), [Tân Phú](/huong-dan/gia-thue-can-ho-tan-phu-tphcm) và [Quận 12](/huong-dan/gia-thue-can-ho-quan-12-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "condominium-apartments-for-rent-go-vap",
+      "title": "Vì sao một số căn hộ cho thuê ở Gò Vấp đắt gấp đôi trung vị?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đó thường là những căn lớn hơn nhiều trong các khu chung cư. Trung vị của chỉ số chủ yếu phản ánh studio, vì vậy đừng lấy con số chung để dự trù ngân sách thuê chung cư."
+        },
+        {
+          "type": "p",
+          "text": "Diện tích giải thích phần lớn chênh lệch, kể cả giữa các căn 2 phòng ngủ với nhau. Lấy trung vị căn 2 phòng ngủ của chỉ số là {{vnd:7000000}} chia cho trung vị {{vnd:188000}} mỗi m² sẽ ra căn hộ khoảng 37 m². Các căn 2 phòng ngủ rao trong những chung cư bên dưới rộng từ 70 đến 90 m²."
+        },
+        {
+          "type": "p",
+          "text": "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh), một trang bất động sản Việt Nam, hiển thị căn hộ Gò Vấp với giá {{vnd:5000000-6750000}} mỗi tháng cho 1 phòng ngủ, {{vnd:8000000-13000000}} cho 2 và {{vnd:13000000-17000000}} cho 3, xem ngày 23 tháng 12 năm 2026. [FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap) đưa ra mức trung bình {{vnd:12200000}} cho 2 phòng ngủ và {{vnd:14600000}} cho 3 phòng ngủ trong cùng ngày, tính cả nhà riêng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê chào của căn 2 phòng ngủ tại các chung cư cụ thể ở Gò Vấp, lấy từ từng tin đăng trên Homedy xem ngày 23 tháng 12 năm 2026. Mỗi nơi từ một đến bốn tin, không phải trung vị",
+          "headers": [
+            "Chung cư",
+            "Diện tích rao",
+            "Giá thuê chào mỗi tháng"
+          ],
+          "rows": [
+            [
+              "Khang Gia",
+              "70–88 m²",
+              "{{vnd:7500000-9000000}}"
+            ],
+            [
+              "I-Home, Phạm Văn Chiêu",
+              "70–90 m²",
+              "{{vnd:9000000-9500000}}"
+            ],
+            [
+              "Hà Đô",
+              "70–75 m²",
+              "{{vnd:10000000-13500000}}"
+            ],
+            [
+              "The Splendor, Nguyễn Văn Dung",
+              "82 m²",
+              "{{vnd:11000000}}"
+            ],
+            [
+              "Sunny Plaza, Phạm Văn Đồng",
+              "74–82 m²",
+              "{{vnd:13000000-14000000}}"
+            ],
+            [
+              "Cityland, Phan Văn Trị",
+              "75 m²",
+              "{{vnd:14000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Khi thương lượng, hãy so sánh các căn tương đương: cùng chung cư, diện tích gần bằng nhau và nội thất như nhau."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Hỏi xem giá đã gồm phí quản lý chưa",
+          "text": "[FazWaz](https://fazwaz.vn/projects/vietnam/ho-chi-minh/go-vap/ward-10/cityland-park-hills) ghi phí bảo trì {{vnd:15000}} mỗi m² một tháng tại Cityland Park Hills, xem vào tháng 12 năm 2026. Với căn 75 m², khoản này là {{vnd:1125000}} mỗi tháng. Hãy kiểm tra mức phí hiện hành với ban quản lý tòa nhà và hỏi rõ bạn hay chủ nhà trả."
+        }
+      ]
+    },
+    {
+      "id": "how-the-rent-index-works",
+      "title": "Các con số giá thuê này được tính thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn Rent Index do eno.vn vận hành, lấy trung vị giá chào của các tin cho thuê đang hiển thị trên chính trang này. Chỉ số được tính lại hằng ngày. [Trang phương pháp](/hcmc-rent-index) nêu các quy tắc và cho tải dữ liệu."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giá chào, không phải giá hợp đồng đã ký.** Chính [trang chỉ số](/hcmc-rent-index) nói rõ điều này, và giá bạn chốt được có thể khác.",
+            "**Những gì được tính.** Giá thuê theo tháng từ {{vnd:1000000}} đến {{vnd:500000000}} cho nhà ở trong thành phố. Văn phòng và chỗ ở thuê theo đêm không được tính.",
+            "**Mẫu nhỏ bị ẩn.** Loại căn có dưới 10 tin đăng sẽ không có trung vị.",
+            "**Nửa ở giữa** trải từ phân vị thứ 25 đến phân vị thứ 75, nghĩa là một phần tư số căn rẻ hơn và một phần tư đắt hơn."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Điểm yếu chính của số liệu này",
+          "text": "Một nguồn duy nhất cung cấp 81% số tin được tính trên toàn thành phố vào ngày 23 tháng 12 năm 2026, theo [trang chỉ số](/hcmc-rent-index). Trang này cho biết số liệu studio của từng quận chủ yếu phản ánh nguồn đó, còn số liệu căn 2 phòng ngủ ít phụ thuộc hơn nhiều. Nguồn tin và quy tắc đã thay đổi vài lần từ tháng 10 đến tháng 12 năm 2026, vì vậy đừng so một con số cũ của chỉ số với các số này rồi kết luận giá tăng hay giảm."
+        }
+      ]
+    },
+    {
+      "id": "apartment-for-rent-near-me-go-vap-wards",
+      "title": "Làm sao tìm căn hộ cho thuê gần tôi ở Gò Vấp?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy tìm theo cả tên phường cũ lẫn tên phường mới. Tin đăng vẫn ghi \"Quận Gò Vấp\", nhưng cấp quận đã chấm dứt từ ngày 1 tháng 7 năm 2025 và khu vực này nay gồm 6 phường. Một trong số đó cũng tên là Gò Vấp và chỉ bao gồm một phần của quận cũ."
+        },
+        {
+          "type": "table",
+          "caption": "Các phường mới thuộc Quận Gò Vấp cũ, theo Nghị quyết 1685/NQ-UBTVQH15 đăng trên LuatVietnam",
+          "headers": [
+            "Phường mới",
+            "Hình thành từ các phường cũ"
+          ],
+          "rows": [
+            [
+              "Hạnh Thông",
+              "Phường 1 và Phường 3"
+            ],
+            [
+              "An Nhơn",
+              "Phường 5 và Phường 6"
+            ],
+            [
+              "Gò Vấp",
+              "Phường 10 và Phường 17"
+            ],
+            [
+              "An Hội Đông",
+              "Phường 15 và Phường 16"
+            ],
+            [
+              "Thông Tây Hội",
+              "Phường 8 và Phường 11"
+            ],
+            [
+              "An Hội Tây",
+              "Phường 12 và Phường 14"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Toàn văn có trong [Nghị quyết 1685](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html). Nếu tin đăng ghi \"Phường 10\" còn hợp đồng ghi \"Phường Gò Vấp\" nhưng trùng tên đường và số nhà, đó có thể là cùng một căn."
+        }
+      ]
+    },
+    {
+      "id": "best-site-for-apartment-rentals-go-vap",
+      "title": "Trang nào tốt nhất để thuê căn hộ ở Gò Vấp?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Điều đó tùy vào loại nhà bạn cần và ngôn ngữ bạn dùng để tìm. Bảng dưới đây nêu cùng các thông tin cho ba trang web, để bạn chọn theo nhu cầu."
+        },
+        {
+          "type": "table",
+          "caption": "Ba trang web có căn hộ cho thuê ở Gò Vấp, xem ngày 23 tháng 12 năm 2026",
+          "headers": [
+            "Trang",
+            "Ngôn ngữ",
+            "Hữu ích cho",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh)",
+              "Tiếng Việt",
+              "Căn hộ trong các chung cư cụ thể; bộ lọc theo dự án, giá, diện tích và số phòng ngủ",
+              "Trang Gò Vấp được xem cho bài này chỉ có tiếng Việt"
+            ],
+            [
+              "[FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap)",
+              "Tiếng Anh, tiếng Việt và các ngôn ngữ khác",
+              "Bộ lọc theo thú cưng, nội thất và chủ nhà hoặc môi giới",
+              "Số trung bình gộp cả nhà riêng lẫn căn hộ"
+            ],
+            [
+              "[eno.vn](/c/rentals/go-vap) (đơn vị đăng bài này)",
+              "23 ngôn ngữ, tin nhắn được dịch",
+              "Trung vị Gò Vấp ngay cạnh tin đăng; nhắn tin cho người đăng",
+              "Không kiểm tra căn còn trống hay không: hãy hỏi người đăng. Số liệu này không có trung vị căn 3 phòng ngủ ở Gò Vấp"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đọc được tiếng Việt và đã biết mình muốn chung cư nào, Homedy có bộ lọc theo dự án. Nếu bạn nuôi thú cưng, FazWaz có bộ lọc cho việc đó. Xem thêm lựa chọn trong [bài hướng dẫn về các trang web cho thuê ở thành phố](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn muốn gửi yêu cầu để người khác tìm giúp, [Housing Saigon](/housingsaigon), đối tác chính thức của eno.vn, có căn hộ và nhà cho thuê ở TP. Hồ Chí Minh. Hãy hỏi xem hiện họ có gì ở Gò Vấp."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-an-apartment-in-go-vap",
+      "title": "Cách thuê căn hộ ở Gò Vấp với giá hợp lý",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đặt mức trần theo đúng bảng, so sánh tổng chi phí mỗi tháng thay vì chỉ tiền thuê, rồi yêu cầu ghi tiền cọc và các hóa đơn thành văn bản. Mức cọc thông thường là một tháng tiền thuê, còn căn hộ dịch vụ thường cọc hai tháng, theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam), xem vào tháng 12 năm 2026. Nếu phải trả cả một tháng cọc và tháng thuê đầu tiên khi ký, căn 1 phòng ngủ ở mức trung vị cần khoảng {{vnd:11600000}}."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn đúng mốc so sánh",
+              "text": "Dùng trung vị của chỉ số cho studio hoặc căn nhỏ, và bảng chung cư cho căn hộ chung cư. Căn 1 phòng ngủ trên {{vnd:7500000}} thuộc nhóm một phần tư đắt nhất vào ngày 23 tháng 12 năm 2026, vì vậy hãy hỏi phần chênh đó đổi lại được gì."
+            },
+            {
+              "title": "Kiểm tra giá mỗi m²",
+              "text": "Lấy tiền thuê chia cho diện tích sàn. Căn 1 phòng ngủ 30 m² theo trung vị Gò Vấp {{vnd:200000}} mỗi m² sẽ là {{vnd:6000000}} mỗi tháng."
+            },
+            {
+              "title": "Yêu cầu tách riêng từng khoản phí",
+              "text": "Hỏi riêng tiền điện, nước, phí quản lý, gửi xe và internet. Nếu bạn không có hợp đồng điện đứng tên mình, chủ nhà không được thu tổng số tiền cao hơn hóa đơn điện hằng tháng, theo bản tóm tắt của chính quyền xã về [Thông tư 60/2025/TT-BCT](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html). [Bài hướng dẫn về tiền điện cho người thuê](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue) chỉ cách kiểm tra đơn giá."
+            },
+            {
+              "title": "Xem nhà và xác nhận ai là người cho thuê",
+              "text": "Hãy đến xem vào giờ bạn thường có mặt ở nhà. Kiểm tra người nhận tiền có đứng tên trên hợp đồng không, và nếu là người cho thuê lại thì yêu cầu văn bản đồng ý của chủ nhà. [Bài hướng dẫn thuê nhà](/renting-an-apartment-vietnam-foreigner) nói về hợp đồng và việc chủ nhà khai báo người thuê."
+            },
+            {
+              "title": "Trả tiền cọc có chứng từ",
+              "text": "Chuyển khoản ngân hàng, ghi địa chỉ căn hộ trong nội dung chuyển tiền, và ghi ngày hoàn cọc vào hợp đồng. Xem [tiền cọc thuê nhà hoạt động thế nào](/rental-deposit-vietnam)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Nhà nguyên căn và phòng trọ đơn ở Gò Vấp.** Số liệu không có tin đăng nào cho cả hai loại, nên không có trung vị để đưa ra. Với nhà nguyên căn, xem [những điều cần kiểm tra trước khi thuê](/huong-dan/thue-nha-nguyen-can-biet-thu-o-viet-nam).",
+            "**Giá thuê đã ký.** Không nguồn nào dùng ở đây công bố mức giá người thuê đã chốt. Hãy hỏi hàng xóm trong cùng tòa nhà xem họ trả bao nhiêu.",
+            "**Tất cả các quận.** Với phần còn lại của thành phố, xem [giá thuê trung bình theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan).",
+            "**Khu vực này có tiện đường đi làm của bạn không.** So sánh các khu trong bài [nên sống ở đâu tại TP. Hồ Chí Minh](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Trung vị giá thuê ở Gò Vấp là của căn hộ có nội thất hay không có nội thất?",
+      "a": "eno.vn Rent Index phân nhóm căn hộ Gò Vấp theo số phòng ngủ và không công bố trung vị riêng cho căn có nội thất và căn không có nội thất. Hãy xin danh sách bằng văn bản những đồ đạc được để lại trong căn hộ, rồi so sánh với các căn cùng diện tích và cùng mức nội thất."
+    },
+    {
+      "q": "Tôi có thể trích dẫn các số liệu giá thuê Gò Vấp này không?",
+      "a": "Có. Bạn có thể trích dẫn eno.vn Rent Index nếu ghi nguồn và dẫn link đến trang của chỉ số. Hãy nêu ngày chốt số liệu, 23 tháng 12 năm 2026, và nói rõ đây là giá thuê chào, vì các trung vị được tính lại hằng ngày."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on arranging commune-level units of Ho Chi Minh City (2025)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "Circular 60/2025/TT-BCT: electricity prices for tenants",
+      "publisher": "Song Ray Commune portal, Dong Nai Province",
+      "url": "https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html"
+    },
+    {
+      "title": "Apartments for rent in Go Vap District",
+      "publisher": "Homedy",
+      "url": "https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh"
+    },
+    {
+      "title": "Property for rent in Go Vap, Ho Chi Minh City",
+      "publisher": "FazWaz",
+      "url": "https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap"
+    },
+    {
+      "title": "Cityland Park Hills, Go Vap",
+      "publisher": "FazWaz",
+      "url": "https://fazwaz.vn/projects/vietnam/ho-chi-minh/go-vap/ward-10/cityland-park-hills"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-23",
+  "images": {
+    "hero": {
+      "id": "a1b7739812608bd7a5925459e30becd11b8fcb3482bc85d64400d9af0ff0d6f7",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh cách điệu một con phố dân cư với các tòa căn hộ thấp tầng, ban công nhiều cây xanh, xe máy và những tòa tháp cao hơn phía sau.",
+      "caption": "Hình minh họa ý tưởng về nhà ở căn hộ tại Gò Vấp."
+    },
+    "figures": [
+      {
+        "id": "d8a0e98f57db8c40e6fdd42271fc3c6adae42a908275f0a90b19fc347dfb20a0",
+        "w": 1448,
+        "h": 1086,
+        "after": "condominium-apartments-for-rent-go-vap",
+        "alt": "Hình minh họa mặt cắt so sánh một studio nhỏ gọn với một căn hộ lớn hơn có hai phòng ngủ và ban công.",
+        "caption": "Các loại căn hộ khác nhau giúp hình dung khi so sánh giá thuê."
+      }
+    ]
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "slug": "go-vap-apartment-rents-ho-chi-minh-city",
+  "title": "Go Vap apartment rent: medians by size (Dec 2026)",
+  "description": "Go Vap apartment rents from the eno.vn Rent Index on 23 December 2026: studio, 1 and 2-bedroom medians, price per m², nearby districts and named complexes.",
+  "h1": "Go Vap apartment rent: median prices by size and per m²",
+  "eyebrow": "Rent data",
+  "intro": "Go Vap apartment rent has a median about 20% below the Ho Chi Minh City median, according to the eno.vn Rent Index on 23 December 2026, which counted 997 apartments listed in the district. Almost nine in ten of those were studios, so the overall figure mostly describes small homes. Two-bedroom flats in the named condominium complexes are often advertised well above the district median. The tables below give both sets of prices.",
+  "keyPoints": [
+    "The median asking rent for a Go Vap apartment was {{vnd:4400000}} a month, and the middle half ran from {{vnd:3600000}} to {{vnd:5500000}}, according to the [eno.vn Rent Index](/hcmc-rent-index) on 23 December 2026.",
+    "By size, the medians on 23 December 2026 were {{vnd:4200000}} for a studio, {{vnd:5800000}} for a 1-bedroom and {{vnd:7000000}} for a 2-bedroom, according to the [eno.vn Rent Index](/hcmc-rent-index).",
+    "The gap with the city widens with size: on 23 December 2026 Go Vap studios were about 7% below the city median, 1-bedrooms about 38% and 2-bedrooms about 68%, worked out from the [eno.vn Rent Index](/hcmc-rent-index).",
+    "The catch is the building. [Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh) showed 2-bedroom flats in Go Vap at {{vnd:8000000-13000000}} a month when read on 23 December 2026.",
+    "These are asking prices on one date, not signed leases. Today's medians are on the [Go Vap rentals page](/c/rentals/go-vap)."
+  ],
+  "sections": [
+    {
+      "id": "average-rent-apartment-go-vap",
+      "title": "What is the average rent for an apartment in Go Vap?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The median asking rent was {{vnd:4400000}} a month, or {{vnd:225000}} per m², according to the [eno.vn Rent Index](/hcmc-rent-index) on 23 December 2026. A median is the middle price: half the apartments were advertised for less and half for more. A few expensive homes can pull an average up, but they barely move a median."
+        },
+        {
+          "type": "table",
+          "caption": "Monthly asking rents in Go Vap District, eno.vn Rent Index snapshot of 23 December 2026: 997 apartments, including 891 studios, 57 one-bedrooms and 45 two-bedrooms",
+          "headers": [
+            "Type",
+            "Go Vap median",
+            "Middle half",
+            "Median per m²",
+            "City median"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "{{vnd:4400000}}",
+              "{{vnd:3600000-5500000}}",
+              "{{vnd:225000}}",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Studio",
+              "{{vnd:4200000}}",
+              "{{vnd:3500000-5200000}}",
+              "{{vnd:230000}}",
+              "{{vnd:4500000}}"
+            ],
+            [
+              "1-bedroom",
+              "{{vnd:5800000}}",
+              "{{vnd:4700000-7500000}}",
+              "{{vnd:200000}}",
+              "{{vnd:9300000}}"
+            ],
+            [
+              "2-bedroom",
+              "{{vnd:7000000}}",
+              "{{vnd:6500000-8000000}}",
+              "{{vnd:188000}}",
+              "{{vnd:21920000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "There is no 3-bedroom row because the snapshot held only 2 homes with 3 or more bedrooms in Go Vap, and a type needs at least 10 listings before it gets a median. Portal prices for 3-bedroom flats are in the section on condominiums below."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Looking for today's figures?",
+          "text": "The figures in this guide are as of 23 December 2026 and stay fixed. The [Go Vap rentals page](/c/rentals/go-vap) shows the same medians recalculated every day, next to the homes themselves."
+        },
+        {
+          "type": "h3",
+          "text": "How much are 1BR apartments for rent in Go Vap?"
+        },
+        {
+          "type": "p",
+          "text": "The median 1-bedroom was {{vnd:5800000}} a month on 23 December 2026, and the middle half ran from {{vnd:4700000}} to {{vnd:7500000}}, according to the [eno.vn Rent Index](/hcmc-rent-index). That was {{vnd:1600000}} more than the median studio. The figure rests on 57 listings, against 891 for studios, so expect it to move more from one snapshot to the next."
+        }
+      ]
+    },
+    {
+      "id": "go-vap-compared-with-city-and-nearby-districts",
+      "title": "Is Go Vap cheaper than the rest of Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, by the medians. On 23 December 2026 the Go Vap figure for all apartments was {{vnd:4400000}} a month against {{vnd:5500000}} across the city, according to the [eno.vn Rent Index](/hcmc-rent-index). Per m² the gap was smaller, about 13%."
+        },
+        {
+          "type": "p",
+          "text": "For studios, location made little difference: the Go Vap median was only {{vnd:300000}} a month under the city's. The gap is in larger homes. Across the city, the middle half of 2-bedrooms ran from {{vnd:10500000}} to {{vnd:32000000}} in the same snapshot, so the city median takes in a far more expensive kind of flat."
+        },
+        {
+          "type": "table",
+          "caption": "Median monthly asking rent in Go Vap and nearby districts, eno.vn Rent Index snapshot of 23 December 2026. A dash means fewer than 10 listings",
+          "headers": [
+            "District",
+            "All apartments",
+            "Studio",
+            "1-bedroom",
+            "2-bedroom"
+          ],
+          "rows": [
+            [
+              "District 12",
+              "{{vnd:3800000}}",
+              "{{vnd:3800000}}",
+              "–",
+              "–"
+            ],
+            [
+              "**Go Vap**",
+              "{{vnd:4400000}}",
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:7000000}}"
+            ],
+            [
+              "Tan Phu",
+              "{{vnd:4800000}}",
+              "{{vnd:4500000}}",
+              "–",
+              "{{vnd:8150000}}"
+            ],
+            [
+              "Binh Thanh",
+              "{{vnd:5700000}}",
+              "{{vnd:5400000}}",
+              "{{vnd:9200000}}",
+              "{{vnd:10250000}}"
+            ],
+            [
+              "Tan Binh",
+              "{{vnd:5800000}}",
+              "{{vnd:5000000}}",
+              "{{vnd:6800000}}",
+              "{{vnd:8650000}}"
+            ],
+            [
+              "Phu Nhuan",
+              "{{vnd:6500000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:7500000}}",
+              "{{vnd:9800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In this table, Tan Binh is the closest match for a 1-bedroom: its median was {{vnd:1000000}} a month above Go Vap's. The step up to Binh Thanh was {{vnd:3400000}}. Each district has its own page: [Tan Binh](/guides/tan-binh-apartment-rents-ho-chi-minh-city), [Binh Thanh](/guides/binh-thanh-apartment-rents-ho-chi-minh-city), [Phu Nhuan](/guides/phu-nhuan-apartment-rents-ho-chi-minh-city), [Tan Phu](/guides/tan-phu-apartment-rents-ho-chi-minh-city) and [District 12](/guides/district-12-apartment-rents-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "condominium-apartments-for-rent-go-vap",
+      "title": "Why do some apartments for rent in Go Vap cost twice the median?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "They are usually much larger flats in condominium complexes. The index median mostly reflects studios, so do not budget for a complex from the headline figure."
+        },
+        {
+          "type": "p",
+          "text": "Size explains much of the gap even between 2-bedrooms. Dividing the index's 2-bedroom median of {{vnd:7000000}} by its median of {{vnd:188000}} per m² points to a flat of roughly 37 m². The 2-bedroom flats advertised in the complexes below measure 70 to 90 m²."
+        },
+        {
+          "type": "p",
+          "text": "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh), a Vietnamese property portal, showed Go Vap flats at {{vnd:5000000-6750000}} a month for 1 bedroom, {{vnd:8000000-13000000}} for 2 and {{vnd:13000000-17000000}} for 3, as read on 23 December 2026. [FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap) gave an average of {{vnd:12200000}} for a 2-bedroom and {{vnd:14600000}} for a 3-bedroom on the same day, with houses included."
+        },
+        {
+          "type": "table",
+          "caption": "Asking rents for 2-bedroom flats in named Go Vap complexes, from individual ads on Homedy read on 23 December 2026. One to four ads each, not medians",
+          "headers": [
+            "Complex",
+            "Size advertised",
+            "Monthly asking rent"
+          ],
+          "rows": [
+            [
+              "Khang Gia",
+              "70–88 m²",
+              "{{vnd:7500000-9000000}}"
+            ],
+            [
+              "I-Home, Pham Van Chieu",
+              "70–90 m²",
+              "{{vnd:9000000-9500000}}"
+            ],
+            [
+              "Ha Do",
+              "70–75 m²",
+              "{{vnd:10000000-13500000}}"
+            ],
+            [
+              "The Splendor, Nguyen Van Dung",
+              "82 m²",
+              "{{vnd:11000000}}"
+            ],
+            [
+              "Sunny Plaza, Pham Van Dong",
+              "74–82 m²",
+              "{{vnd:13000000-14000000}}"
+            ],
+            [
+              "Cityland, Phan Van Tri",
+              "75 m²",
+              "{{vnd:14000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Compare like with like when you negotiate: the same complex, a similar size and the same furniture."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Ask whether the management fee is included",
+          "text": "[FazWaz](https://fazwaz.vn/projects/vietnam/ho-chi-minh/go-vap/ward-10/cityland-park-hills) listed a maintenance fee of {{vnd:15000}} per m² a month at Cityland Park Hills, as read in December 2026. On a 75 m² flat that is {{vnd:1125000}} a month. Check the current fee with the building's management, and ask whether you or the owner pays it."
+        }
+      ]
+    },
+    {
+      "id": "how-the-rent-index-works",
+      "title": "How are these rent figures worked out?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The eno.vn Rent Index is run by eno.vn and takes the median of asking prices on live rental listings on its own site. It is recalculated daily. The [method page](/hcmc-rent-index) sets out the rules and offers the data to download."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Asking prices, not signed leases.** The [index page](/hcmc-rent-index) says so itself, and the rent you agree may differ.",
+            "**What counts.** Monthly rents between {{vnd:1000000}} and {{vnd:500000000}} for homes in the city. Offices and nightly stays are left out.",
+            "**Small samples are hidden.** A type with fewer than 10 listings gets no median.",
+            "**The middle half** runs from the 25th to the 75th percentile, so a quarter of homes were cheaper and a quarter more expensive."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "The main weakness of this snapshot",
+          "text": "One source supplied 81% of the listings counted across the city on 23 December 2026, according to the [index page](/hcmc-rent-index). It says each district's studio figure mostly reflects that source, while the 2-bedroom figures depend on it much less. Sources and rules changed several times between October and December 2026, so do not read an older index number against these as a rise or fall."
+        }
+      ]
+    },
+    {
+      "id": "apartment-for-rent-near-me-go-vap-wards",
+      "title": "How do I find an apartment for rent near me in Go Vap?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Search by both the old and the new ward name. Listings still say \"Go Vap District\", but districts ended on 1 July 2025 and the area is now 6 wards. One of them is also called Go Vap, and it covers only part of the old district."
+        },
+        {
+          "type": "table",
+          "caption": "New wards in the former Go Vap District, from Resolution 1685/NQ-UBTVQH15 as published by LuatVietnam",
+          "headers": [
+            "New ward",
+            "Formed from old wards"
+          ],
+          "rows": [
+            [
+              "Hanh Thong",
+              "Ward 1 and Ward 3"
+            ],
+            [
+              "An Nhon",
+              "Ward 5 and Ward 6"
+            ],
+            [
+              "Go Vap",
+              "Ward 10 and Ward 17"
+            ],
+            [
+              "An Hoi Dong",
+              "Ward 15 and Ward 16"
+            ],
+            [
+              "Thong Tay Hoi",
+              "Ward 8 and Ward 11"
+            ],
+            [
+              "An Hoi Tay",
+              "Ward 12 and Ward 14"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The full text is in [Resolution 1685](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html). If an ad for \"Ward 10\" and a contract for \"Go Vap Ward\" show the same street and number, they can be the same home."
+        }
+      ]
+    },
+    {
+      "id": "best-site-for-apartment-rentals-go-vap",
+      "title": "Which is the best site for apartment rentals in Go Vap?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It depends on the home you want and the language you search in. The table gives the same facts for three websites, so you can choose by what you need."
+        },
+        {
+          "type": "table",
+          "caption": "Three websites with apartments to rent in Go Vap, read on 23 December 2026",
+          "headers": [
+            "Site",
+            "Language",
+            "Useful for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh)",
+              "Vietnamese",
+              "Flats in named complexes; filters for project, price, floor area and bedrooms",
+              "The Go Vap page read for this guide is in Vietnamese only"
+            ],
+            [
+              "[FazWaz](https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap)",
+              "English, Vietnamese and others",
+              "Filters for pets, furniture, and owner or agent",
+              "Its averages mix houses with flats"
+            ],
+            [
+              "[eno.vn](/c/rentals/go-vap) (publishes this guide)",
+              "23 languages, chat translated",
+              "Go Vap medians beside the listings; messaging the poster",
+              "No availability check: ask the poster. No 3-bedroom median for Go Vap in this snapshot"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you read Vietnamese and already know the complex you want, Homedy has a project filter. If you have a pet, FazWaz has a filter for that. More options are in the [guide to rental websites in the city](/guides/best-apartment-rental-websites-ho-chi-minh-city)."
+        },
+        {
+          "type": "p",
+          "text": "If you would rather give someone a brief, [Housing Saigon](/housingsaigon), an official eno.vn partner, has apartments and houses to rent in Ho Chi Minh City. Ask what it has in Go Vap at the moment."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-an-apartment-in-go-vap",
+      "title": "How to rent an apartment in Go Vap at a fair price",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Set your limit from the right table, compare monthly totals rather than rents, then get the deposit and bills in writing. One month's rent is the usual deposit, and two months is common for serviced apartments, according to [eno.vn's deposit guide](/rental-deposit-vietnam), as read in December 2026. If one month's deposit and the first month's rent are both due at signing, a median 1-bedroom needs about {{vnd:11600000}}."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pick the right benchmark",
+              "text": "Use the index medians for a studio or a small flat, and the complex table for a condominium. A 1-bedroom above {{vnd:7500000}} was in the most expensive quarter on 23 December 2026, so ask what the extra pays for."
+            },
+            {
+              "title": "Check the price per m²",
+              "text": "Divide the rent by the floor area. A 30 m² 1-bedroom at the Go Vap median of {{vnd:200000}} per m² comes to {{vnd:6000000}} a month."
+            },
+            {
+              "title": "Ask for every bill as its own line",
+              "text": "Get electricity, water, management fee, parking and internet separately. If you have no electricity contract of your own, the landlord may not collect more in total than the monthly power bill, according to a commune government summary of [Circular 60/2025/TT-BCT](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html). The [electricity guide for renters](/guides/electricity-tiers-rented-home-vietnam) shows how to check a rate."
+            },
+            {
+              "title": "View it and confirm who is letting it",
+              "text": "Visit at the hour you would normally be home. Check that the person taking your money is named on the contract, and ask a subletter for the owner's written permission. The [renting guide](/renting-an-apartment-vietnam-foreigner) covers the contract and the landlord's residence declaration."
+            },
+            {
+              "title": "Pay the deposit with a record",
+              "text": "Use a bank transfer with the flat's address in the reference, and write a return date into the contract. See [how rental deposits work](/rental-deposit-vietnam)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Houses and single rooms in Go Vap.** The snapshot had no listings for either, so there is no median to give. For houses, see [what to check before renting one](/guides/house-or-villa-for-rent-in-vietnam).",
+            "**Signed rents.** No source used here publishes what tenants agreed to pay. Ask neighbours in the same building what they pay.",
+            "**Every district.** For the rest of the city, see [average rent by district](/guides/rent-prices).",
+            "**Whether the area suits your commute.** Compare neighbourhoods in [where to live in Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is the Go Vap rent median for furnished or unfurnished apartments?",
+      "a": "The eno.vn Rent Index groups Go Vap apartments by number of bedrooms and does not publish separate medians for furnished and unfurnished homes. Ask for a written list of what stays in the flat, then compare it with homes of the same size and furnishing."
+    },
+    {
+      "q": "Can I quote these Go Vap rent figures?",
+      "a": "Yes. The eno.vn Rent Index may be cited with credit and a link to its page. Give the snapshot date, 23 December 2026, and say the figures are asking rents, because the medians are recalculated daily."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on arranging commune-level units of Ho Chi Minh City (2025)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "Circular 60/2025/TT-BCT: electricity prices for tenants",
+      "publisher": "Song Ray Commune portal, Dong Nai Province",
+      "url": "https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html"
+    },
+    {
+      "title": "Apartments for rent in Go Vap District",
+      "publisher": "Homedy",
+      "url": "https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh"
+    },
+    {
+      "title": "Property for rent in Go Vap, Ho Chi Minh City",
+      "publisher": "FazWaz",
+      "url": "https://www.fazwaz.vn/en/property-for-rent/vietnam/ho-chi-minh/go-vap"
+    },
+    {
+      "title": "Cityland Park Hills, Go Vap",
+      "publisher": "FazWaz",
+      "url": "https://fazwaz.vn/projects/vietnam/ho-chi-minh/go-vap/ward-10/cityland-park-hills"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-23",
+  "images": {
+    "hero": {
+      "id": "a1b7739812608bd7a5925459e30becd11b8fcb3482bc85d64400d9af0ff0d6f7",
+      "w": 1672,
+      "h": 941,
+      "alt": "A stylized residential street has low-rise apartment buildings, leafy balconies, scooters and taller towers behind.",
+      "caption": "A conceptual view of apartment housing in Go Vap."
+    },
+    "figures": [
+      {
+        "id": "d8a0e98f57db8c40e6fdd42271fc3c6adae42a908275f0a90b19fc347dfb20a0",
+        "w": 1448,
+        "h": 1086,
+        "after": "condominium-apartments-for-rent-go-vap",
+        "alt": "Cutaway illustrations compare a compact studio with a larger apartment containing two bedrooms and a balcony.",
+        "caption": "Different apartment types provide context for rent comparisons."
+      }
+    ]
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "slug": "binh-tan-apartment-rents-ho-chi-minh-city",
+  "title": "Binh Tan apartment rent: median and per m² (Dec 2026)",
+  "description": "Binh Tan apartment rent on 23 December 2026: the median, studio rent and price per m² against the city, plus asking rents seen for 1 to 3-bedroom homes.",
+  "h1": "Binh Tan apartment rent: the median, studios, larger flats and price per m²",
+  "eyebrow": "Rent by district",
+  "intro": "The median asking rent for a Binh Tan apartment was about 35% below the Ho Chi Minh City median on 23 December 2026, according to the eno.vn Rent Index, from 81 listings. Most of those were studios, so the figure describes small homes. One, two and three-bedroom flats had too few listings for a median, so this guide shows what other property sites were advertising for them on the same day.",
+  "keyPoints": [
+    "On 23 December 2026 the median asking rent for a Binh Tan apartment was {{vnd:3600000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The city median was {{vnd:5500000}}.",
+    "Studios had the same median, {{vnd:3600000}} a month, on 23 December 2026. They made up 75 of the 81 Binh Tan apartments counted.",
+    "Per square metre, the Binh Tan median was {{vnd:178000}} a month on 23 December 2026, against {{vnd:258000}} across the city, according to the [eno.vn Rent Index](/hcmc-rent-index).",
+    "Two-bedroom flats on the first page of [Muaban.net's Binh Tan ads](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-binh-tan-ho-chi-minh) asked {{vnd:8000000-11000000}} a month on 23 December 2026.",
+    "These are asking prices, not signed leases. The [Binh Tan rentals page](/c/rentals/binh-tan) shows the medians recalculated every day."
+  ],
+  "sections": [
+    {
+      "id": "average-apartment-rent-in-binh-tan",
+      "title": "What is the average rent for an apartment in Binh Tan?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The median asking rent was **{{vnd:3600000}} a month** on 23 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of listings asked {{vnd:2800000-4500000}}. A median is the middle price when all the rents are lined up, so a few expensive flats do not pull it up as they would an average."
+        },
+        {
+          "type": "table",
+          "caption": "Binh Tan asking rents a month, [eno.vn Rent Index](/hcmc-rent-index) snapshot of 23 December 2026: 81 apartments, of which 75 studios. Per m² uses the 65 apartments and 62 studios with a stated floor area.",
+          "headers": [
+            "Type",
+            "Median rent",
+            "Middle half",
+            "Median per m²",
+            "City median rent"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "{{vnd:3600000}}",
+              "{{vnd:2800000-4500000}}",
+              "{{vnd:178000}}",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Studio",
+              "{{vnd:3600000}}",
+              "{{vnd:2800000-4350000}}",
+              "{{vnd:179000}}",
+              "{{vnd:4500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "One-bedroom, two-bedroom and 3+ bedroom flats are missing from the table on purpose. Each had fewer than 10 Binh Tan listings that day, and the index publishes no median below 10."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "These figures are from one day",
+          "text": "Everything in the table is as of 23 December 2026. For today's numbers, open the [Binh Tan rentals page](/c/rentals/binh-tan), where the same medians are recalculated every day."
+        }
+      ]
+    },
+    {
+      "id": "binh-tan-compared-with-the-city",
+      "title": "Is Binh Tan cheaper than the rest of Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, on asking rents. On 23 December 2026 the Binh Tan median was about 35% below the city's, but part of that gap comes from the type of home listed. Studios were about 93% of the Binh Tan apartments counted and about 70% of the city's."
+        },
+        {
+          "type": "p",
+          "text": "Comparing like with like is fairer. A Binh Tan studio was 20% below the city studio median that day, and about 25% below it per square metre ({{vnd:179000}} against {{vnd:240000}})."
+        },
+        {
+          "type": "table",
+          "caption": "Median asking rent a month, all apartments, in Binh Tan and nearby or similar districts: [eno.vn Rent Index](/hcmc-rent-index) snapshot of 23 December 2026",
+          "headers": [
+            "District",
+            "Median rent",
+            "Median per m²",
+            "Listings counted"
+          ],
+          "rows": [
+            [
+              "Binh Tan",
+              "{{vnd:3600000}}",
+              "{{vnd:178000}}",
+              "81"
+            ],
+            [
+              "District 12",
+              "{{vnd:3800000}}",
+              "{{vnd:200000}}",
+              "291"
+            ],
+            [
+              "Binh Chanh",
+              "{{vnd:4500000}}",
+              "{{vnd:225000}}",
+              "16"
+            ],
+            [
+              "District 8",
+              "{{vnd:4500000}}",
+              "{{vnd:213000}}",
+              "13"
+            ],
+            [
+              "District 6",
+              "{{vnd:4650000}}",
+              "{{vnd:231000}}",
+              "34"
+            ],
+            [
+              "Tan Phu",
+              "{{vnd:4800000}}",
+              "{{vnd:217000}}",
+              "100"
+            ],
+            [
+              "Tan Binh",
+              "{{vnd:5800000}}",
+              "{{vnd:238000}}",
+              "392"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Binh Tan had the lowest median of these seven districts on 23 December 2026, both by the month and per square metre. Treat Binh Chanh and District 8 with care, because so few homes were counted there. Separate guides cover [Tan Phu](/guides/tan-phu-apartment-rents-ho-chi-minh-city), [District 6](/guides/district-6-apartment-rents-ho-chi-minh-city) and [District 12](/guides/district-12-apartment-rents-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "one-two-and-three-bedroom-rents",
+      "title": "How much are 1, 2 and 3-bedroom apartments for rent in Binh Tan?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Two-bedroom flats were mostly advertised at {{vnd:7500000-12000000}} a month on 23 December 2026. That range comes from the first page of ads on [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-binh-tan-ho-chi-minh) and [Mogi.vn](https://mogi.vn/ho-chi-minh/quan-binh-tan/thue-can-ho). It is a small sample, not a median, and one flat may appear in several ads."
+        },
+        {
+          "type": "table",
+          "caption": "Asking rents a month seen on the first page of Binh Tan apartment ads on [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-binh-tan-ho-chi-minh) and [Mogi.vn](https://mogi.vn/ho-chi-minh/quan-binh-tan/thue-can-ho), read on 23 December 2026",
+          "headers": [
+            "Type",
+            "Floor area",
+            "Asking rent",
+            "Ads read"
+          ],
+          "rows": [
+            [
+              "1-bedroom, compact",
+              "20–30 m²",
+              "{{vnd:3300000-4500000}}",
+              "3"
+            ],
+            [
+              "1-bedroom, full size",
+              "50–53 m²",
+              "{{vnd:8000000-10200000}}",
+              "3"
+            ],
+            [
+              "2-bedroom",
+              "62–80 m²",
+              "{{vnd:7500000-12000000}}",
+              "25"
+            ],
+            [
+              "3-bedroom",
+              "86–105 m²",
+              "{{vnd:10000000-16000000}}",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Why do 1br apartments for rent vary so much in price?"
+        },
+        {
+          "type": "p",
+          "text": "The label covers two different homes. Some ads use \"one bedroom\" for a 20–30 m² duplex or serviced room, others for a flat of about 50 m² that asks more than twice as much. Check the floor area before you compare prices."
+        },
+        {
+          "type": "h3",
+          "text": "Which buildings come up most often?"
+        },
+        {
+          "type": "p",
+          "text": "Akari City, The Privia and the Moonlight projects appeared repeatedly in the ads read. At Moonlight Boulevard, four fully furnished two-bedroom flats on [Mogi.vn](https://mogi.vn/ho-chi-minh/quan-binh-tan/thue-can-ho) each asked {{vnd:12000000}} a month on 23 December 2026. A fifth, advertised only with air conditioning, asked {{vnd:9500000}}. Ask exactly what stays in the flat, because furnishing can explain a gap that size."
+        }
+      ]
+    },
+    {
+      "id": "rent-per-square-metre",
+      "title": "What is the rent per m² in Binh Tan?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The median was **{{vnd:178000}} per m² a month** on 23 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index). That is about 31% below the city's {{vnd:258000}}. It mainly describes small studios."
+        },
+        {
+          "type": "p",
+          "text": "The catch is that the cheapest rent buys the most expensive space. The two-bedroom flats read on [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-binh-tan-ho-chi-minh) on 23 December 2026 work out at about {{vnd:103000-172000}} per m², all below the studio median of {{vnd:179000}}."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A 20 m² studio at {{vnd:3600000}} a month costs {{vnd:180000}} per m².",
+            "An 80 m² two-bedroom flat at {{vnd:9500000}} a month costs {{vnd:118750}} per m².",
+            "Shared by two people, that two-bedroom flat is {{vnd:4750000}} each, for 40 m² a person."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you can share, compare half of a two-bedroom flat with a studio before you decide."
+        }
+      ]
+    },
+    {
+      "id": "how-the-rent-index-works",
+      "title": "How does the eno.vn Rent Index work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The [Rent Index](/hcmc-rent-index) is eno.vn's own measure of asking rents in Ho Chi Minh City, by district and type of home. It takes the prices on live eno.vn listings and is recalculated daily. It does not record signed leases, so it cannot show what tenants agreed after bargaining."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**What counts:** homes with a monthly rent between {{vnd:1000000}} and {{vnd:500000000}}.",
+            "**What is a studio:** a home listed as a studio, or a duplex with one bedroom. Floor area plays no part.",
+            "**Minimum sample:** 10 listings. Below that, no median is shown."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How much can the Binh Tan figure move?"
+        },
+        {
+          "type": "p",
+          "text": "It can move a lot in days. The index page's comparison dated 13 December 2026 put a Binh Tan studio at {{vnd:3000000}}, from 74 listings. By 23 December 2026 the studio median was {{vnd:3600000}}, from 75 listings. A change like that can come from which homes are listed, so it does not prove that rents rose."
+        },
+        {
+          "type": "p",
+          "text": "One supplier also accounted for 81% of the listings counted across the city in the 23 December 2026 snapshot, according to the [index page](/hcmc-rent-index). Studio medians therefore lean towards that supplier's homes."
+        }
+      ]
+    },
+    {
+      "id": "where-to-look",
+      "title": "What is the best site for apartment rentals in Binh Tan?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It depends on the size of home you want. The ads read on Muaban.net, Mogi.vn and Homedy were mainly for two-bedroom flats in named buildings, while eno.vn's Binh Tan listings were mostly studios on 23 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Websites with Binh Tan apartments for rent, each read on 23 December 2026. eno.vn publishes this guide.",
+          "headers": [
+            "Site",
+            "Asking rents seen, a month",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-binh-tan-ho-chi-minh)",
+              "2-bedroom: {{vnd:8000000-11000000}}",
+              "2 and 3-bedroom flats, filtered by project",
+              "The page read was in Vietnamese, with no bedroom filter visible"
+            ],
+            [
+              "[Mogi.vn](https://mogi.vn/ho-chi-minh/quan-binh-tan/thue-can-ho)",
+              "2-bedroom: {{vnd:7500000-12000000}}",
+              "Moonlight flats, with dates on the ads",
+              "The page read was in Vietnamese"
+            ],
+            [
+              "[Homedy](https://homedy.com/cho-thue-can-ho-quan-binh-tan-tp-ho-chi-minh)",
+              "2-bedroom: {{vnd:7500000-8500000}}, the site's own summary",
+              "Filtering by project and number of bedrooms",
+              "The page read was in Vietnamese, and some of its ads asked more than its summary"
+            ],
+            [
+              "[eno.vn](/c/rentals/binh-tan)",
+              "Studio median: {{vnd:3600000}}",
+              "Studios, with listings shown in 23 languages",
+              "No 1 to 3-bedroom median for Binh Tan that day"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhà Tốt and Batdongsan.com.vn also list Binh Tan flats. Their pages could not be opened for this guide, so no figures are given for them. If you want a two-bedroom flat in a particular tower, start with a site that filters by project. The guide to [websites to rent an apartment](/guides/best-apartment-rental-websites-ho-chi-minh-city) covers the whole city."
+        },
+        {
+          "type": "p",
+          "text": "If you are ready to look beyond Binh Tan, [Housing Saigon](/housingsaigon) is an official eno.vn partner with apartments and houses to rent in Ho Chi Minh City. The homes at the top of its storefront on 23 December 2026 were in other districts, including Tan Binh and District 7."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-an-apartment-in-binh-tan",
+      "title": "How to rent an apartment in Binh Tan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Compare the price with the median, view the home, check who is signing, then pay. The usual upfront cost is one month's deposit plus the first month's rent, according to eno.vn's [guide to renting as a foreigner](/renting-an-apartment-vietnam-foreigner), read in December 2026. At the Binh Tan studio median of 23 December 2026, that comes to {{vnd:7200000}}."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Check the price against its size",
+              "text": "Divide the rent by the floor area. For a studio, compare the result with the current median on the [Binh Tan rentals page](/c/rentals/binh-tan)."
+            },
+            {
+              "title": "Ask for the full monthly cost",
+              "text": "Get the electricity rate, water, management fee, parking and internet in writing. A landlord's flat electricity rate is usually above the official tariff, which is explained in the guide to [electricity tiers for renters](/guides/electricity-tiers-rented-home-vietnam)."
+            },
+            {
+              "title": "View it and check the signer",
+              "text": "Ask to see the ownership certificate and the signer's ID. If the person is subletting, ask for the owner's written permission."
+            },
+            {
+              "title": "Agree the contract and the deposit",
+              "text": "Have the rent fixed in đồng for the whole term, with a list of the furniture and a date for returning the deposit. The [rental deposit guide](/rental-deposit-vietnam) covers getting it back."
+            },
+            {
+              "title": "Settle the residence declaration",
+              "text": "The landlord declares you to the ward police. Agree who will do it before you sign, and ask for a copy of the confirmation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binh-tan-ward-names",
+      "title": "Which wards should you search for in Binh Tan?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Search both the old district name and five new ward names. Ho Chi Minh City has had no official districts since 1 July 2025, but property ads still say Binh Tan. The new wards reuse familiar names for larger areas, so an old ward name and a new one may not mean the same place."
+        },
+        {
+          "type": "table",
+          "caption": "New wards covering the former Binh Tan District since 1 July 2025, according to [LuatVietnam's list](https://luatvietnam.vn/hanh-chinh/danh-sach-163-don-vi-hanh-chinh-cap-xa-tai-tphcm-tu-01-7-2025-570-102739-article.html), read in December 2026",
+          "headers": [
+            "New ward",
+            "Formed from"
+          ],
+          "rows": [
+            [
+              "An Lạc",
+              "An Lạc, An Lạc A and Bình Trị Đông B"
+            ],
+            [
+              "Bình Tân",
+              "Bình Hưng Hòa B, with parts of Bình Trị Đông A and Tân Tạo"
+            ],
+            [
+              "Bình Trị Đông",
+              "Bình Trị Đông, with parts of Bình Hưng Hòa A and Bình Trị Đông A"
+            ],
+            [
+              "Bình Hưng Hòa",
+              "Bình Hưng Hòa, with parts of Bình Hưng Hòa A and Sơn Kỳ"
+            ],
+            [
+              "Tân Tạo",
+              "Tân Tạo A, Tân Tạo and the former Tân Kiên commune"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The new Bình Tân ward is only one part of the old district. Ask for the street address and the building name, then check the location on a map."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Houses and single rooms in Binh Tan:** the index counted none there on 23 December 2026, so there is no figure to give.",
+            "**Agreed rents:** every price here is an asking price. No source read for this guide publishes signed rents for Binh Tan.",
+            "**Every other district:** see [average rent in Ho Chi Minh City by district](/guides/rent-prices).",
+            "**A full monthly budget:** see the [cost of living in Ho Chi Minh City](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I find an apartment for rent near me in Binh Tan?",
+      "a": "Search by ward rather than by district. The five new ward names covering Binh Tan are An Lạc, Bình Tân, Bình Trị Đông, Bình Hưng Hòa and Tân Tạo. Ask for the exact street address before you travel, because the new wards are larger than the old ones that share their names."
+    },
+    {
+      "q": "Is An Binh Tan in Binh Tan District?",
+      "a": "No. An Binh Tan is an urban area in Nha Trang, a different city, although its rental ads can appear in searches for Binh Tan. Check that an ad names Ho Chi Minh City before you contact anyone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Danh sách đơn vị hành chính cấp xã tại TP.HCM từ 01/7/2025",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/danh-sach-163-don-vi-hanh-chinh-cap-xa-tai-tphcm-tu-01-7-2025-570-102739-article.html"
+    },
+    {
+      "title": "Cho thuê căn hộ chung cư Quận Bình Tân, Hồ Chí Minh",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-binh-tan-ho-chi-minh"
+    },
+    {
+      "title": "Cho thuê căn hộ Quận Bình Tân",
+      "publisher": "Mogi.vn",
+      "url": "https://mogi.vn/ho-chi-minh/quan-binh-tan/thue-can-ho"
+    },
+    {
+      "title": "Cho thuê căn hộ chung cư tại Quận Bình Tân, TP Hồ Chí Minh",
+      "publisher": "Homedy",
+      "url": "https://homedy.com/cho-thue-can-ho-quan-binh-tan-tp-ho-chi-minh"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-23",
+  "images": {
+    "hero": {
+      "id": "0c919551374f2765140242f71b110c34aee771be0efb922c8547638e6e8337ed",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows apartment buildings along a leafy street beside a cutaway studio with a bed and kitchenette.",
+      "caption": "Apartment living in Binh Tan, illustrated conceptually."
+    },
+    "figures": [
+      {
+        "id": "af4b59f9d1a6cf3d1b664acbc057bbc76449f74f1310f54bc2eedd199655dc1f",
+        "w": 1448,
+        "h": 1086,
+        "after": "rent-per-square-metre",
+        "alt": "An overhead apartment illustration shows a square floor grid, a highlighted tile and plain coin shapes beside it.",
+        "caption": "A visual explanation of rent in relation to floor area."
+      }
+    ]
+  }
+}

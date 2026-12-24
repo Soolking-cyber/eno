@@ -351,6 +351,16 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'thue-can-ho-thao-dien-quan-7-gia-thue', lang: 'vi', published: '2026-12-21', updated: '2026-12-22', released: '2026-12-21', reviewed: '2026-12-22', reviewedDigest: '5ee83606e20ce678', pair: 'apartments-for-rent-in-thao-dien-and-district-7' },
   { slug: 'dang-tin-cho-thue-can-ho-mien-phi', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: 'ce6f25364941d9a5', pair: 'free-rental-listing-sites-vietnam' },
   { slug: 'lua-dao-thue-nha-dat-coc-cach-phong-tranh', lang: 'vi', published: '2026-12-21', reviewed: '2026-12-21', reviewedDigest: '1bb9db6f4f84853f', pair: 'how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam' },
+  { slug: 'thu-duc-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-24', reviewed: '2026-12-23', reviewedDigest: 'd5e9eb7d43e00cfc', pair: 'gia-thue-can-ho-thu-duc' },
+  { slug: '7-seat-car-rental-ho-chi-minh-city', lang: 'en', published: '2026-12-24', reviewed: '2026-12-23', reviewedDigest: '0e50178b48b7adc6', pair: 'thue-xe-7-cho-tphcm' },
+  { slug: 'gia-thue-can-ho-thu-duc', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-23', reviewedDigest: 'a4dad329b463f491', pair: 'thu-duc-apartment-rents-ho-chi-minh-city' },
+  { slug: 'thue-xe-7-cho-tphcm', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-23', reviewedDigest: 'ad9c978b04521537', pair: '7-seat-car-rental-ho-chi-minh-city' },
+  { slug: 'go-vap-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-24', reviewed: '2026-12-23', reviewedDigest: 'df9047c0c089c1b8', pair: 'gia-thue-can-ho-go-vap-tphcm' },
+  { slug: 'binh-tan-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-24', reviewed: '2026-12-23', reviewedDigest: '1b90abd7d2c31a97', pair: 'gia-thue-can-ho-binh-tan-tphcm' },
+  { slug: 'used-samsung-z-fold-7-price-in-vietnam', lang: 'en', published: '2026-12-24', reviewed: '2026-12-23', reviewedDigest: '5f87db3b58f7ef2d', pair: 'samsung-z-fold-7-cu' },
+  { slug: 'gia-thue-can-ho-go-vap-tphcm', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: '40841febe96c51bd', pair: 'go-vap-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-binh-tan-tphcm', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: 'd906425175c85837', pair: 'binh-tan-apartment-rents-ho-chi-minh-city' },
+  { slug: 'samsung-z-fold-7-cu', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: '4917e13a1674650a', pair: 'used-samsung-z-fold-7-price-in-vietnam' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

@@ -1,0 +1,601 @@
+{
+  "slug": "thu-duc-apartment-rents-ho-chi-minh-city",
+  "title": "Thu Duc apartment rent: medians by size (December 2026)",
+  "description": "Thu Duc apartment rent on 22 December 2026: medians for studios to three-bedrooms and per m², and why the overall figure mostly describes the old District 2.",
+  "h1": "Thu Duc apartment rent: what studios to three-bedrooms cost, and where",
+  "eyebrow": "Rents by area",
+  "intro": "Thu Duc apartment rent depends on which part you mean: on 22 December 2026 the eno.vn Rent Index counted 692 apartments here, and 72% of them were in the old District 2. That day the median one-bedroom asked about 5.5 times as much as the median studio, largely because the two sit in different areas. The tables below split the rents by size, by area and per square metre.",
+  "keyPoints": [
+    "On 22 December 2026 the median asking rent for a Thu Duc apartment was {{vnd:26000000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half ran from {{vnd:12500000}} to {{vnd:39970000}}.",
+    "By size on 22 December 2026, the index medians were {{vnd:4300000}} for a studio, {{vnd:23720000}} for a one-bedroom, {{vnd:28000000}} for a two-bedroom and {{vnd:55000000}} for three bedrooms or more.",
+    "The catch: on 22 December 2026 none of the 149 studios counted was filed under District 2 or District 9, while 72 of the 85 one-bedrooms were in District 2.",
+    "A two-bedroom asked a median of {{vnd:30000000}} in the old District 2 and {{vnd:14140000}} in the old District 9 on 22 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index).",
+    "These are asking rents, not signed ones. The index does not say whether management fees or bills are included, so ask for both in writing."
+  ],
+  "sections": [
+    {
+      "id": "average-rent-by-size",
+      "title": "What is the average rent for an apartment in Thu Duc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The median asking rent was {{vnd:26000000}} a month on 22 December 2026, across 692 apartments, according to the [eno.vn Rent Index](/hcmc-rent-index). The index is eno.vn's own record of asking rents for homes listed on the site, by district and type of home."
+        },
+        {
+          "type": "p",
+          "text": "A median is the middle price: half the homes ask more and half ask less. The \"middle half\" column leaves out the lowest and highest quarters, so it shows the range you are most likely to meet."
+        },
+        {
+          "type": "table",
+          "caption": "Thu Duc apartments, monthly asking rent on 22 December 2026. Source: [eno.vn Rent Index](/hcmc-rent-index)",
+          "headers": [
+            "Size",
+            "Median",
+            "Middle half",
+            "Median per m²",
+            "Homes counted"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "{{vnd:4300000}}",
+              "{{vnd:3600000-5200000}}",
+              "{{vnd:215000}}",
+              "149"
+            ],
+            [
+              "1 bedroom",
+              "{{vnd:23720000}}",
+              "{{vnd:15470000-27070000}}",
+              "{{vnd:406000}}",
+              "85"
+            ],
+            [
+              "2 bedrooms",
+              "{{vnd:28000000}}",
+              "{{vnd:22518000-37730000}}",
+              "{{vnd:343000}}",
+              "280"
+            ],
+            [
+              "3 or more bedrooms",
+              "{{vnd:55000000}}",
+              "{{vnd:39960000-80610000}}",
+              "{{vnd:402000}}",
+              "163"
+            ],
+            [
+              "All apartments",
+              "{{vnd:26000000}}",
+              "{{vnd:12500000-39970000}}",
+              "{{vnd:348000}}",
+              "692"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The four sizes add up to 677, so 15 apartments are counted only in the total. The per m² column uses the homes that gave a usable floor area, 605 of the 692."
+        },
+        {
+          "type": "h3",
+          "text": "Is Thu Duc more expensive than the rest of the city?"
+        },
+        {
+          "type": "p",
+          "text": "On 22 December 2026 it was for one-bedrooms and two-bedrooms, but hardly at all for studios and large apartments. The overall Thu Duc median was 4.7 times the city's that day, mainly because studios made up most of the city's listings and only about a fifth of Thu Duc's."
+        },
+        {
+          "type": "table",
+          "caption": "Median monthly asking rent, Thu Duc and the whole city, 22 December 2026. Source: [eno.vn Rent Index](/hcmc-rent-index)",
+          "headers": [
+            "Size",
+            "Thu Duc",
+            "Ho Chi Minh City"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "{{vnd:4300000}}",
+              "{{vnd:4500000}}"
+            ],
+            [
+              "1 bedroom",
+              "{{vnd:23720000}}",
+              "{{vnd:9300000}}"
+            ],
+            [
+              "2 bedrooms",
+              "{{vnd:28000000}}",
+              "{{vnd:21920000}}"
+            ],
+            [
+              "3 or more bedrooms",
+              "{{vnd:55000000}}",
+              "{{vnd:53570000}}"
+            ],
+            [
+              "All apartments",
+              "{{vnd:26000000}}",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "All apartments, per m²",
+              "{{vnd:348000}}",
+              "{{vnd:258000}}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rent-by-area",
+      "title": "Which part of Thu Duc do these rents describe?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mostly the old District 2, which includes Thao Dien and An Phu. It supplied 499 of the 692 apartments on 22 December 2026, so the Thu Duc median says little about rents near the universities or in Hiep Binh."
+        },
+        {
+          "type": "table",
+          "caption": "Thu Duc apartments by old district, median monthly asking rent on 22 December 2026. A dash means fewer than 10 homes, too few for a median. Source: [eno.vn Rent Index](/hcmc-rent-index)",
+          "headers": [
+            "Measure",
+            "Old District 2",
+            "Old District 9"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "{{vnd:33520000}} (499 homes)",
+              "{{vnd:14140000}} (25 homes)"
+            ],
+            [
+              "Studio",
+              "None counted",
+              "None counted"
+            ],
+            [
+              "1 bedroom",
+              "{{vnd:24875000}} (72 homes)",
+              "– (2 homes)"
+            ],
+            [
+              "2 bedrooms",
+              "{{vnd:30000000}} (253 homes)",
+              "{{vnd:14140000}} (20 homes)"
+            ],
+            [
+              "3 or more bedrooms",
+              "{{vnd:56720000}} (160 homes)",
+              "– (3 homes)"
+            ],
+            [
+              "Per m², all apartments",
+              "{{vnd:384000}}",
+              "{{vnd:204000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Take those two areas away and 168 apartments remain: 149 studios, 11 one-bedrooms, 7 two-bedrooms, no three-bedrooms and 1 with no size band. So the studio figure describes the rest of Thu Duc, and the larger sizes describe District 2."
+        },
+        {
+          "type": "h3",
+          "text": "What do larger apartments cost outside the old District 2?"
+        },
+        {
+          "type": "p",
+          "text": "Vietnamese listing sites publish their own ranges for Thu Duc, and they sit far below the District 2 medians. We read all three pages on 22 December 2026. They are the sites' own summaries, and none explains its method the way an index does, so treat them as a guide to what to expect."
+        },
+        {
+          "type": "table",
+          "caption": "Monthly rent for Thu Duc apartments as stated by three listing sites, read on 22 December 2026",
+          "headers": [
+            "Website",
+            "1 bedroom",
+            "2 bedrooms",
+            "3 bedrooms"
+          ],
+          "rows": [
+            [
+              "[Mogi](https://mogi.vn/ho-chi-minh/quan-thu-duc/thue-can-ho)",
+              "{{vnd:4000000-8000000}}",
+              "{{vnd:8000000-13000000}}",
+              "{{vnd:13000000-22000000}}"
+            ],
+            [
+              "[Thuecanho123](https://thuecanho123.com/ho-chi-minh/quan-thu-duc.html)",
+              "{{vnd:4000000-6500000}}",
+              "{{vnd:7000000-12000000}}",
+              "{{vnd:9000000-18000000}}"
+            ],
+            [
+              "[Homedy](https://homedy.com/cho-thue-can-ho-quan-thu-duc-tp-ho-chi-minh)",
+              "{{vnd:4500000-5000000}}",
+              "{{vnd:7250000-10500000}}",
+              "{{vnd:8000000}} (one figure, not a range)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Compare with the right number",
+          "text": "For a home in Thao Dien, An Phu or Thu Thiem, use the District 2 column. For Hiep Binh, Linh Xuan or the university area, use the studio median and the listing-site ranges. The overall Thu Duc median fits neither."
+        }
+      ]
+    },
+    {
+      "id": "one-bedroom-apartments",
+      "title": "How much are 1BR apartments for rent in Thu Duc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The median one-bedroom asked {{vnd:23720000}} a month on 22 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index), but 72 of the 85 homes behind it were in the old District 2. For Thu Duc addresses on its own site, [Mogi](https://mogi.vn/ho-chi-minh/quan-thu-duc/thue-can-ho) put one-bedrooms of 40–50 m² at {{vnd:4000000-8000000}} when we read it that day."
+        },
+        {
+          "type": "p",
+          "text": "Check what an advert calls a one-bedroom. On 22 December 2026 Mogi's Thu Duc page showed homes titled as studios with a bedroom count of one. The eno.vn index has filed studios and duplexes in a separate band since 21 October 2026, so its older one-bedroom figures cannot be compared with these."
+        },
+        {
+          "type": "p",
+          "text": "If a separate bedroom matters to you, ask for a floor plan or a video that shows the door. Our guide to [studio apartments](/guides/studio-apartment) explains the usual sizes."
+        }
+      ]
+    },
+    {
+      "id": "apartment-for-rent-d2-new-names",
+      "title": "Is an apartment for rent in D2 the same as Thu Duc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes. The old District 2 (D2) was part of Thu Duc City, along with the old District 9 and the old Thu Duc District. None of them is an official unit now: since 1 July 2025 the city has had wards and no districts, but adverts still use the old names."
+        },
+        {
+          "type": "p",
+          "text": "[Resolution 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html) of the National Assembly's Standing Committee turned Thu Duc City's wards into the 12 below. Use the table to match a new address to the old name in an advert."
+        },
+        {
+          "type": "table",
+          "caption": "The 12 wards that replaced Thu Duc City. Source: [Resolution 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html); grouping by old district is ours",
+          "headers": [
+            "Old name in adverts",
+            "New ward",
+            "Old wards inside it"
+          ],
+          "rows": [
+            [
+              "District 2",
+              "An Khanh",
+              "Thao Dien, Thu Thiem, An Loi Dong, An Khanh, part of An Phu"
+            ],
+            [
+              "District 2",
+              "Binh Trung",
+              "Binh Trung Dong, Binh Trung Tay, part of An Phu"
+            ],
+            [
+              "District 2",
+              "Cat Lai",
+              "Thanh My Loi, Cat Lai"
+            ],
+            [
+              "District 9",
+              "Phuoc Long",
+              "Phuoc Binh, Phuoc Long A, Phuoc Long B"
+            ],
+            [
+              "District 9",
+              "Tang Nhon Phu",
+              "Hiep Phu, Tan Phu, Tang Nhon Phu A and B, part of Long Thanh My"
+            ],
+            [
+              "District 9",
+              "Long Binh",
+              "Long Binh, part of Long Thanh My"
+            ],
+            [
+              "District 9",
+              "Long Truong",
+              "Phu Huu, Long Truong"
+            ],
+            [
+              "District 9",
+              "Long Phuoc",
+              "Truong Thanh, Long Phuoc"
+            ],
+            [
+              "Thu Duc District",
+              "Hiep Binh",
+              "Hiep Binh Chanh, Hiep Binh Phuoc, part of Linh Dong"
+            ],
+            [
+              "Thu Duc District",
+              "Tam Binh",
+              "Binh Chieu, Tam Phu, Tam Binh"
+            ],
+            [
+              "Thu Duc District",
+              "Thu Duc",
+              "Binh Tho, Linh Chieu, Truong Tho, parts of Linh Tay and Linh Dong"
+            ],
+            [
+              "Thu Duc District",
+              "Linh Xuan",
+              "Linh Trung, Linh Xuan, part of Linh Tay"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Searching for \"Thu Duc\" can therefore bring up a small studio in Linh Xuan and a large apartment in Thao Dien on the same page. For the old District 2 alone, see [District 2 apartment rents](/guides/district-2-apartment-rents-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "costs-on-top-of-rent",
+      "title": "What do you pay on top of the rent?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Expect a deposit, electricity and water, and in a managed building a management fee and parking. The index page does not say whether its asking rents include any of these, so compare two homes only after you have asked."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Management fee:** Decision 96/2026/QĐ-UBND, in effect from 25 November 2026, sets a range of {{vnd:1800-13700}} per m² a month before VAT for buildings with a lift in the city's wards and communes, [as CafeF reported](https://cafef.vn/tphcm-ban-hanh-phi-quan-ly-chung-cu-moi-188261111071111582.chn). At the top of that range, a 70 m² apartment pays about {{vnd:959000}} a month.",
+            "**It is not a hard cap:** for privately owned buildings the range is a reference for agreeing a price or settling a dispute, and contracts already signed carry on. Parking, power and water are outside it, according to the same CafeF report.",
+            "**Deposit:** one month's rent is the norm, and two months appears on serviced or expensively furnished homes and on terms longer than a year, according to eno.vn's [guide to rental deposits](/rental-deposit-vietnam), read in December 2026.",
+            "**Electricity and water:** ask to be billed from the meter against the utility's own bill. The [electricity tiers for renters](/guides/electricity-tiers-rented-home-vietnam) show what each unit should cost."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In the old District 2, a deposit of one month on the median two-bedroom means {{vnd:60000000}} due at the start, counting the first month's rent, at the index's 22 December 2026 figure."
+        }
+      ]
+    },
+    {
+      "id": "apartment-for-rent-near-me",
+      "title": "How do you find an apartment for rent near me in Thu Duc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start from the metro station or workplace you will use, then search by ward and old district name together. Metro Line 1 runs through this side of the city, and its last nine stops are the useful anchors."
+        },
+        {
+          "type": "p",
+          "text": "From the centre outwards they are Thao Dien, An Phu, Rach Chiec, Phuoc Long, Binh Thai, Thu Duc, High Tech Park, National University and Suoi Tien Terminal, according to [an independent guide to the HCMC Metro](https://hochiminhcitymetro.com/tickets). It listed a monthly pass at {{vnd:300000}}, or {{vnd:150000}} for students, when read on 22 December 2026."
+        },
+        {
+          "type": "p",
+          "text": "Thao Dien and An Phu stations put you in the dearer old District 2. Further out, ask how you would get from the building to the station, because \"near the metro\" in an advert is not a distance."
+        }
+      ]
+    },
+    {
+      "id": "rent-apartment-websites",
+      "title": "What is the best site for apartment rentals in Thu Duc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It depends on the area and on whether you read Vietnamese. The Vietnamese portals suit the old Thu Duc District, and an English-speaking agent suits a renter who wants help with viewings and the contract."
+        },
+        {
+          "type": "table",
+          "caption": "Places to look for a Thu Duc apartment, from each site's own pages, read on 22 December 2026",
+          "headers": [
+            "Website",
+            "Cost to the renter",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Mogi](https://mogi.vn/ho-chi-minh/quan-thu-duc/thue-can-ho)",
+              "Not stated on the page",
+              "Studios and one-bedrooms near the universities and Pham Van Dong",
+              "Vietnamese only; its adverts name the district, not the ward"
+            ],
+            [
+              "[Homedy](https://homedy.com/cho-thue-can-ho-quan-thu-duc-tp-ho-chi-minh)",
+              "Not stated on the page",
+              "Apartments in the old Thu Duc District, with rents by size",
+              "Vietnamese only; no deposit amounts and nothing on management fees"
+            ],
+            [
+              "[VietnamRenty](https://www.vietnamrenty.com/)",
+              "None; it says the landlord pays its commission",
+              "An agent who works in English, Vietnamese or Japanese",
+              "Long leases usually run 12 months, though some owners accept 6"
+            ],
+            [
+              "[eno.vn](/c/rentals) (our own site)",
+              "No renter fee listed",
+              "Browsing and messaging in your own language",
+              "No availability check: you ask the lister, and some listings open on another site"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhatot and Batdongsan are also widely used. Both refused our request when we tried to read their Thu Duc pages on 22 December 2026, so we give no details for them. Pick a Vietnamese portal if your budget is a studio outside District 2 and you can read or translate the adverts."
+        },
+        {
+          "type": "p",
+          "text": "[Saigon Cribs](/saigoncribs), an official eno.vn partner, lists homes in Thao Dien and elsewhere in the old District 2. On 22 December 2026 its page also showed an apartment in Vinhomes Grand Park in the old District 9. For more names, see [websites to rent an apartment in Ho Chi Minh City](/guides/best-apartment-rental-websites-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-an-apartment",
+      "title": "How to rent an apartment in Thu Duc without overpaying",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Compare the rent per m² with the right area, get the extras in writing, then check who owns the home before you pay anything."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Work out the rent per m²",
+              "text": "Divide the monthly rent by the floor area. On 22 December 2026 the index median was {{vnd:384000}} in the old District 2 and {{vnd:204000}} in the old District 9."
+            },
+            {
+              "title": "Compare it with homes of the same size",
+              "text": "On 22 December 2026 a Thu Duc studio had a median of {{vnd:215000}} per m² and a one-bedroom {{vnd:406000}}. One overall figure would mislead you on both."
+            },
+            {
+              "title": "Ask for the full monthly cost",
+              "text": "Get the management fee, parking, electricity rate and water rate in a message, and ask who pays each one."
+            },
+            {
+              "title": "Check the owner",
+              "text": "The person signing should be the owner named on the ownership certificate, or hold the owner's written consent to sublet."
+            },
+            {
+              "title": "Sign, then pay the deposit",
+              "text": "Fix the rent in đồng for the whole term, attach an inventory, and agree who files the landlord's residence declaration. The [renting guide](/renting-an-apartment-vietnam-foreigner) covers each check."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "A price far below the area's range",
+          "text": "A Thao Dien one-bedroom at a Linh Xuan price needs a viewing before any money moves. See how [fake listings and deposit scams](/guides/how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam) work."
+        }
+      ]
+    },
+    {
+      "id": "how-the-index-works",
+      "title": "How are these Thu Duc rents calculated?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each figure is the median monthly asking rent of the homes counted on the day of the snapshot, here 22 December 2026. The [index page](/hcmc-rent-index) sets out the rules and names the sources behind each snapshot."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Only monthly rents between {{vnd:1000000}} and {{vnd:500000000}} count. Nightly stays and offices are left out.",
+            "A median is published only with at least 10 homes behind it.",
+            "The same home posted twice counts once only when the photos match, so some repeats may remain.",
+            "The sample leaned heavily on a few suppliers: in the 22 December 2026 snapshot, one of them provided 81% of listings city-wide. The figures describe homes listed on eno.vn, not every home in Thu Duc."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Signed rents:** every figure here is an asking price, and we found no published record of what Thu Duc tenants finally agreed.",
+            "**Rents by building:** ask the building's management office or an agent for recent lets in that tower.",
+            "**Whole houses and villas:** see [house for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam).",
+            "**Other districts:** see [HCMC apartment rent by district](/guides/how-much-is-rent-for-an-apartment-in-ho-chi-minh-city-by-district-right-now)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is apartment rent in Thu Duc higher than in District 7?",
+      "a": "It depends on the part of Thu Duc. On 22 December 2026 the eno.vn Rent Index median for a two-bedroom apartment was higher in the old District 2 than in District 7, and lower in the old District 9 than in District 7. The District 7 and District 9 figures rest on only 17 and 20 homes, so treat them as approximate."
+    },
+    {
+      "q": "Can I rent an apartment in Thu Duc for less than 12 months?",
+      "a": "Sometimes. VietnamRenty, an agency whose search covers Thu Duc, says long-term leases usually run 12 months, that some landlords accept 6, and that serviced apartments can be rented from one month, as read in December 2026. Ask about the shortest term before you view."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index data (CSV)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on the reorganisation of commune-level administrative divisions of Ho Chi Minh City in 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    },
+    {
+      "title": "New apartment management fee ranges in Ho Chi Minh City (Decision 96/2026/QĐ-UBND)",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/tphcm-ban-hanh-phi-quan-ly-chung-cu-moi-188261111071111582.chn"
+    },
+    {
+      "title": "Apartments for rent in Thu Duc",
+      "publisher": "Mogi",
+      "url": "https://mogi.vn/ho-chi-minh/quan-thu-duc/thue-can-ho"
+    },
+    {
+      "title": "Apartments for rent in Thu Duc",
+      "publisher": "Thuecanho123",
+      "url": "https://thuecanho123.com/ho-chi-minh/quan-thu-duc.html"
+    },
+    {
+      "title": "Apartments for rent in Thu Duc District",
+      "publisher": "Homedy",
+      "url": "https://homedy.com/cho-thue-can-ho-quan-thu-duc-tp-ho-chi-minh"
+    },
+    {
+      "title": "VietnamRenty home page",
+      "publisher": "VietnamRenty",
+      "url": "https://www.vietnamrenty.com/"
+    },
+    {
+      "title": "Line 1 ticket prices",
+      "publisher": "HCMC Metro (independent guide)",
+      "url": "https://hochiminhcitymetro.com/tickets"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-22",
+  "images": {
+    "hero": {
+      "id": "1f6a1af4e026a4cf145cf5810edb1f4c50501d9bc7ad28fc1f945adc077bdd9c",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated riverside skyline combines apartment towers, low-rise homes, tropical trees and cutaway living spaces.",
+      "caption": "A conceptual view of varied apartment settings in Thu Duc."
+    },
+    "figures": [
+      {
+        "id": "359a2be8ba5760bda7ae3b8f75a3f007dc2eae47b7a18e7bb2ed482d5ac8c49b",
+        "w": 1448,
+        "h": 1086,
+        "after": "rent-by-area",
+        "alt": "Two illustrated cutaways pair a studio with low-rise homes and a one-bedroom apartment with taller residential towers.",
+        "caption": "Apartment size and area both matter when comparing Thu Duc rents."
+      }
+    ]
+  }
+}
