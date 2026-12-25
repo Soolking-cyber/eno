@@ -26,6 +26,13 @@ export const GUIDE_SEARCH: Readonly<Record<string, SearchTitle>> = {
     description: 'Bằng quốc tế của Úc, Canada, Mỹ không được công nhận; của Anh, Pháp, Đức dùng được nếu đúng mẫu 1968 và kèm bằng gốc. Mức phạt, cách đổi bằng.',
     says: ['như Mỹ, Canada hay Úc, không được công nhận theo Công ước', 'Anh, Pháp, Đức', 'Công ước Viên 1968', 'Kiểm tra bằng gốc', 'Mức phạt theo Điều 18', 'Thủ tục đổi bằng lái nước ngoài'],
   },
+  // "thuê xe máy sài gòn" (5,400 searches a month) and its wordings: 6th to 15th, 20 views, no click (Search Console, 2026-11-26 to 2026-12-25). Every result above it names a
+  // day price; this one named none, and its own title's "(2026)" is out of date on 1 January.
+  'thue-xe-may-sai-gon-kinh-nghiem': {
+    title: 'Thuê xe máy Sài Gòn: giá thuê, tiền cọc, giấy tờ',
+    description: `Giá thuê xe máy Sài Gòn tham khảo: Wave từ ${vi(90_000)}/ngày, Vision từ ${vi(120_000)}/ngày, SH từ ${vi(250_000)}/ngày. Kèm giá tháng, mức cọc và giấy tờ cần có.`,
+    says: ['Giá tham khảo năm 2026: xe số Wave Alpha {{vnd:90000-120000}} một ngày, Honda Vision {{vnd:120000-150000}}', 'SH {{vnd:250000-350000}}', 'Thuê theo tháng rẻ hơn nhiều', 'đặt cọc tiền mặt {{vnd:2000000-5000000}}', 'giấy đăng ký xe và giấy bảo hiểm trách nhiệm dân sự bắt buộc'],
+  },
   'where-to-sell-used-items-vietnam': {
     title: 'Where to sell used items in Vietnam: 7 sites, fees compared',
     description: 'Seven places to sell used furniture, phones and clothes in Vietnam: what each charges, which work in English, and how to sell everything before you leave.',
