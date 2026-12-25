@@ -14,14 +14,25 @@ export const SERVICES: Record<string, string> = {
 }
 
 /** The first entry whose `when` matches the query answers; one without `when` matches everything. */
-export type Recorded = { note: string; answers: { when?: Record<string, string>; status: number; body: unknown }[] }
+export type Recorded = { note: string; answers: {
+  when?: Record<string, string>
+  status: number
+  body?: unknown
+  /** Instead of `body`: these bytes as they are, in base64, for what is not JSON or not even UTF-8. */
+  raw?: string
+  /** Milliseconds before the status line, and between the first half of the body and the rest. */
+  waitMs?: number
+  bodyWaitMs?: number
+  /** Close the connection: without an answer, or in the middle of the body. */
+  close?: 'at once' | 'in the body'
+}[] }
 
 export async function startUpstream(): Promise<{ url: string; close: () => void }> {
   let scenario: Record<string, string> = {}
   let calls: string[] = []
   const server = http.createServer((req, res) => {
     const u = new URL(req.url ?? '/', 'http://fake')
-    const end = (status: number, body: string) => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(body) }
+    const end = (status: number, body: string | Buffer) => { res.writeHead(status, { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) }); res.end(body) }
     if (u.pathname === '/__calls') return end(200, JSON.stringify(calls))
     if (u.pathname === '/__scenario') {
       let text = ''
@@ -32,14 +43,21 @@ export async function startUpstream(): Promise<{ url: string; close: () => void 
     const [, service, ...rest] = u.pathname.split('/')
     const query = [...u.searchParams].map(([k, v]) => `${k}=${v}`).sort()
     const ua = req.headers['user-agent'] ?? ''
-    // A library's own default name is not part of the contract; a name the code chose is.
-    calls.push(`${service} ${req.method} /${rest.join('/')} ${query.join('&')}${/^eno/i.test(ua) ? ` as "${ua}"` : ''}`)
+    calls.push(`${service} ${req.method} /${rest.join('/')} ${query.join('&')} as "${ua}" accepting "${req.headers.accept ?? ''}"`)
     const name = scenario[service]
     if (!name) return end(599, JSON.stringify({ error: `no recorded answer chosen for ${service}` }))
     const recorded = JSON.parse(readFileSync(`${OUT}/upstream/${name}.json`, 'utf8')) as Recorded
     const hit = recorded.answers.find((a) => Object.entries(a.when ?? {}).every(([k, v]) => u.searchParams.get(k) === v))
     if (!hit) return end(599, JSON.stringify({ error: `${name} has no answer for this query` }))
-    end(hit.status, JSON.stringify(hit.body))
+    const body = hit.raw === undefined ? Buffer.from(JSON.stringify(hit.body)) : Buffer.from(hit.raw, 'base64')
+    if (hit.close === 'at once') return void req.socket.destroy()
+    setTimeout(() => {
+      if (hit.close !== 'in the body' && !hit.bodyWaitMs) return end(hit.status, body)
+      const half = body.length >> 1
+      res.writeHead(hit.status, { 'content-type': 'application/json', 'content-length': body.length })
+      res.write(body.subarray(0, half))
+      setTimeout(() => { if (hit.close) req.socket.destroy(); else res.end(body.subarray(half)) }, hit.bodyWaitMs ?? 50)
+    }, hit.waitMs ?? 0)
   })
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r))
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, close: () => { server.closeAllConnections(); server.close() } }

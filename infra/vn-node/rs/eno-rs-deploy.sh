@@ -11,11 +11,13 @@
 # Which addresses nginx sends here is eno-route.sh's business; this script only tells it which slot is the active one.
 # This script does not update the checkout. The compose file is the one beside it, from the last eno-deploy.sh.
 #
-# Needs: docker with compose, curl, flock, and `gh` with a token (gh refuses to run without one; public read is enough).
-# Once, by hand: `install -m 600 /dev/null /opt/eno/secrets/eno-rs.env`, then the lines README.md
-# names, and, if GitHub created the package eno-rs as private, make it public in its settings (or `docker login ghcr.io` here with a token that may read packages).
+# Needs: docker with compose, curl, flock, python3 and the current `gh` from GitHub's own release, without a login. A rollback
+# needs neither gh nor python3, and no network while the image is still here.
+# Once, by hand: `install -m 600 /dev/null /opt/eno/secrets/eno-rs.env`, then the lines README.md names.
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
+# A lost connection must not end a release between nginx's switch and the record.
+trap '' PIPE
 
 REPO=Soolking-cyber/eno
 IMAGE=ghcr.io/soolking-cyber/eno-rs
@@ -28,13 +30,19 @@ STATE=$STATE_DIR/state          # two lines: active|previous <slot> <commit> <di
 HISTORY=$STATE_DIR/deploys.log
 export ENO_RS_ENV_FILE=${ENO_RS_ENV_FILE:-/opt/eno/secrets/eno-rs.env}
 READY_TRIES=${ENO_RS_READY_TRIES:-60}
+LOADED=${ENO_ROUTE_RUN_DIR:-/run/eno-route}/map-still-loaded   # see eno-route.sh
+THROUGH=${ENO_ROUTE_THROUGH:-http://127.0.0.1:8181}
 export ENO_ROUTE_MAP=${ENO_ROUTE_MAP:-/etc/nginx/conf.d/eno-rs-map.conf}
 # shellcheck source=infra/vn-node/rs/edge-curl.sh
 . "$HERE/edge-curl.sh"
 
-say(){ printf '\n== %s\n' "$*"; }
-ok(){  printf '  [ok] %s\n' "$*"; }
-die(){ printf '  [XX] %s\n' "$*" >&2; exit 1; }
+# In a subshell: bash keeps text that it could not write, and would put it into the next `$(…)`.
+print(){ ( printf '%s\n' "$1" ) 2>/dev/null || true; }
+say(){  print "
+== $*"; }
+ok(){   print "  [ok] $*"; }
+warn(){ print "  [!!] $*" >&2; }
+die(){  print "  [XX] $*" >&2; exit 1; }
 
 is_sha(){ [[ $1 =~ ^[0-9a-f]{40}$ ]]; }
 port_of(){ case $1 in a) echo 3003;; b) echo 3013;; *) return 1;; esac; }
@@ -53,29 +61,32 @@ read_state(){
   done < "$STATE"
 }
 
-# The newest run of a workflow for this exact commit, from a push to main. Anything but a finished success refuses.
-require_green(){
-  local result
-  result=$(gh api "repos/$REPO/actions/workflows/$1/runs?head_sha=$SHA&event=push&branch=main&per_page=1" \
-    --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"') || die "cannot read the $1 result for $SHA"
-  [ "$result" = "completed success" ] || die "$1 is not green for $SHA (GitHub says: $result)"
-  ok "$1 is green"
+# gh learned `attestation` in 2.49 and some of these options later. Ubuntu's own package has none of it.
+new_enough_gh(){
+  local help option
+  help=$(gh attestation verify --help 2>/dev/null) || help=
+  for option in --bundle --source-digest --source-ref --signer-workflow --deny-self-hosted-runners; do
+    grep -qwF -- "$option" <<<"$help" \
+      || die "$(gh --version 2>/dev/null | head -1) is too old: it does not know 'attestation verify $option'. Install the current one from https://github.com/cli/cli/releases"
+  done
 }
 
-# Sets DIGEST to an image that this repository's rust.yml built on GitHub from this commit on main.
+# Sets DIGEST to an image that this repository's rust.yml built on GitHub from this commit on main, and pulls exactly that.
+# GitHub and the registry are read without a login, and gh gets none, even if this machine has one.
 fetch_verified_image(){
-  local ref revision
-  docker pull --quiet "$IMAGE:sha-$SHA" >/dev/null || die "cannot pull $IMAGE:sha-$SHA"
-  DIGEST=
-  while read -r ref; do
-    case $ref in "$IMAGE@sha256:"*) DIGEST=${ref#"$IMAGE@"};; esac
-  done < <(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE:sha-$SHA")
-  [[ $DIGEST =~ ^sha256:[0-9a-f]{64}$ ]] || die "the pulled image has no digest from $IMAGE"
-  gh attestation verify "oci://$IMAGE@$DIGEST" --repo "$REPO" --signer-workflow "$REPO/.github/workflows/rust.yml" \
-    --source-digest "$SHA" --source-ref refs/heads/main --deny-self-hosted-runners >/dev/null \
+  local revision
+  EVIDENCE=$(mktemp -d)
+  DIGEST=$(python3 -B "$HERE/eno-rs-image.py" evidence "$SHA" "$EVIDENCE") || die "$IMAGE for $SHA cannot be checked"
+  [[ $DIGEST =~ ^sha256:[0-9a-f]{64}$ ]] || die "the registry gave no digest for $SHA"
+  env -u GH_TOKEN -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN GH_CONFIG_DIR="$EVIDENCE/gh" \
+    gh attestation verify "$EVIDENCE/manifest" --bundle "$EVIDENCE/bundle.jsonl" --repo "$REPO" \
+    --signer-workflow "$REPO/.github/workflows/rust.yml" --source-digest "$SHA" --source-ref refs/heads/main --deny-self-hosted-runners >/dev/null \
     || die "the attestation of $DIGEST does not match $REPO, rust.yml and $SHA"
+  docker pull --quiet "$IMAGE@$DIGEST" >/dev/null || die "cannot pull $IMAGE@$DIGEST"
   revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE@$DIGEST")
   [ "$revision" = "$SHA" ] || die "the image says it was built from ${revision:-nothing}"
+  # Only a name on this machine, for the nightly prune and drop_old_images; what runs is named by its digest.
+  docker tag "$IMAGE@$DIGEST" "$IMAGE:sha-$SHA" || die "cannot name the image"
   ok "$DIGEST is attested"
 }
 
@@ -83,11 +94,13 @@ compose(){ ENO_RS_IMAGE="$IMAGE@$DIGEST" docker compose -f "$COMPOSE" "$@"; }
 
 # A slot this run started and did not make active is stopped again, however the run ends.
 STARTED=
+EVIDENCE=
 cleanup(){
+  [ -z "$EVIDENCE" ] || rm -rf "$EVIDENCE"
   [ -n "$STARTED" ] || return 0
-  echo "  stopping the refused slot $STARTED; its last log lines:" >&2
+  warn "stopping the refused slot $STARTED; its last log lines:"
   docker logs --tail 20 "eno-rs-$STARTED" >&2 || true
-  compose stop "eno-rs-$STARTED" >&2 || echo "  [XX] eno-rs-$STARTED is still running: stop it by hand" >&2
+  compose stop "eno-rs-$STARTED" >&2 || warn "eno-rs-$STARTED is still running: stop it by hand"
 }
 trap cleanup EXIT
 
@@ -96,24 +109,44 @@ start_slot(){   # $1 = slot
   compose up -d --no-deps --force-recreate "eno-rs-$1" || die "slot $1 did not start"
 }
 
-# True if this slot already runs the wanted image and says it is ready.
+ready_says(){ curl -sS -m 5 "http://127.0.0.1:$(port_of "$1")/readyz" 2>/dev/null; }   # $1 = slot
+
+# A rollback must work while the database is away, which may be why somebody rolls back. A new release needs it: only so is its login proved.
+# If the other slot is ready, the database is there, and it is this slot's login or pool that is broken.
+only_the_database_is_away(){   # $1 = slot, $2 = what it says. Sets SURE if the other slot says the same.
+  local other=a
+  SURE=
+  [ "$1" = b ] || other=b
+  [ "$MODE" = rollback ] && [ "$2" = "{\"ok\":false,\"sha\":\"$SHA\",\"failing\":[\"database\"]}" ] || return 1
+  case $(ready_says "$other") in
+    '{"ok":true,'*) return 1;;
+    '{"ok":false,'*'"failing":["database"]}') SURE=yes;;
+  esac
+}
+
+# True if this slot already runs the wanted image and says it is ready. If not, a new container may help: it reads today's login.
 runs_already(){   # $1 = slot
   local body
   [ "$(docker inspect --format '{{.State.Running}} {{.Config.Image}}' "eno-rs-$1" 2>/dev/null)" = "true $IMAGE@$DIGEST" ] || return 1
-  body=$(curl -fsS -m 5 "http://127.0.0.1:$(port_of "$1")/readyz" 2>/dev/null) || return 1
+  body=$(ready_says "$1") || return 1
   [[ $body == "{\"ok\":true,\"sha\":\"$SHA\","* ]]
 }
 
 # Ready means: this slot answers, says it is ready, and is the build we asked for.
 wait_ready(){   # $1 = slot
-  local port body='' _
-  port=$(port_of "$1")
-  for _ in $(seq 1 "$READY_TRIES"); do
-    if body=$(curl -fsS -m 5 "http://127.0.0.1:$port/readyz" 2>/dev/null); then
-      case $body in
-        "{\"ok\":true,\"sha\":\"$SHA\","*) ok "slot $1 is ready"; return 0;;
-        *) die "slot $1 answers as another build: $body";;
-      esac
+  local body='' n away=0
+  for n in $(seq 1 "$READY_TRIES"); do
+    body=$(ready_says "$1") || body=
+    case $body in
+      "{\"ok\":true,\"sha\":\"$SHA\","*) ok "slot $1 is ready"; return 0;;
+      '{"ok":true,'*) die "slot $1 answers as another build: $body";;
+    esac
+    # A container that has just started may only not have reached it yet. So ten times in a row if the other slot says the same, and
+    # if the other slot says nothing, to the end.
+    if only_the_database_is_away "$1" "$body"; then away=$((away + 1)); else away=0; fi
+    if { [ "$away" -ge 10 ] && [ -n "$SURE" ]; } || { [ "$away" -gt 0 ] && [ "$n" = "$READY_TRIES" ]; }; then
+      warn "slot $1 runs, but the database does not answer it"
+      return 0
     fi
     sleep 1
   done
@@ -146,13 +179,44 @@ switch_nginx_to_slot(){   # $1 = slot, $2 = port
   return "$rc"
 }
 
+# The port that the map names, or nothing while no group is on.
+port_in_map(){ [ ! -f "$ENO_ROUTE_MAP" ] || sed -n '2s/^# eno-route port=\([0-9]*\) on=..*$/\1/p' "$ENO_ROUTE_MAP"; }
+
+# The port that nginx asks first, in its own words, or nothing if it cannot be told. As a stranger, whom no route answers.
+port_in_nginx(){
+  local path
+  path=$(awk '$1 == "#" && $2 == "route" && / GET( |$)/ && !seen++ { gsub(/[{][a-z_]+[}]/, "probe", $4); print $4 }' "$ENO_ROUTE_MAP") || return 0
+  [ -n "$path" ] || return 0
+  # Longer than Rust's and Next's limit together.
+  { curl -sS -m 35 -o /dev/null -D - -H 'Host: eno.vn' -H 'X-Eno-Probe: 1' -H 'Origin: https://probe.invalid' "$THROUGH$path" 2>/dev/null || true; } \
+    | tr -d '\r' | sed -n 's/^[Xx]-[Ee]no-[Ss]erved: 127\.0\.0\.1:\([0-9]*\).*/\1/p'
+}
+
+# A run that was killed between nginx's switch and the record leaves them disagreeing. The next one would then take the slot that visitors
+# are using for the idle one.
+record_fits(){   # false, with the command that mends it
+  local active map next
+  map=$(port_in_map); active=$(read_state active) || exit 1
+  { [ -n "$map" ] && [ -n "$active" ] && [ "$(port_of "${active%% *}")" != "$map" ]; } || return 0
+  next=$(awk '$1 == "active" { print $2 }' "$STATE.new" 2>/dev/null) || true
+  warn "nginx's map names port $map, but $STATE says that slot ${active%% *} is active: an earlier run ended in between"
+  # Only if nginx has loaded that map: it may have been killed before the reload, too.
+  if [ "$(port_of "${next:-none}")" = "$map" ] && [ "$(port_in_nginx)" = "$map" ]; then
+    warn "nginx has switched already, so only the record is missing. To mend it: mv $STATE.new $STATE"
+  else warn "To mend it, send everything back to Next: bash $HERE/eno-route.sh all-off"; fi
+  return 1
+}
+
 # The new state is on disk before nginx moves, so the record only needs a rename once it has.
 make_active(){   # $1 = slot, $2 = what happened, $3 = the "previous" record or empty
   { printf 'active %s %s %s\n' "$1" "$SHA" "$DIGEST"
     if [ -n "$3" ]; then printf 'previous %s\n' "$3"; fi; } > "$STATE.new"
   # An interrupt between the switch and the record would leave them disagreeing.
   trap '' HUP INT TERM
-  switch_nginx_to_slot "$1" "$(port_of "$1")" || die "nginx was not switched"
+  if ! switch_nginx_to_slot "$1" "$(port_of "$1")"; then
+    [ "$(port_in_map)" != "$(port_of "$1")" ] || { STARTED=; record_fits || die "the switch ended halfway, so slot $1 keeps running"; }
+    die "nginx was not switched"
+  fi
   STARTED=
   mv -f "$STATE.new" "$STATE"
   trap - HUP INT TERM
@@ -165,12 +229,12 @@ drop_old_images(){
   keep=$(awk '{print $3}' "$STATE")
   while read -r ref; do
     case $ref in "$IMAGE:sha-"*) ;; *) continue;; esac
-    grep -qxF -- "${ref#"$IMAGE:sha-"}" <<<"$keep" || docker rmi "$ref" >/dev/null || echo "  [!!] could not remove $ref"
+    grep -qxF -- "${ref#"$IMAGE:sha-"}" <<<"$keep" || docker rmi "$ref" >/dev/null || warn "could not remove $ref"
   done < <(docker images --format '{{.Repository}}:{{.Tag}}' "$IMAGE")
 }
 
 deploy(){
-  local active slot
+  local active slot said
   active=$(read_state active)
   # It would replace the earlier release in the idle slot, so never by accident. A rollback then returns to the container
   # that runs now, with the env file it was started with.
@@ -185,8 +249,8 @@ deploy(){
     slot=a
   fi
   say "CI for $SHA"
-  require_green ci.yml
-  require_green rust.yml
+  said=$(python3 -B "$HERE/eno-rs-image.py" ci "$SHA") || die "CI is not known to be green for $SHA"
+  print "$said"
   say "image"
   fetch_verified_image
   say "slot $slot"
@@ -233,14 +297,17 @@ if [ "$MODE" = deploy ] || [ -n "$SHA" ]; then
   is_sha "$SHA" || die "--expect needs the full 40-character commit"
 fi
 tools='docker curl flock'
-[ "$MODE" = rollback ] || tools="$tools gh"
+[ "$MODE" = rollback ] || tools="$tools gh python3"
 for tool in $tools; do command -v "$tool" >/dev/null || die "$tool is not installed"; done
+[ "$MODE" = rollback ] || new_enough_gh
 [ -f "$ENO_RS_ENV_FILE" ] || die "$ENO_RS_ENV_FILE is missing (see the header)"
 mkdir -p "$STATE_DIR"
 exec 9>"$LOCK" || die "cannot open $LOCK"
 flock -n 9 || die "another deploy is running (holding $LOCK)"
+[ ! -f "$LOADED" ] || die "an 'off' was not seen to work, and nginx may still run the map of before it. Nothing is started before that is mended: bash $HERE/eno-route.sh all-off"
+record_fits || die "nothing was changed"
 "$MODE"
 if [ "$PURGE_OWED" = 1 ]; then
-  echo "  [!!] the release is active, but the edge may hold answers of the one before. In a few minutes: bash $HERE/eno-route.sh purge" >&2
+  warn "the release is active, but the edge may hold answers of the one before. In a few minutes: bash $HERE/eno-route.sh purge"
   exit 3
 fi

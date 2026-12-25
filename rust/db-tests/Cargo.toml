@@ -16,6 +16,7 @@ all = { level = "warn", priority = -1 }
 [dependencies]
 cpu-time = "1.0.0"
 eno-db = { path = "../crates/eno-db" }
+eno-geo = { path = "../crates/eno-geo" }
 eno-guard = { path = "../crates/eno-guard" }
 futures-util = { version = "0.3.34", default-features = false }
 serde = { version = "1.0.230", features = ["derive"] }

@@ -1,0 +1,5 @@
+{
+ "note":"A name with a byte that is no UTF-8, after a byte-order mark.",
+ "answers":  [
+ {"status":200,"raw":"77u/eyJmZWF0dXJlcyI6W3siZ2VvbWV0cnkiOnsiY29vcmRpbmF0ZXMiOlsxMDYuNywxMC43XX0sInByb3BlcnRpZXMiOnsibmFtZSI6IlBo/yDGsOG7In19XX0="}
+]}

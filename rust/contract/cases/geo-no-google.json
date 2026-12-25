@@ -1,0 +1,21 @@
+{
+ "note":"/api/reverse-geocode as the live server runs it: without a Google key, so only OpenStreetMap is asked. And two failures of the exchange rates, which rest longer after each one in a row, so not in geo-fx.json.",
+ "host": "eno.vn",
+ "google": "no key",
+ "headers": {"x-eno-edge":"contract-edge-secret"},
+ "cases": [
+ {"name":"no key: no point","path":"/api/reverse-geocode","status":400,"calls":0,"upstream":{},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: OpenStreetMap answers","path":"/api/reverse-geocode?lat=10.7873&lng=106.7498&lang=en","status":200,"calls":1,"upstream":{"nominatim":"nominatim.reverse"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: a point next to it, from memory","path":"/api/reverse-geocode?lat=10.78734&lng=106.74979&lang=en","status":200,"calls":0,"upstream":{},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: the other language is asked","path":"/api/reverse-geocode?lat=10.7873&lng=106.7498&lang=vi","status":200,"calls":1,"upstream":{"nominatim":"nominatim.reverse"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: OpenStreetMap down","path":"/api/reverse-geocode?lat=12.0&lng=106.7","status":502,"calls":1,"upstream":{"nominatim":"nominatim.down"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: closes the connection","path":"/api/reverse-geocode?lat=12.1&lng=106.7","status":502,"calls":1,"upstream":{"nominatim":"any.gone"},"headers":{"cf-connecting-ip":"203.0.113.40"},"repeats":"A"},
+ {"name":"no key: sends a page","path":"/api/reverse-geocode?lat=12.2&lng=106.7","status":502,"calls":1,"upstream":{"nominatim":"any.html"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: breaks off","path":"/api/reverse-geocode?lat=12.3&lng=106.7","status":502,"calls":1,"upstream":{"nominatim":"any.cut"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: too slow","path":"/api/reverse-geocode?lat=12.4&lng=106.7","status":502,"calls":1,"upstream":{"nominatim":"any.slow"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: body too slow","path":"/api/reverse-geocode?lat=12.5&lng=106.7","status":502,"calls":1,"upstream":{"nominatim":"any.slow-body"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: a failure is not remembered","path":"/api/reverse-geocode?lat=12.0&lng=106.7","status":200,"calls":1,"upstream":{"nominatim":"nominatim.reverse"},"headers":{"cf-connecting-ip":"203.0.113.40"}},
+ {"name":"no key: over the limit of one address","path":"/api/reverse-geocode?lat=10.7873&lng=106.7498&lang=en","status":429,"calls":0,"upstream":{},"headers":{"cf-connecting-ip":"203.0.113.41"},"repeat":65},
+ {"name":"fx: service error, nothing kept","calls":1,"path":"/api/fx","status":200,"upstream":{"fx":"fx.error"}},
+ {"name":"fx: late, with an error","path":"/api/fx","status":200,"calls":1,"upstream":{"fx":"fx.late"},"pauseMs":3200}
+]}

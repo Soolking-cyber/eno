@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO \"GeoBoundary\" (key, geojson, found, \"fetchedAt\") VALUES ($1, $2::text::jsonb, $3, now())\n               ON CONFLICT (key) DO UPDATE SET geojson = excluded.geojson, found = excluded.found, \"fetchedAt\" = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2c89bbe1fd5191edd9c1dac65efbbb20e0e438dff2728ae000bb490ddcbf003a"
+}

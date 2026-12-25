@@ -1,0 +1,5 @@
+{
+ "note":"Later than any other service may be. TypeScript waits; Rust for ten seconds.",
+ "answers":  [
+ {"status":503,"body":{"result":"error"},"waitMs":4000}
+]}

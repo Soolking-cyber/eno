@@ -38,7 +38,7 @@ impl Bounds {
     pub(crate) const READ: Self = Self::secs(30, 32, STATEMENT_TIMEOUT, false);
     /// One counter or key: it can wait for one row lock, and `lock_timeout` is 10 s.
     pub(crate) const CALL: Self = Self::secs(3, 15, LOCK_TIMEOUT, true);
-    /// Several keys, so several locks one after the other: `statement_timeout` ends it.
+    /// Several keys, so several locks one after the other, or a write of any size: `statement_timeout` ends it.
     pub(crate) const BATCH: Self = Self::secs(3, 35, STATEMENT_TIMEOUT, false);
     pub(crate) const PROBE: Self = Self::secs(2, 4, Duration::from_secs(1), true);
 
@@ -53,12 +53,14 @@ impl Bounds {
 }
 
 /// Runs one statement on the pool. The connection is clean afterwards: only a prepared statement
-/// that starts with a word of [`READS`] is sent, and all of its answer is read. For anything else there is
+/// that starts with a word of [`READS`] (or, if asked for, [`WRITES`]) is sent, and all of its answer is read. For anything else there is
 /// [`Db::transaction`].
 #[derive(Clone, Copy)]
 pub(crate) struct Within<'a> {
     db: &'a Db,
     bounds: Bounds,
+    /// See [`Db::one_write`].
+    writes: bool,
 }
 
 impl fmt::Debug for Within<'_> {
@@ -67,10 +69,12 @@ impl fmt::Debug for Within<'_> {
     }
 }
 
+/// A single one of these is a transaction of its own: Postgres saves all of it or nothing, and leaves nothing open.
+const WRITES: [&str; 3] = ["insert", "update", "delete"];
 /// None of them can leave a transaction open. `sql-lint.mjs` refuses the functions that would leave a setting or a lock.
 const READS: [&str; 4] = ["select", "with", "values", "explain"];
 
-fn is_read(sql: &str) -> bool {
+fn starts_with(words: &[&str], sql: &str) -> bool {
     let mut rest = sql.trim_start();
     while let Some(comment) = rest.strip_prefix("--") {
         rest = comment
@@ -82,7 +86,7 @@ fn is_read(sql: &str) -> bool {
         .split(|c: char| !c.is_ascii_alphabetic())
         .next()
         .unwrap_or_default();
-    READS.iter().any(|read| read.eq_ignore_ascii_case(word))
+    words.iter().any(|known| known.eq_ignore_ascii_case(word))
 }
 
 fn refused(what: &str) -> sqlx::Error {
@@ -93,7 +97,24 @@ type Step = Either<PgQueryResult, PgRow>;
 
 impl Db {
     pub(crate) fn within(&self, bounds: Bounds) -> Within<'_> {
-        Within { db: self, bounds }
+        Within {
+            db: self,
+            bounds,
+            writes: false,
+        }
+    }
+
+    /// One INSERT, UPDATE or DELETE on its own, in one round trip instead of a transaction's three. Two writes that belong together, or
+    /// a write that depends on a read, need [`Db::transaction`].
+    ///
+    /// If no answer comes the row may be saved or not. Run it inside [`Db::run_to_end`]: a visitor who leaves would cut it short.
+    #[must_use]
+    pub fn one_write(&self) -> impl Executor<'_, Database = Postgres> {
+        Within {
+            db: self,
+            bounds: Bounds::BATCH,
+            writes: true,
+        }
     }
 }
 
@@ -108,7 +129,8 @@ impl Within<'_> {
             .ok_or_else(|| refused("a statement that is not prepared"))?;
         let persistent = query.persistent();
         let sql = query.sql();
-        if !is_read(sql.as_str()) {
+        let fits = starts_with(&READS, sql.as_str());
+        if !fits && !(self.writes && starts_with(&WRITES, sql.as_str())) {
             return Err(refused("not a read"));
         }
         let deadline = Instant::now() + self.bounds.total;
@@ -264,7 +286,7 @@ mod tests {
             " -- why\n  with x as (select 1) select 1",
             "values(1)",
         ] {
-            assert!(is_read(sql), "{sql}");
+            assert!(starts_with(&READS, sql), "{sql}");
         }
         for sql in [
             "BEGIN",
@@ -276,7 +298,7 @@ mod tests {
             "LISTEN a",
             "/* a */ SELECT 1",
         ] {
-            assert!(!is_read(sql), "{sql}");
+            assert!(!starts_with(&READS, sql), "{sql}");
         }
     }
 

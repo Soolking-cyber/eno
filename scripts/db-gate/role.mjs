@@ -2,13 +2,20 @@
 /**
  * The database login of the Rust service: created and kept equal to `grants.toml`.
  *
- *   DIRECT_URL=… bun scripts/db-gate/role.mjs [--grants file] --check    compare only, changes nothing
- *   DIRECT_URL=… bun scripts/db-gate/role.mjs [--grants file] --print    show the SQL
- *   DIRECT_URL=… ENO_RUST_PASSWORD=… bun scripts/db-gate/role.mjs [--grants file] --apply
+ *   bun scripts/db-gate/role.mjs --check           compare only, changes nothing
+ *   bun scripts/db-gate/role.mjs --print           show the SQL of --apply
+ *   bun scripts/db-gate/role.mjs --apply           create the login, or make it equal to the file
+ *   bun scripts/db-gate/role.mjs --undo [--print]  take the login and everything it holds away again
  *
- * ⛔ On the production server `--apply` is the owner's decision each time.
+ * It asks for the owner's login, unseen, and with --apply for the password of a login that is not there yet. Instead of typing:
+ *   --owner-file <file>      the address postgres://…, alone in a file with mode 600 (or DIRECT_URL, for tests: then nothing is asked)
+ *   --password-file <file>   the login's password, the same way (or ENO_RUST_PASSWORD). Also changes the one of a login that exists
+ *   --ask-password           asks for that change
+ *   --grants <file>          another list than grants.toml
  *
- * How it fits row security, which is on for every table. The TypeScript app logs in with BYPASSRLS, so policies do not
+ * ⛔ On the production server `--apply` and `--undo` are the owner's decision each time. No password belongs on a command line.
+ *
+ * How it fits row security, which is on for every table. The TypeScript app's login is not bound by it, so policies do not
  * apply to it. This role has no such right, and a table without a policy for it looks empty. So each command listed in
  * the file gets two things: a grant (which columns) and one policy for this role alone (`eno_rust_<command>`, all
  * rows). The policy is there because row security demands one; the limit is the grant. A table that is not listed is
@@ -16,18 +23,75 @@
  * `TO eno_rust` is not read for them. The planner removes `USING (true)`, so plans do not change (tested).
  */
 import { createHash, createHmac, pbkdf2Sync, randomBytes } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
 import pg from 'pg'
 
-const args = process.argv.slice(2)
-const mode = ['--check', '--print', '--apply'].find((m) => args.includes(m))
-const file = args.includes('--grants') ? args[args.indexOf('--grants') + 1] : join(dirname(fileURLToPath(import.meta.url)), 'grants.toml')
-const url = process.env.DIRECT_URL
-if (!mode || !file || !url) {
-  console.error('usage: DIRECT_URL=… bun scripts/db-gate/role.mjs [--grants file] --check | --print | --apply')
-  process.exit(2)
+/** A mistake of the caller's or a refusal: said in one line, without a stack. */
+const stop = (text, code = 1) => { console.error(text); process.exit(code) }
+
+const usage = 'usage: bun scripts/db-gate/role.mjs --check | --print | --apply | --undo [--print] [--owner-file f] [--password-file f | --ask-password] [--grants f]'
+const flag = { type: 'boolean', default: false }
+const options = (() => {
+  try {
+    const word = { type: 'string' }
+    return parseArgs({ options: { check: flag, print: flag, apply: flag, undo: flag, 'ask-password': flag, 'owner-file': word, 'password-file': word, grants: word } }).values
+  } catch { return stop(usage, 2) }
+})()
+const modes = ['check', 'apply', 'undo'].filter((m) => options[m])
+const mode = modes[0] ?? 'apply'
+if (modes.length > 1 || (!modes.length && !options.print) || (options.print && mode === 'check') || (options['ask-password'] && (mode !== 'apply' || options['password-file']))) stop(usage, 2)
+const file = options.grants ?? join(dirname(fileURLToPath(import.meta.url)), 'grants.toml')
+
+function secretFile(path) {
+  const stat = statSync(path, { throwIfNoEntry: false })
+  if (!stat?.isFile()) stop(`${path}: not a file`)
+  if (stat.mode & 0o077) stop(`${path}: others can read it. First: chmod 600 ${path}`)
+  return readFileSync(path, 'utf8').trim()
+}
+
+/** Asks on the terminal and shows nothing of what is typed or pasted. */
+function askUnseen(question) {
+  const { stdin, stderr } = process
+  return new Promise((resolve) => {
+    let typed = ''
+    const done = () => { stdin.off('data', read); stdin.setRawMode(false); stdin.pause(); stderr.write('\n') }
+    const read = (chunk) => {
+      for (const c of chunk) {
+        if (c === '\r' || c === '\n') { done(); return resolve(typed.trim()) }
+        if (c === '\u0003' || c === '\u0004') { done(); stop('stopped; nothing was changed', 130) }
+        typed = c === '\u007f' || c === '\b' ? typed.slice(0, -1) : typed + c
+      }
+    }
+    stdin.setEncoding('utf8')
+    stdin.setRawMode(true)
+    stdin.on('data', read)
+    stdin.resume()
+    stderr.write(question)   // last: until then the terminal would show what is typed
+  })
+}
+
+const url = options['owner-file'] ? secretFile(options['owner-file']) : (process.env.DIRECT_URL ?? (process.stdin.isTTY ? await askUnseen("The owner's login, postgres://… (not shown): ") : stop(usage, 2)))
+// Checked here, because an error of the driver would print the address.
+const address = URL.canParse(url) ? new URL(url) : undefined
+if (!/^postgres(ql)?:\/\//.test(url) || !address?.username || !address.hostname) stop("the owner's login is not an address postgres://user:password@host:port/database")
+
+// The scripts of the tests set DIRECT_URL, also when a person started them.
+const unattended = !options['owner-file'] && process.env.DIRECT_URL !== undefined
+
+/** Undefined: the login keeps the password it has. */
+async function newPassword(exists) {
+  let password = options['password-file'] ? secretFile(options['password-file']) : options['ask-password'] ? undefined : process.env.ENO_RUST_PASSWORD
+  if (password === undefined && process.stdin.isTTY && (options['ask-password'] || (!exists && !unattended))) {
+    password = await askUnseen(`A new password for ${role} (not shown): `)
+    if (password !== (await askUnseen('The same again: '))) stop('the two are not the same; nothing was changed')
+  }
+  if (password === undefined && options['ask-password']) stop('--ask-password needs a terminal')
+  if (password === undefined && !exists) console.error(`note: ${role} gets no password`)
+  if (password !== undefined && password.length < 24) stop(`the password of ${role} needs at least 24 characters; nothing was changed`)
+  return password
 }
 
 const spec = Bun.TOML.parse(readFileSync(file, 'utf8'))
@@ -80,7 +144,7 @@ function applySql(existing, attributes, granted, verifier) {
     // CREATE POLICY waits for a table's running queries and blocks new ones meanwhile: give up instead.
     `SET LOCAL lock_timeout = '3s'`,
     ...(attributes ? [] : [`CREATE ROLE ${r} LOGIN NOINHERIT`]),
-    // Only what differs: naming SUPERUSER at all, even to refuse it, takes a superuser, and the production login is none.
+    // Only what differs: naming SUPERUSER at all, even to refuse it, takes a superuser, which this login need not be.
     ...Object.entries(ATTRIBUTES).filter(([key, [want]]) => attributes && attributes[key] !== want).map(([, [, word]]) => `ALTER ROLE ${r} ${word}`),
     `ALTER ROLE ${r} CONNECTION LIMIT ${Number(spec.role.connection_limit)}`,
     ...['statement_timeout', 'idle_in_transaction_session_timeout', 'lock_timeout', 'plan_cache_mode'].map(
@@ -106,6 +170,17 @@ function applySql(existing, attributes, granted, verifier) {
     }
   return sql
 }
+
+/**
+ * Object by object, not `DROP OWNED BY`: that takes a superuser or a member of the role, and the owner's login need be neither. It may
+ * create and drop roles, and it owns the tables, which is enough for this.
+ */
+const undoSql = (existing, granted) => [
+  `SET LOCAL lock_timeout = '3s'`,
+  ...existing.map((p) => `DROP POLICY ${id(p.policyname)} ON public.${id(p.tablename)}`),
+  ...granted.map((object) => `REVOKE ALL ON ${object} FROM ${id(role)}`),
+  `DROP ROLE ${id(role)}`,
+]
 
 const attributesOf = async (client) => (await client.query(`SELECT ${Object.keys(ATTRIBUTES).join(', ')}, rolconnlimit, coalesce(rolconfig, '{}') AS config FROM pg_roles WHERE rolname = $1`, [role])).rows[0]
 
@@ -191,31 +266,44 @@ async function differences(client) {
 }
 
 const client = new pg.Client({ connectionString: url })
+client.on('error', () => stop('the connection to the database was lost; look with --check'))   // while somebody types, for instance
 await client.connect()
+if (!options.print) console.error(`${address.hostname}:${address.port || 5432}${address.pathname}`)   // which server this is about
 try {
-  if (mode === '--check') {
+  const existing = await policies(client)
+  const attributes = await attributesOf(client)
+  const granted = (await client.query(GRANTED, [role])).rows.map((r) => r.object)
+  /** All of it or nothing; `wrong` looks at the result before it counts. */
+  const run = async (statements, wrong, done) => {
+    if (options.print) return console.log(statements.map((s) => `${s};`).join('\n'))
+    let committing = false
+    await client.query('BEGIN')
+    try {
+      for (const statement of statements) await client.query(statement)
+      const diff = await wrong()
+      if (diff.length) throw new Error(`the login would differ from the file\n  ${diff.join('\n  ')}`)
+      committing = true
+      await client.query('COMMIT')
+      console.log(done)
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {})   // the connection may be what broke
+      console.error(`${committing ? 'not known whether it was changed, look with --check' : 'nothing was changed'}: ${error.message}${error.detail ? `\n  ${error.detail.replaceAll('\n', '\n  ')}` : ''}`)
+      process.exitCode = 1
+    }
+  }
+  if (mode === 'check') {
     const diff = await differences(client)
     if (diff.length) { console.error(`${role}: ${diff.length} difference(s)\n  ${diff.join('\n  ')}`); process.exitCode = 1 }
     else console.log(`${role}: equal to ${file}`)
+  } else if (mode === 'undo') {
+    // Only the obvious case: a service that is idle at this moment holds no connection. The order is in the message.
+    const [{ open }] = (await client.query('SELECT count(*)::int AS open FROM pg_stat_activity WHERE usename = $1', [role])).rows
+    if (!attributes) console.log(`${role} does not exist: nothing to undo`)
+    else if (open && !options.print) { console.error(`nothing was changed: ${role} has ${open} open connection(s). First: eno-route.sh all-off, then stop the containers eno-rs-a and eno-rs-b`); process.exitCode = 1 }
+    else await run(undoSql(existing, granted), async () => [], `${role}: gone, with its rights and policies`)
   } else {
-    const now = [await policies(client), await attributesOf(client), (await client.query(GRANTED, [role])).rows.map((r) => r.object)]
-    const password = process.env.ENO_RUST_PASSWORD
-    if (mode === '--print') {
-      console.log(applySql(...now, null).map((s) => `${s};`).join('\n'))
-    } else {
-      if (password !== undefined && password.length < 24) throw new Error('ENO_RUST_PASSWORD: at least 24 characters')
-      await client.query('BEGIN')
-      for (const statement of applySql(...now, password ? scramVerifier(password) : null)) await client.query(statement)
-      const diff = await differences(client)
-      if (diff.length) {
-        await client.query('ROLLBACK')
-        console.error(`nothing applied: the role would differ from the file\n  ${diff.join('\n  ')}`)
-        process.exitCode = 1
-      } else {
-        await client.query('COMMIT')
-        console.log(`${role}: applied ${file}`)
-      }
-    }
+    const password = options.print ? undefined : await newPassword(Boolean(attributes))
+    await run(applySql(existing, attributes, granted, password ? scramVerifier(password) : null), () => differences(client), `${role}: applied ${file}`)
   }
 } finally {
   await client.end()

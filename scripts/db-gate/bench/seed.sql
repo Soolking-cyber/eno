@@ -67,6 +67,14 @@ FROM (SELECT *, pg_temp.h('row' || i) AS h, timestamp '2026-12-20' - (pg_temp.h(
         CASE WHEN pg_temp.h('mix' || i) % 10 < 8 THEN 1 + (seller * 7 % 15) ELSE 1 + (power((pg_temp.h('c' || i) % 1000) / 1000.0, 2) * 15)::int END AS c
       FROM plan) p;
 SELECT def FROM listing_indexes \gexec
+
+-- Outlines as the app stores them, thinned to 20-250 corners; every sixth area was looked up and not found.
+INSERT INTO "GeoBoundary" (key, geojson, found, "fetchedAt")
+SELECT CASE WHEN i <= 22 THEN 'district|hồ chí minh|quận ' || i ELSE 'ward|tỉnh ' || (i % 34) || '|xã ' || i END,
+  CASE WHEN i % 6 <> 0 THEN jsonb_build_object('type', 'Polygon', 'coordinates', jsonb_build_array((SELECT jsonb_agg(jsonb_build_array(
+    round((106 + (i % 97) / 40.0 + 0.05 * cos(2 * pi() * (k % n) / n))::numeric, 7), round((10 + (i % 89) / 15.0 + 0.05 * sin(2 * pi() * (k % n) / n))::numeric, 7)) ORDER BY k)
+    FROM generate_series(0, n) k))) END, i % 6 <> 0, now() - (i % 400) * interval '1 day'
+FROM (SELECT i, (20 + pg_temp.h('outline' || i) % 230)::int AS n FROM generate_series(1, 3343) i) x;
 DROP TABLE pool CASCADE;
 VACUUM (ANALYZE);
 CHECKPOINT;

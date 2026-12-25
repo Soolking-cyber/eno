@@ -37,6 +37,36 @@ async function equalRows(count = 200) {
   }
 }
 
+/** Outlines read by both, and stored by each: a new row, and over an old one. */
+async function outlines(count = 200) {
+  let read = 0
+  for (const name of ['outline', 'districts', 'wards-rows']) {
+    // The routes look the rows up by key, and the single read does not repeat the key it was given.
+    const plain = (rows) => (name === 'outline' ? rows.map(({ geojson, found }) => ({ geojson, found })) : [...rows].map(({ key, geojson, found }) => ({ key, geojson, found })).sort((x, y) => (x.key < y.key ? -1 : 1)))
+    for (let k = 0; k < count; k++) {
+      const [a, b] = await Promise.all([ts, rs].map((app) => app.ask({ op: 'rows', case: name, k })))
+      assert.equal(JSON.stringify(plain(b.rows)), JSON.stringify(plain(a.rows)), `${name} ${k}`)
+      read += a.rows.length
+    }
+  }
+  for (let k = 0; k < count; k++) {
+    const [a, b] = await Promise.all([ts, rs].map((app) => app.ask({ op: 'rows', case: 'wards', k })))
+    const sorted = (rows) => rows.filter(Boolean).map((r) => JSON.stringify(r)).sort()
+    assert.deepEqual(sorted(b.rows), sorted(a.rows), `circles ${k}`)
+  }
+  assert.ok(read > count * 10, `only ${read} rows`)
+  for (const app of [ts, rs]) {
+    for (let k = 0; k < 40; k++) {
+      const [key, text] = params.keep[k]
+      await sql.query(k % 2 ? `DELETE FROM "GeoBoundary" WHERE key = $1` : `UPDATE "GeoBoundary" SET geojson = '"old"', found = NOT found, "fetchedAt" = now() - interval '9 days' WHERE key = $1`, [key])
+      await app.ask({ op: 'run', case: 'keep', from: k, n: 1 })
+      const { rows } = await sql.query(`SELECT geojson::text AS outline, found, now() - "fetchedAt" < interval '1 minute' AS fresh FROM "GeoBoundary" WHERE key = $1`, [key])
+      assert.deepEqual(rows, [{ outline: text, found: text !== null, fresh: true }], `${app.name} ${k}`)
+    }
+  }
+  ok(`outlines: ${count * 3} reads, ${read} rows and their circles equal; 40 rows stored by each app, new ones and over old ones`)
+}
+
 async function locks() {
   for (const [holder, other] of [[ts, rs], [rs, ts]]) {
     for (const extended of [false, true]) {
@@ -116,6 +146,7 @@ async function writes() {
 }
 
 await equalRows()
+await outlines()
 await locks()
 await limiter()
 await keyValue()

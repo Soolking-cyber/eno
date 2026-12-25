@@ -706,7 +706,7 @@ wait_for_ci(){
   asked=$(rollback_asked); was=$(serving 2>&1)
   warn "CI has not finished: waiting up to 15 minutes WITHOUT the deploy lock, so a --rollback can start at once"
   exec 9>&-
-  ci 16 || { bad "CI is not green for this commit — nothing built, users unaffected."; return 1; }
+  ci 16 || { bad "CI is not green for this commit, or the Rust service does not fit it (the line above says which) — nothing built, users unaffected."; return 1; }
   exec 9>"$LOCK" || { bad "cannot open $LOCK"; return 1; }
   # 60 s: the nightly docker prune tries this lock for a moment, and an update of Reach takes it too.
   flock -w 60 9 || { bad "another deploy, a rollback or an update of Reach holds the deploy lock — this deploy stops, nothing built"; return 1; }
@@ -727,7 +727,7 @@ if [ "$CI_SAYS" = 2 ] && [ -z "${OVERRIDE// /}" ]; then   # an emergency looks o
   ok "CI is green"
 elif [ "$CI_SAYS" = 0 ]; then ok "CI is green"
 else
-  bad "CI is not green for this commit — nothing built, users unaffected."; override ci || exit 1
+  bad "CI is not green for this commit, or the Rust service does not fit it (the line above says which) — nothing built, users unaffected."; override ci || exit 1
 fi
 # ⛔ THE SWAP CUTS affiliate-crawl, which calls the app from 21:31 UTC (04:31 in Vietnam) to about 22:00. In UTC, like its
 # timer. Here from 21:15, because the swap comes some ten minutes later; asked again before step 6b. A rollback never waits.

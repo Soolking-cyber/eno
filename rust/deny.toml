@@ -14,8 +14,16 @@ version = 2
 confidence-threshold = 0.9
 # Permissive licences only. A new one is added here on purpose, not by a dependency.
 allow = ["Apache-2.0", "BSD-3-Clause", "MIT", "Unicode-3.0"]
-# sqlx > hashlink > hashbrown. Zlib is permissive; this crate only, until another needs it on purpose.
-exceptions = [{ crate = "foldhash", allow = ["Zlib"] }]
+# Zlib and ISC are permissive; these crates only, until another needs one on purpose.
+exceptions = [
+  # sqlx > hashlink > hashbrown
+  { crate = "foldhash", allow = ["Zlib"] },
+  # reqwest > rustls: TLS for the calls to outside services
+  { crate = "aws-lc-rs", allow = ["ISC"] },
+  { crate = "aws-lc-sys", allow = ["ISC"] },
+  { crate = "rustls-webpki", allow = ["ISC"] },
+  { crate = "untrusted", allow = ["ISC"] },
+]
 # Our own crates are never published and carry no licence field.
 private = { ignore = true }
 

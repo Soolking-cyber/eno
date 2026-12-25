@@ -10,12 +10,14 @@ workspace = true
 
 [dependencies]
 axum = "0.8.9"
+flate2 = "1"
 form_urlencoded = "1.2.3"
 percent-encoding = "2.3.2"
 regress = "0.12.0"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 subtle = "2.6.1"
+tokio = { version = "1.55.0", features = ["rt"] }
 tracing = "0.1.45"
 url = "2.5.9"
 

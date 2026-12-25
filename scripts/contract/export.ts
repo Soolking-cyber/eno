@@ -16,6 +16,9 @@ const { allLimitSites, edgeExemptions, parse } = await import('./lib/source')
 const { guardCases } = await import('./lib/guard-cases')
 const { matcherRegexes, withRegex } = await import('./lib/next-rules')
 const { hasPageList, limitDrift, namedInRust, takePageLists } = await import('./lib/content')
+const { documents, geoData } = await import('./lib/geo')
+const { geoCases } = await import('./lib/geo-cases')
+const { sourceDrift, sources } = await import('./lib/sources')
 type Private = import('./lib/stubs').WithPrivate
 const priv = async <T>(m: Promise<T>) => (await m as T & Private)
 
@@ -221,6 +224,10 @@ const files: Record<string, unknown> = {
   'errors.json': await errors(),
   'rate-limits.json': rateLimits(),
   'guard-cases.json': await guardCases(proxyMod.proxy, proxyMod.config, nextConfig),
+  'documents.json': await documents(),
+  'geo.json': await geoData(),
+  'geo-cases.json': await geoCases(),
+  'sources.json': sources(),
 }
 
 /** One case, rule or call per line, so that a changed one is a one-line diff. */
@@ -237,6 +244,7 @@ const check = process.argv.includes('--check')
 const strict = process.argv.includes('--strict')
 const dir = process.argv.find((a) => a.startsWith('--dir='))?.slice(6) ?? OUT // another folder, for the test of --check itself
 let stale = 0
+let otherSource = false
 for (const [name, value] of Object.entries(files)) {
   const text = `${layout(value)}\n`
   if (JSON.stringify(JSON.parse(text)) !== JSON.stringify(value)) throw new Error(`${name}: the layout changed the data`)
@@ -253,9 +261,18 @@ for (const [name, value] of Object.entries(files)) {
     for (const line of used) console.error(`  ${line}`)
   }
   stale++
+  if (name === 'sources.json' && had) {
+    otherSource = true
+    console.error(`✗ ${relative(ROOT, path)}: the TypeScript of a ported route is another one\n${sourceDrift(JSON.parse(had), JSON.parse(text)).map((l) => `    ${l}`).join('\n')}`)
+    continue
+  }
   const a = had.split('\n'), b = text.split('\n')
   const at = b.findIndex((l, i) => l !== a[i])
   console.error(`✗ ${relative(ROOT, path)} differs from the code, first at line ${at + 1}\n    file: ${a[at] ?? '(ends)'}\n    code: ${b[at] ?? '(ends)'}`)
 }
-if (stale) { console.error('Run `bun scripts/contract/export.ts` and review the change: the Rust server must follow it.'); process.exit(1) }
+if (stale) {
+  console.error('Run `bun scripts/contract/export.ts` and review the change: the Rust server must follow it.')
+  if (otherSource) console.error('If the named files did not change, a possible cause is a TypeScript upgrade that writes the same code another way: then the export alone is enough.')
+  process.exit(1)
+}
 if (check) console.log('contract: every rule matches the code')

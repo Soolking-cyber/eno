@@ -4,7 +4,7 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, app, database, settings};
+use eno_server::{BUILD_SHA, Pilot, app, database, pilot, settings};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -18,12 +18,17 @@ fn guard() -> Guard {
     Guard::new(settings(env).unwrap()).unwrap()
 }
 
+fn ours() -> Pilot {
+    pilot(|_| None).unwrap()
+}
+
 async fn get(path: &str, secret: Option<&str>) -> (StatusCode, String, String) {
     let mut request = Request::get(path).header("host", "eno.vn");
     if let Some(secret) = secret {
         request = request.header("x-eno-edge", secret);
     }
-    let res = app(guard(), None)
+    let res = app(guard(), ours(), None)
+        .unwrap()
         .oneshot(request.body(Body::empty()).unwrap())
         .await
         .unwrap();
@@ -86,20 +91,114 @@ fn the_server_does_not_start_without_the_edge_secret_or_the_list_of_gates() {
     }
 }
 
+/// Everything set, and nobody there: port 1 answers neither for the database nor for an outside service.
+fn everything() -> axum::Router {
+    let env = |name: &str| match name {
+        "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+        "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
+        _ => None,
+    };
+    app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
+}
+
+async fn ask(app: axum::Router, method: &str, path: &str) -> axum::response::Response {
+    let request = Request::builder().method(method).uri(path);
+    let request = request
+        .header("host", "eno.vn")
+        .header("x-eno-edge", SECRET)
+        .body(Body::empty());
+    app.oneshot(request.unwrap()).await.unwrap()
+}
+
+/// The addresses of a group: `paths` in routes.toml, on one line.
+fn ported() -> Vec<&'static str> {
+    include_str!("../../../routes.toml")
+        .lines()
+        .filter_map(|line| line.strip_prefix("paths = [\"")?.strip_suffix("\"]"))
+        .filter(|path| *path != "/api/rs/healthz")
+        .collect()
+}
+
 #[tokio::test]
-async fn every_group_of_routes_toml_has_its_probe_here() {
+async fn every_group_of_routes_toml_is_here_with_its_probe() {
     let probes: Vec<_> = include_str!("../../../routes.toml")
         .lines()
         .filter_map(|line| line.strip_prefix("probe = \"")?.strip_suffix('"'))
         .collect();
-    assert!(!probes.is_empty());
+    assert_eq!(probes.len(), ported().len() + 1);
+    let app = everything();
     for path in probes {
-        assert_ne!(
-            get(path, Some(SECRET)).await.0,
-            StatusCode::NOT_FOUND,
-            "{path}"
+        let answer = ask(app.clone(), "GET", path).await;
+        assert_ne!(answer.status(), StatusCode::NOT_FOUND, "{path}");
+        let answer = ask(app.clone(), "PROBE", path).await;
+        assert_eq!(answer.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
+        assert!(answer.headers().contains_key("allow"), "{path}");
+    }
+}
+
+#[tokio::test]
+async fn a_route_that_lacks_what_it_needs_is_not_here() {
+    let bare = || app(guard(), ours(), None).unwrap();
+    for path in ported() {
+        let answer = ask(bare(), "PROBE", path).await;
+        let free = ["/api/geo", "/api/fx", "/.well-known/openai-apps-challenge"];
+        let expected = if free.contains(&path) { 405 } else { 404 };
+        assert_eq!(answer.status(), expected, "{path}");
+    }
+}
+
+#[test]
+fn the_fake_services_can_only_be_on_this_machine() {
+    for base in [
+        "https://evil.example",
+        "http://127.0.0.1:80@evil.example",
+        "http://10.0.0.1:80",
+        "",
+    ] {
+        assert!(
+            pilot(|name| (name == "ENO_RS_FAKE_SERVICES").then(|| base.to_owned())).is_err(),
+            "{base}"
         );
     }
+}
+
+/// What Next adds to a route handler, as read from the running TypeScript server.
+#[tokio::test]
+async fn a_ported_route_answers_methods_and_compression_as_next_does() {
+    const VARY: &str =
+        "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
+    let app = everything();
+    for path in ported() {
+        let options = ask(app.clone(), "OPTIONS", path).await;
+        assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
+        assert_eq!(options.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");
+        assert_eq!(options.headers()["vary"], VARY, "{path}");
+        for method in ["POST", "PUT", "PATCH", "DELETE"] {
+            let refused = ask(app.clone(), method, path).await;
+            assert_eq!(refused.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
+            assert!(!refused.headers().contains_key("allow"), "{method} {path}");
+            assert_eq!(refused.headers()["vary"], VARY, "{path}");
+        }
+    }
+    let get = async |method: &str, accept: &str| {
+        let request = Request::builder().method(method).uri("/api/geo");
+        let request = request
+            .header("x-eno-edge", SECRET)
+            .header("accept-encoding", accept)
+            .header("host", "eno.vn");
+        let answer = app.clone().oneshot(request.body(Body::empty()).unwrap());
+        let answer = answer.await.unwrap();
+        assert_eq!(answer.headers()["vary"], format!("{VARY}, Accept-Encoding"));
+        let packed = answer.headers().contains_key("content-encoding");
+        let body = to_bytes(answer.into_body(), 99_999).await.unwrap();
+        (packed, body)
+    };
+    let (packed, plain) = get("GET", "br, identity").await;
+    assert!(!packed && plain.starts_with(b"{\"provinces\""));
+    assert!(!get("GET", "gzip;q=0").await.0);
+    let (packed, small) = get("GET", "br, gzip;q=0.8").await;
+    assert!(packed && small.starts_with(b"\x1f\x8b") && small.len() < plain.len());
+    assert!(!get("HEAD", "gzip").await.0);
 }
 
 /// infra/vn-node/rs/eno-route.sh asks this way whether a route is here before it sends anyone to it.
@@ -111,7 +210,11 @@ async fn a_method_nobody_uses_tells_a_known_path_from_an_unknown_one() {
             .header("host", "eno.vn")
             .header("x-eno-edge", SECRET);
         let request = request.body(Body::empty()).unwrap();
-        app(guard(), None).oneshot(request).await.unwrap()
+        app(guard(), ours(), None)
+            .unwrap()
+            .oneshot(request)
+            .await
+            .unwrap()
     };
     let known = probe("/api/rs/healthz").await;
     assert_eq!(known.status(), StatusCode::METHOD_NOT_ALLOWED);
@@ -124,7 +227,7 @@ async fn a_method_nobody_uses_tells_a_known_path_from_an_unknown_one() {
 async fn a_configured_database_that_is_away_makes_the_slot_unready_and_nothing_else() {
     let db = database(|_| Some("postgres://eno_rust@127.0.0.1:1/x".to_owned())).unwrap();
     assert!(db.is_some());
-    let app = app(guard(), db);
+    let app = app(guard(), ours(), db).unwrap();
     let ask = async |path: &str| {
         let request = Request::get(path).body(Body::empty()).unwrap();
         let res = app.clone().oneshot(request).await.unwrap();

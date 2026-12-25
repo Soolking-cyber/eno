@@ -1,0 +1,5 @@
+{
+ "note":"Breaks off in the middle of the body.",
+ "answers":  [
+ {"status":200,"body":{"results":[1,2,3,4,5]},"close":"in the body"}
+]}

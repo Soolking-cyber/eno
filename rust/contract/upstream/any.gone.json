@@ -1,0 +1,5 @@
+{
+ "note":"Closes the connection without an answer.",
+ "answers":  [
+ {"status":200,"body":{},"close":"at once"}
+]}

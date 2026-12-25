@@ -11,3 +11,4 @@ pub mod number;
 pub mod order;
 pub mod text;
 pub mod url;
+pub mod value;

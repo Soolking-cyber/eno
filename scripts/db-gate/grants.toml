@@ -42,3 +42,9 @@ lock_timeout = "10s"
 plan_cache_mode = "force_custom_plan"
 
 [tables]
+
+# /api/geo/boundary, /api/geo/boundaries, /api/geo/ward-areas: outlines of wards and districts from OpenStreetMap.
+[tables.GeoBoundary]
+select = ["key", "geojson", "found", "fetchedAt"]
+insert = ["key", "geojson", "found", "fetchedAt"]
+update = ["geojson", "found", "fetchedAt"]

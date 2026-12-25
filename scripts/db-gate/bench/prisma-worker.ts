@@ -5,15 +5,22 @@
 import { createInterface } from 'node:readline'
 import { readFileSync } from 'node:fs'
 import { db } from '@/lib/db'
+import { Prisma } from '@/generated/prisma/client'
+import { outlineArea } from '@/lib/geo-boundary'
 import { kv, rateLimit } from '@/lib/ratelimit'
 import { LISTING_CARD_SELECT } from '@/lib/serialize'
 
-type Params = { desk: string[]; teachers: string; listing: string[]; cards: string[][]; seller: string[]; category: [string, string, number, number][]; limiter: string[]; write: [string, number, number][] }
+type Params = { outline: string[]; districts: string[][]; wards: string[][]; keep: [string, string | null][]; desk: string[]; teachers: string; listing: string[]; cards: string[][]; seller: string[]; category: [string, string, number, number][]; limiter: string[]; write: [string, number, number][] }
 const p = JSON.parse(readFileSync(process.env.ENO_GATE_PARAMS ?? '', 'utf8')) as Params
 const at = <T>(list: T[], k: number): T => list[k % list.length]
 
 /** What `scopedListingWhere` returns once its two memos are warm. */
 const scoped = <T extends object>(where: T, teachersToo = false) => ({ AND: [where, { sellerId: { notIn: p.desk } }, ...(teachersToo ? [] : [{ categoryId: { not: p.teachers } }])] })
+
+/** src/app/api/geo/boundaries/route.ts and ward-areas/route.ts */
+const outlines = (keys: string[]) => db.$queryRaw<{ key: string; geojson: unknown; found: boolean }[]>(Prisma.sql`
+  SELECT "key", "geojson", "found" FROM "GeoBoundary" WHERE "key" IN (${Prisma.join(keys)})
+`)
 
 const CASES: Record<string, (k: number) => Promise<unknown>> = {
   trip: () => db.$queryRaw`select 1 as one`,
@@ -32,6 +39,25 @@ const CASES: Record<string, (k: number) => Promise<unknown>> = {
       where: scoped({ AND: [{ verified: true, status: 'active' }, { categoryId }, { listingType }, { price: { gte, lte } }] }),
       select: LISTING_CARD_SELECT, orderBy: [{ rankScore: 'desc' }, { id: 'desc' }], take: 24,
     })
+  },
+  // src/app/api/geo/boundary/route.ts
+  outline: async (k) => (await db.$queryRaw<{ geojson: unknown; found: boolean; stale: boolean }[]>(Prisma.sql`
+    SELECT "geojson", "found", ("found" = false AND "fetchedAt" < now() - ${'30 days'}::interval) AS stale
+    FROM "GeoBoundary" WHERE "key" = ${at(p.outline, k)} LIMIT 1
+  `)).filter((r) => !r.stale).map(({ geojson, found }) => ({ geojson, found })),
+  districts: (k) => outlines(at(p.districts, k)),
+  // The circles are what the route asks the rows for.
+  wards: async (k) => (await outlines(at(p.wards, k))).filter((r) => r.found).map((r) => outlineArea(r.geojson as Parameters<typeof outlineArea>[0])),
+  'wards-rows': (k) => outlines(at(p.wards, k)),
+  keep: async (k) => {
+    const [key, outline] = at(p.keep, k)
+    await db.$executeRaw(Prisma.sql`
+      INSERT INTO "GeoBoundary" ("key", "geojson", "found", "fetchedAt")
+      VALUES (${key}, ${outline}::jsonb, ${outline !== null}, now())
+      ON CONFLICT ("key") DO UPDATE SET
+        "geojson" = EXCLUDED."geojson", "found" = EXCLUDED."found", "fetchedAt" = now()
+    `)
+    return { ok: true }
   },
   limiter: async (k) => { const r = await rateLimit('bench-ts', at(p.limiter, k), 1_000_000, '10 m'); return { success: r.success, limit: r.limit } },
   // src/lib/core/listings.ts updateListingCore: the price history and the edit together
@@ -93,7 +119,7 @@ async function answer(c: Record<string, any>): Promise<unknown> {
       const used = process.cpuUsage(cpu)
       return { us, cpuUs: used.user + used.system, wallUs }
     }
-    case 'rows': return { rows: flat(await CASES[c.case](c.k)) }
+    case 'rows': return { rows: ['outline', 'districts', 'wards', 'wards-rows'].includes(c.case) ? await CASES[c.case](c.k) : flat(await CASES[c.case](c.k)) }
     case 'hold': {
       const { fn, key } = lock(c.key, c.extended)
       await db.$transaction(async (tx) => {

@@ -43,15 +43,21 @@ pub async fn guard(State(guard): State<Arc<Guard>>, mut request: Request, next: 
     with_headers(response, security, extra)
 }
 
-/// Next sets these before the route runs, so a route's own value for the same name is dropped; only `Vary` adds up.
+/// Next sets these before the route runs, so a route's own value for the same name is dropped; only `Vary` adds up, the
+/// route's part last.
 fn with_headers(mut response: Response, security: HeaderMap, extra: HeaderMap) -> Response {
     let headers = response.headers_mut();
+    let own: Vec<_> = headers.get_all(header::VARY).iter().cloned().collect();
+    headers.remove(header::VARY);
     for (name, value) in security.iter().chain(extra.iter()) {
         if name == header::VARY {
             headers.append(name, value.clone());
         } else {
             headers.insert(name, value.clone());
         }
+    }
+    for value in own {
+        headers.append(header::VARY, value);
     }
     response
 }

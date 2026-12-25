@@ -78,6 +78,7 @@ sys.exit(1)' "$tries" ;;
     case "$clean" in /visa|/itinerary|/vi/dashboard|/eno-route-probe-*) code=404;; esac
     [ "$clean" = / ] && [ -f "$SBX/probe-fails" ] && code=500
     case "$url" in
+      *api.github.com*/rust.yml/*) cat "$SBX/rust-runs" ;;
       *api.github.com*) n=$(($(cat "$SBX/ci-n" 2>/dev/null || echo 0)+1)); echo $n > "$SBX/ci-n"
         [ -f "$SBX/ci-hold" ] && { cat "$SBX/ci-hold"; exit 0; }
         [ -f "$SBX/during.$n" ] && bash "$SBX/during.$n" >> "$SBX/during.out" 2>&1
@@ -110,10 +111,14 @@ def run_of(sha, status="completed", conclusion="success", number=5, **more):
             "status": status, "conclusion": conclusion, "html_url": "https://github.com/x/actions/runs/1", **more}
 
 
+ROUTES = "".join(f'[[group]]\nname = "{name}"\non = {on}\npaths = ["{path}"]\n' for name, on, path in (
+    ("health", "false", "/api/rs/healthz"), ("geo", "true", "/api/geo"), ("fx", "true", "/api/fx")))
+
+
 class Box:
     """A box in a directory: a checkout with an origin, the state files, the stubs."""
 
-    def __init__(self, script=None, change="src/a.ts"):
+    def __init__(self, script=None, change="src/a.ts", routes=None):
         self.dir = Path(tempfile.mkdtemp(prefix="eno-gate-")).resolve()
         d = self.dir
         for sub in ("bin", "tmp", "opt/eno/bin", "opt/eno/secrets", "run", "log", "units", "origin"):
@@ -143,6 +148,8 @@ class Box:
             (o / f).write_text(self.inside((o / f).read_text()))
         self.git(o, "init", "-q")
         self.git(o, "checkout", "-q", "-b", "main")
+        (o / "rust").mkdir()
+        (o / "rust/routes.toml").write_text(routes or ROUTES)
         self.commit("one", "src/first.ts")
         (d / "opt/eno").mkdir(exist_ok=True)
         self.git(d, "clone", "-q", str(o), str(d / "opt/eno/app"))
@@ -156,7 +163,7 @@ class Box:
     def inside(self, text):
         d = str(self.dir)
         to = {"/opt/eno": d + "/opt/eno", "/var/lock": d + "/run", "/var/log/nginx": d + "/log", "/etc/systemd/system": d + "/units",
-              "/run/eno-": d + "/run/eno-", "/tmp/": d + "/tmp/", "/usr/bin/python3": sys.executable, "/proc/uptime": d + "/uptime"}
+              "/run/eno-": d + "/run/eno-", "/tmp/": d + "/tmp/", "/usr/bin/python3": sys.executable, "/etc/nginx/conf.d": d + "/conf.d", "/proc/uptime": d + "/uptime"}
         return re.sub("|".join(map(re.escape, to)), lambda m: to[m.group()], text)
 
     def git(self, cwd, *a):
@@ -281,6 +288,19 @@ class Gate(Case):
         for foreign in ({"head_branch": "x"}, {"event": "pull_request"}, {"path": ".github/workflows/other.yml"}, {"head_sha": "b"}):
             self.assertEqual(say(run_of("a", **foreign) if "head_sha" not in foreign else run_of("b")), "missing", foreign)
 
+    def test_another_script_may_name_the_workflow(self):
+        """rs/eno-rs-image.py sets WORKFLOW and then asks for one commit."""
+        m = load("eno-deploy-ci.py")
+        asked = []
+        m.subprocess = type("S", (), {"run": lambda argv, **_: asked.append(argv[-1]) or subprocess.CompletedProcess(argv, 0, "{}\n200", ""), "TimeoutExpired": TimeoutError})
+        for name, other in (("rust.yml", "ci.yml"), ("ci.yml", "rust.yml")):
+            m.WORKFLOW = name
+            self.assertEqual(m.fetch("a"), (200, "{}"))
+            self.assertIn(f"/workflows/{name}/runs?head_sha=a&", asked[-1])
+            runs = [run_of("a", path=f".github/workflows/{name}", conclusion="failure"), run_of("a", path=f".github/workflows/{other}", number=9)]
+            self.assertEqual(m.judge(200, json.dumps({"workflow_runs": runs}), "a")[0], "red")
+            self.assertEqual(m.judge(200, json.dumps({"workflow_runs": runs[1:]}), "a")[0], "missing")
+
     def test_pending_then_green(self):
         b = self.box()
         b.ci(200, [run_of(b.sha, status="in_progress", conclusion=None)])
@@ -358,7 +378,7 @@ class Gate(Case):
         self.assertEqual(said.count("WITHOUT the deploy lock"), 2, said)
         self.assertEqual(codes, [0, 1], said)
         self.assertEqual(sum(c.startswith("eno-build ") for c in b.calls()), 1)
-        self.assertRegex(said, "started during the wait|went live during the wait")
+        self.assertRegex(said, "started during the wait|went live during the wait|holds the deploy lock")
 
     def test_missing(self):
         b = self.box()
@@ -405,6 +425,121 @@ class Gate(Case):
                 b.put("clock-after-build", clock)
                 self.assertEqual(b.deploy(), code, b.out)
                 self.assertEqual(any("--force-recreate" in c for c in b.calls()), code == 0)
+
+    # ── The Rust service beside the site ──
+
+    def rust(self, on="geo,fx", contract=True, running="old", runs=None, routes=None):
+        """A box where these groups are on. The commit to deploy changes rust/contract, or a plain file."""
+        b = self.box(change="rust/contract/geo-cases.json" if contract else "src/a.ts", routes=routes)
+        (b.dir / "conf.d").mkdir()
+        (b.dir / "conf.d/eno-rs-map.conf").write_text(f"# GENERATED\n# eno-route port=3003 on={on}\n")
+        (b.dir / "opt/eno/rs").mkdir()
+        (b.dir / "opt/eno/rs/state").write_text(f"active a {b.sha if running == 'new' else b.old} sha256:x\nprevious b {'f' * 40} sha256:y\n")
+        self.rust_runs(b, *(runs or [("new", "completed", "success")]))
+        return b
+
+    def rust_runs(self, b, *runs):
+        b.put("rust-runs", json.dumps({"workflow_runs": [run_of({"new": b.sha, "old": b.old}.get(which, which), status, conclusion, number=n, path=".github/workflows/rust.yml")
+                                                         for n, (which, status, conclusion) in enumerate(runs)]}) + "\n200")
+
+    def test_an_older_rust_release_than_the_contract_is_refused(self):
+        b = self.rust()
+        self.refused(b, f"runs {b.old[:9]}, which lacks {b.sha[:9]}", f"eno-rs-deploy.sh --expect={b.sha}", "eno-route.sh off geo and ", "eno-route.sh off fx")
+        # What the message says to do, either way.
+        b = self.rust(running="new")
+        self.assertEqual(b.deploy(), 0, b.out)
+        self.assertIn("Rust for", b.out)
+        b = self.rust(on="")
+        self.assertEqual(b.deploy(), 0, b.out)
+
+    def test_a_deploy_without_a_change_of_the_contract_keeps_the_older_rust_release(self):
+        b = self.rust(contract=False)
+        b.git(b.dir / "origin", "checkout", "-q", "main")
+        b.commit("contract", "rust/contract/x.json")
+        contract = b.git(b.dir / "origin", "rev-parse", "HEAD")
+        b.commit("three", "src/b.ts")
+        b.sha = b.git(b.dir / "origin", "rev-parse", "HEAD")
+        b.ci(200, [run_of(b.sha)])
+        self.rust_runs(b, (contract, "completed", "success"))
+        (b.dir / "opt/eno/rs/state").write_text(f"active b {contract} sha256:x\n")
+        self.assertEqual(b.deploy(), 0, b.out)
+
+    def test_a_red_rust_workflow_is_refused(self):
+        b = self.rust(running="new", runs=[("old", "completed", "success"), ("new", "completed", "failure")])
+        self.refused(b, "rust.yml: failure", "Mend rust.yml", "eno-route.sh off geo")
+        # The newest commit that ran it decides, and not a run of something this deploy does not hold.
+        b = self.rust(contract=False, runs=[("old", "completed", "failure"), ("d" * 40, "completed", "success")])
+        self.refused(b, "rust.yml: failure")
+        for runs, say in ([("d" * 40, "completed", "success")], "no run of rust.yml"), ([("new", "in_progress", None)], "rust.yml is still running"):
+            self.refused(self.rust(running="new", runs=runs), say)
+
+    def test_what_cannot_be_read_about_rust_refuses(self):
+        b = self.rust(running="new")
+        b.put("rust-runs", "<html>\n200")
+        self.refused(b, "could not be read")
+        b = self.rust(running="new")
+        (b.dir / "opt/eno/rs/state").unlink()
+        self.refused(b, "the Rust service runs None")
+        b = self.rust(running="new")
+        (b.dir / "conf.d/eno-rs-map.conf").write_text("map {}\n")
+        self.refused(b, "does not say what Rust answers", "eno-route.sh all-off")
+
+    def test_a_group_that_is_on_without_the_flag_is_refused(self):
+        for routes, says in ((ROUTES.replace("on = true", "on = false"), "Rust answers geo, fx here, but"), (ROUTES.partition('[[group]]\nname = "fx"')[0], "Rust answers fx here, but"),
+                             ("[[group", "routes.toml of this commit cannot be read"), ("[[group]]\n", "routes.toml of this commit cannot be read")):
+            with self.subTest(says):
+                b = self.rust(running="new", routes=routes)
+                self.refused(b, says, "eno-route.sh off")
+        b = self.rust(on="health", running="new", routes=ROUTES.replace("on = true", "on = false"))
+        self.assertEqual(b.deploy(), 0, b.out)
+
+    def test_an_off_that_nginx_has_not_loaded_counts_as_on(self):
+        b = self.rust(on="", runs=[("new", "completed", "failure")])
+        (b.dir / "run/eno-route").mkdir(parents=True)
+        (b.dir / "run/eno-route/map-still-loaded").write_text("# GENERATED\n# eno-route port=3003 on=geo\n")
+        self.refused(b, "Rust answers geo here")
+
+    def test_switched_off_during_the_wait(self):
+        b = self.rust(running="new", runs=[("new", "in_progress", None)])
+        b.ci(200, [run_of(b.sha, status="in_progress", conclusion=None)])
+        b.ci(200, [run_of(b.sha)], look=2)
+        b.put("during.2", f"sed -i.old 's/ on=.*/ on=/' {b.dir}/conf.d/eno-rs-map.conf")
+        self.assertEqual(b.deploy(), 0, b.out)
+
+    def test_a_certain_no_does_not_wait_for_ci(self):
+        b = self.rust()
+        b.ci(200, [run_of(b.sha, status="in_progress", conclusion=None)])
+        self.refused(b, "which lacks")
+        self.assertNotIn("WITHOUT the deploy lock", b.out)
+
+    def test_ci_and_rust_share_one_wait(self):
+        b = self.rust(running="new", runs=[("new", "queued", None)])
+        b.ci(200, [run_of(b.sha, status="in_progress", conclusion=None)])
+        b.ci(200, [run_of(b.sha)], look=10)
+        self.refused(b, "rust.yml is still running")
+        self.assertEqual(sum("api.github.com" in c for c in b.calls()), 1 + 1 + 16 + 1)
+
+    def test_a_ci_that_says_no_does_not_hide_rust(self):
+        b = self.rust()
+        b.ci(200, [run_of(b.sha, conclusion="failure")])
+        self.assertEqual(b.deploy("--override-gates=x"), 0, b.out)
+        self.assertIn("which lacks", b.out)
+        self.assertIn("eno-route.sh off geo", b.out)
+
+    def test_override_covers_rust(self):
+        b = self.rust()
+        self.assertEqual(b.deploy("--override-gates=Rust goes next"), 0, b.out)
+        self.assertRegex(b.state("deploy-overrides.log"), r"gate=ci reason=Rust goes next$")
+
+    def test_no_group_on_asks_nothing_new(self):
+        """The commands of a deploy with a map that has nothing on, and with a red rust.yml beside it, are those of a server without Rust."""
+        seen = []
+        for with_rust in (False, True):
+            b = self.rust(on="", runs=[("new", "completed", "failure")]) if with_rust else self.box(change="rust/contract/geo-cases.json")
+            self.assertEqual(b.deploy(), 0, b.out)
+            seen.append(commands(b, 0))
+        self.assertEqual(seen[0], seen[1])
+        self.assertGreater(len(seen[0]), 80)
 
     def test_override(self):
         b = self.box()
@@ -486,6 +621,59 @@ class Watch(Case):
                 self.assertEqual(self.spike(b), 1, b.out)
                 self.assertFalse(b.rolled_back())
                 self.assertIn("legal or payment" if path.startswith("src/") else "database change", b.mail()[0][1])
+
+    def rust_log(self, b, good, bad, status=502, by="rust"):
+        """Next's healthy traffic, and requests that were sent to Rust, as eno-rs-location.conf logs them."""
+        now, lines = time.time(), []
+        for i in range(good + bad):
+            t = now - 540 * (1 - (i + 1) / (good + bad)) - 1
+            code, who = (status, by) if i % ((good + bad) // max(bad, 1)) == 0 and bad else (200, "rust")
+            lines.append(f'1.2.3.4 - - [{time.strftime("%d/%b/%Y:%H:%M:%S +0000", time.gmtime(t))}] "GET /api/geo?q=private HTTP/1.1" {code} 5 "-" "ua" eno-rs={who}\n')
+        with open(b.dir / "log/eno-vn.access.log", "a") as f:
+            f.write("".join(lines))
+
+    def test_a_fault_of_rust_is_told_and_never_rolls_next_back(self):
+        # It answers 5xx itself (or nginx for it); or it hangs, and visitors get Next's 200.
+        for status, by in ((502, "rust"), (200, "stand-in")):
+            with self.subTest(by=by):
+                b = self.deployed()
+                b.traffic(300, 0)
+                self.rust_log(b, 60, 60, status, by)
+                self.assertEqual(b.watch(ago=600), 0, b.out)
+                (subject, text), = b.mail()
+                self.assertIn("the Rust service has a problem", subject)
+                self.assertIn("60 of 120 requests to the Rust service failed", text)
+                self.assertIn("/api/geo (60)", text)
+                self.assertNotIn("private", text)
+                self.assertIn("eno-route.sh all-off", text)
+                self.assertFalse(b.rolled_back(), b.out)
+                self.assertIn("healthy after", b.out)
+
+    def test_a_fault_of_next_beside_a_healthy_rust_still_rolls_back(self):
+        b = self.deployed()
+        b.traffic(300, 60, minutes=9)
+        self.rust_log(b, 3000, 0)   # which must not thin out Next's share
+        self.assertEqual(b.watch(ago=600), 1, b.out)
+        self.assertTrue(b.rolled_back(), b.out)
+        self.assertIn("60 of 360 answers", b.mail()[0][1])
+
+    def test_a_stand_in_that_fails_too_is_next_s_fault_as_well(self):
+        b = self.deployed()
+        b.traffic(300, 0)
+        self.rust_log(b, 0, 120, 502, "stand-in")
+        self.assertEqual(b.watch(ago=600), 1, b.out)
+        self.assertTrue(b.rolled_back(), b.out)
+        (subject, text), = b.mail()
+        self.assertTrue(subject.endswith("problem, rolled back"), subject)
+        self.assertIn("The Rust service fails as well: 120 of 120", text)
+
+    def test_a_visitor_cannot_mark_a_line(self):
+        b = self.deployed()
+        b.traffic(300, 60, minutes=9)
+        log = b.dir / "log/eno-vn.access.log"
+        log.write_text(log.read_text().replace('"ua"', '"ua eno-rs=rust"'))
+        self.assertEqual(b.watch(ago=600), 1, b.out)
+        self.assertTrue(b.rolled_back(), b.out)
 
     def test_restart_loop(self):
         for later in ("running 3", "restarting 1"):   # up between two crashes, and caught while down
@@ -666,6 +854,15 @@ def load(name):
     return m
 
 
+def commands(b, code):
+    """Everything a run called, without what differs from box to box."""
+    text = "\n".join([*b.calls(), f"exit {code}"])
+    for a, c in ((str(b.dir), "BOX"), (sys.executable, "python3"), (b.sha, "NEW"), (b.old, "OLD"), (b.sha[:9], "NEW"), (b.sha[:7], "NEW")):
+        text = text.replace(a, c)
+    text = re.sub(r"--since \d+", "--since TIME", text)
+    return re.sub(r"m\.[\d.]+", "TMP", re.sub(r"(d=|probe-)\d+", r"\1N", re.sub(r"\.new\.\d+", ".new.PID", text))).splitlines()
+
+
 def compare(ref):
     """What the deploy script of `ref` runs, and what today's does, in the same box."""
     import difflib
@@ -678,11 +875,7 @@ def compare(ref):
             if fails:
                 b.put("probe-fails", "")
             code = b.deploy(*args)
-            text = "\n".join([*b.calls(), f"exit {code}"])
-            for a, c in ((str(b.dir), "BOX"), (sys.executable, "python3"), (b.sha, "NEW"), (b.old, "OLD"), (b.sha[:9], "NEW"), (b.sha[:7], "NEW")):
-                text = text.replace(a, c)
-            text = re.sub(r"m\.[\d.]+", "TMP", re.sub(r"(d=|probe-)\d+", r"\1N", re.sub(r"\.new\.\d+", ".new.PID", text)))
-            seen.append(text.splitlines())
+            seen.append(commands(b, code))
             b.close()
         diff = [l for l in difflib.unified_diff(*seen, lineterm="", n=0) if not l.startswith(("---", "+++", "@@"))]
         changed += sum(l[0] == "-" for l in diff)

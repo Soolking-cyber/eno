@@ -1,0 +1,14 @@
+[Unit]
+Description=eno · send everything back to Next when the Rust service is not well
+After=network-online.target docker.service nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B /opt/eno/app/infra/vn-node/rs/eno-rs-watchdog.py
+# What it remembers is an email that could not be sent, so in memory and kept between runs.
+RuntimeDirectory=eno-rs-watchdog
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+UMask=0077
+# The looks take about a minute, all-off up to 300 s, and the purge after it waits up to two minutes for old nginx workers.
+TimeoutStartSec=1200

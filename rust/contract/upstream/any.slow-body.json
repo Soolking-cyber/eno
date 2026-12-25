@@ -1,0 +1,5 @@
+{
+ "note":"Half of the body comes at once, the rest after every deadline.",
+ "answers":  [
+ {"status":200,"body":{"status":"OK","results":[]},"bodyWaitMs":7500}
+]}

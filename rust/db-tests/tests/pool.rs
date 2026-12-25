@@ -371,10 +371,14 @@ async fn ready(user: &str) -> u16 {
     let url = common::url(user);
     let db = eno_server::database(|_| Some(url.clone())).expect("url");
     let guard = eno_guard::Guard::new(eno_guard::Settings::default()).expect("guard");
+    let pilot = eno_server::pilot(|_| None).expect("pilot");
     let request = axum::http::Request::get("/readyz")
         .body(axum::body::Body::empty())
         .expect("request");
-    let answer = eno_server::app(guard, db).oneshot(request).await;
+    let answer = eno_server::app(guard, pilot, db)
+        .expect("app")
+        .oneshot(request)
+        .await;
     answer.expect("answer").status().as_u16()
 }
 

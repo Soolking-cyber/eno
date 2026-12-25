@@ -1,6 +1,7 @@
 //! The benchmark's cases. `scripts/db-gate/bench/prisma-worker.ts` has the same ones in Prisma.
 
 use eno_db::{BoxFuture, Db, DbError, DbTime, Window, cuid, sqlx, sqlx::types::Uuid};
+use eno_geo::{Area, Backend, Stored, Unavailable};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -16,6 +17,10 @@ pub struct Params {
     pub cards: Vec<Vec<String>>,
     pub seller: Vec<String>,
     pub category: Vec<(String, String, f64, f64)>,
+    pub outline: Vec<String>,
+    pub districts: Vec<Vec<String>>,
+    pub wards: Vec<Vec<String>>,
+    pub keep: Vec<(String, Option<String>)>,
     pub limiter: Vec<String>,
     pub write: Vec<(String, f64, f64)>,
 }
@@ -99,6 +104,27 @@ pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbEr
                 .await?;
             Rows::Count(rows.len())
         }
+        // The routes' own functions, reading the outline as JSON included.
+        "outline" => {
+            let row = db.outline(&p.outline[k % p.outline.len()]).await;
+            Rows::Outlines(row.map_err(gone)?.into_iter().map(drawn).collect())
+        }
+        "districts" => outlines(db, &p.districts[k % p.districts.len()]).await?,
+        "wards" => {
+            let rows = db.outlines(&p.wards[k % p.wards.len()]).await;
+            Rows::Circles(
+                rows.map_err(gone)?
+                    .iter()
+                    .filter_map(Stored::area)
+                    .collect(),
+            )
+        }
+        "wards-rows" => outlines(db, &p.wards[k % p.wards.len()]).await?,
+        "keep" => {
+            let (key, outline) = p.keep[k % p.keep.len()].clone();
+            db.keep(&key, outline).await.map_err(gone)?;
+            Rows::Json(json!({ "ok": true }))
+        }
         "limiter" => {
             let r = db
                 .rate_limit(
@@ -124,7 +150,25 @@ pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbEr
     })
 }
 
+/// The reason is in the log of the crate, which nobody reads here.
+fn gone(_: Unavailable) -> DbError {
+    sqlx::Error::RowNotFound.into()
+}
+
+/// With the outline as it goes into an answer.
+fn drawn(row: Stored) -> (Stored, String) {
+    let json = row.json();
+    (row, json)
+}
+
+async fn outlines(db: &Db, keys: &[String]) -> Result<Rows, DbError> {
+    let rows = db.outlines(keys).await.map_err(gone)?;
+    Ok(Rows::Outlines(rows.into_iter().map(drawn).collect()))
+}
+
 pub enum Rows {
+    Outlines(Vec<(Stored, String)>),
+    Circles(Vec<Area>),
     Listing(Option<Box<Listing>>),
     Cards(Vec<Card>),
     Count(usize),
@@ -137,6 +181,14 @@ impl Rows {
             Self::Listing(row) => json(row),
             Self::Cards(rows) => json(rows),
             Self::Count(n) => json!(n),
+            Self::Outlines(rows) => {
+                let row = |(r, outline): &(Stored, String)| {
+                    let outline: Value = serde_json::from_str(outline).unwrap_or(Value::Null);
+                    json!({ "key": r.key, "geojson": outline, "found": r.found })
+                };
+                rows.iter().map(row).collect()
+            }
+            Self::Circles(areas) => json(areas),
             Self::Json(value) => value.clone(),
         }
     }

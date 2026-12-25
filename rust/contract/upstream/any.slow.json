@@ -1,0 +1,5 @@
+{
+ "note":"Its status line comes after every deadline.",
+ "answers":  [
+ {"status":200,"body":{"status":"OK"},"waitMs":7500}
+]}

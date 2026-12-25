@@ -23,6 +23,11 @@ export type RunCase = {
   upstream?: Record<string, string>
   /** How many outside calls A must make, where the point of the case is that it asks, or does not. */
   calls?: number
+  /**
+   * The service hangs up here, and Bun asks once more if it had used that connection before, so the same call twice in a row counts as
+   * one for A. Rust asks our own container once more too ('both'), but a service that counts our questions never ('A').
+   */
+  repeats?: 'A' | 'both'
   allow?: Allow[]
   /** The status A must answer with, so that two servers failing the same way are not a pass. */
   status: number
@@ -31,6 +36,10 @@ export type CaseFile = {
   note?: string
   host?: string
   bytes?: boolean
+  /** `local.ts` starts the server with a database address that nobody answers at. */
+  database?: 'away'
+  /** … and without GOOGLE_MAPS_API_KEY. */
+  google?: 'no key'
   headers?: Record<string, string>
   allow?: Allow[]
   ignoreHeaders?: { name: string; why: string }[]
@@ -106,6 +115,8 @@ export function judge(file: CaseFile, c: RunCase, x: Taken, y: Taken): Result {
   if ('failed' in x || 'failed' in y) return { name: c.name, differences: failed }
   const differences = compare(x.answer, y.answer, { allow: [...(file.allow ?? []), ...(c.allow ?? [])], ignoreHeaders: file.ignoreHeaders ?? [], bytes: file.bytes ?? false })
   if (x.answer.status !== c.status) differences.unshift(`the case expects status ${c.status} from A, A answered ${x.answer.status}: ${x.answer.body.toString('utf8').slice(0, 200)}`)
+  const once = (calls: string) => (calls ? JSON.stringify((JSON.parse(calls) as string[]).filter((call, i, all) => call !== all[i - 1])) : calls)
+  ;[x, y] = [{ ...x, calls: c.repeats ? once(x.calls) : x.calls }, { ...y, calls: c.repeats === 'both' ? once(y.calls) : y.calls }]
   const asked = x.calls ? (JSON.parse(x.calls) as string[]).length : 0
   if (c.calls !== undefined && asked !== c.calls) differences.push(`the case expects ${c.calls} outside calls from A, A made ${asked}`)
   if (x.calls !== y.calls) differences.push(`calls to outside services\n      A: ${x.calls}\n      B: ${y.calls}`)
@@ -141,7 +152,7 @@ export class Refused extends Error {
 export function checkFile(name: string, f: CaseFile): string[] {
   const bad: string[] = []
   const names = new Set<string>()
-  const known = new Set(['name', 'method', 'path', 'headers', 'body', 'repeat', 'pauseMs', 'upstream', 'calls', 'allow', 'status'])
+  const known = new Set(['name', 'method', 'path', 'headers', 'body', 'repeat', 'pauseMs', 'upstream', 'calls', 'repeats', 'allow', 'status'])
   if (!Array.isArray(f.cases) || !f.cases.length) return [`${name}: no cases`]
   const rules = (where: string, list: Allow[] = []) => {
     for (const r of list) if (!r.why || !(r.at === 'text' ? r.pattern : r.as)) bad.push(`${where}: an allowance needs \`at\`, a \`why\`, and \`as\` (or \`pattern\` for text)`)
@@ -153,6 +164,7 @@ export function checkFile(name: string, f: CaseFile): string[] {
     names.add(c.name)
     if (!c.name || !c.path?.startsWith('/') || !Number.isInteger(c.status)) bad.push(`${name}: ${c.name}: needs a name, a path and a status`)
     for (const k of Object.keys(c)) if (!known.has(k)) bad.push(`${name}: ${c.name}: unknown field ${k}`)
+    if (c.repeats && c.repeats !== 'A' && c.repeats !== 'both') bad.push(`${name}: ${c.name}: \`repeats\` is A or both`)
     rules(`${name}: ${c.name}`, c.allow)
   }
   return bad

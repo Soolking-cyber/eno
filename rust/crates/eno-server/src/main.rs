@@ -42,19 +42,14 @@ async fn healthcheck() -> Result<(), Box<dyn std::error::Error>> {
 async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let addr = configured_addr()?;
     let guard = eno_guard::Guard::new(eno_server::settings(|name| std::env::var(name).ok())?)?;
+    let pilot = eno_server::pilot(|name| std::env::var(name).ok())?;
     let db = eno_server::database(|name| std::env::var(name).ok())?;
+    let app = eno_server::app(guard, pilot, db.clone())?;
     let listener = TcpListener::bind(addr)
         .await
         .map_err(|error| format!("cannot listen on {addr}: {error}"))?;
     tracing::info!(%addr, sha = BUILD_SHA, database = db.is_some(), "listening");
-    match eno_server::serve(
-        listener,
-        eno_server::app(guard, db.clone()),
-        stop_signal(),
-        DRAIN_LIMIT,
-    )
-    .await?
-    {
+    match eno_server::serve(listener, app, stop_signal(), DRAIN_LIMIT).await? {
         Stopped::Drained => tracing::info!("stopped"),
         Stopped::LimitReached => {
             tracing::warn!(limit = ?DRAIN_LIMIT, "stopped with requests still running");

@@ -1,0 +1,20 @@
+[package]
+name = "eno-fetch"
+description = "The only way out of the Rust service to another server"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Only to tell a closed connection from other failures.
+hyper = { version = "1.13.1", default-features = false }
+# HTTP/1.1, as Bun's fetch speaks it. No proxy from the environment, no cookies.
+reqwest = { version = "0.13.5", default-features = false, features = ["gzip", "rustls"] }
+thiserror = "2"
+tokio = { version = "1.55.0", features = ["net", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt", "time"] }

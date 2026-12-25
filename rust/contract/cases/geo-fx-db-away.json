@@ -1,0 +1,17 @@
+{
+ "note":"The pilot group while the database is away: nothing listens at its address.",
+ "host": "eno.vn",
+ "database": "away",
+ "allow": [{"at":"header:cache-control","as":"short-browser-life","why":"In the first weeks a browser keeps what Rust sends for a minute at most, because nothing can take it back; the edge is told Next's own value in a header that Cloudflare takes out."}],
+ "headers": {"x-eno-edge":"contract-edge-secret","cf-connecting-ip":"203.0.113.10"},
+ "cases":  [
+ {"name":"away: geo","path":"/api/geo","status":200,"upstream":{},"calls":0},
+ {"name":"away: fx","path":"/api/fx","status":200,"upstream":{"fx":"fx.ok"},"calls":1},
+ {"name":"away: boundaries","path":"/api/geo/boundaries?province=H%E1%BB%93%20Ch%C3%AD%20Minh","status":200,"upstream":{},"calls":0},
+ {"name":"away: ward-areas","path":"/api/geo/ward-areas?w=H%E1%BB%93%20Ch%C3%AD%20Minh%7CAn%20Kh%C3%A1nh","status":200,"upstream":{},"calls":0},
+ {"name":"away: boundary, asks nobody","path":"/api/geo/boundary?kind=ward&name=An%20Kh%C3%A1nh&province=H%E1%BB%93%20Ch%C3%AD%20Minh","status":503,"upstream":{},"calls":0},
+ {"name":"away: boundary, not a place","path":"/api/geo/boundary?kind=ward&name=x&province=y","status":400,"upstream":{},"calls":0},
+ {"name":"away: search, asks nobody","path":"/api/geocode/search?q=tran+nao","status":429,"upstream":{},"calls":0},
+ {"name":"away: suggest goes on, its limit is not strict","path":"/api/geocode/suggest?q=mcdonalds+thao+dien&lat=10.8&lng=106.74","status":200,"upstream":{"photon":"photon.places"},"calls":1},
+ {"name":"away: reverse, asks nobody","path":"/api/reverse-geocode?lat=10.7&lng=106.7","status":429,"upstream":{},"calls":0}
+]}

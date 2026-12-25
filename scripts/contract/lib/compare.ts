@@ -15,7 +15,14 @@ const SHAPES: Record<Shape, RegExp> = {
  * One explained difference. `at`: `$.updated`, `$.rows[*].id` (JSON body), `header:<name>`, `cookie:<name>` (its value only).
  * For a text body, `at: "text"` with a `pattern`: every match, on both sides, is read as the same.
  */
-export type Allow = { at: string; as?: Shape; pattern?: string; why: string }
+export type Allow = { at: string; as?: Shape | 'short-browser-life'; pattern?: string; why: string }
+/**
+ * `header:cache-control` as Rust sends it in its first weeks: at most a minute in a browser and nothing stale there. What A says goes to
+ * the edge in a header of Cloudflare's own. Only exactly that is allowed, both together.
+ */
+export const shortBrowserLife = (value: string): string =>
+  value.replace(/(^|, )max-age=(\d+)/, (_all, before: string, secs: string) => `${before}max-age=${Math.min(60, Number(secs))}`).replace(/, stale-while-revalidate=\d+/, '')
+const EDGE_ONLY = 'cloudflare-cdn-cache-control'
 export type Rules = { allow: Allow[]; ignoreHeaders: { name: string; why: string }[]; bytes: boolean }
 
 /** Set by the connection or by whatever stands in front of the server, never by a route. */
@@ -35,7 +42,7 @@ export function compare(a: Answer, b: Answer, rules: Rules): string[] {
 
 type Diff = (where: string, a: string, b: string) => void
 const allowed = (rules: Rules, at: string, a: string, b: string): boolean =>
-  rules.allow.some((r) => matches(r.at, at) && r.as !== undefined && SHAPES[r.as].test(a) && SHAPES[r.as].test(b))
+  rules.allow.some((r) => matches(r.at, at) && r.as !== undefined && (r.as === 'short-browser-life' ? b === shortBrowserLife(a) : SHAPES[r.as].test(a) && SHAPES[r.as].test(b)))
 
 function matches(rule: string, at: string): boolean {
   const re = rule.split('[*]').map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\[\\d+\\]')
@@ -54,8 +61,12 @@ function headers(a: Answer, b: Answer, rules: Rules, diff: Diff): void {
     return m
   }
   const x = read(a), y = read(b)
+  const life = x.get('cache-control'), short = rules.allow.some((r) => r.as === 'short-browser-life') && life !== undefined && y.get('cache-control') !== life
+  const edgeOnly = short ? life : undefined
+  if (edgeOnly !== undefined && !y.has(EDGE_ONLY)) diff(`header ${EDGE_ONLY}`, `(absent, and B shortened) ${edgeOnly}`, '(absent)')
   for (const n of [...new Set([...x.keys(), ...y.keys()])].sort()) {
     const p = x.get(n), q = y.get(n)
+    if (n === EDGE_ONLY && p === undefined && q !== undefined && edgeOnly !== undefined && q === edgeOnly) continue
     if (p === q || (p !== undefined && q !== undefined && allowed(rules, `header:${n}`, p, q))) continue
     diff(`header ${n}`, p ?? '(absent)', q ?? '(absent)')
   }
