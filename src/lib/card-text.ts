@@ -146,6 +146,12 @@ export const WIDE_UNIT = 'max-sm:text-base max-sm:font-normal max-sm:tracking-no
 export const WIDE_FACTS = 'truncate py-0.5 text-t-card font-normal text-foreground sm:-mt-px sm:pt-px sm:pb-0 sm:text-ink-3 group-hover:underline decoration-1 underline-offset-2'
 /** The wide card's title when the facts line takes its place (the note above): out of view, still the heading. */
 export const WIDE_TITLE_OFF = 'sr-only'
+/**
+ * ⛔ THE SAME LINE ON THE HOME PAGE'S RENTALS ROW, ON A COMPUTER (owner-approved 2026-12-25, hub question 84, six of six blind
+ * judges: 7 of its 8 titles were cut off mid-word). Below lg the card keeps its title: phones were judged worse with it.
+ */
+export const DESK_FACTS = 'max-lg:hidden truncate -mt-px pt-px text-t-card font-normal text-foreground group-hover:underline decoration-1 underline-offset-2'
+export const DESK_TITLE_OFF = 'lg:sr-only'
 /** The wide phone card's line boxes, in px: a one-line body is 12 + 28 + 2 + 24 + 2 + 20 = 88px (96 while row 1 was 36, build 7). */
 export const WIDE_LINE_PX = { top: 12, row: 28, title: 24, meta: 20, gap: 2 } as const
 

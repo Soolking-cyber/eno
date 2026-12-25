@@ -1,4 +1,5 @@
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
+import { compactVnd } from '@/lib/vnd'
 
 /**
  * THE RENTALS LIST'S PRICE BUTTONS ON A PHONE (owner, 2026-12-23, hub question 57): four monthly rents beside Filters, one tap
@@ -17,6 +18,18 @@ export const RENTAL_PRICE_BANDS: readonly RentalPriceBand[] = [
   { min: 10_000_000, max: 20_000_000, label: (tr) => tr('10–20M', '10–20 tr') },
   { min: 20_000_000, max: null, label: (tr) => tr('20M+', 'Trên 20 tr') },
 ]
+
+/**
+ * A band's words for a reader. ⛔ ONLY ENGLISH AND VIETNAMESE READ `label` (2026-12-25): "Under 5M" and "5–10M" say too little to
+ * translate by machine — Korean and Japanese got "under 5 years old", Thai and Arabic metres, Polish months. Every other language
+ * takes the cards' own figure (vnd.ts compactVnd): "≤ 5 млн đ", "500万–1000万 đ".
+ */
+export function bandLabel(b: RentalPriceBand, tr: Tr, lang: string): string {
+  if (lang === 'en' || lang === 'vi') return b.label(tr)
+  if (b.min === null) return `≤ ${compactVnd(b.max ?? 0, lang)}`
+  if (b.max === null) return `≥ ${compactVnd(b.min, lang)}`
+  return `${compactVnd(b.min, lang).replace(/\sđ$/, '')}–${compactVnd(b.max, lang)}`
+}
 
 /** The explorer's own "min-max" price string for a band; an open end is empty. */
 export const bandRange = (b: Pick<RentalPriceBand, 'min' | 'max'>): string => `${b.min ?? ''}-${b.max ?? ''}`

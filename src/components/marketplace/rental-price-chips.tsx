@@ -6,7 +6,7 @@ import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
 import { useLanguage } from '@/context/language-context'
 import { hapticSelection } from '@/lib/haptics'
 import { localizedHref } from '@/lib/lang-pinned'
-import { RENTAL_PRICE_BANDS, bandParams, bandRange } from '@/lib/rental-price-bands'
+import { RENTAL_PRICE_BANDS, bandLabel, bandParams, bandRange } from '@/lib/rental-price-bands'
 import { cn } from '@/lib/utils'
 
 const CHIP = cn(PILL_BOX, 'inline-flex shrink-0 items-center whitespace-nowrap py-0 hover:no-underline')
@@ -26,14 +26,14 @@ export function RentalPriceLinks({ query, bands }: { query?: Record<string, stri
       prefetch={false}
       className={cn(CHIP, PILL_REST)}
     >
-      {b.label(tr)}
+      {bandLabel(b, tr, lang)}
     </Link>
   ))
 }
 
 /** The same buttons on the explorer's rentals list, where they land: pressed is the applied price, pressed again takes it off. */
 export function RentalPriceToggles({ value, onChange, className }: { value: string; onChange: (range: string) => void; className?: string }) {
-  const { tr } = useLanguage()
+  const { tr, lang } = useLanguage()
   return RENTAL_PRICE_BANDS.map((b) => {
     const range = bandRange(b)
     const on = value === range
@@ -47,7 +47,7 @@ export function RentalPriceToggles({ value, onChange, className }: { value: stri
         onClick={() => { hapticSelection(); onChange(on ? 'all' : range) }}
         className={cn(CHIP, 'cursor-pointer', on ? PILL_ON : PILL_REST, className)}
       >
-        {b.label(tr)}
+        {bandLabel(b, tr, lang)}
       </Button>
     )
   })

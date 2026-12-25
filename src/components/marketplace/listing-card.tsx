@@ -36,7 +36,7 @@ import { usePlaceText } from './place-name'
 import { cardArea, cardAreaEn, isHcmc } from '@/lib/city-short'
 import { cardTitle, cardJobType } from '@/lib/card-title'
 import { conditionChoice } from '@/lib/listing-condition'
-import { CARD_APPROX, CARD_BODY, GOODS_CELL_FLOOR, CARD_META, CARD_PRICE, CARD_WAS, CARD_WAS_APPROX, GOODS_BODY, GOODS_CARD_META, GOODS_CARD_TITLE, GOODS_PRICE_ROW, GOODS_SALE_PRICE, LANE_BODY, LANE_META, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
+import { CARD_APPROX, CARD_BODY, GOODS_CELL_FLOOR, CARD_META, CARD_PRICE, CARD_WAS, CARD_WAS_APPROX, GOODS_BODY, GOODS_CARD_META, GOODS_CARD_TITLE, GOODS_PRICE_ROW, GOODS_SALE_PRICE, LANE_BODY, LANE_META, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, DESK_FACTS, DESK_TITLE_OFF, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
 import { isGoodsCategory } from '@/lib/goods-surface'
 import { priceUnitSuffix } from '@/lib/price-unit'
 import { ICON_SIZE } from '@/lib/icon-tokens'
@@ -127,6 +127,8 @@ type Props = {
    * (CardStatusChips). A teacher card in a lane keeps its own block.
    */
   lane?: boolean
+  /** From lg, a home's stored facts in the title line's place (card-text.ts DESK_FACTS): the home page's rentals row. */
+  deskFacts?: boolean
   /** A main grid's card past the first screen: its photo waits for the page's scripts on a phone (src/lib/image-hold.ts). */
   holdPhoto?: boolean
   /**
@@ -239,6 +241,7 @@ function ListingCardImpl({
   priority = false,
   lcp = false,
   lane = false,
+  deskFacts = false,
   holdPhoto = false,
   wide = false,
   look,
@@ -573,7 +576,9 @@ function ListingCardImpl({
    * name it, and the title is never rewritten. At every width since 2026-12-23 (hub question 63; it was below sm only).
    */
   const homeFacts = wide && !isTeacher ? listing.homeFacts : undefined
-  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods ? cn(TITLE_LINE, GOODS_CARD_TITLE) : TITLE_LINE
+  // The home page's rentals row (`deskFacts`, card-text.ts DESK_FACTS): the facts from lg, the title below it.
+  const rowFacts = deskFacts && !wide && !isTeacher ? listing.homeFacts : undefined
+  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods ? cn(TITLE_LINE, GOODS_CARD_TITLE) : rowFacts ? cn(TITLE_LINE, DESK_TITLE_OFF) : TITLE_LINE
   /**
    * The wide card's check (`wide`, the prop's note): where it applies — the same gate as the photo's glyph chip — the labelled
    * plate at the photo's top-right below `sm` (build 8; the price line's slot in build 7). `photoPartner`: the partner plate on
@@ -628,6 +633,7 @@ function ListingCardImpl({
       {/* The wide card's facts line, in the title line's place below sm (`homeFacts`, above): after the heading in the DOM, so a
           screen reader hears the seller's title, then the facts the eye reads. */}
       {homeFacts && <HomeFactsLine facts={homeFacts} className={WIDE_FACTS} />}
+      {rowFacts && <HomeFactsLine facts={rowFacts} className={DESK_FACTS} />}
       {/* `hidden`, not sr-only: aria-describedby still reads a hidden element's text, and hidden keeps it out of the
           browse-mode reading flow (sr-only would read the title a second time after the h3). Right after the h3 block on
           every card, teacher or not. */}

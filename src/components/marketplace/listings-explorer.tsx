@@ -5780,7 +5780,7 @@ export function ListingsExplorer({
                   many lanes call it. */}
               {productLanes.slice(0, sharedLanes).map(({ cat, items, slug, lost }, i) => {
                 const desk = deskSlugs.includes(slug)
-                const lane = <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !trendingSeeded} initialShow={i === 0 || slug === deskSlugs[0]} onDrawn={checkCategoryLanes} liveMedia={desk ? undefined : PHONE_MEDIA} lost={lost} lcpMedia={slug === deskSlugs[0] ? SM_UP_MEDIA : undefined} />
+                const lane = <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !trendingSeeded} initialShow={i === 0 || slug === deskSlugs[0]} onDrawn={checkCategoryLanes} liveMedia={desk ? undefined : PHONE_MEDIA} quickLinks={desk} lost={lost} lcpMedia={slug === deskSlugs[0] ? SM_UP_MEDIA : undefined} />
                 return desk ? lane : <div key={slug} className="empty:hidden sm:hidden">{lane}</div>
               })}
               {/* ⚡ FROZEN WHERE IT IS HIDDEN (round 3, 2026-11-30, then the whole block): from `sm` these are display:none, so there React

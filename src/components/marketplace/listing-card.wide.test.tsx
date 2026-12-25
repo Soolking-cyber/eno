@@ -20,7 +20,7 @@ import React from 'react'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SerializedListingCard } from '@/lib/types'
-import { WIDE_BODY, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
+import { DESK_FACTS, DESK_TITLE_OFF, WIDE_BODY, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }))
 vi.mock('next/dynamic', () => ({ default: () => () => null }))
@@ -310,5 +310,29 @@ describe('ListingCard without `wide` — never a collage', () => {
   it('the two-up card keeps its strip', () => {
     const c = card({}, false)
     expect(c.querySelector('[data-card-collage]')).toBeNull()
+  })
+})
+
+/** ⛔ THE HOME PAGE'S RENTALS ROW ON A COMPUTER (owner-approved 2026-12-25, hub question 84 — card-text.ts DESK_FACTS). */
+describe('the facts line on the home page row (`deskFacts`)', () => {
+  const draw = (props: { deskFacts?: boolean }, facts?: SerializedListingCard['homeFacts']) => render(
+    <ListingCard listing={{ ...HOME, ...(facts ? { homeFacts: facts } : {}) } as SerializedListingCard} onOpen={vi.fn()} lane {...props} />,
+  ).container
+  const FACTS = { beds: '1', baths: '1', area: 64 }
+  it('from lg the facts take the title line; below it the title stays, and it is the heading at every width', () => {
+    const c = draw({ deskFacts: true }, FACTS)
+    const line = c.querySelector('[data-home-facts]')!
+    expect(line.textContent!.replace(/\u00a0/g, ' ')).toBe('1 bedroom · 1 bathroom · 64 m²')
+    expect(line.className).toBe(DESK_FACTS)
+    expect(DESK_FACTS).toContain('max-lg:hidden')
+    const title = c.querySelector('[role="heading"]')!
+    expect(title.className).toContain(DESK_TITLE_OFF)
+    expect(title.className.split(' ')).not.toContain('sr-only')
+  })
+  it('a rental without two facts, and every other row, keeps its title', () => {
+    for (const c of [draw({ deskFacts: true }), draw({}, FACTS)]) {
+      expect(c.querySelector('[data-home-facts]')).toBeNull()
+      expect(c.querySelector('[role="heading"]')!.className).not.toContain(DESK_TITLE_OFF)
+    }
   })
 })

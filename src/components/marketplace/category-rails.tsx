@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ChevronRight } from '@/components/ui/icons'
 import type { SerializedCategory, SerializedListingCard } from '@/lib/types'
 import { fetchTimeLimit } from '@/lib/fetch-time-limit'
+import { HomeQuickLinks, hasQuickLinks } from './home-quick-links'
 import { ListingCard } from './listing-card'
 import {
   RAIL_CARD_W, RAIL_SCROLLER, RAIL_SKELETON_COUNT, SECTION_HEADER_ROW, SECTION_TITLE, SECTION_SEE_ALL,
@@ -205,7 +206,7 @@ export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], render
  * `lead`: the home page's first lane when Trending does not draw — its heading the page's one display line (shelf.tsx
  * LEAD_TITLE, owner-approved 2026-11-15 (build 7)).
  */
-function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = false, initialShow = false, onDrawn, liveMedia, lost = false, lcpMedia }: {
+function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = false, initialShow = false, onDrawn, liveMedia, lost = false, lcpMedia, quickLinks = false }: {
   cat: SerializedCategory
   listings: readonly HomeCard[]
   onCategory: (slug: string) => void
@@ -217,6 +218,8 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
   lost?: boolean
   /** Where this lane's first card is the page's largest paint (listing-card.tsx `lcp`): the first row of a computer's home. */
   lcpMedia?: string
+  /** Links beside the heading from lg (home-quick-links.tsx): the rows a computer draws above its feed. */
+  quickLinks?: boolean
 }) {
   const { tr } = useLanguage()
   const lane = look === 'lane'
@@ -256,6 +259,7 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
             </span>
           </Button>
         </h2>
+        {quickLinks && hasQuickLinks(cat.slug) && <HomeQuickLinks slug={cat.slug} />}
         {/* A lane's See all is the 32px arrow disc on a phone, its words its accessible name (shelf.tsx LANE_SEE_ALL, build 8). */}
         <Button variant="bare" size="none" onClick={() => onCategory(cat.slug)} className={lane ? LANE_SEE_ALL : SECTION_SEE_ALL}>
           {lane ? <LaneSeeAllFace label={tr('See all', 'Xem tất cả')} /> : <>{tr('See all', 'Xem tất cả')}<ChevronRight className="h-4 w-4" /></>}
@@ -266,7 +270,7 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
       <div className="relative">
         <div ref={scrollerRef} className={lane ? LANE_SCROLLER : RAIL_SCROLLER}>
           {show && whole
-            ? <LaneCards listings={listings} lane={lane} cardW={cardW} head={full ? undefined : LANE_HEAD} lcpMedia={lcpMedia} />
+            ? <LaneCards listings={listings} lane={lane} cardW={cardW} head={full ? undefined : LANE_HEAD} lcpMedia={lcpMedia} deskFacts={cat.slug === 'rentals'} />
             : // Same-size skeletons hold the row height until it mounts (no images, no shift).
               // ⚡ `skeleton-still` (owner, 2026-11-19): the colour without the sweep, like shelf.tsx's held places. Measured on
               // the live home page (Playwright, 4x CPU, slow 4G, 8-run interleaved medians): stopping these placeholders'
@@ -293,7 +297,7 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
  */
 export const CategoryLane = memo(CategoryLaneView)
 
-const LaneCards = memo(function LaneCards({ listings, lane, cardW, head, lcpMedia }: { listings: readonly SerializedListingCard[]; lane: boolean; cardW: string; head?: number; lcpMedia?: string }) {
+const LaneCards = memo(function LaneCards({ listings, lane, cardW, head, lcpMedia, deskFacts }: { listings: readonly SerializedListingCard[]; lane: boolean; cardW: string; head?: number; lcpMedia?: string; deskFacts?: boolean }) {
   const router = useRouter()
   // Past the lane's head: placeholders at the card's own geometry until the lane is touched (useLaneHead), as ONE component
   // (round 3, 2026-11-30: one fiber for the run, not one per card). The head cards keep their `l.id` keys in both states.
@@ -306,6 +310,7 @@ const LaneCards = memo(function LaneCards({ listings, lane, cardW, head, lcpMedi
         onOpen={(x) => router.push(`/listings/${x.id}`)}
         onLocate={() => window.dispatchEvent(new CustomEvent('eno:locate', { detail: { id: l.id, listing: l } }))}
         lane={lane}
+        deskFacts={deskFacts}
         sizes={lane ? LANE_CARD_SIZES : undefined}
         {...(lcpMedia && i === 0 ? { lcp: lcpMedia } : {})}
       />
