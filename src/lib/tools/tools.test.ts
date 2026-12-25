@@ -139,7 +139,7 @@ describe('the spec validator', () => {
     expect(GUIDE_BANNED.source).toBe(EDITION_BANNED.source)
     expect(TOOL_CTX.banned).toContain(TOOL_INTERNALS_BANNED)
     expect(validateToolSpec(SPEC, TOOL_CTX)).toEqual([])
-    for (const [w, path] of [['visa', ['intro', 'en']], ['tạm trú', ['faqs', 1, 'a', 'vi']], ['moderation', ['limitations', 'en']], ['ranking algorithm', ['howItWorks', 'en']]] as const) {
+    for (const [w, path] of [['visa', ['intro', 'en']], ['thẻ tạm trú', ['faqs', 1, 'a', 'vi']], ['moderation', ['limitations', 'en']], ['ranking algorithm', ['howItWorks', 'en']]] as const) {
       const s = clone(SPEC)
       const at = path.slice(0, -1).reduce<Record<string | number, unknown>>((o, k) => o[k] as Record<string | number, unknown>, s as unknown as Record<string, unknown>)
       at[path[path.length - 1]] = `${String(at[path[path.length - 1]])} It never mentions ${w} or anything like it at all.`
@@ -372,7 +372,7 @@ describe('checklists (owner 2026-12-04, "a b c perfect": tools beyond calculator
 
   it('eno.vn’s own rules: its edition words and internals in any item, and only TOOL_LINKS paths as an item’s link', () => {
     expect(validateToolSpec(CHECKLIST, TOOL_CTX)).toEqual([])
-    for (const [w, path] of [['visa', ['sections', 0, 'items', 1, 'why', 'en']], ['tạm trú', ['sections', 1, 'items', 0, 'text', 'vi']], ['trust score', ['sections', 0, 'title', 'en']]] as const) {
+    for (const [w, path] of [['visa', ['sections', 0, 'items', 1, 'why', 'en']], ['thẻ tạm trú', ['sections', 1, 'items', 0, 'text', 'vi']], ['trust score', ['sections', 0, 'title', 'en']]] as const) {
       const s = clone(CHECKLIST) as unknown as Record<string, unknown>
       const was = String((path as readonly (string | number)[]).reduce<unknown>((o, k) => (o as Record<string | number, unknown>)[k], s))
       set(s, [...path], `${was} ${w}`.slice(0, 150))

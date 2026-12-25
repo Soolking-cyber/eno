@@ -56,7 +56,10 @@ describe('the general guide library', () => {
   it('the rule enforced at build time is the edition rule itself, and catches Vietnamese', () => {
     expect(GUIDE_BANNED.source).toBe(EDITION_BANNED.source)
     expect(GUIDE_BANNED.flags).toBe(EDITION_BANNED.flags)
-    for (const w of ['visa', 'e-visa', 'thị thực', 'tạm trú', 'nhập cảnh', 'PayPal']) expect(bannedWordIn(`Một câu có ${w} ở đây`), w).not.toBeNull()
+    for (const w of ['visa', 'e-visa', 'thị thực', 'thẻ tạm trú', 'nhập cảnh', 'PayPal']) expect(bannedWordIn(`Một câu có ${w} ở đây`), w).not.toBeNull()
+    // A tenant's registration may be said since 2026-12-25 (owner); the card may not.
+    for (const w of ['đăng ký tạm trú', 'khai báo tạm trú', 'gia hạn đăng ký tạm trú', 'temporary residence registration', 'temporary-residence-registration-renters-vietnam']) expect(bannedWordIn(w), w).toBeNull()
+    for (const w of ['temporary residence card', 'temporary-residence-card', 'the TRC', 'residence permit', 'giấy phép tạm trú', 'dịch vụ gia hạn tạm trú', 'temporary residence extension', 'extend your temporary residence']) expect(bannedWordIn(w), w).not.toBeNull()
   })
 
   it('it reads what a reader would see, however the file spells it', () => {
@@ -66,7 +69,7 @@ describe('the general guide library', () => {
     expect(bannedWordIn('Pay[Pal](https://example.com) here'), 'split by a link').toMatch(/paypal/i)
     expect(bannedWordIn('vi\u00adsa'), 'split by a soft hyphen').toBe('visa')
     expect(bannedWordIn('see [the office](https://example.com/visa)'), 'in an address').toBe('visa')
-    for (const hidden of ['/temporary-residence', 'temporary-**residence**', 'entry_permit']) expect(bannedWordIn(hidden), hidden).not.toBeNull()
+    for (const hidden of ['/residence-card', 'residence-**card**', 'entry_permit']) expect(bannedWordIn(hidden), hidden).not.toBeNull()
     expect(bannedWordIn('https://eno.vn/huong-dan/thue-xe-dien-vinfast-tphcm')).toBeNull()
     expect(bannedWordIn('vi\u2063sa'), 'any character nobody sees').toBe('visa')
     // One of these wrongly caught would fail the build.
@@ -82,7 +85,7 @@ describe('the general guide library', () => {
   describe('one guide\'s exception (owner, 2026-12-09: the partner\'s name and the TRC), and nothing wider', () => {
     const SLUG = 'evisa-saigon-work-permit-and-trc-ho-chi-minh-city'
     const ALLOWED = ['Evisa Saigon', '[the shop](/evisasaigon)', 'TRC', 'temporary residence card', 'residence card', 'thẻ tạm trú']
-    const STILL = ['visa', 'e-visa', 'evisa.gov.vn', 'immigration', 'temporary residence', 'đăng ký tạm trú', 'residence permit', 'PayPal']
+    const STILL = ['visa', 'e-visa', 'evisa.gov.vn', 'immigration', 'residence permit', 'giấy phép tạm trú', 'gia hạn tạm trú', 'temporary residence extension', 'PayPal']
     const say = (w: string) => `Một câu có ${w} ở đây`
 
     it('is this one guide alone', () => {

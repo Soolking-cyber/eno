@@ -28,6 +28,8 @@ import { EN_LINES, digitize, digitizeRuns, i18nAsk, i18nUnspeakable, linesFor, s
  * ⚠️ A COPY OF src/test/edition-words.ts EDITION_BANNED, PINNED TO IT BY guards.test.ts (source and flags). That module
  * also holds the TypeScript-parser file reader its page tests use, which must never reach a server bundle — so the one
  * runtime reader of the rule keeps this copy, and the test fails the moment the two differ. Edit both together.
+ * ⚠️ ONE DIFFERENCE, on purpose: the chat never says "temporary residence" or "tạm trú", which guides and pages may since
+ * 2026-12-25 (owner); the test holds everything else equal.
  * Exported for that test.
  */
 export const EDITION_BANNED = /\bvisas?\b|\be-?visas?\b|evisa|thị\s+thực|itinerar|paypal|temporary\s+residence|residence\s+card|residence\s+permit|\bTRCs?\b|immigration|nhập\s+cảnh|tạm\s+trú|overstay|border\s+run|entry\s+permit|exit\s+permit|extend\s+your\s+stay|sponsorship\s+letter/i

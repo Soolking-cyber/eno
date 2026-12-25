@@ -5,8 +5,11 @@
  *
  * Exactly that rule, and no wider: one hit fails every deploy, so a word list that can catch "hành vi sa thải" does not belong here. The wider, fuzzier list is where a false match only costs a
  * rewrite: the writer's own check in eno Reach (app/api/_content.ts checkGuide). After that a person reads every guide before it is approved.
+ *
+ * "Temporary residence" and "tạm trú" may be said since 2026-12-25 (owner): registering a tenant with the police is a tenancy matter. The card ("residence card", TRC, "thẻ tạm trú"), a permit and an
+ * extension ("gia hạn tạm trú"; renewing the registration is "gia hạn đăng ký tạm trú") are not.
  */
-export const GUIDE_BANNED = /\bvisas?\b|\be-?visas?\b|evisa|thị\s+thực|itinerar|paypal|temporary\s+residence|residence\s+card|residence\s+permit|\bTRCs?\b|immigration|nhập\s+cảnh|tạm\s+trú|overstay|border\s+run|entry\s+permit|exit\s+permit|extend\s+your\s+stay|sponsorship\s+letter/i
+export const GUIDE_BANNED = /\bvisas?\b|\be-?visas?\b|evisa|thị\s+thực|itinerar|paypal|residence\s+card|residence\s+permit|\bTRCs?\b|immigration|nhập\s+cảnh|(?:thẻ|giấy\s+phép|gia\s+hạn)\s+tạm\s+trú|overstay|border\s+run|entry\s+permit|exit\s+permit|extend\s+your\s+stay|extend(?:ing)?\s+(?:your\s+|a\s+|the\s+)?temporary\s+residence|temporary\s+residence\s+extension|sponsorship\s+letter/i
 
 /** What a reader sees: bold markers and a link's address vanish on the page, so **vi**sa and Pay[Pal](/x) both print the word. So do characters nobody sees. */
 const visible = (s: string) => s.replace(/\p{Cf}/gu, '').replace(/\*\*/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
@@ -15,7 +18,7 @@ const visible = (s: string) => s.replace(/\p{Cf}/gu, '').replace(/\*\*/g, '').re
  * ⛔ ONE GUIDE'S EXCEPTION, AND ONLY THESE PHRASES (owner, 2026-12-09: "exception for it", choosing "Name + TRC", told that the rule above exists because eno.vn is a licensed
  * marketplace and may not mention entry or stay documents). A partner's guide may name the partner and its shop address, and the temporary residence card the guide is about:
  * these phrases are blanked before GUIDE_BANNED reads the text, in every form bannedWordIn reads, and nothing else is. Everything else stays banned inside the guide too: visa,
- * e-visa and "evisa" alone (evisa.gov.vn), thị thực, immigration, nhập cảnh, "temporary residence" without "card", residence permit, "tạm trú" without "thẻ" (đăng ký tạm trú),
+ * e-visa and "evisa" alone (evisa.gov.vn), thị thực, immigration, nhập cảnh, residence permit,
  * PayPal and the rest. Keyed by the guide's English slug: the guide, its address, its language-folder translations (article-text.test.ts) and a Vietnamese twin paired with it
  * (content.ts editionSlug). The same table as eno Reach's. Every other guide, page and tool reads GUIDE_BANNED unchanged.
  */

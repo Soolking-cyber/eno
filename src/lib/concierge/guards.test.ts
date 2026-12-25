@@ -10,8 +10,13 @@ const anyTurn = { teacherTurn: false }
 const teacherTurn = { teacherTurn: true }
 
 describe('speakable', () => {
-  it("holds the one runtime copy of eno.vn's word rule to the original, character for character", () => {
-    expect(EDITION_BANNED.source).toBe(EDITION_RULE.source)
+  it("holds the one runtime copy of eno.vn's word rule to the original, and the chat alone still never says temporary residence", () => {
+    // Guides and pages may explain a tenant's registration since 2026-12-25 (owner); the chat's own rule was not widened.
+    const chat = EDITION_RULE.source.replace('residence\\s+card', 'temporary\\s+residence|residence\\s+card')
+      .replace(/(?:thẻ|giấy\s+phép|gia\s+hạn)\s+tạm\s+trú/.source, /tạm\s+trú/.source)
+      .replace('extend(?:ing)?\\s+(?:your\\s+|a\\s+|the\\s+)?temporary\\s+residence|temporary\\s+residence\\s+extension|', '')
+    expect(EDITION_BANNED.source).toBe(chat)
+    for (const w of ['temporary residence', 'tạm trú']) expect(EDITION_BANNED.test(w), w).toBe(true)
     expect(EDITION_BANNED.flags).toBe(EDITION_RULE.flags)
   })
 

@@ -7,9 +7,11 @@ import ts from 'typescript'
  * is allowed. ONE COPY FOR EVERY TEST THAT READS SUCH COPY, so the guards cannot drift apart: the teach guides
  * (teach-guides.test.ts, which also proves the reader below sees strings and never comments) and the HCMC Teacher Cost &
  * Pay Index (teacher-cost-index.test.ts and its page test). Moved here unchanged from teach-guides.test.ts (2026-10-21).
+ * "Temporary residence" and "tạm trú" may be said since 2026-12-25 (owner): registering a tenant with the police is a tenancy
+ * matter. The card ("residence card", TRC, "thẻ tạm trú"), a permit and an extension stay banned.
  * Multi-word terms match across any run of whitespace (a wrapped JSX line, a double or non-breaking space).
  */
-export const EDITION_BANNED = /\bvisas?\b|\be-?visas?\b|evisa|thị\s+thực|itinerar|paypal|temporary\s+residence|residence\s+card|residence\s+permit|\bTRCs?\b|immigration|nhập\s+cảnh|tạm\s+trú|overstay|border\s+run|entry\s+permit|exit\s+permit|extend\s+your\s+stay|sponsorship\s+letter/i
+export const EDITION_BANNED = /\bvisas?\b|\be-?visas?\b|evisa|thị\s+thực|itinerar|paypal|residence\s+card|residence\s+permit|\bTRCs?\b|immigration|nhập\s+cảnh|(?:thẻ|giấy\s+phép|gia\s+hạn)\s+tạm\s+trú|overstay|border\s+run|entry\s+permit|exit\s+permit|extend\s+your\s+stay|extend(?:ing)?\s+(?:your\s+|a\s+|the\s+)?temporary\s+residence|temporary\s+residence\s+extension|sponsorship\s+letter/i
 
 /**
  * Every piece of text a reader could see in a TS/TSX file: string literals, template text and JSX text, read with
