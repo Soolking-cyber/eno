@@ -12,8 +12,8 @@
     },
     {
       "a": {
-        "en": "Not always. When the seller is a private person, the transfer needs either a notarised or certified sale contract, or, since 8 June 2026, the electronic transfer on the public service portal, which counts the same as the paper document if the owner's marital status is up to date in the national population database. A sale by a company uses its invoice and papers instead.",
-        "vi": "Không phải lúc nào cũng cần. Khi người bán là cá nhân, thủ tục sang tên cần hợp đồng mua bán có công chứng hoặc chứng thực, hoặc từ ngày 8/6/2026 có thể dùng chứng từ chuyển nhượng điện tử trên Cổng dịch vụ công, có giá trị như giấy tờ nếu tình trạng hôn nhân của chủ xe đã được cập nhật trên Cơ sở dữ liệu quốc gia về dân cư. Nếu bên bán là doanh nghiệp thì dùng hóa đơn và giấy tờ của doanh nghiệp."
+        "en": "Not always. When the seller is a private person, the transfer needs either a notarised or certified sale contract, or, since 8 June 2026, the electronic transfer on the public service portal, which counts the same as the paper document if the owner's marital status is up to date in the national population database. A sale by a company uses its invoice and papers instead only when the company itself is the registered owner.",
+        "vi": "Không phải lúc nào cũng cần. Khi người bán là cá nhân, thủ tục sang tên cần hợp đồng mua bán có công chứng hoặc chứng thực, hoặc từ ngày 8/6/2026 có thể dùng chứng từ chuyển nhượng điện tử trên Cổng dịch vụ công, có giá trị như giấy tờ nếu tình trạng hôn nhân của chủ xe đã được cập nhật trên Cơ sở dữ liệu quốc gia về dân cư. Nếu bên bán là doanh nghiệp thì chỉ dùng hóa đơn và giấy tờ của doanh nghiệp khi chính doanh nghiệp đứng tên trên giấy đăng ký xe."
       },
       "q": {
         "en": "Does a used car sale contract need to be notarised?",
@@ -328,7 +328,6 @@
             "en": "Late registration can bring a fine, and until it is done the car is legally not yours.",
             "vi": "Đăng ký trễ hạn có thể bị phạt, và khi chưa xong thì về pháp lý xe chưa thuộc về bạn."
           },
-          "link": "/c/vehicles",
           "text": {
             "en": "Pay the registration tax and register the car in your name on time",
             "vi": "Nộp lệ phí trước bạ và đăng ký xe đứng tên bạn đúng hạn"
@@ -342,15 +341,15 @@
     }
   ],
   "howItWorks": {
-    "en": "Go through the sections in order: the papers and the fines come first because they can rule a car out before you spend time on a test drive or a garage visit. Leave the deposit until everything before the last section is ticked.\n\nThe list follows the usual steps for buying a registered car from a private seller or a used-car lot in Vietnam: checking the registration certificate and inspection, looking for hidden damage, then signing a notarised or certified contract, or making the electronic transfer on the public service portal where the owner qualifies, after which the seller withdraws the old registration and the buyer registers the car in their name.",
-    "vi": "Hãy đi lần lượt từng phần: giấy tờ và phạt nguội được đặt lên đầu vì chúng có thể loại một chiếc xe trước khi bạn mất công chạy thử hay đưa xe vào gara. Chỉ đặt cọc khi đã đánh dấu xong mọi mục trước phần cuối.\n\nDanh sách dựa trên các bước thường gặp khi mua xe đã đăng ký từ người bán cá nhân hoặc salon xe cũ ở Việt Nam: kiểm tra giấy đăng ký và đăng kiểm, tìm hư hỏng bị che giấu, rồi ký hợp đồng có công chứng hoặc chứng thực, hoặc làm chứng từ chuyển nhượng điện tử trên Cổng dịch vụ công nếu chủ xe đủ điều kiện, sau đó người bán làm thủ tục thu hồi đăng ký và người mua đăng ký xe đứng tên mình."
+    "en": "Go through the sections in order: the papers and the fines come first because they can rule a car out before you spend time on a test drive or a garage visit. Leave the deposit until everything before the last section is ticked.\n\nThe list follows the usual steps for buying a registered car from a private seller or a used-car lot in Vietnam: checking the registration certificate and inspection, looking for hidden damage, then signing a notarised or certified contract, or making the electronic transfer on the public service portal where the owner qualifies, after which the seller withdraws the old registration and the buyer registers the car in their name.\n\nAt a used-car lot, look at whose name is on the registration certificate. If it is the business's, the business issues an invoice and its own papers. If it is still a private person's, you still need the notarised or certified contract, or the electronic transfer, from that registered owner, even though you are buying at a lot. The other checks stay the same.",
+    "vi": "Hãy đi lần lượt từng phần: giấy tờ và phạt nguội được đặt lên đầu vì chúng có thể loại một chiếc xe trước khi bạn mất công chạy thử hay đưa xe vào gara. Chỉ đặt cọc khi đã đánh dấu xong mọi mục trước phần cuối.\n\nDanh sách dựa trên các bước thường gặp khi mua xe đã đăng ký từ người bán cá nhân hoặc salon xe cũ ở Việt Nam: kiểm tra giấy đăng ký và đăng kiểm, tìm hư hỏng bị che giấu, rồi ký hợp đồng có công chứng hoặc chứng thực, hoặc làm chứng từ chuyển nhượng điện tử trên Cổng dịch vụ công nếu chủ xe đủ điều kiện, sau đó người bán làm thủ tục thu hồi đăng ký và người mua đăng ký xe đứng tên mình.\n\nKhi mua ở salon xe cũ, hãy xem ai đứng tên trên giấy đăng ký xe. Nếu là doanh nghiệp, họ sẽ xuất hóa đơn và giấy tờ của doanh nghiệp. Nếu xe vẫn đứng tên cá nhân, bạn vẫn cần hợp đồng có công chứng hoặc chứng thực, hoặc chứng từ chuyển nhượng điện tử, từ chính chủ xe đứng tên đó, dù mua tại salon. Các bước kiểm tra còn lại vẫn như trên."
   },
   "description": {
     "en": "What to check before you pay for a used car in Vietnam: papers and owner, chassis numbers, inspection, unpaid fines, flood damage and the transfer.",
     "vi": "Những điều cần kiểm tra trước khi trả tiền mua ô tô cũ ở Việt Nam: giấy tờ, chủ xe, số khung số máy, đăng kiểm, phạt nguội, xe ngập nước và sang tên."
   },
   "limitations": {
-    "en": "It does not inspect the car for you, and a garage check is still needed.\nRules for registration and transfer change, so confirm the current steps with the registration office.\nIt does not cover cars bought new, imported privately, or through a company.\nIt cannot tell you whether the price is fair.",
-    "vi": "Danh sách không kiểm tra xe thay bạn, vẫn cần đưa xe vào gara.\nQuy định về đăng ký và sang tên có thể thay đổi, hãy hỏi lại cơ quan đăng ký xe về thủ tục hiện hành.\nDanh sách không áp dụng cho xe mua mới, xe tự nhập khẩu hay xe mua qua công ty.\nDanh sách không cho biết giá xe có hợp lý hay không."
+    "en": "It does not inspect the car for you, and a garage check is still needed.\nRules for registration and transfer change, so confirm the current steps with the registration office.\nIt does not cover cars bought new or imported privately.\nIt cannot tell you whether the price is fair.",
+    "vi": "Danh sách không kiểm tra xe thay bạn, vẫn cần đưa xe vào gara.\nQuy định về đăng ký và sang tên có thể thay đổi, hãy hỏi lại cơ quan đăng ký xe về thủ tục hiện hành.\nDanh sách không áp dụng cho xe mua mới hay xe tự nhập khẩu.\nDanh sách không cho biết giá xe có hợp lý hay không."
   }
 }
