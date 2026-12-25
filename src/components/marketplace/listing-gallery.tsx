@@ -14,7 +14,7 @@ import { IconButton } from '@/components/ui/icon-button'
 import { Tr, useLanguage } from '@/context/language-context'
 import { fillBilingual } from './bilingual'
 import { pushBlackStatusBar } from '@/components/native/native-bootstrap'
-import { isMockImageUrl } from '@/lib/listing-image'
+import { listingImageSource, isMockImageUrl } from '@/lib/listing-image'
 import { autoplayAllowed } from '@/lib/autoplay'
 import { whenVisitorEngaged } from '@/lib/visitor-engaged'
 import { releaseVelocity, rubberBand, SWIPE_FLICK_MIN_PX, SWIPE_FLICK_VELOCITY } from '@/hooks/use-swipe-dismiss'
@@ -241,7 +241,19 @@ const ZOOM = 2.5
  * ⚠️ A tainted canvas (a cross-origin mock image) throws on getImageData: caught → null → the blur stays. Any doubt keeps
  * the blur, which is what every photo had before.
  */
-export function edgeColor(el: HTMLImageElement): string | null {
+/**
+ * Which edges of the photo meet a gutter in its box: 'x' = a photo narrower than the box (bars left and right), 'y' = a wider one.
+ * Only those edges decide the fill (blind test, 25 Dec 2026): a phone that touches the photo's BOTTOM edge kept the blurred bars
+ * beside a white studio shot, though nothing is drawn under it.
+ */
+export function gutterSides(el: HTMLImageElement): 'all' | 'x' | 'y' {
+  const { naturalWidth: w, naturalHeight: h, clientWidth: bw, clientHeight: bh } = el
+  if (!w || !h || !bw || !bh) return 'all'
+  const photo = w / h, box = bw / bh
+  return Math.abs(photo - box) < 0.01 ? 'all' : photo < box ? 'x' : 'y'
+}
+
+export function edgeColor(el: HTMLImageElement, sides: 'all' | 'x' | 'y' = 'all'): string | null {
   try {
     const n = 16
     const canvas = document.createElement('canvas')
@@ -255,7 +267,8 @@ export function edgeColor(el: HTMLImageElement): string | null {
     let count = 0
     for (let y = 0; y < n; y++) {
       for (let x = 0; x < n; x++) {
-        if (x !== 0 && y !== 0 && x !== n - 1 && y !== n - 1) continue
+        const onX = x === 0 || x === n - 1, onY = y === 0 || y === n - 1
+        if (!(sides === 'x' ? onX : sides === 'y' ? onY : onX || onY)) continue
         const i = (y * n + x) * 4
         // A transparent border (a cut-out PNG/WebP) is no colour at all: drawn, it reads as black — keep the blur (commit review).
         if (d[i + 3] < 250) return null
@@ -298,8 +311,9 @@ export function isShowing(el: HTMLImageElement, img: string): boolean {
     if (shown == null) return false
     // ⚠️ THROUGH THE LOADER'S OWN ORIGIN SWAP (commit review): on the box, src/lib/image-loader.ts hands the optimizer
     // `url=<internal origin>` for a public storage photo, so comparing with the public URL alone never matched in production
-    // and the fill silently never ran. Either form is this photo; nothing else is.
-    const want = new Set([img, internalize(img)].map((x) => new URL(x, here).href))
+    // and the fill silently never ran. ⚠️ AND THROUGH /listing-images?key=… (the loader's own form since 2026-11-26): without it no
+    // photo matched again, and the fill was off everywhere until 25 Dec 2026. Any of the three is this photo; nothing else is.
+    const want = new Set([img, internalize(img), listingImageSource(img)].map((x) => new URL(x, here).href))
     return want.has(new URL(shown, here).href)
   } catch {
     return false
@@ -350,6 +364,16 @@ function BlurFillImage({ img, alt, sizes, mock, priority, eager, cover = false, 
   // never gets the fill; one that loads after all clears its failure (its mark comes back too).
   const [sharpFor, setSharpFor] = useState(img)
   if (sharpFor !== img) { setSharpFor(img); setSharpSrc(null); setFlat(null) }
+  // The colour was read beside THIS box's gutters: a turned phone or a resized window may put them on edges nobody checked, so the
+  // blur comes back (width only: a phone's address bar changes the height all the time).
+  const flatOn = flat !== null
+  useEffect(() => {
+    if (!flatOn) return
+    const width = window.innerWidth
+    const onResize = () => { if (window.innerWidth !== width) setFlat(null) }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [flatOn])
   const flatFill = flat?.src === img && sharpSrc === img && failedSrc !== img ? flat.color : null
   return (
     <>
@@ -373,7 +397,7 @@ function BlurFillImage({ img, alt, sizes, mock, priority, eager, cover = false, 
         onLoad={(e) => {
           const el = e.currentTarget
           if (!isShowing(el, img)) return
-          const c = edgeColor(el)
+          const c = edgeColor(el, gutterSides(el))
           if (c) setFlat({ src: img, color: c })
         }}
         className={cn('scale-110 object-cover blur-2xl transition-opacity duration-150 dark:brightness-[0.92]', flatFill && 'opacity-0')}

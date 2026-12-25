@@ -23,6 +23,9 @@ type Props = {
   // only — never inside another link/card, nested anchors are invalid HTML).
   href?: string
   className?: string
+  /** `mini` only: the word before the number ("Trust 75"), where the chip stands beside one seller's name — a bare number there
+   *  read as unexplained to every blind judge (25 Dec 2026). A card's chip keeps the number alone. */
+  named?: boolean
 }
 
 // Pixel size of the square shield badge per size.
@@ -60,7 +63,7 @@ const SHIELD_GRADIENT: Record<string, { from: string; mid: string; to: string; t
  * Exceptional gold / Elite violet) render as vivid glossy gradient badges; building
  * and restricted stay quiet (tinted text) — shine is earned.
  */
-export function TrustScore({ score, size = 'sm', showLabel = false, variant = 'shield', href, className }: Props) {
+export function TrustScore({ score, size = 'sm', showLabel = false, named = false, variant = 'shield', href, className }: Props) {
   // On a shop's own host "/trust" is that host's path, which 301s to eno.vn (Seobility crawl 9: 20 links to redirects from shop
   // hosts); useSiteHref names the canonical site there and changes nothing on it.
   const siteHref = useSiteHref()
@@ -135,7 +138,7 @@ export function TrustScore({ score, size = 'sm', showLabel = false, variant = 's
             Painted with `fill`, not `stroke` — Solar's Outline weight is a filled ring, which
             holds its exact weight at 11px where a stroked path would thin out. */}
         <ShieldVerifiedGlyph size={11} className="shrink-0" />
-        {n}
+        {named ? <span className="whitespace-nowrap">{tr('Trust', 'Uy tín')} {n}</span> : n}
       </span>
     )
     return href ? wrap(chip, true) : <Tooltip content={hint} side="top">{chip}</Tooltip>

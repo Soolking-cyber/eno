@@ -1051,8 +1051,9 @@ describe('a directed feed folds its category ladder — on a phone into ONE titl
   it('a free-text search on "All" draws no brand directory, on desktop too (E-RESULTS)', async () => {
     viewport.desktop = true
     mountAt('/?q=honda')
-    // The ladder folds to its one row on a desktop word search too (the results started 315px down, under thirteen tiles).
-    await waitFor(() => expect(compactRow()).not.toBeNull())
+    // The ladder folds into the strip's "All categories" chip on a desktop word search too (25 Dec 2026): one row, no category chips.
+    await waitFor(() => expect(document.querySelector('#explorer-toolbar [data-scope-chip]')).not.toBeNull())
+    expect(compactRow()).toBeNull()
     expect(rails().brand).toBe(false)
   })
 

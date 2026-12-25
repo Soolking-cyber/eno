@@ -226,6 +226,7 @@ export function SortStrip({
   phoneView,
   phoneScope,
   phonePrices,
+  deskScope,
   look,
   priceLabel = 'price',
   stayPinned = false,
@@ -256,6 +257,12 @@ export function SortStrip({
    * when the counts came, it moved the sort tabs 111px sideways about a second into every load.
    */
   goodPriceOffered?: boolean
+  /**
+   * A SEARCH WITH NO CATEGORY ON A COMPUTER (blind test of 25 Dec 2026, three of three judges): the "All categories" chip opens this row,
+   * the filters follow and the order is the phone's own select at its end, so the row of fourteen category chips above it goes —
+   * they are what the chip opens (listings-explorer.tsx `deskRow`).
+   */
+  deskScope?: React.ReactNode
   /**
    * The view can carry good prices at all, so the toggle may still come (it is held a place from 1200px until it does: the
    * reserve at its render). The explorer says so for the views that can hold Electronics — the home, a search and the
@@ -407,6 +414,26 @@ export function SortStrip({
     onPickSort(next === 'price' ? (sort === 'price-low' ? 'price-high' : 'price-low') : next)
   }
 
+  // One select, in the reading order of its row: first on a phone, last beside `deskScope` (a CSS `order` would send the keyboard back).
+  const sortSelect = (
+    <CustomSelect
+      value={sort}
+      onChange={(v) => onPickSort(v as SortKey)}
+      options={sortOptions}
+      label={tr('Sort by', 'Sắp xếp theo')}
+      triggerLabel={sortPillLabel}
+      // ⛔ THE PILL NAMES ITS ORDER ON EVERY STRIP (owner, 2026-11-16, hub Q15 — `look`'s note): "Relevance" at the default
+      // order, with no ⇅ and no "Sort" word. It reverses the UI climb 2026-11-05 "AT THE DEFAULT ORDER THE PILL SAYS 'Sort'"
+      // everywhere (build 8 had for the goods strip). Any other order keeps its glyph in front of its name.
+      icon={sortGlyphShown ? <SortGlyph className="size-4 shrink-0" /> : undefined}
+      indicator="down"
+      searchable={false}
+      className={cn(PILL_BOX, sort === 'newest' && PILL_REST, PILL_OPEN_ATTR)}
+      activeClassName={PILL_ON}
+      wrapperClassName={deskScope ? 'ml-auto w-auto shrink-0' : 'w-auto shrink-0 sm:hidden'}
+    />
+  )
+
   return (
     <Tabs
       /**
@@ -536,22 +563,8 @@ export function SortStrip({
           (ui/chip-style PILL_*, ⌄). Filled grey at rest like every pill on the row (2026-11-16); PILL_ON's selected grey once
           an order other than Relevance is picked (owner, 2026-11-17: "Grey everywhere" — the ink fill, owner-approved
           2026-11-14, until then). */}
-      <CustomSelect
-        value={sort}
-        onChange={(v) => onPickSort(v as SortKey)}
-        options={sortOptions}
-        label={tr('Sort by', 'Sắp xếp theo')}
-        triggerLabel={sortPillLabel}
-        // ⛔ THE PILL NAMES ITS ORDER ON EVERY STRIP (owner, 2026-11-16, hub Q15 — `look`'s note): "Relevance" at the default
-        // order, with no ⇅ and no "Sort" word. It reverses the UI climb 2026-11-05 "AT THE DEFAULT ORDER THE PILL SAYS 'Sort'"
-        // everywhere (build 8 had for the goods strip). Any other order keeps its glyph in front of its name.
-        icon={sortGlyphShown ? <SortGlyph className="size-4 shrink-0" /> : undefined}
-        indicator="down"
-        searchable={false}
-        className={cn(PILL_BOX, sort === 'newest' && PILL_REST, PILL_OPEN_ATTR)}
-        activeClassName={PILL_ON}
-        wrapperClassName="w-auto shrink-0 sm:hidden"
-      />
+      {!deskScope && sortSelect}
+      {deskScope && <div className="flex shrink-0 items-center">{deskScope}</div>}
       {/* ⛔ ON A TABLET THE STRIP IS ALWAYS TWO LINES — the facet pills on one, the sort tabs under them (UI climb 2026-11-10).
           From sm the row used to wrap only when it had to, and the undirected home's four pills always had to below
           1000px, while a category's shorter set fit beside the tabs (measured on production: electronics one line from
@@ -568,7 +581,8 @@ export function SortStrip({
           ⛔ AND THERE IT NEVER WRAPS (2026-12-23). The page comes in English and swaps to the reader's language after it has painted;
           longer words took the bar to a second line under every result (Russian: CLS 0.36 at 1440px; Polish, German, Spanish, Tamil,
           Filipino… at 1200–1366). The pills keep their width and the sort row, already a scroller, gives way. */}
-      {leading ? <div className="min-w-0 basis-full max-sm:shrink-0 max-sm:basis-auto min-[1200px]:shrink-0 min-[1200px]:grow min-[1200px]:basis-auto">{leading}</div> : null}
+      {/* Beside `deskScope` the pills share the chip's line at every width (they wrap inside their own box): never a line for one chip. */}
+      {leading ? <div className={cn('min-w-0 max-sm:shrink-0 max-sm:basis-auto min-[1200px]:shrink-0 min-[1200px]:grow min-[1200px]:basis-auto', deskScope ? 'max-w-[calc(100%-11rem)] grow basis-auto' : 'basis-full')}>{leading}</div> : null}
       {/* ⚠️ THE TABLIST AND THE GOOD-PRICE TOGGLE SHARE ONE FLEX ROW, AND THE WRAPPER IS WHAT KEEPS THEM
           ON ONE LINE. The TabsList is `w-full` on a phone (its own line, see `leading`); as a direct child
           of the wrapping row above, anything after it would wrap onto a third line. Inside this row the
@@ -662,7 +676,7 @@ export function SortStrip({
           'flex-nowrap items-center gap-1',
           // ⛔ Not drawn below sm (2026-09-30 one-row try): the phone sort pill at the head of the row
           // reaches the same five orders.
-          'max-sm:hidden',
+          deskScope ? 'hidden' : 'max-sm:hidden',
         )}
       >
         <TabsTrigger value="newest" type="button" className={sortTabClass(sort === 'newest')}>
@@ -745,6 +759,7 @@ export function SortStrip({
         </span>
       ) : null}
       </div>
+      {deskScope && sortSelect}
       </div>
       {/**
         * THE PHONE ROW'S EDGE "›" — category-rail.tsx's, class for class: the static plated chevron at the

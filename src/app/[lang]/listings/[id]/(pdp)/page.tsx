@@ -1304,7 +1304,7 @@ export default async function ListingPage({ params }: Props) {
       if (listing.views >= 20) facts.push({ key: 'views', node: <><CountValue value={listing.views} /> <Tr text="views" /></> })
     }
     // Freshness, last (showPosted says where it is true).
-    if (showPosted) facts.push({ key: 'posted', node: <><Tr text="Posted" /> <PostedAgo iso={listing.postedAt} /></> })
+    if (showPosted) facts.push({ key: 'posted', node: <><span className={goodsSheet ? 'max-md:sr-only' : undefined}><Tr text="Posted" /> </span><PostedAgo iso={listing.postedAt} /></> })
   }
   /**
    * ⛔ THE RENTAL SHEET'S PAGE FROM md (owner-approved 2026-12-24, hub question 75): bedrooms, bathrooms and area stand in ink
@@ -1359,7 +1359,8 @@ export default async function ListingPage({ params }: Props) {
     const furnishing = listing.attributes?.furnishing
     const furnishingFacet = furnishing == null || hiddenAttrs.has('furnishing') ? undefined : detailRowLabel('furnishing', { categorySlug: rawListing.category.slug, subcategorySlug: rawListing.subcategorySlug, listingType: listing.listingType }).facet
     const furnishingParts = furnishingFacet ? facetValueParts(furnishingFacet, furnishing) : []
-    if (furnishingFacet && furnishingParts.length > 0 && furnishingParts.every((part) => part.kind === 'option')) {
+    // "Premium" alone does not say it is the furnishing (25 Dec 2026): its Details row, which does, keeps it.
+    if (furnishingFacet && furnishing !== 'premium' && furnishingParts.length > 0 && furnishingParts.every((part) => part.kind === 'option')) {
       sheetHomeFacts.push({ key: 'furnishing', node: <FacetValue facet={furnishingFacet} value={furnishing} pageLang={pageVariant} /> })
     }
   }
@@ -1370,7 +1371,9 @@ export default async function ListingPage({ params }: Props) {
   const sheetLine = [
     ...sheetQuiet.filter((f) => f.key === 'bedrooms'),
     ...sheetHomeFacts,
-    ...sheetQuiet.filter((f) => f.key !== 'bedrooms' && f.key !== 'posted'),
+    // Two or more of the home's own facts say what it is: a free-text condition ("Premium") and the view count leave the line then
+    // (blind test of 25 Dec 2026); Details keeps the condition.
+    ...sheetQuiet.filter((f) => f.key !== 'bedrooms' && f.key !== 'posted' && !(sheetHomeFacts.length > 1 && (f.key === 'condition' || f.key === 'views'))),
   ]
 
   /**

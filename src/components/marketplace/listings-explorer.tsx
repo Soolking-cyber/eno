@@ -4545,6 +4545,12 @@ export function ListingsExplorer({
   const gridIsSeed = seedMasked && (!urlApplied || awaitingUrlAnswer || gridListings !== shownListings)
   const goodsGrid = goodsLook && !gridIsSeed
   const oneRow = !smUp && collapseLadder && !sellerId
+  /**
+   * A SEARCH WITH NO CATEGORY PICKED, ON A COMPUTER (blind test of 25 Dec 2026, three of three judges: 7.01 → 8.03): its categories fold
+   * into the strip's own "All categories" chip, as a phone's do, and the ladder opens under the strip. The fourteen categories stay
+   * one press away here; the home page shows them all, as ever.
+   */
+  const deskRow = smUp && collapseLadder && !sellerId && activeCategory === 'all' && debouncedQuery.trim().length > 0
   /** The rentals list's price buttons (rental-price-chips.tsx): a phone's filter row, a computer's results row. */
   const rentalPriceButtons = (className: string) => showsRentalBands(activeCategory, activeSubcategory) ? (
     <RentalPriceToggles
@@ -4571,10 +4577,10 @@ export function ListingsExplorer({
    */
   const ladderPanelRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    if (!oneRow || !ladderOpen) return
+    if (!(oneRow || deskRow) || !ladderOpen) return
     const panel = ladderPanelRef.current
     if (panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' })
-  }, [ladderOpen, oneRow])
+  }, [ladderOpen, oneRow, deskRow])
 
   /**
    * The returning-visitor recents row (E-RETURNING, O-16) — see the row's own note in the render. At
@@ -5664,7 +5670,7 @@ export function ListingsExplorer({
             />
           ) : (
           <div data-ladder-head="" className="space-y-3">
-          <LadderSlot
+          {!deskRow && <LadderSlot
             collapsed={collapseLadder}
             row={
               <LadderCompactRow
@@ -5686,7 +5692,7 @@ export function ListingsExplorer({
             }
           >
             {ladderRails}
-          </LadderSlot>
+          </LadderSlot>}
 
           {/* ⛔ THE RETURNING VISITOR'S RECENT SEARCHES (E-RETURNING option 1, owner O-16, 2026-09-30).
               One 44px row, undirected home only, and only for someone who has searched before — a
@@ -5881,6 +5887,7 @@ export function ListingsExplorer({
             // batch +0.90 / +0.50 over live, blind): the same select, moved out of the results row (which a phone no longer draws on
             // an undirected storefront, below). Every width gets it in the server HTML and a class keeps it to phones, as the row's
             // other phone-only pills do. Its look is the goods circle, filled like every pill of the shop's strip (`look`, above).
+            deskScope={deskRow ? <ScopeChip expanded={ladderOpen} /> : undefined}
             phoneView={oneRow ? <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} circle floatMapAfter={rentalsWide ? resultsRowRef : undefined} barsHidden={rentalsWide ? headerHiddenSignal : undefined} /> : sellerId ? <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} circle className="sm:hidden" /> : <ViewPickReserve />}
             phoneScope={oneRow ? (
               <>
@@ -5951,7 +5958,7 @@ export function ListingsExplorer({
               CSS `order`). Closed it renders nothing (the panel unmounts), so the grid sits 12px under the strip. Opened from a
               stuck strip it is scrolled into view under the header and the strip (`scroll-mt-28`; the layout effect beside
               `oneRow`). The quick category and intent chips are not drawn in this state: they are what the chip opens. */}
-          {oneRow && (
+          {(oneRow || deskRow) && (
             <CollapsiblePanel ref={ladderPanelRef} className={cn(LADDER_PANEL, 'mt-0 scroll-mt-28')}>
               {ladderRails}
             </CollapsiblePanel>

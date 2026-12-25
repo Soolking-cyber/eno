@@ -16,6 +16,7 @@ import { loadCategory } from '../load-category'
 import { loadDistrictChips, loadRentalCityChips, loadJobCities, loadLinkedCount, loadRentalsFacts, loadRentalsHeadline, loadTeacherLinks, loadTeachingJobsCount, TEACHING_JOBS } from '../category-data'
 import { AreaChipsRow } from './area-chips-row'
 import { CategoryMapChip } from './category-map-chip'
+import { StripLead, TeacherChoiceLinks } from '@/components/marketplace/strip-lead'
 import { byAreaChips, categoryMetadata, withCategoryFacts, categoryLead, crumbNames, linkedTier, pageLang, rentalsMetadata } from '../category-copy'
 import { CategoryGuides, OtherRentalsLink, PlaceName, RentalsDistricts, RentalsPhoneHeading } from '../category-text'
 import { CategoryFiltersLink } from '../category-filters-link'
@@ -449,6 +450,13 @@ export default async function CategoryPage({ params }: Props) {
    * desktop change is the lede's place in the DOM (after the grid, before Guides — it was after Other categories).
    */
   const goods = isGoodsCategory(cat.slug)
+  /** A place's chip in /c/rentals' one row, phone and computer alike. */
+  const placeChip = (d: (typeof districts)[number]) => (
+    <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, lang)} prefetch={false} />} className={STRIP_PLACE_CHIP}>
+      <PlaceName en={d.label.en} vi={d.label.vi} />
+      <span className="sr-only"> — <Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></span>
+    </Badge>
+  )
   // N8: the teaching cross-links, in the page's language (localizedHref — the `/vi` twin on a Vietnamese page).
   const teachingJobsHref = localizedHref(`/?${new URLSearchParams(TEACHING_JOBS).toString()}`, lang)
   // On eno.forum the sign-up form — like every teacher page, the "Other categories" chip to /c/teachers included — is
@@ -571,8 +579,10 @@ export default async function CategoryPage({ params }: Props) {
           drag that starts on a chip still scrolls the page (explorer-toolbar.tsx measured that trap). */}
       {/* ⚠️ EXCEPT ON /c/rentals BELOW sm, WHERE IT RIDES THE SORT STRIP (owner-approved 2026-11-14, decision 5: `rentalsAreas`
           above). The row stays from sm, and on every other category. */}
-      {districts.length > 0 && (
-        <AreaChipsRow className={rentalsAreas ? 'max-sm:hidden' : undefined}>
+      {/* ⛔ …AND FROM sm TOO, on /c/rentals (blind test of 25 Dec 2026, three of three judges; the owner's 14 Nov "rentals one control
+          row"): every one of its links opens the pinned strip instead (`deskLead`, below). */}
+      {districts.length > 0 && !rentalsAreas && (
+        <AreaChipsRow>
           <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-ink-4"><Tr text="By area:" /></span>
           {/* 2026-11-06 audit: the row opens on where the reader is, "All" (this page, in the applied look; not a link, so
               `aria-current`). It listed only the places to go, so nothing on it said what the grid below covers. A district
@@ -582,7 +592,7 @@ export default async function CategoryPage({ params }: Props) {
           <Badge size="md" aria-current="page" className={cn('shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold', PILL_ON)}><Tr text="All" /></Badge>
           {/* The map, chosen by area: right after "All", so the row still opens on where the reader is (category-map-chip.tsx).
               Under `rentalsAreas` it is in the strip instead (it is a phone chip, and there the row is not on a phone). */}
-          {!rentalsAreas && <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} />}
+          <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} />
           {/* prefetch={false}: every chip in view was a district page request on every category view — two on a phone,
               up to 41 on a desktop row (speed plan item 7, measured on production 2026-10-16). */}
           {districts.map((d) => (
@@ -612,7 +622,7 @@ export default async function CategoryPage({ params }: Props) {
       {isTeachers && (
         <div className={cn('sm:mt-2 sm:flex sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:*:mt-0', listings.length > 0 && 'max-sm:hidden')}>
           <TeacherCoverLink className="text-sm text-muted-foreground max-sm:hidden" />
-          {teacherLines}
+          {listings.length === 0 && teacherLines}
         </div>
       )}
       {/* /c/jobs (`jobLines`): the teacher's profile line, then the teacher library's hub (teacher visibility plan, 2026-10-18;
@@ -695,19 +705,18 @@ export default async function CategoryPage({ params }: Props) {
                 lead: homes ? (
                   <>
                     <CategoryFiltersLink slug={cat.slug} query={homesQuery} className={cn(PILL_BOX, PILL_REST, 'py-0 hover:no-underline')} glyphClassName="size-4.5" />
-                    <RentalPriceLinks query={homesQuery} />
+                    {/* No area chips, no `chips` row below: the prices stay here. */}
+                    {!rentalsAreas && <RentalPriceLinks query={homesQuery} />}
+                    {districts.slice(0, cityChips.length).map(placeChip)}
                   </>
                 ) : undefined,
-                deskEnd: homes ? <RentalPriceLinks query={homesQuery} /> : undefined,
+                deskEnd: homes && !rentalsAreas ? <RentalPriceLinks query={homesQuery} /> : undefined,
                 chips: rentalsAreas ? (
                   <>
                     <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} className={STRIP_MAP_CHIP} glyphClassName="size-4.5" />
-                    {districts.map((d) => (
-                      <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, lang)} prefetch={false} />} className={STRIP_PLACE_CHIP}>
-                        <PlaceName en={d.label.en} vi={d.label.vi} />
-                        <span className="sr-only"> — <Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></span>
-                      </Badge>
-                    ))}
+                    {homes && <RentalPriceLinks query={homesQuery} />}
+                    {/* Without homes there is no `lead` to hold the cities: they stay here. */}
+                    {(homes ? districts.slice(cityChips.length) : districts).map(placeChip)}
                   </>
                 ) : null,
               } : undefined}
@@ -723,7 +732,21 @@ export default async function CategoryPage({ params }: Props) {
                 subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="phone" /> : undefined,
               } : undefined}
               // ⛔ /c/jobs from sm: the cities open the strip, the order and Filters end it (owner-approved 2026-12-24, hub question 70).
-              deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="strip" /> : undefined}
+              // ⛔ …and /c/rentals' Map, cities, prices and districts, /c/teachers' places and subjects (blind test of 25 Dec 2026): one row
+              // from sm, and it stays on screen (`stayStrip`).
+              deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="strip" />
+                : rentalsAreas ? (
+                  <StripLead of="rentals">
+                    <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} className={STRIP_CHIP} />
+                    {districts.slice(0, cityChips.length).map(placeChip)}
+                    {homes && <RentalPriceLinks query={homesQuery} />}
+                    {districts.slice(cityChips.length).map(placeChip)}
+                  </StripLead>
+                )
+                : isTeachers ? <StripLead of="teachers"><TeacherChoiceLinks /></StripLead>
+                : undefined}
+              stayStrip={rentalsAreas || isTeachers}
+              phoneChips={isTeachers ? <TeacherChoiceLinks /> : undefined}
               // ⛔ A goods category's tabs pick a subcategory, the order moves into the sort select (owner, 2026-12-21, hub question 47).
               subcats={subcatTabs(cat.slug, subcatCountRows)}
               sortable={(homes?.total ?? total) > 1}
@@ -731,7 +754,7 @@ export default async function CategoryPage({ params }: Props) {
           </div>
           {/* /c/teachers on a phone: the teachers' two lines right after the grid (batch 91, above). `mt-6` collapses with
               the first line's own `mt-3`, so 24px under the grid. */}
-          {teacherLines && <div className="mt-6 sm:hidden">{teacherLines}</div>}
+          {teacherLines && <div className="mt-6">{teacherLines}</div>}
           {homes && <OtherRentalsLink n={homes.offices} href={localizedHref('/?category=rentals&subcategory=office-rental', lang)} />}
           {/* /c/jobs on a phone: centred, 24px under the list (owner-approved 2026-11-14, cook r06 jobs). */}
           {gridEndFilters && <div className={cn('mt-8', jobsPhoneHead && 'max-sm:mt-6 max-sm:flex max-sm:justify-center')}>

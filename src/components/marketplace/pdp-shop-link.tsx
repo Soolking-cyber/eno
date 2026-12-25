@@ -200,7 +200,7 @@ export function PdpShopLink({ name, avatarColor, avatarUrl, isBusiness, business
   const badge = officialPartner
     ? <PartnerBadge />
     : linkedShop ? <LinkedShopChip />
-    : linked || unrated ? null : <TrustScore score={trustScore} variant="mini" size="sm" href="/trust" className={miniSealWashClass(trustScore)} />
+    : linked || unrated ? null : <TrustScore score={trustScore} variant="mini" size="sm" named href="/trust" className={miniSealWashClass(trustScore)} />
 
   if (variant === 'band') {
     // The counsel line in the strip already says the shop is linked and unverified: the chip would say it twice.

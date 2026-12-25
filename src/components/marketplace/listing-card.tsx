@@ -34,7 +34,7 @@ import { cn } from '@/lib/utils'
 import { useLanguage } from '@/context/language-context'
 import { usePlaceText } from './place-name'
 import { cardArea, cardAreaEn, isHcmc } from '@/lib/city-short'
-import { cardTitle, cardJobType } from '@/lib/card-title'
+import { cardTitle, cardJobType, likeNewTitle } from '@/lib/card-title'
 import { conditionChoice } from '@/lib/listing-condition'
 import { CARD_APPROX, CARD_BODY, GOODS_CELL_FLOOR, CARD_META, CARD_PRICE, CARD_WAS, CARD_WAS_APPROX, GOODS_BODY, GOODS_CARD_META, GOODS_CARD_TITLE, GOODS_PRICE_ROW, GOODS_SALE_PRICE, LANE_BODY, LANE_META, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, DESK_FACTS, DESK_TITLE_OFF, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
 import { isGoodsCategory } from '@/lib/goods-surface'
@@ -313,7 +313,7 @@ function ListingCardImpl({
   // ⛔ A LINKED job only (`isPartnerBooking`): an employer's own job keeps "Lương: thỏa thuận" in body ink — <Price>
   // ignores jobMeta there too (price.tsx `jobMeta`).
   const jobMeta = listing.listingType === 'job' && listing.price === 0 && listing.isPartnerBooking !== false ? (listing.jobEmployer || null) : undefined
-  const lineTitle = cardTitle({
+  const fullTitle = cardTitle({
     title: displayTitle,
     lang,
     sellerId: listing.sellerId,
@@ -326,6 +326,8 @@ function ListingCardImpl({
     employer: jobMeta,
     storedTitle: listing.title,
   })
+  // The info line already says "Used": "… Pre-Owned Likenew" reads "…, like new" there, the seller's claim kept.
+  const lineTitle = listing.condition === 'used' ? likeNewTitle(fullTitle) : fullTitle
   // A SHORTENED line names the link (WCAG 2.5.3, above); the FULL title rides along as its description, so a
   // screen-reader user still hears the seller's whole title (commit-gate review 2026-10-04).
   const fullTitleId = useId()
@@ -1723,7 +1725,7 @@ function ListingCardImpl({
             A home lane's info line drops its own 2px on a phone: the lane body's 4px is the space above it (LANE_META, build 7). */}
         {/* The goods phone card's info line sits right under its title (GOODS_CARD_META, build 8): its price row takes the foot. */}
         <div className={isTeacher ? cn('flex items-center gap-1.5', CARD_META, 'pt-0') : wide ? cn('mt-auto flex items-center gap-1.5', CARD_META, WIDE_META) : lane ? cn('mt-auto flex items-center gap-1.5', CARD_META, LANE_META) : goods ? cn('mt-auto flex items-center gap-1.5', CARD_META, GOODS_CARD_META) : `mt-auto flex items-center gap-1.5 ${CARD_META}`}>
-          <span className={cn('min-w-0 flex-1 truncate', lane && 'max-sm:flex-initial')}>
+          <span className={cn('min-w-0 flex-1 truncate', lane && 'max-sm:flex-initial', goods && 'max-sm:flex max-sm:h-4.5 max-sm:flex-wrap')}>
             {/* condition leads the line (owner, 2026-07-23) — the fastest signal a buyer scans
                 for. Stored values are the two facet buckets 'new'/'used'; anything else shows
                 as-is, and null (services/jobs, where condition is meaningless) drops out. */}
@@ -1787,13 +1789,13 @@ function ListingCardImpl({
               // measured for (Open Runde, 12px): "Toàn thời gian · " is ≈90px, all of an employer's own job's span at 320px
               // (its trust chip shows), so the place was gone; and "Toàn thời gian · TP.HCM · 14 ngày trước" is ≈220px against
               // a 3-column card's 188px at 640, so the freshness was cut. Every other card's line is exactly as before.
-              const lead = [conditionLabel, displayLocation].filter(Boolean)
-              const brand = [listing.brandSlug ? prettyBrand(listing.brandSlug) : null, listing.model].filter(Boolean)
-              // The goods phone card's brand/model tail with its own middot (build 7 — the note at the span below).
-              const brandTail = brand.length > 0 ? ` · ${brand.join(' · ')}` : ''
+              // Goods: the ward alone, without the old name in brackets ("An Khanh (Thao Dien)"): the time then fits; the listing page keeps both.
+              const lead = [conditionLabel, isGoodsCategory(listing.category?.slug) ? displayLocation?.replace(/\s*\([^)]*\)$/u, '') : displayLocation].filter(Boolean)
+              // ⛔ No brand or model after the time (blind test of 25 Dec 2026): the title says it, and the ellipsis cut it on almost every card ("2d ago ·…").
               return (
                 <>
-                  {lead.join(' · ')}
+                  {/* The goods phone card: a time that does not fit wraps out of the one-line box whole, never "An Khanh ·…" (25 Dec 2026). */}
+                  {goods ? <span className="max-sm:max-w-full max-sm:truncate">{lead.join(' · ')}</span> : lead.join(' · ')}
                   {jobTypeText && <span className="sm:hidden">{lead.length > 0 ? ' · ' : ''}{jobTypeText}</span>}
                   {/* ⛔ …AND THE WIDE PHONE CARD SHOWS IT (owner-approved 2026-11-14, cook r06 rentals-a — it reverses "A PHONE CARD HAS
                       ROOM FOR EXACTLY TWO FACTS" there): at 366px the line has the room the 189px card did not, so it reads
@@ -1806,22 +1808,13 @@ function ListingCardImpl({
                       not fit ("Đã dùng · TP.HCM · 2 giờ trước", 190px), the span's ellipsis takes the end of the time, as it takes
                       the city tail today: never a wrap, the card keeps its one-line body. Since build 8 the "Ad" chip is on the
                       photo below sm, so the span has the line's whole 173px. */}
-                  <span className={cn('hidden sm:inline', (wide || goods) && 'max-sm:inline')}>
+                  <span className={cn('hidden sm:inline', (wide || goods) && 'max-sm:inline', goods && 'max-sm:whitespace-pre')}>
                     {/* The time is in the first paint: relative-time.tsx is what keeps a stale label on this cached page from a hydration error.
                         ⚠️ A separator belongs to the thing it separates: " · " before the time only if a lead precedes it, or a card without one
                         starts with a dangling middot, baked into the HTML for Googlebot and no-JS visitors. */}
                     {lead.length > 0 ? ' · ' : ''}
                     <PostedAgo iso={listing.postedAt} inHtml={clockInHtml} />
                     {jobTypeText ? ` · ${jobTypeText}` : ''}
-                    {goods ? (
-                      // The goods phone card's tail (above): its middot rides with it, so the time ends the line below sm.
-                      brandTail && <span className="max-sm:hidden">{brandTail}</span>
-                    ) : (
-                      <>
-                        {brand.length > 0 ? ' · ' : ''}
-                        {brand.length > 0 ? brand.join(' · ') : ''}
-                      </>
-                    )}
                   </span>
                 </>
               )

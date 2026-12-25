@@ -209,17 +209,16 @@ describe('ListingCard look="goods"', () => {
     }
   })
 
-  it('⛔ the info line carries the posted time on a phone (build 7, owner-approved 2026-11-15, cook r07 goods); the brand/model tail stays sm-only', () => {
+  it('⛔ the info line carries the posted time on a phone (build 7, owner-approved 2026-11-15, cook r07 goods); no brand/model tail follows it', () => {
     const c = card({ brandSlug: 'apple', model: 'iPhone 16' })
     const time = c.querySelector('time[data-posted-ago]')!
     const span = time.parentElement!
     // "Used · <place> · 2h ago" below sm: the time's span is inline there too (it was `hidden sm:inline` alone).
     expect(classes(span)).toEqual(expect.arrayContaining(['hidden', 'sm:inline', 'max-sm:inline']))
     expect(span.textContent!.startsWith(' · 2h ago')).toBe(true)
-    // The tail rides in its own span, out of the box tree below sm, its middot with it; from sm the line reads as before.
-    const tail = span.querySelector('span.max-sm\\:hidden')!
-    expect(tail.textContent).toBe(' · Apple · iPhone 16')
-    expect(span.textContent).toBe(' · 2h ago · Apple · iPhone 16')
+    // No brand or model after it, at any width (25 Dec 2026): the title says them.
+    expect(span.querySelector('span')).toBeNull()
+    expect(span.textContent).toBe(' · 2h ago')
     // Still ONE truncating line: no wrap, no second meta row.
     expect(classes(span.parentElement)).toEqual(expect.arrayContaining(['min-w-0', 'flex-1', 'truncate']))
   })
@@ -245,7 +244,7 @@ describe('ListingCard look="goods"', () => {
     expect(classes(span)).toEqual(expect.arrayContaining(['hidden', 'sm:inline']))
     expect(classes(span)).not.toContain('max-sm:inline')
     expect(span.querySelector('span')).toBeNull()
-    expect(span.textContent).toBe(' · 2h ago · Apple · iPhone 16')
+    expect(span.textContent).toBe(' · 2h ago')
   })
 
   it('without the look the card is the shell card, class for class', () => {

@@ -17,14 +17,15 @@ const REL = 'sponsored nofollow noopener'
 
 /**
  * The listing page's action: Buy first, Chat now second (`children`), the disclosure under both. `shop` null → the children alone,
- * exactly as before. Pinned (a phone's bottom tier): the two share one row so the tier grows by its one disclosure line only.
+ * exactly as before. Pinned (a phone's bottom tier): the two share one row so the tier grows by its one disclosure line only. Chat keeps
+ * a fixed width and Buy takes the rest, so a shop's name stays on one line (blind test 25 Dec 2026); a longer name may still wrap.
  */
 export function ShopBuyBox({ shop, listingId, pinned = false, children }: { shop: string | null; listingId: string; pinned?: boolean; children: ReactNode }) {
   const { tr } = useLanguage()
   if (!shop) return <>{children}</>
   return (
-    <div data-shop-buy="" className={cn('grid gap-2', pinned && 'max-md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] max-md:has-[[data-resume]]:grid-cols-1')}>
-      <Button asChild variant="cta" size="lg" className={cn('w-full min-h-11 whitespace-normal text-center', pinned && 'max-md:min-h-12 max-md:rounded-xl max-md:text-base')}>
+    <div data-shop-buy="" className={cn('grid gap-2', pinned && 'max-md:grid-cols-[minmax(0,1fr)_8.25rem] max-md:has-[[data-resume]]:grid-cols-1')}>
+      <Button asChild variant="cta" size="lg" className={cn('w-full min-h-11 whitespace-normal text-center', pinned && 'max-md:min-h-12 max-md:rounded-xl max-md:px-3 max-md:text-t-card max-md:font-semibold')}>
         <a href={buyPath(listingId, 'listing')} target="_blank" rel={REL} data-commission="true" onClick={handleExternalClick}>
           {tr('Buy at {shop}', 'Mua tại {shop}').replace('{shop}', shop)}
           <ArrowUpRight className="size-4" aria-hidden />
@@ -32,7 +33,7 @@ export function ShopBuyBox({ shop, listingId, pinned = false, children }: { shop
       </Button>
       <div>{children}</div>
       <p data-commission-disclosure="" className="col-span-full text-t-meta text-body max-md:text-center">
-        {tr('Ad · We may earn a commission if you buy through this link, at no extra cost to you.', 'Quảng cáo · Chúng tôi có thể nhận hoa hồng nếu bạn mua qua liên kết này, bạn không phải trả thêm.')}
+        {tr('Ad · We may earn a commission, at no extra cost to you.', 'Quảng cáo · Chúng tôi có thể nhận hoa hồng, bạn không trả thêm.')}
       </p>
     </div>
   )

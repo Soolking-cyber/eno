@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils'
 import { Badge } from './card-badges'
 import { FavoriteHeart } from './favorite-heart'
 import { PartnerBadge } from './partner-badge'
-import { Price } from './price'
+import { ApproxPay, Price } from './price'
 import { PostedAgo, useLocalized } from './listing-content'
 import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
 import type { CompactListingRowProps } from './compact-listing-row'
@@ -141,7 +141,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       onMouseEnter={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // The press belongs to what was pressed (the row's `has-[button:active]` rule): the heart or the chat press themselves.
-      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 lg:min-h-19 lg:content-center lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_14rem_16rem_2.75rem] lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3 lg:active:scale-100 lg:data-pending:scale-100 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-20 transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
+      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 lg:min-h-19 lg:content-center lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3 lg:active:scale-100 lg:data-pending:scale-100 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-20 transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
     >
       <a
         href={`/listings/${l.id}`}
@@ -166,7 +166,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
           {showEmployer && <span className="min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:col-start-1 lg:row-start-2">{employer}</span>}
           {/* The figure in the cards' form (batch 94: "80M đ / month", "8,5 triệu / tháng"); its unit always (a rate). It may wrap
               inside its tag (at <Price>'s own break), never clip. */}
-          {slot === 'pay' && <span className={PAY_TAG}>{l.jobPay ? <span data-job-pay="" className="text-sm leading-5 font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}</span> : <Price {...priceProps} className="text-sm leading-5 font-bold" />}</span>}
+          {slot === 'pay' && <span className={PAY_TAG}>{l.jobPay ? <span data-job-pay="" className="text-sm leading-5 font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}{!l.jobPay.usd && <ApproxPay lo={l.jobPay.lo} hi={l.jobPay.hi} className="ml-1.5 text-t-meta font-medium text-muted-foreground max-xl:hidden" />}</span> : <Price {...priceProps} className="text-sm leading-5 font-bold" />}</span>}
           {slot === 'words' && <span className={PAY_TAG}><Price {...priceProps} className="text-sm leading-5 font-normal text-body" /></span>}
           {chips && (
           <span className="contents lg:col-start-1 lg:row-start-3 lg:mt-1 lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">

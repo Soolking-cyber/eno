@@ -136,13 +136,13 @@ describe('/c/[category] wires both links through localizedHref, each on its own 
   describe('batch 91: /c/teachers on a phone — the teacher lines after the grid', () => {
     const at = (re: RegExp) => { const m = re.exec(page); expect(m, String(re)).not.toBeNull(); return m!.index }
     // One row from sm, the schools' cover door first (owner-approved 2026-12-25, hub question 79).
-    const above = /<div className=\{cn\('sm:mt-2 sm:flex sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:\*:mt-0', listings\.length > 0 && 'max-sm:hidden'\)\}>\s*<TeacherCoverLink className="text-sm text-muted-foreground max-sm:hidden" \/>\s*\{teacherLines\}\s*<\/div>/
-    const after = /\{teacherLines && <div className="mt-6 sm:hidden">\{teacherLines\}<\/div>\}/
-    it('above the grid from sm (hidden below it) — and unchanged, at every width, with no grid', () => {
+    const above = /<div className=\{cn\('sm:mt-2 sm:flex sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:\*:mt-0', listings\.length > 0 && 'max-sm:hidden'\)\}>\s*<TeacherCoverLink className="text-sm text-muted-foreground max-sm:hidden" \/>\s*\{listings\.length === 0 && teacherLines\}\s*<\/div>/
+    const after = /\{teacherLines && <div className="mt-6">\{teacherLines\}<\/div>\}/
+    it('above the row only on an empty page: over a grid they follow it at every width (25 Dec 2026)', () => {
       expect(at(above)).toBeLessThan(at(/<div aria-hidden className="mt-4 border-t border-border sm:mt-5" \/>/))
-      expect(page.match(/\{teacherLines\}/g)).toHaveLength(2)
+      expect(page.match(/\{teacherLines\}/g)).toHaveLength(1)
     })
-    it('after the grid below sm only: in the non-empty branch, right after the grid block, before anything else under it', () => {
+    it('after the grid, at every width: in the non-empty branch, right after the grid block, before anything else under it', () => {
       const grid = at(/<CategoryListings\b/)
       const branch = at(/\{listings\.length > 0 \? \(/)
       const empty = at(/<EmptyState\b/)
@@ -459,7 +459,7 @@ describe('cook r06 jobs: /c/jobs on a phone — the question lines after the lis
   })
   it('over a grid the city row is gone: its phone copy rides the heading line, and from sm it opens the sort strip (owner-approved 2026-12-24, hub question 70)', () => {
     expect(page).toContain('{jobCities.length > 1 && !jobsPhoneHead && <JobCityChips cities={jobCities} total={total} />}')
-    expect(page).toContain('deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="strip" /> : undefined}')
+    expect(page).toContain('deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="strip" />\n')
     expect(page).toContain('subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="phone" /> : undefined,')
     expect(page).toContain("end: <CategoryFiltersLink slug={cat.slug} query={homesQuery} iconOnly className={cn(PILL_BOX, PILL_REST, 'size-11 justify-center p-0 hover:no-underline')} glyphClassName=\"size-5\" />,")
   })

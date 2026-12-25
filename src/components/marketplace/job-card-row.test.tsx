@@ -33,6 +33,7 @@ vi.mock('@/context/auth-context', () => ({ useAuth: () => ({ user: null, loading
 vi.mock('./partner-badge', () => ({ PartnerBadge: () => <span data-partner-chip="" /> }))
 vi.mock('./favorite-heart', () => ({ FavoriteHeart: ({ className }: { className?: string }) => <button type="button" aria-pressed="false" aria-label="Save listing" data-heart="" className={className} /> }))
 vi.mock('./price', () => ({
+  ApproxPay: ({ lo, hi }: { lo: number; hi?: number }) => <span aria-hidden data-approx-pay={`${lo}-${hi ?? ''}`} />,
   Price: ({ price, linked, className }: { price: number; linked?: boolean; className?: string }) => (
     <span data-price="" data-linked={String(linked)} className={className}>{price > 0 ? `${price} đ / month` : linked === false ? 'Negotiable' : 'Salary: see details'}</span>
   ),

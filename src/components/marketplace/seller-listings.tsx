@@ -88,9 +88,10 @@ const FILLED_PILL_OPEN = 'max-sm:data-popup-open:border-transparent max-sm:data-
  * grid it says so (`data-stuck`, `useStuck` — a colour, never a box): the strip's hairline, transparent while it sits in place
  * (SellerListings `sortStrip`), shows (`group/pin`).
  */
-function PinnedStrip({ children, stayPinned = false, className, mapFloatAfter }: {
+function PinnedStrip({ children, stayPinned = false, stayAll = false, className, mapFloatAfter }: {
   children: React.ReactNode
   stayPinned?: boolean
+  stayAll?: boolean
   /** `max-sm:hidden` under `phoneHead`. */
   className?: string
   /** /c/rentals' list header: past it, the Map link in this strip floats (the note above). */
@@ -111,7 +112,7 @@ function PinnedStrip({ children, stayPinned = false, className, mapFloatAfter }:
       className={cn(
         'sticky z-30 bg-background transition-[top] duration-[var(--duration-sticky,250ms)] ease-out motion-reduce:transition-none',
         headerHidden
-          ? cn('top-[-9rem] focus-within:top-[max(env(safe-area-inset-top),var(--safe-area-inset-top,0px))]', stayPinned && 'max-sm:top-[max(env(safe-area-inset-top),var(--safe-area-inset-top,0px))]')
+          ? stayAll ? 'top-[max(env(safe-area-inset-top),var(--safe-area-inset-top,0px))]' : cn('top-[-9rem] focus-within:top-[max(env(safe-area-inset-top),var(--safe-area-inset-top,0px))]', stayPinned && 'max-sm:top-[max(env(safe-area-inset-top),var(--safe-area-inset-top,0px))]')
           : 'top-[calc(max(env(safe-area-inset-top),var(--safe-area-inset-top,0px))+3.5rem)]',
         '-mx-3 px-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8',
         mapFloatAfter && MAP_FLOAT_HOST,
@@ -139,6 +140,8 @@ export function SellerListings({
   phoneWide = false,
   phoneHead,
   deskLead,
+  stayStrip = false,
+  phoneChips,
   look,
   quietCount = false,
   ownShop = false,
@@ -245,6 +248,10 @@ export function SellerListings({
    * Below sm nothing changes (/c/jobs draws `phoneHead` there).
    */
   deskLead?: ReactNode
+  /** The pinned strip stays on screen at EVERY width while the header is away (/c/rentals and /c/teachers, 25 Dec 2026). */
+  stayStrip?: boolean
+  /** A phone's quick choices after Filters, the row one swipe as a goods category's (/c/teachers, 25 Dec 2026). */
+  phoneChips?: ReactNode
   /** The order `listings` is already in, so the strip opens on the truth. */
   initialSort?: SortKey
   /**
@@ -674,7 +681,7 @@ export function SellerListings({
    */
   // `subcats` (hub question 47): the row is controls only, so the count is read to a screen reader there, not printed.
   const phoneNote = serverMode && !loadError && (
-    <p className={cn('ml-auto min-w-0 truncate sm:hidden', goods ? 'text-t-meta text-muted-foreground' : PHONE_COUNT_TYPE, subcatTabs && 'max-sm:sr-only')} aria-live="polite">
+    <p className={cn('ml-auto min-w-0 truncate sm:hidden', goods ? 'text-t-meta text-muted-foreground' : PHONE_COUNT_TYPE, (subcatTabs || phoneChips != null) && 'max-sm:sr-only')} aria-live="polite">
       {phoneCountText(tr, grouped, { awaiting: awaitingFirstRows, shown: shown.length, total: resultTotal })}
     </p>
   )
@@ -705,8 +712,8 @@ export function SellerListings({
       className={cn(
         'flex items-center border-b border-border data-horizontal:flex-row max-sm:py-1',
         // `subcats`: one swipe row on a phone too (the chips after Filters), bled to the screen edges as the rentals row is.
-        subcatTabs && 'max-sm:-mx-3 max-sm:px-3',
-        phoneOneRow || subcatTabs ? 'scrollbar-none max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain' : 'max-sm:flex-wrap max-sm:gap-y-1',
+        (subcatTabs || phoneChips != null) && 'max-sm:-mx-3 max-sm:px-3 max-sm:gap-x-2',
+        phoneOneRow || subcatTabs || phoneChips != null ? 'scrollbar-none max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain' : 'max-sm:flex-wrap max-sm:gap-y-1',
         // ⛔ THE RENTALS ROW BLEEDS TO THE SCREEN EDGES, ITS HAIRLINE WITH IT (owner-approved 2026-11-14, cook r06 rentals-a — it
         // reverses, there, "THE HAIRLINE SITS ON THE CONTENT BOX" below): the chips slide out under the screen's edge like the
         // header's full-bleed hairline, not under an invisible gutter, and 8px above and below give the 36px chips air and their
@@ -781,6 +788,7 @@ export function SellerListings({
       {/* `phoneOneRow`: the page's Map and district chips after Filters, phones only (from sm the page's own "By area" row
           carries them). DOM order = visual order: pill → (tabs, sm up) → Filters → Map → districts. */}
       {phoneOneRow?.chips != null && <div className="flex shrink-0 items-center gap-2 sm:hidden">{phoneOneRow.chips}</div>}
+      {phoneChips != null && <div className="flex shrink-0 items-center gap-2 sm:hidden">{phoneChips}</div>}
       {/* `subcats` (hub question 47): the subcategories after Filters, phones only (from sm they are the tabs). A pressed chip
           is the one shown; pressing it again is All. `pill-rest` takes the pinned strip's filled grey at rest (globals.css). */}
       {subcatTabs && (
@@ -874,7 +882,7 @@ export function SellerListings({
       {/* `mapFloatAfter` (build 8, PinnedStrip's note): /c/rentals' phone row floats its Map link once the list header below has
           scrolled past the top — only with that header, and only on the wide one-row page that draws it. */}
       {/* A goods category's row stays pinned too (build 8); every pinned row is filled (PinnedStrip, 2026-11-16). */}
-      {sortable && (pinStrip ? <PinnedStrip stayPinned={(phoneWide && oneRow) || goods} mapFloatAfter={phoneWide && oneRow ? listHeadRef : undefined} className={phoneHead ? 'max-sm:hidden' : undefined}>{sortStrip}</PinnedStrip> : phoneHead ? <div className="max-sm:hidden">{sortStrip}</div> : sortStrip)}
+      {sortable && (pinStrip ? <PinnedStrip stayAll={stayStrip} stayPinned={(phoneWide && oneRow) || goods} mapFloatAfter={phoneWide && oneRow ? listHeadRef : undefined} className={phoneHead ? 'max-sm:hidden' : undefined}>{sortStrip}</PinnedStrip> : phoneHead ? <div className="max-sm:hidden">{sortStrip}</div> : sortStrip)}
       {/* The list-head MARKER on the wide one-row page (build 8): an empty box right under the row on a phone, which the pinned
           strip watches to float its Map link once the page's head is past the top. It held /c/rentals' free-check line until the
           renters' availability check was removed (2026-11-25); empty, its margins collapse into the strip's 16px, so the grid

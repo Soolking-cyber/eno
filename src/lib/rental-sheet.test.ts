@@ -190,7 +190,9 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
   // ⛔ The ink facts line (owner-approved 2026-12-20, the 10/10 hub's question 44): bedrooms (where the quiet line held them), then
   // the stored bathrooms, area and furnishing, then the rest of the quiet line — never its "Posted … ago".
   it('the sheet\'s facts line: bedroom fact, stored bathrooms · area · furnishing, then the rest of the quiet line — no date', () => {
-    expect(PAGE).toContain("const sheetLine = [\n    ...sheetQuiet.filter((f) => f.key === 'bedrooms'),\n    ...sheetHomeFacts,\n    ...sheetQuiet.filter((f) => f.key !== 'bedrooms' && f.key !== 'posted'),\n  ]")
+    expect(PAGE).toContain("const sheetLine = [\n    ...sheetQuiet.filter((f) => f.key === 'bedrooms'),\n    ...sheetHomeFacts,\n")
+    // A free-text condition and the view count leave a line that already holds two of the home's facts (25 Dec 2026).
+    expect(PAGE).toContain("...sheetQuiet.filter((f) => f.key !== 'bedrooms' && f.key !== 'posted' && !(sheetHomeFacts.length > 1 && (f.key === 'condition' || f.key === 'views'))),\n  ]")
     const home = PAGE.slice(PAGE.indexOf('const sheetHomeFacts'), PAGE.indexOf('const sheetLine = ['))
     expect(home).toContain('if (rentalSheet && factsLine && factsApply) {')
     const at = (k: string) => home.indexOf(`key: '${k}'`)
@@ -203,7 +205,7 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
     expect(home).toContain('<FacetValue facet={furnishingFacet} value={furnishing} pageLang={pageVariant} />')
     expect(home).not.toMatch(/listing\.title|h1Text/)
     // The md+ facts line still prints "Posted" (the same `facts`); only the phone's sheet line leaves it out.
-    expect(PAGE).toContain("if (showPosted) facts.push({ key: 'posted', node: <><Tr text=\"Posted\" /> <PostedAgo iso={listing.postedAt} /></> })")
+    expect(PAGE).toContain("if (showPosted) facts.push({ key: 'posted', node: <><span className={goodsSheet ? 'max-md:sr-only' : undefined}><Tr text=\"Posted\" /> </span><PostedAgo iso={listing.postedAt} /></> })")
     // One box per fact and its dot (the goods sheet's rule); the seller's free-text condition stays loose.
     expect(PAGE).toContain(": <Fragment key={f.key}><span className={SHEET_FACT}>{f.node}{dot}</span>{dot ? ' ' : null}</Fragment>")
   })

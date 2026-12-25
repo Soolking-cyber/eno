@@ -135,9 +135,11 @@ describe('the page: the phone heading line, the gates, the strip', () => {
     expect(page).toContain('const districts = [...cityChips, ...byAreaChips(chips, DISTRICT_CHIPS)]')
   })
 
-  it('below sm on rentals the "By area" row, its Map chip and the masthead hairline stand down; from sm they stay', () => {
-    expect(page).toContain("<AreaChipsRow className={rentalsAreas ? 'max-sm:hidden' : undefined}>")
-    expect(page).toContain('{!rentalsAreas && <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} />}')
+  it('on rentals the "By area" row stands down at every width: its Map and every place open the one pinned strip (25 Dec 2026)', () => {
+    expect(page).toContain('{districts.length > 0 && !rentalsAreas && (')
+    // The same links, all of them, in the strip from sm: the cities, the prices, then the districts.
+    const lead = page.slice(at(page, 'deskLead={'), at(page, 'stayStrip={rentalsAreas || isTeachers}'))
+    expect(lead).toMatch(/<CategoryMapChip [^>]*className=\{STRIP_CHIP\} \/>\s*\{districts\.slice\(0, cityChips\.length\)\.map\(placeChip\)\}\s*\{homes && <RentalPriceLinks query=\{homesQuery\} \/>\}\s*\{districts\.slice\(cityChips\.length\)\.map\(placeChip\)\}/)
     expect(page).toContain(
       // …and on /c/jobs over a grid (owner-approved 2026-11-14, cook r06 jobs: its heading line opens the list on a phone), and on
       // every goods category (owner-approved 2026-11-14, cook r06 goods: the wrapping H1 opens the list there).
@@ -159,16 +161,17 @@ describe('the page: the phone heading line, the gates, the strip', () => {
     expect(block).toMatch(/chips: rentalsAreas \? \(/)
     // ⛔ Build 8 (owner-approved 2026-11-15, cook r08 rentals): the Map chip also carries the float look (map-float.ts MAP_FLOAT).
     expect(block).toContain('<CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} className={STRIP_MAP_CHIP} glyphClassName="size-4.5" />')
-    expect(block).toContain('{districts.map((d) => (')
-    expect(block).toContain('<Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, lang)} prefetch={false} />} className={STRIP_PLACE_CHIP}>')
+    // Phone: the cities follow Filters, then the prices, then the districts — every place, once.
+    expect(block).toMatch(/lead: homes \? \([^]*?\{districts\.slice\(0, cityChips\.length\)\.map\(placeChip\)\}[^]*?chips: rentalsAreas \? \([^]*?<RentalPriceLinks[^]*?\{\(homes \? districts\.slice\(cityChips\.length\) : districts\)\.map\(placeChip\)\}/)
+    expect(page).toContain('<Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, lang)} prefetch={false} />} className={STRIP_PLACE_CHIP}>')
     // `relative` contains the chip's sr-only category inside the scroller (Seobility crawl 7 anchor fix).
     expect(page).toContain("const STRIP_PLACE_CHIP = cn(STRIP_CHIP, 'relative')")
-    expect(block).toContain('<PlaceName en={d.label.en} vi={d.label.vi} />')
+    expect(page).toContain('<PlaceName en={d.label.en} vi={d.label.vi} />')
     // (/c/jobs' `phoneHead` sits between `phoneWide` and `sortable` since 2026-11-14, owner-approved, cook r06 jobs.)
     // (The free-check line that followed as the list's own header, `listHead`, went with the availability check, 2026-11-25.)
     // (/c/jobs' `deskLead` follows `phoneHead` since 2026-12-24, hub question 70.)
     // (A goods category's `subcats` follows them since 2026-12-21, owner, hub question 47.)
-    expect(block).toMatch(/\) : null,\s*\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*phoneWide=\{cat\.slug === 'rentals'\}\s*(?:\/\/[^\n]*\n\s*)*phoneHead=\{jobsPhoneHead \? \{[^]*?\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*deskLead=\{[^\n]*\}\s*(?:\/\/[^\n]*\n\s*)*subcats=\{subcatTabs\(cat\.slug, subcatCountRows\)\}\s*$/)
+    expect(block).toMatch(/\) : null,\s*\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*phoneWide=\{cat\.slug === 'rentals'\}\s*(?:\/\/[^\n]*\n\s*)*phoneHead=\{jobsPhoneHead \? \{[^]*?\} : undefined\}\s*(?:\/\/[^\n]*\n\s*)*deskLead=\{[^]*?: undefined\}\s*stayStrip=\{rentalsAreas \|\| isTeachers\}\s*phoneChips=\{isTeachers \? <TeacherChoiceLinks \/> : undefined\}\s*(?:\/\/[^\n]*\n\s*)*subcats=\{subcatTabs\(cat\.slug, subcatCountRows\)\}\s*$/)
     expect(page).not.toMatch(/<CategoryLedeLinks |listHead/)
     // The strip chip is the browse chip with Filters' resting look (one chip style, owner 2026-10-18).
     expect(page).toContain("const STRIP_CHIP = cn(PILL_BOX, PILL_REST, 'gap-1.5 py-0 hover:bg-accent hover:text-accent-foreground')")

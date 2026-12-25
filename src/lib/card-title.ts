@@ -127,6 +127,14 @@ function repeatsInfoLine(tag: string, condition: string | null | undefined, loca
 const nameWords = (s: string) => fold(s).match(/[\p{L}\p{N}]{2,}/gu) ?? []
 const words = (s: string) => s.trim().split(/\s+/u).filter(Boolean).length
 
+/**
+ * A used phone shop's "iPhone 15 128GB Pre-Owned Likenew" as "iPhone 15 128GB, like new", on a card whose info line says "Used"
+ * (listing-card.tsx). ⛔ Only this exact pair at the very end: "like new" is the seller's claim, so it stays (the note at USED_TAGS).
+ */
+export function likeNewTitle(title: string): string {
+  return title.replace(/([\p{L}\p{N})+])\s+(?:\(pre-?owned like ?new\)|(?:[-–]\s*)?pre-?owned like ?new)$/iu, '$1, like new')
+}
+
 export type CardTitleInput = {
   title: string
   lang: string

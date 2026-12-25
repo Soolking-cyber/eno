@@ -86,7 +86,7 @@ describe('batch 89 — the facts line', () => {
 
   it('"Posted <ago>" is the LAST fact (freshness kept), after the social proof', () => {
     expect(PUSHES[PUSHES.length - 1]).toBe('posted')
-    expect(BUILD).toContain("if (showPosted) facts.push({ key: 'posted', node: <><Tr text=\"Posted\" /> <PostedAgo iso={listing.postedAt} /></> })")
+    expect(BUILD).toContain("if (showPosted) facts.push({ key: 'posted', node: <><span className={goodsSheet ? 'max-md:sr-only' : undefined}><Tr text=\"Posted\" /> </span><PostedAgo iso={listing.postedAt} /></> })")
     expect(BUILD).toContain('if (listing.savedCount >= 3)')
     expect(BUILD).toContain('if (listing.views >= 20)')
     // Behind showProof itself, as the old socialProof element was (codex, 2026-11-13).

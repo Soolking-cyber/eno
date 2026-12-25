@@ -17,7 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton'
  */
 export function JobCardRowSkeleton() {
   return (
-    <div className="relative rounded-2xl border border-line-strong py-4 pl-4 pr-1 md:pl-20 lg:grid lg:min-h-19 lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_14rem_16rem_2.75rem] lg:items-center lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3">
+    <div className="relative rounded-2xl border border-line-strong py-4 pl-4 pr-1 md:pl-20 lg:grid lg:min-h-19 lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:items-center lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3">
       {/* the employer's tile, from md (job-card-row.tsx EmployerTile) */}
       <Skeleton className="absolute left-4 top-4 size-12 rounded-xl max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
       <div className="pr-12">

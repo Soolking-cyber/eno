@@ -103,9 +103,42 @@ export type RichTextGroup =
   | { kind: 'ck'; items: (readonly [mark: string, text: string])[] }
   | { kind: 'dl'; rows: RichTextFactRow[] }
 
+/** A drawn rule ("--------", "=====", "* * *", "……"): a paragraph break, never words. */
+const RULE_LINE = /^[-–—_=~*•·.…\s]{3,}$/u
+/** Small squares and diamonds: sellers type them as bullets. */
+const SQUARE = '[▪▫◻◼◽◾🔹🔸🔷🔶]\\uFE0F?'
+/** Pure ornament, dropped only where it OPENS a line of words ("5🌟", "Spice 🔥🔥" are words). */
+const ORNAMENT = '[✨💫🎉🎊💥🌸🌺🌼🌷💐]\\uFE0F?'
+const LEAD = `(?:${SQUARE}|${ORNAMENT})`
+const LED = new RegExp(`^(\\s*(?:#{1,6}\\s+|[*\\-•]\\s+)?(?:\\*\\*)?)\\s*(?:${LEAD}\\s*)+(?=\\S)`, 'u')
+const SQUARES = new RegExp(`\\s*(?:${SQUARE}\\s*)+`, 'gu')
+const FRAMED = /^\s*(?:#{1,6}\s|[*\-•]\s|\*\*)/u
+const CLOSING = new RegExp(`\\s*(?:${SQUARE}\\s*)+(\\*\\*)?\\s*$`, 'u')
+
+/**
+ * A SELLER'S DECORATION, READ AS STRUCTURE (blind test, 25 Dec 2026: every judge named the stray grey squares, the emoji and the
+ * dashed line on a rental's description). One parse for both readers (the header): the job-text screen judges exactly the words shown.
+ * ⛔ A SHORT LIST, NEVER "EVERY EMOJI": "❌ Pets" and "🚫 Smoking" without their mark say the opposite, "4⭐" and "🛏 2" lose their
+ * meaning (review, 25 Dec 2026). What is not listed above stays as typed: pointers, pins and houses too ("👉🏻", "📍: Thao Dien", "Airport ➡ D1").
+ */
+function plainMarks(lines: string[]): string[] {
+  if (!lines.some((l) => /[▪▫◻◼◽◾]|\p{Extended_Pictographic}/u.test(l))) return lines
+  // "Area 70 m² ▪ 2 bedrooms ▪ Gym": two or more squares in a line are its bullets.
+  // Squares AROUND a heading, a list item or a bold line only frame it: the closing ones go, the line stays whole.
+  const split = lines.flatMap((l) => FRAMED.test(l) ? [l.replace(CLOSING, '$1')] : (l.match(SQUARES)?.length ?? 0) > 1 ? l.replace(SQUARES, '\n▪ ').split('\n').filter((x) => !/^\s*▪?\s*$/u.test(x)) : [l])
+  const led = split.map((l) => LED.test(l) && /\p{L}/u.test(l))
+  return split.map((l, i) => {
+    if (!led[i]) return l
+    const [, open] = l.match(LED)!
+    // Lines led by a mark, one after another, are a list: without their marks they would run together as one paragraph.
+    const list = open.trim() === '' || open.trim() === '**' ? led[i - 1] || led[i + 1] || new RegExp(`^\\s*${SQUARE}`, 'u').test(l) : false
+    return (list ? '- ' : '') + l.replace(LED, '$1').replace(/[ \t]{2,}/g, ' ').trimEnd()
+  })
+}
+
 /** The text as the elements formatRichText renders, in order. */
 export function richTextGroups(text: string): RichTextGroup[] {
-  const lines = text.replace(/\r\n?/g, '\n').split('\n')
+  const lines = plainMarks(text.replace(/\r\n?/g, '\n').split('\n'))
   const out: RichTextGroup[] = []
   let para: string[] = [], ul: string[] = [], ol: string[] = [], ck: [string, string][] = [], kv: [string, string][] = []
   const flushPara = () => { if (para.length) { out.push({ kind: 'p', text: para.join(' ') }); para = [] } }
@@ -124,7 +157,7 @@ export function richTextGroups(text: string): RichTextGroup[] {
   const flushAll = () => { flushKv(); flushPara(); flushUl(); flushOl(); flushCk() }
   for (const raw of lines) {
     const line = raw.trim()
-    if (line === '') { flushAll(); continue }
+    if (line === '' || RULE_LINE.test(line)) { flushAll(); continue }
     const heading = line.match(/^#{1,6}\s+(.+)/)
     if (heading) { flushAll(); out.push({ kind: 'h', text: heading[1] }); continue }
     /**

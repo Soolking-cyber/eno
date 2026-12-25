@@ -592,3 +592,17 @@ export function Price({ price, currency, priceUnit, compact = false, compactAbov
     </span>
   )
 }
+
+/**
+ * The "≈ $950–1,064" after a job's stated đồng pay (job-card-row.tsx), by <Price>'s own rate rule: both ends of a range, always marked
+ * "≈", never without a sane rate, and never on a pay stated in dollars. aria-hidden, as <Price>'s estimate is.
+ */
+export function ApproxPay({ lo, hi, className }: { lo: number; hi?: number; className?: string }) {
+  const { lang } = useLanguage()
+  const { currency: displayCur, rates } = useCurrency()
+  const est = approxCurrency(displayCur, rates)
+  if (!est || lo * est.rate < 0.5) return null
+  const money = (v: number) => formatMoney(v, est.code, rates, moneyLocale(lang))
+  const from = money(lo), to = hi && hi > lo ? money(hi) : null
+  return <span aria-hidden data-approx-pay="" className={cn('whitespace-nowrap', className)}>≈ {to && to !== from ? `${from}–${to.replace(/^\$/, '')}` : from}</span>
+}
