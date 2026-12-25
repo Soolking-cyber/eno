@@ -12,6 +12,9 @@
  * descriptions and full logos"), the first one in HÀ NỘI: six shops, Honda and VinFast scooters by the day or month, and a
  * rent-to-own plan. Its section below; its listings are pinned at its Old Quarter shop.
  *
+ * …and DUNG MOTORBIKES (owner, 2026-12-25: "onboard one more partner https://dungmotorbikes.com/"), a District 4 mechanic's
+ * shop renting by the day and the month, with one-way returns. Its section below.
+ *
  * Pure — the I/O is scripts/import-moto-partners.ts.
  *
  * ⛔ EVERY PRICE AND TERM IS THE SHOP'S OWN, READ OFF ITS SITE ON 2026-11-22 (research kept in
@@ -45,7 +48,7 @@ import { usdToVnd } from './honeycomb-listing'
 import { listingMoneyFor } from './taxonomy'
 import { formatMoneyFull } from './vnd'
 
-export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre' | 'himoto'
+export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre' | 'himoto' | 'dungmotorbikes'
 type Lang = 'en' | 'vi'
 
 const READ_EN = '22 November 2026'
@@ -562,6 +565,104 @@ export function himotoResearchProblem(r: HimotoResearch | undefined): string | n
   return null
 }
 
+// ── DUNG MOTORBIKES ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const DUNG_READ_EN = '25 December 2026'
+const DUNG_READ_VI = '25/12/2026'
+
+export type DungBike = {
+  /** The bike page's slug (dungmotorbikes.com/bike/<slug>/) = its research and photo folder; externalId `dungmotorbikes:<slug>`. */
+  slug: string
+  name: string
+  gears: 'automatic' | 'semi' | 'manual'
+  cc: number
+  /** US dollars, off the bike's own page; the month is null where the page prints none. */
+  dayUsd: number
+  monthUsd: number | null
+  /** The page prints that month as "Monthly rental (travel)": the listing says so, never as a plain city month. */
+  monthTravel?: true
+  /** The bike pages this listing stands for, when it is more than its own slug. */
+  pages?: readonly string[]
+}
+
+/**
+ * Cheapest first. Each price is the bike's OWN page's: the "related bikes" tiles still show older ones (Wave 7 against 6 on its
+ * page, Nouvo 9 against 7). ⛔ LEFT OUT, fewer than the 3 photos a rental needs: Detech Win (2), CB500X (2), Yamaha FZ (1).
+ * The Wave RSX, the older Wave and the Blade have 1 to 2 photos each and ONE price, so they are one listing.
+ */
+export const DUNG_BIKES: readonly DungBike[] = [
+  { slug: 'honda-wave-110cc-2023', name: 'Honda Wave 110', gears: 'semi', cc: 110, dayUsd: 6, monthUsd: 150, monthTravel: true },
+  { slug: 'wave-rsx-blade-110', name: 'Honda Wave RSX, Wave or Blade 110', gears: 'semi', cc: 110, dayUsd: 6, monthUsd: 150, monthTravel: true, pages: ['honda-wave-rsx-110', 'honda-wave-110cc', 'honda-blade-110cc'] },
+  { slug: 'white-black-kymco-candy-50cc-scooter-2023-2026', name: 'Kymco Candy 50 (2023-2026)', gears: 'automatic', cc: 50, dayUsd: 7, monthUsd: null },
+  { slug: 'yamaha-nouvo-5-sx-135cc-fi', name: 'Yamaha Nouvo 5 SX 135', gears: 'automatic', cc: 135, dayUsd: 7, monthUsd: 150, monthTravel: true },
+  { slug: 'honda-future-125cc', name: 'Honda Future 125', gears: 'semi', cc: 125, dayUsd: 7, monthUsd: 181, monthTravel: true },
+  { slug: 'suzuki-gd-110cc', name: 'Suzuki GD 110', gears: 'manual', cc: 110, dayUsd: 8, monthUsd: 180 },
+  { slug: 'honda-airblade-110cc', name: 'Honda Air Blade 110', gears: 'automatic', cc: 110, dayUsd: 9, monthUsd: 180, monthTravel: true },
+  { slug: 'honda-winner-150cc-2020-model', name: 'Honda Winner 150 (2020)', gears: 'manual', cc: 150, dayUsd: 9, monthUsd: 200, monthTravel: true },
+  { slug: 'honda-pcx-125cc-automatic', name: 'Honda PCX 125', gears: 'automatic', cc: 125, dayUsd: 9, monthUsd: 250 },
+  { slug: 'yamaha-nvx-155cc', name: 'Yamaha NVX 155', gears: 'automatic', cc: 155, dayUsd: 9, monthUsd: 250 },
+  { slug: 'honda-vario-150cc', name: 'Honda Vario 150', gears: 'automatic', cc: 150, dayUsd: 10, monthUsd: 250, monthTravel: true },
+  { slug: 'honda-xr-150cc-2018-2019', name: 'Honda XR 150 (2018-2023)', gears: 'manual', cc: 150, dayUsd: 13, monthUsd: 300, monthTravel: true },
+  { slug: 'honda-cb150x-2024', name: 'Honda CB150X (2025)', gears: 'manual', cc: 150, dayUsd: 20, monthUsd: 450 },
+  { slug: 'honda-cb300r-2', name: 'Honda CB300R', gears: 'manual', cc: 300, dayUsd: 28, monthUsd: 600 },
+]
+
+export function dungTitle(b: DungBike, lang: Lang): string {
+  return lang === 'en' ? `${b.name} motorbike rental` : `Cho thuê xe máy ${b.name.replace(' or ', ' hoặc ')}`
+}
+
+function dungGears(b: DungBike, lang: Lang): string {
+  if (b.gears === 'automatic') return lang === 'en' ? 'automatic' : 'xe tay ga'
+  if (b.gears === 'semi') return lang === 'en' ? 'semi-automatic (gears, no clutch lever)' : 'xe số, không có tay côn'
+  return lang === 'en' ? 'manual, with a clutch' : 'xe côn tay'
+}
+
+export function dungDescription(b: DungBike, fx: Fx, lang: Lang): string {
+  const en = lang === 'en'
+  const name = en ? b.name : b.name.replace(' or ', ' hoặc ')
+  return [
+    en ? `${name} for rent from Dung Motorbikes, a mechanic's shop in District 4, Ho Chi Minh City, near the centre of District 1. ${b.cc} cc, ${dungGears(b, 'en')}. Message the shop here on eno with your dates to check the bike and book.`
+      : `Cho thuê ${name} tại Dung Motorbikes, cửa hàng kiêm xưởng sửa xe ở Quận 4, TP. Hồ Chí Minh, gần trung tâm Quận 1. Xe ${b.cc} cc, ${dungGears(b, 'vi')}. Nhắn tin cho cửa hàng ngay trên eno kèm ngày thuê để hỏi xe và đặt xe.`,
+    section(en ? 'Price' : 'Giá thuê', bullets([
+      en ? `One day: ${fromUsd(b.dayUsd, fx, 'en')}.` : `Một ngày: ${fromUsd(b.dayUsd, fx, 'vi')}.`,
+      ...(b.monthUsd ? [b.monthTravel
+        ? (en ? `One month: ${fromUsd(b.monthUsd, fx, 'en')}, the shop's rate for travelling. Ask for its rate if you stay in the city.` : `Một tháng: ${fromUsd(b.monthUsd, fx, 'vi')}, giá cửa hàng ghi cho khách đi du lịch. Nếu chỉ đi trong thành phố, hãy hỏi giá riêng.`)
+        : (en ? `One month: ${fromUsd(b.monthUsd, fx, 'en')}.` : `Một tháng: ${fromUsd(b.monthUsd, fx, 'vi')}.`)] : []),
+      ...(b.pages ? [en ? 'All three models are the same price. Tell the shop which one you want.' : 'Cả ba mẫu cùng một giá. Hãy cho cửa hàng biết bạn muốn mẫu nào.'] : []),
+      en ? 'A deposit applies: ask the shop how much it is and what it holds.' : 'Có đặt cọc: hỏi cửa hàng cọc bao nhiêu và giữ những gì.',
+      fxLine(fx, lang),
+    ])),
+    section(en ? 'From the shop' : 'Cửa hàng cho biết', bullets([
+      en ? 'One-way rental: pick up in Ho Chi Minh City and return in Nha Trang, Da Nang, Hoi An, Hue or Hanoi. Ask what it costs for your route.'
+        : 'Thuê một chiều: nhận xe ở TP. Hồ Chí Minh, trả xe ở Nha Trang, Đà Nẵng, Hội An, Huế hoặc Hà Nội. Hỏi phí theo lộ trình của bạn.',
+      en ? 'Bikes are serviced before each rental and every 1,500 km.' : 'Xe được bảo dưỡng trước mỗi lần cho thuê và sau mỗi 1.500 km.',
+      en ? 'Breakdown warranty during the rental. Ask what it covers.' : 'Có bảo hành khi xe hỏng trong thời gian thuê. Hỏi cửa hàng phạm vi bảo hành.',
+    ])),
+    section(en ? 'To ride it' : 'Điều kiện lái xe', bullets([
+      b.cc <= 50
+        ? (en ? 'The shop says a 50 cc scooter can be ridden without a driving licence.' : 'Cửa hàng cho biết xe 50 cc không cần bằng lái.')
+        : licenceLine(b.cc > 125 ? 'A' : 'A1', lang),
+    ])),
+    en ? `Prices and terms as Dung Motorbikes publishes them, read ${DUNG_READ_EN}.` : `Giá và điều kiện theo Dung Motorbikes công bố, cập nhật ${DUNG_READ_VI}.`,
+  ].join('\n\n')
+}
+
+/** What data.json says a bike page charges. */
+export type DungResearch = { bikes?: { slug: string; dayUsd: number; monthUsd: number | null; monthTravel?: boolean }[] }
+
+/** Every price a listing prints against every page it stands for, or the run stops. */
+export function dungResearchProblem(r: DungResearch | undefined): string | null {
+  for (const b of DUNG_BIKES) {
+    for (const slug of b.pages ?? [b.slug]) {
+      const found = r?.bikes?.find((x) => x.slug === slug)
+      if (!found) return `dungmotorbikes: ${slug} is not in the research file`
+      if (found.dayUsd !== b.dayUsd || found.monthUsd !== b.monthUsd) return `dungmotorbikes: the research says ${found.dayUsd} USD a day and ${found.monthUsd} a month for ${slug}, this module says ${b.dayUsd} and ${b.monthUsd}`
+      if (!!found.monthTravel !== !!b.monthTravel) return `dungmotorbikes: ${slug}'s month is ${found.monthTravel ? '' : 'not '}a travel rate in the research`
+    }
+  }
+  return null
+}
+
 // ── THE PARTNERS AND THEIR ROWS ────────────────────────────────────────────────────────────────────────────────────────────
 
 export type MotoPartner = {
@@ -615,6 +716,18 @@ export const MOTO_PARTNERS: readonly MotoPartner[] = [
     pin: { lat: 21.03497, lng: 105.84783 },
     // ~/eno-moto-partners-2026-11-22/himoto → ~/eno-himoto-partner-2026-11-30 (data.json, photos/, photo-verdicts.json, raw/).
     research: 'himoto',
+  },
+  {
+    handle: 'dungmotorbikes',
+    name: 'Dung Motorbikes',
+    email: 'support+dungmotorbikes@eno.vn',
+    // Its footer, as printed: "01 Nguyen Huu Hao Street, Ward 9, District 4, Ho Chi Minh city" (read 2026-12-25).
+    address: '1 Nguyễn Hữu Hào, Phường 9, Quận 4, Thành phố Hồ Chí Minh',
+    city: 'Hồ Chí Minh',
+    district: 'Quận 4',
+    // Nguyễn Hữu Hào street, Khánh Hội (photon, read 2026-12-25).
+    pin: { lat: 10.76125, lng: 106.70126 },
+    research: 'dung',
   },
 ]
 
@@ -716,6 +829,18 @@ export function stageHimotoOwn(): MotoPartnerRow {
     price: HIMOTO_OWN_MONTH, period: 'monthly', periods: ['monthly'], dayPrice: HIMOTO_OWN.wave[0],
     subcategorySlug: 'motorbike-rental', transmission: null,
     words: ['thuê sở hữu thuê mua rent to own lease Honda Wave Vision VinFast Evo Feliz', 'Hanoi Hà Nội xe máy motorbike'],
+  })
+}
+
+/** One Dung Motorbikes listing row, priced by the day; its month, a travel rate on most pages, stays in the text with that label. */
+export function stageDungBike(b: DungBike, fx: Fx): MotoPartnerRow {
+  const p = motoPartner('dungmotorbikes')!
+  return row(p, {
+    slug: b.slug, title: dungTitle(b, 'en'), titleVi: dungTitle(b, 'vi'),
+    description: dungDescription(b, fx, 'en'), descriptionVi: dungDescription(b, fx, 'vi'),
+    price: usdToVnd(b.dayUsd, fx.vndPerUsd), period: 'daily', periods: b.monthUsd ? ['daily', 'monthly'] : ['daily'],
+    subcategorySlug: 'motorbike-rental', transmission: b.gears === 'automatic' ? 'automatic' : 'manual',
+    words: [b.name, 'thuê xe máy motorbike scooter rental one way một chiều phượt', ...(b.cc <= 50 ? ['không cần bằng lái no licence'] : [])],
   })
 }
 

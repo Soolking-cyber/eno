@@ -46,6 +46,8 @@ export const PARTNER_SOURCES: Readonly<Record<string, PartnerSource>> = {
   saigonscootercentre: { hosts: ['saigonscootercentre.com'], home: 'https://saigonscootercentre.com/ssc-rentals/' },
   // HIMOTO (Hà Nội, 2026-11-30): its price page, where every model's figures were read (rent-to-own → /thue-so-huu/).
   himoto: { hosts: ['himoto.com.vn'], home: 'https://himoto.com.vn/bang-gia-thue-xe-may/' },
+  // Dung Motorbikes (2026-12-25): each bike's own /bike/ page (data.json bikes[].url in the research).
+  dungmotorbikes: { hosts: ['dungmotorbikes.com'], home: 'https://dungmotorbikes.com/' },
   hagasmartech: { hosts: ['hagasmartech.com'], home: 'https://hagasmartech.com/' },
   // Ô Tô Lướt Sài Gòn (2026-12-07; used cars for sale): each car's own /xe/ page (data.json cars[].url in the research).
   otoluotsaigon: { hosts: ['otoluotsaigon.com'], home: 'https://www.otoluotsaigon.com/mua-ban-o-to' },

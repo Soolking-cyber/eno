@@ -95,6 +95,8 @@ export const PARTNER_STRIP: readonly StripPartner[] = [
   // outline and "ÔTÔ LƯỚT" are white, so the tile is dark (on white only the red would show).
   { handle: 'otoluotsaigon', name: 'Ô Tô Lướt Sài Gòn', logo: { src: '/partners/otoluotsaigon.webp', width: 224, height: 96 }, label: { en: 'Cars', vi: 'Ô tô' }, size: 'wide', dark: true },
   { handle: 'himoto', name: 'HIMOTO', logo: { src: '/partners/himoto.webp', width: 301, height: 96 }, label: { en: 'Motorbikes', vi: 'Xe máy' }, size: 'wide' },
+  // Dung Motorbikes (owner, 2026-12-25; src/lib/moto-partners.ts): its own logo.png whole, the bike over its name.
+  { handle: 'dungmotorbikes', name: 'Dung Motorbikes', logo: { src: '/partners/dungmotorbikes.webp', width: 90, height: 96 }, label: { en: 'Motorbikes', vi: 'Xe máy' }, size: 'square' },
   // The housing agencies (owner, 2026-11-22; src/lib/housing-partners.ts): Alpha Housing's im_logo_alpha.svg and Housing
   // Saigon's logo.png (housingsgn.com/wp-content/uploads/2023/11/), each trimmed to its artwork.
   { handle: 'alphahousing', name: 'Alpha Housing', logo: { src: '/partners/alphahousing.webp', width: 305, height: 96 }, label: { en: 'Homes', vi: 'Nhà ở' }, size: 'wide' },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { validateHandle } from './handle-format'
 import {
-  EXTRA_MILE_BIKES, HIMOTO_DAY_BANDS, HIMOTO_MODELS, HIMOTO_OWN, HIMOTO_TABLES, MOTO_PARTNERS, SSC_SCOOTERS, extraMileDescription,
+  DUNG_BIKES, EXTRA_MILE_BIKES, HIMOTO_DAY_BANDS, HIMOTO_MODELS, HIMOTO_OWN, HIMOTO_TABLES, MOTO_PARTNERS, SSC_SCOOTERS, dungDescription, dungResearchProblem, extraMileDescription, stageDungBike,
   extraMilePrice, extraMileResearchProblem, extraMileTitle, himotoDescription, himotoOwnDescription, himotoOwnTitle,
   himotoResearchProblem, himotoTitle, motoPartner, motoPartnerSellerRefusal, sscDescription, sscResearchProblem, sscTitle,
   stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing, type Fx, type HimotoResearch,
@@ -15,7 +15,7 @@ const bike = (slug: string) => EXTRA_MILE_BIKES.find((b) => b.slug === slug)!
 
 describe('the roster', () => {
   it('three shops, each with a valid handle and an eno-held email for it', () => {
-    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre', 'himoto'])
+    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre', 'himoto', 'dungmotorbikes'])
     for (const p of MOTO_PARTNERS) {
       expect(validateHandle(p.handle), p.handle).toBeNull()
       expect(p.email).toBe(`support+${p.handle}@eno.vn`)
@@ -299,5 +299,56 @@ describe('HIMOTO', () => {
     expect(himotoOwnDescription('vi')).toContain('1.200.000 đ cho 30 ngày')
     expect(HIMOTO_OWN.slug).toBe('rent-to-own')
     expect(`${t} ${himotoOwnDescription('vi')}`).not.toMatch(/CIC|nợ xấu|nậu xớ|credit/i)
+  })
+})
+
+// ── DUNG MOTORBIKES (owner 2026-12-25) ────────────────────────────────────────────────────────────────────────────────────
+
+describe('Dung Motorbikes', () => {
+  const research = () => ({ bikes: DUNG_BIKES.flatMap((b) => (b.pages ?? [b.slug]).map((slug) => ({ slug, dayUsd: b.dayUsd, monthUsd: b.monthUsd, monthTravel: !!b.monthTravel }))) })
+
+  it('fourteen listings, cheapest first; the bikes with fewer than 3 photos are not among them', () => {
+    expect(DUNG_BIKES).toHaveLength(14)
+    expect(DUNG_BIKES.map((b) => b.dayUsd)).toEqual([...DUNG_BIKES.map((b) => b.dayUsd)].sort((a, b) => a - b))
+    expect(DUNG_BIKES.map((b) => b.slug).join(' ')).not.toMatch(/detech|cb500x|yamaha-fz/)
+  })
+
+  it('a moved price stops the run, on every page a grouped listing stands for', () => {
+    expect(dungResearchProblem(research())).toBeNull()
+    const moved = research(); moved.bikes.find((b) => b.slug === 'honda-blade-110cc')!.dayUsd = 7
+    expect(dungResearchProblem(moved)).toMatch(/7 USD a day .* honda-blade-110cc/)
+    const label = research(); label.bikes.find((b) => b.slug === 'honda-vario-150cc')!.monthTravel = false
+    expect(dungResearchProblem(label)).toMatch(/not a travel rate/)
+    expect(dungResearchProblem({ bikes: [] })).toMatch(/not in the research file/)
+  })
+
+  it('is priced by the day in đồng, in District 4; the month stays in the text', () => {
+    const w = stageDungBike(DUNG_BIKES[0], FX)
+    expect(w).toMatchObject({ externalId: 'dungmotorbikes:honda-wave-110cc-2023', price: 160_000, priceUnit: 'VND/day', district: 'Quận 4', subcategorySlug: 'motorbike-rental' })
+    expect(w.facetTokens).toContain('monthly')
+    // Most pages print the month as a travel rate: the text keeps that label.
+    expect(w.description).toMatch(/One month: 3,950,000 đ, the shop's rate for travelling/)
+    expect(dungDescription(DUNG_BIKES.find((b) => b.slug === 'honda-cb300r-2')!, FX, 'en')).toMatch(/One month: [\d,]+ đ\.\n/)
+    const kymco = stageDungBike(DUNG_BIKES.find((b) => b.cc === 50)!, FX)
+    expect(kymco.facetTokens).not.toContain('monthly')
+    expect(kymco.description).not.toMatch(/One month/)
+  })
+
+  it.each(LANGS)('%s: clean text, no dollars, no contact details, nothing about leaving a passport', (lang) => {
+    for (const b of DUNG_BIKES) {
+      const r = stageDungBike(b, FX)
+      const d = dungDescription(b, FX, lang)
+      expect(() => assertCleanTexts([lang === 'en' ? r.title : r.titleVi, d]), b.slug).not.toThrow()
+      expect(richTextGroups(d).map((g) => g.kind), b.slug).toEqual(['p', 'h', 'ul', 'h', 'ul', 'h', 'ul', 'p'])
+      expect(d).not.toMatch(/US\$|\$\s?\d|passport|hộ chiếu|PayPal|Nguyễn Hữu Hào|dungmotorbikes\.com|0903/i)
+      if (lang === 'vi') expect(d).not.toMatch(/ or /)
+    }
+  })
+
+  it('the licence follows the engine: A1 to 125 cc, A above it', () => {
+    const en = (slug: string) => dungDescription(DUNG_BIKES.find((b) => b.slug === slug)!, FX, 'en')
+    expect(en('honda-pcx-125cc-automatic')).toMatch(/class A1/)
+    expect(en('yamaha-nouvo-5-sx-135cc-fi')).toMatch(/class A \(formerly A2\)/)
+    expect(en('white-black-kymco-candy-50cc-scooter-2023-2026')).toMatch(/without a driving licence/)
   })
 })

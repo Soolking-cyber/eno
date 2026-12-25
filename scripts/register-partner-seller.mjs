@@ -365,6 +365,20 @@ const PARTNERS = {
     avatarColor: '#E3141B',
     dailyReminderOptIn: false,
   },
+  // ── DUNG MOTORBIKES (owner, 2026-12-25: "onboard one more partner https://dungmotorbikes.com/"). An eno-held login like the
+  // other motorbike partners; scripts/import-moto-partners.ts writes its listings once (src/lib/moto-partners.ts).
+  dungmotorbikes: {
+    email: 'support+dungmotorbikes@eno.vn',
+    handle: 'dungmotorbikes',
+    name: 'Dung Motorbikes',
+    // ⚠️ NULL ON PURPOSE: its site prints no registered company name or tax code (read 2026-12-25).
+    legalName: null,
+    bio: "Motorbike rental in District 4, Ho Chi Minh City, near District 1, run by a mechanic: Honda, Yamaha, Suzuki and Kymco bikes and scooters by the day or the month, and one-way trips returned in Nha Trang, Da Nang, Hoi An, Hue or Hanoi. Message Dung Motorbikes here on eno to check a bike and book. eno introduces Dung Motorbikes; the rental contract is with them.",
+    avatarUrl: null,
+    // The grey of its logo.
+    avatarColor: '#4A4A4A',
+    dailyReminderOptIn: false,
+  },
   // ── USED CARS (owner, 2026-12-07: "https://www.otoluotsaigon.com/ add them as a partner"). eno's first partner that SELLS
   // cars: a showroom on Nguyễn Ảnh Thủ (Trung Mỹ Tây, Ho Chi Minh City). scripts/import-otoluot.ts writes its cars once
   // (src/lib/otoluot-partner.ts).

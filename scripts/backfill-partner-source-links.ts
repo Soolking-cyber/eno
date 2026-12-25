@@ -40,7 +40,7 @@ import { CAR_PARTNERS } from '../src/lib/car-partners'
 import { journalDirProblem } from '../src/lib/honeycomb-listing'
 import { HOUSING_PARTNERS, housingExternalId } from '../src/lib/housing-partners'
 import { HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS } from '../src/lib/haga-partner'
-import { EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN } from '../src/lib/moto-partners'
+import { DUNG_BIKES, EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN } from '../src/lib/moto-partners'
 import { OTOLUOT, OTOLUOT_CARS } from '../src/lib/otoluot-partner'
 import { PARTNER_SOURCES, partnerSourceUrlOk } from '../src/lib/partner-source-link'
 import { premierExternalId } from '../src/lib/premier-realty'
@@ -105,6 +105,10 @@ function researchPages(): Map<string, Map<string, string>> {
   if (wanted.includes('himoto')) {
     for (const m of HIMOTO_MODELS) put('himoto', `himoto:${m.slug}`, 'https://himoto.com.vn/bang-gia-thue-xe-may/')
     put('himoto', `himoto:${HIMOTO_OWN.slug}`, 'https://himoto.com.vn/thue-so-huu/')
+  }
+  if (wanted.includes('dungmotorbikes')) {
+    // Dung Motorbikes (scripts/import-moto-partners.ts): each bike's own page; the grouped listing opens the first of its three.
+    for (const b of DUNG_BIKES) put('dungmotorbikes', `dungmotorbikes:${b.slug}`, `https://dungmotorbikes.com/bike/${b.pages?.[0] ?? b.slug}/`)
   }
   if (wanted.includes('theextramile')) {
     const listed = new Set(readFileSync(join(H, 'eno-moto-partners-2026-11-22', 'extramile', 'raw', 'bike-urls.txt'), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean))

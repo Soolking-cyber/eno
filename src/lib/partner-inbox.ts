@@ -41,6 +41,8 @@ export const PARTNER_INBOX_HANDLES = [
   'theextramile', 'saigonscootercentre',
   // …and HIMOTO in Hà Nội (owner, 2026-11-30), the same shape.
   'himoto',
+  // …and Dung Motorbikes in District 4 (owner, 2026-12-25), the same shape.
+  'dungmotorbikes',
   // The housing agencies (owner, 2026-11-22; src/lib/housing-partners.ts): official, chat-only, eno-held logins.
   'alphahousing', 'housingsaigon',
   // Central Vietnam Realty (owner, 2026-11-23; src/lib/housing-partners.ts): official, chat-only, an eno-held login.

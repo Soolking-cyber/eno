@@ -1,13 +1,14 @@
 /**
  * eno's motorbike rental partners (src/lib/moto-partners.ts) → their own storefronts: The Extra Mile's bikes, Saigon
- * Scooter Centre's one scooter listing and HIMOTO's six models + its rent-to-own plan (Hà Nội, 2026-11-30), created ONCE.
+ * Scooter Centre's one scooter listing, HIMOTO's six models + its rent-to-own plan (Hà Nội, 2026-11-30) and Dung Motorbikes'
+ * fourteen listings (2026-12-25), created ONCE.
  *
  * What is written and why: src/lib/moto-partners.ts. This file is the I/O around it, after scripts/import-car-partners.ts.
  *
  *   DRY (reads the research and the DB read-only; writes nothing, uploads nothing):
  *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-moto-partners.ts all
  *   WRITE (journal first):
- *     … scripts/import-moto-partners.ts <theextramile|saigonscootercentre|himoto|all> --journal-dir <durable dir> --identity-gate on|off --apply
+ *     … scripts/import-moto-partners.ts <theextramile|saigonscootercentre|himoto|dungmotorbikes|all> --journal-dir <durable dir> --identity-gate on|off --apply
  *   REFRESH (text + price only, on rows nobody edited since import — refreshUnedited below):
  *     … scripts/import-moto-partners.ts <handle|all> --refresh-unedited [--journal-dir <durable dir> --apply]
  *   --research-dir <dir>  defaults to ~/eno-moto-partners-2026-11-22 (<research>/data.json, photos/, photo-verdicts.json,
@@ -47,9 +48,9 @@ import { makeImageHost } from '../src/lib/host-product-image'
 import { HOST_EDGE, imageVerdict, measureImage } from '../src/lib/import-photo-check'
 import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
 import {
-  EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN, MOTO_PARTNERS, SSC_SLUG, extraMileResearchProblem, himotoResearchProblem,
-  motoPartnerSellerRefusal, sscResearchProblem, stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing,
-  type Fx, type HimotoResearch, type MotoPartner, type MotoPartnerRow, type MotoPartnerSeller, type ResearchBike,
+  DUNG_BIKES, EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN, MOTO_PARTNERS, SSC_SLUG, dungResearchProblem, extraMileResearchProblem, himotoResearchProblem,
+  motoPartnerSellerRefusal, sscResearchProblem, stageDungBike, stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing,
+  type DungResearch, type Fx, type HimotoResearch, type MotoPartner, type MotoPartnerRow, type MotoPartnerSeller, type ResearchBike,
 } from '../src/lib/moto-partners'
 import { PARTNER_AVATAR_MIN_VISIBLE_PCT, renderPartnerAvatar } from '../src/lib/partner-avatar'
 import { minPhotosFor } from '../src/lib/publish-guard'
@@ -111,6 +112,11 @@ function itemsFor(p: MotoPartner, fx: Fx): Item[] {
     if (problem) throw new Error(`the research disagrees — nothing written:\n  ${problem}`)
     // …and its rent-to-own plan, priced by the month (owner 2026-11-30; why on HIMOTO_OWN in moto-partners.ts).
     return [...HIMOTO_MODELS.map((m) => ({ row: stageHimotoModel(m), folder: m.slug })), { row: stageHimotoOwn(), folder: HIMOTO_OWN.slug }]
+  }
+  if (p.handle === 'dungmotorbikes') {
+    const problem = dungResearchProblem(data as unknown as DungResearch)
+    if (problem) throw new Error(`the research disagrees — nothing written:\n  ${problem}`)
+    return DUNG_BIKES.map((b) => ({ row: stageDungBike(b, fx), folder: b.slug }))
   }
   if (p.handle === 'saigonscootercentre') {
     const problem = sscResearchProblem(data.scooters)
