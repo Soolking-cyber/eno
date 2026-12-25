@@ -1,4 +1,5 @@
-//! What a connection goes through between two requests.
+//! What a connection goes through between two requests. The login may hold 18 connections: run with
+//! `--test-threads=4`, as scripts/db-gate/test.sh does.
 
 mod common;
 
@@ -7,6 +8,9 @@ use std::time::{Duration, Instant};
 use eno_db::{Db, DbConfig, DbError, DbErrorKind, RoleCheck, Window};
 use eno_guard::{Limit, RateLimiter};
 use sqlx::{Connection, PgConnection};
+
+/// For the tests that open more than two connections.
+static CROWD: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 const DAY: Window = Window::hours(24);
 
@@ -124,6 +128,50 @@ async fn a_limit_does_not_queue_behind_a_full_pool() {
     slow.await.expect("task").expect("the read itself");
 }
 
+/// Slow pages take every place they can get. A limit must still count, and the slot is still ready.
+#[tokio::test]
+async fn slow_pages_leave_a_place_for_limits_and_readiness() {
+    let _alone = CROWD.lock().await;
+    let config = DbConfig::new(&common::url("eno_rust_bench")).and_then(|c| c.max_connections(4));
+    let db = Db::connect(&config.expect("config")).await;
+    let db = db.expect("connect");
+    let pages: Vec<_> = (0..6)
+        .map(|_| {
+            let db = db.clone();
+            tokio::spawn(async move { sqlx::query("SELECT pg_sleep(5)").execute(&db).await })
+        })
+        .collect();
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    let started = Instant::now();
+    let key = unique("busy");
+    for left in [4, 3, 2] {
+        assert_eq!(
+            db.rate_limit("gate-pool", &key, 5, DAY).await.remaining,
+            left
+        );
+    }
+    db.ready().await.expect("ready");
+    assert!(started.elapsed() < Duration::from_secs(2));
+    for page in pages {
+        page.await.expect("task").expect("every page is answered");
+    }
+}
+
+/// A read that waited 28 seconds and then ran out of time says that, and does not call the connection dead.
+#[tokio::test]
+async fn a_long_wait_is_not_taken_for_a_dead_connection() {
+    let db = single().await;
+    let first = sqlx::query("SELECT pg_sleep(28)").execute(&db);
+    let second = async {
+        tokio::time::sleep(Duration::from_millis(200)).await;
+        sqlx::query("SELECT pg_sleep(20)").execute(&db).await
+    };
+    let (first, second) = tokio::join!(first, second);
+    first.expect("the first read");
+    let error = DbError::from(second.expect_err("no time left"));
+    assert_eq!(error.kind(), DbErrorKind::PoolTimeout);
+}
+
 /// No route sets a limit, and none can forget one.
 #[tokio::test]
 async fn a_read_on_a_silent_connection_ends_by_itself() {
@@ -176,9 +224,10 @@ async fn a_rested_silent_connection_is_replaced_before_use() {
 /// Asked one by one they would take longer than a rate limit waits, and it would let the request pass uncounted.
 #[tokio::test]
 async fn many_silent_connections_are_replaced_at_once() {
+    let _alone = CROWD.lock().await;
     let (silence, silent) = tokio::sync::watch::channel(false);
     let db = common::through_proxy_with(silent, 5).await;
-    let open = (0..5).map(|_| sqlx::query("SELECT pg_sleep(0.3)").execute(&db));
+    let open = (0..4).map(|_| sqlx::query("SELECT pg_sleep(0.3)").execute(&db));
     for one in futures_util::future::join_all(open).await {
         one.expect("open");
     }

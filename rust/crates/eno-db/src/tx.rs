@@ -85,7 +85,7 @@ impl Db {
     {
         let limit = options.limit;
         // A panic, a timeout or an early return below drops the lease, which closes the connection and so rolls back.
-        let mut lease = self.lease(Bounds::READ.wait).await?;
+        let mut lease = self.lease(Bounds::READ).await?;
         let conn = lease.conn()?;
         if let Err(error) = begin(conn, options).await {
             if error.kind() == DbErrorKind::Connection {

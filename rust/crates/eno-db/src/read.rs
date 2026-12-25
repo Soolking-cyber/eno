@@ -13,6 +13,7 @@ use tokio::time::{Instant, timeout_at};
 
 use crate::{
     Db, DbError,
+    config::{LOCK_TIMEOUT, STATEMENT_TIMEOUT},
     pool::{End, Lease},
 };
 
@@ -26,21 +27,27 @@ pub(crate) struct Bounds {
     pub(crate) wait: Duration,
     /// From the start to the last row.
     pub(crate) total: Duration,
+    /// After this long Postgres has ended the statement itself, unless the connection is silent.
+    server: Duration,
+    /// May use the place that is kept free of page reads and transactions.
+    pub(crate) short: bool,
 }
 
 impl Bounds {
     /// What a route reads. `statement_timeout` is 30 s; a read that waited long gets what is left.
-    pub(crate) const READ: Self = Self::secs(30, 32);
+    pub(crate) const READ: Self = Self::secs(30, 32, STATEMENT_TIMEOUT, false);
     /// One counter or key: it can wait for one row lock, and `lock_timeout` is 10 s.
-    pub(crate) const CALL: Self = Self::secs(3, 15);
+    pub(crate) const CALL: Self = Self::secs(3, 15, LOCK_TIMEOUT, true);
     /// Several keys, so several locks one after the other: `statement_timeout` ends it.
-    pub(crate) const BATCH: Self = Self::secs(3, 35);
-    pub(crate) const PROBE: Self = Self::secs(2, 4);
+    pub(crate) const BATCH: Self = Self::secs(3, 35, STATEMENT_TIMEOUT, false);
+    pub(crate) const PROBE: Self = Self::secs(2, 4, Duration::from_secs(1), true);
 
-    const fn secs(wait: u64, total: u64) -> Self {
+    const fn secs(wait: u64, total: u64, server: Duration, short: bool) -> Self {
         Self {
             wait: Duration::from_secs(wait),
             total: Duration::from_secs(total),
+            server,
+            short,
         }
     }
 }
@@ -107,22 +114,32 @@ impl Within<'_> {
         let deadline = Instant::now() + self.bounds.total;
         let mut lease = self
             .db
-            .lease(self.bounds.wait)
+            .lease(self.bounds)
             .await
             .map_err(DbError::into_sqlx)?
             .if_dropped(End::Dropped);
+        let sent = Instant::now();
         let answer = {
             let conn: &mut PgConnection = lease.conn().map_err(DbError::into_sqlx)?;
             let query = sqlx::query_with(sql, arguments).persistent(persistent);
             let steps = Executor::fetch_many(conn, query).try_collect();
             timeout_at(deadline, steps).await
         };
-        finish(lease, answer.unwrap_or_else(|_| Err(silent())))
+        let silent = sent.elapsed() >= self.bounds.server;
+        finish(
+            lease,
+            answer.unwrap_or_else(|_| Err(if silent { no_answer() } else { no_time() })),
+        )
     }
 }
 
-fn silent() -> sqlx::Error {
+fn no_answer() -> sqlx::Error {
     sqlx::Error::Io(std::io::ErrorKind::TimedOut.into())
+}
+
+/// Most of the time went into waiting for a connection, and nothing is wrong with the one it got.
+fn no_time() -> sqlx::Error {
+    sqlx::Error::PoolTimedOut
 }
 
 /// Any answer from Postgres, an error included, shows that the connection works.
@@ -239,7 +256,6 @@ impl<'c> Executor<'c> for &'c Db {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::config::{LOCK_TIMEOUT, STATEMENT_TIMEOUT};
 
     #[test]
     fn only_reads_go_without_a_transaction() {
@@ -266,9 +282,9 @@ mod tests {
 
     #[test]
     fn postgres_gives_up_before_a_write_does() {
-        let left = |b: Bounds| b.total - b.wait;
-        assert!(left(Bounds::CALL) > LOCK_TIMEOUT);
-        assert!(left(Bounds::BATCH) > STATEMENT_TIMEOUT);
+        for bounds in [Bounds::CALL, Bounds::BATCH] {
+            assert!(bounds.total - bounds.wait > bounds.server, "{bounds:?}");
+        }
         assert!(Bounds::READ.total > STATEMENT_TIMEOUT);
     }
 }

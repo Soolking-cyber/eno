@@ -60,7 +60,8 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
             tracing::warn!(limit = ?DRAIN_LIMIT, "stopped with requests still running");
         }
     }
-    // Docker waits ten seconds longer than DRAIN_LIMIT, and a transaction ends in five.
+    // Docker waits ten seconds longer than DRAIN_LIMIT. Most transactions end in five; one cut off here is rolled back,
+    // or its COMMIT is with Postgres already.
     if let Some(db) = db
         && !db.shutdown(Duration::from_secs(6)).await
     {

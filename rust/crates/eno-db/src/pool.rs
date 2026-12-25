@@ -1,7 +1,7 @@
 use std::{
     fmt,
     future::Future,
-    sync::{Mutex, PoisonError},
+    sync::{Arc, Mutex, PoisonError},
     time::{Duration, Instant},
 };
 
@@ -9,7 +9,10 @@ use deadpool::managed::{
     Manager, Metrics, Object, Pool, PoolError, QueueMode, RecycleResult, WeakPool,
 };
 use sqlx::{Connection, PgConnection, postgres::PgConnectOptions};
-use tokio::time::timeout;
+use tokio::{
+    sync::{OwnedSemaphorePermit, Semaphore},
+    time::timeout,
+};
 use tokio_util::task::TaskTracker;
 
 use crate::{DbConfig, DbError, DbErrorKind, RoleCheck, read::Bounds};
@@ -31,6 +34,9 @@ const MAX_AGE: Duration = Duration::from_secs(1800);
 #[derive(Clone)]
 pub struct Db {
     pool: Pool<Connector>,
+    /// One place fewer than the pool has: with every place in slow pages, a rate limit could not count and would let
+    /// the requests pass that fill it.
+    long: Arc<Semaphore>,
     tasks: TaskTracker,
 }
 
@@ -44,7 +50,8 @@ impl fmt::Debug for Db {
 }
 
 impl Db {
-    /// Must be called in a Tokio runtime. Connects nowhere yet, so a service starts, and says it is not ready, while its database is away.
+    /// Must be called in a Tokio runtime. Connects nowhere yet, so a service starts, and says it is not ready, while its
+    /// database is away.
     pub fn open(config: &DbConfig) -> Result<Self, DbError> {
         let connector = Connector {
             options: config.connect_options(),
@@ -60,6 +67,9 @@ impl Db {
         tokio::spawn(release_idle(pool.weak(), config.idle_limit));
         Ok(Self {
             pool,
+            long: Arc::new(Semaphore::new(
+                config.max_connections.saturating_sub(1).max(1),
+            )),
             tasks: TaskTracker::new(),
         })
     }
@@ -67,7 +77,7 @@ impl Db {
     /// [`Db::open`], and one connection made at once: a wrong address or login is an error here.
     pub async fn connect(config: &DbConfig) -> Result<Self, DbError> {
         let db = Self::open(config)?;
-        db.lease(Bounds::READ.wait).await?.end(End::Clean);
+        db.lease(Bounds::READ).await?.end(End::Clean);
         Ok(db)
     }
 
@@ -79,11 +89,21 @@ impl Db {
         Ok(())
     }
 
-    /// Waits at most `wait`, for a free place and for a connection to be made or questioned.
-    pub(crate) async fn lease(&self, wait: Duration) -> Result<Lease, DbError> {
-        match timeout(wait, self.pool.get()).await {
-            Ok(Ok(slot)) => Ok(Lease {
+    /// Waits at most `bounds.wait`, for a free place and for a connection to be made or questioned.
+    pub(crate) async fn lease(&self, bounds: Bounds) -> Result<Lease, DbError> {
+        let place = async {
+            let long = if bounds.short {
+                None
+            } else {
+                // Never closed, so never an error.
+                self.long.clone().acquire_owned().await.ok()
+            };
+            self.pool.get().await.map(|slot| (slot, long))
+        };
+        match timeout(bounds.wait, place).await {
+            Ok(Ok((slot, long))) => Ok(Lease {
                 slot: Some(slot),
+                long,
                 pool: self.pool.clone(),
                 dropped: End::Broken,
             }),
@@ -120,7 +140,7 @@ impl Db {
 /// Until the last clone of the pool is gone.
 async fn release_idle(pool: WeakPool<Connector>, limit: Duration) {
     loop {
-        tokio::time::sleep(limit / 4).await;
+        tokio::time::sleep(limit.max(Duration::from_secs(1)) / 4).await;
         let Some(pool) = pool.upgrade() else {
             return;
         };
@@ -204,6 +224,7 @@ pub(crate) enum End {
 /// One connection, on loan.
 pub(crate) struct Lease {
     slot: Option<Object<Connector>>,
+    long: Option<OwnedSemaphorePermit>,
     pool: Pool<Connector>,
     /// What it means if nobody says how the work ended.
     dropped: End,
@@ -241,7 +262,9 @@ impl Lease {
                     drop(Object::take(slot));
                     return;
                 };
+                let long = self.long.take();
                 runtime.spawn(async move {
+                    let _until_settled = long;
                     match ping(&mut slot.conn, SETTLE_LIMIT).await {
                         Ok(()) => slot.since = Instant::now(),
                         Err(_) => drop(Object::take(slot)),
