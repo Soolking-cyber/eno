@@ -2,6 +2,8 @@ import 'server-only'
 import { db } from '@/lib/db'
 import { diversityAppliesTo, goodsSeatsFor, sharedSeatsFor } from '@/lib/feed-diversity'
 import { diverseFeedHead, feedPageAfterHead } from '@/lib/feed-window'
+import { paidJobsFirstHead } from '@/lib/job-pay-first'
+import { JOBS_CATEGORY_SLUG } from '@/lib/job-pay-param'
 import { inAppOnly } from '@/lib/in-app-listing'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
@@ -276,7 +278,10 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
         // `teachers: true`: `where` already carries buildFeedFilters' teacher decision (as the tail below).
         // The head is the window dealt by the seat rules — the same function the home render slices its
         // twelve from (feed-window.ts diverseFeedHead), so page 2 continues exactly where they stop.
-        ? diverseFeedHead(feedWhere, orderBy, LISTING_CARD_SELECT, { sharedSeats, goodsSeats, teachers: true })
+        // Jobs: those that state their pay first, the head /c/jobs renders (job-pay-first.ts).
+        ? (category === JOBS_CATEGORY_SLUG
+            ? paidJobsFirstHead(feedWhere, orderBy, LISTING_CARD_SELECT, { sharedSeats, teachers: true })
+            : diverseFeedHead(feedWhere, orderBy, LISTING_CARD_SELECT, { sharedSeats, goodsSeats, teachers: true }))
             /**
              * ⛔ ROWS PAST THE WINDOW MUST EXCLUDE WHAT THE WINDOW ALREADY SERVED. The window no
              * longer contains the natural top 60 — it contains each seller's best — so continuing

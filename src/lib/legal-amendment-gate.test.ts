@@ -183,7 +183,7 @@ describe('legal-amendment-gate.sh', () => {
     expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-12-09', inForce: '2026-12-09', immediate: true })
     // /privacy moves on its own too (2026-12-01, "Remove ads" beside every ad; 2026-12-02, the jobs desk's five messages — outside any amendment); the deployed copy
     // here carries the working tree's date, whatever it is, so only the Quy chế's record is under test.
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-22') // 2026-12-22: Jev checks a job post before teachers are messaged
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-25') // 2026-12-25: where the face sits in a teacher's photo
     const PF = 'src/lib/compliance/privacy-updated.ts'
     const PRIVACY = readFileSync(join(ROOT, PF), 'utf8')
     const dir = mkdtempSync(join(tmpdir(), 'eno-gate-'))

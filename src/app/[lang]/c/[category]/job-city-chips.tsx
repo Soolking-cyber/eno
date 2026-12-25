@@ -2,7 +2,7 @@
 
 import { useId, type MouseEvent } from 'react'
 import Link from 'next/link'
-import { chipVariants } from '@/components/ui/chip'
+import { Chip, chipVariants } from '@/components/ui/chip'
 import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/context/language-context'
@@ -10,6 +10,8 @@ import { useScrollArrows } from '@/hooks/use-scroll-arrows'
 import { IconButton } from '@/components/ui/icon-button'
 import { ChevronLeft, ChevronRight } from '@/components/ui/icons'
 import { localizedHref } from '@/lib/lang-pinned'
+import { hapticSelection } from '@/lib/haptics'
+import { useListPayFilter } from '@/components/marketplace/list-pay-filter'
 import type { JobCity } from './job-cities'
 
 /**
@@ -31,7 +33,7 @@ const PENDING_AREA_KEY = 'eno:pending-area'
  * ⚠️ NAVIGATING CHIPS ARE `chipVariants()` ON A <Link> (the canon's interactive chip; a link is not a
  * toggle — ui/chip.tsx), and the "Theo tỉnh/thành: / By city:" label names their group for a screen reader.
  */
-export function JobCityChips({ cities, total, variant = 'row', className }: {
+export function JobCityChips({ cities, total, paid = 0, variant = 'row', className }: {
   cities: JobCity[]
   /**
    * The page's whole count (2026-11-06 audit). With it the row opens on "All N" (this page, in the applied look; not a link,
@@ -39,6 +41,11 @@ export function JobCityChips({ cities, total, variant = 'row', className }: {
    * "48" beside "Showing 48 of 71" read as the grid's own filter. Left out, the row is the cities alone.
    */
   total?: number
+  /**
+   * How many jobs state their pay (owner-approved 2026-12-25, hub question 80): a toggle after "All" that filters the list in place.
+   * Only inside such a list (list-pay-filter.ts) and only where it narrows it.
+   */
+  paid?: number
   /**
    * ⛔ 'phone' — /c/jobs' phone copy, under the heading line (owner-approved 2026-11-14, cook r06 jobs; SellerListings
    * `phoneHead.subhead`, rendered `sm:hidden` there while the page's 'row' copy is `max-sm:hidden`, so one row per width):
@@ -57,6 +64,9 @@ export function JobCityChips({ cities, total, variant = 'row', className }: {
 }) {
   const { tr, lang } = useLanguage()
   const href = localizedHref('/?category=jobs', lang)
+  const pay = useListPayFilter()
+  const payChip = !!pay && variant !== 'row' && paid > 0 && total != null && paid < total
+  const payOn = payChip && pay.on
   const handOff = (e: MouseEvent, city: JobCity) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     try { sessionStorage.setItem(PENDING_AREA_KEY, JSON.stringify({ province: city.geo, ward: null, nearby: null })) } catch { /* storage blocked: it opens every job */ }
@@ -82,11 +92,23 @@ export function JobCityChips({ cities, total, variant = 'row', className }: {
       )}
     >
       <span id={labelId} className={label}>{tr('By city:', 'Theo tỉnh/thành:')}</span>
-      {total != null && (
+      {/* With the pay chip beside it, All is one button in both states: swapped for a plain label, it would drop a keyboard's focus. */}
+      {total != null && (payChip ? (
+        <Chip size="md" tone="neutral" pressed={!payOn} onPressedChange={() => { hapticSelection(); pay.set(false) }} className="pill-rest relative tap-44 shrink-0">
+          {tr('All', 'Tất cả')}
+          <span className={cn('font-normal tabular-nums', payOn && 'text-muted-foreground')}>{total}</span>
+        </Chip>
+      ) : (
         <span aria-current="page" className={cn(chip, 'cursor-default', PILL_ON)}>
           {tr('All', 'Tất cả')}
           <span className="font-normal tabular-nums">{total}</span>
         </span>
+      ))}
+      {payChip && (
+        <Chip data-job-pay-chip="" size="md" tone="neutral" pressed={payOn} onPressedChange={(on) => { hapticSelection(); pay.set(on) }} className="pill-rest relative tap-44 shrink-0">
+          {tr('Shows pay', 'Có mức lương')}
+          <span className={cn('font-normal tabular-nums', !payOn && 'text-muted-foreground')}>{paid}</span>
+        </Chip>
       )}
       {cities.map((c) => (
         <Link

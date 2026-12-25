@@ -31,6 +31,8 @@ import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { PHONE_COUNT_TYPE, groupedIn, headingCountText, phoneCountText, usePublishHeadingCount } from './heading-count'
 import { MAX_CATEGORY_PAGE, categoryPageHref } from '@/lib/category-pages'
 import { warmListing } from '@/lib/warm-listing'
+import { JOB_PAY_PARAM } from '@/lib/job-pay-param'
+import { ListPayFilterContext } from './list-pay-filter'
 
 /**
  * ⚠️ ENGLISH PLURALISES, VIETNAMESE DOES NOT — and the count line read "1 listings." until an
@@ -339,6 +341,11 @@ export function SellerListings({
   const [sort, setSort] = useState<SortKey>(initialSort)
   /** The subcategory tab: '' is All, the page's own scope (`subcats`). */
   const [subcat, setSubcat] = useState('')
+  /** /c/jobs' "Shows pay" chip (list-pay-filter.ts, hub question 80): only the jobs that state their pay. */
+  const [payOnly, setPayOnly] = useState(false)
+  // Only over a scoped query: rows held in memory have nothing to filter by.
+  const canPay = !!serverScope
+  const payFilter = useMemo(() => (canPay ? { on: payOnly, set: setPayOnly } : null), [canPay, payOnly])
 
   /**
    * SERVER MODE — every search, sort and page is a scoped query, and the scope is in `params`.
@@ -391,13 +398,14 @@ export function SellerListings({
    */
   const [ready, setReady] = useState(false)
   useEffect(() => { setReady(true) }, [])
-  const queryKey = `${debouncedQ}|${sort}|${subcat}`
-  const isInitialView = serverMode && debouncedQ === '' && sort === initialSort && subcat === ''
+  const queryKey = `${debouncedQ}|${sort}|${subcat}|${payOnly ? 1 : ''}`
+  const isInitialView = serverMode && debouncedQ === '' && sort === initialSort && subcat === '' && !payOnly
 
   const requestUrl = useCallback((offset: number) => {
     const p = new URLSearchParams(serverScope?.params ?? {})
     if (debouncedQ) p.set('q', debouncedQ)
     if (subcat) p.set('subcategory', subcat)
+    if (payOnly) p.set(JOB_PAY_PARAM.key, JOB_PAY_PARAM.value)
     // 'relevance' is this component's word for the API's default blend; the other four are shared.
     p.set('sort', sort === 'relevance' ? 'newest' : sort)
     p.set('limit', String(pageSize))
@@ -406,7 +414,7 @@ export function SellerListings({
     p.set('facets', '0')
     if (lang !== 'en' && lang !== 'vi') p.set('lang', lang)
     return `/api/listings?${p.toString()}`
-  }, [serverScope, debouncedQ, sort, subcat, pageSize, lang])
+  }, [serverScope, debouncedQ, sort, subcat, payOnly, pageSize, lang])
 
   // The request whose answer may land — a token per REQUEST, not the query's key: with the key, sorting A → B → A
   // let A's first, slower answer land as if it were the second (codex + opus, plan review). 0 = none.
@@ -856,6 +864,7 @@ export function SellerListings({
   }
 
   return (
+    <ListPayFilterContext value={payFilter}>
     <div className={cn('space-y-4', goods && 'max-sm:space-y-3')} data-listings-ready={ready ? 'true' : undefined}>
       {/* `phoneOneRow` (batch 93): the phone's announced count, in no strip — the heading line paints it (aria-hidden there), so
           a screen reader hears this one. FIRST, where its 1px absolute box sits at x≈0: at the end of the strip's 30 chips
@@ -965,5 +974,6 @@ export function SellerListings({
         </div>
       )}
     </div>
+    </ListPayFilterContext>
   )
 }

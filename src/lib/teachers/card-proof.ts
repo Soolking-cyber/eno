@@ -115,3 +115,28 @@ export function teacherProofLine(facts: unknown, tr: (en: string, vi?: string) =
   const pair = `${first.text} · ${known[1].text}`
   return pair.length <= PROOF_MAX_CHARS ? pair : first.text
 }
+
+/**
+ * WHAT THEY TEACH, after the proof facts on the same line (owner-approved 2026-12-25, hub question 79): "TEFL · 5–10 yrs · IELTS,
+ * Cambridge". Only a subject that tells one teacher from the next, best first; `general-english` (196 of 205 teachers) and
+ * `other-language` say nothing and are never printed (NOT_SUBJECT). Short names, for a card's width.
+ */
+const SUBJECT_NAME: Readonly<Record<string, string>> = {
+  ielts: 'IELTS', cambridge: 'Cambridge', 'business-english': 'Business', 'toefl-toeic': 'TOEFL/TOEIC', stem: 'STEM', phonics: 'Phonics',
+}
+export const NOT_SUBJECT = ['general-english', 'other-language'] as const
+
+/** SERVER: a teacher row's facetTokens → at most two subject slugs, best first, or null. */
+export function teacherSubjectFacts(tokens: string | null | undefined): string[] | null {
+  const taught = new Set(parseFacetTokens(tokens).filter((p) => p.key === 'subject').map((p) => p.value))
+  const best = Object.keys(SUBJECT_NAME).filter((s) => taught.has(s)).slice(0, 2)
+  return best.length ? best : null
+}
+
+/** CLIENT: the names to print. `unknown` and own keys only, as teacherProofLine reads its facts. An exam's name is never translated. */
+export function teacherSubjectNames(facts: unknown, tr: (en: string, vi?: string) => string): string[] {
+  const list: readonly unknown[] = Array.isArray(facts) ? facts : []
+  return list
+    .flatMap((s) => (typeof s === 'string' && has(SUBJECT_NAME, s) ? [s === 'business-english' ? tr('Business', 'Thương mại') : SUBJECT_NAME[s]] : []))
+    .slice(0, 2)
+}

@@ -135,11 +135,12 @@ describe('/c/[category] wires both links through localizedHref, each on its own 
    */
   describe('batch 91: /c/teachers on a phone — the teacher lines after the grid', () => {
     const at = (re: RegExp) => { const m = re.exec(page); expect(m, String(re)).not.toBeNull(); return m!.index }
-    const above = /\{teacherLines && \(listings\.length > 0 \? <div className="max-sm:hidden">\{teacherLines\}<\/div> : teacherLines\)\}/
+    // One row from sm, the schools' cover door first (owner-approved 2026-12-25, hub question 79).
+    const above = /<div className=\{cn\('sm:mt-2 sm:flex sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:\*:mt-0', listings\.length > 0 && 'max-sm:hidden'\)\}>\s*<TeacherCoverLink className="text-sm text-muted-foreground max-sm:hidden" \/>\s*\{teacherLines\}\s*<\/div>/
     const after = /\{teacherLines && <div className="mt-6 sm:hidden">\{teacherLines\}<\/div>\}/
     it('above the grid from sm (hidden below it) — and unchanged, at every width, with no grid', () => {
       expect(at(above)).toBeLessThan(at(/<div aria-hidden className="mt-4 border-t border-border sm:mt-5" \/>/))
-      expect(page.match(/\{teacherLines && /g)).toHaveLength(2)
+      expect(page.match(/\{teacherLines\}/g)).toHaveLength(2)
     })
     it('after the grid below sm only: in the non-empty branch, right after the grid block, before anything else under it', () => {
       const grid = at(/<CategoryListings\b/)
@@ -153,12 +154,12 @@ describe('/c/[category] wires both links through localizedHref, each on its own 
       // Nothing but the grid's closing tags and a comment between the grid's end and the lines.
       expect(page.slice(at(/sortable=\{\(homes\?\.total \?\? total\) > 1\}/), a)).toMatch(/^sortable=[^\n]*\n\s*\/>\s*<\/div>\s*\{\/\*[^]*?\*\/\}\s*$/)
     })
-    it('the schools\' cover door stays above the grid at every width (layout, before the page)', () => {
+    it('the schools\' cover door stays above the grid at every width: the layout\'s copy on a phone, the row\'s from sm', () => {
       const layout = readFileSync(join(process.cwd(), 'src/app/[lang]/c/[category]/(index)/layout.tsx'), 'utf8')
       expect(layout.indexOf('<CategoryLedeLinks slug={cat.slug} />')).toBeGreaterThan(-1)
       expect(layout.indexOf('<CategoryLedeLinks slug={cat.slug} />')).toBeLessThan(layout.search(/^\s*\{children\}$/m))
       const block = readFileSync(join(process.cwd(), 'src/app/[lang]/c/[category]/(index)/category-lede-block.tsx'), 'utf8')
-      expect(block).toMatch(/slug === 'teachers' \? <TeacherCoverLink className="mt-2 text-sm text-muted-foreground" \/> : null/)
+      expect(block).toMatch(/slug === 'teachers' \? <TeacherCoverLink className="mt-2 text-sm text-muted-foreground sm:hidden" \/> : null/)
     })
     it('every link on those lines is underlined at rest — a link in a run of text, never colour alone (WCAG 1.4.1)', () => {
       for (const node of [<TeachingJobsLink key="j" count={3} href="/x" />, <TeachGuideLink key="g" />]) {
@@ -458,8 +459,8 @@ describe('cook r06 jobs: /c/jobs on a phone — the question lines after the lis
   })
   it('over a grid the city row is gone: its phone copy rides the heading line, and from sm it opens the sort strip (owner-approved 2026-12-24, hub question 70)', () => {
     expect(page).toContain('{jobCities.length > 1 && !jobsPhoneHead && <JobCityChips cities={jobCities} total={total} />}')
-    expect(page).toContain('deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="strip" /> : undefined}')
-    expect(page).toContain('subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} variant="phone" /> : undefined,')
+    expect(page).toContain('deskLead={jobsPhoneHead && jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="strip" /> : undefined}')
+    expect(page).toContain('subhead: jobCities.length > 1 ? <JobCityChips cities={jobCities} total={total} paid={paidJobs} variant="phone" /> : undefined,')
     expect(page).toContain("end: <CategoryFiltersLink slug={cat.slug} query={homesQuery} iconOnly className={cn(PILL_BOX, PILL_REST, 'size-11 justify-center p-0 hover:no-underline')} glyphClassName=\"size-5\" />,")
   })
   it('an empty /c/jobs still names itself below sm (the H1 is sr-only there at every count)', () => {

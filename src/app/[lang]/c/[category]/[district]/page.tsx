@@ -16,6 +16,8 @@ import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
 import { cn } from '@/lib/utils'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { districtPageRows } from '@/lib/district-page-base'
+import { paidJobsFirstHead } from '@/lib/job-pay-first'
+import { JOBS_CATEGORY_SLUG } from '@/lib/job-pay-param'
 import { PLACES_KIND_PARAM, RENTAL_PLACES } from '@/lib/rental-places'
 import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 // `{ teachers: true }` on every read here: each one is pinned to ONE categoryId, so the default
@@ -181,9 +183,13 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
   // ⛔ `fresh` on a teacher district page (2026-10-15, feed-window.ts WindowOptions.fresh): the window memo is
   // process-local and no purge clears it, so a regeneration right after a teacher purge re-baked the old rows into
   // this page's 24h ISR HTML. Every other category keeps the memo.
-  const head = await diverseFeedWindow(listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true, fresh: categorySlug === TEACHERS_CATEGORY_SLUG })
+  // Jobs: those that state their pay first, as the API deals them (hub question 80, job-pay-first.ts).
+  const isJobs = categorySlug === JOBS_CATEGORY_SLUG
+  const head = isJobs
+    ? await paidJobsFirstHead(listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true })
+    : await diverseFeedWindow(listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true, fresh: categorySlug === TEACHERS_CATEGORY_SLUG })
   // The dealt head is kept (`dealt`): page N ≥ 2 is cut from it at the API's own offset (feedPageAfterHead, below).
-  const dealt = diversifyBySeller(head, { sharedSeats })
+  const dealt = isJobs ? head : diversifyBySeller(head, { sharedSeats })
   const rows = dealt.slice(0, DISTRICT_PAGE_SIZE)
   if (rows.length === 0) return null
   /**

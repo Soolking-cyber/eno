@@ -25,6 +25,7 @@ import vnUnits from '@/data/vn-units.json'
 import { jobPlaceEn } from '@/lib/city-short'
 import { JOB_CITY_CHIPS, jobCityChips, jobCityOf } from './job-cities'
 import { JobCityChips } from './job-city-chips'
+import { ListPayFilterContext } from '@/components/marketplace/list-pay-filter'
 
 describe('jobCityChips — city groups to province chips', () => {
   it('merges the spellings of one place, keeps the filter\'s vn-units names, and orders by count', () => {
@@ -180,6 +181,33 @@ describe('JobCityChips variant="phone"', () => {
     await new Promise((r) => setTimeout(r, 60))
     expect(screen.queryByRole('button', { name: 'Scroll right' })).toBeNull()
     wide.mockRestore(); view.mockRestore()
+  })
+
+  // Owner-approved 2026-12-25, hub question 80.
+  it('"Shows pay N" after All: a toggle inside a list, absent outside one or where it narrows nothing', () => {
+    const set = vi.fn()
+    const chips = (on: boolean, paid = 11) => <ListPayFilterContext value={{ on, set }}><JobCityChips cities={cities} total={54} paid={paid} variant="phone" /></ListPayFilterContext>
+    const { rerender } = render(chips(false))
+    const chip = screen.getByRole('button', { name: /Shows pay/ })
+    expect(chip.textContent).toBe('Shows pay11')
+    expect(chip.getAttribute('aria-pressed')).toBe('false')
+    const all = screen.getByRole('button', { name: /^All/ })
+    expect(chip.previousElementSibling).toBe(all)
+    expect(all.getAttribute('aria-pressed')).toBe('true')
+    all.focus()
+    fireEvent.click(chip)
+    expect(set).toHaveBeenLastCalledWith(true)
+    rerender(chips(true))
+    expect(screen.getByRole('button', { name: /Shows pay/ }).getAttribute('aria-pressed')).toBe('true')
+    // The same button in both states, so a keyboard keeps its place.
+    expect(document.activeElement).toBe(all)
+    expect(all.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(all)
+    expect(set).toHaveBeenLastCalledWith(false)
+    for (const none of [0, 54]) { rerender(chips(false, none)); expect(screen.queryByRole('button', { name: /Shows pay/ })).toBeNull() }
+    cleanup()
+    render(<JobCityChips cities={cities} total={54} paid={11} variant="phone" />)
+    expect(screen.queryByRole('button', { name: /Shows pay/ })).toBeNull()
   })
 
   it('the row copy takes the page\'s class (its `max-sm:hidden`) and keeps its look', () => {

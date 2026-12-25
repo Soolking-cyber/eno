@@ -106,5 +106,5 @@ export async function CategoryLedeBlock({ slug, placement }: {
 export function CategoryLedeLinks({ slug }: { slug: string }) {
   // Cover lessons: the schools' door, outside the clamped lede so a phone shows it (category-lede.tsx). One line, 8px under the
   // H1, the question muted (owner-approved 2026-11-14, cook r04 teachers: the teaching lines' shape).
-  return slug === 'teachers' ? <TeacherCoverLink className="mt-2 text-sm text-muted-foreground" /> : null
+  return slug === 'teachers' ? <TeacherCoverLink className="mt-2 text-sm text-muted-foreground sm:hidden" /> : null
 }

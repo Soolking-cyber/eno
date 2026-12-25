@@ -27,6 +27,7 @@ import {
 import { IDENTITY_MARK_NOTICE_VERSION, TEACHERS_CATEGORY_SLUG, TEACHER_LISTING_TYPE, isCvUploadToken } from '@/lib/teachers/constants'
 import { cvPathFor, safeCvFileName } from '@/lib/teachers/cv-store'
 import { PhotoCheckUnavailable, recordPhotoRefusal, teacherPhotoKey, teacherPhotoVerdict } from '@/lib/teachers/photo-verdict'
+import { photoFocusAttributes } from '@/lib/teachers/photo-focus'
 import { districtPagesOf, revalidateTeacherPages } from '@/lib/teachers/revalidate'
 import { IDENTITY_MARK_TP_SELECT, identityMarkHidden, identityMarkShownFor, identityMarkState, type IdentityMarkState } from '@/lib/teachers/identity-mark'
 import { writeIdentityMarkCard } from '@/lib/teachers/identity-mark-card'
@@ -540,6 +541,8 @@ export async function saveTeacherProfile(
   // that cannot run refuses the save with "try again" (plan review, 2026-10-16) — only a server with no Vertex client at
   // all ('off') saves unchecked. A photo already saved is never re-judged here: existing teachers keep editing, and a
   // flagged one is asked to change it (/api/cron/teacher-photo-recheck). Before the video's bucket copy: a refusal costs none.
+  // The card's crop for a photo checked by this save (photo-focus.ts); undefined = the photo did not change, the stored one stays.
+  let photoFocus: string | null | undefined
   if (!existing || existing.photoUrl !== t.photoUrl) {
     let photo: Awaited<ReturnType<typeof teacherPhotoVerdict>>
     try {
@@ -558,6 +561,7 @@ export async function saveTeacherProfile(
       if (key) await recordPhotoRefusal(profile.id, key, photo.reason)
       throw new TeacherValidationError({ photoUrl: photo.reason })
     }
+    photoFocus = photoFocusAttributes(teacherPhotoKey(t.photoUrl), photo !== 'off' && photo.ok ? photo.focusY : null)
   }
 
   // ── THE INTRO VIDEO (2026-10-07): plan against the stored state; any bucket copy runs BEFORE the transaction ──────
@@ -669,7 +673,7 @@ export async function saveTeacherProfile(
       title: p.title, description: p.description, ...teacherCardPrice(tc), currency: '₫', negotiable: false,
       city: p.city, district: p.district, location: p.location,
       images: JSON.stringify([tc.photoUrl]), video: finalVideoUrl, searchText: p.searchText, categoryId: category.id,
-      subcategorySlug: p.subcategorySlug, listingType: TEACHER_LISTING_TYPE, attributes: null, facetTokens: p.facetTokens,
+      subcategorySlug: p.subcategorySlug, listingType: TEACHER_LISTING_TYPE, attributes: photoFocus, facetTokens: p.facetTokens,
       salaryM: p.salaryM,
     }
     // The places the teacher confirmed (or edited) in this form, and when — a list the backfill wrote keeps no stamp

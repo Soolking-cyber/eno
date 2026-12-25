@@ -66,6 +66,20 @@ export function printsDayFigure(data: VehicleHubData): boolean {
 }
 
 /**
+ * The lowest day or month price the hub's shop table prints, or null when it prints no table (vehicle-hub.tsx: two named shops
+ * or more). Every other result for "thuê xe máy sài gòn" says "từ 50k–100k/ngày" (Google, 2026-12-25); this page said "khoảng
+ * 400.000 đ/ngày", its median, over a table with a bike at 100.000 đ. The table prints every row, the unnamed one ("Other posts") too.
+ * Null as well when it is not below `median`: "from" never says more than half the bikes cost.
+ */
+function shopTableLow(data: VehicleHubData, key: 'dayFrom' | 'monthFrom', median: number): number | null {
+  const shops = data.shops ?? []
+  if (shops.filter((s) => s.name).length < 2) return null
+  const prices = shops.map((s) => s[key]).filter((n): n is number => n != null)
+  const low = Math.min(...prices) // Infinity for none
+  return low < median ? low : null
+}
+
+/**
  * The motorbike hub's meta description, a price first (OpenSEO audit 2026-11-26: every result above this page on Google's
  * first page for "thuê xe máy sài gòn" leads with one, "từ 50k/ngày"; this one named none). The lowest day price of the day
  * figures the page prints (vehicle-hub-stats.ts bikeCohorts `daily-all`: a range or band from RANGE_MIN bikes), so the
@@ -75,11 +89,12 @@ export function printsDayFigure(data: VehicleHubData): boolean {
 export function bikeHubDescription(data: VehicleHubData, lang: 'en' | 'vi', fallback: string): string {
   const day = data.cohorts.find((c) => c.key === 'daily-all')?.summary
   if (!day || day.kind === 'too-few') return fallback // printsDayFigure's rule, kept inline so `day` narrows
-  // ⛔ ONLY A FIGURE THE DAY BLOCK PRINTS (commit-gate review, Opus): a range prints its low end, so "from" it; a band prints
-  // its median and middle half, never its minimum, so "about" the median.
+  // ⛔ ONLY A FIGURE THE PAGE PRINTS (commit-gate review, Opus): a range prints its low end, so "from" it; a band prints its
+  // median and middle half, never its minimum, so "from" only the lowest price the shop table prints, else "about" the median.
   const vi = lang === 'vi'
-  const money = formatMoneyFull(day.kind === 'range' ? day.min : day.median, '₫', lang)
-  const price = day.kind === 'range' ? (vi ? `từ ${money}/ngày` : `from ${money} a day`) : (vi ? `khoảng ${money}/ngày` : `about ${money} a day`)
+  const from = day.kind === 'range' ? day.min : shopTableLow(data, 'dayFrom', day.median)
+  const money = formatMoneyFull(from ?? (day.kind === 'band' ? day.median : day.min), '₫', lang)
+  const price = from != null ? (vi ? `từ ${money}/ngày` : `from ${money} a day`) : (vi ? `khoảng ${money}/ngày` : `about ${money} a day`)
   const n = new Intl.NumberFormat(vi ? 'vi-VN' : 'en-US').format(data.total)
   return vi
     ? `Thuê xe máy Sài Gòn (TP.HCM) ${price}: ${n} xe ga và xe số từ các cửa hàng, giá theo ngày và theo tháng từ các tin đang có.`
@@ -95,14 +110,17 @@ export function bikeHubDescription(data: VehicleHubData, lang: 'en' | 'vi', fall
 export function bikeHubAnswer(data: VehicleHubData, lang: 'en' | 'vi'): string {
   const vi = lang === 'vi'
   const money = (n: number) => formatMoneyFull(n, '₫', lang)
-  const part = (key: string, per: string): string | null => {
+  const part = (key: string, per: string, col: 'dayFrom' | 'monthFrom'): string | null => {
     const s = data.cohorts.find((c) => c.key === key)?.summary
     if (!s || s.kind === 'too-few') return null
+    // The lowest price the shop table prints, then the median, so "from" is never read as the usual price.
+    const low = s.kind === 'band' ? shopTableLow(data, col, s.median) : null
+    if (s.kind === 'band' && low != null) return vi ? `từ ${money(low)}/${per} (trung vị ${money(s.median)})` : `from ${money(low)} a ${per} (median ${money(s.median)})`
     if (s.kind === 'band') return vi ? `khoảng ${money(s.median)}/${per} (trung vị)` : `about ${money(s.median)} a ${per} (the median)`
     if (s.min === s.max) return vi ? `là ${money(s.min)}/${per}` : `${money(s.min)} a ${per}`
     return vi ? `từ ${money(s.min)} đến ${money(s.max)}/${per}` : `from ${money(s.min)} to ${money(s.max)} a ${per}`
   }
-  const parts = [part('daily-all', vi ? 'ngày' : 'day'), part('monthly-all', vi ? 'tháng' : 'month')].filter((x): x is string => !!x)
+  const parts = [part('daily-all', vi ? 'ngày' : 'day', 'dayFrom'), part('monthly-all', vi ? 'tháng' : 'month', 'monthFrom')].filter((x): x is string => !!x)
   if (!parts.length) return ''
   return vi ? `Giá thuê xe máy tại đây ${parts.join(', hoặc ')}.` : `Renting a motorbike here costs ${parts.join(', or ')}.`
 }

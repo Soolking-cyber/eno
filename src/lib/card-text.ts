@@ -85,7 +85,7 @@ export const TEACHER_RATE_UNIT = 'max-sm:text-t-meta max-sm:font-normal max-sm:t
  */
 export const TEACHER_BODY = 'max-sm:pr-0'
 /** A teacher card's proof line (owner, 2026-11-12, "build 2"): 14/20 in ink-2 since 2026-11-14 (cook r04; it was 12px ink). */
-export const TEACHER_PROOF = 'truncate text-sm text-body'
+export const TEACHER_PROOF = 'flex h-5 flex-wrap overflow-hidden text-sm text-body'
 /** The info line's type and spacing (the row's layout classes are the card's own: listing-card.tsx). */
 export const CARD_META = 'pt-0.5 text-t-meta text-muted-foreground lg:text-sm lg:text-body'
 /** The struck "was" price (<Price className>) and its ≈ (approxClassName) — `whitespace-nowrap`: half a number reads as the whole number. */
