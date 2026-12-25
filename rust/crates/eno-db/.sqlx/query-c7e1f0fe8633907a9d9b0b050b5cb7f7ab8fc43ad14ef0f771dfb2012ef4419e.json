@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication\n                   OR EXISTS (SELECT 1 FROM pg_auth_members WHERE member = r.oid)\n                   OR EXISTS (SELECT 1 FROM pg_class WHERE relowner = r.oid)) AS \"powerful!\"\n             FROM pg_roles r WHERE rolname = current_user",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "powerful!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c7e1f0fe8633907a9d9b0b050b5cb7f7ab8fc43ad14ef0f771dfb2012ef4419e"
+}

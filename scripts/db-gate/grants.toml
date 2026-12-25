@@ -1,0 +1,44 @@
+# Everything the Rust service may do in the production database. `role.mjs` applies this file and `role.mjs --check`
+# compares the server with it. A table that is not here cannot be read or written.
+#
+# A table group is added in the change that moves its routes, never earlier. Name columns one by one: a column that no
+# Rust query uses stays unreadable, and so does every column added to the table later.
+#
+#   [tables.Example]
+#   select = ["id", "name"]   # UPDATE, DELETE and RETURNING also need SELECT on the columns they mention
+#   insert = ["id", "name"]
+#   update = ["name"]
+#   delete = true
+#
+# `sequences` lists the serial columns' sequences an INSERT needs.
+
+sequences = []
+
+functions = [
+  # Rate limits and the shared key-value store. These run as their owner, so the role needs no grant on the tables.
+  "rl_check(text, text, integer, integer)",
+  "rl_cooldown_claim(text, text, integer[])",
+  "kv_get(text)",
+  "kv_set(text, jsonb, integer, boolean)",
+  "kv_incrby(text, bigint, integer)",
+  "kv_del(text)",
+]
+
+# Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
+public_functions = [
+  "is_convo_participant(text)",
+  "compliance_audit_verify_chain()",
+  "visa_capture_payment(uuid, text, text, integer, text, timestamp with time zone, text, boolean)",
+]
+
+[role]
+name = "eno_rust"
+# Two containers of 8 overlap during a deploy; two more for a person looking.
+connection_limit = 18
+# Defaults of the login. The service sets the same ones itself (rust/crates/eno-db/src/config.rs).
+statement_timeout = "30s"
+idle_in_transaction_session_timeout = "10s"
+lock_timeout = "10s"
+plan_cache_mode = "force_custom_plan"
+
+[tables]

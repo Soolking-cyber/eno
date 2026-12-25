@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT allowed AS \"allowed!\", retry_after_sec AS \"retry_after_sec!\"\n                 FROM rl_cooldown_claim($1, $2, $3::int[])",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "allowed!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "retry_after_sec!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int4Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "4d3edef876f8e8ddf6553ad58b49ea4071fb465f8023117592d83c4a93c8e954"
+}

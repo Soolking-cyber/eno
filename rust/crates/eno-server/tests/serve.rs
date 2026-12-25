@@ -108,7 +108,7 @@ async fn a_request_that_never_ends_does_not_hold_the_stop_past_the_limit() {
 #[tokio::test]
 async fn the_probe_passes_on_a_live_server_and_fails_without_one() {
     let running = start(
-        app(Guard::new(Settings::default()).unwrap()),
+        app(Guard::new(Settings::default()).unwrap(), None),
         Duration::from_secs(5),
     )
     .await;

@@ -4,7 +4,7 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, app, settings};
+use eno_server::{BUILD_SHA, app, database, settings};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -23,7 +23,7 @@ async fn get(path: &str, secret: Option<&str>) -> (StatusCode, String, String) {
     if let Some(secret) = secret {
         request = request.header("x-eno-edge", secret);
     }
-    let res = app(guard())
+    let res = app(guard(), None)
         .oneshot(request.body(Body::empty()).unwrap())
         .await
         .unwrap();
@@ -111,10 +111,39 @@ async fn a_method_nobody_uses_tells_a_known_path_from_an_unknown_one() {
             .header("host", "eno.vn")
             .header("x-eno-edge", SECRET);
         let request = request.body(Body::empty()).unwrap();
-        app(guard()).oneshot(request).await.unwrap()
+        app(guard(), None).oneshot(request).await.unwrap()
     };
     let known = probe("/api/rs/healthz").await;
     assert_eq!(known.status(), StatusCode::METHOD_NOT_ALLOWED);
     assert_eq!(known.headers()["allow"], "GET,HEAD");
     assert_eq!(probe("/api/rs/nope").await.status(), StatusCode::NOT_FOUND);
+}
+
+/// Port 1 answers nobody.
+#[tokio::test]
+async fn a_configured_database_that_is_away_makes_the_slot_unready_and_nothing_else() {
+    let db = database(|_| Some("postgres://eno_rust@127.0.0.1:1/x".to_owned())).unwrap();
+    assert!(db.is_some());
+    let app = app(guard(), db);
+    let ask = async |path: &str| {
+        let request = Request::get(path).body(Body::empty()).unwrap();
+        let res = app.clone().oneshot(request).await.unwrap();
+        let status = res.status();
+        let body = to_bytes(res.into_body(), 4096).await.unwrap();
+        (status, String::from_utf8(body.to_vec()).unwrap())
+    };
+    let (status, body) = ask("/readyz").await;
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
+    assert!(body.ends_with(r#""failing":["database"]}"#), "{body}");
+    assert_eq!(ask("/healthz").await.0, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn a_wrong_database_setting_stops_the_start_and_shows_no_password() {
+    assert!(database(|_| None).unwrap().is_none());
+    for url in ["", "nonsense", "postgres://u:hunter2@db.example.com/x"] {
+        let error = database(|_| Some(url.to_owned())).unwrap_err();
+        assert!(error.starts_with("ENO_RS_DATABASE_URL"), "{error}");
+        assert!(!error.contains("hunter2"), "{error}");
+    }
 }

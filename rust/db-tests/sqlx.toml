@@ -1,0 +1,4 @@
+[common]
+# The query macros connect while compiling. Under the usual name they would find the live database in any shell that has
+# sourced `.env`. Every crate with sqlx queries carries this file.
+database-url-var = "ENO_GATE_DATABASE_URL"
