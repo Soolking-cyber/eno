@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# git pre-push: refuse a push whose generated UI-string catalogues are stale.
+#
+# CI's "i18n string harvest is fresh" step failed on main twice in a day (2026-12-24, 2026-12-25). The .claude hook that
+# regenerates them runs only for the Edit/Write tools of a session opened in this repo, so a scripted edit, a merge or a
+# session started elsewhere misses it. This one runs for every `git push`, whoever makes it.
+#
+# ⚠️ IT CHECKS THE COMMIT BEING PUSHED, NOT THE WORKING TREE: pushes here are often `git push origin <sha>:main` from
+# another worktree. The commit's src/ is unpacked into a temp folder and harvested there, so nothing in the checkout moves.
+# ⚠️ ONLY A PROVEN-STALE CATALOGUE BLOCKS. If the check itself cannot run (no bun, unpack failed), it says so and lets the
+# push through: CI still runs the same check.
+#
+# Install once per clone (all worktrees share it):
+#   cp scripts/git-hooks/pre-push "$(git rev-parse --git-common-dir)/hooks/pre-push" && chmod +x "$(git rev-parse --git-common-dir)/hooks/pre-push"
+# Skip once: git push --no-verify
+set -uo pipefail
+
+zero=0000000000000000000000000000000000000000
+# What gen-ui-strings.mjs reads: every .ts/.tsx under src, and the i18n gate's ignore list in eslint.config.mjs.
+reads=('src/*.ts' 'src/*.tsx' scripts/gen-ui-strings.mjs eslint.config.mjs)
+files=(src/generated/ui-strings.ts src/generated/ui-strings.services.ts)
+tmp=''
+trap '[ -n "$tmp" ] && rm -rf "$tmp"' EXIT
+
+while read -r _local_ref sha remote_ref remote_sha; do
+  case "$remote_ref" in refs/heads/*) ;; *) continue ;; esac
+  [ "$sha" = "$zero" ] && continue   # a branch deletion
+  git cat-file -e "$sha:scripts/gen-ui-strings.mjs" 2>/dev/null || continue
+  # Nothing the harvest reads has changed since what the remote already has. An unknown remote commit is checked in full.
+  if [ "$remote_sha" != "$zero" ] && git diff --quiet "$remote_sha" "$sha" -- "${reads[@]}" 2>/dev/null; then continue; fi
+
+  command -v bun >/dev/null || { echo "pre-push: bun not found, UI-string check skipped (CI runs it)" >&2; exit 0; }
+  tmp=$(mktemp -d) || exit 0
+  if ! git archive "$sha" "${reads[@]}" | tar -x -C "$tmp" \
+     || ! mkdir "$tmp/was" || ! cp "${files[@]/#/$tmp/}" "$tmp/was/" \
+     || ! (cd "$tmp" && bun --no-env-file scripts/gen-ui-strings.mjs >/dev/null 2>&1); then
+    echo "pre-push: the UI-string check could not run for ${sha:0:9}, skipped (CI runs it)" >&2
+    rm -rf "$tmp"; tmp=''; continue
+  fi
+  for f in "${files[@]}"; do
+    if ! cmp -s "$tmp/was/$(basename "$f")" "$tmp/$f"; then
+      echo "pre-push: $f is stale in ${sha:0:9}. Run \`bun scripts/gen-ui-strings.mjs\`, commit BOTH src/generated/ui-strings*.ts files, push again." >&2
+      exit 1
+    fi
+  done
+  rm -rf "$tmp"; tmp=''
+done
+exit 0

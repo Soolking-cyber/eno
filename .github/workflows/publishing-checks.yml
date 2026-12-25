@@ -3,7 +3,7 @@ name: Publishing checks
 # Manufact's publishing checklist for the LIVE MCP server (https://eno.vn/api/mcp), owner 2026-12-01. The directories
 # (ChatGPT, Claude, Muse, Cursor) review the same things: tool annotations and descriptions, auth, server metadata.
 #
-# ⚠️ WEEKLY + ON DEMAND, NOT ON PULL REQUESTS (Manufact's template): work reaches users through infra/vn-node/eno-deploy.sh,
+# ⚠️ MONTHLY + ON DEMAND, NOT ON PULL REQUESTS (Manufact's template): work reaches users through infra/vn-node/eno-deploy.sh,
 # not through PRs, and the action checks the deployed server by its id — on a PR it would grade production, not the PR's
 # change. So a red run here means the live server started failing a check (a deploy, or Manufact adding a check). Run it
 # by hand after a deploy that changes /api/mcp: Actions → Publishing checks → Run workflow. (eno-deploy.sh step 15 only
@@ -16,9 +16,10 @@ name: Publishing checks
 # to the commit its v1 tag named on 2026-12-01 (v1.0.1). To upgrade, resolve the new tag and pin its commit.
 on:
   schedule:
-    # Weekly since 2026-12-12 (owner: "do it weekly"): daily runs used up Manufact's free monthly allowance by ~12-07, and every
-    # run after that failed with "Your Free usage allowance and buffer are used" — a quota message, not a failed check.
-    - cron: '30 1 * * 1' # 08:30 ICT every Monday
+    # Monthly since 2026-12-25 (owner): Manufact's free monthly allowance covers only a few runs. Daily, then weekly, runs failed
+    # 12 times in December with "Your Free usage allowance and buffer are used": a quota message, not a failed check. The 2nd,
+    # so the allowance is new if it resets with the calendar month (the reset day is not confirmed).
+    - cron: '30 1 2 * *' # 08:30 ICT on the 2nd
   workflow_dispatch:
 
 permissions:
