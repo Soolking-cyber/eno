@@ -319,7 +319,7 @@ class Gate(Case):
         b = self.waiting("\"$PY\" -c 'import fcntl,sys,time; f=open(sys.argv[1],\"w\"); fcntl.flock(f,2); open(sys.argv[2],\"w\"); time.sleep(20)' "
                          "{sbx}/run/eno-deploy.lock {sbx}/held > /dev/null 2>&1 &\nwhile [ ! -f {sbx}/held ]; do /bin/sleep 0.1; done")
         self.assertEqual(b.deploy(), 1, b.out)
-        self.assertIn("another deploy or a rollback started during the wait", b.out)
+        self.assertIn("holds the deploy lock", b.out)
         self.assertFalse(b.built())
 
     def test_the_checkout_moves_during_the_wait(self):

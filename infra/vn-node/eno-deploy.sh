@@ -708,8 +708,10 @@ wait_for_ci(){
   exec 9>&-
   ci 16 || { bad "CI is not green for this commit — nothing built, users unaffected."; return 1; }
   exec 9>"$LOCK" || { bad "cannot open $LOCK"; return 1; }
-  # 10 s: the nightly docker prune tries this lock for a moment.
-  flock -w 10 9 || { bad "another deploy or a rollback started during the wait — this deploy stops, nothing built"; return 1; }
+  # 60 s: the nightly docker prune tries this lock for a moment, and an update of Reach takes it too.
+  flock -w 60 9 || { bad "another deploy, a rollback or an update of Reach holds the deploy lock — this deploy stops, nothing built"; return 1; }
+  # 3 minutes, not one look: GitHub failing to answer once must not stop a deploy whose CI was just seen green.
+  ci 3 || { bad "a last look did not confirm that CI is green — nothing built, deploy again"; return 1; }
   [ "$(rollback_asked)" = "$asked" ] || { bad "a rollback was run during the wait — not deploying over it. Deploy again once you know why it was needed."; return 1; }
   if [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ] || [ -n "$(git status --porcelain)" ]; then
     bad "the checkout moved or was edited during the wait (approved: ${HEAD_SHA:0:9}, now: $(git rev-parse --short HEAD)) — nothing built, deploy again"; return 1
@@ -717,7 +719,6 @@ wait_for_ci(){
   [ "$(serving 2>&1)" = "$was" ] || { bad "another version went live during the wait — nothing built, deploy again if this commit is still wanted"; return 1; }
   # The wait can cross midnight, and this gate is about today's date.
   bash "$APP/infra/vn-node/legal-amendment-gate.sh" "$APP" "$LAST" || return 1
-  ci 1 || { bad "a last look did not confirm that CI is green — nothing built, deploy again"; return 1; }
 }
 HEAD_SHA=$(git rev-parse HEAD)
 ci 1; CI_SAYS=$?

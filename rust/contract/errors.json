@@ -35,6 +35,7 @@
   "session_live",
   "session_not_found",
   "session_over",
+  "session_unavailable",
   "speech_unavailable",
   "stt_keys_spent",
   "teacher_profile_required",
