@@ -190,6 +190,9 @@ export const GOODS_CELL_FLOOR = 'max-sm:min-h-26'
 /** The goods card's title below sm: the shell's line in ink (the note above), on up to TWO lines; the body
  *  reserves both (GOODS_BODY), a short title's spare line above the price, so every price in a row stays level (lap 2, 25 Dec 2026: one line cut "iPhone 13 Pro Max 12…" inside its storage size). */
 export const GOODS_CARD_TITLE = 'max-sm:text-foreground max-sm:line-clamp-2 max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere]'
+/** ⛔ …AND FROM sm THE SAME TWO LINES (lap 3, 26 Dec 2026): on a computer one line cut the storage size and the condition off near-identical
+ *  phones. No reserve there: the info line follows a short title at once. A goods grid only, never a home shelf (`tile`). */
+export const GOODS_CARD_TITLE_DESK = 'sm:line-clamp-2 sm:whitespace-normal sm:[overflow-wrap:anywhere]'
 /** The goods card's info line below sm: right under the title — the price row takes the free space instead (`mt-auto`). */
 export const GOODS_CARD_META = 'max-sm:mt-0'
 /** The phone's copy of the price row (`sm:hidden` on the card): at the foot, 6px under the info line, its own box 28px at least. */

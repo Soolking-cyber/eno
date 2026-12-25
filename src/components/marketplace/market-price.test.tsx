@@ -82,7 +82,7 @@ describe('a fallback band speaks only in the buyer\'s favour', () => {
 
   it('⛔ a price above P75 gets NO verdict — no "Above typical" in front of buyers', () => {
     const t = text('en', 4_000_000, SIMILAR)
-    expect(t).not.toContain('Above typical')
+    expect(t).not.toMatch(/above typical/i)
     expect(t).not.toContain('Below similar listings')
     expect(t).not.toContain('Typical price')
   })
@@ -113,9 +113,12 @@ describe('a brand+model band reads exactly as before', () => {
       expect(text('en', 2_500_000, band)).toContain('Typical price')
       cleanup()
       const above = text('en', 4_000_000, band)
-      expect(above).toContain('Above typical')
+      // How much over the range's top (4M against 2M – 3M).
+      expect(above).toContain('1M above typical')
       expect(above).toContain('Based on 12 similar listings')
       expect(above).not.toContain('asking prices')
+      cleanup()
+      expect(text('en', 3_010_000, band)).toContain('Above typical')
     })
   }
 

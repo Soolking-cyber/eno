@@ -645,7 +645,9 @@ export default async function CategoryPage({ params }: Props) {
       {/* …and off a phone on /c/teachers over a grid (owner-approved 2026-11-15, build 7 — cook r07 teachers: one line fewer, the
           title block's own hairline goes; the strip's rule under the controls stays), the controls 16px under the cover door. */}
       {/* …and at every width on /c/jobs where the city chips open the strip (hub question 70): the strip's hairline is the one. */}
-      {jobsPhoneHead && jobCities.length > 1 ? null : rentalsStrip || jobsPhoneHead || goods || (isTeachers && listings.length > 0) ? <div aria-hidden className="mt-4 border-t border-border max-sm:hidden sm:mt-5" /> : <div aria-hidden className="mt-4 border-t border-border sm:mt-5" />}
+      {/* …and at every width wherever a control row follows (`sortable`: two listings or more; lap 3, 26 Dec 2026): that row's own hairline is the one. */}
+      {/* With no row (none or one listing) the hairline stands, off a phone where it stood off one before. */}
+      {jobsPhoneHead && jobCities.length > 1 ? null : rentalsStrip || ((goods || isTeachers) && total > 1) ? null : jobsPhoneHead || goods || (isTeachers && listings.length > 0) ? <div aria-hidden className="mt-4 border-t border-border max-sm:hidden sm:mt-5" /> : <div aria-hidden className="mt-4 border-t border-border sm:mt-5" />}
 
       {listings.length > 0 ? (
         <>
@@ -746,7 +748,9 @@ export default async function CategoryPage({ params }: Props) {
                 )
                 : isTeachers ? <StripLead of="teachers"><TeacherChoiceLinks /></StripLead>
                 : undefined}
-              stayStrip={rentalsAreas || isTeachers}
+              // …and a goods category's tabs (lap 3): 3,000 listings down, the subcategories and Filters are still at hand.
+              stayStrip={rentalsAreas || isTeachers || goods}
+              countTeachers={isTeachers}
               phoneChips={isTeachers ? <TeacherChoiceLinks /> : undefined}
               // ⛔ A goods category's tabs pick a subcategory, the order moves into the sort select (owner, 2026-12-21, hub question 47).
               subcats={subcatTabs(cat.slug, subcatCountRows)}

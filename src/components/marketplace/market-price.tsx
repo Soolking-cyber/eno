@@ -51,7 +51,10 @@ export function MarketPrice({ price, band, href }: { price: number; band: Band; 
         ? tr('Below similar listings', 'Thấp hơn tin tương tự')
         : tr('Good price', 'Giá tốt')
       : verdict === 'high'
-        ? tr('Above typical', 'Cao hơn mặt bằng')
+        // How much over the range's top; a hair over it (under 2%) keeps the plain words.
+        ? price - band.p75 < band.p75 * 0.02
+          ? tr('Above typical', 'Cao hơn mặt bằng')
+          : tr('{amount} above typical', 'Cao hơn {amount} so với mặt bằng').replace('{amount}', compactPrice(price - band.p75, loc))
         : verdict === 'typical'
           ? tr('Typical price', 'Giá phổ biến')
           : null

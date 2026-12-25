@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useState, useRef, memo, type RefObject } from 'react'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
-import { Heart, Building2, MapPin, MessageCircle, Tag, Play, ArrowRight } from '@/components/ui/icons'
+import { Heart, MapPin, MessageCircle, Tag, Play, ArrowRight } from '@/components/ui/icons'
 import { OwnerEditButton } from '@/components/marketplace/owner-edit-button'
 import { Button } from '@/components/ui/button'
 import { IconButton } from '@/components/ui/icon-button'
@@ -36,7 +36,7 @@ import { usePlaceText } from './place-name'
 import { cardArea, cardAreaEn, isHcmc } from '@/lib/city-short'
 import { cardTitle, cardJobType, likeNewTitle } from '@/lib/card-title'
 import { conditionChoice } from '@/lib/listing-condition'
-import { CARD_APPROX, CARD_BODY, GOODS_CELL_FLOOR, CARD_META, CARD_PRICE, CARD_WAS, CARD_WAS_APPROX, GOODS_BODY, GOODS_CARD_META, GOODS_CARD_TITLE, GOODS_PRICE_ROW, GOODS_SALE_PRICE, LANE_BODY, LANE_META, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, DESK_FACTS, DESK_TITLE_OFF, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
+import { CARD_APPROX, CARD_BODY, GOODS_CELL_FLOOR, CARD_META, CARD_PRICE, CARD_WAS, CARD_WAS_APPROX, GOODS_BODY, GOODS_CARD_META, GOODS_CARD_TITLE, GOODS_CARD_TITLE_DESK, GOODS_PRICE_ROW, GOODS_SALE_PRICE, LANE_BODY, LANE_META, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, DESK_FACTS, DESK_TITLE_OFF, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
 import { isGoodsCategory } from '@/lib/goods-surface'
 import { priceUnitSuffix } from '@/lib/price-unit'
 import { ICON_SIZE } from '@/lib/icon-tokens'
@@ -580,7 +580,7 @@ function ListingCardImpl({
   const homeFacts = wide && !isTeacher ? listing.homeFacts : undefined
   // The home page's rentals row (`deskFacts`, card-text.ts DESK_FACTS): the facts from lg, the title below it.
   const rowFacts = deskFacts && !wide && !isTeacher ? listing.homeFacts : undefined
-  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods || tileLook ? cn(TITLE_LINE, GOODS_CARD_TITLE) : rowFacts ? cn(TITLE_LINE, DESK_TITLE_OFF) : TITLE_LINE
+  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods || tileLook ? cn(TITLE_LINE, GOODS_CARD_TITLE, goods && GOODS_CARD_TITLE_DESK) : rowFacts ? cn(TITLE_LINE, DESK_TITLE_OFF) : TITLE_LINE
   /**
    * The wide card's check (`wide`, the prop's note): where it applies — the same gate as the photo's glyph chip — the labelled
    * plate at the photo's top-right below `sm` (build 8; the price line's slot in build 7). `photoPartner`: the partner plate on
@@ -1835,7 +1835,9 @@ function ListingCardImpl({
           {listing.seller.officialPartner ? (
             <span className={cn('sr-only', photoPartner && 'max-sm:hidden')}>{' '}{tr('Official partner', 'Đối tác chính thức')}</span>
           ) : listing.seller.isBusiness && (
-            /* ⚠️ `hidden sm:inline-flex` — THE GLYPH YIELDS ITS WIDTH TO THE FACTS ON THE LEFT
+            /* ⛔ SAID, NOT DRAWN, AT EVERY WIDTH (lap 3, 26 Dec 2026): five of six blind desktop judgements could not read the small grey
+               building. The note below is why a phone never drew it.
+               ⚠️ `hidden sm:inline-flex` — THE GLYPH YIELDS ITS WIDTH TO THE FACTS ON THE LEFT
                BELOW sm. Measured on the real feed at 320px and 360px, the truncating span was
                getting 67–87px and the city was being cut mid-word ("New · Hồ C…" — 10 of 52
                characters). This glyph plus its gap is ~20px of that row, and it is the most
@@ -1850,9 +1852,7 @@ function ListingCardImpl({
                business status out of the ACCESSIBILITY TREE below sm, not just out of view. This
                element exists to be announced (role=img + aria-label); it is the visual 14px glyph
                that the row cannot afford, not the fact. A reviewer caught the first version. */
-            <span role="img" title={tr('Business', 'Doanh nghiệp')} aria-label={tr('Business', 'Doanh nghiệp')} className="sr-only sm:not-sr-only sm:inline-flex sm:shrink-0 sm:items-center">
-              <Building2 className="h-3.5 w-3.5" />
-            </span>
+            <span role="img" title={tr('Business', 'Doanh nghiệp')} aria-label={tr('Business', 'Doanh nghiệp')} className="sr-only" />
           )}
           {/* ⚠️ PARTNER REPLACES TRUST HERE (owner, 2026-08-13). An official partner shows the gold
               partner badge INSTEAD of a trust score — the partner claim is the stronger of the two

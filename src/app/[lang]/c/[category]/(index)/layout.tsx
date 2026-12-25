@@ -155,15 +155,15 @@ export default async function CategoryIndexLayout({
             screen (the masthead hairline leaves the phone, page.tsx). From sm the same heading as before. */}
         {/* ⛔ THE CATEGORY'S PICTURE BESIDE THE TITLE, ON A GREY CIRCLE (owner, 2026-12-21: "i dont see glyphs you were showing",
             after the 10/10 hub's question 47 build, whose mock-up had it): goods categories only, where question 47's tabs are.
-            48px on a phone, 64px from sm, the art at two thirds; circles, not squares (owner 2026-11-24, "squircles out"). On the
+            48px at every width (64 from sm until lap 3, 26 Dec 2026), the art at two thirds; circles, not squares (owner 2026-11-24, "squircles out"). On the
             title's own line, so no row is added; decoration, hidden from screen readers (the H1 says the name).
             ⛔ ON PHONES TOO, KNOWINGLY (owner, 2026-12-21, "yes", asked with the measurement in front of them): at 360–375px it
             takes "Electronics", "Moving Sale" and "Community in Vietnam" to a second, balanced line — a deliberate exception to
             the one-line goods title of 2026-11-14. Do not hide it on phones to win that line back without asking. */}
         {headArt ? (
           <div className="flex items-center gap-3 sm:gap-4">
-            <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-full bg-muted sm:size-16">
-              <CategoryArt slug={cat.slug} className="size-8 sm:size-11" sizes="(max-width: 639px) 32px, 44px" />
+            <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-full bg-muted">
+              <CategoryArt slug={cat.slug} className="size-8" sizes="32px" />
             </span>
             {heading}
           </div>

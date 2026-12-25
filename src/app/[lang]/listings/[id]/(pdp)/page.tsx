@@ -900,11 +900,6 @@ export default async function ListingPage({ params }: Props) {
   // Costs' rows hidden below md: the deposit, which the facts line prints on a phone (its `deposit` fact is phone-only).
   const costsPhoneHidden = factsLine && deposit ? ['deposit'] : []
   const showDetails = !!providerValues || detailAttrs.length > 0 || detailSpecs.length > 0 || detailOnlySpecs.length > 0 || detailFactRows.length > 0
-  // The rental sheet's phone Details, not drawn when its one row is the type a GoPlus title was built from (the ⚠️ above). Judged
-  // against the title this variant's H1 prints (the Vietnamese page shows titleVi; a rental is never a job, so it is the full title).
-  const detailsPhoneHidden = rentalSheet && goplusRoom && showDetails && !providerValues && detailSpecs.length === 0 && detailOnlySpecs.length === 0
-    && detailFactRows.length === 0 && detailAttrs.length === 1 && detailAttrs[0][0] === 'aptType'
-    && goplusTitleNamesAptType(detailAttrs[0][1], lang === 'vi' ? (listing.titleVi || listing.title) : listing.title)
   // The Details rows this page renders, by the name rich-text.tsx gives each (the spec label lower-cased,
   // the attribute key as stored): the description hides its own row for any of them, so an imported
   // rental's Area / Bedrooms / Bathrooms are not printed twice, one table above the other. ⚠️ From the FULL spec list and with
@@ -1203,9 +1198,10 @@ export default async function ListingPage({ params }: Props) {
    * ⛔ NO "ASK FOR THEIR NUMBER" LINE ON A GOODS LISTING (owner, 2026-12-21, hub question 48): neither under Chat now (the
    * composer's `noPersonLine`) nor in the seller band (`tierLine`). Exactly where the safety strip draws its one line
    * (src/lib/pdp-safety-note.ts `safetyOneLine`, the one rule for both), on the goods sheet: a vehicle, a service,
-   * a rental, a job or a teacher keeps its line, as does a partner.
+   * a job or a teacher keeps its line, as does a partner.
    */
-  const noPersonLine = goodsSheet && safetyOneLine(rawListing.category.slug, rawListing.subcategorySlug, listing.listingType === 'job', !!affiliateUrl)
+  // ⛔ …and none on the rental sheet (lap 3, 26 Dec 2026): under the pinned price and Chat now it was a permanent third row.
+  const noPersonLine = rentalSheet || (goodsSheet && safetyOneLine(rawListing.category.slug, rawListing.subcategorySlug, listing.listingType === 'job', !!affiliateUrl))
   const tierLine = !tierLineInPage ? null
     : affiliateUrl ? (provenanceInInfo ? null : counselProvenance(''))
     : listing.seller.officialPartner || staffPurchaseLink ? contactLine('partner', tr)
@@ -1479,11 +1475,22 @@ export default async function ListingPage({ params }: Props) {
   const headTitle = <>{headH1}{headFacts}</>
 
   /** The Details rows, for the section's table and, on the goods sheet, its phone twin (`detailsTwin`). */
+  // The rental sheet's Details leaves out what its facts line prints (lap 3, 26 Dec 2026): the area and the bathrooms stood twice on
+  // one page. A bedroom count moved to the line in batch 89 the same way.
+  const inSheetLine = (key: string) => sheetHomeFacts.some((f) => f.key === key)
+  const tableSpecs = inSheetLine('area') ? detailOnlySpecs.filter((s) => s.label !== 'Area') : detailOnlySpecs
+  const tableAttrs = inSheetLine('bathrooms') ? detailAttrs.filter(([k]) => k !== 'bathrooms') : detailAttrs
+  const hasDetailRows = showDetails && (!!providerValues || detailSpecs.length > 0 || tableSpecs.length > 0 || detailFactRows.length > 0 || tableAttrs.length > 0)
+  // The rental sheet's phone Details, not drawn when its one row is the type a GoPlus title was built from (the ⚠️ above). Judged
+  // against the title this variant's H1 prints (the Vietnamese page shows titleVi; a rental is never a job, so it is the full title).
+  const detailsPhoneHidden = rentalSheet && goplusRoom && showDetails && !providerValues && detailSpecs.length === 0 && tableSpecs.length === 0
+    && detailFactRows.length === 0 && tableAttrs.length === 1 && tableAttrs[0][0] === 'aptType'
+    && goplusTitleNamesAptType(tableAttrs[0][1], lang === 'vi' ? (listing.titleVi || listing.title) : listing.title)
   const detailsRows = (
           <>
             {/* First: who holds the licence (e-Visa, Legal & permits) — verbatim, never translated. */}
             {providerValues && <ProviderLicenceRows subcategorySlug={rawListing.subcategorySlug} values={providerValues} />}
-            {[...detailSpecs, ...detailOnlySpecs].map((s) => (
+            {[...detailSpecs, ...tableSpecs].map((s) => (
               <div key={s.label} className="flex items-start justify-between gap-4 py-2.5">
                 <dt className="text-muted-foreground"><Tr text={s.label} /></dt>
                 <dd data-fab-avoid className="text-right font-medium text-foreground">{s.value}</dd>
@@ -1491,7 +1498,7 @@ export default async function ListingPage({ params }: Props) {
             ))}
             {/* A rental's occupancy rows — max occupants, floor, available from (rental-facts.tsx). */}
             {detailFactRows.length > 0 && <RentalFactRows rows={detailFactRows} />}
-            {detailAttrs.map(([k, v]) => {
+            {tableAttrs.map(([k, v]) => {
               // ⛔ ONE LABEL FUNCTION (taxonomy.ts detailRowLabel): this row's label is what the job-text screen reads
               // beside a hiring post's value ("label: value"), so the two cannot drift. A job's text facts carry their
               // own label and are shown verbatim (JOB_TEXT_ATTRIBUTES).
@@ -1544,7 +1551,7 @@ export default async function ListingPage({ params }: Props) {
           Opus +0.13; canon §3b, owner 2026-07-24: "lines between elements … almost no boxes"): the note at Description. */}
       {/* ⛔ On the goods sheet this section is not drawn below md: its phone twin (`detailsTwin`) stands under the head there. Nor on
           the rental sheet when its one row is the type a GoPlus title was built from (`detailsPhoneHidden`, build 7). */}
-      {showDetails && (
+      {hasDetailRows && (
         <div className={cn('space-y-2', goodsSheet || isJob || detailsPhoneHidden ? 'max-md:hidden' : sectionLine(rentalSheet), rentalSheet && SHEET_HEAD_GAP)}>
           <h2 className={PDP_SECTION_TITLE}><Tr text="Details" /></h2>
           {/* ⛔ Not below md on a linked job either: its tags (`jobTags`) stand under the head there (owner-approved 2026-11-14, cook r06 jobs). */}

@@ -116,6 +116,8 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
   const showEmployer = !!employer && !(!!hideEmployerNamed && nameKey(employer) === nameKey(hideEmployerNamed))
   // A linked job that states no pay prints no pay slot at all; an employer's own says "Negotiable".
   const slot: 'pay' | 'words' | null = payStated ? 'pay' : linkedJob ? null : 'words'
+  /** Below lg, on a job that prints no pay: the place and the type take the pay's place at the foot. */
+  const footPlace = slot === null
   const drop = l.prevPrice != null ? dropPercent(l.prevPrice, l.price) : null
   const chips = l.urgent || !!drop || l.isSponsored || l.seller.officialPartner
   const { pending, open } = useRowPress(() => onOpen(l))
@@ -151,12 +153,11 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       <FavoriteHeart id={l.id} className="relative z-[2] col-start-2 row-start-1 -my-2.5 size-11 lg:col-start-4 lg:row-span-3 lg:self-center" />
       {/* Below lg (lap 2, 25 Dec 2026): who and where on one line that wraps, then the pay and the age at the foot, so every pay starts at
           the same edge of its card — it stood beside a short employer and under a long one. */}
-      <p data-job-who="" className="col-start-1 row-start-2 mt-1 min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:hidden">
+      {(showEmployer || !footPlace) && <p data-job-who="" className="col-start-1 row-start-2 mt-1 min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:hidden">
         {showEmployer ? employer : null}
-        {place ? <>{showEmployer ? ' · ' : null}<Tr text={place} /></> : null}
-        {jobTypeText ? <>{showEmployer || place ? ' · ' : null}{jobTypeText}</> : null}
-        {slot === null ? <>{showEmployer || place || jobTypeText ? ' · ' : null}<PostedAgo iso={l.postedAt} inHtml={clockInHtml} markFresh className="whitespace-nowrap text-t-meta text-muted-foreground data-fresh:font-bold data-fresh:text-foreground" /></> : null}
-      </p>
+        {place && !footPlace ? <>{showEmployer ? ' · ' : null}<Tr text={place} /></> : null}
+        {jobTypeText && !footPlace ? <>{showEmployer || place ? ' · ' : null}{jobTypeText}</> : null}
+      </p>}
       {showEmployer && <span data-job-employer="" className="hidden min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:col-start-1 lg:row-start-2 lg:block">{employer}</span>}
       {chips && (
         <div data-job-chips="" className="col-span-2 row-start-3 mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pr-3 lg:col-span-1 lg:col-start-1">
@@ -177,13 +178,15 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
           ) : null}
         </div>
       )}
-      {slot !== null && <div data-job-foot="" className="col-span-2 row-start-4 mt-2 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 pr-3 lg:contents">
+      {/* No stated pay (lap 3, 26 Dec 2026): the place and the type stand at the foot, so the age keeps its corner and never wraps alone. */}
+      <div data-job-foot="" className="col-span-2 row-start-4 mt-2 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 pr-3 lg:contents">
         {/* The figure in the cards' form (batch 94: "80M đ / month", "8,5 triệu / tháng"); its unit always (a rate). It may wrap
             at <Price>'s own break, never clip. */}
         {slot === 'pay' && <span className={PAY_LINE}>{l.jobPay ? <span data-job-pay="" className="text-t-card font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}{!l.jobPay.usd && <ApproxPay lo={l.jobPay.lo} hi={l.jobPay.hi} className="ml-1.5 text-t-meta font-medium text-muted-foreground lg:max-xl:hidden" />}</span> : <Price {...priceProps} className="text-t-card font-bold" />}</span>}
+        {footPlace && <span data-job-foot-place="" className="min-w-0 flex-1 text-t-card text-body [overflow-wrap:anywhere] lg:hidden">{place ? <Tr text={place} /> : null}{jobTypeText ? <>{place ? ' · ' : null}<span className="whitespace-nowrap">{jobTypeText}</span></> : null}</span>}
         {slot === 'words' && <span className={PAY_LINE}><Price {...priceProps} className="text-t-card font-normal text-body" /></span>}
         <PostedAgo iso={l.postedAt} inHtml={clockInHtml} markFresh className="ml-auto shrink-0 whitespace-nowrap text-t-meta text-muted-foreground data-fresh:font-bold data-fresh:text-foreground lg:hidden" />
-      </div>}
+      </div>
       {/* From lg the place leads its column in body ink, its age and type under it. */}
       <p data-job-where="" className="hidden min-w-0 lg:col-start-3 lg:row-start-1 lg:row-span-3 lg:-my-2 lg:block lg:self-center">
         {place ? <span className="block text-t-card text-body [overflow-wrap:anywhere]"><Tr text={place} /></span> : null}

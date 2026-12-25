@@ -4544,6 +4544,8 @@ export function ListingsExplorer({
   const goodsLook = !smUp && collapseLadder && !showDiscovery && !sellerId && goodsScope(activeCategory)
   const gridIsSeed = seedMasked && (!urlApplied || awaitingUrlAnswer || gridListings !== shownListings)
   const goodsGrid = goodsLook && !gridIsSeed
+  /** From sm the same cards take the goods title (two lines, card-text.ts GOODS_CARD_TITLE_DESK); nothing else of the look applies there. */
+  const deskGoods = smUp && !showDiscovery && !sellerId && goodsScope(activeCategory) && !gridIsSeed
   const oneRow = !smUp && collapseLadder && !sellerId
   /**
    * A SEARCH WITH NO CATEGORY PICKED, ON A COMPUTER (blind test of 25 Dec 2026, three of three judges: 7.01 → 8.03): its categories fold
@@ -6514,7 +6516,7 @@ export function ListingsExplorer({
                             the first screen. Under the lanes it is neither, so it goes with it. */}
                         {/* `ownShop`: a shop's own grid, so no partner shield on its cards — the header carries it once (owner,
                             2026-11-16, hub Q21b; listing-card.tsx). The same in the map and list views below. */}
-                        <ListingCard listing={l} onOpen={handleOpen} priority={index === 0 && !lanesLead} lcp={index === 0 && !lanesLead} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} onLocate={locateListing} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
+                        <ListingCard listing={l} onOpen={handleOpen} priority={index === 0 && !lanesLead} lcp={index === 0 && !lanesLead} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} onLocate={locateListing} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid || deskGoods ? 'goods' : undefined} ownShop={!!sellerId} />
                         {/* ⛔ THE CARD THAT WAS HERE, DISSOLVING (owner, 2026-11-30: "Ad fades in, stays first"; feed-cell-crossfade.tsx):
                             the first live answer put a paid card (or a replacement for a sold one) into this cell. Same look as the
                             card under it; eager, its photo is the one already on screen. */}
@@ -6522,7 +6524,7 @@ export function ListingsExplorer({
                           <FeedCellCrossfade key={cellFades.get(l.id)!.id} onDone={() => endCellFade(l.id)}>
                             {/* The same image props the cell drew it with (index for index), so the copy asks for the photo
                                 already on screen — never a second fetch or an earlier one (commit gate). */}
-                            <ListingCard listing={cellFades.get(l.id)!} onOpen={handleOpen} priority={index === 0 && !lanesLead} lcp={index === 0 && !lanesLead} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
+                            <ListingCard listing={cellFades.get(l.id)!} onOpen={handleOpen} priority={index === 0 && !lanesLead} lcp={index === 0 && !lanesLead} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid || deskGoods ? 'goods' : undefined} ownShop={!!sellerId} />
                           </FeedCellCrossfade>
                         )}
                       </div>
@@ -6580,7 +6582,7 @@ export function ListingsExplorer({
                     <div key={`pending-ad-${i}`} data-feed-skeleton-ad="" aria-hidden="true" className={cn(AD_CARD_SPAN, NATIVE_CARD_SLOT)} />
                   ) : (
                     <div key={`pending-${i}`} data-feed-skeleton="" aria-hidden="true" className="flex flex-col h-full">
-                      <ListingCardSkeleton teacher={teacherCells} wide={rentalsWide} look={goodsGrid ? 'goods' : undefined} />
+                      <ListingCardSkeleton teacher={teacherCells} wide={rentalsWide} look={goodsGrid || deskGoods ? 'goods' : undefined} />
                     </div>
                   ))}
                 </FrozenUntilNear>
