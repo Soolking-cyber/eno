@@ -4,7 +4,7 @@ import { fillTemplate } from '@/lib/i18n/placeholders'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, CalendarDays, MapPin, Loader2, RefreshCw, Sparkles, MessageSquare } from '@/components/ui/icons'
+import { ArrowLeft, CalendarDays, MapPin, Loader2, RefreshCw, MessageSquare } from '@/components/ui/icons'
 import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
 import { Button } from '@/components/ui/button'
@@ -360,7 +360,7 @@ export function TripDetailClient({ id, openCase }: { id: string; openCase?: { re
             {tr('This trip was saved before we mapped stops individually, so it has no map yet.',
                 'Chuyến đi này được lưu trước khi chúng tôi ghim từng điểm, nên chưa có bản đồ.')}
           </p>
-          <AssistancePanel itineraryId={trip.id} openCase={openCase ?? null} />
+          <AssistancePanel openCase={openCase ?? null} />
         </div>
       ) : (
         // List-led, ~55/45 against a sticky full-height map (T302's intended composition).
@@ -446,15 +446,17 @@ export function TripDetailClient({ id, openCase }: { id: string; openCase?: { re
                     )
                   })}
                 </ul>
-                {/* Still points at the desk, because a swap only changes the plan — the booking is a
-                    conversation, and this is where the traveller is standing when they realise that. */}
+                {/* A swap only changes the plan. The chat is named only to someone whose request is open. */}
                 <p className="mt-3 text-2xs leading-relaxed text-ink-4">
-                  {tr('Swapping a hotel updates your plan. Ask in the chat when you want it booked.',
-                      'Đổi khách sạn chỉ cập nhật kế hoạch. Nhắn trong cuộc trò chuyện khi bạn muốn đặt phòng.')}
+                  {openCase
+                    ? tr('Swapping a hotel updates your plan. Ask in the chat when you want it booked.',
+                         'Đổi khách sạn chỉ cập nhật kế hoạch. Nhắn trong cuộc trò chuyện khi bạn muốn đặt phòng.')
+                    : tr('Swapping a hotel updates your plan. It does not book a room.',
+                         'Đổi khách sạn chỉ cập nhật kế hoạch, không đặt phòng.')}
                 </p>
               </section>
             )}
-            <AssistancePanel itineraryId={trip.id} openCase={openCase ?? null} />
+            <AssistancePanel openCase={openCase ?? null} />
             <StopRefineDialog
               itineraryId={trip.id}
               target={refineTarget}
@@ -487,33 +489,15 @@ export function TripDetailClient({ id, openCase }: { id: string; openCase?: { re
 }
 
 /**
- * "Want us to arrange this?" — the assistance offer, now live.
- *
- * ⚠️ NO payment surface here and there must never be one. eno arranges; the traveller pays each
- * supplier directly, and the 10% is quoted BY AN OPERATOR in the chat thread. The request body is
- * `{ itineraryId }` and nothing else — the endpoint's schema is `.strict()` precisely so a caller
- * cannot smuggle an amount, and this component must never grow a field that tries.
- *
- * Opening a case is IDEMPOTENT server-side ("open a case on the caller's OWN itinerary, or return
- * the one that is already open", guarded by an advisory lock), so a second tap re-enters the same
- * thread rather than creating a second case. That is why the button is not disabled after success.
+ * A request for help the traveller ALREADY made: where it is, and the way out of it. ⛔ NO OFFER HERE (owner, 2026-12-25):
+ * the paid arranging and its request button are gone, so someone without an open request sees nothing.
+ * Always mounted: after a withdrawal the refresh drops `openCase`, and the confirmation must outlive it.
  */
-function AssistancePanel({
-  itineraryId,
-  openCase,
-}: {
-  itineraryId: string
-  openCase: { requestId: string; status: string } | null
-}) {
+function AssistancePanel({ openCase }: { openCase: { requestId: string; status: string } | null }) {
   const { tr } = useLanguage()
   const router = useRouter()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  // Set when the case was recorded but no thread could be bound. Deliberately NOT an error state:
-  // the case exists, so inviting a retry would ask the traveller to re-request something already
-  // on the desk's queue.
-  const [recorded, setRecorded] = useState(false)
-
   const [withdrawn, setWithdrawn] = useState(false)
 
   const withdraw = async () => {
@@ -549,37 +533,7 @@ function AssistancePanel({
     }
   }
 
-  const request = async () => {
-    if (busy) return
-    setBusy(true); setError(null)
-    try {
-      const res = await fetch('/api/trips/assistance', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ itineraryId }),
-      })
-      const data = (await res.json().catch(() => ({}))) as { conversationId?: string | null; error?: string }
-      if (!res.ok) {
-        setError(
-          res.status === 429
-            ? tr('Too many requests just now — try again in a minute.', 'Quá nhiều yêu cầu — thử lại sau một phút.')
-            : res.status === 401
-              ? tr('Please sign in again.', 'Vui lòng đăng nhập lại.')
-              : tr("We couldn't start that request. Try again.", 'Không gửi được yêu cầu. Thử lại.'),
-        )
-        return
-      }
-      // The thread is where the conversation actually happens — go there rather than leaving the
-      // traveller on a page that says "requested" with nothing to read.
-      if (data.conversationId) { router.push(`/messages/${data.conversationId}`); return }
-      setRecorded(true)
-    } catch {
-      setError(tr('Check your connection and try again.', 'Kiểm tra kết nối và thử lại.'))
-    } finally {
-      setBusy(false)
-    }
-  }
+  if (!openCase && !withdrawn) return null
 
   return (
     <section
@@ -587,35 +541,16 @@ function AssistancePanel({
       className="mt-5 rounded-2xl border border-border/70 bg-card p-5"
     >
       <h2 id="trip-assistance-title" className="flex items-center gap-2 text-base font-bold text-foreground">
-        <Sparkles className="h-4 w-4 text-brand" />
-        {tr('Want us to arrange this?', 'Muốn chúng tôi lo phần đặt chỗ?')}
+        <MessageSquare className="h-4 w-4 text-brand" />
+        {tr('Your request', 'Yêu cầu của bạn')}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-body">
-        {tr('Our team can book the stays, transport and tours on this itinerary for you, and be on the other end of a chat while you travel.',
-            'Đội ngũ của chúng tôi có thể đặt chỗ ở, di chuyển và tour trong lịch trình này, và luôn sẵn sàng trò chuyện suốt chuyến đi.')}
-      </p>
-      <p className="mt-3 text-sm leading-relaxed text-body">
-        <span className="font-semibold text-foreground">{tr('Service fee: 10%', 'Phí dịch vụ: 10%')}</span>
-        {' — '}
-        {tr('you pay each hotel, driver and guide directly at their own price. We quote our 10% in the chat before anything is booked, and nothing is charged here.',
-            'bạn trả trực tiếp cho từng khách sạn, tài xế và hướng dẫn viên theo giá của họ. Chúng tôi báo phí 10% trong phần trò chuyện trước khi đặt bất cứ thứ gì, và không thu tiền ở đây.')}
-      </p>
-
-      {/* ⚠️ THE WAY OUT. `cancelAssistance` and its route shipped with NOTHING calling them — the
-          only surface that posts case actions is the chat card, and its handler is typed
-          'accept' | 'decline'. So a traveller could open a request and never withdraw it; they had
-          to wait for an operator to notice. Offered here because this is where the request was
-          made, and because the card lives in a file this task does not own.
-          ⚠️ Known seam, flagged rather than hidden: Accept/Decline still live on the chat card, so
-          the two controls sit on different surfaces. Withdrawing here leaves a stale-looking Accept
-          on the card until it re-reads — clicking it then fails and the card corrects itself, which
-          is that component's documented behaviour, not a new hazard. */}
+      {/* ⚠️ Accept/Decline live on the chat card: withdrawing here leaves a stale-looking Accept there until it re-reads —
+          clicking it then fails and the card corrects itself. */}
       {withdrawn ? (
         <p className="mt-4 rounded-xl bg-tint p-3 text-sm text-body" role="status">
-          {tr('Request withdrawn. You can ask again any time.',
-              'Đã rút yêu cầu. Bạn có thể yêu cầu lại bất cứ lúc nào.')}
+          {tr('Request withdrawn.', 'Đã rút yêu cầu.')}
         </p>
-      ) : openCase ? (
+      ) : (
         <div className="mt-4">
           <p className="rounded-xl bg-tint p-3 text-sm text-body" role="status">
             {tr("Your request is with our trip desk — we'll message you in the chat.",
@@ -626,22 +561,6 @@ function AssistancePanel({
             {tr('Withdraw request', 'Rút yêu cầu')}
           </Button>
         </div>
-      ) : recorded ? (
-        <p className="mt-4 rounded-xl bg-tint p-3 text-sm text-body" role="status">
-          {tr("Your request is with our trip desk — we'll message you here shortly.",
-              'Yêu cầu của bạn đã đến bộ phận chuyến đi — chúng tôi sẽ nhắn cho bạn sớm.')}
-        </p>
-      ) : (
-        <>
-          <Button onClick={request} disabled={busy} className="mt-4 w-full gap-2 sm:w-auto">
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageSquare className="h-4 w-4" />}
-            {tr('Request assistance', 'Yêu cầu hỗ trợ')}
-          </Button>
-          <p className="mt-2 text-xs text-ink-4">
-            {tr('This opens a chat with our trip desk. Nothing is booked or charged until you say so.',
-                'Thao tác này mở cuộc trò chuyện với bộ phận chuyến đi. Không đặt chỗ hay thu phí cho đến khi bạn đồng ý.')}
-          </p>
-        </>
       )}
       {error && <p role="alert" className="mt-2 text-xs font-semibold text-destructive">{error}</p>}
     </section>

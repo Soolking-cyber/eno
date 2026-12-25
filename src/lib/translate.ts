@@ -268,7 +268,11 @@ async function azureTranslate(chunk: string[], target: Lang): Promise<string[] |
       }
       const json = await res.json()
       // Parallel array; one target per request, so translations[0].
-      return chunk.map((src, i) => json?.[i]?.translations?.[0]?.text ?? src)
+      const out = chunk.map((_, i) => json?.[i]?.translations?.[0]?.text)
+      // An item left out is a failed chunk: its source text must not pass (and be cached) as the translation.
+      if (out.every((t): t is string => typeof t === 'string')) return out
+      console.error('[translate] azure answer incomplete', { asked: chunk.length, got: out.filter((t) => typeof t === 'string').length })
+      return null
     } catch (err) {
       if (attempt === 3) {
         console.error('[translate] azure request failed', err)

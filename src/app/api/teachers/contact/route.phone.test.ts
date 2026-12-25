@@ -36,7 +36,7 @@ vi.mock('@/lib/db', () => ({
 const { GET } = await import('./route')
 const read = async () => {
   const res = await GET(new Request('https://eno.vn/api/teachers/contact?conversationId=c1') as never, {} as never)
-  return { status: res.status, body: (await res.json()) as Row }
+  return { status: res.status, body: (await res.json()) as Row, cache: res.headers.get('cache-control') }
 }
 
 beforeEach(() => { h.phoneShared = true })
@@ -51,8 +51,9 @@ describe('GET /api/teachers/contact — the phone only when the share included i
   })
 
   it('a share whose tap included the phone serves it (every share made before 2026-10-09 is one)', async () => {
-    const { status, body } = await read()
+    const { status, body, cache } = await read()
     expect(status).toBe(200)
+    expect(cache).toBe('private, no-store')
     expect(body).toEqual({ phone: '+84 90 123 4567', email: 't@example.com', hasCv: true })
   })
 })

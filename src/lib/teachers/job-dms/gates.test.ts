@@ -228,6 +228,12 @@ describe('ingest', () => {
     expect(checkPost({ ...ok, text: 'x'.repeat(6001) }, NOW)).toMatchObject({ reason: 'text_too_long' })
     expect(checkPost({ ...ok, source: 'zalo' }, NOW)).toMatchObject({ reason: 'source' })
   })
+  it('a text at the limit stays within it once its contacts are masked', () => {
+    const c = checkPost({ ...ok, text: `${'a@b.vn '.repeat(850)}${'x'.repeat(50)}` }, NOW)
+    if (!c.ok) throw new Error(c.reason)
+    expect(c.post.text.length).toBe(6000)
+    expect(c.post.text).not.toContain('@')
+  })
   it('masks contacts in LinkedIn and forwarded text', () => {
     expect(maskContacts('Call 0901 234 567 or mail hr@school.vn, zalo.me/0901234567')).toBe('Call [phone] or mail [email], [link]')
   })

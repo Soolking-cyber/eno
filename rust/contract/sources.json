@@ -4,7 +4,7 @@
   "rust": "rust/crates/eno-geo/src/units.rs",
   "files": {
    "src/app/api/geo/route.ts": "160935e3684c17f6",
-   "src/lib/api/handler.ts": "6adb52b0f19c1ebc",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/district-canonical.ts": "1df8585b2859f160",
    "src/lib/hcmc-old-wards.ts": "6698e4d82f6eae40",
    "src/lib/hcmc-ward-groups.ts": "227fa1139ba7b1c3",
@@ -37,12 +37,12 @@
    "src/lib/vn-ward-pairs.ts": "9f739553a610d365"
   }
  },
- "/api/fx": {"rust":"rust/crates/eno-geo/src/fx.rs","files":{"src/app/api/fx/route.ts":"0fa484aa7499a7cd","src/lib/api/handler.ts":"6adb52b0f19c1ebc"}},
+ "/api/fx": {"rust":"rust/crates/eno-geo/src/fx.rs","files":{"src/app/api/fx/route.ts":"0fa484aa7499a7cd","src/lib/api/handler.ts":"ad1e69812ab57b9a"}},
  "/api/geocode/suggest": {
   "rust": "rust/crates/eno-geo/src/suggest.rs",
   "files": {
    "src/app/api/geocode/suggest/route.ts": "326ea5d7c31e53e4",
-   "src/lib/api/handler.ts": "6adb52b0f19c1ebc",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/client-ip.ts": "8f7e2090a76359f8",
    "src/lib/geo-suggest.ts": "09b202330b5c698a",
    "src/lib/ip-key.ts": "e18c15c5a467db25",
@@ -53,7 +53,7 @@
   "rust": "rust/crates/eno-geo/src/search.rs",
   "files": {
    "src/app/api/geocode/search/route.ts": "4ff3695389ef3dee",
-   "src/lib/api/handler.ts": "6adb52b0f19c1ebc",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/client-ip.ts": "8f7e2090a76359f8",
    "src/lib/ip-key.ts": "e18c15c5a467db25",
    "src/lib/ratelimit.ts": "74d19a9d29ac6347"

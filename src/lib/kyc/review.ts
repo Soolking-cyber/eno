@@ -26,6 +26,7 @@ import { ISO_ALPHA3 } from '@/lib/payments/eligibility'
 // own header requires — a correction that commits without its audit row is the one a regulator asks
 // about. It records THAT fields were corrected, by whom; deliberately not WHAT they were set to.
 import { appendAudit } from '@/lib/compliance/audit'
+import { startOfIctDay } from '@/lib/compliance/derive-verification'
 
 // ── THE HUMAN HALF ──────────────────────────────────────────────────────────────────────────────
 //
@@ -220,7 +221,7 @@ function ictDate(d: Date | null): string | undefined {
  * (neither is verified yet) and both get verified, which is exactly what that check exists to
  * prevent. Postgres settles it here instead: the second updateMany matches zero rows.
  */
-async function decideOnce(id: string, data: Prisma.IdentityVerificationUpdateInput): Promise<boolean> {
+async function decideOnce(id: string, data: Prisma.IdentityVerificationUpdateInput, client: Pick<Prisma.TransactionClient, 'identityVerification'> = db): Promise<boolean> {
   /**
    * ⛔ `profileId: { not: null }` IS AN ERASURE GUARD, NOT A TIDINESS CHECK — AND IT IS THE SAME
    * RACE `correctVerifiedIdentity` SPENDS A SERIALIZABLE TRANSACTION ON. The caller reads the row's
@@ -236,11 +237,51 @@ async function decideOnce(id: string, data: Prisma.IdentityVerificationUpdateInp
    * unmatchable here — zero rows, `not_pending`, no write — which is the right answer either way: a
    * case whose person is gone is not a case anyone should be deciding.
    */
-  const { count } = await db.identityVerification.updateMany({
+  const { count } = await client.identityVerification.updateMany({
     where: { id, status: 'pending', profileId: { not: null } },
     data: data as Prisma.IdentityVerificationUpdateManyMutationInput,
   })
   return count === 1
+}
+
+const isUniqueViolation = (e: unknown) => (e as { code?: string } | null)?.code === 'P2002'
+
+/**
+ * Approve a case. The database keeps one verified row per document (identity_subject_live_uniq), and the row in the way
+ * decides the answer: another account's is `duplicate_identity`; the person's own, past its date (a renewed card keeps its
+ * number), is retired to `expired` in the transaction that approves the new one; anything else is `identity_conflict`.
+ */
+async function approveOnce(
+  row: { id: string; profileId: string | null; subjectHash: string | null }, data: Prisma.IdentityVerificationUpdateInput, now: Date,
+): Promise<'approved' | 'not_pending' | 'duplicate_identity' | 'identity_conflict'> {
+  try {
+    return (await decideOnce(row.id, data)) ? 'approved' : 'not_pending'
+  } catch (e) {
+    if (!isUniqueViolation(e) || !row.subjectHash) throw e
+  }
+  const holder = await db.identityVerification.findFirst({
+    where: { subjectHash: row.subjectHash, status: 'verified', NOT: { id: row.id } },
+    select: { id: true, profileId: true },
+  })
+  if (holder && holder.profileId !== row.profileId) return 'duplicate_identity'
+  if (!holder) return 'identity_conflict'
+  class Stop extends Error { constructor(readonly outcome: 'not_pending' | 'identity_conflict') { super(outcome) } }
+  try {
+    await db.$transaction(async (tx) => {
+      // Lapsed by the document clock's one definition (derive-verification.ts); a live one is left alone.
+      const { count } = await tx.identityVerification.updateMany({
+        where: { id: holder.id, profileId: row.profileId, status: 'verified', documentExpiresAt: { lt: new Date(startOfIctDay(now)) } },
+        data: { status: 'expired' },
+      })
+      if (!count) throw new Stop('identity_conflict')
+      if (!(await decideOnce(row.id, data, tx))) throw new Stop('not_pending')
+    })
+    return 'approved'
+  } catch (e) {
+    if (e instanceof Stop) return e.outcome
+    if (isUniqueViolation(e)) return 'identity_conflict'
+    throw e
+  }
 }
 
 /**
@@ -620,7 +661,7 @@ export async function resignKycCaptures(verificationId: string): Promise<{ docum
 export type ReviewDecision = 'approve' | 'reject'
 export type ReviewResult =
   | { ok: true; status: 'verified' | 'rejected' }
-  | { ok: false; code: 'not_found' | 'not_pending' | 'expired_at_review' | 'duplicate_identity' | 'still_pending' | 'evidence_unavailable' | 'nationality_invalid' | 'number_required' | 'number_mismatch' | 'expiry_required' | 'failed' }
+  | { ok: false; code: 'not_found' | 'not_pending' | 'expired_at_review' | 'duplicate_identity' | 'identity_conflict' | 'still_pending' | 'evidence_unavailable' | 'nationality_invalid' | 'number_required' | 'number_mismatch' | 'expiry_required' | 'failed' }
 
 /**
  * Approve or reject one case.
@@ -901,7 +942,7 @@ export async function reviewKycCase(input: {
    */
   const nationalityAsserted = input.nationality !== undefined && input.nationality !== ''
 
-  const wrote = await decideOnce(row.id, {
+  const approval = await approveOnce(row, {
     status: 'verified', decidedAt: now, decidedBy: input.admin,
     assuranceLevel: decision.assurance,
     ...(reviewedExpiry ? { documentExpiresAt: new Date(`${reviewedExpiry}T00:00:00+07:00`) } : {}),
@@ -921,8 +962,8 @@ export async function reviewKycCase(input: {
           },
         )
       : withNote(row.evidence, input.note, decision.checksPassed), reviewedExpiry),
-  })
-  if (!wrote) return { ok: false, code: 'not_pending' }
+  }, now)
+  if (approval !== 'approved') return { ok: false, code: approval }
   // ⛔ "YOU ARE VERIFIED" — AND THE WALLET — ONLY WHEN THE PROFILE NOW READS VERIFIED. A revoked
   // profile outranks a newly approved row in `deriveVerification`; telling that seller they are
   // verified, or opening them a custody wallet, would both be wrong. The recompute is awaited as

@@ -717,6 +717,12 @@ describe('⛔ review round 3 — re-checks under the locks', () => {
     expect(res.body.error).toBe('not_reviewable')
     expect(h.deal).toBeNull()
   })
+  it('a listing that changes kind while the confirm waits for the thread lock: 403 not_reviewable, nothing written', async () => {
+    h.whileLocked = () => { h.dealListing = { ...(h.convo as Row).listing, listingType: 'sell', category: { slug: 'electronics' } } }
+    expect(await confirm()).toEqual({ status: 403, body: { error: 'not_reviewable' } })
+    expect(h.deal).toBeNull()
+    expect(h.events).toEqual([])
+  })
   it('a plain review that lands while the confirm waits: 409 already_reviewed, nothing written', async () => {
     h.whileLocked = () => { h.review = { id: 'r-offer' } }
     const res = await confirm()

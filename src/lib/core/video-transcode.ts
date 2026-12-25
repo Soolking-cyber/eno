@@ -84,6 +84,7 @@ export function transcodeArgs(inputPath: string, outPath: string, kind: VideoUpl
     '-r', '30',
     '-vf', SCALE,
     '-pix_fmt', 'yuv420p',
+    '-map_metadata', '-1', // the output describes itself, not its source
     '-movflags', '+faststart',
     '-c:a', 'aac', '-b:a', '96k',
     '-t', String(TRANSCODE_PLAN[kind].cutSeconds), // duration ceiling (the client already gates its kind's length; belt + suspenders)

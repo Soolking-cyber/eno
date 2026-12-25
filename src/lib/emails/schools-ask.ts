@@ -14,6 +14,7 @@ export function schoolsAskCopy(o: { lang: SchoolsAskLang; firstName: string | nu
   const hiring = `${o.origin}/schools#schools-hiring-h`
   if (o.lang === 'vi') {
     return {
+      lang: o.lang,
       subject: 'Bạn từng dạy ở trường nào?',
       hi: o.firstName ? `Chào ${o.firstName}` : 'Chào bạn',
       lead: `eno.vn xếp hạng ${o.schools} trường và trung tâm ngoại ngữ ở TP.HCM theo những gì giáo viên nói.`,
@@ -29,6 +30,7 @@ export function schoolsAskCopy(o: { lang: SchoolsAskLang; firstName: string | nu
     }
   }
   return {
+    lang: o.lang,
     subject: 'Which schools have you taught at?',
     hi: o.firstName ? `Hi ${o.firstName}` : 'Hi',
     lead: `eno.vn ranks ${o.schools} schools and language centres in Ho Chi Minh City by what teachers say.`,
@@ -59,7 +61,7 @@ export function renderSchoolsAsk(c: ReturnType<typeof schoolsAskCopy>, o: { orig
         ${p(esc(c.hiringLine), `margin:14px 0 0;font-size:14px;color:${EMAIL.MUTED};line-height:1.55;`)}
         ${link(c.hiringLabel, c.hiring)}
       </td></tr>`
-  const html = renderBrandEmail({ preheader: c.lead, bodyHtml, origin: o.origin, audienceNote: c.because, unsubscribeUrl: o.unsubscribeUrl, sender: 'full' })
+  const html = renderBrandEmail({ preheader: c.lead, bodyHtml, origin: o.origin, audienceNote: c.because, unsubscribeUrl: o.unsubscribeUrl, sender: 'full', lang: c.lang })
   const text = [
     `${c.hi} — ${c.lead}${c.first ? ` ${c.first}` : ''}`, '',
     `${c.rateLabel}: ${c.rate}`, '',
@@ -67,7 +69,7 @@ export function renderSchoolsAsk(c: ReturnType<typeof schoolsAskCopy>, o: { orig
     `${c.hiringLabel}: ${c.hiring}`, '',
     `${c.unsubscribe}: ${o.unsubscribeUrl}`, '',
     c.because,
-    `Sent by ${senderIdentityText()}`,
+    `${c.lang === 'vi' ? 'Gửi bởi' : 'Sent by'} ${senderIdentityText()}`,
   ].join('\n')
   return { subject: c.subject, html, text }
 }

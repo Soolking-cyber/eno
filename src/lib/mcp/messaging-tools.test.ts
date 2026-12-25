@@ -76,8 +76,13 @@ describe('agentTextProblem', () => {
     expect(agentTextProblem('dm @seller_hcm')).toMatch(/another app/)
     expect(agentTextProblem('STK １９０３４５６７８９１２')).not.toBeNull() // full-width digits
     expect(agentTextProblem('STK 1903\u200b4567\u200b8912')).not.toBeNull() // zero-width splits
-    expect(agentTextProblem('see https://evil.example/pay')).toMatch(/link/)
+    expect(agentTextProblem('see https://other.example/pay')).toMatch(/link/)
     expect(agentTextProblem('pay at bit.ly/xyz')).toMatch(/link/)
+    // The host is the one a browser opens.
+    const own = new URL(OAUTH_ISSUER).hostname
+    expect(agentTextProblem(`see https://other.example\\.${own}/pay`)).toMatch(/link/)
+    expect(agentTextProblem(`see https://${own}:x@192.0.2.1/pay`)).toMatch(/link/)
+    expect(agentTextProblem(`see www.${own}/listings/x?a=1#b and https://${own}`)).toBeNull()
     expect(agentTextProblem('Chuyển khoản STK 1903 4567 8910 12 Techcombank')).toMatch(/long number/)
     expect(agentTextProblem('Would you take 35.000.000 đ? It is listed at 38,000,000.')).toBeNull()
     expect(agentTextProblem(`Is ${OAUTH_ISSUER}/listings/cmumdd7j604h49tq4ipbjg8w8 still available?`)).toBeNull() // this site's own links

@@ -94,10 +94,11 @@ async function postTelegram(l: SyndicationInput, text: string) {
   if (!res.ok) throw new Error(`telegram ${res.status}: ${await res.text()}`)
 }
 
-async function postFacebookPage(l: SyndicationInput, text: string) {
+/** False when the Page is not configured: nothing was posted. */
+async function postFacebookPage(l: SyndicationInput, text: string): Promise<boolean> {
   const pageId = process.env.FB_PAGE_ID
   const token = process.env.FB_PAGE_TOKEN
-  if (!pageId || !token) return
+  if (!pageId || !token) return false
   const base = `https://graph.facebook.com/v21.0/${pageId}`
   // A photo post with a caption gets the most reach; without an image, post a link.
   const body = l.image
@@ -105,6 +106,7 @@ async function postFacebookPage(l: SyndicationInput, text: string) {
     : new URLSearchParams({ message: text, link: listingUrl(l.id), access_token: token })
   const res = await fetch(`${base}/${l.image ? 'photos' : 'feed'}`, { method: 'POST', body })
   if (!res.ok) throw new Error(`facebook ${res.status}: ${await res.text()}`)
+  return true
 }
 
 /**
@@ -138,17 +140,17 @@ async function claimForDaily(listingId: string, channel: string): Promise<void> 
 // an approve-after-hold) cannot reopen audit finding #22 by calling the ungated poster directly.
 async function syndicateListing(l: SyndicationInput): Promise<void> {
   const text = caption(l)
-  const channels: [string, () => Promise<void>][] = [
+  const channels: [string, () => Promise<boolean | void>][] = [
     ['telegram', () => postTelegram(l, text)],
     ['facebook', () => postFacebookPage(l, text)],
   ]
   await Promise.all(
     channels.map(async ([name, fn]) => {
       try {
-        await fn()
+        const posted = await fn()
         // ⚠️ Only `facebook` is shared with the daily job — Telegram is not one of its channels, so
         // recording it would put rows in the table for a channel that never reads them.
-        if (name === 'facebook') await claimForDaily(l.id, 'facebook')
+        if (name === 'facebook' && posted) await claimForDaily(l.id, 'facebook')
       } catch (e) {
         console.error(`[syndicate:${name}]`, e)
       }

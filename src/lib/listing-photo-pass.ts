@@ -121,14 +121,18 @@ async function pass(id: string, lane: PhotoCheckLane, o: PhotoPassOptions): Prom
     else if (o.mayWrite && !(await o.mayWrite(row, plan))) breaker = 'run'
   }
   if ((plan.hold || plan.strip || plan.release) && !breaker) {
-    if (plan.hold && (await hold(row, images, verdicts))) wrote.push('held')
-    let checked: string | null = row.images
-    if (plan.strip) {
-      checked = await strip(row, images, verdicts, plan.strip)
-      if (checked) wrote.push('stripped')
+    try {
+      if (plan.hold && (await hold(row, images, verdicts))) wrote.push('held')
+      let checked: string | null = row.images
+      if (plan.strip) {
+        checked = await strip(row, images, verdicts, plan.strip)
+        if (checked) wrote.push('stripped')
+      }
+      if (plan.release && checked && (await release(row, checked))) wrote.push('released')
+    } finally {
+      // A later step that fails never leaves what was already written on a cached page.
+      if (wrote.length) refreshListingSurfaces([id], 'photoCheck', { home: true })
     }
-    if (plan.release && checked && (await release(row, checked))) wrote.push('released')
-    if (wrote.length) refreshListingSurfaces([id], 'photoCheck', { home: true })
   }
   // A breaker's row, and a release refused for now (nothing re-runs the pass when a report closes), wait for the next run.
   await (plan.pending || breaker || (plan.release && !wrote.includes('released')) ? enqueuePhotoChecks([id]) : photoCheckDone(id))

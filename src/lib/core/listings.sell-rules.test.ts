@@ -353,6 +353,8 @@ describe('the licence check on CREATE — e-Visa and Legal & permits, open to ev
     await createVisaLegal({ visaEntryType: 'single', ...VISA })
     expect(h.dupInputs[0].attributes).toMatchObject({ visaEntryType: 'single' })
     for (const k of PROVIDER_KEYS) expect(h.dupInputs[0].attributes).not.toHaveProperty(k)
+    await createVisaLegal({ visaEntryType: 'single', batch: 'b7', ...VISA })
+    expect(h.dupInputs[1].attributes).toEqual(h.dupInputs[0].attributes) // "batch" is no facet of the category
     for (const f of h.afters) await f()
     expect(h.warmed.length).toBeGreaterThan(0)
     expect(h.warmed).not.toContain(VISA.providerLegalName)

@@ -73,7 +73,12 @@ describe('GET /api/cron/identity-marks', () => {
     expect(r.body).toMatchObject({ ok: true, dryRun: true, shown: 1, changed: 1 })
   })
 
-  it.each(['?dryRun=true', '?dryRun=yes', '?dryrun=1', '?dryRun=', '?dryRun=2', '?DryRun=1', '?dry_run=1', '?DRY-RUN=1'])('%s is a dry run too — any value but 0 / false / no', async (q) => {
+  it.each(['?dryRun=', '?dryRun=2', '?dryRn=1'])('%s is refused and nothing runs', async (q) => {
+    expect((await run(q)).status).toBe(400)
+    expect(asked()).toEqual([])
+  })
+
+  it.each(['?dryRun=true', '?dryRun=yes', '?dryrun=1', '?dry=1', '?DryRun=1', '?dry_run=1', '?DRY-RUN=1'])('%s is a dry run too', async (q) => {
     await run(q)
     expect(asked()).toEqual([{ dryRun: true }])
   })

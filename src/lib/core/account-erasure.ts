@@ -161,7 +161,7 @@ export async function eraseAccount(profileId: string, actor: EraseActor, signals
     if (outcomeTables[0]?.outcomes) {
       await purgeProfileSessions({ query: (q, v = []) => tx.$queryRawUnsafe(q, ...v) as Promise<never[]>, exec: (q, v = []) => tx.$executeRawUnsafe(q, ...v) }, profile.id, true)
     }
-    const s = await tx.seller.findUnique({ where: { ownerId: profile.id }, select: { id: true, avatarUrl: true, bannerUrl: true } })
+    const s = await tx.seller.findUnique({ where: { ownerId: profile.id }, select: { id: true, avatarUrl: true, bannerUrl: true, bannerMobileUrl: true } })
     if (s) {
       const listings = await tx.listing.findMany({ where: { sellerId: s.id }, select: { id: true, images: true, video: true } })
       erasedListingIds = listings.map((l) => l.id)
@@ -178,6 +178,7 @@ export async function eraseAccount(profileId: string, actor: EraseActor, signals
       }
       if (s.avatarUrl) imageUrls.push(s.avatarUrl)
       if (s.bannerUrl) imageUrls.push(s.bannerUrl)
+      if (s.bannerMobileUrl) imageUrls.push(s.bannerMobileUrl)
       // SellerVerification rows cascade with the storefront; their bucket objects would not.
       const cases = await tx.sellerVerification.findMany({ where: { sellerId: s.id }, select: { documents: true } })
       for (const c of cases) for (const d of parseVerificationDocs(c.documents)) privateRefs.push({ bucket: BUSINESS_VERIFICATION_BUCKET, path: d.path })

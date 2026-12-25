@@ -203,9 +203,16 @@ export const POST = route(
       }
       if (won !== 'OK') {
         const existing = await kv.get<string | JobState>(jobKey(path))
-        if (existing) return respond(typeof existing === 'string' ? (JSON.parse(existing) as JobState) : existing)
-        // Claim raced its own expiry — extremely narrow; ask the client to retry.
-        return NextResponse.json({ error: 'retry' }, { status: 503 })
+        const known = typeof existing === 'string' ? (JSON.parse(existing) as JobState) : existing
+        // A failed encode is no lasting answer: this try takes its place (a video that is too long stays too long).
+        // One retry at a time: a second one must not delete the claim the first has just made.
+        if (known?.state === 'failed' && !known.reason) {
+          if ((await kv.set(`${jobKey(path)}:retry`, '1', { nx: true, ex: 15 })) !== 'OK') return NextResponse.json({ error: 'retry' }, { status: 503 })
+          await kv.del(jobKey(path))
+          won = await kv.set(jobKey(path), JSON.stringify(claim), { nx: true, ex: claimTtlS(kind) })
+        } else if (known) return respond(known)
+        // Claim raced its own expiry, or another retry — extremely narrow; ask the client to retry.
+        if (won !== 'OK') return NextResponse.json({ error: 'retry' }, { status: 503 })
       }
 
       after(async () => {
@@ -250,9 +257,11 @@ export const GET = route(
   { auth: 'userId', rateLimit: { bucket: 'upload-video-transcode-poll', limit: 600, window: '1 h' } },
   // A full poll window is ≤110 requests for a listing's clip (3 s × 330 s) and ≤144 for an intro video's (5 s × 720 s); 600/h
   // covers several clips per hour.
-  async ({ req }) => {
+  async ({ req, userId }) => {
     const path = new URL(req.url).searchParams.get('path') || ''
     if (!VIDEO_PATH_RE.test(path)) throw new ApiError('bad_path', 400)
+    // The uploader's own job, as the POST above.
+    if ((await videoOwner(path)) !== userId) throw new ApiError('unknown', 404)
     const raw = await kv.get<string | JobState>(jobKey(path)).catch(() => null)
     if (!raw) throw new ApiError('unknown', 404)
     const job = typeof raw === 'string' ? (JSON.parse(raw) as JobState) : raw

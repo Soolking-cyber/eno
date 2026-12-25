@@ -15,9 +15,8 @@ export const maxDuration = 900
  * A run with failures goes red (500) at the end; one teacher's error never stops it.
  * ⛔ ONE SENDER: both editions share the database, and teachers live on eno.vn — marketplace only.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
-  const dryRun = new URL(req.url).searchParams.get('dryRun') === '1'
   const r = await runCoverZaloInvite({ dryRun })
   // A run that could not start for want of the desk's operator or its lock store is red too (commit review, opus: the
   // owner reads the colour); 'busy' and 'quiet' are a 200 — run it again later.

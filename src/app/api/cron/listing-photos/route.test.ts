@@ -65,9 +65,9 @@ function sorted(rows: Row[], orderBy: Row[] = []): Row[] {
 
 vi.mock('@/lib/api/handler', () => {
   class ApiError extends Error { constructor(public code: string, public status = 400) { super(code) } }
-  const route = (_o: unknown, fn: (ctx: { req: Request }) => Promise<unknown>) => async (req: Request) => {
+  const route = (_o: unknown, fn: (ctx: { req: Request; dryRun: boolean }) => Promise<unknown>) => async (req: Request) => {
     try {
-      const d = await fn({ req })
+      const d = await fn({ req, dryRun: new URL(req.url).searchParams.get('dryRun') === '1' })
       return d instanceof Response ? d : Response.json(d ?? {})
     } catch (e) {
       if (e instanceof ApiError) return Response.json({ error: e.code }, { status: e.status })

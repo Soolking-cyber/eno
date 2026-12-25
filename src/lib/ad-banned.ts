@@ -406,13 +406,30 @@ function nonDrink(t: string, raw: string): boolean {
   return NON_DRINK_HEAD.test(before) || FLAVOUR_BEFORE.test(wordsBefore(t, first.index, 2))
 }
 
+/** "Absinthe" is also a colour and a perfume: with no other drink word it needs a strength, a drink's volume or its bottle, and nothing else named. */
+const ABSINTHE = /^absinthe$/
+const DRINK_VOLUME = /\b(?:[2-9]\d\d|[1-9]\d{3})\s*ml\b|\b\d+\s*cl\b|(?<![\d.,])[0-5](?:[.,]\d+)?\s*(?:l|lit|litre|litres|liter|liters)\b|\b(?:chai|thung|bottle|bottles)\b/
+const ABSINTHE_THING = words(['parfum', 'edp', 'edt', 'dress', 'skirt', 'polish', 'lipstick', 'fabric', 'wool', 'cotton', 'silk', 'linen', 'polyester', 'backpack', 'water bottle'])
+/** Read on the raw text: folded, "vải" is "vài" (a few) and "đầm" is "đậm" (strong). */
+const ABSINTHE_THING_RAW = [rawWord('vải'), rawWord('đầm'), rawWord('váy'), rawWord('son')]
+/** Sold beside a bottle too, so a stated strength outranks them. */
+const ABSINTHE_BESIDE = words(['spoon', 'bag', 'thia', 'muong', 'poster', 'book'])
+/** Named as a colour, it needs both a strength and a volume. */
+const ABSINTHE_COLOUR = /\babsinthe (?:green|colou?r(?:ed)?)\b|\bmau (?:xanh )?absinthe\b/
+function onlyAbsinthe(t: string): boolean {
+  const hits = findHits(DRINK_ANY, t)
+  return hits.length > 0 && hits.every((x) => ABSINTHE.test(x.text))
+}
+const absintheDrink = (t: string, raw: string) => !NON_DRINK_HEAD.test(t) && !ABSINTHE_THING.test(t) && !ABSINTHE_THING_RAW.some((r) => r.test(raw))
+  && (ABSINTHE_COLOUR.test(t) ? parseAbv(t) !== null && DRINK_VOLUME.test(t) : parseAbv(t) !== null || (DRINK_VOLUME.test(t) && !ABSINTHE_BESIDE.test(t)))
+
 function spirits(ctx: Ctx): AdBanResult {
   const titles = ctx.titles.map((t) => t.replace(asGlobal(SPIRIT_FALSE), ' '))
-  const sure = titles.some((t) => findHits(DRINK_ANY, t).length > 0 && (drinkHead(t) || DRINK_SIGNAL.test(t) || parseAbv(t) !== null))
+  const sure = titles.some((t, i) => findHits(DRINK_ANY, t).length > 0 && (onlyAbsinthe(t) ? absintheDrink(t, ctx.rawTitles[i] ?? '') : drinkHead(t) || DRINK_SIGNAL.test(t) || parseAbv(t) !== null))
     && !titles.some((t, i) => nonDrink(t, ctx.rawTitles[i] ?? ''))
   /** Every 'ban' below goes through here: without a sure drink it is a 'review'. */
   const settle = (v: AdBanVerdict): AdBanVerdict => (v === 'ban' && !sure ? 'review' : v)
-  const anyAlcohol = titles.some((t) => ALCOHOL_CTX.test(t) || SPIRIT_BRANDS.test(t))
+  const anyAlcohol = titles.some((t) => ALCOHOL_CTX.test(t) || SPIRIT_STRONG.test(t))
   if (!anyAlcohol) {
     // A spirit BRAND named only in the description (a gift hamper's contents) — never more than a
     // review. Brands only: a description's bare "whiskey" was an Intel CPU ("Whiskey Lake") on

@@ -240,7 +240,8 @@ async function handleMessage(msg: Rpc, auth: ApiAuth | null, ip: string, surface
       // caller. ⚠️ An earlier comment here claimed the refusal happens per-message in the RPC
       // envelope; it does not, and two reviewers caught the contradiction.
       // An unknown name first: -32602 whoever asks (the transport lets it through without a credential, above).
-      const name = String(msg.params?.name || '')
+      // (toolName: a name that is not text is no name, here as in the checks above.)
+      const name = toolName(msg)
       const tool = TOOLS_BY_NAME.get(name)
       if (!tool) return rpcError(msg.id, -32602, `Unknown tool: ${name || '(no name given)'}. tools/list names every tool here.`)
       if (!auth) return toolErr(msg.id, 'unauthorized', 'This tool needs an API key. Send it as `Authorization: Bearer eno_live_…`.')

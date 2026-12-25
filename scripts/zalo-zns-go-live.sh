@@ -76,14 +76,13 @@ echo "✓ exchange OK — access token ${#NEW_ACCESS} chars, expires_in ${EXPIRE
 # ── Seed the chain, because the init token is now spent. ─────────────────────────────────────
 DB="${DIRECT_URL:-${DATABASE_URL:-}}"
 [ -n "$DB" ] || { echo "✗ DIRECT_URL/DATABASE_URL not set — cannot seed zalo_oauth_token. ABORT (the token is spent; re-mint before retrying)."; exit 1; }
-NOW_MS=$(python3 -c "import time;print(int(time.time()*1000))")
 EXP_MS=$(python3 -c "import time,sys;print(int(time.time()*1000)+int(sys.argv[1])*1000)" "${EXPIRES:-90000}")
 PGPASSWORD='' psql "$DB" -v ON_ERROR_STOP=1 -q \
-  -c "insert into zalo_oauth_token (id, access_token, refresh_token, expires_ms, updated_ms)
-      values (1, '$NEW_ACCESS', '$NEW_REFRESH', $EXP_MS, $NOW_MS)
+  -c "insert into zalo_oauth_token (id, access_token, refresh_token, expires_at, updated_at)
+      values (1, '$NEW_ACCESS', '$NEW_REFRESH', to_timestamp($EXP_MS / 1000.0), now())
       on conflict (id) do update set access_token = excluded.access_token,
-        refresh_token = excluded.refresh_token, expires_ms = excluded.expires_ms,
-        updated_ms = excluded.updated_ms;"
+        refresh_token = excluded.refresh_token, expires_at = excluded.expires_at,
+        updated_at = excluded.updated_at;"
 echo "✓ zalo_oauth_token seeded (id=1)"
 
 # ── Env, with the NEW refresh token as the recovery value. ───────────────────────────────────

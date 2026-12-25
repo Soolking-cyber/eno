@@ -5,6 +5,7 @@ import { getAdmin, getCurrentProfile, isCurrentUserAdminByClaims, missingProfile
 import { computeTrustV2 } from '@/lib/trust'
 import { FLAG_REASONS, getEnforcement } from '@/lib/enforcement'
 import { dashboardStatsCore, dashboardSummaryCore } from '@/lib/core/dashboard'
+import { detailForReportedSide } from '@/lib/report-detail'
 import { userHasVisaApplication } from '@/lib/visa/records'
 
 export const runtime = 'nodejs'
@@ -57,7 +58,7 @@ async function enforcementPayload(profileId: string, sellerId: string | null) {
     let image: string | null = null
     try { image = (JSON.parse(r.listing?.images || '[]') as string[])[0] ?? null } catch { /* bad JSON */ }
     return {
-      id: r.id, reason: r.reason, detail: r.detail, createdAt: r.createdAt.toISOString(),
+      id: r.id, reason: r.reason, detail: detailForReportedSide(r.detail), createdAt: r.createdAt.toISOString(),
       evidenceUntil: r.evidenceUntil?.toISOString() ?? null,
       listing: r.listing ? { id: r.listing.id, title: r.listing.title, image } : null,
     }

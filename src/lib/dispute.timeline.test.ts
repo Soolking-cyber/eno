@@ -18,6 +18,17 @@ vi.mock('@/lib/push', () => ({ sendPushToProfile: async () => 0 }))
 const { disputeTimeline } = await import('./dispute')
 
 describe('disputeTimeline', () => {
+  it('⛔ what the reporter added after filing reaches the review team and the reporter, never the reported side', async () => {
+    const filed = 'It never arrived'
+    const added = { id: 'case-1', detail: `${filed}\n\n[Update 2026-12-25 10:00]\nHis other account is X\n📷 https://x/a.webp`, createdAt: new Date('2026-10-05T00:00:00Z'), status: 'open', resolvedAt: null }
+    const opening = async (report: unknown, opts?: Parameters<typeof disputeTimeline>[1]) => (await disputeTimeline(report as never, opts)).find((i) => i.id === 'open-case-1')?.body
+    expect(await opening(added, { role: 'respondent' })).toBe(filed)
+    expect(await opening(added)).toBe(filed)
+    expect(await opening({ ...added, detail: '[Update 2026-12-25 10:00]\nonly later' }, { role: 'respondent' })).toBeUndefined()
+    expect(await opening(added, { role: 'reporter' })).toBe(added.detail)
+    expect(await opening(added, { audience: 'admin' })).toBe(added.detail)
+  })
+
   const report = { id: 'case-1', detail: null, createdAt: new Date('2026-10-05T00:00:00Z'), status: 'open', resolvedAt: null } as never
 
   it('a MODERATOR reads a content case\'s pointer row as its description, and nothing else changes', async () => {

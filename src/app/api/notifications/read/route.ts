@@ -33,7 +33,7 @@ export const POST = route({ auth: 'userId' }, async ({ req, userId }) => {
   // notifications. Absent header = an older client: allowed, as before.
   if (actingAccountMismatch(req, userId)) throw new ApiError('account_changed', 409)
   let body: { ids?: string[] } = {}
-  try { body = await req.json() } catch { /* empty body → mark all */ }
+  try { body = (await req.json()) ?? {} } catch { /* empty body → mark all (JSON `null` is one too) */ }
 
   if (Array.isArray(body.ids) && body.ids.length) {
     await db.notification.updateMany({ where: { recipientId: userId, id: { in: body.ids } }, data: { read: true } })

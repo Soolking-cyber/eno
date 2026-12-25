@@ -679,6 +679,11 @@ export type SendOpts = {
    * ⛔ Plain 'text' / 'offer' only: card kinds run interactive transactions an outside PrismaPromise cannot join.
    */
   alongside?: Prisma.PrismaPromise<unknown>[]
+  /**
+   * The caller's own OPEN transaction: the line and the thread's counters are written on it, and commit with whatever the
+   * caller wrote there (an offer's answer — actOnOffer). ⛔ Plain 'text' only; never with `alongside`.
+   */
+  tx?: Prisma.TransactionClient
 }
 
 // ---------------------------------------------------------------------------
@@ -935,6 +940,7 @@ export async function insertMessage(convo: ConvoForSend, senderId: string, text:
   // a card the renderers don't gate on, so refuse rather than silently drop it.
   if (opts?.meta && !isCard) throw new Error('message_meta_not_allowed')
   if (opts?.alongside?.length && isCard) throw new Error('message_alongside_not_allowed')
+  if (opts?.tx && (kind !== 'text' || opts.alongside?.length)) throw new Error('message_tx_not_allowed')
   // THE SERVICE-DEAL LINES (see MESSAGE_KINDS): only the thread's seller, only a canonical bilingual body. Gate zero (no
   // route forwards a client kind) is an absence, so it is not trusted alone — the visa gates' rule.
   if (isDealLineKind(kind)) {
@@ -1071,6 +1077,9 @@ export async function insertMessage(convo: ConvoForSend, senderId: string, text:
       if (guard.count !== 1) throw new Error('trip_card_conversation_gone')
       return tx.message.create(createArgs)
     })) as MessageRow
+  } else if (opts?.tx) {
+    message = (await opts.tx.message.create(createArgs)) as MessageRow
+    await opts.tx.conversation.update({ where: { id: convo.id }, data: convoUpdate })
   } else {
     // A new offer supersedes any still-pending offer in the thread (from either side)
     // so only the latest is actionable — that's the "counter" flow.
@@ -1310,6 +1319,13 @@ export async function actOnOffer(
   // its double-submit is already handled by the pending-guarded claim below — and
   // locking it would serialise unrelated declines against every accept in the thread.
   const lockKey = `offer-accept:${convo.id}`
+  // Confirmation line in the timeline (plain text; the insert trigger broadcasts it to both sides on commit).
+  const amt = offer.offerAmount != null ? formatMoneyFull(offer.offerAmount, '₫') : ''
+  // Bilingual composite — this line PERSISTS into Message.body (and the bell/push
+  // below), so it can't be tr()'d at display time (audit P1 #6).
+  const text = action === 'accept'
+    ? `${OFFER_ACCEPTED_LINE}${amt ? ` — ${amt}` : ''}`
+    : `${OFFER_DECLINED_LINE}${amt ? ` — ${amt}` : ''}`
   const claimed = await db.$transaction(async (tx) => {
     if (action === 'accept') {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`
@@ -1322,18 +1338,14 @@ export async function actOnOffer(
     // accept/decline (or double-clicks) can't both emit the confirmation message +
     // notification/push (TOCTOU). count===0 means another request already won.
     const claim = await tx.message.updateMany({ where: { id: offer.id, offerStatus: 'pending' }, data: { offerStatus: status } })
-    return claim.count > 0
+    if (claim.count === 0) return false
+    // ⛔ THE LINE COMMITS WITH THE ANSWER: an offer answered with nothing in the thread tells neither side, and could not
+    // be answered again. Nothing leaves early: the broadcast is Message's AFTER INSERT trigger, delivered on commit, and a
+    // plain 'text' line makes no other query, bell or push in insertMessage.
+    await insertMessage(convo, actorId, text, { tx })
+    return true
   })
   if (!claimed) return false
-
-  // Confirmation line in the timeline (plain text → broadcasts to both sides).
-  const amt = offer.offerAmount != null ? formatMoneyFull(offer.offerAmount, '₫') : ''
-  // Bilingual composite — this line PERSISTS into Message.body (and the bell/push
-  // below), so it can't be tr()'d at display time (audit P1 #6).
-  const text = action === 'accept'
-    ? `${OFFER_ACCEPTED_LINE}${amt ? ` — ${amt}` : ''}`
-    : `${OFFER_DECLINED_LINE}${amt ? ` — ${amt}` : ''}`
-  await insertMessage(convo, actorId, text)
 
   // Notify the offerer of the outcome (offers are high-signal → bell + push).
   try {

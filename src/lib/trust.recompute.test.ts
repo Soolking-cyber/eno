@@ -150,7 +150,7 @@ vi.mock('@/lib/kyc/identity', async (importOriginal) => ({
   hasVerifiedIdentity: () => { throw new Error('tripwire: trust read the request-memoised hasVerifiedIdentity') },
 }))
 
-import { applyTrustEvent, computeTrustV2, initialSellerTrust, recomputeTrust, settleReportCharges } from './trust'
+import { applyTrustEvent, computeTrustV2, initialSellerTrust, recomputeTrust, settleReportCharges, writeReportCharge } from './trust'
 import { GUEST_SELLER_TRUST, IDENTITY_GATE_EVENT, IDENTITY_GATE_OFF, IDENTITY_GATE_ON, TRUST, reviewScore } from './trust-math'
 
 const called = (m: string) => h.calls.filter((c) => c.m === m)
@@ -180,6 +180,61 @@ beforeEach(() => {
 
 const confirmed = (reportId: string, ageDays: number, delta = -18) =>
   ({ type: 'report_confirmed', delta, reason: `report:${reportId}`, reportId, createdAt: new Date(Date.now() - ageDays * DAY) })
+
+describe('writeReportCharge — a confirmed report\'s charge, on the confirming transaction', () => {
+  const tx = (over: Row = {}) => {
+    const wrote: Row[] = []
+    return {
+      wrote,
+      client: {
+        profile: { findUnique: async (a: Row) => (over.erased ? null : { id: a.where.id }) },
+        // The ownerless row, read under its lock.
+        $queryRaw: async (s: TemplateStringsArray) => { expect(s.join('?')).toMatch(/FROM "Seller" WHERE "id" = \? AND "ownerId" IS NULL FOR NO KEY UPDATE$/); return over.seller && !over.seller.ownerId ? [{ trustScore: over.seller.trustScore }] : [] },
+        seller: { findUnique: async () => over.seller ?? null, update: async (a: Row) => { wrote.push({ seller: a }); return {} } },
+        trustEvent: { create: async (a: Row) => { wrote.push(a.data); return {} } },
+        $executeRaw: async (q: { values: unknown[] }) => { wrote.push({ listings: q.values }); return 1 },
+      } as never,
+    }
+  }
+  const ledger = (subjectProfileId: string) => ({ subjectProfileId, type: 'report_confirmed', delta: -18, reason: 'report:r1', reportId: 'r1' })
+
+  it('an account, or the owner of a storefront: one ledger row naming the report', async () => {
+    const a = tx()
+    expect(await writeReportCharge(a.client, { id: 'r1', targetProfileId: 'p1', targetSellerId: 's1' }, -18)).toEqual({ profileId: 'p1' })
+    expect(a.wrote).toEqual([ledger('p1')])
+    const b = tx({ seller: { ownerId: 'o1', trustScore: 100 } })
+    expect(await writeReportCharge(b.client, { id: 'r1', targetProfileId: null, targetSellerId: 's1' }, -18)).toEqual({ profileId: 'o1' })
+    expect(b.wrote).toEqual([ledger('o1')])
+  })
+  it('a guest storefront: its mirror is docked; nobody left to charge: nothing written, the case can still close', async () => {
+    const g = tx({ seller: { ownerId: null, trustScore: 70 } })
+    expect(await writeReportCharge(g.client, { id: 'r1', targetProfileId: null, targetSellerId: 's1' }, -18)).toEqual({ sellerId: 's1' })
+    expect(g.wrote).toEqual([{ seller: { where: { id: 's1' }, data: { trustScore: 52, trustTier: 'restricted' } } }, { listings: [52, 's1', 52] }])
+    const gone = tx({ erased: true })
+    expect(await writeReportCharge(gone.client, { id: 'r1', targetProfileId: 'p1', targetSellerId: null }, -18)).toBeNull()
+    expect(gone.wrote).toEqual([])
+  })
+  it('⛔ two reports on one guest storefront confirmed at once: both deductions land', async () => {
+    const shop = { ownerId: null, trustScore: 90 }
+    let lock = Promise.resolve()
+    // A row lock is held to the end of its transaction; a read without one sees whatever is committed.
+    const confirm = async (id: string) => {
+      let unlock = () => {}
+      const client = {
+        $queryRaw: async (s: TemplateStringsArray) => {
+          if (/FOR (NO KEY )?UPDATE/.test(s.join('?'))) { const before = lock; lock = new Promise<void>((r) => { unlock = r }); await before }
+          return [{ trustScore: shop.trustScore }]
+        },
+        seller: { findUnique: async () => ({ ...shop }), update: async (a: Row) => { await Promise.resolve(); Object.assign(shop, a.data); return {} } },
+        $executeRaw: async () => 1,
+      } as never
+      await writeReportCharge(client, { id, targetProfileId: null, targetSellerId: 's1' }, -18)
+      unlock()
+    }
+    await Promise.all([confirm('r1'), confirm('r2')])
+    expect(shop.trustScore).toBe(54)
+  })
+})
 
 describe('#26 — sale timing ignores a restamped updatedAt', () => {
   it('sales that happened BEFORE a scam keep the hard hold, even when updatedAt was restamped after it', async () => {

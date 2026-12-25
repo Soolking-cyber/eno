@@ -42,12 +42,7 @@ export const maxDuration = 300
 //     or a teacher's sync or purge threw (logged as identity.reconcile.mark). The rest WERE synced; the unit stays red
 //     until a run finishes clean.
 // Auth failures are route()'s 401; anything thrown is its generic 500.
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
-  const params = new URL(req.url).searchParams
-  // Fails SAFE, as identity-reconcile and licence-holds do: any dryRun value but an explicit 0 / false / no is a dry run.
-  const dryKey = [...params.keys()].find((k) => /^dry[_-]?run$/i.test(k))
-  const dryParam = dryKey === undefined ? null : params.get(dryKey)
-  const dryRun = dryParam !== null && !/^(0|false|no)$/i.test(dryParam.trim())
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   const r = await reconcileIdentityMarks({ dryRun })
   if (r.failed > 0) {
     // `failed` right after the error, then the other counts — the journal's 200 bytes say how many and what ran.

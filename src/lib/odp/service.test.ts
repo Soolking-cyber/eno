@@ -58,6 +58,17 @@ describe('list-offerings', () => {
     expect(two).not.toHaveProperty('next') // the last page has none
   })
 
+  it('a commission listing carries its label, terse, full and alone; no other does', async () => {
+    h.search.mockResolvedValue({ listings: [row('a', { sponsored: true }), row('b', { sponsored: false })], next_offset: null })
+    for (const q of ['?limit=5', '?representation=full&limit=5']) {
+      const { items } = await listOfferings(u(q)) as { items: Record<string, unknown>[] }
+      expect(items[1]).toMatchObject({ id: 'a', sponsored: true })
+      expect(items[2]).not.toHaveProperty('sponsored')
+    }
+    h.detail.mockResolvedValue({ listing: { ...row('a', { sponsored: true }), images: [], description: 'd', listing_type: 'sell', status: 'active' } })
+    expect(await getOffering('a')).toMatchObject({ id: 'a', sponsored: true })
+  })
+
   it('full items carry odp_version and web_url; terse never actions', async () => {
     h.search.mockResolvedValue({ listings: [row('a')], next_offset: null })
     const full = await listOfferings(u('?representation=full&limit=5')) as { items: Record<string, unknown>[] }

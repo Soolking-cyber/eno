@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 // same party is refused (one-shot) and claims nothing; a statement with no images claims nothing.
 
 type Row = Record<string, unknown>
-const h = vi.hoisted(() => ({ existing: false, created: [] as Row[], cleared: [] as Row[][] }))
+const h = vi.hoisted(() => ({ existing: false, created: [] as Row[], cleared: [] as Row[][], sellerReadFails: false }))
 
 vi.mock('server-only', () => ({}))
 vi.mock('next/server', () => ({ after: () => {} }))
@@ -20,19 +20,24 @@ vi.mock('./db', () => {
     },
     report: { update: async () => ({}) },
   }
-  return { db: { $transaction: async (fn: (t: typeof tx) => unknown) => fn(tx), seller: { findUnique: async () => null } } }
+  return { db: { $transaction: async (fn: (t: typeof tx) => unknown) => fn(tx), seller: { findUnique: async () => { if (h.sellerReadFails) throw new Error('connection lost'); return null } } } }
 })
 
 const { addPartyStatementOnce, isEvidencePath } = await import('./dispute')
 const REPORT = { id: 'case-1', reporterProfileId: null, targetProfileId: null, targetSellerId: null }
 const PATHS = ['disputes/case-1/1.webp', 'disputes/case-1/2.webp']
 
-beforeEach(() => { h.existing = false; h.created = []; h.cleared = [] })
+beforeEach(() => { h.existing = false; h.created = []; h.cleared = []; h.sellerReadFails = false })
 
 describe('addPartyStatementOnce — attaching evidence claims it', () => {
   it('clears the tombstones of exactly the images the statement holds', async () => {
     expect(await addPartyStatementOnce(REPORT, { senderProfileId: 'p1', senderRole: 'reporter', body: 'Here is the receipt', images: PATHS })).toMatchObject({ id: 'm1' })
     expect(h.cleared).toEqual([PATHS.map((path) => ({ bucket: 'evidence', path }))])
+  })
+
+  it('a saved statement is answered as saved when the other side cannot be looked up', async () => {
+    h.sellerReadFails = true
+    expect(await addPartyStatementOnce({ ...REPORT, targetSellerId: 's1' }, { senderProfileId: 'p1', senderRole: 'reporter', body: 'Hello' })).toMatchObject({ id: 'm1' })
   })
 
   it('a refused second statement claims nothing; a statement without images claims nothing', async () => {

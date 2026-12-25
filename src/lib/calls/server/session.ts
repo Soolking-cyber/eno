@@ -582,7 +582,8 @@ export function staleReason(row: { state: CallStateName; capped: boolean; unconn
 
 /**
  * Ends up to `limit` live calls that are no longer fresh (or every live call when `killAll` — the kill switch).
- * Each is its own transaction, so one bad row cannot hold the rest hostage. Returns each ended row (pre-clean-up)
+ * Each is its own transaction, so one bad row cannot hold the rest hostage: a call that fails to end is logged and left
+ * for the next sweep, and the error is thrown only when no call ended. Returns each ended row (pre-clean-up)
  * with the reason it got, for afterCallEnded.
  */
 export async function sweepStale(opts: { killAll?: boolean; limit?: number; onlyProfile?: string; onlyCall?: string } = {}): Promise<{ row: EndedCallRow; reason: CallEndReason }[]> {
@@ -597,19 +598,27 @@ export async function sweepStale(opts: { killAll?: boolean; limit?: number; only
      ORDER BY ringing_at
      LIMIT ${limit}`
   const ended: { row: EndedCallRow; reason: CallEndReason }[] = []
+  let failed: { error: unknown } | null = null
   for (const c of candidates) {
     const reason: CallEndReason = opts.killAll ? 'kill_switch' : staleReason(c)
-    // Re-checked under the row lock: a heartbeat may have landed since the candidate list was read.
-    const row = await db.$transaction(async (tx) => {
-      if (!opts.killAll) {
-        const still = await tx.$queryRaw<{ id: string }[]>`
-          SELECT id FROM public.call_session WHERE id = ${c.id}::uuid AND state <> 'ended' AND NOT ${FRESH} FOR UPDATE`
-        if (!still[0]) return null
-      }
-      return endCallIn(tx, { callId: c.id, reason })
-    }, { timeout: 10_000 })
-    if (row) ended.push({ row, reason })
+    try {
+      // Re-checked under the row lock: a heartbeat may have landed since the candidate list was read.
+      const row = await db.$transaction(async (tx) => {
+        if (!opts.killAll) {
+          const still = await tx.$queryRaw<{ id: string }[]>`
+            SELECT id FROM public.call_session WHERE id = ${c.id}::uuid AND state <> 'ended' AND NOT ${FRESH} FOR UPDATE`
+          if (!still[0]) return null
+        }
+        return endCallIn(tx, { callId: c.id, reason })
+      }, { timeout: 10_000 })
+      if (row) ended.push({ row, reason })
+    } catch (error) {
+      // The calls already ended must still reach the caller: their notices and relay revocations follow from this list.
+      failed ??= { error }
+      logError(error, { op: 'calls.sweep', callId: c.id })
+    }
   }
+  if (failed && !ended.length) throw failed.error
   return ended
 }
 

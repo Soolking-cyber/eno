@@ -160,4 +160,13 @@ describe('Claude first, Gemini as the backup', () => {
     create.mockRejectedValueOnce(new Error('down'))
     await expect(ai.models.generateContent({ model: 'gemini-4-hydrogen', contents: 'hi' })).rejects.toThrow(/no Gemini backup/)
   })
+  it('a token count keeps the caller\'s time limit and abort signal, and gets a bounded limit without one', async () => {
+    const ai = claudeFirst(geminiDouble() as never)!
+    countTokens.mockResolvedValue({ input_tokens: 3 })
+    const signal = new AbortController().signal
+    await ai.models.countTokens({ model: 'gemini-4-hydrogen', contents: 'hi', config: { httpOptions: { timeout: 6_000 }, abortSignal: signal } })
+    expect(countTokens.mock.calls[0][1]).toEqual({ timeout: 6_000, signal, maxRetries: 0 })
+    await ai.models.countTokens({ model: 'gemini-4-hydrogen', contents: 'hi' })
+    expect(countTokens.mock.calls[1][1]).toMatchObject({ timeout: 45_000 })
+  })
 })

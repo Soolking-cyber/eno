@@ -8,12 +8,13 @@ const h = vi.hoisted(() => ({
   desk: false,
   quotaOk: true,
   quotaThrows: false,
+  claims: 0,
 }))
 vi.mock('server-only', () => ({}))
 vi.mock('./db', () => ({
   db: {
     listing: { findUnique: async () => h.row },
-    $executeRaw: async () => 0,
+    $executeRaw: async () => { h.claims++; return 0 },
     $queryRaw: async () => [],
   },
 }))
@@ -36,7 +37,7 @@ const posted = () => fetchSpy.mock.calls.some(([u]) => /api\.telegram\.org|graph
 
 beforeEach(() => {
   fetchSpy.mockClear()
-  h.row = { verified: true, status: 'active', sellerId: 's1' }; h.hidden = false; h.desk = false; h.quotaOk = true; h.quotaThrows = false
+  h.row = { verified: true, status: 'active', sellerId: 's1' }; h.hidden = false; h.desk = false; h.quotaOk = true; h.quotaThrows = false; h.claims = 0
 })
 
 describe('syndicateListingIfPublic', () => {
@@ -61,6 +62,14 @@ describe('syndicateListingIfPublic', () => {
     await syndicateListingIfPublic(L); expect(posted()).toBe(false)
     h.hidden = false; h.desk = true
     await syndicateListingIfPublic(L); expect(posted()).toBe(false)
+  })
+
+  it('records a listing for the daily job only when the Page really got it', async () => {
+    await syndicateListingIfPublic(L)
+    expect(h.claims).toBe(1)
+    vi.stubEnv('FB_PAGE_TOKEN', '')
+    try { await syndicateListingIfPublic(L) } finally { vi.stubEnv('FB_PAGE_TOKEN', 'k') }
+    expect(h.claims).toBe(1)
   })
 
   it('stops at the daily cap, and fails CLOSED if the limiter errors', async () => {

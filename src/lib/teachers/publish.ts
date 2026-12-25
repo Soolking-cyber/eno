@@ -730,7 +730,8 @@ export async function saveTeacherProfile(
       const created = await tx.listing.create({
         data: {
           ...listingWrite,
-          status,
+          // A profile with no goal left is hidden (D6), its first listing with it.
+          status: noGoal ? 'hidden' : status,
           verified: true,
           sellerId: seller.id,
           sellerTrustScore: seller.trustScore,

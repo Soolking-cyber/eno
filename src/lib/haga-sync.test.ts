@@ -752,6 +752,16 @@ describe('runHagaSync — one night', () => {
     expect(k.store.get(HAGA_SYNC_KV.sold)).toEqual(['id-other', 'id-l28'])
   })
 
+  it('a fault after the sales still leaves the record of what this job sold', async () => {
+    const n = night()
+    const { db, rows } = fakeDb(n.rows)
+    db.brand.findMany = async () => { throw new Error('connection lost') }
+    const k = fakeKv()
+    await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: k.kv }).d, { apply: true }).catch(() => {})
+    expect(rows.find((x) => x.id === 'id-l28')!.status).toBe('sold')
+    expect(k.store.get(HAGA_SYNC_KV.sold)).toEqual(['id-l28'])
+  })
+
   it('⛔ a sold row this job did not sell is never revived (a person\'s sale has no soldAt either), nor one at a price that moved by half', async () => {
     const n = night()
     for (const [slug, to] of [['person', 10_500_000], ['typo', 4_000_000]] as const) {

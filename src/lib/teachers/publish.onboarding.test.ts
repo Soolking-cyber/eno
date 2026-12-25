@@ -285,6 +285,13 @@ describe('D6 — nothing left to be found for', () => {
     expect(profileWrite().update).toMatchObject({ status: 'hidden', coverOpen: false })
     expect(profileWrite().update.coverWithdrawnAt).toBeInstanceOf(Date)
   })
+  it('a profile that has no listing yet, saved with no goal, gets a hidden one', async () => {
+    h.existing = existing({ listingId: null })
+    const r = await edit(body(noGoal))
+    expect(r.noGoal).toBe(true)
+    expect(listingData().status).toBe('hidden')
+    expect(profileWrite().update).toMatchObject({ status: 'hidden', listingId: 'L-new' })
+  })
   it('moving abroad switches cover off with it — a withdrawal on record, and the listing stays up for the job goal', async () => {
     h.existing = existing({ coverOpen: true, coverSlots: ['mon-am'], coverAreas: ['d7'], coverRateVnd: 300_000, coverConsentAt: new Date(), coverConsentVersion: COVER_CONSENT_VERSION })
     const r = await edit(body({ livesIn: 'abroad', relocate: 'some', teachAreas: ['ha-noi'], coverOpen: true, coverSlots: ['mon-am'], coverRateVnd: 300_000, coverConsent: true, coverBase: '1|mon-am|d7|300000' }))

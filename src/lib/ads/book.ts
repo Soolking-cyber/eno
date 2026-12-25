@@ -246,6 +246,11 @@ export async function reconcileAd(cfg: X402Config, ad: AdRow, fetchImpl: typeof 
     if (!resettle || ad.status !== 'pending' || now.getTime() - ad.updatedAt.getTime() < STALE_PENDING_MS) return ad
     const parsed = paymentPayloadSchema.safeParse(ad.payloadJson)
     if (!parsed.success) return ad
+    // ⛔ CLAIMED IN THE DATABASE, just before the money is asked for: `ad` is a snapshot, and the sweep reads its rows once — the
+    // buyer's own retry (or another sweep) may have settled this row, or marked it `unknown`, since. Only the caller that
+    // moves exactly the row it read, still `pending`, sends it; anyone else answers with what the row says now.
+    const claim = await db.listingAd.updateMany({ where: { id: ad.id, status: 'pending', updatedAt: ad.updatedAt }, data: { updatedAt: new Date() } })
+    if (!claim.count) return db.listingAd.findUniqueOrThrow({ where: { id: ad.id } })
     // Re-settling uses the facilitator named by the CURRENT config (the key lives there) with the row's own offer.
     const settled = await facilitatorSettle(cfg, parsed.data, ours, fetchImpl)
     if (settled.kind === 'settled') return await activate(ad.id, settled.response.transaction, settled.response)

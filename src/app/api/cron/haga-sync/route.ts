@@ -50,17 +50,12 @@ export const maxDuration = 900
  *
  * ⚠️ CALLED ON 127.0.0.1 WITH A Host HEADER, NOT THROUGH CLOUDFLARE (which cuts at 100 s): install-cron-timers.sh `haga-sync`,
  * 19:40 UTC = 02:40 ICT, eno-cron.sh's 900 s curl; the night's own budget stops its optional reads at 9 minutes.
- * `?dryRun=1` reads HAGA and answers the plan — nothing written, nothing uploaded (any value but 0 / false / no is a dry run).
+ * `?dryRun=1` reads HAGA and answers the plan — nothing written, nothing uploaded (how it is read: src/lib/api/dry-run.ts).
  * Answers 200 `{ ok, totals, …, journal }` — the journal is every write with what it replaced (the unit keeps each answer
  * under /var/lib/eno/cron-journals); 502 when the night could not trust its read (nothing written), 500 when a write failed
  * or the identity gate refused what was due.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
-  const params = new URL(req.url).searchParams
-  const dryKey = [...params.keys()].find((k) => /^dry[_-]?run$/i.test(k))
-  const dryParam = dryKey === undefined ? null : params.get(dryKey)
-  const dryRun = dryParam !== null && !/^(0|false|no)$/i.test(dryParam.trim())
-
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   // ⛔ NO REDIRECT IS FOLLOWED: a 3xx answers as itself (no page; never evidence of a sale, haga-sync.ts goneVerdict), so a
   // request never leaves HAGA's site (haga-sync.ts hagaUrl builds every URL from HAGA's own origin).
   const get: HagaFetch = async (url, init) => {
@@ -89,7 +84,8 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
   const storageUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
   const host = dryRun ? null : makeImageHost({ storage: getSupabaseAdmin().storage.from(LISTINGS_BUCKET), storageUrl, bucket: LISTINGS_BUCKET, edge: HOST_EDGE, quality: 82, mark: 'overlay' })
 
-  const r = await runHagaSync({
+  let touched = false
+  const run = runHagaSync({
     db: db as unknown as HagaSyncDb,
     get,
     getBytes,
@@ -107,9 +103,12 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
       for (const id of new Set(ids)) revalidatePublicPath(`/listings/${id}`)
       revalidatePublicPath('/')
       revalidatePublicPath('/search')
-      revalidatePublicPath('/c/[category]', 'page')
+      touched = true
     },
     log: (line) => console.log(`[haga-sync] ${line}`),
   }, { apply: !dryRun })
+  // Once, when the run ends — by an error too: the pattern covers every category page. 'layout', as purge-request.ts has it: the
+  // page file sits in a route group, so the 'page' tag of this path names no page.
+  const r = await run.finally(() => { if (touched) revalidatePublicPath('/c/[category]', 'layout') })
   return NextResponse.json(r.body, { status: r.status })
 })

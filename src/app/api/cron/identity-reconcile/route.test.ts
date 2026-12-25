@@ -92,7 +92,12 @@ describe('GET /api/cron/identity-reconcile', () => {
   })
 
   // Fails safe, as licence-holds does: a typo never turns the deploy-day check into a real run.
-  it.each(['?dryRun=true', '?dryRun=yes', '?dryrun=1', '?dryRun=', '?dryRun=2', '?DryRun=1', '?dry_run=1', '?DRY-RUN=1'])('%s is a dry run too — any value but 0 / false / no', async (q) => {
+  it.each(['?dryRun=', '?dryRun=2', '?dryRn=1'])('%s is refused and nothing runs', async (q) => {
+    expect((await run(q)).status).toBe(400)
+    expect(h.calls).toEqual([])
+  })
+
+  it.each(['?dryRun=true', '?dryRun=yes', '?dryrun=1', '?dry=1', '?DryRun=1', '?dry_run=1', '?DRY-RUN=1'])('%s is a dry run too', async (q) => {
     await run(q)
     expect(h.calls).toEqual([{ dryRun: true }])
   })

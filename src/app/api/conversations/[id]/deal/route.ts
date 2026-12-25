@@ -432,8 +432,9 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
         if (locked[0]?.listingId !== listing.id) throw new ListingMoved()
         // The listing re-read UNDER the lock (codex, round 3): a takedown, licence hold or unpublish committed after the scope
         // read still refuses the confirm.
-        const now2 = await tx.listing.findUnique({ where: { id: listing.id }, select: { complianceStatus: true, verified: true, verificationNotes: true } })
-        if (!now2 || now2.complianceStatus === 'taken_down' || now2.verified === false || now2.verificationNotes === 'licence:held') throw new ListingClosed()
+        // …and so does a changed kind, as the buyer's request above has it: the deal is written under the kind read before the lock.
+        const now2 = await tx.listing.findUnique({ where: { id: listing.id }, select: { complianceStatus: true, verified: true, verificationNotes: true, listingType: true, affiliateUrl: true, category: { select: { slug: true } } } })
+        if (!now2 || dealInScope({ listing: { ...now2, categorySlug: now2.category?.slug ?? null }, threadKind: kindOfThread, enoDesk }) !== dealKind) throw new ListingClosed()
         // A plain (offer-path) review that landed after the pre-check: never confirm a reviewed thread.
         if (await tx.review.findUnique({ where: { conversationId: id }, select: { id: true } })) throw new AlreadyReviewed()
         // The confirm instant on the DATABASE's clock (dbNow): the undo, the decline and the review all judge it by that clock.

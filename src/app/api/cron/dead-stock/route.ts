@@ -15,9 +15,8 @@ export const maxDuration = 300 // row batches stop starting at 120 s, photo batc
 //
 // Response: `{ ok, archiveExpired, deleted, mediaQueued, seen, revived, remaining, dryRun, media, checkedAt }`. A backlog is not a failure:
 // the next run carries on. Auth failures are `route()`'s 401.
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun }) => {
   const q = new URL(req.url).searchParams
-  const dryRun = q.get('dryRun') === '1'
   const started = Date.now()
   // A failing purge still sweeps the photos already queued (the daily sweep leaves them to this lane), then fails the run.
   let failure: unknown = null

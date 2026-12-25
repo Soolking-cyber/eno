@@ -160,6 +160,14 @@ describe('translateBatch · same-language is free', () => {
     expect(state.upserts).toEqual([])
   })
 
+  it('an answer that leaves an item out is a failure: nothing is cached as its own translation', async () => {
+    fetchMock.mockImplementationOnce(async () => ({ ok: true, status: 200, headers: { get: () => null }, json: async () => [{ translations: [{ text: 'x' }] }], text: async () => '' }) as never)
+    const stats = { providerFailed: false }
+    expect(await translateBatch([EN, `${EN} two`], 'ko', { stats, source: 'test' })).toEqual([EN, `${EN} two`])
+    expect(stats.providerFailed).toBe(true)
+    expect(state.upserts).toEqual([])
+  })
+
   // Owner, 2026-11-13: "use azure free quota and gemini as fallback if quota ends".
   it('asks Gemini when Azure\'s quota is used up (403), caches its answer, and leaves Azure benched for the hour', async () => {
     fetchMock.mockImplementationOnce(async () => ({ ok: false, status: 403, headers: { get: () => null }, json: async () => ({}), text: async () => '{"error":{"code":403001}}' }) as never)

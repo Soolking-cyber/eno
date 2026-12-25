@@ -10,6 +10,7 @@ import type { ApiErrorCode } from '@/lib/api/errors'
 import { ApiError } from '@/lib/api/api-error'
 import { readJsonCapped } from '@/lib/api/body'
 import { internalAuthorized } from '@/lib/api/internal-caller'
+import { readDryRun } from '@/lib/api/dry-run'
 import { db } from '@/lib/db'
 import { agentOf, type AgentActor } from '@/lib/api/agent-actor'
 
@@ -161,6 +162,8 @@ type Ctx<A extends AuthMode, B> = {
   admin: A extends 'admin' ? string : null
   /** Set when an AI agent sent this through the MCP server (see AgentActor): only on a route with `agent: true`. */
   agent: AgentActor | null
+  /** `auth: 'cron'` with `dryRun: true`: the caller asked for a dry run (dry-run.ts). False everywhere else. */
+  dryRun: boolean
   /** Parsed and validated body, when a schema was given. */
   body: B
 }
@@ -169,6 +172,8 @@ type Options<A extends AuthMode, S extends z.ZodTypeAny | undefined> = {
   auth?: A
   /** Accept a person's AI agent as the caller (agent-actor.ts asAgent). Only with `auth: 'userId'` or `'profile'`. */
   agent?: true
+  /** This `auth: 'cron'` job HAS a dry run (`ctx.dryRun`). Without it, asking for one is a 400 and nothing runs. */
+  dryRun?: true
   /**
    * Sliding window keyed by profile id (or client IP for `auth: 'public'`). `strict: true` fails
    * CLOSED — use it on paid or PII-adjacent routes, matching the existing convention in
@@ -210,6 +215,7 @@ export function route<A extends AuthMode = 'public', S extends z.ZodTypeAny | un
       let profile: Profile | null = null
       let admin: string | null = null
       let userId: string | null = null
+      let dryRun = false
       const agent = opts.agent ? agentOf(req) : null
       if (agent) {
         // The MCP server proved the token; the account must still exist. No provisioning, no presence heartbeat: an
@@ -239,6 +245,7 @@ export function route<A extends AuthMode = 'public', S extends z.ZodTypeAny | un
         // scheduled jobs whose only client is a scheduler that branches on the status.
         // profile/admin/userId all stay null: a secret is not a caller.
         if (!cronAuthorized(req)) return apiFail('forbidden', 401)
+        dryRun = readDryRun(req.url, opts.dryRun === true)
       } else if (opts.auth === 'internal') {
         if (!internalAuthorized(req)) return apiFail('forbidden', 401)
       }
@@ -288,7 +295,7 @@ export function route<A extends AuthMode = 'public', S extends z.ZodTypeAny | un
         body = parsed.data
       }
 
-      const data = await handler({ req, params, profile, admin, userId, body, agent } as Ctx<A, never>)
+      const data = await handler({ req, params, profile, admin, userId, body, agent, dryRun } as Ctx<A, never>)
       if (data instanceof Response) return data // an escape hatch for redirects and streams
       return NextResponse.json(data ?? {})
     } catch (e) {

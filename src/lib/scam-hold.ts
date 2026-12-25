@@ -198,6 +198,11 @@ async function rederive(profileId: string, opts: { uncapped?: boolean; notice?: 
   return (await getEnforcement(profileId)).state
 }
 
+/** End the scam_hold row as overturned. A failure is logged and the caller goes on to rederive, which ends a row nothing holds. */
+async function endOverturnedRow(actionId: string, input: { admin: string; onHeld?: (n: number) => void }): Promise<void> {
+  try { await liftAction(actionId, { to: 'overturned', by: input.admin, onHeld: input.onHeld }) } catch (e) { logError(e, { op: 'scamHold.endRow', actionId }) }
+}
+
 /**
  * RELEASE a scam hold (admin). `actionId` is any ACTIVE ladder action of the held profile — usually the
  * scam_hold row, but an admin suspension sitting on top of a scam hold is released from its own row
@@ -371,7 +376,7 @@ export async function overturnScamHold(input: {
     // so ending it IS the overturn — and nothing can re-hold it. `charges: 0` tells the console that
     // no report was reversed by this call.
     if (!isScamRow) return { ok: false, status: 409, error: 'no_scam_hold' }
-    await liftAction(action.id, { to: 'overturned', by: input.admin, onHeld: input.onHeld })
+    await endOverturnedRow(action.id, input)
     // On the record like every other exit — no report was reversed here, the stale row was ended.
     await db.$transaction((tx) => appendAudit(tx, {
       actorType: 'admin',
@@ -436,7 +441,7 @@ export async function overturnScamHold(input: {
   // The scam_hold row ends as OVERTURNED only when this call reversed every charge that was holding
   // it. With a charge left the account stays held (the re-derive keeps it); with the hold already
   // released (a stale row) the re-derive ends the row the way the release meant to.
-  if (isScamRow && held.length > 0 && remaining === 0) await liftAction(action.id, { to: 'overturned', by: input.admin, onHeld: input.onHeld })
+  if (isScamRow && held.length > 0 && remaining === 0) await endOverturnedRow(action.id, input)
   // Uncapped: getting back what a wrong ruling took is not "earning" (same as settleReportCharges).
   const state = await rederive(profileId, { uncapped: true, onHeld: input.onHeld })
 

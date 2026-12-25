@@ -49,13 +49,8 @@ const MAX_PULL_CEILING = 500
 //   · 400 `{ ok: false, error: 'bad_request' }` — a ?max= that is not a whole number from 1 to 500.
 // The first 200 bytes reach the journal (eno-cron.sh), so the counts and the reason come first. Auth failures are
 // route()'s 401.
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun }) => {
   const params = new URL(req.url).searchParams
-  // Fails SAFE (commit gate, 2026-10-14): any dryRun value but an explicit 0 / false / no is a dry run — a typo such as
-  // ?dryRun=true or ?dryrun=1 must never turn the deploy-day check into a real pull.
-  const dryKey = [...params.keys()].find((k) => /^dry[_-]?run$/i.test(k))
-  const dryParam = dryKey === undefined ? null : params.get(dryKey)
-  const dryRun = dryParam !== null && !/^(0|false|no)$/i.test(dryParam.trim())
   let maxPull = LICENCE_SWEEP_MAX_PULL
   const max = params.get('max')
   if (max !== null) {

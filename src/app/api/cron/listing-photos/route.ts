@@ -100,7 +100,7 @@ type Mark = { at: string; id: string }
 /** The recent scope's two cursors: `at`/`id` on updatedAt, `created` on createdAt (a raw insert can carry an old updatedAt). */
 type Marks = Mark & { created?: Mark }
 
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun: askedDry }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
   const q = new URL(req.url).searchParams
   const scope = q.get('scope')
@@ -109,7 +109,7 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
   if (!Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT) throw new ApiError('bad_request', 400)
   const allow = new Set((q.get('allow') ?? '').split(',').filter(Boolean))
   if ([...allow].some((s) => !/^[\w-]{1,64}$/.test(s))) throw new ApiError('bad_request', 400)
-  const dryRun = q.get('dryRun') === '1' || !photoRulesLive()
+  const dryRun = askedDry || !photoRulesLive()
   const mode: Mode = dryRun ? 'dry' : 'write'
 
   if ((await kv.set(runKey(mode), 1, { nx: true, ex: 900 })) === null) return { ok: true, skipped: 'busy', dryRun }

@@ -1,5 +1,6 @@
 import { db } from '@/lib/db'
 import { isListingImageUrl } from '@/lib/listing-image'
+import { reportAddition } from '@/lib/report-detail'
 import { ApiError, route } from '@/lib/api/handler'
 
 export const runtime = 'nodejs'
@@ -8,8 +9,11 @@ export const dynamic = 'force-dynamic'
 // The REPORTER adds detail/proof to their own open report — reached from the admin's
 // "need more detail" notification (/reports/[id]). Mirror of the target-side appeal
 // route. Supplements APPEND to Report.detail (timestamped, photo URLs as lines) so the
-// moderation card and the admin AI review read them with zero extra plumbing.
+// moderation card and the admin AI review read them with zero extra plumbing. The reported
+// side never does (src/lib/report-detail.ts).
 const DETAIL_CAP = 6000
+/** Two sends at once: the later one reads again and appends after the earlier. */
+const ATTEMPTS = 5
 
 // ⚠️ WS6 MIGRATION — auth + rate limit hoisted, in the order they were already in. `auth: 'userId'`
 // = the getCurrentProfileId() this replaces; the ownership decision is `report.reporterProfileId !==
@@ -22,10 +26,10 @@ const DETAIL_CAP = 6000
 // today; a zod object schema would answer 400 `bad_request`. Same status, different string.
 //
 // Branches unchanged: 401 `auth_required` · 429 `rate_limited` · 400 `bad_request` · 400
-// `missing_fields` · 404 `not_found` · 403 `forbidden` (lowercase) · 409 `already_resolved` · 200
-// {"ok":true}.
+// `missing_fields` · 404 `not_found` · 403 `forbidden` (lowercase) · 409 `already_resolved` · 413 `payload_too_large`
+// (the report is full: refused whole, never cut — a cut addition looked accepted) · 200 {"ok":true}.
 //
-// ⚠️ FAILURE-PATH WIRE CHANGE, DELIBERATE: the findUnique/update are unguarded, so a DB error was
+// ⚠️ FAILURE-PATH WIRE CHANGE, DELIBERATE: the findUnique/updateMany are unguarded, so a DB error was
 // Next's default 500 and is now `{"error":"internal_error"}` 500.
 export const POST = route(
   { auth: 'userId', rateLimit: { bucket: 'report-supplement', limit: 10, window: '1 h' } },
@@ -38,24 +42,25 @@ export const POST = route(
   const images = Array.isArray(body.images) ? (body.images as unknown[]).filter(isListingImageUrl).slice(0, 6) : []
   if (text.length < 3 && images.length === 0) throw new ApiError('missing_fields', 400)
 
-  const report = await db.report.findUnique({
-    where: { id },
-    select: { id: true, reporterProfileId: true, status: true, detail: true },
-  })
-  if (!report) throw new ApiError('not_found', 404)
-  // Only the person who filed it can supplement it.
-  if (report.reporterProfileId !== meId) throw new ApiError('forbidden', 403)
-  // Case already decided — supplements would be unread; tell the reporter plainly.
-  if (report.status !== 'open') throw new ApiError('already_resolved', 409)
+  const addition = reportAddition(text, images)
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+    const report = await db.report.findUnique({
+      where: { id },
+      select: { id: true, reporterProfileId: true, status: true, detail: true },
+    })
+    if (!report) throw new ApiError('not_found', 404)
+    // Only the person who filed it can supplement it.
+    if (report.reporterProfileId !== meId) throw new ApiError('forbidden', 403)
+    // Case already decided — supplements would be unread; tell the reporter plainly.
+    if (report.status !== 'open') throw new ApiError('already_resolved', 409)
 
-  const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ')
-  const addition =
-    `[Update ${stamp}]` +
-    (text ? `\n${text}` : '') +
-    images.map((u) => `\n📷 ${u}`).join('')
-  const detail = ((report.detail ? `${report.detail}\n\n` : '') + addition).slice(0, DETAIL_CAP)
+    const detail = (report.detail ? `${report.detail}\n\n` : '') + addition
+    if (detail.length > DETAIL_CAP) throw new ApiError('payload_too_large', 413)
 
-  await db.report.update({ where: { id }, data: { detail } })
-  return { ok: true }
+    // Only over the text just read, on a case still open: a send (or a decision) in between is never overwritten.
+    const { count } = await db.report.updateMany({ where: { id, status: 'open', detail: report.detail }, data: { detail } })
+    if (count) return { ok: true }
+  }
+  throw new Error('report supplement: the report kept changing')
   },
 )

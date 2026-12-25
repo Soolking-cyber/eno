@@ -23,6 +23,13 @@ describe('the schools ask — the approved wording (owner, 2026-11-20)', () => {
     expect(schoolsAskChatText(c)).toContain('https://eno.vn/schools#schools-hiring-h')
   })
 
+  it('the Vietnamese email ends in Vietnamese, the English one in English', () => {
+    const render = (lang: 'en' | 'vi') => renderSchoolsAsk(schoolsAskCopy({ lang, firstName: null, schools: 172, reviewed: false, origin }), { origin, unsubscribeUrl: 'https://eno.vn/u' })
+    expect(render('vi').text).toMatch(/\nGửi bởi .+$/)
+    expect(render('vi').text).not.toContain('Sent by')
+    expect(render('en').text).toMatch(/\nSent by .+$/)
+  })
+
   it('the email names its sender and can be stopped (Decree 91/2020)', () => {
     const c = schoolsAskCopy({ lang: 'en', firstName: 'Anna', schools: 172, reviewed: false, origin })
     const r = renderSchoolsAsk(c, { origin, unsubscribeUrl: 'https://eno.vn/unsubscribe?token=t' })

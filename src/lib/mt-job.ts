@@ -665,20 +665,23 @@ export async function mtWrite(input: MtRowIn[]): Promise<MtWriteResult> {
     }
   }
   const rows = [...keep.values()]
+  let written = 0
   const listingIds = [...new Set(rows.flatMap((r) => map.get(r.hash)?.listingIds ?? []))]
   if (rows.length) {
     // The rows and their pages' refresh in one transaction, as the Gemma job did: a row marked done always has its pages told. A page's
     // tombstone (cache-handler.cjs: `eno:isrtag:` + the page's implicit tag, both language variants) makes its next view render it again
     // with the new text, in every process that reads the shared cache.
     const tags = listingIds.flatMap((id) => ['en', 'vi'].map((l) => `eno:isrtag:_N_T_/${l}/listings/${id}`))
-    await db.$transaction([
+    ;[written] = await db.$transaction([
+      // The rule above, in the write itself: a hand-written row saved since that read is kept.
       // ⚠️ THE ID CHANGES ON CONFLICT ON PURPOSE: it is what marks the row as done by this job.
       db.$executeRaw`
         insert into "Translation" (id, hash, target, value, "createdAt")
         select u.id, u.hash, u.target, u.value, now()
         from unnest(${rows.map((r) => mtRowId(r.hash, r.target))}::text[], ${rows.map((r) => r.hash)}::text[],
                     ${rows.map((r) => r.target)}::text[], ${rows.map((r) => r.value)}::text[]) as u(id, hash, target, value)
-        on conflict (hash, target) do update set value = excluded.value, id = excluded.id, "createdAt" = excluded."createdAt"`,
+        on conflict (hash, target) do update set value = excluded.value, id = excluded.id, "createdAt" = excluded."createdAt"
+        where "Translation".id ~ '^c[a-z0-9]{24}$' or starts_with("Translation".id, 'gemma1_') or starts_with("Translation".id, ${HAIKU_ROW_PREFIX})`,
       db.$executeRaw`
         insert into next_cache_tag (tag, stamp, expires_at)
         select t, ${Date.now()}::bigint, now() + interval '35 days' from unnest(${tags}::text[]) as t
@@ -686,7 +689,7 @@ export async function mtWrite(input: MtRowIn[]): Promise<MtWriteResult> {
           expires_at = greatest(next_cache_tag.expires_at, excluded.expires_at)`,
     ])
   }
-  return { written: rows.length, rejected, listingIds }
+  return { written, rejected, listingIds }
 }
 
 /** The job's own token. Off (null) until MT_JOB_TOKEN is set, at least 32 characters. */

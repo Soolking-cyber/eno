@@ -46,9 +46,8 @@ export const maxDuration = 900
  * `?dryRun=1` answers what this run WOULD send — counts only, nothing claimed, nothing sent — for a check before the timer
  * is enabled. The answer stays under 200 bytes (eno-cron.sh prints only the first 200).
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
-  const dryRun = new URL(req.url).searchParams.get('dryRun') === '1'
   if (!dryRun && !mailEnabled()) return { ok: true, mail: 'disabled' }
   const startedAt = Date.now()
 

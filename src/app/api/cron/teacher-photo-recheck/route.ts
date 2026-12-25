@@ -51,9 +51,8 @@ async function lastAsk(profileId: string, key: string): Promise<{ mail: string }
   return { mail: typeof mail === 'string' ? mail : 'sent' }
 }
 
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
-  const dryRun = new URL(req.url).searchParams.get('dryRun') === '1'
   const teachers = await db.teacherProfile.findMany({
     where: {
       status: { in: ['live', 'hidden'] },

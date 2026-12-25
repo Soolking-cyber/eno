@@ -30,6 +30,8 @@ const h = vi.hoisted(() => ({
   claimCount: 1,
   /** listing ids a release (identityHold → false) has touched. */
   released: new Set<string>(),
+  /** …and ids another check keeps held through a release. */
+  keptBack: new Set<string>(),
   /** The identity effects (identity-effects.ts) throw when they are called — the lazy import's guard. */
   effectsThrow: false,
 }))
@@ -74,12 +76,12 @@ vi.mock('@/lib/db', () => {
         findMany: async (a: any) => {
           rec('listing.findMany', a)
           // settleHolds' re-read: only the rows still identity-held, as the real WHERE would.
-          if (a.where?.identityHold === true && a.select?.seller) return h.listings.filter((l) => !h.released.has(l.id))
+          if (a.where?.identityHold === true && a.where?.id) return h.listings.filter((l) => !h.released.has(l.id))
           return h.listings
         },
         updateMany: async (a: any) => {
           rec('listing.updateMany', a)
-          if (a.data?.identityHold === false) for (const id of a.where.id.in) h.released.add(id)
+          if (a.data?.identityHold === false) for (const id of a.where.id.in) if (!h.keptBack.has(id)) h.released.add(id)
           return { count: h.updateManyCount }
         },
       },
@@ -121,6 +123,7 @@ beforeEach(() => {
   h.updateManyCount = 0
   h.claimCount = 1
   h.released = new Set()
+  h.keptBack = new Set()
   h.effectsThrow = false
 })
 
@@ -262,6 +265,14 @@ describe('settleHolds — the re-check that closes the decide-then-park race', (
     h.updateManyCount = 1
     expect(await gate.settleHolds(['l1'], AFTER_ALL_DEADLINES)).toBe(1)
     expect(h.calls.find((c) => c.m === 'listing.updateMany')!.args).toEqual({ where: { id: { in: ['l1'] }, identityHold: true, AND: [GUARD, NOT_A_REVIEW_SEATS_LISTING, NOT_PHOTO_HELD] }, data: { verified: true, identityHold: false, verificationNotes: null } })
+  })
+
+  it('a listing another check keeps back is not counted as released', async () => {
+    h.ivs.set('plain-owner', [verifiedRow('plain-owner')])
+    h.sellers = [{ id: 's1', ownerId: 'plain-owner' }]
+    h.listings = [{ id: 'l1', seller: { ownerId: 'plain-owner' } }, { id: 'l2', seller: { ownerId: 'plain-owner' } }]
+    h.keptBack.add('l2')
+    expect(await gate.settleHolds(['l1', 'l2'], AFTER_ALL_DEADLINES)).toBe(1)
   })
 
   it('an owner still refused: nothing is released or written', async () => {

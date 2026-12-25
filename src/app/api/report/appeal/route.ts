@@ -21,7 +21,7 @@ export const dynamic = 'force-dynamic'
 //
 // Branches unchanged: 401 `auth_required` · 429 `rate_limited` · 400 `bad_request` · 400
 // `missing_fields` · 404 `not_found` · 403 `forbidden` (lowercase — NOT the wrapper's admin-mode
-// `Forbidden`) · 409 `not_decided` · 200 {"ok":true,"already":true} · 200 {"ok":true}.
+// `Forbidden`) · 409 `not_decided` · 200 {"ok":true,"already":true} · 200 {"ok":true}. 409 `newer_report_open`: see the re-open below.
 //
 // ⚠️ FAILURE-PATH WIRE CHANGE, DELIBERATE: the update + notifyDispute are unguarded, so a DB error
 // was Next's default 500 and is now `{"error":"internal_error"}` 500.
@@ -47,6 +47,8 @@ export const POST = route(
   // resetting the 72h evidence window (they use the dispute room to respond instead).
   if (report.status === 'open') throw new ApiError('not_decided', 409)
 
+  // One reporter holds one OPEN report per surface (unique-constraints.mjs §5), so this one cannot re-open beside a newer
+  // open one. Nothing is written and nothing lapses: an appeal has no deadline, it is sent again once that one is decided.
   await db.report.update({
     where: { id: reportId },
     data: {
@@ -57,6 +59,9 @@ export const POST = route(
       evidenceUntil: new Date(Date.now() + DISPUTE_WINDOW_MS),
       lastMessageAt: new Date(),
     },
+  }).catch((e: unknown) => {
+    if ((e as { code?: string } | null)?.code === 'P2002') throw new ApiError('newer_report_open', 409)
+    throw e
   })
   // The reporter should know the case re-opened (their upheld outcome is on hold).
   if (report.reporterProfileId) await notifyDispute(report.reporterProfileId, reportId, 'new_message')

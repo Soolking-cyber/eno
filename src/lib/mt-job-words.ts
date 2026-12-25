@@ -51,14 +51,14 @@ const NO_SPACE: ReadonlySet<string> = new Set(['zh-Hant', 'lo', 'my'])
 const ANY = String.raw`[\p{L}\p{M}]*`
 const spell = (w: string) => nfkc(w).replace(/~/g, ANY)
 /** Any language's stem, its abbreviations, or a word shaped like "million / billion": next to a number and not this language's, the scale is unclear. */
-const UNCLEAR = new RegExp(String.raw`^[^\S\n]{0,3}[-‑–]?(?:${Object.values(SCALES).flat().map(([w]) => w).filter((w) => w.split('|').every((x) => x.endsWith('~'))).map(spell).join('|')}|` +
+const UNCLEAR = new RegExp(String.raw`^[^\S\n]{0,3}[-‐‑–]?(?:${Object.values(SCALES).flat().map(([w]) => w).filter((w) => w.split('|').every((x) => x.endsWith('~'))).map(spell).join('|')}|` +
   String.raw`(?:m[iı]l+[iyj]?[oóu]n|m[iı]l+[iyj]ar|(?:b|tr)[iı]l+[iyj]?[oóu]n)|(?:mln|mld|mlr|mrd|mio|tsd|tys|rb|jt)(?![\p{L}\p{M}]))`, 'iu')
 export type Units = { read: (tail: string) => { mult: number; len: number } | null; first: (head: string) => number | null }
 function unitsOf(lang: NewListingLang): Units {
   const scales = [...SCALES[lang].map(([w, n]): Scale => [NO_SPACE.has(lang) ? `(?:${w})` : `(?:${w})(?![\\p{L}\\p{M}])`, n]), ...COMMON.map(([w, n]): Scale => [`(?:${w})(?![\\p{L}\\p{M}])`, n])]
   const words = scales.map(([w]) => `(${spell(w)})`).join('|')
-  // Between a number and its word: spaces, a hyphen ("150-Millionen-Wohnung"), "na" ("150 na milyon"), 多 ("8多億"); between two words, "de" ("miles de millones").
-  const one = new RegExp(String.raw`^(?:[^\S\n]{0,3}(?:na\s|[多餘余幾几])?|[-‑–](?=\p{L}{4}))(?:${words})`, 'iu'), next = new RegExp(String.raw`^\.?[^\S\n]{0,2}(?:(?:de|na|ng|من)\s)?(?:${words})`, 'iu')
+  // Between a number and its word: spaces, a hyphen ("150-Millionen-Wohnung"; NFKC writes the non-breaking one as U+2010), "na" ("150 na milyon"), 多 ("8多億"); between two words, "de" ("miles de millones").
+  const one = new RegExp(String.raw`^(?:[^\S\n]{0,3}(?:na\s|[多餘余幾几])?|[-‐‑–](?=\p{L}{4}))(?:${words})`, 'iu'), next = new RegExp(String.raw`^\.?[^\S\n]{0,2}(?:(?:de|na|ng|من)\s)?(?:${words})`, 'iu')
   return {
     read: (tail) => {
       let mult = 1, len = 0
@@ -137,7 +137,7 @@ function currenciesOf(lang: NewListingLang): CurrencyFamily[] {
   const E = (w: string) => ({ near: W(w) }) // an English name that is a word or a surname too
   // ⛔ A CODE COUNTS IN CAPITALS, OR RIGHT BESIDE AN AMOUNT: "Lak" is in Đắk Lắk, Turkish "3. Cad." is a street, "try" and "pen" are words.
   const code = (list: string) => {
-    const capitals = new RegExp(String.raw`(?<!\p{L}|D[AĂẮ]K[\s-])(?:${list.toUpperCase()})(?!\p{L})`, 'u'), before = rx(String.raw`(?<!\p{L})(?:${list})(?=\s?\d[\d.,]{2})`)
+    const capitals = new RegExp(String.raw`(?<!\p{L}|[DĐ][AĂẮ]K[\s-])(?:${list.toUpperCase()})(?!\p{L})`, 'u'), before = rx(String.raw`(?<!\p{L})(?:${list})(?=\s?\d[\d.,]{2})`)
     const beside = after(W(list) + (lang === 'tr' ? String.raw`(?!(?<=cad)\.)` : ''))
     return { test: (text: string) => capitals.test(text) || before.test(text) || beside.test(text) }
   }

@@ -6,7 +6,7 @@ import { mayWriteToTeacher, sendToTeacherGuarded } from '@/lib/teachers/dm-quota
 import { messagingGate } from '@/lib/enforcement'
 import { recordFixedPriceOfferAttempt } from '@/lib/offer-guard'
 import { logError } from '@/lib/log'
-import { ApiError, route } from '@/lib/api/handler'
+import { ApiError, route, type AgentActor } from '@/lib/api/handler'
 import { isBlockedBetween } from '@/lib/user-blocks'
 import { refuseObjectionable } from '@/lib/ugc-filter'
 import { after } from 'next/server'
@@ -50,10 +50,8 @@ const MAX_LEN = 2000
 // claim is taken from the body and every failure exit below must `release()` it, so the body has to
 // be read inside the handler where the ledger lives. The tolerant parse stays verbatim.
 //
-// ⚠️ EVERY ERROR EXIT STILL RELEASES THE CLAIM. `throw new ApiError(...)` replaced a
-// `return NextResponse.json(...)`, so the `await release()` that preceded each one had to come with
-// it — a missed one would 409 `send_in_flight` for the whole 5-minute TTL after a validation
-// failure, which is the exact bug the release exists to prevent.
+// ⚠️ EVERY ERROR EXIT RELEASES THE CLAIM, IN ONE PLACE (`releasing` below): whatever throws between the claim and the
+// commit — a refusal or a failed read — frees it, or the retry would answer 409 `send_in_flight` for the 5-minute TTL.
 //
 // Branches held: guest → 401 auth_required · over limit → 429 rate_limited · gated account → 403
 // with the gate's OWN body (an object, not an error code — returned as a Response) · malformed
@@ -63,12 +61,18 @@ const MAX_LEN = 2000
 // fixed-price listing → 409 not_negotiable · offer on a non-active listing → 409 listing_unavailable · success → 200
 // with the serialized message.
 //
-// ⚠️ ACCEPTED WIRE CHANGE ON THE FAILURE PATH ONLY: the `catch { await release(); throw e }` around
-// insertMessage rethrows, which used to be Next's default 500 and is now
+// ⚠️ ACCEPTED WIRE CHANGE ON THE FAILURE PATH ONLY: a failed insert used to be Next's default 500 and is now
 // {"error":"internal_error"} 500. The release still runs first, so the retry is still allowed.
+type SendCtx = { req: Request; params: Record<string, string>; userId: string; agent: AgentActor | null }
+/** `release` is set while a claim is held and nothing is committed yet. */
+const releasing = (send: (ctx: SendCtx, claim: { release?: () => Promise<void> }) => Promise<unknown>) => async (ctx: SendCtx) => {
+  const claim: { release?: () => Promise<void> } = {}
+  try { return await send(ctx, claim) } catch (e) { await claim.release?.(); throw e }
+}
+
 export const POST = route(
   { auth: 'userId', agent: true, rateLimit: { bucket: 'msg:send', limit: 20, window: '1 m' } },
-  async ({ req, params, userId: meId, agent }) => {
+  releasing(async ({ req, params, userId: meId, agent }, claim) => {
     const { id } = params
 
     // Enforcement (trust Phase 2): a suspended account can't send messages/offers.
@@ -91,9 +95,10 @@ export const POST = route(
         throw new ApiError('send_in_flight', 409)
       }
     }
-    // A claim must never outlive a FAILED attempt — every error exit below releases it,
+    // A claim must never outlive a FAILED attempt — every throw below releases it (`releasing`),
     // else a retry of a validation failure would 409 for the whole TTL.
     const release = async () => { if (idemKey) await kv.del(idemKey).catch((e) => logError(e, { op: 'messages.del' })) }
+    claim.release = release
 
     // An offer is a structured message: validate the amount. The body carries ONLY
     // the sender's optional note (possibly empty) — the offer line itself is derived
@@ -107,7 +112,7 @@ export const POST = route(
     const isOffer = Number.isFinite(rounded) && rounded > 0
     const offerAmount = isOffer ? rounded : undefined
     const text = cutText(String(body.body || '').trim(), MAX_LEN)
-    if (!text && !isOffer) { await release(); throw new ApiError('empty', 400) }
+    if (!text && !isOffer) throw new ApiError('empty', 400)
 
     // The quoted message, if this is a reply. Shape only here — WHETHER it may be quoted (same
     // conversation, not recalled) is decided inside insertMessage, in the same query that reads it,
@@ -118,7 +123,7 @@ export const POST = route(
       where: { id },
       select: { id: true, buyerProfileId: true, sellerProfileId: true, sellerId: true, lastMessageAt: true, listing: { select: { id: true, negotiable: true, listingType: true, status: true } } },
     })
-    if (!convo) { await release(); throw new ApiError('not_found', 404) }
+    if (!convo) throw new ApiError('not_found', 404)
 
     const iAmBuyer = convo.buyerProfileId === meId
     const iAmSeller = convo.sellerProfileId === meId
@@ -135,11 +140,11 @@ export const POST = route(
      * scoped by that constant, so eno.vn's admin cannot answer into eno.forum's support desk.
      */
     const iAmSupport = !agent && !iAmBuyer && !iAmSeller && convo.sellerId === SUPPORT_SELLER_ID && !!(await getAdmin())
-    if (!iAmBuyer && !iAmSeller && !iAmSupport) { await release(); throw new ApiError('forbidden', 403) }
+    if (!iAmBuyer && !iAmSeller && !iAmSupport) throw new ApiError('forbidden', 403)
     // ⚠️ App Store gate `ugc-safety` (R3): neither side of a block can write into the thread. With the
     // gate off isBlockedBetween answers false WITHOUT a query — this is the hot send path admin.ts
     // warns about. A support operator is not a party to a block (the desk has no profile).
-    if (!iAmSupport && await isBlockedBetween(convo.buyerProfileId, convo.sellerProfileId)) { await release(); throw new ApiError('blocked', 403) }
+    if (!iAmSupport && await isBlockedBetween(convo.buyerProfileId, convo.sellerProfileId)) throw new ApiError('blocked', 403)
     // ⛔ A REVIEW SEAT NEVER WRITES TO A TEACHER (src/lib/review-seat-accounts.ts) — any seat, personal or business, in ANY
     // thread whose other side is a teacher (round 3, 2026-11-14): as the buyer in a teacher thread, AND as the seller a
     // teacher wrote to — a seat's job post, or anything else it sells — and a thread it opened before this guard. The
@@ -151,19 +156,16 @@ export const POST = route(
     // The predicate is the one every seat-side act in a thread asks (review-seat-listings.ts reviewSeatMeetsTeacher); a
     // teacher listing's seller is the teacher without a read.
     if (!iAmSupport) {
-      let seatToTeacher = false
-      try {
-        seatToTeacher = await reviewSeatMeetsTeacher(meId, iAmBuyer ? convo.sellerProfileId : convo.buyerProfileId, {
-          teacherSeller: convo.listing?.listingType === TEACHER_LISTING_TYPE ? convo.sellerProfileId : null,
-        })
-      } catch (e) { await release(); throw e }
-      if (seatToTeacher) { await release(); throw new ApiError('forbidden', 403) }
+      const seatToTeacher = await reviewSeatMeetsTeacher(meId, iAmBuyer ? convo.sellerProfileId : convo.buyerProfileId, {
+        teacherSeller: convo.listing?.listingType === TEACHER_LISTING_TYPE ? convo.sellerProfileId : null,
+      })
+      if (seatToTeacher) throw new ApiError('forbidden', 403)
     }
     // ⛔ A TEACHER WHO HAS NOT ANSWERED GETS AT MOST TWO MESSAGES (owner, 2026-10-13: "2 until reply" — dm-quota.ts
     // mayWriteToTeacher). Anyone may now start a teacher chat, so the cap on NEW chats alone would let an account keep
     // writing into every teacher who never answered.
     if (iAmBuyer && convo.listing?.listingType === TEACHER_LISTING_TYPE && !(await mayWriteToTeacher(id, convo.buyerProfileId, convo.sellerProfileId))) {
-      await release(); throw new ApiError('teacher_awaiting_reply', 429)
+      throw new ApiError('teacher_awaiting_reply', 429)
     }
     // Fixed-price listing → offers are off. The UI hides the offer control, so this is
     // the abuse/stale-tab path: reject the offer. Only a BUYER spamming offers is abuse
@@ -182,7 +184,6 @@ export const POST = route(
        gone, exactly the false positive the status check's own comment refuses. So a removed listing is
        treated as no listing at all: 409 listing_unavailable, no trust charge. Plain text stays allowed. */
     if (isOffer && (!convo.listing || isRemovedStatus(convo.listing.status))) {
-      await release()
       throw new ApiError('listing_unavailable', 409)
     }
     /* ⚠️ BOUND TO A LOCAL, because `if (isOffer && !convo.listing) throw` does NOT narrow the
@@ -199,7 +200,6 @@ export const POST = route(
       // Nor on a Wanted ad (offerlessType): an offer there is no fixed-price attempt, and every Wanted page showed the
       // slider until 2026-10-26.
       if (iAmBuyer && !offerListing.negotiable && !offerlessType(offerListing.listingType)) await recordFixedPriceOfferAttempt(meId)
-      await release()
       throw new ApiError('not_negotiable', 409)
     }
 
@@ -211,7 +211,6 @@ export const POST = route(
     // is not the buyer trying it on, and docking trust for it would be exactly the false positive
     // offer-guard's own comments warn about.
     if (isOffer && offerListing && offerListing.status !== 'active') {
-      await release()
       throw new ApiError('listing_unavailable', 409)
     }
 
@@ -234,28 +233,24 @@ export const POST = route(
     // ⛔ NOT IN A SUPPORT-DESK THREAD, EITHER SIDE (opus, gate round 2): it is where a victim tells the eno
     // team what they were sent — "the seller wrote 'I will kill you'" must reach staff word for word, the
     // same reason reports and dispute statements are unfiltered — and staff must be able to quote it back.
-    if (text && convo.sellerId !== SUPPORT_SELLER_ID && await refuseObjectionable('chat', text)) { await release(); throw new ApiError('objectionable_content', 400) }
+    if (text && convo.sellerId !== SUPPORT_SELLER_ID && await refuseObjectionable('chat', text)) throw new ApiError('objectionable_content', 400)
 
     let message: Awaited<ReturnType<typeof insertMessage>>
-    try {
-      const target = { id, buyerProfileId: convo.buyerProfileId, sellerProfileId: convo.sellerProfileId, listingId: convo.listing?.id ?? null }
-      const opts: SendOpts | undefined = isOffer ? { kind: 'offer', offerAmount, replyToId } : replyToId ? { replyToId } : undefined
-      if (iAmBuyer && convo.listing?.listingType === TEACHER_LISTING_TYPE) {
-        // ⛔ The send carries "2 until reply"'s atomic half (dm-quota.ts teacherUnansweredGuard): the check above is a
-        // read, and two sends at the same instant both passed it (codex, gate 2026-10-13).
-        const r = await sendToTeacherGuarded(
-          { conversationId: id, buyerProfileId: convo.buyerProfileId, teacherProfileId: convo.sellerProfileId },
-          (alongside) => insertMessage(target, meId, text, { ...opts, alongside }),
-        )
-        if (!r.sent) throw new ApiError('teacher_awaiting_reply', 429)
-        message = r.value
-      } else {
-        message = await insertMessage(target, meId, text, opts)
-      }
-    } catch (e) {
-      await release() // the insert did NOT commit — the retry must be allowed to run
-      throw e
+    const target = { id, buyerProfileId: convo.buyerProfileId, sellerProfileId: convo.sellerProfileId, listingId: convo.listing?.id ?? null }
+    const opts: SendOpts | undefined = isOffer ? { kind: 'offer', offerAmount, replyToId } : replyToId ? { replyToId } : undefined
+    if (iAmBuyer && convo.listing?.listingType === TEACHER_LISTING_TYPE) {
+      // ⛔ The send carries "2 until reply"'s atomic half (dm-quota.ts teacherUnansweredGuard): the check above is a
+      // read, and two sends at the same instant both passed it (codex, gate 2026-10-13).
+      const r = await sendToTeacherGuarded(
+        { conversationId: id, buyerProfileId: convo.buyerProfileId, teacherProfileId: convo.sellerProfileId },
+        (alongside) => insertMessage(target, meId, text, { ...opts, alongside }),
+      )
+      if (!r.sent) throw new ApiError('teacher_awaiting_reply', 429)
+      message = r.value
+    } else {
+      message = await insertMessage(target, meId, text, opts)
     }
+    claim.release = undefined // committed: a retry must find the stored message, never run again
     // Store the committed result for replay (best-effort — a miss just means a rare
     // duplicate on the exact old failure pattern, never a lost message).
     if (idemKey) await kv.set(idemKey, message, { ex: 86_400 }).catch((e) => logError(e, { op: 'messages.set' }))
@@ -302,5 +297,5 @@ export const POST = route(
       })
     }
     return message
-  },
+  }),
 )

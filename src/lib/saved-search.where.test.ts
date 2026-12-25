@@ -30,8 +30,8 @@ vi.mock('@/lib/serialize', () => ({ LISTING_CARD_SELECT: {}, serializeListingCar
 vi.mock('@/lib/translate', () => ({ localizeListingTitles: async (l: any) => l }))
 
 import { describeParams, normalizeParams, paramsFromUrl, toUrlParams, type SavedSearchParams } from './saved-search'
-import { buildListingWhere } from './saved-search-where'
-import { districtScopeForSlug, resetDistrictNameCache } from './district-slug'
+import { ALERT_AREA_WIDENED_AT, buildListingWhere } from './saved-search-where'
+import { districtScopeForSlug, resetDistrictNameCache, searchDistrictScopeForSlug } from './district-slug'
 import { attrRowMatches } from './attr-match'
 import { RANGE_COLUMNS } from './taxonomy'
 import { applyFilterParams, readExplorerUrl } from './explorer-url'
@@ -52,6 +52,22 @@ describe('buildListingWhere — the feed’s district scope', () => {
   it('a curated key uses the same (number-bounded) scope as the feed', async () => {
     const w: any = await buildListingWhere({ district: 'd1' })
     expect(w.AND).toContainEqual(await districtScopeForSlug('d1'))
+  })
+
+  it('d2 and d9 take in Thủ Đức, as the search they were saved from does', async () => {
+    for (const d of ['d2', 'd9']) {
+      const w: any = await buildListingWhere({ district: d })
+      expect(w.AND).toContainEqual(await searchDistrictScopeForSlug(d))
+      expect(w.AND).toContainEqual({ OR: [await districtScopeForSlug(d), await districtScopeForSlug('thu-duc')] })
+    }
+  })
+
+  it('an alert counts the wider area only from the day it was added, and its own district as before', async () => {
+    for (const q of [{ district: 'd2' }, { district: 'd9' }]) {
+      const w: any = await buildListingWhere(q, { alert: true })
+      expect(w.AND).toContainEqual({ OR: [await districtScopeForSlug(q.district), { AND: [await searchDistrictScopeForSlug(q.district), { createdAt: { gte: ALERT_AREA_WIDENED_AT } }] }] })
+    }
+    expect(await buildListingWhere({ district: 'd7' }, { alert: true })).toEqual(await buildListingWhere({ district: 'd7' }))
   })
 
   it('a district typed into the saved query is read the way the feed reads it', async () => {

@@ -91,6 +91,14 @@ describe('withAiRetry', () => {
     expect(run.mock.calls[1][0]).toEqual({ model: 'fallback', delay: 0 })
   })
 
+  it.each(['AbortError', 'TimeoutError'])('reaches the fallback model on a real %s, whose legacy DOMException code is no HTTP status', async (name) => {
+    const error = new DOMException('The operation was aborted', name)
+    expect(error.code).toBeGreaterThan(0)
+    expect(aiErrorStatus(error)).toBeNull()
+    const run = vi.fn().mockRejectedValueOnce(error).mockResolvedValueOnce('ok')
+    await expect(withAiRetry(attempts, run)).resolves.toBe('ok')
+  })
+
   it('does not spend a second call on a permanent failure', async () => {
     const run = vi.fn().mockRejectedValue(withStatus(400, 'timeout parameter invalid'))
     await expect(withAiRetry(attempts, run)).rejects.toMatchObject({ status: 400 })

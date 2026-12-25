@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({
     adImages: [] as string[],
     /** Pictures of creatives eno removed. */
     adRemoved: [] as string[],
+    mobileBanners: [] as string[],
     deletes: [] as string[],
   },
 }))
@@ -24,7 +25,7 @@ vi.mock('@/lib/db', () => ({
         return 0
       },
     },
-    seller: { count: async () => 0 },
+    seller: { count: async ({ where }: { where: { bannerMobileUrl?: { contains: string } } }) => (where.bannerMobileUrl ? h.s.mobileBanners.filter((u) => u.includes(where.bannerMobileUrl!.contains)).length : 0) },
     profile: { count: async () => 0 },
     // Only a LIVE creative may count: the query must say `status: { not: 'removed' }` (removed ones are in adRemoved).
     adCreative: {
@@ -38,7 +39,7 @@ vi.mock('@/lib/listing-image', async () => {
   return await vi.importActual('@/lib/listing-image')
 })
 
-const { purgeStorageObjects } = await import('./storage-purge')
+const { isStillReferenced, purgeStorageObjects } = await import('./storage-purge')
 const P = 'https://proj.supabase.co/storage/v1/object/public/listings/'
 const V = 'https://proj.supabase.co/storage/v1/object/public/listing-videos/'
 
@@ -46,6 +47,7 @@ beforeEach(() => {
   // every test starts from the same world: the VICTIM's listing still references the canonical object
   h.s.listingImages = [`${P}victim.webp`]
   h.s.listingVideos = [`${V}victim.mp4`]
+  h.s.mobileBanners = []
   h.s.adImages = []
   h.s.adRemoved = []
   h.s.deletes = []
@@ -53,6 +55,14 @@ beforeEach(() => {
     if (init?.method === 'DELETE') h.s.deletes.push(url)
     return { status: 200 } as Response
   }))
+})
+
+describe('a storefront banner', () => {
+  it('⛔ the phone banner of a live shop keeps its picture', async () => {
+    h.s.mobileBanners = [`${P}banner-m.webp`]
+    expect(await isStillReferenced(`${P}banner-m.webp`)).toBe(true)
+    expect(await isStillReferenced(`${P}gone.webp`)).toBe(false)
+  })
 })
 
 describe('⛔ an ad\'s picture (listings/ads/) is kept while its creative is live, whatever the listing columns say (2026-11-25)', () => {

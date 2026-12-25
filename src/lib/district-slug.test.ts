@@ -123,6 +123,11 @@ describe('curated district scope — the "Quận 1 matches Quận 12" bug', () =
     expect(JSON.stringify((w as { AND: unknown[] }).AND[1])).not.toContain('location')
   })
 
+  it('lets a row without a district through the exclusion: its location may still name District 1', async () => {
+    const w = await districtScopeForSlug('d1')
+    expect((w as { AND: { OR: unknown[] }[] }).AND[1].OR).toContainEqual({ district: null })
+  })
+
   /** A district whose name is nobody's prefix must not pay for the guard. */
   it('adds no exclusions where none can apply', async () => {
     const w = await districtScopeForSlug('binh-thanh')

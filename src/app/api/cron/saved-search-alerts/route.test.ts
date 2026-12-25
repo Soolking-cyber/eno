@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
  * The database, the push sender and the scope are stubbed: only the URL the cron writes is under test.
  */
 const h = vi.hoisted(() => ({
+  whereOpts: [] as unknown[],
   searches: [] as unknown[],
   notifications: [] as { recipientId: string; url: string }[],
   pushes: [] as { profileId: string; url: string; title?: string; body?: string }[],
@@ -30,7 +31,7 @@ vi.mock('@/lib/push', () => ({
   sendPushToProfile: async (profileId: string, p: { url: string; title: string; body: string }) => { h.pushes.push({ profileId, url: p.url, title: p.title, body: p.body }); return 1 },
 }))
 vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: unknown) => w }))
-vi.mock('@/lib/saved-search-where', () => ({ buildListingWhere: async () => ({}) }))
+vi.mock('@/lib/saved-search-where', () => ({ buildListingWhere: async (_p: unknown, o?: unknown) => { h.whereOpts.push(o); return {} } }))
 // vitest runs as the SERVICES edition, where the `/vi` pilot is off; the cron runs on eno.vn (the
 // marketplace), so put its lists in front of localizedHref.
 vi.mock('@/lib/lang-pinned', async (importOriginal) => {
@@ -63,6 +64,8 @@ describe('GET /api/cron/saved-search-alerts — the alert link speaks the recipi
     const res = await GET(req())
     expect(res.status).toBe(200)
     expect(await res.json()).toMatchObject({ ok: true, notified: 4 })
+    // Counted as an alert: a widened area from its own start only (saved-search-where.ts).
+    expect(h.whereOpts).toEqual(h.searches.map(() => ({ alert: true })))
     const byRecipient = Object.fromEntries(h.notifications.map((n) => [n.recipientId, n.url]))
     expect(byRecipient).toEqual({
       'p-vi': '/vi?category=rentals&district=d2',

@@ -58,7 +58,7 @@ const post = (body: Record<string, unknown>) =>
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => {
     const r = await signInWithPassword()
-    if (r?.error) return new Response(JSON.stringify({ error_code: r.error.code, msg: r.error.message }), { status: 400 })
+    if (r?.error) return new Response(JSON.stringify({ error_code: r.error.code, msg: r.error.message }), { status: r.error.status ?? 400 })
     // A confirmed, unbanned user by default — the route refuses anything else, so every
     // existing "success" case has to describe a usable account.
     if (r?.data?.session) return new Response(JSON.stringify({
@@ -296,6 +296,42 @@ describe('POST /api/auth/password — round-3 review fixes', () => {
     expect(await res.json()).toEqual({ error: 'captcha_failed' })
     // The lockout must not have moved.
     expect(kvSet).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['the auth server is down', { code: 'unexpected_failure', message: 'Database error', status: 500 }],
+    ['its own rate limit', { code: 'over_request_rate_limit', message: 'Request rate limit reached', status: 429 }],
+    ['our key was refused', { code: 'no_authorization', message: 'No API key', status: 401 }],
+  ])('⛔ does NOT count a failure that is not about the password: %s', async (_name, error) => {
+    signInWithPassword.mockResolvedValue({ data: {}, error })
+    expect((await post({ identifier: 'a@b.com', password: 'right' })).status).toBe(401)
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('ECONNREFUSED') }))
+    expect((await post({ identifier: 'a@b.com', password: 'right' })).status).toBe(401)
+    expect(kvSet).not.toHaveBeenCalled()
+  })
+
+  it('does NOT count a session that could not be set', async () => {
+    signInWithPassword.mockResolvedValue({ data: { session: { access_token: 't' } }, error: null })
+    setSession.mockResolvedValue({ error: { message: 'cookie store' } })
+    expect((await post({ identifier: 'a@b.com', password: 'right' })).status).toBe(401)
+    expect(kvSet).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['wrong credentials', { code: 'invalid_credentials', message: 'Invalid login credentials' }],
+    ['…named only in the message (an older auth server)', { code: undefined, message: 'Invalid login credentials' }],
+    ['an unconfirmed address', { code: 'email_not_confirmed', message: 'Email not confirmed' }],
+    ['a banned user', { code: 'user_banned', message: 'User is banned', status: 403 }],
+  ])('⛔ counts every answer about the account: %s', async (_name, error) => {
+    signInWithPassword.mockResolvedValue({ data: {}, error })
+    expect((await post({ identifier: 'a@b.com', password: 'x' })).status).toBe(401)
+    expect(kvSet).toHaveBeenCalledTimes(1)
+  })
+
+  it('…and an accepted password on an account that may not be used', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ access_token: 'at', refresh_token: 'rt', user: { email_confirmed_at: null } }), { status: 200 })))
+    expect((await post({ identifier: 'a@b.com', password: 'x' })).status).toBe(401)
+    expect(kvSet).toHaveBeenCalledTimes(1)
   })
 
   it('never lets an email-shaped string spend a PHONE account\'s lockout budget', async () => {

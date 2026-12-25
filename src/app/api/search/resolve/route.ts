@@ -20,7 +20,8 @@ export const runtime = 'nodejs'
 //   anything else  → { brand: null }  (caller falls back to a text search)
 const headers = { 'Cache-Control': 'public, max-age=120, stale-while-revalidate=600' }
 const ok = (body: object) => NextResponse.json(body, { headers })
-const empty = ok({ brand: null })
+// Built per request: a Response body can be read only once.
+const empty = () => ok({ brand: null })
 
 /** The category where this brand has the most live listings — the one to open.
  *  Ordered by live listing count, but counting BUY/SELL intent first: a typed brand
@@ -94,13 +95,13 @@ async function bestModelMatch(tokens: string[], brand: string | null): Promise<M
 export const GET = route({ auth: 'public' }, async ({ req }) => {
   const q = (new URL(req.url).searchParams.get('q') || '').trim()
   // A brand/model is a few words; skip sentences (those want a keyword search).
-  if (q.length < 2 || q.length > 40 || q.split(/\s+/).length > 5) return empty
+  if (q.length < 2 || q.length > 40 || q.split(/\s+/).length > 5) return empty()
 
   // Public + runs Levenshtein over the brand catalogue + a 120-row ILIKE scan per
   // call → IP throttle to bound DB amplification.
   const ip = clientIp(req)
   const rl = await rateLimit('search-resolve', ip, 120, '1 m')
-  if (!rl.success) return empty
+  if (!rl.success) return empty()
 
   const tokens = fold(q).split(' ').filter(Boolean)
 
@@ -135,5 +136,5 @@ export const GET = route({ auth: 'public' }, async ({ req }) => {
     if (category && categoryHasBrand(category)) return ok({ brand: fuzzy, model: null, category })
   }
 
-  return empty
+  return empty()
 })

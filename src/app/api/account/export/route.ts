@@ -16,6 +16,15 @@ import { signInExportOf } from '@/lib/sign-in-record'
 // param, so it can never be aimed at another user. Rate-limited so it can't be
 // used as a heavy-query DoS lever.
 
+/** Listing.saleBuyerHistory (trade-loop.ts) with each entry's buyer id left out; null when it cannot be read. */
+function withoutBuyerIds(raw: string | null | undefined): string | null {
+  if (!raw) return null
+  try {
+    const entries: unknown = JSON.parse(raw)
+    return Array.isArray(entries) ? JSON.stringify(entries.map((e) => (e && typeof e === 'object' ? { ...e, i: undefined } : null))) : null
+  } catch { return null }
+}
+
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
@@ -163,7 +172,8 @@ export async function GET() {
 
   // The Profile row minus purely-internal fields the user didn't provide and that
   // aren't "their" personal data (denormalized trust internals stay out).
-  const { trustScore, trustTier, positiveInteractions, falseReportStrikes, enforcementState, ...profilePublicish } = profile
+  // The one-click unsubscribe token is a key to the mail settings, not a fact about the person (owner, 2026-12-25).
+  const { unsubscribeToken: _token, trustScore, trustTier, positiveInteractions, falseReportStrikes, enforcementState, ...profilePublicish } = profile
 
   const payload = {
     exportedAt: new Date().toISOString(),
@@ -172,7 +182,9 @@ export async function GET() {
     handles: handles.map((h) => ({ handle: h.handle, kind: h.profileId ? 'user' : 'shop', createdAt: h.createdAt })),
     trustSummary: { score: trustScore, tier: trustTier, positiveInteractions },
     storefront: seller ?? null,
-    listings,
+    // ⛔ NEVER THE BUYER'S ACCOUNT ID (owner, 2026-12-25): a sold row names the buyer in soldToProfileId and, per person
+    // asked, in saleBuyerHistory's `i`. The rest of the row is the seller's own.
+    listings: listings.map(({ soldToProfileId: _buyer, ...l }) => ({ ...l, saleBuyerHistory: withoutBuyerIds(l.saleBuyerHistory) })),
     savedSearches,
     savedListings,
     notifications,

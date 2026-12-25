@@ -32,8 +32,10 @@ const h = vi.hoisted(() => ({
 /** The case row a takedown would see — the batch row, else the single case. */
 const rowOf = (id: string) => h.batch.find((r) => r.id === id) ?? h.report
 
-vi.mock('@/lib/db', () => ({
-  db: {
+vi.mock('@/lib/db', () => {
+  const db: Row = {
+    // confirmWithCharge's transaction: the same rows.
+    $transaction: async (fn: (tx: Row) => unknown) => fn(db),
     report: {
       findUnique: async () => h.report,
       findMany: async () => h.batch,
@@ -48,8 +50,9 @@ vi.mock('@/lib/db', () => ({
     profile: { findUnique: async () => ({ locale: 'en' }) },
     notification: { create: async () => ({}) },
     trustEvent: { findMany: async () => [] },
-  },
-}))
+  }
+  return { db }
+})
 vi.mock('@/lib/admin', () => ({ getAdmin: async () => 'mod@eno.vn', getCurrentProfile: async () => null, getCurrentProfileId: async () => null }))
 vi.mock('@/lib/reported-content', () => ({
   // The real one decides inside its transaction; this fake decides iff the case is open.
@@ -66,6 +69,8 @@ vi.mock('@/lib/trust', async (orig) => ({
   ...(await orig<Record<string, unknown>>()),
   applyTrustEvent: async () => { h.fx.push('applyTrustEvent'); return { score: 70, breakdown: {} } },
   penalizeSeller: async () => { h.fx.push('penalizeSeller') },
+  writeReportCharge: async (_tx: unknown, r: Row) => { if (!r.targetProfileId) return null; h.fx.push('applyTrustEvent'); return { profileId: r.targetProfileId } },
+  landReportCharge: async () => ({ score: 70, breakdown: {} }),
   chargedReportIds: async () => new Set<string>(),
 }))
 vi.mock('@/lib/enforcement', () => ({ syncEnforcement: async () => { h.fx.push('syncEnforcement') }, forgetPulledListings: async () => 0 }))

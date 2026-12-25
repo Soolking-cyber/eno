@@ -65,6 +65,7 @@ export function DevelopersPanel() {
       } else {
         toast.error(d?.error === 'too_many_keys'
           ? tr('Key limit reached — revoke one first.', 'Đã đạt giới hạn khóa — hãy thu hồi bớt.')
+          : d?.error === 'restricted' ? tr('Your account cannot connect apps right now.', 'Tài khoản của bạn hiện không thể kết nối ứng dụng.')
           : tr('Could not create the key — please try again.', 'Không tạo được khóa — vui lòng thử lại.'))
       }
     } catch {

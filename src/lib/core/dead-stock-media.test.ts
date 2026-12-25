@@ -48,11 +48,11 @@ describe.skipIf(!pglite)('referencedKeysSql — EXECUTED in PGlite', () => {
   it('finds a key in every column that can name it, and only there', async () => {
     const pg = await pglite!.PGlite.create()
     const U = 'https://sb.eno.vn/storage/v1/object/public/'
-    await pg.exec(`create table "Listing" (images text, video text); create table "Seller" ("avatarUrl" text, "bannerUrl" text); create table "Profile" ("avatarUrl" text);`)
+    await pg.exec(`create table "Listing" (images text, video text); create table "Seller" ("avatarUrl" text, "bannerUrl" text, "bannerMobileUrl" text); create table "Profile" ("avatarUrl" text);`)
     await pg.query(`insert into "Listing" values ($1, $2), (null, null)`, [JSON.stringify([`${U}listings/a/photo.webp`, `${U}listings/q.webp?v=2`, `${U}listings/longer.webp.bak`, 'https://cdn.partner.vn/x.jpg']), `${U}listing-videos/v.mp4#t=1`])
-    await pg.query(`insert into "Seller" values ($1, $2)`, [`${U}listings/avatar.webp`, `${U}listings/banner.webp`])
+    await pg.query(`insert into "Seller" values ($1, $2, $3)`, [`${U}listings/avatar.webp`, `${U}listings/banner.webp`, `${U}listings/banner-m.webp`])
     await pg.query(`insert into "Profile" values ($1)`, [`${U}listings/me.webp`])
-    const held = ['listings/a/photo.webp', 'listings/q.webp', 'listing-videos/v.mp4', 'listings/avatar.webp', 'listings/banner.webp', 'listings/me.webp']
+    const held = ['listings/a/photo.webp', 'listings/q.webp', 'listing-videos/v.mp4', 'listings/avatar.webp', 'listings/banner.webp', 'listings/banner-m.webp', 'listings/me.webp']
     const free = ['listings/longer.webp', 'listings/photo.webp', 'listing-videos/a/photo.webp', 'listings/gone.webp']
     const q = referencedKeysSql([...held, ...free])
     expect((await pg.query(q.text, q.values)).rows.map((r) => r.k).sort()).toEqual([...held].sort())

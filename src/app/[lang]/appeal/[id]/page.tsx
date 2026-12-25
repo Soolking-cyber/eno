@@ -57,6 +57,7 @@ export default function AppealPage() {
         const code = (await res.json().catch(() => null))?.error
         setError(code === 'forbidden' ? t('This appeal isn’t available on your account.', 'Khiếu nại này không khả dụng trên tài khoản của bạn.')
           : code === 'rate_limited' ? t('Too many attempts — try again later.', 'Quá nhiều lần thử — vui lòng thử lại sau.')
+          : code === 'newer_report_open' ? t('There is a newer open report about the same item. Once it is decided, you can appeal this one.', 'Đang có một báo cáo mới hơn về cùng nội dung. Khi báo cáo đó được xử lý xong, bạn có thể khiếu nại quyết định này.')
           : t('Could not submit — please try again.', 'Không gửi được — vui lòng thử lại.'))
         return
       }

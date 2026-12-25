@@ -261,6 +261,7 @@ export type NicheApiErrorCode =
   // "invalid image" to someone whose only problem is standing too far from the camera.
   | 'document_expired'
   | 'duplicate_identity'
+  | 'identity_conflict' // POST /api/admin/identity: the person's own current verification already holds this document (409)
   // The case's captures can no longer be signed (object gone, or the account was deleted), so
   // there is nothing for a reviewer to vouch for. The case stays pending.
   | 'evidence_unavailable'
@@ -340,6 +341,7 @@ export type NicheApiErrorCode =
   | 'not_configured'
   | 'not_confirmed'
   | 'not_decided'
+  | 'newer_report_open'
   | 'not_negotiable'
   | 'not_paid'
   | 'not_participant'
@@ -870,6 +872,7 @@ const ALL = [
   'image_size_invalid',
   'document_expired',
   'duplicate_identity',
+  'identity_conflict',
   'evidence_unavailable',
   'nationality_invalid',
   'number_required',
@@ -939,6 +942,7 @@ const ALL = [
   'not_configured',
   'not_confirmed',
   'not_decided',
+  'newer_report_open',
   'not_found',
   'lease_lost',
   'not_negotiable',

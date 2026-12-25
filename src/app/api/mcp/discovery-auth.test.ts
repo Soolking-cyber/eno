@@ -96,6 +96,13 @@ describe('MCP discovery is open', { timeout: 20_000 }, () => {
     }
   })
 
+  it('a tool name that is not text is an unknown tool, not the tool it spells', async () => {
+    const { POST } = await import('./route')
+    const { TOOLS } = await import('@/lib/mcp/tools')
+    const res = await POST(post({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: [TOOLS[0].name], arguments: {} } }))
+    expect((await res.json()).error).toMatchObject({ code: -32602, message: expect.stringMatching(/^Unknown tool/) })
+  })
+
   it('tools/list enumerates every tool without a credential', async () => {
     const { POST } = await import('./route')
     const res = await POST(post({ jsonrpc: '2.0', id: 2, method: 'tools/list' }))

@@ -93,11 +93,22 @@ describe('publishImportItem', () => {
     expect(h.create).not.toHaveBeenCalled()
     expect(h.rehost).not.toHaveBeenCalled()
   })
+  it('a listing eno removed is not reported as published, nor posted again', async () => {
+    h.listing.findFirst.mockResolvedValue({ id: 'L0', status: 'removed' })
+    expect(await call()).toEqual({ ok: false, code: 'listing_removed' })
+    expect(h.create).not.toHaveBeenCalled()
+    expect(h.items.update).not.toHaveBeenCalled()
+    // …and it leaves the seller's drafts.
+    expect(h.items.updateMany).toHaveBeenLastCalledWith(expect.objectContaining({ data: { status: 'skipped', publishingSince: null, reason: 'listing_removed' } }))
+  })
   it('the posting gate stops it, and the draft stays', async () => {
     h.gate.mockResolvedValue({ error: 'account_held' })
     expect(await call()).toEqual({ ok: false, code: 'account_held' })
     expect(h.create).not.toHaveBeenCalled()
-    expect(h.items.update).toHaveBeenLastCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'draft' }) }))
+    expect(h.items.updateMany).toHaveBeenLastCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'draft' }) }))
+    // Back to draft only by its own claim.
+    const [claim, freed] = h.items.updateMany.mock.calls.map((c) => c[0])
+    expect(freed.where).toEqual({ id: 'i1', status: 'publishing', publishingSince: claim.data.publishingSince })
   })
   it('a refused publish discards the photos it stored and says why', async () => {
     h.create.mockRejectedValue(new h.PublishBlockedError('duplicate_listing', 'L9'))
@@ -157,7 +168,7 @@ describe('publishImportItem', () => {
       h.items.findUniqueOrThrow.mockResolvedValue({ ...ITEM, title: 'Oak chair', titleVi: null, description: null, descriptionVi: 'Gỗ sồi' })
       expect(await call()).toEqual({ ok: false, code: 'translation_failed' })
       expect(h.create).not.toHaveBeenCalled()
-      expect(h.items.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'draft', reason: 'translation_failed' }) }))
+      expect(h.items.updateMany).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'draft', reason: 'translation_failed' }) }))
     })
   })
 
@@ -180,10 +191,10 @@ describe('publishImportItem', () => {
     it('no ward is no place to meet: nothing published, and the draft keeps its own reason', async () => {
       expect(await call({ province: 'Hồ Chí Minh', ward: '' })).toEqual({ ok: false, code: 'location_required' })
       expect(h.create).not.toHaveBeenCalled()
-      expect(h.items.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'draft', reason: null }) }))
+      expect(h.items.updateMany).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'draft', reason: null }) }))
       h.items.findUniqueOrThrow.mockResolvedValue({ ...ITEM, reason: 'title_short' })
       await call({ province: 'Hồ Chí Minh', ward: '' })
-      expect(h.items.update).toHaveBeenLastCalledWith(expect.objectContaining({ data: expect.objectContaining({ reason: 'title_short' }) }))
+      expect(h.items.updateMany).toHaveBeenLastCalledWith(expect.objectContaining({ data: expect.objectContaining({ reason: 'title_short' }) }))
     })
     it('the place is screened like a title: a phone number in it publishes nothing', async () => {
       expect(await call({ province: 'Hồ Chí Minh', ward: 'Quận 7 0901234567' })).toEqual({ ok: false, code: 'location_contact' })

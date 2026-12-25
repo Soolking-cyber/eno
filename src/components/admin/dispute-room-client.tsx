@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import { Check, Clock, Loader2, Sparkles, ShieldCheck } from "@/components/ui/icons"
 import { STROKE_MARK } from '@/lib/icon-tokens'
 import type { TargetInfo } from '@/lib/admin-reports'
+import { SCORE_PENDING } from '@/lib/admin-macros'
 import { cn } from '@/lib/utils'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -115,6 +116,7 @@ export function DisputeRoomAdmin({ data }: { data: AdminCase }) {
       // Seller identity gate (only while enforced): a decision that eased the seller's enforcement
       // restores the listings a hold pulled, and for a seller who cannot publish yet those are PARKED.
       if (Number(d?.held) > 0) toast.warning(`${d.held} restored listing(s) held until the seller verifies their identity — they publish automatically once verified.`)
+      if (d?.scorePending === true) toast.warning(SCORE_PENDING)
       router.refresh()
     } catch (e) {
       setErr(`Action failed: ${(e as Error).message}`)

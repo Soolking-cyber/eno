@@ -80,6 +80,17 @@ describe('GET /api/agent-search — words read as filters (Netlify AXIS, 2026-12
     expect(h.handler).toHaveBeenCalledWith({ type: 'rent', category: 'rentals', sort: 'price-low', lang: 'vi', limit: 10, offset: 0 })
   })
 
+  it('Vietnamese is told by any of its marks, not only its own letters', async () => {
+    for (const q of ['bàn gỗ', 'xe máy', 'nhà', 'máy tính', 'áo dài', 'xe máy'.normalize('NFD')]) {
+      await get('q=' + encodeURIComponent(q) + '&raw=1')
+      expect(h.handler).toHaveBeenLastCalledWith(expect.objectContaining({ lang: 'vi' }))
+    }
+    for (const q of ['café', 'café tables', 'crème']) {
+      await get('q=' + encodeURIComponent(q) + '&raw=1')
+      expect(h.handler).toHaveBeenLastCalledWith(expect.objectContaining({ lang: 'en' }))
+    }
+  })
+
   it('a plain query reads nothing and says nothing', async () => {
     const { text } = await get('q=iPhone%2015%20Pro')
     expect(text).not.toContain('Read as:')

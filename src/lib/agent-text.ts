@@ -38,6 +38,15 @@ const ACCOUNT_WORDS = /\b(?:stk|số\s*tk|số\s*tài\s*khoản|tài\s*khoản|a
 /** Moving the chat off eno: a chat app named, or an @handle. */
 const OFF_APP = /\b(?:zalo|telegram|whats\s?app|viber|wechat|kakao|signal|line\s+id|messenger|instagram|facebook|fb)\b|(?:^|\s)@[a-z0-9_.]{3,}/i
 
+/** The host a browser would open for this link, without `www.`; null when it opens none. */
+function linkHost(link: string): string | null {
+  try {
+    return new URL(/^https?:\/\//i.test(link) ? link : `https://${link}`).hostname.replace(/^www\./, '')
+  } catch {
+    return null
+  }
+}
+
 /** Why an agent's text may not be sent, or null. People's chat has no such rule; an agent's does (see the header). */
 export function agentTextProblem(raw: string): string | null {
   // Checked as a reader sees it: full-width digits and letters folded (NFKC), zero-width and joiner characters dropped,
@@ -47,8 +56,8 @@ export function agentTextProblem(raw: string): string | null {
   if (EMAIL.test(text)) return 'It contains an email address.'
   if (OFF_APP.test(text)) return 'It moves the chat to another app or handle.'
   for (const m of text.matchAll(URLISH)) {
-    const host = m[0].replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#:]/)[0].toLowerCase()
-    if (host !== OWN_HOST && !host.endsWith(`.${OWN_HOST}`)) return 'It contains a link to another site.'
+    const host = linkHost(m[0])
+    if (host !== OWN_HOST && !host?.endsWith(`.${OWN_HOST}`)) return 'It contains a link to another site.'
   }
   const LONG = 'It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ.'
   const accountTalk = ACCOUNT_WORDS.test(text)

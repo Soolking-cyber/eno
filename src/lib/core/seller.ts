@@ -42,13 +42,15 @@ export async function updateSellerCore(
   body: Record<string, unknown>,
 ): Promise<{ ok: true } | { ok: false; code: number; error: SellerUpdateErrorCode }> {
   const data: Record<string, unknown> = {}
+  // JSON `null` clears a field; it is not the word "null".
+  const text = (v: unknown, max: number) => cutText(v === null ? '' : String(v).trim(), max)
   if (body.name !== undefined) {
-    const name = cutText(String(body.name).trim(), 120)
+    const name = text(body.name, 120)
     if (name.length < 2) return { ok: false, code: 400, error: 'name_too_short' }
     data.name = name
   }
-  if (body.bio !== undefined) data.bio = cutText(String(body.bio).trim(), 1000) || null
-  if (body.location !== undefined) data.location = cutText(String(body.location).trim(), 120) || null
+  if (body.bio !== undefined) data.bio = text(body.bio, 1000) || null
+  if (body.location !== undefined) data.location = text(body.location, 120) || null
   if (body.avatarUrl !== undefined) {
     const url = body.avatarUrl ? String(body.avatarUrl) : null
     if (url && !isListingImageUrl(url)) return { ok: false, code: 400, error: 'bad_avatar' }
@@ -94,11 +96,11 @@ export async function updateSellerCore(
   //    That is why `identityUpdatedAt` below must move on EVERY identity save. ──
   let identityTouched = false
   if (body.legalName !== undefined) {
-    data.legalName = cutText(String(body.legalName).trim(), 160) || null
+    data.legalName = text(body.legalName, 160) || null
     identityTouched = true
   }
   if (body.legalAddress !== undefined) {
-    data.legalAddress = cutText(String(body.legalAddress).trim(), 240) || null
+    data.legalAddress = text(body.legalAddress, 240) || null
     identityTouched = true
   }
   if (body.idNumber !== undefined) {
@@ -161,12 +163,14 @@ export async function updateSellerCore(
       select: { name: true, legalName: true, legalAddress: true, idNumber: true, taxCode: true, verifiedIdentityHash: true },
     })
     if (cur?.verifiedIdentityHash) {
+      // `undefined` = not in this save; a CLEARED field is null and is a change like any other.
+      const next = <K extends 'name' | 'legalName' | 'legalAddress' | 'idNumber' | 'taxCode'>(k: K) => (data[k] === undefined ? cur[k] : (data[k] as (typeof cur)[K]))
       const nextIdentity = {
-        name: (data.name as string | undefined) ?? cur.name,
-        legalName: (data.legalName as string | null | undefined) ?? cur.legalName,
-        legalAddress: (data.legalAddress as string | null | undefined) ?? cur.legalAddress,
-        idNumber: (data.idNumber as string | null | undefined) ?? cur.idNumber,
-        taxCode: (data.taxCode as string | null | undefined) ?? cur.taxCode,
+        name: next('name'),
+        legalName: next('legalName'),
+        legalAddress: next('legalAddress'),
+        idNumber: next('idNumber'),
+        taxCode: next('taxCode'),
       }
       if (sellerIdentityHash(nextIdentity) !== cur.verifiedIdentityHash) {
         data.verifiedIdentityHash = null

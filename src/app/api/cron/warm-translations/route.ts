@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import { db } from '@/lib/db'
 import { translateBatch, spelledPlace, LANGS, type Lang } from '@/lib/translate'
 import { UI_STRINGS } from '@/generated/ui-strings'
+import { readDryRun } from '@/lib/api/dry-run'
 import { templateIntact } from '@/lib/i18n/placeholders'
 
 export const runtime = 'nodejs'
@@ -47,6 +48,8 @@ export async function GET(req: Request) {
   if (auth.length !== expected.length || !timingSafeEqual(Buffer.from(auth), Buffer.from(expected))) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
+  // This job has no dry run: asking for one is refused, as route() does for every other job (src/lib/api/dry-run.ts).
+  try { readDryRun(req.url, false) } catch { return NextResponse.json({ error: 'bad_request' }, { status: 400 }) }
 
   const targets = LANGS.filter((l): l is Lang => l !== 'en')
   // Top visitor languages — a mirror of EAGER_WARM_LANGS in translate.ts (KEEP IN SYNC).

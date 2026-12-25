@@ -3,25 +3,10 @@ import { db } from '@/lib/db'
 import { resolveApiKey } from '@/lib/api/auth'
 import { apiOk, apiError, apiAuthError } from '@/lib/api/respond'
 import { assertSafeUrl } from '@/lib/ssrf'
-import { generateWebhookSecret } from '@/lib/webhooks'
+import { createWebhookEndpoint, MAX_HOOKS_PER_SHOP, WEBHOOK_EVENTS, webhookEvents } from '@/lib/webhook-endpoints'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-
-const VALID_EVENTS = new Set(['listing.created', 'listing.updated', 'listing.status_changed', 'listing.deleted'])
-const MAX_HOOKS_PER_SHOP = 10
-
-// Normalize the requested event filter to a stored space-separated string (or "*" for all).
-function normalizeEvents(raw: unknown): string | { error: string } {
-  if (raw == null || raw === '*' || (Array.isArray(raw) && raw.length === 0)) return '*'
-  const list = Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(/[\s,]+/) : null
-  if (!list) return { error: 'events must be an array of event names or "*".' }
-  const cleaned = list.map((e) => String(e).trim()).filter(Boolean)
-  if (cleaned.length === 0) return '*'
-  const bad = cleaned.find((e) => !VALID_EVENTS.has(e))
-  if (bad) return { error: `Unknown event "${bad}". Valid: ${[...VALID_EVENTS].join(', ')}, or "*".` }
-  return [...new Set(cleaned)].join(' ')
-}
 
 // GET /api/v1/webhooks — list this shop's registered webhook endpoints (secrets never returned).
 export async function GET(req: NextRequest) {
@@ -65,20 +50,12 @@ export async function POST(req: NextRequest) {
     return apiError(422, 'invalid_input', 'url must be a public HTTPS endpoint.', r.rate)
   }
 
-  const events = normalizeEvents(body.events)
-  if (typeof events === 'object') return apiError(422, 'invalid_input', events.error, r.rate)
+  const asked = webhookEvents(body.events)
+  if ('unknown' in asked) {
+    return apiError(422, 'invalid_input', asked.unknown === null ? 'events must be an array of event names or "*".' : `Unknown event "${asked.unknown}". Valid: ${WEBHOOK_EVENTS.join(', ')}, or "*".`, r.rate)
+  }
 
-  const secret = generateWebhookSecret()
-  // Count + create atomically — two concurrent POSTs could otherwise both pass the
-  // count check and exceed MAX_HOOKS_PER_SHOP.
-  const hook = await db.$transaction(async (tx) => {
-    const count = await tx.webhookEndpoint.count({ where: { sellerId: r.auth.sellerId } })
-    if (count >= MAX_HOOKS_PER_SHOP) return null
-    return tx.webhookEndpoint.create({
-      data: { sellerId: r.auth.sellerId, url, events, secret },
-      select: { id: true, url: true, events: true, enabled: true, createdAt: true },
-    })
-  })
+  const hook = await createWebhookEndpoint(r.auth.sellerId, url, asked.events)
   if (!hook) {
     return apiError(422, 'limit_reached', `A shop may register at most ${MAX_HOOKS_PER_SHOP} webhooks.`, r.rate)
   }
@@ -90,7 +67,7 @@ export async function POST(req: NextRequest) {
       events: hook.events === '*' ? ['*'] : hook.events.split(/\s+/).filter(Boolean),
       enabled: hook.enabled,
       created_at: hook.createdAt,
-      secret, // shown ONCE — store it to verify signatures
+      secret: hook.secret, // shown ONCE — store it to verify signatures
     },
   }, r.rate, 201)
 }

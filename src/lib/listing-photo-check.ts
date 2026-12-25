@@ -166,7 +166,9 @@ export const isBudgetRefused = (e: unknown) => e instanceof Error && e.message =
 export async function hedgedRead(ai: GoogleGenAI, jpeg: Buffer, charge: Charge): Promise<PhotoRead[]> {
   const reads = [readPhoto(ai, jpeg, PHOTO_MODEL, charge)]
   const backup = new Promise<PhotoRead>((resolve, reject) => {
-    const start = () => { const b = readPhoto(ai, jpeg, GEMINI_MODEL, charge); reads.push(b); b.then(resolve, reject) }
+    let started = false
+    // Once: a first read that fails after the 4 s finds the backup already asked.
+    const start = () => { if (started) return; started = true; const b = readPhoto(ai, jpeg, GEMINI_MODEL, charge); reads.push(b); b.then(resolve, reject) }
     const timer = setTimeout(start, HEDGE_MS)
     reads[0].then(() => clearTimeout(timer), (e) => { clearTimeout(timer); if (isBudgetRefused(e)) reject(e); else start() })
   })

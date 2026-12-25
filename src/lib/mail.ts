@@ -335,9 +335,13 @@ export async function sendMailOnce(
     return { outcome: 'refused', stopRun: true, name: 'disabled', retryAfterMs: null }
   }
   try {
-    const res = await resend.emails.send(
-      { from: fromHeader(msg.fromName), to: msg.to, subject: msg.subject, html: msg.html, text: msg.text, headers: msg.headers },
-      { idempotencyKey: opts.idempotencyKey },
+    // A time-out lands in the catch below: 'unknown', since the request is not aborted and may still be processed.
+    const res = await withTimeout(
+      resend.emails.send(
+        { from: fromHeader(msg.fromName), to: msg.to, subject: msg.subject, html: msg.html, text: msg.text, headers: msg.headers },
+        { idempotencyKey: opts.idempotencyKey },
+      ),
+      RESEND_TIMEOUT_MS,
     )
     if (!res.error) {
       if (res.data?.id) return { outcome: 'sent', stopRun: false, name: null, retryAfterMs: null }

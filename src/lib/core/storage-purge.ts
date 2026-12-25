@@ -54,14 +54,15 @@ export async function isStillReferenced(url: string): Promise<boolean> {
   // By the object's own key (`ads/…`, no query or fragment), so an aliased spelling still finds the creative that holds it.
   const adKey = isAdObjectUrl(url) ? /\/listings\/+(ads\/[^?#]+)/.exec(url)?.[1] : undefined
   if (adKey && (await db.adCreative.count({ where: { imageUrl: { contains: `/listings/${adKey}` }, status: { not: 'removed' } } })) > 0) return true
-  const [inListing, listingVideo, sellerAvatar, sellerBanner, profileAvatar] = await Promise.all([
+  const [inListing, listingVideo, sellerAvatar, sellerBanner, sellerMobileBanner, profileAvatar] = await Promise.all([
     db.listing.count({ where: { images: { contains: url } } }),
     db.listing.count({ where: { video: { contains: url } } }),
     db.seller.count({ where: { avatarUrl: { contains: url } } }),
     db.seller.count({ where: { bannerUrl: { contains: url } } }),
+    db.seller.count({ where: { bannerMobileUrl: { contains: url } } }),
     db.profile.count({ where: { avatarUrl: { contains: url } } }),
   ])
-  return inListing > 0 || listingVideo > 0 || sellerAvatar > 0 || sellerBanner > 0 || profileAvatar > 0
+  return inListing > 0 || listingVideo > 0 || sellerAvatar > 0 || sellerBanner > 0 || sellerMobileBanner > 0 || profileAvatar > 0
 }
 
 // Storage purge. ⛔ THIS MUST NOT RUN IN `after()` — it is the erasure half of a PDPL

@@ -41,6 +41,12 @@ describe('updateSellerCore — the storefront name', () => {
     expect(await updateSellerCore('s1', 'p1', { name: 'Lan Shop 0901 234 567' })).toEqual({ ok: false, code: 400, error: 'no_phone_in_profile' })
   })
 
+  it('null clears a text field and is no name', async () => {
+    expect(await updateSellerCore('s1', 'p1', { bio: null, location: null, legalName: null, legalAddress: null })).toEqual({ ok: true })
+    expect(h.updates[0]).toMatchObject({ bio: null, location: null, legalName: null, legalAddress: null })
+    expect(await updateSellerCore('s1', 'p1', { name: null })).toEqual({ ok: false, code: 400, error: 'name_too_short' })
+  })
+
   it('a clean name saves', async () => {
     expect(await updateSellerCore('s1', 'p1', { name: 'Lan Phone Shop' })).toEqual({ ok: true })
     expect(h.updates).toEqual([expect.objectContaining({ name: 'Lan Phone Shop' })])
