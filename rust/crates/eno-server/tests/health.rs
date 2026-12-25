@@ -173,6 +173,9 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
         assert_eq!(options.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");
         assert_eq!(options.headers()["vary"], VARY, "{path}");
+        let probe = ask(app.clone(), "PROBE", path).await;
+        assert_eq!(probe.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
+        assert_eq!(probe.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");
         for method in ["POST", "PUT", "PATCH", "DELETE"] {
             let refused = ask(app.clone(), method, path).await;
             assert_eq!(refused.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");

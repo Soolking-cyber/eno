@@ -21,5 +21,5 @@ pub use error::{
 pub use ip::{ClientIp, rate_key_for_ip};
 pub use layer::{guard, not_here};
 pub use limit::{Limit, RateLimiter, Verdict, enforce};
-pub use next::{as_next_sends, only_get};
+pub use next::{Exports, as_next_sends, exports, only_get};
 pub use secret::Secret;

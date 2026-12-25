@@ -28,7 +28,7 @@ use crate::{
     memory::Memory,
     names::{Patterns, bare, one_spaced, replaced},
     outline::{WrongShape, field},
-    reply::{NO_STORE, Query, cached, json, refused},
+    reply::{NO_STORE, Query, cached, in_time, json, refused},
     search::{typed, within},
 };
 
@@ -142,7 +142,7 @@ pub(crate) async fn get<B: Backend>(
         return answer(&[], false);
     }
     let db = state.db.clone();
-    db.to_end(async move {
+    let work = db.to_end(async move {
         let mine = state.db.check(&MINE, &rate_key_for_ip(&ip.0)).await;
         if !mine.allowed {
             return refused(StatusCode::TOO_MANY_REQUESTS, "rate_limited");
@@ -158,8 +158,8 @@ pub(crate) async fn get<B: Backend>(
             state.known.put(key, places.clone());
         }
         answer(&places, true)
-    })
-    .await
+    });
+    in_time(work, || answer(&[], false)).await
 }
 
 async fn ask(geo: &Geo, text: &str, lang: &str, (lat, lng): (f64, f64)) -> Option<Vec<Place>> {

@@ -49,8 +49,9 @@ and `eno-deploy.sh` refuses a commit without it while the group is on here. On t
 asks for the flag, then `on = false`. `health` needs no flag: it is Rust's own address under `/api/rs/`, and Next has nothing it could differ from.
 
 `on` refuses while the active Rust release is older than the last change to `rust/contract` in the Next that is live: deploy Rust first.
-`on` and `slot` then ask the container itself, with the method `PROBE`, for every path the map sends it. So a route's 405 must keep axum's
-`Allow` header, at least for a method nobody uses; without it the group cannot be switched on.
+`on` and `slot` then ask the container itself, with the method `PROBE`, for every path the map sends it. So the 405 for a
+method nobody uses must have an `Allow` with the methods the route really has (`exports()` in eno-guard writes it); a method that is missing
+there cannot be switched on.
 A group's `probe_has` in `routes.toml` is an expression for `grep -E` that a line of the probe's answer must match (header lines with
 lower-case names, then the body). `on` asks the container for it before the switch and nginx after it. Everything else looks only
 at who answers: a release and its rollback (is the new slot asked first?), `off` and `all-off`. A fault of an outside service or of the

@@ -203,17 +203,19 @@ async fn an_address_is_answered_in_time_even_if_all_behind_it_is_slow() {
     ];
     for (takes, count) in slow {
         let town = town(takes, count).await;
-        for path in [
-            "/api/geocode/search?q=nguyen%20hue",
-            "/api/reverse-geocode?lat=10.77&lng=106.7",
+        let failed = (502, r#"{"error":"geocode_failed"}"#);
+        let none = (200, r#"{"results":[],"available":false}"#);
+        for (path, expected) in [
+            ("/api/geocode/search?q=nguyen%20hue", failed),
+            ("/api/geocode/suggest?q=nguyen%20hue", none),
+            ("/api/reverse-geocode?lat=10.77&lng=106.7", failed),
         ] {
             let visitor = town.visit(path);
             pass(12).await;
             assert!(visitor.is_finished(), "{path}");
             let got = visitor.await.unwrap();
             assert!(got.after < 12 * SECOND, "{path} {:?}", got.after);
-            assert_eq!(got.body, r#"{"error":"geocode_failed"}"#, "{path}");
-            assert_eq!(got.status, 502, "{path}");
+            assert_eq!((got.status, got.body.as_str()), expected, "{path}");
         }
     }
 }
