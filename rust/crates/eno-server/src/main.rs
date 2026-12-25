@@ -1,4 +1,4 @@
-use std::{net::SocketAddr, panic, process::ExitCode};
+use std::{net::SocketAddr, panic, process::ExitCode, time::Duration};
 
 use eno_server::{BUILD_SHA, DRAIN_LIMIT, Stopped};
 use tokio::{net::TcpListener, signal};
@@ -42,15 +42,29 @@ async fn healthcheck() -> Result<(), Box<dyn std::error::Error>> {
 async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let addr = configured_addr()?;
     let guard = eno_guard::Guard::new(eno_server::settings(|name| std::env::var(name).ok())?)?;
+    let db = eno_server::database(|name| std::env::var(name).ok())?;
     let listener = TcpListener::bind(addr)
         .await
         .map_err(|error| format!("cannot listen on {addr}: {error}"))?;
-    tracing::info!(%addr, sha = BUILD_SHA, "listening");
-    match eno_server::serve(listener, eno_server::app(guard), stop_signal(), DRAIN_LIMIT).await? {
+    tracing::info!(%addr, sha = BUILD_SHA, database = db.is_some(), "listening");
+    match eno_server::serve(
+        listener,
+        eno_server::app(guard, db.clone()),
+        stop_signal(),
+        DRAIN_LIMIT,
+    )
+    .await?
+    {
         Stopped::Drained => tracing::info!("stopped"),
         Stopped::LimitReached => {
             tracing::warn!(limit = ?DRAIN_LIMIT, "stopped with requests still running");
         }
+    }
+    // Docker waits ten seconds longer than DRAIN_LIMIT, and a transaction ends in five.
+    if let Some(db) = db
+        && !db.shutdown(Duration::from_secs(6)).await
+    {
+        tracing::warn!("stopped with database work still running");
     }
     Ok(())
 }

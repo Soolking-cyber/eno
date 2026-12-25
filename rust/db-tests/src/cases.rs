@@ -26,7 +26,6 @@ fn json<T: serde::Serialize>(value: &T) -> Value {
 
 /// Runs one case and hands its rows back, unconverted work included in the caller's clock.
 pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbError> {
-    let pool = db.pool();
     Ok(match case {
         "listing" => Rows::Listing(
             sqlx::query_file_as!(
@@ -35,7 +34,7 @@ pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbEr
                 p.listing[k % p.listing.len()],
                 &p.desk
             )
-            .fetch_optional(pool)
+            .fetch_optional(db)
             .await?
             .map(Box::new),
         ),
@@ -47,7 +46,7 @@ pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbEr
                 &p.desk,
                 p.teachers
             )
-            .fetch_all(pool)
+            .fetch_all(db)
             .await?,
         ),
         "cards-split" => Rows::Count(split_cards(db, p, &p.cards[k % p.cards.len()]).await?),
@@ -59,7 +58,7 @@ pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbEr
                 &p.desk,
                 p.teachers
             )
-            .fetch_all(pool)
+            .fetch_all(db)
             .await?,
         ),
         "category" => {
@@ -75,13 +74,13 @@ pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbEr
                     &p.desk,
                     p.teachers
                 )
-                .fetch_all(pool)
+                .fetch_all(db)
                 .await?,
             )
         }
         "trip" => {
             let one = sqlx::query_scalar!(r#"SELECT 1 AS "one!""#)
-                .fetch_one(pool)
+                .fetch_one(db)
                 .await?;
             Rows::Json(json!(one))
         }
@@ -96,7 +95,7 @@ pub async fn run(db: &Db, p: &Params, case: &str, k: usize) -> Result<Rows, DbEr
                 .bind(high)
                 .bind(&p.desk)
                 .bind(&p.teachers)
-                .fetch_all(pool)
+                .fetch_all(db)
                 .await?;
             Rows::Count(rows.len())
         }
@@ -173,25 +172,24 @@ async fn change_price(db: &Db, id: String, old: f64, new: f64) -> Result<(), DbE
 
 /// The cards with Prisma's own four statements, one per table, to see what the single join is worth.
 async fn split_cards(db: &Db, p: &Params, ids: &[String]) -> Result<usize, DbError> {
-    let pool = db.pool();
     let rows = sqlx::query_file!("sql/split_listings.sql", ids, &p.desk, p.teachers)
-        .fetch_all(pool)
+        .fetch_all(db)
         .await?;
     let mut categories: Vec<String> = rows.iter().map(|r| r.category_id.clone()).collect();
     categories.sort_unstable();
     categories.dedup();
     let categories = sqlx::query_file!("sql/split_categories.sql", &categories)
-        .fetch_all(pool)
+        .fetch_all(db)
         .await?;
     let mut sellers: Vec<String> = rows.iter().map(|r| r.seller_id.clone()).collect();
     sellers.sort_unstable();
     sellers.dedup();
     let sellers = sqlx::query_file!("sql/split_sellers.sql", &sellers)
-        .fetch_all(pool)
+        .fetch_all(db)
         .await?;
     let owners: Vec<Uuid> = sellers.iter().filter_map(|s| s.owner_id).collect();
     let owners = sqlx::query_file!("sql/split_owners.sql", &owners)
-        .fetch_all(pool)
+        .fetch_all(db)
         .await?;
     Ok(rows.len() + categories.len() + sellers.len() + owners.len())
 }

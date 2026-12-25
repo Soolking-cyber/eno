@@ -1,17 +1,21 @@
 use std::{fmt, net::IpAddr, str::FromStr, time::Duration};
 
-use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
+use sqlx::postgres::PgConnectOptions;
 
 /// Two apps share 100 connections with Supabase's own services, and a deploy adds the build's workers.
-pub const MAX_POOL: u32 = 8;
+pub const MAX_POOL: usize = 8;
 
 /// The same bound the TypeScript server sets (`src/lib/db-pool-config.ts`).
-const STATEMENT_TIMEOUT: Duration = Duration::from_secs(30);
+pub(crate) const STATEMENT_TIMEOUT: Duration = Duration::from_secs(30);
 const IDLE_IN_TRANSACTION: Duration = Duration::from_secs(10);
 /// Waiting for a row or an advisory lock.
-const LOCK_TIMEOUT: Duration = Duration::from_secs(10);
-/// A busy connection is free again after `STATEMENT_TIMEOUT` at the latest, so a longer wait is an outage.
-const ACQUIRE_TIMEOUT: Duration = Duration::from_secs(30);
+pub(crate) const LOCK_TIMEOUT: Duration = Duration::from_secs(10);
+
+/// A quiet service gives its connections back to the other users of the database.
+const IDLE_LIMIT: Duration = Duration::from_secs(600);
+/// How often Postgres looks whether the client of a running statement is still there. Without it, what an abandoned
+/// request had started would go on after its connection was closed, beyond the size of the pool.
+const CLIENT_CHECK: Duration = Duration::from_secs(1);
 
 #[derive(Debug, thiserror::Error)]
 pub enum ConfigError {
@@ -50,7 +54,8 @@ pub enum RoleCheck {
 pub struct DbConfig {
     connect: PgConnectOptions,
     pub(crate) role_check: RoleCheck,
-    max_connections: u32,
+    pub(crate) max_connections: usize,
+    pub(crate) idle_limit: Duration,
     plan_cache: PlanCache,
 }
 
@@ -79,17 +84,24 @@ impl DbConfig {
         Ok(Self {
             connect,
             role_check: RoleCheck::LeastPrivilege,
-            max_connections: 6,
+            max_connections: MAX_POOL,
+            idle_limit: IDLE_LIMIT,
             plan_cache: PlanCache::ForceCustom,
         })
     }
 
-    pub fn max_connections(mut self, max: u32) -> Result<Self, ConfigError> {
+    pub fn max_connections(mut self, max: usize) -> Result<Self, ConfigError> {
         if !(1..=MAX_POOL).contains(&max) {
             return Err(ConfigError::PoolSize);
         }
         self.max_connections = max;
         Ok(self)
+    }
+
+    #[must_use]
+    pub fn idle_limit(mut self, limit: Duration) -> Self {
+        self.idle_limit = limit;
+        self
     }
 
     #[must_use]
@@ -119,27 +131,13 @@ impl DbConfig {
                 IDLE_IN_TRANSACTION.as_millis().to_string(),
             ),
             ("lock_timeout", LOCK_TIMEOUT.as_millis().to_string()),
+            (
+                "client_connection_check_interval",
+                CLIENT_CHECK.as_millis().to_string(),
+            ),
             ("plan_cache_mode", plan_cache.to_owned()),
             ("search_path", "public".to_owned()),
         ])
-    }
-
-    pub(crate) fn pool_options(&self) -> PgPoolOptions {
-        PgPoolOptions::new()
-            .max_connections(self.max_connections)
-            .acquire_timeout(ACQUIRE_TIMEOUT)
-            .idle_timeout(Duration::from_secs(600))
-            .max_lifetime(Duration::from_secs(1800))
-            // sqlx would ping before every use, one round trip per query. Only a rested connection is worth asking.
-            .test_before_acquire(false)
-            .before_acquire(|conn, meta| {
-                Box::pin(async move {
-                    if meta.idle_for > Duration::from_secs(5) {
-                        sqlx::Connection::ping(conn).await?;
-                    }
-                    Ok(true)
-                })
-            })
     }
 }
 

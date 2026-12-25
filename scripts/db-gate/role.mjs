@@ -43,9 +43,10 @@ const ROWS = { select: ['true', null], delete: ['true', null], insert: [null, 't
 /** A policy as one line, so a changed one is as different as a missing one. */
 const shape = (name, policy, cmd, using, check, permissive = 'PERMISSIVE', roles = role) => [name, policy, cmd, using, check, permissive, roles].join('/')
 const wantedPolicies = () => new Set(tables.flatMap(([name, t]) => COMMANDS.filter((c) => wants(t, c)).map((c) => shape(name, policyName(c), c, ...ROWS[c]))))
-/** Every policy that names this role, or has a name of ours. */
+/** Every policy that names this role, or has a name of ours: open to everybody it reaches this login too. */
 const POLICIES = `SELECT tablename, policyname, lower(cmd) AS cmd, qual, with_check, permissive, array_to_string(roles, ',') AS roles
-  FROM pg_policies WHERE schemaname = 'public' AND ($1 = ANY (roles) OR policyname IN ($1 || '_select', $1 || '_insert', $1 || '_update', $1 || '_delete'))`
+  FROM pg_policies WHERE schemaname = 'public' AND ($1 = ANY (roles) OR policyname IN ($1 || '_select', $1 || '_insert', $1 || '_update', $1 || '_delete')
+    OR (starts_with(policyname, $1 || '_') AND 'public' = ANY (roles)))`
 const policies = async (client) => (await client.query(POLICIES, [role])).rows.map((p) => ({ ...p, shape: shape(p.tablename, p.policyname, p.cmd, p.qual, p.with_check, p.permissive, p.roles) }))
 /** What the role holds now, by object. Not `ON ALL … IN SCHEMA`: that fails at the first object of another owner. */
 const GRANTED = `WITH acl AS (
@@ -152,6 +153,7 @@ async function differences(client) {
     if (c.more) out.push(`${where}: truncate, references, trigger or maintain is allowed`)
     if (t && !c.rls) out.push(`${where}: row security is off`)
   }
+  for (const name of spec.sequences ?? []) if (!(await rows(`SELECT 1 FROM pg_class WHERE relkind = 'S' AND oid = to_regclass($1)`, [`public.${id(name)}`])).length) out.push(`sequence ${name}: listed, not in the database`)
   for (const [name, t] of tables) {
     if (!seen.has(`public.${name}`)) { out.push(`public.${name}: listed, not in the database`); continue }
     const columns = new Set((await rows(`SELECT attname FROM pg_attribute WHERE attrelid = to_regclass($1) AND attnum > 0 AND NOT attisdropped`, [`public.${id(name)}`])).map((r) => r.attname))
@@ -163,6 +165,11 @@ async function differences(client) {
   for (const p of have) if (!want.has(p.shape)) out.push(`policy ${p.policyname} on ${p.tablename} is not the one in the file`)
   for (const w of want) if (!have.some((p) => p.shape === w)) out.push(`policy ${w} is missing`)
 
+  // Somebody else's, so --apply leaves it alone; but it would hide rows from this login without an error.
+  for (const { name, policy } of await rows(`SELECT tablename AS name, policyname AS policy FROM pg_policies
+      WHERE schemaname = 'public' AND permissive = 'RESTRICTIVE' AND 'public' = ANY (roles) AND NOT starts_with(policyname, $1 || '_')`, [role]))
+    if (listed.has(name)) out.push(`policy ${policy} on ${name} restricts every login`)
+
   const allowed = new Set([...(spec.functions ?? []), ...(spec.public_functions ?? [])])
   const callable = new Set((await rows(`SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS full,
         CASE WHEN n.nspname = 'public' THEN p.proname || '(' || (SELECT coalesce(string_agg(format_type(t, NULL), ', ' ORDER BY o), '') FROM unnest(p.proargtypes) WITH ORDINALITY AS x(t, o)) || ')' END AS name
@@ -173,10 +180,13 @@ async function differences(client) {
   for (const f of callable) if (!allowed.has(f)) out.push(`function ${f} is callable`)
   for (const f of spec.functions ?? []) if (!callable.has(f)) out.push(`function ${f} is not callable`)
 
-  const usable = (await rows(`SELECT s.relname AS name FROM pg_class s JOIN pg_namespace n ON n.oid = s.relnamespace
-      WHERE CASE WHEN s.relkind = 'S' AND n.nspname = 'public' THEN has_sequence_privilege($1, s.oid, 'USAGE, SELECT, UPDATE') END`, [role])).map((r) => r.name)
-  for (const name of usable) if (!(spec.sequences ?? []).includes(name)) out.push(`sequence ${name} is usable`)
-  for (const name of spec.sequences ?? []) if (!usable.includes(name)) out.push(`sequence ${name} is not usable`)
+  // USAGE is nextval, all an INSERT needs. SELECT shows the counter and UPDATE resets it.
+  for (const s of await rows(`SELECT s.relname AS name, has_sequence_privilege($1, s.oid, 'USAGE') AS usage, has_sequence_privilege($1, s.oid, 'SELECT, UPDATE') AS more
+      FROM (SELECT oid, relname FROM pg_class WHERE relkind = 'S' AND relnamespace = 'public'::regnamespace OFFSET 0) s`, [role])) {
+    const want = (spec.sequences ?? []).includes(s.name)
+    if (s.usage !== want) out.push(`sequence ${s.name} is ${s.usage ? 'usable' : 'not usable'}`)
+    if (s.more) out.push(`sequence ${s.name}: select or update is allowed`)
+  }
   return out
 }
 

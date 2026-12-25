@@ -3,7 +3,9 @@ use std::{collections::HashMap, time::Duration};
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::Value;
 
-use crate::{Db, DbError, pool::call};
+use eno_guard::{Limit, RateLimiter, Verdict};
+
+use crate::{Db, DbError, read::Bounds};
 
 /// The length of a limit's window, written as in TypeScript: `'10 m'` is `Window::minutes(10)`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -44,24 +46,12 @@ pub struct Cooldown {
     pub retry_after_sec: i32,
 }
 
-/// Runs one query on a connection that is given back only if Postgres answered in time.
-macro_rules! ask {
-    ($db:expr, $fetch:ident, $query:expr) => {
-        async {
-            let mut lease = $db.lease().await?;
-            let answer = call($query.$fetch(lease.conn())).await;
-            lease.done(answer)
-        }
-        .await
-    };
-}
-
 impl Db {
     /// Counts one attempt in the same rows as the TypeScript limiter: same `name`, same `key`, one shared budget.
     ///
     /// If the database fails, a plain limit lets the request pass.
     pub async fn rate_limit(&self, name: &str, key: &str, limit: i32, window: Window) -> RateLimit {
-        self.check(name, key, limit, window, true).await
+        self.count(name, key, limit, window, true).await
     }
 
     /// For routes that cost money or show personal data: if the database fails, the request is refused.
@@ -72,10 +62,10 @@ impl Db {
         limit: i32,
         window: Window,
     ) -> RateLimit {
-        self.check(name, key, limit, window, false).await
+        self.count(name, key, limit, window, false).await
     }
 
-    async fn check(
+    async fn count(
         &self,
         name: &str,
         key: &str,
@@ -84,10 +74,7 @@ impl Db {
         pass_on_failure: bool,
     ) -> RateLimit {
         // `now()` is one value for the whole statement, so the reset belongs to the slot just counted.
-        let row = ask!(
-            self,
-            fetch_one,
-            sqlx::query!(
+        let row = sqlx::query!(
                 r#"SELECT r.success AS "success!", r.remaining AS "remaining!",
                       greatest(1, ceil($4::int - mod(extract(epoch FROM now())::numeric, $4::int)))::int AS "reset_sec!"
                  FROM rl_check($1, $2, $3::int, $4::int) r"#,
@@ -95,8 +82,7 @@ impl Db {
                 key,
                 limit,
                 window_sec
-            )
-        );
+            ).fetch_one(self.within(Bounds::CALL)).await;
         match row {
             Ok(row) => RateLimit {
                 success: row.success,
@@ -121,17 +107,15 @@ impl Db {
     /// One winner per step, each wait longer than the last. Refuses when the database fails.
     pub async fn escalating_cooldown(&self, name: &str, key: &str, steps: &[i32]) -> Cooldown {
         let steps: Vec<i32> = steps.iter().map(|step| (*step).max(1)).collect();
-        let row = ask!(
-            self,
-            fetch_one,
-            sqlx::query!(
-                r#"SELECT allowed AS "allowed!", retry_after_sec AS "retry_after_sec!"
+        let row = sqlx::query!(
+            r#"SELECT allowed AS "allowed!", retry_after_sec AS "retry_after_sec!"
                  FROM rl_cooldown_claim($1, $2, $3::int[])"#,
-                name,
-                key,
-                &steps
-            )
-        );
+            name,
+            key,
+            &steps
+        )
+        .fetch_one(self.within(Bounds::CALL))
+        .await;
         match row {
             Ok(row) => Cooldown {
                 allowed: row.allowed,
@@ -153,6 +137,20 @@ impl Db {
     }
 }
 
+/// The guard's door to the same counters.
+impl RateLimiter for Db {
+    async fn check(&self, limit: &Limit, key: &str) -> Verdict {
+        let window = Window::seconds(limit.window_sec);
+        let counted = self
+            .count(limit.bucket, key, limit.max, window, !limit.strict)
+            .await;
+        Verdict {
+            allowed: counted.success,
+            reset_sec: counted.reset_sec,
+        }
+    }
+}
+
 /// The key-value store both apps share (`kv` in `src/lib/ratelimit.ts`). Every call returns its error: the caller
 /// decides whether a failure lets the work pass. After a `Connection` error a write may still have been saved.
 pub struct Kv<'a>(&'a Db);
@@ -160,11 +158,9 @@ pub struct Kv<'a>(&'a Db);
 impl Kv<'_> {
     /// `None` when the key is absent, expired or holds JSON `null`.
     pub async fn get<T: DeserializeOwned>(&self, key: &str) -> Result<Option<T>, DbError> {
-        let value = ask!(
-            self.0,
-            fetch_one,
-            sqlx::query_scalar!("SELECT kv_get($1)", key)
-        )?;
+        let value = sqlx::query_scalar!("SELECT kv_get($1)", key)
+            .fetch_one(self.0.within(Bounds::CALL))
+            .await?;
         value.map(read).transpose().map(Option::flatten)
     }
 
@@ -195,35 +191,33 @@ impl Kv<'_> {
         if_absent: bool,
     ) -> Result<bool, DbError> {
         let value = json(value)?;
-        Ok(ask!(
-            self.0,
-            fetch_one,
-            sqlx::query_scalar!(
-                r#"SELECT kv_set($1, $2::jsonb, $3::int, $4) AS "won!""#,
-                key,
-                value,
-                ttl.map(seconds),
-                if_absent
-            )
-        )?)
+        Ok(sqlx::query_scalar!(
+            r#"SELECT kv_set($1, $2::jsonb, $3::int, $4) AS "won!""#,
+            key,
+            value,
+            ttl.map(seconds),
+            if_absent
+        )
+        .fetch_one(self.0.within(Bounds::CALL))
+        .await?)
     }
 
     /// With a `ttl`, every call restarts it.
     pub async fn incr_by(&self, key: &str, by: i64, ttl: Option<Duration>) -> Result<i64, DbError> {
-        Ok(ask!(
-            self.0,
-            fetch_one,
-            sqlx::query_scalar!(
-                r#"SELECT kv_incrby($1, $2, $3::int) AS "value!""#,
-                key,
-                by,
-                ttl.map(seconds)
-            )
-        )?)
+        Ok(sqlx::query_scalar!(
+            r#"SELECT kv_incrby($1, $2, $3::int) AS "value!""#,
+            key,
+            by,
+            ttl.map(seconds)
+        )
+        .fetch_one(self.0.within(Bounds::CALL))
+        .await?)
     }
 
     pub async fn delete(&self, key: &str) -> Result<(), DbError> {
-        ask!(self.0, execute, sqlx::query!("SELECT kv_del($1)", key))?;
+        sqlx::query!("SELECT kv_del($1)", key)
+            .execute(self.0.within(Bounds::CALL))
+            .await?;
         Ok(())
     }
 
@@ -232,14 +226,12 @@ impl Kv<'_> {
         &self,
         keys: &[String],
     ) -> Result<HashMap<String, T>, DbError> {
-        let rows = ask!(
-            self.0,
-            fetch_all,
-            sqlx::query!(
-                r#"SELECT k AS "k!", kv_get(k) AS v FROM unnest($1::text[]) AS k"#,
-                keys
-            )
-        )?;
+        let rows = sqlx::query!(
+            r#"SELECT k AS "k!", kv_get(k) AS v FROM unnest($1::text[]) AS k"#,
+            keys
+        )
+        .fetch_all(self.0.within(Bounds::CALL))
+        .await?;
         let mut found = HashMap::with_capacity(rows.len());
         for row in rows {
             if let Some(value) = row.v.map(read).transpose()?.flatten() {
@@ -262,17 +254,15 @@ impl Kv<'_> {
             .iter()
             .map(|(_, value)| json(value))
             .collect::<Result<Vec<_>, _>>()?;
-        ask!(
-            self.0,
-            fetch_all,
-            sqlx::query!(
-                r#"SELECT kv_set(t.k, t.v, $3::int, false)
+        sqlx::query!(
+            r#"SELECT kv_set(t.k, t.v, $3::int, false)
                  FROM unnest($1::text[], $2::jsonb[]) AS t(k, v)"#,
-                &keys,
-                &values,
-                seconds(ttl)
-            )
-        )?;
+            &keys,
+            &values,
+            seconds(ttl)
+        )
+        .fetch_all(self.0.within(Bounds::BATCH))
+        .await?;
         Ok(())
     }
 }

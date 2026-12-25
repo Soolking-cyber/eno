@@ -237,6 +237,7 @@ async fn every_connection_carries_the_limits() {
         ("statement_timeout", "30s"),
         ("idle_in_transaction_session_timeout", "10s"),
         ("lock_timeout", "10s"),
+        ("client_connection_check_interval", "1s"),
         ("plan_cache_mode", "force_custom_plan"),
         ("search_path", "public"),
         ("application_name", "eno-axum"),
@@ -244,7 +245,7 @@ async fn every_connection_carries_the_limits() {
     ] {
         let got: String = sqlx::query_scalar("SELECT current_setting($1)")
             .bind(name)
-            .fetch_one(db.pool())
+            .fetch_one(&db)
             .await
             .expect("setting");
         assert_eq!(got, want, "{name}");

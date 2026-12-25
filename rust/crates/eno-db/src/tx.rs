@@ -4,10 +4,10 @@ use std::{
 };
 
 use futures_util::future::BoxFuture;
-use sqlx::{Connection, PgConnection, Postgres, Transaction};
+use sqlx::PgConnection;
 use tokio::time::timeout;
 
-use crate::{Db, DbError, DbErrorKind, pool::answered};
+use crate::{Db, DbError, DbErrorKind, pool::End, read::Bounds};
 
 /// Prisma's default, which the TypeScript code is written against.
 const DEFAULT_LIMIT: Duration = Duration::from_secs(5);
@@ -36,18 +36,21 @@ impl Default for TxOptions {
 }
 
 /// An open transaction. It derefs to the connection, so `sqlx` queries take `&mut **tx`.
-pub struct Tx<'c>(Transaction<'c, Postgres>);
+///
+/// Not `sqlx::Transaction`, whose COMMIT takes a round trip of its own. `sqlx`'s `begin()` must not be called on it: there
+/// are no nested transactions, and the end would report [`DbErrorKind::CommitUnknown`].
+pub struct Tx<'c>(&'c mut PgConnection);
 
 impl Deref for Tx<'_> {
     type Target = PgConnection;
     fn deref(&self) -> &PgConnection {
-        &self.0
+        self.0
     }
 }
 
 impl DerefMut for Tx<'_> {
     fn deref_mut(&mut self) -> &mut PgConnection {
-        &mut self.0
+        self.0
     }
 }
 
@@ -80,18 +83,32 @@ impl Db {
         F: for<'t> FnOnce(&'t mut Tx<'_>) -> BoxFuture<'t, Result<T, E>> + Send,
         E: From<DbError>,
     {
-        let mut lease = self.lease().await?;
-        let mut tx = begin(&mut lease.conn, options).await?;
-        match timeout(options.limit, body(&mut tx)).await {
+        let limit = options.limit;
+        // A panic, a timeout or an early return below drops the lease, which closes the connection and so rolls back.
+        let mut lease = self.lease(Bounds::READ.wait).await?;
+        let conn = lease.conn()?;
+        if let Err(error) = begin(conn, options).await {
+            if error.kind() == DbErrorKind::Connection {
+                lease.lost();
+            }
+            return Err(error.into());
+        }
+        match timeout(limit, body(&mut Tx(conn))).await {
             Ok(Ok(value)) => {
-                commit(tx, options.limit).await?;
-                lease.clean = true;
+                let committed = commit(conn, limit).await;
+                let end = match &committed {
+                    Ok(()) => End::Clean,
+                    Err(error) if error.sqlstate().is_some() => roll_back(conn, limit).await,
+                    Err(_) => End::Broken,
+                };
+                lease.end(end);
+                committed?;
                 Ok(value)
             }
             Ok(Err(error)) => {
                 // Wait for it: when the caller sees the error, the locks are free.
-                let back = timeout(options.limit, tx.0.rollback()).await;
-                lease.clean = matches!(back, Ok(Ok(())));
+                let end = roll_back(conn, limit).await;
+                lease.end(end);
                 Err(error)
             }
             // Postgres ends the session at the same limit, so the locks go even if this process is stuck.
@@ -100,11 +117,11 @@ impl Db {
     }
 }
 
-async fn begin(conn: &mut PgConnection, options: TxOptions) -> Result<Tx<'_>, DbError> {
+async fn begin(conn: &mut PgConnection, options: TxOptions) -> Result<(), DbError> {
     let default = options.limit == DEFAULT_LIMIT;
     // One round trip for BEGIN and the server's own limit. Postgres starts that clock at the first value it gets
     // and does not move it afterwards, so any other limit has to be the first.
-    let begin = conn.begin_with(match (options.isolation, default) {
+    let begin = sqlx::raw_sql(match (options.isolation, default) {
         (Isolation::ReadCommitted, true) => "BEGIN; SET LOCAL transaction_timeout = 5000",
         (Isolation::ReadCommitted, false) => "BEGIN",
         (Isolation::Serializable, true) => {
@@ -112,43 +129,47 @@ async fn begin(conn: &mut PgConnection, options: TxOptions) -> Result<Tx<'_>, Db
         }
         (Isolation::Serializable, false) => "BEGIN ISOLATION LEVEL SERIALIZABLE",
     });
-    let mut tx = answered(options.limit, DbErrorKind::TransactionTimeout, begin).await?;
+    // Nothing is lost when no answer comes: the work has not begun.
+    let silent = |_| DbError::of(DbErrorKind::TransactionTimeout);
+    timeout(options.limit, begin.execute(&mut *conn))
+        .await
+        .map_err(silent)??;
     if !default {
         let limit = options.limit.as_millis().to_string();
         let set = sqlx::query!("SELECT set_config('transaction_timeout', $1, true)", limit);
-        answered(
-            options.limit,
-            DbErrorKind::TransactionTimeout,
-            set.fetch_one(&mut *tx),
-        )
-        .await?;
+        timeout(options.limit, set.fetch_one(conn))
+            .await
+            .map_err(silent)??;
     }
-    Ok(Tx(tx))
+    Ok(())
 }
 
-async fn commit(mut tx: Tx<'_>, limit: Duration) -> Result<(), DbError> {
+async fn commit(conn: &mut PgConnection, limit: Duration) -> Result<(), DbError> {
     // After a failed statement Postgres answers COMMIT with a ROLLBACK and no error, so a body that swallowed the
-    // failure would report success with nothing saved. This statement fails then.
-    answered(
-        limit,
-        DbErrorKind::TransactionTimeout,
-        sqlx::raw_sql("SELECT 1").execute(&mut *tx.0),
-    )
-    .await?;
-    match timeout(limit, tx.0.commit()).await {
-        Ok(Ok(())) => Ok(()),
+    // failure would report success with nothing saved. SAVEPOINT fails then, and also if the body ended the transaction
+    // itself, and Postgres skips the rest of a text after an error. One text, so one round trip.
+    let end = sqlx::raw_sql("SAVEPOINT eno_end; COMMIT");
+    match timeout(limit, end.execute(conn)).await {
+        Ok(Ok(_)) => Ok(()),
         Ok(Err(error)) => {
             let error = DbError::from(error);
             // An SQLSTATE (a deferred constraint, a serialization failure) means Postgres answered and rolled back.
-            // Without one, or when the server was going down, nobody knows.
-            Err(
-                if error.sqlstate().is_some() && error.kind() != DbErrorKind::Connection {
-                    error
-                } else {
-                    DbError::of(DbErrorKind::CommitUnknown)
-                },
-            )
+            // Without one, or when the server was going down, or without a transaction to end (25P01), nobody knows.
+            let known = error.kind() != DbErrorKind::Connection
+                && error.sqlstate().is_some_and(|code| code != "25P01");
+            Err(if known {
+                error
+            } else {
+                DbError::of(DbErrorKind::CommitUnknown)
+            })
         }
         Err(_) => Err(DbError::of(DbErrorKind::CommitUnknown)),
+    }
+}
+
+async fn roll_back(conn: &mut PgConnection, limit: Duration) -> End {
+    match timeout(limit, sqlx::raw_sql("ROLLBACK").execute(conn)).await {
+        Ok(Ok(_)) => End::Clean,
+        _ => End::Broken,
     }
 }

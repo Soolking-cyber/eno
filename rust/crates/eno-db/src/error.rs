@@ -56,6 +56,15 @@ impl DbError {
         Self { kind, source: None }
     }
 
+    /// For the `sqlx` traits, which know no other error. [`DbError::from`] finds the kind again.
+    pub(crate) fn into_sqlx(self) -> sqlx::Error {
+        match self.source {
+            Some(source) => source,
+            None if self.kind == DbErrorKind::PoolTimeout => sqlx::Error::PoolTimedOut,
+            None => sqlx::Error::Configuration(Box::new(self)),
+        }
+    }
+
     #[must_use]
     pub fn kind(&self) -> DbErrorKind {
         self.kind
@@ -115,6 +124,13 @@ fn kind_of_code(code: &str) -> DbErrorKind {
 
 impl From<sqlx::Error> for DbError {
     fn from(source: sqlx::Error) -> Self {
+        let source = match source {
+            sqlx::Error::Configuration(error) => match error.downcast::<Self>() {
+                Ok(ours) => return *ours,
+                Err(error) => sqlx::Error::Configuration(error),
+            },
+            other => other,
+        };
         let kind = match &source {
             sqlx::Error::Database(error) => error
                 .code()

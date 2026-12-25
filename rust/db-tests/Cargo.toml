@@ -16,12 +16,18 @@ all = { level = "warn", priority = -1 }
 [dependencies]
 cpu-time = "1.0.0"
 eno-db = { path = "../crates/eno-db" }
+eno-guard = { path = "../crates/eno-guard" }
 futures-util = { version = "0.3.34", default-features = false }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sqlx = { version = "0.9.1", default-features = false, features = ["chrono", "json", "macros", "postgres", "runtime-tokio", "sqlx-toml", "uuid"] }
 uuid = { version = "1", features = ["serde"] }
 tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[dev-dependencies]
+axum = "0.8.9"
+eno-server = { path = "../crates/eno-server" }
+tower = { version = "0.5.3", features = ["util"] }
 
 [profile.release]
 lto = "thin"

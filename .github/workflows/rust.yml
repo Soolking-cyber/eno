@@ -18,6 +18,11 @@ on:
       # What the contract is exported from. Guides and generated files hold content only.
       - 'scripts/contract/**'
       - 'next.config.ts'
+      # What the database tests are built from.
+      - 'scripts/db-gate/**'
+      - 'scripts/*ddl*'
+      - 'scripts/rate-limit-pg.mjs'
+      - 'prisma/schema.prisma'
       - 'src/**/*.ts'
       - 'src/**/*.tsx'
       - 'public/.well-known/**'
@@ -43,6 +48,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       rust: ${{ steps.diff.outputs.rust }}
+      database: ${{ steps.diff.outputs.database }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -52,11 +58,12 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         # In doubt (a new branch, a base that cannot be fetched) everything runs.
         run: |
-          rust=true
+          rust=true database=true
           if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
             grep -qE '^(rust/|infra/vn-node/(rs|nginx)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
+            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
           fi
-          echo "rust=$rust" | tee -a "$GITHUB_OUTPUT"
+          printf 'rust=%s\ndatabase=%s\n' "$rust" "$database" | tee -a "$GITHUB_OUTPUT"
 
   contract:
     runs-on: ubuntu-latest
@@ -123,6 +130,63 @@ jobs:
           tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/$name/cargo-deny" --locked check
 
+  # eno-db against a real Postgres, built from this repository alone: the structure, the login's rights, the behaviour the
+  # two apps must share. No speed is measured here.
+  database:
+    needs: changes
+    if: needs.changes.outputs.database == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        # 17.11. Empty, on this runner only, so it needs no password.
+        image: postgres@sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5517:5432']
+        options: --shm-size 512m
+    env:
+      ENO_DB_GATE_NATIVE: 1
+      # `bun install` runs `prisma generate`, which reads them and connects to nothing.
+      DATABASE_URL: "postgresql://x@127.0.0.1:1/x"
+      DIRECT_URL: "postgresql://x@127.0.0.1:1/x"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # The cache ci.yml fills.
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
+      - run: bunx prisma generate
+      - run: bun test ./scripts/db-gate/sql-lint.test.mjs
+      - run: bun scripts/db-gate/sql-lint.mjs
+      - run: scripts/db-gate/pg.sh start
+      - run: scripts/db-gate/template-public.sh
+      - run: scripts/db-gate/role-test.sh
+      - run: rustup toolchain install
+        working-directory: rust
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            rust/target/prepare
+            rust/db-tests/target
+          key: rust-database-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/db-tests/Cargo.lock') }}
+      # The query files the image is compiled with.
+      - run: scripts/db-gate/prepare.sh --check
+      - run: scripts/db-gate/test.sh
+      - run: bun scripts/db-gate/both-apps.mjs eno_gate_test
+
   deploy-script:
     needs: changes
     if: needs.changes.outputs.rust == 'true'
@@ -168,7 +232,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, contract, deploy-script, image]
+    needs: [check, contract, database, deploy-script, image]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

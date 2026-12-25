@@ -23,7 +23,7 @@ async fn plans(user: &str, mode: PlanCache) -> Vec<String> {
     let db = Db::connect(&config).await.expect("connect");
     let category: String =
         sqlx::query_scalar(r#"SELECT id FROM "Category" WHERE slug = 'electronics'"#)
-            .fetch_one(db.pool())
+            .fetch_one(&db)
             .await
             .expect("category");
     let mut out = Vec::new();
@@ -32,7 +32,7 @@ async fn plans(user: &str, mode: PlanCache) -> Vec<String> {
             .bind(true)
             .bind("active")
             .bind(&category)
-            .fetch_all(db.pool())
+            .fetch_all(&db)
             .await
             .expect("explain");
         out.push(

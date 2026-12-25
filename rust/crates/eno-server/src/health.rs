@@ -6,9 +6,11 @@ use std::{
 
 use axum::{
     Json,
+    extract::State,
     http::StatusCode,
     response::{IntoResponse, Response},
 };
+use eno_db::Db;
 use serde::Serialize;
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -53,13 +55,20 @@ pub(crate) async fn public_healthz() -> Response {
 }
 
 /// This slot may take traffic. The deploy waits for it before it moves anything.
-pub(crate) async fn readyz() -> Response {
-    ready_response(&failing_dependencies().await)
+pub(crate) async fn readyz(State(db): State<Option<Db>>) -> Response {
+    ready_response(&failing_dependencies(db.as_ref()).await)
 }
 
-/// Names of the dependencies that do not answer. The service has none yet; the database check goes here.
-async fn failing_dependencies() -> Vec<&'static str> {
-    Vec::new()
+/// Names of the dependencies that do not answer. The database counts only where the server is told to use one.
+async fn failing_dependencies(db: Option<&Db>) -> Vec<&'static str> {
+    let mut failing = Vec::new();
+    if let Some(db) = db
+        && let Err(error) = db.ready().await
+    {
+        tracing::warn!(%error, "the database does not answer");
+        failing.push("database");
+    }
+    failing
 }
 
 fn ready_response(failing: &[&'static str]) -> Response {

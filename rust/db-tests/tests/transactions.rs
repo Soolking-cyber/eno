@@ -91,11 +91,11 @@ async fn a_dropped_request_still_commits() {
 /// Without the task the same drop stops the work half way: this is what the helper prevents.
 #[tokio::test]
 async fn a_plain_sqlx_transaction_is_lost_when_dropped() {
-    let db = common::service().await;
+    let mut db = common::owner().await;
     let id = listing(3).await;
     let before = views(&id).await;
     let request = async {
-        let mut tx = db.pool().begin().await.expect("begin");
+        let mut tx = sqlx::Connection::begin(&mut db).await.expect("begin");
         // updatedAt: a view is not an edit
         sqlx::query(r#"UPDATE "Listing" SET views = 7200 WHERE id = $1"#)
             .bind(&id)
@@ -185,7 +185,7 @@ async fn the_server_enforces_the_limit_and_a_longer_one_can_be_asked_for() {
         .await;
     assert!(slow.is_ok(), "{slow:?}");
     let after: String = sqlx::query_scalar("SELECT current_setting('transaction_timeout')")
-        .fetch_one(db.pool())
+        .fetch_one(&db)
         .await
         .expect("setting");
     assert_eq!(after, "0", "the limit ends with its transaction");
@@ -341,73 +341,13 @@ async fn the_two_lock_hashes_are_the_ones_typescript_uses() {
     }
 }
 
-/// A network that goes silent: `silent` stops the bytes of every connection that is open at that moment.
-async fn proxy(silent: tokio::sync::watch::Receiver<bool>) -> u16 {
-    let server = common::url("postgres");
-    let target = server
-        .split(['@', '/'])
-        .nth(3)
-        .expect("host and port")
-        .to_owned();
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
-        .await
-        .expect("bind");
-    let port = listener.local_addr().expect("address").port();
-    tokio::spawn(async move {
-        while let Ok((mut near, _)) = listener.accept().await {
-            let (target, mut silent) = (target.clone(), silent.clone());
-            silent.mark_unchanged();
-            tokio::spawn(async move {
-                let mut far = tokio::net::TcpStream::connect(target).await.expect("far");
-                tokio::select! {
-                    _ = tokio::io::copy_bidirectional(&mut near, &mut far) => {}
-                    _ = silent.changed() => std::future::pending::<()>().await,
-                }
-            });
-        }
-    });
-    port
-}
-
-/// The service with one connection, through that network.
-async fn through_proxy(silent: tokio::sync::watch::Receiver<bool>) -> eno_db::Db {
-    let port = proxy(silent).await;
-    let url = common::url("eno_rust_bench");
-    let (login, rest) = url.split_once('@').expect("a login");
-    let (_, database) = rest.split_once('/').expect("a database");
-    let config = eno_db::DbConfig::new(&format!("{login}@127.0.0.1:{port}/{database}"))
-        .and_then(|c| c.max_connections(1))
-        .expect("config");
-    eno_db::Db::connect(&config).await.expect("connect")
-}
-
-#[tokio::test]
-async fn a_rate_limit_on_a_silent_connection_answers_and_gives_its_place_back() {
-    let (silence, silent) = tokio::sync::watch::channel(false);
-    let db = through_proxy(silent).await;
-    // The pool is still testing the connection that `connect` used: silence in that moment is the one case left open.
-    tokio::time::sleep(Duration::from_millis(300)).await;
-    silence.send(true).expect("silence");
-    let started = Instant::now();
-    let window = eno_db::Window::minutes(10);
-    assert!(db.rate_limit("gate-silent", "a", 5, window).await.success);
-    let waited = started.elapsed().as_secs();
-    assert!((12..20).contains(&waited), "{waited} s");
-    db.kv()
-        .set("gate-silent", &1, Some(Duration::from_secs(60)))
-        .await
-        .expect("a fresh connection");
-    assert!(started.elapsed() < Duration::from_secs(25));
-    drop(silence);
-}
-
 #[tokio::test]
 async fn a_silent_connection_gives_its_place_back() {
     let (silence, silent) = tokio::sync::watch::channel(false);
     // Kept to the end: without a sender every later connection would be silent too.
     let silence = std::sync::Arc::new(silence);
     let silencer = silence.clone();
-    let db = through_proxy(silent).await;
+    let db = common::through_proxy(silent).await;
     let id = listing(9).await;
     let before = views(&id).await;
     let a = id.clone();
@@ -428,7 +368,7 @@ async fn a_silent_connection_gives_its_place_back() {
         .await;
     assert_eq!(
         result.err().map(|e| e.kind()),
-        Some(DbErrorKind::TransactionTimeout)
+        Some(DbErrorKind::CommitUnknown)
     );
     assert!(started.elapsed() < limit * 4, "{:?}", started.elapsed());
     // The only place in the pool: the next request gets a fresh connection, and the row was not changed.
@@ -443,4 +383,24 @@ async fn a_silent_connection_gives_its_place_back() {
     );
     assert_eq!(views(&id).await, before + 2);
     drop(silence);
+}
+
+/// `sqlx`'s own `begin()` inside our transaction: its commit ends ours, and the caller must hear of it.
+#[tokio::test]
+async fn a_transaction_ended_by_its_body_is_not_a_success() {
+    let db = common::service().await;
+    let id = listing(10).await;
+    let result = db
+        .transaction(move |tx| {
+            Box::pin(async move {
+                set_views(tx, id, 7300).await?;
+                sqlx::Connection::begin(&mut **tx).await?.commit().await?;
+                Ok::<_, DbError>(())
+            })
+        })
+        .await;
+    assert_eq!(
+        result.err().map(|e| e.kind()),
+        Some(DbErrorKind::CommitUnknown)
+    );
 }

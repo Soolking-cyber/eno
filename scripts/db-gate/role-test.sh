@@ -19,7 +19,7 @@ role --check
 # What somebody might do by hand → how to undo it.
 planted() {
   psql_quick "$DB" -c "$1"
-  if out="$(role --check 2>&1)"; then fail "not noticed: $1"; fi
+  if out="$(${CHECK:-role} --check 2>&1)"; then fail "not noticed: $1"; fi
   echo "ok  $(sed -n 2p <<< "$out" | xargs -0 printf '%s' | cut -c1-90)   ← $1"
   psql_quick "$DB" -c "$2"
 }
@@ -34,6 +34,8 @@ planted 'revoke execute on function kv_get(text) from eno_rust' 'grant execute o
 planted 'grant usage on schema auth to eno_rust; grant select on auth.users to eno_rust' 'revoke all on auth.users from eno_rust; revoke usage on schema auth from eno_rust'
 planted 'create policy eno_rust_select on "Order" for select to eno_rust using (true)' 'drop policy eno_rust_select on "Order"'
 planted 'create policy eno_rust_x on "Listing" as restrictive for select to eno_rust using (false)' 'drop policy eno_rust_x on "Listing"'
+planted 'create policy eno_rust_old on "Listing" for select to public using (true)' 'drop policy eno_rust_old on "Listing"'
+planted 'grant select on sequence social_posts_id_seq to eno_rust' 'revoke select on sequence social_posts_id_seq from eno_rust'
 planted 'alter role eno_rust set search_path = auth' 'alter role eno_rust set search_path = public'
 planted 'grant create on schema public to public' 'revoke create on schema public from public'
 planted 'grant usage on sequence social_posts_id_seq to eno_rust' 'revoke usage on sequence social_posts_id_seq from eno_rust'
@@ -47,6 +49,17 @@ psql_quick "$DB" -c 'alter policy eno_rust_bench_select on "Listing" using (fals
 if bench --check >/dev/null 2>&1; then fail 'a changed policy was not noticed'; fi
 bench --apply
 bench --check
+
+# A sequence in the file, and a policy of somebody else that hides rows from everybody.
+sed 's/^sequences = .*/sequences = ["social_posts_id_seq"]/' "$TABLES" > "$GATE_HOME/sequence.toml"
+TABLES="$GATE_HOME/sequence.toml"
+bench --apply
+CHECK=bench
+planted 'revoke usage on sequence social_posts_id_seq from eno_rust_bench; grant select on sequence social_posts_id_seq to eno_rust_bench' 'revoke select on sequence social_posts_id_seq from eno_rust_bench; grant usage on sequence social_posts_id_seq to eno_rust_bench'
+planted 'create policy everybody on "Listing" as restrictive for select to public using (false)' 'drop policy everybody on "Listing"'
+CHECK=role
+TABLES="$REPO/scripts/db-gate/bench/grants.toml"
+bench --apply
 
 # Two logins in one database: applying the shorter name leaves the longer one's policies alone.
 role --apply

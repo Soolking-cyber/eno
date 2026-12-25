@@ -10,6 +10,8 @@
  *   updated-at    an UPDATE of a table with `@updatedAt` that leaves the column alone. Prisma sets it in the client,
  *                 so a forgotten one freezes the sitemap's lastmod. A counter says why: `// updatedAt: <reason>`
  *                 in the ten lines above the statement.
+ *   session       a setting or an advisory lock that outlives its transaction would meet the next request on that
+ *                 connection: `SET` without LOCAL, `set_config(…, false)`, `pg_advisory_lock`, and `raw_sql` outside eno-db
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -61,7 +63,25 @@ const setsUpdatedAt = (update) => /"updatedAt"\s*=/.test(update.split(/\b(?:wher
 const BANNED = new Set(['AssertSqlSafe', 'SqlStr', 'SqlSafeStr', 'leak'])
 const BUILDER_CALLS = new Set(['push', 'push_unseparated', 'separated', 'new', 'with_arguments'])
 
-export function lint(src, updatedAtTables) {
+/** Where a word has its one good use: the transaction helper, and `sqlx`'s own trait on our pool. */
+const HOME = { raw_sql: /eno-db\/src\/tx\.rs$/, SqlStr: /eno-db\/src\/read\.rs$/ }
+/** Tests may spoil the sessions they open. */
+const SESSION_FREE = /db-tests\/tests\/|eno-db\/src\/read\.rs$/
+
+/** `asSql`: the string is certainly a statement, and not a sentence that starts with "set". */
+function outlives(sql, asSql) {
+  if (asSql && /(?:^|;)\s*(?:reset\s|set\s+(?!local\b|transaction\b|constraints\b))/i.test(sql)) return true
+  if (/\bpg_(try_)?advisory_lock/i.test(sql)) return true
+  for (const m of sql.matchAll(/\bset_config\s*\(/gi)) {
+    let depth = 1
+    let end = m.index + m[0].length
+    while (depth && end < sql.length) { if (sql[end] === '(') depth++; else if (sql[end] === ')') depth--; end++ }
+    if (!/,\s*true\s*\)$/i.test(sql.slice(m.index, end))) return true
+  }
+  return false
+}
+
+export function lint(src, updatedAtTables, file = '') {
   const all = tokens(src)
   const code = all.filter((t) => t.type !== 'comment')
   const comments = all.filter((t) => t.type === 'comment')
@@ -71,7 +91,8 @@ export function lint(src, updatedAtTables) {
 
   code.forEach((t, i) => {
     if (t.type === 'code') {
-      if (BANNED.has(t.text)) say(t.line, 'built-sql', `${t.text} turns any text into SQL`)
+      if (BANNED.has(t.text) && !HOME[t.text]?.test(file)) say(t.line, 'built-sql', `${t.text} turns any text into SQL`)
+      if (t.text === 'raw_sql' && !HOME.raw_sql.test(file) && !SESSION_FREE.test(file)) say(t.line, 'session', 'raw_sql can hold any statement: use query()')
       // In a file that builds queries, every push is checked: which variable holds the builder is not visible here.
       const call = builder && BUILDER_CALLS.has(t.text) && code[i + 1]?.text === '('
       const onBuilder = t.text !== 'new' || (code[i - 1]?.text === ':' && code.slice(Math.max(0, i - 8), i).some((p) => p.text === 'QueryBuilder'))
@@ -81,6 +102,7 @@ export function lint(src, updatedAtTables) {
     }
     const sql = t.text.replace(/--[^\n]*/g, ' ')
     if (/(\bselect\b|\breturning\b|,)\s*(distinct\s+)?("?\w+"?\.)?\*\s*(,|\bfrom\b|$)/i.test(sql)) say(t.line, 'star', 'name the columns')
+    if (!SESSION_FREE.test(file) && outlives(sql, file.endsWith('.sql') || code.slice(Math.max(0, i - 12), i).some((p) => p.type === 'code' && /^query/.test(p.text)))) say(t.line, 'session', 'this outlives the transaction')
     for (const m of sql.matchAll(/\bupdate\s+(?:only\s+)?(?:public\.)?"(\w+)"/gi)) {
       if (!updatedAtTables.has(m[1]) || setsUpdatedAt(sql.slice(m.index))) continue
       if (comments.some((c) => c.line <= t.line && c.line >= t.line - 10 && /updatedAt:\s*\S+/.test(c.text))) continue
@@ -107,7 +129,7 @@ if (import.meta.main) {
   const files = listed.length ? listed : execFileSync('git', ['ls-files', '-co', '--exclude-standard', '--', 'rust/*.rs', 'rust/*.sql'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter((f) => f && f !== EXEMPT).map((f) => join(ROOT, f))
   const tables = updatedAtTables(readFileSync(join(ROOT, 'prisma/schema.prisma'), 'utf8'))
   let bad = 0
-  for (const file of files) for (const f of lint(file.endsWith('.sql') ? asRust(readFileSync(file, 'utf8')) : readFileSync(file, 'utf8'), tables)) { bad++; console.error(`${file}:${f.line}  ${f.rule}  ${f.text}`) }
+  for (const file of files) for (const f of lint(file.endsWith('.sql') ? asRust(readFileSync(file, 'utf8')) : readFileSync(file, 'utf8'), tables, file)) { bad++; console.error(`${file}:${f.line}  ${f.rule}  ${f.text}`) }
   if (!files.length || !tables.size) { console.error('sql-lint found nothing to check'); process.exit(1) }
   if (bad) process.exit(1)
   console.log(`sql-lint: ${files.length} files, ${tables.size} tables with updatedAt`)

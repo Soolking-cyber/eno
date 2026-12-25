@@ -1,47 +1,96 @@
-use std::{future::Future, time::Duration};
+use std::{
+    fmt,
+    future::Future,
+    sync::{Mutex, PoisonError},
+    time::{Duration, Instant},
+};
 
-use sqlx::{PgConnection, PgPool, Postgres, pool::PoolConnection};
+use deadpool::managed::{
+    Manager, Metrics, Object, Pool, PoolError, QueueMode, RecycleResult, WeakPool,
+};
+use sqlx::{Connection, PgConnection, postgres::PgConnectOptions};
+use tokio::time::timeout;
 use tokio_util::task::TaskTracker;
 
-use crate::{DbConfig, DbError, DbErrorKind, RoleCheck};
+use crate::{DbConfig, DbError, DbErrorKind, RoleCheck, read::Bounds};
 
-/// For the limiter and the key-value store. Longer than `lock_timeout`, the only thing they can wait for in Postgres:
-/// it gives up first, so this one means the connection is silent, and a write may or may not have been saved.
-const CALL_LIMIT: Duration = Duration::from_secs(12);
+/// A connection that rested this long is asked whether it still answers before it is used.
+const RESTED: Duration = Duration::from_secs(1);
+/// How long that answer may take. The server is next door; a new connection is cheaper than waiting longer.
+const PING_LIMIT: Duration = Duration::from_secs(1);
+/// How long a connection whose request was dropped gets to finish that statement.
+const SETTLE_LIMIT: Duration = Duration::from_secs(5);
+/// Prepared statements and the server's caches grow with a connection's age.
+const MAX_AGE: Duration = Duration::from_secs(1800);
 
-/// Clone it freely: every clone is the same pool.
+/// The pool: `sqlx` connections in `deadpool`.
+///
+/// Not `sqlx::Pool`: that sends one more round trip each time a connection comes back, before anybody else may have it,
+/// which halves what a busy pool can do, and it waits for the answer without a limit. Here [`Lease`] knows how the work
+/// ended, so a connection is only questioned when there is a reason to.
 #[derive(Clone)]
 pub struct Db {
-    pub(crate) pool: PgPool,
+    pool: Pool<Connector>,
     tasks: TaskTracker,
 }
 
+/// `sqlx` asks for it. Shows nothing of the target.
+impl fmt::Debug for Db {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Db")
+            .field("pool", &self.pool.status())
+            .finish_non_exhaustive()
+    }
+}
+
 impl Db {
-    pub async fn connect(config: &DbConfig) -> Result<Self, DbError> {
-        let pool = config
-            .pool_options()
-            .connect_with(config.connect_options())
-            .await?;
-        if config.role_check == RoleCheck::LeastPrivilege {
-            refuse_powerful_role(&pool).await?;
-        }
+    /// Must be called in a Tokio runtime. Connects nowhere yet, so a service starts, and says it is not ready, while its database is away.
+    pub fn open(config: &DbConfig) -> Result<Self, DbError> {
+        let connector = Connector {
+            options: config.connect_options(),
+            role_check: config.role_check,
+            stale: Mutex::new(None),
+        };
+        let pool = Pool::builder(connector)
+            .max_size(config.max_connections)
+            // The one used last is warm and needs no question.
+            .queue_mode(QueueMode::Lifo)
+            .build()
+            .map_err(|_| DbError::of(DbErrorKind::Other))?;
+        tokio::spawn(release_idle(pool.weak(), config.idle_limit));
         Ok(Self {
             pool,
             tasks: TaskTracker::new(),
         })
     }
 
-    /// For single reads. sqlx waits for an answer without a limit, so a route needs its own. A write goes through [`Db::transaction`] or [`Db::run_to_end`].
-    #[must_use]
-    pub fn pool(&self) -> &PgPool {
-        &self.pool
+    /// [`Db::open`], and one connection made at once: a wrong address or login is an error here.
+    pub async fn connect(config: &DbConfig) -> Result<Self, DbError> {
+        let db = Self::open(config)?;
+        db.lease(Bounds::READ.wait).await?.end(End::Clean);
+        Ok(db)
     }
 
-    pub(crate) async fn lease(&self) -> Result<Lease, DbError> {
-        Ok(Lease {
-            conn: self.pool.acquire().await?,
-            clean: false,
-        })
+    /// Whether the database answers this login now, for a readiness check.
+    pub async fn ready(&self) -> Result<(), DbError> {
+        sqlx::query_scalar!(r#"SELECT 1 AS "one!""#)
+            .fetch_one(self.within(Bounds::PROBE))
+            .await?;
+        Ok(())
+    }
+
+    /// Waits at most `wait`, for a free place and for a connection to be made or questioned.
+    pub(crate) async fn lease(&self, wait: Duration) -> Result<Lease, DbError> {
+        match timeout(wait, self.pool.get()).await {
+            Ok(Ok(slot)) => Ok(Lease {
+                slot: Some(slot),
+                pool: self.pool.clone(),
+                dropped: End::Broken,
+            }),
+            Ok(Err(PoolError::Backend(error))) => Err(error),
+            Ok(Err(PoolError::Closed)) => Err(DbError::of(DbErrorKind::Connection)),
+            Ok(Err(_)) | Err(_) => Err(DbError::of(DbErrorKind::PoolTimeout)),
+        }
     }
 
     /// Runs `work` in its own task and waits for it. axum drops a handler when the visitor closes the page; work
@@ -62,71 +111,168 @@ impl Db {
     /// `false` if `limit` ran out first.
     pub async fn shutdown(&self, limit: Duration) -> bool {
         self.tasks.close();
-        let finished = tokio::time::timeout(limit, self.tasks.wait()).await.is_ok();
-        let _ = tokio::time::timeout(limit, self.pool.close()).await;
+        let finished = timeout(limit, self.tasks.wait()).await.is_ok();
+        self.pool.close();
         finished
     }
 }
 
-/// Returns the connection to the pool only after work that ended cleanly, and closes it otherwise, which rolls an open transaction back. The
-/// pool tests a returned connection and waits for the answer without a limit, so one that went silent would take its
-/// place in the pool for good. That can still happen if it goes silent during the test itself.
+/// Until the last clone of the pool is gone.
+async fn release_idle(pool: WeakPool<Connector>, limit: Duration) {
+    loop {
+        tokio::time::sleep(limit / 4).await;
+        let Some(pool) = pool.upgrade() else {
+            return;
+        };
+        pool.retain(|slot, _| slot.since.elapsed() < limit);
+    }
+}
+
+struct Connector {
+    options: PgConnectOptions,
+    role_check: RoleCheck,
+    /// One connection was found dead at this moment: those resting since before are likely dead as well, and asking
+    /// them one by one would take a request longer than it has.
+    stale: Mutex<Option<Instant>>,
+}
+
+impl Connector {
+    fn found_dead(&self) {
+        *self.stale.lock().unwrap_or_else(PoisonError::into_inner) = Some(Instant::now());
+    }
+
+    fn is_stale(&self, since: Instant) -> bool {
+        let stale = self.stale.lock().unwrap_or_else(PoisonError::into_inner);
+        stale.is_some_and(|dead| since <= dead)
+    }
+}
+
+pub(crate) struct Slot {
+    conn: PgConnection,
+    since: Instant,
+}
+
+impl Manager for Connector {
+    type Type = Slot;
+    type Error = DbError;
+
+    async fn create(&self) -> Result<Slot, DbError> {
+        let mut conn = PgConnection::connect_with(&self.options).await?;
+        if self.role_check == RoleCheck::LeastPrivilege {
+            refuse_powerful_role(&mut conn).await?;
+        }
+        Ok(Slot {
+            conn,
+            since: Instant::now(),
+        })
+    }
+
+    /// Before a connection is used again. An error closes it, and the next one is tried or made.
+    async fn recycle(&self, slot: &mut Slot, metrics: &Metrics) -> RecycleResult<DbError> {
+        if metrics.created.elapsed() > MAX_AGE || self.is_stale(slot.since) {
+            return Err(DbError::of(DbErrorKind::Connection).into());
+        }
+        if slot.since.elapsed() > RESTED {
+            let answer = ping(&mut slot.conn, PING_LIMIT).await;
+            if answer.is_err() {
+                self.found_dead();
+            }
+            answer?;
+        }
+        Ok(())
+    }
+}
+
+async fn ping(conn: &mut PgConnection, limit: Duration) -> Result<(), DbError> {
+    match timeout(limit, conn.ping()).await {
+        Ok(answer) => Ok(answer?),
+        Err(_) => Err(DbError::of(DbErrorKind::Connection)),
+    }
+}
+
+/// How the work on a connection ended, which decides what happens to it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum End {
+    /// Postgres answered everything and no transaction is open: the next request may have it at once.
+    Clean,
+    /// The request was dropped in the middle of one statement. It comes back once Postgres has answered that.
+    Dropped,
+    /// Silent, lost, or inside a transaction: it is closed, which rolls back, and its place is free at once.
+    Broken,
+}
+
+/// One connection, on loan.
 pub(crate) struct Lease {
-    pub(crate) conn: PoolConnection<Postgres>,
-    pub(crate) clean: bool,
+    slot: Option<Object<Connector>>,
+    pool: Pool<Connector>,
+    /// What it means if nobody says how the work ended.
+    dropped: End,
 }
 
 impl Lease {
-    pub(crate) fn conn(&mut self) -> &mut PgConnection {
-        &mut self.conn
+    pub(crate) fn if_dropped(mut self, end: End) -> Self {
+        self.dropped = end;
+        self
     }
 
-    /// Any answer from Postgres, an error included, shows the connection works.
-    pub(crate) fn done<T>(mut self, result: Result<T, DbError>) -> Result<T, DbError> {
-        self.clean = match &result {
-            Ok(_) => true,
-            Err(error) => error.sqlstate().is_some(),
+    /// `None` never happens: the slot leaves only in `give_back`, which takes the lease.
+    pub(crate) fn conn(&mut self) -> Result<&mut PgConnection, DbError> {
+        match &mut self.slot {
+            Some(slot) => Ok(&mut slot.conn),
+            None => Err(DbError::of(DbErrorKind::Connection)),
+        }
+    }
+
+    pub(crate) fn end(mut self, end: End) {
+        self.give_back(end);
+    }
+
+    fn give_back(&mut self, end: End) {
+        let Some(mut slot) = self.slot.take() else {
+            return;
         };
-        result
+        match end {
+            End::Clean => slot.since = Instant::now(),
+            End::Broken => {
+                drop(Object::take(slot));
+            }
+            End::Dropped => {
+                let Ok(runtime) = tokio::runtime::Handle::try_current() else {
+                    drop(Object::take(slot));
+                    return;
+                };
+                runtime.spawn(async move {
+                    match ping(&mut slot.conn, SETTLE_LIMIT).await {
+                        Ok(()) => slot.since = Instant::now(),
+                        Err(_) => drop(Object::take(slot)),
+                    }
+                });
+            }
+        }
+    }
+
+    /// The connection was found dead.
+    pub(crate) fn lost(self) {
+        self.pool.manager().found_dead();
+        self.end(End::Broken);
     }
 }
 
 impl Drop for Lease {
     fn drop(&mut self) {
-        if !self.clean {
-            self.conn.close_on_drop();
-        }
+        self.give_back(self.dropped);
     }
-}
-
-/// Waits for Postgres at most `limit`; silence is reported as `silence`.
-pub(crate) async fn answered<T>(
-    limit: Duration,
-    silence: DbErrorKind,
-    call: impl Future<Output = Result<T, sqlx::Error>>,
-) -> Result<T, DbError> {
-    match tokio::time::timeout(limit, call).await {
-        Ok(result) => Ok(result?),
-        Err(_) => Err(DbError::of(silence)),
-    }
-}
-
-/// One short call.
-pub(crate) async fn call<T>(
-    work: impl Future<Output = Result<T, sqlx::Error>>,
-) -> Result<T, DbError> {
-    answered(CALL_LIMIT, DbErrorKind::Connection, work).await
 }
 
 /// A wrong secret (the TypeScript app's login) must stop the start, not quietly remove the protection.
-async fn refuse_powerful_role(pool: &PgPool) -> Result<(), DbError> {
+async fn refuse_powerful_role(conn: &mut PgConnection) -> Result<(), DbError> {
     let powerful = sqlx::query_scalar!(
         r#"SELECT (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication
                    OR EXISTS (SELECT 1 FROM pg_auth_members WHERE member = r.oid)
                    OR EXISTS (SELECT 1 FROM pg_class WHERE relowner = r.oid)) AS "powerful!"
              FROM pg_roles r WHERE rolname = current_user"#
     )
-    .fetch_one(pool)
+    .fetch_one(conn)
     .await?;
     if powerful {
         return Err(DbError::of(DbErrorKind::RoleTooPowerful));

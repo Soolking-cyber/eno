@@ -12,6 +12,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
+use eno_db::{Db, DbConfig};
 use eno_guard::{Guard, Secret, Settings, guard, not_here};
 use tower::Layer;
 use tower_http::catch_panic::CatchPanicLayer;
@@ -53,8 +54,20 @@ pub fn settings(var: impl Fn(&str) -> Option<String>) -> Result<Settings, String
     })
 }
 
+/// The database, if the server is told to use one: `ENO_RS_DATABASE_URL`, with the login of scripts/db-gate/role.mjs. Not
+/// `DATABASE_URL`, which is the TypeScript app's login. Empty is a mistake, not a choice.
+pub fn database(var: impl Fn(&str) -> Option<String>) -> Result<Option<Db>, String> {
+    let Some(url) = var("ENO_RS_DATABASE_URL") else {
+        return Ok(None);
+    };
+    let config = DbConfig::new(&url).map_err(|error| format!("ENO_RS_DATABASE_URL: {error}"))?;
+    Db::open(&config)
+        .map(Some)
+        .map_err(|error| error.to_string())
+}
+
 /// Every route a visitor can reach is behind the guard. `/healthz` and `/readyz` are not: only this machine asks them.
-pub fn app(rules: Guard) -> Router {
+pub fn app(rules: Guard, db: Option<Db>) -> Router {
     let routes = guarded(
         Router::new()
             .route("/api/rs/healthz", get(health::public_healthz))
@@ -65,7 +78,7 @@ pub fn app(rules: Guard) -> Router {
     guarded(
         Router::new()
             .route("/healthz", get(health::healthz))
-            .route("/readyz", get(health::readyz))
+            .route("/readyz", get(health::readyz).with_state(db))
             .fallback_service(public),
     )
 }

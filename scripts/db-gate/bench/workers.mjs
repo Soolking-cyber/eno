@@ -9,7 +9,8 @@ import pg from 'pg'
 
 export const ROOT = fileURLToPath(new URL('../../..', import.meta.url))
 const PORT = process.env.ENO_DB_GATE_PORT ?? '5517'
-export const url = (database, user = 'postgres') => `postgresql://${user}@127.0.0.1:${PORT}/${database}`
+export { PORT }
+export const url = (database, user = 'postgres', port = PORT) => `postgresql://${user}@127.0.0.1:${port}/${database}`
 
 export async function owner(database) {
   if (!/^eno_gate_\w+$/.test(database)) throw new Error('a gate database is called eno_gate_…')
@@ -75,17 +76,17 @@ function worker(name, command, args, env, cwd) {
 }
 
 /** The TypeScript app's login bypasses row security, as in production. */
-export async function startPrisma(database, params) {
+export async function startPrisma(database, params, { port = PORT } = {}) {
   const w = worker('prisma', 'bun', ['--preload', './scripts/db-gate/bench/server-only.ts', 'scripts/db-gate/bench/prisma-worker.ts'],
-    { DATABASE_URL: url(database), NODE_ENV: 'production', NEXT_RUNTIME: 'nodejs', ENO_GATE_PARAMS: params }, ROOT)
+    { DATABASE_URL: url(database, 'postgres', port), NODE_ENV: 'production', NEXT_RUNTIME: 'nodejs', ENO_GATE_PARAMS: params }, ROOT)
   await w.read()
   return w
 }
 
-export async function startRust(database, params, { plan = 'force_custom_plan', user = 'eno_rust_bench' } = {}) {
+export async function startRust(database, params, { plan = 'force_custom_plan', user = 'eno_rust_bench', port = PORT } = {}) {
   const bin = join(process.env.CARGO_TARGET_DIR ?? join(ROOT, 'rust/db-tests/target'), 'release/worker')
   if (!existsSync(bin)) throw new Error(`build it first: ${bin}`)
-  const w = worker(`sqlx ${plan}`, bin, [], { ENO_GATE_URL: url(database, user), ENO_GATE_PARAMS: params, ENO_GATE_PLAN: plan === 'auto' ? 'auto' : 'custom', ENO_GATE_ANY_ROLE: user === 'postgres' ? '1' : '' }, ROOT)
+  const w = worker(`sqlx ${plan}`, bin, [], { ENO_GATE_URL: url(database, user, port), ENO_GATE_PARAMS: params, ENO_GATE_PLAN: plan === 'auto' ? 'auto' : 'custom', ENO_GATE_ANY_ROLE: user === 'postgres' ? '1' : '' }, ROOT)
   await w.read()
   return w
 }

@@ -44,6 +44,16 @@ test('an edit sets updatedAt, a counter says why not', () => {
   assert.deepEqual(rules('sqlx::query(r#"UPDATE "Category" SET name = $1"#)'), [])
 })
 
+test('refuses what would meet the next request on the same connection', () => {
+  for (const sql of ['SET plan_cache_mode = auto', 'SET ROLE x', "SET app.user = '1'", 'SET SESSION statement_timeout = 0', "SET TIME ZONE 'UTC'", 'RESET ALL', "SELECT set_config('a', current_setting('b'), false)", "SELECT set_config('a', $1, false)", 'SELECT pg_advisory_lock(1)', 'SELECT pg_try_advisory_lock(hashtext($1))'])
+    assert.deepEqual(rules(`sqlx::query("${sql}")`), ['session'], sql)
+  for (const sql of ['SET LOCAL lock_timeout = 1', "SELECT set_config('a', $1, true)", 'SELECT pg_advisory_xact_lock(1)', 'SELECT offset_a FROM t', 'UPDATE t SET a = 1'])
+    assert.deepEqual(rules(`sqlx::query("${sql}")`), [], sql)
+  assert.deepEqual(rules('panic!("set the variable first")'), [])
+  assert.deepEqual(rules('sqlx::raw_sql("BEGIN")'), ['session'])
+  assert.deepEqual(lint('sqlx::raw_sql("BEGIN")', TABLES, 'rust/crates/eno-db/src/tx.rs'), [])
+})
+
 test('reads the tables from the Prisma schema', () => {
   const tables = updatedAtTables(readFileSync(new URL('../../prisma/schema.prisma', import.meta.url), 'utf8'))
   assert.ok(tables.has('Listing') && tables.has('Seller') === false && tables.size > 25)
