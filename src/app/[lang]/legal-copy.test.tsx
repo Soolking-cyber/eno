@@ -2177,7 +2177,7 @@ describe('/privacy', () => {
         if (edition === 'marketplace') expect(html, lang).not.toMatch(/eno\.forum/i)
       }
     }
-    expect(PRIVACY_LAST_UPDATED_EN).toBe('22 December 2026') // 2026-12-22: Jev's look at a job post before it is sent re-dated /privacy
+    expect(PRIVACY_LAST_UPDATED_EN).toBe('25 December 2026') // 2026-12-25: where the face sits in a teacher's photo. 2026-12-22: Jev's look at a job post before it is sent re-dated /privacy
   })
 
   // ⛔ GOOGLE ADSENSE FOR EVERY WEBSITE VISITOR (2026-11-30, owner: "no need to ask just serve everyone" — it replaced the
