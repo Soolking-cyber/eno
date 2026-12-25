@@ -1279,7 +1279,7 @@ exec 9>&-
 # its rollback needs. Advisory, like everything below.
 systemctl stop eno-deploy-watch.service 2>/dev/null
 if systemd-run --quiet --collect --unit=eno-deploy-watch --setenv=HOME=/root \
-    /usr/bin/python3 -I -B "$GATES/eno-deploy-watch.py" watch --sha="$(git rev-parse HEAD)" --keep="$KEEP"; then
+    /usr/bin/python3 -I -B "$GATES/eno-deploy-watch.py" watch --sha="$HEAD_SHA" --keep="$KEEP"; then
   ok "watching the site for 15 minutes; a problem is emailed (journalctl -u eno-deploy-watch)"
 else warn "the watch after the deploy did not start — look at the site yourself for 15 minutes"; fi
 if [ "${ENO_WARMUP:-1}" = 0 ]; then

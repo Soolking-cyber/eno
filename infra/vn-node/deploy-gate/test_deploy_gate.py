@@ -498,6 +498,13 @@ class Watch(Case):
                 self.assertTrue(b.rolled_back(), b.out)
                 self.assertIn(f"restarted {later[-1]} times", b.mail()[0][1])
 
+    def test_a_rate_limited_health_check_is_an_answer(self):
+        b = self.deployed()
+        b.put("health", "429")
+        self.assertEqual(b.watch(), 0, b.out)
+        self.assertEqual(b.mail(), [])
+        self.assertFalse(b.rolled_back())
+
     def test_no_health(self):
         b = self.deployed()
         b.put("health", "503")

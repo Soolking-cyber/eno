@@ -79,7 +79,7 @@ def stamp(rfc3339):
 
 def healthy():
     code, out, _ = run("curl", "-s", "-o", "/dev/null", "-m", "10", "-H", "Host: eno.vn", "-w", "%{http_code}", HEALTH)
-    return code == 0 and out.strip() == "200"
+    return code == 0 and out.strip() in ("200", "429")   # a rate-limited answer is an answer
 
 
 @functools.lru_cache(maxsize=4096)

@@ -41,6 +41,7 @@
   "exclude": [
     "node_modules",
     "apps/forum",
-    "apps/wasp-pilot"
+    "apps/wasp-pilot",
+    "scripts/db-gate/bench"
   ]
 }

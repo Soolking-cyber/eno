@@ -4,6 +4,7 @@
     "node_modules",
     "apps/forum",
     "apps/wasp-pilot",
+    "scripts/db-gate/bench",
     "**/*.test.ts",
     "**/*.test.tsx",
     "**/*.spec.ts",
