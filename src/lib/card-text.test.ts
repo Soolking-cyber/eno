@@ -42,7 +42,7 @@ describe('card-text — one block for the card, the SEO tile and the skeleton', 
     // The bars are plain `bar(…)` calls since round 3 (2026-11-30: no component per bar), the classes unchanged.
     expect(SKELETON).toContain(`bar("h-[${CARD_LINE_PX.price}px] w-1/2")`)
     // 20px — the wide card's skeleton swaps in its own 24px bar below sm only (2026-11-14, `wide`).
-    expect(SKELETON).toMatch(/bar\((?:"h-5 w-4\/5"|wide \? 'h-5 w-4\/5 [^']*' : 'h-5 w-4\/5')\)/)
+    expect(SKELETON).toMatch(/bar\((?:"h-5 w-4\/5"|wide \? 'h-5 w-4\/5 [^']*' : (?:goods \? 'h-5 w-4\/5 max-sm:mb-5' : )?'h-5 w-4\/5')\)/)
     // The META bar under the row's pt-0.5 — and, on a teacher cell, with none (the teacher info line is top-aligned, 2026-11-14).
     expect(SKELETON).toContain(`'mt-0.5 h-[${CARD_LINE_PX.meta}px] w-1/2 lg:h-5'`)
   })

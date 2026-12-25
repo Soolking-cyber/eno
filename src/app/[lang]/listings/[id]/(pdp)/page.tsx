@@ -1122,7 +1122,8 @@ export default async function ListingPage({ params }: Props) {
   // a precise-looking point that is not the item's place. approximateArea is null when the city is not
   // recognised — the old pin then sat in Saigon by default, so that case now shows no map at all.
   const realCoords = hasRealCoords(listing.lat, listing.lng)
-  const approxArea = !realCoords && !affiliateUrl ? approximateArea(listing) : null
+  // …nor on an item a partner shop sells in its own web shop (`shopBuy`, lap 2, 25 Dec 2026): a circle over the whole city is not where it is.
+  const approxArea = !realCoords && !affiliateUrl && !shopBuy ? approximateArea(listing) : null
   const showMap = !isJob && (realCoords || approxArea !== null)
   // The ward the map outlines when no hand point places the district (owner 2026-12-10: a Hội An listing's circle sat on the
   // Đà Nẵng city centre) — only a real ward of the province the city names (vn-units.json; "Ho Chi Minh City", a merged
@@ -2343,7 +2344,7 @@ export default async function ListingPage({ params }: Props) {
                     // partner, eno's own) is blocked as a shop (src/lib/user-blocks.ts). Renders nothing without `ugc-safety`.
                     <span className="flex items-center">
                       {/* 14px from lg, with the strip's text (2026-11-06 audit). The storefront and the chat keep their 12px pair. */}
-                      <ReportButton listingId={listing.id} className={rentalSheet ? SHEET_REPORT : goodsSheet ? COUNSEL_REPORT : 'lg:text-sm'} />
+                      <ReportButton listingId={listing.id} className={cn('md:-ml-2.5', rentalSheet ? SHEET_REPORT : goodsSheet ? COUNSEL_REPORT : 'lg:text-sm')} />
                       <BlockUserButton sellerId={listing.sellerId} listingId={listing.id} shopOnly={blockShopOnly} name={listing.seller.name} className={rentalSheet ? SHEET_BLOCK : goodsSheet ? COUNSEL_BLOCK : 'max-md:text-ink-4 lg:text-sm'} />
                     </span>
                   }

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 /**
  * ⛔ A JOB IS ONE CARD (owner-approved 2026-11-14, cook r06 jobs — job-card-row.tsx): /c/jobs below sm and a job page's rails.
- * Pinned here: the DOM order (link, role, heart, slot, meta, chat), the role whole (an h3, never clamped), the slot rules the
- * row has always had (employer / pay tag / "Negotiable" / nothing for a linked job with neither), "Urgent hiring" in words,
- * the per-card employer hiding of a job page's own rail, no chat on a linked card, the pending press, and a stale clock that
+ * Pinned here (lap 2, 25 Dec 2026): the DOM order, the role whole (an h3, never clamped), who and where on one line below lg, the pay at
+ * the card's foot with the age ("Negotiable" / nothing for a linked job that states none), "Urgent hiring" in words,
+ * the per-card employer hiding of a job page's own rail, no chat on any card, the pending press, and a stale clock that
  * hydrates without a recoverable error.
  */
 import React from 'react'
@@ -13,10 +13,9 @@ import { hydrateRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SerializedListingCard } from '@/lib/types'
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }))
 vi.mock('@/components/ui/icons', () => {
   const Icon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} />
-  return { Briefcase: Icon, MessageCircle: Icon, Zap: Icon, Heart: Icon, BadgeCheck: Icon, ShieldCheck: Icon }
+  return { Briefcase: Icon, Zap: Icon, Heart: Icon, BadgeCheck: Icon, ShieldCheck: Icon }
 })
 vi.mock('@/context/language-context', () => ({
   useLanguage: () => ({ lang: 'en', t: (k: string) => k, tr: (en: string) => en }),
@@ -29,7 +28,6 @@ vi.mock('./listing-content', async () => {
     PostedAgo: (p: { iso: string; inHtml?: boolean; markFresh?: boolean; className?: string }) => <RelativeTime {...p} />,
   }
 })
-vi.mock('@/context/auth-context', () => ({ useAuth: () => ({ user: null, loading: false, openSignIn: vi.fn() }) }))
 vi.mock('./partner-badge', () => ({ PartnerBadge: () => <span data-partner-chip="" /> }))
 vi.mock('./favorite-heart', () => ({ FavoriteHeart: ({ className }: { className?: string }) => <button type="button" aria-pressed="false" aria-label="Save listing" data-heart="" className={className} /> }))
 vi.mock('./price', () => ({
@@ -38,7 +36,6 @@ vi.mock('./price', () => ({
     <span data-price="" data-linked={String(linked)} className={className}>{price > 0 ? `${price} đ / month` : linked === false ? 'Negotiable' : 'Salary: see details'}</span>
   ),
 }))
-vi.mock('@/lib/quick-contact', () => ({ stashQuickCompose: () => false, quickActionSignIn: () => ({}) }))
 
 import { employerLetter, JobCardRow } from './job-card-row'
 
@@ -75,7 +72,10 @@ const JOB = {
 const card = (patch: Record<string, unknown> = {}, props: Record<string, unknown> = {}) =>
   render(<JobCardRow listing={{ ...JOB, ...patch } as SerializedListingCard} index={0} onOpen={vi.fn()} onPrefetch={vi.fn()} onLocate={vi.fn()} {...props} />).container
 const root = (c: HTMLElement) => c.firstElementChild as HTMLElement
-const slot = (c: HTMLElement) => root(c).querySelector(':scope > div.row-start-2') as HTMLElement | null
+const part = (c: HTMLElement, name: string) => root(c).querySelector(`:scope > [data-job-${name}]`) as HTMLElement | null
+const who = (c: HTMLElement) => part(c, 'who')!
+const foot = (c: HTMLElement) => part(c, 'foot')
+const cls = (el: Element) => el.className.split(' ')
 
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
@@ -88,10 +88,10 @@ describe('the card', () => {
     expect(c.querySelector('img')).toBeNull()
   })
 
-  it('DOM order = reading and Tab order: link, role, heart, slot, meta (and the chat last)', () => {
-    const own = card({ isPartnerBooking: false, price: 0 })
-    const kids = Array.from(root(own).children).map((e) => e.getAttribute('data-row-link') !== null ? 'link' : e.hasAttribute('data-employer-tile') ? 'tile' : e.getAttribute('role') === 'heading' ? 'role' : e.hasAttribute('data-heart') ? 'heart' : e.classList.contains('row-start-2') ? 'slot' : e.tagName === 'P' ? 'meta' : e.getAttribute('aria-label') === 'Chat with seller' ? 'chat' : '?')
-    expect(kids).toEqual(['link', 'tile', 'role', 'heart', 'slot', 'meta', 'chat'])
+  it('DOM order = reading and Tab order: link, role, heart, who and where, chips, pay and age', () => {
+    const own = card({ isPartnerBooking: false, price: 80_000_000, urgent: true })
+    const kids = Array.from(root(own).children).map((e) => e.hasAttribute('data-row-link') ? 'link' : e.hasAttribute('data-employer-tile') ? 'tile' : e.getAttribute('role') === 'heading' ? 'role' : e.hasAttribute('data-heart') ? 'heart' : Object.keys((e as HTMLElement).dataset)[0])
+    expect(kids).toEqual(['link', 'tile', 'role', 'heart', 'jobWho', 'jobChips', 'jobFoot', 'jobWhere'])
   })
 
   it('the role is a level-3 heading (role=heading since 2026-11-26), whole: never clamped or truncated, and the link keeps the full title as its name', () => {
@@ -105,10 +105,15 @@ describe('the card', () => {
     expect(c.querySelector('a[data-row-link]')!.textContent).toBe('Primary PE Teacher — Nord Anglia Education')
   })
 
-  it('the meta line: place · posted · type, wrapping, never truncated', () => {
-    const p = card().querySelector('p')!
-    expect(p.textContent).toMatch(/^Hanoi · .+ · Part-time$/)
-    expect(p.className).not.toMatch(/truncate|line-clamp/)
+  it('who and where: employer · place · type, wrapping, never truncated; with no pay stated the age ends it', () => {
+    expect(who(card()).textContent).toMatch(/^Nord Anglia Education · Hanoi · Part-time · .+$/)
+    expect(foot(card())).toBeNull()
+    cleanup()
+    const c = card({ price: 80_000_000 })
+    expect(who(c).textContent).toBe('Nord Anglia Education · Hanoi · Part-time')
+    expect(foot(c)!.querySelector('time')).not.toBeNull()
+    expect(who(c).className).not.toMatch(/truncate|line-clamp/)
+    expect(cls(who(c))).toContain('lg:hidden')
   })
 })
 
@@ -138,105 +143,101 @@ describe('the employer tile', () => {
   })
 })
 
-describe('the slot', () => {
-  it('a linked job with no figure: the employer, plain body ink', () => {
-    const s = slot(card())!
-    expect(s.textContent).toBe('Nord Anglia Education')
-    expect(s.querySelector('[data-price]')).toBeNull()
-    expect(s.firstElementChild!.className.split(' ')).toEqual(expect.arrayContaining(['text-t-card', 'text-body']))
-  })
-
-  it('a stated pay: a filled tag, bold, after the employer — which then leaves the title', () => {
+describe('the pay', () => {
+  // Lap 2 (25 Dec 2026): it stood beside a short employer and under a long one, so no eye could run down it.
+  it('a stated pay opens the foot in bold ink, no tag; the employer leaves the title', () => {
     const c = card({ price: 80_000_000 })
-    const tag = slot(c)!.querySelector('[data-price]')!.parentElement!
-    expect(tag.className.split(' ')).toEqual(expect.arrayContaining(['rounded-lg', 'bg-muted', 'px-2.5', 'py-1']))
-    expect(tag.firstElementChild!.className).toContain('font-bold')
-    expect(slot(c)!.textContent!.startsWith('Nord Anglia Education')).toBe(true)
+    const pay = foot(c)!.firstElementChild!
+    expect(pay.querySelector('[data-price]')!.className).toContain('font-bold')
+    expect(pay.className).not.toMatch(/bg-muted|rounded/)
     expect(c.querySelector('[role="heading"]')!.textContent).toBe('Primary PE Teacher')
   })
 
   // ⛔ owner-approved 2026-12-24, hub question 72: every pay the ad states, in its own terms; the title does not say it twice.
-  it('a pay `price` cannot hold: employer, then the tag; the title loses the parts that repeat it', () => {
+  it('a pay `price` cannot hold; the title loses the parts that repeat it', () => {
     const c = card({ title: 'Secondary Math teacher – Up to VND 650K/hour – Up to VND 650K/hour — Nord Anglia Education', jobPay: { lo: 650_000, per: 'hour', bound: 'max' } })
-    expect(slot(c)!.textContent).toBe('Nord Anglia EducationUp to 650,000 đ / hour')
-    expect(slot(c)!.querySelector('[data-job-pay]')!.parentElement!.className).toContain('bg-muted')
+    expect(foot(c)!.firstElementChild!.textContent).toBe('Up to 650,000 đ / hour')
+    expect(foot(c)!.querySelector('[data-approx-pay="650000-"]')).not.toBeNull()
     expect(c.querySelector('[data-price]')).toBeNull()
     expect(c.querySelector('[role="heading"]')!.textContent).toBe('Secondary Math teacher')
     expect(c.querySelector('a[data-row-link]')!.getAttribute('aria-label')).toContain('650K/hour – Up to')
   })
-  it('an employer\'s own job shows its range too, with no employer line', () => {
+  it('an employer\'s own job shows its range too, with no employer', () => {
     const c = card({ title: 'Preschool English Teacher – 25-28 million VND/month', isPartnerBooking: false, price: 25_000_000, jobPay: { lo: 25e6, hi: 28e6, per: 'month' } })
-    expect(slot(c)!.textContent).toBe('25–28M đ / month')
+    expect(foot(c)!.firstElementChild!.textContent).toBe('25–28M đ / month')
+    expect(who(c).textContent).toBe('Hanoi · Part-time')
     expect(c.querySelector('[role="heading"]')!.textContent).toBe('Preschool English Teacher')
   })
   // Hub question 73: the "By city" buttons' spelling.
   it('names the place in English', () => {
-    expect(card({ city: 'Hồ Chí Minh' }).querySelector('p')!.textContent).toMatch(/^Ho Chi Minh City · /)
+    expect(who(card({ city: 'Hồ Chí Minh', jobEmployer: null })).textContent).toMatch(/^Ho Chi Minh City · /)
     cleanup()
-    expect(card({ district: 'Bình Thạnh', city: 'Hồ Chí Minh' }).querySelector('p')!.textContent).toMatch(/^Binh Thanh · /)
+    expect(who(card({ district: 'Bình Thạnh', city: 'Hồ Chí Minh', jobEmployer: null })).textContent).toMatch(/^Binh Thanh · /)
   })
-
-  it('an employer\'s own job with no figure: <Price>\'s "Negotiable" in the same tag, regular body ink', () => {
-    const s = slot(card({ isPartnerBooking: false }))!
-    const price = s.querySelector('[data-price]')!
+  it('an employer\'s own job with no figure: <Price>\'s "Negotiable" there, regular body ink', () => {
+    const price = foot(card({ isPartnerBooking: false }))!.querySelector('[data-price]')!
     expect(price.textContent).toBe('Negotiable')
-    expect(price.className.split(' ')).toEqual(expect.arrayContaining(['font-normal', 'text-body']))
-    expect(price.parentElement!.className).toContain('bg-muted')
+    expect(cls(price)).toEqual(expect.arrayContaining(['font-normal', 'text-body']))
   })
-
-  it('⛔ a linked job with neither pay nor employer prints no slot at all', () => {
-    expect(slot(card({ jobEmployer: null }))).toBeNull()
+  it('⛔ a linked job that states no pay prints none, and no words about it', () => {
+    const c = card({ jobEmployer: null })
+    expect(foot(c)).toBeNull()
+    expect(c.querySelector('[data-price], [data-job-pay]')).toBeNull()
   })
-
-  it('"Urgent hiring" in words beside its bolt, after the slot\'s first item', () => {
-    const s = slot(card({ urgent: true }))!
-    expect(s.textContent).toBe('Nord Anglia EducationUrgent hiring')
+  it('"Urgent hiring" in words beside its bolt', () => {
+    const s = part(card({ urgent: true }), 'chips')!
+    expect(s.textContent).toBe('Urgent hiring')
     expect(s.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true')
-    // …and with no employer either, the flag alone still draws the line.
-    expect(slot(card({ urgent: true, jobEmployer: null }))!.textContent).toBe('Urgent hiring')
   })
 })
 
 // ⛔ owner-approved 2026-12-25, hub question 81: from lg a job is a row of fixed columns; the title says nothing twice.
 describe('the row, from lg', () => {
-  it('the pay, the place and the heart each keep their column; the chips stay under the employer; the chat is the job page\'s', () => {
-    const c = card({ price: 80_000_000, urgent: true, isPartnerBooking: false })
-    const has = (el: Element, ...cls: string[]) => expect(el.className.split(' ')).toEqual(expect.arrayContaining(cls))
+  it('the pay, the place and the heart each keep their column; the chips stay under the employer', () => {
+    const c = card({ price: 80_000_000, urgent: true })
+    const has = (el: Element, ...want: string[]) => expect(cls(el)).toEqual(expect.arrayContaining(want))
     has(root(c), 'lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem]', 'lg:border-0')
-    has(slot(c)!, 'lg:contents')
-    has(slot(c)!.querySelector('[data-price]')!.parentElement!, 'lg:col-start-2', 'lg:row-span-3')
-    has(c.querySelector('p')!, 'lg:col-start-3', 'lg:row-span-3')
+    has(foot(c)!, 'lg:contents')
+    has(foot(c)!.firstElementChild!, 'lg:col-start-2', 'lg:row-span-3')
+    has(foot(c)!.querySelector('time')!, 'lg:hidden')
+    has(part(c, 'where')!, 'hidden', 'lg:block', 'lg:col-start-3', 'lg:row-span-3', 'lg:-my-2')
+    has(part(c, 'employer')!, 'hidden', 'lg:block', 'lg:col-start-1', 'lg:row-start-2')
     has(c.querySelector('[data-heart]')!, 'lg:col-start-4', 'lg:row-span-3')
-    has(c.querySelector('[aria-label="Chat with seller"]')!, 'lg:hidden')
-    expect(slot(c)!.lastElementChild!.textContent).toBe('Urgent hiring')
-    has(slot(c)!.lastElementChild!, 'contents', 'lg:col-start-1', 'lg:row-start-3')
+    has(part(c, 'chips')!, 'row-start-3', 'lg:col-start-1')
+  })
+  it('the place leads its column, its age and type under it, "Part-time" never broken', () => {
+    const [place, rest] = part(card(), 'where')!.children
+    expect(place.textContent).toBe('Hanoi')
+    expect(cls(place)).toEqual(expect.arrayContaining(['block', 'text-body']))
+    expect(rest.textContent).toMatch(/^.+ · Part-time$/)
+    expect(cls(rest.lastElementChild!)).toContain('whitespace-nowrap')
   })
   it('no chips, no empty box for them', () => {
-    expect(slot(card())!.children).toHaveLength(1)
+    expect(part(card(), 'chips')).toBeNull()
   })
 })
 
 describe('hideEmployerNamed — a job page\'s own rail', () => {
   it('hides only a card whose employer is the page\'s (case, spacing and Unicode form aside)', () => {
-    expect(slot(card({}, { hideEmployerNamed: '  nord   ANGLIA education ' }))).toBeNull()
-    expect(slot(card({}, { hideEmployerNamed: 'CareerLink.vn' }))!.textContent).toBe('Nord Anglia Education')
+    const own = card({}, { hideEmployerNamed: '  nord   ANGLIA education ' })
+    expect(who(own).textContent).toMatch(/^Hanoi · /)
+    expect(part(own, 'employer')).toBeNull()
+    cleanup()
+    expect(who(card({}, { hideEmployerNamed: 'CareerLink.vn' })).textContent).toMatch(/^Nord Anglia Education · /)
   })
   it('keeps the pay and the urgent flag', () => {
-    expect(slot(card({ urgent: true }, { hideEmployerNamed: 'Nord Anglia Education' }))!.textContent).toBe('Urgent hiring')
-    expect(slot(card({ price: 600_000 }, { hideEmployerNamed: 'Nord Anglia Education' }))!.querySelector('[data-price]')).not.toBeNull()
+    expect(part(card({ urgent: true }, { hideEmployerNamed: 'Nord Anglia Education' }), 'chips')!.textContent).toBe('Urgent hiring')
+    expect(foot(card({ price: 600_000 }, { hideEmployerNamed: 'Nord Anglia Education' }))!.querySelector('[data-price]')).not.toBeNull()
   })
 })
 
 describe('the actions', () => {
-  it('no chat on a linked job: there is nobody to message', () => {
-    expect(card().querySelector('[aria-label="Chat with seller"]')).toBeNull()
-    expect(card({ isPartnerBooking: false }).querySelector('[aria-label="Chat with seller"]')).not.toBeNull()
+  it('no chat on any card: messaging an employer starts on the job\'s own page', () => {
+    expect(card().querySelectorAll('button')).toHaveLength(1)
+    expect(card({ isPartnerBooking: false }).querySelectorAll('button')).toHaveLength(1)
   })
-  it('the heart and the chat are 44px boxes above the card\'s link', () => {
-    const c = card({ isPartnerBooking: false })
-    for (const el of [c.querySelector('[data-heart]')!, c.querySelector('[aria-label="Chat with seller"]')!]) {
-      expect(el.className.split(' ')).toEqual(expect.arrayContaining(['relative', 'z-[2]', 'size-11']))
-    }
+  it('the heart is a 44px box above the card\'s link', () => {
+    expect(cls(card().querySelector('[data-heart]')!)).toEqual(expect.arrayContaining(['relative', 'z-[2]', 'size-11']))
   })
   it('a tap opens the listing once and holds the press until the next screen (useRowPress)', () => {
     const onOpen = vi.fn()

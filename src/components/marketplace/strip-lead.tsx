@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { IconButton } from '@/components/ui/icon-button'
 import { ChevronLeft, ChevronRight } from '@/components/ui/icons'
 import { PILL_BOX, PILL_REST } from '@/components/ui/chip-style'
@@ -30,6 +30,11 @@ export function StripLead({ of, children }: { of: 'rentals' | 'teachers'; childr
   )
 }
 
+/** The hairline between two kinds of choice in one row (a place, then a price): lap 2, 25 Dec 2026. */
+export function StripRule() {
+  return <span aria-hidden data-strip-rule="" className="h-5 w-px shrink-0 bg-line-strong" />
+}
+
 /** The first choices of a school: where, then what. Values are the teachers filter's own (taxonomy.ts `workIn`, `subject`). */
 const TEACHER_CHOICES = [
   { attr: 'workIn', value: 'ho-chi-minh-city', label: 'Ho Chi Minh City', labelVi: 'TP. Hồ Chí Minh' },
@@ -43,9 +48,10 @@ const TEACHER_CHOICES = [
 /** /c/teachers' quick choices: links into the explorer with that one filter on. nofollow and no prefetch, as category-filters-link.tsx. */
 export function TeacherChoiceLinks() {
   const { tr, lang } = useLanguage()
-  return TEACHER_CHOICES.map((c) => (
+  return TEACHER_CHOICES.map((c, i) => (
+    <Fragment key={c.value}>
+    {i > 0 && c.attr !== TEACHER_CHOICES[i - 1].attr && <StripRule />}
     <Link
-      key={c.value}
       href={localizedHref(`/?${new URLSearchParams({ category: 'teachers', [`attr_${c.attr}`]: c.value }).toString()}`, lang)}
       rel="nofollow"
       prefetch={false}
@@ -54,5 +60,6 @@ export function TeacherChoiceLinks() {
     >
       {tr(c.label, c.labelVi)}
     </Link>
+    </Fragment>
   ))
 }

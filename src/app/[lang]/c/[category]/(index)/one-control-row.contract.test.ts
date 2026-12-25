@@ -139,7 +139,7 @@ describe('the page: the phone heading line, the gates, the strip', () => {
     expect(page).toContain('{districts.length > 0 && !rentalsAreas && (')
     // The same links, all of them, in the strip from sm: the cities, the prices, then the districts.
     const lead = page.slice(at(page, 'deskLead={'), at(page, 'stayStrip={rentalsAreas || isTeachers}'))
-    expect(lead).toMatch(/<CategoryMapChip [^>]*className=\{STRIP_CHIP\} \/>\s*\{districts\.slice\(0, cityChips\.length\)\.map\(placeChip\)\}\s*\{homes && <RentalPriceLinks query=\{homesQuery\} \/>\}\s*\{districts\.slice\(cityChips\.length\)\.map\(placeChip\)\}/)
+    expect(lead).toMatch(/<CategoryMapChip [^>]*className=\{STRIP_CHIP\} \/>\s*\{districts\.slice\(0, cityChips\.length\)\.map\(placeChip\)\}\s*\{homes && <><StripRule \/><RentalPriceLinks query=\{homesQuery\} \/><\/>\}\s*\{districts\.length > cityChips\.length && <StripRule \/>\}\s*\{districts\.slice\(cityChips\.length\)\.map\(placeChip\)\}/)
     expect(page).toContain(
       // …and on /c/jobs over a grid (owner-approved 2026-11-14, cook r06 jobs: its heading line opens the list on a phone), and on
       // every goods category (owner-approved 2026-11-14, cook r06 goods: the wrapping H1 opens the list there).

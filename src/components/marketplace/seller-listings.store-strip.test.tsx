@@ -66,7 +66,7 @@ describe('SellerListings strip="filled" — the path storefront\'s strip, as /s/
     expect(cards.props.length).toBeGreaterThan(0)
     expect(cards.props.every((p) => p.look === undefined && p.ownShop === true)).toBe(true)
     const grid = [...container.querySelectorAll('div')].find((d) => d.className.startsWith(LISTING_GRID))!
-    expect(tokens(grid)).not.toContain('max-sm:gap-y-10')
+    expect(tokens(grid)).not.toContain('max-sm:gap-y-6')
   })
 
   it('without it, as before: the ⇅ beside "Newest", the white pill, the rule', () => {

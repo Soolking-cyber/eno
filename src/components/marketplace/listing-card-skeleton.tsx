@@ -50,8 +50,8 @@ export const SAVED_SKELETON_COUNT = 8
  *
  *  ⛔ `look="goods"` — THE GOODS PHONE CARD'S PLACEHOLDER (owner-approved 2026-11-14, cook r06 goods; <ListingCard look="goods">).
  *  Below `sm` the body is the card's GOODS_BODY in the card's order since build 8 (owner-approved 2026-11-15, cook r08 goods:
- *  the card ends on its price): 10px under the photo, the 20px title, the info line under its 2px, then the price bar 22px
- *  inside the 28px price row 6px lower (9px above the bar, 3px under it) — 10 + 20 + 2 + 18 + 6 + 28 = 84px (card-text.ts
+ *  the card ends on its price): 10px under the photo, the title's 20px bar and the 20px its second line reserves, the info line under its 2px, then the price bar 22px
+ *  inside the 28px price row 6px lower (9px above the bar, 3px under it) — 10 + 40 + 2 + 18 + 6 + 28 = 104px (card-text.ts
  *  GOODS_LINE_PX; 76 in r06/r07). The price bar is drawn in both places, like the card's row, a class picking one per width.
  *  From `sm` it is the plain skeleton. A teacher or wide cell ignores it. */
 // ⚡ Memoized (phone home, 2026-11-25): pure, and its props are constant or stable, so the explorer's post-hydration re-render no longer redraws it.
@@ -95,7 +95,7 @@ function skeletonCard({ className, teacher = false, wide = false, look }: Skelet
             {/* The goods card's price is LAST below sm (build 8): this bar is the shell's, from sm only; the phone's is after the meta. */}
             {wide ? bar("h-[22px] w-1/2 max-sm:my-0.75") : goods ? bar("h-[22px] w-1/2 max-sm:hidden") : bar("h-[22px] w-1/2")}
             {/* TITLE — `truncate` `text-t-card`: one 20px line (the wide card's 24px body line below `sm`). */}
-            {bar(wide ? 'h-5 w-4/5 max-sm:h-6' : 'h-5 w-4/5')}
+            {bar(wide ? 'h-5 w-4/5 max-sm:h-6' : goods ? 'h-5 w-4/5 max-sm:mb-5' : 'h-5 w-4/5')}
           </>
         )}
         {/* PROOF — a teacher cell only: the card's one fixed 14/20 slot (TEACHER_PROOF, or its empty reserve in the same place). */}

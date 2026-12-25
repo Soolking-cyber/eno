@@ -14,6 +14,12 @@ describe("a seller's marks", () => {
     expect(words('▪️▪️ FOR RENT ▪️▪️')).toEqual([['FOR RENT']])
     expect(words('Size 3 ▪ 4')).toEqual(['Size 3 ▪ 4'])
   })
+  it('flowers, smiles and hearts after the last word go; anything else there stays', () => {
+    expect(words('2 bathrooms☺️💗')).toEqual(['2 bathrooms'])
+    expect(words('- Tower B🌿')).toEqual([['Tower B']])
+    expect(words('**Tower B 💗**')).toEqual(['**Tower B**'])
+    for (const t of ['No pets 🚫', 'We ❤️‍🔥', 'Made with ❤️', 'Colours: red ❤️ blue 💙', 'Rating: 😍', 'Dogs 🐶', 'Hot 🔥']) expect(words(t), t).toEqual([t])
+  })
   it('lines opened by ornaments stay separate lines', () => {
     expect(words('✨ Two bedrooms\n✨ New\n🌸 Thao Dien')).toEqual([['Two bedrooms', 'New', 'Thao Dien']])
   })

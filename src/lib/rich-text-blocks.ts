@@ -109,6 +109,8 @@ const RULE_LINE = /^[-–—_=~*•·.…\s]{3,}$/u
 const SQUARE = '[▪▫◻◼◽◾🔹🔸🔷🔶]\\uFE0F?'
 /** Pure ornament, dropped only where it OPENS a line of words ("5🌟", "Spice 🔥🔥" are words). */
 const ORNAMENT = '[✨💫🎉🎊💥🌸🌺🌼🌷💐]\\uFE0F?'
+/** …and flowers, smiles and pink hearts that END a line after its last word: "2 bathrooms☺️💗". ⛔ Never ❤️ or a coloured heart: "Made with ❤️". */
+const TAIL = /([\p{L}\p{N})])\s*(?:(?:🌿|🍀|🌸|🌺|🌼|🌷|💐|✨|💫|☺|😊|😌|🥰|😍|💕|💖|💗|💓|💞)\uFE0F?\s*)+(\*\*)?$/u
 const LEAD = `(?:${SQUARE}|${ORNAMENT})`
 const LED = new RegExp(`^(\\s*(?:#{1,6}\\s+|[*\\-•]\\s+)?(?:\\*\\*)?)\\s*(?:${LEAD}\\s*)+(?=\\S)`, 'u')
 const SQUARES = new RegExp(`\\s*(?:${SQUARE}\\s*)+`, 'gu')
@@ -126,8 +128,9 @@ function plainMarks(lines: string[]): string[] {
   // "Area 70 m² ▪ 2 bedrooms ▪ Gym": two or more squares in a line are its bullets.
   // Squares AROUND a heading, a list item or a bold line only frame it: the closing ones go, the line stays whole.
   const split = lines.flatMap((l) => FRAMED.test(l) ? [l.replace(CLOSING, '$1')] : (l.match(SQUARES)?.length ?? 0) > 1 ? l.replace(SQUARES, '\n▪ ').split('\n').filter((x) => !/^\s*▪?\s*$/u.test(x)) : [l])
-  const led = split.map((l) => LED.test(l) && /\p{L}/u.test(l))
-  return split.map((l, i) => {
+  const ended = split.map((l) => l.replace(TAIL, '$1$2'))
+  const led = ended.map((l) => LED.test(l) && /\p{L}/u.test(l))
+  return ended.map((l, i) => {
     if (!led[i]) return l
     const [, open] = l.match(LED)!
     // Lines led by a mark, one after another, are a list: without their marks they would run together as one paragraph.

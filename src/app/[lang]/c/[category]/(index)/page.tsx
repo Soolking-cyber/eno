@@ -16,7 +16,7 @@ import { loadCategory } from '../load-category'
 import { loadDistrictChips, loadRentalCityChips, loadJobCities, loadLinkedCount, loadRentalsFacts, loadRentalsHeadline, loadTeacherLinks, loadTeachingJobsCount, TEACHING_JOBS } from '../category-data'
 import { AreaChipsRow } from './area-chips-row'
 import { CategoryMapChip } from './category-map-chip'
-import { StripLead, TeacherChoiceLinks } from '@/components/marketplace/strip-lead'
+import { StripLead, TeacherChoiceLinks, StripRule } from '@/components/marketplace/strip-lead'
 import { byAreaChips, categoryMetadata, withCategoryFacts, categoryLead, crumbNames, linkedTier, pageLang, rentalsMetadata } from '../category-copy'
 import { CategoryGuides, OtherRentalsLink, PlaceName, RentalsDistricts, RentalsPhoneHeading } from '../category-text'
 import { CategoryFiltersLink } from '../category-filters-link'
@@ -739,7 +739,8 @@ export default async function CategoryPage({ params }: Props) {
                   <StripLead of="rentals">
                     <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} className={STRIP_CHIP} />
                     {districts.slice(0, cityChips.length).map(placeChip)}
-                    {homes && <RentalPriceLinks query={homesQuery} />}
+                    {homes && <><StripRule /><RentalPriceLinks query={homesQuery} /></>}
+                    {districts.length > cityChips.length && <StripRule />}
                     {districts.slice(cityChips.length).map(placeChip)}
                   </StripLead>
                 )

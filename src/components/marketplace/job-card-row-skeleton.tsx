@@ -8,10 +8,10 @@ import { Skeleton } from '@/components/ui/skeleton'
  * Geometry, from the card's classes (change both or neither): a 1px line-strong border, 16px corners, py-4 (16 + 16) around
  *   · the role, text-t-h3 on a 24px line: TWO lines reserved (48px) — at 17px in a ~290px column most roles wrap once
  *     ("Associate Lecturer/Lecturer, Computing Technologies (hourly)"); the common card is the one a CLS budget sees;
- *   · the slot line, mt-1: a pay tag's 28px box (py-1 around a 20px line), the tallest thing it holds;
- *   · the meta line, mt-1.5: text-t-meta on an 18px line.
+ *   · the employer and place, mt-1: text-t-card on a 20px line;
+ *   · the pay and the age, mt-2: text-t-card on a 20px line.
  *   · from md the employer's 48px tile stands left of them, in 80px of left padding (it sets no height).
- * → 16 + 48 + 4 + 28 + 6 + 18 + 16 + 2 (border) = 138px. The action column (44px boxes pulled into the lines' height) sets nothing.
+ * → 16 + 48 + 4 + 20 + 8 + 20 + 16 + 2 (border) = 134px. The heart (a 44px box pulled into the role's line) sets nothing.
  * From lg the same bones are a row of the list (hub question 81): the 76px floor most rows stand at, the pay in the second column, the
  * place in the third.
  */
@@ -25,10 +25,10 @@ export function JobCardRowSkeleton() {
         <div className="flex h-6 items-center"><Skeleton className="h-4 w-11/12" /></div>
         <div className="flex h-6 items-center"><Skeleton className="h-4 w-3/5" /></div>
       </div>
-      {/* the slot line — a 28px tag */}
-      <Skeleton className="mt-1 h-7 w-2/5 lg:mt-0 lg:w-3/4" />
-      {/* the meta line — 18px */}
-      <div className="mt-1.5 lg:mt-0 flex h-4.5 items-center"><Skeleton className="h-3 w-1/2" /></div>
+      {/* the employer and place — 20px */}
+      <div className="mt-1 flex h-5 items-center lg:mt-0"><Skeleton className="h-3.5 w-3/5 lg:w-3/4" /></div>
+      {/* the pay — 20px */}
+      <div className="mt-2 flex h-5 items-center lg:mt-0"><Skeleton className="h-3.5 w-1/2" /></div>
     </div>
   )
 }

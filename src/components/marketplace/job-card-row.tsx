@@ -1,19 +1,14 @@
 'use client'
 
 import { memo, type CSSProperties } from 'react'
-import { useRouter } from 'next/navigation'
-import { Briefcase, MessageCircle, Zap } from '@/components/ui/icons'
+import { Briefcase, Zap } from '@/components/ui/icons'
 import { Badge as UiBadge } from '@/components/ui/badge'
-import { IconButton } from '@/components/ui/icon-button'
 import { Tr, useLanguage } from '@/context/language-context'
-import { useAuth } from '@/context/auth-context'
 import { useRowPress } from '@/hooks/use-row-press'
 import { cardJobType, cardTitle, rowTitle } from '@/lib/card-title'
 import { jobPlaceEn } from '@/lib/city-short'
 import { jobPayText, type JobPayLabel } from '@/lib/job-pay-label'
 import { priceUnitSuffix } from '@/lib/price-unit'
-import { quickActionSignIn, stashQuickCompose } from '@/lib/quick-contact'
-import { openerVoice, quickChatOpener } from '@/lib/teachers/first-message'
 import { cardCompactAbove, dropPercent } from '@/lib/vnd'
 import { isModifiedClick } from '@/lib/plain-click'
 import { cn } from '@/lib/utils'
@@ -62,8 +57,8 @@ function EmployerTile({ name }: { name: string | null | undefined }) {
   )
 }
 
-/** The tag a stated pay (or an employer's own "Negotiable") sits in: the field fill, 8px corners — the job page's Details tags. */
-const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1 text-sm leading-5 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:-my-0.5 lg:self-center lg:justify-self-start'
+/** A stated pay (or an employer's own "Negotiable"): the card's foot in bold ink below lg, the list's second column from lg. */
+const PAY_LINE = 'min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-center lg:justify-self-start'
 
 /**
  * ⛔ A JOB IS ONE CARD (owner-approved 2026-11-14, cook r06 jobs — /c/jobs below sm and the two rails under a job page on a phone;
@@ -95,13 +90,15 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1 text-sm leading-5 lg:col-start-
  * ⛔ ONE LIST FROM lg SINCE 2026-12-25 (owner-approved, hub question 81; three of three blind judges, 6.96 → 8.02: two columns made the eye
  * zigzag and put each pay at another height): one bordered list (JOB_CARD_GRID), each job a row of fixed columns — the role over its
  * employer · the pay · the place and age · the heart. The slot line dissolves there (`lg:contents`) so its pay gets a column; its chips
- * stay under the employer. ⚠️ The heart and the tag keep negative margins: taller than the role's line, they would stretch the empty
+ * stay under the employer. ⚠️ The heart and the place keep negative margins: taller than the role's line, they would stretch the empty
  * rows they span and push a lone role off centre. No chat in a row: it is on the job's own page. Below lg nothing changed.
+ * ⛔ BELOW lg SINCE LAP 2 (25 Dec 2026): employer, place and type on one line under the role; the pay in bold ink at the foot, always at
+ * the card's left edge, its ≈$ beside it, the age at the right end (with no pay stated the age ends the first line, and there is no foot). The grey tag is gone, and so is the chat (one card in many had it,
+ * unexplained): messaging an employer starts on the job's own page, at every width.
  * ⚠️ job-card-row-skeleton.tsx carries this card's box and line heights: change both or neither.
  */
 export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefetch, clockInHtml = false, hideEmployerNamed }: JobCardRowProps) {
   const { lang, tr } = useLanguage()
-  const router = useRouter()
   const displayTitle = useLocalized(l.title, l.titleVi, l.titleI18n, 'title', mayHaveSavedRow(l.postedAt, l.sellerId))
   const stored = l.district || l.city || ''
   // The "By city" buttons' own spelling (hub question 73); a Vietnamese reader keeps the Vietnamese name.
@@ -121,17 +118,8 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
   const slot: 'pay' | 'words' | null = payStated ? 'pay' : linkedJob ? null : 'words'
   const drop = l.prevPrice != null ? dropPercent(l.prevPrice, l.price) : null
   const chips = l.urgent || !!drop || l.isSponsored || l.seller.officialPartner
-  const slotLine = showEmployer || slot !== null || chips
-  const { user, loading: authLoading, openSignIn, accountType } = useAuth()
-  const quickChat = () => {
-    const opts = { body: quickChatOpener(l.listingType, tr, openerVoice(accountType)) }
-    // A guest's quick action is remembered and finished on the listing's page after sign-in (UX3 J5).
-    if (!user) { if (!authLoading) openSignIn({ listingTitle: displayTitle, listingImage: l.images[0] ?? null, ...quickActionSignIn(l, opts) }); return }
-    if (stashQuickCompose(l, opts)) router.push('/messages/pending')
-    else router.push(`/listings/${l.id}#contact`)
-  }
   const { pending, open } = useRowPress(() => onOpen(l))
-  const priceProps = { native: true, price: l.price, currency: l.currency, priceUnit: l.priceUnit, listingType: l.listingType, linked: l.isPartnerBooking, compact: true, compactAbove: cardCompactAbove(l), dual: 'sm' as const, unit: (priceUnitSuffix(l.priceUnit) ? true : 'sm') as true | 'sm', cardWords: true }
+  const priceProps = { native: true, price: l.price, currency: l.currency, priceUnit: l.priceUnit, listingType: l.listingType, linked: l.isPartnerBooking, compact: true, compactAbove: cardCompactAbove(l), dual: true, unit: (priceUnitSuffix(l.priceUnit) ? true : 'sm') as true | 'sm', cardWords: true }
 
   return (
     <div
@@ -161,15 +149,17 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
           a "duplicate headline". Same look, same reading order. */}
       <div role="heading" aria-level={3} className="col-start-1 row-start-1 min-w-0 text-t-h3 text-foreground [overflow-wrap:anywhere] group-hover:underline">{lineTitle}</div>
       <FavoriteHeart id={l.id} className="relative z-[2] col-start-2 row-start-1 -my-2.5 size-11 lg:col-start-4 lg:row-span-3 lg:self-center" />
-      {slotLine && (
-        <div className="col-span-2 row-start-2 mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pr-3 lg:contents">
-          {showEmployer && <span className="min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:col-start-1 lg:row-start-2">{employer}</span>}
-          {/* The figure in the cards' form (batch 94: "80M đ / month", "8,5 triệu / tháng"); its unit always (a rate). It may wrap
-              inside its tag (at <Price>'s own break), never clip. */}
-          {slot === 'pay' && <span className={PAY_TAG}>{l.jobPay ? <span data-job-pay="" className="text-sm leading-5 font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}{!l.jobPay.usd && <ApproxPay lo={l.jobPay.lo} hi={l.jobPay.hi} className="ml-1.5 text-t-meta font-medium text-muted-foreground max-xl:hidden" />}</span> : <Price {...priceProps} className="text-sm leading-5 font-bold" />}</span>}
-          {slot === 'words' && <span className={PAY_TAG}><Price {...priceProps} className="text-sm leading-5 font-normal text-body" /></span>}
-          {chips && (
-          <span className="contents lg:col-start-1 lg:row-start-3 lg:mt-1 lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
+      {/* Below lg (lap 2, 25 Dec 2026): who and where on one line that wraps, then the pay and the age at the foot, so every pay starts at
+          the same edge of its card — it stood beside a short employer and under a long one. */}
+      <p data-job-who="" className="col-start-1 row-start-2 mt-1 min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:hidden">
+        {showEmployer ? employer : null}
+        {place ? <>{showEmployer ? ' · ' : null}<Tr text={place} /></> : null}
+        {jobTypeText ? <>{showEmployer || place ? ' · ' : null}{jobTypeText}</> : null}
+        {slot === null ? <>{showEmployer || place || jobTypeText ? ' · ' : null}<PostedAgo iso={l.postedAt} inHtml={clockInHtml} markFresh className="whitespace-nowrap text-t-meta text-muted-foreground data-fresh:font-bold data-fresh:text-foreground" /></> : null}
+      </p>
+      {showEmployer && <span data-job-employer="" className="hidden min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:col-start-1 lg:row-start-2 lg:block">{employer}</span>}
+      {chips && (
+        <div data-job-chips="" className="col-span-2 row-start-3 mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pr-3 lg:col-span-1 lg:col-start-1">
           {l.urgent && (
             <span className="inline-flex items-center gap-0.5 text-t-meta font-bold text-foreground">
               <Zap aria-hidden className="size-3.5 shrink-0 fill-current" />
@@ -185,26 +175,23 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
               ? <span className="sr-only">{tr('Official partner', 'Đối tác chính thức')}</span>
               : <PartnerBadge asLink={false} className="shrink-0" /> /* ⛔ never a link inside a card (partner-badge.tsx) */
           ) : null}
-          </span>
-          )}
         </div>
       )}
-      <p className="col-start-1 row-start-3 mt-1.5 min-w-0 text-t-meta text-muted-foreground [overflow-wrap:anywhere] lg:col-start-3 lg:row-start-1 lg:row-span-3 lg:mt-0 lg:self-center">
-        {place ? <><Tr text={place} />{' · '}</> : null}
-        <PostedAgo iso={l.postedAt} inHtml={clockInHtml} markFresh className="data-fresh:font-bold data-fresh:text-foreground" />
-        {jobTypeText ? <>{' · '}{jobTypeText}</> : null}
+      {slot !== null && <div data-job-foot="" className="col-span-2 row-start-4 mt-2 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 pr-3 lg:contents">
+        {/* The figure in the cards' form (batch 94: "80M đ / month", "8,5 triệu / tháng"); its unit always (a rate). It may wrap
+            at <Price>'s own break, never clip. */}
+        {slot === 'pay' && <span className={PAY_LINE}>{l.jobPay ? <span data-job-pay="" className="text-t-card font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}{!l.jobPay.usd && <ApproxPay lo={l.jobPay.lo} hi={l.jobPay.hi} className="ml-1.5 text-t-meta font-medium text-muted-foreground lg:max-xl:hidden" />}</span> : <Price {...priceProps} className="text-t-card font-bold" />}</span>}
+        {slot === 'words' && <span className={PAY_LINE}><Price {...priceProps} className="text-t-card font-normal text-body" /></span>}
+        <PostedAgo iso={l.postedAt} inHtml={clockInHtml} markFresh className="ml-auto shrink-0 whitespace-nowrap text-t-meta text-muted-foreground data-fresh:font-bold data-fresh:text-foreground lg:hidden" />
+      </div>}
+      {/* From lg the place leads its column in body ink, its age and type under it. */}
+      <p data-job-where="" className="hidden min-w-0 lg:col-start-3 lg:row-start-1 lg:row-span-3 lg:-my-2 lg:block lg:self-center">
+        {place ? <span className="block text-t-card text-body [overflow-wrap:anywhere]"><Tr text={place} /></span> : null}
+        <span className="block text-t-meta text-muted-foreground">
+          <PostedAgo iso={l.postedAt} inHtml={clockInHtml} markFresh className="data-fresh:font-bold data-fresh:text-foreground" />
+          {jobTypeText ? <>{' · '}<span className="whitespace-nowrap">{jobTypeText}</span></> : null}
+        </span>
       </p>
-      {/* A reference listing has nobody to message (see /api/conversations): a linked job draws no chat. */}
-      {!l.isPartnerBooking && (
-        <IconButton
-          size="md"
-          aria-label={tr('Chat with seller', 'Nhắn tin với người bán')}
-          onClick={(e) => { e.stopPropagation(); quickChat() }}
-          className="press relative z-[2] col-start-2 row-start-3 -my-3 size-11 text-foreground lg:hidden"
-        >
-          <MessageCircle className="h-5 w-5" />
-        </IconButton>
-      )}
     </div>
   )
 })

@@ -176,27 +176,28 @@ export const WIDE_LINE_PX = { top: 12, row: 28, title: 24, meta: 20, gap: 2 } as
  *          6 + 28), pushed to the card's foot (`mt-auto`). A per-unit, salary or word price keeps `text-t-price` 17/22 in the
  *          same row, so a mixed row stays level. The ≈ $ (13 muted, 4px after the figure) and the struck was-price are the
  *          shell's.
- * One-line body: 10 + 20 + 2 + 18 + 6 + 28 = 84px (76 until build 8): the card grows 8px, never shrinks (owner, 2026-11-14:
+ * The body: 10 + 40 + 2 + 18 + 6 + 28 = 104px (84 with a one-line title, 76 until build 8): the card grows, never shrinks (owner, 2026-11-14:
  * "dont make it smaller"), the photo's square and size untouched. The skeleton reserves the same total. A drop card whose struck
  * price wraps grows, as it does on the shell card.
  */
-export const GOODS_BODY = 'max-sm:gap-0'
+export const GOODS_BODY = 'max-sm:gap-0 max-sm:min-h-26'
 /**
  * A NON-goods card in a goods grid (a no-category search: `look="goods"` reaches every card, the goods body only goods ones):
- * its body reserves the goods body's 84px below sm. The grid's placeholders are goods skeletons, so a row of two rental or job
+ * its body reserves the goods body's 104px below sm. The grid's placeholders are goods skeletons, so a row of two rental or job
  * cards would otherwise land 8px shorter than its placeholder and move everything under it when the answer paints (review).
  */
-export const GOODS_CELL_FLOOR = 'max-sm:min-h-21'
-/** The goods card's title below sm: the shell's line in ink (the note above). */
-export const GOODS_CARD_TITLE = 'max-sm:text-foreground'
+export const GOODS_CELL_FLOOR = 'max-sm:min-h-26'
+/** The goods card's title below sm: the shell's line in ink (the note above), on up to TWO lines; the body
+ *  reserves both (GOODS_BODY), a short title's spare line above the price, so every price in a row stays level (lap 2, 25 Dec 2026: one line cut "iPhone 13 Pro Max 12…" inside its storage size). */
+export const GOODS_CARD_TITLE = 'max-sm:text-foreground max-sm:line-clamp-2 max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere]'
 /** The goods card's info line below sm: right under the title — the price row takes the free space instead (`mt-auto`). */
 export const GOODS_CARD_META = 'max-sm:mt-0'
 /** The phone's copy of the price row (`sm:hidden` on the card): at the foot, 6px under the info line, its own box 28px at least. */
 export const GOODS_PRICE_ROW = 'mt-auto min-h-8.5 pt-1.5'
 /** A goods card's SALE price below sm (the note above): <Price className> on top of CARD_PRICE. */
 export const GOODS_SALE_PRICE = 'max-sm:text-t-h2'
-/** The goods phone card's line boxes, in px, in their order: a one-line body is 10 + 20 + 2 + 18 + 6 + 28 = 84px. */
-export const GOODS_LINE_PX = { top: 10, title: 20, metaTop: 2, meta: 18, priceTop: 6, price: 28 } as const
+/** The goods phone card's line boxes, in px, in their order: 10 + 40 (two title lines) + 2 + 18 + 6 + 28 = 104px. */
+export const GOODS_LINE_PX = { top: 10, title: 40, metaTop: 2, meta: 18, priceTop: 6, price: 28 } as const
 
 /**
  * ⛔ A HOME LANE CARD'S TEXT BLOCK ON A PHONE (owner-approved 2026-11-15 (build 7), cook r07 home: "one tight text rhythm on

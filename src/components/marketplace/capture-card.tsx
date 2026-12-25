@@ -55,9 +55,11 @@ import { POSTING_IS_FREE } from '@/lib/site-identity'
  * h3 role, 17/24 — it wraps, never truncates, where a Vietnamese line is long) and "Join free" on ONE line, the bullets out of
  * the box tree. Where the title would get under 96px beside the button (Vietnamese at 320, "Tham gia miễn phí" being 185px) the
  * button takes the next line instead (`flex-wrap`, the title's `min-w-24`) — measured in Open Runde: one row with a two-line title
- * at 360–390 in Vietnamese, one line in English from 320. "Join free" stays the one brand CTA (the grid has no other), sized to its words, 44px tall. The panel sits on
+ * at 360–390 in Vietnamese, one line in English from 320. "Join free" (outlined since lap 2, below) is sized to its words, 44px tall. The panel sits on
  * the page's 12px gutter (`mx-2` inside the grid's 4px bleed — the grid's own padding-back skips it), 12px inside, 16 at its
  * start. The same words, fewer of them. From `sm` the row is exactly as above.
+ * ⛔ THE HOUSE SECONDARY BUTTON AT EVERY WIDTH (lap 2, 25 Dec 2026): the ad's blue "Remove ads" pill stands right under this row since
+ * December, and two solid blue buttons in a row competed with each other and with the listings.
  */
 export function CaptureCard({ jobs = false, tight = false, panel = false }: { jobs?: boolean; tight?: boolean; panel?: boolean }) {
   const { user, loading, openSignIn } = useAuth()
@@ -89,7 +91,7 @@ export function CaptureCard({ jobs = false, tight = false, panel = false }: { jo
           title's line (build 8; full width at 48 in build 7). */}
       <Button
         type="button"
-        variant="cta"
+        variant="outline"
         size="none"
         onPointerDown={preloadSignIn}
         onClick={() => openSignIn()}

@@ -846,7 +846,7 @@ export function SellerListings({
     <>
     {/* /c/teachers on a phone: 24px between a card's last line and the next photo (owner-approved 2026-11-14, cook r04 teachers —
         the name-first body read crowded at 12). The placeholders below keep the same rows. */}
-    <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-10')}>
+    <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-6')}>
       {shown.map((l, i) => (
         // `first-screen-end`: what a category page's first paint waits for (c/[category]/(index)/layout.tsx).
         // `phoneWide`: the wide card and its full-width `sizes`. `priority` does NOT change with it: the first four stay eager at
@@ -933,7 +933,7 @@ export function SellerListings({
             {Array.from({ length: Math.min(pageSize, 8) }).map((_, i) => <JobCardRowSkeleton key={i} />)}
           </div>
         ) : (
-          <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-10')} aria-hidden="true">
+          <div className={cn(phoneWide ? LISTING_GRID_WIDE : LISTING_GRID, teacherCells && 'max-sm:gap-y-6', goods && 'max-sm:gap-y-6')} aria-hidden="true">
             {Array.from({ length: Math.min(pageSize, 8) }).map((_, i) => <ListingCardSkeleton key={i} teacher={teacherCells} wide={phoneWide} look={look} />)}
           </div>
         )

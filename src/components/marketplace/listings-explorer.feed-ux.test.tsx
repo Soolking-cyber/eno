@@ -739,9 +739,9 @@ describe('a directed feed folds its category ladder — on a phone into ONE titl
     expect(toolbar.getAttribute('data-pills')).toBe('filled')
   })
 
-  it('⛔ the goods grid: rows 40px apart once the answer is drawn (build 8, owner-approved 2026-11-15, cook r08 goods; 20 in build 7, 32 in r06); a rentals feed, a desktop and the home keep their own', async () => {
+  it('⛔ the goods grid: rows 24px apart once the answer is drawn (build 8, owner-approved 2026-11-15, cook r08 goods; 20 in build 7, 32 in r06); a rentals feed, a desktop and the home keep their own', async () => {
     mountAt('/?q=phone')
-    await waitFor(() => expect(document.querySelector('.feed-grid')?.className).toContain('max-sm:gap-y-10'))
+    await waitFor(() => expect(document.querySelector('.feed-grid')?.className).toContain('max-sm:gap-y-6'))
     expect(document.querySelector('.feed-grid')!.className).not.toMatch(/max-sm:gap-y-(5|8)\b/)
     // The guest capture row sits on the gutter by its own margin: the grid's padding-back skips the goods panel.
     expect(document.querySelector('.feed-grid')!.className).toContain('max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3')
@@ -749,12 +749,12 @@ describe('a directed feed folds its category ladder — on a phone into ONE titl
     mountAt('/?category=rentals')
     await waitFor(() => expect(cardIds().length).toBeGreaterThan(0))
     await new Promise((r) => setTimeout(r, 50))
-    expect(document.querySelector('.feed-grid')!.className).not.toContain('max-sm:gap-y-10')
+    expect(document.querySelector('.feed-grid')!.className).not.toContain('max-sm:gap-y-6')
     expect((h.facet.props as { order?: string }).order).toBeUndefined()
     cleanup()
     mountAt('/')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
-    expect(document.querySelector('.feed-grid')!.className).not.toContain('max-sm:gap-y-10')
+    expect(document.querySelector('.feed-grid')!.className).not.toContain('max-sm:gap-y-6')
     expect(document.querySelector('.feed-grid')!.className).toContain('max-sm:[&>.col-span-full]:px-3')
     expect(document.querySelector('#explorer-toolbar [data-scope-chip]')).toBeNull()
   })

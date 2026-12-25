@@ -102,10 +102,10 @@ export const RAIL_CARD_W =
  *  (w3c/pointerevents#358). Containment is a real improvement, not a guarantee. */
 /** Shelf `phoneGrid` below sm: the rail's scroller as the feed's two columns (the prop's note). */
 export const PHONE_GRID = 'max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-1 max-sm:gap-y-4 max-sm:overflow-visible max-sm:snap-none max-sm:[&>*]:w-auto max-sm:[&>:last-child:nth-child(odd):not(:first-child)]:hidden'
-/** Shelf `phoneGrid="goods"` below sm (owner-approved 2026-11-14, cook r06 goods): the goods search's grid continued — rows 40px
+/** Shelf `phoneGrid="goods"` below sm (owner-approved 2026-11-14, cook r06 goods): the goods search's grid continued — rows 24px
  *  apart like the results above it (owner-approved 2026-11-15 (build 8), cook r08 goods: the cards end on their price; 20 in
  *  build 7, 32 in r06), and every card drawn (a thin search's "More in …" has no "See all" to hold an odd one). */
-export const GOODS_PHONE_GRID = 'max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-1 max-sm:gap-y-10 max-sm:overflow-visible max-sm:snap-none max-sm:[&>*]:w-auto'
+export const GOODS_PHONE_GRID = 'max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-1 max-sm:gap-y-6 max-sm:overflow-visible max-sm:snap-none max-sm:[&>*]:w-auto'
 export const RAIL_SCROLLER = '-mx-2 flex gap-1 overflow-x-auto overscroll-x-contain scrollbar-none snap-x sm:mx-0 sm:gap-2'
 
 /**
@@ -489,7 +489,7 @@ export function Shelf({
    * not a carousel), and every row full: an odd last card is not drawn ("See all" holds it). The heading takes the
    * redesign's phone section role (LANE_TITLE). From sm it is the rail it always was.
    * ⛔ 'goods' (owner-approved 2026-11-14, cook r06 goods — a thin search's "More in …" / Trending under the goods results): the
-   * same grid with the results' 40px between rows (build 8; 20 in build 7, 32 in r06), every card drawn (GOODS_PHONE_GRID), and no heading icon on a phone ("no
+   * same grid with the results' 24px between rows (40 until lap 2, 25 Dec 2026, when titles took a second line; 20 in build 7, 32 in r06), every card drawn (GOODS_PHONE_GRID), and no heading icon on a phone ("no
    * icons in headings"). It reverses there the rail-as-carousel of the thin-search recovery and its swipe beam (2026-08-27).
    */
   phoneGrid?: boolean | 'goods'

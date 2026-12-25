@@ -550,7 +550,7 @@ export function SortStrip({
           the reservation around FacetBar (listings-explorer.tsx) and FacetBarFallback did not move. */}
       <div
         ref={phoneRowRef}
-        className="flex flex-wrap items-center justify-between gap-x-4 min-[1200px]:flex-nowrap max-sm:-mx-3 max-sm:flex-nowrap max-sm:justify-start max-sm:gap-x-2 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain max-sm:px-3 max-sm:py-1 scrollbar-none"
+        className={cn('flex flex-wrap items-center justify-between gap-x-4 min-[1200px]:flex-nowrap max-sm:-mx-3 max-sm:flex-nowrap max-sm:justify-start max-sm:gap-x-2 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain max-sm:px-3 max-sm:py-1 scrollbar-none', deskScope && 'sm:py-1.5')}
       >
       {/* ⛔ The goods search's view pick opens the row (owner-approved 2026-11-15 (build 7), cook r07 goods — `phoneView`)… */}
       {phoneView}

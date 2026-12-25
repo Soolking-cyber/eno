@@ -22,8 +22,8 @@
  * column of bigger square cards below `sm` (LISTING_GRID_WIDE, below). Every other grid keeps this one, and from `sm` the two
  * are the same string.
  * ⛔ …AND THE GOODS GRIDS' ROWS ON A PHONE (owner-approved 2026-11-15 (build 8), cook r08 goods — StockX's strict grid; it reverses
- * the 12px above there): a goods card ends on its price (listing-card.tsx `look`), so its rows sit 40px apart and no figure reads
- * as the caption of the photo under it — `max-sm:gap-y-10` on this string at each goods grid (listings-explorer.tsx `goodsGrid`,
+ * the 12px above there): a goods card ends on its price (listing-card.tsx `look`), so its rows sit 24px apart (40 until lap 2, 25 Dec 2026) and no figure reads
+ * as the caption of the photo under it — `max-sm:gap-y-6` on this string at each goods grid (listings-explorer.tsx `goodsGrid`,
  * seller-listings.tsx `look`, shelf.tsx GOODS_PHONE_GRID). Columns, bleed and card size are this grid's, unchanged.
  *
  * ⚠️ A PLAIN MODULE, NOT 'use client'. Server components import it too (saved/loading.tsx,

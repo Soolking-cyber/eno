@@ -3,7 +3,7 @@
  * ⛔ A GOODS CATEGORY ON A PHONE (owner-approved 2026-11-14, cook r06 goods: "after this cook round build all best options and
  * deploy"; SellerListings `look="goods"`, (index)/page.tsx `goods`): no rule under the strip (transparent, its 1px kept), the
  * sort pill's words alone at the page's own order, the count muted at the strip's end, 12px from the strip to the grid, and the
- * goods cards in rows 40px apart (build 8; 20 in build 7, 32 in r06). ⛔ Since build 8 (owner-approved 2026-11-15, cook r08
+ * goods cards in rows 24px apart (build 8; 20 in build 7, 32 in r06). ⛔ Since build 8 (owner-approved 2026-11-15, cook r08
  * goods) the strip STAYS PINNED, its pills are FILLED (`data-pills`), and its hairline is back once it is stuck (`data-stuck`).
  * ⛔ Since 2026-11-16 (owner, hub Q15) the filled pills, the hairline only while stuck and the words-alone sort pill are every
  * PINNED strip's (`pinStrip`, the /c pages), with or without the look; a strip that never pins is as before.
@@ -68,11 +68,11 @@ describe('SellerListings look="goods"', () => {
     expect(tokens(note)).not.toContain('text-xs')
   })
 
-  it('⛔ 12px from the strip to the grid; rows 40px apart (build 8, owner-approved 2026-11-15, cook r08 goods; 20 in build 7); every card and placeholder takes the goods look', () => {
+  it('⛔ 12px from the strip to the grid; rows 24px apart (build 8, owner-approved 2026-11-15, cook r08 goods; 20 in build 7); every card and placeholder takes the goods look', () => {
     const { container } = goods()
     const root = container.querySelector('.space-y-4')!
     expect(tokens(root)).toContain('max-sm:space-y-3')
-    expect(tokens(grid(container))).toContain('max-sm:gap-y-10')
+    expect(tokens(grid(container))).toContain('max-sm:gap-y-6')
     expect(tokens(grid(container))).not.toContain('max-sm:gap-y-5')
     expect(drawn()).toHaveLength(10)
     for (const p of drawn()) expect(p.look).toBe('goods')
@@ -80,7 +80,7 @@ describe('SellerListings look="goods"', () => {
 
   it('without the look: the 12px count and the shell cards as before, and the strip leaves with the header', () => {
     const { container } = render(<SellerListings listings={MANY} sortable pinStrip serverScope={SCOPE} />)
-    expect(tokens(grid(container))).not.toContain('max-sm:gap-y-10')
+    expect(tokens(grid(container))).not.toContain('max-sm:gap-y-6')
     for (const p of drawn()) expect(p.look).toBeUndefined()
     const bar = container.querySelector('[data-pinned-strip]')!
     expect(bar.hasAttribute('data-stay-pinned')).toBe(false)

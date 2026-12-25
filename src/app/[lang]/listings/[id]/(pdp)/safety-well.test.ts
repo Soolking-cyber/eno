@@ -23,7 +23,7 @@ describe('the phone safety well (batch 70)', () => {
   })
   it('Block is ink-4 below md (AA on the tint); Report keeps its own red — except on the rental sheet', () => {
     expect(page).toMatch(/<BlockUserButton [^>]*className=\{rentalSheet \? SHEET_BLOCK : goodsSheet \? COUNSEL_BLOCK : 'max-md:text-ink-4 lg:text-sm'\}/)
-    expect(page).toMatch(/<ReportButton listingId=\{listing\.id\} className=\{rentalSheet \? SHEET_REPORT : goodsSheet \? COUNSEL_REPORT : 'lg:text-sm'\} \/>/)
+    expect(page).toMatch(/<ReportButton listingId=\{listing\.id\} className=\{cn\('md:-ml-2\.5', rentalSheet \? SHEET_REPORT : goodsSheet \? COUNSEL_REPORT : 'lg:text-sm'\)\} \/>/)
   })
 })
 

@@ -159,14 +159,14 @@ type Props = {
    * deploy"; src/lib/goods-surface.ts). A goods surface passes it — a search over every category, a goods category's grid
    * and its pages — and it applies only to a card whose OWN category sells things (`isGoodsCategory`), never a teacher, a
    * `wide` or a `lane` card: in a mixed search a rental or a job keeps the shell card beside it, its body floored at the goods
-   * body's 84px (GOODS_CELL_FLOOR, card-text.ts), so a row stays level and never shrinks under its placeholder. Below `sm` only — every class it adds is `max-sm:` — so from `sm` the card is the shell card:
+   * body's 104px (GOODS_CELL_FLOOR, card-text.ts), so a row stays level and never shrinks under its placeholder. Below `sm` only — every class it adds is `max-sm:` — so from `sm` the card is the shell card:
    *   · ⛔ ONE FIXED ORDER THAT ENDS ON THE PRICE (owner-approved 2026-11-15 (build 8), cook r08 goods — StockX's card; it
    *     reverses r06's "PRICE-LED TEXT (card-text.ts GOODS_*): a sale price at the heading cut, 22/28 ink, in a 28px row 8px
-   *     under the photo" and, on this card, the 09-13 "PRICE → ONE-LINE TITLE → the info line"): the title (15/20, in ink),
+   *     under the photo" and, on this card, the 09-13 "PRICE → ONE-LINE TITLE → the info line"): the title (15/20, in ink, up to two lines),
    *     the info line, then the price LAST at the card's foot — a sale price still at the heading cut, 22/28 ink, a per-unit,
    *     salary or word price 17/22 in the same row. REAL DOM ORDER on a phone, as on a teacher card: the price row renders
    *     twice, the shell's place `max-sm:hidden` and the phone's after the info line `sm:hidden`, so each width has ONE in the
-   *     box tree and the accessibility tree (the wide card's check is built the same way). 10 + 20 + 2 + 18 + 6 + 28 = 84px.
+   *     box tree and the accessibility tree (the wide card's check is built the same way). 10 + 40 + 2 + 18 + 6 + 28 = 104px (two title lines since 25 Dec 2026).
    *   · ⛔ THE INFO LINE CARRIES THE POSTED TIME (owner-approved 2026-11-15 (build 7), cook r07 goods): "Used · HCM · 2h ago" —
    *     the time the card already holds for `sm`, shown below it too; the brand/model tail stays off the phone (the note at
    *     the info line). Same one line.
@@ -580,7 +580,7 @@ function ListingCardImpl({
   const homeFacts = wide && !isTeacher ? listing.homeFacts : undefined
   // The home page's rentals row (`deskFacts`, card-text.ts DESK_FACTS): the facts from lg, the title below it.
   const rowFacts = deskFacts && !wide && !isTeacher ? listing.homeFacts : undefined
-  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods ? cn(TITLE_LINE, GOODS_CARD_TITLE) : rowFacts ? cn(TITLE_LINE, DESK_TITLE_OFF) : TITLE_LINE
+  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods || tileLook ? cn(TITLE_LINE, GOODS_CARD_TITLE) : rowFacts ? cn(TITLE_LINE, DESK_TITLE_OFF) : TITLE_LINE
   /**
    * The wide card's check (`wide`, the prop's note): where it applies — the same gate as the photo's glyph chip — the labelled
    * plate at the photo's top-right below `sm` (build 8; the price line's slot in build 7). `photoPartner`: the partner plate on
@@ -1664,7 +1664,7 @@ function ListingCardImpl({
           age, the price row 28px (card-text.ts WIDE_*); it was a two-column grid with the trust slot at the price's end. */}
       {/* The goods phone card (`look`, owner-approved 2026-11-14, cook r06 goods; its order since build 8, owner-approved 2026-11-15,
           cook r08 goods): 10px under the photo, no gap between lines, the title in ink, the info line right under it, the price
-          row last at the foot, 6px under the info line in a 28px box (card-text.ts GOODS_*) — 84px (76 until build 8). */}
+          row last at the foot, 6px under the info line in a 28px box (card-text.ts GOODS_*) — 104px (84 with a one-line title). */}
       {/* A teacher card's text keeps the 8px left inset and runs to its photo's right edge on a phone (TEACHER_BODY, owner-approved
           2026-11-15, build 7): 181px for the name. */}
       {/* A home lane's card (`lane`, build 7): flush, 8px under the photo, 4px between lines (card-text.ts LANE_BODY) — a
@@ -1725,7 +1725,7 @@ function ListingCardImpl({
             A home lane's info line drops its own 2px on a phone: the lane body's 4px is the space above it (LANE_META, build 7). */}
         {/* The goods phone card's info line sits right under its title (GOODS_CARD_META, build 8): its price row takes the foot. */}
         <div className={isTeacher ? cn('flex items-center gap-1.5', CARD_META, 'pt-0') : wide ? cn('mt-auto flex items-center gap-1.5', CARD_META, WIDE_META) : lane ? cn('mt-auto flex items-center gap-1.5', CARD_META, LANE_META) : goods ? cn('mt-auto flex items-center gap-1.5', CARD_META, GOODS_CARD_META) : `mt-auto flex items-center gap-1.5 ${CARD_META}`}>
-          <span className={cn('min-w-0 flex-1 truncate', lane && 'max-sm:flex-initial', goods && 'max-sm:flex max-sm:h-4.5 max-sm:flex-wrap')}>
+          <span className={cn('min-w-0 flex-1 truncate', lane && 'max-sm:flex-initial', goods ? 'flex h-4.5 flex-wrap lg:h-5' : !lane && !isTeacher && !wide && 'sm:flex sm:h-4.5 sm:flex-wrap lg:h-5', wide && 'flex h-5 flex-wrap sm:h-4.5 lg:h-5')}>
             {/* condition leads the line (owner, 2026-07-23) — the fastest signal a buyer scans
                 for. Stored values are the two facet buckets 'new'/'used'; anything else shows
                 as-is, and null (services/jobs, where condition is meaningless) drops out. */}
@@ -1795,7 +1795,7 @@ function ListingCardImpl({
               return (
                 <>
                   {/* The goods phone card: a time that does not fit wraps out of the one-line box whole, never "An Khanh ·…" (25 Dec 2026). */}
-                  {goods ? <span className="max-sm:max-w-full max-sm:truncate">{lead.join(' · ')}</span> : lead.join(' · ')}
+                  {lane || isTeacher ? lead.join(' · ') : <span className="max-w-full truncate">{lead.join(' · ')}</span>}
                   {jobTypeText && <span className="sm:hidden">{lead.length > 0 ? ' · ' : ''}{jobTypeText}</span>}
                   {/* ⛔ …AND THE WIDE PHONE CARD SHOWS IT (owner-approved 2026-11-14, cook r06 rentals-a — it reverses "A PHONE CARD HAS
                       ROOM FOR EXACTLY TWO FACTS" there): at 366px the line has the room the 189px card did not, so it reads
@@ -1808,7 +1808,7 @@ function ListingCardImpl({
                       not fit ("Đã dùng · TP.HCM · 2 giờ trước", 190px), the span's ellipsis takes the end of the time, as it takes
                       the city tail today: never a wrap, the card keeps its one-line body. Since build 8 the "Ad" chip is on the
                       photo below sm, so the span has the line's whole 173px. */}
-                  <span className={cn('hidden sm:inline', (wide || goods) && 'max-sm:inline', goods && 'max-sm:whitespace-pre')}>
+                  <span className={cn('hidden sm:inline', (wide || goods) && 'max-sm:inline', !lane && !isTeacher && 'whitespace-pre')}>
                     {/* The time is in the first paint: relative-time.tsx is what keeps a stale label on this cached page from a hydration error.
                         ⚠️ A separator belongs to the thing it separates: " · " before the time only if a lead precedes it, or a card without one
                         starts with a dangling middot, baked into the HTML for Googlebot and no-JS visitors. */}

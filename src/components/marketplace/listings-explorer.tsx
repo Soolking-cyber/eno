@@ -4513,7 +4513,7 @@ export function ListingsExplorer({
    *   (FacetBar `order`: Price, Condition, Type, Area), and a thin search's "More in …" continues the grid as the same two
    *   columns.
    * · `goodsGrid`: `goodsLook` once the grid no longer draws a cold link's masked seed — the goods cards (ListingCard `look`) and
-   *   rows 40px apart (`max-sm:gap-y-10`; 20 in build 7, 32 in r06) arrive in the commit that draws the answer, with its new cards, so neither ever moves
+   *   rows 24px apart (`max-sm:gap-y-6`; 40 while a title was one line) arrive in the commit that draws the answer, with its new cards, so neither ever moves
    *   cards already on screen. `gridIsSeed` is exactly the negation of the mask lift's own condition (below the E-SSR
    *   effects): the lift runs in an effect a commit later, and keying on `seedMasked` would paint the answer once in the shell
    *   look and then re-lay it.
@@ -6291,9 +6291,9 @@ export function ListingsExplorer({
           {viewMode !== 'video' && answerLate && renderLateState()}
           {viewMode !== 'video' && isLoading && listings.length === 0 && !answerLate && (
             shownView === 'grid' ? (
-              // The goods phone grid's placeholders (`goodsLook`, owner-approved 2026-11-14): its rows 40px apart (build 8) and the
+              // The goods phone grid's placeholders (`goodsLook`, owner-approved 2026-11-14): its rows 24px apart and the
               // goods body, so the answer lands where they stood.
-              <div className={cn(rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, goodsLook && 'max-sm:gap-y-10')}>
+              <div className={cn(rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, goodsLook && 'max-sm:gap-y-6')}>
                 {Array.from({ length: FIRST_PAGE_SIZE }).map((_, i) => (
                   <ListingCardSkeleton key={i} teacher={teacherCells} wide={rentalsWide} look={goodsLook ? 'goods' : undefined} />
                 ))}
@@ -6418,7 +6418,7 @@ export function ListingsExplorer({
                 /* `rentalsWide` (owner-approved 2026-11-14, above): the one-column phone grid has no bleed, so a full-width row
                    (the guest capture row) needs no padding back onto the gutter there. */
                 /* ⛔ THE GOODS PHONE GRID (`goodsGrid`, owner-approved 2026-11-14, cook r06 goods): the goods cards (ListingCard
-                   `look`), from the commit that draws the answer (never on a masked seed). ⛔ ROWS 40px APART (owner-approved
+                   `look`), from the commit that draws the answer (never on a masked seed). ⛔ ROWS 24px APART (40 while titles were one line) (owner-approved
                    2026-11-15 (build 8), cook r08 goods — StockX's strict grid; it reverses build 7's 20, itself r06's 32, and the
                    shell's LISTING_GRID gap-y-3 here): every card now ENDS on its price, a 22px bold figure (ListingCard `look`), so
                    the next photo starts a clear step under it and no figure reads as the caption of the photo below. One gap on
@@ -6429,7 +6429,7 @@ export function ListingsExplorer({
                 /* `drawnRows`: `gridListings`, its identical twins spread on a storefront's default order (S4, beside `gridListings`). */
                 /* ⛔ Every phone grid runs EDGE TO EDGE since 2026-11-24 (hub round 16 Q27; listing-grid.ts): it bleeds the whole 12px
                    gutter, so its full-width rows pad back by 12 (8 before; the wide rentals grid had no bleed, 0). */
-                <FrozenUntilNear data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')} frozenWhen={freezeGrid && showHomeLanes ? ANY_MEDIA : NEVER_MEDIA}>
+                <FrozenUntilNear data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-6')} frozenWhen={freezeGrid && showHomeLanes ? ANY_MEDIA : NEVER_MEDIA}>
                   {/* The creative ad: one sibling BEFORE the rows, never one of them (see `showAdCreative`). */}
                   {showAdCreative && <AdCreativeCard ad={adCreative!} />}
                   {/* ⛔ flatMap, so each Google ad — the native card after a block's last product (`adCardBlock`), the native row

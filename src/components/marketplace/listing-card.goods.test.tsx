@@ -131,20 +131,20 @@ describe('ListingCard look="goods"', () => {
     expect(classes(phoneRow)).not.toContain('max-sm:hidden')
   })
 
-  it('the body: 10px under the photo, no gap; the title in ink; the info line right under it; the price row at the foot, 6px down, 28px — 84px', () => {
+  it('the body: 10px under the photo, no gap; the title in ink; the info line right under it; the price row at the foot, 6px down, 28px — 104px with two title lines', () => {
     const c = card()
     const [, phoneRow] = [...c.querySelectorAll('[data-price="12800000"]')].map((p) => p.parentElement!)
     const body = phoneRow.parentElement!
-    expect(classes(body)).toEqual(expect.arrayContaining(['pt-2.5', 'gap-0.5', 'max-sm:gap-0']))
+    expect(classes(body)).toEqual(expect.arrayContaining(['pt-2.5', 'gap-0.5', 'max-sm:gap-0', 'max-sm:min-h-26']))
     expect(classes(body)).not.toContain('max-sm:pt-2')
-    expect(classes(body.querySelector('[role="heading"]'))).toEqual(expect.arrayContaining(['text-t-card', 'font-normal', 'text-ink-3', 'max-sm:text-foreground', 'truncate']))
+    expect(classes(body.querySelector('[role="heading"]'))).toEqual(expect.arrayContaining(['text-t-card', 'font-normal', 'text-ink-3', 'max-sm:text-foreground', 'max-sm:line-clamp-2', 'max-sm:whitespace-normal', 'truncate']))
     expect(classes(body.querySelector('div.text-t-meta'))).toEqual(expect.arrayContaining(['mt-auto', 'max-sm:mt-0', 'pt-0.5']))
     expect(classes(phoneRow)).toEqual(expect.arrayContaining(['flex', 'flex-wrap', 'items-baseline', 'mt-auto', 'min-h-8.5', 'pt-1.5']))
     // The sale price keeps r06's heading cut, in both rows.
     for (const p of c.querySelectorAll('[data-price="12800000"]')) expect(classes(p)).toEqual(expect.arrayContaining(['text-t-price', 'max-sm:text-t-h2']))
     const { top, title, metaTop, meta, priceTop, price } = GOODS_LINE_PX
-    expect([top, title, metaTop, meta, priceTop, price]).toEqual([10, 20, 2, 18, 6, 28])
-    expect(top + title + metaTop + meta + priceTop + price).toBe(84)
+    expect([top, title, metaTop, meta, priceTop, price]).toEqual([10, 40, 2, 18, 6, 28])
+    expect(top + title + metaTop + meta + priceTop + price).toBe(104)
   })
 
   it('a per-unit or a word price keeps the shell 17px inside the same 28px row', () => {
@@ -260,12 +260,12 @@ describe('ListingCard look="goods"', () => {
 })
 
 describe('ListingCardSkeleton look="goods"', () => {
-  it('the goods body in the card\'s order (build 8): 10 + title 20 + 2 + meta 18 + 9 + a 22px price bar + 3 = 84, phones only', () => {
+  it('the goods body in the card\'s order (build 8): 10 + title 40 + 2 + meta 18 + 9 + a 22px price bar + 3 = 104, phones only', () => {
     const { container } = render(<ListingCardSkeleton look="goods" />)
     const root = container.firstElementChild!
     expect(root.getAttribute('data-look')).toBe('goods')
     const body = root.children[1]
-    expect(classes(body)).toEqual(expect.arrayContaining(['pt-2.5', 'max-sm:gap-0']))
+    expect(classes(body)).toEqual(expect.arrayContaining(['pt-2.5', 'max-sm:gap-0', 'max-sm:min-h-26']))
     expect(classes(body)).not.toContain('max-sm:pt-2')
     const bars = Array.from(body.children)
     expect(bars).toHaveLength(4)

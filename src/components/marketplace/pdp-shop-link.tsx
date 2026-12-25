@@ -229,7 +229,7 @@ export function PdpShopLink({ name, avatarColor, avatarUrl, isBusiness, business
             <div className="-ml-2.5 flex flex-wrap items-center gap-x-1.5 text-t-meta text-muted-foreground">
               {strip.map((node, i) => (
                 <span key={i} className={cn('inline-flex items-center gap-1.5', i === joinedAt && 'max-md:hidden')}>
-                  <span aria-hidden className="w-1 shrink-0 text-center text-border">·</span>
+                  <span aria-hidden className="w-1 shrink-0 text-center text-muted-foreground">·</span>
                   {node}
                 </span>
               ))}
@@ -272,7 +272,7 @@ export function PdpShopLink({ name, avatarColor, avatarUrl, isBusiness, business
           <div className="-ml-2.5 flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
             {status.map((node, i) => (
               <span key={i} className={cn('inline-flex items-center gap-1.5', i === statusJoinedAt && 'max-md:hidden')}>
-                <span aria-hidden className="w-1 shrink-0 text-center text-border">·</span>
+                <span aria-hidden className="w-1 shrink-0 text-center text-muted-foreground">·</span>
                 {node}
               </span>
             ))}
@@ -361,7 +361,7 @@ export function PdpShopLink({ name, avatarColor, avatarUrl, isBusiness, business
             <div className={cn('-ml-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5', STRIP_TYPE)}>
               {strip.map((node, i) => (
                 <span key={i} className={cn('inline-flex items-center gap-1.5', i === joinedAt && 'max-md:hidden')}>
-                  <span aria-hidden className="w-1 shrink-0 text-center text-border">·</span>
+                  <span aria-hidden className="w-1 shrink-0 text-center text-muted-foreground">·</span>
                   {node}
                 </span>
               ))}

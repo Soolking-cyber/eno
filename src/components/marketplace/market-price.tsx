@@ -68,7 +68,7 @@ export function MarketPrice({ price, band, href }: { price: number; band: Band; 
   return (
     <div>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-muted-foreground">
+        <span className="text-t-meta font-semibold text-muted-foreground">
           {href && !similar ? <Link href={href} prefetch={false} className="underline underline-offset-4 hover:text-foreground">{tr('Market price', 'Giá thị trường')}</Link> : tr('Market price', 'Giá thị trường')}
         </span>
         {/* `data-fab-avoid` on the verdict and the range: the support bubble rested over 'Giá phổ biến'
@@ -77,7 +77,7 @@ export function MarketPrice({ price, band, href }: { price: number; band: Band; 
           <span
             data-fab-avoid
             className={cn(
-              'text-2xs font-bold',
+              'text-t-meta font-bold',
               verdict === 'low' ? 'text-success' : verdict === 'high' ? 'text-warning' : 'text-muted-foreground',
             )}
           >
@@ -85,7 +85,7 @@ export function MarketPrice({ price, band, href }: { price: number; band: Band; 
           </span>
         )}
       </div>
-      <div data-fab-avoid className="mt-1 text-sm font-bold text-foreground tabular-nums">
+      <div data-fab-avoid className="mt-1 text-t-card font-bold text-foreground tabular-nums">
         {compactPrice(band.p25, loc)}
         <span className="font-normal text-ink-4"> – </span>
         {compactPrice(band.p75, loc)}
@@ -101,7 +101,7 @@ export function MarketPrice({ price, band, href }: { price: number; band: Band; 
           style={{ left: `${markerLeft}%` }}
         />
       </div>
-      <p className="mt-2 text-2xs text-ink-4">
+      <p className="mt-2 text-t-meta text-muted-foreground">
         {similar
           ? tr('Based on {n} similar listings · asking prices', 'Dựa trên {n} tin tương tự · giá đang rao').replace('{n}', formatInteger(band.n, loc))
           : tr('Based on {n} similar listings', 'Dựa trên {n} tin tương tự').replace('{n}', formatInteger(band.n, loc))}
