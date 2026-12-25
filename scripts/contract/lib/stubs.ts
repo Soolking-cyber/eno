@@ -1,0 +1,70 @@
+// Loads the real route() wrapper without a database or a session: only the caller lookup and the limiter are replaced, and what
+// they answer is set per case. Import this before any application module.
+import { AsyncLocalStorage } from 'node:async_hooks'
+import { readFileSync } from 'node:fs'
+import { ROOT } from './env'
+
+// Next's server puts it on globalThis before its own modules load; they throw without it.
+;(globalThis as { AsyncLocalStorage?: unknown }).AsyncLocalStorage = AsyncLocalStorage
+
+type Loader = { contents: string; loader: 'ts' }
+type Build = {
+  onResolve: (o: { filter: RegExp }, f: () => { path: string }) => void
+  onLoad: (o: { filter: RegExp }, f: () => Loader) => void
+}
+const { plugin } = (globalThis as unknown as { Bun: { plugin: (p: { name: string; setup: (b: Build) => void }) => void } }).Bun
+
+export type StubState = { profileId: string | null; admin: string | null; limited: boolean; resetSec: number }
+export const state: StubState = { profileId: null, admin: null, limited: false, resetSec: 42 }
+;(globalThis as { __contractStub?: StubState }).__contractStub = state
+
+const S = '(globalThis as any).__contractStub'
+const SOURCES: Record<string, string> = {
+  'lib/db.ts': 'export const db = {} as any',
+  'lib/admin.ts': `
+    export const getAdmin = async () => ${S}.admin
+    export const getCurrentProfileId = async () => ${S}.profileId
+    export const getCurrentProfile = async () => (${S}.profileId ? { id: ${S}.profileId } : null)`,
+  'lib/ratelimit.ts': `
+    export const rateLimit = async (_n: string, _k: string, limit: number) =>
+      ({ success: !${S}.limited, remaining: 0, limit, resetSec: ${S}.resetSec, windowSec: 60 })`,
+  'lib/log.ts': 'export const logError = () => {}; export const logWarn = () => {}',
+}
+
+/**
+ * Constants a module keeps to itself, read by adding one export to it as it loads. A renamed or removed name is a load error,
+ * never an empty list.
+ */
+const PRIVATE: Record<string, string[]> = {
+  'proxy.ts': ['APP_ORIGINS', 'MUTATING', 'LOOPBACK', 'APEX_FILE'],
+  'lib/storefront-host.ts': ['INFRA_SUBDOMAINS'],
+  'lib/handle-format.ts': ['RESERVED'],
+  'lib/ios-hide-visa-api.ts': ['ALLOWED_METHODS'],
+  'lib/client-ip.ts': ['OFF_EDGE_BUCKET'],
+}
+export type WithPrivate = { __contract: Record<string, unknown> }
+
+plugin({
+  name: 'contract-stubs',
+  setup(build) {
+    build.onResolve({ filter: /^server-only$/ }, () => ({ path: `${ROOT}/src/test/empty-module.ts` }))
+    for (const [file, contents] of Object.entries(SOURCES)) {
+      const filter = new RegExp(`/src/${file.replace(/[.]/g, '\\.')}$`)
+      build.onLoad({ filter }, () => ({ contents, loader: 'ts' }))
+    }
+    // next.config builds patterns from a folder listing, whose order is the file system's: sorted, the JSON is the same everywhere.
+    build.onLoad({ filter: /\/src\/lib\/root-segments\.ts$/ }, () => {
+      const source = readFileSync(`${ROOT}/src/lib/root-segments.ts`, 'utf8')
+      const sorted = source.replaceAll('readdirSync(base, { withFileTypes: true })', '$&.sort((a, b) => (a.name < b.name ? -1 : 1))')
+      if (sorted.split('.sort((a, b) =>').length - 1 !== source.split('readdirSync(').length - 1) throw new Error('src/lib/root-segments.ts reads a folder in a way this export does not sort')
+      return { contents: sorted, loader: 'ts' }
+    })
+    for (const [file, names] of Object.entries(PRIVATE)) {
+      const path = `${ROOT}/src/${file}`
+      build.onLoad({ filter: new RegExp(`/src/${file.replace(/[.]/g, '\\.')}$`) }, () => ({
+        contents: `${readFileSync(path, 'utf8')}\nexport const __contract = { ${names.join(', ')} }\n`,
+        loader: 'ts',
+      }))
+    }
+  },
+})

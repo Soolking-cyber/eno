@@ -1,0 +1,9 @@
+# Only what the compile reads.
+*
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!crates
+# Compiled into eno-guard.
+!contract/*.json
+crates/*/tests

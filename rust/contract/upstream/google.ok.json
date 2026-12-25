@@ -1,0 +1,5 @@
+{
+ "note":"Shape of the Google Geocoding API.",
+ "answers":  [
+ {"status":200,"body":{"plus_code":{},"results":[{"formatted_address":"12 Đ. Trần Não, An Khánh, Thủ Đức, Hồ Chí Minh, Vietnam","address_components":[{"long_name":"12","short_name":"12","types":["street_number"]},{"long_name":"Đường Trần Não","short_name":"Đ. Trần Não","types":["route"]},{"long_name":"An Khánh","short_name":"An Khánh","types":["sublocality_level_1","sublocality","political"]},{"long_name":"Thủ Đức","short_name":"Thủ Đức","types":["administrative_area_level_2","political"]},{"long_name":"Hồ Chí Minh","short_name":"Hồ Chí Minh","types":["administrative_area_level_1","political"]},{"long_name":"Vietnam","short_name":"VN","types":["country","political"]}]},{"formatted_address":"Bình An, Quận 2","address_components":[{"long_name":"Bình An","types":["administrative_area_level_3","political"]},{"long_name":"Quận 2","types":["locality","political"]}]}],"status":"OK"}}
+]}

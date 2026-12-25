@@ -1,0 +1,6 @@
+{
+ "note":"Shape of Photon (OpenStreetMap) /api. The second is a repeat of the first, the third lies outside Vietnam, the fourth is a city whose name repeats in its own address.",
+ "answers":  [
+ {"when":{"q":"mcdonalds thao dien"},"status":200,"body":{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[106.74157,10.80244]},"properties":{"osm_type":"N","osm_id":1,"osm_key":"amenity","osm_value":"fast_food","name":"McDonald's","housenumber":"159-161","street":"Đường  Võ Nguyên Giáp","district":"An Khánh","state":"Thành phố Hồ Chí Minh","countrycode":"VN"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[106.7416,10.80241]},"properties":{"osm_type":"W","osm_id":2,"osm_key":"amenity","name":"MCDONALD'S","housenumber":"159-161","street":"Đường Võ Nguyên Giáp","district":"An Khánh","state":"Thành phố Hồ Chí Minh"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[2.35,48.85]},"properties":{"osm_key":"amenity","name":"Elsewhere"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[108.2068,16.0471]},"properties":{"osm_key":"place","osm_value":"city","name":"Đà Nẵng","city":"Thành phố Đà Nẵng","state":"Da Nang City","country":"Việt Nam"}}]}},
+ {"status":200,"body":{"type":"FeatureCollection","features":[]}}
+]}

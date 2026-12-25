@@ -1,12 +1,23 @@
 //! The eno.vn axum service. Routes are added one group at a time; nginx decides which paths reach this process.
 
+mod health;
+mod serve;
+
+use std::{any::Any, sync::Arc};
+
 use axum::{
-    Json, Router,
+    Router,
     http::{HeaderValue, StatusCode, header},
+    middleware::from_fn_with_state,
     response::{IntoResponse, Response},
     routing::get,
 };
-use serde::Serialize;
+use eno_guard::{Guard, Secret, Settings, guard, not_here};
+use tower::Layer;
+use tower_http::catch_panic::CatchPanicLayer;
+
+pub use health::probe;
+pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
 
 /// Set by the image build. `dev` on a developer's machine.
 pub const BUILD_SHA: &str = match option_env!("ENO_BUILD_SHA") {
@@ -14,35 +25,47 @@ pub const BUILD_SHA: &str = match option_env!("ENO_BUILD_SHA") {
     None => "dev",
 };
 
-#[derive(Serialize)]
-struct Health {
-    ok: bool,
-    sha: &'static str,
+fn no_store(mut res: Response) -> Response {
+    res.headers_mut()
+        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    res
 }
 
-/// The process is up. Never touches a dependency: a slow database must not make a restart loop.
-async fn healthz() -> Response {
-    let mut res = Json(Health {
-        ok: true,
-        sha: BUILD_SHA,
+// The panic value is dropped here: it can hold request data. The hook in main.rs logs where it happened.
+fn internal_error(_panic: Box<dyn Any + Send>) -> Response {
+    no_store((StatusCode::INTERNAL_SERVER_ERROR, "Internal Server Error").into_response())
+}
+
+/// Turns a panic in any of these routes into a 500 for that request; the process and other requests go on.
+pub fn guarded(routes: Router) -> Router {
+    routes.layer(CatchPanicLayer::custom(internal_error))
+}
+
+/// What the guard needs from the environment, given as a lookup so that a test needs none. `EDGE_SECRET` must be set: without
+/// it anyone who reaches this port could claim any address. The gates must be named, if only as none: Next has them from its build, so
+/// a server that lacks them would not notice.
+pub fn settings(var: impl Fn(&str) -> Option<String>) -> Result<Settings, String> {
+    let secret = var("EDGE_SECRET").as_deref().and_then(Secret::new);
+    Ok(Settings {
+        edge_secret: Some(secret.ok_or("EDGE_SECRET is not set")?),
+        app_review_gates: var("NEXT_PUBLIC_APP_REVIEW_GATES")
+            .ok_or("NEXT_PUBLIC_APP_REVIEW_GATES is not set; empty means no gate")?,
     })
-    .into_response();
-    res.headers_mut()
-        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    res
 }
 
-/// A path nginx sent here by mistake. The body names no route and no version.
-async fn not_found() -> Response {
-    let mut res = StatusCode::NOT_FOUND.into_response();
-    res.headers_mut()
-        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    res
-}
-
-pub fn app() -> Router {
-    Router::new()
-        .route("/healthz", get(healthz))
-        .route("/api/rs/healthz", get(healthz))
-        .fallback(not_found)
+/// Every route a visitor can reach is behind the guard. `/healthz` and `/readyz` are not: only this machine asks them.
+pub fn app(rules: Guard) -> Router {
+    let routes = guarded(
+        Router::new()
+            .route("/api/rs/healthz", get(health::public_healthz))
+            .fallback(async || not_here()),
+    );
+    // Around the router, not `Router::layer`: the guard decides which path the router sees.
+    let public = from_fn_with_state(Arc::new(rules), guard).layer(routes);
+    guarded(
+        Router::new()
+            .route("/healthz", get(health::healthz))
+            .route("/readyz", get(health::readyz))
+            .fallback_service(public),
+    )
 }

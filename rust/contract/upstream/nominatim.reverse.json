@@ -1,0 +1,5 @@
+{
+ "note":"Shape of Nominatim /reverse?format=jsonv2.",
+ "answers":  [
+ {"status":200,"body":{"place_id":5,"lat":"10.7873","lon":"106.7498","display_name":"12, Đường Trần Não, Phường An Khánh, Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam","address":{"house_number":"12","road":"Đường Trần Não","quarter":"Khu phố 3","suburb":"Phường An Khánh","city":"Thành phố Hồ Chí Minh","ISO3166-2-lvl4":"VN-SG","country":"Việt Nam","country_code":"vn"}}}
+]}

@@ -9,6 +9,7 @@ import { logError } from '@/lib/log'
 import type { ApiErrorCode } from '@/lib/api/errors'
 import { ApiError } from '@/lib/api/api-error'
 import { readJsonCapped } from '@/lib/api/body'
+import { internalAuthorized } from '@/lib/api/internal-caller'
 import { db } from '@/lib/db'
 import { agentOf, type AgentActor } from '@/lib/api/agent-actor'
 
@@ -99,8 +100,11 @@ export function apiFail(code: ApiErrorCode, status = 400): NextResponse {
  * the secret is unset (not 401), 401 `unauthorized` (not `forbidden`), and it compares the FULL
  * `authorization` header against `Bearer <secret>` rather than the token. Putting it on this mode
  * would change three response bodies and one status code, so it keeps its own guard.
+ *
+ * `internal` is the same idea for the Rust service on this machine (src/lib/api/internal-caller.ts): a secret of its own, and
+ * never through the public proxy. Like `cron` it is not a person, and it answers 401 `forbidden`.
  */
-type AuthMode = 'public' | 'userId' | 'profile' | 'admin' | 'cron'
+type AuthMode = 'public' | 'userId' | 'profile' | 'admin' | 'cron' | 'internal'
 
 // An AI agent acting for a person (src/lib/api/agent-actor.ts): the in-process mark a route with `agent: true` reads.
 // ⚠️ The agent's rate-limit bucket is its OWN (`agent:<id>`) and strict: an agent's burst must not lock the person out of
@@ -235,6 +239,8 @@ export function route<A extends AuthMode = 'public', S extends z.ZodTypeAny | un
         // scheduled jobs whose only client is a scheduler that branches on the status.
         // profile/admin/userId all stay null: a secret is not a caller.
         if (!cronAuthorized(req)) return apiFail('forbidden', 401)
+      } else if (opts.auth === 'internal') {
+        if (!internalAuthorized(req)) return apiFail('forbidden', 401)
       }
 
       // 2. Rate limit, keyed by caller where there is one.
