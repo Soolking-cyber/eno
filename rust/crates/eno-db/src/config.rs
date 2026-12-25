@@ -1,4 +1,4 @@
-use std::{fmt, str::FromStr, time::Duration};
+use std::{fmt, net::IpAddr, str::FromStr, time::Duration};
 
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
 
@@ -8,6 +8,8 @@ pub const MAX_POOL: u32 = 8;
 /// The same bound the TypeScript server sets (`src/lib/db-pool-config.ts`).
 const STATEMENT_TIMEOUT: Duration = Duration::from_secs(30);
 const IDLE_IN_TRANSACTION: Duration = Duration::from_secs(10);
+/// Waiting for a row or an advisory lock.
+const LOCK_TIMEOUT: Duration = Duration::from_secs(10);
 /// A busy connection is free again after `STATEMENT_TIMEOUT` at the latest, so a longer wait is an outage.
 const ACQUIRE_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -16,6 +18,10 @@ pub enum ConfigError {
     /// Carries no detail on purpose: the parser's message can repeat parts of the URL.
     #[error("the database URL is not a valid Postgres URL")]
     Url,
+    #[error(
+        "the database must be on this machine or its private network: the connection is not encrypted"
+    )]
+    Remote,
     #[error("the pool size must be between 1 and {MAX_POOL}")]
     PoolSize,
     #[error(
@@ -67,6 +73,9 @@ impl DbConfig {
             return Err(ConfigError::Pooled);
         }
         let connect = PgConnectOptions::from_str(url).map_err(|_| ConfigError::Url)?;
+        if !is_near(connect.get_host()) {
+            return Err(ConfigError::Remote);
+        }
         Ok(Self {
             connect,
             role_check: RoleCheck::LeastPrivilege,
@@ -109,6 +118,7 @@ impl DbConfig {
                 "idle_in_transaction_session_timeout",
                 IDLE_IN_TRANSACTION.as_millis().to_string(),
             ),
+            ("lock_timeout", LOCK_TIMEOUT.as_millis().to_string()),
             ("plan_cache_mode", plan_cache.to_owned()),
             ("search_path", "public".to_owned()),
         ])
@@ -130,5 +140,41 @@ impl DbConfig {
                     Ok(true)
                 })
             })
+    }
+}
+
+/// sqlx is built without TLS, as Postgres runs beside the app. A socket path, a loopback or private address, or a name
+/// without a dot (a container on the same Docker network).
+fn is_near(host: &str) -> bool {
+    let address = host.trim_start_matches('[').trim_end_matches(']');
+    match address.parse::<IpAddr>() {
+        Ok(IpAddr::V4(ip)) => ip.is_loopback() || ip.is_private(),
+        Ok(IpAddr::V6(ip)) => ip.is_loopback() || ip.is_unique_local(),
+        Err(_) => host.starts_with('/') || !host.contains('.'),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_near_database_is_accepted() {
+        for host in [
+            "127.0.0.1",
+            "[::1]",
+            "localhost",
+            "supabase-db",
+            "172.18.0.4",
+        ] {
+            assert!(
+                DbConfig::new(&format!("postgres://u:p@{host}:5432/d")).is_ok(),
+                "{host}"
+            );
+        }
+        for host in ["db.example.com", "203.0.113.9", "[2001:db8::1]"] {
+            let refused = DbConfig::new(&format!("postgres://u:p@{host}:5432/d"));
+            assert!(matches!(refused, Err(ConfigError::Remote)), "{host}");
+        }
     }
 }

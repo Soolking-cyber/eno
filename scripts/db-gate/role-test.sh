@@ -34,6 +34,7 @@ planted 'revoke execute on function kv_get(text) from eno_rust' 'grant execute o
 planted 'grant usage on schema auth to eno_rust; grant select on auth.users to eno_rust' 'revoke all on auth.users from eno_rust; revoke usage on schema auth from eno_rust'
 planted 'create policy eno_rust_select on "Order" for select to eno_rust using (true)' 'drop policy eno_rust_select on "Order"'
 planted 'create policy eno_rust_x on "Listing" as restrictive for select to eno_rust using (false)' 'drop policy eno_rust_x on "Listing"'
+planted 'alter role eno_rust set search_path = auth' 'alter role eno_rust set search_path = public'
 planted 'grant create on schema public to public' 'revoke create on schema public from public'
 planted 'grant usage on sequence social_posts_id_seq to eno_rust' 'revoke usage on sequence social_posts_id_seq from eno_rust'
 role --check
@@ -44,7 +45,12 @@ bench() { role --grants "$TABLES" "$@"; }
 bench --apply
 psql_quick "$DB" -c 'alter policy eno_rust_bench_select on "Listing" using (false)'
 if bench --check >/dev/null 2>&1; then fail 'a changed policy was not noticed'; fi
-bench --apply && bench --check
+bench --apply
+bench --check
+
+# Two logins in one database: applying the shorter name leaves the longer one's policies alone.
+role --apply
+bench --check
 
 # Production's own login is no superuser: it owns the tables and may create roles, and that has to be enough.
 psql_quick "$DB" -c 'drop owned by eno_rust' -c 'drop role eno_rust' -c 'create role gate_admin login createrole createdb bypassrls' -c "alter database $DB owner to gate_admin"

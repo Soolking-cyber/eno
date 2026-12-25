@@ -236,6 +236,7 @@ async fn every_connection_carries_the_limits() {
     for (name, want) in [
         ("statement_timeout", "30s"),
         ("idle_in_transaction_session_timeout", "10s"),
+        ("lock_timeout", "10s"),
         ("plan_cache_mode", "force_custom_plan"),
         ("search_path", "public"),
         ("application_name", "eno-axum"),

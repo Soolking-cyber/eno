@@ -45,7 +45,7 @@ const shape = (name, policy, cmd, using, check, permissive = 'PERMISSIVE', roles
 const wantedPolicies = () => new Set(tables.flatMap(([name, t]) => COMMANDS.filter((c) => wants(t, c)).map((c) => shape(name, policyName(c), c, ...ROWS[c]))))
 /** Every policy that names this role, or has a name of ours. */
 const POLICIES = `SELECT tablename, policyname, lower(cmd) AS cmd, qual, with_check, permissive, array_to_string(roles, ',') AS roles
-  FROM pg_policies WHERE schemaname = 'public' AND ($1 = ANY (roles) OR starts_with(policyname, $1 || '_'))`
+  FROM pg_policies WHERE schemaname = 'public' AND ($1 = ANY (roles) OR policyname IN ($1 || '_select', $1 || '_insert', $1 || '_update', $1 || '_delete'))`
 const policies = async (client) => (await client.query(POLICIES, [role])).rows.map((p) => ({ ...p, shape: shape(p.tablename, p.policyname, p.cmd, p.qual, p.with_check, p.permissive, p.roles) }))
 /** What the role holds now, by object. Not `ON ALL … IN SCHEMA`: that fails at the first object of another owner. */
 const GRANTED = `WITH acl AS (
@@ -118,6 +118,7 @@ async function differences(client) {
   if (attrs.rolconnlimit !== spec.role.connection_limit) out.push(`role: the connection limit is ${attrs.rolconnlimit}`)
   for (const key of ['statement_timeout', 'idle_in_transaction_session_timeout', 'lock_timeout', 'plan_cache_mode'])
     if (!attrs.config.includes(`${key}=${spec.role[key]}`)) out.push(`role: ${key} is not ${spec.role[key]}`)
+  if (!attrs.config.includes('search_path=public')) out.push('role: search_path is not public')
 
   for (const { name } of await rows(`SELECT g.rolname AS name FROM pg_auth_members m JOIN pg_roles g ON g.oid = m.roleid
       WHERE m.member = to_regrole($1)`, [role])) out.push(`role: member of ${name}`)
@@ -172,9 +173,10 @@ async function differences(client) {
   for (const f of callable) if (!allowed.has(f)) out.push(`function ${f} is callable`)
   for (const f of spec.functions ?? []) if (!callable.has(f)) out.push(`function ${f} is not callable`)
 
-  for (const { name } of await rows(`SELECT s.relname AS name FROM pg_class s JOIN pg_namespace n ON n.oid = s.relnamespace
-      WHERE CASE WHEN s.relkind = 'S' AND n.nspname = 'public' THEN has_sequence_privilege($1, s.oid, 'USAGE, SELECT, UPDATE') END`, [role]))
-    if (!(spec.sequences ?? []).includes(name)) out.push(`sequence ${name} is usable`)
+  const usable = (await rows(`SELECT s.relname AS name FROM pg_class s JOIN pg_namespace n ON n.oid = s.relnamespace
+      WHERE CASE WHEN s.relkind = 'S' AND n.nspname = 'public' THEN has_sequence_privilege($1, s.oid, 'USAGE, SELECT, UPDATE') END`, [role])).map((r) => r.name)
+  for (const name of usable) if (!(spec.sequences ?? []).includes(name)) out.push(`sequence ${name} is usable`)
+  for (const name of spec.sequences ?? []) if (!usable.includes(name)) out.push(`sequence ${name} is not usable`)
   return out
 }
 

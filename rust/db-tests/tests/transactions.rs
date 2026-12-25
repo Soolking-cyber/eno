@@ -369,19 +369,45 @@ async fn proxy(silent: tokio::sync::watch::Receiver<bool>) -> u16 {
     port
 }
 
+/// The service with one connection, through that network.
+async fn through_proxy(silent: tokio::sync::watch::Receiver<bool>) -> eno_db::Db {
+    let port = proxy(silent).await;
+    let url = common::url("eno_rust_bench");
+    let (login, rest) = url.split_once('@').expect("a login");
+    let (_, database) = rest.split_once('/').expect("a database");
+    let config = eno_db::DbConfig::new(&format!("{login}@127.0.0.1:{port}/{database}"))
+        .and_then(|c| c.max_connections(1))
+        .expect("config");
+    eno_db::Db::connect(&config).await.expect("connect")
+}
+
+#[tokio::test]
+async fn a_rate_limit_on_a_silent_connection_answers_and_gives_its_place_back() {
+    let (silence, silent) = tokio::sync::watch::channel(false);
+    let db = through_proxy(silent).await;
+    // The pool is still testing the connection that `connect` used: silence in that moment is the one case left open.
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    silence.send(true).expect("silence");
+    let started = Instant::now();
+    let window = eno_db::Window::minutes(10);
+    assert!(db.rate_limit("gate-silent", "a", 5, window).await.success);
+    let waited = started.elapsed().as_secs();
+    assert!((12..20).contains(&waited), "{waited} s");
+    db.kv()
+        .set("gate-silent", &1, Some(Duration::from_secs(60)))
+        .await
+        .expect("a fresh connection");
+    assert!(started.elapsed() < Duration::from_secs(25));
+    drop(silence);
+}
+
 #[tokio::test]
 async fn a_silent_connection_gives_its_place_back() {
     let (silence, silent) = tokio::sync::watch::channel(false);
     // Kept to the end: without a sender every later connection would be silent too.
     let silence = std::sync::Arc::new(silence);
     let silencer = silence.clone();
-    let port = proxy(silent).await;
-    let url = common::url("eno_rust_bench").replacen(":5517/", &format!(":{port}/"), 1);
-    assert!(url.contains(&port.to_string()), "{url}");
-    let config = eno_db::DbConfig::new(&url)
-        .and_then(|c| c.max_connections(1))
-        .expect("config");
-    let db = eno_db::Db::connect(&config).await.expect("connect");
+    let db = through_proxy(silent).await;
     let id = listing(9).await;
     let before = views(&id).await;
     let a = id.clone();

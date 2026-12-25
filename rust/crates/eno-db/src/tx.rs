@@ -4,10 +4,10 @@ use std::{
 };
 
 use futures_util::future::BoxFuture;
-use sqlx::{Connection, PgConnection, Postgres, Transaction, pool::PoolConnection};
+use sqlx::{Connection, PgConnection, Postgres, Transaction};
 use tokio::time::timeout;
 
-use crate::{Db, DbError, DbErrorKind};
+use crate::{Db, DbError, DbErrorKind, pool::answered};
 
 /// Prisma's default, which the TypeScript code is written against.
 const DEFAULT_LIMIT: Duration = Duration::from_secs(5);
@@ -51,22 +51,6 @@ impl DerefMut for Tx<'_> {
     }
 }
 
-/// Returns the connection to the pool only after a transaction that ended cleanly, and closes it otherwise, which
-/// rolls back. The pool tests a returned connection and waits for the answer without a limit, so one that went silent
-/// would take its place in the pool for good.
-struct Lease {
-    conn: PoolConnection<Postgres>,
-    clean: bool,
-}
-
-impl Drop for Lease {
-    fn drop(&mut self) {
-        if !self.clean {
-            self.conn.close_on_drop();
-        }
-    }
-}
-
 impl Db {
     /// Runs `body` in a transaction of at most five seconds: `Ok` commits, `Err` rolls back.
     ///
@@ -96,10 +80,7 @@ impl Db {
         F: for<'t> FnOnce(&'t mut Tx<'_>) -> BoxFuture<'t, Result<T, E>> + Send,
         E: From<DbError>,
     {
-        let mut lease = Lease {
-            conn: self.pool.acquire().await.map_err(DbError::from)?,
-            clean: false,
-        };
+        let mut lease = self.lease().await?;
         let mut tx = begin(&mut lease.conn, options).await?;
         match timeout(options.limit, body(&mut tx)).await {
             Ok(Ok(value)) => {
@@ -131,30 +112,29 @@ async fn begin(conn: &mut PgConnection, options: TxOptions) -> Result<Tx<'_>, Db
         }
         (Isolation::Serializable, false) => "BEGIN ISOLATION LEVEL SERIALIZABLE",
     });
-    let mut tx = answered(options.limit, begin).await?;
+    let mut tx = answered(options.limit, DbErrorKind::TransactionTimeout, begin).await?;
     if !default {
         let limit = options.limit.as_millis().to_string();
         let set = sqlx::query!("SELECT set_config('transaction_timeout', $1, true)", limit);
-        answered(options.limit, set.fetch_one(&mut *tx)).await?;
+        answered(
+            options.limit,
+            DbErrorKind::TransactionTimeout,
+            set.fetch_one(&mut *tx),
+        )
+        .await?;
     }
     Ok(Tx(tx))
-}
-
-/// A transaction that has not committed is lost with its connection, so silence means the limit was reached.
-async fn answered<T>(
-    limit: Duration,
-    call: impl Future<Output = Result<T, sqlx::Error>>,
-) -> Result<T, DbError> {
-    match timeout(limit, call).await {
-        Ok(result) => Ok(result?),
-        Err(_) => Err(DbError::of(DbErrorKind::TransactionTimeout)),
-    }
 }
 
 async fn commit(mut tx: Tx<'_>, limit: Duration) -> Result<(), DbError> {
     // After a failed statement Postgres answers COMMIT with a ROLLBACK and no error, so a body that swallowed the
     // failure would report success with nothing saved. This statement fails then.
-    answered(limit, sqlx::raw_sql("SELECT 1").execute(&mut *tx.0)).await?;
+    answered(
+        limit,
+        DbErrorKind::TransactionTimeout,
+        sqlx::raw_sql("SELECT 1").execute(&mut *tx.0),
+    )
+    .await?;
     match timeout(limit, tx.0.commit()).await {
         Ok(Ok(())) => Ok(()),
         Ok(Err(error)) => {
