@@ -123,6 +123,35 @@ describe('carHubTitle (OpenSEO audit 2026-11-26 finding 6: the search, then a pr
   })
 })
 
+describe('the lowest price the shop table prints, said first (2026-12-25)', () => {
+  const day: PriceSummary = { kind: 'band', n: 22, median: 400_000, p25: 280_000, p75: 550_000, min: 100_000, max: 1_550_000 }
+  const shop = (name: string | null, dayFrom: number | null) => ({ name, href: null, count: 1, dayFrom, monthFrom: null })
+  const bikes = (...shops: ReturnType<typeof shop>[]) => ({ kind: 'motorbike', total: 22, cohorts: [{ key: 'daily-all', summary: day }], shops }) as unknown as VehicleHubData
+  const table = bikes(shop('A', 280_000), shop('B', 260_000), shop(null, 100_000))
+  it('"from" the table\'s lowest, with the median beside it in the intro', () => {
+    expect(bikeHubDescription(table, 'vi', FALLBACK)).toMatch(/^Thuê xe máy Sài Gòn \(TP\.HCM\) từ 100\.000 đ\/ngày: 22 xe/)
+    expect(bikeHubDescription(table, 'en', FALLBACK)).toContain('from 100,000 đ a day')
+    expect(bikeHubAnswer(table, 'vi')).toBe('Giá thuê xe máy tại đây từ 100.000 đ/ngày (trung vị 400.000 đ).')
+    expect(bikeHubAnswer(table, 'en')).toBe('Renting a motorbike here costs from 100,000 đ a day (median 400,000 đ).')
+  })
+  it('the month the same way, beside the day', () => {
+    const month: PriceSummary = { kind: 'band', n: 20, median: 4_500_000, p25: 2_800_000, p75: 5_500_000, min: 2_800_000, max: 7_000_000 }
+    const d = { ...table, cohorts: [...table.cohorts, { key: 'monthly-all', summary: month }], shops: table.shops.map((s, i) => ({ ...s, monthFrom: i === 0 ? 2_800_000 : null })) }
+    expect(bikeHubAnswer(d, 'vi')).toBe('Giá thuê xe máy tại đây từ 100.000 đ/ngày (trung vị 400.000 đ), hoặc từ 2.800.000 đ/tháng (trung vị 4.500.000 đ).')
+  })
+  it('a table whose lowest is not below the median: about the median, in both', () => {
+    const d = bikes(shop('A', 450_000), shop('B', 500_000))
+    expect(bikeHubDescription(d, 'vi', FALLBACK)).toContain('khoảng 400.000 đ/ngày')
+    expect(bikeHubAnswer(d, 'vi')).toContain('khoảng 400.000 đ/ngày')
+  })
+  it('no table on the page (one named shop), or no day price in it: about the median', () => {
+    for (const d of [bikes(shop('A', 280_000), shop(null, 100_000)), bikes(shop('A', null), shop('B', null))]) {
+      expect(bikeHubDescription(d, 'vi', FALLBACK)).toContain('khoảng 400.000 đ/ngày')
+      expect(bikeHubAnswer(d, 'en')).toBe('Renting a motorbike here costs about 400,000 đ a day (the median).')
+    }
+  })
+})
+
 describe('bikeHubTitle (owner, 2026-12-20: the searches name a model)', () => {
   const withModels = (...names: string[]) => ({ models: names.map((name) => ({ name, href: '/listings/x', day: 1, month: 1 })) }) as unknown as VehicleHubData
   it('the searched models the page has, as many as a result shows', () => {
