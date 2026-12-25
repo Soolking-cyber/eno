@@ -79,7 +79,7 @@ jobs:
       # The cache ci.yml fills.
       - name: Cache node_modules
         id: node-modules-cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
@@ -109,7 +109,7 @@ jobs:
       # Reads rust-toolchain.toml.
       - run: rustup toolchain install
       # Only this job uses a cache; the published image is always compiled from scratch.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/registry/index
@@ -157,7 +157,7 @@ jobs:
       # The cache ci.yml fills.
       - name: Cache node_modules
         id: node-modules-cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
@@ -174,7 +174,7 @@ jobs:
       - run: scripts/db-gate/role-test.sh
       - run: rustup toolchain install
         working-directory: rust
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/registry/index
@@ -223,7 +223,7 @@ jobs:
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: docker save eno-rs:ci | gzip > "$RUNNER_TEMP/eno-rs.tar.gz"
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: eno-rs-image
           path: ${{ runner.temp }}/eno-rs.tar.gz
