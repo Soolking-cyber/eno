@@ -55,7 +55,7 @@ function EmployerTile({ name }: { name: string | null | undefined }) {
       aria-hidden
       data-employer-tile=""
       style={letter ? ({ '--tile-hue': employerHue(name!) } as CSSProperties) : undefined}
-      className={cn('absolute left-4 top-4 flex size-12 items-center justify-center rounded-xl text-lg font-bold max-md:hidden', letter ? 'employer-tile' : 'bg-muted text-muted-foreground')}
+      className={cn('absolute left-4 top-4 flex size-12 items-center justify-center rounded-xl text-lg font-bold max-md:hidden lg:top-1/2 lg:-translate-y-1/2', letter ? 'employer-tile' : 'bg-muted text-muted-foreground')}
     >
       {letter ?? <Briefcase className="size-5" />}
     </span>
@@ -63,7 +63,7 @@ function EmployerTile({ name }: { name: string | null | undefined }) {
 }
 
 /** The tag a stated pay (or an employer's own "Negotiable") sits in: the field fill, 8px corners — the job page's Details tags. */
-const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1 text-sm leading-5'
+const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1 text-sm leading-5 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:-my-0.5 lg:self-center lg:justify-self-start'
 
 /**
  * ⛔ A JOB IS ONE CARD (owner-approved 2026-11-14, cook r06 jobs — /c/jobs below sm and the two rails under a job page on a phone;
@@ -92,6 +92,11 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1 text-sm leading-5'
  * the slot line, the meta line, the chat. Controls sit above the link (z-2), never inside it.
  * ⛔ /c/jobs AT EVERY WIDTH since 2026-12-23 (owner-approved, hub question 62): from md two abreast (JOB_CARD_GRID), each as tall as
  * its row (`h-full`), its lines packed at the top (`content-start`).
+ * ⛔ ONE LIST FROM lg SINCE 2026-12-25 (owner-approved, hub question 81; three of three blind judges, 6.96 → 8.02: two columns made the eye
+ * zigzag and put each pay at another height): one bordered list (JOB_CARD_GRID), each job a row of fixed columns — the role over its
+ * employer · the pay · the place and age · the heart. The slot line dissolves there (`lg:contents`) so its pay gets a column; its chips
+ * stay under the employer. ⚠️ The heart and the tag keep negative margins: taller than the role's line, they would stretch the empty
+ * rows they span and push a lone role off centre. No chat in a row: it is on the job's own page. Below lg nothing changed.
  * ⚠️ job-card-row-skeleton.tsx carries this card's box and line heights: change both or neither.
  */
 export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefetch, clockInHtml = false, hideEmployerNamed }: JobCardRowProps) {
@@ -109,13 +114,14 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
   const unit = priceUnitSuffix(l.priceUnit)
   const shownPay: JobPayLabel | null = l.jobPay ?? (l.price > 0 && (unit === 'hour' || unit === 'month') ? { lo: l.price, per: unit } : null)
   const titleInput = { title: displayTitle, lang, sellerId: l.sellerId, categorySlug: l.category?.slug, listingType: l.listingType, condition: l.condition, location: l.location }
-  const lineTitle = employer || shownPay ? cardTitle({ ...titleInput, employer, shownPay }) : rowTitle(titleInput)
+  const lineTitle = employer || shownPay ? cardTitle({ ...titleInput, employer, storedTitle: l.title, shownPay }) : rowTitle(titleInput)
   const jobTypeText = cardJobType(l.jobType, tr)
   const showEmployer = !!employer && !(!!hideEmployerNamed && nameKey(employer) === nameKey(hideEmployerNamed))
   // A linked job that states no pay prints no pay slot at all; an employer's own says "Negotiable".
   const slot: 'pay' | 'words' | null = payStated ? 'pay' : linkedJob ? null : 'words'
   const drop = l.prevPrice != null ? dropPercent(l.prevPrice, l.price) : null
-  const slotLine = showEmployer || slot !== null || l.urgent || !!drop || l.isSponsored || l.seller.officialPartner
+  const chips = l.urgent || !!drop || l.isSponsored || l.seller.officialPartner
+  const slotLine = showEmployer || slot !== null || chips
   const { user, loading: authLoading, openSignIn, accountType } = useAuth()
   const quickChat = () => {
     const opts = { body: quickChatOpener(l.listingType, tr, openerVoice(accountType)) }
@@ -135,7 +141,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       onMouseEnter={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // The press belongs to what was pressed (the row's `has-[button:active]` rule): the heart or the chat press themselves.
-      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-20 transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
+      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 lg:min-h-19 lg:content-center lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_14rem_16rem_2.75rem] lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3 lg:active:scale-100 lg:data-pending:scale-100 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-20 transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
     >
       <a
         href={`/listings/${l.id}`}
@@ -143,7 +149,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
         data-row-link=""
         draggable={false}
         onClick={(e) => { if (!isModifiedClick(e)) e.preventDefault() }}
-        className="absolute inset-0 z-[1] rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="absolute inset-0 z-[1] rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:rounded-none lg:focus-visible:ring-inset"
       >
         {/* The link's words in its text too, as the card link (listing-card.tsx): with only an aria-label a crawler reads an empty
             link (Seobility crawl 7, "empty links" to three job listings). The aria-label still names it; sr-only paints nothing. */}
@@ -154,14 +160,16 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
           roles by heading, but 48 cards made /c/jobs 58 document headings (Seobility's limit is ~25) and two imports of one job
           a "duplicate headline". Same look, same reading order. */}
       <div role="heading" aria-level={3} className="col-start-1 row-start-1 min-w-0 text-t-h3 text-foreground [overflow-wrap:anywhere] group-hover:underline">{lineTitle}</div>
-      <FavoriteHeart id={l.id} className="relative z-[2] col-start-2 row-start-1 -my-2.5 size-11" />
+      <FavoriteHeart id={l.id} className="relative z-[2] col-start-2 row-start-1 -my-2.5 size-11 lg:col-start-4 lg:row-span-3 lg:self-center" />
       {slotLine && (
-        <div className="col-span-2 row-start-2 mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pr-3">
-          {showEmployer && <span className="min-w-0 text-t-card text-body [overflow-wrap:anywhere]">{employer}</span>}
+        <div className="col-span-2 row-start-2 mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pr-3 lg:contents">
+          {showEmployer && <span className="min-w-0 text-t-card text-body [overflow-wrap:anywhere] lg:col-start-1 lg:row-start-2">{employer}</span>}
           {/* The figure in the cards' form (batch 94: "80M đ / month", "8,5 triệu / tháng"); its unit always (a rate). It may wrap
               inside its tag (at <Price>'s own break), never clip. */}
           {slot === 'pay' && <span className={PAY_TAG}>{l.jobPay ? <span data-job-pay="" className="text-sm leading-5 font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}</span> : <Price {...priceProps} className="text-sm leading-5 font-bold" />}</span>}
           {slot === 'words' && <span className={PAY_TAG}><Price {...priceProps} className="text-sm leading-5 font-normal text-body" /></span>}
+          {chips && (
+          <span className="contents lg:col-start-1 lg:row-start-3 lg:mt-1 lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">
           {l.urgent && (
             <span className="inline-flex items-center gap-0.5 text-t-meta font-bold text-foreground">
               <Zap aria-hidden className="size-3.5 shrink-0 fill-current" />
@@ -177,9 +185,11 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
               ? <span className="sr-only">{tr('Official partner', 'Đối tác chính thức')}</span>
               : <PartnerBadge asLink={false} className="shrink-0" /> /* ⛔ never a link inside a card (partner-badge.tsx) */
           ) : null}
+          </span>
+          )}
         </div>
       )}
-      <p className="col-start-1 row-start-3 mt-1.5 min-w-0 text-t-meta text-muted-foreground [overflow-wrap:anywhere]">
+      <p className="col-start-1 row-start-3 mt-1.5 min-w-0 text-t-meta text-muted-foreground [overflow-wrap:anywhere] lg:col-start-3 lg:row-start-1 lg:row-span-3 lg:mt-0 lg:self-center">
         {place ? <><Tr text={place} />{' · '}</> : null}
         <PostedAgo iso={l.postedAt} inHtml={clockInHtml} markFresh className="data-fresh:font-bold data-fresh:text-foreground" />
         {jobTypeText ? <>{' · '}{jobTypeText}</> : null}
@@ -190,7 +200,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
           size="md"
           aria-label={tr('Chat with seller', 'Nhắn tin với người bán')}
           onClick={(e) => { e.stopPropagation(); quickChat() }}
-          className="press relative z-[2] col-start-2 row-start-3 -my-3 size-11 text-foreground"
+          className="press relative z-[2] col-start-2 row-start-3 -my-3 size-11 text-foreground lg:hidden"
         >
           <MessageCircle className="h-5 w-5" />
         </IconButton>

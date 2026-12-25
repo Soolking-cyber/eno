@@ -79,13 +79,13 @@ describe('SellerListings phoneRow', () => {
   })
 
   // ⛔ CARDS 8px APART, NO HAIRLINES (owner-approved 2026-11-14, cook r06 jobs; it reverses batch 78's ruled list here).
-  it('lists the job cards 8px apart in one column, two abreast from md, with no hairline between them', () => {
+  it('lists the job cards 8px apart in one column, two abreast from md, with no hairline between them; one bordered list from lg', () => {
     render(<SellerListings listings={JOBS} phoneRow={Row} />)
     const cls = (document.querySelector('[data-phone-rows]') as HTMLElement).className.split(' ')
     expect(cls).toEqual(expect.arrayContaining(JOB_CARD_LIST.split(' ')))
     expect(cls).toContain('gap-y-2')
-    expect(cls.some((c) => c.includes('border'))).toBe(false)
-    expect(cls).toEqual(expect.arrayContaining(['md:grid-cols-2', 'md:gap-3']))
+    expect(cls.some((c) => c.includes('border') && !c.startsWith('lg:'))).toBe(false)
+    expect(cls).toEqual(expect.arrayContaining(['md:grid-cols-2', 'md:gap-3', 'lg:grid-cols-1', 'lg:gap-0', 'lg:border', 'lg:[&>*+*]:border-t']))
   })
 
   it('…and while a sort is on its way, the rows\' placeholder is the job card\'s: the card\'s box, two role lines, no tile', async () => {

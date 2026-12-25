@@ -4349,71 +4349,6 @@ html:not(.native) #app-splash {
   .i-on { transition: none; }
 }
 
-/* ── DUOTONE BACK SHAPE ────────────────────────────────────────────────────────────────────────
-   The back plate of a Bold-Duotone glyph. gen-icons.mjs marks exactly one shape per duotone icon
-   (see DUOTONE there) and writes two custom properties onto it; everything else is untouched.
-
-   ⛔ THIS IS A CUSTOM PROPERTY AND NOT A `.i-back` SELECTOR, AND THAT IS NOT A STYLE PREFERENCE.
-   Glyphs render as `<use href="…#Name-r">`, which clones the symbol into a SHADOW TREE, and a
-   selector cannot cross that boundary — `.i-back { color: … }` here matches NOTHING. That was the
-   first version of this rule: the class shipped in the sprite, the rule was inert on the page, and
-   grepping the sprite "confirmed" it. What proved it was `querySelector('.i-back')` returning null
-   on the built page while the class was plainly in the file.
-
-   ✅ Custom properties are the one thing that DOES inherit through a shadow boundary, which is why
-   Solar's own duotone files are built this way (`--solar-secondary-color/-opacity`). The generator
-   writes `color:var(--i-back-color,currentColor);opacity:var(--i-back-opacity,0.5)` on the back
-   shape, so any ancestor can set those two and reach inside the sprite.
-   ⚠️ `color` + the shape's own `fill="currentColor"`, never a literal `fill:` — that keeps the
-   sanitiser's guarantee that no paint value but currentColor/none exists in the icon set.
-
-   ⚠️ SET ON THE CONTROL, NOT ON `:root`. On :root every duotone glyph anywhere would get a blue
-   back. Owner, 2026-08-26: *"back one our blue but 50% opacity"* — for this mark.
-   --color-accent-foreground is that blue and re-themes itself in dark. */
-.support-mark {
-  --i-back-color: var(--color-accent-foreground);
-  --i-back-opacity: 0.5;
-  /* ⛔ NO `transition` HERE, AND A SHORTHAND HERE WAS A REAL REGRESSION THAT SHIPPED FOR ONE
-     COMMIT'S WORTH OF MINUTES. `transition` is a SHORTHAND: writing it set `transition-property` to
-     `--i-back-opacity` and nothing else — and by the very layer rule documented above, this
-     unlayered block then beat every transition utility in the call site's class list. Both died:
-     the colour fade, and `mobile:transition-[translate,opacity]`, which is how the mark RIDES DOWN
-     with the bottom nav. The result was a bar that slides away while the support mark teleports.
-     ⚠️ MY OWN MEASUREMENT PRINTED `transitionProperty: --i-back-opacity` AND I READ IT AS A PASS.
-     It was the evidence of the bug. Two reviewers named it independently.
-     ✅ The transition belongs at the call site, where every property that animates is named
-     together and the mobile variant can keep its own duration. Nothing unlayered touches it. */
-}
-/* ⛔ HOVER LIVES HERE, NOT AS A TAILWIND `hover:[--i-back-opacity:.8]` UTILITY — AND THE UTILITY
-   VERSION SHIPPED, WAS PRESENT IN THE CLASS LIST, AND DID NOTHING. Cascade LAYERS, not specificity:
-   Tailwind v4 emits utilities inside `@layer utilities`, and an UNLAYERED rule beats every layered
-   rule no matter how specific the layered one is. So the `.support-mark` block above — plain CSS in
-   this file, in no layer — silently outranked a `:hover` utility that is strictly more specific.
-   Measured: the class was on the element and computed `--i-back-opacity` still read `.5` while
-   hovered.
-   ⚠️ The general lesson for this file: a token set on an unlayered rule here CANNOT be overridden
-   by a Tailwind variant at the call site. Put the variant here too, or move the base into a layer.
-   ⚠️ Hover deepens the BACK shape rather than recolouring the front, because the front is
-   `currentColor` — a `hover:text-*` would turn it the same blue as the back and collapse the
-   duotone into one flat shape. */
-/* ⚠️ REGISTERED, OR IT CANNOT ANIMATE. An UNREGISTERED custom property interpolates DISCRETELY —
-   it jumps at the halfway point of the duration instead of easing — so the transition below would
-   have been a hard flick with a 200ms delay bolted on. `@property` gives it a type, which is what
-   makes it a real animatable number. Three reviewers caught the missing piece independently.
-   ⚠️ `inherits: true` IS LOAD-BEARING HERE, not the default-ish choice: this value has to cross the
-   `<use>` shadow boundary to reach the glyph's back shape, and inheritance is the only channel that
-   does. Registering it as non-inheriting would silently sever the whole mechanism.
-
-   ⛔ REGISTRATION IS DOCUMENT-GLOBAL, NOT SCOPED TO `.support-mark`, and three reviewers raised the
-   same consequence: once registered, `var(--i-back-opacity, <fallback>)` anywhere resolves to this
-   `initial-value` and the author's fallback becomes unreachable. Two things make that safe rather
-   than lucky, and both are facts to RE-CHECK before adding a duotone glyph:
-     · the initial value is 0.5, the identical number the generator writes as the sprite's own
-       fallback — so today registration changes no pixel, it only makes the value animatable;
-     · `SupportDialog` is the ONLY duotone glyph in the set (DUOTONE in gen-icons.mjs has one
-       member), and it has exactly TWO call sites, both in support-button.tsx and both verified.
-   ⚠️ Add a second duotone icon and this initial value silently becomes its default. That is the
-   intended default — but it will no longer be true that nothing else is affected. */
 /* ── THE SEARCH BEAM — REMOVED (owner, 2026-10-18: "slimmer + calm") ───────────────────────────
    The orange inset glow that breathed three times on the idle header search bar (2026-08-27 → O-06)
    is gone with its keyframes: on a calm 56px header a pulsing edge read as promotion, and no top
@@ -4690,46 +4625,12 @@ html[data-has-recents] .recents-row {
   .nav-progress-bar { forced-color-adjust: none; background-color: Highlight; }
 }
 
-@property --i-back-opacity {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0.5;
-}
-
-/* ⛔ `@media (hover: hover)` IS THE WHOLE POINT OF THIS BLOCK, NOT A NICETY. Tailwind v4 gates its
-   own `hover:` variant behind exactly this query, so the `hover:text-accent-foreground` this rule
-   replaced never fired on a phone. A hand-written `:hover` has no such gate — and touch browsers
-   KEEP `:hover` on the last-tapped element — so without this the support mark would stay visibly
-   "hot" after every tap, indefinitely, until the user tapped something else. That is invisible to
-   every desktop measurement in this file's history, which is how it nearly shipped: the mark is a
-   floating bottom-nav affordance and is therefore primarily TAPPED, not hovered. */
-@media (hover: hover) {
-  .support-mark:hover {
-    --i-back-opacity: 0.8;
-  }
-}
-
-/* ── THE SUPPORT MARK GOES BOLD WHILE PRESSED ──────────────────────────────────────────────────
-   ⛔ `:active` IS EXCLUDED FROM THE APP-WIDE WEIGHT SWAP ABOVE, DELIBERATELY AND BY THE SAME OWNER
-   — 2026-08-13: *"fix icons outline and bold state not on click but when button is selected change
-   state"*. This rule does NOT reopen that. It is scoped to one class on one control, because the
-   support mark is the one glyph in the app with no selected state to express: it opens a thread and
-   returns to rest, so press is the only thing its weight can honestly report. Owner, 2026-08-26:
-   *"bold on press"*.
-   ⛔ Do NOT generalise this to `button:active` — that is exactly the grammar collapse the 08-13
-   note removed, where every button in the app flickered bold under a finger and "bold" stopped
-   meaning "you are on this".
-
-   ⚠️ The duotone back shape goes with it. The pressed layer is `.i-on`, a single Bold
-   shape with no back plate, so leaving the duotone's 50% back visible under it would show a blue
-   ghost offset behind the bold mark for as long as the finger is down. */
-.support-mark:active .i-rest {
-  opacity: 0;
-  transition-duration: 130ms;
-}
+/* ── THE SUPPORT MARK TURNS BRAND BLUE WHILE PRESSED ───────────────────────────────────────────
+   One solid grey bubble at rest (`icon-solid`, support-button.tsx; owner, 2026-12-25, hub question 83 — it was a two-tone
+   `dialog-2` until then). It opens a thread and returns to rest, so the press is the only state it has to show (owner,
+   2026-08-26: "bold on press"; it is bold already, so the colour says it).
+   ⛔ Do NOT generalise this to `button:active`: `:active` is left out of the app-wide weight swap on purpose (owner, 2026-08-13). */
 .support-mark:active .i-on {
-  opacity: 1;
-  transition-duration: 130ms;
   color: var(--color-accent-foreground);
 }
 

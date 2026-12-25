@@ -12,26 +12,32 @@ import { Skeleton } from '@/components/ui/skeleton'
  *   · the meta line, mt-1.5: text-t-meta on an 18px line.
  *   · from md the employer's 48px tile stands left of them, in 80px of left padding (it sets no height).
  * → 16 + 48 + 4 + 28 + 6 + 18 + 16 + 2 (border) = 138px. The action column (44px boxes pulled into the lines' height) sets nothing.
+ * From lg the same bones are a row of the list (hub question 81): the 76px floor most rows stand at, the pay in the second column, the
+ * place in the third.
  */
 export function JobCardRowSkeleton() {
   return (
-    <div className="relative rounded-2xl border border-line-strong py-4 pl-4 pr-1 md:pl-20">
+    <div className="relative rounded-2xl border border-line-strong py-4 pl-4 pr-1 md:pl-20 lg:grid lg:min-h-19 lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_14rem_16rem_2.75rem] lg:items-center lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3">
       {/* the employer's tile, from md (job-card-row.tsx EmployerTile) */}
-      <Skeleton className="absolute left-4 top-4 size-12 rounded-xl max-md:hidden" />
+      <Skeleton className="absolute left-4 top-4 size-12 rounded-xl max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
       <div className="pr-12">
         {/* the role — two 24px lines */}
         <div className="flex h-6 items-center"><Skeleton className="h-4 w-11/12" /></div>
         <div className="flex h-6 items-center"><Skeleton className="h-4 w-3/5" /></div>
       </div>
       {/* the slot line — a 28px tag */}
-      <Skeleton className="mt-1 h-7 w-2/5" />
+      <Skeleton className="mt-1 h-7 w-2/5 lg:mt-0 lg:w-3/4" />
       {/* the meta line — 18px */}
-      <div className="mt-1.5 flex h-4.5 items-center"><Skeleton className="h-3 w-1/2" /></div>
+      <div className="mt-1.5 lg:mt-0 flex h-4.5 items-center"><Skeleton className="h-3 w-1/2" /></div>
     </div>
   )
 }
 
 /** The cards' list: one column, 8px between cards (no hairlines — the card is the boundary). */
 export const JOB_CARD_LIST = 'grid grid-cols-1 gap-y-2'
-/** /c/jobs' own list: the same column on a phone, two abreast from md (owner-approved 2026-12-23, hub question 62). */
-export const JOB_CARD_GRID = `${JOB_CARD_LIST} md:grid-cols-2 md:gap-3`
+/** /c/jobs' own list: the same column on a phone, two abreast from md (owner-approved 2026-12-23, hub question 62), and from lg ONE
+ *  bordered list with a line between its rows (owner-approved 2026-12-25, hub question 81); its full-width rows (the ads, the sign-up row) keep the
+ *  rows' side padding. */
+export const JOB_CARD_GRID = `${JOB_CARD_LIST} md:grid-cols-2 md:gap-3 lg:grid-cols-1 lg:gap-0 lg:overflow-clip lg:rounded-2xl lg:border lg:border-line-strong lg:[&>*+*]:border-t lg:[&>*+*]:border-line-strong lg:[&>.col-span-full]:px-4 lg:[&>.col-span-full]:border-b-0`
+/** An ad row inside that framed list, and the space held for one: 12px of air above and below the ad's own 136px (NATIVE_ROW_SLOT), and the row's 1px line. */
+export const JOB_AD_ROW = 'lg:h-[161px] lg:py-3'

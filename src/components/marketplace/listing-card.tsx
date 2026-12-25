@@ -321,6 +321,7 @@ function ListingCardImpl({
     location: listing.location,
     // What the price slot prints for a no-pay linked job (`jobMeta`, declared above) — its " — <employer>" tail goes.
     employer: jobMeta,
+    storedTitle: listing.title,
   })
   // A SHORTENED line names the link (WCAG 2.5.3, above); the FULL title rides along as its description, so a
   // screen-reader user still hears the seller's whole title (commit-gate review 2026-10-04).

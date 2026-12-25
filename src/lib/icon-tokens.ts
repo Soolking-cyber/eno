@@ -111,7 +111,7 @@ export const CLOSE_GLYPH = {
  *   Plus          29 — the add-circle on the 28px avatar/logo plate (profile editors), same arithmetic;
  *                 42 — the Post coin's plus on its 40px disc (mobile-nav.tsx) — RETIRED with that coin; today's Post
  *                 disc (32px, 2026-11-16) draws `BarePlus` at the disc's own size-8, on the ladder.
- *   SupportDialog 46 — the floating support mark (support-button.tsx; dialog-2 needed 46, see
+ *   SupportDialog 46 — the floating support mark (support-button.tsx; a size the owner settled on, see
  *                 ui/icon-button.tsx).
  * ⚠️ design-lint PARSES THIS LITERAL (it is an .mjs and cannot import TypeScript): keep it one
  * `Name: ['Npx', …]` entry per line, and add a value only with the measurement that justifies it.

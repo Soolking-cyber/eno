@@ -255,7 +255,8 @@ const STYLE = { rest: 'outline', selected: 'bold' }
  * drawing plus a second shape, so the pressed state stays exactly the mark the rest of the app
  * uses — only the idle weight gains the back plate.
  */
-const DUOTONE = new Set(['dialog-2'])
+// Empty since 2026-12-25: its one member, the support mark's `dialog-2`, became the one-tone `chat-round-dots` (hub question 83).
+const DUOTONE = new Set([])
 const DUOTONE_STYLE = 'bold-duotone'
 
 /**

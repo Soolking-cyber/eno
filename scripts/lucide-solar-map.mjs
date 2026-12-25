@@ -125,16 +125,10 @@ export const LUCIDE_TO_SOLAR = {
   Heater: 'temperature',
   HelpCircle: 'question-circle',
   // ⚠️ THE ONE ROW WHOSE LEFT SIDE IS NOT LUCIDE VOCABULARY, and the exception is deliberate.
-  // This is the floating support control's mark, and it has moved twice in a day at the owner's
-  // direction: question-circle -> question-square -> `dialog-2` (2026-08-26, *"use duotone front
-  // one our gray back one our blue but 50% opacity"*). Lucide's name for two stacked speech
-  // bubbles is MessagesSquare, which this file already spends on Solar's `chat-square-2` — so
-  // reusing it would put two different drawings behind one name, which is worse than departing
-  // from the convention once, in the open, for a mark that exists to mean "talk to support".
-  // ⚠️ IT IS ALSO THE ONLY MEMBER OF `DUOTONE` in gen-icons.mjs: its resting weight comes from
-  // Solar's bold-duotone, not outline. Renaming the SOLAR side here without updating that set
-  // silently drops the duotone and the glyph goes back to a plain outline.
-  SupportDialog: 'dialog-2',
+  // This is the floating support control's mark: question-circle -> question-square -> `dialog-2` in two tones (owner, 2026-08-26) ->
+  // `chat-round-dots` (owner, 2026-12-25, hub question 83: "pick icon from our icon set solar v2", after three of three blind judges
+  // took the two overlapping bubbles for a display fault). Drawn solid by its call sites (`icon-solid`, support-button.tsx).
+  SupportDialog: 'chat-round-dots',
   History: 'history',
   Home: 'home',
   Hotel: 'buildings-2',

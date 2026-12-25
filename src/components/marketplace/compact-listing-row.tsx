@@ -127,7 +127,7 @@ export const CompactListingRow = memo(function CompactListingRow({ listing: l, i
   // Only when the slot really prints an employer does the card's shortening run: every other row keeps its stored title (commit
   // review) — in the card's display grammar since batch 87 (rowTitle: no shouting, no "[Job Opening]", no trailing ".").
   const titleInput = { title: displayTitle, lang, sellerId: l.sellerId, categorySlug: l.category?.slug, listingType: l.listingType, condition: l.condition, location: l.location }
-  const lineTitle = jobMeta ? cardTitle({ ...titleInput, employer: jobMeta }) : rowTitle(titleInput)
+  const lineTitle = jobMeta ? cardTitle({ ...titleInput, employer: jobMeta, storedTitle: l.title }) : rowTitle(titleInput)
   const jobTypeText = job ? cardJobType(l.jobType, tr) : null
   // `null` is exactly a linked job at 0 with no employer stored, whose slot would say "Salary: see posting" (see above).
   const salaryLine = jobMeta !== null

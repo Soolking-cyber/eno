@@ -196,6 +196,25 @@ describe('the slot', () => {
   })
 })
 
+// ⛔ owner-approved 2026-12-25, hub question 81: from lg a job is a row of fixed columns; the title says nothing twice.
+describe('the row, from lg', () => {
+  it('the pay, the place and the heart each keep their column; the chips stay under the employer; the chat is the job page\'s', () => {
+    const c = card({ price: 80_000_000, urgent: true, isPartnerBooking: false })
+    const has = (el: Element, ...cls: string[]) => expect(el.className.split(' ')).toEqual(expect.arrayContaining(cls))
+    has(root(c), 'lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem]', 'lg:border-0')
+    has(slot(c)!, 'lg:contents')
+    has(slot(c)!.querySelector('[data-price]')!.parentElement!, 'lg:col-start-2', 'lg:row-span-3')
+    has(c.querySelector('p')!, 'lg:col-start-3', 'lg:row-span-3')
+    has(c.querySelector('[data-heart]')!, 'lg:col-start-4', 'lg:row-span-3')
+    has(c.querySelector('[aria-label="Chat with seller"]')!, 'lg:hidden')
+    expect(slot(c)!.lastElementChild!.textContent).toBe('Urgent hiring')
+    has(slot(c)!.lastElementChild!, 'contents', 'lg:col-start-1', 'lg:row-start-3')
+  })
+  it('no chips, no empty box for them', () => {
+    expect(slot(card())!.children).toHaveLength(1)
+  })
+})
+
 describe('hideEmployerNamed — a job page\'s own rail', () => {
   it('hides only a card whose employer is the page\'s (case, spacing and Unicode form aside)', () => {
     expect(slot(card({}, { hideEmployerNamed: '  nord   ANGLIA education ' }))).toBeNull()

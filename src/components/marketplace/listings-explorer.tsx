@@ -32,7 +32,7 @@ import { isAdCreativeCardData, type AdCreativeCardData } from '@/lib/ads/creativ
 import { CompactListingRowSkeleton, COMPACT_LIST_GRID, JOB_ROWS_RULED } from './compact-listing-row-skeleton'
 import { CaptureCard } from './capture-card'
 import { useIsPhone } from '@/hooks/use-is-phone'
-import { JOB_CARD_GRID, JobCardRowSkeleton } from './job-card-row-skeleton'
+import { JOB_AD_ROW, JOB_CARD_GRID, JobCardRowSkeleton } from './job-card-row-skeleton'
 import { preloadable } from '@/lib/preloadable'
 import { useTapGlide } from '@/hooks/use-tap-glide'
 import { setHeaderPinned } from '@/hooks/use-header-pin'
@@ -6849,7 +6849,7 @@ export function ListingsExplorer({
                       {index === FIRST_PAGE_SIZE - 1 && jobsRows && <CaptureCard jobs />}
                     </Fragment>,
                     listGoogleAds && listAdAfter(index) !== null
-                      ? <AdSenseSlot key={`adsense-list:${gridRun.generation}:${listAdAfter(index)}`} kind="native" shape="row" className="col-span-full" />
+                      ? <AdSenseSlot key={`adsense-list:${gridRun.generation}:${listAdAfter(index)}`} kind="native" shape="row" className={cn('col-span-full', jobCards && JOB_AD_ROW)} />
                       : null,
                   ])}
                   {/* The next page's reserved rows — see `pendingRows`. ⛔ WITH THE NATIVE ROWS THEY WILL BRING (commit gate,
@@ -6861,7 +6861,7 @@ export function ListingsExplorer({
                       {jobCards ? <JobCardRowSkeleton /> : <CompactListingRowSkeleton job={jobsOnScreen} />}
                     </div>,
                     listGoogleAds && listAdAfter(drawnRows.length + i) !== null
-                      ? <div key={`pending-ad-${i}`} data-feed-skeleton-ad="" aria-hidden="true" className={cn('col-span-full', NATIVE_ROW_SLOT)} />
+                      ? <div key={`pending-ad-${i}`} data-feed-skeleton-ad="" aria-hidden="true" className={cn('col-span-full', NATIVE_ROW_SLOT, jobCards && JOB_AD_ROW)} />
                       : null,
                   ])}
                 </div>

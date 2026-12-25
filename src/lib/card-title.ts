@@ -123,6 +123,8 @@ function repeatsInfoLine(tag: string, condition: string | null | undefined, loca
   return false
 }
 
+/** A name's words, for telling the same name in two languages: "Trường Nguyễn Siêu" and "Nguyen Sieu School" share two. */
+const nameWords = (s: string) => fold(s).match(/[\p{L}\p{N}]{2,}/gu) ?? []
 const words = (s: string) => s.trim().split(/\s+/u).filter(Boolean).length
 
 export type CardTitleInput = {
@@ -141,6 +143,8 @@ export type CardTitleInput = {
    * it and push the role past the ellipsis on a phone — it goes, and only an exact " — <employer>" tail.
    */
   employer?: string | null
+  /** The title as the importer stored it, when `title` is a translation: its own tail may name the employer in another language (dropEmployerTail). */
+  storedTitle?: string | null
   /** The pay a job card's tag shows: a title part that only repeats it goes (job-pay-label.ts dropStatedPay). */
   shownPay?: JobPayLabel | null
 }
@@ -271,9 +275,18 @@ function dropTrailingMark(s: string): string {
  *  listing without the urgent flag the tag is the only place that says so (commit review). */
 const JOB_KIND_TAG = /^\[(?:job opening|job openings|hiring|we are hiring|we're hiring|tuyển dụng|tuyen dung|tuyển)\]\s*/iu
 
+/**
+ * The pictures round a job title ("🔥 Now Hiring … 🏙️💫") go (hub question 81). ⛔ ONLY AT ITS START AND END, and only pictures (U+1F300 and
+ * up, never 🌟, 🔟, 🏳 or 🏴, which can be a rating, a number or a flag): the words, marks and spaces between are never touched.
+ * ⛔ A SKIN TONE (U+1F3FB–1F3FF) IS NEVER A PICTURE OF ITS OWN: read both ways, a run of toned pictures took time that doubled with each one.
+ */
+const PICTURE = String.raw`(?![\u{1F31F}\u{1F3F3}\u{1F3F4}\u{1F51F}\u{1F3FB}-\u{1F3FF}])[\u{1F300}-\u{1FAFF}](?:[\uFE0F\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic})*`
+const PICTURES_AROUND = new RegExp(`^(?:${PICTURE}\\s*)+|(?:\\s*${PICTURE})+$`, 'gu')
+
 function titleGrammar(title: string, { listingType, categorySlug, location }: CardTitleInput): string {
   let s = title.replace(/\s+/g, ' ').trim()
   if (listingType === 'job' || categorySlug === 'jobs') {
+    if (!/[\u{1F3F3}\u{1F3F4}]/u.test(s)) s = s.replace(PICTURES_AROUND, '') // a flag can be joined to a picture: leave the title whole
     for (let i = 0; i < 3; i++) {
       const kind = JOB_KIND_TAG.exec(s)
       if (kind) { s = s.slice(kind[0].length); continue }
@@ -291,9 +304,22 @@ function titleGrammar(title: string, { listingType, categorySlug, location }: Ca
  * 2026-11-14, decision 3), the listing page's role-only H1 where the storefront IS that employer (pdp-repeat-rows.ts
  * roleOnlyHeading). Only an EXACT tail: NFC, case-insensitive, the whole name after " — ".
  * ⛔ A SHORTENING THAT LEAVES FEWER THAN TWO WORDS IS NOT A TITLE — the original is kept ("Teacher — Nord Anglia" stays).
+ * A TRANSLATED title names the employer in the reader's language ("… — Nguyen Sieu School" for "… — Trường Nguyễn Siêu"), so no exact
+ * tail is there: when the STORED title ends in it, the translation's own last " — …" part is that tail (hub question 81)
+ * — only where that part shares a word with the employer and no other part does: a translation can put the employer first.
  */
-export function dropEmployerTail(title: string, employer: string | null | undefined): string {
+export function dropEmployerTail(title: string, employer: string | null | undefined, stored?: string | null): string {
   if (!employer) return title
+  if (stored && stored !== title) {
+    const kept = dropEmployerTail(stored, employer)
+    const parts = title.split(' — ')
+    const names = new Set(nameWords(employer))
+    const named = parts.map((p) => nameWords(p).some((w) => names.has(w)))
+    if (kept !== stored && parts.length === stored.split(' — ').length && named.pop() && !named.includes(true)) {
+      const role = parts.slice(0, -1).join(' — ').trimEnd()
+      return words(role) >= 2 ? role : title
+    }
+  }
   const src = title.normalize('NFC')
   const tail = ` — ${employer.normalize('NFC')}`
   // ⚠️ Cut first, compare after: lower-casing can change a string's length (İ → i̇), so comparing lowered strings and then
@@ -304,11 +330,11 @@ export function dropEmployerTail(title: string, employer: string | null | undefi
   return words(out) >= 2 ? out : title
 }
 
-function cardTitleBase({ title, lang, sellerId, categorySlug, listingType, condition, location, employer, shownPay }: CardTitleInput): string {
+function cardTitleBase({ title, lang, sellerId, categorySlug, listingType, condition, location, employer, storedTitle, shownPay }: CardTitleInput): string {
   const src = title.normalize('NFC')
   let out = src
   if ((employer || shownPay) && listingType === 'job') {
-    return dropStatedPay(dropEmployerTail(title, employer), shownPay ?? null)
+    return dropStatedPay(dropEmployerTail(title, employer, storedTitle), shownPay ?? null)
   } else if (categorySlug === 'rentals') {
     if (sellerId === GOPLUS_SELLER_ID) {
       const rooms = src.replace(GOPLUS_BEDROOMS_EN, '$1-bed apartment').replace(GOPLUS_BEDROOMS_VI, 'Căn hộ $1PN')
