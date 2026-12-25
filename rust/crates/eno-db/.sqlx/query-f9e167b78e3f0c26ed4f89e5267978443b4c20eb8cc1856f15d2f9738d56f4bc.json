@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT kv_get($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "kv_get",
+        "type_info": "Jsonb",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f9e167b78e3f0c26ed4f89e5267978443b4c20eb8cc1856f15d2f9738d56f4bc"
+}
