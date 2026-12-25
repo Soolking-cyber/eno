@@ -33,19 +33,20 @@ export function carHubDescription(data: VehicleHubData, lang: 'en' | 'vi', fallb
 /**
  * The car-hire hub's title, the search and a price (OpenSEO audit 2026-11-26, finding 6, the car page at #41 for "car rental in ho chi minh city"; Google's
  * page 1 on 2026-12-06 leads with a price: "Start from SGD 34 /day", "from £27 per day", "từ 750k/24h"). The figure is the page's own, as the description's:
- * a band's median ("about"), or a range's low end ("from"); `fallback` when the page prints none.
+ * the lowest it prints; `fallback` when the page prints none.
  */
 export function carHubTitle(data: VehicleHubData, lang: 'en' | 'vi', fallback: string): string {
   const all = data.cohorts.find((c) => c.key === 'all')?.summary
   if (!all || all.kind === 'too-few') return fallback
-  const money = formatMoneyFull(all.kind === 'range' ? all.min : all.median, '₫', lang)
+  // From the lowest price in both (owner, 2026-12-25): the page prints a band's lowest beside its median, and page 1 says "chỉ từ 600K/ngày".
+  const money = formatMoneyFull(all.min, '₫', lang)
   // Vietnamese without "4, 5 Và 7 Chỗ": with them the title passed what a result shows, and withinResult cut it to its head, "Thuê Xe Tự Lái TP.HCM", price gone (live 2026-12-06).
-  if (lang === 'vi') return all.kind === 'range' ? `Thuê Xe Tự Lái TP.HCM Từ ${money}/Ngày` : `Thuê Xe Tự Lái TP.HCM: Khoảng ${money}/Ngày`
-  return all.kind === 'range' ? `Car Rental in Ho Chi Minh City from ${money} a Day` : `Car Rental in Ho Chi Minh City: about ${money} a Day`
+  // "Ô tô": "thuê xe ô tô tự lái hcm" is a search of its own, and the title said no kind of vehicle.
+  return lang === 'vi' ? `Thuê Xe Ô Tô Tự Lái TP.HCM Từ ${money}/Ngày` : `Car Rental in Ho Chi Minh City from ${money} a Day`
 }
 
 /**
- * "about 900,000 đ a day (middle half 800,000 đ–1,000,000 đ)" · "800,000 đ–1,700,000 đ a day" · null — the page's own words
+ * "from 600,000 đ a day (middle half 800,000 đ–1,000,000 đ)" · "800,000 đ–1,700,000 đ a day" · "about 1,000,000 đ" (`short`) · null — the page's own words
  * ("the middle half", "một nửa số xe"): p25–p75 is half the cars, never "most" of them (codex, diff review). `short` (the
  * 7-seat clause) drops the middle half and the unit the sentence already gave; two equal ends are printed once.
  */
@@ -55,8 +56,9 @@ function phrase(s: PriceSummary | undefined, lang: 'en' | 'vi', money: (n: numbe
   const unit = short ? '' : lang === 'vi' ? '/ngày' : ' a day'
   if (s.kind === 'range') return `${span(s.min, s.max)}${unit}`
   const middle = !short && s.p25 !== s.p75
-  if (lang === 'vi') return `khoảng ${money(s.median)}${unit}${middle ? ` (một nửa số xe ${span(s.p25, s.p75)})` : ''}`
-  return `about ${money(s.median)}${unit}${middle ? ` (middle half ${span(s.p25, s.p75)})` : ''}`
+  const lead = short ? s.median : s.min
+  if (lang === 'vi') return `${short ? 'khoảng' : 'từ'} ${money(lead)}${unit}${middle ? ` (một nửa số xe ${span(s.p25, s.p75)})` : ''}`
+  return `${short ? 'about' : 'from'} ${money(lead)}${unit}${middle ? ` (middle half ${span(s.p25, s.p75)})` : ''}`
 }
 
 /** Whether the hub's day block prints a figure: the description then leads with it, and the title may promise daily prices. */

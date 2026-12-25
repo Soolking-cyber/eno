@@ -2,6 +2,8 @@ import { POST_HIDDEN_ON_MARKETPLACE, subcategoriesFor } from '@/lib/taxonomy'
 import { isRetiredNavCategory } from '@/lib/retired-categories'
 import { localizedHref } from '@/lib/lang-pinned'
 import { rentalCityOfName } from '@/lib/rental-cities'
+import { rentalBuildingForKey } from '@/lib/rental-buildings'
+import { districtLabel, districtLinkSlug, isCuratedDistrict } from '@/lib/district-canonical'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { vehicleHubPathFor } from '@/lib/vehicle-hub-slugs'
 
@@ -65,6 +67,20 @@ export function subcategoryCrumb(
   return { name: sub.name, nameVi: sub.nameVi, href: hub ?? explorer, hub: hub !== null }
 }
 
+/**
+ * THE LEVEL UNDER A HOME'S CITY: its building's page (rental-buildings.ts), else its Ho Chi Minh City district's (/c/rentals/d2 …), else none
+ * (owner, 2026-12-25). Small sites with a page per place ranked above the district pages, and no home on those pages linked them.
+ * ⛔ ONLY UNDER THE HO CHI MINH CITY PAGE'S CRUMB: `DISTRICTS` is this city's, and Dong Nai has a "Huyện Tân Phú" of its own.
+ */
+export function placeCrumb(city: SubcategoryCrumb | null, l: { buildingKey?: string | null; district?: string | null }): SubcategoryCrumb | null {
+  if (!city?.place || city.href !== '/c/rentals/ho-chi-minh-city') return null
+  const at = (slug: string, label: { en: string; vi: string }): SubcategoryCrumb => ({ name: label.en, nameVi: label.vi, href: `/c/rentals/${slug}`, hub: true, place: true })
+  const building = rentalBuildingForKey(l.buildingKey)
+  if (building) return at(building.slug, building.label)
+  const slug = l.district ? districtLinkSlug(l.district) : ''
+  return slug && isCuratedDistrict(slug) ? at(slug, districtLabel(slug)) : null
+}
+
 type LdItem = { '@type': 'ListItem'; name: string; item: string; position: number }
 
 /**
@@ -79,15 +95,18 @@ export function pdpBreadcrumbLd(input: {
   lang: 'en' | 'vi'
   category: { slug: string; name: string; nameVi?: string | null }
   subcategory: SubcategoryCrumb | null
+  /** The building or district under the city (placeCrumb). */
+  place?: SubcategoryCrumb | null
   title: string
   canonicalUrl: string
 }) {
-  const { hostUrl, siteName, lang, category, subcategory, title, canonicalUrl } = input
+  const { hostUrl, siteName, lang, category, subcategory, place, title, canonicalUrl } = input
   const named = (en: string, vi: string | null | undefined) => (lang === 'vi' ? vi || en : en)
   const levels: Omit<LdItem, '@type' | 'position'>[] = [
     { name: siteName, item: hostUrl },
     ...(isRetiredNavCategory(category.slug) ? [] : [{ name: named(category.name, category.nameVi), item: `${hostUrl}/c/${category.slug}` }]),
     ...(subcategory?.hub ? [{ name: named(subcategory.name, subcategory.nameVi), item: `${hostUrl}${localizedHref(subcategory.href, lang)}` }] : []),
+    ...(place ? [{ name: named(place.name, place.nameVi), item: `${hostUrl}${localizedHref(place.href, lang)}` }] : []),
     { name: title, item: canonicalUrl },
   ]
   return {

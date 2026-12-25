@@ -33,6 +33,7 @@ import { canonicalDistrictSlug, districtLinkSlug, isCuratedDistrict } from '@/li
 import { districtScopeForSlug } from '@/lib/district-slug'
 import { RENTAL_PLACES } from '@/lib/rental-places'
 import { RENTAL_CITIES } from '@/lib/rental-cities'
+import { RENTAL_BUILDINGS, buildingRentCells } from '@/lib/rental-buildings'
 import { districtPageRows } from '@/lib/district-page-base'
 import { provinceWhere } from '@/lib/province-match'
 import { isIndexableCount } from '@/lib/index-floor'
@@ -157,6 +158,20 @@ async function submittedRentalCities(rentalsId: string): Promise<string[]> {
     return isIndexableCount(n) ? c.slug : null
   }))
   return live.filter((s): s is string => s !== null)
+}
+
+/**
+ * The rentals building pages (rental-buildings.ts) `pages.xml` submits: at the indexing floor AND with a median of our own on the page (its
+ * rent block), the rule the district pages are submitted by. The others stay crawlable, linked by their homes. One read for all of them.
+ */
+async function submittedRentalBuildings(rentalsId: string): Promise<string[]> {
+  const places = await scopedListingWhere(districtPageRows({ id: rentalsId, slug: 'rentals' }))
+  // edition-lint-allow: `places` IS `await scopedListingWhere(...)` just above; AND-ing the buildings onto it cannot lose the edition clause.
+  const rows = await db.listing.findMany({ where: { AND: [places, { buildingKey: { in: RENTAL_BUILDINGS.map((b) => b.key) } }] }, select: { buildingKey: true, price: true, attributes: true } })
+  return RENTAL_BUILDINGS.filter((b) => {
+    const homes = rows.filter((r) => r.buildingKey === b.key)
+    return isIndexableCount(homes.length) && buildingRentCells(homes).length > 0
+  }).map((b) => b.slug)
 }
 
 async function submittedRentalsDistricts(index: RentIndex, rentalsId: string): Promise<string[]> {
@@ -831,6 +846,8 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
    */
   if (rentalsId && !IS_SERVICES && frozen.length === 0) {
     for (const slug of await submittedRentalCities(rentalsId)) urls.push(...langUrlEntries(hostUrl, `/c/rentals/${slug}`))
+    // The building pages (owner, 2026-12-25), under the same freeze.
+    for (const slug of await submittedRentalBuildings(rentalsId)) urls.push(...langUrlEntries(hostUrl, `/c/rentals/${slug}`))
   }
 
   // Seller storefronts, each at its page's own canonical (`sellerLocs`, above): the handle's

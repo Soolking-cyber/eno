@@ -5,7 +5,7 @@ import { listingEndsAt } from '@/lib/listing-end'
 import { PdpBackButton } from '@/components/marketplace/pdp-back-button'
 import { PdpActionBar } from '@/components/marketplace/pdp-action-bar'
 import { categoryBrowsePath } from '@/lib/retired-categories'
-import { pdpBreadcrumbLd, subcategoryCrumb } from '@/lib/pdp-breadcrumb'
+import { pdpBreadcrumbLd, placeCrumb, subcategoryCrumb } from '@/lib/pdp-breadcrumb'
 import { FREE_TEXT_ATTRIBUTES, TEACHER_SEEKING_POST, detailRowLabel, isLicenceCheckSlot, isVisaProductSlot, salaryPriceFor } from '@/lib/taxonomy'
 import { PROVIDER_LICENCE_KEYS, providerLicenceOf } from '@/lib/provider-licence'
 import { ProviderLicenceRows } from './provider-licence-rows'
@@ -1020,6 +1020,8 @@ export default async function ListingPage({ params }: Props) {
     pageVariant,
     !IS_SERVICES,
   )
+  // A home's building or district page, under its city.
+  const place = placeCrumb(subcategory, rawListing)
   /**
    * ⛔ A RETIRED SHELF HAS NO CATEGORY CRUMB IN THE MARKUP (review, 2026-10-03): its browse link is the
    * explorer filtered to it (`/?category=…`, retired-categories.ts), which canonicalises to `/` — a
@@ -1033,6 +1035,7 @@ export default async function ListingPage({ params }: Props) {
     lang: pageVariant,
     category: { slug: rawListing.category.slug, name: listing.category.name, nameVi: listing.category.nameVi },
     subcategory,
+    place,
     // The leaf the md+ trail shows, in the page's language (`shownTitle`): it was the raw title, a Vietnamese all-caps line on
     // an English page whose H1 and crumb show the English (Google audit 2026-12-21).
     title: shownTitle,
@@ -1797,6 +1800,12 @@ export default async function ListingPage({ params }: Props) {
               <>
                 <span className="mx-1.5 text-line-strong">/</span>
                 <Link href={localizedHref(subcategory.href, pageVariant)} prefetch={false} rel={subcategory.hub ? undefined : 'nofollow'} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60">{subcategory.place ? <PlaceName en={subcategory.name} vi={subcategory.nameVi} /> : <Bilingual en={subcategory.name} vi={subcategory.nameVi || subcategory.name} />}</Link>
+              </>
+            )}
+            {place && (
+              <>
+                <span className="mx-1.5 text-line-strong">/</span>
+                <Link href={localizedHref(place.href, pageVariant)} prefetch={false} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60"><PlaceName en={place.name} vi={place.nameVi} /></Link>
               </>
             )}
             <span className="mx-1.5 hidden text-line-strong md:inline">/</span>

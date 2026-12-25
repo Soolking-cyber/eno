@@ -18,6 +18,9 @@ type Row = {
   sellerId: string
   categoryId: string
   district: string | null
+  /** The rentals building pages' scope (rental-buildings.ts); absent = none. */
+  buildingKey?: string | null
+  attributes?: string | null
   affiliateUrl: string | null
   /** An import's id at its source (`fb:` = a member's own Facebook import); absent = a member post. */
   externalId?: string | null
@@ -1196,6 +1199,22 @@ describe('the pages child: rentals district pages that carry the rent block (D3)
     expect(lastmodOf(xml, `${HOST}/c/rentals/hanoi`)).toBeUndefined()
     expect(xml).toContain(`<loc>${HOST}/vi/c/rentals/hanoi</loc><xhtml:link `)
     expect(xml).not.toContain(`${HOST}/c/rentals/tay-ho`)
+  })
+
+  it('submits a building page at the floor with a median of its own, and no other (owner, 2026-12-25)', async () => {
+    h.rent = snap([rentRow('d2', 40, { br2: 12 })])
+    const two = { attributes: JSON.stringify({ bedrooms: '2' }), price: 20_000_000 } as Partial<Row>
+    h.rows = [
+      ...places(MIN_INDEXABLE_LISTINGS + 10, 'Quận 2', { buildingKey: 'empire-city', ...two }),
+      // At the floor with no size of ten homes, so no figure; a building with no page; a building under the floor.
+      ...places(MIN_INDEXABLE_LISTINGS, 'Quận 2 ', { buildingKey: 'estella-heights' }),
+      ...places(MIN_INDEXABLE_LISTINGS + 10, 'Quận 4', { buildingKey: 'no-page-tower', ...two }),
+      ...places(MIN_INDEXABLE_LISTINGS - 1, 'Quận 1', { buildingKey: 'the-marq', ...two }),
+    ]
+    const xml = await (await pagesGET()).text()
+    expect(rentalsLocs(xml).filter((u) => !/\/(?:d\d+|ho-chi-minh-city)$/.test(u))).toEqual([`${HOST}/c/rentals/empire-city`])
+    expect(xml).toContain(`<loc>${HOST}/vi/c/rentals/empire-city</loc>`)
+    expect(lastmodOf(xml, `${HOST}/c/rentals/empire-city`)).toBeUndefined()
   })
 
   it('submits d7 exactly once, undated, when its row has a publishable cell and the page is at the floor', async () => {

@@ -102,8 +102,8 @@ function summaryText(s: PriceSummary, per: string, lang: Lang): React.ReactNode 
       : <>from <span className="font-bold">{money(s.min, lang)}</span> to <span className="font-bold">{money(s.max, lang)}</span> a {per} ({count(s.n, lang)} listed; under {BAND_MIN}, so no median)</>
   }
   return lang === 'vi'
-    ? <>trung vị <strong>{money(s.median, lang)}/{per}</strong>; một nửa số xe nằm trong khoảng {money(s.p25, lang)}–{money(s.p75, lang)} ({count(s.n, lang)} xe)</>
-    : <>median <strong>{money(s.median, lang)} a {per}</strong>; the middle half run {money(s.p25, lang)}–{money(s.p75, lang)} ({count(s.n, lang)} listed)</>
+    ? <>từ {money(s.min, lang)}, trung vị <strong>{money(s.median, lang)}/{per}</strong>; một nửa số xe nằm trong khoảng {money(s.p25, lang)}–{money(s.p75, lang)} ({count(s.n, lang)} xe)</>
+    : <>from {money(s.min, lang)}, median <strong>{money(s.median, lang)} a {per}</strong>; the middle half run {money(s.p25, lang)}–{money(s.p75, lang)} ({count(s.n, lang)} listed)</>
 }
 
 function Grid({ data, lang }: { data: VehicleHubData; lang: Lang }) {
@@ -534,7 +534,7 @@ export function vehicleHubContent(data: VehicleHubData, lang: Lang, published: s
   return {
     eyebrow: isCar ? (vi ? 'Thuê xe tự lái · TP.HCM' : 'Car hire · Ho Chi Minh City') : (vi ? 'Thuê xe máy · TP.HCM' : 'Motorbike hire · Ho Chi Minh City'),
     h1: isCar
-      ? vi ? 'Thuê xe tự lái TP.HCM: giá thuê theo ngày theo từng loại xe' : 'Car rental in Ho Chi Minh City: self-drive cars and what a day costs'
+      ? vi ? 'Cho thuê xe tự lái TP.HCM: ô tô 4–7 chỗ, giá theo ngày' : 'Car rental in Ho Chi Minh City: self-drive cars and what a day costs'
       : vi ? 'Thuê xe máy Sài Gòn: xe ga, xe số, thuê theo ngày hoặc theo tháng' : 'Motorbike rental in Ho Chi Minh City: scooters by the day or the month',
     intro,
     // NAV-9: Filters · Map · type chips under the lede, the way the district hubs have them (A13). Not on an

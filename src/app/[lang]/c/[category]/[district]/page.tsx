@@ -60,6 +60,7 @@ import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 import { GridDealsNote, GridLedeTail, GridWards, ReportNote } from '@/components/marketplace/grid-about'
 import { topWards } from '@/lib/district-wards'
 import { HCMC_RENTAL_CITY, RENTAL_CITIES, dominantRentalCity, isRentalCitySlug, rentalCityForSlug, type RentalCity } from '@/lib/rental-cities'
+import { buildingRentCells, rentalBuildingForSlug } from '@/lib/rental-buildings'
 import { matchesProvinceRow, provinceWhere } from '@/lib/province-match'
 import type { Prisma } from '@/generated/prisma/client'
 
@@ -140,7 +141,9 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
    * `/api/listings?province=` applies, so Show-more (`serverScope.params.province`) pages over this same set.
    */
   const cityPage = placesOnly ? RENTAL_CITIES.find((c) => c.slug === districtSlug) ?? null : null
-  const scope = cityPage ? provinceWhere(cityPage.province) : await districtScopeForSlug(districtSlug)
+  // A BUILDING PAGE (rental-buildings.ts): the feed's own `?building=` scope, on this same template.
+  const building = placesOnly && !cityPage ? rentalBuildingForSlug(districtSlug) : null
+  const scope = cityPage ? provinceWhere(cityPage.province) : building ? { buildingKey: building.key } : await districtScopeForSlug(districtSlug)
   if (!scope) return null
   const where = { AND: [base, scope] }
   /**
@@ -197,7 +200,7 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
    * else the city most of the scope's rows are stored under. It names the city after a district ("Tay Ho, Hanoi"), puts the
    * city page in the breadcrumb, and keeps the sibling chips inside the city: Tay Ho's siblings were District 7 and Go Vap.
    */
-  const city: RentalCity | null = cityPage ?? (placesOnly ? (isCuratedDistrict(districtSlug) ? HCMC_RENTAL_CITY : await dominantCity(where)) : null)
+  const city: RentalCity | null = cityPage ?? (placesOnly ? (building || isCuratedDistrict(districtSlug) ? HCMC_RENTAL_CITY : await dominantCity(where)) : null)
   /**
    * The siblings of a CITY page and of a Hanoi or Da Nang district come from that city. A curated HCMC district's stay the whole
    * category's, exactly as before (Opus gate, three rounds: a province filter there could drop a row stored without a city from
@@ -249,14 +252,17 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
   // ⛔ On rentals a stored district that names a CITY ("Hà Nội") is no sibling: its slug is a city page's (rental-cities.ts).
   const districts = mergeDistrictGroups(groups.map((g) => ({ district: g.district, count: g._count._all }))).filter((d) => !(placesOnly && isRentalCitySlug(d.slug)))
   // A curated place is named from DISTRICTS; anything else from a stored spelling in scope; a city page from its table.
-  const place = cityPage ? cityPage.label : districtLabel(districtSlug, rows.find((r) => r.district)?.district ?? null)
+  const place = cityPage ? cityPage.label : building ? building.label : districtLabel(districtSlug, rows.find((r) => r.district)?.district ?? null)
   const linkedAll = linked.reduce((n, g) => n + g._count._all, 0)
   const linkedHomes = linked.reduce((n, g) => n + ((HOME_RENTAL_SUBCATS as readonly (string | null)[]).includes(g.subcategorySlug) ? g._count._all : 0), 0)
   return {
     cat, matched: rows, dealt, listed, total, linked: linkedTier(linkedAll, total), place, inHcmc: isCuratedDistrict(districtSlug), districts, noindex,
-    city, cityPage: !!cityPage,
+    city, cityPage: !!cityPage, building,
+    // The building's own medians (its page's rent block and description).
+    // edition-lint-allow: `listed` is `where` AND the home aisles, where = { AND: [base, scope] } above.
+    buildingRents: building ? buildingRentCells(await db.listing.findMany({ where: listed, select: { price: true, attributes: true }, take: 1000 })) : [],
     // The city named after a non-HCMC-curated district's name (title, H1); none on a city page, whose place is the city.
-    cityShort: !cityPage && !isCuratedDistrict(districtSlug) && city ? city.short : null,
+    cityShort: !cityPage && !building && !isCuratedDistrict(districtSlug) && city ? city.short : null,
     wards: topWards(byLocation.map((g) => ({ location: g.location, count: g._count._all }))),
     homes: homesOnly ? homes : null,
     priceBands: liveRentalBands(byPrice.map((g) => ({ price: g.price, count: g._count._all }))),
@@ -266,7 +272,7 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
      * RENTALS_PLACE_LABEL — "District 2 (Thao Dien)", "District 9"); the breadcrumb, chips and
      * JSON-LD keep `place`, the DISTRICTS label.
      */
-    searchPlace: cityPage ? cityPage.search : placesOnly ? rentalsPlaceLabel(districtSlug, place) : place,
+    searchPlace: cityPage ? cityPage.search : building ? building.search : placesOnly ? rentalsPlaceLabel(districtSlug, place) : place,
   }
 })
 
@@ -356,7 +362,7 @@ async function baseMetadata({ params }: Props): Promise<Metadata> {
       category: { slug: data.cat.slug, name: data.cat.name, nameVi: data.cat.nameVi }, place: data.searchPlace, inHcmc: data.inHcmc, city: data.cityShort,
       total: data.total, linked: data.linked, homes: data.homes, homesLinked: data.homesLinked,
       longPlace: data.cityPage && data.city?.slug === HCMC_RENTAL_CITY.slug,
-      rent: (rent?.cells ?? cityCells).map((c) => ({ ...c, median: roundForDisplay(c.median) })),
+      rent: (data.building ? data.buildingRents : rent?.cells ?? cityCells).map((c) => ({ ...c, median: roundForDisplay(c.median) })),
     },
     lang,
     SITE_NAME,
@@ -443,7 +449,7 @@ async function cityRent() {
 
 export default async function CategoryDistrictPage({ params }: Props) {
   const { lang, seg, district, data, page } = await resolve(params)
-  const { cat, matched, dealt, listed, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort, priceBands } = data
+  const { cat, matched, dealt, listed, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort, priceBands, building, buildingRents } = data
   const rentals = cat.slug === 'rentals'
   const headline = rentals ? districtRentalsHeadline(homes) : null
   // What the grid lists: homes while there are any (D1), else every rental in scope.
@@ -461,7 +467,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
   const homesQuery: Record<string, string> = homes ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}
   // ⚠️ A CITY PAGE'S EXPLORER LINKS CARRY THE PROVINCE, NEVER `district=<city slug>` (which matches nothing): the vn-units code,
   // the explorer's own URL value (explorer-url.ts), which it sends to the feed as the name this page's scope reads.
-  const area: Record<string, string> = cityPage && city ? { province: city.code } : { district }
+  const area: Record<string, string> = cityPage && city ? { province: city.code } : building ? { district: building.district, q: building.label.en } : { district }
   // ⛔ A HOMES PAGE'S PHONE HAS ONE CONTROL ROW (owner, 2026-12-23, hub question 60: "yes"), as /c/rentals has: Filters, the prices with
   // homes here, the sort pill, Map, the bedrooms. The "By area" row stays; the count is announced (Show more and the lede print it).
   const phoneStrip = !!homes && listedTotal > 1
@@ -473,9 +479,9 @@ export default async function CategoryDistrictPage({ params }: Props) {
   const cityRentP = hcmcPage && page === 1 ? cityRent() : Promise.resolve(null)
   // The renting guides (src/lib/rental-guide-links.ts, owner 2026-12-21): an HCMC district's own guides first, then the library's.
   // HCMC only — the general guides are HCMC's — on eno.vn and in en|vi (a folder page has no Vietnamese pair to pick).
-  const hcmcRentals = rentals && total > 0 && !IS_SERVICES && !liveFolderOf(seg) && (data.inHcmc || (!!cityPage && city?.slug === HCMC_RENTAL_CITY.slug))
+  const hcmcRentals = rentals && total > 0 && !IS_SERVICES && !liveFolderOf(seg) && (data.inHcmc || !!building || (!!cityPage && city?.slug === HCMC_RENTAL_CITY.slug))
   const guides = hcmcRentals
-    ? rentalGuides(lang, { district: data.inHcmc ? district : undefined, handWritten: guidesForCategory(cat.slug, lang, RENTAL_GUIDE_LIMIT) })
+    ? rentalGuides(lang, { district: data.inHcmc ? district : building?.district, handWritten: guidesForCategory(cat.slug, lang, RENTAL_GUIDE_LIMIT) })
     : []
   // The city pages at the floor (cached per request; [] off rentals) — the breadcrumb's city link reads it.
   const cityPagesP = city && !cityPage ? loadRentalCityChips(cat.id, cat.slug) : Promise.resolve([])
@@ -488,6 +494,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
     : await feedPageAfterHead(dealt, listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * DISTRICT_PAGE_SIZE, limit: DISTRICT_PAGE_SIZE }, { teachers: true })
   const listings = await localizeListingTitles(pageRows.map(serializeListingCard), pageTitleLang(seg))
   const [rent, cityPages, cityRents] = await Promise.all([rentP, cityPagesP, cityRentP])
+  // A building's figures are read by this render, so its day is this render's.
+  const asOfNow = new Date().toISOString()
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // All three crumb names follow the page's language, equal to the visible crumbs below (V2; the
   // Vietnamese rendering read Home / Rentals / Quận 1).
@@ -541,10 +549,11 @@ export default async function CategoryDistrictPage({ params }: Props) {
             <BreadcrumbSeparator className="text-line-strong">/</BreadcrumbSeparator>
             {cityCrumb && (
               <>
-                <BreadcrumbItem>
+                {/* A building's trail with its city is two lines on a phone, so the city shows from sm. */}
+                <BreadcrumbItem className={building ? 'max-sm:hidden' : undefined}>
                   <BreadcrumbLink render={<Link href={localizedHref(`/c/${cat.slug}/${cityCrumb.slug}`, seg)} />} className="hover:text-accent-foreground"><PlaceName en={cityCrumb.label.en} vi={cityCrumb.label.vi} /></BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-line-strong">/</BreadcrumbSeparator>
+                <BreadcrumbSeparator className={cn('text-line-strong', building && 'max-sm:hidden')}>/</BreadcrumbSeparator>
               </>
             )}
             <BreadcrumbItem>
@@ -624,7 +633,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
               params: {
                 category: cat.slug,
                 // A city page pages over the province its scope reads (`provinceWhere(city.province)`, the feed's `?province=`).
-                ...(cityPage && city ? { province: city.province } : { district }),
+                ...(cityPage && city ? { province: city.province } : building ? { building: building.key } : { district }),
                 ...(rentals ? { [PLACES_KIND_PARAM.key]: PLACES_KIND_PARAM.value } : {}),
                 // The same homes-only scope as `listed` in load() (D1): page 2 is homes too.
                 ...(homes ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}),
@@ -658,6 +667,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
             the snapshot has a figure for this district; the plain link otherwise (and on eno.forum,
             where RentIndexLink renders nothing). */}
         {rentals && data.inHcmc && (rent ? <DistrictRent place={place} slug={district} cells={rent.cells} asOf={rent.asOf} /> : <RentIndexLink />)}
+        {building && buildingRents.length > 0 && <DistrictRent place={place} slug={district} cells={buildingRents} asOf={{ en: formatCalendarDay(asOfNow, 'en'), vi: formatCalendarDay(asOfNow, 'vi'), iso: asOfNow }} />}
         {/* The HCMC city page: the index by district (the index is HCMC's), its link when the snapshot is missing. */}
         {hcmcPage && (cityRents && cityRents.rows.length > 1 ? <CityRent place={place} rows={cityRents.rows} asOf={cityRents.asOf} seg={seg} /> : <RentIndexLink />)}
         {cat.slug !== TEACHERS_CATEGORY_SLUG && total > 0 && <>

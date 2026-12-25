@@ -25,13 +25,13 @@ const FALLBACK = 'the old wording'
 describe('carHubDescription (owner 2026-11-22: answer "what does a self-drive car cost a day" first)', () => {
   it('English: the median and middle half of every car, then the 7-seat median', () => {
     expect(carHubDescription(hub(band(900_000, 800_000, 1_000_000), band(1_000_000, 900_000, 1_200_000)), 'en', FALLBACK)).toBe(
-      'Self-drive car hire in Ho Chi Minh City: about 900,000 đ a day (middle half 800,000 đ–1,000,000 đ); 7-seaters about 1,000,000 đ. 42 cars from local shops.',
+      'Self-drive car hire in Ho Chi Minh City: from 800,000 đ a day (middle half 800,000 đ–1,000,000 đ); 7-seaters about 1,000,000 đ. 42 cars from local shops.',
     )
   })
 
   it('Vietnamese: dot separators, /ngày', () => {
     expect(carHubDescription(hub(band(900_000, 800_000, 1_000_000), band(1_000_000, 900_000, 1_200_000)), 'vi', FALLBACK)).toBe(
-      'Thuê xe tự lái TP.HCM: khoảng 900.000 đ/ngày (một nửa số xe 800.000 đ–1.000.000 đ); xe 7 chỗ khoảng 1.000.000 đ. 42 xe từ các cửa hàng địa phương.',
+      'Thuê xe tự lái TP.HCM: từ 800.000 đ/ngày (một nửa số xe 800.000 đ–1.000.000 đ); xe 7 chỗ khoảng 1.000.000 đ. 42 xe từ các cửa hàng địa phương.',
     )
   })
 
@@ -48,7 +48,7 @@ describe('carHubDescription (owner 2026-11-22: answer "what does a self-drive ca
 
   it('the middle half is half the cars, never "most" (codex); equal ends print once', () => {
     const d = carHubDescription(hub(band(900_000, 900_000, 900_000), { kind: 'range', n: 6, min: 1_000_000, max: 1_000_000 }), 'en', FALLBACK)
-    expect(d).toBe('Self-drive car hire in Ho Chi Minh City: about 900,000 đ a day; 7-seaters 1,000,000 đ. 42 cars from local shops.')
+    expect(d).toBe('Self-drive car hire in Ho Chi Minh City: from 900,000 đ a day; 7-seaters 1,000,000 đ. 42 cars from local shops.')
     expect(d).not.toMatch(/\bmost\b/)
   })
 
@@ -103,20 +103,20 @@ describe('bikeHubAnswer — the day and month price in the intro, only figures t
 
 describe('carHubTitle (OpenSEO audit 2026-11-26 finding 6: the search, then a price, as page 1 does)', () => {
   const range = (min: number, max: number): PriceSummary => ({ kind: 'range', n: 8, min, max } as PriceSummary)
-  it('a band: about its median, the search first', () => {
-    expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'en', FALLBACK)).toBe('Car Rental in Ho Chi Minh City: about 1,000,000 đ a Day')
-    expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'vi', FALLBACK)).toBe('Thuê Xe Tự Lái TP.HCM: Khoảng 1.000.000 đ/Ngày')
+  it('a band: from its lowest price, which the page prints beside the median (2026-12-25)', () => {
+    expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'en', FALLBACK)).toBe('Car Rental in Ho Chi Minh City from 900,000 đ a Day')
+    expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'vi', FALLBACK)).toBe('Thuê Xe Ô Tô Tự Lái TP.HCM Từ 900.000 đ/Ngày')
   })
   it('a range: from its low end', () => {
     expect(carHubTitle(hub(range(800_000, 1_700_000), { kind: 'too-few', n: 1 } as PriceSummary), 'en', FALLBACK)).toBe('Car Rental in Ho Chi Minh City from 800,000 đ a Day')
-    expect(carHubTitle(hub(range(800_000, 1_700_000), { kind: 'too-few', n: 1 } as PriceSummary), 'vi', FALLBACK)).toBe('Thuê Xe Tự Lái TP.HCM Từ 800.000 đ/Ngày')
+    expect(carHubTitle(hub(range(800_000, 1_700_000), { kind: 'too-few', n: 1 } as PriceSummary), 'vi', FALLBACK)).toBe('Thuê Xe Ô Tô Tự Lái TP.HCM Từ 800.000 đ/Ngày')
   })
   it('no figure on the page: the old title', () => {
     expect(carHubTitle(hub({ kind: 'too-few', n: 2 } as PriceSummary, { kind: 'too-few', n: 0 } as PriceSummary), 'en', FALLBACK)).toBe(FALLBACK)
   })
   it('the Vietnamese one keeps its price once withinResult has fitted it with the site name (it cut "…, 4, 5 Và 7 Chỗ" to its head)', () => {
     const vi = carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'vi', FALLBACK)
-    expect(withinResult(`${vi} | ${SITE_NAME}`, '').title).toContain('1.000.000 đ/Ngày')
+    expect(withinResult(`${vi} | ${SITE_NAME}`, '').title).toContain('Từ 900.000 đ/Ngày')
   })
   it('fits a result: the English one within 60 characters at a 7-digit price', () => {
     expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'en', FALLBACK).length).toBeLessThanOrEqual(60)
