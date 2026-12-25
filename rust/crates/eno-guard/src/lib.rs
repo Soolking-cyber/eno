@@ -1,0 +1,23 @@
+//! What `src/proxy.ts` and `next.config.ts` do for `/api` and `/.well-known`, in front of every Rust route: nginx sends a
+//! request here past both of them. The lists and patterns come from `rust/contract`, exported from the TypeScript source.
+//!
+//! Pages stay with Next. For a page the answer is [`Decision::NotHere`], never permission to go on.
+
+mod contract;
+mod decide;
+mod error;
+mod host;
+mod ip;
+mod layer;
+mod limit;
+mod rules;
+mod secret;
+
+pub use decide::{Answer, By, Decision, Guard, Settings};
+pub use error::{
+    ApiError, ErrorCode, JSON_BODY_CAP, JSON_CONTENT_TYPE, Json, cron_allowed, read_json,
+};
+pub use ip::{ClientIp, rate_key_for_ip};
+pub use layer::{guard, not_here};
+pub use limit::{Limit, RateLimiter, Verdict, enforce};
+pub use secret::Secret;

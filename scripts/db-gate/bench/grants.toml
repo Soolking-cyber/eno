@@ -1,0 +1,32 @@
+# The benchmark's role: exactly the columns its queries use, so the numbers include the cost of column grants and row
+# policies. Not a proposal for production.
+functions = ["rl_check(text, text, integer, integer)", "rl_cooldown_claim(text, text, integer[])", "kv_get(text)", "kv_set(text, jsonb, integer, boolean)", "kv_incrby(text, bigint, integer)", "kv_del(text)"]
+public_functions = ["is_convo_participant(text)", "compliance_audit_verify_chain()", "visa_capture_payment(uuid, text, text, integer, text, timestamp with time zone, text, boolean)"]
+sequences = []
+
+[role]
+name = "eno_rust_bench"
+connection_limit = 18
+statement_timeout = "30s"
+idle_in_transaction_session_timeout = "10s"
+lock_timeout = "10s"
+plan_cache_mode = "force_custom_plan"
+
+[tables.Listing]
+select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "priceUnit", "currency", "negotiable", "previousPrice", "affiliateUrl", "affiliateDiscountCode", "affiliateDiscountPercent", "priceDropAt", "lowestNotifiedPrice", "priceDropNotifiedAt", "urgentUntil", "location", "district", "city", "lat", "lng", "condition", "images", "video", "categoryId", "subcategorySlug", "listingType", "brandSlug", "model", "sellerId", "sellerTrustScore", "rankScore", "rankTrustComponent", "rankDemandComponent", "rankRecencyComponent", "rankFormulaVersion", "rankComputedAt", "complianceStatus", "takenDownAt", "takedownOrderId", "externalId", "buildingKey", "verified", "identityHold", "identityMarkNotice", "verificationMethod", "verifiedAt", "verifiedBy", "verificationNotes", "searchText", "facetTokens", "status", "marketPosition", "availabilityConfirmedAt", "soldChannel", "soldToProfileId", "soldPlatform", "soldAt", "salePrice", "saleConfirmedAt", "saleDeclinedAt", "saleBuyerHistory", "saleConfirmPromptedAt", "postedAt", "views", "savedCount", "featured", "attributes", "year", "mileageKm", "engineL", "engineCc", "areaM2", "salaryM", "contactCount", "createdAt", "updatedAt"]
+update = ["price", "previousPrice", "priceDropAt", "updatedAt", "views"]
+
+[tables.Category]
+select = ["id", "name", "nameVi", "slug", "icon", "color", "description"]
+
+[tables.Seller]
+select = ["id", "ownerId", "claimedAt", "avatarUrl", "name", "avatarColor", "rating", "reviewCount", "verified", "verifiedSeller", "officialPartner", "bannerUrl", "bannerMobileUrl", "affiliateDiscountCode", "affiliateDiscountPercent", "trustScore", "trustTier", "memberSince", "responseRate", "responseTime", "responseMetricAt", "location", "bio", "phone", "legalName", "legalAddress", "idNumber", "taxCode", "identityUpdatedAt", "taxCheckedAt", "taxRegisteredName", "taxActive", "verifiedIdentityHash", "verifiedAt", "verifiedUntil", "verifiedBy"]
+
+[tables.Profile]
+select = ["id", "accountType", "lastSeenAt", "avatarUrl"]
+
+[tables.Handle]
+select = ["handle", "sellerId"]
+
+[tables.PriceChange]
+insert = ["id", "listingId", "oldPrice", "newPrice", "createdAt"]

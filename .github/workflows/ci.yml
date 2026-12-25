@@ -134,6 +134,10 @@ jobs:
       - name: Test
         run: bun run test
 
+      # On its own: it runs the real deploy script against stubs for a minute or more, which would time out beside the parallel suite.
+      - name: Deploy gate
+        run: python3 -B infra/vn-node/deploy-gate/test_deploy_gate.py
+
       # On Node (bunx without --bun starts vitest by its Node shebang): the published `eno-vn` CLI (packages/eno-vn,
       # `#!/usr/bin/env node`) runs on its users' Node, and the hand-written words for browsers without locale data are
       # checked against Node's CLDR, which they were copied from (Bun's ICU 79 is CLDR 49; the Bun run skips that block).

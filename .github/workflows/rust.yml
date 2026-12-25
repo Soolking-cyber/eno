@@ -1,0 +1,266 @@
+name: Rust
+
+# The Rust service (rust/): checks on every change to it, and on a push to main a signed image in GHCR. A push is not a
+# deploy: infra/vn-node/rs/eno-rs-deploy.sh, run on the server, pulls the image after checking that this file built it.
+#
+# And the HTTP contract (rust/contract/): on a change to the TypeScript it is taken from, only the `contract` job runs, and it fails
+# on a changed rule only. A new guide, a new page or a limit Rust does not have is named in its log and passes.
+# A red `contract` is mended by exporting again, which changes rust/contract/ and so builds an image. After a mend that only takes the
+# TypeScript back, the next image comes with the next change to rust/.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - 'rust/**'
+      - 'infra/vn-node/rs/**'
+      - 'infra/vn-node/nginx/**'
+      - '.github/workflows/rust.yml'
+      # What the contract is exported from. Guides and generated files hold content only.
+      - 'scripts/contract/**'
+      - 'next.config.ts'
+      # What the database tests are built from.
+      - 'scripts/db-gate/**'
+      - 'scripts/*ddl*'
+      - 'scripts/rate-limit-pg.mjs'
+      - 'prisma/schema.prisma'
+      - 'src/**/*.ts'
+      - 'src/**/*.tsx'
+      - 'public/.well-known/**'
+      - 'bun.lock'
+      - '!src/lib/guides/**'
+      - '!src/generated/**'
+  pull_request:
+    branches: [main]
+    paths: *paths
+
+# Actions are pinned to a full commit, as in ci.yml. Only `publish` may write, and it runs no code from the repository.
+permissions:
+  contents: read
+
+# Named, because only then does GitHub add pipefail.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.diff.outputs.rust }}
+      database: ${{ steps.diff.outputs.database }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        # In doubt (a new branch, a base that cannot be fetched) everything runs.
+        run: |
+          rust=true database=true
+          if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
+            grep -qE '^(rust/|infra/vn-node/(rs|nginx)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
+            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
+          fi
+          printf 'rust=%s\ndatabase=%s\n' "$rust" "$database" | tee -a "$GITHUB_OUTPUT"
+
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # `bun install` runs `prisma generate`, which reads them and connects to nothing.
+      DATABASE_URL: "postgresql://x@127.0.0.1:1/x"
+      DIRECT_URL: "postgresql://x@127.0.0.1:1/x"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # The cache ci.yml fills.
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
+      - run: bunx prisma generate
+      - run: bun scripts/contract/export.ts --check
+      # A new Next route that a `{…}` in rust/routes.toml would take with it.
+      - run: python3 infra/vn-node/rs/eno-route-map.py list
+
+  check:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # Reads rust-toolchain.toml.
+      - run: rustup toolchain install
+      # Only this job uses a cache; the published image is always compiled from scratch.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            rust/target
+          key: rust-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock') }}
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - name: cargo-deny
+        env:
+          VERSION: 0.22.3
+          SHA256: f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c
+        run: |
+          name="cargo-deny-$VERSION-x86_64-unknown-linux-musl"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/deny.tar.gz" "https://github.com/EmbarkStudios/cargo-deny/releases/download/$VERSION/$name.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/deny.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$name/cargo-deny" --locked check
+
+  # eno-db against a real Postgres, built from this repository alone: the structure, the login's rights, the behaviour the
+  # two apps must share. No speed is measured here.
+  database:
+    needs: changes
+    if: needs.changes.outputs.database == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        # 17.11. Empty, on this runner only, so it needs no password.
+        image: postgres@sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5517:5432']
+        options: --shm-size 512m
+    env:
+      ENO_DB_GATE_NATIVE: 1
+      # `bun install` runs `prisma generate`, which reads them and connects to nothing.
+      DATABASE_URL: "postgresql://x@127.0.0.1:1/x"
+      DIRECT_URL: "postgresql://x@127.0.0.1:1/x"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # The cache ci.yml fills.
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
+      - run: bunx prisma generate
+      - run: bun test ./scripts/db-gate/sql-lint.test.mjs
+      - run: bun scripts/db-gate/sql-lint.mjs
+      - run: scripts/db-gate/pg.sh start
+      - run: scripts/db-gate/template-public.sh
+      - run: scripts/db-gate/role-test.sh
+      - run: rustup toolchain install
+        working-directory: rust
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            rust/target/prepare
+            rust/db-tests/target
+          key: rust-database-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/db-tests/Cargo.lock') }}
+      # The query files the image is compiled with.
+      - run: scripts/db-gate/prepare.sh --check
+      - run: scripts/db-gate/test.sh
+      - run: bun scripts/db-gate/both-apps.mjs eno_gate_test
+
+  deploy-script:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      # The runner's own version; style hints differ between versions and must not block an image.
+      - run: shellcheck --severity=warning rust/*.sh infra/vn-node/rs/*.sh
+      - run: bash infra/vn-node/rs/eno-rs-deploy.test.sh
+      # Ubuntu's nginx, the version family of the server.
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends nginx lsof
+      - run: python3 -B infra/vn-node/rs/test_route.py
+      - name: The compose file is valid
+        env:
+          ENO_RS_ENV_FILE: /dev/null
+          ENO_RS_IMAGE: example@sha256:0000000000000000000000000000000000000000000000000000000000000000
+        run: docker compose -f infra/vn-node/rs/rs.compose.yml config --quiet
+
+  # Compiles third-party build scripts, so it holds a read-only token and hands the finished image on as a file.
+  image:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg "ENO_BUILD_SHA=$GITHUB_SHA" --tag eno-rs:ci rust
+      - run: bash rust/image-smoke.sh eno-rs:ci "$GITHUB_SHA"
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save eno-rs:ci | gzip > "$RUNNER_TEMP/eno-rs.tar.gz"
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: eno-rs-image
+          path: ${{ runner.temp }}/eno-rs.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, contract, database, deploy-script, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write       # push the image and its attestation
+      id-token: write       # the signing identity: this repository, this file, this commit
+      attestations: write   # store the attestation with the repository
+    env:
+      IMAGE: ghcr.io/soolking-cyber/eno-rs
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: eno-rs-image
+          path: image
+      - name: Push the image that was tested
+        id: push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          docker load --input image/eno-rs.tar.gz
+          docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<<"$TOKEN"
+          docker tag eno-rs:ci "$IMAGE:sha-$GITHUB_SHA"
+          docker push "$IMAGE:sha-$GITHUB_SHA"
+          digest=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE:sha-$GITHUB_SHA" | sed -n "s|^$IMAGE@||p")
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false   # an organisation feature; this repository belongs to a person

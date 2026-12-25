@@ -130,6 +130,8 @@ const AUDITED: Record<string, { count: number; why: string }> = {
   'scripts/seed-visa-shop.mjs': { count: 4, why: 'services-edition desk seed (platform seller)' },
   'scripts/seed-trip-desk.mjs': { count: 2, why: 'services-edition trip desk seed (platform seller)' },
   'scripts/ci-fixtures.ts': { count: 5, why: 'CI fixture data on a disposable database (2 inline + 3 payload literals; the third is the imported rental ci-l-import, P2)' },
+  'scripts/db-gate/bench/prisma-worker.ts': { count: 2, why: 'no write: two READ filters (findMany where) of the speed test, which runs on a throwaway local database' },
+  'scripts/db-gate/sql-lint.test.mjs': { count: 1, why: 'no write: a sample SQL string the lint rule is tested on, never run' },
   'scripts/import-partners.ts': { count: 1, why: 'partner-catalogue importer — payload literal; refuses a storefront with an ownerId' },
   'scripts/import-supersports.ts': { count: 1, why: 'affiliate importer — payload literal; refuses a storefront with an ownerId' },
   'scripts/import-accesstrade.ts': { count: 1, why: 'affiliate importer — payload literal; refuses a storefront with an ownerId' },

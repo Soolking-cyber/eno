@@ -1,0 +1,5 @@
+{
+ "note":"An outage.",
+ "answers":  [
+ {"status":503,"body":{"error":"unavailable"}}
+]}

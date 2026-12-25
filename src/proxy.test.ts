@@ -431,6 +431,27 @@ describe('CSP reports', () => {
   })
 })
 
+/** The Rust service on this machine calls two paths without the edge header; everything else under /api keeps needing it. */
+describe('the edge pin and /api/internal', () => {
+  const run = async (path: string, headers: Record<string, string> = {}) => {
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn'); vi.stubEnv('EDGE_SECRET', 'edge')
+    const { NextRequest } = await import('next/server')
+    const { proxy } = await import('./proxy')
+    return proxy(new NextRequest(`http://127.0.0.1:3001${path}`, { method: 'POST', headers: { host: '127.0.0.1:3001', ...headers } })).status
+  }
+  it('lets exactly these two through to their own check', async () => {
+    for (const path of ['/api/internal/purge', '/api/internal/session']) expect(await run(path), path).toBe(200)
+  })
+  it('⛔ not a neighbour, a longer path or another route', async () => {
+    for (const path of ['/api/internal', '/api/internal/', '/api/internal/other', '/api/internal/purge/x', '/api/internal/sessions', '/api/internal/Purge', '/api/me', '/api/admin/listings']) {
+      expect(await run(path), path).toBe(403)
+    }
+  })
+  it('⛔ and a page of another origin still cannot write to them', async () => {
+    expect(await run('/api/internal/purge', { origin: 'https://evil.example' })).toBe(403)
+  })
+})
+
 /**
  * ⛔ AN UNDERSCORE HOST IS NEVER THE SITE (SEO wave B, I2b). Measured live 2026-09-29: https://sdc_store.eno.vn/
  * and its /llms.txt answered 200 with the whole marketplace (canonical eno.vn, no noindex) — a duplicate host

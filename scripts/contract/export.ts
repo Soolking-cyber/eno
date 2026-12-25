@@ -1,0 +1,261 @@
+#!/usr/bin/env bun
+// Writes the HTTP contract both servers are held to, from the TypeScript source itself, into rust/contract/.
+//   bun scripts/contract/export.ts           write the files
+//   bun scripts/contract/export.ts --check   exit 1 when a committed file no longer says what the code does; what only new
+//                                            content changes (lib/content.ts) is named and does not fail
+//   bun scripts/contract/export.ts --check --strict   exit 1 for that too
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { cleanRun, STAND_IN, OUT, PUBLIC_ENV, ROOT } from './lib/env'
+
+cleanRun(fileURLToPath(import.meta.url))
+
+const { state } = await import('./lib/stubs')
+const { allLimitSites, edgeExemptions, parse } = await import('./lib/source')
+const { guardCases } = await import('./lib/guard-cases')
+const { matcherRegexes, withRegex } = await import('./lib/next-rules')
+const { hasPageList, limitDrift, namedInRust, takePageLists } = await import('./lib/content')
+type Private = import('./lib/stubs').WithPrivate
+const priv = async <T>(m: Promise<T>) => (await m as T & Private)
+
+const proxyMod = await priv(import('../../src/proxy'))
+const hosts = await priv(import('../../src/lib/storefront-host'))
+const handles = await priv(import('../../src/lib/handle-format'))
+const iosApi = await priv(import('../../src/lib/ios-hide-visa-api'))
+const ip = await priv(import('../../src/lib/client-ip'))
+const { default: nextConfig } = await import('../../next.config') as unknown as { default: NextConfigLike }
+
+type Rule = import('./lib/next-rules').Rule
+type Header = { key: string; value: string }
+type NextConfigLike = {
+  headers: () => Promise<{ source: string; has?: unknown[]; missing?: unknown[]; headers: Header[] }[]>
+  redirects: () => Promise<Rule[]>
+  rewrites: () => Promise<{ beforeFiles: Rule[]; afterFiles: Rule[]; fallback: Rule[] }>
+}
+const list = (v: unknown) => [...(v as Iterable<string>)]
+const re = (r: RegExp) => ({ source: r.source, flags: r.flags })
+
+async function http() {
+  const [headers, redirects, rewrites] = [await nextConfig.headers(), await nextConfig.redirects(), await nextConfig.rewrites()]
+  const { mergedGuideRedirects } = await import('../../src/lib/guides/merged')
+  const { retiredCategoryRedirects } = await import('../../src/lib/retired-categories')
+  const content = new Set([...mergedGuideRedirects(), ...retiredCategoryRedirects()].map((r) => r.source))
+  const accept = (rewrites.fallback[0]?.has?.[0] ?? null) as { type: string; key: string; value: string } | null
+  if (accept?.key !== 'accept') throw new Error('next.config.ts: the fallback rewrite is not the Markdown one any more')
+  // A rule over a list of pages is a page's own: Next keeps it, so it carries no expression.
+  const all = <T extends { source: string }>(kind: 'header' | 'redirect' | 'rewrite', rules: T[]) => rules.map((r) => (hasPageList(r.source) ? r : withRegex(kind, r)))
+  return {
+    // In this order: when two rules set one header, the LAST matching rule wins.
+    headers: all('header', headers),
+    markdownAccept: { header: accept.key, wholeValuePattern: accept.value },
+    redirects: all('redirect', redirects.filter((r) => !content.has(r.source))),
+    rewrites: { beforeFiles: all('rewrite', rewrites.beforeFiles), afterFiles: all('rewrite', rewrites.afterFiles), fallback: all('rewrite', rewrites.fallback) },
+  }
+}
+
+async function guard() {
+  const { APP_REVIEW_GATES } = await import('../../src/lib/app-review-gates')
+  const { IOS_APP_UNAVAILABLE } = await import('../../src/lib/ios-hide-visa')
+  const { RAW_MARKS, ENCODED_MARKS } = await import('../../src/lib/link-junk')
+  const { DOCS_HOST_LABELS } = await import('../../src/lib/docs-host')
+  const { UCP_SUBDOMAIN } = await import('../../src/lib/ucp-host')
+  const { TEACHER_SUBDOMAIN } = await import('../../src/lib/teachers/constants')
+  const { SCHOOLS_SUBDOMAIN } = await import('../../src/lib/schools/constants')
+  const { CLASSROOM_SUBDOMAIN, CLASSROOM_PATH } = await import('../../src/lib/classroom/constants')
+  const { NextRequest } = await import('next/server')
+  const p = proxyMod.__contract
+  const appOrigins = list(p.APP_ORIGINS)
+
+  const cspReportPath = /function isCspReport[^}]*pathname === '([^']+)'/.exec(parse(`${ROOT}/src/proxy.ts`).text)?.[1]
+  if (!cspReportPath) throw new Error('src/proxy.ts: isCspReport() is not one exact path any more')
+  process.env.EDGE_SECRET = ''
+  const preflight = proxyMod.proxy(new NextRequest('https://eno.vn/api/listings', { method: 'OPTIONS', headers: { host: 'eno.vn', origin: appOrigins[0] } }))
+  const cors = [...preflight.headers].filter(([k]) => k !== 'access-control-allow-origin' && !k.startsWith('x-middleware'))
+  delete process.env.EDGE_SECRET
+
+  return {
+    writeOrigin: {
+      methods: list(p.MUTATING),
+      browserOrigins: ['https://eno.vn', 'https://www.eno.vn'].filter((origin) =>
+        proxyMod.proxy(new NextRequest('https://eno.vn/api/listings', { method: 'POST', headers: { host: 'eno.vn', origin } })).status === 200),
+      loopbackHosts: list(p.LOOPBACK),
+      anyOriginPost: [cspReportPath],
+      ownSubdomainPost: list(proxyMod.SUBDOMAIN_SELF_WRITES),
+    },
+    appCors: { origins: appOrigins, preflightStatus: preflight.status, headers: Object.fromEntries(cors) },
+    edgePin: { header: 'x-eno-edge', env: 'EDGE_SECRET', pathPrefix: '/api', exempt: edgeExemptions(parse(`${ROOT}/src/proxy.ts`)) },
+    clientIp: { offEdgeKey: ip.__contract.OFF_EDGE_BUCKET },
+    iosGates: {
+      env: 'NEXT_PUBLIC_APP_REVIEW_GATES',
+      known: APP_REVIEW_GATES,
+      passMethods: list(iosApi.__contract.ALLOWED_METHODS),
+      refuses: {
+        'ios-hide-visa': [...iosApi.IOS_HIDDEN_VISA_WRITE_PREFIXES, ...iosApi.IOS_HIDDEN_KYC_WRITE_PREFIXES],
+        'ios-hide-kyc': iosApi.IOS_HIDDEN_KYC_WRITE_PREFIXES,
+      },
+      refusal: { status: 403, body: { error: IOS_APP_UNAVAILABLE } },
+    },
+    hosts: {
+      base: hosts.storefrontBaseHost(PUBLIC_ENV.NEXT_PUBLIC_APP_URL),
+      named: { teacher: TEACHER_SUBDOMAIN, ucp: UCP_SUBDOMAIN, schools: SCHOOLS_SUBDOMAIN, classroom: CLASSROOM_SUBDOMAIN, classroomPath: CLASSROOM_PATH, docs: DOCS_HOST_LABELS },
+      infrastructureLabels: list(hosts.__contract.INFRA_SUBDOMAINS),
+      handlePattern: re(handles.HANDLE_RE),
+      handleLabel: 'lower case, underscores removed; refused when it is an infrastructure label, longer than 63, does not match the pattern, or is reserved (content-lists.json) as written or with - and _ removed',
+    },
+    siteFiles: re(p.APEX_FILE as RegExp),
+    linkJunk: { raw: list(RAW_MARKS), encoded: ENCODED_MARKS },
+    proxyMatcher: proxyMod.config.matcher,
+    proxyMatcherRegexes: matcherRegexes(proxyMod.config.matcher),
+  }
+}
+
+async function languages() {
+  const L = await import('../../src/lib/i18n/langs')
+  const pinned = await import('../../src/lib/lang-pinned')
+  const { LANG_COOKIE, LANG_VARIANTS } = await import('../../src/lib/lang-variant')
+  return {
+    cookie: LANG_COOKIE,
+    variants: LANG_VARIANTS,
+    supported: L.LANGS,
+    rightToLeft: L.RTL_LANGS,
+    interfaceOnly: list(L.UI_ONLY_LANGS),
+    listings: L.LISTING_LANGS,
+    tagTable: L.LANG_TAG_TABLE,
+    folders: Object.fromEntries(pinned.LIVE_FOLDERS.map((l) => [l, pinned.folderOf(l)])),
+    indexedFolders: pinned.INDEXED_FOLDERS,
+    folderFamilies: pinned.FOLDER_FAMILIES.map(re),
+    folderExclude: pinned.FOLDER_EXCLUDE.map(re),
+    viPrefixPaths: pinned.VI_PREFIX_PATHS,
+    viRetiredPaths: pinned.VI_RETIRED_PATHS,
+    viTwinFamilies: pinned.VI_TWIN_FAMILIES.map(re),
+    viRetiredFamilies: pinned.VI_RETIRED_FAMILIES.map(re),
+  }
+}
+
+/** Lists that grow with new guides and new pages, with the ones taken out of the patterns of http.json and languages.json. */
+async function contentLists() {
+  const { FIXED_LANG } = await import('../../src/lib/lang-pinned')
+  const { FOLDER_MISSING } = await import('../../src/generated/folder-missing')
+  const { mergedGuideRedirects } = await import('../../src/lib/guides/merged')
+  const { retiredCategoryRedirects } = await import('../../src/lib/retired-categories')
+  return {
+    reservedHandles: list(handles.__contract.RESERVED).sort(),
+    fixedLanguagePaths: FIXED_LANG,
+    folderMissing: FOLDER_MISSING,
+    redirects: [...retiredCategoryRedirects(), ...mergedGuideRedirects()],
+  }
+}
+
+/** Run the real wrapper into each of its own answers and keep what came out. */
+async function errors() {
+  const { route, apiFail, ApiError } = await import('../../src/lib/api/handler')
+  const { JSON_BODY_CAP } = await import('../../src/lib/api/body')
+  const { z } = await import('zod')
+  const errorsFile = parse(`${ROOT}/src/lib/api/errors.ts`)
+  const codes = (name: string, file: typeof errorsFile) => {
+    const m = new RegExp(`const ${name} = \\[([\\s\\S]*?)\\] as const`).exec(file.text.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''))
+    if (!m) throw new Error(`${file.fileName}: ${name} is not a list any more`)
+    return [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1])
+  }
+  const show = async (res: Response) => {
+    const text = await res.text()
+    return { status: res.status, headers: Object.fromEntries([...res.headers].sort(([a], [b]) => (a < b ? -1 : 1))), body: text }
+  }
+  const ok = async () => ({ ok: true })
+  const post = (body: BodyInit | null, headers: Record<string, string> = {}) => new Request('https://eno.vn/api/x', { method: 'POST', body, headers })
+  const get = (headers: Record<string, string> = {}) => new Request('https://eno.vn/api/x', { headers })
+  const body = z.object({ id: z.string().min(1) })
+  const bearer = { authorization: `Bearer ${STAND_IN.cron}` }
+
+  const wrapper: Record<string, unknown> = {}
+  wrapper['auth userId or profile, nobody signed in'] = await show(await route({ auth: 'profile' }, ok)(get()))
+  wrapper['auth admin, not an admin'] = await show(await route({ auth: 'admin' }, ok)(get()))
+  delete process.env.CRON_SECRET
+  wrapper['auth cron, CRON_SECRET unset on the server'] = await show(await route({ auth: 'cron' }, ok)(get(bearer)))
+  process.env.CRON_SECRET = STAND_IN.cron
+  wrapper['auth cron, wrong token'] = await show(await route({ auth: 'cron' }, ok)(get({ authorization: 'Bearer wrong' })))
+  wrapper['auth cron, right token'] = await show(await route({ auth: 'cron' }, ok)(get(bearer)))
+  delete process.env.CRON_SECRET
+  state.limited = true
+  wrapper[`rate limited, window resets in ${state.resetSec} s`] = await show(await route({ rateLimit: { bucket: 'x', limit: 1, window: '1 m' } }, ok)(get()))
+  state.limited = false
+  wrapper['body missing'] = await show(await route({ body }, ok)(post(null)))
+  wrapper['body not JSON'] = await show(await route({ body }, ok)(post('{')))
+  wrapper['body fails validation'] = await show(await route({ body }, ok)(post('{"id":""}')))
+  wrapper['body fails validation, the route names invalid_body'] = await show(await route({ body, invalidBodyCode: 'invalid_body' }, ok)(post('{}')))
+  wrapper[`body over ${JSON_BODY_CAP} bytes`] = await show(await route({ body }, ok)(post(JSON.stringify({ id: 'a'.repeat(JSON_BODY_CAP) }))))
+  wrapper['handler throws ApiError(not_found, 404)'] = await show(await route({}, async () => { throw new ApiError('not_found', 404) })(get()))
+  wrapper['handler throws anything else'] = await show(await route({}, async () => { throw new Error('detail that must not leak') })(get()))
+  wrapper['handler returns nothing'] = await show(await route({}, async () => undefined)(get()))
+  wrapper['apiFail(code) with no status'] = await show(apiFail('bad_request'))
+
+  return {
+    codes: codes('ALL', errorsFile),
+    servicesOnlyCodes: codes('SERVICES_ALL', parse(`${ROOT}/src/lib/api/errors-services.ts`)),
+    jsonBodyCapBytes: JSON_BODY_CAP,
+    // Checked in this order: caller, rate limit, body. `body` is the exact text.
+    wrapper,
+  }
+}
+
+function rateLimits() {
+  return {
+    note: 'A limit is shared by the two servers only when bucket AND key are byte-equal. {"expr"} = decided at run time; read the file. key = the source of the argument.',
+    sites: allLimitSites(),
+  }
+}
+
+/** A value under one of these names would be a secret; none of them is part of the environment this runs in. */
+function refuseSecrets(name: string, text: string): void {
+  const bad = /-----BEGIN|\bsk-(?:ant|proj|live)|\bAIza[0-9A-Za-z_-]{20}|\bsb_secret_|\beyJ[\w-]{20,}\.|postgres(?:ql)?:\/\/|@(?:gmail|eno)\.\w+/.exec(text)
+  if (bad) throw new Error(`${name}: refusing to write something that looks like a secret or a person's address near "${text.slice(Math.max(0, bad.index - 40), bad.index)}"`)
+}
+
+const pageLists: string[][] = []
+const files: Record<string, unknown> = {
+  'http.json': takePageLists(await http(), pageLists),
+  'guard.json': await guard(),
+  'languages.json': takePageLists(await languages(), pageLists),
+  'content-lists.json': { ...await contentLists(), pageLists },
+  'errors.json': await errors(),
+  'rate-limits.json': rateLimits(),
+  'guard-cases.json': await guardCases(proxyMod.proxy, proxyMod.config, nextConfig),
+}
+
+/** One case, rule or call per line, so that a changed one is a one-line diff. */
+function layout(v: unknown, depth = 0, room = 160): string {
+  const flat = JSON.stringify(v)
+  if (flat.length <= room || depth >= 3 || typeof v !== 'object' || v === null) return flat
+  const pad = ' '.repeat(depth + 1)
+  const rows = Array.isArray(v) ? v.map((x) => layout(x, depth + 1, 700)) : Object.entries(v).filter(([, x]) => x !== undefined).map(([k, x]) => `${JSON.stringify(k)}: ${layout(x, depth + 1)}`)
+  const [open, close] = Array.isArray(v) ? '[]' : '{}'
+  return `${open}\n${rows.map((r) => pad + r).join(',\n')}\n${' '.repeat(depth)}${close}`
+}
+
+const check = process.argv.includes('--check')
+const strict = process.argv.includes('--strict')
+const dir = process.argv.find((a) => a.startsWith('--dir='))?.slice(6) ?? OUT // another folder, for the test of --check itself
+let stale = 0
+for (const [name, value] of Object.entries(files)) {
+  const text = `${layout(value)}\n`
+  if (JSON.stringify(JSON.parse(text)) !== JSON.stringify(value)) throw new Error(`${name}: the layout changed the data`)
+  refuseSecrets(name, text)
+  const path = `${dir}/${name}`
+  if (!check) { writeFileSync(path, text); console.log(`wrote ${relative(ROOT, path)} (${text.length} bytes)`); continue }
+  const had = existsSync(path) ? readFileSync(path, 'utf8') : ''
+  if (had === text) continue
+  if (!strict && name === 'content-lists.json' && had) { console.log(`· ${name}: new content since the last export; not a rule`); continue }
+  if (!strict && name === 'rate-limits.json' && had) {
+    const { used, unused } = limitDrift(JSON.parse(had), JSON.parse(text), namedInRust())
+    for (const line of unused) console.log(`· ${name}: ${line}; no Rust code names this limit yet`)
+    if (!used.length) continue
+    for (const line of used) console.error(`  ${line}`)
+  }
+  stale++
+  const a = had.split('\n'), b = text.split('\n')
+  const at = b.findIndex((l, i) => l !== a[i])
+  console.error(`✗ ${relative(ROOT, path)} differs from the code, first at line ${at + 1}\n    file: ${a[at] ?? '(ends)'}\n    code: ${b[at] ?? '(ends)'}`)
+}
+if (stale) { console.error('Run `bun scripts/contract/export.ts` and review the change: the Rust server must follow it.'); process.exit(1) }
+if (check) console.log('contract: every rule matches the code')

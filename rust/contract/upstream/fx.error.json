@@ -1,0 +1,5 @@
+{
+ "note":"The service answers with an error.",
+ "answers":  [
+ {"status":500,"body":{"result":"error","error-type":"unknown-code"}}
+]}

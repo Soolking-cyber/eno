@@ -1,0 +1,21 @@
+[package]
+name = "js-compat"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+description = "The answers Bun gives today, in Rust: numbers, JSON text, strings, dates, URLs and sorting"
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = "0.23.1"
+form_urlencoded = "1.2.3"
+icu_collator = "2.4.1"
+icu_locale_core = "2.4.0"
+icu_normalizer = "2.4.0"
+percent-encoding = "2.3.2"
+ryu-js = "1.0.4"
+serde = "1.0.230"
+# preserve_order: an object keeps the order its keys arrived in. float_roundtrip: the parsed double is the nearest one, as in JavaScript.
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }

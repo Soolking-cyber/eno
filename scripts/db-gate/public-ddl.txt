@@ -1,0 +1,51 @@
+# Run in this order on the empty database that `prisma migrate diff` made, so CI has what Prisma cannot describe.
+# A script written for production belongs here too.
+# `drop:A,B%` first drops tables Prisma made: these scripts create their own and refuse any other shape.
+scripts/rate-limit-pg.mjs
+scripts/messaging-realtime.mjs
+scripts/unique-constraints.mjs
+scripts/image-hash-index.mjs
+scripts/place-geocode-ddl.sql
+scripts/geo-boundary-ddl.mjs
+scripts/compliance-ddl.mjs
+scripts/listing-index-diet-ddl.mjs --phase=create
+scripts/kv-keep-ddl.mjs
+scripts/apple-siwa-ddl.mjs
+scripts/auth-handoff-ddl.mjs
+scripts/calls-ddl.mjs
+scripts/schools-ddl.mjs
+scripts/teachers-ddl.mjs
+drop:Classroom% scripts/classroom-ddl.mjs
+scripts/dead-stock-ddl.mjs
+scripts/deal-confirmation-ddl.mjs
+scripts/fb-import-ddl.sql
+scripts/job-ad-sightings-ddl.mjs
+scripts/listing-ad-ddl.mjs
+scripts/outcome-sessions-ddl.mjs
+scripts/rental-journey-ddl.mjs
+scripts/rum-ddl.mjs
+scripts/page-visits-ddl.mjs
+scripts/rent-reference-ddl.mjs
+scripts/saved-listings-ddl.mjs
+scripts/seller-blocks-ddl.mjs
+scripts/sign-in-record-ddl.mjs
+scripts/site-stats-ddl.mjs
+scripts/social-ddl.mjs
+scripts/support-thread-ddl.mjs
+scripts/teacher-schools-ask.sql
+drop:ExternalJobPost,TeacherJobDm% scripts/teacher-job-dms-ddl.mjs
+scripts/teacher-cover-zalo-ddl.mjs
+scripts/teacher-cover-zalo-invite-ddl.mjs
+scripts/teacher-search-hide-ddl.mjs
+scripts/teacher-zalo-ddl.mjs
+scripts/trip-assistance-ddl.sql
+supabase/migrations/20260716150000_visa_assistance.sql
+supabase/migrations/20260716234500_visa_document_validation.sql
+supabase/migrations/20260717093000_forum_translations.sql
+scripts/visa-payment-setup.mjs
+scripts/visa-reference-column.mjs
+scripts/visa-capture-payment-fn.mjs
+scripts/visa-commit-document-fn.mjs
+scripts/visa-delete-guard-trigger.mjs
+scripts/whatsapp-inbound-ddl.mjs
+scripts/rls-guard.sql
