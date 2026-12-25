@@ -58,10 +58,9 @@ async function lastAsk(listingId: string, key: string): Promise<{ mail: string }
 /** A level for the JSON answer: −Infinity (digital zero) does not survive JSON.stringify. */
 const shown = (v: number) => (Number.isFinite(v) ? Math.round(v * 10) / 10 : '-inf')
 
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
   const params = new URL(req.url).searchParams
-  const dryRun = params.get('dryRun') === '1'
   const ids = [...new Set((params.get('ids') ?? '').split(',').map((x) => x.trim()).filter((x) => /^[a-z0-9]{20,40}$/.test(x)))]
   if (!ids.length || ids.length > MAX_IDS) return { ok: false, error: 'ids_required', max: MAX_IDS }
   // The marketplace scope (edition-lint Rule A — the e-visa desk's rows never reach eno.vn's code), teachers INCLUDED: two

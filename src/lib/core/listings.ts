@@ -1915,7 +1915,9 @@ export async function createListingCore(input: {
     try {
       const facets = JSON.parse(attributes) as Record<string, string>
       for (const k of PROVIDER_LICENCE_KEYS) delete facets[k]
-      return facets
+      // Only the category's own facets tell two variants apart, never an attribute it does not have.
+      const own = new Set(facetsFor(categorySlug, subcategorySlug).map((f) => f.key))
+      return Object.fromEntries(Object.entries(facets).filter(([k]) => own.has(k)))
     } catch { return null }
   })()
   const dup = await findDuplicateListing({ sellerId: seller.id, categoryId: category.id, title, searchText, price: storedPrice, images, attributes: dupFacets })

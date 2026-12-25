@@ -295,6 +295,9 @@ export async function ucpSearch(body: unknown) {
     limit,
     offset,
     lang,
+  }).catch((e: unknown) => {
+    // The search tool names what is wrong with the request (a negative price): the caller's error, not ours.
+    throw e instanceof SearchToolError ? new UcpRequestError('invalid_request', e.message) : e
   })) as { total: number; listings: (Omit<Row, 'images'> & { image: string | null })[]; next_offset: number | null }
   const rows = out.listings.filter(priced)
   const [partners, facts] = await Promise.all([partnerPolicies(rows.map((l) => l.id)), listingFacts(rows.map((l) => l.id))])

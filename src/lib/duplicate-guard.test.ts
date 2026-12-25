@@ -81,6 +81,10 @@ describe('duplicate guard — taxonomy facets', () => {
     expect(await post({})).toMatchObject({ id: 'live-1' })
   })
 
+  it('a name every object has is not an attribute of the existing row', async () => {
+    expect(await post({ visaEntryType: 'single', visaSpeed: '2D', constructor: 'x' } as unknown as Record<string, string>)).toMatchObject({ id: 'live-1' })
+  })
+
   it('still BLOCKS when the EXISTING row has no facets to compare', async () => {
     queryRaw.mockResolvedValue([existing({ attributes: null })])
     expect(await post({ visaEntryType: 'single', visaSpeed: '1H' })).toMatchObject({ id: 'live-1' })

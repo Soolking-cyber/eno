@@ -88,6 +88,17 @@ describe('moderation case card: the "<category> · <location>" line', () => {
   })
 })
 
+describe('a confirm whose score update failed', () => {
+  it.each([[{ ok: true, scorePending: true }, 1], [{ ok: true }, 0]])('answer %o → %i warning', async (body, warnings) => {
+    toastMock.warning.mockClear(); nav.refresh.mockClear()
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body), { status: 200 })))
+    render(<ModerationClient cases={[listingCase({ category: 'Teachers', location: '' })]} resolved={[]} />)
+    fireEvent.click(screen.getAllByRole('button', { name: /^Confirm/ })[0])
+    await waitFor(() => expect(nav.refresh).toHaveBeenCalled())
+    expect(toastMock.warning.mock.calls.filter(([m]) => /the charge is saved, but/.test(String(m)))).toHaveLength(warnings)
+  })
+})
+
 /**
  * UNDO THE SELLER'S CONFIRMATION (owner, 2026-11-12) — one destructive item in the case card's existing ⋯ menu, never a
  * new row. Present only while reports-inbox.tsx found a live confirmation on an OPEN chat report's own thread

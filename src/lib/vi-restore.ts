@@ -75,6 +75,9 @@ const TAIL: Record<string, string> = { nhe: 'nhé', chua: 'chưa', a: 'ạ', nha
 
 const WORD_RE = /^[a-z]+$/
 
+/** A table's own entry: a chat word can be a name every object has ("constructor"). */
+const entry = (table: Record<string, string>, word: string): string | undefined => (Object.hasOwn(table, word) ? table[word] : undefined)
+
 /** Restore the marks on one line. Capitalisation and everything that is not a plain unaccented word are kept. */
 export function restoreViMarks(line: string): string {
   const parts = line.match(/\p{L}+|[^\p{L}]+/gu) ?? []
@@ -104,14 +107,14 @@ export function restoreViMarks(line: string): string {
       const l = idx[k + 2]
       const phraseAhead = l !== undefined && adjacent(j, l) && `${lower[j]} ${lower[l]}` in PHRASES
       const corpus = BIG[pair]
-      if (corpus && !phraseAhead && !(t in WORDS)) {
+      if (corpus && !phraseAhead && !entry(WORDS, t)) {
         const [a, b] = corpus.split(' ')
         put(i, a); put(j, b); k++
         continue
       }
     }
     const last = k === idx.length - 1 && k > 0
-    const form = (last && TAIL[t]) || WORDS[t] || UNI[t]
+    const form = (last && entry(TAIL, t)) || entry(WORDS, t) || entry(UNI, t)
     if (form) put(i, form)
   }
   return out.join('')

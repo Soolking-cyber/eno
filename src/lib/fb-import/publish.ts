@@ -5,6 +5,7 @@ import { postingGate } from '@/lib/enforcement'
 import { claimRehostedImages, discardRehostedImages, rehostListingImage } from '@/lib/core/bulk'
 import { createListingCore } from '@/lib/core/listings'
 import { assertCleanTexts, PublishBlockedError } from '@/lib/publish-guard'
+import { LISTING_REMOVED } from '@/lib/listing-removed'
 import { logError } from '@/lib/log'
 import { resolveSellerForPost } from '@/app/api/listings/resolve-seller'
 import { FB_IMPORT_MAX_PHOTOS, type ReportedItem } from './shared'
@@ -55,13 +56,15 @@ async function bothLanguages(item: { title: string | null; description: string |
 export type ConfirmedPlace = { province: string; ward: string; lat?: number | null; lng?: number | null }
 const inVietnam = (lat: number, lng: number) => lat >= 8 && lat <= 23.6 && lng >= 102 && lng <= 110
 export async function publishImportItem(profileId: string, itemId: string, contactPhone: string, contactName: string, headers: Headers, confirmed: ConfirmedPlace): Promise<PublishResult> {
+  const since = new Date()
   const claimed = await db.facebookImportItem.updateMany({
     where: { id: itemId, status: 'draft', job: { profileId } },
-    data: { status: 'publishing', publishingSince: new Date() },
+    data: { status: 'publishing', publishingSince: since },
   })
   if (claimed.count !== 1) return { ok: false, code: 'not_available' }
   const back = (code: string, detail?: string): PublishResult => ({ ok: false, code, ...(detail ? { detail } : {}) })
-  const release = async (reason: string | null) => db.facebookImportItem.update({ where: { id: itemId }, data: { status: 'draft', publishingSince: null, reason } })
+  // Only this call's own claim: the sweep (jobs.ts) may have given a slow one back, and another try may hold or have finished it.
+  const release = async (reason: string | null) => db.facebookImportItem.updateMany({ where: { id: itemId, status: 'publishing', publishingSince: since }, data: { status: 'draft', publishingSince: null, reason } })
   const fresh: string[] = []
   let made: string | null = null
   let stamp = ''
@@ -98,7 +101,12 @@ export async function publishImportItem(profileId: string, itemId: string, conta
 
     const externalId = `${FB_EXTERNAL_PREFIX}${item.fbItemId}`
     stamp = externalId
-    const existing = await db.listing.findFirst({ where: { sellerId: seller.id, externalId }, select: { id: true, images: true } })
+    const existing = await db.listing.findFirst({ where: { sellerId: seller.id, externalId }, select: { id: true, images: true, status: true } })
+    // Removed by eno (a seller's own delete frees the id): not posted again (known.ts), so it leaves the drafts.
+    if (existing?.status === LISTING_REMOVED) {
+      await db.facebookImportItem.updateMany({ where: { id: itemId, status: 'publishing', publishingSince: since }, data: { status: 'skipped', publishingSince: null, reason: 'listing_removed' } })
+      return back('listing_removed')
+    }
     if (existing) {
       // A publish killed before it claimed them: an hour after re-hosting, an unclaimed photo is deleted.
       await claimRehostedImages(Array.isArray(existing.images) ? (existing.images as string[]) : [])

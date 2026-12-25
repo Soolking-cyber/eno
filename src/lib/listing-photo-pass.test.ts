@@ -26,6 +26,7 @@ const h = vi.hoisted(() => ({
   /** One-shot: runs inside the first verdict call — something commits while the pass is checking. */
   duringVerdict: null as null | (() => void),
   idHeld: [] as string[],
+  releaseFails: false,
   pending: [] as string[],
   done: [] as string[],
   kv: new Map<string, unknown>(),
@@ -136,7 +137,7 @@ vi.mock('@/lib/edition-scope', () => ({ deskSellerIds: async () => ['desk'] }))
 // eno's own e-Visa / trip desk (listing-photo-desk.test.ts resolves it): 'desk' here.
 vi.mock('@/lib/listing-photo-desk', () => ({ isPhotoDeskSeller: async (id: string) => id === 'desk' }))
 vi.mock('@/lib/compliance/seller-publish-gate', () => ({
-  partitionByIdentityGate: async (ids: string[]) => ({ allowed: ids.filter((i) => !h.idHeld.includes(i)), held: ids.filter((i) => h.idHeld.includes(i)) }),
+  partitionByIdentityGate: async (ids: string[]) => { if (h.releaseFails) throw new Error('connection lost'); return ({ allowed: ids.filter((i) => !h.idHeld.includes(i)), held: ids.filter((i) => h.idHeld.includes(i)) }) },
   settleHolds: async () => 0,
 }))
 vi.mock('@/lib/listing-surfaces', () => ({ refreshListingSurfaces: (ids: string[], _op: string, opts: Row = {}) => { h.refreshed.push({ ids, opts }) } }))
@@ -178,7 +179,7 @@ beforeEach(() => {
   vi.stubEnv('PHOTO_RULES_WRITE', '1')
   h.rows = []; h.audits = []; h.bells = []; h.tombstones = []; h.cancelled = []; h.refreshed = []; h.verdictCalls = []
   h.verdicts = { 'a.webp': OK, 'b.webp': OK, 'c.webp': OK, 'F1.webp': FLYER, 'F2.webp': CONTACT }
-  h.duringVerdict = null; h.idHeld = []; h.pending = []; h.done = []; h.errors = []; h.now = Date.now(); h.kv.clear(); h.shares = []
+  h.duringVerdict = null; h.idHeld = []; h.releaseFails = false; h.pending = []; h.done = []; h.errors = []; h.now = Date.now(); h.kv.clear(); h.shares = []
 })
 afterEach(() => {
   expect(h.errors).toEqual([])
@@ -232,6 +233,16 @@ describe('the hold', () => {
     h.rows = [listing('L1', ['F1'], { seller: { owner: { enforcementState: 'good_standing', email: 'x@y.z', locale: 'en' } } })]
     await photoPassById('L1', 'pass')
     expect(h.bells[0]).toMatchObject({ title: 'Listing held: add a real photo', body: PHOTO_BELLS.held.body.en })
+  })
+
+  it('a release that fails after a strip still refreshes the pages: the stripped photo is off the row', async () => {
+    h.rows = [listing('L1', ['a', 'F1'], HELD)]
+    h.releaseFails = true
+    expect(await photoPassById('L1', 'pass')).toEqual({ skip: 'failed' })
+    expect(photos()).toEqual(['a'])
+    expect(h.refreshed).toEqual([{ ids: ['L1'], opts: { home: true } }])
+    expect(h.errors).toHaveLength(1)
+    h.errors = []
   })
 
   it('⛔ a compare-and-set: a takedown or an edit landing during the check leaves the row as it is, unmarked', async () => {

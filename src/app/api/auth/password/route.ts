@@ -379,7 +379,8 @@ export const POST = route({ auth: 'public' }, async ({ req }) => {
   const sb = await createSupabaseServer()
   const grantBody = isEmail ? { email: identifier, password } : { phone: identifier, password }
   let session: { access_token: string; refresh_token: string } | null = null
-  let error: { code?: string; message?: string } | null = null
+  // `fault`: the answer says nothing about the account or the password (see the count below).
+  let error: { code?: string; message?: string; fault?: boolean } | null = null
   // ⚠️ FAIL CLOSED ON MISSING CONFIG. Without this the headers below interpolate the string
   // "undefined", every sign-in breaks, and the failure is a generic 401 that looks like a wrong
   // password — an outage disguised as user error. A reviewer caught that the test even asserted
@@ -404,7 +405,8 @@ export const POST = route({ auth: 'public' }, async ({ req }) => {
     // ⚠️ BOTH TOKENS, NOT JUST THE ACCESS ONE. setSession needs the refresh token too; accepting
     // a partial response would create a session that cannot be refreshed and dies in an hour.
     if (!res.ok || !json.access_token || !json.refresh_token) {
-      error = { code: json.error_code || `http_${res.status}`, message: json.msg }
+      // 401 = the auth server refused OUR key; an accepted password whose answer lacks a token is its fault too.
+      error = { code: json.error_code || `http_${res.status}`, message: json.msg, fault: res.ok || res.status === 401 || res.status === 429 || res.status >= 500 }
     } else if (!isUsableAccount(json.user, isEmail)) {
       // ⚠️⚠️ WE CHECK CONFIRMATION AND BANS OURSELVES — DO NOT DELETE THIS BECAUSE "GoTrue DOES
       // IT". A reviewer's claim that a service-role grant SKIPS GoTrue's own email-confirmed and
@@ -419,11 +421,11 @@ export const POST = route({ auth: 'public' }, async ({ req }) => {
         access_token: json.access_token,
         refresh_token: json.refresh_token,
       })
-      if (setErr) error = { code: 'set_session_failed', message: setErr.message }
+      if (setErr) error = { code: 'set_session_failed', message: setErr.message, fault: true }
       else session = { access_token: json.access_token, refresh_token: json.refresh_token }
     }
   } catch (e) {
-    error = { code: 'network', message: (e as Error)?.message }
+    error = { code: 'network', message: (e as Error)?.message, fault: true }
   }
   const data = { session }
 
@@ -453,6 +455,12 @@ export const POST = route({ auth: 'public' }, async ({ req }) => {
     // It also must not count toward the lockout, for the DoS reason below.
     const captchaRejected = error?.code === 'captcha_failed' || /captcha/i.test(error?.message || '')
     if (captchaRejected) return NextResponse.json({ error: 'captcha_failed' }, { status: 403 })
+
+    // ⛔ A FAULT IS NOT A FAILED GUESS. An outage, the upstream's own rate limit, a time-out or a session that could not be
+    // set says nothing about the password: counted, five tries during a blip locked out a correct one. Everything that IS
+    // about the account counts, an unconfirmed or unusable one included. The answer is the same 401 either way, and the
+    // per-IP ceiling above still bounds every attempt.
+    if (error?.fault) return failAfterFloor(startedAt)
 
     // Count within the current window; the window's own expiry is what ends a run, so
     // there is no reset rule here to get wrong (see FAILURE_WINDOW_SEC).

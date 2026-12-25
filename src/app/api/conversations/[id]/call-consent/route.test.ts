@@ -9,6 +9,7 @@ const h = vi.hoisted(() => ({
   me: 'buyer' as string | null,
   convo: null as Row | null,
   refusal: null as { error: string; status: number } | null,
+  rulesFail: false,
   writes: [] as unknown[][],
   grantLimited: false,
 }))
@@ -17,7 +18,7 @@ vi.mock('@/lib/admin', () => ({ getCurrentProfile: async () => (h.me ? { id: h.m
 vi.mock('@/lib/ratelimit', () => ({ rateLimit: async (bucket: string) => ({ success: !(h.grantLimited && bucket === 'calls:consent:grant'), resetSec: 0 }) }))
 vi.mock('@/lib/calls/server/eligibility', () => ({
   loadConversationForCall: async () => h.convo,
-  threadPermitRefusal: async () => h.refusal,
+  threadPermitRefusal: async () => { if (h.rulesFail) throw new Error('db down'); return h.refusal },
   counterpartOf: (c: Row, id: string) => (c.buyerProfileId === id ? c.sellerProfileId : c.sellerProfileId === id ? c.buyerProfileId : null),
   hasCallConsent: async () => true,
   setCallConsent: async (...a: unknown[]) => { h.writes.push(a) },
@@ -31,6 +32,7 @@ beforeEach(() => {
   h.me = 'buyer'
   h.convo = { id: 'c1', buyerProfileId: 'buyer', sellerProfileId: 'seller', sellerId: 'shop', listingId: 'l1', visaApplicationId: null }
   h.refusal = null
+  h.rulesFail = false
   h.writes = []
   h.grantLimited = false
 })
@@ -71,6 +73,14 @@ describe('POST call-consent', () => {
     const r = await post(false)
     expect(r.status).toBe(200)
     expect(h.writes).toEqual([['c1', 'buyer', 'seller', false]])
+  })
+
+  it('⛔ …and even when the thread rules cannot be read: only a grant asks them', async () => {
+    h.rulesFail = true
+    expect((await post(false)).status).toBe(200)
+    expect(h.writes).toEqual([['c1', 'buyer', 'seller', false]])
+    expect((await post(true)).status).toBe(500)
+    expect(h.writes).toHaveLength(1)
   })
 
   it('⛔ grants have their own rate limit — a person who used it up can still WITHDRAW (round-9 review)', async () => {

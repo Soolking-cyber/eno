@@ -51,6 +51,7 @@ const ERROR_TEXT: Record<string, string> = {
   not_found: 'Case not found.',
   expired_at_review: 'Cannot approve: the document is inside the six-month validity floor measured from TODAY. It was valid at submission and is not now.',
   duplicate_identity: 'Cannot approve: this identity is already verified on another account.',
+  identity_conflict: 'Cannot approve: this person already has a current verification on this same document. Nothing was changed; reload to see it.',
   still_pending: 'The decision did not stick — reload and try again.',
   nationality_invalid: 'That is not a country code this app can assess. Use the alpha-3 code from the passport (ICAO “D” for Germany is accepted). Stateless/refugee codes (XXA, XXB, XXC, XXX) are not assessable — approve without a nationality and the wallet stays closed with an honest reason.',
   evidence_unavailable: 'Cannot approve: the captures for this case can no longer be produced. Use “Reload captures”; if they still fail, reject with a reason.',

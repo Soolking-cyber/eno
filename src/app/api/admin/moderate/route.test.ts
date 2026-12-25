@@ -152,6 +152,7 @@ vi.mock('@/lib/db', () => {
         // matched). The tx records into the same log as the plain client, each call marked inTx.
         if (typeof ops === 'function') {
           return (ops as (tx: unknown) => unknown)({
+            inTx: true,
             listing: {
               updateMany: async (a: Row) => { rec('listing.updateMany', { ...a, inTx: true }); return { count: h.approveCount } },
             },
@@ -192,6 +193,20 @@ vi.mock('@/lib/trust', async (orig) => ({
   ...(await orig<Record<string, unknown>>()),
   applyTrustEvent: async (...a: unknown[]) => { h.fx.push({ m: 'applyTrustEvent', args: a }); return { score: 70, breakdown: { bd: true } } },
   penalizeSeller: async (...a: unknown[]) => { h.fx.push({ m: 'penalizeSeller', args: a }) },
+  // A confirm's charge, written on the confirming transaction's client (its rules: trust.recompute.test.ts). Recorded in
+  // the shape of the call it stands for, so the assertions below read as "who was docked, by how much, for which report".
+  writeReportCharge: async (tx: { inTx?: boolean }, r: Row, delta: number) => {
+    if (!tx.inTx) throw new Error('the charge must be written in the transaction that confirms the report')
+    if (h.throwOn === 'writeReportCharge') throw new Error('charge exploded')
+    const meta = { reason: `report:${r.id}`, reportId: r.id }
+    if (r.targetProfileId) { h.fx.push({ m: 'applyTrustEvent', args: [r.targetProfileId, 'report_confirmed', delta, meta] }); return { profileId: r.targetProfileId } }
+    if (r.targetSellerId) { h.fx.push({ m: 'penalizeSeller', args: [r.targetSellerId, delta, meta] }); return { sellerId: r.targetSellerId } }
+    return null
+  },
+  landReportCharge: async (c: Row) => {
+    if (h.throwOn === 'landReportCharge') throw new Error('recompute exploded')
+    return c.profileId ? { score: 70, breakdown: { bd: true } } : null
+  },
   recomputeTrust: async (...a: unknown[]) => { h.fx.push({ m: 'recomputeTrust', args: a }); return { score: 71, breakdown: { bd: true } } },
   // #15: a won appeal re-derives trust + enforcement. Its own rules are tested in
   // src/lib/trust.recompute.test.ts; here only WHICH report ids each branch hands it.
@@ -208,6 +223,7 @@ vi.mock('@/lib/enforcement', () => ({
     h.fx.push({ m: 'syncEnforcement', args: a })
     const opts = a[2] as { onHeld?: (n: number) => void } | undefined
     if (h.syncHeld) opts?.onHeld?.(h.syncHeld)
+    return h.throwOn !== 'syncFailed' // the real one is fail-quiet: false = it did not land
   },
   // The reported listing leaves every hold's restore list — its own rules are proved against the
   // real enforcement code in src/lib/scam-hold.test.ts; here only WHEN and with WHAT it is called.
@@ -1094,6 +1110,39 @@ describe('confirm-report — the single most consequential action', () => {
     h.throwOn = 'forgetPulledListings'
     const r = await post({ action: 'confirm-report', id: 'r1' })
     expect(r.text).toBe('{"ok":true}')
+  })
+
+  it('…and when the score landed but the hold it calls for did not', async () => {
+    h.report = { ...R }
+    h.throwOn = 'syncFailed'
+    expect(JSON.parse((await post({ action: 'confirm-report', id: 'r1' })).text)).toEqual({ ok: true, scorePending: true })
+  })
+
+  it('…and in a batch too, once for the whole answer', async () => {
+    h.batchReports = [{ ...R, id: 'r1' }, { ...R, id: 'r2' }]
+    h.throwOn = 'landReportCharge'
+    const r = await post({ action: 'bulk-confirm', ids: ['r1', 'r2'] })
+    expect(JSON.parse(r.text)).toEqual({ ok: true, confirmed: 2, skipped: 0, scorePending: true })
+  })
+
+  it('⛔ a charge that cannot be written confirms nothing: 500, no takedown, nobody told — the next Confirm is an ordinary one', async () => {
+    h.report = { ...R, listingId: 'l1' }
+    h.throwOn = 'writeReportCharge'
+    const r = await post({ action: 'confirm-report', id: 'r1' })
+    expect(r.status).toBe(500)
+    expect(called('$transaction')).toHaveLength(1) // the flip and the charge share it, so the flip rolls back
+    expect(called('listing.update')).toHaveLength(0)
+    expect(effects('notifyDispute')).toHaveLength(0)
+  })
+
+  it('a recompute that fails after the charge landed does not lose the takedown or the notices', async () => {
+    h.report = { ...R, listingId: 'l1' }
+    h.throwOn = 'landReportCharge'
+    const r = await post({ action: 'confirm-report', id: 'r1' })
+    expect(r.status).toBe(200)
+    expect(JSON.parse(r.text)).toEqual({ ok: true, scorePending: true }) // staff are told
+    expect(called('listing.update')).toHaveLength(1)
+    expect(effects('notifyDispute')).toHaveLength(1)
   })
 
   it('a storefront-only target is docked via penalizeSeller and gets no appeal notice', async () => {

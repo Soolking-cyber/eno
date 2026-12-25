@@ -45,7 +45,7 @@ export const dynamic = 'force-dynamic'
 export const GET = route({ auth: 'admin' }, async () => {
   const rows = await db.brand.findMany({
     select: { id: true, slug: true, name: true, normalized: true, aliases: true, iconSlug: true, logoPath: true, listingCount: true, status: true, curatedAt: true },
-    orderBy: [{ curatedAt: 'asc' }, { listingCount: 'desc' }, { name: 'asc' }], // uncurated (null) first
+    orderBy: [{ curatedAt: { sort: 'asc', nulls: 'first' } }, { listingCount: 'desc' }, { name: 'asc' }], // uncurated (null) first
     take: 1000,
   })
   // Resolve the effective preview path server-side (simple-icons stays off the client).
@@ -109,26 +109,28 @@ export const POST = route({ auth: 'admin' }, async ({ req }) => {
     throw new ApiError('bad_request', 400)
   }
 
-  const [source, target] = await Promise.all([
-    db.brand.findUnique({ where: { id: body.sourceId }, select: { slug: true, normalized: true, aliases: true } }),
-    db.brand.findUnique({ where: { id: body.targetId }, select: { id: true, slug: true, aliases: true } }),
-  ])
-  if (!source || !target) throw new ApiError('not_found', 404)
+  const { sourceId, targetId } = body
+  // One transaction, both brands locked first (in id order, so two merges never wait on each other): the listings never move
+  // while the source stays behind, and the names folded in are the ones the row holds now.
+  await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "Brand" WHERE "id" IN (${sourceId}, ${targetId}) ORDER BY "id" FOR UPDATE`
+    const source = await tx.brand.findUnique({ where: { id: sourceId }, select: { slug: true, normalized: true, aliases: true } })
+    const target = await tx.brand.findUnique({ where: { id: targetId }, select: { id: true, slug: true, aliases: true } })
+    if (!source || !target) throw new ApiError('not_found', 404)
 
-  // Move the source's listings onto the target brand.
-  await db.listing.updateMany({ where: { brandSlug: source.slug }, data: { brandSlug: target.slug } })
+    // Fold the source's normalized key + aliases into the target so future posts of the
+    // old name resolve to the target.
+    let tAliases: string[] = []
+    let sAliases: string[] = []
+    try { tAliases = JSON.parse(target.aliases) } catch {}
+    try { sAliases = JSON.parse(source.aliases) } catch {}
+    const merged = Array.from(new Set([...tAliases, ...sAliases, source.normalized].filter(Boolean)))
 
-  // Fold the source's normalized key + aliases into the target so future posts of the
-  // old name resolve to the target.
-  let tAliases: string[] = []
-  let sAliases: string[] = []
-  try { tAliases = JSON.parse(target.aliases) } catch {}
-  try { sAliases = JSON.parse(source.aliases) } catch {}
-  const merged = Array.from(new Set([...tAliases, ...sAliases, source.normalized].filter(Boolean)))
-
-  const liveCount = await db.listing.count({ where: { brandSlug: target.slug, verified: true, status: 'active' } })
-  await db.brand.update({ where: { id: target.id }, data: { aliases: JSON.stringify(merged), listingCount: liveCount, curatedAt: new Date() } })
-  await db.brand.delete({ where: { id: body.sourceId } })
+    await tx.listing.updateMany({ where: { brandSlug: source.slug }, data: { brandSlug: target.slug } })
+    const liveCount = await tx.listing.count({ where: { brandSlug: target.slug, verified: true, status: 'active' } })
+    await tx.brand.update({ where: { id: target.id }, data: { aliases: JSON.stringify(merged), listingCount: liveCount, curatedAt: new Date() } })
+    await tx.brand.delete({ where: { id: sourceId } })
+  }, { timeout: 60_000 })
 
   revalidatePublicPath('/brands')
   return { ok: true }

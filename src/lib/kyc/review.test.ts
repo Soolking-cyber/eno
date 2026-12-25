@@ -25,6 +25,9 @@ const h = vi.hoisted(() => ({
     txIsolation: null as string | null,
     /** A NON-conflict failure, to prove an unknown error is not laundered into a tidy refusal. */
     updateThrows: null as (Error & { code?: string }) | null,
+    /** The verified row the unique index found in the way, and whether it is past its date. */
+    holder: null as { id: string; profileId: string } | null,
+    holderLapsed: true,
     queue: [] as Record<string, unknown>[],
     updates: [] as Record<string, unknown>[],
     recomputed: [] as string[],
@@ -51,6 +54,7 @@ vi.mock('@/lib/db', () => {
        */
       findFirst: async ({ where }: { where: Record<string, unknown> }) => {
         if (where?.id !== undefined) return h.s.pendingById
+        if ((where?.NOT as { id?: string } | undefined)?.id) return h.s.holder
         h.s.clashWhere = where
         return h.s.clash
       },
@@ -67,6 +71,7 @@ vi.mock('@/lib/db', () => {
           e.code = 'P2034'
           throw e
         }
+        if (h.s.holder && where?.id === h.s.holder.id) { if (!h.s.holderLapsed) return { count: 0 }; h.s.updateThrows = null; h.s.updates.push(data); return { count: 1 } }
         if (h.s.updateThrows) throw h.s.updateThrows
         if (h.s.raced) return { count: 0 }
         h.s.lastWhere = where
@@ -249,6 +254,28 @@ describe('reviewKycCase', () => {
     h.s.clash = { id: 'iv_other' }
     expect(await approveTyped()).toEqual({ ok: false, code: 'duplicate_identity' })
     expect(looked()).toEqual(['sh_abc', digest('', 'X1234567')])
+  })
+
+  describe('the unique index refuses the approval: the row in the way decides the answer', () => {
+    const taken = () => Object.assign(new Error('Unique constraint failed'), { code: 'P2002' })
+    it('another account, approved since the check: duplicate_identity', async () => {
+      h.s.updateThrows = taken(); h.s.holder = { id: 'iv_other', profileId: 'p2' }
+      expect(await approveTyped()).toEqual({ ok: false, code: 'duplicate_identity' })
+      expect(h.s.updates).toEqual([])
+      expect(h.s.recomputed).toEqual([])
+    })
+    it('their own, past its date (a renewed card keeps its number): retired, and the new one approved', async () => {
+      h.s.updateThrows = taken(); h.s.holder = { id: 'iv_old', profileId: 'p1' }
+      expect(await approveTyped()).toEqual({ ok: true, status: 'verified' })
+      expect(h.s.updates.map((u) => u.status)).toEqual(['expired', 'verified'])
+    })
+    it('their own and still current, or gone by now: identity_conflict, nothing written', async () => {
+      h.s.updateThrows = taken(); h.s.holder = { id: 'iv_old', profileId: 'p1' }; h.s.holderLapsed = false
+      expect(await approveTyped()).toEqual({ ok: false, code: 'identity_conflict' })
+      h.s.holder = null
+      expect(await approveTyped()).toEqual({ ok: false, code: 'identity_conflict' })
+      expect(h.s.updates).toEqual([])
+    })
   })
 
   it('a camera-read case needs no number, and one filed before the issuer-less digest is matched on its own', async () => {

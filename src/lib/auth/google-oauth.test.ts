@@ -45,6 +45,8 @@ describe('the nonce pairing', () => {
     const { newTransaction } = await load()
     const a = newTransaction(); const b = newTransaction()
     expect(a.state).not.toBe(b.state)
+    // The shape the callback accepts as a state.
+    expect(a.state).toMatch(/^[\w-]{43}$/)
     expect(a.nonceRaw).not.toBe(b.nonceRaw)
     expect(a.codeVerifier).not.toBe(b.codeVerifier)
   })

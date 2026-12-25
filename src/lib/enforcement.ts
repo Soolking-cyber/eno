@@ -1,6 +1,7 @@
 import 'server-only'
 import { after } from 'next/server'
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
+import type { Prisma } from '@/generated/prisma/client'
 import { db } from './db'
 import { sendPushToProfile } from './push'
 import { pickLocale } from './admin-macros'
@@ -246,24 +247,69 @@ function parsePulled(json: string | null | undefined): string[] {
 // against an edit that re-held one between that read and the write.
 // ⛔ …NOR A PHOTO-HELD ROW (listing-photo-hold.ts): a pull never takes one (it is not live), so one here was held after
 // the pull — its own release puts it back. Both writes AND NOT_PHOTO_HELD; what is published goes through the pass.
-async function restoreListings(ids: string[], client: Pick<typeof db, 'listing'> = db): Promise<{ held: number }> {
-  if (!ids.length) return { held: 0 }
+//
+// ⛔ THREE STEPS, SO A LIFT OR EXPIRY COMMITS THE LISTINGS WITH THE ACTION'S OWN CLOSE (closeAction below): the decision
+// reads outside the transaction, the two writes on ITS client, and what must see committed rows (settleHolds, the page
+// purges, the photo pass) after it.
+async function planRestore(ids: string[]) {
+  if (!ids.length) return { ids, desk: [] as string[], allowed: [] as string[], held: [] as string[] }
   const desk = await deskSellerIds()
   const blocked = await licenceBlockedIds(ids, desk)
   const { allowed, held } = await partitionByIdentityGate(blocked.size ? ids.filter((id) => !blocked.has(id)) : ids)
+  return { ids, desk, allowed, held }
+}
+type RestorePlan = Awaited<ReturnType<typeof planRestore>>
+
+/** The restore's writes. Returns the ids the park WROTE. */
+async function writeRestore({ desk, allowed, held }: RestorePlan, client: Pick<typeof db, 'listing'>): Promise<string[]> {
   if (allowed.length) await client.listing.updateMany({ where: { id: { in: allowed }, status: 'active', verified: false, AND: [licenceClearedWhere(desk), NOT_PHOTO_HELD] }, data: { verified: true, identityHold: false, verificationNotes: null } })
   // ⚠️ THE IDS THE PARK WROTE, NOT THE DECISION SET `held` — for the count AND for the re-check. The
   // guard skips rows sold/hidden/re-approved since the pull and rows ALREADY parked, and handing the
   // whole set to settleHolds let a pre-existing hold it released cancel out a row parked HERE (the
   // cap below `parked` hid that only while every id shared one owner). Same fix as the admin batch.
-  const parked = held.length
+  return held.length
     ? (await client.listing.updateManyAndReturn({ where: { id: { in: held }, status: 'active', verified: false, identityHold: false, AND: [licenceClearedWhere(desk), NOT_PHOTO_HELD] }, data: { identityHold: true }, select: { id: true } })).map((r) => r.id)
     : []
+}
+
+/** After the commit. Returns how many rows stay parked. */
+async function finishRestore({ ids, allowed }: RestorePlan, parked: string[]): Promise<number> {
   // A verification that landed between the decision and the park is released here (settleHolds).
-  const released = parked.length ? await settleHolds(parked) : 0
+  // ⛔ NEVER THROWS: the close is committed, and the caller must still purge the pages and free the ban anchors.
+  const released = parked.length ? await settleHolds(parked).catch((e) => { console.error('[enforcement] settle after restore failed', e); return 0 }) : 0
   for (const id of ids) { try { revalidatePublicPath(`/listings/${id}`) } catch { /* no request scope */ } }
   photoPassSoon(allowed)
-  return { held: Math.max(0, parked.length - released) }
+  return Math.max(0, parked.length - released)
+}
+
+/** Rolls closeAction's transaction back when the action, or its restore list, is no longer what was read. */
+class ActionNotActive extends Error {}
+
+/**
+ * End an ACTIVE action: the profile in good standing, the row closed and its pulled listings back, in ONE transaction —
+ * a failure in between leaves the action active, so the lift (or the next expiry run) can simply be repeated.
+ * The profile first: it is the row applyEnforcement locks first too. Null when the action is no longer active.
+ */
+async function closeAction(action: { id: string; profileId: string; pulledListingIds: string | null }, data: Prisma.EnforcementActionUpdateManyMutationInput, endFloors: boolean): Promise<{ held: number } | null> {
+  let pulled = action.pulledListingIds
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const plan = await planRestore(parsePulled(pulled))
+    const parked = await db.$transaction(async (tx) => {
+      // updateMany: tolerate a since-deleted profile (matches the old raw-UPDATE semantics).
+      await tx.profile.updateMany({ where: { id: action.profileId }, data: { enforcementState: 'good_standing', enforcementUntil: null } })
+      // The restore list too: a moderator's takedown removes its listing from it (forgetPulledListings), and one that
+      // landed since the read must not be restored from the older list.
+      const { count } = await tx.enforcementAction.updateMany({ where: { id: action.id, status: 'active', pulledListingIds: pulled }, data })
+      if (!count) throw new ActionNotActive()
+      if (endFloors) await tx.enforcementAction.updateMany({ where: { profileId: action.profileId, status: SUPERSEDED }, data: { status: 'lifted' } })
+      return writeRestore(plan, tx)
+    }, { timeout: 30_000 }).catch((e) => { if (e instanceof ActionNotActive) return null; throw e })
+    if (parked) return { held: await finishRestore(plan, parked) }
+    const now = await db.enforcementAction.findUnique({ where: { id: action.id }, select: { status: true, pulledListingIds: true } })
+    if (now?.status !== 'active') return null
+    pulled = now.pulledListingIds
+  }
+  throw new Error('closeAction: the restore list kept changing')
 }
 
 /**
@@ -640,13 +686,13 @@ export async function syncEnforcement(
     /** NOTICE key override for the transition this sync applies (applyEnforcement ctx.notice). */
     notice?: string
   },
-): Promise<void> {
+): Promise<boolean> {
   try {
     const p = await db.profile.findUnique({
       where: { id: profileId },
       select: { enforcementState: true, goodStandingSince: true },
     })
-    if (!p) return
+    if (!p) return true
     const current = normalizeEnforcementState(p.enforcementState)
 
     // Flags excluded: a system-decided flag row must not make an ADMIN action look
@@ -690,7 +736,7 @@ export async function syncEnforcement(
 
     // An un-expired 72h insurance grace holds back non-critical escalations —
     // the cron expires it, and THEN a still-derived state applies for real.
-    if (holdForGrace(active ? { reason: active.reason, expiresAtMs: active.expiresAt?.getTime() ?? null } : null, derived.state)) return
+    if (holdForGrace(active ? { reason: active.reason, expiresAtMs: active.expiresAt?.getTime() ?? null } : null, derived.state)) return true
 
     const graceUsedRecently = !!(await db.enforcementAction.findFirst({
       where: { profileId, reason: ENFORCEMENT_REASON.INSURANCE_GRACE, createdAt: { gt: new Date(Date.now() - ENFORCEMENT.GRACE_REUSE_DAYS * DAY_MS) } },
@@ -706,7 +752,7 @@ export async function syncEnforcement(
     // human-ended (HUMAN_ONLY_REASONS), so a clean re-derive must not lift it. The floor stops
     // a downgrade at any human action an earlier system escalation set aside.
     const move = planSystemMove({ state: current, decidedBy: active?.decidedBy ?? 'system', reason: active?.reason ?? null }, effective, floor)
-    if (!move) return
+    if (!move) return true
     await applyEnforcement(profileId, move.decision, {
       decidedBy: move.decidedBy,
       adminNote: move.adminNote,
@@ -717,10 +763,13 @@ export async function syncEnforcement(
       onHeld: opts?.onHeld,
       notice: opts?.notice,
     })
+    return true
   } catch (e) {
     // Fail-quiet contract: the sync rides trust recomputes / report resolutions —
     // an enforcement hiccup must never fail the moderation flow or the cron.
+    // `false` lets a caller that has somebody to tell (a confirm: `scorePending`) say so.
     console.error('[enforcement] sync failed', profileId, e)
+    return false
   }
 }
 
@@ -728,47 +777,35 @@ export async function syncEnforcement(
  * Lift or overturn an ACTIVE action (admin decision). Restores pulled listings,
  * resets the profile to good_standing, resolves a pending appeal favourably, and
  * notifies. Returns false when the action isn't active (idempotent for retries).
+ * ⛔ THROWS WHEN IT COULD NOT BE DONE: nothing was changed (closeAction), and "not active" would tell staff it already was.
+ * The steps after the close never throw.
  */
 export async function liftAction(actionId: string, opts: { to: 'lifted' | 'overturned'; by: string; onHeld?: (held: number) => void }): Promise<boolean> {
-  try {
-    const action = await db.enforcementAction.findUnique({
-      where: { id: actionId },
-      select: { id: true, profileId: true, state: true, reason: true, status: true, pulledListingIds: true, appealedAt: true, appealOutcome: true },
-    })
-    if (!action || action.status !== 'active') return false
-    // Flag rows have their own close-out (dismissFlag) — lifting one here would
-    // wrongly reset the profile to good_standing and notify the seller.
-    if (isFlagReason(action.reason)) return false
-    await db.enforcementAction.update({
-      where: { id: actionId },
-      data: {
-        status: opts.to,
-        liftedAt: new Date(),
-        // Relief granted while an appeal was pending resolves it in the seller's favour.
-        ...(action.appealedAt && !action.appealOutcome ? { appealOutcome: 'overturned', appealResolvedAt: new Date() } : {}),
-      },
-    })
-    // A lift/overturn is a human ruling that the account is fine — no older hand-set state a
-    // system escalation set aside may come back after it (see SUPERSEDED).
-    await db.enforcementAction.updateMany({ where: { profileId: action.profileId, status: SUPERSEDED }, data: { status: 'lifted' } })
-    const restored = await restoreListings(parsePulled(action.pulledListingIds))
-    // The caller (the admin console) reports rows the identity gate parked instead of restoring.
-    if (restored.held) opts.onHeld?.(restored.held)
-    // updateMany: tolerate a since-deleted profile (matches the old raw-UPDATE semantics).
-    await db.profile.updateMany({
-      where: { id: action.profileId },
-      data: { enforcementState: 'good_standing', enforcementUntil: null },
-    })
-    // Lifting a SUSPENSION also frees its ban-evasion anchors (a lift/overturn says
-    // "this account is fine" — its phone must stop flagging new signups for review).
-    if (action.state === 'suspended') await clearBannedIdentity(action.profileId)
-    await revalidateSellerSurfaces(action.profileId) // drop the ISR caution line
-    notifyEnforcement(action.profileId, 'good_standing')
-    return true
-  } catch (e) {
-    console.error('[enforcement] lift failed', actionId, e)
-    return false
-  }
+  const action = await db.enforcementAction.findUnique({
+    where: { id: actionId },
+    select: { id: true, profileId: true, state: true, reason: true, status: true, pulledListingIds: true, appealedAt: true, appealOutcome: true },
+  })
+  if (!action || action.status !== 'active') return false
+  // Flag rows have their own close-out (dismissFlag) — lifting one here would
+  // wrongly reset the profile to good_standing and notify the seller.
+  if (isFlagReason(action.reason)) return false
+  // A lift/overturn is a human ruling that the account is fine — no older hand-set state a
+  // system escalation set aside may come back after it (see SUPERSEDED): `endFloors`.
+  const restored = await closeAction(action, {
+    status: opts.to,
+    liftedAt: new Date(),
+    // Relief granted while an appeal was pending resolves it in the seller's favour.
+    ...(action.appealedAt && !action.appealOutcome ? { appealOutcome: 'overturned', appealResolvedAt: new Date() } : {}),
+  }, true)
+  if (!restored) return false
+  // The caller (the admin console) reports rows the identity gate parked instead of restoring.
+  if (restored.held) opts.onHeld?.(restored.held)
+  // Lifting a SUSPENSION also frees its ban-evasion anchors (a lift/overturn says
+  // "this account is fine" — its phone must stop flagging new signups for review).
+  if (action.state === 'suspended') await clearBannedIdentity(action.profileId)
+  await revalidateSellerSurfaces(action.profileId) // drop the ISR caution line
+  notifyEnforcement(action.profileId, 'good_standing')
+  return true
 }
 
 /**
@@ -793,20 +830,20 @@ export async function expireEnforcement(): Promise<number> {
       take: 200,
     })
     if (!due.length) return 0
-    await db.enforcementAction.updateMany({ where: { id: { in: due.map((a) => a.id) } }, data: { status: 'expired' } })
+    let expired = 0
     for (const a of due) {
       // rare: a timed hold. Identity-parked rows are logged — a cron has nobody to show a count to.
-      const { held } = await restoreListings(parsePulled(a.pulledListingIds))
+      // One that fails stays active and due, for the next run; the others still expire.
+      const closed = await closeAction(a, { status: 'expired' }, false).catch((e) => { console.error('[enforcement] expiry failed', a.id, e); return null })
+      if (!closed) continue
+      expired++
+      const { held } = closed
       if (held) console.warn('[enforcement] expiry restore parked by identity gate', { profileId: a.profileId, held })
-      await db.profile.updateMany({
-        where: { id: a.profileId },
-        data: { enforcementState: 'good_standing', enforcementUntil: null },
-      })
       // A TIMED suspension lapsing is a lift too — its ban anchors go with it.
       if (a.state === 'suspended') await clearBannedIdentity(a.profileId)
       await revalidateSellerSurfaces(a.profileId) // drop the ISR caution line
     }
-    return due.length
+    return expired
   } catch (e) {
     console.error('[enforcement] expiry failed', e) // fail-quiet: the cron continues
     return 0

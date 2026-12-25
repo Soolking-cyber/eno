@@ -5,13 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // Resend's error NAME — 'refused' only when Resend proved nothing was sent (and only on a first attempt), 'unknown'
 // for everything else, so the caller keeps its claim.
 type Call = { payload: { to: string; from: string; subject: string; headers?: Record<string, string> }; opts: { idempotencyKey: string } }
-const h = vi.hoisted(() => ({ calls: [] as Call[], answer: null as unknown, throws: false }))
+const h = vi.hoisted(() => ({ calls: [] as Call[], answer: null as unknown, throws: false, hangs: false }))
 
 vi.mock('resend', () => ({
   Resend: class {
     emails = {
       send: async (payload: Call['payload'], opts: Call['opts']) => {
         h.calls.push({ payload, opts })
+        if (h.hangs) return new Promise(() => {})
         if (h.throws) throw new Error('socket hang up')
         return h.answer
       },
@@ -27,7 +28,7 @@ const fail = (name: string, statusCode: number | null, headers: Record<string, s
 
 let errors: ReturnType<typeof vi.spyOn>
 beforeEach(() => {
-  h.calls = []; h.throws = false
+  h.calls = []; h.throws = false; h.hangs = false
   h.answer = { data: { id: 'email_1' }, error: null, headers: {} }
   errors = vi.spyOn(console, 'error').mockImplementation(() => {})
 })
@@ -76,6 +77,18 @@ describe('sendMailOnce', () => {
   it('a throw is unknown, never a throw', async () => {
     h.throws = true
     expect(await sendMailOnce(msg, { idempotencyKey: 'k' })).toEqual({ outcome: 'unknown', stopRun: false, name: 'network', retryAfterMs: null })
+  })
+
+  it('a request that never answers ends as unknown after the time limit', async () => {
+    h.hangs = true
+    vi.useFakeTimers()
+    try {
+      const sent = sendMailOnce(msg, { idempotencyKey: 'k' })
+      vi.advanceTimersByTime(8_000)
+      expect(await sent).toMatchObject({ outcome: 'unknown', stopRun: false, name: 'network' })
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('no id and no error is unknown — not a documented answer, and it may have been accepted', async () => {

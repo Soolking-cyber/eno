@@ -24,7 +24,9 @@ export async function GET(request: Request) {
   const url = new URL(request.url)
   const origin = canonicalAuthOrigin(request)
   const code = url.searchParams.get('code')
-  const state = url.searchParams.get('state')
+  // The shape newTransaction() mints; anything else is no state.
+  const givenState = url.searchParams.get('state')
+  const state = givenState && /^[\w-]{43}$/.test(givenState) ? givenState : null
 
   // ⚠️ READ THE COOKIE BEFORE ANY EARLY RETURN, so `next` survives into the fallback and the
   // visitor is returned to the page they started from rather than the home page.
@@ -37,7 +39,11 @@ export async function GET(request: Request) {
     ? request.headers.get('cookie')?.split('; ').find((c) => c.startsWith(`${cookieName}=`))?.slice(cookieName.length + 1)
     : null
   let tx: Tx = {}
-  try { tx = raw ? (JSON.parse(decodeURIComponent(raw)) as Tx) : {} } catch { tx = {} }
+  // Valid JSON is not an object (`null` parses), and a field is not always text.
+  try {
+    const parsed: unknown = raw ? JSON.parse(decodeURIComponent(raw)) : null
+    if (parsed && typeof parsed === 'object') tx = Object.fromEntries(Object.entries(parsed).filter(([, v]) => typeof v === 'string'))
+  } catch { tx = {} }
   const next = safeNextPath(tx.next ?? null, origin)
 
   /** The visitor chose not to continue. Same cleanup, but NO `g=fallback`, so nothing re-fires. */

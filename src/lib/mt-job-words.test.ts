@@ -400,7 +400,7 @@ describe('the twelve new languages (mt-job-words.ts)', () => {
     }
     const GOOD: Record<NewListingLang, string[]> = {
       'zh-Hant': ['1億5千萬', '1.5億', '15000萬', '150百萬', '一共 150,000,000'], fil: ['150 milyong', '150 na milyon', '150-milyong'], id: ['150 jutaan', '150 jt'],
-      de: ['150 Mio.', '150-Millionen-Wohnung'], pl: ['150 milionami', '150-milionowe', '150 mln'], es: ['150 millones', '150 millon'],
+      de: ['150 Mio.', '150-Millionen-Wohnung', '150\u2011Millionen-Wohnung'], pl: ['150 milionami', '150-milionowe', '150 mln'], es: ['150 millones', '150 millon'],
       tr: ['150 milyonluk', '150 milyondan başlayan', '150 milyon’dan'], lo: ['150 ລ້ານ', '1 ຮ້ອຍລ້ານ 50 ລ້ານ'], ta: ['150 மில்லியனுக்கு', '15 கோடியில்', '1 கோடியே 1400 லட்சம்'], my: ['၁၅၀ သန်း', 'သန်း ၁၅၀', 'သန်းပေါင်း ၁၅၀'],
       ar: ['150 مليونًا', '150 مليونا'], he: ['150 מיליונים', '150 מליון'],
     }
@@ -449,7 +449,7 @@ describe('the twelve new languages (mt-job-words.ts)', () => {
 
   it('a code is money in capitals or right beside an amount; a place, a street and everyday words are not (review 4)', () => {
     const fine: [NewListingLang, string[]][] = [
-      ['de', ['Dak Lak', 'in Dak Lak 5 km', 'DAK LAK', 'Motorrad Euro 4']], ['id', ['di Dak Lak', 'kopi Dak Lak']], ['tr', ['Nguyễn Thị Thập Cad.', '3. Cad. 12', 'Le Loi Cad. 7']], ['pl', ['cena taka jak wyżej']], ['fil', ['manatiling bukas', 'try mo na', 'pen at papel']],
+      ['de', ['Dak Lak', 'in Dak Lak 5 km', 'DAK LAK', 'ĐẮK LẮK', 'ĐẮK LAK', 'Motorrad Euro 4']], ['id', ['di Dak Lak', 'kopi Dak Lak']], ['tr', ['Nguyễn Thị Thập Cad.', '3. Cad. 12', 'Le Loi Cad. 7']], ['pl', ['cena taka jak wyżej']], ['fil', ['manatiling bukas', 'try mo na', 'pen at papel']],
       ['zh-Hant', ['2塊電池', '3塊硬碟', '兩塊地墊']], ['lo', ['ເກີບ', 'ເກີບກີລາ']], ['ar', ['يوم الاثنين', 'ثلاثين دقيقة', 'العشرين']], ['he', ['השאירו הודעה', 'תשאירו']], ['ta', ['உறுதிப்படுத்தினார்', 'பேட்டரியால்']], ['tr', ['süresi dolarsa']], ['my', ['အကျပ်ငွေ']],
     ]
     const src = `${SRC}, xe Euro 4`

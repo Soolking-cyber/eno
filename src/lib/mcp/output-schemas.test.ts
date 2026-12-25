@@ -20,8 +20,10 @@ vi.mock('@/lib/core/listings', () => ({
   deleteListingCore: async () => ({ ok: true, deleted: false, hidden: true, reason: 'open_report' }),
   DELETE_HOLD_MESSAGE: { open_report: 'The listing was hidden, not deleted.' },
 }))
-vi.mock('@/lib/db', () => ({
-  db: {
+vi.mock('@/lib/db', () => {
+  const db = {
+    $executeRaw: async () => 1,
+    $transaction: async (fn: (tx: unknown) => unknown) => fn(db),
     seller: {
       findUnique: async () => ({ id: 's1', ownerId: 'p1', name: 'Shop', bio: null, location: null, phone: null, avatarUrl: null, trustScore: 50, trustTier: 'standard', responseRate: 100, memberSince: now, _count: { listings: 2 } }),
     },
@@ -43,8 +45,9 @@ vi.mock('@/lib/db', () => ({
       findUnique: async () => ({ sellerId: 's1' }),
       delete: async () => ({}),
     },
-  },
-}))
+  }
+  return { db }
+})
 // Every key LISTING_OUT requires (the real serializer's own fit is output-schemas.real-serializer.test.ts).
 vi.mock('@/lib/serialize', () => ({
   serializeListing: (l: Row) => ({

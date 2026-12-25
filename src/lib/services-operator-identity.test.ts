@@ -176,7 +176,7 @@ describe('services edition — the itinerary Word export', () => {
   ] as const
 
   for (const [name, render] of renders) {
-    it(`${name}: header, footer, cover and concierge contact are eno.forum's — en and vi`, async () => {
+    it(`${name}: header, footer and cover are eno.forum's, with no paid offer — en and vi`, async () => {
       const { docx } = await loadEdition('services')
       for (const lang of ['en', 'vi'] as const) {
         const { blob } = await render(docx, lang)
@@ -191,10 +191,13 @@ describe('services edition — the itinerary Word export', () => {
         expect(d.headers).toContain('eno.forum')
         expect(d.footers).toContain('www.eno.forum')
         expect(d.body).toContain('eno.forum  /  ') // the cover wordmark
-        expect(d.body).toContain('support@eno.forum') // the concierge callout
+        // ⛔ Neither file offers paid arranging, in its text or behind a link (owner, 2026-12-25).
+        expect(d.body, label).not.toMatch(/concierge|10%|đặt chỗ do eno|hỗ trợ đặt chỗ|booking or visa|handle the bookings/i)
+        expect(d.targets.join('\n'), label).not.toMatch(/concierge/i)
+        // The live file's one inbox is the visa question's; the saved file has none.
+        expect(d.targets.filter((t) => t.startsWith('mailto:')).map((t) => t.split('?')[0]), label).toEqual(name === 'live' ? ['mailto:support@eno.forum'] : [])
 
         // Everything a link points at: never eno.vn's inbox, and eno.vn only as the one disclosed link.
-        expect(d.targets.some((t) => t.startsWith('mailto:support@eno.forum'))).toBe(true)
         for (const t of d.targets) {
           expect(t, `${label} links to the licensed marketplace's inbox`).not.toContain('support@eno.vn')
           if (/\/\/(www\.)?eno\.vn\b/.test(t)) expect(t, `${label} undisclosed eno.vn link`).toBe(DISCLOSED_MARKETPLACE_LINK)

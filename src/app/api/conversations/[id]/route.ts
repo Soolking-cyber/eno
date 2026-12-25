@@ -171,7 +171,8 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
   const search = new URL(req.url).searchParams
   // ⛔ AN AGENT'S READ IS ALWAYS A PEEK (2026-11-17): it must not clear the person's unread count or bell, nor tell the
   // other side "Đã xem" for messages the person has not seen.
-  const peek = !!agent || search.get('peek') === '1'
+  // …and so is a HEAD (Next answers it with this handler): it shows nobody anything.
+  const peek = !!agent || req.method === 'HEAD' || search.get('peek') === '1'
   /**
    * ⚠️ `?opened=1` IS THE THREAD PAGE'S ONE-TIME "I AM LOOKING AT THIS" CALL (si-04), sent on the first
    * load of a thread and never by the 15s poll, the focus refetch or a prefetch. It clears this thread's

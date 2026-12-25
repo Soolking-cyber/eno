@@ -462,6 +462,22 @@ describe('conciergeTurn — find (the brain looks, then opens the card that fits
     await t.done
   })
 
+  it('in the iOS app with identity verification hidden, the second answer is told so too', async () => {
+    h.pageStateFor.mockResolvedValue(FOUND)
+    brainAnswers([FIND, SPOKEN, final([])], [listing(STUDIO), say(OPENED), SPOKEN, final([])])
+    await collect(turn({ transcript: SAID, kycHidden: true }).lines)
+    expect(h.brain).toHaveBeenCalledTimes(2)
+    for (const c of h.brain.mock.calls) expect((c[1] as { input: string }).input).toContain('verifying an identity or a business is not available')
+  })
+
+  it('a Vietnamese line made ahead keeps the speaker\'s own time limit', async () => {
+    const reads: string[] = []
+    const speak = new Proxy(voice(), { get: (t, k, r) => { reads.push(String(k)); return Reflect.get(t, k, r) } })
+    brain(action(), say(S1), SPOKEN, final([]))
+    await collect(turn({ speak }).lines)
+    expect(reads).toContain('viTurnMs')
+  })
+
   it('the second answer is asked with SEARCH RESULTS as data (the first never is), and knows the person was told it is looking', async () => {
     h.pageStateFor.mockResolvedValue(FOUND)
     brainAnswers([FIND, SPOKEN, final([])], [listing(STUDIO), say(OPENED), SPOKEN, final([])])

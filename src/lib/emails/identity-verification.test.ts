@@ -9,6 +9,8 @@ describe('identityRejectionSentence', () => {
   })
   it('a machine reason has its own words in both languages', () => {
     expect(identityRejectionSentence('en', 'document_expires_soon', null)).toMatch(/six more months/)
+    for (const lang of ['en', 'vi'] as const) expect(identityRejectionSentence(lang, 'document_expired', null)).toBe(identityRejectionSentence(lang, 'expired', null))
+    expect(identityRejectionSentence('en', 'document_expired', null)).toMatch(/had expired/)
     expect(identityRejectionSentence('vi', 'document_expires_soon', null)).toMatch(/sáu tháng/)
     expect(identityRejectionSentence('en', 'expired', '')).toMatch(/expired/)
   })

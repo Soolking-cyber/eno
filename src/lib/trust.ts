@@ -710,9 +710,9 @@ export async function recomputeTrust(
  * ranking-key mirror is not an edit to the listing anyway. IS DISTINCT FROM keeps an
  * in-sync seller write-free.
  */
-export async function cascadeSellerTrustScore(sellerIds: string[], score: number): Promise<number> {
+export async function cascadeSellerTrustScore(sellerIds: string[], score: number, client: Pick<Prisma.TransactionClient, '$executeRaw'> = db): Promise<number> {
   if (!sellerIds.length) return 0
-  return db.$executeRaw(
+  return client.$executeRaw(
     Prisma.sql`UPDATE "Listing" SET "sellerTrustScore" = ${score} WHERE "sellerId" IN (${Prisma.join(sellerIds)}) AND "sellerTrustScore" IS DISTINCT FROM ${score}`,
   )
 }
@@ -950,6 +950,47 @@ export async function applyTrustEvent(
   }
   const uncapped = !!(meta?.reason && ONE_TIME_REASONS.has(meta.reason))
   return recomputeTrust(subjectProfileId, { uncapped })
+}
+
+/** What writeReportCharge wrote, for landReportCharge: an account's ledger row, or a guest storefront's docked mirror. */
+export type ReportCharge = { profileId: string } | { sellerId: string }
+
+/**
+ * THE CHARGE OF A CONFIRMED REPORT, IN THE TRANSACTION THAT CONFIRMS IT — the report's status and its report_confirmed row
+ * commit together or not at all, so a confirmed report never stays without its charge, and a failed one stays open for the
+ * next Confirm. The subject is the target account, else the storefront's owner; a guest storefront's mirror is docked
+ * directly (penalizeSeller's rule). Null when there is nobody to charge. What follows from it: landReportCharge, after.
+ */
+export async function writeReportCharge(
+  tx: Prisma.TransactionClient,
+  report: { id: string; targetProfileId: string | null; targetSellerId: string | null },
+  delta: number,
+): Promise<ReportCharge | null> {
+  let subject = report.targetProfileId
+  if (!subject && report.targetSellerId) {
+    // Read under the row's lock: two reports on one shop confirmed at once each dock what the other left. Report, then
+    // Seller, then Listing, as the updates below. Only an ownerless row, so an owner's Profile is never waited for behind it.
+    const [guest] = await tx.$queryRaw<{ trustScore: number }[]>`SELECT "trustScore" FROM "Seller" WHERE "id" = ${report.targetSellerId} AND "ownerId" IS NULL FOR NO KEY UPDATE`
+    if (guest) {
+      const score = Math.min(TRUST.MAX, Math.max(0, guest.trustScore + delta))
+      await tx.seller.update({ where: { id: report.targetSellerId }, data: { trustScore: score, trustTier: score < 60 ? 'restricted' : 'standard' } })
+      // Its listings' copy in the same transaction: a guest has no ledger for the daily pass to re-derive it from.
+      await cascadeSellerTrustScore([report.targetSellerId], score, tx)
+      return { sellerId: report.targetSellerId }
+    }
+    subject = (await tx.seller.findUnique({ where: { id: report.targetSellerId }, select: { ownerId: true } }))?.ownerId ?? null
+  }
+  // Report.targetProfileId has no foreign key: an account erased since has no ledger, and must not keep its case open.
+  if (!subject || !(await tx.profile.findUnique({ where: { id: subject }, select: { id: true } }))) return null
+  await tx.trustEvent.create({ data: { subjectProfileId: subject, type: 'report_confirmed', delta, reason: `report:${report.id}`, reportId: report.id } })
+  return { profileId: subject }
+}
+
+/** The score and ranking a committed charge leads to. The daily pass re-derives an account's from the same ledger. */
+export async function landReportCharge(charge: ReportCharge): Promise<{ score: number; tier: TrustTier; breakdown: TrustBreakdown } | null> {
+  if ('profileId' in charge) return recomputeTrust(charge.profileId)
+  await recomputeRankScoreForSeller(charge.sellerId)
+  return null
 }
 
 /**

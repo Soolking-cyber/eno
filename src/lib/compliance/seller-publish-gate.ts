@@ -108,12 +108,14 @@ export async function settleHolds(heldIds: string[], at?: Date): Promise<number>
     const now = at ?? new Date()
     const rows = await db.listing.findMany({ where: { id: { in: heldIds }, identityHold: true }, select: { id: true, seller: { select: { ownerId: true } } } })
     const owners = [...new Set(rows.map((r) => r.seller.ownerId).filter((o): o is string => !!o))]
-    let released = 0
+    const freed: string[] = []
     for (const ownerId of owners) {
       if (!(await sellerPublishDecision({ ownerId, now })).ok) continue
       await releaseIdentityHolds(ownerId)
-      released += rows.filter((r) => r.seller.ownerId === ownerId).length
+      freed.push(...rows.filter((r) => r.seller.ownerId === ownerId).map((r) => r.id))
     }
+    // Counted from the rows: the release keeps back what another check still holds (licence, photos).
+    const released = freed.length ? freed.length - (await db.listing.findMany({ where: { id: { in: freed }, identityHold: true }, select: { id: true } })).length : 0
     if (released) console.warn('[identity-gate] hold raced a verification — released on re-check', { released })
     return released
   } catch (e) {

@@ -184,6 +184,7 @@ export async function processTurn(sessionId: string, accountId: string, clientTu
   const heard = { text: live.text.trim().slice(0, LIVE_TEXT_MAX) }
 
   const before = await db.classroomTurn.findMany({ where: { sessionId, seq: { lt: turn.seq }, status: 'ok' }, orderBy: { seq: 'asc' }, select: { learnerText: true, replyText: true, supportText: true, expectText: true, flag: true } })
+    .catch((e) => fail(new ApiError('tutor_unavailable', 503), e))
   // ⛔ A FLAGGED EXCHANGE LEAVES THE TUTOR'S MEMORY (2a review, codex): the safety reply was given once; a later reply
   // that remembered it could repeat the disclosure into the family's transcript and the report model.
   const history = before.filter((h) => !h.flag)

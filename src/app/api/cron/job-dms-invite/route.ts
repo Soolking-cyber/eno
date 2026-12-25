@@ -21,9 +21,8 @@ export const maxDuration = 900
  * `?dryRun=1` counts who WOULD be invited — nothing claimed, nothing written, nothing sent. The answer stays under 200
  * bytes (eno-cron.sh prints only the first 200) and names no one.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
-  const dryRun = new URL(req.url).searchParams.get('dryRun') === '1'
   const quiet = inviteIsQuiet(Date.now())
   const eligible = await countInviteCandidates()
   if (dryRun) return { ok: true, dryRun: true, eligible, wouldInvite: quiet ? 0 : Math.min(eligible, JOB_DM_INVITE.maxPerRun), quiet }

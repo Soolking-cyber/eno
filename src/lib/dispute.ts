@@ -7,6 +7,7 @@ import { sendPushToProfile } from './push'
 import { maskEmailHandle } from './utils'
 import { logError } from '@/lib/log'
 import { clearTombstones } from '@/lib/core/storage-tombstones'
+import { detailForReportedSide } from '@/lib/report-detail'
 import { parseContentPointer, stripContentPointer, type ContentKind } from '@/lib/reported-content-pointer'
 
 // ── Dispute center core (Binance-P2P-style case rooms on Report) ─────────────────
@@ -156,8 +157,10 @@ export type TimelineItem = {
  * a synthesized decision entry (from status + decisionNote — decisions deliberately
  * do NOT write a thread row, so old resolutions render identically to new ones).
  */
-export async function disputeTimeline(report: PartyReport, opts: { signTtl?: number; audience?: 'party' | 'admin' } = {}): Promise<TimelineItem[]> {
+export async function disputeTimeline(report: PartyReport, opts: { signTtl?: number; audience?: 'party' | 'admin'; role?: DisputeRole } = {}): Promise<TimelineItem[]> {
   const audience = opts.audience ?? 'party'
+  // What the reporter added after filing: the review team's and the reporter's own to read, nobody else's.
+  const detail = audience === 'admin' || opts.role === 'reporter' ? report.detail : detailForReportedSide(report.detail)
   const rows = await db.disputeMessage.findMany({
     where: { reportId: report.id },
     orderBy: { createdAt: 'asc' },
@@ -165,8 +168,8 @@ export async function disputeTimeline(report: PartyReport, opts: { signTtl?: num
   })
 
   const items: TimelineItem[] = []
-  if (report.detail) {
-    items.push({ id: `open-${report.id}`, kind: 'message', role: 'reporter', body: report.detail, images: [], at: report.createdAt.toISOString() })
+  if (detail) {
+    items.push({ id: `open-${report.id}`, kind: 'message', role: 'reporter', body: detail, images: [], at: report.createdAt.toISOString() })
   }
   if (report.sellerResponse && report.sellerRespondedAt) {
     items.push({ id: `resp-${report.id}`, kind: 'message', role: 'respondent', body: report.sellerResponse, images: [], at: report.sellerRespondedAt.toISOString() })
@@ -384,7 +387,8 @@ export async function addPartyStatementOnce(
     await clearTombstones(msg.images.slice(0, DISPUTE_IMAGES_MAX).map((path) => ({ bucket: EVIDENCE_BUCKET, path })))
       .catch((e) => logError(e, { op: 'dispute.evidence.claim' }))
   }
-  await notifyDisputeCounterparties(report, msg.senderRole, msg.senderProfileId)
+  // The statement is saved: a notice that fails must not answer its writer with an error.
+  await notifyDisputeCounterparties(report, msg.senderRole, msg.senderProfileId).catch((e) => logError(e, { op: 'dispute.statement.notify' }))
   return row
 }
 

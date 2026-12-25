@@ -6,8 +6,10 @@ import { describe, expect, it, vi } from 'vitest'
  */
 vi.mock('server-only', () => ({}))
 const created: Record<string, unknown>[] = []
-vi.mock('@/lib/db', () => ({
-  db: {
+vi.mock('@/lib/db', () => {
+  const db = {
+    $executeRaw: async () => 1,
+    $transaction: async (fn: (tx: unknown) => unknown) => fn(db),
     webhookEndpoint: {
       count: async () => 0,
       create: async ({ data }: { data: Record<string, unknown> }) => {
@@ -15,8 +17,9 @@ vi.mock('@/lib/db', () => ({
         return { id: 'w1', url: data.url, events: data.events, enabled: true, failureCount: 0, lastError: null, lastDeliveryAt: null, createdAt: new Date('2026-12-01T00:00:00Z') }
       },
     },
-  },
-}))
+  }
+  return { db }
+})
 vi.mock('@/lib/ssrf', () => ({ assertSafeUrl: async () => {} }))
 vi.mock('next/server', () => ({ after: () => {} }))
 

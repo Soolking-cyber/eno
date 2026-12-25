@@ -23,6 +23,11 @@ describe('restoreViMarks — chat lines typed without marks', () => {
     expect(restoreViMarks('Xin chao, phong 2 nguoi co wifi khong?')).toBe('Xin chào, phòng 2 người có wifi không?')
   })
 
+  it('a word every object has a member for is an ordinary word', () => {
+    expect(restoreViMarks('xin chao constructor')).toBe('xin chào constructor')
+    expect(restoreViMarks('Constructor la gi')).toBe('Constructor là gì')
+  })
+
   it('leaves words that already carry their marks alone', () => {
     expect(restoreViMarks('Bạn khỏe không')).toBe('Bạn khỏe không')
   })

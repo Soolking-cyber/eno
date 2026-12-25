@@ -36,6 +36,16 @@ describe('Import review: the location', () => {
     await waitFor(() => expect(f.mock.calls.filter(([u]) => String(u).endsWith('/publish'))).toHaveLength(3))
     for (const [, init] of f.mock.calls.filter(([u]) => String(u).endsWith('/publish'))) expect(JSON.parse(String((init as RequestInit).body)).place).toMatchObject({ province: 'Hồ Chí Minh', ward: 'Quận 12' })
   })
+  it('a listing eno removed: the seller is told so, as its draft leaves the list', async () => {
+    const { toast } = await import('sonner')
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(
+      u.endsWith('/publish') ? { ok: false, code: 'listing_removed' } : u.startsWith('/api/geocode') ? { results: [] } : state,
+    ), { status: u.endsWith('/publish') ? 400 : 200 })))
+    render(<FacebookImportPanel />)
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'This location is right' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Publish 3' }))
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('eno removed this listing, so it can’t be posted again.'))
+  })
   it('no per-listing area box any more', async () => {
     vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(String(u).startsWith('/api/geocode') ? { results: [] } : state))))
     render(<FacebookImportPanel />)

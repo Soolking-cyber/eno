@@ -11,7 +11,7 @@ import { formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { useLanguage } from '@/context/language-context'
 import { cn } from '@/lib/utils'
 import { returnFocusTo } from '@/lib/return-focus'
-import { MOD_MACROS } from '@/lib/admin-macros'
+import { MOD_MACROS, SCORE_PENDING } from '@/lib/admin-macros'
 import type { TargetInfo } from '@/lib/admin-reports'
 import { shortDate } from '@/lib/dates'
 import { Badge } from '@/components/ui/badge'
@@ -631,11 +631,13 @@ export function ModerationClient({ cases, resolved }: { cases: ModCase[]; resolv
   const warnSyncHeld = (held: number) => {
     if (held > 0) toast.warning(`${held} restored listing(s) held until the seller verifies their identity — they publish automatically once verified.`)
   }
+  const warnScorePending = (d: { scorePending?: unknown } | null) => { if (d?.scorePending === true) toast.warning(SCORE_PENDING) }
   const act = async (action: string, id: string, severity?: string) => {
     setBusyId(id)
     try {
       const d = await post({ action, id, ...(severity ? { severity } : {}) })
       warnSyncHeld(Number(d?.held) || 0)
+      warnScorePending(d)
       refresh()
     } catch { toast.error('Action failed — the case is unchanged.') } finally { setBusyId(null) }
   }
@@ -698,20 +700,26 @@ export function ModerationClient({ cases, resolved }: { cases: ModCase[]; resolv
     // larger selection isn't silently truncated, then toast the summed counts the
     // server actually transitioned (idempotency skips show as "already resolved").
     const cap = action === 'bulk-confirm' ? 100 : 200
+    let held = 0
+    let scorePending = false
     try {
       let done = 0
-      let held = 0
       for (let i = 0; i < ids.length; i += cap) {
         const res = await post({ action, ids: ids.slice(i, i + cap), ...(action === 'bulk-confirm' ? { severity: bulkSev } : {}) })
         done += Number(res[action === 'bulk-confirm' ? 'confirmed' : 'dismissed']) || 0
         held += Number(res.held) || 0
+        scorePending ||= res.scorePending === true
       }
-      warnSyncHeld(held)
       const already = ids.length - done
       const label = action === 'bulk-confirm' ? tr('confirmed', 'đã xác nhận') : tr('dismissed', 'đã bỏ qua')
       toast.success(already > 0 ? `${done} ${label} · ${already} ${tr('already resolved', 'đã xử lý trước đó')}` : `${done} ${label}`)
       setChecked(new Set()); refresh()
-    } catch { toast.error('Bulk action failed — the selection is unchanged.') } finally { setBulkBusy(false) }
+    } catch { toast.error('Bulk action failed — the selection is unchanged.') } finally {
+      // After a failed chunk too: the chunks before it are committed.
+      warnSyncHeld(held)
+      warnScorePending({ scorePending })
+      setBulkBusy(false)
+    }
   }
 
   // Latest-values ref so the keydown listener is attached exactly once but always

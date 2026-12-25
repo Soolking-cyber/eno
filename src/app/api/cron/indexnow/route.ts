@@ -76,13 +76,12 @@ async function accept(next: Snapshot) {
   await kv.del(HOLD_KEY)
 }
 
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun: dry }) => {
   if (!IS_MARKETPLACE) return new NextResponse('Not Found', { status: 404 })
   const key = readIndexNowKey()
   if (!key) return { skipped: 'no_key' }
 
   const params = new URL(req.url).searchParams
-  const dry = params.get('dry') === '1'
   const rebaseline = params.get('rebaseline') === '1'
 
   // ⚠️ A DRY RUN TAKES NO LEASE: it writes nothing at all, so it cannot race a real run.

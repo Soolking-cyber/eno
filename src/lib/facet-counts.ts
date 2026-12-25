@@ -118,6 +118,9 @@ export type DimensionCounts = {
   values: Record<string, number>
 }
 
+/** By own key: `category=constructor` in a URL is no category. */
+const categoryOf = (slug: string) => (Object.hasOwn(CATEGORY_BY_SLUG, slug) ? CATEGORY_BY_SLUG[slug] : undefined)
+
 /**
  * The rails this module can count. `type` is the intent axis (`?type=`), `area` is the location
  * rail (`?district=` / `?province=`), which is one dimension because picking a place REPLACES the
@@ -481,7 +484,7 @@ export function releasedParams(
  * so every count must too (the explorer never sends one).
  */
 export function subcategoryDropPlan(searchParams: URLSearchParams, category: string): Map<string, string[]> | null {
-  const cat = CATEGORY_BY_SLUG[category]
+  const cat = categoryOf(category)
   if (!cat) return null
   const attrKeys = new Set(cat.facets.filter((f) => f.kind !== 'range').map((f) => f.key))
   const rangeCols = new Set(cat.facets.flatMap((f) => (f.kind === 'range' && f.range ? [f.range.column as string] : [])))
@@ -568,7 +571,7 @@ export type FacetCountOptions = {
  */
 export function attrView(searchParams: URLSearchParams): { scope: string; facets: FacetDef[]; rangeColumns: string[]; video: boolean } | null {
   const category = searchParams.get('category') || searchParams.get('priorityCategory') || ''
-  if (!category || category === 'all' || !CATEGORY_BY_SLUG[category]) return null
+  if (!category || category === 'all' || !categoryOf(category)) return null
   const sub = searchParams.get('subcategory') || ''
   const all = facetsFor(category, sub && sub !== 'all' ? sub : null)
   const facets = all.filter((f) => f.kind !== 'range' && f.key !== 'condition' && f.options.length > 0)
@@ -605,7 +608,7 @@ export function defaultDimensions(searchParams: URLSearchParams): FacetDimension
   const subcategory = searchParams.get('subcategory') || undefined
   // `deal` everywhere: the Good-price toggle sits in the sort strip on every browse state.
   const dims: FacetDimension[] = ['category', 'condition', 'type', 'area', 'deal']
-  if (category && category !== 'all' && CATEGORY_BY_SLUG[category]) {
+  if (category && category !== 'all' && categoryOf(category)) {
     if (attrView(searchParams)) dims.push('attr')
     // The brand rail is a property of the CATEGORY (BRAND_CATEGORY_SLUGS in taxonomy.ts); the
     // model rail lives under a chosen brand, so it cannot exist before one is chosen; the year
@@ -654,7 +657,7 @@ async function categoryIdToSlug(): Promise<Map<string, string>> {
  */
 export function subcategoryDimension(categorySlug: string, all: number, counts: Record<string, number>): DimensionCounts {
   const values: Record<string, number> = Object.fromEntries(
-    (CATEGORY_BY_SLUG[categorySlug]?.subcategories ?? []).map((s) => [s.slug, 0]),
+    (categoryOf(categorySlug)?.subcategories ?? []).map((s) => [s.slug, 0]),
   )
   for (const [slug, n] of Object.entries(counts)) values[slug] = n
   return { all, values }
@@ -975,7 +978,7 @@ export async function computeFacetCounts(opts: FacetCountOptions): Promise<Facet
 
     if (typeRes) {
       const category = searchParams.get('category') || undefined
-      const seed = category && category !== 'all' && CATEGORY_BY_SLUG[category] ? typesFor(category) : LISTING_TYPES.map((t) => t.value)
+      const seed = category && category !== 'all' && categoryOf(category) ? typesFor(category) : LISTING_TYPES.map((t) => t.value)
       const values: Record<string, number> = Object.fromEntries(seed.map((t) => [t, 0]))
       let all = 0
       for (const g of typeRes) {

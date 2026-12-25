@@ -129,6 +129,7 @@ function ImportPanel() {
       phone_taken: tr('That phone number belongs to another account.', 'Số điện thoại này thuộc về tài khoản khác.'),
       duplicate_listing: tr('You already have this listing here.', 'Bạn đã có tin này ở đây.'),
       not_available: tr('This one has already been handled.', 'Tin này đã được xử lý.'),
+      listing_removed: tr('eno removed this listing, so it can’t be posted again.', 'eno đã gỡ tin này nên không thể đăng lại.'),
       photo_required: tr('This listing doesn’t have enough different photos. Add it from the post form with more photos.', 'Tin này chưa đủ ảnh khác nhau. Hãy đăng bằng biểu mẫu với nhiều ảnh hơn.'),
       missing_details: tr('Answer the details above.', 'Hãy trả lời các chi tiết ở trên.'),
       account_held: tr('Your account can’t post right now.', 'Tài khoản của bạn hiện không thể đăng tin.'),
@@ -309,6 +310,8 @@ function ImportPanel() {
     }
     const done = Object.values(out).filter((v) => v === 'ok').length
     if (done) toast.success(fillTemplate(tr('Published: {n}', 'Đã đăng: {n}'), 'Published: {n}', { n: String(done) }))
+    // It leaves the list with the reload, so its reason is said here.
+    if (Object.values(out).includes('listing_removed')) toast.error(reasonText('listing_removed'))
     setPublishing(false)
     await load()
   }

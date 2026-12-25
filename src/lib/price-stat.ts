@@ -21,6 +21,8 @@ export const PRICE_STAT_MIN_SAMPLE = 5
 // (e.g. a seed group that mixes new + used + all years → 7tr–40tr). Suppress it. Kept in sync
 // with the cron's marketPosition update so a card is never badged off a uselessly-wide band.
 export const PRICE_STAT_MAX_SPREAD = 3
+/** The largest đồng amount a "PriceStat" column (INT) holds: a band above it is not written, and never fails the run. */
+export const PRICE_STAT_MAX_DONG = 2_147_483_647
 
 /** `basis` says which comparison the band rests on — see PriceBandBasis. */
 export type PriceBand = { n: number; p25: number; median: number; p75: number; basis: PriceBandBasis }
@@ -184,6 +186,7 @@ export function fallbackStatsUpsertSql(scope: ListingSellerScope): Prisma.Sql {
     ) k
     GROUP BY k.segment, k.facet, k.val
     HAVING count(*) >= ${PRICE_STAT_MIN_SAMPLE} AND count(DISTINCT k."sellerId") >= ${FALLBACK_MIN_SELLERS}
+      AND percentile_cont(0.75) WITHIN GROUP (ORDER BY k.price) <= ${PRICE_STAT_MAX_DONG}
     ON CONFLICT ("brandSlug", model, segment)
       DO UPDATE SET n = EXCLUDED.n, p25 = EXCLUDED.p25, median = EXCLUDED.median,
                     p75 = EXCLUDED.p75, "updatedAt" = now()

@@ -14,7 +14,7 @@ const h = vi.hoisted(() => ({
   apiKeyDeletes: [] as unknown[],
   profile: null as null | { id: string; avatarUrl: string | null; enforcementState: string; email: string | null },
   openReports: 0,
-  seller: null as null | { id: string; avatarUrl: string | null; bannerUrl: string | null },
+  seller: null as null | { id: string; avatarUrl: string | null; bannerUrl: string | null; bannerMobileUrl?: string | null },
   listings: [] as Array<{ id: string; images: string; video: string | null }>,
   /** Strip audits on the listings (`listing.photo.stripped` — listing-photo-pass.ts) and what the read asked for. */
   strips: [] as Array<{ detail: unknown }>,
@@ -291,6 +291,13 @@ beforeEach(() => {
 })
 
 describe('eraseAccount', () => {
+  it('⛔ the storefront\'s phone banner goes with the wide one', async () => {
+    h.seller = { id: 's1', avatarUrl: null, bannerUrl: 'https://proj/listings/banner.webp', bannerMobileUrl: 'https://proj/listings/banner-m.webp' }
+    expect((await eraseAccount('p1', { kind: 'self' })).ok).toBe(true)
+    expect(h.tombstones).toEqual(expect.arrayContaining([{ bucket: 'listings', path: 'banner.webp' }, { bucket: 'listings', path: 'banner-m.webp' }]))
+    expect(h.purged).toEqual(expect.arrayContaining(['https://proj/listings/banner-m.webp']))
+  })
+
   it('a teacher: the CV and a private intro video are queued with the other private objects', async () => {
     h.teacherPrivate = { cvPath: 'tp1/cv-1.pdf', videoPath: 'p1/aaaaaaaa-0000-4000-8000-000000000000.mp4' }
     expect((await eraseAccount('p1', { kind: 'self' })).ok).toBe(true)

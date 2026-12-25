@@ -25,21 +25,19 @@ export const maxDuration = 1800
  *
  * ⚠️ THE FIRST, CURATING APPLY IS THE CLI'S (scripts/secondhand-showcase.ts --apply --allow-mass, after its dry run): a
  * change of that size trips mass_trim here, by design — this route has no allowMass.
- * `?dryRun=1` writes nothing and returns the plan (retire / hide / reprice / restore per shelf) — fails SAFE like licence-holds:
- * any dryRun value but an explicit 0 / false / no is a dry run. `?store=<domain>` checks one shop (the others' shelves are
+ * `?dryRun=1` writes nothing and returns the plan (retire / hide / reprice / restore per shelf) (how it is read:
+ * src/lib/api/dry-run.ts). `?store=<domain>` checks one shop (the others' shelves are
  * retired from only, the capped shelves wait for a full run); a domain that is not a live second-hand shop is refused.
  * Answers 200 `{ ok, totals, shops, journal, … }` — the journal is every write with its prior state (what a rollback
  * replays: scripts/secondhand-showcase.ts --rollback); 500 when a shop errored or the mass-retire guard refused, so the
  * unit shows FAILED. The first 200 bytes reach the journal (eno-cron.sh): ok and totals come first.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun }) => {
   const params = new URL(req.url).searchParams
-  const dryKey = [...params.keys()].find((k) => /^dry[_-]?run$/i.test(k))
-  const dryParam = dryKey === undefined ? null : params.get(dryKey)
-  const dryRun = dryParam !== null && !/^(0|false|no)$/i.test(dryParam.trim())
   const store = params.get('store')?.trim() || undefined
   const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
-  const r = await runShowcase({
+  let touched = false
+  const run = runShowcase({
     db: db as unknown as RawDb,
     fetchPage: (url, shop) => fetchPageHonest(url, shop, sleep),
     fetchFeed: (cfg, ids) => fetchFeedFacts(cfg, ids, sleep),
@@ -56,9 +54,12 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
       for (const id of ids) revalidatePublicPath(`/listings/${id}`)
       revalidatePublicPath('/')
       revalidatePublicPath('/search')
-      revalidatePublicPath('/c/[category]', 'page')
+      touched = true
     },
   }, { apply: !dryRun, stores: store ? [store] : undefined, budgetMs: 10 * 60_000 })
+  // Once, when the run ends — by an error too: the pattern covers every category page. 'layout', as purge-request.ts has it: the
+  // page file sits in a route group, so the 'page' tag of this path names no page.
+  const r = await run.finally(() => { if (touched) revalidatePublicPath('/c/[category]', 'layout') })
   const { ok, apply, refused, writeErrors, totals, notReached, unmatchedRetire, stamp, shelves, shops, caps, journal } = r
   // writeErrors early: the unit's log keeps the first 200 bytes, and a 500 should say why.
   return NextResponse.json({ ok, apply, refused, writeErrors, totals, notReached, unmatchedRetire, stamp, shelves, shops, caps, journal }, { status: ok ? 200 : 500 })

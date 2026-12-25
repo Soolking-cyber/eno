@@ -158,7 +158,10 @@ export async function districtScopeForSlug(slug: string): Promise<Prisma.Listing
      * false-negative one. facet-counts.ts mirrors exactly this pair, so the chip count equals the tap.
      */
     const longer = longerDistrictSpellings(curated.slug)
-    if (longer.length) return { AND: [scope, { NOT: { OR: longer.map((m) => ({ district: { contains: m } })) } }] }
+    if (longer.length) {
+      // ⚠️ A NULL district names no longer one, and SQL's NOT over a NULL column is not true: it is let through by name.
+      return { AND: [scope, { OR: [{ district: null }, { NOT: { OR: longer.map((m) => ({ district: { contains: m } })) } }] }] }
+    }
     return scope
   }
   return { district: { in: await districtNamesForSlug(value) } }

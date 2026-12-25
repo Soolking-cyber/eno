@@ -64,6 +64,7 @@ export default function ReportSupplementPage() {
         const code = (await res.json().catch(() => null))?.error
         setError(code === 'forbidden' ? t('This report isn’t on your account.', 'Báo cáo này không thuộc tài khoản của bạn.')
           : code === 'already_resolved' ? t('This report was already reviewed and closed — thank you!', 'Báo cáo này đã được xem xét và xử lý — cảm ơn bạn!')
+          : code === 'payload_too_large' ? t('This report is full or almost full. Send a shorter text or fewer photos, or add a statement in Disputes, which the other side can read.', 'Báo cáo này đã đầy hoặc gần đầy. Hãy gửi nội dung ngắn hơn, ít ảnh hơn, hoặc thêm ý kiến trong mục Khiếu nại (bên kia đọc được).')
           : code === 'rate_limited' ? t('Too many attempts — try again later.', 'Quá nhiều lần thử — vui lòng thử lại sau.')
           : t('Could not submit — please try again.', 'Không gửi được — vui lòng thử lại.'))
         return

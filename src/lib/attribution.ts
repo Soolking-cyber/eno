@@ -80,7 +80,8 @@ function deriveFromLocation(): Attribution | null {
 
 function readRawCookie(name: string, cookieStr: string): string | undefined {
   const m = cookieStr.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'))
-  return m ? decodeURIComponent(m[1]) : undefined
+  // A badly escaped value reads as no cookie: this runs at the end of a sign-up.
+  try { return m ? decodeURIComponent(m[1]) : undefined } catch { return undefined }
 }
 
 // Compact wire form (short keys) so the cookie stays tiny.

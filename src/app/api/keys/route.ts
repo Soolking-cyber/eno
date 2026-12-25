@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { PENDING_AT } from '@/lib/api/oauth-grant'
+import { eligibleShop, PENDING_AT } from '@/lib/api/oauth-grant'
 import { db } from '@/lib/db'
 import { getCurrentProfile } from '@/lib/admin'
 import { generateApiKey } from '@/lib/api/auth'
@@ -43,6 +43,11 @@ async function callerShop(): Promise<{ profileId: string; sellerId: string } | n
 export async function POST(req: NextRequest) {
   const who = await callerShop()
   if (!who) return NextResponse.json({ error: 'business_only' }, { status: 403 })
+
+  // A new key follows the same account rule, and the same answer, as "Sign in with eno" (oauth-grant.ts eligibleShop;
+  // owner, 2026-12-25).
+  const shop = await eligibleShop(who.profileId)
+  if (!shop.ok) return NextResponse.json({ error: shop.reason === 'restricted' ? 'restricted' : 'business_only' }, { status: 403 })
 
   let body: { name?: unknown; scopes?: unknown }
   try { body = await req.json() } catch { body = {} }

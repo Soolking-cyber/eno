@@ -38,8 +38,11 @@ async function queueImport(userId: string, profile: FacebookProfile, connected_:
   } else if (connected !== profile.id) return 'other'
   if (!profile.picture || profile.pictureIsDefault) return 'no_picture'
   const hashes = await Promise.all((profile.pictures?.length ? profile.pictures : [profile.picture]).map(async (url) => {
-    const res = await safeFetch(url, { timeoutMs: 8000 }).catch(() => null)
-    return res?.ok ? createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex') : null
+    // The body too: a download that breaks off is one copy less, never a failed import.
+    try {
+      const res = await safeFetch(url, { timeoutMs: 8000 })
+      return res.ok ? createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex') : null
+    } catch { return null }
   }))
   const pictureShas = [...new Set(hashes.filter((h): h is string => h !== null))]
   if (!pictureShas.length) { logWarn('[fb-import] no copy of the picture could be fetched', { tried: hashes.length }); return 'failed' }

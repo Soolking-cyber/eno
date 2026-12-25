@@ -189,22 +189,31 @@ export type RevokeResult = { ok: true; status: string } | { ok: false; code: 'no
  * for exactly this caller (`verified → revoked`, `expired → revoked`; there is no self-service way
  * back out). Every verified/expired row becomes `revoked` with the reason on the record; a PENDING
  * re-submission is rejected in the same act (otherwise approving it from the queue would restore
- * verified status without an admin decision); the profile status is recomputed from the rows
- * (never set by hand); and the audit row is written in the same transaction as the rows it
- * describes. A profile with nothing verified has nothing to revoke — `nothing_to_revoke`, and no
- * audit row is written for an act that did nothing.
+ * verified status without an admin decision); the profile's status is set in the same transaction,
+ * because a profile with no such row (none, or only a pending one) derives nothing the table lets
+ * it move to; and the audit row is written there too, once, only by the call that made the change.
+ * A profile with nothing verified has nothing to revoke — `nothing_to_revoke`, and no audit row is
+ * written for an act that did nothing.
  */
 export async function revokeIdentity(input: { profileId: string; admin: string; reason: string; now?: Date }): Promise<RevokeResult> {
   const now = input.now ?? new Date()
   const reason = input.reason.trim().slice(0, 500)
   const profile = await db.profile.findUnique({ where: { id: input.profileId }, select: { id: true, verificationStatus: true } })
   if (!profile) return { ok: false, code: 'not_found' }
-  if (!['verified', 'expired'].includes(profile.verificationStatus)) return { ok: false, code: 'nothing_to_revoke' }
-  await db.$transaction(async (tx) => {
+  if (!['verified', 'expired'].includes(profile.verificationStatus)) {
+    // Revoked already: a second try is how staff finish one whose trust and enforcement did not follow (they run after the commit).
+    if (profile.verificationStatus === 'revoked') await recomputeVerification(profile.id, now)
+    return { ok: false, code: 'nothing_to_revoke' }
+  }
+  const revoked = await db.$transaction(async (tx) => {
     // The teacher DM ladder's lock first (dm-lock.ts): a thread being opened under the old rung commits before this
     // revocation, and one opened after it sees it — never a thread made on a read this revocation already overtook.
     await teacherDmLock(tx, profile.id)
-    await tx.identityVerification.updateMany({
+    // Then the profile row, before any identity row: the second of two revocations waits here and finds it revoked. NO KEY:
+    // the lock the update below takes anyway, which rows that only reference the profile do not wait for.
+    const [locked] = await tx.$queryRaw<{ status: string }[]>`SELECT "verificationStatus" AS status FROM "Profile" WHERE "id" = ${profile.id}::uuid FOR NO KEY UPDATE`
+    if (!locked || !['verified', 'expired'].includes(locked.status)) return false
+    const { count } = await tx.identityVerification.updateMany({
       where: { profileId: profile.id, status: { in: ['verified', 'expired'] } },
       data: { status: 'revoked', decidedAt: now, decidedBy: input.admin, rejectReason: 'manual' },
     })
@@ -212,12 +221,17 @@ export async function revokeIdentity(input: { profileId: string; admin: string; 
       where: { profileId: profile.id, status: 'pending' },
       data: { status: 'rejected', decidedAt: now, decidedBy: input.admin, rejectReason: 'manual' },
     })
+    // The revoked row's tier and method stay on the profile; with no row to name them there is nothing to show.
+    await tx.profile.update({ where: { id: profile.id }, data: { verificationStatus: 'revoked', verifiedAt: null, ...(count ? {} : { verificationTier: null, verificationMethod: null }) } })
     await appendAudit(tx, {
       actorType: 'admin', actorId: input.admin, action: 'identity.revoked', subjectType: 'profile', subjectId: profile.id,
-      detail: { reason, from: profile.verificationStatus },
+      detail: { reason, from: locked.status },
     })
+    return true
   })
+  // What follows from it (trust, enforcement, pages). Without a row it derives another status and leaves `revoked` standing.
   const r = await recomputeVerification(profile.id, now)
-  if (r.illegalTransition) return { ok: false, code: 'illegal_transition' }
+  if (!revoked) return { ok: false, code: 'nothing_to_revoke' }
+  if (r.illegalTransition && r.status !== 'revoked') return { ok: false, code: 'illegal_transition' }
   return { ok: true, status: r.status }
 }

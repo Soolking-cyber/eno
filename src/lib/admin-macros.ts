@@ -58,3 +58,6 @@ export function localizedMacro(key: string, locale: string | null | undefined): 
   const m = MOD_MACROS.find((x) => x.key === key)
   return m ? m[pickLocale(locale)] : null
 }
+
+/** Staff toast (English, like the console): a confirm answered `scorePending` — the charge is saved, what follows from it is not. */
+export const SCORE_PENDING = 'Confirmed and the charge is saved, but for at least one account the trust score or the hold it leads to could not be updated. The daily check will do it — until then its other listings stay up. Hold the account yourself if it cannot wait.'

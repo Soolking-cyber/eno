@@ -1,7 +1,8 @@
 import type { Prisma } from '@/generated/prisma/client'
 import { fold } from './fold'
-import { districtScopeForSlug } from './district-slug'
+import { districtScopeForSlug, searchDistrictScopeForSlug } from './district-slug'
 import { hasPlainTextFallback, inferDistrictFromQuery, strippedUnderExplicitDistrict, type DistrictInference } from './district-query'
+import { SEARCH_WIDENED_DISTRICTS } from './district-match'
 import { db } from './db'
 import { scopedListingWhere } from './edition-scope'
 import { toUrlParams, type SavedSearchParams } from './saved-search'
@@ -10,10 +11,16 @@ import { POSTED_FACET_KEY, postedOffered } from './posted-filter'
 import { VIDEO_FACET_KEY, videoOffered } from './video-filter'
 import { HOME_RENTAL_SUBCATS } from './rental-homes'
 
+/**
+ * When the alerts for d2 and d9 began to take in Thủ Đức, as their search does. An ALERT counts the wider area's homes from
+ * this moment only: its `lastNotifiedAt` can be months old, and everything listed there since would arrive as one alert.
+ */
+export const ALERT_AREA_WIDENED_AT = new Date('2026-12-26T00:00:00+07:00')
+
 // Build the Prisma where for a saved search — IDENTICAL semantics to the public
 // feed (/api/listings) so "matches" line up with what the buyer would see.
 //
-// ⛔ THE DISTRICT IS THE FEED'S OWN SCOPE NOW (districtScopeForSlug), NOT A COPY OF IT. The copy
+// ⛔ THE DISTRICT IS THE FEED'S OWN SCOPE NOW (searchDistrictScopeForSlug), NOT A COPY OF IT. The copy
 // that lived here knew only the curated keys, so a search saved from a /c/<category>/<district>
 // page (`district=quan-7`) resolved to NO filter and alerted on the whole category, and `d1` still
 // matched Quận 10–12. A district typed into the query ("căn hộ quận 7") is read the way the feed
@@ -23,7 +30,8 @@ import { HOME_RENTAL_SUBCATS } from './rental-homes'
 // ⚠️ ITS OWN MODULE BECAUSE IT READS THE DATABASE (district-slug resolves a landing slug against the
 // stored names). ./saved-search.ts keeps the pure parsing and labelling helpers, so importing those
 // can never drag Prisma along. Async since 2026-09-24; its one caller is the alert cron, which awaits it.
-export async function buildListingWhere(p: SavedSearchParams): Promise<Prisma.ListingWhereInput> {
+// `alert`: for the alert's count (ALERT_AREA_WIDENED_AT); every other caller gets the search's own area.
+export async function buildListingWhere(p: SavedSearchParams, { alert = false }: { alert?: boolean } = {}): Promise<Prisma.ListingWhereInput> {
   const noDistrict = !p.district || p.district === 'all'
   const parsed = p.q ? inferDistrictFromQuery(p.q) : null
   // Under an explicit district only a NUMBERED phrase leaves the words, as on the feed (buildFeedFilters).
@@ -31,7 +39,7 @@ export async function buildListingWhere(p: SavedSearchParams): Promise<Prisma.Li
   // An explicit district wins; a district typed into the words is read only without one.
   const inferred = noDistrict ? phrase : null
   const slug = inferred?.slug ?? (noDistrict ? 'all' : p.district!)
-  const read = await whereFor(p, phrase, slug)
+  const read = await whereFor(p, phrase, slug, alert)
   /**
    * ⛔ THE FEED'S SAFETY NET (resolveFeedFilters in src/app/api/listings/feed-query.ts): when the
    * district reading matches no live listing and the plain words match some, the feed serves the
@@ -55,7 +63,7 @@ export async function buildListingWhere(p: SavedSearchParams): Promise<Prisma.Li
  * stripped from the text — the district applied, or a place search under an explicit pick, which
  * wins) and the district scope `districtSlug`.
  */
-async function whereFor(p: SavedSearchParams, phrase: DistrictInference | null, districtSlug: string): Promise<Prisma.ListingWhereInput> {
+async function whereFor(p: SavedSearchParams, phrase: DistrictInference | null, districtSlug: string, alert = false): Promise<Prisma.ListingWhereInput> {
   const and: Prisma.ListingWhereInput[] = [{ verified: true }, { status: 'active' }]
   if (p.category) and.push({ category: { slug: p.category } })
   if (p.subcategory) and.push({ subcategorySlug: p.subcategory })
@@ -75,8 +83,9 @@ async function whereFor(p: SavedSearchParams, phrase: DistrictInference | null, 
   // it, but a row written before it existed could, and must not suppress the inference.
   const text = phrase ? phrase.rest : p.q
   if (text) and.push({ searchText: { contains: fold(text) } })
-  const df = await districtScopeForSlug(districtSlug)
-  if (df) and.push(df)
+  const df = await searchDistrictScopeForSlug(districtSlug)
+  const own = alert && SEARCH_WIDENED_DISTRICTS.has(districtSlug.trim()) ? await districtScopeForSlug(districtSlug) : null
+  if (df) and.push(own ? { OR: [own, { AND: [df, { createdAt: { gte: ALERT_AREA_WIDENED_AT } }] }] } : df)
   /**
    * ⛔ FACET FILTERS BY THE FEED'S OWN RULES, READ OFF THE ALERT'S OWN LINK (2026-10-09). Every `attr_*` but `posted`
    * was matched here as the plain text `"key":"value"` in `attributes`, while the feed reads it through attr-match.ts:

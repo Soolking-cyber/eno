@@ -16,7 +16,8 @@ import { postingGate } from '@/lib/enforcement'
 import { paysSalary, resolveListingType, type ListingType } from '@/lib/taxonomy'
 import type { TrustTier } from '@/lib/trust-math'
 import { getListingAnalytics } from '@/lib/listing-analytics'
-import { dispatchListingEventsBatch, generateWebhookSecret } from '@/lib/webhooks'
+import { dispatchListingEventsBatch } from '@/lib/webhooks'
+import { createWebhookEndpoint, MAX_HOOKS_PER_SHOP, WEBHOOK_EVENTS, webhookEvents } from '@/lib/webhook-endpoints'
 import { after } from 'next/server'
 import { isIdentityBlockCode, publishBlockedBody } from '@/lib/compliance/publish-block-response'
 import { isJobTextBlockCode, PublishBlockedError } from '@/lib/publish-guard'
@@ -161,7 +162,6 @@ const LISTING_STATUS = ['active', 'sold', 'hidden'] as const
 type ListingStatusOut = (typeof LISTING_STATUS)[number]
 const LISTING_STATUS_SET = z.enum(LISTING_STATUS).describe('The status the listing has now. active: on sale (public once verified). sold: kept on the site, marked sold. hidden: off the site but not deleted')
 const LISTING_STATUS_OUT = z.string().describe('active: on sale (public once verified). sold: kept on the site, marked sold. hidden: off the site but not deleted; set_listing_status moves a listing between these three. Any other value, such as expired or stale, means eno took the listing off the site')
-const WEBHOOK_EVENTS = ['listing.created', 'listing.updated', 'listing.status_changed', 'listing.deleted'] as const
 
 // Inputs carry no integer/minimum constraint and one enum: the reviewers flag a constrained field as "validation repeated"
 // (12% of plain fields vs ~50% of constrained ones on Manufact's board). The exception is list_listings' `status` FILTER:
@@ -306,8 +306,8 @@ const LISTING_SUMMARY_OUT = z.strictObject({
 
 /** A webhook as list_webhooks and register_webhook answer it. Events are stored as typed by register_webhook (the enum). */
 type WebhookRow = { id: string; url: string; events: string; enabled: boolean; failureCount: number; lastError: string | null; lastDeliveryAt: Date | null; createdAt: Date }
-/** Events as a closed set: every stored name was validated against the same four on registration (WEBHOOK_EVENTS here,
- *  VALID_EVENTS in /api/v1/webhooks). A name outside it (only if one is renamed or retired later) is left out of the
+/** Events as a closed set: every stored name was validated against the same four on registration (WEBHOOK_EVENTS,
+ *  lib/webhook-endpoints.ts). A name outside it (only if one is renamed or retired later) is left out of the
  *  answer rather than failing the whole call, and logged so the drift is seen. */
 const WEBHOOK_EVENT_OUT = ['*', ...WEBHOOK_EVENTS] as const
 type WebhookEventOut = (typeof WEBHOOK_EVENT_OUT)[number]
@@ -886,15 +886,12 @@ export const TOOLS: McpTool[] = [
     input: z.object({ url: z.string().describe('The address on your own server that eno sends each event to, as a signed POST. It must be public and HTTPS'), events: z.array(z.string().describe('One event name, e.g. "listing.created"')).optional().describe('Which changes eno reports: listing.created, listing.updated, listing.status_changed (such as sold or hidden) or listing.deleted. Omit to receive all four') }),
     handler: async (auth, args) => {
       const url = String(args.url || '').trim()
-      // `events` is a list of described strings (no enum input): an unknown name is refused here, as /api/v1/webhooks does.
-      const unknown = Array.isArray(args.events) ? (args.events as unknown[]).find((e) => !(WEBHOOK_EVENTS as readonly unknown[]).includes(e)) : undefined
-      if (unknown !== undefined) throw new ToolError('invalid_input', `Unknown event "${String(unknown).slice(0, 60)}". Valid: ${WEBHOOK_EVENTS.join(', ')}.`)
+      // `events` is a list of described strings (no enum input): an unknown name is refused here, as at the other doors.
+      const asked = webhookEvents(args.events)
+      if ('unknown' in asked) throw new ToolError('invalid_input', `Unknown event "${String(asked.unknown ?? args.events).slice(0, 60)}". Valid: ${WEBHOOK_EVENTS.join(', ')}.`)
       try { await assertSafeUrl(url) } catch { throw new ToolError('invalid_input', 'url must be a public HTTPS endpoint.') }
-      const count = await db.webhookEndpoint.count({ where: { sellerId: auth.sellerId } })
-      if (count >= 10) throw new ToolError('limit_reached', 'A shop may register at most 10 webhooks.')
-      const events = Array.isArray(args.events) && args.events.length ? (args.events as string[]).join(' ') : '*'
-      const secret = generateWebhookSecret()
-      const hook = await db.webhookEndpoint.create({ data: { sellerId: auth.sellerId, url, events, secret }, select: { id: true, url: true, events: true, enabled: true, failureCount: true, lastError: true, lastDeliveryAt: true, createdAt: true } })
+      const hook = await createWebhookEndpoint(auth.sellerId, url, asked.events)
+      if (!hook) throw new ToolError('limit_reached', `A shop may register at most ${MAX_HOOKS_PER_SHOP} webhooks.`)
       return { webhook: registeredOut(hook) }
     },
   },

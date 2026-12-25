@@ -22,7 +22,7 @@ const matches = (row: Ad, where: Ad): boolean => Object.entries(where).every(([k
     if ('gt' in v) return row[k] != null && row[k] > v.gt
     if ('lte' in v) return row[k] != null && row[k] <= v.lte
   }
-  return row[k] === v
+  return v instanceof Date ? row[k]?.getTime() === v.getTime() : row[k] === v
 })
 vi.mock('@/lib/db', () => {
   const listingAd = {
@@ -259,6 +259,24 @@ describe('bookAd', () => {
     h.used = true
     const r = await reconcileAd(cfg, row as never, facilitator(OK).f, new Date((Number(row.authValidBefore) + 601) * 1000))
     expect(r).toMatchObject({ status: 'unknown', failReason: 'used_no_transfer_found' })
+  })
+
+  it('⛔ a sweep holding an older read of the row never re-sends it: marked `unknown`, or taken by another run, meanwhile', async () => {
+    await book(payload(), facilitator({ ...OK, settle: 'throw' }).f)
+    const stale = new Date(Date.now() - 120_000)
+    const snapshot = { ...h.ads[0], status: 'pending', updatedAt: stale }
+    const sweep = facilitator(OK)
+    // The buyer's own retry was answered "refused or lost" after the sweep's read.
+    Object.assign(h.ads[0], { status: 'unknown', updatedAt: new Date() })
+    expect((await reconcileAd(cfg, snapshot as never, sweep.f)).status).toBe('unknown')
+    // Another run claimed the still-pending row after the sweep's read.
+    Object.assign(h.ads[0], { status: 'pending', updatedAt: new Date() })
+    expect((await reconcileAd(cfg, snapshot as never, sweep.f)).status).toBe('pending')
+    expect(sweep.calls).toEqual([])
+    // The row exactly as it was read: this run settles it.
+    Object.assign(h.ads[0], { status: 'pending', updatedAt: new Date(stale) })
+    expect((await reconcileAd(cfg, snapshot as never, sweep.f)).status).toBe('active')
+    expect(sweep.calls).toEqual(['settle'])
   })
 
   it('a read (list_ads → resettle: false) only looks up; it never asks the facilitator to settle', async () => {

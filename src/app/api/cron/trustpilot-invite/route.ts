@@ -18,11 +18,11 @@ export const maxDuration = 300
  * `?dryRun=1` counts who is due — nothing written. A database error is a 500 (the unit goes red). The answer stays under
  * 200 bytes (eno-cron.sh prints only the first 200) and names no one.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
   // No empty entry: `x <> ALL(array with '')` stays true, but a NULL would make it NULL and silently drop everyone (the gate, 11-17).
   const excluded = [...adminEmails(), ...HIDDEN_DESK_OWNER_EMAILS, rentalOperatorEmail(), jobsOperatorEmail()].filter((e): e is string => typeof e === 'string' && e.length > 0).map((e) => e.toLowerCase())
-  if (new URL(req.url).searchParams.get('dryRun') === '1') {
+  if (dryRun) {
     const eligible = await countTrustpilotInvites(excluded)
     return { ok: true, dryRun: true, eligible, wouldInvite: Math.min(eligible, TRUSTPILOT_INVITE.maxPerRun) }
   }

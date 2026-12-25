@@ -3,7 +3,7 @@ import { db } from '@/lib/db'
 import { Prisma } from '@/generated/prisma/client'
 import { marketplaceListingScope } from '@/lib/edition-scope'
 import { FALLBACK_BRAND_KEY } from '@/lib/price-fallback'
-import { ELIGIBLE_SQL, PRICE_STAT_MAX_SPREAD, PRICE_STAT_MIN_SAMPLE, SEGMENT_SQL, fallbackStatsUpsertSql } from '@/lib/price-stat'
+import { ELIGIBLE_SQL, PRICE_STAT_MAX_DONG, PRICE_STAT_MAX_SPREAD, PRICE_STAT_MIN_SAMPLE, SEGMENT_SQL, fallbackStatsUpsertSql } from '@/lib/price-stat'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -48,6 +48,7 @@ export const GET = route({ auth: 'cron' }, async () => {
     WHERE ${ELIGIBLE_SQL}
     GROUP BY l."brandSlug", l.model, segment
     HAVING count(*) >= ${PRICE_STAT_MIN_SAMPLE}
+      AND percentile_cont(0.75) WITHIN GROUP (ORDER BY l.price) <= ${PRICE_STAT_MAX_DONG}
     ON CONFLICT ("brandSlug", model, segment)
       DO UPDATE SET n = EXCLUDED.n, p25 = EXCLUDED.p25, median = EXCLUDED.median,
                     p75 = EXCLUDED.p75, "updatedAt" = now()
@@ -102,7 +103,7 @@ export const GET = route({ auth: 'cron' }, async () => {
       AND ps."brandSlug" <> ${FALLBACK_BRAND_KEY}
       AND l."brandSlug" = ps."brandSlug" AND l.model = ps.model
       AND ps.segment = ${SEGMENT_SQL}
-      AND ps.p75 <= ps.p25 * ${PRICE_STAT_MAX_SPREAD}
+      AND ps.p75 <= ps.p25::bigint * ${PRICE_STAT_MAX_SPREAD}
   `),
   ])
 

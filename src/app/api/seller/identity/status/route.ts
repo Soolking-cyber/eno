@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic'
  * the client: the page only needs to know which of two steps to open. `readVerifiedIdentity` would
  * have answered the same question while shipping the person's details to render a tick.
  */
-const SELLER_FACING_REASONS = new Set(['manual', 'expired', 'document_expires_soon', 'document_expiry_unreadable'])
+const SELLER_FACING_REASONS = new Set(['manual', 'expired', 'document_expired', 'document_expires_soon', 'document_expiry_unreadable'])
 
 export const GET = route({ auth: 'userId' }, async ({ userId }) => {
   const rows = await db.identityVerification.findMany({

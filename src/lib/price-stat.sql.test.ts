@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/lib/db', () => ({ db: { $queryRaw: vi.fn() } }))
+vi.mock('@/lib/db', () => ({ db: { $queryRaw: vi.fn(), $executeRaw: vi.fn(), $transaction: (ops: Promise<unknown>[]) => Promise.all(ops) } }))
+vi.mock('@/lib/edition-scope', () => ({ marketplaceListingScope: async () => ({}) }))
+vi.mock('@/lib/ratelimit', () => ({ rateLimit: async () => ({ success: true }) }))
 
 import { db } from '@/lib/db'
 import { Prisma } from '@/generated/prisma/client'
@@ -191,7 +193,7 @@ describe.skipIf(!pgliteModule)(`price-stat SQL, executed in Postgres${pgliteModu
         id text PRIMARY KEY, "categoryId" text NOT NULL REFERENCES "Category"(id), "subcategorySlug" text,
         status text NOT NULL, verified boolean NOT NULL, "listingType" text NOT NULL, currency text NOT NULL,
         price double precision NOT NULL, condition text, year integer, attributes text,
-        "brandSlug" text, model text, "sellerId" text NOT NULL
+        "brandSlug" text, model text, "sellerId" text NOT NULL, "marketPosition" text
       );
       CREATE TABLE "PriceStat" (
         "brandSlug" TEXT NOT NULL, model TEXT NOT NULL, segment TEXT NOT NULL,
@@ -303,6 +305,47 @@ describe.skipIf(!pgliteModule)(`price-stat SQL, executed in Postgres${pgliteModu
     expect(await getPriceBand({
       brandSlug: null, model: null, categorySlug: 'furniture-appliances', subcategorySlug: 'beds-mattresses', listingType: 'sell', condition: 'used', year: null, attributes: null,
     })).toBeNull()
+  })
+
+  it('the nightly run survives a price past the INT columns: that band is left out, the others are written and judged', async () => {
+    const many = (model: string, prices: number[]) => prices.map((price, i) => row({ category: 'vehicles', sub: 'cars', price, seller: `s${i}`, brandSlug: 'ferrari', model }))
+    const extra = [
+      ...many('Purosangue', [38, 39, 40, 41, 42].map((n) => n * 1_000_000_000)), // over 2,147,483,647: no band
+      ...many('Roma', [500, 800, 900, 1_000, 1_100].map((n) => n * 1_000_000)), // p25 × 3 is over it: a band all the same
+    ]
+    await insert(extra)
+    vi.mocked(db.$executeRaw).mockImplementation((async (sql: Prisma.Sql) => (await run(sql)).rows.length) as never)
+    vi.stubEnv('CRON_SECRET', 'sekret')
+    try {
+      const { GET } = await import('@/app/api/cron/price-stats/route')
+      const res = await GET(new Request('https://eno.vn/api/cron/price-stats', { headers: { authorization: 'Bearer sekret' } }) as never)
+      expect(res.status).toBe(200)
+      expect((await written()).filter((r) => r.brandSlug === 'ferrari')).toMatchObject([{ model: 'Roma', n: 5, p25: 800_000_000, median: 900_000_000, p75: 1_000_000_000 }])
+      const judged = (await pg.query(`SELECT price::float8 AS price, "marketPosition" AS at FROM "Listing" WHERE "brandSlug" = 'ferrari' AND "marketPosition" IS NOT NULL ORDER BY price`)).rows
+      expect(judged.map((r) => r.at)).toEqual(['low', 'typical', 'typical', 'typical', 'high'])
+    } finally {
+      vi.unstubAllEnvs()
+      await pg.query(`DELETE FROM "Listing" WHERE id = ANY($1)`, [extra.map((f) => f.id)])
+    }
+  })
+
+  it('the similar-items band leaves out a shelf whose p75 is past the INT columns, and keeps the others', async () => {
+    const shelf = FIXTURES.find((f) => f.category === 'fashion-beauty' && f.sub === 'womens')!
+    const extra = ['s1', 's2', 's3', 's4', 's5', 's6'].map((seller, i) => row({ category: shelf.category, sub: shelf.sub, condition: 'new', price: 3_000_000_000 + i * 1_000_000, seller }))
+    await insert(extra)
+    try {
+      const segment = listingSegment({ categorySlug: shelf.category, subcategorySlug: shelf.sub, condition: 'new', year: null } as never)
+      await run(fallbackStatsUpsertSql({}))
+      const rest = expectedFallback().filter((r) => r.segment !== segment)
+      expect(rest).toHaveLength(expectedFallback().length - 1)
+      expect(await written()).toEqual(rest)
+      // The same rows at a price the columns hold do make that band.
+      await pg.query(`UPDATE "Listing" SET price = price / 10 WHERE id = ANY($1)`, [extra.map((f) => f.id)])
+      await run(fallbackStatsUpsertSql({}))
+      expect((await written()).map((r) => r.segment)).toContain(segment)
+    } finally {
+      await pg.query(`DELETE FROM "Listing" WHERE id = ANY($1)`, [extra.map((f) => f.id)])
+    }
   })
 
   it('a brand+model row wins over the fallback when it has data', async () => {

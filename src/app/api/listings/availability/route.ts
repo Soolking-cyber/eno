@@ -8,7 +8,6 @@ import { rateLimit } from '@/lib/ratelimit'
 import { logError } from '@/lib/log'
 import { ApiError, route } from '@/lib/api/handler'
 import { blocksPosting, normalizeEnforcementState } from '@/lib/enforcement-machine'
-import { NOT_REMOVED } from '@/lib/listing-removed'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
 
 export const runtime = 'nodejs'
@@ -57,8 +56,8 @@ export const POST = route({ auth: 'profile' }, async ({ req, profile }) => {
   // teachers ticked their own profile in "Tick anything that sold", meaning "yes, available", and left search). The
   // review no longer lists teachers (stale.ts inAvailabilityReview); this drops one an older tab or a script still sends.
   const soldRows = soldRequested.length
-    // ⛔ NOT a tombstone: marking one 'sold' would bring it back into the seller's dashboard.
-    ? await db.listing.findMany({ where: { id: { in: soldRequested }, sellerId: seller.id, ...NOT_REMOVED }, select: { id: true, listingType: true } })
+    // Only what the review lists, live rows: a hidden one stays hidden, a sold one keeps its sale, a tombstone stays gone.
+    ? await db.listing.findMany({ where: { id: { in: soldRequested }, sellerId: seller.id, status: 'active' }, select: { id: true, listingType: true } })
     : []
   const sold = soldRows.filter(inAvailabilityReview).map((l) => l.id)
 
@@ -77,7 +76,8 @@ export const POST = route({ auth: 'profile' }, async ({ req, profile }) => {
   let confirmed = 0
   let markedSold = 0
   if (sold.length) {
-    const r = await db.listing.updateMany({ where: { id: { in: sold }, sellerId: seller.id, ...NOT_REMOVED }, data: { status: 'sold' } })
+    // soldAt as setStatusCore stamps it on a move into sold: trust times the sale by it.
+    const r = await db.listing.updateMany({ where: { id: { in: sold }, sellerId: seller.id, status: 'active' }, data: { status: 'sold', soldAt: now } })
     markedSold = r.count
   }
   if (confirm.length && !holdRefusal) {

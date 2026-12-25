@@ -60,7 +60,7 @@ export const GET = route({ auth: 'cron' }, async () => {
             // (2026-10-09) is to keep it that way and offer no saved search there at all: the ONE rule is
             // saved-search.ts savedSearchOffered, which every Save-search / "Create an alert" entry point reads. Opt this
             // in only together with that rule, or the UI and the alerts disagree again.
-            where: await scopedListingWhere({ AND: [await buildListingWhere(params), { createdAt: { gt: s.lastNotifiedAt } }] }),
+            where: await scopedListingWhere({ AND: [await buildListingWhere(params, { alert: true }), { createdAt: { gt: s.lastNotifiedAt } }] }),
           })
           if (matches === 0) return { notified: 0, pushed: 0 }
           const title = matches === 1 ? '🔔 New match for your saved search' : `🔔 ${matches} new matches for your saved search`

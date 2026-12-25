@@ -104,6 +104,7 @@ function VerificationHub({ userId }: { userId: string | null }) {
     if (note) return `${tr('A reviewer could not accept your document:', 'Nhân viên xét duyệt chưa thể chấp nhận giấy tờ của bạn:')} ${note}`
     switch (why?.reason) {
       case 'expired':
+      case 'document_expired':
         return tr('Your document had expired by the time it was reviewed. Please verify again with a valid one.', 'Giấy tờ của bạn đã hết hạn tại thời điểm xét duyệt. Vui lòng xác minh lại với giấy tờ còn hiệu lực.')
       case 'document_expires_soon':
         return tr('A passport must be valid for at least six more months, and yours was inside that window when it was reviewed.', 'Hộ chiếu phải còn hiệu lực ít nhất sáu tháng nữa, và hộ chiếu của bạn đã nằm trong khoảng đó khi được xét duyệt.')

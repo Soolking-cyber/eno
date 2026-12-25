@@ -60,7 +60,7 @@ export const POST = route(
   const firstOnboard = !profile.accountType
 
   let body: { accountType?: string; businessName?: string; displayName?: string; phone?: string; legalName?: string; legalAddress?: string; idNumber?: string } = {}
-  try { body = await req.json() } catch { /* empty body → invalid below */ }
+  try { body = (await req.json()) ?? {} } catch { /* empty body → invalid below (JSON `null` is one too) */ }
 
   const accountType = String(body.accountType || '')
   if (!TYPES.has(accountType)) throw new ApiError('invalid_account_type', 400)

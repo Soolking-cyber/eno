@@ -24,14 +24,14 @@ const ORIGIN = process.env.NEXT_PUBLIC_APP_URL || `https://${SITE_NAME}`
  * `?dryRun=1` counts — nothing written, nothing sent. One teacher's error never stops the run (counted `failed`, a 500 at
  * the end). The answer stays under 200 bytes (eno-cron.sh prints only the first 200) and names no one.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
   if (!(await schoolsAskReady())) return { ok: true, skipped: 'no_table' }
   const now = new Date()
   const excluded = [...adminEmails(), ...HIDDEN_DESK_OWNER_EMAILS, rentalOperatorEmail(), jobsOperatorEmail()]
     .filter((e): e is string => typeof e === 'string' && e.length > 0).map((e) => e.toLowerCase())
   const candidates = await schoolsAskCandidates(now, excluded)
-  if (new URL(req.url).searchParams.get('dryRun') === '1') {
+  if (dryRun) {
     const owed = (await schoolsAskEmailsOwed(excluded)).length
     return { ok: true, dryRun: true, eligible: candidates.length, withEmail: candidates.filter((c) => c.emailOk).length, owed, wouldAsk: Math.min(candidates.length, SCHOOLS_ASK.perRun) }
   }

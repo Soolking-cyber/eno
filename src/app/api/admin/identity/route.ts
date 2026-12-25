@@ -65,6 +65,8 @@ export const POST = route(
       // two accounts can both be PENDING on one passport, since the submit-side check looks for an
       // already-verified row. 409 — the reviewer must see it, not retry it.
       if (result.code === 'duplicate_identity') throw new ApiError('duplicate_identity', 409)
+      // The person's own current verification on this document (review.ts approveOnce): nothing to approve again.
+      if (result.code === 'identity_conflict') throw new ApiError('identity_conflict', 409)
       // A decision layer that still says `pending` under an explicit approval is drift between two
       // files, not a reviewer error. 500 is right: nothing the admin did caused it, and it needs a
       // developer. The case stays pending and re-appears in the queue.

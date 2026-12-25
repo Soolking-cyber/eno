@@ -113,7 +113,29 @@ describe('POST /api/upload/video/transcode — kinds', () => {
     h.store.clear(); h.result = null
     await post({ path: PATH, hevc: true })
     await runAfter()
-    expect(await post({ path: PATH, hevc: true })).toEqual({ status: 422, body: { error: 'transcode_failed' } })
+    expect(await poll()).toEqual({ status: 200, body: { status: 'failed' } })
+    // …and a re-submit of THAT one is a new try.
+    h.result = Buffer.from('ok')
+    expect(await post({ path: PATH, hevc: true })).toEqual({ status: 202, body: { status: 'running' } })
+    await runAfter()
+    expect((await poll()).body.status).toBe('done')
+  })
+
+  it('two retries of a failed job at once start one encode', async () => {
+    h.result = null
+    await post({ path: PATH, hevc: true })
+    await runAfter()
+    h.transcodes = []
+    const both = await Promise.all([post({ path: PATH, hevc: true }), post({ path: PATH, hevc: true })])
+    expect(both.map((r) => r.status).sort()).toEqual([202, 503])
+    await runAfter()
+    expect(h.transcodes).toHaveLength(1)
+  })
+
+  it('the poll answers the uploader only', async () => {
+    await post({ path: PATH, hevc: false })
+    h.owner = 'someone-else'
+    expect((await poll()).status).toBe(404)
   })
 
   it('⛔ an intro video never runs synchronously: with the job store down it is told to try again — a listing\'s clip still runs', async () => {

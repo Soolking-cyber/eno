@@ -116,6 +116,9 @@ async function buildFeedbackLocked(sessionId: string, now: Date): Promise<'ready
     const status = attempts >= MAX_ATTEMPTS ? 'failed' : 'pending'
     await db.classroomSession.update({ where: { id: sessionId }, data: { feedbackAttempts: attempts, feedbackStatus: status, updatedAt: now } })
       .catch((e2) => logError(e2, { op: 'classroom.feedback.attempt' }))
+    // A report that cannot be SAVED still tells a person, like one that cannot be built (below). Once in practice, however
+    // many attempts follow: the alert's idempotency key is the session (safety.ts).
+    if (anyFlag) await alertSafetyTeam(sessionId)
     return status
   }
 

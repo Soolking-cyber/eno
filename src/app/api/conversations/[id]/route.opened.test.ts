@@ -104,8 +104,8 @@ function thread(over: Row = {}): Row {
     ...over,
   }
 }
-const get = async (qs = '') => {
-  const res = await GET(new Request(`http://localhost/api/conversations/thread-1${qs}`), { params: Promise.resolve({ id: 'thread-1' }) })
+const get = async (qs = '', method = 'GET') => {
+  const res = await GET(new Request(`http://localhost/api/conversations/thread-1${qs}`, { method }), { params: Promise.resolve({ id: 'thread-1' }) })
   return { status: res.status, body: await res.json() }
 }
 
@@ -124,6 +124,15 @@ beforeEach(() => {
   h.identityRows = []
   h.markThrows = false
   h.markReads = []
+})
+
+describe('a HEAD request', () => {
+  it('marks nothing read', async () => {
+    h.convo = thread({ buyerUnread: 2 })
+    await get('?opened=1', 'HEAD')
+    expect(h.convoUpdates).toBe(0)
+    expect(h.notifCalls).toEqual([])
+  })
 })
 
 describe('?opened=1 clears this thread\'s bell — and only the caller\'s rows', () => {

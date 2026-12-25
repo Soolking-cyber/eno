@@ -49,7 +49,8 @@ async function searchPage(q: string, filters: Record<string, string | number>, l
 async function answer(q: string | null, paging: AgentPaging, given: GivenFilters | null): Promise<Response> {
   if (!q) return md('Add your search as ?q=… (for example /api/agent-search?q=studio%20district%201).\n', 400)
   if (!(await rateLimit('agent-search-all', 'all', GLOBAL_PER_MIN, '1 m')).success) return busy()
-  const lang = /[ăâđêôơư]/i.test(q) ? 'vi' : 'en'
+  // Any Vietnamese mark but é and è, which English borrows ("café", "crème").
+  const lang = /[ăâđêôơưáàãíìĩóòõúùũýạ-ỹ]/i.test(q.normalize('NFC')) ? 'vi' : 'en'
   const guides = paging.offset === 0 ? matchGuides(q) : []
   // Fields the caller gave are checked by the tool's own schema first: a wrong one ("6,000,000", "Rent") is said, not an
   // empty search that reads as "nothing matches" (commit gate, opus).

@@ -265,13 +265,17 @@ class ClaudeFirstModels {
 
   async countTokens(params: CountParams) {
     const messages = toClaudeMessages(params.contents)
+    const config = (params.config || {}) as Config
     if (messages) {
       try {
-        const sys = systemText((params.config as Config | undefined)?.systemInstruction)
-        const r = await this.claude.messages.countTokens({ model: this.claudeModel, messages, ...(sys ? { system: sys } : {}) })
+        const sys = systemText(config.systemInstruction)
+        const r = await this.claude.messages.countTokens(
+          { model: this.claudeModel, messages, ...(sys ? { system: sys } : {}) },
+          { timeout: config.httpOptions?.timeout ?? CLAUDE_DEFAULT_TIMEOUT_MS, signal: config.abortSignal, maxRetries: 0 },
+        )
         return { totalTokens: r.input_tokens } as Awaited<ReturnType<GoogleGenAI['models']['countTokens']>>
       } catch (e) {
-        if (!this.gemini) throw e
+        if (!this.gemini || isAbort(e, config.abortSignal)) throw e
       }
     }
     if (!this.gemini) throw new Error('Gemini is not configured.')

@@ -61,13 +61,7 @@ export const maxDuration = 300
 //   · `illegal` (a cache move refused — out of `revoked`, say) is reported, NOT a failure: the cache is left as it was
 //     for a person to look at, and the effects still ran on the derived status.
 // Auth failures are route()'s 401; anything thrown is its generic 500.
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
-  const params = new URL(req.url).searchParams
-  // Fails SAFE, as licence-holds does: any dryRun value but an explicit 0 / false / no is a dry run — a typo such as
-  // ?dryRun=true or ?dryrun=1 must never turn the deploy-day check into a real run.
-  const dryKey = [...params.keys()].find((k) => /^dry[_-]?run$/i.test(k))
-  const dryParam = dryKey === undefined ? null : params.get(dryKey)
-  const dryRun = dryParam !== null && !/^(0|false|no)$/i.test(dryParam.trim())
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   const r = await reconcileIdentities({ dryRun })
   if (r.failed > 0) {
     // `failed` right after the error, then the other counts — the journal's 200 bytes say how many and what ran.

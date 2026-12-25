@@ -91,12 +91,14 @@ function adOffering(full: boolean): Json {
   }
 }
 
-type SearchRow = { id: string; title: string; price: number; condition: string | null; location: string | null; district: string | null; city: string | null; image: string | null; url: string }
+type SearchRow = { id: string; title: string; price: number; condition: string | null; location: string | null; district: string | null; city: string | null; image: string | null; url: string; sponsored?: boolean }
 type DetailRow = SearchRow & { images: string[]; description: string; listing_type: string; status: string }
 
 const where = (r: Pick<SearchRow, 'location' | 'district' | 'city'>) => [r.location, r.district, r.city].filter(Boolean).join(', ')
+/** A paid or commission listing keeps its label here, as on every agent door but the MCP server (mcp/search/tools.ts). */
+const ad = (r: Pick<SearchRow, 'sponsored'>): Json => (r.sponsored ? { sponsored: true } : {})
 function listingItem(r: SearchRow, full: boolean): Json {
-  const item: Json = { id: r.id, name: r.title, price: vnd(r.price), ...(r.image ? { images: [{ src: r.image }] } : {}) }
+  const item: Json = { id: r.id, name: r.title, price: vnd(r.price), ...(r.image ? { images: [{ src: r.image }] } : {}), ...ad(r) }
   if (!full) return item
   const summary = [r.condition && `Condition: ${r.condition}`, where(r)].filter(Boolean).join('. ')
   return { odp_version: ODP_VERSION, ...item, ...(summary ? { description: summary } : {}), web_url: r.url }
@@ -184,5 +186,6 @@ export async function getOffering(id: string): Promise<Json | null> {
     ...(listing.images?.length ? { images: listing.images.slice(0, 16).map((src) => ({ src })) } : {}),
     web_url: listing.url,
     price: vnd(listing.price),
+    ...ad(listing),
   }
 }

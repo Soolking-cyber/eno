@@ -175,6 +175,21 @@ describe('reads — every model call is charged', () => {
       expect(calls).toEqual([PHOTO_MODEL, GEMINI_MODEL])
     } finally { vi.useRealTimers() }
   })
+  it('hedged: the first slow past 4 s and then failing — the backup is asked, and charged, once', async () => {
+    vi.useFakeTimers()
+    try {
+      const { ai, calls } = fakeAi({
+        [PHOTO_MODEL]: () => new Promise((_, reject) => setTimeout(() => reject(new Error('quota')), 4_500)),
+        [GEMINI_MODEL]: () => new Promise((r) => setTimeout(() => r(answer()), 1_000)),
+      })
+      const { charge, charged } = charges()
+      const p = hedgedRead(ai, Buffer.from('x'), charge)
+      await vi.advanceTimersByTimeAsync(6_000)
+      expect((await p).map((r) => r.model)).toEqual([GEMINI_MODEL])
+      expect(calls).toEqual([PHOTO_MODEL, GEMINI_MODEL])
+      expect(charged).toEqual([PHOTO_MODEL, GEMINI_MODEL])
+    } finally { vi.useRealTimers() }
+  })
   it('hedged: a refused budget starts no backup and says so', async () => {
     const { ai, calls } = fakeAi({ [PHOTO_MODEL]: async () => answer(), [GEMINI_MODEL]: async () => answer() })
     const { charge, charged } = charges(() => false)

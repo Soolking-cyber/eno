@@ -31,7 +31,7 @@ vi.mock('@/lib/auth/facebook-connect', () => ({
 }))
 
 vi.mock('@/lib/fb-import/jobs', () => ({ createImportJob: h.queue }))
-vi.mock('@/lib/ssrf', () => ({ safeFetch: async () => new Response('picture') }))
+vi.mock('@/lib/ssrf', () => ({ safeFetch: async (url: string) => new Response(url.includes('broken') ? new ReadableStream({ start: (c) => c.error(new Error('cut off')) }) : 'picture') }))
 
 const { GET } = await import('./route')
 
@@ -62,6 +62,12 @@ describe('Connect Facebook callback', () => {
     h.read.mockResolvedValue({ ok: true, profile: { ...PROFILE, picture: 'https://p/400.jpg', pictures: ['https://p/400.jpg', 'https://p/200.jpg'], displayName: 'An Tran' } })
     await call(`code=C&state=${STATE}`, importTx())
     expect(h.mail).toHaveBeenCalledWith(expect.objectContaining({ to: 'a@x.example', subject: 'notice-en' }))
+    expect(h.queue).toHaveBeenCalledWith('user-1', 'An Tran', [expect.stringMatching(/^[0-9a-f]{64}$/)])
+  })
+  it('one picture whose download breaks off leaves the others to be used', async () => {
+    h.read.mockResolvedValue({ ok: true, profile: { ...PROFILE, picture: 'https://p/400.jpg', pictures: ['https://p/broken.jpg', 'https://p/200.jpg'], displayName: 'An Tran' } })
+    const r = await call(`code=C&state=${STATE}`, importTx())
+    expect(new URL(r.headers.get('location')!).searchParams.get('fbi')).toBe('queued')
     expect(h.queue).toHaveBeenCalledWith('user-1', 'An Tran', [expect.stringMatching(/^[0-9a-f]{64}$/)])
   })
   it('Import on an account already connected sends no notice', async () => {

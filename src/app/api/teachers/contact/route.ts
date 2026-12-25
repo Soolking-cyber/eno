@@ -36,6 +36,6 @@ export const GET = route(
     // row, so without this a teacher who shared "email & CV" (no phone on file — optional since A3) and added a
     // phone later, to switch staff calls on, silently handed it to every school shared with before. A share hands
     // over what its tap named.
-    return { phone: t.phoneShared ? priv?.phone ?? null : null, email: priv?.email ?? null, hasCv: !!priv?.cvPath }
+    return Response.json({ phone: t.phoneShared ? priv?.phone ?? null : null, email: priv?.email ?? null, hasCv: !!priv?.cvPath }, { headers: { 'cache-control': 'private, no-store' } })
   },
 )

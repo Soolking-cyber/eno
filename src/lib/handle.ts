@@ -121,8 +121,8 @@ export async function consolidateSellerHandle(
 
     // Otherwise claim a fresh shop-name handle, THEN release the profile's (claim-first
     // so a failure never leaves the account with no handle at all).
-    await autoClaimHandle({ sellerId }, sellerName)
-    if (profileHandle) await db.handle.delete({ where: { handle: profileHandle.handle } }).catch((e) => logError(e, { op: 'handle.releaseProfile' }))
+    const claimed = await autoClaimHandle({ sellerId }, sellerName)
+    if (claimed && profileHandle) await db.handle.delete({ where: { handle: profileHandle.handle } }).catch((e) => logError(e, { op: 'handle.releaseProfile' }))
   } catch (e) {
     console.error('[handle] consolidate failed', { sellerId, profileId }, (e as Error).message)
   }
@@ -157,17 +157,17 @@ export async function revertToPersonalHandle(
 /** Best-effort auto-claim at signup / storefront creation — NEVER throws (a handle
  *  is a nicety; account/listing creation must not fail on it). Skips owners that
  *  already have one. Retries once on a lost race. */
-export async function autoClaimHandle(owner: HandleOwner, baseName: string | null | undefined): Promise<void> {
+export async function autoClaimHandle(owner: HandleOwner, baseName: string | null | undefined): Promise<boolean> {
   try {
     const existing = await db.handle.findUnique({
       where: 'profileId' in owner ? { profileId: owner.profileId } : { sellerId: owner.sellerId },
       select: { handle: true },
     })
-    if (existing) return
+    if (existing) return true
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         await claimHandle(owner, await generateUniqueHandle(baseName || 'user'))
-        return
+        return true
       } catch (e) {
         if ((e as Error).message !== 'taken') throw e // lost the race → regenerate once
       }
@@ -175,4 +175,5 @@ export async function autoClaimHandle(owner: HandleOwner, baseName: string | nul
   } catch (e) {
     console.error('[handle] auto-claim failed', owner, (e as Error).message)
   }
+  return false
 }

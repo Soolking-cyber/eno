@@ -77,6 +77,9 @@ export async function finaliseAwards(year: number, by: string, now: Date = new D
   if (!Number.isInteger(year) || year < AWARD_FIRST_YEAR) return { ok: false, code: 'award_year_invalid' }
   const { start, end } = awardWindow(year)
   if (now < end) return { ok: false, code: 'award_year_open' }
+  // Closed already: nothing left to wait for (a review put back in the queue since cannot reopen it).
+  const closed = { ok: true as const, already: true, places: 0, slugs: [] }
+  if (await db.schoolAwardYear.findUnique({ where: { year }, select: { year: true } })) return closed
   // ⛔ NOT WHILE THE YEAR'S REVIEWS ARE STILL BEING READ (diff review): a review submitted in the year and still in the
   // moderation queue would otherwise miss the year for good, and the frozen result would depend on WHEN it was closed.
   // Only reviews a moderator can decide (the queue's own rule): one whose writer has no live proof waits off the
@@ -88,7 +91,7 @@ export async function finaliseAwards(year: number, by: string, now: Date = new D
   const st = await awardStandings(year, now)
   return db.$transaction(async (tx) => {
     await tx.$executeRaw`select pg_advisory_xact_lock(hashtext(${`school-awards:${year}`}))`
-    if (await tx.schoolAwardYear.findUnique({ where: { year }, select: { year: true } })) return { ok: true as const, already: true, places: 0, slugs: [] }
+    if (await tx.schoolAwardYear.findUnique({ where: { year }, select: { year: true } })) return closed
     const placed = SCHOOL_KINDS.flatMap((category) => placesOf(st.categories[category]).map((p) => ({ category, p })))
     const rows = placed.map(({ category, p }) => ({ year, category, rank: p.rank, schoolId: p.schoolId, score: p.score, up: p.up, down: p.down, reviews: p.reviews }))
     if (rows.length) await tx.schoolAward.createMany({ data: rows })

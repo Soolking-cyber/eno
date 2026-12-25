@@ -26,9 +26,8 @@ export const maxDuration = 900
  * The send contract is message-email-run.ts's; `list=messages` is one switch over every email about chats. A person due both
  * gets one: the second claim finds the state row moved on, and a later run carries it.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   if (!IS_MARKETPLACE) return { ok: true, skipped: 'marketplace_only' }
-  const dryRun = new URL(req.url).searchParams.get('dryRun') === '1'
   if (!dryRun && !mailEnabled()) return { ok: true, mail: 'disabled' }
   const now = Date.now()
 

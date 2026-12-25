@@ -38,7 +38,7 @@ export const GET = route({ auth: 'userId' }, async ({ userId: meId, params }) =>
   // statement (the reporter's initial complaint `detail` is NOT a DisputeMessage, so
   // it doesn't count — they still get one evidence submission with photos).
   const submitted = await partyHasSubmitted(report.id, meId)
-  const timeline = await disputeTimeline(report)
+  const timeline = await disputeTimeline(report, { role })
 
   return {
     id: report.id,

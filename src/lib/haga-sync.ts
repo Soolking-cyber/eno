@@ -664,8 +664,8 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
     while (drafts.length && drafts.length + groupDrafts.length > HAGA_SYNC.createCap) { drafts.pop(); deferred++ }
 
     // ── a device HAGA lists again: back only if THIS JOB sold it (its own record, kv HAGA_SYNC_KV.sold) at a plausible price ──
-    // ⛔ Never a sale a person recorded: the dashboard, the availability review and the partner API all write 'sold' with no
-    // soldAt, so the row's own columns cannot tell. A lost record (kv is unlogged) only leaves rows to a person (reported).
+    // ⛔ Never a sale a person recorded: the dashboard, the availability review and the partner API stamp soldAt
+    // as this job does, so the row's own columns cannot tell. A lost record (kv is unlogged) only leaves rows to a person (reported).
     const soldByJob = new Set((await deps.kv.get<string[]>(HAGA_SYNC_KV.sold)) ?? [])
     type Text2 = { description: string; descriptionVi: string }
     const revivable: { row: HagaRow; to: number; text: Text2 | null }[] = []
@@ -745,6 +745,8 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
           })
         }
       }
+      // The job's own sales, kept as soon as they stand: a fault further down must not lose which devices may come back.
+      await deps.kv.set(HAGA_SYNC_KV.sold, [...soldByJob]).catch((e) => { writeErrors++; deps.log(`sold record not kept: ${(e as Error).message}`) })
       // ⛔ THE CREATES: gated, capped, journaled before and after, each with its photo queued and its staff link.
       if (!gateCode && (drafts.length || groupDrafts.length)) {
         const categories = await db.category.findMany({ where: { slug: { in: ['electronics', 'services'] } }, select: { id: true, slug: true } })
@@ -827,7 +829,6 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
       // The records the next night reads. A lost table record heals while HAGA's prices hold (planGroups), else holds for staff.
       await deps.kv.set(HAGA_SYNC_KV.tables, tables).catch((e) => { writeErrors++; deps.log(`table record not kept: ${(e as Error).message}`) })
       await deps.kv.set(HAGA_SYNC_KV.services, cache).catch((e) => { writeErrors++; deps.log(`repair cache not kept: ${(e as Error).message}`) })
-      await deps.kv.set(HAGA_SYNC_KV.sold, [...soldByJob]).catch((e) => { writeErrors++; deps.log(`sold record not kept: ${(e as Error).message}`) })
     }
 
     const gateBlocked = !!gateCode && needsGate

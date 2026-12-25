@@ -24,8 +24,7 @@ export const maxDuration = 60
  * leaves the timer unit FAILED in `systemctl --failed` instead of a quiet 200 while the lots go stale (gate review).
  * `?dry=1` answers the plan without writing anything.
  */
-export const GET = route({ auth: 'cron' }, async ({ req }) => {
-  const dry = new URL(req.url).searchParams.get('dry') === '1'
+export const GET = route({ auth: 'cron', dryRun: true }, async ({ dryRun }) => {
   let json: unknown
   try {
     const res = await fetch(`${NOTION_SITE}/api/v3/queryCollection?src=initial_load`, {
@@ -54,7 +53,7 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
   const live = lots.filter((l) => l.status === 'active')
   const notLive = new Set(lots.filter((l) => l.status !== 'active').map((l) => l.id))
   const plan = planSync(rows, new Map(live.map((l) => [l.id, l.price])), ictDay(new Date()), notLive)
-  if (dry) return Response.json({ ok: true, dry: true, plan })
+  if (dryRun) return Response.json({ ok: true, dry: true, plan })
 
   const results: { listingId: string; ok: boolean; from?: number; to?: number; error?: string }[] = []
   for (const item of plan) {

@@ -16,6 +16,7 @@ const h = vi.hoisted(() => ({
   summaryCore: 0,
   trust: 0,
   enforcement: 0,
+  reports: [] as unknown[],
 }))
 
 vi.mock('@/lib/admin', () => ({
@@ -24,7 +25,7 @@ vi.mock('@/lib/admin', () => ({
   getAdmin: async () => { h.getAdminCalls += 1; return h.admin },
   isCurrentUserAdminByClaims: async () => h.claimsAdmin,
 }))
-vi.mock('@/lib/db', () => ({ db: { teacherProfile: { findUnique: async () => null }, report: { findMany: async () => [] } } }))
+vi.mock('@/lib/db', () => ({ db: { teacherProfile: { findUnique: async () => null }, report: { findMany: async () => h.reports } } }))
 vi.mock('@/lib/teachers/draft', () => ({ teacherDraftProgress: async () => null }))
 vi.mock('@/lib/trust', () => ({ computeTrustV2: async () => { h.trust += 1; return null } }))
 vi.mock('@/lib/enforcement', () => ({ FLAG_REASONS: [], getEnforcement: async () => { h.enforcement += 1; return { state: 'good_standing', until: null } } }))
@@ -39,7 +40,7 @@ const GET = (query = '') => route.GET(new Request(`http://x/api/dashboard${query
 
 beforeEach(() => {
   h.reason = 'none'; h.core = 0; h.profile = null; h.claimsAdmin = false; h.admin = null; h.getAdminCalls = 0
-  h.summaryCore = 0; h.trust = 0; h.enforcement = 0
+  h.summaryCore = 0; h.trust = 0; h.enforcement = 0; h.reports = []
 })
 
 describe('no profile', () => {
@@ -56,6 +57,16 @@ describe('no profile', () => {
     expect(res.status).toBe(503)
     expect(await res.json()).toEqual({ dashboard: null })
     expect(h.core).toBe(0)
+  })
+})
+
+describe('open reports, as the reported seller reads them', () => {
+  it('⛔ what was said at filing, never what the reporter added for the review team', async () => {
+    h.profile = { id: 'p1' }
+    const r = (id: string, detail: string | null) => ({ id, reason: 'scam', detail, createdAt: new Date(0), evidenceUntil: null, listing: null })
+    h.reports = [r('r1', 'Not as described\n\n[Update 2026-12-25 10:00]\nmore'), r('r2', '[Update 2026-12-25 10:00]\n📷 https://x/a.webp'), r('r3', 'Plain')]
+    const body = (await (await GET()).json()) as { dashboard: { enforcement: { openReports: { detail: string | null }[] } } }
+    expect(body.dashboard.enforcement.openReports.map((x) => x.detail)).toEqual(['Not as described', null, 'Plain'])
   })
 })
 

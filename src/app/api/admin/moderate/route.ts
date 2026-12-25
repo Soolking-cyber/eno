@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
 import { db } from '@/lib/db'
 import { route } from '@/lib/api/handler'
-import { applyTrustEvent, chargedReportIds, penalizeSeller, recomputeTrust, recordChargeReversals, settleReportCharges, SEVERITY_PENALTY, FALSE_REPORT_PENALTY, REPORT_COOLDOWN_DAYS } from '@/lib/trust'
+import { applyTrustEvent, chargedReportIds, landReportCharge, penalizeSeller, recomputeTrust, recordChargeReversals, settleReportCharges, writeReportCharge, SEVERITY_PENALTY, FALSE_REPORT_PENALTY, REPORT_COOLDOWN_DAYS } from '@/lib/trust'
 import { removalClosedBy, REPORT_CLOSED_BY_REMOVAL_PREFIX } from '@/lib/trust-math'
 import { forgetPulledListings, syncEnforcement } from '@/lib/enforcement'
 import { partitionByIdentityGate, settleHolds } from '@/lib/compliance/seller-publish-gate'
@@ -107,6 +107,38 @@ function purgeHome(op: string, teacher = false): void {
   }
 }
 
+/**
+ * open → confirmed WITH its charge, in one transaction (trust.ts writeReportCharge): neither lands without the other.
+ * Null when the case was no longer open — the idempotency gate: a double-click or retry can't re-dock the score.
+ * `penalty` null = re-closed uncharged. What follows from a committed charge (the score, then the enforcement ladder:
+ * a frozen scam → held, conduct-restricted → throttled, a corroborated pattern → warned) is re-derived by the daily pass
+ * from the same ledger, so a failure there is logged, the takedown and the notices still run,
+ * and `scorePending` tells staff that the account's other listings are not re-judged yet.
+ */
+async function confirmWithCharge(
+  report: { id: string; targetProfileId: string | null; targetSellerId: string | null },
+  data: { status: 'confirmed'; severity: string; resolvedBy: string; resolvedAt: Date; decisionNote?: string | null },
+  penalty: number | null,
+  onHeld: (n: number) => void,
+): Promise<{ scorePending: boolean } | null> {
+  const done = await db.$transaction(async (tx) => {
+    const { count } = await tx.report.updateMany({ where: { id: report.id, status: 'open' }, data })
+    return count ? { charge: penalty === null ? null : await writeReportCharge(tx, report, penalty) } : null
+  }, { timeout: 30_000 }) // a guest storefront's listings are re-scored inside it
+  if (!done) return null
+  let scorePending = false
+  if (done.charge) {
+    try {
+      const res = await landReportCharge(done.charge)
+      if (res && report.targetProfileId) scorePending = (await syncEnforcement(report.targetProfileId, res.breakdown, { persistedScore: res.score, triggerReportId: report.id, onHeld })) === false
+    } catch (e) {
+      logError(e, { op: 'moderate.landCharge', reportId: report.id })
+      scorePending = true
+    }
+  }
+  return { scorePending }
+}
+
 // Single admin endpoint for the moderation queue. Every action re-checks the
 // session server-side via getAdmin() — never trust a client-side gate.
 //
@@ -188,7 +220,9 @@ export const POST = route({ auth: 'admin' }, async ({ req, admin }) => {
   // gate off every body is byte-for-byte what it was) for the console to toast.
   let syncHeld = 0
   const onHeld = (n: number) => { syncHeld += n }
-  const withHeld = <T extends Record<string, unknown>>(b: T): T | (T & { held: number }) => (syncHeld ? { ...b, held: syncHeld } : b)
+  // …and `scorePending` when a confirm's recompute failed after its charge committed (confirmWithCharge).
+  let scorePending = false
+  const withHeld = <T extends Record<string, unknown>>(b: T) => ({ ...b, ...(syncHeld ? { held: syncHeld } : {}), ...(scorePending ? { scorePending: true } : {}) })
 
   const normSeverity = (v: unknown): 'minor' | 'moderate' | 'severe' =>
     (['minor', 'moderate', 'severe'].includes(String(v)) ? String(v) : 'moderate') as 'minor' | 'moderate' | 'severe'
@@ -286,17 +320,11 @@ export const POST = route({ auth: 'admin' }, async ({ req, admin }) => {
           }
           // No pointer row: not a content case after all — decided below like any other report.
         }
-        const upd = await db.report.updateMany({ where: { id: rid, status: 'open' }, data: { status: 'confirmed', severity, resolvedBy: admin, resolvedAt: new Date() } })
-        if (upd.count === 0) continue // already resolved — no double-dock
         // A denied appeal of a case that never charged (closed by a listing removal) is re-closed uncharged.
         const unchargedAppeal = !!report.appealedAt && !charged.has(rid)
-        if (!unchargedAppeal) {
-          if (report.targetProfileId) {
-            const res = await applyTrustEvent(report.targetProfileId, 'report_confirmed', penalty, { reason: `report:${rid}`, reportId: rid })
-            // Enforcement ladder: re-derive now that the confirmation landed (fail-quiet inside).
-            if (res) await syncEnforcement(report.targetProfileId, res.breakdown, { persistedScore: res.score, triggerReportId: rid, onHeld })
-          } else if (report.targetSellerId) await penalizeSeller(report.targetSellerId, penalty, { reason: `report:${rid}`, reportId: rid })
-        }
+        const decided = await confirmWithCharge(report, { status: 'confirmed', severity, resolvedBy: admin, resolvedAt: new Date() }, unchargedAppeal ? null : penalty, onHeld)
+        if (!decided) continue // already resolved — no double-dock
+        scorePending ||= decided.scorePending
         // ⚠️ A FAILED TAKEDOWN MUST NOT BE COUNTED AS A CONFIRMATION. This used to swallow the
         // error and fall through to `confirmed++` and a 200, so staff were told a listing had been
         // pulled while it was still public and still selling. Logging it (WS4) made the failure
@@ -540,11 +568,10 @@ export const POST = route({ auth: 'admin' }, async ({ req, admin }) => {
       }
       // Idempotent: only the open→confirmed transition applies a penalty (admin
       // double-click / retry can't re-dock the score).
-      const upd = await db.report.updateMany({
-        where: { id, status: 'open' },
-        data: { status: 'confirmed', severity, resolvedBy: admin, resolvedAt: new Date(), decisionNote },
-      })
-      if (upd.count === 0) {
+      // Re-closed uncharged (unchargedAppeal): no ledger row, no enforcement re-derive. The takedown and both notices below
+      // still run — the moderator's decision on the case is still "upheld".
+      const decided = await confirmWithCharge(report, { status: 'confirmed', severity, resolvedBy: admin, resolvedAt: new Date(), decisionNote }, unchargedAppeal ? null : -SEVERITY_PENALTY[severity], onHeld)
+      if (!decided) {
         // A repeat Confirm of a content case that is already confirmed re-runs the takedown (idempotent — a
         // review already deleted or a reply already removed is a no-op; nothing restores removed help
         // content). Its decision committed with its removal, so this finds nothing to do unless the content
@@ -565,20 +592,7 @@ export const POST = route({ auth: 'admin' }, async ({ req, admin }) => {
         }
         return NextResponse.json({ ok: true })
       }
-      const penalty = -SEVERITY_PENALTY[severity]
-      // Re-closed uncharged: no ledger row, no enforcement re-derive. The takedown and both notices below
-      // still run — the moderator's decision on the case is still "upheld".
-      if (!unchargedAppeal) {
-        if (report.targetProfileId) {
-          const res = await applyTrustEvent(report.targetProfileId, 'report_confirmed', penalty, { reason: `report:${id}`, reportId: id })
-          // Enforcement ladder: re-derive the state now that the confirmation landed —
-          // a frozen scam → held (listings pulled), conduct-restricted → throttled,
-          // a corroborated pattern → warned. Fail-quiet inside (deploy-order safe).
-          if (res) await syncEnforcement(report.targetProfileId, res.breakdown, { persistedScore: res.score, triggerReportId: id, onHeld })
-        } else if (report.targetSellerId) {
-          await penalizeSeller(report.targetSellerId, penalty, { reason: `report:${id}`, reportId: id })
-        }
-      }
+      scorePending = decided.scorePending
       // Reactive: take the reported listing down immediately.
       // ⚠️ IF THIS FAILS, THE REQUEST FAILS. It used to swallow the error and return 200, so an
       // admin confirming a scam report was told the listing was pulled while it stayed public.

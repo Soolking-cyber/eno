@@ -10,7 +10,7 @@ type Lang = 'en' | 'vi'
  * review comes back rejected with one of these rather than the reviewer's own words. `manual` is
  * the reviewer's decision and carries their note instead.
  */
-export type IdentityRejectReason = 'manual' | 'expired' | 'document_expires_soon' | 'document_expiry_unreadable' | string
+export type IdentityRejectReason = 'manual' | 'expired' | 'document_expired' | 'document_expires_soon' | 'document_expiry_unreadable' | string
 
 export type IdentityOutcomeEmail = { subject: string; html: string; text: string }
 
@@ -27,6 +27,7 @@ const COPY = {
     rejectedBody: 'A person on our team reviewed your document and selfie and could not accept them',
     reasons: {
       expired: 'The document had expired by the time it was reviewed.',
+      document_expired: 'The document had expired by the time it was reviewed.',
       document_expires_soon: 'A passport must be valid for at least six more months, and yours was inside that window when it was reviewed.',
       document_expiry_unreadable: 'We could not read the expiry date on the document.',
     } as Record<string, string>,
@@ -64,6 +65,7 @@ const COPY = {
     rejectedBody: 'Nhân viên của chúng tôi đã xem giấy tờ và ảnh chân dung của bạn nhưng chưa thể chấp nhận',
     reasons: {
       expired: 'Giấy tờ đã hết hạn tại thời điểm xét duyệt.',
+      document_expired: 'Giấy tờ đã hết hạn tại thời điểm xét duyệt.',
       document_expires_soon: 'Hộ chiếu phải còn hiệu lực ít nhất sáu tháng nữa, và hộ chiếu của bạn đã nằm trong khoảng đó khi được xét duyệt.',
       document_expiry_unreadable: 'Chúng tôi không đọc được ngày hết hạn trên giấy tờ.',
     } as Record<string, string>,
@@ -138,7 +140,7 @@ export function renderIdentityOutcomeEmail(opts: {
   // ⚠️ THE COLON EXISTS ONLY WHEN SOMETHING FOLLOWS IT. A refusal with neither note nor known
   // reason ends the sentence with a full stop, not a colon into nothing.
   const body = approved ? c.approvedBody : `${c.rejectedBody}${why ? ':' : '.'}`
-  const expiryRefusal = opts.reason === 'expired' || opts.reason === 'document_expires_soon'
+  const expiryRefusal = opts.reason === 'expired' || opts.reason === 'document_expired' || opts.reason === 'document_expires_soon'
   const hasNote = !!(opts.note ?? '').trim()
   // A note wins outright: whatever the reviewer wrote is the instruction, and nothing follows it
   // that could contradict it. Without one, an expiry reason says renew; anything else, retake.

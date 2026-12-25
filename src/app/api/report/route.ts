@@ -178,10 +178,15 @@ export const POST = route({ auth: 'profile' }, async ({ req, profile: reporter }
   const dupeWhere = conversationId
     ? { conversationId }
     : listingId
-      ? { listingId }
-      : targetProfileId
-        ? { targetProfileId }
-        : { targetSellerId: sellerId }
+      ? { listingId, conversationId: null }
+      : {
+          // ⛔ THE SHOP ITSELF, so only reports filed about the shop: one on a listing or a chat of the same owner carries
+          // the same target, and matching it answered "sent" to a report that was never written. The unique indexes'
+          // own rule (unique-constraints.mjs §5).
+          listingId: null,
+          conversationId: null,
+          ...(targetProfileId ? { targetProfileId } : { targetProfileId: null, targetSellerId: sellerId }),
+        }
   const dupe = await db.report.findFirst({
     where: { reporterProfileId: reporter.id, status: 'open', ...dupeWhere },
     select: { id: true },
@@ -210,7 +215,7 @@ export const POST = route({ auth: 'profile' }, async ({ req, profile: reporter }
   // and a repeat offender is exactly the case the queue needs to see. Cooling those
   // down would punish accurate reporting and hide a pattern from admins.
   // ⚠️ `...dupeWhere` LAST IS SAFE AND CHECKED: it only ever carries conversationId,
-  // listingId, targetProfileId or targetSellerId, never `status`, so it cannot
+  // listingId, targetProfileId and targetSellerId, never `status`, so it cannot
   // override the status filter and turn this into dead code.
   // ⚠️ Several rows, not findFirst — the decision variable is the latest SETTLED
   // time, and no single ordering gives that when resolvedAt is nullable. Bounded at

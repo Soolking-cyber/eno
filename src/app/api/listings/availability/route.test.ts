@@ -90,6 +90,15 @@ describe('POST /api/listings/availability — a held or suspended seller cannot 
     })
   }
 
+  it('marking sold stamps the sale time, and only on live listings', async () => {
+    const before = Date.now()
+    await post({ confirm: [], sold: ['L1'] })
+    const [w] = soldWrites()
+    expect(w.data.soldAt.getTime()).toBeGreaterThanOrEqual(before)
+    expect(w.where.status).toBe('active')
+    expect(h.reads[0].where.status).toBe('active')
+  })
+
   it('held with nothing to confirm: no refusal field (nothing was refused)', async () => {
     h.profile.enforcementState = 'held'
     const r = await post({ confirm: [], sold: ['L3'] })

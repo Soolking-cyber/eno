@@ -30,6 +30,7 @@ export const referencedKeysSql = (keys: string[]): Prisma.Sql => Prisma.sql`with
     select distinct m[1] as k from (
       select l.images as t from "Listing" l union all select l.video from "Listing" l
       union all select s."avatarUrl" from "Seller" s union all select s."bannerUrl" from "Seller" s
+      union all select s."bannerMobileUrl" from "Seller" s
       union all select p."avatarUrl" from "Profile" p) x
     cross join lateral regexp_matches(x.t, '/storage/v1/object/public/([^"\\\\?#[:space:]]+)', 'g') m)
   select u.k from unnest(${keys}::text[]) as u(k) where u.k in (select k from refs)`

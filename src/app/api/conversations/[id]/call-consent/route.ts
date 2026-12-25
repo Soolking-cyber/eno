@@ -21,14 +21,6 @@ export const dynamic = 'force-dynamic'
 
 const consentBody = z.strictObject({ allow: z.boolean() })
 
-async function thread(conversationId: string, userId: string) {
-  const convo = await loadConversationForCall(conversationId)
-  if (!convo) throw new ApiError('not_found', 404)
-  // The SAME thread rules a call obeys (eligibility.ts threadPermitRefusal): no consent is stored where no call may go.
-  const refusal = await threadPermitRefusal(convo, userId)
-  return { convo, refusal, other: counterpartOf(convo, userId) }
-}
-
 export const GET = route({ auth: 'userId', rateLimit: { bucket: 'calls:consent:get', limit: 120, window: '1 m' } }, async ({ params, userId }) => {
   const convo = await loadConversationForCall(params.id)
   if (!convo) throw new ApiError('not_found', 404)
@@ -45,10 +37,15 @@ export const POST = route(
   // unable to withdraw (round-9 review: one shared 30 / h bucket could).
   { auth: 'userId', rateLimit: { bucket: 'calls:consent', limit: 300, window: '1 h' }, body: consentBody },
   async ({ params, userId, body }) => {
-    const { convo, refusal, other } = await thread(params.id, userId)
-    if (body.allow && refusal) return NextResponse.json({ error: refusal.error }, { status: refusal.status })
+    const convo = await loadConversationForCall(params.id)
+    if (!convo) throw new ApiError('not_found', 404)
+    // The SAME thread rules a call obeys (eligibility.ts threadPermitRefusal): no consent is stored where no call may go.
+    // ⛔ Read for a grant only: a withdrawal must not fail on a check it does not need.
+    const refusal = body.allow ? await threadPermitRefusal(convo, userId) : null
+    if (refusal) return NextResponse.json({ error: refusal.error }, { status: refusal.status })
     if (body.allow && !(await rateLimit('calls:consent:grant', userId, 30, '1 h')).success) throw new ApiError('rate_limited', 429)
     if (convo.buyerProfileId !== userId && convo.sellerProfileId !== userId) throw new ApiError('not_participant', 403)
+    const other = counterpartOf(convo, userId)
     // Nobody on the other side (an unclaimed storefront) has nothing to withdraw from.
     if (other && other !== userId) await setCallConsent(convo.id, userId, other, body.allow)
     return { allow: body.allow }

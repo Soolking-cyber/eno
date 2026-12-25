@@ -32,6 +32,10 @@ const h = vi.hoisted(() => ({
    * stays what every older case was written against.
    */
   kycTrust: false,
+  /** The next close of an action as 'overturned' fails (liftAction inside overturnScamHold). */
+  failCloseOnce: false,
+  /** Reading an account's actions fails. */
+  failRead: false,
   linked: [] as string[],
   seq: 0,
   pending: [] as Promise<unknown>[],
@@ -108,6 +112,15 @@ vi.mock('./db', () => {
     $queryRaw: async () => [{ enforcementState: h.profile.enforcementState }],
     $executeRaw: async () => 0,
   }
+  for (const m of ['findFirst', 'findMany']) {
+    const read = db.enforcementAction[m]
+    db.enforcementAction[m] = async (a: Row) => { if (h.failRead) throw new Error('connection lost'); return read(a) }
+  }
+  const closeActions = db.enforcementAction.updateMany
+  db.enforcementAction.updateMany = async (a: Row) => {
+    if (h.failCloseOnce && a.data.status === 'overturned') { h.failCloseOnce = false; throw new Error('connection lost') }
+    return closeActions(a)
+  }
   // A transaction that throws is ROLLED BACK — the property the overturn's single transaction relies on.
   // Both forms: an interactive transaction (a callback) and a batch (recomputeTrust commits the identity_gate marker
   // with the score — trust.ts; these mocks are eager, so the batch's ops have already run when it arrives).
@@ -143,7 +156,7 @@ vi.mock('./compliance/audit', () => ({ appendAudit: async (_tx: unknown, input: 
 vi.mock('./dispute', () => ({ notifyDispute: async (pid: string, rid: string, key: string) => { h.disputeNotices.push({ pid, rid, key }) } }))
 
 const { releaseScamHold, overturnScamHold, profileHasScamHold } = await import('./scam-hold')
-const { recomputeTrust } = await import('./trust')
+const { computeTrustV2, recomputeTrust } = await import('./trust')
 const { liftAction, syncEnforcement } = await import('./enforcement')
 const { TRUST } = await import('./trust-math')
 const { ENFORCEMENT } = await import('./enforcement-machine')
@@ -216,6 +229,17 @@ describe('a scam hold', () => {
     expect(await dailySync()).toBe('held')
     expect(await dailySync()).toBe('held')
     expect(await profileHasScamHold('p1')).toBe(true)
+  })
+
+  it('a sync that fails says so (false) without throwing; one that lands, or has nothing to do, is true', async () => {
+    confirmScam('r1', 20)
+    const b = (await computeTrustV2('p1'))!
+    h.failRead = true
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(await syncEnforcement('p1', b)).toBe(false)
+    h.failRead = false
+    expect(await syncEnforcement('p1', b)).toBe(true)
+    expect(await syncEnforcement('p1', b)).toBe(true)
   })
 
   it('the OLD console lift is undone by the next sync — the trap the route now refuses', async () => {
@@ -392,6 +416,19 @@ describe('OVERTURN', () => {
     await overturnScamHold({ actionId: scamAction().id, admin: ADMIN })
     h.reports = [] // the seller (or an admin reject) deleted the listing; the status is unreadable now
     expect(await dailySync()).toBe('good_standing')
+  })
+
+  it('⛔ ending the row fails: the overturn goes on, and the re-derive gives the account back', async () => {
+    confirmScam('r1', 20)
+    await dailySync()
+    h.failCloseOnce = true
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const r = await overturnScamHold({ actionId: scamAction().id, admin: ADMIN })
+    await Promise.all(h.pending)
+    expect(r).toMatchObject({ ok: true, charges: 1 })
+    expect(h.failCloseOnce).toBe(false)
+    expect(h.profile.enforcementState).not.toBe('held')
+    expect(await profileHasScamHold('p1')).toBe(false)
   })
 
   it('an APPEALED (re-opened) report is overturned too', async () => {

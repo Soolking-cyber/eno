@@ -57,6 +57,17 @@ describe('spirits — strength is PARSED, 15% is the line', () => {
     expectBan('Genuine Korean Soju JINRO FRESH 360ml - Box of 20 bottles', 'spirits', { titleVi: 'CHÍNH HÃNG Soju Hàn Quốc JINRO FRESH 360ml - Thùng 20 chai' })
   })
 
+  it('bans the spirit types that no other drink word names', () => {
+    expectBan('Absinthe 700ml', 'spirits')
+    expectBan('Gold rum 1L', 'spirits')
+    expect(verdict('Absinthe glass')).toBe('ok')
+    for (const drink of ['Absinthe 70%', 'Absinthe 0.7L', 'Chai Absinthe', 'Còn vài chai Absinthe 70%', 'Absinthe 70% vị đậm', 'Absinthe 70% 700ml + spoon', 'Absinthe 70% 700ml + gift bag', 'Absinthe 2 bottles', 'Thùng absinthe', 'Absinthe Green Fairy 70% 700ml']) expectBan(drink, 'spirits')
+  })
+
+  it('absinthe as a colour, a scent or a spoon is a question, never a ban', () => {
+    for (const t of ['Absinthe green dress', 'Absinthe', 'Nước hoa Absinthe 50ml', 'Absinthe perfume 50ml', 'Absinthe Boisée 50ml', 'Absinthe eau de parfum 250ml', 'Absinthe perfume bottle', 'Đầm màu Absinthe 1L', 'Absinthe green backpack 20L', 'Absinthe green tent 40L', 'Absinthe green kettle 1.7L', 'Ấm đun màu absinthe 1.7L', 'Absinthe rug 60% wool', 'Absinthe green water bottle', 'Absinthe spoon']) expect(verdict(t), t).toBe('review')
+  })
+
   it('reads a strength the title omits from the description', () => {
     expect(v('Rượu Bàu Đá Bình Định', { description: 'Nồng độ 40%, chai 500ml' })).toMatchObject({ verdict: 'ban', rule: 'spirits' })
     expect(verdict('Rượu Bàu Đá Bình Định', { description: 'Nồng độ 12%' })).toBe('ok')

@@ -37,6 +37,8 @@ const h = vi.hoisted(() => ({
   notifications: [] as Row[],
   pushes: [] as Row[],
   notifyThrows: false,
+  /** The confirmation line cannot be written. */
+  lineFails: false,
   /** When true, every findFirst is served the same pre-write snapshot (READ COMMITTED). */
   interleave: false,
   snapshot: null as Row | null,
@@ -115,6 +117,7 @@ vi.mock('@/lib/db', () => {
         return [h.offer, ...h.otherOffers].filter((o) => o && o.offerStatus === where.offerStatus).length
       },
       create: async ({ data }: Row) => {
+        if (h.lineFails) throw new Error('message insert failed')
         const row = { id: `msg-${h.messagesCreated.length + 1}`, createdAt: new Date(), metaJson: null, ...data }
         h.messagesCreated.push(row)
         return row
@@ -172,7 +175,9 @@ vi.mock('@/lib/db', () => {
           return 1
         },
       }
-      try { return await fn(tx) } finally { (release as null | (() => void))?.() }
+      // …and a throw rolls the offers back, as Postgres does.
+      const offers = [h.offer, ...h.otherOffers].filter(Boolean).map((o) => [o as Row, { ...(o as Row) }] as const)
+      try { return await fn(tx) } catch (e) { for (const [o, was] of offers) Object.assign(o, was); throw e } finally { (release as null | (() => void))?.() }
     },
     $executeRaw: async () => 1,
     conversation: { update: async () => ({}), updateMany: async () => ({ count: 1 }) },
@@ -213,6 +218,7 @@ beforeEach(() => {
   h.notifications = []
   h.pushes = []
   h.notifyThrows = false
+  h.lineFails = false
   h.interleave = false
   h.snapshot = null
   h.otherOffers = []
@@ -317,6 +323,18 @@ describe('an offer can only be acted on once — the TOCTOU guard', () => {
     h.offer = pendingOfferFromSeller({ offerStatus: status })
     expect(await actOnOffer(CONVO, 'buyer-1', OFFER_ID, 'accept')).toBe(false)
     expect(h.messagesCreated).toEqual([])
+  })
+})
+
+describe('the answer and its line are one write', () => {
+  it.each(['accept', 'decline'] as const)('⛔ %s: a line that cannot be written leaves the offer pending, and the next tap works', async (action) => {
+    h.lineFails = true
+    await expect(actOnOffer(CONVO, 'buyer-1', OFFER_ID, action)).rejects.toThrow('message insert failed')
+    expect(h.offer!.offerStatus).toBe('pending')
+    expect(h.notifications).toEqual([])
+    h.lineFails = false
+    expect(await actOnOffer(CONVO, 'buyer-1', OFFER_ID, action)).toBe(true)
+    expect(h.messagesCreated).toHaveLength(1)
   })
 })
 

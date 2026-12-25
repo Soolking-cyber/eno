@@ -20,10 +20,11 @@ const h = vi.hoisted(() => ({
   dealMissing: false,
   /** The storefront this person owns (db.seller.findUnique by ownerId), or none. */
   seller: null as null | { id: string },
+  listings: [] as Array<Record<string, unknown>>,
 }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/admin', () => ({
-  getCurrentProfile: async () => (h.signedIn ? { id: 'p1', email: 'a@example.com', trustScore: 0, trustTier: 'new', positiveInteractions: 0, falseReportStrikes: 0, enforcementState: null } : null),
+  getCurrentProfile: async () => (h.signedIn ? { id: 'p1', email: 'a@example.com', unsubscribeToken: 'tok-secret', trustScore: 0, trustTier: 'new', positiveInteractions: 0, falseReportStrikes: 0, enforcementState: null } : null),
   getCurrentProfileId: async () => (h.signedIn ? 'p1' : null),
 }))
 vi.mock('@/lib/ratelimit', () => ({ rateLimit: async () => ({ success: true, resetSec: 0 }) }))
@@ -43,6 +44,7 @@ vi.mock('@/lib/db', () => {
         if (model === 'dealConfirmation') return { findMany: async (q: NonNullable<typeof h.dealQuery>) => { h.dealQuery = q; if (h.dealMissing) throw missingDeal(); return h.dealRows } }
         if (model === 'dealConfirmationEvent') return { findMany: async (q: NonNullable<typeof h.dealEventQuery>) => { h.dealEventQuery = q; if (h.dealMissing) throw missingDeal(); return h.dealEventRows } }
         if (model === 'complianceAudit') return { findMany: async (q: NonNullable<typeof h.consentQuery>) => { h.consentQuery = q; return h.consentRows } }
+        if (model === 'listing') return { findMany: async () => h.listings }
         if (model === 'seller') return { findUnique: async () => h.seller }
         if (model === 'savedListing') return {
           findMany: async (q: NonNullable<typeof h.savedQuery>) => {
@@ -63,7 +65,26 @@ const { MODERATION_ACTOR_ID } = await import('@/lib/service-deal-server')
 
 beforeEach(() => {
   h.signedIn = true; h.consentQuery = null; h.consentRows = []; h.savedQuery = null; h.savedRows = []; h.savedMissing = false; h.savedDown = false
-  h.dealQuery = null; h.dealEventQuery = null; h.dealRows = []; h.dealEventRows = []; h.dealMissing = false; h.seller = null
+  h.dealQuery = null; h.dealEventQuery = null; h.dealRows = []; h.dealEventRows = []; h.dealMissing = false; h.seller = null; h.listings = []
+})
+
+describe('GET /api/account/export — what is not the person\'s own (owner, 2026-12-25)', () => {
+  it('⛔ no buyer id on sold items, no unsubscribe token; the rest of the row is unchanged', async () => {
+    h.seller = { id: 'shop-1' }
+    h.listings = [
+      { id: 'L1', soldChannel: 'eno', soldToProfileId: 'buyer-uuid', salePrice: 5, saleBuyerHistory: '[{"i":"buyer-uuid","a":1,"d":2}]' },
+      { id: 'L2', soldChannel: null, soldToProfileId: null, salePrice: null, saleBuyerHistory: null },
+    ]
+    const text = await (await GET()).text()
+    expect(text).not.toContain('buyer-uuid')
+    expect(text).not.toContain('tok-secret')
+    const body = JSON.parse(text)
+    expect(body.listings).toEqual([
+      { id: 'L1', soldChannel: 'eno', salePrice: 5, saleBuyerHistory: '[{"a":1,"d":2}]' },
+      { id: 'L2', soldChannel: null, salePrice: null, saleBuyerHistory: null },
+    ])
+    expect(body.account).toEqual({ id: 'p1', email: 'a@example.com' })
+  })
 })
 
 describe('GET /api/account/export — service deals (spec v3 A6, 2026-11-11)', () => {

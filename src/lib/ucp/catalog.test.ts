@@ -110,6 +110,14 @@ describe("a partner shop's own return policy (owner 2026-11-28)", () => {
     expect(out.policies![0].description.plain).toMatch(/CellphoneS's own policy/)
   })
 
+  it('a request the search tool refuses is the caller\'s error; any other failure stays ours', async () => {
+    const { SearchToolError } = await import('@/app/api/mcp/search/tools')
+    h.search.mockRejectedValueOnce(new SearchToolError('invalid_input', 'price_max must not be negative.'))
+    await expect(ucpSearch({ filters: { price: { max: -5 } } })).rejects.toBeInstanceOf(UcpRequestError)
+    h.search.mockRejectedValueOnce(new Error('db down'))
+    await expect(ucpSearch({})).rejects.toThrow('db down')
+  })
+
   it('no partner product, no policies member; product and lookup point at their own nodes', async () => {
     h.search.mockResolvedValue({ total: 1, listings: [row('a')], next_offset: null })
     expect(await ucpSearch({})).not.toHaveProperty('policies')

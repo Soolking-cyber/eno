@@ -126,13 +126,9 @@ function differsByFacet(candidate: Record<string, string> | null | undefined, ex
   // 1H vs 2D). A key only one side declares says nothing about whether the products differ —
   // it is an incomplete comparison, not evidence.
   //
-  // ⚠️ KNOWN LIMIT, not closed here: these keys are not validated against the CATEGORY's real
-  // taxonomy, so a direct-API caller could still post two listings that both declare an invented
-  // facet with different values. That is a narrower hole than the one being fixed (it needs two
-  // cooperating listings and leaves an obviously bogus facet on both, visible to moderation),
-  // but validating against the facet list for the category is the proper closure.
+  // The candidate's keys are the category's own facets: the create (core/listings.ts dupFacets) passes no other.
   for (const [k, v] of Object.entries(candidate)) {
-    if (!(k in existing)) continue // one-sided key: not evidence either way
+    if (!Object.hasOwn(existing, k)) continue // one-sided key: not evidence either way
     if (String(existing[k] ?? '') !== String(v ?? '')) return true
   }
   return false

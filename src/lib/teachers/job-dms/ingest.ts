@@ -107,7 +107,8 @@ export function checkPost(raw: unknown, now: Date): IngestCheck {
   // (codex, gate 2a). Text that is all control characters cleans to nothing: rejected, not stored (opus, gate 2a).
   const cleaned = str(rawText, INGEST_LIMITS.text)
   if (!cleaned) return { ok: false, key: k, reason: 'text' }
-  const text = maskContacts(cleaned)
+  // Cut again after the mask: "[phone]" can be longer than what it hides, and the table takes no more than the limit.
+  const text = maskContacts(cleaned).slice(0, INGEST_LIMITS.text)
   const groupPublic = typeof r.groupPublic === 'boolean' ? r.groupPublic : null
   // ⛔ The short fields a message prints are masked too — a LinkedIn title "GV tiếng Anh – Zalo 0901 234 567", a group
   // named after a phone number (opus, gate 7a). Only the Apply line keeps its contact: it IS the application path.

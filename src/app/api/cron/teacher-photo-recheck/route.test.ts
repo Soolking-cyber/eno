@@ -15,7 +15,7 @@ const h = vi.hoisted(() => ({
 }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/edition', async (orig) => ({ ...(await orig<typeof import('@/lib/edition')>()), IS_MARKETPLACE: true, SITE_NAME: 'eno.vn' }))
-vi.mock('@/lib/api/handler', () => ({ route: (_o: unknown, fn: (ctx: { req: Request }) => unknown) => async (req: Request) => fn({ req }) }))
+vi.mock('@/lib/api/handler', () => ({ route: (_o: unknown, fn: (ctx: { req: Request; dryRun: boolean }) => unknown) => async (req: Request) => fn({ req, dryRun: new URL(req.url).searchParams.get('dryRun') === '1' }) }))
 vi.mock('@/lib/ratelimit', () => ({ kv: { set: async () => 'OK', del: async () => {} } }))
 vi.mock('@/lib/log', () => ({ logError: () => {} }))
 vi.mock('@/lib/mail', () => ({

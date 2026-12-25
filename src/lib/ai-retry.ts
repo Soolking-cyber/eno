@@ -3,14 +3,15 @@ export type AiAttempt = { model: string; delay: number }
 export function aiErrorStatus(error: unknown): number | null {
   const failure = error as { status?: number; code?: number | string }
   const value = Number(failure?.status || failure?.code)
-  return Number.isFinite(value) ? value : null
+  // Only an HTTP status: an aborted fetch is a DOMException whose legacy `code` is 20 (AbortError) or 23 (TimeoutError).
+  return value >= 100 && value <= 599 ? value : null
 }
 
 /**
  * ⚠️ A TIMEOUT HAS NO STATUS CODE, AND THAT MADE THE FALLBACK MODEL DEAD CODE.
  *
- * `aiErrorStatus` reads `.status`/`.code`. An aborted fetch carries neither, so `Number(undefined)`
- * is NaN, the helper returns null, and this predicate used to answer false — which sent
+ * `aiErrorStatus` reads `.status`/`.code`. An aborted fetch carries no HTTP status there, so
+ * the helper returns null, and this predicate used to answer false — which sent
  * `withAiRetry` down its `throw` branch on the FIRST attempt. Every caller that lists a fallback
  * model was therefore never reaching it on the single most likely transient failure.
  *

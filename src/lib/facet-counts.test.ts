@@ -277,6 +277,10 @@ describe('conditionBucket — mirrors the NEWISH predicate in buildFeedFilters',
 })
 
 describe('districtSlugsFor — mirrors buildDistrictFilter', () => {
+  it('a row without a district is placed by its location, at the number boundary', () => {
+    expect(districtSlugsFor({ district: null, location: 'Phường 1, Quận 12, TP.HCM' })).toEqual(['d12'])
+    expect(districtSlugsFor({ district: null, location: 'Quận 1, TP.HCM' })).toEqual(['d1'])
+  })
   it('a Thủ Đức row also counts for the d2 and d9 chips, which search widens to Thủ Đức (owner 2026-11-16)', () => {
     const slugs = districtSlugsFor({ district: 'TP. Thủ Đức', location: '' })
     expect(slugs).toEqual(expect.arrayContaining(['thu-duc', 'd2', 'd9']))
@@ -907,6 +911,10 @@ describe('model chips under a soft (priorityCategory) brand search', () => {
 describe('subcategoryDropPlan — what each sibling tap drops', () => {
   it('is null while no subcategory-scoped filter is active', () => {
     expect(subcategoryDropPlan(new URLSearchParams({ category: 'rentals', subcategory: 'apartment-rental' }), 'rentals')).toBeNull()
+  })
+
+  it('is null for a slug that only names an object’s built-in key', () => {
+    expect(subcategoryDropPlan(new URLSearchParams({ category: 'constructor', attr_bedrooms: '2' }), 'constructor')).toBeNull()
   })
 
   it('drops bedrooms for Office and All, keeps it for House and Room', () => {

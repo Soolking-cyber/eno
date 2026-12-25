@@ -46,6 +46,11 @@ describe('GET /api/seller/identity/status', () => {
     expect((await call()).body).toMatchObject({ status: 'rejected', reason: 'document_expires_soon', note: null })
   })
 
+  it('a document past its date at review is named (the code verify-decision.ts stores)', async () => {
+    h.rows = [row({ status: 'rejected', decidedAt: new Date('2026-09-01T00:00:00Z'), rejectReason: 'document_expired' })]
+    expect((await call()).body).toMatchObject({ status: 'rejected', reason: 'document_expired' })
+  })
+
   it('⛔ a refused case superseded by a pending one leaks nothing about the refusal', async () => {
     h.rows = [
       row({ id: 'old', status: 'rejected', decidedAt: new Date('2026-08-01T00:00:00Z'), rejectReason: 'manual', evidence: { reviewerNote: 'old note' } }),

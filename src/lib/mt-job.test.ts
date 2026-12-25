@@ -5,6 +5,7 @@ const h = vi.hoisted(() => ({
   listings: [] as { id: string; title: string; description: string; titleVi: string | null; descriptionVi: string | null; createdAt: Date }[],
   done: [] as { id: string; hash: string; target: string }[],
   writes: [] as unknown[][],
+  sql: [] as string[],
 }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/db', () => ({
@@ -13,7 +14,7 @@ vi.mock('@/lib/db', () => ({
     // doneKeys' rule: every row but a machine's (a cuid, or the Gemma job's).
     translation: { findMany: async () => h.done.map(({ id, hash, target }) => ({ id, hash, target })) },
     $queryRaw: async () => h.done.filter((d) => !/^c[a-z0-9]{24}$/.test(d.id) && !d.id.startsWith('gemma1_')).map(({ hash, target }) => ({ hash, target })),
-    $executeRaw: (_s: TemplateStringsArray, ...values: unknown[]) => values,
+    $executeRaw: (s: TemplateStringsArray, ...values: unknown[]) => { h.sql.push(s.reduce((q, part, i) => q + '$' + i + part)); return values },
     $transaction: async (ops: unknown[][]) => { h.writes.push(...ops); return ops.map(() => 1) },
   },
 }))
@@ -37,6 +38,7 @@ beforeEach(() => {
   h.listings = []
   h.done = []
   h.writes = []
+  h.sql = []
 })
 
 describe('targetsFor', () => {
@@ -489,6 +491,29 @@ describe('mtWrite', () => {
     expect(r.written).toBe(1)
     expect(r.rejected).toEqual([{ hash: mtHash(EN), target: 'fr', why: 'a hand-written translation is kept' }])
   })
+  it('the write itself keeps a hand-written row saved after the check', async () => {
+    h.listings = [listing('a', EN, VI)]
+    await mtWrite([
+      { hash: mtHash(EN), target: 'fr', value: 'Studio à louer près de Lotte Mart, entièrement meublé, 8 millions par mois' },
+      { hash: mtHash(EN), target: 'ms', value: 'Studio untuk disewa berhampiran Lotte Mart, lengkap perabot, 8 juta sebulan' },
+      { hash: mtHash(EN), target: 'ko', value: '롯데마트 근처 스튜디오 임대, 풀옵션, 월 800만 동' },
+    ])
+    const { PGlite } = await import('@electric-sql/pglite')
+    const pg = await PGlite.create()
+    try {
+      await pg.exec('create table "Translation" (id text primary key, hash text not null, target text not null, value text not null, "createdAt" timestamptz not null default now(), unique (hash, target))')
+      const put = (id: string, target: string) => pg.query('insert into "Translation" (id, hash, target, value) values ($1, $2, $3, $4)', [id, mtHash(EN), target, 'before'])
+      await put('mtfix1225_x', 'fr')
+      await put('cabcdefghijklmnopqrstuvwx', 'ms')
+      await put(mtRowId(mtHash(EN), 'ko'), 'ko')
+      const r = await pg.query(h.sql[0], h.writes[0] as unknown[])
+      expect(r.affectedRows).toBe(2)
+      const kept = await pg.query<{ target: string }>(`select target from "Translation" where value = 'before'`)
+      expect(kept.rows).toEqual([{ target: 'fr' }])
+    } finally {
+      await pg.close()
+    }
+  }, 60_000)
   it('writes nothing when nothing passes, and keeps the last of a repeated row', async () => {
     h.listings = [listing('a', EN, VI)]
     expect((await mtWrite([{ hash: mtHash(EN), target: 'ko', value: 'no' }])).written).toBe(0)

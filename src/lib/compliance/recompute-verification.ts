@@ -9,7 +9,7 @@ import type { IdentityEffects } from './identity-effects'
 // ── THE ONLY SANCTIONED WRITER OF Profile.verification* ─────────────────────────────────────────
 //
 // prisma/schema.prisma:115 names this function and forbids everything else: "⚠️ NEVER WRITTEN BY
-// HAND — only by recomputeVerification()". It did not exist until now, which is why the whole
+// HAND — only by recomputeVerification()" (the one exception: an admin's revocation, admin-users.ts revokeIdentity). It did not exist until now, which is why the whole
 // identity spine has been inert: six statuses, a legal-transition table, a nudge scheduler and a
 // publish gate, all reading a column nothing ever set.
 //
