@@ -1,6 +1,6 @@
 use std::fmt;
 
-use chrono::{DateTime, NaiveDateTime, SubsecRound, Utc};
+use ::time::{OffsetDateTime, PrimitiveDateTime, UtcOffset};
 use serde::{Serialize, Serializer};
 use sqlx::{
     Decode, Encode, Postgres, Type,
@@ -17,40 +17,55 @@ use sqlx::{
 /// `updatedAt` has no database default and no trigger: every INSERT and every edit binds `DbTime::now()`. A
 /// counter that must not look like an edit leaves it out and says so (`scripts/db-gate/sql-lint.mjs`).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct DbTime(DateTime<Utc>);
+pub struct DbTime(OffsetDateTime);
 
 impl DbTime {
     #[must_use]
     pub fn now() -> Self {
-        Self::from(Utc::now())
+        Self::from(OffsetDateTime::now_utc())
     }
 
     #[must_use]
     pub fn from_millis(millis: i64) -> Option<Self> {
-        DateTime::from_timestamp_millis(millis).map(Self)
+        OffsetDateTime::from_unix_timestamp_nanos(i128::from(millis) * 1_000_000)
+            .ok()
+            .map(Self)
     }
 
     #[must_use]
     pub fn millis(self) -> i64 {
-        self.0.timestamp_millis()
+        self.0.unix_timestamp() * 1000 + i64::from(self.0.millisecond())
     }
 
     #[must_use]
-    pub fn as_utc(self) -> DateTime<Utc> {
+    pub fn as_utc(self) -> OffsetDateTime {
         self.0
     }
 }
 
-impl From<DateTime<Utc>> for DbTime {
-    fn from(value: DateTime<Utc>) -> Self {
-        Self(value.trunc_subsecs(3))
+impl From<OffsetDateTime> for DbTime {
+    fn from(value: OffsetDateTime) -> Self {
+        let utc = value.to_offset(UtcOffset::UTC);
+        // Setting the milliseconds to themselves clears what is below them; they are always in range.
+        Self(utc.replace_millisecond(utc.millisecond()).unwrap_or(utc))
     }
 }
 
 /// `Date.prototype.toISOString()` for the years 0 to 9999.
 impl fmt::Display for DbTime {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.0.format("%Y-%m-%dT%H:%M:%S%.3fZ"))
+        let t = self.0;
+        write!(
+            f,
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z",
+            t.year(),
+            u8::from(t.month()),
+            t.day(),
+            t.hour(),
+            t.minute(),
+            t.second(),
+            t.millisecond()
+        )
     }
 }
 
@@ -68,34 +83,33 @@ impl Serialize for DbTime {
 
 impl Type<Postgres> for DbTime {
     fn type_info() -> PgTypeInfo {
-        <NaiveDateTime as Type<Postgres>>::type_info()
+        <PrimitiveDateTime as Type<Postgres>>::type_info()
     }
 }
 
 impl Encode<'_, Postgres> for DbTime {
     fn encode_by_ref(&self, buf: &mut PgArgumentBuffer) -> Result<IsNull, BoxDynError> {
-        Encode::<Postgres>::encode_by_ref(&self.0.naive_utc(), buf)
+        let wall = PrimitiveDateTime::new(self.0.date(), self.0.time());
+        Encode::<Postgres>::encode_by_ref(&wall, buf)
     }
 }
 
 impl<'r> Decode<'r, Postgres> for DbTime {
     fn decode(value: PgValueRef<'r>) -> Result<Self, BoxDynError> {
         Ok(Self::from(
-            <NaiveDateTime as Decode<Postgres>>::decode(value)?.and_utc(),
+            <PrimitiveDateTime as Decode<Postgres>>::decode(value)?.assume_utc(),
         ))
     }
 }
 
-impl From<NaiveDateTime> for DbTime {
-    fn from(value: NaiveDateTime) -> Self {
-        Self::from(value.and_utc())
+impl From<PrimitiveDateTime> for DbTime {
+    fn from(value: PrimitiveDateTime) -> Self {
+        Self::from(value.assume_utc())
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use chrono::{TimeZone, Timelike};
-
     use super::*;
 
     #[test]
@@ -108,14 +122,13 @@ mod tests {
         );
         // Before 1970 the milliseconds still count upwards.
         assert_eq!(iso(-1).as_deref(), Some("1969-12-31T23:59:59.999Z"));
+        assert_eq!(DbTime::from_millis(-1).map(DbTime::millis), Some(-1));
     }
 
     #[test]
     fn drops_microseconds_and_never_rounds_up() {
-        let raw = Utc
-            .with_ymd_and_hms(2026, 12, 31, 23, 59, 59)
-            .single()
-            .and_then(|t| t.with_nanosecond(999_999_999));
+        // 2026-12-31T23:59:59.999999999Z
+        let raw = OffsetDateTime::from_unix_timestamp_nanos(1_798_761_599_999_999_999).ok();
         let time = raw.map(DbTime::from);
         assert_eq!(
             time.map(|t| t.to_string()).as_deref(),

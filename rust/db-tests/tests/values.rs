@@ -1,7 +1,7 @@
 mod common;
 
 use eno_db::{DbTime, float15};
-use sqlx::types::chrono::Utc;
+use sqlx::types::time::{OffsetDateTime, PrimitiveDateTime};
 
 /// 15 digits is what the server prints for node-postgres, on every kind of value.
 #[tokio::test]
@@ -44,8 +44,9 @@ async fn a_written_time_reads_back_equal() {
     // The untruncated clock is what goes wrong: Postgres rounds it, often up.
     let mut differs = false;
     for _ in 0..200 {
-        let raw = Utc::now().naive_utc();
-        let back: sqlx::types::chrono::NaiveDateTime =
+        let now = OffsetDateTime::now_utc();
+        let raw = PrimitiveDateTime::new(now.date(), now.time());
+        let back: PrimitiveDateTime =
             sqlx::query_scalar("SELECT $1::timestamp(3)")
                 .bind(raw)
                 .fetch_one(&mut db)

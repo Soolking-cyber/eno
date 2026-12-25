@@ -674,7 +674,7 @@ class Route(unittest.TestCase):
         self.assertIn("no Rust release is active", self.switch("on", "demo", code=1))
 
     def test_one_change_at_a_time(self):
-        script = f'exec 9>"{self.dir}/lock"; PATH="{self.dir}/bin:$PATH"; flock -n 9; "$@"'
+        script = f'exec 9>"{self.dir}/lock"; PATH="{self.dir}/bin:$PATH"; flock -n 9; "$@"; exit $?'   # the exit keeps this shell, the lock's holder, alive: a last command is exec'd in its place
         def held(*args, **env):
             route = {"ENO_ROUTE_MAP": str(self.map), "ENO_DEPLOY_LOCK": str(self.dir / "lock"), "ENO_RS_STATE_DIR": str(self.dir / "state"),
                      "ENO_ROUTES": str(self.dir / "routes.toml"), "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_ROUTE_NGINX_PID": str(self.dir / "nginx.pid"), "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env")}
