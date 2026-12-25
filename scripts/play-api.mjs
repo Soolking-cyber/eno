@@ -7,7 +7,8 @@
  *   bun scripts/play-api.mjs tracks                 # releases per track
  *   bun scripts/play-api.mjs details [--apply]      # the required contact fields
  *   bun scripts/play-api.mjs signing <versionCode>  # the PLAY APP SIGNING SHA-256, for assetlinks
- *   bun scripts/play-api.mjs release <app.aab> [--track production] [--notes <file>] [--with-listing --shots <dir>] [--apply]
+ *   bun scripts/play-api.mjs release <app.aab | --code N> [--track production] [--notes <file>] [--with-listing --shots <dir> [--banner <png>]] [--apply]
+ *                                                   # --code N: a build Play already holds (tested on `internal`), not a new upload.
  *                                                   # ⛔ WITH --apply THIS PUBLISHES TO USERS: bundle + track
  *                                                   # release; with --with-listing ALSO the app-wide listing and
  *                                                   # every phone screenshot, in the same edit.
@@ -138,7 +139,7 @@ CLEAR PRICES
 Prices are in Vietnamese đồng with a US dollar reference. On items posted directly on eno, make an offer in the chat and agree the deal with the seller. eno never takes payment for marketplace items.
 
 YOUR LANGUAGE
-eno is available in 23 languages, including English, Tiếng Việt, Chinese, Korean and Japanese. Chat messages are translated automatically between buyer and seller, and so are listings posted since December 2026.
+The app works in English and Tiếng Việt, and chat messages can be translated for you.
 
 You must be 18 or older to use eno. Terms: https://eno.vn/terms · Privacy: https://eno.vn/privacy`,
 }
@@ -384,7 +385,7 @@ async function main() {
    * until someone types --apply.
    */
   if (cmd === 'release') {
-    const usage = 'usage: release <path/to/app.aab> [--track production] [--notes <file>] [--with-listing --shots <dir> | --keep-listing] [--apply]'
+    const usage = 'usage: release <path/to/app.aab | --code N> [--track production] [--notes <file>] [--with-listing --shots <dir> [--banner <png>] | --keep-listing] [--apply]'
     /**
      * ⛔ THE LISTING AND THE SCREENSHOTS ARE APP-WIDE, NOT PER TRACK (2026-10-06). A release to `internal` that also PUTs
      * the listing changes the PUBLIC store page for every production user once Play reviews it — while production may
@@ -399,13 +400,16 @@ async function main() {
     // Production therefore says which it means: --with-listing (the normal promotion) or --keep-listing (a build whose
     // listing really has not changed).
     const keepListing = process.argv.includes('--keep-listing')
-    const aab = process.argv[3]
+    const code = argValue('--code') // a versionCode can be uploaded once: a tested build is promoted by its number
+    const aab = code ? null : process.argv[3]
+    const banner = argValue('--banner')
     const trackFlag = argValue('--track')
     const track = trackFlag || 'production'
     const shotsDir = argValue('--shots') || 'play-store-assets/phone/en'
     const notesFile = argValue('--notes')
-    if (!aab || aab.startsWith('--') || !aab.endsWith('.aab')) { console.error(usage); process.exit(1) }
-    if (!statSync(aab, { throwIfNoEntry: false })) { console.error(`⛔ no bundle at ${aab}`); process.exit(1) }
+    if (code ? !/^\d+$/.test(code) || !notesFile : !aab || aab.startsWith('--') || !aab.endsWith('.aab')) { console.error(code ? '⛔ --code takes a number, and needs --notes' : usage); process.exit(1) }
+    if (banner && (!withListing || !statSync(banner, { throwIfNoEntry: false })?.isFile())) { console.error('⛔ --banner names a PNG and goes with --with-listing'); process.exit(1) }
+    if (aab && !statSync(aab, { throwIfNoEntry: false })) { console.error(`⛔ no bundle at ${aab}`); process.exit(1) }
     /**
      * ⛔ A FULL PRODUCTION ROLLOUT IS NEVER SOMETHING YOU GET BY TYPING NOTHING (opus). `production` stays the default
      * for the dry run, so `release app.aab` prints the plan people actually want to see — but publishing it demands
@@ -428,7 +432,7 @@ async function main() {
       const n = PLAY_LISTING[k].length
       if (n > max) { console.error(`⛔ ${k} is ${n} chars, limit ${max}`); process.exit(1) }
     }
-    console.log(`bundle       ${aab} (${(statSync(aab).size / 1e6).toFixed(1)} MB)`)
+    console.log(aab ? `bundle       ${aab} (${(statSync(aab).size / 1e6).toFixed(1)} MB)` : `bundle       v${code}, already at Play`)
     console.log(`track        ${track} — status "completed" (full rollout)`)
     console.log(withListing ? `listing      "${PLAY_LISTING.title}" — APP-WIDE, public once reviewed` : 'listing      untouched (add --with-listing at the production promotion)')
     console.log(withListing ? `screenshots  ${shots.length} file(s), replacing every phone screenshot on ${PLAY_LISTING.language}` : 'screenshots  untouched')
@@ -446,9 +450,19 @@ async function main() {
       if (keep.length) throw new Error(`${track} carries ${releases.map((r) => `${r.status} v${(r.versionCodes || []).join(',')}`).join(' | ')}. Writing this release replaces that whole list — resolve it in Play Console first, or release to another track.`)
       // A typo'd track name would otherwise CREATE a track rather than fail.
       if (!tracks.some((t) => t.track === track)) throw new Error(`no track "${track}" on this app — it has ${tracks.map((t) => t.track).join(', ')}`)
+      if (code && !tracks.some((t) => (t.releases || []).some((r) => r.status === 'completed' && (r.versionCodes || []).includes(code)))) throw new Error(`v${code} is on no track: only a build that has been out for testing is promoted`)
+      if (withListing) {
+        // What is public now, so that it can be put back.
+        const page = `/edits/${id}/listings/${PLAY_LISTING.language}`
+        console.log(`\nLIVE LISTING ${JSON.stringify(await api(page))}`)
+        for (const type of ['phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'featureGraphic']) {
+          const { images = [] } = await api(`${page}/${type}`)
+          console.log(`LIVE ${type} ${images.length} ${images.map((i) => i.url).join(' ')}`)
+        }
+      }
       if (!APPLY) return
-      const bundle = await upload(`/edits/${id}/bundles`, { file: aab, contentType: 'application/octet-stream' })
-      console.log(`  uploaded versionCode ${bundle.versionCode}`)
+      const bundle = code ? { versionCode: Number(code) } : await upload(`/edits/${id}/bundles`, { file: aab, contentType: 'application/octet-stream' })
+      if (aab) console.log(`  uploaded versionCode ${bundle.versionCode}`)
       // The built-in notes describe ONE build. A different bundle must bring its own --notes.
       if (!notesFile && bundle.versionCode !== NOTES_VERSION_CODE) throw new Error(`the built-in release notes describe versionCode ${NOTES_VERSION_CODE}, and this bundle is ${bundle.versionCode} — pass --notes <file> with this build's changes`)
       await api(`/edits/${id}/tracks/${track}`, { method: 'PATCH', body: {
@@ -464,6 +478,11 @@ async function main() {
       for (const shot of shots) {
         await upload(`/edits/${id}/listings/${PLAY_LISTING.language}/phoneScreenshots`, { file: shot, contentType: 'image/png' })
         console.log(`  screenshot ${shot}`)
+      }
+      if (banner) {
+        await api(`/edits/${id}/listings/${PLAY_LISTING.language}/featureGraphic`, { method: 'DELETE' })
+        await upload(`/edits/${id}/listings/${PLAY_LISTING.language}/featureGraphic`, { file: banner, contentType: 'image/png' })
+        console.log(`  banner ${banner}`)
       }
     })
     return
