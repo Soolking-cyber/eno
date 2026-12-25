@@ -83,7 +83,7 @@ function keysAndTypes(o: unknown, keys = new Set<string>(), types = new Set<stri
   else if (o && typeof o === 'object') {
     for (const [k, v] of Object.entries(o)) {
       keys.add(k)
-      if (k === '@type') types.add(String(v))
+      if (k === '@type') for (const t of [v].flat()) types.add(String(t))
       keysAndTypes(v, keys, types)
     }
   }
@@ -285,6 +285,36 @@ describe('goods → Product', () => {
     expect(listingJsonLd(input({ isBooking: true, priceUnit: 'VND/day' }))).toBeNull()
   })
 
+  it('a car or a motorbike for sale is a Product AND what it is, with the facts its page prints', () => {
+    const car = ld(input({ categorySlug: 'vehicles', subcategorySlug: 'car', year: 2016, mileageKm: 80_000, attributes: { fuel: 'petrol', transmission: 'automatic', color: 'blue' } }))
+    expect(car).toMatchObject({
+      '@type': ['Product', 'Car'], vehicleModelDate: '2016', fuelType: 'Petrol', vehicleTransmission: 'Automatic',
+      mileageFromOdometer: { '@type': 'QuantitativeValue', value: 80_000, unitCode: 'KMT' },
+    })
+    expect(offersOf(car).price).toBe(18_500_000)
+    const bike = ld(input({ categorySlug: 'vehicles', subcategorySlug: 'motorbike', year: null, mileageKm: 0, attributes: { fuel: 'constructor' } }))
+    expect(bike['@type']).toEqual(['Product', 'Motorcycle'])
+    for (const k of ['vehicleModelDate', 'mileageFromOdometer', 'fuelType', 'vehicleTransmission']) expect(bike, k).not.toHaveProperty(k)
+    // Parts, bicycles and everything else stay a plain Product.
+    for (const subcategorySlug of ['parts-gear', 'bicycle', null]) expect(ld(input({ categorySlug: 'vehicles', subcategorySlug }))['@type']).toBe('Product')
+  })
+
+  it('a home for sale is a Product AND an Apartment or a House, with rooms and district; a house never states its land as floor', () => {
+    const home = { categorySlug: 'property', areaM2: 46, attributes: { bedrooms: '2', bathrooms: '1' }, district: 'Trảng Bom', city: 'Đồng Nai' }
+    const flat = ld(input({ ...home, subcategorySlug: 'apartment' }))
+    expect(flat).toMatchObject({
+      '@type': ['Product', 'Apartment'], numberOfBedrooms: 2, numberOfBathroomsTotal: 1, floorSize: { value: 46, unitCode: 'MTK' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Trảng Bom', addressRegion: 'Đồng Nai', addressCountry: 'VN' },
+    })
+    expect(offersOf(flat)).not.toHaveProperty('businessFunction')
+    const house = ld(input({ ...home, subcategorySlug: 'house' }))
+    expect(house['@type']).toEqual(['Product', 'House'])
+    expect(house).not.toHaveProperty('floorSize')
+    const land = ld(input({ ...home, subcategorySlug: 'land' }))
+    expect(land['@type']).toEqual(['Product', 'Place'])
+    for (const k of ['floorSize', 'numberOfBedrooms', 'numberOfBathroomsTotal']) expect(land, k).not.toHaveProperty(k)
+  })
+
   it('photos: absolute ones pass, a root-relative one resolves against the page, anything else is dropped, and none means no key', () => {
     expect(ld(input({ images: ['https://a.example/x.webp', '/icons/ui/rest/camera.svg', 'data:image/png;base64,AA', '//cdn.example/y.webp'] })).image)
       .toEqual(['https://a.example/x.webp', 'https://eno.vn/icons/ui/rest/camera.svg'])
@@ -367,6 +397,8 @@ describe('15. the sweep: the old block\'s false statements never come back', () 
     ['visa', input({ listingType: 'service', priceUnit: 'VND/service', price: 790_000 })],
     ['free esim', input({ listingType: 'service', priceUnit: 'VND/service', price: 0 })],
     ['sold goods', input({ status: 'sold' })],
+    ['car', input({ categorySlug: 'vehicles', subcategorySlug: 'car' })],
+    ['house for sale', input({ categorySlug: 'property', subcategorySlug: 'house' })],
   ]
 
   it.each(ALL)('%s: no expiry, rating, review, return policy or shipping terms', (_name, l) => {

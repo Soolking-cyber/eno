@@ -32,6 +32,8 @@ export type LegalOperator = {
   nameEn: string
   /** Registered head-office address (Đ.29 requires the head office, not a mailing address). */
   address: string
+  /** The same address in the parts a machine reads (schema.org PostalAddress), written out, never parsed; site-legal.test.ts holds the two equal. */
+  addressParts?: { street: string; city: string; country: string }
   /** ERC = Giấy chứng nhận đăng ký doanh nghiệp — the number. */
   erc: string
   /** ERC date + place of issue ("cấp ngày … tại …"). */
@@ -107,6 +109,7 @@ const ENO_VN: LegalOperator = {
   name: 'Công ty TNHH ENO',
   nameEn: 'ENO Company Limited',
   address: 'Số 03-05 đường số 7, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam',
+  addressParts: { street: 'Số 03-05 đường số 7, Phường An Khánh', city: 'Thành phố Hồ Chí Minh', country: 'Việt Nam' },
   erc: '0319679107',
   ercIssued: '14/08/2026',
   ercAuthority: 'Phòng Đăng ký Kinh doanh – Sở Tài chính TP. Hồ Chí Minh',

@@ -721,12 +721,9 @@ export default async function RootLayout({
                  engines go specifically to verify legitimacy. Absent structured data is a missing
                  answer; wrong structured data is a claim. Only assert what the registry backs.
 
-                 ⚠️ THE WHOLE ADDRESS GOES IN streetAddress ON PURPOSE. COMPANY.address is one
-                 Vietnamese string ("Số 03-05 đường số 7, Phường An Khánh, Thành phố Hồ Chí Minh,
-                 Việt Nam"). Splitting it into streetAddress/addressLocality here would mean
-                 parsing it, and a parser that silently mis-splits when the constant is edited
-                 produces a subtly wrong address rather than an obviously missing one. Redundant
-                 beats parsed for a field this consequential.
+                 ⚠️ THE ADDRESS IS NEVER PARSED. Its street and city are written out beside the
+                 certificate's own line (COMPANY.addressParts, held equal to it by a test); an operator
+                 without them states the whole line as the street, redundant rather than mis-split.
 
                  The phone is E.164 (+84…), which Google asks for, at the top level and on the
                  contactPoint; COMPANY.phone keeps the certificate's local form. Dropped, not
@@ -736,7 +733,8 @@ export default async function RootLayout({
                 ...(ORG_TELEPHONE ? { telephone: ORG_TELEPHONE } : {}),
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: COMPANY.address,
+                  streetAddress: COMPANY.addressParts?.street ?? COMPANY.address,
+                  ...(COMPANY.addressParts ? { addressLocality: COMPANY.addressParts.city } : {}),
                   addressCountry: "VN",
                 },
                 ...(ORG_CONTACT_POINT ? { contactPoint: ORG_CONTACT_POINT } : {}),

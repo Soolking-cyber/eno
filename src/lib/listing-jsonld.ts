@@ -30,7 +30,8 @@ import { isIsoDay, validThroughOf } from '@/lib/apply-by'
  *   rentals   → RealEstateListing, whose `mainEntity` is the Apartment, House, Room or Place, with a
  *               LeaseOut Offer priced per unit. Short stays → null.
  *   hire      → Service ("Car rental"), only when its rate names an hour, a day, a week or a month (hireLd).
- *   goods     → Product with an Offer (a booking: an AggregateOffer with `lowPrice`).
+ *   goods     → Product with an Offer (a booking: an AggregateOffer with `lowPrice`). A car, a motorbike or a home for sale
+ *               names what it is BESIDE Product (`thingFor`).
  *   services  → Service, with an Offer only when there is a price.
  *   jobs      → JobPosting, only for a job an EMPLOYER posted on eno.vn (below). A linked job is null.
  *   wanted, event, anything else → null. The page keeps its BreadcrumbList either way.
@@ -85,6 +86,9 @@ export type ListingLdInput = {
   gtin?: string
   mpn?: string
   areaM2: number | null
+  /** A vehicle's model year and odometer, as the page's rows print them. */
+  year?: number | null
+  mileageKm?: number | null
   attributes: Record<string, unknown> | null
   district: string | null
   city: string | null
@@ -277,6 +281,30 @@ function hireLd(l: ListingLdInput, serviceType: string): Record<string, unknown>
   }
 }
 
+/** The rooms and the address the page prints. ⚠️ schema.org types numberOfBathroomsTotal as an Integer only, so "6 or more" cannot be stated. */
+function roomFields(l: ListingLdInput): Record<string, unknown> {
+  const beds = roomCount(l.attributes?.bedrooms)
+  const baths = roomCount(l.attributes?.bathrooms)
+  return {
+    // The stored '6' is the "6+" bucket (taxonomy.ts ROOM_COUNT_TOP), so it states a minimum.
+    ...(beds === 'six-plus' ? { numberOfBedrooms: { '@type': 'QuantitativeValue', minValue: 6 } } : beds !== null ? { numberOfBedrooms: beds } : {}),
+    ...(typeof baths === 'number' ? { numberOfBathroomsTotal: baths } : {}),
+  }
+}
+function floorSize(l: ListingLdInput): Record<string, unknown> {
+  return typeof l.areaM2 === 'number' && Number.isFinite(l.areaM2) && l.areaM2 > 0
+    ? { floorSize: { '@type': 'QuantitativeValue', value: l.areaM2, unitCode: 'MTK' } }
+    : {}
+}
+function placeAddress(l: ListingLdInput): Record<string, unknown> {
+  return {
+    '@type': 'PostalAddress',
+    ...(l.district ? { addressLocality: l.district } : {}),
+    ...(l.city ? { addressRegion: l.city } : {}),
+    addressCountry: 'VN',
+  }
+}
+
 function rentalLd(l: ListingLdInput): Record<string, unknown> | null {
   const hire = l.subcategorySlug ? HIRE_SERVICE.get(l.subcategorySlug) : undefined
   if (hire) return hireLd(l, hire)
@@ -284,23 +312,10 @@ function rentalLd(l: ListingLdInput): Record<string, unknown> | null {
   const entity = !l.subcategorySlug ? 'Place' : RENTAL_ENTITY.get(l.subcategorySlug)
   if (!entity) return null
   const isAccommodation = entity !== 'Place'
-  const beds = isAccommodation ? roomCount(l.attributes?.bedrooms) : null
-  const baths = isAccommodation ? roomCount(l.attributes?.bathrooms) : null
   const mainEntity: Record<string, unknown> = {
     '@type': entity,
-    ...(isAccommodation && typeof l.areaM2 === 'number' && Number.isFinite(l.areaM2) && l.areaM2 > 0
-      ? { floorSize: { '@type': 'QuantitativeValue', value: l.areaM2, unitCode: 'MTK' } }
-      : {}),
-    // The stored '6' is the "6+" bucket (taxonomy.ts ROOM_COUNT_TOP), so it states a minimum.
-    ...(beds === 'six-plus' ? { numberOfBedrooms: { '@type': 'QuantitativeValue', minValue: 6 } } : beds !== null ? { numberOfBedrooms: beds } : {}),
-    // ⚠️ schema.org types numberOfBathroomsTotal as an Integer only, so "6 or more" cannot be stated.
-    ...(typeof baths === 'number' ? { numberOfBathroomsTotal: baths } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      ...(l.district ? { addressLocality: l.district } : {}),
-      ...(l.city ? { addressRegion: l.city } : {}),
-      addressCountry: 'VN',
-    },
+    ...(isAccommodation ? { ...floorSize(l), ...roomFields(l) } : {}),
+    address: placeAddress(l),
     // ⛔ NO `geo` (owner decision S-b): Batdongsan stores six decimals, which can pinpoint a house.
   }
   /**
@@ -326,6 +341,37 @@ function rentalLd(l: ListingLdInput): Record<string, unknown> | null {
     mainEntity,
     ...(offers ? { offers } : {}),
   }
+}
+
+/**
+ * ── WHAT A CAR, A MOTORBIKE OR A HOME FOR SALE IS, BESIDE Product (owner 2026-12-25: "best recommended practices").
+ * Google: "use the most specific applicable type"; its Product guide wants `["Product", "Car"]`, because a Car alone is not read
+ * as a product. schema.org pairs a room with Product the same way (docs/hotels.html). Product stays, and with it the price.
+ * ⛔ ONLY FACTS THE PAGE PRINTS, and only words the form offers: a stored value outside the list states nothing.
+ * ⛔ NO floorSize ON A HOUSE FOR SALE: "Diện tích" of a Vietnamese house is its LAND (98 m², 7×14, on five floors).
+ */
+const SALE_THING: ReadonlyMap<string, string> = new Map([
+  ['vehicles/car', 'Car'], ['vehicles/motorbike', 'Motorcycle'],
+  ['property/apartment', 'Apartment'], ['property/house', 'House'], ['property/land', 'Place'], ['property/office-retail', 'Place'],
+])
+const FUEL: ReadonlyMap<string, string> = new Map([['petrol', 'Petrol'], ['diesel', 'Diesel'], ['hybrid', 'Hybrid'], ['electric', 'Electric']])
+const TRANSMISSION: ReadonlyMap<string, string> = new Map([['automatic', 'Automatic'], ['manual', 'Manual']])
+
+function thingFor(l: ListingLdInput): { type: string; facts: Record<string, unknown> } | null {
+  const type = SALE_THING.get(`${l.categorySlug}/${l.subcategorySlug}`)
+  if (!type) return null
+  if (l.categorySlug === 'property') {
+    return { type, facts: { ...(type === 'Apartment' ? floorSize(l) : {}), ...(type === 'Place' ? {} : roomFields(l)), address: placeAddress(l) } }
+  }
+  const fuel = FUEL.get(String(l.attributes?.fuel))
+  const transmission = TRANSMISSION.get(String(l.attributes?.transmission))
+  // An odometer of 0 is "not given": the page prints no row for it.
+  return { type, facts: {
+    ...(typeof l.year === 'number' && l.year > 0 ? { vehicleModelDate: String(l.year) } : {}),
+    ...(typeof l.mileageKm === 'number' && l.mileageKm > 0 ? { mileageFromOdometer: { '@type': 'QuantitativeValue', value: l.mileageKm, unitCode: 'KMT' } } : {}),
+    ...(fuel ? { fuelType: fuel } : {}),
+    ...(transmission ? { vehicleTransmission: transmission } : {}),
+  } }
 }
 
 function goodsLd(l: ListingLdInput): Record<string, unknown> | null {
@@ -355,10 +401,13 @@ function goodsLd(l: ListingLdInput): Record<string, unknown> | null {
         ...(condition ? { itemCondition: condition } : {}),
         seller: sellerNode(l),
       }
+  // A booking is a ticket, whatever shelf it stands on.
+  const thing = l.isBooking ? null : thingFor(l)
   return {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': thing ? ['Product', thing.type] : 'Product',
     ...common(l),
+    ...thing?.facts,
     sku: l.id,
     ...(l.brandName ? { brand: { '@type': 'Brand', name: l.brandName } } : {}),
     ...(l.gtin ? { gtin: l.gtin } : {}),

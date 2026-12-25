@@ -36,6 +36,11 @@ describe('teacherProfileLd', () => {
     const creds = teacherProfileLd(base).mainEntity.hasCredential as { name: string }[]
     expect(creds.map((c) => c.name)).toEqual(["Bachelor's degree, Linguistics", 'CELTA'])
   })
+  it('a certificate outside the list reads as words, never as its stored code', () => {
+    const certificates = [{ type: 'other-cert', provider: '' }, { type: 'teaching-license', provider: '' }]
+    const creds = teacherProfileLd({ ...base, degreeLevel: null, certificates }).mainEntity.hasCredential as { name: string }[]
+    expect(creds.map((c) => c.name)).toEqual(['Teaching certificate', 'Teaching licence'])
+  })
 })
 
 // ── Where the teacher lives (teacher onboarding redesign, owner, 2026-10-08) ────────────────────────────────────────────

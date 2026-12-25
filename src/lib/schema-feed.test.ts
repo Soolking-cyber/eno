@@ -16,7 +16,7 @@ import { SCHEMA_FEED_CAP, schemaFeedBody, schemaFeedItem, schemamapXml } from '.
 const row = (o: Partial<SchemaFeedRow> = {}): SchemaFeedRow => ({
   id: 'l1', title: 'Sofa', description: '**Good** sofa', images: JSON.stringify(['https://cdn.example/x.jpg']), price: 1_500_000,
   currency: '₫', priceUnit: 'VND', listingType: 'sell', subcategorySlug: null, condition: 'used', status: 'active', sellerId: 's1',
-  brandSlug: null, model: null, attributes: null, areaM2: null, district: 'Quận 1', city: 'Hồ Chí Minh',
+  brandSlug: null, model: null, attributes: null, areaM2: null, year: null, mileageKm: null, district: 'Quận 1', city: 'Hồ Chí Minh',
   postedAt: new Date('2026-11-01T00:00:00Z'), createdAt: new Date('2026-11-01T00:00:00Z'),
   category: { slug: 'furniture', name: 'Furniture' },
   seller: { name: 'Lan', ownerId: 'u1', officialPartner: false, owner: { accountType: 'personal' } },
@@ -40,6 +40,11 @@ describe('schemaFeedItem', () => {
     })
     expect(item).toEqual({ ...page, url: 'https://eno.vn/listings/l1' })
     expect(item).toMatchObject({ '@context': 'https://schema.org', '@type': 'Product', offers: { price: 1_500_000, priceCurrency: 'VND' } })
+  })
+
+  it('a car carries its year and odometer, as its page does', () => {
+    const item = schemaFeedItem(row({ subcategorySlug: 'car', category: { slug: 'vehicles', name: 'Vehicles' }, year: 2016, mileageKm: 80_000 }), null, 'https://eno.vn')
+    expect(item).toMatchObject({ '@type': ['Product', 'Car'], vehicleModelDate: '2016', mileageFromOdometer: { value: 80_000 } })
   })
 
   it('publishes nothing where the page publishes nothing (a private person\'s job, a wanted post)', () => {

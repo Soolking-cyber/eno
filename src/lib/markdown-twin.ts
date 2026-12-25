@@ -282,10 +282,12 @@ export function listingFacts(html: string, pageUrl: string): string[] {
   for (const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
     let node: Json
     try { node = obj(JSON.parse(m[1])) } catch { continue }
-    const kind = KIND[String(node['@type'])]
+    // A car or a home for sale is typed twice, ["Product", "Car"]: the first type names the kind, and the node itself holds the home's facts.
+    const types = [node['@type']].flat()
+    const kind = KIND[String(types[0])]
     const offer = obj(node.offers)
     if (!kind || !(node.url === pageUrl || offer.url === pageUrl || node.sku === id)) continue
-    const home = obj(node.mainEntity)
+    const home = types.length > 1 ? node : obj(node.mainEntity)
     const at = obj(home.address)
     const spec = obj(offer.priceSpecification)
     const amount = num(spec.price) || num(offer.price)

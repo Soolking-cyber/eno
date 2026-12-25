@@ -1003,6 +1003,8 @@ export default async function ListingPage({ params }: Props) {
         gtin: productIds.gtin,
         mpn: productIds.mpn,
         areaM2: rawListing.areaM2,
+        year: listing.year,
+        mileageKm: listing.mileageKm,
         attributes: listing.attributes,
         district: listing.district,
         city: listing.city,

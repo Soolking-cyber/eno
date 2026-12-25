@@ -36,6 +36,9 @@ const DEGREE_NAMES: Record<string, string> = {
   phd: 'Doctoral degree', master: "Master's degree", bachelor: "Bachelor's degree", associate: 'Associate degree',
 }
 
+/** The two certificate answers that are no acronym: the stored code ("OTHER-CERT") is not a name. */
+const CERT_NAMES: ReadonlyMap<string, string> = new Map([['other-cert', 'Teaching certificate'], ['teaching-license', 'Teaching licence']])
+
 export function teacherProfileLd(t: TeacherLdInput) {
   const credentials = [
     ...(t.degreeLevel && DEGREE_NAMES[t.degreeLevel]
@@ -44,7 +47,7 @@ export function teacherProfileLd(t: TeacherLdInput) {
     ...t.certificates.filter((c) => c.type).map((c) => ({
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'certificate',
-      name: c.type.toUpperCase(),
+      name: CERT_NAMES.get(c.type) ?? c.type.toUpperCase(),
       ...(c.provider ? { recognizedBy: { '@type': 'Organization', name: c.provider } } : {}),
     })),
   ]

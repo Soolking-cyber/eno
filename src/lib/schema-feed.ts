@@ -36,7 +36,7 @@ export const SCHEMA_FEED_CAP = 1_000
 const SCHEMA_FEED_SELECT = {
   id: true, title: true, description: true, images: true, price: true, currency: true, priceUnit: true, listingType: true,
   subcategorySlug: true, condition: true, status: true, sellerId: true, brandSlug: true, model: true, attributes: true,
-  areaM2: true, district: true, city: true, postedAt: true, createdAt: true,
+  areaM2: true, year: true, mileageKm: true, district: true, city: true, postedAt: true, createdAt: true,
   category: { select: { slug: true, name: true } },
   seller: { select: { name: true, ownerId: true, officialPartner: true, owner: { select: { accountType: true } } } },
 } as const satisfies Prisma.ListingSelect
@@ -62,7 +62,7 @@ export function schemaFeedItem(row: SchemaFeedRow, brandName: string | null, ori
     // The PDP's three link-derived inputs, for a row with no affiliateUrl (the where): the partner flag as stored
     // (partnerShown), not imported, not a booking.
     sellerOfficialPartner: row.seller.officialPartner === true, imported: false, isBooking: false,
-    brandName, gtin: ids.gtin, mpn: ids.mpn, areaM2: row.areaM2, attributes, district: row.district, city: row.city,
+    brandName, gtin: ids.gtin, mpn: ids.mpn, areaM2: row.areaM2, year: row.year, mileageKm: row.mileageKm, attributes, district: row.district, city: row.city,
     postedAt: listedAt(row).toISOString(), today,
   })
   return ld && { ...ld, url }

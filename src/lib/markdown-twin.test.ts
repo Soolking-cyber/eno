@@ -135,6 +135,13 @@ describe('markdown twins', () => {
       expect(facts({ '@type': 'Product', sku: 'abc', category: 'Vehicles', offers: { url, priceCurrency: 'VND', priceSpecification: { price: 150000, referenceQuantity: { unitCode: 'DAY' } } } })).toContain('- Price: 150,000 VND per day\n- Kind: Vehicles\n')
     })
 
+    it('a car or a home for sale is typed twice, and keeps its price, kind, rooms and place', () => {
+      const offers = { url, price: 1000000000, priceCurrency: 'VND' }
+      expect(facts({ '@type': ['Product', 'Car'], sku: 'abc', category: 'Vehicles', offers })).toBe('# Home\n\n- Price: 1,000,000,000 VND\n- Kind: For sale, Vehicles\n\ntext')
+      expect(facts({ '@type': ['Product', 'Apartment'], sku: 'abc', category: 'Property', numberOfBedrooms: 2, address: { addressLocality: 'Trảng Bom', addressRegion: 'Đồng Nai' }, offers }))
+        .toBe('# Home\n\n- Price: 1,000,000,000 VND\n- Kind: For sale, Property\n- Bedrooms: 2\n- Place: Trảng Bom, Đồng Nai\n\ntext')
+    })
+
     it('⛔ says nothing it cannot stand behind: another listing\'s node, an unknown unit, a seller\'s markdown', () => {
       expect(facts({ '@type': 'Product', sku: 'other', offers: { url: `${O}/listings/other`, price: 5, priceCurrency: 'VND' } })).toBe('# Home\n\ntext')
       expect(facts({ '@type': 'Product', sku: 'abc', offers: { priceCurrency: 'VND', priceSpecification: { price: 5, referenceQuantity: { unitCode: 'ZZZ' } } } })).not.toContain('Price')

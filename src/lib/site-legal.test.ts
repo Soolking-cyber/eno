@@ -3,6 +3,7 @@ import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } from './compliance/legal-amend
 import {
   AFFILIATION,
   COMPANY,
+  OPERATORS,
   OPERATOR_REGISTERED,
   REGULATIONS_PREVIOUS_VERSION,
   REGULATIONS_VERSION,
@@ -34,6 +35,11 @@ describe('the operator identity', () => {
       expect(COMPANY.erc).not.toMatch(/\d{6,}/)
       expect(COMPANY.name).toMatch(/đang đăng ký|registration in progress/i)
     }
+  })
+
+  it('the address in parts is the certificate\'s address, word for word', () => {
+    const { address, addressParts } = OPERATORS.marketplace
+    expect(addressParts && `${addressParts.street}, ${addressParts.city}, ${addressParts.country}`).toBe(address)
   })
 
   it('carries no invented registration number anywhere', () => {
