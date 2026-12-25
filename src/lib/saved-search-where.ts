@@ -15,7 +15,7 @@ import { HOME_RENTAL_SUBCATS } from './rental-homes'
  * When the alerts for d2 and d9 began to take in Thủ Đức, as their search does. An ALERT counts the wider area's homes from
  * this moment only: its `lastNotifiedAt` can be months old, and everything listed there since would arrive as one alert.
  */
-export const ALERT_AREA_WIDENED_AT = new Date('2026-12-26T00:00:00+07:00')
+export const ALERT_AREA_WIDENED_AT = new Date('2026-12-26T07:15:00+07:00')
 
 // Build the Prisma where for a saved search — IDENTICAL semantics to the public
 // feed (/api/listings) so "matches" line up with what the buyer would see.
