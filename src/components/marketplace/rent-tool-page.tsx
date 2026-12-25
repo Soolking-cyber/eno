@@ -175,6 +175,8 @@ type ToolPageProps = {
   calculator: React.ReactNode
   /** The line under the calculator, when it is not one (a checklist keeps its ticks in the browser). */
   runs?: Copy
+  /** Answers worked out in advance for common inputs, with their own heading, above `how`; none, no section. */
+  answers?: { title: Copy; body: React.ReactNode }
   /** The heading over `how`, when it is not "How it works" / "Cách tính" (a checklist computes nothing). */
   howTitle?: Copy
   how: React.ReactNode
@@ -188,7 +190,7 @@ type ToolPageProps = {
  * The page itself, for the rent tools above and the generated tools (src/app/[lang]/tools/[slug]): one layout, so a tool Reach
  * writes reads like the four written by hand.
  */
-export function ToolPageShell({ lang, path, h1, intro, introValues, calculator, runs = TEXT.runs, howTitle = TEXT.how, how, example, faqs, more }: ToolPageProps) {
+export function ToolPageShell({ lang, path, h1, intro, introValues, calculator, runs = TEXT.runs, answers, howTitle = TEXT.how, how, example, faqs, more }: ToolPageProps) {
   const node = faqPageJsonLd(faqs, lang)
   return (
     <div className="flex min-h-page flex-col blob-bg">
@@ -206,6 +208,7 @@ export function ToolPageShell({ lang, path, h1, intro, introValues, calculator, 
         {/* An inline Google ad between the calculator and how it is worked out (owner, 2026-12-03; src/lib/adsense.ts), 40px off both. */}
         <AdSenseSlot kind="inline" className="mt-10 max-w-3xl" />
 
+        {answers ? <ToolSection id="answers" title={answers.title}>{answers.body}</ToolSection> : null}
         <ToolSection id="how" title={howTitle}>{how}</ToolSection>
         {example ? <ToolSection id="example" title={TEXT.example}>{example}</ToolSection> : null}
 

@@ -197,7 +197,9 @@ export const LIVE_FOLDERS: readonly FolderLang[] = ['ru', 'ko', 'fr', 'zh-Hans',
  * top 3, when that done top 5 etc."). Search Console, 90 days to 2026-12-21, clicks per language folder: ru 60, ar 16, fr 16 | de 15,
  * es 14 | hi 8, tr 8, ko 8, zh-hant 7 | every other folder 4 or fewer. 7,021 of the 9,644 sitemap URLs were folder copies, and 4 of 5
  * sampled had never been crawled.
- * ⛔ THE RULE: add the next TWO by clicks (de, es; then hi, tr…) only once the languages here are crawled and mostly indexed — re-checked
+ * German, Spanish and Korean since 2026-12-25 (owner "yes", ahead of the rule below): 28 days to 23 December, clicks without the one
+ * worldwide phone-colours guide: ru 45, ko 20, de 17, ar 16, fr 15, es 13 | ja 8, tr 8 | every other folder 7 or fewer.
+ * ⛔ THE RULE: add the next ones by clicks (ja, tr…) only once the languages here are crawled and mostly indexed — re-checked
  * in Search Console 2–4 weeks after each release. Append at the end; never reorder (folder-indexing.test.ts holds the order).
  * A LIVE FOLDER NOT HERE STILL RENDERS, for everyone, at the same URL, with its links, so its readers keep their translated pages:
  * every page of it is `noindex, follow` FOR GOOGLEBOT (lang-alternates.ts folderIndexing, FOLDER_GOOGLE_NOINDEX — ⛔ never a robots.txt
@@ -207,7 +209,7 @@ export const LIVE_FOLDERS: readonly FolderLang[] = ['ru', 'ko', 'fr', 'zh-Hans',
  * English and Vietnamese — the plain URLs and every `/vi…` twin — are not folders: nothing here touches them.
  * ⚠️ A SUBSET OF LIVE_FOLDERS: a code here that is not live indexes nothing (folderIndexed).
  */
-export const INDEXED_FOLDERS: readonly FolderLang[] = ['ru', 'ar', 'fr']
+export const INDEXED_FOLDERS: readonly FolderLang[] = ['ru', 'ar', 'fr', 'de', 'es', 'ko']
 
 /**
  * ⛔ TWIN FAMILIES THAT GET NO FOLDER: a family goes here while its text has no translation to render. Empty since 2026-12-02 (the

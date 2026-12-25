@@ -29,7 +29,7 @@
   "ar": "ar",
   "he": "he"
  },
- "indexedFolders": ["ru","ar","fr"],
+ "indexedFolders": ["ru","ar","fr","de","es","ko"],
  "folderFamilies": [
   {"source":"^\\/guides(?:\\/[a-z0-9]+(?:-[a-z0-9]+)*)?$","flags":""},
   {"source":"^\\/teach-in-vietnam\\/[a-z0-9]+(?:-[a-z0-9]+)*$","flags":""},

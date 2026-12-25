@@ -1798,8 +1798,8 @@ describe('the English phone guides\' folder copies in pages.xml', () => {
     const on = await (await pagesGET()).text()
     expect(lp.VI_PILOT_MARKETPLACE.folders).toEqual(lp.LIVE_FOLDERS)
     expect(on).toContain(`<loc>${HOST}/ru/guides</loc>`) // the folders are on: the library's hub has its copies…
-    // …in the folders Google may index only (owner 2026-12-21, lang-pinned.ts INDEXED_FOLDERS): a live Korean copy is noindex.
-    expect(on).not.toContain(`${HOST}/ko/`)
+    // …in the folders Google may index only (owner 2026-12-21, lang-pinned.ts INDEXED_FOLDERS): a live Turkish copy is noindex.
+    expect(on).not.toContain(`${HOST}/tr/`)
     for (const f of lp.LIVE_FOLDERS) expect(on.includes(`<loc>${HOST}/${lp.folderOf(f)}</loc>`), f).toBe(lp.INDEXED_FOLDERS.includes(f))
     const inFolder = (l: string) => /\/[a-z-]+\/[a-z0-9-]+<\/loc>/.test(l.replace(HOST, ''))
     expect(phoneLines(off)).toHaveLength(PHONE_GUIDE_PATHS.length)
@@ -1816,26 +1816,26 @@ describe('the English phone guides\' folder copies in pages.xml', () => {
 
   it('a complete translation submits its copy right after the English page, dated as it; an incomplete one, a noindex folder\'s, and a Vietnamese pair, nothing', async () => {
     const lp = await real()
-    // Injected, whatever is committed: every phone guide missing in every folder, but the Russian and the Korean VAT guide. Russian is
-    // a folder Google may index; Korean is live but not (lang-pinned.ts INDEXED_FOLDERS), so its complete copy is noindex and unlisted.
+    // Injected, whatever is committed: every phone guide missing in every folder, but the Russian and the Turkish VAT guide. Russian is
+    // a folder Google may index; Turkish is live but not (lang-pinned.ts INDEXED_FOLDERS), so its complete copy is noindex and unlisted.
     const missing = lp.VI_PILOT_MARKETPLACE.folderMissing ?? {}
     const dark = PHONE_GUIDE_PATHS.map((p) => `/${p}`)
-    const lists = Object.fromEntries(lp.LIVE_FOLDERS.map((f) => [f, [...(missing[f] ?? []), ...dark].filter((p) => (f !== 'ru' && f !== 'ko') || p !== '/vat-refund-phone-vietnam')]))
+    const lists = Object.fromEntries(lp.LIVE_FOLDERS.map((f) => [f, [...(missing[f] ?? []), ...dark].filter((p) => (f !== 'ru' && f !== 'tr') || p !== '/vat-refund-phone-vietnam')]))
     h.folderLists = { ...lp.VI_PILOT_MARKETPLACE, folderMissing: lists }
     expect(lp.INDEXED_FOLDERS).toContain('ru')
-    expect(lp.INDEXED_FOLDERS).not.toContain('ko')
+    expect(lp.INDEXED_FOLDERS).not.toContain('tr')
     const xml = await (await pagesGET()).text()
     const d = guideDates('vat-refund-phone-vietnam')
     const lm = `<lastmod>${d.updated ?? d.published}</lastmod>`
     expect(xml).toContain(`  <url><loc>${HOST}/vat-refund-phone-vietnam</loc>${lm}</url>\n  <url><loc>${HOST}/ru/vat-refund-phone-vietnam</loc>${lm}</url>\n`)
     expect(phoneLines(xml).filter((l) => /\/[a-z-]+\/[a-z0-9-]+<\/loc>/.test(l.replace(HOST, '')))).toEqual([`  <url><loc>${HOST}/ru/vat-refund-phone-vietnam</loc>${lm}</url>`])
-    expect(xml).not.toContain(`${HOST}/ko/vat-refund-phone-vietnam<`)
+    expect(xml).not.toContain(`${HOST}/tr/vat-refund-phone-vietnam<`)
     expect(xml).not.toContain(`${HOST}/ja/vat-refund-phone-vietnam<`)
-    // ru.xml takes it (the folder file filters pages.xml's own entries); ko.xml (noindex) and ja.xml (incomplete) do not.
+    // ru.xml takes it (the folder file filters pages.xml's own entries); tr.xml (noindex) and ja.xml (incomplete) do not.
     const { folderSitemapEntries } = await import('@/app/sitemaps/[file]/folder')
     const { entries } = await buildPagesSitemap({ rentIndex: 'require' })
     expect(folderSitemapEntries(entries, 'ru', HOST, h.folderLists).filter((e) => phoneLines(e).length)).toEqual([`  <url><loc>${HOST}/ru/vat-refund-phone-vietnam</loc>${lm}</url>\n`])
-    expect(folderSitemapEntries(entries, 'ko', HOST, h.folderLists).filter((e) => phoneLines(e).length)).toEqual([])
+    expect(folderSitemapEntries(entries, 'tr', HOST, h.folderLists).filter((e) => phoneLines(e).length)).toEqual([])
     expect(folderSitemapEntries(entries, 'ja', HOST, h.folderLists).filter((e) => phoneLines(e).length)).toEqual([])
   })
 })

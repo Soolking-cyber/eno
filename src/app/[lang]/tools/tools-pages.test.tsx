@@ -135,7 +135,7 @@ describe('a generated tool page, in both languages', () => {
 
   // The shared head (toolPageMetadata) the tool pages, the hub and the rent tools return: called directly, as a folder page's
   // generateMetadata first primes the folder's dictionary from the database (its words fall back to English here).
-  it('the head in a language folder: an indexed folder (Russian) as English, with the same set; any other live folder (Korean) noindex, follow, no hreflang', async () => {
+  it('the head in a language folder: an indexed folder (Russian) as English, with the same set; any other live folder (Turkish) noindex, follow, no hreflang', async () => {
     const { toolPageMetadata } = await import('@/components/marketplace/rent-tool-page')
     const path = `/tools/${SLUG}`
     const en = toolPageMetadata(path, 'en', vectors.spec)
@@ -143,13 +143,13 @@ describe('a generated tool page, in both languages', () => {
     expect(ru.robots).toBeUndefined()
     expect(ru.alternates).toEqual({ canonical: `/ru${path}`, languages: (en.alternates as { languages: unknown }).languages })
     expect(Object.keys((en.alternates as { languages: object }).languages)).toContain('ru')
-    expect(Object.keys((en.alternates as { languages: object }).languages)).not.toContain('ko')
-    const ko = toolPageMetadata(path, 'ko', vectors.spec)
-    expect(ko.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
-    expect(ko.alternates).toEqual({ canonical: `/ko${path}` })
-    expect((ko.openGraph as { url?: string }).url).toBe(`/ko${path}`)
+    expect(Object.keys((en.alternates as { languages: object }).languages)).not.toContain('tr')
+    const tr = toolPageMetadata(path, 'tr', vectors.spec)
+    expect(tr.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
+    expect(tr.alternates).toEqual({ canonical: `/tr${path}` })
+    expect((tr.openGraph as { url?: string }).url).toBe(`/tr${path}`)
     // A calculator state in a noindex folder: the folder's rule, its own canonical kept.
-    expect(toolPageMetadata(path, 'ko', vectors.spec, { index: false, follow: true }).alternates).toEqual({ canonical: `/ko${path}` })
+    expect(toolPageMetadata(path, 'tr', vectors.spec, { index: false, follow: true }).alternates).toEqual({ canonical: `/tr${path}` })
   })
 
   it('⛔ an unregistered slug is a 404, and so is every tool on the services build', async () => {

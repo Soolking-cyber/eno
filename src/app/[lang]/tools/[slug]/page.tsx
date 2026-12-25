@@ -12,6 +12,7 @@ import { moneyLocale } from '@/lib/vnd'
 import { ExampleRows, Inputs, Limits, P, T, ToolPageShell, toolPageMetadata, type MoreLink } from '@/components/marketplace/rent-tool-page'
 import { GeneratedToolCalculator } from './calculator'
 import { GeneratedToolChecklist } from './checklist'
+import { readyAnswers } from './ready-answers'
 
 /**
  * /tools/<slug> (and /vi/tools/<slug>): a tool eno Reach wrote and a person approved (src/lib/tools/registry.ts), rendered from
@@ -111,6 +112,7 @@ export default async function Page({ params }: Params) {
       h1={spec.title}
       intro={spec.intro}
       calculator={<GeneratedToolCalculator spec={spec} />}
+      answers={readyAnswers(spec, locale)}
       how={
         <>
           {paragraphs(spec.howItWorks).map((c, i) => <P key={i} c={c} />)}

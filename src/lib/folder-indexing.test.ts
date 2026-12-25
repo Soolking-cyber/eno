@@ -29,8 +29,8 @@ const TWIN_PATHS = ['/', '/c/rentals', '/c/rentals/district-1', '/c/furniture-ap
   '/schools/awards/2026', '/hcmc-rent-index', '/rent-affordability-calculator', '/tools', '/tools/vnd-usd-converter', '/robusta-coffee-price-vietnam']
 
 describe('INDEXED_FOLDERS', () => {
-  it('is Russian, Arabic, French, in that order: the top three folders by clicks, every one live', () => {
-    expect(INDEXED_FOLDERS).toEqual(['ru', 'ar', 'fr'])
+  it('is Russian, Arabic, French, then German, Spanish, Korean, in the order they were let in, every one live', () => {
+    expect(INDEXED_FOLDERS).toEqual(['ru', 'ar', 'fr', 'de', 'es', 'ko'])
     for (const l of INDEXED_FOLDERS) expect(LIVE_FOLDERS, l).toContain(l)
     expect(INDEXED_FOLDERS as readonly string[]).not.toContain('en')
     expect(INDEXED_FOLDERS as readonly string[]).not.toContain('vi')
@@ -42,40 +42,40 @@ describe('INDEXED_FOLDERS', () => {
   it('folderIndexed: a live folder in the list; never a live one outside it, nor a listed one that is not live', () => {
     for (const l of INDEXED_FOLDERS) expect(folderIndexed(l, MARKET), l).toBe(true)
     for (const l of NOT_INDEXED) expect(folderIndexed(l, MARKET), l).toBe(false)
-    expect(NOT_INDEXED).toHaveLength(LIVE_FOLDERS.length - 3)
-    expect(folderIndexed('ru', { ...MARKET, folders: ['ko'] })).toBe(false)
+    expect(NOT_INDEXED).toHaveLength(LIVE_FOLDERS.length - INDEXED_FOLDERS.length)
+    expect(folderIndexed('ru', { ...MARKET, folders: ['tr'] })).toBe(false)
     expect(folderIndexed('ru', { ...MARKET, indexedFolders: undefined })).toBe(false)
   })
 })
 
-describe('a live folder outside INDEXED_FOLDERS (Korean, and every other): still a page, never offered to search', () => {
+describe('a live folder outside INDEXED_FOLDERS (Turkish, and every other): still a page, never offered to search', () => {
   it('still renders for everyone at the same URL, and its pages still link within it', () => {
-    expect(pinnedRoute('/ko/c/rentals', MARKET)).toEqual({ variant: 'ko', internalPath: '/c/rentals' })
+    expect(pinnedRoute('/tr/c/rentals', MARKET)).toEqual({ variant: 'tr', internalPath: '/c/rentals' })
     expect(pinnedRoute('/zh-hant', MARKET)).toEqual({ variant: 'zh-hant', internalPath: '/' })
-    expect(localizedHref('/c/rentals', 'ko', MARKET)).toBe('/ko/c/rentals')
-    expect(hasFolderTwin('/c/rentals', 'ko', MARKET)).toBe(true)
-    expect(hasIndexedFolderTwin('/c/rentals', 'ko', MARKET)).toBe(false)
+    expect(localizedHref('/c/rentals', 'tr', MARKET)).toBe('/tr/c/rentals')
+    expect(hasFolderTwin('/c/rentals', 'tr', MARKET)).toBe(true)
+    expect(hasIndexedFolderTwin('/c/rentals', 'tr', MARKET)).toBe(false)
   })
 
   it('its head is noindex, follow for Googlebot alone, keeps its own canonical and everything else, and declares no hreflang', () => {
-    const twin = langAlternatesFor('/c/rentals', 'ko', undefined, O, MARKET)!
-    expect(twin.canonical).toBe(`${O}/ko/c/rentals`)
+    const twin = langAlternatesFor('/c/rentals', 'tr', undefined, O, MARKET)!
+    expect(twin.canonical).toBe(`${O}/tr/c/rentals`)
     const md = {
-      title: '임대', description: 'd', robots: { 'max-image-preview': 'large' } as const, pagination: { next: `${O}/ko/c/rentals?page=2` },
+      title: 'Kiralık', description: 'd', robots: { 'max-image-preview': 'large' } as const, pagination: { next: `${O}/tr/c/rentals?page=2` },
       alternates: { canonical: twin.canonical, languages: twin.languages, types: { 'text/markdown': '/x.md' } }, openGraph: { url: twin.canonical },
     }
-    const out = folderIndexing('ko', md, MARKET)
-    expect(out).toEqual({ ...md, robots: GOOGLE_ONLY, alternates: { canonical: `${O}/ko/c/rentals`, types: { 'text/markdown': '/x.md' } } })
+    const out = folderIndexing('tr', md, MARKET)
+    expect(out).toEqual({ ...md, robots: GOOGLE_ONLY, alternates: { canonical: `${O}/tr/c/rentals`, types: { 'text/markdown': '/x.md' } } })
     expect(out.robots).toBe(FOLDER_GOOGLE_NOINDEX)
     // A head without alternates, the folder spelled as a segment or as a code: the same rule.
     expect(folderIndexing('zh-hant', { title: 't' }, MARKET)).toEqual({ title: 't', robots: GOOGLE_ONLY })
     expect(folderIndexing('zh-Hant', { title: 't' }, MARKET)).toEqual({ title: 't', robots: GOOGLE_ONLY })
     // A page's own noindex is never loosened (a 404's, an unlisted guide's nofollow): kept as it is, and still no hreflang.
-    expect(folderIndexing('ko', { robots: { index: false } }, MARKET).robots).toEqual({ index: false })
-    expect(folderIndexing('ko', { robots: { index: false, follow: false }, alternates: { canonical: '/ko/x', languages: { en: '/x' } } }, MARKET))
-      .toEqual({ robots: { index: false, follow: false }, alternates: { canonical: '/ko/x' } })
+    expect(folderIndexing('tr', { robots: { index: false } }, MARKET).robots).toEqual({ index: false })
+    expect(folderIndexing('tr', { robots: { index: false, follow: false }, alternates: { canonical: '/tr/x', languages: { en: '/x' } } }, MARKET))
+      .toEqual({ robots: { index: false, follow: false }, alternates: { canonical: '/tr/x' } })
     // An index rule of its own, whatever its extra keys, is replaced.
-    expect(folderIndexing('ko', { robots: { index: true, follow: true, googleBot: { index: true } } }, MARKET).robots).toEqual(GOOGLE_ONLY)
+    expect(folderIndexing('tr', { robots: { index: true, follow: true, googleBot: { index: true } } }, MARKET).robots).toEqual(GOOGLE_ONLY)
     for (const l of NOT_INDEXED) expect(folderIndexing(folderOf(l), md, MARKET).robots, l).toEqual(GOOGLE_ONLY)
   })
 
@@ -103,17 +103,17 @@ describe('a live folder outside INDEXED_FOLDERS (Korean, and every other): still
       for (const l of INDEXED_FOLDERS) expect(named.join(' '), `${l} ${path}`).toContain(`${O}${folderPath(l, path)}`)
     }
     const phone = phoneGuideAlternates('vat-refund-phone-vietnam', MARKET).languages!
-    expect(Object.keys(phone)).toEqual(['en', 'vi-VN', 'ru', 'fr', 'ar', 'x-default'])
-    expect(articleFolderEntries(O, '/guides/rent-prices', '', MARKET)).toEqual(['ru', 'fr', 'ar'].map((l) => `  <url><loc>${O}/${l}/guides/rent-prices</loc></url>\n`))
-    expect(indexedFolderTwins('/teach-in-vietnam/some-guide', MARKET)).toEqual(['ru', 'fr', 'ar'])
+    expect(Object.keys(phone)).toEqual(['en', 'vi-VN', 'ru', 'ko', 'fr', 'de', 'es', 'ar', 'x-default'])
+    expect(articleFolderEntries(O, '/guides/rent-prices', '', MARKET)).toEqual(['ru', 'ko', 'fr', 'de', 'es', 'ar'].map((l) => `  <url><loc>${O}/${l}/guides/rent-prices</loc></url>\n`))
+    expect(indexedFolderTwins('/teach-in-vietnam/some-guide', MARKET)).toEqual(['ru', 'ko', 'fr', 'de', 'es', 'ar'])
   })
 
   it('no sitemap lists its URLs, and its own sitemap file answers empty', () => {
     const entries = langUrlEntries(O, '/c/rentals', '', MARKET)
-    expect(entries.map((e) => /<loc>([^<]+)<\/loc>/.exec(e)![1])).toEqual([`${O}/c/rentals`, `${O}/vi/c/rentals`, `${O}/ru/c/rentals`, `${O}/fr/c/rentals`, `${O}/ar/c/rentals`])
-    for (const e of entries) expect(e.match(/xhtml:link/g)).toHaveLength(6)
-    expect(folderSitemapFile('ko.xml', MARKET)).toBe('ko')
-    expect(folderSitemapEntries(entries, 'ko', O, MARKET)).toEqual([])
+    expect(entries.map((e) => /<loc>([^<]+)<\/loc>/.exec(e)![1])).toEqual([`${O}/c/rentals`, `${O}/vi/c/rentals`, ...['ru', 'ko', 'fr', 'de', 'es', 'ar'].map((l) => `${O}/${l}/c/rentals`)])
+    for (const e of entries) expect(e.match(/xhtml:link/g)).toHaveLength(9)
+    expect(folderSitemapFile('tr.xml', MARKET)).toBe('tr')
+    expect(folderSitemapEntries(entries, 'tr', O, MARKET)).toEqual([])
     expect(folderSitemapEntries(entries, 'ru', O, MARKET).map((e) => /<loc>([^<]+)<\/loc>/.exec(e)![1])).toEqual([`${O}/ru/c/rentals`])
   })
 
@@ -134,9 +134,9 @@ describe('a live folder outside INDEXED_FOLDERS (Korean, and every other): still
     for (const l of [...INDEXED_FOLDERS, 'vi']) expect(locs.filter((u) => u.startsWith(`${O}/${l}/`) || u === `${O}/${l}`), l).toEqual([])
     expect(bingFolderEntries(entries, O, MARKET)[0]).toBe(`  <url><loc>${O}${folderPath(NOT_INDEXED[0], '/c/rentals')}</loc>${lm}</url>\n`)
     // A folder without its copy (FOLDER_MISSING) is left out, as its own sitemap would leave it; another host is ignored.
-    const missing: ViPilot = { ...MARKET, folderMissing: { ko: ['/c/rentals'] } }
-    expect(hasFolderTwin('/c/rentals', 'ko', missing)).toBe(false)
-    expect(bingFolderEntries(entries, O, missing).some((e) => e.includes(`${O}/ko/c/rentals<`))).toBe(false)
+    const missing: ViPilot = { ...MARKET, folderMissing: { tr: ['/c/rentals'] } }
+    expect(hasFolderTwin('/c/rentals', 'tr', missing)).toBe(false)
+    expect(bingFolderEntries(entries, O, missing).some((e) => e.includes(`${O}/tr/c/rentals<`))).toBe(false)
     expect(bingFolderEntries(['  <url><loc>https://example.com/c/rentals</loc></url>\n'], O, MARKET)).toEqual([])
     // With every folder indexed, Bing's list is empty: everything is in pages.xml.
     expect(bingFolderEntries(entries, O, { ...MARKET, indexedFolders: LIVE_FOLDERS })).toEqual([])
@@ -162,7 +162,7 @@ describe('an indexed folder, English and Vietnamese: exactly as before', () => {
   it('an indexed folder\'s page is canonical at itself and lists every indexed version, itself included', () => {
     const t = langAlternatesFor('/c/rentals', 'ru', undefined, O, MARKET)!
     expect(t.canonical).toBe(`${O}/ru/c/rentals`)
-    expect(Object.keys(t.languages)).toEqual(['en', 'vi-VN', 'ru', 'fr', 'ar', 'x-default'])
+    expect(Object.keys(t.languages)).toEqual(['en', 'vi-VN', 'ru', 'ko', 'fr', 'de', 'es', 'ar', 'x-default'])
     expect(langAlternatesFor('/c/rentals', 'en', undefined, O, MARKET)).toEqual({ canonical: `${O}/c/rentals`, languages: t.languages })
     expect(langAlternatesFor('/c/rentals', 'vi', undefined, O, MARKET)).toEqual({ canonical: `${O}/vi/c/rentals`, languages: t.languages })
   })
