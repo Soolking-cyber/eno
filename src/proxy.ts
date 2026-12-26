@@ -12,6 +12,7 @@ import { UCP_ROUTE, isUcpHost, ucpOrigin, ucpRoute } from '@/lib/ucp-host'
 import { IOS_APP_UNAVAILABLE } from '@/lib/ios-hide-visa'
 import { iosHideKycRefusesApi, iosHideVisaRefusesApi } from '@/lib/ios-hide-visa-api'
 import { linkJunkFreePath } from '@/lib/link-junk'
+import { sameSecret } from '@/lib/same-secret'
 import { categoryRenderPath } from '@/lib/category-pages'
 import { BROWSE_PATH, NAMES_BROWSE, servesBrowse } from '@/lib/browse-route'
 
@@ -736,7 +737,7 @@ export function proxy(req: NextRequest) {
   ) {
     return withCors(NextResponse.next(), origin)
   }
-  if (req.headers.get('x-eno-edge') !== secret) {
+  if (!sameSecret(req.headers.get('x-eno-edge'), secret)) {
     return withCors(new NextResponse('Forbidden', { status: 403 }), origin)
   }
   return withCors(NextResponse.next(), origin)

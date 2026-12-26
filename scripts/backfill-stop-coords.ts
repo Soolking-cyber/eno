@@ -157,7 +157,9 @@ async function geocodeVia(
 // Wrapped rather than top-level await: tsx transpiles this to CJS, where top-level await is
 // not available. Same reason the other backfill scripts keep their work inside a function.
 async function main() {
-  const client = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } })
+  // The database is on this machine (or behind the SSH tunnel); anywhere else its certificate is checked.
+  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url!).hostname)
+  const client = new pg.Client({ connectionString: url, ssl: local ? false : { rejectUnauthorized: true } })
   await client.connect()
   const { rows } = await client.query<StopRow>(SQL)
 

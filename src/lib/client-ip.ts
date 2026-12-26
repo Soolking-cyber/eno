@@ -1,3 +1,5 @@
+import { sameSecret } from './same-secret'
+
 /**
  * The real visitor IP for rate-limit keying and analytics.
  *
@@ -55,17 +57,11 @@ const OFF_EDGE_BUCKET = 'off-edge'
 
 const headersOf = (r: { headers: Headers } | Headers): Headers => (r instanceof Headers ? r : r.headers)
 
-/**
- * ⚠️ NOT `timingSafeEqual`. This compares a secret, so the instinct is right — but the comparison
- * runs in the Node runtime on a value the caller already had to guess in full, and a timing oracle
- * here would leak at most whether a guess shares a prefix with EDGE_SECRET, over a network path
- * that is orders of magnitude noisier than the difference. `proxy.ts` compares the same header the
- * same way. Worth revisiting together, not diverging here.
- */
+/** The same check as proxy.ts makes on `/api/*`. */
 function cameThroughEdge(h: Headers): boolean {
   const secret = process.env.EDGE_SECRET
   if (!secret) return true   // see the note above: unverifiable, and a shared bucket would be worse
-  return h.get('x-eno-edge') === secret
+  return sameSecret(h.get('x-eno-edge'), secret)
 }
 
 function readForwardedIp(h: Headers): string {

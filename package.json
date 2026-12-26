@@ -121,7 +121,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "8.5.3",
     "@electric-sql/pglite": "^0.6.4",
     "@playwright/test": "^1.66.1",
@@ -153,7 +152,10 @@
   "overrides": {
     "fast-uri": "^3.1.8",
     "mysql2": "^3.24.3",
-    "deepmerge-ts": "^8.0.2"
+    "deepmerge-ts": "^8.0.2",
+    "effect": "^3.22.6",
+    "tar": "^8.2.1",
+    "xcode": "^4.0.0"
   },
   "trustedDependencies": [
     "@prisma/engines",

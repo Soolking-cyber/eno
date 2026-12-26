@@ -80,7 +80,7 @@ cp "$TMP/r360.png" apps/ios/Eno/Assets.xcassets/LaunchMark.imageset/launch-mark@
 # of the launcher tile instead of the ~61% it has on iOS and in the store icon, and the inset layers came out at 192px
 # where xxxhdpi needs 432. So: no inset, full 108dp layers at their true density sizes, Chromium-rendered like the rest.
 ADAPTIVE=android/app/src/main/res/mipmap-anydpi-v26
-bunx --bun capacitor-assets generate --android --iconBackgroundColor '#0A66C2' --iconBackgroundColorDark '#0A66C2' >/dev/null
+bunx --bun @capacitor/assets@3.0.5 generate --android --iconBackgroundColor '#0A66C2' --iconBackgroundColorDark '#0A66C2' >/dev/null
 for d in ldpi:81 mdpi:108 hdpi:162 xhdpi:216 xxhdpi:324 xxxhdpi:432; do
   name="${d%%:*}"; px="${d##*:}"
   r assets/icon-background.svg "android/app/src/main/res/mipmap-$name/ic_launcher_background.png" "$px"
