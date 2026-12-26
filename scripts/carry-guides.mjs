@@ -56,7 +56,10 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
  * one of these against eno.vn's text first, because the writer started from the old one. Drop a line once Reach holds the corrected text (the eleven of 24 December did on the 25th).
  */
 /** @type {Set<string>} */
-export const SUPERSEDED = new Set([])
+export const SUPERSEDED = new Set([
+  'fafdc6c888f34fd3', // thue-can-ho-quan-8 (place names with their marks, the district's own page, 2026-12-26)
+  'e0ba75d158ae8061', // thue-chung-cu-tphcm (a one-bedroom section, 2026-12-26)
+])
 /** The same value as src/lib/teach-guides/digest.ts (carry.test.ts) and Reach's digestOf (its test/content.test.ts). */
 export const digestOf = (doc) => createHash('sha256').update(JSON.stringify(doc)).digest('hex').slice(0, 16)
 

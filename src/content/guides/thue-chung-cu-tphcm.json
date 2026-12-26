@@ -234,6 +234,32 @@
       ]
     },
     {
+      "id": "thue-chung-cu-1-phong-ngu",
+      "title": "Thuê chung cư 1 phòng ngủ ở TP.HCM giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo [eno.vn Rent Index](/hcmc-rent-index) ngày 21/12/2026, căn một phòng ngủ có giá chào thuê trung vị từ {{vnd:5800000}} một tháng ở Gò Vấp đến {{vnd:24900000}} ở Quận 2. Các khu dưới đây có giá trung vị dưới {{vnd:10000000}}, xếp từ thấp lên cao."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "[Gò Vấp](/c/rentals/go-vap): {{vnd:5800000}}",
+            "[Nhà Bè](/c/rentals/nha-be): {{vnd:6200000}}",
+            "[Tân Bình](/c/rentals/tan-binh): {{vnd:6800000}}",
+            "[Phú Nhuận](/c/rentals/phu-nhuan): {{vnd:7500000}}",
+            "[Quận 5](/c/rentals/d5) và [Quận 10](/c/rentals/d10): {{vnd:8700000}}",
+            "[Quận 3](/c/rentals/d3): {{vnd:9000000}}",
+            "[Bình Thạnh](/c/rentals/binh-thanh): {{vnd:9200000}}"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu ngân sách thấp hơn các mức này, bạn có thể xem studio: cùng ngày, studio ở Gò Vấp có giá trung vị {{vnd:4200000}} và ở Tân Bình {{vnd:5000000}}."
+        }
+      ]
+    },
+    {
       "id": "cach-tim-can-ho-chung-cu",
       "title": "Thuê chung cư ở TP.HCM: tìm căn thế nào cho nhanh?",
       "blocks": [

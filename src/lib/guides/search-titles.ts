@@ -44,4 +44,11 @@ export const GUIDE_SEARCH: Readonly<Record<string, SearchTitle>> = {
     description: 'Bán đồ cũ ở đâu? So sánh Chợ Tốt, Facebook Marketplace, Oreka, Voggee, eno.vn và hai nơi khác: phí, ngôn ngữ, và cách bán hết đồ trước khi rời Việt Nam.',
     says: ['**Chợ Tốt**', '**Facebook Marketplace**', '**Oreka**', '**Voggee**', '**SafeMart Vietnam**', '**EcoRing**', '**eno.vn**', 'ứng dụng', 'Làm sao bán hết đồ trước khi rời Việt Nam?'],
   },
+  // "thuê căn hộ quận 8", "cho thuê căn hộ quận 8", "cho thuê chung cư tara residence": 15th to 33rd, no click (Search Console, 2026-11-27 to 2026-12-24). The guide's own
+  // title ends in "(2026)", out of date on 1 January, and its description names no price.
+  'thue-can-ho-quan-8': {
+    title: 'Thuê căn hộ Quận 8 TP.HCM: giá thuê theo từng tòa nhà',
+    description: `Giá thuê căn hộ Quận 8: 1 phòng ngủ ${vi(4_500_000)}–${vi(9_000_000)}, 2 phòng ngủ ${vi(7_000_000)}–${vi(10_000_000)} mỗi tháng. Kèm giá từng tòa nhà.`,
+    says: ['{{vnd:4500000-9000000}} cho căn 1 phòng ngủ', '{{vnd:7000000-10000000}} cho căn 2 phòng ngủ', '{{vnd:15000000}} mỗi tháng, tùy tòa nhà', 'Giá thuê hỏi theo tháng theo tòa nhà ở Quận 8'],
+  },
 }
