@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, wri
 import http from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, matchesGlob } from 'node:path'
 import { anyGroupOn } from './ci'
 import { compare, type Answer, type Rules } from './lib/compare'
 import { limitDrift, namedInRust, takePageLists } from './lib/content'
@@ -71,7 +71,7 @@ describe('the committed contract', () => {
     const yml = readFileSync(`${ROOT}/.github/workflows/rust.yml`, 'utf8')
     const filter = yml.slice(yml.indexOf('paths: &paths'), yml.indexOf('pull_request:')).match(/(?<=^ +- ')[^']+/gm)!
     // As GitHub reads it: the last pattern that fits decides.
-    const runs = (file: string) => filter.reduce((on, p) => (new Bun.Glob(p.replace(/^!/, '')).match(file) ? !p.startsWith('!') : on), false)
+    const runs = (file: string) => filter.reduce((on, p) => (matchesGlob(file, p.replace(/^!/, '')) ? !p.startsWith('!') : on), false)
     const sources = JSON.parse(readFileSync(`${ROOT}/rust/contract/sources.json`, 'utf8')) as Record<string, { files: Record<string, string> }>
     const files = [...new Set(Object.values(sources).flatMap((s) => Object.keys(s.files))), 'src/data/vn-units.json']
     expect(files.length).toBeGreaterThan(20)

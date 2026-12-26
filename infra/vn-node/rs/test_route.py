@@ -1467,6 +1467,61 @@ class Routes(unittest.TestCase):
         self.assertEqual(self.tool("may", "health").returncode, 0)
 
 
+PARTS = 4
+
+
+def tests_of(suite):
+    return [t for x in suite for t in (tests_of(x) if isinstance(x, unittest.TestSuite) else [x])]
+
+
+def run_part(part):
+    """Every PARTS-th test. The parts run at once, so each has its own ports: run_all() moved them in this file's text."""
+    mine = sorted(tests_of(unittest.defaultTestLoader.loadTestsFromModule(sys.modules["__main__"])), key=lambda t: t.id())[part::PARTS]
+    result = unittest.TextTestRunner(durations=3).run(unittest.TestSuite(mine)) if sys.version_info >= (3, 12) else unittest.TextTestRunner().run(unittest.TestSuite(mine))
+    print(f"part {part}: {result.testsRun} tests")
+    return 0 if result.wasSuccessful() and result.testsRun == len(mine) else 1
+
+
+def run_all():
+    text = Path(__file__).read_text()
+    ports = r"\b(4300[13]|4301[13]|48000|44321|48181|48443|48080)\b"
+    start = "import sys; t = sys.stdin.read(); sys.argv = ['test_route.py', '--part', sys.argv[2]]; __file__ = %r; exec(compile(t, __file__, 'exec'))" % str(Path(__file__).resolve())
+    running, failed, ran = [], 0, 0
+    ends = time.monotonic() + 540   # before the 10 minutes of the CI job, so that a hang still shows what was said
+    try:
+        for part in range(PARTS):
+            out = tempfile.TemporaryFile("w+")
+            child = subprocess.Popen([sys.executable, "-B", "-c", start, "-", str(part)], stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT, text=True)
+            running.append((child, out))
+            child.stdin.write(re.sub(ports, lambda m: str(int(m[1]) + 100 * part), text))
+            child.stdin.close()
+        for child, _ in running:
+            try:
+                failed |= child.wait(max(1, ends - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                failed = 1
+    finally:
+        for child, out in running:
+            if child.poll() is None:
+                print("a part did not end and is stopped")
+                child.terminate()
+                try:
+                    child.wait(10)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+            out.seek(0)
+            said = out.read()
+            print(said, flush=True)
+            ran += sum(int(n) for n in re.findall(r"(?m)^part \d: (\d+) tests$", said))
+    every = len(tests_of(unittest.defaultTestLoader.loadTestsFromModule(sys.modules["__main__"])))
+    print(f"{ran} of {every} tests ran, {'some FAILED' if failed or ran != every else 'all passed'}")
+    return 1 if failed or ran != every else 0
+
+
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
-    unittest.main()
+    if sys.argv[1:2] == ["--part"]:
+        sys.exit(run_part(int(sys.argv[2])))
+    if len(sys.argv) == 1:
+        sys.exit(run_all())
+    unittest.main()   # one test by its name: test_route.py Route.test_…
