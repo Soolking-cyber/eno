@@ -1,5 +1,6 @@
 //! The eno.vn axum service. Routes are added one group at a time; nginx decides which paths reach this process.
 
+mod documents;
 mod health;
 mod serve;
 
@@ -13,7 +14,8 @@ use axum::{
     routing::get,
 };
 use eno_db::{Db, DbConfig};
-use eno_guard::{Guard, Secret, Settings, guard, not_here};
+use eno_geo::{Geo, GoogleKey, Services};
+use eno_guard::{Guard, Secret, Settings, as_next_sends, guard, not_here};
 use tower::Layer;
 use tower_http::catch_panic::CatchPanicLayer;
 
@@ -66,19 +68,48 @@ pub fn database(var: impl Fn(&str) -> Option<String>) -> Result<Option<Db>, Stri
         .map_err(|error| error.to_string())
 }
 
+/// What the routes that were Next's need.
+pub struct Pilot {
+    geo: Arc<Geo>,
+    google: Option<GoogleKey>,
+}
+
+/// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
+///
+/// `ENO_RS_FAKE_SERVICES` is for the contract runner: one address on this machine in place of every outside service.
+pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
+    let services = match var("ENO_RS_FAKE_SERVICES") {
+        Some(base) => {
+            tracing::warn!("the outside services are a fake on this machine");
+            Services::fake(&base)?
+        }
+        None => Services::real(var("PHOTON_URL").as_deref()),
+    };
+    Ok(Pilot {
+        geo: Geo::new(services)?,
+        google: var("GOOGLE_MAPS_API_KEY").and_then(GoogleKey::new),
+    })
+}
+
 /// Every route a visitor can reach is behind the guard. `/healthz` and `/readyz` are not: only this machine asks them.
-pub fn app(rules: Guard, db: Option<Db>) -> Router {
+///
+/// Without a database only the routes that need none are there, so that no address can be sent here that would only fail.
+pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String> {
+    let mut ported = documents::routes()?.merge(eno_geo::open_routes(&pilot.geo)?);
+    if let Some(db) = &db {
+        ported = ported.merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google));
+    }
     let routes = guarded(
-        Router::new()
+        as_next_sends(ported)
             .route("/api/rs/healthz", get(health::public_healthz))
             .fallback(async || not_here()),
     );
     // Around the router, not `Router::layer`: the guard decides which path the router sees.
     let public = from_fn_with_state(Arc::new(rules), guard).layer(routes);
-    guarded(
+    Ok(guarded(
         Router::new()
             .route("/healthz", get(health::healthz))
             .route("/readyz", get(health::readyz).with_state(db))
             .fallback_service(public),
-    )
+    ))
 }

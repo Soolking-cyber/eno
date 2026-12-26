@@ -7,6 +7,7 @@ name: Rust
 # on a changed rule only. A new guide, a new page or a limit Rust does not have is named in its log and passes.
 # A red `contract` is mended by exporting again, which changes rust/contract/ and so builds an image. After a mend that only takes the
 # TypeScript back, the next image comes with the next change to rust/.
+# ci.yml checks the contract on every push as well, because the deploy gate reads that workflow.
 on:
   push:
     branches: [main]
@@ -15,6 +16,8 @@ on:
       - 'infra/vn-node/rs/**'
       - 'infra/vn-node/nginx/**'
       - '.github/workflows/rust.yml'
+      # Its contract step is tested by contract.test.ts.
+      - '.github/workflows/ci.yml'
       # What the contract is exported from. Guides and generated files hold content only.
       - 'scripts/contract/**'
       - 'next.config.ts'
@@ -25,6 +28,7 @@ on:
       - 'prisma/schema.prisma'
       - 'src/**/*.ts'
       - 'src/**/*.tsx'
+      - 'src/data/vn-units.json'
       - 'public/.well-known/**'
       - 'bun.lock'
       - '!src/lib/guides/**'
@@ -90,6 +94,8 @@ jobs:
         run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
       - run: bunx prisma generate
       - run: bun scripts/contract/export.ts --check
+      # Outside src/, so `bun run test` does not find it.
+      - run: bun test ./scripts/contract/contract.test.ts
       # A new Next route that a `{…}` in rust/routes.toml would take with it.
       - run: python3 infra/vn-node/rs/eno-route-map.py list
 

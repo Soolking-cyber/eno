@@ -14,13 +14,14 @@ type Build = {
 }
 const { plugin } = (globalThis as unknown as { Bun: { plugin: (p: { name: string; setup: (b: Build) => void }) => void } }).Bun
 
-export type StubState = { profileId: string | null; admin: string | null; limited: boolean; resetSec: number }
+/** `query` and `execute` stand in for the two raw calls of `db`; without them a route finds its database away. */
+export type StubState = { profileId: string | null; admin: string | null; limited: boolean; resetSec: number; query?: (sql: { values: unknown[] }) => Promise<unknown[]>; execute?: (sql: { values: unknown[] }) => Promise<number> }
 export const state: StubState = { profileId: null, admin: null, limited: false, resetSec: 42 }
 ;(globalThis as { __contractStub?: StubState }).__contractStub = state
 
 const S = '(globalThis as any).__contractStub'
 const SOURCES: Record<string, string> = {
-  'lib/db.ts': 'export const db = {} as any',
+  'lib/db.ts': `export const db = { get $queryRaw() { return ${S}.query }, get $executeRaw() { return ${S}.execute } } as any`,
   'lib/admin.ts': `
     export const getAdmin = async () => ${S}.admin
     export const getCurrentProfileId = async () => ${S}.profileId
@@ -41,6 +42,13 @@ const PRIVATE: Record<string, string[]> = {
   'lib/handle-format.ts': ['RESERVED'],
   'lib/ios-hide-visa-api.ts': ['ALLOWED_METHODS'],
   'lib/client-ip.ts': ['OFF_EDGE_BUCKET'],
+  'lib/geo-suggest.ts': ['VN'],
+  'app/api/geo/route.ts': ['CACHE'],
+  'app/api/geo/boundary/route.ts': ['MISS_TTL_DAYS'],
+  'app/api/geo/ward-areas/route.ts': ['MAX_PAIRS', 'areaMemo'],
+  'app/api/geocode/search/route.ts': ['VN', 'CACHE_MS', 'CACHE_MAX'],
+  'app/api/geocode/suggest/route.ts': ['TIMEOUT_MS', 'DOWN_MS', 'CACHE_MS', 'CACHE_MAX'],
+  'app/api/reverse-geocode/route.ts': ['DISTRICT_KEYS', 'GEOCODE_CACHE_TTL_MS', 'GEOCODE_CACHE_MAX'],
 }
 export type WithPrivate = { __contract: Record<string, unknown> }
 

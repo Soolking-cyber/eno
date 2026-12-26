@@ -34,7 +34,7 @@ function constOf(sf: ts.SourceFile, name: string): ts.Expression | null {
   return null
 }
 
-function resolveModule(from: string, spec: string): string | null {
+export function resolveModule(from: string, spec: string): string | null {
   const base = spec.startsWith('@/') ? join(ROOT, 'src', spec.slice(2)) : spec.startsWith('.') ? join(dirname(from), spec) : null
   if (!base) return null
   return [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`].find((f) => existsSync(f) && statSync(f).isFile()) ?? null

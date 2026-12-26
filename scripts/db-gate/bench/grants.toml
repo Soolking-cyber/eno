@@ -30,3 +30,8 @@ select = ["handle", "sellerId"]
 
 [tables.PriceChange]
 insert = ["id", "listingId", "oldPrice", "newPrice", "createdAt"]
+
+[tables.GeoBoundary]
+select = ["key", "geojson", "found", "fetchedAt"]
+insert = ["key", "geojson", "found", "fetchedAt"]
+update = ["geojson", "found", "fetchedAt"]

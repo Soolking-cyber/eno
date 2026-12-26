@@ -14,6 +14,8 @@ burst is not a regression. It judges the last five minutes and the whole watch.
 ON A REGRESSION it emails support@eno.vn through eno-job-watch's own mail code and stops. It rolls back first, with
 `eno-deploy.sh --rollback`, ONLY when the owner's setting is on, the deploy carried no database or legal change, no other
 deploy is running, and the baseline shows the fault is new.
+⛔ WHAT THE RUST SERVICE ANSWERS IS COUNTED APART (nginx marks it in the same log, rs/eno-rs-location.conf): a fault of it is emailed as
+its own and never rolls Next back.
 ⛔ A NEWER DEPLOY, OR A ROLLBACK BY HAND, ENDS THE WATCH: it speaks for one container of one commit. `--only-if-deployed` makes
 eno-deploy.sh check that again under its lock.
 """
@@ -48,6 +50,7 @@ MINUTES = 3
 MIN_5XX, MIN_SHARE = 20, 0.02
 MIN_ERRORS, QUIET_ERRORS = 30, 1 / 60   # a second: a quieter hour before counts as one line a minute
 ERROR_LINE = re.compile(r'"severity":"(?:ERROR|CRITICAL)"|^\s*⨯|^(?:Uncaught )?\w*Error\b|unhandled ?rejection|uncaught ?exception', re.I)
+RUST_LINE = re.compile(r'" eno-rs=(rust|stand-in)$')   # Rust answered; or Next did, after Rust had failed
 ACCESS_LINE = re.compile(r'\[([^\]]+)\] "([^"]*)" (\d{3}) ')
 
 
@@ -107,8 +110,8 @@ def tail_since(path, since):
 
 
 def requests(since, until):
-    """{all: [times], bad: [times of 5xx], paths: Counter} or None when the main log cannot be read."""
-    every, bad, paths = [], [], collections.Counter()
+    """{all: [times], bad: [times of 5xx], paths: Counter, rust: the same of what was sent to Rust} or None when the main log cannot be read."""
+    next_, rust = ({"all": [], "bad": [], "paths": collections.Counter()} for _ in range(2))
     for i, path in enumerate(ACCESS_LOGS):
         try:
             lines, short = tail_since(path, since)
@@ -123,13 +126,18 @@ def requests(since, until):
             t = m and nginx_time(m.group(1))
             if not t or not since <= t <= until:
                 continue
-            every.append(t)
-            if m.group(3)[0] == "5":
-                bad.append(t)
-                # The area only (/api/listings, /c): a full address can carry an id or what a person typed.
-                part = (m.group(2).split(" ") + ["", ""])[1].split("?")[0].split("/")
-                paths["/" + "/".join(part[1:3] if part[1:2] == ["api"] else part[1:2])] += 1
-    return {"all": every, "bad": bad, "paths": paths}
+            by = RUST_LINE.search(line)
+            stand_in = by and by.group(1) == "stand-in"
+            fault = m.group(3)[0] == "5"
+            # A stand-in is a fault of Rust's and an answer of Next's.
+            for who, failed in ([(rust, fault or stand_in)] if by else []) + ([(next_, fault)] if stand_in or not by else []):
+                who["all"].append(t)
+                if failed:
+                    who["bad"].append(t)
+                    # The area only (/api/listings, /c): a full address can carry an id or what a person typed.
+                    part = (m.group(2).split(" ") + ["", ""])[1].split("?")[0].split("/")
+                    who["paths"]["/" + "/".join(part[1:3] if part[1:2] == ["api"] else part[1:2])] += 1
+    return {**next_, "rust": rust}
 
 
 def error_lines(since, until):
@@ -204,7 +212,8 @@ def baseline():
     req, err = requests(since, now), error_lines(since, now)
     base = {"healthy": healthy(), "restarting": bool(c and c["restarts"] and started and now - started < BASE_S),
             "seconds": max(1, now - since), "total": len(req["all"]) if req else None, "bad": len(req["bad"]) if req else 0,
-            "errors": len(err["times"]) if err else None}
+            "errors": len(err["times"]) if err else None,
+            "rust": {"total": len(req["rust"]["all"]), "bad": len(req["rust"]["bad"])} if req else None}
     os.makedirs(os.path.dirname(BASELINE), exist_ok=True)
     with open(BASELINE + ".new", "w", encoding="utf-8") as f:
         json.dump(base, f)
@@ -290,6 +299,24 @@ def older_kept():
     return prev.strip() != now.strip() if a == 0 and b == 0 else None
 
 
+def rust_fault(base, req, start, now):
+    """What is wrong with the Rust service, or None."""
+    before = base.get("rust") if base else None
+    for since in (start, now - RECENT_S):
+        total, bad = sum(t >= since for t in req["all"]), [t for t in req["bad"] if t >= since]
+        if too_many_5xx(before, total, bad):
+            worst = ", ".join(f"{p} ({n})" for p, n in req["paths"].most_common(3))
+            return f"{len(bad)} of {total} requests to the Rust service failed ({100 * len(bad) / total:.1f} %). Next answered in its place where it could. Most: {worst}."
+    return None
+
+
+def tell_rust_fault(name, what):
+    alert(f"{name}: the Rust service has a problem", [
+        "The Rust service fails. The new version of the site was not rolled back for it, and is still being watched.", "", f"  {what}", "",
+        "What to do: paste this to Claude:",
+        "  The Rust service on the eno.vn server fails. Send it back to Next (infra/vn-node/rs/eno-route.sh all-off), then find out why (docker logs eno-rs-a and eno-rs-b)."])
+
+
 def regression(first, base, start, now, state):
     """(kind, what happened) or None."""
     state["sick"] = 0 if healthy() else state["sick"] + 1
@@ -309,6 +336,7 @@ def regression(first, base, start, now, state):
     if err is None:
         state["blind"]["the app's log"] += 1
     recent = now - RECENT_S
+    state["rust"] = req and rust_fault(base, req["rust"], start, now)
     if req:
         for since in (start, recent):
             total, bad = sum(t >= since for t in req["all"]), [t for t in req["bad"] if t >= since]
@@ -339,7 +367,8 @@ def roll_back(sha):
 def watch(a):
     start = time.time()
     base, first = load_baseline(start), container()
-    state = {"sick": 0, "down": 0, "sample": "", "blind": collections.Counter()}
+    name, rust_told = f"eno.vn deploy {a.sha[:9]}", False
+    state = {"sick": 0, "rust": None, "down": 0, "sample": "", "blind": collections.Counter()}
     looks, found = 0, None
     print(f"deploy-watch: {a.sha[:9]} for {a.seconds / 60:.0f} min, automatic rollback {'ON' if read(SETTING) == 'on' else 'off'}", flush=True)
     while time.time() - start < a.seconds:
@@ -351,7 +380,10 @@ def watch(a):
             return 0
         if found:
             break
-    name = f"eno.vn deploy {a.sha[:9]}"
+        if state["rust"] and not rust_told:
+            rust_told = True
+            print(f"deploy-watch: RUST: {state['rust']}", flush=True)
+            tell_rust_fault(name, state["rust"])
     if not found:
         blind = [what for what, n in state["blind"].items() if n * 2 > looks]
         if blind:
@@ -374,6 +406,8 @@ def watch(a):
     jw = job_watch() if state["sample"] else None
     if jw:
         lines.append(f"  The server said: {jw.redact(state['sample'])}")
+    if state["rust"]:
+        lines.append(f"  The Rust service fails as well: {state['rust']}")
     lines.append("")
     if against:
         subject = f"{name}: problem, NOT rolled back"

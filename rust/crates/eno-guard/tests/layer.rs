@@ -100,7 +100,7 @@ async fn security_headers_win_over_the_routes_own_and_vary_adds_up() {
     assert_eq!(headers["x-frame-options"], "SAMEORIGIN");
     assert_eq!(headers["access-control-allow-origin"], "https://localhost");
     let vary: Vec<_> = headers.get_all("vary").iter().collect();
-    assert_eq!(vary, ["accept", "Origin"]);
+    assert_eq!(vary, ["Origin", "accept"]);
     for name in [
         "strict-transport-security",
         "x-content-type-options",

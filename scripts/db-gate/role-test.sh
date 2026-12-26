@@ -20,7 +20,7 @@ role --check
 planted() {
   psql_quick "$DB" -c "$1"
   if out="$(${CHECK:-role} --check 2>&1)"; then fail "not noticed: $1"; fi
-  echo "ok  $(sed -n 2p <<< "$out" | xargs -0 printf '%s' | cut -c1-90)   ← $1"
+  echo "ok  $(sed -n 3p <<< "$out" | xargs -0 printf '%s' | cut -c1-90)   ← $1"
   psql_quick "$DB" -c "$2"
 }
 planted 'grant select on "Profile" to eno_rust' 'revoke select on "Profile" from eno_rust'
@@ -65,16 +65,98 @@ bench --apply
 role --apply
 bench --check
 
-# Production's own login is no superuser: it owns the tables and may create roles, and that has to be enough.
+# From here on as an owner of the tables who is no superuser.
 psql_quick "$DB" -c 'drop owned by eno_rust' -c 'drop role eno_rust' -c 'create role gate_admin login createrole createdb bypassrls' -c "alter database $DB owner to gate_admin"
 psql_gate "$DB" -At <<'SQL' >/dev/null
 select format('alter table %s owner to gate_admin', oid::regclass) from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r', 'v', 'm') \gexec
 select format('alter function %s owner to gate_admin', p.oid::regprocedure) from pg_proc p where pronamespace = 'public'::regnamespace
    and prorettype <> 'event_trigger'::regtype and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') \gexec
 SQL
-DIRECT_URL="$(gate_url "$DB" gate_admin)"
-ENO_RUST_PASSWORD="$(od -An -tx1 -N24 /dev/urandom | tr -d ' \n')" role --apply
-role --check
+unset DIRECT_URL
+OWNER="$GATE_HOME/owner"; TYPED="$GATE_HOME/typed"
+install -m 600 /dev/null "$OWNER"; install -m 600 /dev/null "$TYPED"
+gate_url "$DB" gate_admin > "$OWNER"
+random() { od -An -tx1 -N24 /dev/urandom | tr -d ' \n'; }
+random > "$TYPED"
+role() { bun "$REPO/scripts/db-gate/role.mjs" --owner-file "$OWNER" "$@"; }
+# Is this the password the server knows?
+known() {
+  STORED="$(psql_quick postgres -Atc "select rolpassword from pg_authid where rolname = 'eno_rust'")" bun -e '
+    const { createHash, createHmac, pbkdf2Sync } = require("node:crypto")
+    const [, rounds, salt, stored] = process.env.STORED.match(/^SCRAM-SHA-256\$(\d+):([^$]+)\$([^:]+):/)
+    const key = pbkdf2Sync((await Bun.stdin.text()).trim(), Buffer.from(salt, "base64"), Number(rounds), 32, "sha256")
+    process.exit(createHash("sha256").update(createHmac("sha256", key).update("Client Key").digest()).digest("base64") === stored ? 0 : 1)'
+}
+holds() { psql_quick "$DB" -Atc "select (select count(*) from pg_roles where rolname = 'eno_rust') + (select count(*) from pg_policies where policyname like 'eno\_rust\_%' and policyname not like 'eno\_rust\_bench%')"; }
+says() { local want="$1" out; shift; if out="$("$@" 2>&1)"; then fail "accepted: $*"; fi; grep -qF -- "$want" <<< "$out" || fail "refused without saying '$want': $out"; }
 
-psql_quick postgres -c "drop database $DB" -c 'drop role eno_rust' -c 'drop role gate_admin'
+chmod 640 "$TYPED"; says 'chmod 600' role --apply --password-file "$TYPED"; chmod 600 "$TYPED"
+chmod 644 "$OWNER"; says 'chmod 600' role --check; chmod 600 "$OWNER"
+for wrong in postgres:hunter2@nowhere postgres://admin:1/hunter2@nowhere/x hunter2; do
+  install -m 600 /dev/null "$GATE_HOME/wrong"; echo "$wrong" > "$GATE_HOME/wrong"
+  if out="$(bun "$REPO/scripts/db-gate/role.mjs" --check --owner-file "$GATE_HOME/wrong" 2>&1)"; then fail "accepted $wrong"; fi
+  [ "$out" = "the owner's login is not an address postgres://user:password@host:port/database" ] || fail "said about $wrong: $out"
+done
+says usage bun "$REPO/scripts/db-gate/role.mjs" --check </dev/null
+says usage role --undo --aply
+says 'needs a terminal' env ENO_RUST_PASSWORD="$(random)" bun "$REPO/scripts/db-gate/role.mjs" --owner-file "$OWNER" --apply --ask-password </dev/null
+
+role --apply --password-file "$TYPED"
+role --check
+known < "$TYPED" || fail 'not the password of the file'
+
+# A change: another list, and back.
+sed -e 's/"found", "fetchedAt"\]/"found"]/' -e '/^update = /d' "$REPO/scripts/db-gate/grants.toml" > "$GATE_HOME/less.toml"
+role --apply --grants "$GATE_HOME/less.toml"
+if role --check >/dev/null 2>&1; then fail 'the change was not noticed'; fi
+role --apply
+role --check
+known < "$TYPED" || fail 'a change of rights changed the password'
+
+# The undo: nothing by halves, not under a running service, everything it gave, and nobody else's.
+role --undo --print | grep -q '^DROP ROLE "eno_rust";$' || fail 'undo --print'
+[ "$(holds)" = 4 ] || fail "undo --print changed something: $(holds)"
+psql "$(gate_url "$DB" eno_rust)" -Xqc 'select pg_sleep(20)' >/dev/null 2>&1 & sleeper=$!
+for _ in $(seq 50); do [ "$(psql_quick postgres -Atc "select count(*) from pg_stat_activity where usename = 'eno_rust'")" = 1 ] && break; sleep 0.1; done
+says 'open connection' role --undo
+psql_quick postgres -Atc "select pg_terminate_backend(pid) from pg_stat_activity where usename = 'eno_rust'" >/dev/null; wait "$sleeper" || true
+psql_quick "$DB" -c 'create table auth.gate_x (a int)' -c 'create policy x on auth.gate_x to eno_rust'
+says 'policy x on table auth.gate_x' role --undo
+[ "$(holds)" = 4 ] || fail "a refused undo changed something: $(holds)"
+psql_quick "$DB" -c 'drop table auth.gate_x'
+role --undo
+[ "$(holds)" = 0 ] || fail 'the undo left something'
+role --undo | grep -q 'nothing to undo' || fail 'a second undo'
+DIRECT_URL="$(gate_url "$DB")" bun "$REPO/scripts/db-gate/role.mjs" --grants "$TABLES" --check
+
+# Typed on a terminal: the owner's login, then the password twice. Nothing of it is shown.
+random > "$TYPED"
+python3 - "$OWNER" "$TYPED" bun "$REPO/scripts/db-gate/role.mjs" --apply <<'PY' || fail 'typing the secrets'
+import os, pty, sys
+owner, secret = (open(f).read().strip() for f in sys.argv[1:3])
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(sys.argv[3], sys.argv[3:])
+said, answers = b"", [(b"(not shown): ", owner), (b"(not shown): ", secret + "x\x7f"), (b"again: ", secret)]
+while True:
+    try:
+        new = os.read(fd, 4096)
+    except OSError:
+        new = b""
+    if not new:
+        break
+    said += new
+    if answers and said.endswith(answers[0][0]):
+        os.write(fd, answers.pop(0)[1].encode() + b"\r")
+code = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+shown = owner.encode() in said or secret.encode() in said
+if code or shown or answers:
+    sys.exit(f"exit {code}, shown {shown}, {len(answers)} not asked: {said if not shown else ''}")
+PY
+known < "$TYPED" || fail 'not the password that was typed'
+role --check
+role --undo
+
+rm -f "$OWNER" "$TYPED" "$GATE_HOME/wrong"
+psql_quick postgres -c "drop database $DB" -c 'drop role gate_admin'
 echo 'role-test: done'

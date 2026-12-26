@@ -4,7 +4,8 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, wri
 import http from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, matchesGlob } from 'node:path'
+import { anyGroupOn } from './ci'
 import { compare, type Answer, type Rules } from './lib/compare'
 import { limitDrift, namedInRust, takePageLists } from './lib/content'
 import { baseEnv, OUT, ROOT } from './lib/env'
@@ -12,6 +13,7 @@ import { parseJson, show } from './lib/json'
 import { withRegex } from './lib/next-rules'
 import { isLive, refusal } from './lib/safety'
 import { edgeExemptions, limitSites, parseText, type LimitSite } from './lib/source'
+import { fingerprint, rustPaths } from './lib/sources'
 import { startUpstream } from './lib/upstream'
 import { checkFile, Refused, runFile, type CaseFile } from './run'
 
@@ -40,6 +42,11 @@ describe('the committed contract', () => {
     ['guard.json', '"access-control-max-age": "86400"', '"access-control-max-age": "3600"'],
     ['http.json', '"value":"www.eno.vn"', '"value":"ww.eno.vn"'],
     ['errors.json', 'payload_too_large', 'payload_large'],
+    ['rate-limits.json', '"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":20', '"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":21'],
+    ['documents.json', '"status":200', '"status":201'],
+    ['geo.json', 'Bến Thành', 'Ben Thành'],
+    ['geo-cases.json', '"radiusM', '"radiusKm'],
+    ['sources.json', /("src\/lib\/geo-boundary\.ts": ?")\w+/g, '$1changed'],
   ])('--check fails on a changed rule and names the file: %s', (file, from, to) => {
     const r = checkWith(file, from, to)
     expect(r.status).toBe(1)
@@ -47,9 +54,70 @@ describe('the committed contract', () => {
     expect(r.stderr).toContain(file)
   }, 60_000)
 
+  it('says which Rust files follow a changed library file', () => {
+    const r = checkWith('sources.json', /("src\/lib\/geo-boundary\.ts": ?")\w+/g, '$1changed')
+    expect(r.stderr).toContain('src/lib/geo-boundary.ts changed: rust/crates/eno-geo/src/boundaries.rs, rust/crates/eno-geo/src/ward_areas.rs, rust/crates/eno-geo/src/boundary.rs must do the same')
+  }, 60_000)
+
+  it('is checked on every push, whatever file changed: no path filter names all it is made from', () => {
+    const ci = readFileSync(`${ROOT}/.github/workflows/ci.yml`, 'utf8')
+    expect(ci).toMatch(/^on:\n  push:\n    branches: \[main\]\n  pull_request:\n    branches: \[main\]\n\n/m)
+    expect(ci).toMatch(/^        run: bun scripts\/contract\/ci\.ts$/m)
+    // Or this test would not run when somebody takes that step out.
+    expect(readFileSync(`${ROOT}/.github/workflows/rust.yml`, 'utf8')).toMatch(/^      - '\.github\/workflows\/ci\.yml'$[^]*^      - run: bun scripts\/contract\/export\.ts --check$/m)
+  })
+
+  it('rust.yml runs for every file the contract is taken from', () => {
+    const yml = readFileSync(`${ROOT}/.github/workflows/rust.yml`, 'utf8')
+    const filter = yml.slice(yml.indexOf('paths: &paths'), yml.indexOf('pull_request:')).match(/(?<=^ +- ')[^']+/gm)!
+    // As GitHub reads it: the last pattern that fits decides.
+    const runs = (file: string) => filter.reduce((on, p) => (matchesGlob(file, p.replace(/^!/, '')) ? !p.startsWith('!') : on), false)
+    const sources = JSON.parse(readFileSync(`${ROOT}/rust/contract/sources.json`, 'utf8')) as Record<string, { files: Record<string, string> }>
+    const files = [...new Set(Object.values(sources).flatMap((s) => Object.keys(s.files))), 'src/data/vn-units.json']
+    expect(files.length).toBeGreaterThan(20)
+    expect(files.filter((f) => !runs(f))).toEqual([])
+    expect(runs('src/lib/guides/content.ts') || runs('docs/x.md')).toBe(false)
+  })
+
+  it('in ci.yml a difference is a warning while no group is on, and an error from the first one', () => {
+    checkWith('sources.json', /("src\/lib\/geo-boundary\.ts": ?")\w+/g, '$1changed')
+    const routes = readFileSync(`${ROOT}/rust/routes.toml`, 'utf8').replace(/^on = true$/gm, 'on = false')
+    const ci = (toml: string) => {
+      writeFileSync(join(tmp, 'routes.toml'), toml)
+      const r = script('ci.ts', `--dir=${tmp}`, `--routes=${join(tmp, 'routes.toml')}`)
+      return { status: r.status, note: r.stdout.split('\n').filter((l) => l.startsWith('::')) }
+    }
+    const off = ci(routes)
+    expect(off.status).toBe(0)
+    expect(off.note).toHaveLength(1)
+    expect(off.note[0]).toMatch(/^::warning .*Run: bun scripts\/contract\/export\.ts%0A.*geo-boundary\.ts changed: .*TypeScript upgrade/)
+    const on = ci(routes.replace(/on = false(?![^]*on = false)/, 'on = true'))
+    expect(on.status).toBe(1)
+    expect(on.note).toHaveLength(1)
+    expect(on.note[0]).toMatch(/^::error .*Run: bun scripts\/contract\/export\.ts%0A/)
+  }, 60_000)
+
+  it('takes a group for off only if the file says so', () => {
+    expect(anyGroupOn('[[group]]\non = false\n[[group]]\non = false\n')).toBe(false)
+    for (const toml of ['[[group]]\non = false\n[[group]]\non=true # why\n', '[[group]]\nname = "x"\n', '', '[[group']) expect(anyGroupOn(toml), toml).toBe(true)
+  })
+
+  it('refuses a routes.toml whose paths it cannot read, instead of leaving them out', () => {
+    expect(rustPaths('[[group]]\npaths = ["/api/a", "/api/b"]\n')).toEqual(['/api/a', '/api/b'])
+    expect(() => rustPaths('[[group]]\npaths = [\n  "/api/a",\n]\n')).toThrow('on one line')
+  })
+
+  it('a fingerprint sees a new query parameter and changed places, not a comment', () => {
+    const route = 'const q = p.get("q")\nawait a(q)\nawait b(q)'
+    const print = (text: string) => fingerprint(parseText(text))
+    expect(print(`// why\n${route.replaceAll('\n', '\n\n')}`)).toBe(print(route))
+    expect(print(`${route}\nconst z = p.get("z")`)).not.toBe(print(route))
+    expect(print('const q = p.get("q")\nawait b(q)\nawait a(q)')).not.toBe(print(route))
+  })
+
   it.each([
     ['content-lists.json', /"pageLists": ?\[\s*\[\s*"/, '$&a-page-that-is-gone","'],
-    ['rate-limits.json', '"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":20', '"bucket":"geocode-search","key":"rateKeyForIp(clientIp(req))","limit":21'],
+    ['rate-limits.json', '"bucket":"track-view","key":"clientIp(req)","limit":240', '"bucket":"track-view","key":"clientIp(req)","limit":241'],
   ])('--check names a change of content, or of a limit Rust does not have, and passes; --strict does not: %s', (file, from, to) => {
     const plain = checkWith(file, from, to)
     expect(plain.stdout + plain.stderr).toContain(file)
@@ -180,6 +248,28 @@ describe('one difference, one line', () => {
     expect(diff(at('2026-12-25T00:00:00Z'), at('2026-12-25T00:00:01.5Z'), { allow })).toEqual([])
     expect(diff(at('2026-12-25T00:00:00Z'), at('yesterday'), { allow })).toHaveLength(1)
     expect(diff(answer('{"rows":[],"at":"2026-12-25T00:00:00Z"}'), answer('{"rows":[],"at":"2026-12-25T00:00:01Z"}'), { allow })).toHaveLength(1)
+  })
+})
+
+describe('the short life in browsers', () => {
+  const next = 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800', short = 'public, max-age=60, s-maxage=86400'
+  const answer = (life: string, edge?: string): Answer => ({ status: 200, headers: [['cache-control', life], ...(edge ? [['cloudflare-cdn-cache-control', edge] as [string, string]] : [])], body: Buffer.from('') })
+  const rules = { ...RULES, allow: [{ at: 'header:cache-control', as: 'short-browser-life' as const, why: 'test' }] }
+
+  it('is allowed by name, with what Next says in the edge\'s own header', () => {
+    expect(compare(answer(next), answer(short, next), rules)).toEqual([])
+    expect(compare(answer(next), answer(next), rules)).toEqual([])
+    expect(compare(answer(next), answer(short, next), RULES)).toHaveLength(2)
+  })
+
+  it.each([
+    ['without the edge header', short, undefined],
+    ['with another life at the edge', short, 'public, max-age=3600, s-maxage=86400'],
+    ['with another s-maxage', 'public, max-age=60, s-maxage=86401', next],
+    ['with a longer life', 'public, max-age=61, s-maxage=86400', next],
+    ['with the edge header and nothing shortened', next, next],
+  ])('is a difference %s', (_name, life, edge) => {
+    expect(compare(answer(next), answer(life, edge), rules)).not.toEqual([])
   })
 })
 

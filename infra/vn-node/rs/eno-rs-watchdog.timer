@@ -1,0 +1,8 @@
+[Unit]
+Description=eno · look at the Rust service every minute
+[Timer]
+OnCalendar=*-*-* *:*:20
+AccuracySec=5s
+Persistent=false
+[Install]
+WantedBy=timers.target

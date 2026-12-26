@@ -92,7 +92,7 @@ async fn nothing_outside_the_list_can_be_read_or_written() {
     assert_eq!(ruled, ["compliance_audit"]);
     let mut db = login().await;
     let (mut refused, mut allowed) = (0, 0);
-    assert!(all.len() > 100 && listed.len() == 6);
+    assert!(all.len() > 100 && listed.len() == 7);
     for ((schema, name), columns) in &all {
         let target = format!(r#""{schema}"."{name}""#);
         let grants = (schema == "public").then(|| listed.get(name)).flatten();

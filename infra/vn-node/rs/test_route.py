@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """eno-route.sh against a real nginx with this repo's eno.conf, in front of stub servers on ports 4xxxx.
 
-  python3 -B infra/vn-node/rs/test_route.py      needs nginx and curl on the PATH; touches nothing outside a temporary folder
+  python3 -B infra/vn-node/rs/test_route.py      needs nginx (or its path in ENO_TEST_NGINX) and curl; touches nothing outside a temporary folder
 """
+import fcntl
+import importlib.util
 import json
 import os
 import re
@@ -26,12 +28,14 @@ PORTS = {"3001": "43001", "3003": "43003", "3013": "43013", "3011": "43011", "80
 ENTRY = 48181
 NEXT_GEOCODE = '"/api/geocode/{what}", "/api/geocode/search", "/api/geocode/suggest"'
 INCLUDE = "    include /etc/nginx/snippets/eno-rs-route.conf;\n"
+INCLUDE_LOCATION = "  include /etc/nginx/snippets/eno-rs-location.conf;\n"
+NGINX = os.environ.get("ENO_TEST_NGINX") or shutil.which("nginx")
 
 ROUTES = """
 [[group]]
 name = "demo"
 owner = "test"
-on = false
+on = true
 methods = ["GET", "HEAD", "OPTIONS"]
 paths = ["/api/demo", "/api/demo/{id}/x", "/.well-known/demo"]
 probe = "/api/demo?probe=1"
@@ -39,17 +43,26 @@ probe = "/api/demo?probe=1"
 [[group]]
 name = "demo-write"
 owner = "test"
-on = false
+on = true
 methods = ["POST", "DELETE"]
 paths = ["/api/demo", "/api/hang"]
 
 [[group]]
 name = "hang"
 owner = "test"
-on = false
+on = true
 methods = ["GET"]
 paths = ["/api/hang"]
 probe = "/api/hang?fine"
+
+[[group]]
+name = "picky"
+owner = "test"
+on = true
+methods = ["GET"]
+paths = ["/api/picky"]
+probe = "/api/picky"
+probe_has = 'x-count: [1-9]|"good": *true|\\$\\(touch [a-z]+\\) \\*'
 """
 
 # Next or Rust: the same answer but for `x-stub`. Every request is written down as it arrived.
@@ -68,21 +81,30 @@ class H(socketserver.StreamRequestHandler):
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
         if method == "PROBE":
             # As axum does for a path it has.
-            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD"}.get(path)
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD"}.get(path)
             if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
             if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
             if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
             else: self.wfile.write(("HTTP/1.1 405 Method Not Allowed\r\nallow: %s\r\ncontent-length: 0\r\n\r\n" % allow).encode())
             return
         while path.endswith("?slow") and os.path.exists(log + ".hold"): time.sleep(0.02)
+        # The two apps in trouble, one kind at a time: a status, or silence (after the headers with `late`).
+        trouble = open(log + "." + name + ".trouble").read() if os.path.exists(log + "." + name + ".trouble") else ""
+        if trouble == "silent" or (trouble == "silent reads" and method in ("GET", "HEAD")): time.sleep(60); return
         api = path.startswith("/api")
         status = "200 OK"
         if headers.get("origin", "https://eno.vn") != "https://eno.vn" or (api and headers.get("x-eno-edge") != "''' + SECRET + r'''"): status = "403 Forbidden"
         elif path == "/api/hang" and name != "next": return
         elif os.path.exists(log + "." + name + ".404"): status = "404 Not Found"
-        out = b"" if method == "HEAD" else name.encode()
+        if trouble[:1].isdigit() and status == "200 OK": status = trouble + " Trouble"
+        text = name
+        if path == "/api/picky" and "x-real-ip" in headers and os.path.exists(log + "." + name + ".picky-nginx"): text = open(log + "." + name + ".picky-nginx").read()
+        elif path == "/api/picky" and os.path.exists(log + "." + name + ".picky"): text = open(log + "." + name + ".picky").read()
+        extra = text.partition("|")[0] + "\\r\\n" if "|" in text else ""
+        text = text.partition("|")[2] if "|" in text else text
+        out = b"" if method == "HEAD" else text.encode()
         self.wfile.write(("HTTP/1.1 %s\r\nx-stub: %s\r\ncontent-type: text/html\r\ncontent-security-policy: %s\r\nset-cookie: a=1\r\nset-cookie: b=2\r\n"
-            "x-nextjs-cache: HIT\r\ncache-control: public, max-age=5\r\ncontent-length: %d\r\nconnection: close\r\n\r\n" % (status, name, "x" * 20000, len(name))).encode() + out)
+            "x-nextjs-cache: HIT\r\ncache-control: public, max-age=5\r\n%scontent-length: %d\r\nconnection: close\r\n\r\n" % (status, name, "x" * 20000, extra, len(text))).encode() + out)
 class S(socketserver.ThreadingTCPServer):
     allow_reuse_address = True; daemon_threads = True
 S(("127.0.0.1", port), H).serve_forever()
@@ -94,10 +116,18 @@ while [ $# -gt 0 ]; do [ "$1" = --data ] && echo "$2" >> {dir}/purges; shift; do
 grep -q 'Bearer test-token' || exit 9
 if [ -e {dir}/purge-fails ]; then echo '{{"success": false}}'; else rm -f {dir}/edge/*; echo '{{"success": true}}'; fi
 """
+# Stopping the containers: the stub servers in their place.
+DOCKER = """#!/bin/bash
+echo "$*" >> {dir}/docker
+[ ! -e {dir}/docker-fails ] || exit 1
+[ "$1" = stop ] && for name in "$@"; do case $name in eno-rs-*) kill -9 "$(cat {dir}/rust-${{name#eno-rs-}}.pid)";; esac; done
+"""
 FLOCK = """#!/usr/bin/env perl
 use Fcntl ':flock';
-open(my $fd, '>&=', $ARGV[1]) or exit 1;
-exit(flock($fd, LOCK_EX | LOCK_NB) ? 0 : 1);
+my ($how, $end) = (LOCK_EX, 1e12);
+while (($_ = shift) =~ /^-(.)/) { if ($1 eq 'n') { $end = 0 } elsif ($1 eq 's') { $how = LOCK_SH } elsif ($1 eq 'u') { $how = LOCK_UN } elsif ($1 eq 'w') { $end = time + shift } }
+open(my $fd, '>&=', $_) or exit 1;
+until (flock($fd, $how | LOCK_NB)) { exit 1 if time >= $end; select(undef, undef, undef, 0.05) }
 """
 
 
@@ -112,20 +142,40 @@ class Route(unittest.TestCase):
         cls.log = cls.dir / "requests"
         cls.stubs = {}
         cls.addClassCleanup(cls.clean_up)
-        for name in ("bin", "rs", "snippets", "conf.d", "sites", "state", "logs", "tmp", "edge"):
+        for name in ("bin", "rs", "snippets", "conf.d", "sites", "state", "run", "logs", "tmp", "edge"):
             (cls.dir / name).mkdir()
         (cls.dir / "stub.py").write_text(STUB)
         cls.script("bin/curl", CURL.format(curl=shutil.which("curl"), dir=cls.dir))
+        cls.script("bin/docker", DOCKER.format(dir=cls.dir))
         if not shutil.which("flock"):
             cls.script("bin/flock", FLOCK)
-        for file in ("eno-route.sh", "eno-route-map.py", "edge-curl.sh", "eno-rs-map.off.conf"):
+        for file in ("eno-route.sh", "eno-route-map.py", "edge-curl.sh", "eno-rs-map.off.conf", "eno-rs-watchdog.py"):
             (cls.dir / "rs" / file).write_text(moved((HERE / file).read_text()))
         (cls.dir / "cf-token").write_text("test-token\n")
         cls.write_nginx()
+        # A checkout: rust/contract changed in the second of three commits.
+        (cls.dir / "repo/rust/contract").mkdir(parents=True)
+        cls.git("init", "-q")
+        cls.commits = []
+        (cls.dir / "repo/rust/routes.toml").write_text(ROUTES)
+        cls.git("add", "rust/routes.toml")
+        for file in ("rust/contract/a.json", "rust/contract/b.json", "page.ts"):
+            (cls.dir / "repo" / file).write_text(file)
+            cls.git("add", file)
+            cls.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", file)
+            cls.commits.append(cls.git("rev-parse", "HEAD"))
         for name, port in (("next", 43001), ("rust-a", 43003), ("rust-b", 43013), ("supabase", 48000)):
             cls.start(name, port)
         started = subprocess.run(cls.nginx(), capture_output=True, text=True)
         assert started.returncode == 0, started.stderr
+
+    @classmethod
+    def git(cls, *args):
+        env = {"PATH": os.environ["PATH"], "HOME": str(cls.dir), "GIT_CONFIG_NOSYSTEM": "1"}
+        return subprocess.run(["git", "-C", str(cls.dir / "repo"), *args], check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+    def rust_release(self, slot, commit):
+        (self.dir / "state/state").write_text(f"active {slot} {commit} y\nprevious {'b' if slot == 'a' else 'a'} {commit} y\n")
 
     @classmethod
     def clean_up(cls):
@@ -148,7 +198,7 @@ class Route(unittest.TestCase):
 
     @classmethod
     def nginx(cls):
-        return [shutil.which("nginx"), "-p", str(cls.dir), "-c", str(cls.dir / "nginx.conf")]
+        return [NGINX, "-p", str(cls.dir), "-c", str(cls.dir / "nginx.conf")]
 
     @classmethod
     def write_nginx(cls):
@@ -165,11 +215,15 @@ class Route(unittest.TestCase):
         # What the tunnel's file and gen-cloudflare-realip.sh give together.
         (cls.dir / "snippets/eno-realip.conf").write_text("set_real_ip_from 127.0.0.1;\nreal_ip_header CF-Connecting-IP;\n")
         (cls.dir / "snippets/eno-rs-route.conf").write_text((HERE / "eno-rs-route.conf").read_text())
+        # Longer than a held visitor of these tests; the test of a silent server makes it shorter.
+        cls.location = local((HERE / "eno-rs-location.conf").read_text())
+        assert cls.location.count("proxy_read_timeout 15s;") == 1
+        cls.write_location("60s")
         site = (NGINX_DIR / "eno.conf").read_text()
         cls.plain = local(site)
-        # The two edits of README.md: the include as the last line of `location /`, in both servers that lead to Next.
-        edited, count = re.subn(r"(?ms)(^  location / \{\n    proxy_pass http://127\.0\.0\.1:3001;.*?)(^  \}\n)", lambda m: m[1] + INCLUDE + m[2], site)
-        assert count == 2, count
+        # The edit of README.md: two lines in the server eno.vn, which is the first one with this `location /`.
+        edited, count = re.subn(r"(?ms)(^  location / \{\n    proxy_pass http://127\.0\.0\.1:3001;.*?)(^  \}\n)", lambda m: INCLUDE_LOCATION + m[1] + INCLUDE + m[2], site, count=1)
+        assert count == 1 and re.findall(r"server_name ([^;]*);", edited[:edited.index(INCLUDE_LOCATION)])[-1] == "eno.vn www.eno.vn"
         cls.with_include = local(edited)
         (cls.dir / "sites/eno.conf").write_text(cls.with_include)
         (cls.dir / "conf.d/eno-header-buffers.conf").write_text((NGINX_DIR / "eno-header-buffers.conf").read_text())
@@ -182,8 +236,13 @@ class Route(unittest.TestCase):
         cls.map.write_text(cls.off_map)
 
     @classmethod
+    def write_location(cls, limit):
+        (cls.dir / "snippets/eno-rs-location.conf").write_text(cls.location.replace("read_timeout 15s", f"read_timeout {limit}"))
+
+    @classmethod
     def start(cls, name, port):
         cls.stubs[name] = subprocess.Popen([sys.executable, str(cls.dir / "stub.py"), name, str(port), str(cls.log)])
+        (cls.dir / f"{name}.pid").write_text(str(cls.stubs[name].pid))
         for _ in range(100):
             try:
                 socket.create_connection(("127.0.0.1", port), timeout=1).close()
@@ -200,9 +259,12 @@ class Route(unittest.TestCase):
     def setUp(self):
         (self.dir / "routes.toml").write_text(ROUTES)
         (self.dir / "eno-rs.env").write_text(f"OTHER=1\nEDGE_SECRET={SECRET}\n")
-        (self.dir / "state/state").write_text("active a x y\nprevious b x y\n")
-        for extra in ("purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404", "requests.rust-a.read-only", "requests.rust-b.no-x",
-                      "requests.hold", "state/edge-purge-owed", "state/nginx-workers-old", "edge/answer"):
+        self.rust_release("a", self.commits[1])
+        (self.dir / "deployed").write_text(self.commits[2] + "\n")
+        for name in ("map-still-loaded", "edge-purge-owed", "nginx-workers-old"):
+            (self.dir / "run" / name).unlink(missing_ok=True)
+        for extra in ("docker", "docker-fails", "purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404", "requests.rust-a.read-only", "requests.rust-b.no-x",
+                      "requests.hold", "requests.rust-a.trouble", "requests.rust-b.trouble", "requests.next.trouble", "requests.rust-a.picky", "requests.rust-b.picky", "requests.next.picky", "requests.rust-a.picky-nginx", "slow-nginx", "state/edge-purge-owed", "state/nginx-workers-old", "edge/answer"):
             (self.dir / extra).unlink(missing_ok=True)
         self.load(self.off_map)
         self.log.write_text("")
@@ -225,11 +287,16 @@ class Route(unittest.TestCase):
 
     def run_script(self, *args, **env):
         path = f"{self.dir}/bin:{env.pop('PATH', os.environ['PATH'])}"
-        return subprocess.run(["bash", str(self.dir / "rs/eno-route.sh"), *args], capture_output=True, text=True, env={
-            "PATH": path, "ENO_ROUTES": str(self.dir / "routes.toml"), "ENO_ROUTE_MAP": str(self.map), "ENO_RS_STATE_DIR": str(self.dir / "state"),
+        return subprocess.run(["bash", str(self.dir / "rs/eno-route.sh"), *args], capture_output=True, text=True, env=self.script_env(PATH=path, **env))
+
+    def script_env(self, **env):
+        return {
+            "HOME": str(self.dir), "GIT_CONFIG_NOSYSTEM": "1", "ENO_ROUTE_REPO": str(self.dir / "repo"), "ENO_DEPLOYED": str(self.dir / "deployed"),
+            "ENO_ROUTE_RUN_DIR": str(self.dir / "run"),
+            "ENO_ROUTES": str(self.dir / "routes.toml"), "ENO_ROUTE_MAP": str(self.map), "ENO_RS_STATE_DIR": str(self.dir / "state"),
             "ENO_DEPLOY_LOCK": str(self.dir / "lock"), "ENO_ROUTE_THROUGH": f"http://127.0.0.1:{ENTRY}", "CF_TOKEN_FILE": str(self.dir / "cf-token"),
             "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env"), "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_ROUTE_PURGE_WAIT": "0",
-            "ENO_ROUTE_NGINX_PID": str(self.dir / "nginx.pid"), **env})
+            "ENO_ROUTE_NGINX_PID": str(self.dir / "nginx.pid"), **env}
 
     def switch(self, *args, code=0, **env):
         result = self.run_script(*args, **env)
@@ -237,9 +304,9 @@ class Route(unittest.TestCase):
         self.assertNotIn(SECRET, result.stdout + result.stderr)
         return result.stdout + result.stderr
 
-    def ask(self, method, path, host="eno.vn", body=None, **headers):
+    def ask(self, method, path, host="eno.vn", body=None, timeout=60, **headers):
         """Status, headers in order, body. The path goes out as it is written."""
-        c = HTTPConnection("127.0.0.1", ENTRY, timeout=60)
+        c = HTTPConnection("127.0.0.1", ENTRY, timeout=timeout)
         c.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
         sent = {"Host": host, "x-eno-edge": SECRET, "CF-Ray": "a6f2ee7e9a945167-HKG", "CF-Connecting-IP": "203.0.113.7", **headers}
         if body is not None:
@@ -413,7 +480,7 @@ class Route(unittest.TestCase):
         self.assertIn("already on", self.switch("on", "demo", code=1))
         self.switch("on", "demo-write")
         self.assertEqual(self.on(), "demo,demo-write")
-        self.assertRegex(self.switch("status"), r"demo +here on +routes.toml off")
+        self.assertRegex(self.switch("status"), r"demo +here on +routes.toml on")
         self.assertIn("answered by Next", self.switch("off", "demo"))
         self.assertEqual((self.on(), self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), ("demo-write", "next", "rust-a"))
         self.assertIn("is not on", self.switch("off", "demo", code=1))
@@ -604,7 +671,7 @@ class Route(unittest.TestCase):
         self.switch("on", "demo")
         # The group has another name now.
         (self.dir / "routes.toml").write_text(ROUTES.replace('name = "demo"', 'name = "other"'))
-        self.assertIn("cannot say how to prove it", self.switch("off", "demo"))
+        self.assertIn("demo is answered by Next", self.switch("off", "demo"))
         self.assertEqual((self.on(), self.who("GET", "/api/demo")), ("", "next"))
         self.assertEqual(self.purges()[-1], ["eno.vn/.well-known/demo", "eno.vn/api/demo"])
 
@@ -636,7 +703,7 @@ class Route(unittest.TestCase):
             # nginx took the signal, but Next is not seen: not a success.
             self.assertIn("was not seen to answer", self.switch("all-off", code=1, ENO_ROUTE_THROUGH="http://127.0.0.1:9"))
             (self.dir / "conf.d/zz.conf").write_text("no_such_directive on;\n")
-            self.assertIn("has NOT loaded it", self.switch("all-off", code=1))
+            self.assertIn("nothing was on, so nothing changes for visitors", self.switch("all-off", code=1))
             self.assertEqual(self.map.read_text(), self.off_map)
         finally:
             (self.dir / "bin/python3").unlink()
@@ -654,36 +721,701 @@ class Route(unittest.TestCase):
         (self.dir / "requests.rust-a.read-only").touch()
         self.assertIn("slot a cannot take over", self.switch("slot", "a", code=1))
         self.assertEqual(self.map.read_text(), good)
-        (self.dir / "requests.rust-a.404").touch()
         (self.dir / "requests.rust-a.read-only").unlink()
-        self.assertIn("demo is not answered by slot a", self.switch("slot", "a", code=1))
+        self.assertIn("demo,demo-write is not answered by slot a", self.switch("slot", "a", code=1, ENO_ROUTE_THROUGH="http://127.0.0.1:9"))
         self.assertEqual(self.map.read_text(), good)
         self.settles("rust-b", "GET", "/api/demo")
         # The traffic has moved: the caller must not stop the slot because of the edge.
-        (self.dir / "requests.rust-a.404").unlink()
         (self.dir / "purge-fails").touch()
         self.assertIn("eno-route.sh purge", self.switch("slot", "a", code=3))
         self.assertIn("port=43003", self.map.read_text())
 
+    def test_a_rollback_does_not_need_healthy_routes(self):
+        """What eno-rs-deploy.sh --rollback calls, while an outside service or the database is away; without python3 and routes.toml."""
+        for group in ("demo", "demo-write", "picky"):
+            (self.dir / "requests.rust-a.picky").write_text('{"good": true}')
+            self.switch("on", group)
+        (self.dir / "routes.toml").unlink()
+        self.script("bin/python3", "#!/bin/sh\nexit 1\n")
+        self.addCleanup((self.dir / "bin/python3").unlink)
+        self.with_limit("2s")
+        slot, port = {"b": "a", "a": "b"}, {"a": "43003", "b": "43013"}
+        now = "a"
+        for what in ("502", "429", "503", "500", "404", "silent reads"):   # 503: as the routes that need the database answer without it
+            with self.subTest(what):
+                now = slot[now]
+                self.trouble(f"rust-{now}", what)
+                self.log.write_text("")
+                said = self.switch("slot", now)
+                self.assertEqual("with 500: look at it now" in said, what == "500", said)
+                self.assertIn(f"port={port[now]} on=demo,demo-write,picky\n", self.map.read_text())
+                # Nothing was asked that a route could pass on, and no write got past the guard.
+                self.assertEqual({r[2] for r in self.requests() if "?" in r[2]}, set())
+                self.assertEqual({r[3].get("origin") for r in self.requests() if r[1] not in ("GET", "HEAD")}, {"https://probe.invalid"})
+                (self.dir / f"requests.rust-{now}.trouble").unlink()
+
+    def test_a_slot_with_older_rules_is_told_and_not_refused(self):
+        self.switch("on", "demo")
+        (self.dir / "state/state.new").write_text(f"active b {self.commits[0]} y\nprevious a {self.commits[1]} y\n")
+        self.addCleanup((self.dir / "state/state.new").unlink)
+        self.assertIn(f"{self.commits[0][:9]} lacks {self.commits[1][:9]}", self.switch("slot", "b"))
+        (self.dir / "state/state.new").write_text(f"active a {self.commits[1]} y\n")
+        self.assertNotIn("lacks", self.switch("slot", "a"))
+        # By hand, without a deploy: from the record.
+        (self.dir / "state/state.new").write_text("")
+        self.assertNotIn("other rules", self.switch("slot", "b"))
+
     def test_on_uses_the_active_slot_and_needs_one(self):
-        (self.dir / "state/state").write_text("active b x y\n")
+        self.rust_release("b", self.commits[2])
         self.switch("on", "demo")
         self.assertEqual(self.who("GET", "/api/demo"), "rust-b")
         self.switch("all-off")
         (self.dir / "state/state").unlink()
         self.assertIn("no Rust release is active", self.switch("on", "demo", code=1))
 
-    def test_one_change_at_a_time(self):
-        script = f'exec 9>"{self.dir}/lock"; PATH="{self.dir}/bin:$PATH"; flock -n 9; "$@"; exit $?'   # the exit keeps this shell, the lock's holder, alive: a last command is exec'd in its place
-        def held(*args, **env):
-            route = {"ENO_ROUTE_MAP": str(self.map), "ENO_DEPLOY_LOCK": str(self.dir / "lock"), "ENO_RS_STATE_DIR": str(self.dir / "state"),
-                     "ENO_ROUTES": str(self.dir / "routes.toml"), "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_ROUTE_NGINX_PID": str(self.dir / "nginx.pid"), "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env")}
-            return subprocess.run(["bash", "-c", script, "x", "bash", str(self.dir / "rs/eno-route.sh"), *args], capture_output=True, text=True, env={**os.environ, **route, **env})
-        refused = held("all-off")
-        self.assertEqual(refused.returncode, 1)
-        self.assertIn("is running", refused.stderr)
-        inherited = held("slot", "b", ENO_ROUTE_LOCK_FD="9")
+    def held(self, *args, **env):
+        """The script, started by a process that holds the deploy's lock, as eno-rs-deploy.sh does."""
+        # The exit keeps this shell, the lock's holder, alive: a last command is exec'd in its place.
+        script = f'exec 9>"{self.dir}/lock"; PATH="{self.dir}/bin:$PATH"; flock -n 9; "$@"; exit $?'
+        route = {"ENO_ROUTE_RUN_DIR": str(self.dir / "run"), "HOME": str(self.dir), "GIT_CONFIG_NOSYSTEM": "1", "ENO_ROUTE_REPO": str(self.dir / "repo"), "ENO_DEPLOYED": str(self.dir / "deployed"), "ENO_ROUTE_MAP": str(self.map), "ENO_DEPLOY_LOCK": str(self.dir / "lock"), "ENO_RS_STATE_DIR": str(self.dir / "state"), "ENO_ROUTES": str(self.dir / "routes.toml"),
+                 "ENO_ROUTE_THROUGH": f"http://127.0.0.1:{ENTRY}", "CF_TOKEN_FILE": str(self.dir / "cf-token"), "ENO_ROUTE_PURGE_WAIT": "0",
+                 "ENO_ROUTE_NGINX": " ".join(self.nginx()), "ENO_ROUTE_NGINX_PID": str(self.dir / "nginx.pid"), "ENO_RS_ENV_FILE": str(self.dir / "eno-rs.env")}
+        return subprocess.run(["bash", "-c", script, "x", "bash", str(self.dir / "rs/eno-route.sh"), *args], capture_output=True, text=True, env={**os.environ, **route, **env})
+
+    def lock(self, name, how=fcntl.LOCK_EX):
+        held = open(self.dir / name, "w")
+        self.addCleanup(held.close)
+        fcntl.flock(held, how | fcntl.LOCK_NB)
+        return held
+
+    def in_background(self, *args, **env):
+        said = []
+        thread = threading.Thread(target=lambda: said.append(self.run_script(*args, **env)))
+        thread.start()
+        self.addCleanup(thread.join)
+        return thread, said
+
+    def test_off_works_while_a_deploy_holds_its_lock_and_on_does_not(self):
+        self.switch("on", "demo")
+        self.switch("on", "demo-write")
+        for args in (["off", "demo"], ["all-off"]):
+            done = self.held(*args)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual((self.on(), self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), ("", "next", "next"))
+        for args in (["on", "demo"], ["slot", "b"]):
+            refused = self.held(*args)
+            self.assertEqual((refused.returncode, self.map.read_text()), (1, self.off_map), refused.stderr)
+            self.assertIn("a deploy is running", refused.stderr)
+        inherited = self.held("slot", "b", ENO_ROUTE_LOCK_FD="9")
         self.assertEqual(inherited.returncode, 0, inherited.stderr)
+
+    def broken_nginx(self):
+        (self.dir / "conf.d/zz.conf").write_text("no_such_directive on;\n")
+        self.addCleanup((self.dir / "conf.d/zz.conf").unlink, missing_ok=True)
+
+    def full_disk(self):
+        """What a full disk does to a script: it can write neither the map nor its notes, only into memory."""
+        for name in ("conf.d", "state"):
+            (self.dir / name).chmod(0o555)
+            self.addCleanup((self.dir / name).chmod, 0o755)
+
+    def rust_again(self):
+        for name, port in (("rust-a", 43003), ("rust-b", 43013)):
+            self.stop(name)
+            self.start(name, port)
+
+    def gate_says(self):
+        spec = importlib.util.spec_from_file_location("gate", HERE.parent / "deploy-gate/eno-deploy-ci.py")
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+        gate.RUST_MAP, gate.RUST_LOADED = str(self.map), str(self.dir / "run/map-still-loaded")
+        return gate.rust_groups()
+
+    def test_all_off_that_nginx_does_not_load_stops_rust(self):
+        for what, trouble in (("another file is wrong", self.broken_nginx), ("the disk is full", self.full_disk)):
+            with self.subTest(what):
+                self.switch("on", "demo")
+                self.switch("on", "demo-write")
+                trouble()
+                said = self.switch("all-off", code=4)
+                self.assertIn("Next answers every GET and HEAD. nginx still runs the map of before", said)
+                self.assertIn("nothing is saved: POST /api/demo, DELETE /api/demo, POST /api/hang", said)
+                self.assertEqual((self.dir / "docker").read_text(), "stop -t 5 eno-rs-a eno-rs-b\n")
+                self.assertEqual((self.who("GET", "/api/demo"), self.ask("POST", "/api/demo", body=b"x")[0]), ("next", 502))
+                # Until nginx has loaded it, everybody is told that it is on, and nothing new is started.
+                self.assertEqual(self.gate_says(), "demo,demo-write")
+                self.assertIn("port=43003 on=demo,demo-write", self.switch("status"))
+                self.doCleanups()
+                for args in (["on", "hang"], ["slot", "b"]):
+                    self.assertIn("'all-off' once more", self.switch(*args, code=1))
+                self.rust_again()
+                self.assertEqual(self.who("GET", "/api/demo"), "rust-a")
+                self.switch("all-off")
+                self.assertEqual((self.who("GET", "/api/demo"), self.who("POST", "/api/demo"), self.gate_says()), ("next", "next", ""))
+                self.assertNotIn("still", self.switch("status"))
+                (self.dir / "docker").unlink()
+        with self.subTest("and Rust cannot be stopped"):
+            self.switch("on", "demo")
+            self.broken_nginx()
+            (self.dir / "docker-fails").touch()
+            self.assertIn("NOTHING IS OFF", self.switch("all-off", code=1))
+            self.assertEqual((self.who("GET", "/api/demo"), self.gate_says()), ("rust-a", "demo"))
+
+    def test_a_rust_that_hangs_behind_an_nginx_that_keeps_the_old_map_is_stopped(self):
+        self.switch("on", "demo")
+        self.with_limit("14s")
+        self.trouble("rust-a", "silent")
+        nginx = " ".join(self.nginx())
+        self.script("bin/deaf-nginx", f'#!/bin/bash\ncase "$*" in *reload) exit 0;; esac\nexec {nginx} "$@"\n')
+        self.assertIn("Rust is stopped, and Next answers", self.switch("all-off", code=4, ENO_ROUTE_NGINX=str(self.dir / "bin/deaf-nginx")))
+        self.assertEqual((self.who("GET", "/api/demo"), self.gate_says()), ("next", "demo"))
+        (self.dir / "requests.rust-a.trouble").unlink()
+        # Rust may have answered since the first try: the second one owes its addresses again.
+        (self.dir / "state/edge-purge-owed").unlink(missing_ok=True)
+        (self.dir / "purges").write_text("")
+        self.switch("off", "demo")
+        self.assertEqual({tuple(p) for p in self.purges()}, {("eno.vn/.well-known/demo", "eno.vn/api/demo")})
+        self.rust_again()
+
+    def test_off_that_nginx_does_not_load_can_be_given_again(self):
+        self.switch("on", "demo")
+        self.switch("on", "demo-write")
+        self.broken_nginx()
+        for _ in range(2):
+            self.assertIn("demo IS NOT OFF", self.switch("off", "demo", code=1))
+            self.assertEqual((self.on(), self.who("GET", "/api/demo"), self.gate_says()), ("demo-write", "rust-a", "demo,demo-write"))
+        self.assertFalse((self.dir / "docker").exists())
+        (self.dir / "conf.d/zz.conf").unlink()
+        self.switch("off", "demo")
+        self.assertEqual((self.who("GET", "/api/demo"), self.who("POST", "/api/demo"), self.gate_says()), ("next", "rust-a", "demo-write"))
+        self.assertIn("demo is not on", self.switch("off", "demo", code=1))
+
+    def test_one_group_that_is_off_says_nothing_about_another(self):
+        self.switch("on", "demo")
+        self.switch("on", "hang")
+        # nginx loads it, but the proof fails: the note still lists both, and only one of them is Rust's.
+        self.switch("off", "demo", code=1, ENO_ROUTE_THROUGH="http://127.0.0.1:9")
+        self.settles("next", "GET", "/api/demo")
+        self.assertEqual((self.gate_says(), self.on()), ("demo,hang", "hang"))
+        self.trouble("rust-a", "503")
+        self.assertEqual([m[0] for m in self.watchdog()], ["Rust service failed, everything is back on Next"])
+        self.assertEqual((self.on(), self.gate_says(), self.who("GET", "/api/hang")), ("", "", "next"))
+
+    def test_a_reader_that_goes_away_does_not_end_a_switch(self):
+        """A lost SSH connection: the first line that is printed has nowhere to go."""
+        for args, server in ((["on", "demo"], "rust-a"), (["slot", "b"], "rust-b"), (["off", "demo"], "next")):
+            read, write = os.pipe()
+            os.close(read)
+            path = f"{self.dir}/bin:{os.environ['PATH']}"
+            done = subprocess.run(["bash", str(self.dir / "rs/eno-route.sh"), *args], stdout=write, stderr=write, env=self.script_env(PATH=path))
+            os.close(write)
+            self.assertEqual((done.returncode, self.who("GET", "/api/demo")), (0, server), args)
+            self.assertFalse((self.dir / "state/edge-purge-owed").exists(), "the purge at the end was not reached")
+
+    def test_off_wins_over_a_switch_that_is_not_finished(self):
+        self.switch("on", "demo-write")
+        for args, wrong, port in ((["on", "demo"], "rust-a", "43003"), (["slot", "b"], "rust-b", "43013")):
+            with self.subTest(args[0]):
+                if args[0] == "slot":
+                    self.switch("on", "demo")
+                before = "demo-write" if args[0] == "on" else "demo"
+                # The new answer is wrong, or for the slot there is none, so the switch goes on asking for a while.
+                (self.dir / f"requests.{wrong}.404").touch()
+                switching, said = self.in_background(*args, **({} if args[0] == "on" else {"ENO_ROUTE_THROUGH": "http://127.0.0.1:9"}))
+                self.until(lambda: "demo" in self.on().split(",") and f"port={port} " in self.map.read_text())
+                self.switch("off", before)
+                switching.join()
+                self.assertEqual(said[0].returncode, 1, said[0].stderr)
+                self.assertIn("an 'off' was asked for meanwhile", said[0].stderr)
+                self.assertEqual((self.on(), self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), ("", "next", "next"))
+                self.assertIn("port=43003", self.map.read_text())
+                (self.dir / f"requests.{wrong}.404").unlink()
+
+    def test_off_does_not_wait_for_an_answer_that_does_not_come(self):
+        self.switch("on", "demo")
+        # It asks through nginx, which waits 60 s here.
+        script = self.dir / "rs/eno-route.sh"
+        script.write_text(script.read_text().replace("ASK_S=35 ", "ASK_S=55 "))
+        self.addCleanup(script.write_text, script.read_text().replace("ASK_S=55 ", "ASK_S=35 "))
+        self.trouble("rust-b", "silent")
+        slot, said = self.in_background("slot", "b")
+        self.until(lambda: "port=43013" in self.map.read_text() and any(r[0] == "rust-b" for r in self.requests()))
+        started = time.monotonic()
+        off, _ = self.in_background("off", "demo")
+        self.until(lambda: self.on() == "")
+        # The map is written a moment before nginx has it: a question of that moment still goes to the silent Rust, so none waits long here.
+        def back():
+            try:
+                return self.who("GET", "/api/demo", timeout=2) == "next"
+            except TimeoutError:
+                return False
+        self.until(back)
+        self.assertLess(time.monotonic() - started, 40)
+        # Only its purge still waits, for the nginx worker that has the question.
+        self.assertTrue(off.is_alive())
+        slot.join()
+        self.assertIn("an 'off' was asked for meanwhile", said[0].stderr)
+        self.assertEqual((self.on(), self.who("GET", "/api/demo")), ("", "next"))
+
+    def test_on_needs_the_flag_here_and_in_the_next_that_is_live(self):
+        off = ROUTES.replace("on = true", "on = false", 1)
+        (self.dir / "routes.toml").write_text(off)
+        said = self.switch("on", "demo", code=1)
+        self.assertIn("demo has `on = false`", said)
+        self.assertIn("Commit that first, deploy Next, then switch it on", said)
+        # Set in the checkout, but Next was deployed from a commit without it.
+        (self.dir / "repo/rust/routes.toml").write_text(off)
+        self.git("add", "rust/routes.toml")
+        self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "off")
+        (self.dir / "routes.toml").write_text(ROUTES)
+        (self.dir / "deployed").write_text(self.git("rev-parse", "HEAD"))
+        self.assertIn("in the Next that is live", self.switch("on", "demo", code=1))
+        self.assertEqual((self.on(), self.requests()), ("", []))
+        self.switch("on", "hang")
+        # The way back never asks.
+        (self.dir / "routes.toml").write_text(ROUTES.replace("on = true", "on = false"))
+        self.switch("off", "hang")
+        self.assertEqual(self.on(), "")
+
+    def test_a_release_with_older_rules_than_next_is_not_switched_on(self):
+        self.rust_release("a", self.commits[0])
+        said = self.switch("on", "demo", code=1)
+        self.assertIn(f"lacks {self.commits[1][:9]}", said)
+        self.assertIn("deploy Rust first", said)
+        self.rust_release("a", "f" * 40)
+        self.assertIn("git does not know the Rust release fffffffff here: 'git fetch' in ", self.switch("on", "demo", code=1))
+        self.rust_release("a", self.commits[0])
+        # Next is as old: they fit.
+        (self.dir / "deployed").write_text(self.commits[0])
+        self.switch("on", "demo")
+        # The way back never asks.
+        (self.dir / "deployed").unlink()
+        self.switch("off", "demo")
+        self.assertIn("in the Next that is live", self.switch("on", "demo", code=1))
+        self.assertEqual(self.on(), "")
+
+    def test_on_does_not_wait_behind_an_off(self):
+        off = self.lock("eno-route.lock.off", fcntl.LOCK_SH)
+        self.assertIn("it goes first; nothing was changed", self.switch("on", "demo", code=1))
+        # A release does wait.
+        slot, said = self.in_background("slot", "b")
+        time.sleep(1)
+        self.assertTrue(slot.is_alive())
+        self.assertIn("port=43003", self.map.read_text())
+        off.close()
+        slot.join()
+        self.assertEqual(said[0].returncode, 0, said[0].stderr)
+        # Two of them do not stop each other.
+        self.lock("eno-route.lock.off", fcntl.LOCK_SH)
+        self.switch("all-off")
+
+    def test_a_purge_that_waits_delays_nobody(self):
+        self.visitor("/api/demo")
+        first, said = self.in_background("on", "demo")
+        self.until((self.dir / "purges").exists)
+        self.assertTrue(first.is_alive())
+        second, said_too = self.in_background("off", "demo")
+        self.until(lambda: self.on() == "")
+        self.settles("next", "GET", "/api/demo")
+        self.assertTrue(first.is_alive(), "the first switch still waits for the old worker")
+        # Nor is the deploy's lock kept for it.
+        self.lock("lock").close()
+        (self.dir / "requests.hold").unlink()
+        first.join()
+        second.join()
+        self.assertEqual((said[0].returncode, said_too[0].returncode), (0, 0), said[0].stderr + said_too[0].stderr)
+        self.assertNotIn("still owed", self.switch("status"))
+        self.assertFalse((self.dir / "edge/answer").exists())
+
+    def test_a_debt_of_another_switch_is_not_forgotten(self):
+        self.visitor("/api/demo")
+        first, said = self.in_background("on", "demo")
+        self.until((self.dir / "purges").exists)
+        # What a switch writes before its reload; this one never came to its purge.
+        with open(self.dir / "state/edge-purge-owed", "a") as f:
+            f.write("eno.vn/api/other\n")
+        (self.dir / "requests.hold").unlink()
+        first.join()
+        self.assertEqual(said[0].returncode, 0, said[0].stderr)
+        self.assertIn("still owed", self.switch("status"))
+        self.switch("purge")
+        self.assertIn("eno.vn/api/other", self.purges()[-1])
+        self.assertNotIn("still owed", self.switch("status"))
+
+    def test_all_off_does_not_wait_for_a_switch_that_hangs(self):
+        self.switch("on", "demo")
+        nginx = " ".join(self.nginx())
+        self.script("bin/stuck-nginx", f'#!/bin/bash\ncase "$*" in *-t) touch {self.dir}/hangs; while [ -e {self.dir}/slow-nginx ]; do sleep 0.1; done;; esac\nexec {nginx} "$@"\n')
+        (self.dir / "hangs").unlink(missing_ok=True)
+        (self.dir / "slow-nginx").touch()
+        hanging, said = self.in_background("on", "demo-write", ENO_ROUTE_NGINX=str(self.dir / "bin/stuck-nginx"))
+        self.until((self.dir / "hangs").exists)
+        self.assertIn("going on without its lock", self.switch("all-off", ENO_ROUTE_OFF_WAIT="1"))
+        self.assertEqual((self.on(), self.who("GET", "/api/demo")), ("", "next"))
+        # It wakes up, and does not bring back what was on before it.
+        (self.dir / "slow-nginx").unlink()
+        hanging.join()
+        self.assertEqual(said[0].returncode, 1)
+        self.assertIn("that one stays", said[0].stderr)
+        self.assertEqual((self.on(), self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), ("", "next", "next"))
+
+    def test_off_stands_although_next_is_being_replaced(self):
+        self.switch("on", "demo")
+        self.stop("next")
+        try:
+            for step in (["off", "demo"], ["all-off"]):
+                self.assertIn("A deploy may be replacing it just now", self.switch(*step, code=1))
+                self.assertEqual(self.on(), "")
+        finally:
+            self.start("next", 43001)
+        self.settles("next", "GET", "/api/demo")
+
+    def with_limit(self, limit):
+        self.write_location(limit)
+        self.addCleanup(self.write_location, "60s")
+        self.load(self.map.read_text())
+
+    def trouble(self, name, what):
+        (self.dir / f"requests.{name}.trouble").write_text(what)
+
+    def test_rust_silent_a_read_goes_to_next_and_a_write_ends(self):
+        for group in ("demo", "demo-write"):
+            self.switch("on", group)
+        self.with_limit("1s")
+        self.trouble("rust-a", "silent")
+        for method in ("GET", "HEAD"):
+            started = time.monotonic()
+            self.assertEqual((self.ask(method, "/api/demo")[0], self.who(method, "/api/demo")), (200, "next"))
+            self.assertLess(time.monotonic() - started, 20)
+        for method in ("POST", "DELETE"):
+            self.log.write_text("")
+            self.assertEqual(self.ask(method, "/api/demo", body=b"x")[0], 504)
+            self.assertEqual([(r[0], r[1]) for r in self.requests()], [("rust-a", method)])
+        # Next has a bad moment as the stand-in: that must not shut it out for the next visitors.
+        self.trouble("next", "503")
+        for _ in range(3):
+            self.assertEqual(self.ask("GET", "/api/demo")[0], 503)
+        (self.dir / "requests.next.trouble").unlink()
+        self.assertEqual(self.ask("GET", "/api/demo")[0], 200)
+        # Next's own addresses keep their 240 s.
+        visit = self.visitor("/api/other")
+        time.sleep(2.5)
+        self.assertTrue(visit.is_alive())
+        self.assertEqual((NGINX_DIR / "eno.conf").read_text().count("proxy_read_timeout 240s;"), 4)
+
+    def test_a_write_that_rust_does_not_take_is_logged_as_rust_s(self):
+        self.switch("on", "demo")
+        self.switch("on", "demo-write")
+        log = self.dir / "logs/eno-vn.access.log"
+        self.stop("rust-a")
+        try:
+            log.write_text("")
+            self.assertEqual(self.ask("POST", "/api/demo", body=b"x")[0], 502)
+            self.assertEqual(self.ask("GET", "/api/demo")[0], 200)
+            self.until(lambda: len(log.read_text().splitlines()) == 2)
+            self.assertEqual([line.rpartition(" ")[2] for line in log.read_text().splitlines()], ["eno-rs=rust", "eno-rs=stand-in"])
+            seen = self.watch_reads(log)
+            self.assertEqual((len(seen["bad"]), len(seen["rust"]["bad"])), (0, 2))
+            # Nobody at all: Next's fault as well, for what it was asked.
+            self.stop("next")
+            log.write_text("")
+            self.assertEqual((self.ask("POST", "/api/demo", body=b"x")[0], self.ask("GET", "/api/demo")[0]), (502, 502))
+            self.until(lambda: len(log.read_text().splitlines()) == 2)
+            seen = self.watch_reads(log)
+            self.assertEqual((len(seen["bad"]), len(seen["rust"]["bad"])), (1, 2))
+        finally:
+            self.start("rust-a", 43003)
+            if "next" not in self.stubs:
+                self.start("next", 43001)
+
+    def test_the_bridge_is_the_one_of_eno_conf(self):
+        def directives(file, name):
+            text = (HERE.parent / file).read_text()
+            body = text[text.index(f"location {name} {{"):]
+            return [line.split("#")[0].strip() for line in body[:re.search(r"(?m)^ *\}$", body).start()].splitlines()[1:] if line.split("#")[0].strip()]
+        self.assertEqual(directives("rs/eno-rs-location.conf", "@eno_rs_bridge"), [*directives("nginx/eno.conf", "@eno_vn_bridge"), "access_log /var/log/nginx/eno-vn.access.log eno_rs;"])
+
+    def watch_reads(self, log):
+        spec = importlib.util.spec_from_file_location("watch", HERE.parent / "deploy-gate/eno-deploy-watch.py")
+        watch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(watch)
+        watch.ACCESS_LOGS = (str(log),)
+        return watch.requests(time.time() - 60, time.time() + 1)
+
+    def test_which_answers_of_rust_go_on_to_next(self):
+        for group in ("demo", "demo-write"):
+            self.switch("on", group)
+        # None: a 502, 503 or 504 of a route is about an outside service, which Next would ask once more.
+        for status in ("502", "503", "504", "500", "404", "429"):
+            self.trouble("rust-a", status)
+            for method in ("GET", "HEAD", "POST"):
+                self.log.write_text("")
+                got = self.ask(method, "/api/demo", body=b"x" if method == "POST" else None)
+                self.assertEqual((got[0], dict(got[1])["x-stub"]), (int(status), "rust-a"))
+                self.assertEqual([r[0] for r in self.requests()], ["rust-a"], (status, method))
+
+    def test_both_down_the_swap_bridge_answers(self):
+        for group in ("demo", "demo-write"):
+            self.switch("on", group)
+        self.start("bridge", 43011)
+        self.stop("rust-a")
+        self.stop("next")
+        try:
+            self.assertEqual(self.who("GET", "/api/demo"), "bridge")
+            self.assertEqual(self.ask("POST", "/api/demo", body=b"x")[0], 502)
+            self.assertEqual({r[1] for r in self.requests() if r[0] == "bridge"}, {"GET"})
+        finally:
+            self.stop("bridge")
+            self.start("rust-a", 43003)
+            self.start("next", 43001)
+
+    def test_the_log_says_who_answered(self):
+        self.switch("on", "demo")
+        self.with_limit("1s")
+        log = self.dir / "logs/eno-vn.access.log"
+        log.write_text("")
+        self.ask("GET", "/api/demo?mine")
+        self.ask("GET", "/api/other", **{"User-Agent": '" eno-rs=rust'})
+        self.trouble("rust-a", "500")
+        self.ask("GET", "/api/demo")
+        self.trouble("rust-a", "silent")
+        self.ask("GET", "/api/demo")
+        self.until(lambda: len(log.read_text().splitlines()) == 4)
+        lines = log.read_text().splitlines()
+        self.assertEqual([re.sub(r'.*"(?: eno-rs=)?', "", line) for line in lines], ["rust", "", "rust", "stand-in"])
+        # And the watch after a deploy understands it.
+        seen = self.watch_reads(log)
+        self.assertEqual((len(seen["all"]), len(seen["bad"]), len(seen["rust"]["all"]), len(seen["rust"]["bad"])), (2, 0, 3, 2))
+
+    def test_a_probe_must_find_what_the_group_says(self):
+        picky, through = self.dir / "requests.rust-a.picky", self.dir / "requests.rust-a.picky-nginx"
+        for wrong in ('{"good": false}', "X-Count: 0|{}", "", '{"x-count: 0": 1}'):
+            with self.subTest(wrong):
+                picky.write_text(wrong)
+                self.log.write_text("")
+                said = self.switch("on", "picky", code=1)
+                self.assertIn("no line of it matches probe_has: x-count: [1-9]|", said)
+                self.assertIn("nothing was changed", said)
+                # Asked at the container alone: no visitor was sent there.
+                self.assertEqual((self.on(), [r[0] for r in self.requests()]), ("", ["rust-a"]))
+        for fine in ('{"good": true}', "X-Count: 12|{}", "one line\n$(touch pwned) *"):
+            with self.subTest(fine):
+                picky.write_text(fine)
+                self.switch("on", "picky")
+                self.switch("off", "picky")
+        self.assertEqual(list(self.dir.glob("**/pwned")), [])
+        with self.subTest("right at the container, wrong through nginx"):
+            through.write_text("nothing")
+            self.assertIn("no line of the answer matches probe_has", self.switch("on", "picky", code=1))
+            self.assertEqual(self.on(), "")
+            through.unlink()
+        with self.subTest("an outside fault stops neither a release nor another group nor the way back"):
+            self.switch("on", "picky")
+            picky.write_text("nothing")
+            (self.dir / "requests.next.picky").write_text("nothing")
+            self.switch("slot", "b")
+            self.switch("slot", "a")
+            self.switch("on", "demo")
+            self.switch("off", "picky")
+            self.assertEqual((self.on(), self.who("GET", "/api/picky")), ("demo", "next"))
+
+    def watchdog(self, code=0, **env):
+        (self.dir / "job-watch.py").write_text(f"""import json, os
+def send(subject, text):
+    if os.path.exists({str(self.dir / "mail-fails")!r}): return None
+    with open({str(self.dir / "mail")!r}, "a") as f: f.write(json.dumps([subject, text]) + "\\n")
+    return "test mail"
+""")
+        path = f"{self.dir}/bin:{os.environ['PATH']}"
+        done = subprocess.run([sys.executable, "-I", "-B", str(self.dir / "rs/eno-rs-watchdog.py")], capture_output=True, text=True, env={**self.script_env(PATH=path),
+                              "ENO_JOB_WATCH": str(self.dir / "job-watch.py"), "ENO_RS_WATCHDOG_STATE": str(self.dir / "state/watchdog.json"), "ENO_RS_WATCHDOG_PAUSE": "0.2", **env})
+        self.assertEqual(done.returncode, code, done.stdout + done.stderr)
+        mail = self.dir / "mail"
+        mails = [json.loads(line) for line in mail.read_text().splitlines()] if mail.exists() else []
+        mail.unlink(missing_ok=True)
+        return mails
+
+    def ten_minutes_later(self):
+        file = self.dir / "state/watchdog.json"
+        state = json.loads(file.read_text())
+        file.write_text(json.dumps({k: v - 600 if k in ("tried", "purged") else v for k, v in state.items()}))
+
+    def test_the_watchdog(self):
+        for name in ("mail", "mail-fails", "state/watchdog.json"):
+            (self.dir / name).unlink(missing_ok=True)
+        with self.subTest("nothing on: it asks nobody"):
+            self.trouble("rust-a", "503")
+            self.assertEqual((self.watchdog(), self.requests()), ([], []))
+        with self.subTest("well, or bad for a moment"):
+            (self.dir / "requests.rust-a.trouble").unlink()
+            self.switch("on", "demo")
+            before = self.map.read_text()
+            self.assertEqual(self.watchdog(), [])
+            self.trouble("rust-a", "503")
+            better = threading.Timer(1.5, (self.dir / "requests.rust-a.trouble").unlink)
+            better.start()
+            self.assertEqual(self.watchdog(ENO_RS_WATCHDOG_PAUSE="1.5"), [])
+            better.join()
+            self.assertEqual(self.map.read_text(), before)
+        with self.subTest("the slot nginx uses is the one that counts"):
+            self.trouble("rust-b", "503")
+            self.assertEqual(self.watchdog(), [])
+            (self.dir / "requests.rust-b.trouble").unlink()
+        with self.subTest("bad, while a deploy holds its lock: off, one email, and it stays off"):
+            self.trouble("rust-a", "503")
+            held = self.lock("lock")
+            (self.dir / "purges").write_text("")
+            (subject, text), = self.watchdog()
+            held.close()
+            # The database may be what is down: the edge keeps its other pages.
+            self.assertEqual({tuple(p) for p in self.purges()}, {("eno.vn/.well-known/demo", "eno.vn/api/demo")})
+            self.assertEqual((subject, self.on()), ("Rust service failed, everything is back on Next", ""))
+            self.assertIn("It was answering for: demo", text)
+            self.assertIn("it answers 503", text)
+            self.assertEqual(self.who("GET", "/api/demo"), "next")
+            (self.dir / "requests.rust-a.trouble").unlink()
+            self.assertEqual((self.watchdog(), self.on()), ([], ""))
+        with self.subTest("Next does not answer either: nothing changes"):
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.stop("next")
+            before = self.workers()
+            self.assertEqual((self.watchdog(code=1), self.on(), self.workers()), ([], "demo", before))
+            self.start("next", 43001)
+            (self.dir / "requests.rust-a.trouble").unlink()
+            self.switch("off", "demo")
+        with self.subTest("the whole server stalled, and is back"):
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.stop("next")
+            def back():
+                self.until(lambda: sum(r[2] == "/readyz" for r in self.requests()) >= 4)
+                time.sleep(1)
+                (self.dir / "requests.rust-a.trouble").unlink()
+                self.start("next", 43001)
+            self.log.write_text("")
+            coming = threading.Thread(target=back)
+            coming.start()
+            try:
+                self.assertEqual((self.watchdog(ENO_RS_WATCHDOG_PAUSE="6"), self.on()), ([], "demo"))
+            finally:
+                coming.join()
+            self.switch("off", "demo")
+        with self.subTest("somebody switched off while it waited"):
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.stop("next")
+            self.log.write_text("")
+            def quicker():
+                for looks in 2, 4:   # `until` waits 30 s, four looks take 36
+                    self.until(lambda: sum(r[2] == "/readyz" for r in self.requests()) >= looks)
+                time.sleep(1)
+                self.start("next", 43001)
+                self.switch("off", "demo")
+            coming = threading.Thread(target=quicker)
+            coming.start()
+            try:
+                self.assertEqual((self.watchdog(ENO_RS_WATCHDOG_PAUSE="12"), self.on()), ([], ""))
+            finally:
+                coming.join()
+                (self.dir / "requests.rust-a.trouble").unlink()
+        with self.subTest("dead, and the mail does not go out at first"):
+            self.switch("on", "demo")
+            self.stop("rust-a")
+            (self.dir / "mail-fails").touch()
+            try:
+                self.assertEqual((self.watchdog(code=1), self.on()), ([], ""))
+                (self.dir / "mail-fails").unlink()
+                self.assertEqual([m[0] for m in self.watchdog()], ["Rust service failed, everything is back on Next"])
+                self.assertEqual(self.watchdog(), [])
+            finally:
+                self.start("rust-a", 43003)
+        with self.subTest("nginx refuses its configuration: Rust is stopped, told once, tried again after ten minutes, and told again"):
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.broken_nginx()
+            (subject, text), = self.watchdog()
+            self.assertEqual(subject, "Rust service failed and was stopped, nginx needs a hand")
+            self.assertIn("It was answering for: demo", text)
+            self.assertEqual(self.who("GET", "/api/demo"), "next")
+            (self.dir / "docker").unlink()
+            self.assertEqual((self.watchdog(), (self.dir / "docker").exists()), ([], False))
+            (self.dir / "conf.d/zz.conf").unlink()
+            self.ten_minutes_later()
+            self.assertEqual([m[0] for m in self.watchdog()], ["Rust service failed, everything is back on Next"])
+            self.assertEqual((self.watchdog(), self.gate_says()), ([], ""))
+            (self.dir / "requests.rust-a.trouble").unlink()
+            self.rust_again()
+        with self.subTest("Rust cannot be stopped either"):
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.broken_nginx()
+            (self.dir / "docker-fails").touch()
+            self.assertEqual([m[0] for m in self.watchdog(code=1)], ["Rust service failed and COULD NOT BE SWITCHED OFF"])
+            self.assertEqual(self.watchdog(code=1), [])
+            for leave in "conf.d/zz.conf", "docker-fails":
+                (self.dir / leave).unlink()
+        with self.subTest("somebody has mended nginx and reloaded it: no reload, no purge, no mail"):
+            subprocess.run([*self.nginx(), "-s", "reload"], check=True, capture_output=True)
+            self.settles("next", "GET", "/api/demo")
+            self.ten_minutes_later()
+            state = json.loads((self.dir / "state/watchdog.json").read_text())
+            (self.dir / "state/watchdog.json").write_text(json.dumps({**state, "purges": 0}))
+            (self.dir / "purges").write_text("")
+            before = self.workers()
+            self.assertEqual((self.watchdog(), self.purges(), self.workers(), self.gate_says()), ([], [], before, ""))
+        with self.subTest("and a new failure in the same hour is told"):
+            (self.dir / "requests.rust-a.trouble").unlink()
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.broken_nginx()
+            self.assertEqual([m[0] for m in self.watchdog()], ["Rust service failed and was stopped, nginx needs a hand"])
+            (self.dir / "conf.d/zz.conf").unlink()
+            # A person ends it by hand; that must not silence the next one either.
+            self.switch("all-off")
+            self.rust_again()
+            (self.dir / "requests.rust-a.trouble").unlink()
+            self.assertEqual(self.watchdog(), [])
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.broken_nginx()
+            self.ten_minutes_later()
+            self.assertEqual([m[0] for m in self.watchdog()], ["Rust service failed and was stopped, nginx needs a hand"])
+            (self.dir / "conf.d/zz.conf").unlink()
+            self.switch("all-off")
+            self.rust_again()
+            (self.dir / "requests.rust-a.trouble").unlink()
+            self.assertEqual(self.watchdog(), [])
+        with self.subTest("a person mended it and switched it on again before that"):
+            self.switch("on", "demo")
+            (self.dir / "state/watchdog.json").write_text('{"failed": 1}')
+            self.assertEqual((self.watchdog(), self.on()), ([], "demo"))
+            self.switch("off", "demo")
+            self.assertEqual(self.watchdog(), [])
+        with self.subTest("Next was away for the moment of the proof: no false alarm, and no second all-off"):
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.script("once.sh", f"[ \"$1\" = purge ] || echo x >> {self.dir}/tried\nENO_ROUTE_THROUGH=http://127.0.0.1:9 exec bash {self.dir}/rs/eno-route.sh \"$1\"\n")
+            self.assertEqual([m[0] for m in self.watchdog(ENO_ROUTE_SCRIPT=str(self.dir / "once.sh"))], ["Rust service failed, everything is back on Next"])
+            self.assertEqual((self.dir / "tried").read_text(), "x\n")
+            (self.dir / "requests.rust-a.trouble").unlink()
+        with self.subTest("Cloudflare does not answer: the mail is out before, and the purge is tried again later"):
+            self.switch("on", "demo")
+            self.trouble("rust-a", "503")
+            self.script("order.sh", f"[ \"$1\" != purge ] || {{ [ -s {self.dir}/mail ] && touch {self.dir}/mail-was-first; exit 3; }}\nexec bash {self.dir}/rs/eno-route.sh \"$1\"\n")
+            (self.dir / "purges").write_text("")
+            self.assertEqual([m[0] for m in self.watchdog(ENO_ROUTE_SCRIPT=str(self.dir / "order.sh"))], ["Rust service failed, everything is back on Next"])
+            self.assertTrue((self.dir / "mail-was-first").exists())
+            self.assertEqual((self.purges(), self.watchdog(), self.purges()), ([], [], []))
+            # Another switch owes everything. That is not the watchdog's to purge.
+            with open(self.dir / "state/edge-purge-owed", "a") as f:
+                f.write("tags\n")
+            self.ten_minutes_later()
+            self.assertEqual(self.watchdog(), [])
+            self.assertEqual({tuple(p) for p in self.purges()}, {("eno.vn/.well-known/demo", "eno.vn/api/demo")})
+            (self.dir / "requests.rust-a.trouble").unlink()
+        units = [(HERE / f"eno-rs-watchdog.{kind}").read_text() for kind in ("service", "timer")]
+        self.assertIn("ExecStart=/usr/bin/python3 -I -B /opt/eno/app/infra/vn-node/rs/eno-rs-watchdog.py\n", units[0])
 
     def test_only_a_probe_from_this_machine_learns_who_answered(self):
         self.switch("on", "demo")
@@ -719,8 +1451,8 @@ class Routes(unittest.TestCase):
             ('"/api/demo",', '"/api/(.*)",'), ('"/api/demo",', '"/api/a b",'), ('"/api/demo",', '"/api/demo?x",'), ('"/api/demo",', '"/api/demo\\n",'),
             ('"/api/demo",', '"/api/x{id}",'), ('"/api/demo",', '"/api/demo", "/api/demo",'), ('"/api/demo",', '"/api/demo", "/api/{any}",'),
             ('"GET", "HEAD", "OPTIONS"', '"GET", "TRACE"'), ('"GET", "HEAD", "OPTIONS"', '"get"'), ('"GET", "HEAD", "OPTIONS"', ""), ('"GET", "HEAD", "OPTIONS"', '"HEAD"'),
-            ('probe = "/api/demo?probe=1"', ""), ('probe = "/api/demo', 'probe = "/api/other'), ("on = false", 'on = "no"'), ('owner = "test"', ""),
-            ('name = "demo"', 'name = "de,mo"'), ("on = false", "on = false\nofff = true"),
+            ('probe = "/api/demo?probe=1"', ""), ('probe = "/api/demo', 'probe = "/api/other'), ("on = true", 'on = "no"'), ('owner = "test"', ""),
+            ('name = "demo"', 'name = "de,mo"'), ("on = true", "on = true\nofff = true"),
         ):
             with self.subTest(new):
                 self.assertIn(old, good)
@@ -733,7 +1465,69 @@ class Routes(unittest.TestCase):
         self.assertEqual(self.tool("list", routes=beside.replace('"/api/geocode/{what}"', NEXT_GEOCODE)).returncode, 0)
         self.assertIn("no such group", self.tool("map", "--on", "nope").stderr)
 
+    def test_which_group_may_be_on(self):
+        off = ROUTES.split("\n\n")[0].replace("on = true", "on = false")
+        self.assertEqual(self.tool("may", "demo", routes=ROUTES.split("\n\n")[0]).returncode, 0)
+        self.assertIn("demo has `on = false`", self.tool("may", "demo", routes=off).stderr)
+        # The first drill of README.md.
+        self.assertEqual(self.tool("may", "health").returncode, 0)
+
+
+PARTS = 4
+
+
+def tests_of(suite):
+    return [t for x in suite for t in (tests_of(x) if isinstance(x, unittest.TestSuite) else [x])]
+
+
+def run_part(part):
+    """Every PARTS-th test. The parts run at once, so each has its own ports: run_all() moved them in this file's text."""
+    mine = sorted(tests_of(unittest.defaultTestLoader.loadTestsFromModule(sys.modules["__main__"])), key=lambda t: t.id())[part::PARTS]
+    result = unittest.TextTestRunner(durations=3).run(unittest.TestSuite(mine)) if sys.version_info >= (3, 12) else unittest.TextTestRunner().run(unittest.TestSuite(mine))
+    print(f"part {part}: {result.testsRun} tests")
+    return 0 if result.wasSuccessful() and result.testsRun == len(mine) else 1
+
+
+def run_all():
+    text = Path(__file__).read_text()
+    ports = r"\b(4300[13]|4301[13]|48000|44321|48181|48443|48080)\b"
+    start = "import sys; t = sys.stdin.read(); sys.argv = ['test_route.py', '--part', sys.argv[2]]; __file__ = %r; exec(compile(t, __file__, 'exec'))" % str(Path(__file__).resolve())
+    running, failed, ran = [], 0, 0
+    ends = time.monotonic() + 540   # before the 10 minutes of the CI job, so that a hang still shows what was said
+    try:
+        for part in range(PARTS):
+            out = tempfile.TemporaryFile("w+")
+            child = subprocess.Popen([sys.executable, "-B", "-c", start, "-", str(part)], stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT, text=True)
+            running.append((child, out))
+            child.stdin.write(re.sub(ports, lambda m: str(int(m[1]) + 100 * part), text))
+            child.stdin.close()
+        for child, _ in running:
+            try:
+                failed |= child.wait(max(1, ends - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                failed = 1
+    finally:
+        for child, out in running:
+            if child.poll() is None:
+                print("a part did not end and is stopped")
+                child.terminate()
+                try:
+                    child.wait(10)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+            out.seek(0)
+            said = out.read()
+            print(said, flush=True)
+            ran += sum(int(n) for n in re.findall(r"(?m)^part \d: (\d+) tests$", said))
+    every = len(tests_of(unittest.defaultTestLoader.loadTestsFromModule(sys.modules["__main__"])))
+    print(f"{ran} of {every} tests ran, {'some FAILED' if failed or ran != every else 'all passed'}")
+    return 1 if failed or ran != every else 0
+
 
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
-    unittest.main()
+    if sys.argv[1:2] == ["--part"]:
+        sys.exit(run_part(int(sys.argv[2])))
+    if len(sys.argv) == 1:
+        sys.exit(run_all())
+    unittest.main()   # one test by its name: test_route.py Route.test_…

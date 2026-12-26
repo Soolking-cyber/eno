@@ -134,6 +134,12 @@ jobs:
       - name: Test
         run: bun run test
 
+      # The Rust service (rust/) must answer as the TypeScript does. Here and not only in rust.yml, because the deploy gate reads this
+      # workflow: once Rust answers visitors, Next is not deployed away from it. Until a group in rust/routes.toml is on, a difference is a warning here and an error in
+      # rust.yml. `bun scripts/contract/export.ts` names the Rust file that must follow. ~10 s.
+      - name: Contract with the Rust service
+        run: bun scripts/contract/ci.ts
+
       # On its own: it runs the real deploy script against stubs for a minute or more, which would time out beside the parallel suite.
       - name: Deploy gate
         run: python3 -B infra/vn-node/deploy-gate/test_deploy_gate.py

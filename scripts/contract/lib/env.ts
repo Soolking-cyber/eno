@@ -7,7 +7,7 @@ export const ROOT = fileURLToPath(new URL('../../..', import.meta.url)).replace(
 export const OUT = `${ROOT}/rust/contract`
 
 /** Stand-ins, never real values: the contract needs to know that a value is set, not what it is. */
-export const STAND_IN = { edge: 'contract-edge-secret', cron: 'contract-cron-secret', google: 'contract-google-key', other: 'contract-placeholder' } as const
+export const STAND_IN = { edge: 'contract-edge-secret', cron: 'contract-cron-secret', google: 'contract-google-key', other: 'contract-placeholder', password: 'contract-password-for-this-machine' } as const
 
 export const PUBLIC_ENV: Readonly<Record<string, string>> = {
   NEXT_PUBLIC_ENO_EDITION: 'marketplace',

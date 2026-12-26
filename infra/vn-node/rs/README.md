@@ -3,45 +3,96 @@
 | File | Does |
 |---|---|
 | `eno-rs-deploy.sh` | puts the image CI built into the idle container (slot a = 3003, b = 3013), checks it, tells nginx, keeps the old one for `--rollback` |
+| `eno-rs-image.py` | what the deploy reads from GitHub without a login: CI's result, the image's manifest and its attestation |
 | `eno-route.sh` | sends a group of addresses to Rust, or back to Next |
 | `../../../rust/routes.toml` | the groups. Everything is off |
 | `eno-route-map.py` | `routes.toml` → the nginx map (needs Python 3.11 or newer) |
 | `eno-rs-map.off.conf` | the map with nothing on; `all-off` installs it as it is |
-| `eno-rs-route.conf` | what one line inside `location /` includes |
+| `eno-rs-route.conf` | what one line inside `location /` of eno.vn includes: requests of a group that is on go to the location below |
+| `eno-rs-location.conf` | what one line beside it includes: that location, with its short limits and its mark in the log |
+| `eno-rs-watchdog.py`, `.service`, `.timer` | every minute: the live container is not well → `all-off`, an email, then the purge of its addresses. Never switches on |
 
     bash infra/vn-node/rs/eno-route.sh status
     bash infra/vn-node/rs/eno-route.sh on health
     bash infra/vn-node/rs/eno-route.sh off health
-    bash infra/vn-node/rs/eno-route.sh all-off        # works without Python, routes.toml, the secret or a running Rust server
+    bash infra/vn-node/rs/eno-route.sh all-off        # at any time, also during a deploy; works without Python, routes.toml, the secret or a running Rust server
 
-Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names. When Rust is down a GET or
-HEAD goes to Next. A write gets a 502 and is never sent twice.
+Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names.
+
+**When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next, a write ends as an error and is never sent
+twice. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
+Next would only ask that service again. Next's own addresses keep their 240 seconds. ⚠️ A route that may work for longer than 15 seconds
+without sending anything must not move before `eno-rs-location.conf` allows for it, and the limit counts for Next too while it stands in.
+`/api/geo/boundaries` and `/api/geo/ward-areas` can wait about 30 seconds for a database that hangs. nginx goes to Next before that, which is
+fine: they ask no outside service.
+
+**When nginx cannot be told.** On a full disk the map cannot be written, and a mistake in any file of nginx's configuration keeps it from
+loading a new one. Then `off <group>` ends with "IS NOT OFF". `all-off` stops the containers `eno-rs-a` and `eno-rs-b` instead: nginx finds
+nobody there and asks Next for every GET and HEAD. A write to an address that is on ends with a 502 until nginx has loaded the map, and
+nothing is saved; no group of `routes.toml` has a write today. Exit code 4 says that this is so and that Next was seen to answer. Mend
+what nginx says, then `all-off` again, and only then deploy Rust again. Until an `off` is proved, the map that nginx may still run is in
+`/run/eno-route/map-still-loaded`; the watchdog and `eno-deploy.sh` take it as "on", and `on` and `eno-rs-deploy.sh` refuse.
+
+**Who may switch when.** `on` refuses while a deploy (of Next, Rust or Reach) holds `/var/lock/eno-deploy.lock`. `off` and `all-off` do
+not ask for that lock. All of them take `/var/lock/eno-route.lock` for the seconds in which the map changes. An `off` that finds an `on`
+or a slot switch at work makes it put the old map back and goes first, which takes a few seconds; that Rust deploy then ends with "nginx
+was not switched" and is started again by hand. `all-off` waits 10 seconds at most and then goes on without the lock. Neither ever goes
+back to Rust by itself. With exit code 1 the last line says what is true; the same command may be given again at any time.
 
 After a reload the script waits up to 120 seconds for the nginx workers from before it, then purges the addresses of the old and the
-new map (at once too, if one is still busy after 5 seconds). Exit code 3 (also from `eno-rs-deploy.sh`) means: switched, but a purge is still owed, because it failed or an old worker was
+new map (at once too, if one is still busy after 5 seconds). No lock is held during that. Exit code 3 (also from `eno-rs-deploy.sh`) means: switched, but a purge is still owed, because it failed or an old worker was
 still answering. Run `eno-route.sh purge` a few minutes later; `status` shows whether one is owed.
 
-`on` and `slot` first ask the container itself, with the method `PROBE`, for every path the map sends it. So a route's 405 must keep axum's
-`Allow` header, at least for a method nobody uses; without it the group cannot be switched on.
+**Before the first `on` of a group** `rust/routes.toml` must say `on = true` for it, committed, and Next deployed from that commit. The flag
+turns a difference between the TypeScript and Rust from a warning into an error in CI, which the deploy gate reads. `on` refuses without it,
+and `eno-deploy.sh` refuses a commit without it while the group is on here. On the way back it is the other way round: `off` first, which never
+asks for the flag, then `on = false`. `health` needs no flag: it is Rust's own address under `/api/rs/`, and Next has nothing it could differ from.
+
+`on` refuses while the active Rust release is older than the last change to `rust/contract` in the Next that is live: deploy Rust first.
+`on` and `slot` then ask the container itself, with the method `PROBE`, for every path the map sends it. So the 405 for a
+method nobody uses must have an `Allow` with the methods the route really has (`exports()` in eno-guard writes it); a method that is missing
+there cannot be switched on.
+A group's `probe_has` in `routes.toml` is an expression for `grep -E` that a line of the probe's answer must match (header lines with
+lower-case names, then the body). `on` asks the container for it before the switch and nginx after it. Everything else looks only
+at who answers: a release and its rollback (is the new slot asked first?), `off` and `all-off`. A fault of an outside service or of the
+database stops none of them, and none of them needs python3 or `routes.toml`. A slot whose release is older than the live rules is moved to all
+the same, with a warning.
 A rollback to a release that lacks a route of a group that is on is refused for the same reason: switch the group off first.
 
-Tests: `bash eno-rs-deploy.test.sh`, and `python3 -B test_route.py` (a real nginx with `../nginx/eno.conf`, stub servers, no root).
+What a group needs in `/opt/eno/secrets/eno-rs.env` besides the two lines below; without it `on` refuses:
+
+| Groups | Line |
+|---|---|
+| `canary`, `geo`, `fx` | none |
+| `geo-boundaries`, `geo-ward-areas`, `geo-boundary`, `geocode-search`, `reverse-geocode` | `ENO_RS_DATABASE_URL=postgres://eno_rust:…@<the database container>:5432/<database>` (`scripts/db-gate/role.mjs`) |
+| `geocode-suggest` | the same, and `PHOTON_URL=…` if Next has one (else `http://eno-photon:2322`, as Next) |
+
+`PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has: absent there, absent here. Nothing refuses if they differ.
+
+**While a group is on, `eno-deploy.sh` looks at Rust too** (`../deploy-gate/README.md`): it refuses when `rust/routes.toml` of the commit
+does not say `on = true` for a group that is on, when rust.yml is red, or when the running Rust release is older than the last change to
+`rust/contract`. Deploy Rust first, or switch the group off.
+
+**The log.** What was sent to Rust is in `/var/log/nginx/eno-vn.access.log` like everything else, with one word more at the end:
+`eno-rs=rust`, or `eno-rs=stand-in` when Next answered because Rust did not. A write that Rust did not take has `rust` and a 502. `grep -c 'eno-rs=stand-in$'` should stay near 0.
+
+Tests: `bash eno-rs-deploy.test.sh`, and `python3 -B test_route.py` (a real nginx with `../nginx/eno.conf`, stub servers, no root; `ENO_TEST_NGINX=<path>` for another version).
 
 ## First installation, by a person, once
 
-The server's `eno.conf` is not the same as `../nginx/eno.conf`. ⛔ Never copy the repo's file over it. One line is added to it by hand.
+The server's `eno.conf` is not the same as `../nginx/eno.conf`. ⛔ Never copy the repo's file over it. Two lines are added to it by hand, both in the server `eno.vn www.eno.vn`.
 
 Look first, and stop if an answer differs:
 
-1. `diff /etc/nginx/sites-enabled/eno.conf <checkout>/infra/vn-node/nginx/eno.conf`: know every line. Both `location / {` blocks (server
-   `eno.vn www.eno.vn` and server `*.eno.vn`) must have `proxy_pass http://127.0.0.1:3001;` and no `if` or `set` of their own. If a live
+1. `diff /etc/nginx/sites-enabled/eno.conf <checkout>/infra/vn-node/nginx/eno.conf`: know every line. `location / {` of the server
+   `eno.vn www.eno.vn` must have `proxy_pass http://127.0.0.1:3001;` and no `if`, `set` or `error_page 418` of its own. If a live
    line is not in the repo, bring it to the repo first, so that `test_route.py` runs with it.
 2. `nginx -T 2>/dev/null | grep -nE 'conf.d/|sites-enabled/|eno_rs|X-Eno-Served'`: `conf.d/*.conf` is included at http level, and no `eno_rs` exists yet.
-3. `nginx -T 2>/dev/null | grep -n 8181`: the plain listener `127.0.0.1:8181` is on the server for `eno.vn www.eno.vn` and on the one for `*.eno.vn`. The probes use it.
+3. `nginx -T 2>/dev/null | grep -n 8181`: the plain listener `127.0.0.1:8181` is on the server for `eno.vn www.eno.vn`. The probes use it.
 4. `curl -sI -H 'Host: eno.vn' http://127.0.0.1:8181/api/geo`: answers with Next's 403. If it redirects or goes elsewhere, the probes cannot work.
 5. `grep -rn 'real_ip_header\|set_real_ip_from 127' /etc/nginx/`: a request from this machine without `CF-Connecting-IP` must keep the address 127.0.0.1.
 6. `ss -ltnp | grep -E ':(3003|3013) '`: free, or our own containers.
-7. `nginx -v` (tested with 1.31 on a Mac; CI runs Ubuntu's), `python3 --version` (3.11 or newer), `command -v flock curl gh pgrep lsof`, and `/run/nginx.pid`
+7. `nginx -v` (tested with 1.24 and 1.31; CI runs Ubuntu's), `python3 --version` (3.11 or newer), `command -v flock curl gh pgrep lsof`, `gh attestation verify --help` names `--source-digest` (the current gh from github.com/cli/cli/releases, with its checksum; Ubuntu's is too old; ⛔ no login), and `/run/nginx.pid`
    names the nginx master. Without `lsof` an old worker counts as busy until it is gone, and Realtime's websockets keep it for hours.
 8. `/opt/eno/secrets/eno-rs.env`, mode 600, holds these lines with exactly the values the Next container runs with, no quotes:
    `EDGE_SECRET=…` and `NEXT_PUBLIC_APP_REVIEW_GATES=…` (nothing after `=` when Next was built with none). ⚠️ The second one is a build value
@@ -52,9 +103,20 @@ Then:
 
 1. Deploy a Rust release (`eno-rs-deploy.sh --expect=<commit>`). It says that nginx has no route map yet.
 2. `cp -a /etc/nginx/sites-enabled/eno.conf /root/eno.conf.before-rs`, then
-   `install -m 644 eno-rs-map.off.conf /etc/nginx/conf.d/eno-rs-map.conf` and `install -m 644 eno-rs-route.conf /etc/nginx/snippets/eno-rs-route.conf`.
-3. In both `location / {` blocks add as the last line: `include /etc/nginx/snippets/eno-rs-route.conf;`
+   `install -m 644 eno-rs-map.off.conf /etc/nginx/conf.d/eno-rs-map.conf` and `install -m 644 eno-rs-route.conf eno-rs-location.conf /etc/nginx/snippets/`.
+3. In the server `eno.vn www.eno.vn`: before `location / {` the line `include /etc/nginx/snippets/eno-rs-location.conf;`, and as the last line
+   inside `location / {` the line `include /etc/nginx/snippets/eno-rs-route.conf;`. Not in `*.eno.vn`: only the host eno.vn is mapped.
 4. `nginx -t`, then `systemctl reload nginx`. Compare the headers of a page and of `/api/geo` with those from before.
    Undo: put `/root/eno.conf.before-rs` back, remove the file from `conf.d`, `nginx -t`, reload.
-5. `eno-route.sh on health`, `eno-route.sh off health`. Both must end with code 0 and `edge purged`.
+5. `eno-route.sh on health` (it needs no flag), `eno-route.sh off health`. Both must end with code 0 and `edge purged`.
 6. `bash infra/vn-node/nginx/check-static-boundary.sh /etc/nginx/sites-enabled/eno.conf`, and copy the two new lines into `../nginx/eno.conf` in the repo.
+7. The watchdog: `install -m 644 eno-rs-watchdog.service eno-rs-watchdog.timer /etc/systemd/system/`, `systemctl daemon-reload`,
+   `systemctl enable --now eno-rs-watchdog.timer`, then `systemctl start eno-rs-watchdog.service; systemctl status eno-rs-watchdog.service`: ended with 0.
+   It runs from the checkout, so a deploy updates it. While nothing is on it reads one file and ends. Off: `systemctl disable --now eno-rs-watchdog.timer`.
+8. The first real group: set `on = true` for it in `rust/routes.toml`, merge, deploy Next, deploy Rust if `on` asks for it, then `eno-route.sh on <group>`.
+
+**A run that was killed.** Between nginx's switch and its own record `eno-rs-deploy.sh` can be killed, and then they name different slots.
+The next deploy or rollback refuses and prints the command that mends it. A lost SSH connection does not stop a run in between.
+
+The database login: `bun scripts/db-gate/role.mjs --check`, `--apply` or `--undo`. It asks for the owner's login and the new password
+without showing them, or reads them from files with mode 600 (`--owner-file`, `--password-file`). Before `--undo`: `all-off`, and stop both containers.

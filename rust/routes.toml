@@ -2,12 +2,16 @@
 #
 #   name     what `eno-route.sh on <name>` takes
 #   owner    the lane that answers for the group
-#   on       what the server should have. A record for people: the switch is made on the server, and `eno-route.sh status` compares.
+#   on       whether Rust may answer for the group. With one `true` a difference from the TypeScript is an error in ci.yml, not a warning, so
+#            commit and deploy it first: `eno-route.sh on` and the deploy of Next refuse without it. The switch itself is made on the
+#            server. Back: `eno-route.sh off` first, then `false` here. An address under /api/rs/ is Rust's alone and needs no flag.
 #   methods  only these go to Rust. A file's GET can move before its POST.
 #   paths    exact, as a visitor asks for them (`/.well-known/ucp`, not what it is rewritten to). `{id}` is one segment of letters,
 #            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
 #            same group. Any other spelling of an address (`%2e`, `//`, a trailing slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
+#   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
+#            also answers 200 when something behind it is broken.
 #
 # Only the host eno.vn is mapped. A group is added by the lane that ports it, with its routes.
 
@@ -18,3 +22,90 @@ on = false
 methods = ["GET", "HEAD"]
 paths = ["/api/rs/healthz"]
 probe = "/api/rs/healthz"
+
+# The canary: the same bytes for everybody, no database and no outside call.
+[[group]]
+name = "canary"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/.well-known/openai-apps-challenge"]
+probe = "/.well-known/openai-apps-challenge"
+
+# The pilot, one group for each route: when one outside service has a problem, only what asks it goes back to Next. From here down in the
+# order they are switched on. `geo` needs nothing; from `geo-boundaries` on the container needs ENO_RS_DATABASE_URL.
+[[group]]
+name = "geo"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/geo"]
+probe = "/api/geo"
+probe_has = '"provinces":\[\{'
+
+[[group]]
+name = "geo-boundaries"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/geo/boundaries"]
+probe = "/api/geo/boundaries?province=H%E1%BB%93%20Ch%C3%AD%20Minh"
+probe_has = 'x-boundary-count: [1-9]'
+
+[[group]]
+name = "geo-ward-areas"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/geo/ward-areas"]
+probe = "/api/geo/ward-areas?w=H%E1%BB%93%20Ch%C3%AD%20Minh%7CB%E1%BA%BFn%20Th%C3%A0nh"
+probe_has = '"areas":\{"'
+
+# Asks OpenStreetMap for an outline that is not stored yet. The probe's is.
+[[group]]
+name = "geo-boundary"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/geo/boundary"]
+probe = "/api/geo/boundary?kind=district&name=Qu%E1%BA%ADn%201&province=H%E1%BB%93%20Ch%C3%AD%20Minh"
+probe_has = 'x-boundary-source: cache'
+
+# open.er-api.com
+[[group]]
+name = "fx"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/fx"]
+probe = "/api/fx"
+probe_has = '"rates":\{"'
+
+# The eno-photon container.
+[[group]]
+name = "geocode-suggest"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/geocode/suggest"]
+probe = "/api/geocode/suggest?q=nguyen%20hue"
+probe_has = '"available":true'
+
+# OpenStreetMap. A probe is one question for each new container at most: the answer is remembered for a day.
+[[group]]
+name = "geocode-search"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/geocode/search"]
+probe = "/api/geocode/search?q=Nguyen%20Hue"
+probe_has = '"results":\[\{'
+
+# OpenStreetMap; Google before it if both containers have GOOGLE_MAPS_API_KEY. A probe is one question for each new container at most.
+[[group]]
+name = "reverse-geocode"
+owner = "pilot"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/reverse-geocode"]
+probe = "/api/reverse-geocode?lat=10.7769&lng=106.7009"

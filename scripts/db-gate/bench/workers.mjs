@@ -29,7 +29,14 @@ export async function makeParams(client, count = 200) {
   const pick = (await rows(`SELECT id, price FROM "Listing" WHERE ${live} AND "sellerId" <> $1 AND "categoryId" <> $2 ORDER BY md5(id || 'pick') LIMIT $3`, [desk[0], teachers, count * 26]))
   const categories = await rows(`SELECT "categoryId" AS id, "listingType" AS kind, count(*)::int AS n FROM "Listing" WHERE ${live} AND "categoryId" <> $1 GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 12`, [teachers])
   const bands = [[0, 1e12], [1e6, 1e8], [2e5, 5e6], [1e7, 1e9]]
+  const areas = await rows(`SELECT key, geojson::text AS outline FROM "GeoBoundary" ORDER BY md5(key || 'pick')`)
+  const wards = areas.filter((a) => a.key.startsWith('ward|'))
   const params = {
+    outline: areas.slice(0, count).map((a) => a.key),
+    // One request each: every curated district, and a map page's wards.
+    districts: [areas.filter((a) => a.key.startsWith('district|')).map((a) => a.key)],
+    wards: Array.from({ length: count }, (_, i) => Array.from({ length: 1 + (i % 40) }, (_, k) => wards[(i * 41 + k) % wards.length].key)),
+    keep: wards.slice(0, count).map((a) => [a.key, a.outline]),
     desk, teachers,
     listing: pick.slice(0, count).map((r) => r.id),
     cards: Array.from({ length: count }, (_, i) => pick.slice(count + i * 24, count + (i + 1) * 24).map((r) => r.id)),

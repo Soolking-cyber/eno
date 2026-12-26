@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT key, geojson::text AS outline, found FROM \"GeoBoundary\" WHERE key = ANY($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "\"GeoBoundary\"",
+            "name": "key"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "outline",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "found",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "\"GeoBoundary\"",
+            "name": "found"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false
+    ]
+  },
+  "hash": "a484d8898e02697f586805a8622a0f0b0e34a968920b1e7c0fbd97c5d1b7a21a"
+}
