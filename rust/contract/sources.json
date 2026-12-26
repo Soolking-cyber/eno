@@ -27,12 +27,13 @@
   "rust": "rust/crates/eno-geo/src/boundary.rs",
   "files": {
    "src/app/api/geo/boundary/route.ts": "0521a7d4bdac02f7",
-   "src/lib/client-ip.ts": "8f7e2090a76359f8",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
    "src/lib/district-canonical.ts": "1df8585b2859f160",
    "src/lib/geo-boundary.ts": "a3fdb5585f79dad8",
    "src/lib/geo.ts": "75f53602c233ae8d",
    "src/lib/ip-key.ts": "e18c15c5a467db25",
    "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1",
    "src/lib/slug.ts": "73ea8b5b9fca8925",
    "src/lib/vn-ward-pairs.ts": "9f739553a610d365"
   }
@@ -43,10 +44,11 @@
   "files": {
    "src/app/api/geocode/suggest/route.ts": "326ea5d7c31e53e4",
    "src/lib/api/handler.ts": "ad1e69812ab57b9a",
-   "src/lib/client-ip.ts": "8f7e2090a76359f8",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
    "src/lib/geo-suggest.ts": "09b202330b5c698a",
    "src/lib/ip-key.ts": "e18c15c5a467db25",
-   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1"
   }
  },
  "/api/geocode/search": {
@@ -54,18 +56,20 @@
   "files": {
    "src/app/api/geocode/search/route.ts": "4ff3695389ef3dee",
    "src/lib/api/handler.ts": "ad1e69812ab57b9a",
-   "src/lib/client-ip.ts": "8f7e2090a76359f8",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
    "src/lib/ip-key.ts": "e18c15c5a467db25",
-   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1"
   }
  },
  "/api/reverse-geocode": {
   "rust": "rust/crates/eno-geo/src/reverse.rs",
   "files": {
    "src/app/api/reverse-geocode/route.ts": "deeb2faecef0c081",
-   "src/lib/client-ip.ts": "8f7e2090a76359f8",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
    "src/lib/ip-key.ts": "e18c15c5a467db25",
-   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1"
   }
  }
 }
