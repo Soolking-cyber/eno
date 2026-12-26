@@ -220,11 +220,12 @@ class Route(unittest.TestCase):
         assert cls.location.count("proxy_read_timeout 15s;") == 1
         cls.write_location("60s")
         site = (NGINX_DIR / "eno.conf").read_text()
-        cls.plain = local(site)
-        # The edit of README.md: two lines in the server eno.vn, which is the first one with this `location /`.
-        edited, count = re.subn(r"(?ms)(^  location / \{\n    proxy_pass http://127\.0\.0\.1:3001;.*?)(^  \}\n)", lambda m: INCLUDE_LOCATION + m[1] + INCLUDE + m[2], site, count=1)
-        assert count == 1 and re.findall(r"server_name ([^;]*);", edited[:edited.index(INCLUDE_LOCATION)])[-1] == "eno.vn www.eno.vn"
-        cls.with_include = local(edited)
+        # The two lines of README.md are in it, in the server eno.vn alone.
+        assert site.count(INCLUDE) == site.count(INCLUDE_LOCATION) == 1
+        assert re.findall(r"server_name ([^;]*);", site[:site.index(INCLUDE_LOCATION)])[-1] == "eno.vn www.eno.vn"
+        assert re.search(r"(?ms)^  location / \{\n    proxy_pass http://127\.0\.0\.1:3001;((?!^  \}).)*" + re.escape(INCLUDE) + r"  \}\n", site[site.index(INCLUDE_LOCATION):])
+        cls.plain = local(site.replace(INCLUDE, "").replace(INCLUDE_LOCATION, ""))
+        cls.with_include = local(site)
         (cls.dir / "sites/eno.conf").write_text(cls.with_include)
         (cls.dir / "conf.d/eno-header-buffers.conf").write_text((NGINX_DIR / "eno-header-buffers.conf").read_text())
         temp = "".join(f"  {k}_temp_path {cls.dir}/tmp/{k};\n" for k in ("client_body", "proxy", "fastcgi", "uwsgi", "scgi"))

@@ -27,7 +27,7 @@ probe = "/api/rs/healthz"
 [[group]]
 name = "canary"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/.well-known/openai-apps-challenge"]
 probe = "/.well-known/openai-apps-challenge"
@@ -37,7 +37,7 @@ probe = "/.well-known/openai-apps-challenge"
 [[group]]
 name = "geo"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/geo"]
 probe = "/api/geo"
