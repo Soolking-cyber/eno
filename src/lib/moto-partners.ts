@@ -588,13 +588,14 @@ export type DungBike = {
 /**
  * Cheapest first. Each price is the bike's OWN page's: the "related bikes" tiles still show older ones (Wave 7 against 6 on its
  * page, Nouvo 9 against 7). ⛔ LEFT OUT, fewer than the 3 photos a rental needs: Detech Win (2), CB500X (2), Yamaha FZ (1).
+ * The Nouvo 5 SX is 125 cc (Yamaha, 2014-10-28 release); the shop's page and address say 135cc, the older Nouvo LX's size.
  * The Wave RSX, the older Wave and the Blade have 1 to 2 photos each and ONE price, so they are one listing.
  */
 export const DUNG_BIKES: readonly DungBike[] = [
   { slug: 'honda-wave-110cc-2023', name: 'Honda Wave 110', gears: 'semi', cc: 110, dayUsd: 6, monthUsd: 150, monthTravel: true },
   { slug: 'wave-rsx-blade-110', name: 'Honda Wave RSX, Wave or Blade 110', gears: 'semi', cc: 110, dayUsd: 6, monthUsd: 150, monthTravel: true, pages: ['honda-wave-rsx-110', 'honda-wave-110cc', 'honda-blade-110cc'] },
   { slug: 'white-black-kymco-candy-50cc-scooter-2023-2026', name: 'Kymco Candy 50 (2023-2026)', gears: 'automatic', cc: 50, dayUsd: 7, monthUsd: null },
-  { slug: 'yamaha-nouvo-5-sx-135cc-fi', name: 'Yamaha Nouvo 5 SX 135', gears: 'automatic', cc: 135, dayUsd: 7, monthUsd: 150, monthTravel: true },
+  { slug: 'yamaha-nouvo-5-sx-135cc-fi', name: 'Yamaha Nouvo 5 SX 125', gears: 'automatic', cc: 125, dayUsd: 7, monthUsd: 150, monthTravel: true },
   { slug: 'honda-future-125cc', name: 'Honda Future 125', gears: 'semi', cc: 125, dayUsd: 7, monthUsd: 181, monthTravel: true },
   { slug: 'suzuki-gd-110cc', name: 'Suzuki GD 110', gears: 'manual', cc: 110, dayUsd: 8, monthUsd: 180 },
   { slug: 'honda-airblade-110cc', name: 'Honda Air Blade 110', gears: 'automatic', cc: 110, dayUsd: 9, monthUsd: 180, monthTravel: true },

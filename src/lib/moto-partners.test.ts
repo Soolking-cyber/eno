@@ -348,7 +348,9 @@ describe('Dung Motorbikes', () => {
   it('the licence follows the engine: A1 to 125 cc, A above it', () => {
     const en = (slug: string) => dungDescription(DUNG_BIKES.find((b) => b.slug === slug)!, FX, 'en')
     expect(en('honda-pcx-125cc-automatic')).toMatch(/class A1/)
-    expect(en('yamaha-nouvo-5-sx-135cc-fi')).toMatch(/class A \(formerly A2\)/)
+    // The shop's page says 135cc; Yamaha built the Nouvo SX with a 125 cc engine (global.yamaha-motor.com/news/2014/1028/nouvo-sx.html).
+    expect(en('yamaha-nouvo-5-sx-135cc-fi')).toMatch(/class A1/)
+    expect(en('honda-winner-150cc-2020-model')).toMatch(/class A \(formerly A2\)/)
     expect(en('white-black-kymco-candy-50cc-scooter-2023-2026')).toMatch(/without a driving licence/)
   })
 })

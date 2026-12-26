@@ -371,6 +371,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-xe-o-to-cu-tphcm', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '42816463f647ce04', pair: 'buy-used-car-ho-chi-minh-city' },
   { slug: 'ai-ban-hang', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '5c1d62bc59588f7b', pair: 'ai-for-selling-online-small-shop-vietnam' },
   { slug: 'thue-xe-may-himoto-ha-noi', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '70d9839dfea48dbe', pair: 'himoto-motorbike-rental-hanoi' },
+  { slug: 'dung-motorbikes-rental-ho-chi-minh-city', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '7219f09b55b613ee', pair: 'thue-xe-may-dung-motorbikes-sai-gon' },
+  { slug: 'thue-xe-may-dung-motorbikes-sai-gon', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '56a04691c2e315d7', pair: 'dung-motorbikes-rental-ho-chi-minh-city' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

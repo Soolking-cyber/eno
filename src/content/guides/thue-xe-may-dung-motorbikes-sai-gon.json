@@ -1,0 +1,552 @@
+{
+  "slug": "thue-xe-may-dung-motorbikes-sai-gon",
+  "title": "Dung Motorbikes TP. Hồ Chí Minh: các loại xe và giá (2026)",
+  "description": "Dung Motorbikes ở Quận 4: giá thuê ngày và tháng từng xe, trả xe một chiều tới tận Hà Nội, hạng bằng lái cho từng cỡ xe và những điều trang web chưa nêu.",
+  "h1": "Dung Motorbikes, TP. Hồ Chí Minh: các loại xe, giá thuê theo ngày, theo tháng và thuê xe một chiều",
+  "eyebrow": "Thuê xe máy",
+  "intro": "Dung Motorbikes là tiệm cho thuê, bán và sửa xe máy tại 01 Nguyễn Hữu Hào, Quận 4, TP. Hồ Chí Minh, có xe từ 50 đến 300 cc vào ngày 25 tháng 12 năm 2026. Tiệm cho thuê theo ngày hoặc tháng, nhận trả xe một chiều ở Nha Trang, Đà Nẵng, Hội An, Huế và Hà Nội. Bằng lái cấp mới cho xe trên 125 cc phải là hạng A, dù bài hướng dẫn cũ của tiệm ghi khác. Mức cọc, phí trả xe một chiều và giờ mở cửa không được công bố, nên hãy hỏi trước.",
+  "keyPoints": [
+    "Ngày 25 tháng 12 năm 2026, [gian hàng Dung Motorbikes trên eno.vn](/dungmotorbikes) niêm yết giá thuê ngày từ {{vnd:160000}} cho Honda Wave 110 cc đến {{vnd:730000}} cho Honda CB300R.",
+    "Giá tháng chỉ rẻ hơn trả theo ngày khi bạn thuê từ khoảng 20 đến 28 ngày trở lên, tùy xe.",
+    "Các xe 150 và 155 cc cần bằng lái hạng A theo [luật có hiệu lực từ ngày 1 tháng 1 năm 2025](https://english.luatvietnam.vn/an-ninh-trat-tu/law-on-road-traffic-order-and-safety-2024-no-36-2024-qh15-360844-d1.html), trừ khi bạn có bằng A1 hoặc A2 của Việt Nam cấp trước ngày đó.",
+    "Tiệm nhận cọc bằng hộ chiếu hoặc bằng tiền chuyển qua dịch vụ thanh toán trực tuyến, theo [trang chủ của tiệm](https://dungmotorbikes.com/) vào tháng 12 năm 2026. Hãy cọc tiền và giữ lại hộ chiếu, đồng thời hỏi xem tiệm có nhận cả tiền mặt không.",
+    "Yêu cầu ghi rõ ba điều bằng văn bản trước khi trả tiền: mức cọc, phí trả xe một chiều tại thành phố bạn đến và phạm vi bảo hành khi xe hỏng."
+  ],
+  "sections": [
+    {
+      "id": "where-is-dung-motorbikes",
+      "title": "Dung Motorbikes ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tiệm nằm tại 01 Nguyễn Hữu Hào, Phường 9, Quận 4, theo [trang liên hệ của tiệm](https://dungmotorbikes.com/contact/) vào tháng 12 năm 2026. Trang chủ mô tả tiệm ở gần trung tâm Quận 1, nhưng địa chỉ thực tế thuộc Quận 4."
+        },
+        {
+          "type": "p",
+          "text": "Đó là địa chỉ kiểu cũ. Cấp quận đã được bãi bỏ và các phường được sắp xếp lại vào tháng 7 năm 2025, nên giấy tờ chính thức có thể ghi tên phường khác. Khi gọi xe, bạn chỉ cần báo tên đường và \"Quận 4\"."
+        },
+        {
+          "type": "p",
+          "text": "Trang web **không ghi giờ mở cửa**. Hãy nhắn tin trước khi đến, nhất là khi bạn cần đi sớm hoặc vào dịp lễ."
+        }
+      ]
+    },
+    {
+      "id": "dung-motorbikes-prices",
+      "title": "Dung Motorbikes cho thuê theo ngày và theo tháng giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá ngày từ {{vnd:160000}} đến {{vnd:730000}}, giá tháng từ {{vnd:3900000}} đến {{vnd:15590000}}. Đây là giá tại [gian hàng Dung Motorbikes trên eno.vn](/dungmotorbikes), đối tác chính thức của eno.vn, vào ngày 25 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê xe Dung Motorbikes tại gian hàng trên eno.vn, 25 tháng 12 năm 2026, kèm hạng bằng lái cấp mới theo Luật 36/2024/QH15",
+          "headers": [
+            "Xe",
+            "Hộp số",
+            "Một ngày",
+            "Một tháng",
+            "Bằng lái"
+          ],
+          "rows": [
+            [
+              "Kymco Candy 50",
+              "Tay ga",
+              "{{vnd:180000}}",
+              "Không niêm yết",
+              "Không cần nếu xe giới hạn ở 50 km/h, từ 16 tuổi"
+            ],
+            [
+              "Honda Wave, Wave RSX hoặc Blade 110",
+              "Xe số",
+              "{{vnd:160000}}",
+              "{{vnd:3900000}}",
+              "A1"
+            ],
+            [
+              "Honda Future 125",
+              "Xe số",
+              "{{vnd:180000}}",
+              "{{vnd:4700000}}",
+              "A1"
+            ],
+            [
+              "Suzuki GD 110",
+              "Côn tay",
+              "{{vnd:210000}}",
+              "{{vnd:4680000}}",
+              "A1"
+            ],
+            [
+              "Honda Air Blade 110",
+              "Tay ga",
+              "{{vnd:230000}}",
+              "{{vnd:4680000}}",
+              "A1"
+            ],
+            [
+              "Honda PCX 125",
+              "Tay ga",
+              "{{vnd:230000}}",
+              "{{vnd:6500000}}",
+              "A1"
+            ],
+            [
+              "Yamaha Nouvo 5 SX 125",
+              "Tay ga",
+              "{{vnd:180000}}",
+              "{{vnd:3900000}}",
+              "A1"
+            ],
+            [
+              "Honda Winner 150",
+              "Côn tay",
+              "{{vnd:230000}}",
+              "{{vnd:5200000}}",
+              "A"
+            ],
+            [
+              "Yamaha NVX 155",
+              "Tay ga",
+              "{{vnd:230000}}",
+              "{{vnd:6500000}}",
+              "A"
+            ],
+            [
+              "Honda Vario 150",
+              "Tay ga",
+              "{{vnd:260000}}",
+              "{{vnd:6500000}}",
+              "A"
+            ],
+            [
+              "Honda XR 150",
+              "Côn tay",
+              "{{vnd:340000}}",
+              "{{vnd:7800000}}",
+              "A"
+            ],
+            [
+              "Honda CB150X",
+              "Côn tay",
+              "{{vnd:520000}}",
+              "{{vnd:11690000}}",
+              "A"
+            ],
+            [
+              "Honda CB300R",
+              "Côn tay",
+              "{{vnd:730000}}",
+              "{{vnd:15590000}}",
+              "A"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[Trang của chính tiệm](https://dungmotorbikes.com/bike/yamaha-nouvo-5-sx-135cc-fi/) ghi Nouvo 5 SX là 135cc, nhưng [Yamaha](https://global.yamaha-motor.com/news/2014/1028/nouvo-sx.html) công bố Nouvo SX dùng động cơ 125 cc. Hãy kiểm tra dung tích xi lanh trên giấy đăng ký xe trước khi thuê."
+        },
+        {
+          "type": "p",
+          "text": "Tiệm định giá bằng đô la Mỹ, nên các con số tiền đồng là giá quy đổi và có thể chênh lệch đôi chút. Hãy hỏi bạn sẽ trả bằng loại tiền nào và theo tỷ giá nào."
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào thuê theo tháng có lợi?"
+        },
+        {
+          "type": "p",
+          "text": "Muộn hơn bạn tưởng. Lấy giá tháng chia cho giá ngày thì được khoảng 20 ngày với Air Blade, 24 với Wave và 28 với PCX và NVX. Nếu đi hai tuần, hãy bắt đầu từ giá ngày rồi hỏi giá trọn gói cho cả thời gian thuê."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu chỉ đi trong thành phố thì giá có khác không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể. Tiệm ghi giá tháng là giá \"du lịch\", chẳng hạn trên [trang Honda XR 150](https://dungmotorbikes.com/bike/honda-xr-150cc-2018-2019/), và không để giá đi trong thành phố bên cạnh. Nếu xe chỉ chạy trong TP. Hồ Chí Minh, hãy nói rõ và hỏi giá đi trong thành phố."
+        },
+        {
+          "type": "h3",
+          "text": "Tiệm có xe nào lớn hơn 300 cc không?"
+        },
+        {
+          "type": "p",
+          "text": "Trang web của tiệm còn giới thiệu Honda CB500X, mẫu xe không có trong bảng giá ở trên. [Trang xe côn tay](https://dungmotorbikes.com/motobike/manual/) ghi giá US$50 một ngày vào tháng 12 năm 2026. Trang này cũng có Yamaha FZ 150 và Detech Win 120. Hãy xác nhận xe còn sẵn trước khi lên kế hoạch."
+        }
+      ]
+    },
+    {
+      "id": "which-bike-to-rent",
+      "title": "Xe nào hợp đi phố, đi xa hoặc cho người mới?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn xe tay ga để đi phố và cho lần thuê đầu tiên, chọn xe có số cho đường đèo núi. [Bài so sánh của chính tiệm](https://dungmotorbikes.com/should-i-drive-a-semi-automatic-motorbike-or-an-automatic-one/) ưu tiên xe tay ga khi đường đông, đồng thời lưu ý rằng khi xuống dốc, bạn không thể về số thấp để hãm xe tay ga bằng động cơ."
+        },
+        {
+          "type": "table",
+          "caption": "Gợi ý của chúng tôi từ các xe được niêm yết, dựa trên hộp số, dung tích xi lanh và hạng bằng lái",
+          "headers": [
+            "Nhu cầu của bạn",
+            "Xe nên hỏi",
+            "Lý do",
+            "Điểm cần lưu ý"
+          ],
+          "rows": [
+            [
+              "Đi trong thành phố",
+              "Honda Air Blade 110",
+              "Xe tay ga, chỉ cần bằng A1",
+              "Giá ngày cao hơn Wave"
+            ],
+            [
+              "Lần đầu đi xe tay ga",
+              "Kymco Candy 50",
+              "Xe tay ga, động cơ nhỏ, không cần bằng lái nếu tốc độ thiết kế không quá 50 km/h",
+              "Quá nhỏ để đi xa; hãy nhờ tiệm xác nhận tốc độ thiết kế"
+            ],
+            [
+              "Đi xa tiết kiệm",
+              "Honda Wave 110 hoặc Future 125",
+              "Có số để leo dốc; tiệm cho biết [phụ tùng Wave](https://dungmotorbikes.com/bike/honda-wave-110cc/) rẻ và dễ tìm",
+              "Wave có động cơ nhỏ 110 cc; động cơ của Future là 125 cc"
+            ],
+            [
+              "Đi xa với xe mạnh hơn",
+              "Honda XR 150 hoặc CB150X",
+              "Động cơ 150 cc, côn tay",
+              "Cần bằng hạng A và phải biết đi xe côn tay từ trước"
+            ],
+            [
+              "Người lái nhiều kinh nghiệm",
+              "Honda CB300R",
+              "Động cơ 300 cc, côn tay",
+              "Cần bằng hạng A và {{vnd:730000}} một ngày"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Không cần bằng lái không có nghĩa là không có rủi ro. Nếu chưa từng đi xe máy, hãy tập ở nơi vắng trước khi hòa vào dòng xe Sài Gòn, hoặc chọn các cách đi lại trong bài [Đi lại ở TP. Hồ Chí Minh](/teach-in-vietnam/getting-around-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "licence-for-each-bike",
+      "title": "Mỗi cỡ xe cần bằng lái hạng nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần bằng hạng A1 cho xe mô tô đến 125 cc và hạng A cho xe lớn hơn; cả hai hạng đều yêu cầu đủ 18 tuổi trở lên. Đó là quy định tại Điều 57 và 59 của [Luật 36/2024/QH15](https://english.luatvietnam.vn/an-ninh-trat-tu/law-on-road-traffic-order-and-safety-2024-no-36-2024-qh15-360844-d1.html), có hiệu lực từ ngày 1 tháng 1 năm 2025."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Hướng dẫn về bằng lái của tiệm đã lỗi thời",
+          "text": "Vào tháng 12 năm 2026, [bài hướng dẫn thuê xe của tiệm](https://dungmotorbikes.com/a-detailed-guide-on-how-to-rent-a-motorbike-in-saigon-vietnam/) vẫn ghi A1 dùng cho xe từ 50 đến 174 cc và A2 cho xe lớn hơn. Theo luật hiện hành, bằng A1 cấp mới chỉ đến 125 cc và A2 không còn là hạng dành cho xe lớn. Winner 150, Vario 150, NVX 155, XR 150 và CB150X đều cần hạng A. Ngoại lệ là bằng lái cũ của Việt Nam: bằng A1 cấp trước 2025 vẫn dùng được cho xe dưới 175 cc, còn bằng A2 cấp trước 2025 dùng được cho cả xe lớn hơn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Xe gắn máy 50 cc:** không áp dụng hạng bằng lái nào, và người lái phải đủ 16 tuổi trở lên. Luật định nghĩa xe gắn máy là xe đến 50 cc có tốc độ thiết kế không quá 50 km/h. Cả [trang Hermosa 50 của Kymco](https://kymco.com.vn/san-pham/hermosa-50.html) lẫn [trang Candy của tiệm](https://dungmotorbikes.com/bike/white-black-kymco-candy-50cc-scooter-2023-2026/) đều không ghi tốc độ thiết kế, nên hãy hỏi tiệm trước khi lái Candy mà không có bằng.",
+            "**Bằng A1 hoặc A2 của Việt Nam cấp trước 2025:** Điều 89 giữ nguyên giá trị của cả hai theo thời hạn ghi trên bằng. A1 dùng cho xe dưới 175 cc, còn A2 dùng được cho cả xe từ 175 cc trở lên, theo [Sài Gòn Giải Phóng](https://sggp.org.vn/nhung-quy-dinh-can-biet-ve-giay-phep-lai-xe-post789742.html).",
+            "**Giấy phép lái xe quốc tế:** chỉ có giá trị khi đi kèm bằng lái quốc gia của bạn, và bằng đó phải phù hợp với loại xe. [Vietnam Law Magazine](https://vietnamlawmagazine.vn/how-are-foreigners-sanctioned-for-traffic-violations-in-vietnam-75473.html) cho biết nước bạn phải là thành viên Công ước Vienna 1968. Hướng dẫn của chính tiệm cũng cảnh báo rằng giấy phép theo công ước 1949, như loại do Úc và Mỹ cấp, không có giá trị."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lái xe không có bằng bị phạt {{vnd:2000000-4000000}} với xe đến 125 cc và {{vnd:6000000-8000000}} với xe lớn hơn, theo [bài tổng hợp mức phạt của MoMo](https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77), đọc vào tháng 12 năm 2026. Tiệm giao chìa khóa cho bạn không có nghĩa là bạn được phép lái xe hợp pháp."
+        },
+        {
+          "type": "p",
+          "text": "Để kiểm tra giấy phép của nước bạn hoặc đổi bằng lái, xem [Bằng lái xe máy tại Việt Nam cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "one-way-rentals",
+      "title": "Có thể thuê một chiều đến Đà Nẵng, Hội An, Huế hoặc Hà Nội không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Bạn có thể nhận xe ở TP. Hồ Chí Minh và trả xe ở Nha Trang, Đà Nẵng, Hội An, Huế hoặc Hà Nội. Vào tháng 12 năm 2026, [trang chủ](https://dungmotorbikes.com/) của tiệm nêu Nha Trang, Đà Nẵng, Huế và Hà Nội, còn [bài hướng dẫn thuê xe](https://dungmotorbikes.com/a-detailed-guide-on-how-to-rent-a-motorbike-in-saigon-vietnam/) bổ sung Hội An."
+        },
+        {
+          "type": "p",
+          "text": "**Phí trả xe một chiều không được công bố.** Cả hai trang đều không cho biết giá niêm yết đã gồm việc trả xe ở nơi khác hay chưa. Trước khi trả tiền, hãy hỏi:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "tổng giá cho cung đường và ngày thuê của bạn, tách riêng phí một chiều nếu có",
+            "địa chỉ trả xe chính xác và ai sẽ gặp bạn ở đó",
+            "tiền cọc được hoàn lại ở thành phố đó bằng cách nào và sau bao lâu",
+            "khoản phải trả nếu bạn kết thúc sớm, trễ hoặc ở một thành phố khác"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bài hướng dẫn nói có áp dụng \"chính sách hoàn trả\" nếu bạn rút ngắn hoặc hủy chuyến đi, nhưng không nêu điều khoản. Hãy yêu cầu ghi rõ vào hợp đồng."
+        }
+      ]
+    },
+    {
+      "id": "deposit-servicing-breakdown",
+      "title": "Tiền cọc, bảo dưỡng và xe hỏng dọc đường thì sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tiệm có thu cọc, bảo dưỡng xe và bảo hành khi xe hỏng, nhưng công bố rất ít chi tiết về từng mục. Dưới đây là những gì trang web có nêu và chưa nêu vào tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Điều khoản của Dung Motorbikes, theo trang chủ và bài hướng dẫn thuê xe, tháng 12 năm 2026",
+          "headers": [
+            "Điều khoản",
+            "Trang web nêu gì",
+            "Trang web chưa nêu gì"
+          ],
+          "rows": [
+            [
+              "Tiền cọc",
+              "Hộ chiếu hoặc tiền chuyển qua dịch vụ thanh toán trực tuyến, trả lại khi hết thời gian thuê",
+              "Mức cọc, những khoản có thể bị trừ và có nhận cả tiền mặt không: hãy hỏi"
+            ],
+            [
+              "Bảo dưỡng",
+              "Trước mỗi lần cho thuê và sau mỗi 1.500 km",
+              "Khi đi xa thì bảo dưỡng ở đâu và ai trả tiền"
+            ],
+            [
+              "Xe hỏng",
+              "\"Chúng tôi bảo hành khi xe hỏng\"; bài hướng dẫn nói thêm rằng tiệm cho thuê trả tiền sửa dọc đường đối với lỗi kỹ thuật",
+              "Gồm những bộ phận nào, có giới hạn chi phí không, hoặc có người đến tận nơi hỗ trợ không"
+            ],
+            [
+              "Bảo hiểm",
+              "Không có thông tin trên các trang chúng tôi đã đọc",
+              "Xe có bảo hiểm bắt buộc không và bạn có được bảo hiểm gì không"
+            ],
+            [
+              "Giờ mở cửa",
+              "Không có thông tin",
+              "Khi nào bạn có thể nhận hoặc trả xe"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Cọc tiền, đừng cọc hộ chiếu",
+          "text": "Nếu có tranh chấp về hư hỏng, tiệm giữ hộ chiếu cũng là giữ giấy tờ bạn cần để nhận phòng khách sạn hoặc bay về nước. Hãy đề nghị cọc tiền, lấy biên nhận có chữ ký ghi rõ số tiền và ngày hoàn trả, rồi chụp ảnh xe từ mọi phía."
+        },
+        {
+          "type": "h3",
+          "text": "Đi xa thì ai lo thay nhớt?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy thống nhất việc này trước khi đi. Bài hướng dẫn của tiệm khuyên thay nhớt sau mỗi 800 đến 1.000 km, sớm hơn chu kỳ bảo dưỡng 1.500 km của tiệm. Bài viết ước tính mỗi lần thay nhớt khoảng {{vnd:100000}}, nên hãy hỏi bạn có được hoàn lại khoản này khi có hóa đơn không."
+        },
+        {
+          "type": "h3",
+          "text": "Cần mang theo những giấy tờ xe nào?"
+        },
+        {
+          "type": "p",
+          "text": "Điều 56 của [luật giao thông](https://english.luatvietnam.vn/an-ninh-trat-tu/law-on-road-traffic-order-and-safety-2024-no-36-2024-qh15-360844-d1.html) yêu cầu người lái mang theo bản gốc giấy đăng ký xe, bằng lái phù hợp và giấy chứng nhận bảo hiểm trách nhiệm dân sự bắt buộc. Bản sao chứng thực giấy đăng ký chỉ được chấp nhận khi xe đang thế chấp tại tổ chức tín dụng, và phải đi kèm bản gốc giấy xác nhận còn hiệu lực của tổ chức đó, như [Luật sư Việt Nam](https://lsvn.vn/co-duoc-phep-xuat-trinh-giay-to-xe-bang-hinh-anh-luu-tren-dien-thoai-a154888.html) giải thích. Hãy hỏi tiệm sẽ giao cho bạn giấy tờ nào. Yêu cầu xem giấy đăng ký và bảo hiểm trước khi giao tiền cọc, và kiểm tra giấy đăng ký có khớp với xe không."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book",
+      "title": "Đặt xe ở Dung Motorbikes như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nhắn cho tiệm ngày thuê, mẫu xe và thành phố trả xe, rồi thống nhất điều khoản trước khi trả tiền. Bạn có thể nhắn từ [gian hàng của tiệm trên eno.vn](/dungmotorbikes), hoặc qua số điện thoại và WhatsApp trên [trang liên hệ](https://dungmotorbikes.com/contact/)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra hạng bằng lái",
+              "text": "Đối chiếu bằng lái hoặc giấy phép của bạn với cột cuối của bảng giá trước khi chọn xe."
+            },
+            {
+              "title": "Gửi yêu cầu đầy đủ",
+              "text": "Ghi rõ mẫu xe, ngày thuê, giờ nhận xe và thành phố trả xe. Cho biết bạn sẽ đi xa hay chỉ đi trong TP. Hồ Chí Minh."
+            },
+            {
+              "title": "Yêu cầu ghi rõ các điều khoản còn thiếu",
+              "text": "Hỏi và lấy xác nhận bằng văn bản về tổng giá, mức cọc, phí trả xe một chiều và phạm vi bảo hành khi xe hỏng."
+            },
+            {
+              "title": "Kiểm tra xe",
+              "text": "Thử phanh, đèn, còi và lốp, kiểm tra giấy đăng ký và bảo hiểm, rồi chụp ảnh mọi vết trầy xước."
+            },
+            {
+              "title": "Trả tiền và giữ giấy tờ",
+              "text": "Cọc bằng tiền và giữ hợp đồng đã ký, biên nhận cùng số điện thoại cần gọi khi xe hỏng."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu chỉ cần xe để đi lại trong thành phố, bạn cũng có thể xem [The Extra Mile](/theextramile), đối tác chính thức của eno.vn chuyên cho thuê xe máy và xe điện. [Giá thuê và tiền cọc](/huong-dan/thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc) của tiệm này có trong một bài riêng. Để hiểu hợp đồng thuê xe ở bất kỳ tiệm nào, hãy đọc [Thuê xe máy ở TP. Hồ Chí Minh](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem)."
+        }
+      ]
+    },
+    {
+      "id": "dung-motorbike-rental-and-sale",
+      "title": "Dung Motorbike Rental & Sale Ho Chi Minh: tiệm có bán xe không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Tiệm còn mua bán xe cũ và sửa xe, theo [trang web của tiệm](https://dungmotorbikes.com/) vào tháng 12 năm 2026. \"Dung Motorbike Rental & Sale\" trên các trang bản đồ và du lịch chính là tiệm này nếu có địa chỉ Nguyễn Hữu Hào hoặc dẫn link đến dungmotorbikes.com."
+        },
+        {
+          "type": "p",
+          "text": "Dung là một tên phổ biến ở Việt Nam. Hãy kiểm tra địa chỉ trước khi chuyển tiền."
+        },
+        {
+          "type": "p",
+          "text": "Bài này không nêu giá bán, nên hãy hỏi tiệm đang có những xe nào. Nếu bạn cân nhắc mua thay vì thuê, bài [Mua xe máy cũ ở Việt Nam](/huong-dan/mua-xe-may-cu-o-dau) có thông tin về giá và giấy tờ sở hữu."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Đánh giá của khách hàng:** chúng tôi chưa thuê xe ở tiệm và không chấm điểm xe hay dịch vụ.",
+            "**Bảo hiểm riêng của bạn có chi trả không:** hãy hỏi công ty bảo hiểm về dung tích xe và hạng bằng lái của bạn.",
+            "**Thuê xe ở Hà Nội:** xem [Thuê xe máy ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi) nếu chuyến đi của bạn bắt đầu từ đó."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Có thể thuê xe ở Dung Motorbikes khi không có bằng lái không?",
+      "a": "Trong bảng giá Dung Motorbikes, chỉ Kymco Candy 50 cc có thể lái mà không cần bằng, và chỉ khi tốc độ thiết kế không quá 50 km/h. Cả trang của Kymco lẫn trang của tiệm đều không ghi tốc độ này, nên hãy nhờ tiệm xác nhận. Người lái phải đủ 16 tuổi trở lên. Mọi xe khác trong bảng đều cần bằng hạng A1 hoặc hạng A theo Luật 36/2024/QH15."
+    },
+    {
+      "q": "Dung Motorbikes có kèm mũ bảo hiểm và giá chở hành lý không?",
+      "a": "Bài hướng dẫn thuê xe của Dung Motorbikes nói các công ty cho thuê có cung cấp mũ bảo hiểm, giá chở hành lý, khóa và giá đỡ điện thoại. Bài không liệt kê phụ kiện đi kèm từng xe của tiệm, nên hãy nói rõ bạn cần gì khi đặt xe và hỏi có tính thêm tiền không."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dung Motorbikes: Ho Chi Minh motorbike rental (home page)",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety, No. 36/2024/QH15",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/an-ninh-trat-tu/law-on-road-traffic-order-and-safety-2024-no-36-2024-qh15-360844-d1.html"
+    },
+    {
+      "title": "A detailed guide on how to rent a motorbike in Saigon, Vietnam",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/a-detailed-guide-on-how-to-rent-a-motorbike-in-saigon-vietnam/"
+    },
+    {
+      "title": "Contact",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/contact/"
+    },
+    {
+      "title": "Manual motorbikes for rent",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/motobike/manual/"
+    },
+    {
+      "title": "Honda Wave 110cc",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/bike/honda-wave-110cc/"
+    },
+    {
+      "title": "Honda XR 150cc",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/bike/honda-xr-150cc-2018-2019/"
+    },
+    {
+      "title": "Yamaha Nouvo 5 SX 135cc FI",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/bike/yamaha-nouvo-5-sx-135cc-fi/"
+    },
+    {
+      "title": "White-Black Kymco Candy 50cc scooter (2023-2026)",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/bike/white-black-kymco-candy-50cc-scooter-2023-2026/"
+    },
+    {
+      "title": "Should I drive a semi-automatic motorbike or an automatic one?",
+      "publisher": "Dung Motorbikes",
+      "url": "https://dungmotorbikes.com/should-i-drive-a-semi-automatic-motorbike-or-an-automatic-one/"
+    },
+    {
+      "title": "Premium Sports Scooter to Represent Yamaha Motor Brand in Vietnam: New Nouvo SX Model",
+      "publisher": "Yamaha Motor",
+      "url": "https://global.yamaha-motor.com/news/2014/1028/nouvo-sx.html"
+    },
+    {
+      "title": "Hermosa 50",
+      "publisher": "Kymco Vietnam",
+      "url": "https://kymco.com.vn/san-pham/hermosa-50.html"
+    },
+    {
+      "title": "Có được phép xuất trình giấy tờ xe bằng hình ảnh lưu trên điện thoại (which vehicle papers a rider must carry)",
+      "publisher": "Luật sư Việt Nam",
+      "url": "https://lsvn.vn/co-duoc-phep-xuat-trinh-giay-to-xe-bang-hinh-anh-luu-tren-dien-thoai-a154888.html"
+    },
+    {
+      "title": "Những quy định cần biết về giấy phép lái xe (driving licence rules, including licences issued before 2025)",
+      "publisher": "Sài Gòn Giải Phóng",
+      "url": "https://sggp.org.vn/nhung-quy-dinh-can-biet-ve-giay-phep-lai-xe-post789742.html"
+    },
+    {
+      "title": "How are foreigners sanctioned for traffic violations in Vietnam?",
+      "publisher": "Vietnam Law Magazine",
+      "url": "https://vietnamlawmagazine.vn/how-are-foreigners-sanctioned-for-traffic-violations-in-vietnam-75473.html"
+    },
+    {
+      "title": "Lỗi không giấy phép lái xe: mức phạt (fines for riding without a licence)",
+      "publisher": "MoMo",
+      "url": "https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "a4ef8056df5422a2bd0276fbec44e5991017aff179990f7babe3e7c24e0b1a41",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa phẳng vẽ xe tay ga và xe mô tô trước một tiệm sửa xe tưởng tượng, giữa cây nhiệt đới và các tòa nhà thành phố.",
+      "caption": "Tranh minh họa ý tưởng cho bài hướng dẫn về Dung Motorbikes ở TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "41c0e8760392bc0d88a1dae87a05063be51ea43c6485f7d874bb600d14025695",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-bike-to-rent",
+        "alt": "Ba chiếc xe máy cách điệu đứng cạnh một mũ bảo hiểm, bên trái là các tòa nhà thành phố, bên phải là đồi xanh.",
+        "caption": "Chọn xe để đi phố, đi xa hoặc cho người mới."
+      }
+    ]
+  }
+}
