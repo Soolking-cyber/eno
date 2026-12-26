@@ -43,8 +43,13 @@ ENV MT_MODEL_DIR=/models/m2m100-418m-int8 \
     MT_TOKENIZER=/models/tokenizer \
     MT_INTRA_THREADS=4 \
     OMP_NUM_THREADS=4 \
+    HF_HUB_OFFLINE=1 \
+    HF_HOME=/tmp/hf \
+    PYTHONDONTWRITEBYTECODE=1 \
     PORT=8088
 EXPOSE 8088
+# The model and the code are only read.
+USER nobody
 # ⛔ NO healthcheck curl — the slim image has none, and a HEALTHCHECK that always fails would
 # make the container look broken forever. The app's own /health endpoint is the probe.
 CMD ["python", "/app/server.py"]

@@ -12,8 +12,13 @@ before changing anything here, and never swap in a non-commercial model.
 ```bash
 cd /opt/eno/app/infra/vn-node/mt-server
 docker build -t eno-mt:local .            # ~10 min: downloads + converts m2m100_418M
+# the model is already in the running image: take it from there, about a minute, same weights
+# docker pull python:3.12-slim && docker tag eno-mt:local eno-mt:prev
+# docker build --build-context convert=docker-image://eno-mt:prev -t eno-mt:next .   (no --pull: it looks for eno-mt online)
+# run eno-mt:next under another name, translate something, then: docker tag eno-mt:next eno-mt:local, docker rm -f both, and docker run both as below
 docker run -d --name eno-mt --restart unless-stopped \
   --network supabase_default --cpus 4 -m 3g \
+  --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
   -e MT_INTRA_THREADS=4 eno-mt:local
 curl -s http://localhost:8088/health      # only if you publish a port; see below
 ```
@@ -55,6 +60,7 @@ server — hundreds of strings would queue chat behind them again):
 ```bash
 docker run -d --name eno-mt-chat --restart unless-stopped \
   --network supabase_default --cpus 2 -m 2g \
+  --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
   -e MT_INTRA_THREADS=2 eno-mt:local
 ```
 

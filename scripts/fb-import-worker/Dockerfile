@@ -9,3 +9,5 @@ WORKDIR /app
 COPY package.json login.mjs worker.mjs reader.mjs start-login.sh ./
 # Playwright's version is the one in package.json, exact, and the base image's tag above: keep the two the same.
 RUN bun install --no-save && bun node_modules/playwright/cli.js install chrome && chmod +x start-login.sh
+# apply-fb-import.sh starts it as this user too; its home folder on the box belongs to it (1001).
+USER pwuser
