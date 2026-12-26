@@ -1,15 +1,15 @@
 {
   "slug": "ai-ban-hang",
-  "title": "AI bán hàng online ở Việt Nam: 7 việc có thể giao cho AI",
-  "description": "AI bán hàng giúp được gì cho shop nhỏ ở Việt Nam, giá từng công cụ theo trang giá chính thức, quy định về chatbot và ảnh AI, cùng ba việc nên tự làm.",
+  "title": "AI bán hàng online ở Việt Nam: 7 việc nên giao cho AI",
+  "description": "AI bán hàng làm được gì cho shop nhỏ ở Việt Nam, giá từng công cụ theo trang giá chính thức, quy định về chatbot và ảnh AI, cùng ba việc nên tự làm.",
   "h1": "AI bán hàng online ở Việt Nam: bảy việc shop nhỏ có thể giao cho AI và ba việc không nên",
   "eyebrow": "Bán hàng online",
-  "intro": "AI có thể làm thay bảy việc trong một shop online nhỏ: viết mô tả sản phẩm, xử lý ảnh, trả lời câu hỏi thường gặp, dịch tin nhắn, cập nhật giá và tồn kho, nhắn lại cho khách, và giúp shop được trợ lý AI tìm thấy. Hãy tự giữ ba việc: giá và giảm giá, khiếu nại và hoàn tiền, cam kết về tồn kho hoặc xuất xứ. Giá và quy định trong bài được kiểm tra ngày 24 tháng 12 năm 2026.",
+  "intro": "AI có thể làm thay bạn bảy việc trong một shop online nhỏ: viết mô tả sản phẩm, xử lý ảnh, trả lời câu hỏi thường gặp, dịch tin nhắn, cập nhật giá và tồn kho, nhắn lại cho khách, và giúp trợ lý AI tìm thấy shop. Hãy tự giữ ba việc: giá và giảm giá, khiếu nại và hoàn tiền, cam kết về tồn kho hoặc xuất xứ. Giá và quy định trong bài được kiểm tra ngày 24 tháng 12 năm 2026.",
   "keyPoints": [
-    "**Bắt đầu từ chữ và ảnh.** Bạn kiểm tra kết quả trước khi khách nhìn thấy, nên có sai cũng ít tốn kém.",
-    "ChatGPT Go có giá {{vnd:132000}} một tháng, theo [OpenAI](https://chatgpt.com/pricing/), tính đến tháng 12 năm 2026. Ngoài ra còn có gói không mất phí hằng tháng.",
+    "**Bắt đầu với chữ và ảnh.** Bạn kiểm tra kết quả trước khi khách nhìn thấy, nên có sai cũng ít tốn kém.",
+    "ChatGPT Go có giá {{vnd:132000}} một tháng, theo [OpenAI](https://chatgpt.com/pricing/), tính đến tháng 12 năm 2026. Ngoài ra còn có gói không thu phí hằng tháng.",
     "Chatbot trả phí không phải lúc nào cũng là AI. [Trang giá của Zalo](https://zalo.solutions/oa/pricing) bán các kịch bản chatbot và không nhắc đến AI ở gói nào, tính đến tháng 12 năm 2026.",
-    "Nếu bạn cung cấp thông tin sai hoặc thiếu khi bán hàng online, người mua có thể hủy trong vòng 30 ngày kể từ khi giao kết hợp đồng, theo [Điều 38 của luật bảo vệ người tiêu dùng](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html).",
+    "Nếu bạn cung cấp thông tin sai hoặc thiếu khi bán hàng online, người mua có thể hủy hợp đồng trong vòng 30 ngày kể từ ngày giao kết, theo [Điều 38 Luật Bảo vệ quyền lợi người tiêu dùng](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html).",
     "Muốn dùng dữ liệu của khách để quảng cáo, bạn phải được khách đồng ý. Im lặng không phải là đồng ý, theo [Luật Bảo vệ dữ liệu cá nhân](https://phapluat.gov.vn/legal-documents/179252)."
   ],
   "sections": [
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn có thể bắt đầu mà không mất phí hằng tháng, và chỉ trả tiền khi chạm giới hạn. AI bán hàng không phải là một sản phẩm duy nhất. Đó là một nhóm công cụ của nhiều công ty: trợ lý viết, công cụ chỉnh ảnh, chatbot và phần mềm quản lý bán hàng."
+          "text": "Bạn có thể bắt đầu mà không mất phí hằng tháng, và chỉ trả tiền khi chạm giới hạn. AI bán hàng không phải là một sản phẩm duy nhất. Đó là một nhóm công cụ của nhiều công ty khác nhau: trợ lý viết, công cụ chỉnh ảnh, chatbot và phần mềm quản lý bán hàng."
         },
         {
           "type": "table",
-          "caption": "Giá xem trên trang của từng nhà cung cấp ngày 24 tháng 12 năm 2026. Thuế và ưu đãi có thể làm thay đổi số tiền bạn trả.",
+          "caption": "Giá đọc trên trang của từng nhà cung cấp ngày 24 tháng 12 năm 2026. Thuế và ưu đãi có thể làm thay đổi số tiền bạn trả.",
           "headers": [
             "Công cụ",
             "Giá",
@@ -33,57 +33,57 @@
           "rows": [
             [
               "ChatGPT",
-              "Có gói miễn phí; Go {{vnd:132000}} một tháng; Plus {{vnd:522500}} một tháng ([OpenAI](https://chatgpt.com/pricing/), tháng 12 năm 2026)",
+              "Có gói không thu phí; Go {{vnd:132000}} một tháng; Plus {{vnd:522500}} một tháng ([OpenAI](https://chatgpt.com/pricing/), tháng 12 năm 2026)",
               "Viết mô tả, dịch, soạn nháp câu trả lời, tạo ảnh",
-              "Không biết tồn kho của bạn nếu bạn không cho biết hoặc không kết nối nguồn dữ liệu"
+              "Không biết tồn kho của bạn, trừ khi bạn cho biết hoặc kết nối nguồn dữ liệu"
             ],
             [
               "Google Gemini",
-              "Có gói miễn phí; AI Plus {{vnd:132000}} một tháng; AI Pro {{vnd:489000}} một tháng ([Google](https://gemini.google/vn/subscriptions/?hl=en), tháng 12 năm 2026)",
-              "Các việc viết và làm ảnh tương tự",
+              "Có gói không thu phí; AI Plus {{vnd:132000}} một tháng; AI Pro {{vnd:489000}} một tháng ([Google](https://gemini.google/vn/subscriptions/?hl=en), tháng 12 năm 2026)",
+              "Các việc viết và tạo ảnh tương tự",
               "Trang giá không nêu số lượng ảnh cố định"
             ],
             [
               "Claude",
-              "Có gói miễn phí; Pro US$20 một tháng, hoặc US$17 nếu trả theo năm, chưa gồm thuế ([Anthropic](https://claude.com/pricing), tháng 12 năm 2026)",
+              "Có gói không thu phí; Pro US$20 một tháng, hoặc US$17 nếu trả theo năm, chưa gồm thuế ([Anthropic](https://claude.com/pricing), tháng 12 năm 2026)",
               "Viết, xử lý tài liệu dài, kết nối công cụ",
               "Tính giá bằng đô la Mỹ"
             ],
             [
               "Photoroom Pro",
               "US$12.99 một tháng, hoặc US$7.50 một tháng nếu trả theo năm ([Photoroom](https://www.photoroom.com/pricing), tháng 12 năm 2026)",
-              "Nhiều ảnh sản phẩm theo cùng một phong cách",
+              "Nhiều ảnh sản phẩm cùng một phong cách",
               "Chỉ làm ảnh; 1.000 lượt xuất ảnh một tháng"
             ],
             [
               "Meta Business Agent",
               "\"Miễn phí khi bắt đầu\" ([Meta](https://ai.meta.com/meta-business-agent/), tháng 12 năm 2026)",
-              "Trả lời trên Messenger, Instagram và WhatsApp",
-              "Trang này không nêu giới hạn sử dụng và không cho biết nước nào dùng được"
+              "Trả lời khách trên Messenger, Instagram và WhatsApp",
+              "Trang không nêu giới hạn sử dụng và không cho biết những nước nào dùng được"
             ],
             [
-              "Zalo Official Account, gói Growth",
+              "Zalo Official Account, gói Tăng trưởng",
               "{{vnd:2500000}} một năm, đã gồm 10% VAT ([Zalo](https://zalo.solutions/oa/pricing), tháng 12 năm 2026)",
               "Shop có khách nhắn tin qua Zalo",
-              "Chatbot chạy theo kịch bản đặt sẵn; không nhắc đến AI"
+              "Chatbot chạy theo kịch bản có sẵn; không nhắc đến AI"
             ],
             [
               "Sapo Pro",
               "{{vnd:249000}} một tháng ([Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), tháng 12 năm 2026)",
-              "Một danh sách tồn kho chung cho 5 gian hàng trên sàn và 5 trang mạng xã hội",
+              "Quản lý chung một kho cho 5 gian hàng trên sàn và 5 trang mạng xã hội",
               "Điểm AI chỉ được tặng kèm trong 3 tháng, sau đó phải trả thêm"
             ],
             [
-              "eno cho doanh nghiệp (dịch vụ của chúng tôi)",
-              "Đăng sản phẩm không thu phí ([eno cho doanh nghiệp](/ucp), tháng 12 năm 2026)",
-              "Khách nước ngoài, chat có dịch, quản lý tin đăng từ ChatGPT hoặc Claude",
-              "Chưa thanh toán hoặc đặt đơn vị giao hàng được ngay trong chat"
+              "eno cho doanh nghiệp (dịch vụ của chính chúng tôi)",
+              "Đăng sản phẩm không tính phí ([eno cho doanh nghiệp](/ucp), tháng 12 năm 2026)",
+              "Khách nước ngoài, tin nhắn được dịch, quản lý tin đăng từ ChatGPT hoặc Claude",
+              "Chưa thanh toán hoặc đặt đơn vị giao hàng được ngay trong khung chat"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Nếu toàn bộ khách của bạn là người Việt và nhắn qua Zalo, hãy xem Zalo trước. Nếu bạn bán trên nhiều sàn, phần mềm quản lý tồn kho sẽ có ích hơn chatbot. Nếu mỗi tuần bạn chỉ bán vài món, một trợ lý viết miễn phí có thể là đủ."
+          "text": "Nếu toàn bộ khách của bạn là người Việt và nhắn tin qua Zalo, hãy xem Zalo trước. Nếu bạn bán trên nhiều sàn, phần mềm quản lý kho sẽ có ích hơn chatbot. Nếu mỗi tuần bạn chỉ bán vài món, một trợ lý viết không thu phí có thể đã đủ."
         }
       ]
     },
@@ -93,7 +93,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Đây là những việc giao cho AI an toàn nhất, vì chưa có gì được đăng khi bạn chưa duyệt. Hãy đưa cho AI thông tin thật và ảnh thật, rồi kiểm tra kết quả nhận về."
+          "text": "Đây là những việc an toàn nhất để giao cho AI, vì không có gì được đăng khi bạn chưa duyệt. Hãy đưa cho AI thông tin thật và ảnh thật, rồi kiểm tra kết quả."
         },
         {
           "type": "h3",
@@ -101,19 +101,19 @@
         },
         {
           "type": "p",
-          "text": "Trước hết hãy đưa thông tin: tên, mẫu, kích thước, chất liệu, tình trạng, trong hộp có gì và món hàng có lỗi gì. Sau đó dán yêu cầu này: **\"Viết mô tả 100 từ, chỉ dùng những thông tin này. Nếu thiếu gì, hãy hỏi tôi. Không tự thêm công dụng hay cam kết.\"**"
+          "text": "Trước hết hãy đưa thông tin: tên, mẫu mã, kích thước, chất liệu, tình trạng, trong hộp có gì và món hàng bị lỗi gì. Sau đó dán yêu cầu này: **\"Viết một đoạn mô tả 100 từ, chỉ dùng những thông tin này. Nếu thiếu thông tin, hãy hỏi tôi. Không tự thêm lời quảng cáo.\"**"
         },
         {
           "type": "p",
-          "text": "**Chi phí:** gói miễn phí là đủ cho việc này. OpenAI cho biết người dùng miễn phí được nhắn tin văn bản hằng ngày không giới hạn, kèm biện pháp chống lạm dụng, trong [trang hỏi đáp về gói miễn phí](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), xem vào tháng 12 năm 2026."
+          "text": "**Chi phí:** gói không thu phí là đủ cho việc này. OpenAI cho biết người dùng miễn phí được nhắn tin văn bản hằng ngày không giới hạn, kèm biện pháp chống lạm dụng, trong [trang hỏi đáp về gói miễn phí](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), đọc vào tháng 12 năm 2026."
         },
         {
           "type": "p",
-          "text": "**Dễ sai ở đâu:** AI tự điền vào chỗ trống. Nó có thể thêm \"chống nước\", \"da thật\" hoặc \"bảo hành 12 tháng\" vì các sản phẩm tương tự có những điểm đó. Hãy đối chiếu từng dòng với nhãn sản phẩm."
+          "text": "**Lỗi thường gặp:** AI tự điền vào chỗ thiếu. Nó có thể thêm \"chống nước\", \"da thật\" hoặc \"bảo hành 12 tháng\" vì các sản phẩm tương tự có những điểm đó. Hãy đối chiếu từng dòng với nhãn sản phẩm."
         },
         {
           "type": "h3",
-          "text": "AI có làm được ảnh sản phẩm không?"
+          "text": "AI có làm ảnh sản phẩm được không?"
         },
         {
           "type": "p",
@@ -121,11 +121,11 @@
         },
         {
           "type": "p",
-          "text": "**Chi phí:** ChatGPT và Gemini tạo được ảnh, trong giới hạn tùy theo gói của bạn. Photoroom là lựa chọn trả phí khi cần làm ảnh số lượng lớn; xem bảng ở trên. Chúng tôi không mở được trang giá của Canva, nên bạn hãy xem giá trực tiếp ở đó."
+          "text": "**Chi phí:** ChatGPT và Gemini có thể tạo ảnh, trong giới hạn tùy theo gói của bạn. Photoroom là lựa chọn trả phí khi cần làm nhiều ảnh; xem bảng ở trên. Chúng tôi không mở được trang giá của Canva, nên bạn hãy xem giá ngay tại đó."
         },
         {
           "type": "p",
-          "text": "**Dễ sai ở đâu:** ảnh đẹp hơn hàng thật. Thêm một chiếc cúc, vải mịn hơn hay lệch tông màu đều dẫn đến trả hàng. Hãy giữ ít nhất một ảnh chưa chỉnh sửa trong mỗi tin đăng, và tự chụp các lỗi của sản phẩm."
+          "text": "**Lỗi thường gặp:** ảnh đẹp hơn hàng thật. Một chiếc cúc mới, mặt vải mịn hơn hay màu lệch đi đều dẫn đến trả hàng. Hãy giữ ít nhất một ảnh chưa chỉnh sửa trong mỗi tin đăng, và tự chụp các chỗ lỗi."
         }
       ]
     },
@@ -135,7 +135,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "AI có thể trả lời các câu hỏi lặp lại, dịch tin nhắn và soạn nháp tin nhắn chăm sóc khách. Nó cần một danh sách câu trả lời viết sẵn và một điểm rõ ràng để người thật tiếp nhận."
+          "text": "AI có thể trả lời các câu hỏi lặp lại, dịch tin nhắn và soạn nháp tin nhắn lại cho khách. Nó cần một danh sách câu trả lời viết sẵn và một điểm rõ ràng để người thật tiếp nhận."
         },
         {
           "type": "h3",
@@ -143,73 +143,73 @@
         },
         {
           "type": "p",
-          "text": "Đọc lại 50 cuộc chat gần nhất và ghi ra 10 câu khách hỏi nhiều nhất. Thường là giờ mở cửa, khu vực giao hàng, kích cỡ, cách thanh toán và cách trả hàng. Viết cho mỗi câu một câu trả lời ngắn và đúng, rồi chỉ đưa cho chatbot bán hàng những câu trả lời đó."
+          "text": "Đọc lại 50 cuộc trò chuyện gần nhất và ghi ra 10 câu khách hỏi nhiều nhất. Thường gặp là giờ mở cửa, khu vực giao hàng, kích cỡ, cách thanh toán và cách trả hàng. Viết một câu trả lời ngắn, đúng sự thật cho mỗi câu, và chỉ đưa cho chatbot bán hàng những câu trả lời đó."
         },
         {
           "type": "p",
-          "text": "**Chi phí:** trợ lý của Meta miễn phí khi bắt đầu. Chatbot của Zalo cần ít nhất gói Growth. Sapo có kèm chatbot AI, nhưng 100 điểm mỗi tháng chỉ có trong ba tháng, theo [Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), tính đến tháng 12 năm 2026."
+          "text": "**Chi phí:** trợ lý của Meta miễn phí khi bắt đầu. Chatbot của Zalo cần ít nhất gói Tăng trưởng. Sapo có kèm chatbot AI, nhưng 100 điểm mỗi tháng chỉ được tặng trong ba tháng, theo [Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), tính đến tháng 12 năm 2026."
         },
         {
           "type": "p",
-          "text": "**Dễ sai ở đâu:** bot trả lời câu mà lẽ ra phải chuyển cho người. Hãy đặt một quy tắc: nếu tin nhắn nhắc đến giảm giá, hoàn tiền, hàng lỗi hoặc \"còn hàng không\", bot báo rằng sẽ có người trả lời."
+          "text": "**Lỗi thường gặp:** bot trả lời câu hỏi mà đáng ra phải chuyển cho người. Hãy đặt một quy tắc: nếu tin nhắn nhắc đến giảm giá, hoàn tiền, hàng lỗi hoặc \"còn hàng không\", bot sẽ báo rằng có người trả lời."
         },
         {
           "type": "h3",
-          "text": "AI có dịch được tin nhắn với khách nước ngoài không?"
+          "text": "AI có dịch tin nhắn với khách nước ngoài được không?"
         },
         {
           "type": "p",
-          "text": "Có. Dán tin nhắn vào ChatGPT, Gemini hoặc Claude, rồi hỏi ý nghĩa và nhờ viết một câu trả lời ngắn bằng ngôn ngữ của khách. Một số dịch vụ, trong đó có eno.vn, dịch ngay trong chat."
+          "text": "Có. Dán tin nhắn vào ChatGPT, Gemini hoặc Claude, rồi hỏi ý nghĩa và nhờ viết một câu trả lời ngắn bằng ngôn ngữ của khách. Một số dịch vụ, trong đó có eno.vn, dịch ngay trong khung chat."
         },
         {
           "type": "p",
-          "text": "**Chi phí:** không tốn thêm nếu dùng gói miễn phí. Cái giá thật sự là thời gian bạn sao chép và dán."
+          "text": "**Chi phí:** không tốn thêm gì nếu dùng gói không thu phí. Chi phí thật sự là thời gian bạn sao chép và dán."
         },
         {
           "type": "p",
-          "text": "**Dễ sai ở đâu:** kích cỡ, ngày tháng và tên sản phẩm. Người mua viết 03/04 có thể là 3 tháng 4 hoặc 4 tháng 3. Hãy nhắc lại kích cỡ, ngày, địa chỉ và tổng tiền bằng chữ số, riêng tháng thì viết bằng chữ. Xóa tên, số điện thoại và địa chỉ trước khi dán đoạn chat vào công cụ bên ngoài."
+          "text": "**Lỗi thường gặp:** kích cỡ, ngày tháng và tên sản phẩm. Khách viết 03/04 có thể muốn nói ngày 3 tháng 4 hoặc ngày 4 tháng 3. Hãy nhắc lại kích cỡ, ngày, địa chỉ và tổng tiền bằng chữ số, riêng tháng thì viết bằng chữ. Xóa tên, số điện thoại và địa chỉ trước khi dán cuộc trò chuyện vào công cụ bên ngoài."
         },
         {
           "type": "h3",
-          "text": "AI có thể nhắn lại cho khách thay tôi không?"
+          "text": "AI có nhắn lại cho khách thay tôi được không?"
         },
         {
           "type": "p",
-          "text": "Hãy để AI soạn nháp, còn bạn tự gửi. Lý do chính đáng để nhắn là một câu hỏi chưa được trả lời, hỏi thăm việc giao hàng, hoặc món hàng khách đã nhờ bạn tìm."
+          "text": "Hãy để AI soạn nháp, rồi bạn tự gửi. Lý do chính đáng để nhắn là một câu hỏi chưa được trả lời, việc hỏi lại về giao hàng, hoặc một món mà khách đã nhờ bạn tìm."
         },
         {
           "type": "p",
-          "text": "**Chi phí:** gói miễn phí là đủ để soạn nháp. Việc gửi có thể tốn tiền: Zalo tính phí một số tin nhắn khi bạn dùng hết hạn mức của gói, theo [hướng dẫn về chi phí của Zalo](https://oa.zalo.me/home/documents/guides/chi-phi-van-hanh-tai-khoan-zalo-oa-doanh-nghiep-xac-thuc_4294439646029434342), xem vào tháng 12 năm 2026."
+          "text": "**Chi phí:** gói không thu phí là đủ để soạn nháp. Việc gửi có thể tốn tiền: Zalo tính phí một số tin nhắn khi đã dùng hết hạn mức của gói, theo [hướng dẫn chi phí của Zalo](https://oa.zalo.me/home/documents/guides/chi-phi-van-hanh-tai-khoan-zalo-oa-doanh-nghiep-xac-thuc_4294439646029434342), đọc vào tháng 12 năm 2026."
         },
         {
           "type": "p",
-          "text": "**Dễ sai ở đâu:** gửi tin bán hàng quá muộn. Trên Messenger, tin khuyến mãi phải nằm trong khoảng thời gian kéo dài 24 giờ sau hầu hết các thao tác của khách. Sau đó, Meta hướng doanh nghiệp sang Sponsored Messages có trả phí, theo [chính sách nhắn tin](https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy) của họ, xem vào tháng 12 năm 2026."
+          "text": "**Lỗi thường gặp:** gửi tin chào bán quá muộn. Trên Messenger, tin khuyến mãi phải nằm trong khung thời gian kéo dài 24 giờ sau hầu hết các thao tác của khách. Sau đó, Meta hướng doanh nghiệp sang Sponsored Messages có trả phí, theo [chính sách nhắn tin](https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy) của Meta, đọc vào tháng 12 năm 2026."
         }
       ]
     },
     {
       "id": "stock-prices-and-ai-search",
-      "title": "Việc 6 và 7: cập nhật tồn kho và được AI tìm thấy",
+      "title": "Việc 6 và 7: cập nhật tồn kho và để AI tìm thấy shop",
       "blocks": [
         {
           "type": "p",
-          "text": "Cả hai việc đều dựa vào một danh sách sản phẩm chuẩn. Nếu giá hoặc tồn kho ở đó sai, phần mềm sẽ chép lỗi đi khắp nơi."
+          "text": "Cả hai việc đều dựa vào một danh sách sản phẩm chuẩn. Nếu giá hoặc tồn kho trong đó sai, phần mềm sẽ chép lỗi đó đi khắp nơi."
         },
         {
           "type": "h3",
-          "text": "AI có giúp giá và tồn kho luôn đúng được không?"
+          "text": "AI có giúp cập nhật giá và tồn kho được không?"
         },
         {
           "type": "p",
-          "text": "AI có thể thực hiện thay đổi mà bạn đã quyết định. Phần mềm bán hàng thông thường lo việc đồng bộ; AI giúp bạn ra lệnh bằng lời nói thường ngày hoặc tìm các dòng không khớp. Hãy giữ một danh sách gốc gồm mã sản phẩm, giá, số lượng và ngày kiểm tra."
+          "text": "AI có thể thực hiện thay đổi mà bạn đã quyết định. Phần mềm bán hàng thông thường lo việc đồng bộ; AI giúp bạn ra yêu cầu bằng lời nói bình thường hoặc tìm các dòng không khớp. Hãy giữ một danh sách gốc có mã sản phẩm, giá, số lượng và ngày kiểm tra."
         },
         {
           "type": "p",
-          "text": "**Chi phí:** với danh sách ngắn, một bảng tính và một trợ lý miễn phí là phù hợp. Sapo Pro, trong bảng ở trên, kết nối được nhiều gian hàng."
+          "text": "**Chi phí:** với danh sách ngắn, một bảng tính và một trợ lý không thu phí là phù hợp. Sapo Pro, trong bảng ở trên, kết nối được nhiều gian hàng."
         },
         {
           "type": "p",
-          "text": "**Dễ sai ở đâu:** gõ nhầm một số không, rồi lỗi bị chép sang mọi kênh. Sau mỗi lần sửa hàng loạt, hãy mở ba sản phẩm trên từng kênh và đọc giá như một khách hàng."
+          "text": "**Lỗi thường gặp:** sai một số không, rồi bị chép sang mọi kênh. Sau mỗi lần thay đổi hàng loạt, hãy mở ba sản phẩm trên từng kênh và đọc giá như một người khách."
         },
         {
           "type": "h3",
@@ -217,15 +217,15 @@
         },
         {
           "type": "p",
-          "text": "Chúng đọc các trang công khai và các nguồn đã kết nối. Nếu bạn có website, hãy ghi tên sản phẩm đầy đủ, một mức giá hiện hành và tình trạng còn hàng bằng chữ, đừng chỉ để trong ảnh. Để xuất hiện trong câu trả lời tìm kiếm của ChatGPT, website không được chặn trình thu thập dữ liệu có tên OAI-SearchBot, theo [OpenAI](https://developers.openai.com/api/docs/bots), xem vào tháng 12 năm 2026."
+          "text": "Chúng đọc các trang công khai và các nguồn được kết nối. Nếu bạn có website, hãy ghi tên sản phẩm đầy đủ, một mức giá hiện hành và tình trạng còn hàng bằng chữ, đừng chỉ để trong ảnh. Để xuất hiện trong câu trả lời tìm kiếm của ChatGPT, website không được chặn trình thu thập dữ liệu có tên OAI-SearchBot, theo [OpenAI](https://developers.openai.com/api/docs/bots), đọc vào tháng 12 năm 2026."
         },
         {
           "type": "p",
-          "text": "**Chi phí:** cài đặt cho trình thu thập dữ liệu chỉ là một dòng trong tệp robots.txt của website. Với tìm kiếm tại địa phương, hãy điền đầy đủ Google Business Profile. Google cho biết [không có cách nào trả tiền để được xếp hạng địa phương cao hơn](https://support.google.com/business/answer/7091)."
+          "text": "**Chi phí:** phần cài đặt cho trình thu thập dữ liệu là một dòng trong tệp robots.txt của website. Với tìm kiếm tại địa phương, hãy điền đầy đủ Google Business Profile. Google cho biết [không có cách nào trả tiền để được xếp hạng địa phương cao hơn](https://support.google.com/business/answer/7091)."
         },
         {
           "type": "p",
-          "text": "**Dễ sai ở đâu:** trả tiền cho người hứa đưa bạn vào câu trả lời của AI. Không ai ngoài các công ty đó kiểm soát được việc này. Bài hướng dẫn [để sản phẩm được AI tìm thấy](/huong-dan/aeo-la-gi) của chúng tôi trình bày đầy đủ cách làm."
+          "text": "**Lỗi thường gặp:** trả tiền cho người hứa đưa bạn vào câu trả lời của AI. Không ai bên ngoài các công ty đó kiểm soát được việc này. Bài hướng dẫn [để AI tìm thấy sản phẩm](/huong-dan/aeo-la-gi) của chúng tôi có đầy đủ cách làm."
         }
       ]
     },
@@ -235,27 +235,27 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy tự giữ mọi việc mà một câu sai có thể khiến bạn mất tiền hoặc thất hứa. AI có thể soạn nháp, nhưng người thật quyết định và gửi đi."
+          "text": "Hãy tự giữ mọi việc mà một câu sai sẽ khiến bạn mất tiền hoặc thất hứa. AI có thể soạn nháp, nhưng người quyết định và gửi phải là người thật."
         },
         {
           "type": "ul",
           "items": [
-            "**Giá và giảm giá.** Bot không biết biên lợi nhuận của bạn, và khách có thể ép nó hạ giá. Hãy tự quyết định mức giá thấp nhất. Chỉ cho bot báo giá niêm yết.",
-            "**Khiếu nại và hoàn tiền.** Người mua đang bực mình cần một người có thể xem món hàng và quyết định. Thời hạn cũng quan trọng: khi người mua hủy vì thông tin của bạn sai hoặc thiếu, bạn phải hoàn lại phần chưa sử dụng trong vòng 30 ngày, theo [Điều 38 của luật bảo vệ người tiêu dùng](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html).",
-            "**Cam kết về tồn kho hoặc xuất xứ.** Hãy nhìn lên kệ trước khi nói \"có, shop còn hàng\". Hãy xem hóa đơn hoặc nhãn trước khi nói hàng sản xuất ở đâu. Điều 37 của cùng luật này yêu cầu thông tin chính xác, đầy đủ về giá và xuất xứ khi bán hàng từ xa."
+            "**Giá và giảm giá.** Bot không biết biên lợi nhuận của bạn, và khách có thể ép nó xuống giá thấp hơn. Hãy tự quyết định mức giá thấp nhất. Chỉ để bot báo giá niêm yết.",
+            "**Khiếu nại và hoàn tiền.** Khách đang bực cần một người có thể xem món hàng và quyết định. Thời hạn cũng quan trọng: khi người mua hủy vì thông tin của bạn sai hoặc thiếu, bạn phải hoàn lại tiền cho phần chưa sử dụng trong vòng 30 ngày, theo [Điều 38 Luật Bảo vệ quyền lợi người tiêu dùng](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html).",
+            "**Cam kết về tồn kho hoặc xuất xứ.** Hãy nhìn lên kệ trước khi nói \"có, shop còn hàng\". Hãy xem hóa đơn hoặc nhãn trước khi nói hàng được làm ở đâu. Điều 37 của cùng luật yêu cầu thông tin chính xác, đầy đủ về giá và xuất xứ khi bán hàng từ xa."
           ]
         },
         {
           "type": "callout",
           "tone": "tip",
           "title": "Câu trả lời mẫu cho bot",
-          "text": "\"Cảm ơn bạn. Nhân viên của shop cần kiểm tra việc này và sẽ trả lời bạn tại đây. Shop mở cửa từ 8:00 đến 20:00.\" Hãy đổi giờ theo shop của bạn."
+          "text": "\"Cảm ơn bạn. Việc này cần người của shop kiểm tra và sẽ trả lời bạn ngay tại đây. Shop mở cửa từ 8:00 đến 20:00.\" Hãy đổi giờ theo giờ của shop bạn."
         }
       ]
     },
     {
       "id": "rules-for-chatbots-and-ai-pictures",
-      "title": "Việt Nam có quy định gì về chatbot và ảnh AI?",
+      "title": "Việt Nam quy định gì về chatbot và ảnh AI?",
       "blocks": [
         {
           "type": "p",
@@ -263,37 +263,37 @@
         },
         {
           "type": "table",
-          "caption": "Các quy định chính với shop online nhỏ, xem ngày 24 tháng 12 năm 2026",
+          "caption": "Các quy định chính với shop online nhỏ, đọc ngày 24 tháng 12 năm 2026",
           "headers": [
-            "Vấn đề",
+            "Chủ đề",
             "Quy định nói gì",
-            "Cần làm gì"
+            "Bạn cần làm gì"
           ],
           "rows": [
             [
               "Chatbot",
               "Nhà cung cấp phải thiết kế hệ thống sao cho người dùng nhận biết được mình đang tương tác với AI ([Luật Trí tuệ nhân tạo 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Điều 11, có hiệu lực từ ngày 1 tháng 3 năm 2026)",
-              "Nói rõ ngay câu đầu: \"Đây là trợ lý tự động\""
+              "Nói rõ ngay dòng đầu: \"Đây là trợ lý tự động\""
             ],
             [
               "Ảnh và video AI",
-              "Thông báo rõ ràng nếu nội dung có thể khiến người xem nhầm lẫn về tính thật giả. Gắn nhãn nội dung mô phỏng người thật hoặc tái hiện sự kiện có thật ([Nghị định 142/2026/ND-CP](https://lsvn.vn/thong-bao-va-gan-nhan-nhan-biet-noi-dung-do-ai-tao-ra-the-nao-a172678.html), Điều 18, có hiệu lực từ ngày 1 tháng 5 năm 2026)",
+              "Thông báo rõ ràng nếu nội dung có thể khiến người xem nhầm lẫn về tính xác thực. Gắn nhãn nội dung mô phỏng người thật hoặc tái hiện sự kiện có thật ([Nghị định 142/2026/NĐ-CP](https://lsvn.vn/thong-bao-va-gan-nhan-nhan-biet-noi-dung-do-ai-tao-ra-the-nao-a172678.html), Điều 18, có hiệu lực từ ngày 1 tháng 5 năm 2026)",
               "Ghi \"Ảnh tạo bằng AI\" trên ảnh hoặc trong chú thích"
             ],
             [
               "Lời quảng cáo",
-              "Quảng cáo phải trung thực, chính xác và rõ ràng; quảng cáo online cần có dấu hiệu rõ ràng cho biết đó là quảng cáo ([Luật Quảng cáo sửa đổi](https://luatvietnam.vn/thuong-mai/luat-quang-cao-sua-doi-2025-so-75-2025-qh15-404208-d1.html), có hiệu lực từ ngày 1 tháng 1 năm 2026)",
-              "Kiểm tra mọi khẳng định mà AI thêm vào"
+              "Quảng cáo phải trung thực, chính xác, rõ ràng, và quảng cáo online cần có dấu hiệu rõ ràng cho biết đó là quảng cáo ([Luật Quảng cáo sửa đổi](https://luatvietnam.vn/thuong-mai/luat-quang-cao-sua-doi-2025-so-75-2025-qh15-404208-d1.html), có hiệu lực từ ngày 1 tháng 1 năm 2026)",
+              "Kiểm tra mọi lời khẳng định mà AI thêm vào"
             ],
             [
               "\"Tốt nhất\" và \"số một\"",
-              "Những từ này cần có khảo sát hoặc giải thưởng hợp lệ, ghi rõ tên và thời gian trong quảng cáo ([Thông tư 12/2026/TT-BVHTTDL](https://lsvn.vn/quy-dinh-ve-tai-lieu-chung-minh-khi-quang-cao-su-dung-tu-nhat-duy-nhat-tot-nhat-so-mot-a173667.html), có hiệu lực từ ngày 5 tháng 7 năm 2026)",
+              "Muốn dùng những từ này phải có khảo sát hoặc giải thưởng hợp lệ, được nêu tên và thời gian trong quảng cáo ([Thông tư 12/2026/TT-BVHTTDL](https://lsvn.vn/quy-dinh-ve-tai-lieu-chung-minh-khi-quang-cao-su-dung-tu-nhat-duy-nhat-tot-nhat-so-mot-a173667.html), có hiệu lực từ ngày 5 tháng 7 năm 2026)",
               "Dặn AI không dùng những từ này"
             ],
             [
               "Dữ liệu khách hàng",
-              "Dùng dữ liệu để quảng cáo cần có sự đồng ý và cách để khách từ chối. Cấm mua bán dữ liệu, trừ khi luật khác cho phép ([Luật Bảo vệ dữ liệu cá nhân](https://phapluat.gov.vn/legal-documents/179252), có hiệu lực từ ngày 1 tháng 1 năm 2026)",
-              "Hỏi trước, lưu lại câu trả lời và dừng khi khách yêu cầu"
+              "Dùng để quảng cáo phải có sự đồng ý và phải có cách để khách từ chối. Cấm mua bán dữ liệu, trừ khi luật khác cho phép ([Luật Bảo vệ dữ liệu cá nhân](https://phapluat.gov.vn/legal-documents/179252), có hiệu lực từ ngày 1 tháng 1 năm 2026)",
+              "Hỏi trước, lưu lại câu trả lời, và dừng khi khách yêu cầu"
             ]
           ]
         },
@@ -303,7 +303,7 @@
         },
         {
           "type": "p",
-          "text": "Không cần, nếu đó là chỉnh sửa kỹ thuật giúp ảnh đẹp hơn mà không làm thay đổi bản chất hoặc bối cảnh chính của ảnh. Nghị định 142 liệt kê đây là một ngoại lệ. Người mẫu do AI tạo mặc chiếc váy của bạn lại là chuyện khác: người xem có thể nghĩ người và ảnh đều thật, nên hãy nói rõ đó là AI."
+          "text": "Không cần, nếu đó là chỉnh sửa kỹ thuật giúp ảnh đẹp hơn mà không làm thay đổi bản chất hay bối cảnh chính của ảnh. Nghị định 142 liệt kê đây là một ngoại lệ. Người mẫu do AI tạo ra mặc chiếc váy của bạn lại là chuyện khác: người xem có thể nghĩ người và ảnh là thật, nên hãy nói rõ đó là AI."
         },
         {
           "type": "h3",
@@ -311,11 +311,11 @@
         },
         {
           "type": "p",
-          "text": "Chỉ được miễn một phần. Điều 38 miễn cho hộ kinh doanh và doanh nghiệp siêu nhỏ việc lập hồ sơ đánh giá tác động và việc chỉ định nhân sự bảo vệ dữ liệu. Phần miễn này không áp dụng nếu bạn kinh doanh dịch vụ xử lý dữ liệu, trực tiếp xử lý dữ liệu nhạy cảm, hoặc xử lý dữ liệu của số lượng lớn người. Quy định về sự đồng ý vẫn áp dụng."
+          "text": "Chỉ được miễn một phần. Điều 38 miễn cho hộ kinh doanh và doanh nghiệp siêu nhỏ hồ sơ đánh giá tác động và việc chỉ định nhân sự bảo vệ dữ liệu. Quy định miễn này không áp dụng nếu bạn kinh doanh dịch vụ xử lý dữ liệu, trực tiếp xử lý dữ liệu nhạy cảm, hoặc xử lý dữ liệu của số lượng lớn người. Các quy định về sự đồng ý vẫn áp dụng."
         },
         {
           "type": "p",
-          "text": "Đây là phần tóm tắt dễ hiểu, không phải tư vấn pháp lý. Thực phẩm, thuốc, mỹ phẩm và các hàng hóa có kiểm soát khác có thể có thêm quy định về quảng cáo, nên hãy hỏi cơ quan cấp phép cho sản phẩm của bạn."
+          "text": "Đây là phần tóm tắt dễ hiểu, không phải tư vấn pháp lý. Thực phẩm, thuốc, mỹ phẩm và các mặt hàng được kiểm soát khác có thể có thêm quy định về quảng cáo, nên hãy hỏi cơ quan cấp phép cho sản phẩm của bạn."
         }
       ]
     },
@@ -330,56 +330,56 @@
         {
           "type": "ul",
           "items": [
-            "**Đăng tin:** tại [eno cho doanh nghiệp](/ucp), bạn gửi liên kết website, trang Facebook hoặc shop online của mình. Đội ngũ eno đăng sản phẩm mà không thu phí. Bạn kiểm tra và có thể sửa bất cứ điều gì trước khi tin hiển thị.",
-            "**Ngôn ngữ:** tin đăng hiển thị bằng 23 ngôn ngữ, và chat được dịch hai chiều.",
-            "**Được tìm thấy:** khách dùng eno trong ChatGPT hoặc Claude có thể tìm tin đăng bằng lời nói thường ngày và nhắn tin cho bạn. Khách chưa kết nối eno sẽ không thấy tin ở đó.",
-            "**Quản lý shop:** khi đã kết nối eno, bạn có thể nhờ ChatGPT hoặc Claude thêm sản phẩm, đổi giá hoặc ảnh, đánh dấu đã bán, cũng như đọc và trả lời người mua."
+            "**Đăng sản phẩm:** tại [eno cho doanh nghiệp](/ucp), bạn gửi link website, trang Facebook hoặc shop online của mình. Đội ngũ eno đăng sản phẩm không tính phí. Bạn kiểm tra và có thể sửa bất cứ điều gì trước khi tin được đăng công khai.",
+            "**Ngôn ngữ:** tin đăng hiển thị bằng 23 ngôn ngữ, và tin nhắn được dịch hai chiều.",
+            "**Được tìm thấy:** khách dùng eno trong ChatGPT hoặc Claude có thể tìm tin đăng bằng lời nói bình thường và nhắn tin cho bạn. Khách chưa kết nối eno sẽ không thấy tin đăng ở đó.",
+            "**Quản lý shop:** khi đã kết nối eno, bạn có thể nhờ ChatGPT hoặc Claude thêm sản phẩm, đổi giá hoặc ảnh, đánh dấu món đã bán, đọc và trả lời tin nhắn của người mua."
           ]
         },
         {
           "type": "p",
-          "text": "**Những gì chưa làm được:** thanh toán và đặt đơn vị giao hàng ngay trong chat. Bạn và người mua tự thỏa thuận cả hai việc. Nếu bạn cần thanh toán và giao hàng ở cùng một nơi, hãy chọn một sàn lớn hoặc nền tảng tạo website bán hàng. Bài hướng dẫn về [agentic commerce tại Việt Nam](/huong-dan/agentic-commerce-la-gi) của chúng tôi giải thích các lựa chọn đó."
+          "text": "**Những gì chưa làm được:** thanh toán và đặt đơn vị giao hàng ngay trong khung chat. Bạn và người mua tự thỏa thuận cả hai việc. Nếu cần thanh toán và giao hàng ở cùng một nơi, hãy chọn một sàn lớn hoặc nền tảng tạo website bán hàng. Bài hướng dẫn về [agentic commerce ở Việt Nam](/huong-dan/agentic-commerce-la-gi) của chúng tôi giải thích các lựa chọn đó."
         }
       ]
     },
     {
       "id": "first-week-plan",
-      "title": "Tuần đầu dùng AI cho shop nên bắt đầu thế nào?",
+      "title": "Tuần đầu tiên dùng AI cho shop nên bắt đầu thế nào?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bắt đầu với 10 sản phẩm và một kênh chat. Chỉ thêm trả lời tự động khi thông tin của bạn đã đúng."
+          "text": "Bắt đầu với 10 sản phẩm và một kênh chat. Chỉ thêm trả lời tự động sau khi thông tin của bạn đã chính xác."
         },
         {
           "type": "steps",
           "items": [
             {
-              "title": "Ngày 1: lập một danh sách chuẩn",
-              "text": "Chọn 10 sản phẩm bạn bán chạy nhất. Ghi tên, giá, số lượng, kích thước, xuất xứ và các lỗi đã biết của từng món."
+              "title": "Ngày 1: lập một danh sách đúng sự thật",
+              "text": "Chọn 10 sản phẩm bán chạy nhất. Ghi tên, giá, số lượng, kích thước, xuất xứ và các lỗi đã biết của từng món."
             },
             {
               "title": "Ngày 2: viết mô tả",
-              "text": "Dùng một trợ lý miễn phí và câu yêu cầu ở trên. Đối chiếu từng dòng với sản phẩm."
+              "text": "Dùng một trợ lý không thu phí và câu yêu cầu ở trên. Đối chiếu từng dòng với sản phẩm."
             },
             {
-              "title": "Ngày 3: chỉnh ảnh",
-              "text": "Làm sạch nền cho một ảnh của mỗi sản phẩm. Để một ảnh chưa chỉnh sửa bên cạnh."
+              "title": "Ngày 3: sửa ảnh",
+              "text": "Làm sạch nền cho một ảnh của mỗi sản phẩm. Giữ một ảnh chưa chỉnh sửa bên cạnh."
             },
             {
               "title": "Ngày 4: viết 10 câu trả lời",
-              "text": "Lấy câu hỏi từ các cuộc chat cũ. Đánh dấu những câu chỉ người thật mới được trả lời."
+              "text": "Lấy câu hỏi từ các cuộc trò chuyện cũ. Đánh dấu những câu chỉ người thật mới được trả lời."
             },
             {
               "title": "Ngày 5: thử chatbot",
-              "text": "Nhờ một người bạn hỏi giảm giá, đòi hoàn tiền và hỏi một món đã hết hàng. Lần nào bot cũng phải chuyển cuộc chat cho bạn."
+              "text": "Nhờ một người bạn hỏi giảm giá, đòi hoàn tiền và hỏi một món đã hết hàng. Lần nào bot cũng phải chuyển cuộc trò chuyện cho bạn."
             },
             {
               "title": "Ngày 6: mở một kênh mới",
-              "text": "Điền đầy đủ Google Business Profile, hoặc gửi liên kết shop đến một sàn tiếp cận được nhóm khách bạn chưa có."
+              "text": "Điền đầy đủ Google Business Profile, hoặc gửi link shop đến một sàn tiếp cận được nhóm khách mà bạn chưa có."
             },
             {
               "title": "Ngày 7: đếm và quyết định",
-              "text": "Đếm số cuộc chat bot đã xử lý xong, số câu trả lời sai và số phút bạn tiết kiệm được. Chỉ trả tiền mua gói nếu bạn đã bị vướng giới hạn."
+              "text": "Đếm số cuộc trò chuyện bot đã xử lý xong, số câu trả lời sai và số phút bạn tiết kiệm được. Chỉ trả tiền mua gói nếu bạn bị một giới hạn cản lại."
             }
           ]
         },
@@ -387,21 +387,21 @@
           "type": "callout",
           "tone": "warning",
           "title": "Trước khi kết nối trợ lý AI với shop",
-          "text": "Kiểm tra xem trợ lý được phép thay đổi những gì. Nếu công cụ có hỗ trợ, hãy luôn bật bước phê duyệt khi đổi giá, xóa và nhắn tin cho người mua."
+          "text": "Hãy kiểm tra xem nó được phép thay đổi những gì. Nếu công cụ có hỗ trợ, hãy luôn bật bước duyệt cho việc đổi giá, xóa và nhắn tin cho người mua."
         }
       ]
     },
     {
       "id": "what-this-guide-does-not-cover",
-      "title": "Những điều bài này không đề cập",
+      "title": "Những gì bài hướng dẫn này không đề cập",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "**Bán đồ cũ ở đâu tại TP. Hồ Chí Minh.** Xem bài [so sánh các trang bán đồ cũ](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly).",
-            "**Bản đồ thành phố.** Nếu bạn gõ \"ban do hcm\" để tìm bản đồ, hãy xem [các quận ở TP. Hồ Chí Minh, có bản đồ](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau).",
-            "**Thuế và đăng ký kinh doanh cho người bán online.** Hãy hỏi cơ quan thuế tại địa phương của bạn.",
-            "**Gửi dữ liệu khách hàng cho các công ty AI ở nước ngoài.** Việc này tùy vào công cụ và loại dữ liệu, nên hãy hỏi luật sư trước khi kết nối toàn bộ danh sách khách hàng."
+            "**Bán đồ cũ ở đâu tại TP. Hồ Chí Minh.** Xem [so sánh các trang bán đồ cũ](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly).",
+            "**Bản đồ thành phố.** Nếu bạn gõ \"ban do hcm\" để tìm bản đồ, hãy xem [các quận ở TP. Hồ Chí Minh, kèm bản đồ](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau).",
+            "**Thuế và đăng ký kinh doanh cho người bán online.** Hãy hỏi cơ quan thuế tại địa phương.",
+            "**Gửi dữ liệu khách hàng cho công ty AI ở nước ngoài.** Việc này tùy vào công cụ và loại dữ liệu, nên hãy hỏi luật sư trước khi kết nối toàn bộ danh sách khách hàng."
           ]
         }
       ]
@@ -410,11 +410,11 @@
   "faqs": [
     {
       "q": "Có app bán hàng online nào không cần vốn không?",
-      "a": "Một số công cụ bán hàng không thu phí hằng tháng, nhưng không app nào xóa bỏ được mọi chi phí. ChatGPT và Gemini có gói miễn phí, gói Basic của Zalo miễn phí cho Official Account đã xác thực, và eno.vn đăng sản phẩm của doanh nghiệp mà không thu phí, tính đến tháng 12 năm 2026. Bạn vẫn phải trả tiền nhập hàng, đóng gói, giao hàng và quảng cáo nếu có. Để giảm rủi ro, hãy bắt đầu với những món bạn đã có hoặc làm theo đơn đặt."
+      "a": "Một số công cụ bán hàng không thu phí hằng tháng, nhưng không app nào xóa bỏ được mọi chi phí. ChatGPT và Gemini có gói không thu phí, gói Cơ bản của Zalo miễn phí cho Official Account đã xác thực, và eno.vn đăng sản phẩm của doanh nghiệp không tính phí, tính đến tháng 12 năm 2026. Bạn vẫn phải trả tiền hàng, đóng gói, giao hàng và quảng cáo nếu có. Để giảm rủi ro, hãy bắt đầu với những món bạn đã có sẵn hoặc làm theo đơn đặt."
     },
     {
       "q": "Bán đồ HCM: có thể bán đồ ở đâu tại TP. Hồ Chí Minh?",
-      "a": "Để bán đồ ở TP. Hồ Chí Minh, các lựa chọn phổ biến là một sàn lớn, một trang Facebook, một tài khoản Zalo hoặc một trang rao vặt như eno.vn, là sàn của chúng tôi. Hãy chọn theo người mua: dùng ứng dụng mà khách địa phương của bạn vẫn đang nhắn tin, và một trang có chat dịch sẵn cho người mua nước ngoài. AI có thể viết tin đăng cho bất kỳ kênh nào, nhưng hãy tự kiểm tra giá, tình trạng và tồn kho."
+      "a": "Để bán đồ ở TP. Hồ Chí Minh, các lựa chọn phổ biến là một sàn lớn, trang Facebook, tài khoản Zalo hoặc trang rao vặt như eno.vn, là trang của chúng tôi. Hãy chọn theo người mua: dùng ứng dụng mà khách địa phương của bạn vốn đã nhắn tin, và dùng trang có dịch tin nhắn cho người mua nước ngoài. AI có thể viết tin đăng cho bất kỳ kênh nào, nhưng bạn hãy tự kiểm tra giá, tình trạng và tồn kho."
     }
   ],
   "sources": [
@@ -516,7 +516,7 @@
       "id": "74069ce2d42b1bc8536aa78f106ecb365f02787aad8acd3a0dba47cdff02df75",
       "w": 1672,
       "h": 941,
-      "alt": "Người bán không rõ mặt đóng gói bưu kiện bên biểu tượng AI lấp lánh, xung quanh là bảy ô minh họa các công việc của shop online.",
+      "alt": "Một người bán không rõ mặt đóng gói bưu kiện bên biểu tượng lấp lánh của AI, xung quanh là bảy ô minh họa các việc của shop online.",
       "caption": "Bảy việc của shop online có thể giao cho AI, còn người bán vẫn nắm quyền kiểm soát."
     },
     "figures": [
@@ -525,8 +525,8 @@
         "w": 1448,
         "h": 1086,
         "after": "three-jobs-to-keep",
-        "alt": "Một bàn tay cầm ba thẻ tượng trưng cho giá bán, trả hàng và cam kết về hàng tồn, bên cạnh là một trợ lý AI nhỏ dạng trừu tượng.",
-        "caption": "Giá bán, khiếu nại, hoàn tiền và cam kết về hàng tồn hay nguồn gốc: hãy để con người quyết định."
+        "alt": "Một bàn tay cầm ba thẻ thể hiện giá, trả hàng và cam kết tồn kho, bên cạnh một trợ lý AI nhỏ có hình trừu tượng.",
+        "caption": "Hãy để con người lo giá, khiếu nại, hoàn tiền và cam kết về tồn kho hoặc xuất xứ."
       }
     ]
   }
