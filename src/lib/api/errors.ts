@@ -312,6 +312,7 @@ export type NicheApiErrorCode =
   | 'listing_not_found'
   | 'listing_unavailable'
   | 'listing_selection_mismatch'
+  | 'map_unavailable'
   | 'migration_pending'
   | 'missing_coords'
   | 'missing_id'
@@ -911,6 +912,7 @@ const ALL = [
   'limit_reached',
   'listing_not_found',
   'listing_unavailable',
+  'map_unavailable',
   'migration_pending',
   'missing_coords',
   'missing_fields',

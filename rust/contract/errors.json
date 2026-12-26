@@ -188,6 +188,7 @@
   "limit_reached",
   "listing_not_found",
   "listing_unavailable",
+  "map_unavailable",
   "migration_pending",
   "missing_coords",
   "missing_fields",
