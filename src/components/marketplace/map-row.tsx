@@ -18,6 +18,13 @@ import { LocalizedText } from './listing-content'
 import { PopupPlace } from './place-name'
 import { Price } from './price'
 
+/** The first of each list, then the second of each…, each listing once, `max` in all. */
+export function inTurn<T extends { id: string }>(lists: readonly (readonly T[])[], max: number): T[] {
+  const out = new Map<string, T>()
+  for (let i = 0; i < max; i++) for (const l of lists) if (l[i] && out.size < max) out.set(l[i].id, l[i])
+  return [...out.values()]
+}
+
 /**
  * The order of the row: the list's own, but the second of a kind (the same employer, or the same title) waits until every other has
  * had its turn, and among jobs an employer with a face goes before one without. Two cards show at a time: twins there say "one listing".

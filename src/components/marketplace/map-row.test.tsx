@@ -4,12 +4,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CurrencyProvider } from '@/context/currency-context'
 import { LanguageProvider } from '@/context/language-context'
 import { installFakeIntersectionObserver } from '@/test/fake-intersection-observer'
-import { MapRow, varied } from './map-row'
+import { inTurn, MapRow, varied } from './map-row'
 
 beforeEach(() => { installFakeIntersectionObserver(); vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} }); vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 describe('the row of a tapped area', () => {
+  it('takes the places and the buildings in turn, nobody twice', () => {
+    const l = (...ids: string[]) => ids.map((id) => ({ id }))
+    expect(inTurn([l('a', 'b', 'c'), l('x', 'a')], 4).map((r) => r.id)).toEqual(['a', 'x', 'b', 'c'])
+    expect(inTurn([l('a', 'b', 'c'), l('x', 'y')], 3).map((r) => r.id)).toEqual(['a', 'x', 'b'])
+  })
   it('shows each employer once before anyone twice, those with a logo first, and loses nobody', () => {
     const j = (id: string, jobEmployer: string) => ({ id, title: id, jobEmployer, listingType: 'job' })
     const rows = [j('a', 'ASQ'), j('s1', 'Sedbergh'), j('s2', 'Sedbergh'), j('i', 'ILA')]

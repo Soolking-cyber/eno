@@ -43,8 +43,13 @@ const employerHue = (name: string) => [255, 150, 75, 25, 305, 205][[...nameKey(n
  * The employer's initial on a soft tint, from md (hub question 71); a job whose employer the card does not know shows a grey
  * briefcase, so every title starts on one line. Decorative: the card names the employer in words where it has one.
  */
-function EmployerTile({ name }: { name: string | null | undefined }) {
+function EmployerTile({ name, logo }: { name: string | null | undefined; logo?: string }) {
   const letter = employerLetter(name)
+  // The 2:1 tile the school's own page shows, whole on white: a square would cut the words out of it.
+  if (logo) return (
+    // eslint-disable-next-line @next/next/no-img-element -- a 240×120 file of a few KB, already the drawn size at 2x
+    <img src={`/schools/logos/${logo}`} alt="" width={64} height={32} loading="lazy" data-employer-tile="logo" className="absolute left-2 top-4 h-12 w-16 rounded-xl border border-border bg-white object-contain p-0.5 max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
+  )
   return (
     <span
       aria-hidden
@@ -97,7 +102,7 @@ const PAY_LINE = 'min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-ce
  * unexplained): messaging an employer starts on the job's own page, at every width.
  * ⚠️ job-card-row-skeleton.tsx carries this card's box and line heights: change both or neither.
  */
-export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefetch, clockInHtml = false, hideEmployerNamed }: JobCardRowProps) {
+export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefetch, clockInHtml = false, hideEmployerNamed, employerLogo }: JobCardRowProps) {
   const { lang, tr } = useLanguage()
   const displayTitle = useLocalized(l.title, l.titleVi, l.titleI18n, 'title', mayHaveSavedRow(l.postedAt, l.sellerId))
   const stored = l.district || l.city || ''
@@ -145,7 +150,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
             link (Seobility crawl 7, "empty links" to three job listings). The aria-label still names it; sr-only paints nothing. */}
         <span className="sr-only">{displayTitle}</span>
       </a>
-      <EmployerTile name={l.jobEmployer} />
+      <EmployerTile name={l.jobEmployer} logo={employerLogo} />
       {/* ⛔ A LEVEL-3 HEADING BY ROLE, NOT AN <h3> TAG (owner, 2026-11-26: "ARIA headings"): screen readers still step through the
           roles by heading, but 48 cards made /c/jobs 58 document headings (Seobility's limit is ~25) and two imports of one job
           a "duplicate headline". Same look, same reading order. */}

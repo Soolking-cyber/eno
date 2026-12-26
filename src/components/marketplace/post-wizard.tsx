@@ -1410,7 +1410,7 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
    * Nothing on an edit (the listing exists; "Needed" would read as broken) or before the count is ready; nothing for a section
    * with no step of its own (Salary, a guest's Contact). Section shows it below lg only: desktop has the checklist.
    * ⛔ ON A PHONE IN A BROWSER THE ✓ ALONE (owner-approved 2026-11-16, hub Q22 with P5, cook r12 post-r12c): "Needed" is
-   * `post-bar:hidden`, where the Publish button's "N items left" already counts what is open; from sm to lg, and in the
+   * `post-bar:hidden`, where the Publish button's "N steps left" already counts what is open; from sm to lg, and in the
    * store apps, it still shows.
    */
   const sectionMark = (...keys: string[]): React.ReactNode => {
@@ -2206,6 +2206,8 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
 
   /** A new post with nothing in it yet: one photo button and three shelves (post-wizard-start.tsx), until anything is given. */
   const atStart = !edit && !embedded && !startOpen && !given
+  /** …with the big photo button (the store apps keep their camera tiles): one column, one blue button, no empty preview beside it. */
+  const startScreen = atStart && !nativeCamera
   const openWholeForm = () => {
     setStartOpen(true)
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-category-grid] button')?.focus({ preventScroll: true }))
@@ -2347,6 +2349,8 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
           get that one, so no width or shell shows both or neither. Unconditional, not `!embedded`-gated, so an embedded
           wizard pairs the same way. */}
       <p className={cn('text-base text-body post-bar:hidden', !embedded && 'mt-1')}>
+        {/* The start screen has no sections below to fill in: it says what a photo does. */}
+        {startScreen ? (aiEnabled ? t('AI viết tin. Bạn chỉ cần đặt giá.', 'AI writes the listing. You add the price.') : t('Bắt đầu bằng một tấm ảnh.', 'Start with a photo.')) : <>
         {t('Điền các mục bên dưới', 'Fill in the sections below')}
         {' — '}
         <span className="hidden lg:inline">{t('bản xem trước cập nhật ngay.', 'your preview updates live.')}</span>
@@ -2355,6 +2359,7 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
             On a phone in a browser the whole line is hidden (`post-bar`, above) and a guest reads "Sign in when you
             publish" in Contact instead; from sm to lg, and in the store apps at any width, it stands. */}
         <span className="lg:hidden">{isGuest ? t('đăng nhập ở bước cuối, khi bạn đăng tin.', 'sign-in comes last, when you publish.') : t('kiểm tra lại từng mục trước khi đăng.', 'check each section before you publish.')}</span>
+        </>}
       </p>
       {/* `post-bar:mt-0`: under the phone task bar the subtitle above is gone, so the first block starts at <main>'s own reserve. */}
       {handoffNotice && (
@@ -2383,14 +2388,21 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
         </Alert>
       )}
 
-      <div className={cn('mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_19rem]', !embedded && !draftNotice && !resumeCanPublish && 'post-bar:mt-0')}>
+      <div className={cn('mt-8 grid grid-cols-1 gap-10', startScreen ? 'max-w-3xl' : 'lg:grid-cols-[1fr_19rem]', !embedded && !draftNotice && !resumeCanPublish && 'post-bar:mt-0')}>
         {/* ── FORM ── */}
         <div className="min-w-0 space-y-10">
           {/* Photos (+ optional video) — moved verbatim to post-wizard-sections.tsx */}
-{atStart && !nativeCamera
+{startScreen
             ? <StartPhoto addPhotos={(f) => void media.addPhotos(f)} converting={media.converting} error={err.photo} aiEnabled={aiEnabled} t={t} />
             : <MediaSection media={media} errPhoto={err.photo} minPhotos={minPhotos} aiEnabled={aiEnabled} aiBusy={aiBusy} autofillFromPhoto={() => void autofillFromPhoto()} categorySlug={categorySlug} subcategorySlug={subcategorySlug} fillNote={fillNote} t={t} mark={sectionMark('photo')} />}
           {atStart && <StartCategories categories={categories} onPick={(slug) => { setStartOpen(true); chooseCategory(slug) }} onMore={openWholeForm} tr={tr} t={t} />}
+          {/* What the side column says once there is something to preview: said here while there is not (not on a phone: the photo box says enough). */}
+          {startScreen && (
+            <p className="hidden items-center gap-1.5 text-sm text-body sm:flex">
+              <ShieldCheck className="size-4 shrink-0" />
+              {isGuest ? t('Đăng nhập ở bước cuối. Số của bạn được giữ kín.', 'Sign-in comes last. Your number stays private.') : t('Tin hiển thị ngay. Số của bạn được giữ kín.', 'Goes live instantly. Your number stays private.')}
+            </p>
+          )}
 
           {priceFirst && !atStart && payAndArea}
 
@@ -2973,7 +2985,7 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
         </div>
 
         {/* ── PREVIEW + PUBLISH (desktop) ── */}
-        <aside className="hidden lg:block">
+        {!startScreen && <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-4">
             <div className="space-y-2">
               {/* A heading, not a kicker: eyebrows are retired (owner, wow design pass), and this names
@@ -3027,7 +3039,7 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
                 : t('Tin hiển thị ngay. Số của bạn được giữ kín.', 'Goes live instantly. Your number stays private.')}
             </p>
           </div>
-        </aside>
+        </aside>}
       </div>
 
       {/* ── PUBLISH (mobile) ── ui/sticky-action-bar: it sits above the floating tab bar (offset
@@ -3051,7 +3063,7 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
         // says to take the plain path for exactly that.
         // `loading` while it publishes too, not `disabled`: ui/button's busy state draws the spinner, keeps the label as
         // the accessible name and keeps focus — `disabled` only dimmed it, and threw a keyboard user's focus away.
-        primary={{ label: <PublishLabel submitting={submitting} loadingProfile={profileLoading} edit={!!edit} missingCount={badgeCount} nextStep={nextStep} t={t} />, onClick: submit, loading: submitting || profileLoading }}
+        primary={{ label: <PublishLabel submitting={submitting} loadingProfile={profileLoading} edit={!!edit} missingCount={startScreen ? 0 : badgeCount /* nothing given yet: a count only makes it look long */} nextStep={nextStep} t={t} />, onClick: submit, loading: submitting || profileLoading }}
         // Progress while it publishes; otherwise why one stopped AND the "Still needed" chips, stacked — neither may
         // hide the other: the chips are the navigation, and the reason is the only place a refusal shows here (a field
         // emptied mid-save can bring the chips back while the server refuses; review, 2026-10-07).

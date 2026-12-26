@@ -287,6 +287,9 @@ describe('no route lands on the teachers map — `?view=map` reads as the defaul
     await waitFor(() => expect(screen.queryByTestId('map')).not.toBeNull())
     const tile = (slug: string) => document.querySelector(`[data-tile="${slug}"]`) as HTMLButtonElement
 
+    // Over the map the rail is one press away, behind the chip that names the category (26 Dec 2026).
+    expect(tile('teachers')).toBeNull()
+    act(() => { document.querySelector<HTMLButtonElement>('[data-scope-chip]')!.click() })
     act(() => { tile('teachers').click() })
     await waitFor(() => expect(gridIds()).toEqual(TEACHER_IDS))
     expect(onMap()).toBe(false)

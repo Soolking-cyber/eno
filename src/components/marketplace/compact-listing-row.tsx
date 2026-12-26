@@ -45,6 +45,8 @@ const loadOfferSlider = () => import('@/components/marketplace/eno-slider')
 const EnoSlider = dynamic(() => loadOfferSlider().then((m) => m.EnoSlider), { ssr: false, loading: () => <span aria-hidden className="block h-5 w-28" /> })
 
 export type CompactListingRowProps = {
+  /** The employer's reviewed logo (`<slug>.webp?v=…`, schools/job-logos.ts); only the job row's tile draws it. */
+  employerLogo?: string
   listing: SerializedListingCard
   index: number
   onOpen: (l: SerializedListingCard) => void

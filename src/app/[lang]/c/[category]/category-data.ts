@@ -1,3 +1,5 @@
+import { jobLogos } from '@/lib/schools/job-logos'
+import { LISTING_CARD_SELECT, serializeListingCard } from '@/lib/serialize'
 import { cache } from 'react'
 import { unstable_cache } from 'next/cache'
 import type { Prisma } from '@/generated/prisma/client'
@@ -82,6 +84,21 @@ export const loadJobCities = cache(async (categoryId: string): Promise<JobCity[]
     _count: { _all: true },
   })
   return jobCityChips(groups.map((g) => ({ city: g.city, count: g._count._all })))
+})
+
+/**
+ * Employers' logos for the Jobs list, over the category's linked jobs (52 today, 500 at most) and not the page's own rows: a sort or "Show more"
+ * brings employers the first page never held. A failed read costs the logos only.
+ */
+export const loadJobLogos = cache(async (categoryId: string): Promise<Record<string, string>> => {
+  try {
+    const rows = await db.listing.findMany({
+      where: await scopedListingWhere({ AND: [live(categoryId), { affiliateUrl: { not: null } }] }), select: LISTING_CARD_SELECT, take: 500, orderBy: [{ rankScore: 'desc' }, { id: 'asc' }],
+    })
+    return await jobLogos(rows.flatMap((r) => { const employer = serializeListingCard(r).jobEmployer; return employer ? [{ employer, city: r.city }] : [] }))
+  } catch {
+    return {}
+  }
 })
 
 /**

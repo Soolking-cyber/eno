@@ -14,6 +14,7 @@ import { Inbox, AlertTriangle, X, Clock, Bookmark } from '@/components/ui/icons'
 import { toast } from 'sonner'
 import type { SerializedListingCard, SerializedCategory, BuildingPin } from '@/lib/types'
 import { categoryHasMap, mapPinRows } from './map-pin-rows'
+import { MapBack } from './map-back'
 import { MAP_FLOAT_HOST, mapFloatHost } from './map-float'
 import { useScrolledPast } from '@/hooks/use-scrolled-past'
 // ⚠️ TYPE-ONLY, AND IT MUST STAY THAT WAY. src/lib/facet-counts.ts is `server-only` and pulls the
@@ -1723,7 +1724,8 @@ export function ListingsExplorer({
   }
   // A word search answers in results, so on desktop too the ladder folds to its one row while it does (2026-11-05: the
   // results started 315px down, under thirteen tiles); a browsing desktop keeps the rail that rolls out subcategories.
-  const liveCollapse = !showDiscovery && foldArmed && (!mdUp || (activeCategory === 'all' && debouncedQuery.trim() !== ''))
+  // …and over the map (`deskMap`, 26 Dec 2026), from its first paint: the map is drawn in the browser, so nothing served moves.
+  const liveCollapse = !showDiscovery && ((mdUp && viewMode === 'map' && !sellerId) || (foldArmed && (!mdUp || (activeCategory === 'all' && debouncedQuery.trim() !== ''))))
   /**
    * ⛔ THE LADDER HOLDS STILL WHILE A FILTER PANEL IS OPEN (E-FILTER-SHEET, 2026-09-29). A price preset
    * or an area pick directs the feed, which folds the phone ladder (above) — and a fold behind an open
@@ -4559,7 +4561,13 @@ export function ListingsExplorer({
    * into the strip's own "All categories" chip, as a phone's do, and the ladder opens under the strip. The fourteen categories stay
    * one press away here; the home page shows them all, as ever.
    */
-  const deskRow = smUp && collapseLadder && !sellerId && activeCategory === 'all' && debouncedQuery.trim().length > 0
+  const deskSearch = smUp && collapseLadder && !sellerId && activeCategory === 'all' && debouncedQuery.trim().length > 0
+  /**
+   * …AND THE MAP (blind test of 26 Dec 2026, six of six judges: categories, filters, order, price buttons and views stood in four
+   * rows above it, and the map began 40 % down the screen): the same one row, its chip naming the category.
+   */
+  const deskMap = smUp && viewMode === 'map' && collapseLadder && !sellerId
+  const deskRow = deskSearch || deskMap
   /** The rentals list's price buttons (rental-price-chips.tsx): a phone's filter row, a computer's results row. */
   const rentalPriceButtons = (className: string) => showsRentalBands(activeCategory, activeSubcategory) ? (
     <RentalPriceToggles
@@ -4570,7 +4578,7 @@ export function ListingsExplorer({
     />
   ) : undefined
   /** The chip's words once a rung is picked: the deepest one (the subcategory, the brand, the model). None: "All categories". */
-  const scopeLabel = oneRow ? ladderCrumbs[ladderCrumbs.length - 1]?.label : undefined
+  const scopeLabel = oneRow || deskMap ? ladderCrumbs[ladderCrumbs.length - 1]?.label : undefined
   /**
    * Teachers and Jobs: the teacher form's door in the phone row (TeacherDoorChip) — right after the chip, before any applied
    * chip, so it is on the first screen whatever is applied (owner, 2026-10-09: "first, so a phone shows it without a swipe"),
@@ -5898,7 +5906,7 @@ export function ListingsExplorer({
             // batch +0.90 / +0.50 over live, blind): the same select, moved out of the results row (which a phone no longer draws on
             // an undirected storefront, below). Every width gets it in the server HTML and a class keeps it to phones, as the row's
             // other phone-only pills do. Its look is the goods circle, filled like every pill of the shop's strip (`look`, above).
-            deskScope={deskRow ? <ScopeChip expanded={ladderOpen} /> : undefined}
+            deskScope={deskRow ? <ScopeChip expanded={ladderOpen} label={scopeLabel} /> : undefined}
             phoneView={oneRow ? <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} circle floatMapAfter={rentalsWide ? resultsRowRef : undefined} barsHidden={rentalsWide ? headerHiddenSignal : undefined} /> : sellerId ? <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} circle className="sm:hidden" /> : <ViewPickReserve />}
             phoneScope={oneRow ? (
               <>
@@ -6274,7 +6282,7 @@ export function ListingsExplorer({
                   stays, with every view. */}
               {/* The rentals list's price buttons on a computer (owner-approved 2026-12-23, after hub question 63), as /c/rentals has them
                   beside Filters from lg. Here, not in the strip: the strip has no room for them under ~1366px. */}
-              {!sellerId && rentalPriceButtons('mr-1 max-lg:hidden')}
+              {!sellerId && !deskMap && rentalPriceButtons('mr-1 max-lg:hidden')}
               <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} floatMapAfter={rentalsWide ? resultsRowRef : undefined} barsHidden={rentalsWide ? headerHiddenSignal : undefined} />
             </div>
             )}
@@ -6783,6 +6791,7 @@ export function ListingsExplorer({
                       areaKey={`${activeProvince?.code ?? ''}|${activeWard?.code ?? ''}|${activeDistrict}`}
                     />
                   </div>
+                  <MapBack mapRef={mapWrapRef} />
                 </MapSplit>
               )}
 

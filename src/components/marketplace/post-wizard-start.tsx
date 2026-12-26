@@ -8,8 +8,8 @@
  * ⛔ `pw-photo` IS THE PHOTO STEP'S JUMP TARGET (scrollToField), here as in MediaSection — only one of the two is ever mounted.
  */
 import { useState } from 'react'
-import { ImagePlus, Loader2, Sparkles } from '@/components/ui/icons'
-import { Button } from '@/components/ui/button'
+import { ImagePlus, LayoutGrid, Loader2, Sparkles } from '@/components/ui/icons'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { CategoryIcon } from './category-icons'
 import { STROKE_UI } from '@/lib/icon-tokens'
 import { cn } from '@/lib/utils'
@@ -34,14 +34,19 @@ export function StartPhoto({ addPhotos, converting, error, aiEnabled, t }: {
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); addPhotos(e.dataTransfer.files) }}
         className={cn(
-          'flex h-75 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl bg-tint px-6 text-center text-foreground transition-colors hover:bg-line-strong active:bg-line-strong has-focus-visible:ring-2 has-focus-visible:ring-ring',
+          'flex h-75 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-line-strong bg-tint px-6 text-center text-foreground transition-colors hover:border-brand/40 hover:bg-line-strong active:bg-line-strong has-focus-visible:ring-2 has-focus-visible:ring-ring',
+          // On a phone the photo is the page: it takes the room the shelves under it and the task bar leave (26rem), so nothing is blank.
+          'post-bar:h-[max(15rem,calc(100dvh-26rem))]',
           over && 'ring-2 ring-brand/40',
           error && 'ring-2 ring-destructive/60',
         )}
       >
         {converting ? <Loader2 className="size-11 animate-spin" aria-hidden /> : <ImagePlus className="size-11" aria-hidden />}
-        <span className="text-xl font-bold">{converting ? t('Đang xử lý…', 'Processing…') : t('Thêm ảnh', 'Add a photo')}</span>
-        {aiEnabled && <span className="text-sm text-body">{t('AI viết tin. Bạn chỉ cần đặt giá.', 'AI writes the listing. You add the price.')}</span>}
+        {/* One action, one place: here on a computer; on a phone the task bar's button is the blue one, and this names the same step. */}
+        <span className={cn(buttonVariants({ variant: 'cta', size: 'lg' }), 'post-bar:hidden')}>{converting ? t('Đang xử lý…', 'Processing…') : t('Chọn ảnh', 'Choose photos')}</span>
+        <span className="hidden text-xl font-bold post-bar:block">{converting ? t('Đang xử lý…', 'Processing…') : t('Thêm ảnh', 'Add photos')}</span>
+        {aiEnabled && <span className="hidden text-sm text-body post-bar:block">{t('AI viết tin. Bạn chỉ cần đặt giá.', 'AI writes the listing. You add the price.')}</span>}
+        <span className="text-sm text-body post-bar:hidden pointer-coarse:hidden">{t('hoặc kéo ảnh vào đây', 'or drag them here')}</span>
         {/* sr-only, not hidden: a keyboard has to reach it (the label carries the focus ring). */}
         <input type="file" accept="image/*,.heic,.heif" multiple className="sr-only" disabled={converting} aria-describedby={error ? 'pw-photo-error' : undefined} onChange={(e) => addPhotos(e.target.files)} />
       </label>
@@ -60,17 +65,20 @@ export function StartCategories({ categories, onPick, onMore, tr, t }: {
   tr: (en: string, vi: string) => string
   t: T
 }) {
-  const chip = 'relative gap-1.5 rounded-full bg-tint px-4 py-2.5 text-sm font-semibold text-body transition-colors hover:text-foreground tap-44'
+  const chip = 'relative gap-1.5 rounded-full bg-tint px-4 py-2.5 text-sm font-semibold text-body transition-colors hover:text-foreground tap-44 post-bar:min-h-12 post-bar:justify-center'
   return (
     <Section title={t('Hoặc bắt đầu với', 'Or start with')}>
-      <div className="flex flex-wrap gap-2" data-start-categories>
+      <div className="flex flex-wrap gap-2 post-bar:grid post-bar:grid-cols-2" data-start-categories>
         {START_SLUGS.flatMap((slug) => categories.filter((c) => c.slug === slug)).map((c) => (
           <Button key={c.slug} type="button" variant="bare" size="none" onClick={() => onPick(c.slug)} className={chip}>
             <CategoryIcon name={c.icon} stroke={STROKE_UI} className="h-4 w-4 text-body" />
             {tr(c.name, c.nameVi)}
           </Button>
         ))}
-        <Button type="button" variant="bare" size="none" onClick={onMore} className={chip}>{t('Khác…', 'More…')}</Button>
+        <Button type="button" variant="bare" size="none" onClick={onMore} className={chip}>
+          <LayoutGrid className="h-4 w-4 text-body" aria-hidden />
+          {t('Khác…', 'More…')}
+        </Button>
       </div>
     </Section>
   )

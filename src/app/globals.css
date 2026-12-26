@@ -918,7 +918,7 @@
      edge on a white packshot at a fraction of the paint. --shadow-onmedia itself stays for chrome that is not repeated
      per card (the gallery's controls). */
   --shadow-photo-badge: 0 0 0 1px rgb(0 0 0 / 0.08);
-  --pip-edge: 0 0 0 1px rgb(0 0 0 / 0.2);
+  --pip-edge: 0 0 0 1px rgb(0 0 0 / 0.36);
   /* ⚠️ THE ONE UPWARD SHADOW, ON PURPOSE (owner-approved 2026-11-14, cook r05: the sticky action bar is "the tab bar's
      twin … white, top hairline, soft lift"). A bar docked to the BOTTOM edge lifts off the content above it, so its
      shadow falls up; 4% black over 12px is a shade, not a light source, and the hairline still draws the edge. */
@@ -5285,6 +5285,11 @@ body:has([data-teacher-host]) {
    help on a form is the form's own guidance. The back-to-top chevron stays — it is not chrome that sits on a step's
    controls until the visitor has scrolled. Hidden, not unmounted: a sheet already open stays usable. */
 body:has([data-teacher-form]) .support-mark {
+  display: none;
+}
+
+/* The Post form has its own bar at the foot and that bar's own spacer (post-wizard.tsx): the tab bar is not there, so nor is its. */
+html:not([data-post-done]) body:has([data-post-bar]) .bottom-nav-spacer {
   display: none;
 }
 

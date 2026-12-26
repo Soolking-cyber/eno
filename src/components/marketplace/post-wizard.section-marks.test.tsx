@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * THE PHONE SEES WHAT EACH SECTION STILL NEEDS (UI climb 2026-11-09, phone UX hunt). Desktop lists the publish steps under
- * Publish; the phone had only "N items left" naming the first, and its "Still needed" chips appear only after a failed Publish.
+ * Publish; the phone had only "N steps left" naming the first, and its "Still needed" chips appear only after a failed Publish.
  * Each section heading now carries its state below lg — ✓ done, "Needed" open — a view of the same `steps` the badge counts.
  * Never on an edit. Before a category is picked the photo step names no number ("Add photos"): the minimum is the category's.
  * Read from the server render, as post-wizard.sell.test.tsx does: a guest's count is ready at once.

@@ -1165,7 +1165,9 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
                 // 16px (`text-base` above), so painting the copy 1px smaller only ever leaves MORE room — it never truncates.
                 className={cn('pointer-events-none absolute inset-y-0 left-2 right-2 hidden items-center text-t-card text-muted-foreground max-sm:left-2.5 max-sm:text-base', placeholderFit.overlay)}
               >
-                <span data-rung="long" className={cn('hidden min-w-0 truncate', placeholderFit.long)}>{tr('Search eno…', 'Tìm trên eno…')}</span>
+                {/* A computer's wide field says what there is to look for (blind test of 26 Dec 2026); the two languages written by hand only. */}
+                {(lang === 'en' || lang === 'vi') && <span data-rung="wide" className="hidden min-w-0 truncate lg:@min-[20em]/q:block">{tr('Search homes, jobs, phones…', 'Tìm nhà, việc làm, điện thoại…')}</span>}
+                <span data-rung="long" className={cn('hidden min-w-0 truncate', placeholderFit.long, (lang === 'en' || lang === 'vi') && 'lg:@min-[20em]/q:hidden')}>{tr('Search eno…', 'Tìm trên eno…')}</span>
                 <span data-rung="short" className={cn('min-w-0 truncate', placeholderFit.short)}>{tr('Search', 'Tìm kiếm')}</span>
               </span>
               </div>

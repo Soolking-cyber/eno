@@ -49,10 +49,13 @@ describe('SellerListings phoneHead', () => {
     const visible = Array.from(root.children).filter((e) => !e.classList.contains('sr-only'))
     const head = visible[0] as HTMLElement
     expect(head.className.split(' ')).toEqual(['sm:hidden'])
-    expect(head.querySelector('[data-pinned-strip]')).toBeNull()
+    expect(head.querySelector('[data-pinned-strip]:not(.sm\\:hidden)')).toBeNull()
     const order = Array.from(head.querySelectorAll('[data-head], [role="combobox"], [data-filters], [data-cities]')).map((e) =>
       e.hasAttribute('data-head') ? 'heading' : e.getAttribute('role') === 'combobox' ? 'sort' : e.hasAttribute('data-filters') ? 'filters' : 'cities')
-    expect(order).toEqual(['heading', 'sort', 'filters', 'cities'])
+    expect(order).toEqual(['heading', 'sort', 'filters'])
+    // The cities follow in a strip of their own, pinned on a phone (26 Dec 2026).
+    const chips = visible[1] as HTMLElement
+    expect(chips.hasAttribute('data-pinned-strip') && chips.classList.contains('sm:hidden') && !!chips.querySelector('[data-cities]')).toBe(true)
     // The heading's cell centres its line on the 44px controls; nothing truncates it.
     expect(head.querySelector('[data-head]')!.parentElement!.className.split(' ')).toEqual(expect.arrayContaining(['min-h-11', 'min-w-0', 'flex-1', 'items-center']))
     expect(head.querySelector('[data-head]')!.parentElement!.outerHTML.replace(/<p[^]*<\/p>/, '')).not.toMatch(/truncate|line-clamp/)
@@ -74,7 +77,7 @@ describe('SellerListings phoneHead', () => {
 
   it('the pinned strip leaves the phone and carries neither the pill nor the phone count; one announced count', () => {
     const c = renderHead()
-    const bar = c.querySelector('[data-pinned-strip]')!
+    const bar = c.querySelector('[data-pinned-strip]:not(.sm\\:hidden)')!
     expect(bar.className.split(' ')).toContain('max-sm:hidden')
     expect(bar.querySelector('[role="combobox"]')).toBeNull()
     expect(bar.querySelector('[aria-live]')).toBeNull()
@@ -89,7 +92,7 @@ describe('SellerListings phoneHead', () => {
   // ⛔ owner-approved 2026-12-24, hub question 70: from sm the cities open the pinned strip, then the order and Filters.
   it('deskLead: the strip is cities → sort select → Filters, with no sort tabs, still pinned and still off the phone', () => {
     const c = renderHead({ deskLead: <div data-desk-cities="" />, stripEnd: <a data-strip-filters="" href="/x" aria-label="Filters" /> })
-    const bar = c.querySelector('[data-pinned-strip]')!
+    const bar = c.querySelector('[data-pinned-strip]:not(.sm\\:hidden)')!
     expect(bar.className.split(' ')).toContain('max-sm:hidden')
     expect(bar.querySelector('[role="tab"]')).toBeNull()
     const order = Array.from(bar.querySelectorAll('[data-desk-cities], [role="combobox"], [data-strip-filters]')).map((e) =>
@@ -110,7 +113,7 @@ describe('SellerListings phoneHead', () => {
   it('without the prop nothing of it renders: the pill and the phone count stay in the strip', () => {
     const c = render(<SellerListings listings={JOBS} phoneRow={Row} sortable pinStrip serverScope={{ params: { category: 'jobs' }, total: 54, pageSize: 8 }} />).container
     expect(c.querySelector('[data-head]')).toBeNull()
-    const bar = c.querySelector('[data-pinned-strip]')!
+    const bar = c.querySelector('[data-pinned-strip]:not(.sm\\:hidden)')!
     expect(bar.className).not.toContain('max-sm:hidden')
     expect(bar.querySelector('[role="combobox"]')).not.toBeNull()
     expect(bar.querySelector('[aria-live]')).not.toBeNull()

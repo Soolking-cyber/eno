@@ -13,7 +13,7 @@ import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 // `{ teachers: true }` on every read here: each one is pinned to ONE categoryId, so the default
 // teacher exclusion (scopedListingWhere) can only ever empty /c/teachers — it hides nothing elsewhere.
 import { loadCategory } from '../load-category'
-import { loadDistrictChips, loadRentalCityChips, loadJobCities, loadLinkedCount, loadRentalsFacts, loadRentalsHeadline, loadTeacherLinks, loadTeachingJobsCount, TEACHING_JOBS } from '../category-data'
+import { loadDistrictChips, loadRentalCityChips, loadJobCities, loadJobLogos, loadLinkedCount, loadRentalsFacts, loadRentalsHeadline, loadTeacherLinks, loadTeachingJobsCount, TEACHING_JOBS } from '../category-data'
 import { AreaChipsRow } from './area-chips-row'
 import { CategoryMapChip } from './category-map-chip'
 import { StripLead, TeacherChoiceLinks, StripRule } from '@/components/marketplace/strip-lead'
@@ -533,6 +533,8 @@ export default async function CategoryPage({ params }: Props) {
 
   // Jobs read as rows on a phone (owner, 2026-11-10: item 2 of the decision scorecard). A different client component, not a
   // prop: the row's code then loads on this one category's page only (seller-listings.tsx `phoneRow` has the record).
+  // Real logos for the jobs' tiles, where /schools has one we reviewed (schools/job-logos.ts); the others keep their letter.
+  const employerLogos = cat.slug === 'jobs' ? await loadJobLogos(cat.id) : undefined
   const CategoryListings = cat.slug === 'jobs' ? SellerListingsPhoneRows : SellerListings
   // Batch 93: the heading line's count and the strip's live count share one per-render store (heading-count.tsx), only where
   // the count moves; everywhere else the page is exactly the fragment it was.
@@ -749,7 +751,8 @@ export default async function CategoryPage({ params }: Props) {
                 : isTeachers ? <StripLead of="teachers"><TeacherChoiceLinks /></StripLead>
                 : undefined}
               // …and a goods category's tabs (lap 3): 3,000 listings down, the subcategories and Filters are still at hand.
-              stayStrip={rentalsAreas || isTeachers || goods}
+              stayStrip={rentalsAreas || isTeachers || goods || cat.slug === 'jobs'}
+              employerLogos={employerLogos}
               countTeachers={isTeachers}
               phoneChips={isTeachers ? <TeacherChoiceLinks /> : undefined}
               // ⛔ A goods category's tabs pick a subcategory, the order moves into the sort select (owner, 2026-12-21, hub question 47).

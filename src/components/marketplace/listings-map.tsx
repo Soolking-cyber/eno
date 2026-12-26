@@ -28,9 +28,9 @@ import { haversineKm, getListingCoordinates, hasRealCoords, wardAreaKey } from '
 import { radiusBoundingBox } from '@/lib/geo-radius'
 import { MAP_GLYPH_LABEL, MAP_GLYPH_PATH, mapGlyphFor, type MapGlyph } from '@/lib/listing-map-glyph'
 import { MapBuildingCard } from './map-building-card'
-import { MapRow } from './map-row'
+import { inTurn, MapRow } from './map-row'
 import { fillTemplate } from '@/lib/i18n/placeholders'
-import { clusterPoints, denseBounds, MAX_AT, pointAt, parseAt, rowPlace, searchAreaOf, startsAt, POINT_LOGOS, type Cluster, type MapPoint } from '@/lib/map-points'
+import { clusterPoints, denseBounds, MAX_AT, pointAt, parseAt, rowPlace, searchAreaOf, startsAt, type Cluster, type MapPoint } from '@/lib/map-points'
 import type { Nearby } from './area-filter'
 import { OSM_CREDIT, CARTO_CREDIT } from '@/lib/map-credit'
 import { cn } from '@/lib/utils'
@@ -174,10 +174,15 @@ const CLUSTER_PX = 84
 /** From here buildings and single listings stand side by side: a bubble that cannot be zoomed apart would hide one of them. */
 const APART_ZOOM = 17
 
-/** A count bubble, bigger and darker for more, so the crowded part of a city is what the eye lands on first. */
+/**
+ * A count, and under it what the group starts at or who is hiring, in ONE white shape like every other pin (blind test of 26 Dec
+ * 2026, six of six judges: near-black discs with a tab hung under them crowded the centre and hid the place names). More listings:
+ * larger figures, so the crowded part of a city still reads first.
+ */
 function clusterHtml(n: number, label: string, active: boolean, under = ''): string {
-  const size = n < 10 ? 30 : n < 50 ? 36 : n < 200 ? 44 : n < 1000 ? 54 : 66
-  return `<div style="transform:translate(-50%,-50%) scale(${active ? 1.06 : 1});display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;background:${active ? '#0060df' : n < 50 ? '#475569' : '#111827'};color:#fff;border:2px solid #fff;border-radius:9999px;font-size:13px;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);transition:transform .12s ease, background .12s ease;">${escapeHtml(label)}${under && `<div style="position:absolute;top:100%;left:50%;transform:translate(-50%,-6px);display:flex;gap:3px;width:max-content;padding:2px 6px;background:#fff;color:#111827;border-radius:9999px;font-size:12px;font-weight:700;line-height:15px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.24);">${under}</div>`}</div>`
+  const size = n < 50 ? 13 : n < 1000 ? 15 : 17
+  const ink = active ? '#fff' : '#111827'
+  return `<div style="transform:translate(-50%,-50%) scale(${active ? 1.06 : 1});display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:max-content;min-width:32px;min-height:32px;padding:${under ? '5px 9px' : '4px 8px'};background:${active ? '#0060df' : '#fff'};color:${ink};border:1px solid ${active ? '#0060df' : 'rgba(17,24,39,.16)'};border-radius:${under ? 12 : 9999}px;font-size:${size}px;font-weight:700;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:transform .12s ease, background .12s ease;">${escapeHtml(label)}${under && `<div style="display:flex;gap:3px;font-size:11px;font-weight:400;line-height:14px;white-space:nowrap;color:${active ? '#fff' : '#475569'};">${under}</div>`}</div>`
 }
 /** How much of the map's bottom is under the fold or the phone's bottom bar, in pixels; at most half of it. */
 function underFold(map: { getContainer: () => HTMLElement }): number {
@@ -186,6 +191,8 @@ function underFold(map: { getContainer: () => HTMLElement }): number {
 }
 /** What the row of cards takes from a phone's map (map-row.tsx: 100px, above the credits), and a count's second line above it. */
 const ROW_ROOM = 180
+/** The row's length, and how many of a group's buildings it asks for. */
+const ROW_CARDS = 12, ROW_TOWERS = 3
 /** From this many on a count says what it starts at: under it the label would be wider than the news. */
 const PRICED_FROM = 10
 /** Employers' logos as a count's second line: 2:1 tiles from /schools, on the white they were captured for. */
@@ -931,7 +938,8 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
       .setView([10.7769, 106.7009], 12)
     // Keep +/- in the bottom-right — the info card pops centred ABOVE a tapped pin (upper
     // half of the map), so a top-left control would sit under it. Bottom corner stays clear.
-    map.zoomControl.setPosition('bottomright')
+    // …and at the top beside a list (a computer): its map runs past the fold on the first screen, and the buttons with it.
+    map.zoomControl.setPosition(listIsBeside() ? 'topright' : 'bottomright')
     map.on('moveend', () => { const c = map.getCenter(); onMoveRef.current?.({ lat: c.lat, lng: c.lng }) })
     /**
      * ⚠️ ZOOM IS STATE SO THE PINS CAN RE-LABEL, and it is deliberately COARSE — only whether we
@@ -1078,6 +1086,25 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   // What a place's cards were asked under: other filters are another question.
   const cardsRef = useRef<Map<string, Promise<SerializedListingCard[]>>>(new Map())
   const placeUrl = (at: string[]) => `/api/listings/map?${feedParams ?? ''}${at.slice(0, MAX_AT).map((a) => `&at=${encodeURIComponent(a)}`).join('')}`
+  /**
+   * What a tapped group holds, for the row: its places, and its buildings (`b:<key>` — a tower's homes have no place of their own,
+   * and a row without them showed five homes under a count of 520). In turn, so neither kind takes the whole row; one answer
+   * that fails costs its own cards only.
+   */
+  const askRow = async (keys: string[]) => {
+    const at = keys.filter((k) => !k.startsWith('b:'))
+    const asks = [...(at.length ? [askPlace(at)] : []), ...keys.filter((k) => k.startsWith('b:')).slice(0, ROW_TOWERS).map(async (k) => {
+      const qs = new URLSearchParams(feedParams ?? '')
+      qs.set('building', k.slice(2)); qs.set('limit', String(ROW_CARDS))
+      const r = await fetch(`/api/listings?${qs}`)
+      if (!r.ok) throw new Error(String(r.status))
+      return ((await r.json()) as { listings?: SerializedListingCard[] }).listings ?? []
+    })]
+    const got = await Promise.allSettled(asks)
+    const lists = got.flatMap((g) => (g.status === 'fulfilled' ? [g.value] : []))
+    if (!lists.length) throw new Error('row')
+    return inTurn(lists, ROW_CARDS)
+  }
   const askPlace = (at: string[]) => {
     const url = placeUrl(at)
     let p = cardsRef.current.get(url)
@@ -1128,10 +1155,11 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   const countFmt = new Intl.NumberFormat(uiLang === 'vi' ? 'vi-VN' : 'en-US')
   const listingsWord = tr('listings', 'tin đăng')
   const fromTpl = tr('from {price}', 'từ {price}')
+  const fromDayTpl = tr('from {price}/day', 'từ {price}/ngày')
   /** A count's second line: who is hiring, else what the group starts at. */
   const underHtml = (its: readonly MapItem[]): string => {
     const places = its.flatMap((i) => i.point ?? [])
-    const logos = [...new Set([...places].sort((a, b) => b.n - a.n).flatMap((p) => p.logos ?? []))].slice(0, POINT_LOGOS)
+    const logos = [...new Set([...places].sort((a, b) => b.n - a.n).flatMap((p) => p.logos ?? []))].slice(0, 2) // three ran into the next count
     // Where jobs are most of what is here: one job among 500 homes does not name the area.
     const jobs = places.reduce((n, p) => n + (p.job || p.logos ? p.n : 0), 0)
     if (logos.length && jobs * 2 >= its.reduce((n, i) => n + i.n, 0)) return logosHtml(logos)
@@ -1140,7 +1168,8 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     if (!low) return ''
     const price = pinLabel({ price: low, currency: '₫', listingType: 'rent' } as SerializedListingCard, locale, displayCurrency, displayRate)
     // No "/mo" on every label: the price buttons above the map ("Under 5M") leave it out too.
-    return escapeHtml(fillTemplate(fromTpl, 'from {price}', { price }))
+    // A day's rent says so: 120K beside homes by the month is another kind of number.
+    return escapeHtml(places.length && its.every((i) => !i.building) && places.every((p) => p.per === 'rent/day') ? fillTemplate(fromDayTpl, 'from {price}/day', { price }) : fillTemplate(fromTpl, 'from {price}', { price }))
   }
   closeRowRef.current = (zoom) => { if (zoom === undefined || zoom < rowAtRef.current.zoom) setRow(null) }
   drawRef.current = () => {
@@ -1222,7 +1251,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
         act = { click: () => {
           const box = L.latLngBounds(c.items.map((i) => [i.lat, i.lng]))
           // The group lands in the part of the map that can be seen: above the fold, and above the row it opens.
-          const beside = listIsBeside(), under = Math.min(map.getSize().y / 2, underFold(map) + (beside || !c.items.some((i) => i.point) ? 0 : ROW_ROOM))
+          const beside = listIsBeside(), under = Math.min(map.getSize().y / 2, underFold(map) + (beside ? 0 : ROW_ROOM))
           // Not past a street or two: deeper, the group is one address and its card says more than a rooftop.
           const to = Math.min(map.getBoundsZoom(box, false, L.point(56, 56)), 16)
           const places = c.items.flatMap((i) => i.point ?? [])
@@ -1238,7 +1267,8 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
             const z = Math.max(Math.min(to, map.getBoundsZoom(box, false, L.point(56, 56 + under))), zoom + 1)
             // Beside a list the list answers; under it, a row of cards does at once (owner, 2026-12-26).
             rowAtRef.current = { up: underFold(map), zoom: z }
-            setRow(places.length && !beside ? [...places].sort((a, b) => b.n - a.n).slice(0, MAX_AT).map((p) => p.at) : null)
+            const keys = [...c.items].sort((a, b) => b.n - a.n).slice(0, MAX_AT).flatMap((i) => (i.building ? `b:${i.building.key}` : i.point?.at ?? []))
+            setRow(beside || !keys.length ? null : keys)
             map.setView(map.unproject(map.project(box.getCenter(), z).add([0, under / 2]), z), z)
           }
           else if (places.length) openPlace(places)
@@ -1269,7 +1299,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     }
     placeMarkersRef.current.forEach(({ marker }, key) => { if (!seen.has(key)) { map.removeLayer(marker); placeMarkersRef.current.delete(key) } })
   }
-  useEffect(() => { if (ready) drawRef.current() }, [ready, pointMode, items, selectedId, selectedBuilding, picked, card, buildingCard, locale, displayCurrency, displayRate, zeroFree, zeroJob, glyphNamesKey, listingsWord, fromTpl])
+  useEffect(() => { if (ready) drawRef.current() }, [ready, pointMode, items, selectedId, selectedBuilding, picked, card, buildingCard, locale, displayCurrency, displayRate, zeroFree, zeroJob, glyphNamesKey, listingsWord, fromTpl, fromDayTpl])
   const rowShown = ready && !!row && !card && !buildingCard
   // New filters: a card of the old answer closes with it, and the view goes to where the new one is.
   const placeFilters = (feedParams ?? '').replace(/(^|&)sort=[^&]*/, '')
@@ -1991,7 +2021,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           aria-label={tr('My location', 'Vị trí của tôi')}
           aria-busy={locState === 'loading' || undefined}
           disabled={locState === 'loading'}
-          className="absolute bottom-24 right-2.5 z-[1040] bg-popover text-foreground shadow-pop"
+          className="absolute bottom-24 right-2.5 z-[1040] border border-line-strong bg-popover text-foreground shadow-pop lg:bottom-auto lg:top-24"
         >
           <LocateFixed className="size-5" />
         </IconButton>
@@ -2006,7 +2036,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           style={{ bottom: 32 + rowAtRef.current.up }}
           className="absolute inset-x-0 z-[1045] duration-150 ease-out animate-in fade-in slide-in-from-bottom-2"
         >
-          <MapRow load={() => askPlace(row!)} loadKey={placeUrl(row!)} logos={logos} onOpenListing={onOpenListing} onEmpty={() => setRow(null)} />
+          <MapRow load={() => askRow(row!)} loadKey={`${feedParams ?? ''}|${row!.join('|')}`} logos={logos} onOpenListing={onOpenListing} onEmpty={() => setRow(null)} />
         </div>
       )}
 

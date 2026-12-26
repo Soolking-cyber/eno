@@ -9,6 +9,7 @@ import { ListingCard } from './listing-card'
 import { ListingCardSkeleton } from './listing-card-skeleton'
 import { LISTING_GRID, LISTING_GRID_WIDE, WIDE_CARD_SIZES } from './listing-grid'
 import { JOB_CARD_GRID, JobCardRowSkeleton } from './job-card-row-skeleton'
+import { logoKey } from '@/lib/map-points'
 import type { CompactListingRowProps } from './compact-listing-row'
 import { sortTabClass } from './sort-tab-class'
 import { CustomSelect } from './custom-select'
@@ -141,6 +142,7 @@ export function SellerListings({
   phoneHead,
   deskLead,
   stayStrip = false,
+  employerLogos,
   countTeachers = false,
   phoneChips,
   look,
@@ -251,6 +253,8 @@ export function SellerListings({
   deskLead?: ReactNode
   /** The pinned strip stays on screen at EVERY width while the header is away (/c/rentals and /c/teachers, 25 Dec 2026). */
   stayStrip?: boolean
+  /** /c/jobs: employers' reviewed logos by `logoKey` (schools/job-logos.ts), for the rows' tiles. */
+  employerLogos?: Readonly<Record<string, string>>
   /** The strip's count says "205 teachers", not "listings" (/c/teachers). */
   countTeachers?: boolean
   /** A phone's quick choices after Filters, the row one swipe as a goods category's (/c/teachers, 25 Dec 2026). */
@@ -668,9 +672,10 @@ export function SellerListings({
         {controls && headSortPill}
         {controls && phoneHead.end}
       </div>
-      {phoneHead.subhead}
     </div>
   ) : null
+  /** Its chips, pinned like every other list's (blind test of 26 Dec 2026): 40 jobs down, the city and the pay are still at hand. */
+  const headChips = phoneHead?.subhead ? <PinnedStrip stayAll className="border-b border-transparent pb-2 data-stuck:border-border sm:hidden">{phoneHead.subhead}</PinnedStrip> : null
   /**
    * ⛔ THE COUNT RIDES THE PHONE'S SORT ROW (owner, 2026-10-18: "Showing N of M" into the toolbar line) — in short
    * form, "48 of 736" / "736 listings", so the row holds it; from sm the sentence below the strip is unchanged.
@@ -705,7 +710,7 @@ export function SellerListings({
   // `phoneOneRow` (batch 93): below sm the root itself is the one-axis scroller instead of a wrapping row — the hairline stays
   // on its content box, `py-1` keeps the 44px hit areas inside its clip, and nothing sets touch-action.
   /** From xl the count stands in the strip and the sentence under it is announced only — while a query runs too, so the grid never moves. */
-  const stripCounts = pinStrip && sortable && !!deskSortPill && !PhoneRow && !(phoneWide && oneRow) && serverMode
+  const stripCounts = pinStrip && sortable && !!deskSortPill && !PhoneRow && serverMode
   const countInStrip = !stripCounts || loadError ? null
     : awaitingFirstRows ? tr('Searching…', 'Đang tìm…')
     : (countTeachers ? plural(resultTotal, tr('{total} teacher', '{total} giáo viên'), tr('{total} teachers', '{total} giáo viên')) : plural(resultTotal, tr('{total} listing', '{total} tin đăng'), tr('{total} listings', '{total} tin đăng'))).replace('{total}', grouped(resultTotal))
@@ -849,7 +854,7 @@ export function SellerListings({
     <div data-phone-rows="" className={JOB_CARD_GRID}>
       {shown.map((l, i) => (
         <div key={l.id} id={i === Math.min(7, shown.length - 1) ? 'first-screen-end' : undefined} data-sid={l.sellerId}>
-          <PhoneRow listing={l} index={i} onOpen={openCard} onPrefetch={prefetchCard} onLocate={locateRow} clockInHtml lazyThumb ownShop={ownShop} />
+          <PhoneRow listing={l} index={i} onOpen={openCard} onPrefetch={prefetchCard} onLocate={locateRow} clockInHtml lazyThumb ownShop={ownShop} employerLogo={l.jobEmployer ? employerLogos?.[logoKey(l.jobEmployer, l.city)] : undefined} />
         </div>
       ))}
     </div>
@@ -879,7 +884,7 @@ export function SellerListings({
    * sorting off when they hold ≤1 listing; they have nothing further to load and keep the bare grid.
    */
   if (!searchable && !sortable && !(serverMode && serverScope!.total > baseOffset + listings.length)) {
-    return phoneHead ? <><div className="mb-4 sm:hidden">{headBlock(false)}</div>{grid}</> : grid
+    return phoneHead ? <><div className="mb-4 sm:hidden">{headBlock(false)}{phoneHead.subhead}</div>{grid}</> : grid
   }
 
   return (
@@ -890,6 +895,7 @@ export function SellerListings({
           it would widen the page. Tailwind v4's space-y spaces with margin-block-END, so the strip below keeps its spacing. */}
       {liveCopy && sortable && <p className="sr-only sm:hidden" aria-live="polite">{countText}</p>}
       {headBlock(sortable)}
+      {headChips}
       {/* `mapFloatAfter` (build 8, PinnedStrip's note): /c/rentals' phone row floats its Map link once the list header below has
           scrolled past the top — only with that header, and only on the wide one-row page that draws it. */}
       {/* A goods category's row stays pinned too (build 8); every pinned row is filled (PinnedStrip, 2026-11-16). */}

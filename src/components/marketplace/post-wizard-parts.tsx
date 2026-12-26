@@ -202,8 +202,8 @@ export function PublishLabel({
           // signal at all. Change the variant, change this.
           className="inline-flex min-w-5 items-center justify-center rounded-full bg-black/20 px-1.5 py-0.5 text-2xs font-bold tabular-nums"
         >
-          {/* "items left", never a bare "left": alone, the nine machine-translated languages can read it as the direction. */}
-          {missingCount} {missingCount === 1 ? t('mục nữa', 'item left') : t('mục nữa', 'items left')}
+          {/* "steps left" (not "items": judges read it as a quota of listings, 2026-12-26), never a bare "left": alone, the nine machine-translated languages can read it as the direction. */}
+          {missingCount} {missingCount === 1 ? t('bước nữa', 'step left') : t('bước nữa', 'steps left')}
         </span>
       )}
     </span>
@@ -212,7 +212,7 @@ export function PublishLabel({
 
 /**
  * `mark`: the section's state on a PHONE (UI climb 2026-11-09, phone UX hunt) — a ✓ when its publish steps are done, "Needed"
- * while one is open. Desktop has the checklist under Publish; the phone had only "N items left" naming the first, and its
+ * while one is open. Desktop has the checklist under Publish; the phone had only "N steps left" naming the first, and its
  * "Still needed" chips appear only after a failed Publish (they stay out of the bar — post-wizard.tsx). The caller builds the
  * mark from the same `steps` the badge counts, so a heading can never disagree with the gate; `lg:hidden` here. On a phone
  * in a browser (`post-bar`) only the ✓ shows (owner-approved 2026-11-16, hub Q22: "Needed" is hidden; post-wizard.tsx
