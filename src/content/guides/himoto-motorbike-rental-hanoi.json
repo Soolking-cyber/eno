@@ -1,0 +1,638 @@
+{
+  "slug": "himoto-motorbike-rental-hanoi",
+  "title": "HIMOTO motorbike rental in Hanoi: prices and deposit (2026)",
+  "description": "HIMOTO rents Honda and VinFast bikes from six Hanoi shops. See day and month rates by model year, deposits, late fees, licence rules and how to book.",
+  "h1": "HIMOTO motorbike rental in Hanoi: prices by the day and month, deposit and licences",
+  "eyebrow": "Motorbike rental",
+  "intro": "HIMOTO is a Hanoi motorbike rental company with six shops, open 8:00 to 21:00 daily, that rents Honda petrol bikes and VinFast electric scooters by the day or month, according to its website in December 2026. The daily rate falls in steps from day 5 to day 26, and the lower rate covers the whole rental. You need a deposit and a licence that matches the bike; HIMOTO says one electric model, the Evo 200 Lite, needs no licence.",
+  "keyPoints": [
+    "The lowest day rate is {{vnd:130000}} for a 2017–2022 Honda Wave Alpha kept 1–4 days, according to [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/), as of December 2026.",
+    "At 26–30 days the same Wave drops to {{vnd:60000}} a day, so 30 days comes to {{vnd:1800000}} before any weekend surcharge.",
+    "Deposits are {{vnd:1000000}} for a Wave and {{vnd:2000000-3000000}} for a Vision or Air Blade. Students and travellers with a return flight ticket pay half.",
+    "The catch: five days on an older Wave costs less than four, but returning a bike early can cost you part of the deposit.",
+    "For electric scooters, HIMOTO's eno.vn listings and its own website show different prices. Ask which one applies before you pay."
+  ],
+  "sections": [
+    {
+      "id": "what-is-himoto",
+      "title": "What is HIMOTO and what does it rent?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HIMOTO is a motorbike rental company in Hanoi. It started in 2022 from a small shop in the city centre and now lists six locations, according to [HIMOTO's About page](https://himoto.com.vn/gioi-thieu/), as of December 2026."
+        },
+        {
+          "type": "p",
+          "text": "It is also an official eno.vn partner. [HIMOTO's shop on eno.vn](/himoto) had seven listings on 25 December 2026:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Manual petrol bike:** Honda Wave Alpha.",
+            "**Automatic petrol scooters:** Honda Vision and Honda Air Blade.",
+            "**Electric scooters:** VinFast Evo 200 Lite, Evo Grand and Feliz 2025.",
+            "**Rent-to-own:** a Wave, a Vision or a VinFast electric scooter over 6 to 24 months."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "HIMOTO's own price list also covers clutch motorcycles (xe tay côn) and the Honda SH, which are not among those seven listings. Each rental comes with two helmets and a raincoat."
+        }
+      ]
+    },
+    {
+      "id": "himoto-prices",
+      "title": "How much does HIMOTO charge by the day and by the month?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Petrol bikes run from {{vnd:130000}} to {{vnd:230000}} a day for 1–4 days, and from {{vnd:60000}} to {{vnd:160000}} a day for 26–30 days. The model year matters as much as the model. These prices come from HIMOTO's eno.vn listings, read on 25 December 2026, and match [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/) on the same day."
+        },
+        {
+          "type": "table",
+          "caption": "Honda Wave Alpha: price per day by rental length and model year (HIMOTO, read 25 December 2026)",
+          "headers": [
+            "Rental length",
+            "2017–2022",
+            "2023–2024",
+            "2025–2026"
+          ],
+          "rows": [
+            [
+              "1–4 days",
+              "{{vnd:130000}}",
+              "{{vnd:140000}}",
+              "{{vnd:160000}}"
+            ],
+            [
+              "5–10 days",
+              "{{vnd:100000}}",
+              "{{vnd:120000}}",
+              "{{vnd:140000}}"
+            ],
+            [
+              "11–14 days",
+              "{{vnd:90000}}",
+              "{{vnd:110000}}",
+              "{{vnd:130000}}"
+            ],
+            [
+              "15–20 days",
+              "{{vnd:80000}}",
+              "{{vnd:100000}}",
+              "{{vnd:120000}}"
+            ],
+            [
+              "21–25 days",
+              "{{vnd:70000}}",
+              "{{vnd:90000}}",
+              "{{vnd:110000}}"
+            ],
+            [
+              "26–30 days",
+              "{{vnd:60000}}",
+              "{{vnd:80000}}",
+              "{{vnd:100000}}"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Honda Vision and Air Blade: price per day by rental length and model year (HIMOTO, read 25 December 2026)",
+          "headers": [
+            "Rental length",
+            "2017–2019",
+            "2020–2022",
+            "2023–2024",
+            "2025–2026"
+          ],
+          "rows": [
+            [
+              "1–4 days",
+              "{{vnd:160000}}",
+              "{{vnd:180000}}",
+              "{{vnd:200000}}",
+              "{{vnd:230000}}"
+            ],
+            [
+              "5–10 days",
+              "{{vnd:140000}}",
+              "{{vnd:160000}}",
+              "{{vnd:180000}}",
+              "{{vnd:210000}}"
+            ],
+            [
+              "11–14 days",
+              "{{vnd:120000}}",
+              "{{vnd:140000}}",
+              "{{vnd:160000}}",
+              "{{vnd:190000}}"
+            ],
+            [
+              "15–20 days",
+              "{{vnd:110000}}",
+              "{{vnd:130000}}",
+              "{{vnd:150000}}",
+              "{{vnd:180000}}"
+            ],
+            [
+              "21–25 days",
+              "{{vnd:100000}}",
+              "{{vnd:120000}}",
+              "{{vnd:140000}}",
+              "{{vnd:170000}}"
+            ],
+            [
+              "26–30 days",
+              "{{vnd:90000}}",
+              "{{vnd:110000}}",
+              "{{vnd:130000}}",
+              "{{vnd:160000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sport versions cost {{vnd:20000}} a day more. HIMOTO's price list also adds {{vnd:10000}} a day on manual bikes and ordinary petrol scooters from Friday to Sunday and on public holidays. HIMOTO calls all its prices indicative, and staff confirm the exact figure."
+        },
+        {
+          "type": "h3",
+          "text": "Why can five days cost less than four?"
+        },
+        {
+          "type": "p",
+          "text": "The lower rate applies to the whole rental, not only to the extra days. On a 2017–2022 Wave, four days at {{vnd:130000}} comes to {{vnd:520000}}, while five days at {{vnd:100000}} comes to {{vnd:500000}}. Likewise, 25 days comes to {{vnd:1750000}} and 26 days to {{vnd:1560000}}. These sums leave out the weekend surcharge."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not book long and return early",
+          "text": "HIMOTO's terms say an early return can cost you part of the deposit, as set out in the contract. If your dates may change, ask how the rate and deposit would be recalculated before you sign."
+        }
+      ]
+    },
+    {
+      "id": "electric-scooter-prices",
+      "title": "What do HIMOTO's electric scooters cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HIMOTO's eno.vn listings price the VinFast Evo 200 Lite, Evo Grand and Feliz 2025 from {{vnd:200000}} a day for 1–4 days. HIMOTO's own website showed lower figures on the same day, so ask which price applies to your bike."
+        },
+        {
+          "type": "table",
+          "caption": "VinFast electric scooters: price per day on HIMOTO's eno.vn listings and on its own website, both read 25 December 2026",
+          "headers": [
+            "Rental length",
+            "2023–2025 model, eno.vn listing",
+            "2023–2025 model, HIMOTO website",
+            "2026 model, eno.vn listing",
+            "2026 model, HIMOTO website"
+          ],
+          "rows": [
+            [
+              "1–4 days",
+              "{{vnd:200000}}",
+              "{{vnd:170000}}",
+              "{{vnd:230000}}",
+              "{{vnd:220000}}"
+            ],
+            [
+              "5–10 days",
+              "{{vnd:180000}}",
+              "{{vnd:150000}}",
+              "{{vnd:210000}}",
+              "{{vnd:200000}}"
+            ],
+            [
+              "11–14 days",
+              "{{vnd:160000}}",
+              "{{vnd:140000}}",
+              "{{vnd:190000}}",
+              "{{vnd:180000}}"
+            ],
+            [
+              "15–20 days",
+              "{{vnd:150000}}",
+              "{{vnd:130000}}",
+              "{{vnd:180000}}",
+              "{{vnd:170000}}"
+            ],
+            [
+              "21–25 days",
+              "{{vnd:140000}}",
+              "{{vnd:120000}}",
+              "{{vnd:170000}}",
+              "{{vnd:160000}}"
+            ],
+            [
+              "26–30 days",
+              "{{vnd:130000}}",
+              "{{vnd:110000}}",
+              "{{vnd:160000}}",
+              "{{vnd:150000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The listings say their terms were read from HIMOTO on 30 November 2026, which may explain the gap."
+        },
+        {
+          "type": "p",
+          "text": "The Evo Grand and Feliz listings include five free charges a month, with a battery deposit of {{vnd:2000000}}. They do not make clear whether that is on top of the normal deposit of the same amount, so ask. For a long trip, HIMOTO says you can swap to a petrol bike for the day."
+        }
+      ]
+    },
+    {
+      "id": "deposit-and-terms",
+      "title": "How much is the deposit, and when do you get it back?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The deposit is {{vnd:1000000-3000000}} for the bikes listed on eno.vn. You get it all back if the bike returns on time with no damage beyond normal wear, according to [HIMOTO's rental policy](https://himoto.com.vn/chinh-sach-thue-xe-may/), as of December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "HIMOTO deposits and late fees (HIMOTO's listings and price list, read 25 December 2026)",
+          "headers": [
+            "Bike",
+            "Deposit",
+            "Late fee per hour"
+          ],
+          "rows": [
+            [
+              "Honda Wave Alpha, all years",
+              "{{vnd:1000000}}",
+              "{{vnd:18000}}"
+            ],
+            [
+              "Vision or Air Blade, 2017–2019",
+              "{{vnd:2000000}}",
+              "{{vnd:20000}}"
+            ],
+            [
+              "Vision or Air Blade, 2020–2024",
+              "{{vnd:2000000}}",
+              "{{vnd:25000}}"
+            ],
+            [
+              "Vision or Air Blade, 2025–2026",
+              "{{vnd:3000000}}",
+              "{{vnd:25000}}"
+            ],
+            [
+              "VinFast electric scooters",
+              "{{vnd:2000000}}",
+              "{{vnd:25000}}"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Half deposit:** for students and travellers with a return flight ticket, except on the SH and SH Mode.",
+            "**Late return:** more than 8 hours late counts as a full day.",
+            "**Extending:** tell the shop at least one day ahead.",
+            "**Damage:** scratches under 2 cm and normal tyre and brake wear are not charged. Damage you cause, including punctures and flooding, is charged at 100% of the repair invoice.",
+            "**Breakdown:** mechanical faults are HIMOTO's cost. Call before anyone touches the bike, because the policy bars you from repairing it yourself. Ask what applies to a long rental, which the policy treats differently.",
+            "**Fines and accidents:** these are your responsibility during the rental."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Can you leave something other than cash?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. HIMOTO accepts a phone, a laptop or your own motorbike of equal value, according to [its rental procedure](https://himoto.com.vn/thu-tuc-thue-xe/), as of December 2026. It may ask for a higher deposit if you have no identity papers with you."
+        },
+        {
+          "type": "p",
+          "text": "HIMOTO's pages do not list a passport as a deposit. If any shop asks for one, [the UK government's Vietnam travel advice](https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security) is not to hand it over, because it can be held against claimed damage."
+        }
+      ]
+    },
+    {
+      "id": "licence",
+      "title": "Which licence do you need to rent from HIMOTO?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You need a licence valid for the type of bike you rent. The one exception HIMOTO names is the VinFast Evo 200 Lite, which it rents without a licence to riders aged 16 or over."
+        },
+        {
+          "type": "table",
+          "caption": "Vietnamese licence classes for two-wheelers, from Article 57 of the 2024 road traffic law",
+          "headers": [
+            "Class",
+            "What it covers"
+          ],
+          "rows": [
+            [
+              "A1",
+              "Motorcycles up to 125 cc, or electric motors up to 11 kW"
+            ],
+            [
+              "A",
+              "Motorcycles above those limits, plus everything in A1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An international driving permit counts only if it comes from a Vienna Convention country, covers that class of vehicle and is carried with your valid national licence, under [Article 57 of Law 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). A car-only licence does not cover a motorbike."
+        },
+        {
+          "type": "p",
+          "text": "Permits issued under the 1949 convention, such as those from the US, Canada and Australia, cannot be used in Vietnam, according to [Việt Nam News](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html), as of May 2026. The full routes are in our guide to the [motorbike licence in Vietnam for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Two things to ask for at the shop",
+          "text": "Ask for the engine size on the bike's papers, since anything over 125 cc needs class A. Ask to see the third-party insurance certificate too: driving without that cover is illegal, and HIMOTO's policy page does not mention insurance."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book-himoto",
+      "title": "How do you contact HIMOTO and pick up a bike?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Call or message 0886 184 116 on Zalo or WhatsApp between 8:00 and 21:00, or message HIMOTO in chat from [its eno.vn shop](/himoto). You can collect from any of the six shops and return to any other."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Send your dates and model",
+              "text": "Give the bike, the model year, the number of days and your pick-up area. Ask for the total with any weekend surcharge, and the deposit."
+            },
+            {
+              "title": "Choose pick-up or delivery",
+              "text": "Delivery is free for the first kilometre, then {{vnd:10000}} per kilometre. The listings say rush hour, bad weather or out-of-hours delivery may cost more."
+            },
+            {
+              "title": "Inspect the bike and sign",
+              "text": "The contract is made in two copies. Photograph every scratch, the fuel or battery level and the mileage before you ride off."
+            },
+            {
+              "title": "Pay the rent and deposit",
+              "text": "HIMOTO prefers a transfer to its company account and takes cash only at the shop. Never pay a deposit through a link."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "HIMOTO's six Hanoi shops, from its About page, read 25 December 2026",
+          "headers": [
+            "Area",
+            "Address",
+            "Phone"
+          ],
+          "rows": [
+            [
+              "Old Quarter",
+              "02 Hàng Bút, Hoàn Kiếm",
+              "0967 568 766"
+            ],
+            [
+              "Mỹ Đình",
+              "30 ngõ 66 Nguyễn Hoàng, Từ Liêm",
+              "0921 744 886"
+            ],
+            [
+              "Đường Láng",
+              "264 Đường Láng, Đống Đa",
+              "0911 895 158"
+            ],
+            [
+              "Giáp Bát",
+              "33 ngõ 286 Giáp Bát, Hoàng Mai",
+              "0396 589 623"
+            ],
+            [
+              "Hà Đông",
+              "476 Quang Trung, Hà Đông",
+              "0985 081 599"
+            ],
+            [
+              "Phạm Văn Đồng",
+              "459 Phạm Văn Đồng",
+              "0886 184 116"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The eno.vn listings name the sixth location as the An Sinh head office in Từ Liêm instead of Phạm Văn Đồng. Confirm the address before you travel to that one."
+        }
+      ]
+    },
+    {
+      "id": "rent-to-own",
+      "title": "How does HIMOTO's rent-to-own plan work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You pay by the day, week or month for 6 to 24 months, and the bike becomes yours once every payment is made on time. The listing starts at {{vnd:1200000}} a month, which is 30 days of the lowest Wave rate."
+        },
+        {
+          "type": "table",
+          "caption": "Indicative rent-to-own rates per day, from HIMOTO's rent-to-own page, read 25 December 2026",
+          "headers": [
+            "Bike",
+            "Price per day"
+          ],
+          "rows": [
+            [
+              "Honda Wave",
+              "{{vnd:40000-70000}}"
+            ],
+            [
+              "Honda Vision",
+              "{{vnd:70000-100000}}"
+            ],
+            [
+              "VinFast electric scooter",
+              "{{vnd:50000-70000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The deposit starts at {{vnd:2000000}}, and that first part counts towards buying the bike. If you hand the bike back midway without buying it, you lose the whole deposit, according to [HIMOTO's rent-to-own page](https://himoto.com.vn/thue-so-huu/), as of December 2026. For a stay of uncertain length, an ordinary monthly rental carries less risk."
+        },
+        {
+          "type": "p",
+          "text": "HIMOTO mentions help with transferring the registration only for electric bikes on the 24-month plan. For any other plan, ask who handles the transfer and get the answer in the contract."
+        }
+      ]
+    },
+    {
+      "id": "himoto-or-another-shop",
+      "title": "Is HIMOTO the right choice, or should you use another shop?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HIMOTO suits riding within Hanoi on a small Honda or an electric scooter. Look elsewhere if you want a large touring bike, or want to finish in another city. HIMOTO is an official eno.vn partner, so weigh its row the way you would the others."
+        },
+        {
+          "type": "table",
+          "caption": "Three companies renting motorbikes in Hanoi, from their own pages, read 25 December 2026",
+          "headers": [
+            "Company",
+            "Small Honda, one day",
+            "Deposit",
+            "Best for",
+            "What to know"
+          ],
+          "rows": [
+            [
+              "[Rentabike Vietnam](https://rentabikevn.com/rental-package/long-term-rental/)",
+              "Wave Alpha, US$7",
+              "Tourists: cash or passport. Expats: one month's rent",
+              "Bikes from a 49 cc Cub to a CB 500X",
+              "One-way rentals take a cash deposit only"
+            ],
+            [
+              "[Tigit Motorbikes](https://tigitmotorbikes.com/prices)",
+              "Blade 110 cc, US$10",
+              "US$100 card hold to book, US$50 hold at pick-up",
+              "Returning the bike at an office in another city",
+              "A different-office return costs more"
+            ],
+            [
+              "[HIMOTO](/himoto), eno.vn partner",
+              "Wave Alpha, {{vnd:130000-160000}}",
+              "{{vnd:1000000}} for a Wave",
+              "City riding, monthly rental, electric scooters",
+              "All six shops are in Hanoi; its pages show no optional damage waiver"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Rentabike and Tigit both offer an optional paid damage waiver. Rentabike's does not cover theft, flood or third-party damage, according to [its rental terms](https://rentabikevn.com/rental-terms/), as of December 2026. For more on the city as a whole, see our guide to [motorbike rental in Hanoi](/guides/rent-car-motorbike-hanoi)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Fines for riding without a valid licence:** we could not open the official decree text today, so we give no amounts. Check the current decree or ask the traffic police.",
+            "**Honda SH prices:** HIMOTO quotes these bike by bike, so ask the shop.",
+            "**Rentals in Ho Chi Minh City:** HIMOTO lists shops only in Hanoi. See [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city).",
+            "**Other products called Himoto:** the name also appears on unrelated goods and apps. This guide is only about the Hanoi rental company."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is himoto.vn the same as himoto.com.vn?",
+      "a": "Yes. On 25 December 2026, himoto.vn redirected to himoto.com.vn, which is the rental company's website."
+    },
+    {
+      "q": "Can I swap the bike if I do not like it?",
+      "a": "HIMOTO lets you exchange a recent model-year Honda Wave within 3 days if you are not happy with it. Its policy does not extend that offer to other models, so test the brakes, lights and tyres before you sign."
+    },
+    {
+      "q": "Does a monthly HIMOTO rental include servicing?",
+      "a": "HIMOTO's Honda listings on eno.vn say monthly rentals include an oil change and a check each month at no extra charge. Ask who pays for other repairs on a long rental, because the policy treats long-term renters differently."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HIMOTO motorbike rental price list",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/bang-gia-thue-xe-may/"
+    },
+    {
+      "title": "HIMOTO rental policy",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/chinh-sach-thue-xe-may/"
+    },
+    {
+      "title": "HIMOTO rental procedure",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thu-tuc-thue-xe/"
+    },
+    {
+      "title": "About HIMOTO: shops and contacts",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/gioi-thieu/"
+    },
+    {
+      "title": "HIMOTO long-term and monthly rental",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thue-xe-may-dai-ngay/"
+    },
+    {
+      "title": "HIMOTO rent-to-own",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thue-so-huu/"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024 (36/2024/QH15), Article 57",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Vietnam travel advice: safety and security",
+      "publisher": "UK government (GOV.UK)",
+      "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
+    },
+    {
+      "title": "Using the roads in Việt Nam as a foreigner",
+      "publisher": "Việt Nam News",
+      "url": "https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html"
+    },
+    {
+      "title": "Long-term rental",
+      "publisher": "Rentabike Vietnam",
+      "url": "https://rentabikevn.com/rental-package/long-term-rental/"
+    },
+    {
+      "title": "Rental terms",
+      "publisher": "Rentabike Vietnam",
+      "url": "https://rentabikevn.com/rental-terms/"
+    },
+    {
+      "title": "Motorbike rental prices",
+      "publisher": "Tigit Motorbikes",
+      "url": "https://tigitmotorbikes.com/prices"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-25",
+  "images": {
+    "hero": {
+      "id": "d6ca48f005678e46089156d6c7feabf5e34d96e4a68c4d55a85047aba04e3976",
+      "w": 1672,
+      "h": 941,
+      "alt": "A petrol motorbike and an electric scooter stand beside a canopy, with a helmet, key and stylized Hanoi buildings.",
+      "caption": "An illustration of motorbike rental in Hanoi."
+    },
+    "figures": [
+      {
+        "id": "15868fc183ba65651c7d283a17c5b3bc7020c01f2a5af7a438b68a81be7177de",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit-and-terms",
+        "alt": "Two hands exchange blank coin tokens around a bowl beneath a scooter, with curved arrows showing a deposit cycle.",
+        "caption": "A conceptual illustration of paying and receiving back a rental deposit."
+      }
+    ]
+  }
+}

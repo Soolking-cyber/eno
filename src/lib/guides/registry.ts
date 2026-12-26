@@ -365,6 +365,12 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'sunwah-pearl-apartments-for-rent', lang: 'en', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: '773e39a7a33f5d9f', pair: 'thue-can-ho-sunwah-pearl-binh-thanh' },
   { slug: 'truong-tieu-hoc-quoc-te', lang: 'vi', published: '2026-12-24', updated: '2026-12-24', released: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: 'bc15c52e775f1502', pair: 'international-primary-schools-in-vietnam' },
   { slug: 'thue-can-ho-sunwah-pearl-binh-thanh', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: '52d550abc19c6a25', pair: 'sunwah-pearl-apartments-for-rent' },
+  { slug: 'buy-used-car-ho-chi-minh-city', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: 'f8cd5985ae6bf41d', pair: 'mua-xe-o-to-cu-tphcm' },
+  { slug: 'himoto-motorbike-rental-hanoi', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '2fcd41b23bec61d6', pair: 'thue-xe-may-himoto-ha-noi' },
+  { slug: 'ai-for-selling-online-small-shop-vietnam', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '126c8c06b679facf', pair: 'ai-ban-hang' },
+  { slug: 'mua-xe-o-to-cu-tphcm', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '42816463f647ce04', pair: 'buy-used-car-ho-chi-minh-city' },
+  { slug: 'ai-ban-hang', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '5c1d62bc59588f7b', pair: 'ai-for-selling-online-small-shop-vietnam' },
+  { slug: 'thue-xe-may-himoto-ha-noi', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '70d9839dfea48dbe', pair: 'himoto-motorbike-rental-hanoi' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

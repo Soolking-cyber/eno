@@ -1,0 +1,533 @@
+{
+  "slug": "ai-for-selling-online-small-shop-vietnam",
+  "title": "AI for selling online in Vietnam: 7 jobs to hand over",
+  "description": "What AI can do for a small shop in Vietnam, what each tool costs on its own price page, the rules for chatbots and AI photos, and three jobs to keep.",
+  "h1": "AI for selling online in Vietnam: seven jobs a small shop can hand over, and three it should not",
+  "eyebrow": "Selling online",
+  "intro": "AI can take over seven jobs in a small online shop: product descriptions, photos, common questions, chat translation, price and stock updates, follow-ups, and being found by AI assistants. Keep three for yourself: prices and discounts, complaints and refunds, and promises about stock or origin. Prices and rules here were checked on 24 December 2026.",
+  "keyPoints": [
+    "**Start with words and photos.** You check the result before a customer sees it, so a mistake costs little.",
+    "ChatGPT Go costs {{vnd:132000}} a month, according to [OpenAI](https://chatgpt.com/pricing/), as of December 2026. There is also a plan with no monthly fee.",
+    "A paid chatbot is not always AI. [Zalo's price page](https://zalo.solutions/oa/pricing) sells chatbot scenarios and does not mention AI in any plan, as of December 2026.",
+    "If you give wrong or incomplete information in an online sale, the buyer can cancel within 30 days of the contract, under [Article 38 of the consumer law](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html).",
+    "Using customers' data for advertising needs their consent. Silence is not consent, under the [Personal Data Protection Law](https://phapluat.gov.vn/legal-documents/179252)."
+  ],
+  "sections": [
+    {
+      "id": "what-ai-selling-tools-cost",
+      "title": "What does AI for selling online cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can start with no monthly fee, and pay only when you hit a limit. AI for selling (ai bán hàng) is not one product. It is a group of tools from different companies: writing assistants, photo editors, chatbots and shop software."
+        },
+        {
+          "type": "table",
+          "caption": "Prices read on each provider's own page on 24 December 2026. Taxes and offers can change what you pay.",
+          "headers": [
+            "Tool",
+            "Price",
+            "Suits",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "ChatGPT",
+              "No-fee plan; Go {{vnd:132000}} a month; Plus {{vnd:522500}} a month ([OpenAI](https://chatgpt.com/pricing/), December 2026)",
+              "Descriptions, translation, draft replies, pictures",
+              "It does not know your stock unless you tell it or connect a source"
+            ],
+            [
+              "Google Gemini",
+              "No-fee plan; AI Plus {{vnd:132000}} a month; AI Pro {{vnd:489000}} a month ([Google](https://gemini.google/vn/subscriptions/?hl=en), December 2026)",
+              "The same writing and picture jobs",
+              "The page gives no fixed number of pictures"
+            ],
+            [
+              "Claude",
+              "No-fee plan; Pro US$20 a month, or US$17 if paid yearly, before tax ([Anthropic](https://claude.com/pricing), December 2026)",
+              "Writing, long documents, connected tools",
+              "Priced in US dollars"
+            ],
+            [
+              "Photoroom Pro",
+              "US$12.99 a month, or US$7.50 a month if paid yearly ([Photoroom](https://www.photoroom.com/pricing), December 2026)",
+              "Many product photos in one style",
+              "Photos only; 1,000 exports a month"
+            ],
+            [
+              "Meta Business Agent",
+              "\"Free to get started\" ([Meta](https://ai.meta.com/meta-business-agent/), December 2026)",
+              "Answering on Messenger, Instagram and WhatsApp",
+              "The page states no usage limit and does not say which countries have it"
+            ],
+            [
+              "Zalo Official Account, Growth plan",
+              "{{vnd:2500000}} a year, 10% VAT included ([Zalo](https://zalo.solutions/oa/pricing), December 2026)",
+              "Shops whose customers write on Zalo",
+              "Chatbot follows set scenarios; no AI is mentioned"
+            ],
+            [
+              "Sapo Pro",
+              "{{vnd:249000}} a month ([Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), December 2026)",
+              "One stock list across 5 marketplace shops and 5 social pages",
+              "AI points are included for 3 months only, then cost extra"
+            ],
+            [
+              "eno for business (our own service)",
+              "Products listed without charge ([eno for business](/ucp), December 2026)",
+              "Foreign customers, translated chat, running listings from ChatGPT or Claude",
+              "No payment or courier booking inside the chat yet"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If all your customers are Vietnamese and write on Zalo, look at Zalo first. If you sell on several marketplaces, stock software will help more than a chatbot. If you sell a few items a week, a no-fee writing assistant may be enough."
+        }
+      ]
+    },
+    {
+      "id": "descriptions-and-photos",
+      "title": "Jobs 1 and 2: product descriptions and photos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "These are the safest jobs to hand over, because nothing goes live until you approve it. Give the AI real facts and real photos, then check what comes back."
+        },
+        {
+          "type": "h3",
+          "text": "How do I use AI to write product descriptions?"
+        },
+        {
+          "type": "p",
+          "text": "Give it the facts first: name, model, size, material, condition, what is in the box and what is wrong with the item. Then paste this request: **\"Write a 100-word description using only these facts. If something is missing, ask me. Do not add claims.\"**"
+        },
+        {
+          "type": "p",
+          "text": "**Cost:** a no-fee plan covers this. OpenAI says free users get unlimited everyday text messages, with safeguards against abuse, in its [Free Tier FAQ](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), read in December 2026."
+        },
+        {
+          "type": "p",
+          "text": "**What goes wrong:** AI fills gaps. It may add \"waterproof\", \"genuine leather\" or \"12-month warranty\" because similar products have them. Compare every line with the product label."
+        },
+        {
+          "type": "h3",
+          "text": "Can AI make my product photos?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, but start from a photo of the real item. Ask for a plain background, better light or a tidy crop. Tell the tool not to change the colour, shape, logo or any scratches."
+        },
+        {
+          "type": "p",
+          "text": "**Cost:** ChatGPT and Gemini can make pictures, within limits that depend on your plan. Photoroom is the paid choice for large batches; see the table above. We could not open Canva's price page, so check its price there."
+        },
+        {
+          "type": "p",
+          "text": "**What goes wrong:** the picture looks better than the product. A new button, a smoother fabric or a different shade leads to returns. Keep at least one unedited photo in every listing, and photograph defects yourself."
+        }
+      ]
+    },
+    {
+      "id": "chat-translation-and-follow-up",
+      "title": "Jobs 3, 4 and 5: answering, translating and following up",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AI can answer repeated questions, translate chat and draft follow-up messages. It needs a written list of answers and a clear point where a person takes over."
+        },
+        {
+          "type": "h3",
+          "text": "How do I set up a sales chatbot?"
+        },
+        {
+          "type": "p",
+          "text": "Read your last 50 chats and write down the 10 questions people ask most. Typical ones are opening hours, delivery areas, sizes, payment methods and how to return an item. Write one short, true answer to each, and give the chatbot (chatbot bán hàng) only those answers."
+        },
+        {
+          "type": "p",
+          "text": "**Cost:** Meta's agent is free to get started. Zalo's chatbot needs at least the Growth plan. Sapo includes an AI chatbot, but its 100 points a month last three months, according to [Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), as of December 2026."
+        },
+        {
+          "type": "p",
+          "text": "**What goes wrong:** the bot answers a question it should pass on. Set one rule: if the message mentions a discount, a refund, a fault or \"is it still available\", it says a person will reply."
+        },
+        {
+          "type": "h3",
+          "text": "Can AI translate chat with foreign customers?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. Paste the message into ChatGPT, Gemini or Claude and ask for the meaning and a short reply in the customer's language. Some services, including eno.vn, translate inside the chat."
+        },
+        {
+          "type": "p",
+          "text": "**Cost:** nothing extra on a no-fee plan. Your own time copying and pasting is the real cost."
+        },
+        {
+          "type": "p",
+          "text": "**What goes wrong:** sizes, dates and product names. A buyer who writes 03/04 may mean 3 April or 4 March. Repeat the size, date, address and total in digits, with the month as a word. Remove names, phone numbers and addresses before you paste a chat into an outside tool."
+        },
+        {
+          "type": "h3",
+          "text": "Can AI follow up with customers for me?"
+        },
+        {
+          "type": "p",
+          "text": "Let it draft, then send the message yourself. Good reasons to write are an unanswered question, a delivery check, or an item the customer asked you to look for."
+        },
+        {
+          "type": "p",
+          "text": "**Cost:** drafting is covered by a no-fee plan. Sending can cost money: Zalo charges for some messages once your plan's quota is used, according to [its cost guide](https://oa.zalo.me/home/documents/guides/chi-phi-van-hanh-tai-khoan-zalo-oa-doanh-nghiep-xac-thuc_4294439646029434342), read in December 2026."
+        },
+        {
+          "type": "p",
+          "text": "**What goes wrong:** late sales messages. On Messenger, promotions belong inside a window that lasts 24 hours after most customer actions. After that, Meta points businesses to paid Sponsored Messages, according to its [messaging policy](https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy), read in December 2026."
+        }
+      ]
+    },
+    {
+      "id": "stock-prices-and-ai-search",
+      "title": "Jobs 6 and 7: keeping stock up to date and being found by AI",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Both jobs depend on one clean product list. If the price or stock is wrong there, software copies the mistake everywhere."
+        },
+        {
+          "type": "h3",
+          "text": "Can AI keep my prices and stock up to date?"
+        },
+        {
+          "type": "p",
+          "text": "It can carry out a change you have decided. Ordinary shop software does the syncing; AI helps you give the instruction in plain words or find rows that do not match. Keep one master list with product code, price, quantity and date checked."
+        },
+        {
+          "type": "p",
+          "text": "**Cost:** a spreadsheet and a no-fee assistant suit a short list. Sapo Pro, in the table above, connects several shops."
+        },
+        {
+          "type": "p",
+          "text": "**What goes wrong:** one wrong zero, copied to every channel. After each bulk change, open three products on each channel and read the price as a customer would."
+        },
+        {
+          "type": "h3",
+          "text": "How do AI assistants find my shop?"
+        },
+        {
+          "type": "p",
+          "text": "They read public pages and connected sources. If you have a website, put the full product name, one current price and the stock status in text, not only inside a picture. To appear in ChatGPT search answers, the site must not block the crawler called OAI-SearchBot, according to [OpenAI](https://developers.openai.com/api/docs/bots), read in December 2026."
+        },
+        {
+          "type": "p",
+          "text": "**Cost:** the crawler setting is a line in your website's robots.txt file. For local searches, complete your Google Business Profile. Google says there is [no way to pay for a better local ranking](https://support.google.com/business/answer/7091)."
+        },
+        {
+          "type": "p",
+          "text": "**What goes wrong:** paying someone who promises a place in AI answers. Nobody outside those companies controls that. Our guide to [getting products found by AI](/guides/aeo-get-products-found-by-ai-vietnam) has the full method."
+        }
+      ]
+    },
+    {
+      "id": "three-jobs-to-keep",
+      "title": "Which three jobs should AI not do?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Keep any job where a wrong sentence costs you money or breaks a promise. AI may prepare a draft, but a person decides and sends."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Prices and discounts.** A bot does not know your margin, and a customer can push it for a lower number. Decide the lowest price yourself. Let the bot quote only the listed price.",
+            "**Complaints and refunds.** An upset buyer needs someone who can look at the item and decide. The deadline matters too: when a buyer cancels because your information was wrong or incomplete, you must refund the unused part within 30 days, under [Article 38 of the consumer law](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html).",
+            "**Promises about stock or origin.** Look at the shelf before you say \"yes, we have it\". Look at the invoice or label before you say where it was made. Article 37 of the same law requires accurate, complete information on price and origin in a remote sale."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "A reply the bot can use",
+          "text": "\"Thank you. A person from the shop needs to check this and will answer you here. We are open from 8:00 to 20:00.\" Change the hours to your own."
+        }
+      ]
+    },
+    {
+      "id": "rules-for-chatbots-and-ai-pictures",
+      "title": "What are Vietnam's rules for chatbots and AI pictures?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The same rules on honest advertising and customer data apply whether you or an AI wrote the message. Since 2026 there are also rules on showing that content was made by AI."
+        },
+        {
+          "type": "table",
+          "caption": "Main rules for a small online shop, read on 24 December 2026",
+          "headers": [
+            "Subject",
+            "What the rule says",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "Chatbots",
+              "The provider must design the system so that people can tell they are dealing with AI ([AI Law 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Article 11, in force 1 March 2026)",
+              "Say it in the first line: \"This is an automatic assistant\""
+            ],
+            [
+              "AI pictures and video",
+              "Give clear notice if content could mislead people about whether it is real. Label content that imitates a real person or recreates a real event ([Decree 142/2026/ND-CP](https://lsvn.vn/thong-bao-va-gan-nhan-nhan-biet-noi-dung-do-ai-tao-ra-the-nao-a172678.html), Article 18, in force 1 May 2026)",
+              "Write \"Picture made with AI\" on the picture or in the caption"
+            ],
+            [
+              "Advert wording",
+              "Adverts must be honest, accurate and clear, and online adverts need a clear sign that they are adverts ([Advertising Law as amended](https://luatvietnam.vn/thuong-mai/luat-quang-cao-sua-doi-2025-so-75-2025-qh15-404208-d1.html), in force 1 January 2026)",
+              "Check every claim the AI adds"
+            ],
+            [
+              "\"Best\" and \"number one\"",
+              "These words need a valid survey or award, named and dated in the advert ([Circular 12/2026/TT-BVHTTDL](https://lsvn.vn/quy-dinh-ve-tai-lieu-chung-minh-khi-quang-cao-su-dung-tu-nhat-duy-nhat-tot-nhat-so-mot-a173667.html), in force 5 July 2026)",
+              "Tell the AI not to use them"
+            ],
+            [
+              "Customer data",
+              "Using it for advertising needs consent and a way to refuse. Buying or selling it is banned unless another law allows it ([Personal Data Protection Law](https://phapluat.gov.vn/legal-documents/179252), in force 1 January 2026)",
+              "Ask first, keep the answer, and stop when asked"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Do I need a label if I only clean up a photo?"
+        },
+        {
+          "type": "p",
+          "text": "Not for a technical edit that improves quality without changing the nature or main context of the picture. Decree 142 lists this as an exception. An AI-made model wearing your dress is a different case: people may think the person and the photo are real, so say it is AI."
+        },
+        {
+          "type": "h3",
+          "text": "Is a household business exempt from the data law?"
+        },
+        {
+          "type": "p",
+          "text": "Only from part of it. Article 38 frees household businesses and micro-enterprises from the impact-assessment files and from appointing data protection staff. That relief does not apply if you sell data-processing services, directly handle sensitive data, or handle the data of a large number of people. The consent rules still apply."
+        },
+        {
+          "type": "p",
+          "text": "This is a plain summary, not legal advice. Food, medicine, cosmetics and other controlled goods can have extra advertising rules, so ask the authority that licenses your product."
+        }
+      ]
+    },
+    {
+      "id": "where-eno-fits",
+      "title": "Where does eno.vn fit?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn is our own marketplace, so read this part as information from the seller. It fits a shop that wants foreign customers or wants to manage listings by typing to an assistant."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Listing:** on [eno for business](/ucp), you send the link of your website, Facebook page or online shop. The eno team lists the products without charge. You check them and can change anything before they go live.",
+            "**Languages:** listings are shown in 23 languages, and chat is translated both ways.",
+            "**Being found:** a customer who uses eno in ChatGPT or Claude can search the listings in plain words and message you. A customer who has not connected eno does not see them there.",
+            "**Running the shop:** with eno connected, you can ask ChatGPT or Claude to add a product, change a price or photos, mark an item sold, and read and answer buyers."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**What it does not do yet:** payment and courier booking inside the chat. You and the buyer arrange both. If you need checkout and delivery in one place, choose a large marketplace or a shop builder. Our guide to [agentic commerce in Vietnam](/guides/agentic-commerce-vietnam) explains those options."
+        }
+      ]
+    },
+    {
+      "id": "first-week-plan",
+      "title": "How do I start using AI in my shop in the first week?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start with 10 products and one chat channel. Add automatic replies only after your facts are correct."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Day 1: make one true list",
+              "text": "Choose the 10 products you sell most. Write down the name, price, quantity, size, origin and known faults of each."
+            },
+            {
+              "title": "Day 2: write descriptions",
+              "text": "Use a no-fee assistant and the request above. Check each line against the product."
+            },
+            {
+              "title": "Day 3: fix the photos",
+              "text": "Clean the background of one photo per product. Keep one unedited photo beside it."
+            },
+            {
+              "title": "Day 4: write 10 answers",
+              "text": "Take the questions from old chats. Mark the ones only a person may answer."
+            },
+            {
+              "title": "Day 5: test the chatbot",
+              "text": "Ask a friend to request a discount, a refund and an item that is out of stock. Each time, the bot should pass the chat to you."
+            },
+            {
+              "title": "Day 6: open one new channel",
+              "text": "Complete your Google Business Profile, or send your shop link to a marketplace that reaches customers you do not have yet."
+            },
+            {
+              "title": "Day 7: count and decide",
+              "text": "Count the chats the bot closed, the wrong answers and the minutes you saved. Pay for a plan only if a limit stopped you."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Before you connect an assistant to your shop",
+          "text": "Check what it is allowed to change. Where the tool offers it, keep approval switched on for prices, deletions and messages to buyers."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Where to sell used items in Ho Chi Minh City.** See [sites to sell used items, compared](/guides/where-to-sell-used-items-vietnam).",
+            "**A map of the city.** If you typed \"ban do hcm\" to find a map (bản đồ), see [Ho Chi Minh City districts, with a map](/guides/ho-chi-minh-city-districts).",
+            "**Tax and business registration for online sellers.** Ask your local tax office.",
+            "**Sending customer data to AI companies abroad.** This depends on the tool and the data, so ask a lawyer before you connect a full customer list."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is there an app for selling online that needs no capital?",
+      "a": "Some selling tools have no monthly fee, but no app removes every cost. ChatGPT and Gemini have no-fee plans, Zalo's Basic plan is free for verified Official Accounts, and eno.vn lists a business's products without charge, as of December 2026. You still pay for stock, packing, delivery and any adverts. To keep the risk low, start with things you already own or make to order."
+    },
+    {
+      "q": "Ban do HCM: where can I sell things in Ho Chi Minh City?",
+      "a": "For selling things (bán đồ) in Ho Chi Minh City, common choices are a large marketplace, a Facebook page, a Zalo account or a classifieds site such as eno.vn, which is ours. Choose by buyer: use the app your local customers already write on, and a site with translated chat for foreign buyers. AI can write the listing for any of them, but check the price, condition and stock yourself."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Personal Data Protection Law No. 91/2025/QH15 (Luật Bảo vệ dữ liệu cá nhân)",
+      "publisher": "National Legal Portal of Vietnam",
+      "url": "https://phapluat.gov.vn/legal-documents/179252"
+    },
+    {
+      "title": "Law on Artificial Intelligence No. 134/2025/QH15, full text",
+      "publisher": "Luật Nguyễn",
+      "url": "https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html"
+    },
+    {
+      "title": "Notices and labels for AI-made content under Decree 142/2026/ND-CP",
+      "publisher": "Vietnam Lawyers Journal (Luật sư Việt Nam)",
+      "url": "https://lsvn.vn/thong-bao-va-gan-nhan-nhan-biet-noi-dung-do-ai-tao-ra-the-nao-a172678.html"
+    },
+    {
+      "title": "Law No. 75/2025/QH15 amending the Advertising Law",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thuong-mai/luat-quang-cao-sua-doi-2025-so-75-2025-qh15-404208-d1.html"
+    },
+    {
+      "title": "Documents needed to use \"best\" or \"number one\" in adverts, Circular 12/2026/TT-BVHTTDL",
+      "publisher": "Vietnam Lawyers Journal (Luật sư Việt Nam)",
+      "url": "https://lsvn.vn/quy-dinh-ve-tai-lieu-chung-minh-khi-quang-cao-su-dung-tu-nhat-duy-nhat-tot-nhat-so-mot-a173667.html"
+    },
+    {
+      "title": "Law on Protection of Consumer Rights No. 19/2023/QH15",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html"
+    },
+    {
+      "title": "ChatGPT pricing",
+      "publisher": "OpenAI",
+      "url": "https://chatgpt.com/pricing/"
+    },
+    {
+      "title": "ChatGPT Free Tier FAQ",
+      "publisher": "OpenAI",
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+      "title": "Overview of OpenAI crawlers",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "title": "Google AI subscriptions, Vietnam",
+      "publisher": "Google",
+      "url": "https://gemini.google/vn/subscriptions/?hl=en"
+    },
+    {
+      "title": "Claude pricing",
+      "publisher": "Anthropic",
+      "url": "https://claude.com/pricing"
+    },
+    {
+      "title": "Photoroom pricing",
+      "publisher": "Photoroom",
+      "url": "https://www.photoroom.com/pricing"
+    },
+    {
+      "title": "Meta Business Agent",
+      "publisher": "Meta",
+      "url": "https://ai.meta.com/meta-business-agent/"
+    },
+    {
+      "title": "Messenger Platform and IG Messaging API policy",
+      "publisher": "Meta",
+      "url": "https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy"
+    },
+    {
+      "title": "Zalo Official Account price list",
+      "publisher": "Zalo Business Solutions",
+      "url": "https://zalo.solutions/oa/pricing"
+    },
+    {
+      "title": "Running costs of a verified business Zalo Official Account",
+      "publisher": "Zalo Official Account",
+      "url": "https://oa.zalo.me/home/documents/guides/chi-phi-van-hanh-tai-khoan-zalo-oa-doanh-nghiep-xac-thuc_4294439646029434342"
+    },
+    {
+      "title": "Sapo sales software price list",
+      "publisher": "Sapo",
+      "url": "https://www.sapo.vn/bang-gia-sapo-go.html"
+    },
+    {
+      "title": "Tips to improve your local ranking on Google",
+      "publisher": "Google Business Profile Help",
+      "url": "https://support.google.com/business/answer/7091"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-24",
+  "images": {
+    "hero": {
+      "id": "74069ce2d42b1bc8536aa78f106ecb365f02787aad8acd3a0dba47cdff02df75",
+      "w": 1672,
+      "h": 941,
+      "alt": "A faceless seller packs a parcel beside an AI sparkle, surrounded by seven tiles representing online shop tasks.",
+      "caption": "Seven online shop jobs to hand over to AI, with the seller keeping control."
+    },
+    "figures": [
+      {
+        "id": "c872ad0f48dda76c146e35c32c186efc52890ed6ffd0101b3b224f2ba2699871",
+        "w": 1448,
+        "h": 1086,
+        "after": "three-jobs-to-keep",
+        "alt": "A hand holds three tokens showing pricing, returns and stock promises beside a small abstract AI helper.",
+        "caption": "Keep pricing, complaints, refunds and promises about stock or origin in human hands."
+      }
+    ]
+  }
+}

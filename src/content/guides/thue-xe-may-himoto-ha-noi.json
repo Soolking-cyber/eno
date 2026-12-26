@@ -1,0 +1,638 @@
+{
+  "slug": "thue-xe-may-himoto-ha-noi",
+  "title": "Thuê xe máy HIMOTO Hà Nội: giá thuê và tiền cọc (2026)",
+  "description": "HIMOTO cho thuê xe Honda và VinFast tại sáu cửa hàng ở Hà Nội. Xem giá theo ngày, theo tháng và đời xe, tiền cọc, phí trả muộn, bằng lái và cách đặt xe.",
+  "h1": "Thuê xe máy HIMOTO ở Hà Nội: giá theo ngày và tháng, tiền cọc và bằng lái",
+  "eyebrow": "Thuê xe máy",
+  "intro": "HIMOTO là công ty cho thuê xe máy ở Hà Nội với sáu cửa hàng, mở cửa từ 8:00 đến 21:00 hằng ngày, theo website của công ty vào tháng 12 năm 2026. Công ty cho thuê xe xăng Honda và xe máy điện VinFast theo ngày hoặc tháng. Giá ngày giảm dần theo từng mốc từ ngày 5 đến ngày 26, và mức thấp hơn áp dụng cho cả kỳ thuê. Bạn cần đặt cọc và có bằng lái phù hợp với xe; HIMOTO cho biết một mẫu xe điện, Evo 200 Lite, không cần bằng lái.",
+  "keyPoints": [
+    "Giá ngày thấp nhất cho kỳ thuê 1–4 ngày là {{vnd:130000}}, áp dụng cho Honda Wave Alpha đời 2017–2022, theo [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/), tính đến tháng 12 năm 2026.",
+    "Thuê 26–30 ngày, cũng chiếc Wave đó chỉ còn {{vnd:60000}} mỗi ngày, tức 30 ngày hết {{vnd:1800000}}, chưa tính phụ thu cuối tuần nếu có.",
+    "Tiền cọc là {{vnd:1000000}} với Wave và {{vnd:2000000-3000000}} với Vision hoặc Air Blade. Sinh viên và khách du lịch có vé máy bay khứ hồi chỉ cọc một nửa.",
+    "Điểm cần lưu ý: thuê Wave đời cũ năm ngày rẻ hơn bốn ngày, nhưng trả xe sớm có thể khiến bạn mất một phần tiền cọc.",
+    "Với xe máy điện, tin đăng của HIMOTO trên eno.vn và website riêng của công ty ghi giá khác nhau. Hãy hỏi rõ giá nào được áp dụng trước khi trả tiền."
+  ],
+  "sections": [
+    {
+      "id": "what-is-himoto",
+      "title": "HIMOTO là công ty nào và cho thuê những xe gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HIMOTO là công ty cho thuê xe máy ở Hà Nội. Công ty bắt đầu năm 2022 từ một cửa hàng nhỏ ở trung tâm thành phố và nay có sáu địa điểm, theo [trang Giới thiệu của HIMOTO](https://himoto.com.vn/gioi-thieu/), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Đây cũng là đối tác chính thức của eno.vn. [Gian hàng của HIMOTO trên eno.vn](/himoto) có bảy tin đăng vào ngày 25 tháng 12 năm 2026:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Xe số chạy xăng:** Honda Wave Alpha.",
+            "**Xe tay ga chạy xăng:** Honda Vision và Honda Air Blade.",
+            "**Xe máy điện:** VinFast Evo 200 Lite, Evo Grand và Feliz 2025.",
+            "**Thuê sở hữu:** một chiếc Wave, Vision hoặc xe máy điện VinFast trong 6 đến 24 tháng."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bảng giá riêng của HIMOTO còn có xe tay côn và Honda SH, những xe không nằm trong bảy tin đăng nói trên. Mỗi lượt thuê đều kèm hai mũ bảo hiểm và một áo mưa."
+        }
+      ]
+    },
+    {
+      "id": "himoto-prices",
+      "title": "Giá thuê xe HIMOTO theo ngày và theo tháng là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe xăng có giá từ {{vnd:130000}} đến {{vnd:230000}} mỗi ngày khi thuê 1–4 ngày, và từ {{vnd:60000}} đến {{vnd:160000}} mỗi ngày khi thuê 26–30 ngày. Đời xe ảnh hưởng đến giá không kém gì mẫu xe. Các mức giá này lấy từ tin đăng của HIMOTO trên eno.vn, xem ngày 25 tháng 12 năm 2026, và khớp với [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/) cùng ngày."
+        },
+        {
+          "type": "table",
+          "caption": "Honda Wave Alpha: giá mỗi ngày theo thời gian thuê và đời xe (HIMOTO, xem ngày 25 tháng 12 năm 2026)",
+          "headers": [
+            "Thời gian thuê",
+            "2017–2022",
+            "2023–2024",
+            "2025–2026"
+          ],
+          "rows": [
+            [
+              "1–4 ngày",
+              "{{vnd:130000}}",
+              "{{vnd:140000}}",
+              "{{vnd:160000}}"
+            ],
+            [
+              "5–10 ngày",
+              "{{vnd:100000}}",
+              "{{vnd:120000}}",
+              "{{vnd:140000}}"
+            ],
+            [
+              "11–14 ngày",
+              "{{vnd:90000}}",
+              "{{vnd:110000}}",
+              "{{vnd:130000}}"
+            ],
+            [
+              "15–20 ngày",
+              "{{vnd:80000}}",
+              "{{vnd:100000}}",
+              "{{vnd:120000}}"
+            ],
+            [
+              "21–25 ngày",
+              "{{vnd:70000}}",
+              "{{vnd:90000}}",
+              "{{vnd:110000}}"
+            ],
+            [
+              "26–30 ngày",
+              "{{vnd:60000}}",
+              "{{vnd:80000}}",
+              "{{vnd:100000}}"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Honda Vision và Air Blade: giá mỗi ngày theo thời gian thuê và đời xe (HIMOTO, xem ngày 25 tháng 12 năm 2026)",
+          "headers": [
+            "Thời gian thuê",
+            "2017–2019",
+            "2020–2022",
+            "2023–2024",
+            "2025–2026"
+          ],
+          "rows": [
+            [
+              "1–4 ngày",
+              "{{vnd:160000}}",
+              "{{vnd:180000}}",
+              "{{vnd:200000}}",
+              "{{vnd:230000}}"
+            ],
+            [
+              "5–10 ngày",
+              "{{vnd:140000}}",
+              "{{vnd:160000}}",
+              "{{vnd:180000}}",
+              "{{vnd:210000}}"
+            ],
+            [
+              "11–14 ngày",
+              "{{vnd:120000}}",
+              "{{vnd:140000}}",
+              "{{vnd:160000}}",
+              "{{vnd:190000}}"
+            ],
+            [
+              "15–20 ngày",
+              "{{vnd:110000}}",
+              "{{vnd:130000}}",
+              "{{vnd:150000}}",
+              "{{vnd:180000}}"
+            ],
+            [
+              "21–25 ngày",
+              "{{vnd:100000}}",
+              "{{vnd:120000}}",
+              "{{vnd:140000}}",
+              "{{vnd:170000}}"
+            ],
+            [
+              "26–30 ngày",
+              "{{vnd:90000}}",
+              "{{vnd:110000}}",
+              "{{vnd:130000}}",
+              "{{vnd:160000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bản thể thao đắt hơn {{vnd:20000}} mỗi ngày. Bảng giá của HIMOTO còn cộng thêm {{vnd:10000}} mỗi ngày với xe số và xe tay ga xăng phổ thông từ thứ Sáu đến Chủ nhật và vào ngày lễ. HIMOTO ghi rõ mọi mức giá chỉ để tham khảo, và nhân viên sẽ xác nhận con số chính xác."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao thuê năm ngày có thể rẻ hơn bốn ngày?"
+        },
+        {
+          "type": "p",
+          "text": "Mức giá thấp hơn áp dụng cho cả kỳ thuê, không chỉ cho những ngày thêm. Với Wave đời 2017–2022, bốn ngày giá {{vnd:130000}} hết {{vnd:520000}}, còn năm ngày giá {{vnd:100000}} hết {{vnd:500000}}. Tương tự, 25 ngày hết {{vnd:1750000}} còn 26 ngày hết {{vnd:1560000}}. Các phép tính này chưa gồm phụ thu cuối tuần."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng đặt thuê dài rồi trả xe sớm",
+          "text": "Điều khoản của HIMOTO nêu rằng trả xe sớm có thể khiến bạn mất một phần tiền cọc, theo quy định trong hợp đồng. Nếu ngày thuê có thể thay đổi, hãy hỏi giá thuê và tiền cọc sẽ được tính lại thế nào trước khi ký."
+        }
+      ]
+    },
+    {
+      "id": "electric-scooter-prices",
+      "title": "Thuê xe máy điện của HIMOTO giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tin đăng của HIMOTO trên eno.vn ghi giá VinFast Evo 200 Lite, Evo Grand và Feliz 2025 từ {{vnd:200000}} mỗi ngày khi thuê 1–4 ngày. Website riêng của HIMOTO ghi giá thấp hơn trong cùng ngày, vì vậy hãy hỏi giá nào áp dụng cho chiếc xe bạn thuê."
+        },
+        {
+          "type": "table",
+          "caption": "Xe máy điện VinFast: giá mỗi ngày trên tin đăng eno.vn và trên website HIMOTO, cùng xem ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Thời gian thuê",
+            "Đời 2023–2025, tin đăng eno.vn",
+            "Đời 2023–2025, website HIMOTO",
+            "Đời 2026, tin đăng eno.vn",
+            "Đời 2026, website HIMOTO"
+          ],
+          "rows": [
+            [
+              "1–4 ngày",
+              "{{vnd:200000}}",
+              "{{vnd:170000}}",
+              "{{vnd:230000}}",
+              "{{vnd:220000}}"
+            ],
+            [
+              "5–10 ngày",
+              "{{vnd:180000}}",
+              "{{vnd:150000}}",
+              "{{vnd:210000}}",
+              "{{vnd:200000}}"
+            ],
+            [
+              "11–14 ngày",
+              "{{vnd:160000}}",
+              "{{vnd:140000}}",
+              "{{vnd:190000}}",
+              "{{vnd:180000}}"
+            ],
+            [
+              "15–20 ngày",
+              "{{vnd:150000}}",
+              "{{vnd:130000}}",
+              "{{vnd:180000}}",
+              "{{vnd:170000}}"
+            ],
+            [
+              "21–25 ngày",
+              "{{vnd:140000}}",
+              "{{vnd:120000}}",
+              "{{vnd:170000}}",
+              "{{vnd:160000}}"
+            ],
+            [
+              "26–30 ngày",
+              "{{vnd:130000}}",
+              "{{vnd:110000}}",
+              "{{vnd:160000}}",
+              "{{vnd:150000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các tin đăng ghi rằng điều khoản được lấy từ HIMOTO vào ngày 30 tháng 11 năm 2026, đây có thể là lý do của sự chênh lệch."
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng Evo Grand và Feliz bao gồm năm lần sạc miễn phí mỗi tháng, kèm tiền cọc pin {{vnd:2000000}}. Tin không nói rõ khoản này có cộng thêm vào tiền cọc thông thường cùng mức hay không, nên bạn hãy hỏi lại. Khi cần đi xa, HIMOTO cho biết bạn có thể đổi sang xe xăng trong ngày."
+        }
+      ]
+    },
+    {
+      "id": "deposit-and-terms",
+      "title": "Tiền cọc bao nhiêu và khi nào được hoàn lại?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tiền cọc là {{vnd:1000000-3000000}} với các xe đăng trên eno.vn. Bạn được hoàn lại toàn bộ nếu trả xe đúng hạn và xe không hư hỏng ngoài mức hao mòn thông thường, theo [chính sách thuê xe của HIMOTO](https://himoto.com.vn/chinh-sach-thue-xe-may/), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Tiền cọc và phí trả muộn của HIMOTO (tin đăng và bảng giá của HIMOTO, xem ngày 25 tháng 12 năm 2026)",
+          "headers": [
+            "Xe",
+            "Tiền cọc",
+            "Phí trả muộn mỗi giờ"
+          ],
+          "rows": [
+            [
+              "Honda Wave Alpha, mọi đời",
+              "{{vnd:1000000}}",
+              "{{vnd:18000}}"
+            ],
+            [
+              "Vision hoặc Air Blade, 2017–2019",
+              "{{vnd:2000000}}",
+              "{{vnd:20000}}"
+            ],
+            [
+              "Vision hoặc Air Blade, 2020–2024",
+              "{{vnd:2000000}}",
+              "{{vnd:25000}}"
+            ],
+            [
+              "Vision hoặc Air Blade, 2025–2026",
+              "{{vnd:3000000}}",
+              "{{vnd:25000}}"
+            ],
+            [
+              "Xe máy điện VinFast",
+              "{{vnd:2000000}}",
+              "{{vnd:25000}}"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giảm nửa tiền cọc:** dành cho sinh viên và khách du lịch có vé máy bay khứ hồi, trừ SH và SH Mode.",
+            "**Trả muộn:** muộn hơn 8 giờ tính là trọn một ngày.",
+            "**Gia hạn thuê:** báo cho cửa hàng trước ít nhất một ngày.",
+            "**Hư hỏng:** vết xước dưới 2 cm và hao mòn lốp, phanh thông thường không bị tính tiền. Hư hỏng do bạn gây ra, kể cả thủng lốp và ngập nước, bị tính 100% hóa đơn sửa chữa.",
+            "**Xe hỏng dọc đường:** lỗi máy móc do HIMOTO chịu chi phí. Hãy gọi trước khi để ai động vào xe, vì chính sách không cho bạn tự sửa. Nếu thuê dài hạn, hãy hỏi quy định áp dụng, vì chính sách có cách xử lý khác.",
+            "**Phạt vi phạm và tai nạn:** bạn chịu trách nhiệm trong thời gian thuê."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có thể đặt cọc bằng thứ khác ngoài tiền mặt không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. HIMOTO nhận điện thoại, laptop hoặc xe máy của chính bạn có giá trị tương đương, theo [thủ tục thuê xe của công ty](https://himoto.com.vn/thu-tuc-thue-xe/), tính đến tháng 12 năm 2026. Cửa hàng có thể yêu cầu cọc cao hơn nếu bạn không mang theo giấy tờ tùy thân."
+        },
+        {
+          "type": "p",
+          "text": "Các trang của HIMOTO không liệt kê hộ chiếu là vật đặt cọc. Nếu cửa hàng nào đòi giữ hộ chiếu, [khuyến cáo du lịch Việt Nam của chính phủ Anh](https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security) là không nên đưa, vì hộ chiếu có thể bị giữ lại để đòi bồi thường hư hỏng."
+        }
+      ]
+    },
+    {
+      "id": "licence",
+      "title": "Thuê xe HIMOTO cần bằng lái hạng nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần bằng lái có hiệu lực với loại xe mình thuê. Ngoại lệ duy nhất HIMOTO nêu là VinFast Evo 200 Lite, mẫu xe công ty cho người từ 16 tuổi trở lên thuê mà không cần bằng lái."
+        },
+        {
+          "type": "table",
+          "caption": "Các hạng bằng lái xe hai bánh của Việt Nam, theo Điều 57 luật giao thông đường bộ năm 2024",
+          "headers": [
+            "Hạng",
+            "Loại xe được lái"
+          ],
+          "rows": [
+            [
+              "A1",
+              "Xe mô tô đến 125 cc, hoặc động cơ điện đến 11 kW"
+            ],
+            [
+              "A",
+              "Xe mô tô vượt các mức trên, cùng mọi loại xe thuộc hạng A1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giấy phép lái xe quốc tế chỉ có giá trị nếu do nước tham gia Công ước Vienna cấp, có hạng phù hợp với loại xe và được mang kèm bằng lái quốc gia còn hiệu lực, theo [Điều 57 Luật 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). Bằng chỉ lái ô tô không dùng được cho xe máy."
+        },
+        {
+          "type": "p",
+          "text": "Giấy phép cấp theo công ước 1949, chẳng hạn của Mỹ, Canada và Úc, không dùng được ở Việt Nam, theo [Việt Nam News](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html), tính đến tháng 5 năm 2026. Các cách để có bằng hợp lệ được trình bày đầy đủ trong hướng dẫn về [bằng lái xe máy ở Việt Nam cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Hai điều cần hỏi tại cửa hàng",
+          "text": "Hãy hỏi dung tích xi-lanh ghi trên giấy tờ xe, vì xe trên 125 cc cần bằng hạng A. Cũng nên xin xem giấy chứng nhận bảo hiểm trách nhiệm dân sự: lái xe không có bảo hiểm này là phạm luật, và trang chính sách của HIMOTO không nhắc đến bảo hiểm."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book-himoto",
+      "title": "Liên hệ HIMOTO và nhận xe thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gọi điện hoặc nhắn tin tới số 0886 184 116 qua Zalo hoặc WhatsApp từ 8:00 đến 21:00, hoặc chat với HIMOTO từ [gian hàng trên eno.vn](/himoto). Bạn có thể nhận xe ở bất kỳ cửa hàng nào trong sáu cửa hàng và trả ở cửa hàng khác."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gửi ngày thuê và mẫu xe",
+              "text": "Cho biết mẫu xe, đời xe, số ngày thuê và khu vực nhận xe. Hỏi tổng tiền gồm cả phụ thu cuối tuần nếu có, và tiền cọc."
+            },
+            {
+              "title": "Chọn tự đến lấy hoặc giao xe",
+              "text": "Giao xe miễn phí trong kilômét đầu tiên, sau đó {{vnd:10000}} mỗi kilômét. Tin đăng ghi rằng giao vào giờ cao điểm, khi thời tiết xấu hoặc ngoài giờ làm việc có thể tốn thêm."
+            },
+            {
+              "title": "Kiểm tra xe và ký hợp đồng",
+              "text": "Hợp đồng được lập thành hai bản. Hãy chụp lại mọi vết xước, mức xăng hoặc pin và số kilômét trước khi chạy xe đi."
+            },
+            {
+              "title": "Trả tiền thuê và tiền cọc",
+              "text": "HIMOTO ưu tiên chuyển khoản vào tài khoản công ty và chỉ nhận tiền mặt tại cửa hàng. Đừng bao giờ trả tiền cọc qua một đường link."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Sáu cửa hàng HIMOTO ở Hà Nội, theo trang Giới thiệu của công ty, xem ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Khu vực",
+            "Địa chỉ",
+            "Điện thoại"
+          ],
+          "rows": [
+            [
+              "Phố cổ",
+              "02 Hàng Bút, Hoàn Kiếm",
+              "0967 568 766"
+            ],
+            [
+              "Mỹ Đình",
+              "30 ngõ 66 Nguyễn Hoàng, Từ Liêm",
+              "0921 744 886"
+            ],
+            [
+              "Đường Láng",
+              "264 Đường Láng, Đống Đa",
+              "0911 895 158"
+            ],
+            [
+              "Giáp Bát",
+              "33 ngõ 286 Giáp Bát, Hoàng Mai",
+              "0396 589 623"
+            ],
+            [
+              "Hà Đông",
+              "476 Quang Trung, Hà Đông",
+              "0985 081 599"
+            ],
+            [
+              "Phạm Văn Đồng",
+              "459 Phạm Văn Đồng",
+              "0886 184 116"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng trên eno.vn ghi địa điểm thứ sáu là trụ sở An Sinh ở Từ Liêm thay vì Phạm Văn Đồng. Hãy xác nhận địa chỉ trước khi đến điểm này."
+        }
+      ]
+    },
+    {
+      "id": "rent-to-own",
+      "title": "Gói thuê sở hữu của HIMOTO hoạt động thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn trả tiền theo ngày, tuần hoặc tháng trong 6 đến 24 tháng, và chiếc xe thuộc về bạn khi mọi khoản đã được trả đúng hạn. Tin đăng ghi giá từ {{vnd:1200000}} mỗi tháng, tức 30 ngày theo mức giá Wave thấp nhất."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê sở hữu tham khảo mỗi ngày, theo trang thuê sở hữu của HIMOTO, xem ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Giá mỗi ngày"
+          ],
+          "rows": [
+            [
+              "Honda Wave",
+              "{{vnd:40000-70000}}"
+            ],
+            [
+              "Honda Vision",
+              "{{vnd:70000-100000}}"
+            ],
+            [
+              "Xe máy điện VinFast",
+              "{{vnd:50000-70000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tiền cọc từ {{vnd:2000000}}, và phần cọc ban đầu này được tính vào tiền mua xe. Nếu trả xe giữa chừng mà không mua, bạn mất toàn bộ tiền cọc, theo [trang thuê sở hữu của HIMOTO](https://himoto.com.vn/thue-so-huu/), tính đến tháng 12 năm 2026. Nếu chưa chắc mình sẽ ở lại bao lâu, thuê tháng thông thường ít rủi ro hơn."
+        },
+        {
+          "type": "p",
+          "text": "HIMOTO chỉ nhắc đến việc hỗ trợ sang tên xe với xe điện theo gói 24 tháng. Với các gói khác, hãy hỏi ai lo thủ tục sang tên và yêu cầu ghi câu trả lời vào hợp đồng."
+        }
+      ]
+    },
+    {
+      "id": "himoto-or-another-shop",
+      "title": "Nên thuê HIMOTO hay chọn cửa hàng khác?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HIMOTO phù hợp nếu bạn đi trong Hà Nội bằng xe Honda nhỏ hoặc xe máy điện. Hãy tìm nơi khác nếu bạn muốn xe phân khối lớn để đi đường dài, hoặc muốn trả xe ở thành phố khác. HIMOTO là đối tác chính thức của eno.vn, nên hãy cân nhắc dòng của công ty này trong bảng như với các công ty còn lại."
+        },
+        {
+          "type": "table",
+          "caption": "Ba công ty cho thuê xe máy ở Hà Nội, theo trang của từng công ty, xem ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Công ty",
+            "Xe Honda nhỏ, một ngày",
+            "Tiền cọc",
+            "Phù hợp nhất với",
+            "Điều cần biết"
+          ],
+          "rows": [
+            [
+              "[Rentabike Vietnam](https://rentabikevn.com/rental-package/long-term-rental/)",
+              "Wave Alpha, US$7",
+              "Khách du lịch: tiền mặt hoặc hộ chiếu. Người nước ngoài sống tại Việt Nam: một tháng tiền thuê",
+              "Nhiều loại xe, từ Cub 49 cc đến CB 500X",
+              "Thuê một chiều chỉ nhận cọc tiền mặt"
+            ],
+            [
+              "[Tigit Motorbikes](https://tigitmotorbikes.com/prices)",
+              "Blade 110 cc, US$10",
+              "Tạm giữ US$100 trên thẻ khi đặt, tạm giữ US$50 khi nhận xe",
+              "Trả xe tại văn phòng ở thành phố khác",
+              "Trả xe ở văn phòng khác tốn thêm tiền"
+            ],
+            [
+              "[HIMOTO](/himoto), đối tác của eno.vn",
+              "Wave Alpha, {{vnd:130000-160000}}",
+              "{{vnd:1000000}} với Wave",
+              "Đi trong thành phố, thuê tháng, xe máy điện",
+              "Cả sáu cửa hàng đều ở Hà Nội; các trang của công ty không thấy có gói miễn trừ hư hỏng tùy chọn"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Rentabike và Tigit đều có gói miễn trừ hư hỏng tùy chọn, có tính phí. Gói của Rentabike không bao gồm mất cắp, ngập nước hay thiệt hại cho bên thứ ba, theo [điều khoản thuê xe của công ty](https://rentabikevn.com/rental-terms/), tính đến tháng 12 năm 2026. Để biết thêm về cả thành phố, xem hướng dẫn [thuê xe máy ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Mức phạt khi lái xe không có bằng hợp lệ:** hôm nay chúng tôi không mở được văn bản nghị định chính thức nên không đưa ra con số. Hãy xem nghị định hiện hành hoặc hỏi cảnh sát giao thông.",
+            "**Giá thuê Honda SH:** HIMOTO báo giá theo từng xe, vì vậy hãy hỏi cửa hàng.",
+            "**Thuê xe ở TP. Hồ Chí Minh:** HIMOTO chỉ có cửa hàng ở Hà Nội. Xem [thuê xe máy ở TP. Hồ Chí Minh](/motorbike-rental-ho-chi-minh-city).",
+            "**Các sản phẩm khác mang tên Himoto:** tên này cũng xuất hiện trên những hàng hóa và ứng dụng không liên quan. Hướng dẫn này chỉ nói về công ty cho thuê xe ở Hà Nội."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "himoto.vn và himoto.com.vn có phải là một không?",
+      "a": "Có. Vào ngày 25 tháng 12 năm 2026, himoto.vn chuyển hướng đến himoto.com.vn, là website của công ty cho thuê xe."
+    },
+    {
+      "q": "Tôi có thể đổi xe nếu không ưng không?",
+      "a": "HIMOTO cho đổi xe Honda Wave đời mới trong vòng 3 ngày nếu bạn không hài lòng. Chính sách không áp dụng ưu đãi này cho các mẫu khác, vì vậy hãy thử phanh, đèn và lốp trước khi ký."
+    },
+    {
+      "q": "Thuê xe HIMOTO theo tháng có bao gồm bảo dưỡng không?",
+      "a": "Tin đăng xe Honda của HIMOTO trên eno.vn ghi rằng thuê tháng bao gồm thay dầu và kiểm tra xe mỗi tháng mà không tính thêm tiền. Hãy hỏi ai trả tiền cho các sửa chữa khác khi thuê dài hạn, vì chính sách áp dụng khác với khách thuê dài hạn."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HIMOTO motorbike rental price list",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/bang-gia-thue-xe-may/"
+    },
+    {
+      "title": "HIMOTO rental policy",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/chinh-sach-thue-xe-may/"
+    },
+    {
+      "title": "HIMOTO rental procedure",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thu-tuc-thue-xe/"
+    },
+    {
+      "title": "About HIMOTO: shops and contacts",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/gioi-thieu/"
+    },
+    {
+      "title": "HIMOTO long-term and monthly rental",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thue-xe-may-dai-ngay/"
+    },
+    {
+      "title": "HIMOTO rent-to-own",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thue-so-huu/"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024 (36/2024/QH15), Article 57",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Vietnam travel advice: safety and security",
+      "publisher": "UK government (GOV.UK)",
+      "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
+    },
+    {
+      "title": "Using the roads in Việt Nam as a foreigner",
+      "publisher": "Việt Nam News",
+      "url": "https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html"
+    },
+    {
+      "title": "Long-term rental",
+      "publisher": "Rentabike Vietnam",
+      "url": "https://rentabikevn.com/rental-package/long-term-rental/"
+    },
+    {
+      "title": "Rental terms",
+      "publisher": "Rentabike Vietnam",
+      "url": "https://rentabikevn.com/rental-terms/"
+    },
+    {
+      "title": "Motorbike rental prices",
+      "publisher": "Tigit Motorbikes",
+      "url": "https://tigitmotorbikes.com/prices"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-25",
+  "images": {
+    "hero": {
+      "id": "d6ca48f005678e46089156d6c7feabf5e34d96e4a68c4d55a85047aba04e3976",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc xe máy chạy xăng và một chiếc xe máy điện dựng cạnh mái che, cùng mũ bảo hiểm, chìa khóa và các tòa nhà Hà Nội vẽ cách điệu.",
+      "caption": "Hình minh họa việc thuê xe máy ở Hà Nội."
+    },
+    "figures": [
+      {
+        "id": "15868fc183ba65651c7d283a17c5b3bc7020c01f2a5af7a438b68a81be7177de",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit-and-terms",
+        "alt": "Hai bàn tay trao đổi những đồng xu trơn quanh chiếc bát đặt dưới xe tay ga, với các mũi tên cong thể hiện vòng luân chuyển tiền cọc.",
+        "caption": "Hình minh họa ý tưởng về việc đặt cọc và nhận lại tiền cọc thuê xe."
+      }
+    ]
+  }
+}
