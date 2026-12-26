@@ -304,9 +304,9 @@ class Route(unittest.TestCase):
         self.assertNotIn(SECRET, result.stdout + result.stderr)
         return result.stdout + result.stderr
 
-    def ask(self, method, path, host="eno.vn", body=None, **headers):
+    def ask(self, method, path, host="eno.vn", body=None, timeout=60, **headers):
         """Status, headers in order, body. The path goes out as it is written."""
-        c = HTTPConnection("127.0.0.1", ENTRY, timeout=60)
+        c = HTTPConnection("127.0.0.1", ENTRY, timeout=timeout)
         c.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
         sent = {"Host": host, "x-eno-edge": SECRET, "CF-Ray": "a6f2ee7e9a945167-HKG", "CF-Connecting-IP": "203.0.113.7", **headers}
         if body is not None:
@@ -943,7 +943,13 @@ class Route(unittest.TestCase):
         started = time.monotonic()
         off, _ = self.in_background("off", "demo")
         self.until(lambda: self.on() == "")
-        self.settles("next", "GET", "/api/demo")
+        # The map is written a moment before nginx has it: a question of that moment still goes to the silent Rust, so none waits long here.
+        def back():
+            try:
+                return self.who("GET", "/api/demo", timeout=2) == "next"
+            except TimeoutError:
+                return False
+        self.until(back)
         self.assertLess(time.monotonic() - started, 40)
         # Only its purge still waits, for the nginx worker that has the question.
         self.assertTrue(off.is_alive())
