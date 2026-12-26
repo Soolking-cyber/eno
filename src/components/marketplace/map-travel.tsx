@@ -88,7 +88,7 @@ export function MapTravel({
       className={`inline-flex items-center gap-1.5 rounded-full ${compact ? 'text-2xs' : 'text-xs'} font-semibold text-accent-foreground transition-colors hover:underline`}
     >
       {state === 'loading' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Navigation className="h-3.5 w-3.5" />}
-      {tr('Travel time from me', 'Thời gian từ chỗ tôi')}
+      {tr('Travel time', 'Thời gian đi')}
     </Button>
   )
 }

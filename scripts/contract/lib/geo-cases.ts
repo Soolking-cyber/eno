@@ -147,7 +147,7 @@ export async function geoCases(perRoute = 30): Promise<GeoCase[]> {
     '/api/reverse-geocode': (await import('../../../src/app/api/reverse-geocode/route')).GET,
     '/api/fx': (await import('../../../src/app/api/fx/route')).GET,
   } as unknown as Record<string, Handler>
-  const areaMemo = (await import('../../../src/app/api/geo/ward-areas/route') as unknown as WithPrivate).__contract.areaMemo as Map<string, unknown>
+  const areaMemo = (await import('../../../src/lib/ward-areas') as unknown as WithPrivate).__contract.areaMemo as Map<string, unknown>
   const hcmc = units.find((p) => p.code === '79')
   if (!hcmc) throw new Error('vn-units.json has no Ho Chi Minh City')
   const districts = DISTRICTS.filter((d) => d.slug !== 'all')

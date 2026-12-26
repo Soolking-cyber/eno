@@ -784,7 +784,7 @@ function checkEyebrows(rel, codeLines, rawLines) {
 const RATCHETS = {
   'button-spinner': {
     // 71 → 70 (2026-10-08): the sign-in form's Google button moved to `loading` with Sign in with Apple.
-    baseline: 70,
+    baseline: 69,
     what: 'a hand-built <Loader2 animate-spin> inside a <Button>',
     fix: 'pass `loading` to <Button> — it keeps the label (and the width), sets aria-busy and keeps focus (docs/design-language.md §5)',
   },
@@ -827,7 +827,7 @@ const RATCHETS = {
    * avatar initials (round 12) moving onto the scale.
    */
   'sub13Type': {
-    baseline: 930,
+    baseline: 927,
     what: 'a sub-13px type step (text-xs / text-2xs / text-3xs) outside admin',
     fix: 'use the meta role, text-t-meta (13/18), or a larger step — docs/design-language.md §1',
   },

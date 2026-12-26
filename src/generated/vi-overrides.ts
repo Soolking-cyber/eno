@@ -1444,7 +1444,6 @@ export const VI_OVERRIDES: Record<string, string> = {
   "Transmission": "Hộp số",
   "Transport": "Vận chuyển",
   "Travel": "Du lịch",
-  "Travel time from me": "Thời gian di chuyển từ vị trí của tôi",
   "Trending": "Thịnh hành",
   "Trending now": "Đang thịnh hành",
   "Trust score": "Điểm uy tín",

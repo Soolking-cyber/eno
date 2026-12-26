@@ -1,17 +1,20 @@
 'use client'
 
-import { basemapStyle, basemapTileUrl } from '@/lib/basemap'
+import { basemapStyle, basemapTileUrl, PREVIEW_STYLE } from '@/lib/basemap'
 import { useResolvedTheme } from '@/context/theme-context'
 import Image from 'next/image'
 import { isMockImageUrl } from '@/lib/listing-image'
-import { useEffect, useRef, useState } from 'react'
-import { Heart, Info } from '@/components/ui/icons'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { toast } from 'sonner'
+import { Heart, Info, LocateFixed } from '@/components/ui/icons'
+import { scrollBehavior } from '@/lib/reduced-motion'
 import { PartnerBadge } from './partner-badge'
 import { ImageMark } from './image-mark'
 import { MapTravel, MapsDirectionsButton } from './map-travel'
 import type { LatLng } from '@/lib/travel'
 import type { SerializedListingCard, BuildingPin } from '@/lib/types'
-import { formatMoneyFull, compactPrice, moneyLocale, type MoneyLocale } from '@/lib/vnd'
+import { cardCompactAbove, formatMoneyFull, compactPrice, moneyLocale, type MoneyLocale } from '@/lib/vnd'
 import { useCurrency } from '@/context/currency-context'
 import { approxCurrency } from '@/lib/fx-band'
 import { currencyMark } from '@/lib/currencies'
@@ -21,10 +24,11 @@ import { PopupPlace } from './place-name'
 import { useFavorites } from '@/context/favorites-context'
 import { LocalizedText } from './listing-content'
 import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
-import { getListingCoordinates, hasRealCoords, wardAreaKey } from '@/lib/geo'
+import { haversineKm, getListingCoordinates, hasRealCoords, wardAreaKey } from '@/lib/geo'
 import { radiusBoundingBox } from '@/lib/geo-radius'
 import { MAP_GLYPH_LABEL, MAP_GLYPH_PATH, mapGlyphFor, type MapGlyph } from '@/lib/listing-map-glyph'
 import { MapBuildingCard } from './map-building-card'
+import { clusterPoints, denseBounds, MAX_AT, pointAt, parseAt, rowPlace, searchAreaOf, type Cluster, type MapPoint } from '@/lib/map-points'
 import type { Nearby } from './area-filter'
 import { OSM_CREDIT, CARTO_CREDIT } from '@/lib/map-credit'
 import { cn } from '@/lib/utils'
@@ -144,8 +148,32 @@ type Props = {
    * point is pinned in its ward instead of on its city's centre (owner 2026-12-10, a Hội An listing on the Đà Nẵng centre).
    */
   wardAreas?: Readonly<Record<string, { lat: number; lng: number }>> | null
-  /** Follow the app's dark scheme with CARTO's dark basemap. PDP only — the explorer keeps light_all. */
+  /** Follow the app's dark scheme with CARTO's dark basemap: the PDP and the explorer. */
   themedBasemap?: boolean
+  /**
+   * EVERY PLACE THE WHOLE RESULT SET STANDS ON (/api/listings/map, 2026-12-26), grouped here into count bubbles. The explorer's
+   * map passes it: before it, the map pinned only the rows the list had loaded (12 of 5,502 rentals). `null` = on its way: what
+   * is drawn stays. `undefined` = not this map (the PDP), or the answer failed: the rows it was given are pinned, as before.
+   */
+  points?: MapPoint[] | null
+  /** Search what the map shows (the list follows). Absent: the map does not offer it. */
+  onSearchArea?: (area: Nearby | null) => void
+}
+
+/** What a pin or a bubble stands for: a place of the result set, or a partner's building. */
+type MapItem = { lat: number; lng: number; n: number; point?: MapPoint; building?: BuildingPin }
+/** The card a building pin opens, or the same card over the listings of a tapped place (`at`). */
+type PlaceCard = BuildingPin & { at?: string[]; approx?: boolean }
+
+/** Closer than this on screen, two places are one bubble. */
+const CLUSTER_PX = 84
+/** From here buildings and single listings stand side by side: a bubble that cannot be zoomed apart would hide one of them. */
+const APART_ZOOM = 17
+
+/** A count bubble, bigger and darker for more, so the crowded part of a city is what the eye lands on first. */
+function clusterHtml(n: number, label: string, active: boolean): string {
+  const size = n < 10 ? 30 : n < 50 ? 36 : n < 200 ? 44 : n < 1000 ? 54 : 66
+  return `<div style="transform:translate(-50%,-50%) scale(${active ? 1.06 : 1});display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;background:${active ? '#0060df' : n < 50 ? '#475569' : '#111827'};color:#fff;border:2px solid #fff;border-radius:9999px;font-size:13px;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);transition:transform .12s ease, background .12s ease;">${escapeHtml(label)}</div>`
 }
 
 // SELF-HOSTED (public/vendor/leaflet, byte-verified against the npm 1.9.4 tarball) — was
@@ -377,9 +405,12 @@ function MapCredit({ className }: { className?: string }) {
   )
 }
 
-export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedId, onHover, focusId, nearby, areaKey, onPinOpen, onMove, buildings, selectedBuilding, onSelectBuilding, feedParams, boundary, districtShapes, onSelectDistrict, approximate = null, themedBasemap = false, wardAreas = null }: Props) {
+export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedId, onHover, focusId, nearby, areaKey, onPinOpen, onMove, buildings, selectedBuilding, onSelectBuilding, feedParams, boundary, districtShapes, onSelectDistrict, approximate = null, themedBasemap = false, wardAreas = null, points, onSearchArea }: Props) {
+  const pointMode = points !== undefined
   // Every pin, card and travel estimate reads a row's place through this: its stored point, else its ward's centre, else its city's.
-  const coordsOf = (l: Parameters<typeof getListingCoordinates>[0]) => getListingCoordinates(l, wardAreas)
+  // …and a listing opened from a place (`points`) stands on that place, so its card opens over the pin that was tapped.
+  const placedRef = useRef(new Map<string, { lat: number; lng: number }>())
+  const coordsOf = (l: Parameters<typeof getListingCoordinates>[0]) => placedRef.current.get(l.id) ?? getListingCoordinates(l, wardAreas)
   const { lang: uiLang, tr } = useLanguage()
   const { isFavorite, toggle } = useFavorites()
   const { currency: shownCurrency, fromLanguage, rates: fxRates } = useCurrency()
@@ -412,7 +443,10 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   // The basemap style follows the scheme only where the host opted in (the PDP); read in the init
   // effect through a ref so a theme flip swaps the tile URL (effect below) instead of rebuilding the map.
   const resolvedTheme = useResolvedTheme()
-  const tileStyle = basemapStyle(themedBasemap && resolvedTheme === 'dark')
+  const darkTiles = themedBasemap && resolvedTheme === 'dark'
+  // The browse map wears the labelled street style (Voyager, the listing page's map picture): on the pale one the streets, the
+  // water and the parks between the bubbles were hard to tell apart.
+  const tileStyle = pointMode && !darkTiles ? PREVIEW_STYLE : basemapStyle(darkTiles)
   const tileStyleRef = useRef(tileStyle)
   tileStyleRef.current = tileStyle
   /** The basemap tiles' alt, read as each tile loads (the init effect below). */
@@ -462,7 +496,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
    * with different lifetimes — a listing card follows hover on desktop and the touch two-step on
    * mobile, while this one is opened by an explicit tap and dismissed explicitly.
    */
-  const [buildingCard, setBuildingCard] = useState<BuildingPin | null>(null)
+  const [buildingCard, setBuildingCard] = useState<PlaceCard | null>(null)
   const [buildingCardPos, setBuildingCardPos] = useState<{ x: number; y: number; above: boolean; centered?: boolean; ox?: number; oy?: number } | null>(null)
   // Card pops ABOVE the tapped pin (anchored to its screen position) — `above`
   // flips it below the pin when there isn't room near the top edge.
@@ -473,13 +507,19 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   // location when it's already set (no re-prompt); otherwise the popup's button asks.
   const [geoLoc, setGeoLoc] = useState<LatLng | null>(null)
   const [locState, setLocState] = useState<'idle' | 'loading' | 'denied'>('idle')
-  const userLoc: LatLng | null = geoLoc ?? (nearby ? { lat: nearby.lat, lng: nearby.lng } : null)
+  const userLoc: LatLng | null = geoLoc ?? (nearby && !nearby.wideKm ? { lat: nearby.lat, lng: nearby.lng } : null)
+  const noLocation = () => {
+    setLocState('denied')
+    // The map's own button has no line to say it on, as a card's "Travel time" has.
+    if (goHereRef.current) toast.error(tr('Could not get your location. Allow location access and try again.', 'Không lấy được vị trí. Hãy cho phép truy cập vị trí và thử lại.'))
+    goHereRef.current = false
+  }
   const requestLoc = () => {
-    if (typeof navigator === 'undefined' || !navigator.geolocation) { setLocState('denied'); return }
+    if (typeof navigator === 'undefined' || !navigator.geolocation) { noLocation(); return }
     setLocState('loading')
     navigator.geolocation.getCurrentPosition(
       (pos) => { setGeoLoc({ lat: pos.coords.latitude, lng: pos.coords.longitude }); setLocState('idle') },
-      () => setLocState('denied'),
+      noLocation,
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 5 * 60 * 1000 },
     )
   }
@@ -687,7 +727,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     })
     ro.observe(el)
     return () => { cancelAnimationFrame(frame); ro.disconnect() }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [ready])
 
   /**
@@ -749,7 +789,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   const activateCard = (l: SerializedListingCard) => {
     // No feed to scroll to (the listing-detail location map passes no onPinOpen), or the
     // feed is a side column that's already visible → never swallow the first tap.
-    if (!onPinOpen || listIsBeside() || peekedRef.current === l.id) { onOpenListing(l); return }
+    // Nor with every place on the map (`points`): most cards are of listings the list has not loaded, so there is nothing to
+    // scroll to, and a first tap that sometimes opens and sometimes scrolls is a tap nobody can learn.
+    if (pointMode || !onPinOpen || listIsBeside() || peekedRef.current === l.id) { onOpenListing(l); return }
     peekedRef.current = l.id
     onPinOpen(l.id) // first tap: bring its card into view in the feed below
   }
@@ -794,7 +836,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     return { x: el.clientWidth / 2, y: el.clientHeight / 2, above: false, centered: true }
   }
 
-  const openBuildingCard = (b: BuildingPin) => {
+  const openBuildingCard = (b: PlaceCard) => {
     const map = mapInstanceRef.current, el = mapRef.current
     setBuildingCard(b)
     if (!map || !el) return
@@ -816,7 +858,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   /** The building whose card is open, for the map handlers captured once at init. */
   /** The rendered building card, so its placement clamps against the height it actually has. */
   const buildingCardElRef = useRef<HTMLDivElement | null>(null)
-  const buildingCardRef = useRef<BuildingPin | null>(null)
+  const buildingCardRef = useRef<PlaceCard | null>(null)
   buildingCardRef.current = buildingCard
   const openBuildingCardRef = useRef(openBuildingCard)
   openBuildingCardRef.current = openBuildingCard
@@ -843,7 +885,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
    */
   const cardPinnedRef = useRef(false)
 
-  const closeCard = () => { cardIdRef.current = null; peekedRef.current = null; openCardObjRef.current = null; cardPinnedRef.current = false; setCard(null); setCardPos(null); onHover?.(null) }
+  const closeCard = () => { wantRef.current = ''; cardIdRef.current = null; peekedRef.current = null; openCardObjRef.current = null; cardPinnedRef.current = false; setCard(null); setCardPos(null); onHover?.(null) }
   // Desktop hover UX: keep the card open while the cursor is over the marker OR the
   // card, and close it gracefully a beat after the cursor leaves both — so it never
   // persists over the cards behind it (and the small grace period lets the cursor
@@ -881,6 +923,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
      * at the crossing, which is the only place the label actually changes.
      */
     map.on('zoomend', () => setLabelled(map.getZoom() >= LABEL_ZOOM))
+    map.on('moveend', () => drawRef.current())
+    map.on('dragend', () => setMoved(true))
+    map.on('zoomend', () => { if (userTouchedRef.current) setMoved(true) })
     setLabelled(map.getZoom() >= LABEL_ZOOM)
     queueMicrotask(() => { const c = map.getCenter(); onMoveRef.current?.({ lat: c.lat, lng: c.lng }) })
     // Tile weight: retina (@2x) tiles are ~4× the bytes and TIME OUT on slow mobile networks
@@ -962,6 +1007,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
       mapInstanceRef.current = null
       tileLayerRef.current = null
       approxLayerRef.current = null
+      placeMarkersRef.current.clear()
+      clustersRef.current = null
+      placeFitRef.current = null
       markersRef.current.clear()
       // The html cache is keyed by marker id and those ids are reused across redraws, so it must
       // be dropped with the markers — otherwise a rebuilt pin matches a stale entry and skips its
@@ -988,6 +1036,277 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   }, [ready, zoomInLabel, zoomOutLabel])
 
 
+  /** The reader moved the map themselves: the area on screen is now worth searching (`onSearchArea`). */
+  const [moved, setMoved] = useState(false)
+  const namedArea = (activeDistrict !== 'all' && !!activeDistrict) || !!areaKey?.split('|').slice(0, 2).some(Boolean)
+  const drawRef = useRef<() => void>(() => {})
+  /** The places' markers, by what they stand for: the ones that stay are never touched, so a pan does not flicker. */
+  const placeMarkersRef = useRef<Map<string, { marker: any; html: string }>>(new Map())
+  const placeActionsRef = useRef<Map<string, { click: () => void; over?: () => void; tab?: () => void }>>(new Map())
+  const clustersRef = useRef<{ zoom: number; items: MapItem[]; clusters: (Cluster<MapItem> & { beside?: boolean })[] } | null>(null)
+  /** The place whose card is open (its pin stays blue). */
+  const [picked, setPicked] = useState<string | null>(null)
+  /** The area this map asked for itself: the view is already on it, so it is not fitted again. */
+  const ownAreaRef = useRef('')
+  const searchHereRef = useRef<() => void>(() => {})
+  const items = useMemo<MapItem[] | null>(
+    () => points ? [...points.map((point) => ({ lat: point.lat, lng: point.lng, n: point.n, point })), ...(buildings ?? []).map((building) => ({ lat: building.lat, lng: building.lng, n: building.count, building }))] : null,
+    [points, buildings],
+  )
+  // What a place's cards were asked under: other filters are another question.
+  const cardsRef = useRef<Map<string, Promise<SerializedListingCard[]>>>(new Map())
+  const placeUrl = (at: string[]) => `/api/listings/map?${feedParams ?? ''}${at.slice(0, MAX_AT).map((a) => `&at=${encodeURIComponent(a)}`).join('')}`
+  const askPlace = (at: string[]) => {
+    const url = placeUrl(at)
+    let p = cardsRef.current.get(url)
+    if (!p) {
+      p = fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((d: { listings?: SerializedListingCard[] }) => d.listings ?? [])
+      p.catch(() => cardsRef.current.delete(url)) // a failed answer is asked again
+      cardsRef.current.set(url, p)
+    }
+    return p
+  }
+  const wantRef = useRef('')
+  const openPoint = async (p: MapPoint, pinned: boolean) => {
+    wantRef.current = p.at
+    // Pinned from the click, not from the answer: a cursor that moves off while it loads must not call it off.
+    if (pinned) { setPicked(p.at); cardPinnedRef.current = true }
+    const l = listingsRef.current.find((x) => x.id === p.id) ?? (await askPlace([p.at]).catch(() => []))[0]
+    // The reader has moved on to another pin, or away, while it loaded.
+    if (wantRef.current !== p.at || !mapInstanceRef.current) return
+    // A hover's answer never takes over the card the click asked for.
+    if (!pinned && cardPinnedRef.current) return
+    if (!l) {
+      if (pinned) cardPinnedRef.current = false
+      // Offline, or sold since the map was read: a tap is never answered with nothing — the listing's own page says which.
+      cardsRef.current.delete(placeUrl([p.at]))
+      if (pinned && p.id) window.location.href = `/listings/${p.id}`
+      return
+    }
+    placedRef.current.set(l.id, { lat: p.lat, lng: p.lng })
+    if (pinned) closeBuildingCardRef.current()
+    cardPinnedRef.current = pinned
+    setPicked(p.at)
+    openCard(l, pinned)
+  }
+  const openPlace = (at: MapPoint[]) => {
+    wantRef.current = ''
+    closeCard()
+    const low = at.reduce<number | null>((m, p) => (p.min !== null && !p.cur ? Math.min(m ?? p.min, p.min) : m), null)
+    const high = at.reduce<number | null>((m, p) => (p.max !== null ? Math.max(m ?? p.max, p.max) : m), null)
+    setPicked(at[0].at)
+    openBuildingCard({
+      key: `at:${at.map((p) => p.at).join(';')}`, name: '', hero: null, lat: at[0].lat, lng: at[0].lng, district: null,
+      count: at.reduce((n, p) => n + p.n, 0), minPrice: low, maxPrice: high, glyph: at.every((p) => p.glyph === at[0].glyph) ? at[0].glyph : 'other',
+      at: at.map((p) => p.at), approx: at.some((p) => p.approx),
+    })
+  }
+  const countFmt = new Intl.NumberFormat(uiLang === 'vi' ? 'vi-VN' : 'en-US')
+  const listingsWord = tr('listings', 'tin đăng')
+  drawRef.current = () => {
+    const map = mapInstanceRef.current
+    if (!pointMode || !map || !items) {
+      // The places could not be read: the loaded rows' pins take over, and the last answer's bubbles go.
+      if (!pointMode && placeMarkersRef.current.size) {
+        for (const { marker } of placeMarkersRef.current.values()) { try { map?.removeLayer(marker) } catch { /* map gone */ } }
+        placeMarkersRef.current.clear(); placeActionsRef.current.clear()
+      }
+      return
+    }
+    const L = (window as any).L
+    const zoom = map.getZoom()
+    if (clustersRef.current?.zoom !== zoom || clustersRef.current?.items !== items) {
+      const project = (p: MapItem) => map.project([p.lat, p.lng], zoom)
+      if (zoom < APART_ZOOM) clustersRef.current = { zoom, items, clusters: clusterPoints(items, project, CLUSTER_PX) }
+      else {
+        const towers = clusterPoints(items.filter((i) => i.building), project, 1)
+        const taken = towers.map((t) => project(t.items[0]))
+        const rest: (Cluster<MapItem> & { beside?: boolean })[] = clusterPoints(items.filter((i) => i.point), project, CLUSTER_PX / 2)
+        for (const c of rest) { const at = project(c.items[0]); c.beside = taken.some((t) => Math.abs(t.x - at.x) < 60 && Math.abs(t.y - at.y) < 26) }
+        clustersRef.current = { zoom, items, clusters: [...towers, ...rest] }
+      }
+    }
+    const sel = selectedId ? listingsRef.current.find((l) => l.id === selectedId) : undefined
+    const selPlace = sel && !sel.buildingKey ? rowPlace({ lat: sel.lat ?? null, lng: sel.lng ?? null, city: sel.city ?? null, district: sel.district ?? null }, wardAreas) : null
+    const selAt = selPlace ? pointAt(selPlace.lat, selPlace.lng, selPlace.approx) : null
+    const openAt = card || buildingCard ? picked : null
+    const isActive = (i: MapItem) => i.building
+      ? i.building.key === selectedBuilding || (!!sel?.buildingKey && i.building.key === sel.buildingKey)
+      : !!i.point && (i.point.at === openAt || i.point.at === selAt)
+    const view = map.getBounds().pad(0.25)
+    const seen = new Set<string>()
+    placeActionsRef.current.clear()
+    for (const c of clustersRef.current!.clusters) {
+      if (!view.contains([c.lat, c.lng])) continue
+      const one = c.items.length === 1 ? c.items[0] : null
+      const key = one?.building ? `b:${one.building.key}` : one?.point ? `p:${one.point.at}` : `c:${zoom}:${c.lat},${c.lng}`
+      seen.add(key)
+      const active = c.items.some(isActive)
+      let html: string, title: string, act: { click: () => void; over?: () => void; tab?: () => void }
+      if (one?.building) {
+        const b = one.building
+        html = buildingPinHtml(b.name, b.count, active, b.glyph ?? 'other', zoom >= LABEL_ZOOM)
+        title = `${b.name} — ${b.count} ${tr('available', 'căn còn trống')}`
+        // As the building pins always did: the tower's card and its list together; the open tower's pin closes both.
+        act = { click: () => {
+          closeCard(); setPicked(null)
+          if (buildingCardRef.current?.key === b.key) { onSelectBuildingRef.current?.(null); closeBuildingCardRef.current() }
+          else { onSelectBuildingRef.current?.(b.key); openBuildingCardRef.current(b) }
+        } }
+      } else if (one?.point) {
+        const p = one.point
+        const label = pinLabel({ price: p.min ?? 0, currency: p.cur ?? '₫', listingType: p.job ? 'job' : 'sell' } as SerializedListingCard, locale, displayCurrency, displayRate, { free: zeroFree, job: zeroJob })
+        if (p.id) {
+          const id = p.id
+          html = pinHtml(label, active, p.glyph)
+          title = `${glyphName[p.glyph]} — ${label}`
+          act = {
+            click: () => { if (!isHoverable() && cardIdRef.current === id && openCardObjRef.current) onOpenListing(openCardObjRef.current); else void openPoint(p, true) },
+            over: () => {
+              if (cardPinnedRef.current || buildingCardRef.current) return
+              // A cursor crossing the map is not asking: only a pin it rests on loads its card.
+              wantRef.current = p.at
+              setTimeout(() => { if (wantRef.current === p.at && !cardPinnedRef.current && !buildingCardRef.current) void openPoint(p, false) }, 120)
+            },
+            tab: () => window.open(`/listings/${id}`, '_blank', 'noopener'),
+          }
+        } else {
+          // Several listings on one point: what they start at, and how many.
+          html = p.min === null || p.approx ? clusterHtml(p.n, countFmt.format(p.n), active) : buildingPinHtml(`${label}+`, p.n, active, p.glyph, true)
+          title = `${countFmt.format(p.n)} ${listingsWord}`
+          act = { click: () => openPlace([p]) }
+        }
+      } else {
+        html = clusterHtml(c.n, countFmt.format(c.n), active)
+        title = `${countFmt.format(c.n)} ${listingsWord}`
+        act = { click: () => {
+          const box = L.latLngBounds(c.items.map((i) => [i.lat, i.lng]))
+          // Not past a street or two: deeper, the group is one address and its card says more than a rooftop.
+          const to = Math.min(map.getBoundsZoom(box, false, L.point(56, 56)), 16)
+          const places = c.items.flatMap((i) => i.point ?? [])
+          closeCard(); closeBuildingCardRef.current()
+          // A tower opens its own card, so a group with one in it is zoomed apart, never listed without the tower's units.
+          const towers = places.length < c.items.length
+          if (to > zoom || (towers && zoom < 19)) {
+            userTouchedRef.current = true
+            // The tap is the question "what is here?": the list and its count answer it as the map arrives.
+            // Not while the reader has picked a district, a city or "near me": a closer look must not undo their filter.
+            if (!namedArea && !(nearby && !nearby.wideKm)) map.once('moveend', () => searchHereRef.current())
+            map.setView(box.getCenter(), Math.max(to, zoom + 1))
+          }
+          else if (places.length) openPlace(places)
+        } }
+      }
+      if (c.beside) html = `<div style="position:absolute;top:30px;">${html}</div>`
+      placeActionsRef.current.set(key, act)
+      const had = placeMarkersRef.current.get(key)
+      if (!had) {
+        const marker = L.marker([c.lat, c.lng], { icon: L.divIcon({ html, className: 'eno-pin', iconSize: [0, 0] }), riseOnHover: true, title }).addTo(map)
+        // The handlers read the latest action by key, so a redraw never has to rebuild the pin under a finger.
+        marker.on('click', (e: { originalEvent?: MouseEvent }) => {
+          const a = placeActionsRef.current.get(key)
+          if (e.originalEvent && isModifiedClick(e.originalEvent) && a?.tab) a.tab(); else a?.click()
+        })
+        marker.on('mouseover', () => { if (isHoverable()) { cancelClose(); placeActionsRef.current.get(key)?.over?.() } })
+        marker.on('mouseout', () => { if (isHoverable() && placeActionsRef.current.get(key)?.over && !cardPinnedRef.current) { wantRef.current = ''; scheduleClose() } })
+        marker.getElement()?.addEventListener('auxclick', (e: MouseEvent) => { const a = placeActionsRef.current.get(key); if (e.button === 1 && a?.tab) { e.preventDefault(); a.tab() } })
+        placeMarkersRef.current.set(key, { marker, html })
+        if (active) marker.setZIndexOffset(1000)
+      } else {
+        if (had.html !== html) { had.marker.setIcon(L.divIcon({ html, className: 'eno-pin', iconSize: [0, 0] })); had.html = html }
+        had.marker.options.title = title
+        const el = had.marker.getElement()
+        if (el && el.getAttribute('title') !== title) el.setAttribute('title', title)
+        had.marker.setZIndexOffset(active ? 1000 : 0)
+      }
+    }
+    placeMarkersRef.current.forEach(({ marker }, key) => { if (!seen.has(key)) { map.removeLayer(marker); placeMarkersRef.current.delete(key) } })
+  }
+  useEffect(() => { if (ready) drawRef.current() }, [ready, pointMode, items, selectedId, selectedBuilding, picked, card, buildingCard, locale, displayCurrency, displayRate, zeroFree, zeroJob, glyphNamesKey, listingsWord])
+  // New filters: a card of the old answer closes with it, and the view goes to where the new one is.
+  const placeFilters = (feedParams ?? '').replace(/(^|&)sort=[^&]*/, '')
+  const filtersRef = useRef(placeFilters)
+  useEffect(() => {
+    if (!pointMode || filtersRef.current === placeFilters) return
+    filtersRef.current = placeFilters
+    placedRef.current.clear(); cardsRef.current.clear(); wantRef.current = ''
+    closeCard(); if (buildingCardRef.current?.at) closeBuildingCard()
+  }, [placeFilters, pointMode])
+  const placeFitRef = useRef<string | null>(null)
+  const placeFitNearRef = useRef('')
+  useEffect(() => {
+    const map = mapInstanceRef.current
+    const nearKey = nearby ? `${nearby.lat},${nearby.lng},${nearby.radiusKm}` : ''
+    if (!ready || !map || !items || (placeFitRef.current === placeFilters && placeFitNearRef.current === nearKey)) return
+    placeFitNearRef.current = nearKey
+    const first = placeFitRef.current === null
+    placeFitRef.current = placeFilters
+    // A view somebody asked for stands: the listing or the tower being shown, or the area this map just searched.
+    if ((first && focusId) || selectedBuilding) return
+    if (nearby) {
+      placeFitNearRef.current = nearKey
+      if (ownAreaRef.current === `${nearby.lat},${nearby.lng},${nearby.radiusKm}`) return
+      ownAreaRef.current = ''
+      setMoved(false)
+      const b = radiusBoundingBox(nearby)
+      // An area searched on the map is as wide as that map was.
+      const w = nearby.wideKm ? radiusBoundingBox({ ...nearby, radiusKm: nearby.wideKm }) : b
+      userTouchedRef.current = false
+      map.fitBounds([[b.minLat, w.minLng], [b.maxLat, w.maxLng]], { padding: nearby.wideKm ? [0, 0] : [30, 30] })
+      return
+    }
+    // The view goes elsewhere: coming back to that area (Forward) has to bring the map back too.
+    ownAreaRef.current = ''
+    setMoved(false)
+    const named = namedArea
+    const sure = items.filter((i) => !i.point?.approx)
+    const box = named ? (() => { const of = sure.length ? sure : items; return of.length ? of.map((i) => [i.lat, i.lng]) : null })() : denseBounds(items)
+    if (!box) return
+    userTouchedRef.current = false
+    // Where only a city or a district is known, the streets around its centre say nothing: stay out where the area reads.
+    // The part of the map under the fold or the phone's bottom bar is not where a pin may land on opening.
+    const r = map.getContainer().getBoundingClientRect()
+    const under = Math.max(0, Math.min(r.height / 2, r.bottom - (window.innerHeight - (window.innerWidth < 768 ? 72 : 0))))
+    map.fitBounds(box, { paddingTopLeft: [36, 36], paddingBottomRight: [36, 36 + under], maxZoom: sure.length * 2 > items.length || items.some((i) => i.building) ? 15 : 11, animate: !first })
+  }, [ready, items, placeFilters, nearby])
+  // "My location": the map goes there and marks it. Asked only by the button, never on opening the map.
+  const meRef = useRef<any>(null)
+  const goHereRef = useRef(false)
+  useEffect(() => {
+    const map = mapInstanceRef.current
+    if (!ready || !map || !geoLoc) return
+    const L = (window as any).L
+    if (meRef.current) map.removeLayer(meRef.current)
+    meRef.current = L.circleMarker([geoLoc.lat, geoLoc.lng], { radius: 8, interactive: false, color: '#ffffff', weight: 3, fillColor: '#0060df', fillOpacity: 1 }).addTo(map)
+    if (goHereRef.current) { goHereRef.current = false; userTouchedRef.current = true; map.setView([geoLoc.lat, geoLoc.lng], Math.max(map.getZoom(), 14)); setMoved(true) }
+    return () => { if (meRef.current) { try { map.removeLayer(meRef.current) } catch { /* map gone */ } meRef.current = null } }
+  }, [geoLoc, ready])
+  /** The square this map would search now, or null when it shows more than a search can answer. */
+  const searchHere = (byButton = false) => {
+    const map = mapInstanceRef.current
+    if (!map || !onSearchArea) return
+    const b = map.getBounds(), c = map.getCenter()
+    const area = searchAreaOf({ lat: c.lat, lng: c.lng, halfHeightKm: map.distance([b.getNorth(), c.lng], [b.getSouth(), c.lng]) / 2000, halfWidthKm: map.distance([c.lat, b.getWest()], [c.lat, b.getEast()]) / 2000 })
+    if (!area) {
+      if (byButton) {
+        // Too wide to search: as close as a search can answer, then searched — one tap, not one per zoom step.
+        const half = Math.max(map.distance([b.getNorth(), c.lng], [b.getSouth(), c.lng]), map.distance([c.lat, b.getWest()], [c.lat, b.getEast()])) / 2000
+        userTouchedRef.current = true
+        map.once('moveend', () => searchHereRef.current())
+        map.setZoom(map.getZoom() + Math.max(1, Math.ceil(Math.log2(half / 24))))
+      }
+      // A tapped group too wide to search: the list goes back to the whole result set, never stays on the last area looked at.
+      else if (nearby?.wideKm) { ownAreaRef.current = ''; setMoved(true); placeFitNearRef.current = ''; flushSync(() => onSearchArea(null)) }
+      return
+    }
+    ownAreaRef.current = `${area.lat},${area.lng},${area.radiusKm}`
+    setMoved(false)
+    // ⚠️ AT ONCE: this also runs from Leaflet's `moveend`, where React would write the new view a moment after the explorer's
+    // "this is a step" mark is gone — and Back then left the site instead of the area (26 Dec 2026).
+    flushSync(() => onSearchArea(area))
+  }
+  searchHereRef.current = () => searchHere()
+
   // Draw / refresh markers when listings change.
   useEffect(() => {
     if (!ready || !mapInstanceRef.current) return
@@ -1004,6 +1323,8 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
       // changed on the redraw) — returning the stale `c` object would pin the
       // open card to outdated data.
       const fresh = c ? listings.find((l) => l.id === c.id) : null
+      // …except a card opened from a place: its listing need not be among the loaded rows. New filters close it (below).
+      if (!fresh && pointMode) return c
       if (!fresh) cardIdRef.current = null
       return fresh ?? null
     })
@@ -1033,7 +1354,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
      * feature exists to remove. There is nothing to see per unit on a map; the units are read in
      * the list beside it. So the pins stay per-building and the selected one is highlighted.
      */
-    const groupingOn = (buildings?.length ?? 0) > 0
+    const groupingOn = !pointMode && (buildings?.length ?? 0) > 0
     if (groupingOn) {
       buildings!.forEach((b) => {
         bounds.push([b.lat, b.lng])
@@ -1103,7 +1424,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
      * two in step by construction. Found in review.
      */
     const drawnKeys = new Set((buildings ?? []).map((b) => b.key))
-    const pinnedIndividually = groupingOn
+    const pinnedIndividually = pointMode ? [] : groupingOn
       ? listings.filter((l) => !l.buildingKey || !drawnKeys.has(l.buildingKey))
       : listings
     // ⚠️ With grouping on, a drilled-in tower contributes NO individual pins — its units are all at
@@ -1161,7 +1482,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
 
     // "Search near you" → draw / update the radius circle centred on the picked point
     // (listings are already narrowed to this radius upstream). Remove it when cleared.
-    if (nearby) {
+    if (nearby && !nearby.wideKm) {
       /**
        * ⛔ A RECTANGLE, NOT A CIRCLE, BECAUSE A RECTANGLE IS WHAT THE DATABASE FILTERS. The area
        * search is a lat/lng range pair (src/lib/geo-radius.ts) — an exact circle would have meant
@@ -1213,7 +1534,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
      * previously only "worked" by ordering; relying on that is how a refactor reintroduces it.
      * ⚠️ The key is still RECORDED, so clearing the selection does not then re-fit on stale state.
      */
-    if (fitKeyRef.current !== fitKey && selectedBuilding) {
+    if (pointMode) {
+      // The places own the view there (`points`, below).
+    } else if (fitKeyRef.current !== fitKey && selectedBuilding) {
       fitKeyRef.current = fitKey
       // No fit here, so nothing for a ward answer to refit to (the flyTo owns the view): the reader's place stands.
       fittedIdsRef.current = fitted
@@ -1235,7 +1558,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     // position → the '_leaflet_pos' crash. The ref check skips a map that's been torn down.
     const sizeT = setTimeout(() => { if (mapInstanceRef.current === map) map.invalidateSize() }, 80)
     return () => clearTimeout(sizeT)
-  }, [listings, ready, activeDistrict, areaKey, nearby, locale, buildings, selectedBuilding, wardAreas])
+  }, [listings, ready, activeDistrict, areaKey, nearby, locale, buildings, selectedBuilding, wardAreas, pointMode])
 
   // A theme flip swaps the basemap's URL in place — no new map, no lost viewport. A no-op for every
   // host that did not opt in (`tileStyle` is then always light_all).
@@ -1281,9 +1604,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
    * actual list that omits the key closes it.
    */
   useEffect(() => {
-    if (!buildingCard || !buildings) return
+    if (!buildingCard || !buildings || buildingCard.at) return
     if (!buildings.some((b) => b.key === buildingCard.key)) closeBuildingCard()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [buildings, buildingCard])
 
   /**
@@ -1491,7 +1814,10 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     const { lat, lng } = coordsOf(l)
     // A view the reader asked for: a late ward answer must not refit it away (Opus gate 2026-12-10).
     userTouchedRef.current = true
-    mapInstanceRef.current.flyTo([lat, lng], 15, { duration: 0.6 })
+    const map = mapInstanceRef.current
+    // The listing they asked to see on the map opens its card once the map is there, on the browse map (`points`).
+    if (pointMode) map.once('moveend', () => { if (mapInstanceRef.current === map) { cardPinnedRef.current = true; openCard(l, true, false) } })
+    map.flyTo([lat, lng], 15, { duration: 0.6 })
   }, [focusId, ready])
 
   /**
@@ -1609,6 +1935,31 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           opened themselves does not undo that. */}
       {ready && <MapCredit className="bottom-1 left-2" />}
 
+      {ready && onSearchArea && !card && !buildingCard && (
+        <IconButton
+          size="md"
+          onClick={() => { goHereRef.current = true; requestLoc() }}
+          aria-label={tr('My location', 'Vị trí của tôi')}
+          aria-busy={locState === 'loading' || undefined}
+          disabled={locState === 'loading'}
+          className="absolute bottom-24 right-2.5 z-[1040] bg-popover text-foreground shadow-pop"
+        >
+          <LocateFixed className="size-5" />
+        </IconButton>
+      )}
+
+      {ready && onSearchArea && moved && !selectedBuilding && !card && !buildingCard && (
+        <Button
+          variant="bare"
+          size="none"
+          data-map-search-area=""
+          onClick={() => searchHere(true)}
+          className="absolute left-1/2 top-3 z-[1050] h-10 -translate-x-1/2 rounded-full bg-popover px-4 text-sm font-semibold text-foreground shadow-pop"
+        >
+          {tr('Search this area', 'Tìm khu vực này')}
+        </Button>
+      )}
+
       {/* Airbnb-style info card — pops ON TOP of the tapped pin, magnifying out of it */}
       {/**
         * ⚠️ RENDERED BEFORE THE LISTING CARD so the listing card wins on z-order if both are ever
@@ -1693,10 +2044,28 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
                * snapshot only while that list is still in flight.
                */
               building={buildings?.find((b) => b.key === buildingCard.key) ?? buildingCard}
+              // A tapped place: its own listings, and no building to name.
+              unitsUrl={buildingCard.at ? placeUrl(buildingCard.at) : undefined}
+              approx={buildingCard.approx}
               width={Math.min(360, (mapRef.current?.clientWidth ?? 360) - 24)}
               feedParams={feedParams}
               onOpenListing={(l) => { closeBuildingCard(); activateCard(l) }}
-              onSeeAll={(id) => { closeBuildingCard(); if (id) onPinOpen?.(id) }}
+              onSeeAll={buildingCard.at
+                // Everything on this place and up to 200 m around it, exact or an area's centre, in the list (map-area.ts); the map stays.
+                ? (onSearchArea && buildingCard.count > 12 ? () => {
+                  const at = buildingCard.at!.flatMap((a) => parseAt(a) ?? [])
+                  const [n, so, e, w] = [Math.max(...at.map((p) => p.lat)), Math.min(...at.map((p) => p.lat)), Math.max(...at.map((p) => p.lng)), Math.min(...at.map((p) => p.lng))]
+                  const c = { lat: (n + so) / 2, lng: (e + w) / 2 }
+                  // The places' own box and 50 m around it, never under the search's 200 m.
+                  const area = searchAreaOf({ ...c, halfHeightKm: haversineKm(c, { ...c, lat: n }) + 0.05, halfWidthKm: haversineKm(c, { ...c, lng: e }) + 0.05 })
+                  if (!area) return
+                  closeBuildingCard()
+                  ownAreaRef.current = `${area.lat},${area.lng},${area.radiusKm}`
+                  onSearchArea(area)
+                  // On a phone the list is under the map.
+                  if (!listIsBeside() && mapRef.current) window.scrollBy({ top: mapRef.current.getBoundingClientRect().bottom - 140, behavior: scrollBehavior() })
+                } : undefined)
+                : (id) => { closeBuildingCard(); if (id) onPinOpen?.(id) }}
             />
           </div>
         </div>
@@ -1736,7 +2105,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
                     </span>
                     <span className="min-w-0 flex-1">
                       {/* Same order as <ListingCard>: price → one-line title (owner, 2026-09-13). */}
-                      <Price native price={card.price} currency={card.currency} priceUnit={card.priceUnit} listingType={card.listingType} linked={card.isPartnerBooking} className="block text-sm leading-tight" />
+                      <Price native compact compactAbove={cardCompactAbove(card)} shortUnit price={card.price} currency={card.currency} priceUnit={card.priceUnit} listingType={card.listingType} linked={card.isPartnerBooking} className="block text-sm leading-tight" />
                       <span className="block truncate text-xs text-foreground"><LocalizedText text={card.title} vi={card.titleVi} i18n={card.titleI18n} fresh={mayHaveSavedRow(card.postedAt, card.sellerId)} /></span>
                       <span className="mt-0.5 block"><MapTravel to={coordsOf(card)} userLoc={userLoc} state={locState} onRequest={requestLoc} compact /></span>
                     </span>
@@ -1796,7 +2165,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
                         chip closing the location line (owner, 2026-09-13). The price is the STORED đồng
                         amount, as on the cards and the pin — see pinLabel. */}
                     <div className="flex flex-col gap-0.5 p-3 pb-1.5">
-                      <Price native price={card.price} currency={card.currency} priceUnit={card.priceUnit} listingType={card.listingType} linked={card.isPartnerBooking} className="text-lg leading-tight" />
+                      <Price native compact compactAbove={cardCompactAbove(card)} shortUnit price={card.price} currency={card.currency} priceUnit={card.priceUnit} listingType={card.listingType} linked={card.isPartnerBooking} className="text-lg leading-tight" />
                       <p className="truncate text-sm leading-snug text-foreground"><LocalizedText text={card.title} vi={card.titleVi} i18n={card.titleI18n} fresh={mayHaveSavedRow(card.postedAt, card.sellerId)} /></p>
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <span className="min-w-0 flex-1 truncate"><PopupPlace district={card.district} location={card.location} /></span>

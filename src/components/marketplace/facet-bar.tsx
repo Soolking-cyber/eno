@@ -17,7 +17,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
 import { useIsPhone } from '@/hooks/use-is-phone'
 import { useBackToClose } from '@/lib/back-to-close'
-import { scrollBehavior } from '@/lib/reduced-motion'
 import { useLanguage } from '@/context/language-context'
 import { CONDITION_FACET, facetsFor, typesFor, LISTING_TYPES, type ListingType, type FacetDef } from '@/lib/taxonomy'
 import { ANYWHERE, ONLINE, isHanoiDistrict, isHcmcDistrict, isHub, provinceCodeOfKey } from '@/lib/teachers/places'
@@ -208,8 +207,6 @@ function ChipCount({ n, selected }: { n: number | null; selected: boolean }) {
 }
 
 export type FacetBarProps = {
-  /** Bump to open the advanced filter panel; see the note on the destructured prop in FacetBar. */
-  openFilterSignal?: number
   activeCategory: string
   activeSubcategory: string // drives subcategory-specific facets (e.g. cc vs L engine)
   province: Geo | null
@@ -295,16 +292,6 @@ const GOODS_FACET_ORDER = ['price', 'condition', 'listingType', 'area']
 // from the canonical taxonomy (src/lib/taxonomy.ts). Only the facets relevant to
 // the active category show.
 export function FacetBar({
-  /**
-   * ⛔ AN OPEN SIGNAL, NOT AN OPEN BOOLEAN. The map's "narrow it down" prompt has to be able to open
-   * this panel, but it must not OWN whether it is open — the reader closing it has to stick, and a
-   * controlled boolean from a parent that never hears about the close would reopen it on the next
-   * render. A monotonically increasing counter says "open it now" once per bump and leaves the state
-   * here, where the trigger and the Escape key already live.
-   * ⚠️ Its previous target, `ExplorerFiltersDrawer`, was deleted upstream when filtering moved into
-   * this bar and the Area panel; this is the surviving surface that holds the same facets.
-   */
-  openFilterSignal,
   activeCategory,
   activeSubcategory,
   province,
@@ -368,6 +355,8 @@ export function FacetBar({
   // ⚠️ THE DISTRICT OUTRANKS THE PROVINCE: with HCMC applied as well, "Quận 7" says what narrows.
   const areaLabel = ward
     ? atPlace(lang === 'vi' ? ward.name : ward.nameEn)
+    : nearby?.wideKm
+    ? tr('Map area', 'Khu vực trên bản đồ')
     : nearby
     ? fillTemplate(tr('Within {radiusKm} km', 'Trong {radiusKm} km'), 'Within {radiusKm} km', { radiusKm: String(nearby.radiusKm) })
     : districtPicked
@@ -617,33 +606,6 @@ export function FacetBar({
   })
   const hasAdvanced = shownAdvFacets.length > 0
 
-  /**
-   * ⛔ THE ADVANCED PANEL DOES NOT ALWAYS EXIST, AND THAT IS THE WHOLE DIFFICULTY. `facetsFor()`
-   * returns nothing for "all categories", so `hasAdvanced` is false on the DEFAULT map — which is
-   * exactly the surface where a ">100 results" prompt fires. Setting `advOpen` there opened a
-   * Popover with no trigger and no content: the button appeared to do nothing, which is how it
-   * tested (verified on the built app before this).
-   * So: open the panel when there IS one, and otherwise bring this bar's own controls — Price, Area,
-   * Condition, which exist on every surface — into view and put focus on the first, which is a real
-   * outcome rather than a no-op. Done from inside FacetBar because this is its DOM; reaching into it
-   * from the explorer would be the fragile version.
-   */
-  const barRef = useRef<HTMLDivElement | null>(null)
-  const lastOpenSignal = useRef(openFilterSignal ?? 0)
-  useEffect(() => {
-    const next = openFilterSignal ?? 0
-    if (next === lastOpenSignal.current || next <= 0) return
-    lastOpenSignal.current = next
-    if (hasAdvanced) { setAdvOpen(true); return }
-    const el = barRef.current
-    if (!el) return
-    // ⚠️ `scrollBehavior()`, NOT a literal 'smooth' — design-lint caught this: an explicit behavior
-    // in the options bag outranks `scroll-behavior: auto !important` in globals.css, so the
-    // reduced-motion kill switch would read as if it worked and do nothing.
-    el.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() })
-    // The first facet trigger — focus makes the hand-off visible without forcing a panel open.
-    el.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus()
-  }, [openFilterSignal, hasAdvanced])
   // A multi facet counts each pick — the badge says how many filters the panel can clear, and "No landlord + Car
   // access" is two (each its own active chip in the explorer's row).
   const activeAdvCount =
@@ -973,7 +935,7 @@ export function FacetBar({
   )
 
   return (
-    <div className="relative" ref={barRef}>
+    <div className="relative">
       {/* Mobile: one horizontally-swipable line (bleeds to screen edges); desktop: wraps. */}
       {/* ⚠️ `overscroll-x-contain` — see the note in listing-gallery.tsx: without it a flick at
           either end of this strip chains to an ancestor, or to the iOS swipe-back gesture. It only
@@ -1029,7 +991,8 @@ export function FacetBar({
             }
             setDistrict(slug)
           } : undefined}
-          nearby={nearby}
+          // An area searched on the map is nobody's location: the panel opens with nothing picked.
+          nearby={nearby?.wideKm ? null : nearby ?? null}
           onApply={({ province: p, ward: w, nearby: applied }) => {
             onCommit?.()
             // Browsing teachers (no "near me" — `hideLocate` above) a radius carried in from another browse is DROPPED by the

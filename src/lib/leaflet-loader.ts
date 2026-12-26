@@ -36,3 +36,11 @@ export function loadLeaflet(cb: () => void, onError?: () => void) {
   s.onerror = () => { s.remove(); onError?.() }
   document.head.appendChild(s)
 }
+
+/** Starts the map library's download beside the map's own code instead of after it (the browse map: one round trip less to the first pin). */
+export function warmLeaflet() {
+  if (typeof document === 'undefined' || (window as unknown as { L?: unknown }).L || document.getElementById('leaflet-js') || document.getElementById('leaflet-warm')) return
+  const l = document.createElement('link')
+  l.id = 'leaflet-warm'; l.rel = 'preload'; l.as = 'script'; l.href = LEAFLET_JS
+  document.head.appendChild(l)
+}

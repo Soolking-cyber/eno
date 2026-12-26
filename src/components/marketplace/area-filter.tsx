@@ -21,7 +21,8 @@ import { offeredKeys, railDimension } from './count-chip'
 import type { DimensionCounts } from '@/lib/facet-counts'
 import { PANEL_SCRIM_Z, PANEL_Z } from './dropdown-layers'
 
-export type Nearby = { lat: number; lng: number; radiusKm: number }
+/** `wideKm`: an area searched from the browse map, not "near me": half its width, `radiusKm` half its height (map-points.ts searchAreaOf). */
+export type Nearby = { lat: number; lng: number; radiusKm: number; wideKm?: number }
 export type Geo = { code: string; name: string; nameEn: string }
 /** The District field's "All districts" row (`withDistrict`). */
 const ALL_DISTRICTS = '*'

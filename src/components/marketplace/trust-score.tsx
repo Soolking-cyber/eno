@@ -23,7 +23,7 @@ type Props = {
   // only — never inside another link/card, nested anchors are invalid HTML).
   href?: string
   className?: string
-  /** `mini` only: the word before the number ("Trust 75"), where the chip stands beside one seller's name — a bare number there
+  /** `mini` only: the word before the number and the tier after it ("Trust 75 · Building": a number alone has no scale), where the chip stands beside one seller's name — a bare number there
    *  read as unexplained to every blind judge (25 Dec 2026). A card's chip keeps the number alone. */
   named?: boolean
 }
@@ -138,7 +138,7 @@ export function TrustScore({ score, size = 'sm', showLabel = false, named = fals
             Painted with `fill`, not `stroke` — Solar's Outline weight is a filled ring, which
             holds its exact weight at 11px where a stroked path would thin out. */}
         <ShieldVerifiedGlyph size={11} className="shrink-0" />
-        {named ? <span className="whitespace-nowrap">{tr('Trust', 'Uy tín')} {n}</span> : n}
+        {named ? <span className="whitespace-nowrap">{tr('Trust', 'Uy tín')} {n} · {tr(label, labelVi)}</span> : n}
       </span>
     )
     return href ? wrap(chip, true) : <Tooltip content={hint} side="top">{chip}</Tooltip>

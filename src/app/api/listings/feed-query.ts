@@ -25,6 +25,7 @@ import { IDS_FAST_PATH_MAX, SAVED_KEEPABLE_STATUSES } from '@/lib/listing-ids'
 import { searchDistrictScopeForSlug } from '@/lib/district-slug'
 import { hasPlainTextFallback, inferDistrictFromQuery, strippedUnderExplicitDistrict, type DistrictInference } from '@/lib/district-query'
 import { parseRadiusParams, radiusWhere } from '@/lib/geo-radius'
+import { mapAreaWhere, mapAreaWidth } from '@/lib/map-area'
 import { conditionWhere } from '@/lib/listing-condition'
 import { splitConditionWords, splitIntentWords, type IntentType } from '@/lib/search-synonyms'
 import { provinceWhere, wardWhere } from '@/lib/province-match'
@@ -482,7 +483,9 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
    * draws that same box rather than a circle it does not actually apply.
    */
   const radius = parseRadiusParams(searchParams)
-  if (radius) andFilters.push(radiusWhere(radius))
+  // The area searched from the browse map counts what that map draws there (src/lib/map-area.ts).
+  const wideKm = mapAreaWidth(searchParams)
+  if (radius) andFilters.push(wideKm ? await mapAreaWhere(radius, wideKm) : radiusWhere(radius))
 
   /**
    * BUILDING (project) narrowing — the map's "show me this tower's units" filter.

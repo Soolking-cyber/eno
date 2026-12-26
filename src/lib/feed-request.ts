@@ -21,7 +21,7 @@ export type FeedFilters = {
   /** Names, as the feed matches them (Geo.nameEn), never codes. */
   province: string | null
   ward: string | null
-  nearby: { lat: number; lng: number; radiusKm: number } | null
+  nearby: { lat: number; lng: number; radiusKm: number; wideKm?: number } | null
   condition: string
   goodPrice: boolean
   listingType: string
@@ -64,6 +64,8 @@ export function feedFilterParams(f: FeedFilters): URLSearchParams {
     params.set('lat', String(f.nearby.lat))
     params.set('lng', String(f.nearby.lng))
     params.set('radiusKm', String(f.nearby.radiusKm))
+    // Searched from the map: what the map draws there, exact point or not (src/lib/map-area.ts MAP_AREA_PARAM).
+    if (f.nearby.wideKm) params.set('mapArea', String(f.nearby.wideKm))
   }
   if (f.condition !== 'all') params.set('condition', f.condition)
   if (f.goodPrice) params.set('deal', 'good')
@@ -84,6 +86,15 @@ export function feedFilterParams(f: FeedFilters): URLSearchParams {
 /** Rows in one page of results: the request's, the server render's and the skeleton's (listings-explorer.tsx) one number. */
 export const FIRST_PAGE_SIZE = 12
 
+/**
+ * One tower's units. ⚠️ An area searched on the map (`mapArea`) steps aside: the map keeps every tower's pin, so the tapped one may
+ * stand outside it, and tower AND area is an empty list under a card that says 12. It returns when the tower closes.
+ */
+export function towerParams(params: URLSearchParams, building: string): void {
+  if (params.has('mapArea')) for (const k of ['lat', 'lng', 'radiusKm', 'mapArea']) params.delete(k)
+  params.set('building', building)
+}
+
 /** One page of that feed: the filters plus what only a page request carries. */
 export function feedPageParams(filters: string | URLSearchParams, page: { page: number; size: number; lang: string; hiddenShops?: string; spell?: boolean; adPreview?: boolean; building?: string | null }): URLSearchParams {
   const params = new URLSearchParams(filters)
@@ -102,6 +113,6 @@ export function feedPageParams(filters: string | URLSearchParams, page: { page: 
   // The creative ads' private test (src/lib/ads/creative-gate.ts).
   if (page.adPreview) params.set('adpreview', '1')
   // Drill-in to one BUILDING, applied by the same builder /api/listings/buildings counts with, so the pin and its list agree.
-  if (page.building) params.set('building', page.building)
+  if (page.building) towerParams(params, page.building)
   return params
 }

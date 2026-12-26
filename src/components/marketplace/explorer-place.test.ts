@@ -166,8 +166,8 @@ describe('listings-explorer.tsx wiring', () => {
   it('every other place-picking and word-committing path follows the same rules', () => {
     const visual = between('const applyVisualSearch = useCallback', '}, [saveSearchToHistory, applyResolved])')
     expect(visual).toContain('clearPlaceForTypedDistrict(q, {')
-    // the header's area event, the pending area stash and the recent-location chips
-    expect(src.match(/replaceDistrictRef\.current\('all'\)/g)).toHaveLength(3)
+    // the header's area event, the pending area stash, the recent-location chips and the map's "Search this area"
+    expect(src.match(/replaceDistrictRef\.current\('all'\)/g)).toHaveLength(4)
     // The URL's words under an explicit district: read once, by the shared URL reader that both
     // `applyParams` and a client-side mount's seed go through (src/lib/explorer-url.ts, E-BACK).
     expect(between('const applyParams = useCallback', '}, [])')).toContain('setQuery(u.query)')

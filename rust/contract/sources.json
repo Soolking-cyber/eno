@@ -15,12 +15,13 @@
  "/api/geo/ward-areas": {
   "rust": "rust/crates/eno-geo/src/ward_areas.rs",
   "files": {
-   "src/app/api/geo/ward-areas/route.ts": "c3ff2581b9ef2af3",
+   "src/app/api/geo/ward-areas/route.ts": "4236e689663097f7",
    "src/lib/district-canonical.ts": "1df8585b2859f160",
    "src/lib/geo-boundary.ts": "a3fdb5585f79dad8",
    "src/lib/geo.ts": "75f53602c233ae8d",
    "src/lib/slug.ts": "73ea8b5b9fca8925",
-   "src/lib/vn-ward-pairs.ts": "9f739553a610d365"
+   "src/lib/vn-ward-pairs.ts": "9f739553a610d365",
+   "src/lib/ward-areas.ts": "0b283fbe3127af12"
   }
  },
  "/api/geo/boundary": {

@@ -68,7 +68,10 @@ import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATT
 import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
 import { showsRentalBands } from '@/lib/rental-price-bands'
 import { RentalPriceToggles } from './rental-price-chips'
-import { FIRST_PAGE_SIZE, feedFilterParams, feedPageParams } from '@/lib/feed-request'
+import { FIRST_PAGE_SIZE, feedFilterParams, feedPageParams, towerParams } from '@/lib/feed-request'
+import { HIDDEN_SELLERS_PARAM } from '@/lib/hidden-sellers'
+import { warmLeaflet } from '@/lib/leaflet-loader'
+import type { MapPoint } from '@/lib/map-points'
 import type { ServerFeed } from '@/lib/browse-document'
 import { publicPathname } from '@/lib/lang-variant'
 import { localizedHref } from '@/lib/lang-pinned'
@@ -273,7 +276,7 @@ function areaForLocation(u: { province: string; ward: string }, state: unknown):
 }
 
 const sameNearby = (a: Nearby | null, b: Nearby | null) =>
-  a === b || (!!a && !!b && a.lat === b.lat && a.lng === b.lng && a.radiusKm === b.radiusKm)
+  a === b || (!!a && !!b && a.lat === b.lat && a.lng === b.lng && a.radiusKm === b.radiusKm && a.wideKm === b.wideKm)
 
 /**
  * WRITE THE EXPLORER'S URL INTO HISTORY — the one place the explorer touches it (UX3 NAV-1).
@@ -324,7 +327,7 @@ function writeExplorerEntry(url: string, area: AreaState, commit: boolean): void
  * picked under). '' when the URL says it all. Written as the entry's `VIEW_KEY`.
  */
 function areaStamp(a: AreaState): string {
-  return a.nearby ? JSON.stringify([a.nearby.lat, a.nearby.lng, a.nearby.radiusKm, a.province?.code ?? null, a.ward?.code ?? null]) : ''
+  return a.nearby ? JSON.stringify([a.nearby.lat, a.nearby.lng, a.nearby.radiusKm, a.nearby.wideKm ?? null, a.province?.code ?? null, a.ward?.code ?? null]) : ''
 }
 
 function releaseFeedEntry() {
@@ -555,7 +558,7 @@ const JobCardRow = dynamic(() => jobCardModule.loader().then((m) => m.JobCardRow
   loading: () => <JobCardRowSkeleton />,
 })
 
-const ListingsMap = dynamic(() => import('./listings-map').then((m) => m.ListingsMap), {
+const ListingsMap = dynamic(() => { warmLeaflet(); return import('./listings-map').then((m) => m.ListingsMap) }, {
   ssr: false,
   // ⚠️ NO `animate-pulse`, and ink-4 rather than text-body — this is the same placeholder
   // listing-detail-map.tsx documents at length, and the fix there was never back-ported here.
@@ -2771,7 +2774,7 @@ export function ListingsExplorer({
        * listings-explorer.back-nav-filter.test.tsx). Same class as `line` above. The prefetch
        * key below carries the same value — both keys or neither.
        */
-      near: nearby ? [nearby.lat, nearby.lng, nearby.radiusKm] : 0,
+      near: nearby ? [nearby.lat, nearby.lng, nearby.radiusKm, nearby.wideKm ?? 0] : 0,
       condition: conditionFilter,
       deal: goodPriceOnly ? 'good' : 'all',
       type: listingType,
@@ -3041,13 +3044,24 @@ export function ListingsExplorer({
    * other pins must stay on the map at their real sizes, or drilling in would erase the map.
    * ⚠️ Map view only — this is a second query per filter change and every other view ignores it.
    */
-  const { data: buildingsData } = useQuery({
-    queryKey: ['listing-buildings', baseParamsString],
+  // The map keeps the whole result set while the list follows the area searched on it. "Near me" is a filter like any other, and stays.
+  const buildingParams = useMemo(() => {
+    const q = new URLSearchParams(baseParamsString)
+    if (q.has('mapArea')) for (const k of ['lat', 'lng', 'radiusKm', 'mapArea']) q.delete(k)
+    // The word the list was answered for ("iphnoe" → "iphone"), or the map is empty beside a full list.
+    if (correctedQuery) q.set('q', correctedQuery)
+    // A blocked shop's units are in no tower's count either.
+    if (hiddenShops) q.set(HIDDEN_SELLERS_PARAM, hiddenShops)
+    return q.toString()
+  }, [baseParamsString, correctedQuery, hiddenShops])
+  const { data: buildingsData, isError: buildingsFailed } = useQuery({
+    queryKey: ['listing-buildings', buildingParams],
     enabled: viewMode === 'map',
     staleTime: 60_000,
+    retry: 1,
     queryFn: async () => {
-      const res = await fetch(`/api/listings/buildings?${baseParamsString}`)
-      if (!res.ok) return { buildings: [] as BuildingPin[] }
+      const res = await fetch(`/api/listings/buildings?${buildingParams}`)
+      if (!res.ok) throw new Error(`buildings ${res.status}`)
       return (await res.json()) as { buildings: BuildingPin[] }
     },
   })
@@ -3215,24 +3229,6 @@ export function ListingsExplorer({
     () => (districtShapesData?.boundaries ?? []).filter((d) => d.slug !== activeDistrict),
     [districtShapesData, activeDistrict],
   )
-  /**
-   * ⛔ "ASK TO NARROW IT DOWN" ON THE MOBILE MAP — owner, 2026-09-24: "if there are more than 100
-   * available options ask to narrow it down with price range popup and filter popup like 2bd 3bd etc".
-   *
-   * ⚠️ IT OPENS THE FILTER PANEL THAT ALREADY EXISTS rather than adding popups. <FacetBar>'s advanced
-   * panel already carries price, rooms and the rest of the category's facets, so building a second
-   * price popover beside it would be the hand-rolled duplicate CLAUDE.md's Base-UI policy exists to
-   * prevent. (It used to open the old mobile filters drawer; that component was deleted upstream
-   * when filtering moved into this bar and the Area panel — do not name it here, a wiring test
-   * asserts no dead reference to it survives anywhere in this file, comments included.)
-   *
-   * ⛔ ROOMS IS OFFERED ONLY WHEN IT EXISTS, AND THAT IS NOT A DETAIL. `facetsFor()` returns a facet
-   * carrying `subcats` ONLY when a matching subcategory is active, so on "all categories" it returns
-   * NOTHING — a "2BR / 3BR" button on the default map would open a drawer with no such control in it.
-   * The label is read from the taxonomy too, because `bedrooms` is defined TWICE (under `rentals` and
-   * under `property`) with different option sets.
-   */
-
   const handleSelectDistrict = useCallback((slug: string) => {
     // Through the Area panel's replace rule (pickDistrictFromArea): a district typed into the box
     // leaves it, so the map pick is the one district applied.
@@ -3252,6 +3248,50 @@ export function ListingsExplorer({
   }, [pickDistrictFromArea])
 
   const buildingPins = useMemo(() => buildingsData?.buildings ?? [], [buildingsData])
+  /**
+   * EVERY PLACE THE RESULT SET STANDS ON (/api/listings/map, 2026-12-26). The map used to pin only the rows this list had
+   * loaded, 12 of 5,502 rentals, and fitted itself to them: the live map opened on China, Laos and one pin. The places come once
+   * per filter set and the map groups them itself, so panning and zooming ask nothing. The order changes no place, so the sort
+   * is not in the question. (Many results no longer need the phone's "Too many places to see clearly" prompt, owner 2026-09-24:
+   * nothing overlaps now, and the filters stand in the row above the map.)
+   * `null` while it loads, `undefined` once it failed: the map then pins the loaded rows, as before.
+   */
+  const placeParams = useMemo(() => {
+    const q = new URLSearchParams(buildingParams)
+    q.delete('sort')
+    // The towers' pins could not be read: their units stand on the map themselves instead of nowhere.
+    if (buildingsFailed && !buildingsData) q.set('towers', '0')
+    return q.toString()
+  }, [buildingParams, buildingsFailed, buildingsData])
+  const { data: placesData, isError: placesFailed } = useQuery({
+    queryKey: ['listing-places', placeParams],
+    enabled: viewMode === 'map',
+    staleTime: 60_000,
+    retry: 1,
+    queryFn: async () => {
+      const res = await fetch(`/api/listings/map?${placeParams}`)
+      if (!res.ok) throw new Error(`places ${res.status}`)
+      return (await res.json()) as { points: MapPoint[] }
+    },
+  })
+  // Both answers at once: a rental map without its buildings would open on the wrong part of town.
+  // A refresh that fails keeps the places it has; only a first answer that never came gives way to the loaded rows.
+  const mapPlaces = placesData ? (buildingsData || buildingsFailed ? placesData.points : null) : placesFailed ? undefined : null
+  /** "Search this area" on the map: the list and the count follow what the map shows, as one step Back undoes. Kept in the history
+   *  entry (historyArea), as "near me" is, so a reload keeps it; an area is in no address, so none is shared. */
+  const drawnRef = useRef(false)
+  drawnRef.current = !!nearby?.wideKm
+  const searchMapArea = useCallback((area: Nearby | null) => {
+    // One step Back for the whole look around: from area to area the entry is rewritten, not added to.
+    if (!drawnRef.current) commitView()
+    setActiveProvince(null)
+    setActiveWard(null)
+    setSelectedBuilding(null)
+    replaceDistrictRef.current('all')
+    setNearby(area)
+    setPage(1)
+    setAutoLoadCeiling(AUTO_LOAD_CAP)
+  }, [])
   const activeBuilding = useMemo(
     () => (selectedBuilding ? buildingPins.find((b) => b.key === selectedBuilding) ?? null : null),
     [selectedBuilding, buildingPins],
@@ -3367,7 +3407,7 @@ export function ListingsExplorer({
    */
   const histogramQuery = useMemo(() => {
     const p = new URLSearchParams(baseParamsString)
-    if (selectedBuilding) p.set('building', selectedBuilding)
+    if (selectedBuilding) towerParams(p, selectedBuilding)
     if (correctedQuery) p.set('q', correctedQuery)
     return histogramQueryFrom(p)
   }, [baseParamsString, selectedBuilding, correctedQuery])
@@ -3403,40 +3443,6 @@ export function ListingsExplorer({
     feedSigForCap.current = feedSig
     setAutoLoadCeiling(AUTO_LOAD_CAP)
   }, [feedSig])
-
-  const NARROW_PROMPT_MIN = 100
-  /**
-   * ⚠️ THE DISMISSAL IS KEYED TO THE FEED, NOT TO THE SESSION (reviewers, twice). Plain `useState`
-   * made one "Dismiss" silence the prompt for the rest of the visit — change category, clear the
-   * filters, pan somewhere denser, and it never came back, so the owner's "ask to narrow it down"
-   * simply stopped working. Storing the feed signature that was dismissed means a NEW search asks
-   * again while the one you waved away stays quiet.
-   */
-  const [dismissedForSig, setDismissedForSig] = useState<string | null>(null)
-  /**
-   * ⛔ THE PROMPT'S BUTTON LOST ITS TARGET IN A REBASE, AND IT WAS A DELETED COMPONENT. It opened
-   * the old mobile filters drawer, which upstream removed when filtering moved into <FacetBar> and
-   * the Area panel — that file no longer exists. Only `tsc` caught it: the 3-way merge applied
-   * cleanly and nothing complained until the type-check ran after the rebase.
-   * The surviving surface with the same facets is FacetBar's own filter panel, so the prompt bumps
-   * a counter it watches. A counter, not a boolean, so the reader closing the panel sticks.
-   */
-  const [openFilterSignal, setOpenFilterSignal] = useState(0)
-  const roomsFacet = useMemo(
-    () => facetsFor(activeCategory, activeSubcategory === 'all' ? null : activeSubcategory)
-      .find((f) => f.key === 'bedrooms'),
-    [activeCategory, activeSubcategory],
-  )
-  /**
-   * ⚠️ `nearby` COUNTS WHAT IS ON SCREEN, NOT `totalCount` — the same split the result line makes.
-   * A radius search is one broad fetch narrowed client-side, so `totalCount` is the unnarrowed city
-   * and would show the prompt over a handful of pins.
-   */
-  const narrowPromptCount = nearby ? shownListings.length : totalCount
-  const showNarrowPrompt = viewMode === 'map'
-    && dismissedForSig !== feedSig
-    && narrowPromptCount > NARROW_PROMPT_MIN
-
 
   // Rehydrate the feed after a back-nav from a listing: restore the accumulated rows,
   // page depth and scroll position (Baymard: dumping the buyer at the top of a reset
@@ -3857,7 +3863,9 @@ export function ListingsExplorer({
    * one render BEFORE its cards — "3 listings" over the previous feed's cards, for a frame. Deferring the
    * count with the same hook puts both in the same deferred render.
    */
-  const liveTotal = nearby ? shownListings.length : totalCount
+  // ⛔ AN AREA'S COUNT IS THE SERVER'S TOTAL TOO. It was the number of LOADED rows from when the circle was cut in the browser, so a
+  // searched area holding 1,305 rentals read "12 listings" (26 Dec 2026).
+  const liveTotal = totalCount
   const deferredTotal = useDeferredValue(liveTotal)
   // ⚠️ THE COUNT FOLLOWS WHATEVER THE GRID DRAWS, INCLUDING ITS BYPASSES: the grid reads the rows
   // directly while a back-nav restore aligns and when rows arrive over an empty grid (`gridListings`),
@@ -3904,8 +3912,7 @@ export function ListingsExplorer({
   }, [page, totalCount, feedKey, fetchFeedPage, queryClient])
 
   // Infinite feed (FB-style): an off-screen sentinel below the list bumps the page
-  // as it nears the viewport. Disabled for "near you" (single broad client-filtered
-  // fetch) — there's nothing more to page through.
+  // as it nears the viewport.
   // ⚠️ UNDIRECTED BROWSE IS NOT AN INFINITE FEED, AND THE MERGE DID NOT CHANGE THAT. The
   // results grid is now on screen from the first paint, which makes it tempting to read
   // "results are always shown" as "the home page is now an endless scroll". It is not: while
@@ -4726,8 +4733,8 @@ export function ListingsExplorer({
     }
     if (showDiscovery || failedWithoutAnswer) { handBack(); return }
     if (!listingsData || queryShowingStaleSet) return
-    const count = nearby ? shownListings.length : totalCount
-    if (!nearby && count !== listingsData.total) return
+    const count = totalCount
+    if (count !== listingsData.total) return
     const lead = resultsTerm ? `“${resultsTerm}”` : ladderCrumbs[ladderCrumbs.length - 1]?.label
     const next = `${[lead, resultCountLabel(count, lang, tr)].filter(Boolean).join(' · ')} | ${SITE_NAME}`
     const base = held && document.title === held.mine ? held.base : document.title
@@ -4744,7 +4751,7 @@ export function ListingsExplorer({
       watch.observe(document.head, { subtree: true, childList: true, characterData: true })
       titleWatch.current = watch
     }
-  }, [sellerId, showDiscovery, failedWithoutAnswer, listingsData, queryShowingStaleSet, nearby, shownListings, totalCount, resultsTerm, ladderCrumbs, lang, tr])
+  }, [sellerId, showDiscovery, failedWithoutAnswer, listingsData, queryShowingStaleSet, totalCount, resultsTerm, ladderCrumbs, lang, tr])
   // Leaving the page hands the tab back — unless the next page has already titled it (see above).
   useEffect(() => () => {
     stopTitleWatch()
@@ -4784,6 +4791,8 @@ export function ListingsExplorer({
   const pillDistrict = activeDistrict !== 'all' ? activeDistrict : (serverInferredDistrict ?? 'all')
   const areaPillLabel = activeWard
     ? (lang === 'vi' ? activeWard.name : activeWard.nameEn)
+    : nearby?.wideKm
+    ? tr('Map area', 'Khu vực trên bản đồ')
     : nearby
     ? fillTemplate(tr('Within {radiusKm} km', 'Trong {radiusKm} km'), 'Within {radiusKm} km', { radiusKm: String(nearby.radiusKm) })
     : pillDistrict !== 'all'
@@ -4840,7 +4849,7 @@ export function ListingsExplorer({
     // Area / location (new province→ward model + "near you" radius) — so the saved
     // search + alert clearly include where the user is looking.
     if (nearby) {
-      const label = fillTemplate(tr('Within {radiusKm} km', 'Trong {radiusKm} km'), 'Within {radiusKm} km', { radiusKm: String(nearby.radiusKm) })
+      const label = nearby.wideKm ? tr('Map area', 'Khu vực trên bản đồ') : fillTemplate(tr('Within {radiusKm} km', 'Trong {radiusKm} km'), 'Within {radiusKm} km', { radiusKm: String(nearby.radiusKm) })
       chips.push({ label, onClear: () => { setNearby(null); setActiveProvince(null); setActiveWard(null) }, pill: label === areaPillLabel })
     } else if (activeWard) {
       const label = lang === 'vi' ? activeWard.name : activeWard.nameEn
@@ -5904,7 +5913,6 @@ export function ListingsExplorer({
             leading={
               <div className="min-h-9">
                 <FacetBar
-                  openFilterSignal={openFilterSignal}
                   facetCounts={facetCounts}
                   activeCategory={activeCategory}
                   activeSubcategory={activeSubcategory}
@@ -6610,53 +6618,6 @@ export function ListingsExplorer({
                       * `mapSortedListings.length`, which is only the pages loaded so far and would
                       * climb from 24 toward 157 as the reader scrolled.
                       */}
-                    {/* ⚠️ NOT A COUNT READOUT. <ResultLine> already announces the total in a live
-                        region on this surface; repeating it here would make a screen reader say it
-                        twice on every filter change. This is a PROMPT — it names the problem and
-                        hands over the control, and it is dismissible so it never becomes a nag.
-                        ⚠️ `lg:hidden` — desktop has the whole filter rail beside the map and needs
-                        no prompt. In the flow (not sticky) so it never covers the map or fights the
-                        sticky sort strip above it. */}
-                    {showNarrowPrompt && (
-                      <div className="material -mx-1 mb-1 rounded-xl border border-border/70 bg-card/70 p-2.5 backdrop-blur lg:hidden">
-                        <p className="text-xs font-semibold text-foreground">
-                          {tr('Too many places to see clearly', 'Quá nhiều chỗ để xem rõ')}
-                        </p>
-                        <p className="mt-0.5 text-xs text-body">
-                          {roomsFacet
-                            ? tr('Filter by price or rooms to see the photos properly.', 'Lọc theo giá hoặc số phòng để xem ảnh rõ hơn.')
-                            : tr('Filter by price or area to see the photos properly.', 'Lọc theo giá hoặc khu vực để xem ảnh rõ hơn.')}
-                        </p>
-                        {/**
-                          * ⛔ ONE BUTTON, NOT THREE — and the reason is honesty, not tidiness. The first
-                          * cut offered "Price", a rooms chip and "All filters" side by side; a reviewer
-                          * pointed out all three opened the same panel and nothing else,
-                          * so "Price" did not take you to price and the rooms chip did not take you to
-                          * rooms. The filter panel takes no section target, so per-facet buttons
-                          * cannot honour their own labels without threading a scroll/focus anchor
-                          * through it — and three controls that lie about where they go are worse than
-                          * one that says exactly what it does. The copy names what is inside instead.
-                          */}
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                          <Button
-                            variant="bare"
-                            size="none"
-                            onClick={() => setOpenFilterSignal((n) => n + 1)}
-                            className="rounded-full border border-line-strong px-3.5 py-1.5 text-xs font-bold text-foreground transition-colors hover:bg-muted"
-                          >
-                            {tr('Narrow it down', 'Thu hẹp kết quả')}
-                          </Button>
-                          <Button
-                            variant="bare"
-                            size="none"
-                            onClick={() => setDismissedForSig(feedSig)}
-                            className="ml-auto px-2 py-1.5 text-xs font-semibold text-body transition-colors hover:text-foreground"
-                          >
-                            {tr('Dismiss', 'Bỏ qua')}
-                          </Button>
-                        </div>
-                      </div>
-                    )}
                     {/* ⚠️ NO `relative` ON THE ROW BELOW — `sticky` already establishes the containing
                         block the ✕ anchors to, and adding both emits two position utilities where the
                         later one in Tailwind's order wins (reviewer), so `relative` would be a no-op
@@ -6739,7 +6700,6 @@ export function ListingsExplorer({
                     ))}
                     {/* The list's infinite-scroll sentinel — observed against the WINDOW since E-MAP (the
                         list no longer scrolls on its own). ⚠️ Never `hidden` (the landmine rule). */}
-                    {!nearby && (
                       <div ref={mapSentinelRef} className="col-span-full select-none py-2">
                         {pageWithoutAnswer && queryError && renderMoreError('py-2')}
                         {queryFetching && hasMore && (
@@ -6777,7 +6737,6 @@ export function ListingsExplorer({
                           <p className="text-center text-xs font-semibold text-ink-4">{tr("You've reached the end", 'Bạn đã xem hết')}</p>
                         )}
                       </div>
-                    )}
                   </div>
                   {/* Right: big sticky map. On mobile it's a tall-but-not-full 60dvh
                       so the listings peek below it stays a thumb-scrollable strip (a
@@ -6789,14 +6748,17 @@ export function ListingsExplorer({
                       re-measures itself when its box resizes (its ResizeObserver). */}
                   <div
                     ref={mapWrapRef}
-                    className="min-w-0 h-[60dvh] rounded-2xl overflow-hidden order-1 lg:order-2 lg:col-span-7 xl:col-span-6 scroll-mt-[calc(3.5rem+env(safe-area-inset-top))] lg:scroll-mt-24 lg:sticky lg:self-start lg:top-[var(--map-top)] lg:h-[calc(100dvh-var(--map-top)-1rem)] lg:transition-[top,height] lg:duration-[var(--duration-sticky,250ms)] lg:ease-out motion-reduce:transition-none">
+                    className="min-w-0 h-[60dvh] rounded-2xl max-sm:-mx-3 max-sm:rounded-none overflow-hidden order-1 lg:order-2 lg:col-span-7 xl:col-span-6 scroll-mt-[calc(3.5rem+env(safe-area-inset-top))] lg:scroll-mt-24 lg:sticky lg:self-start lg:top-[var(--map-top)] lg:h-[calc(100dvh-var(--map-top)-1rem)] lg:transition-[top,height] lg:duration-[var(--duration-sticky,250ms)] lg:ease-out motion-reduce:transition-none">
                     <ListingsMap
                       listings={mapListings}
                       wardAreas={wardAreas ?? null}
                       buildings={buildingPins}
+                      points={mapPlaces}
+                      onSearchArea={searchMapArea}
+                      themedBasemap
                       selectedBuilding={selectedBuilding}
                       onSelectBuilding={handleSelectBuilding}
-                  feedParams={baseParamsString}
+                      feedParams={`${placeParams}&sort=${sort}`}
                   boundary={outlineData?.boundary ?? null}
                   districtShapes={districtPickEnabled ? districtShapes : undefined}
                   onSelectDistrict={districtPickEnabled ? handleSelectDistrict : undefined}
@@ -6888,9 +6850,9 @@ export function ListingsExplorer({
                   never intersected, so pagination would die silently — no error, no empty state,
                   just a feed that stops. It renders whenever there are results and we are not in
                   the map view (which observes its own in-column sentinel above).
-                  "Near you" is excluded because it pulls one broad set and distance-filters it
-                  client-side: there is no further page to fetch. */}
-              {!nearby && viewMode !== 'map' && (
+                  An area pages like any other feed: the database filters it (until 26 Dec 2026 the sentinel was
+                  left out for one, and 1,551 rentals around the reader ended at 12). */}
+              {viewMode !== 'map' && (
                 // ⛔ WHILE MORE PAGES WILL ARRIVE ON THEIR OWN, THE FOOTER STAYS A SCREEN AWAY. A short first page of a filtered feed put the footer on screen, and the next
                 // page then threw it off: 0.08 of layout shift on every filtered link on a desktop (speed audit, 2026-11-03). The appended rows land in this reserve.
                 // ⛔ The goods phone page (`goodsLook`, owner-approved 2026-11-14, cook r06 goods): once nothing more will page in, the

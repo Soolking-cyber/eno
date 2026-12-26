@@ -1303,7 +1303,9 @@ export default async function ListingPage({ params }: Props) {
       if (listing.views >= 20) facts.push({ key: 'views', node: <><CountValue value={listing.views} /> <Tr text="views" /></> })
     }
     // Freshness, last (showPosted says where it is true).
-    if (showPosted) facts.push({ key: 'posted', node: <><span className={goodsSheet ? 'max-md:sr-only' : undefined}><Tr text="Posted" /> </span><PostedAgo iso={listing.postedAt} /></> })
+    // The date in the page's HTML ("14/11") becomes "1 tháng trước" in the browser: the longer one's room is kept from the start on a
+    // phone, or the line wrapped then and pushed the whole page down 20px (26 Dec 2026).
+    if (showPosted) facts.push({ key: 'posted', node: <><span className={goodsSheet ? 'max-md:sr-only' : undefined}><Tr text="Posted" /> </span><PostedAgo iso={listing.postedAt} className="max-md:inline-block max-md:min-w-[6.75rem]" /></> })
   }
   /**
    * ⛔ THE RENTAL SHEET'S PAGE FROM md (owner-approved 2026-12-24, hub question 75): bedrooms, bathrooms and area stand in ink

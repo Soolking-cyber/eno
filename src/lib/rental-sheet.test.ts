@@ -205,7 +205,7 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
     expect(home).toContain('<FacetValue facet={furnishingFacet} value={furnishing} pageLang={pageVariant} />')
     expect(home).not.toMatch(/listing\.title|h1Text/)
     // The md+ facts line still prints "Posted" (the same `facts`); only the phone's sheet line leaves it out.
-    expect(PAGE).toContain("if (showPosted) facts.push({ key: 'posted', node: <><span className={goodsSheet ? 'max-md:sr-only' : undefined}><Tr text=\"Posted\" /> </span><PostedAgo iso={listing.postedAt} /></> })")
+    expect(PAGE).toContain("if (showPosted) facts.push({ key: 'posted', node: <><span className={goodsSheet ? 'max-md:sr-only' : undefined}><Tr text=\"Posted\" /> </span><PostedAgo iso={listing.postedAt} className=\"max-md:inline-block max-md:min-w-[6.75rem]\" /></> })")
     // One box per fact and its dot (the goods sheet's rule); the seller's free-text condition stays loose.
     expect(PAGE).toContain(": <Fragment key={f.key}><span className={SHEET_FACT}>{f.node}{dot}</span>{dot ? ' ' : null}</Fragment>")
   })

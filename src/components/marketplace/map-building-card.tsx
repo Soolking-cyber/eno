@@ -10,11 +10,12 @@ import { fillBilingual } from '@/components/marketplace/bilingual'
 import { isMockImageUrl } from '@/lib/listing-image'
 import { MAP_GLYPH_LABEL } from '@/lib/listing-map-glyph'
 import type { BuildingPin, SerializedListingCard } from '@/lib/types'
-import { compactPrice, moneyLocale } from '@/lib/vnd'
+import { cardCompactAbove, compactPrice, moneyLocale } from '@/lib/vnd'
 import { LocalizedText } from './listing-content'
 import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
 import { Price } from './price'
 import { isPlainClick } from '@/lib/plain-click'
+import { jobPlaceEn } from '@/lib/city-short'
 
 /**
  * THE CARD A BUILDING PIN OPENS: the project's own photograph, how many units are available in it,
@@ -40,13 +41,20 @@ export function MapBuildingCard({
   onSeeAll,
   width,
   feedParams,
+  unitsUrl,
+  approx,
 }: {
   building: BuildingPin
   onOpenListing: (l: SerializedListingCard) => void
-  onSeeAll: (firstUnitId?: string) => void
+  /** Absent: the strip shows every listing there is, so there is no more to see. */
+  onSeeAll?: (firstUnitId?: string) => void
   width: number
   /** The explorer's own feed query string — see the fetch below. */
   feedParams?: string
+  /** A tapped PLACE instead of a building (the browse map's points): its listings are asked here, and the card has no name or picture. */
+  unitsUrl?: string
+  /** …whose listings name only a district or a city: the pin is that area's centre. */
+  approx?: boolean
 }) {
   const { tr, lang } = useLanguage()
   const [units, setUnits] = useState<SerializedListingCard[] | null>(null)
@@ -74,16 +82,17 @@ export function MapBuildingCard({
     const qs = new URLSearchParams(feedParams ?? '')
     qs.set('building', building.key)
     qs.set('limit', '12')
-    fetch(`/api/listings?${qs.toString()}`, { signal: ac.signal })
+    fetch(unitsUrl ?? `/api/listings?${qs.toString()}`, { signal: ac.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: { listings?: SerializedListingCard[] }) => setUnits(d.listings ?? []))
       .catch((e) => { if (e?.name !== 'AbortError') setFailed(true) })
     return () => ac.abort()
-  }, [building.key, feedParams])
+  }, [building.key, feedParams, unitsUrl])
 
   const locale = moneyLocale(lang)
   const glyph = building.glyph ?? 'other'
   const glyphNoun = MAP_GLYPH_LABEL[glyph]
+  const placeCount = `${new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US').format(building.count)} ${tr(building.count === 1 ? glyphNoun.enOne : glyphNoun.enPlural, glyphNoun.vi)}`
   const countTpl = { en: `{n} ${building.count === 1 ? glyphNoun.enOne : glyphNoun.enPlural} available`, vi: `{n} ${glyphNoun.vi} còn trống` }
   /**
    * ⚠️ `minPrice`/`maxPrice` ARRIVE FROM THE PIN AND WERE RENDERED NOWHERE UNTIL NOW, so treat them
@@ -92,16 +101,22 @@ export function MapBuildingCard({
    */
   const range =
     building.minPrice === null || building.maxPrice === null
+    // A cable and a phone on one point: "30K – 77.7M" tells nobody anything.
+    || (!!unitsUrl && building.maxPrice > building.minPrice * 10)
       ? null
       : building.minPrice === building.maxPrice
         ? compactPrice(building.minPrice, locale)
         : `${compactPrice(building.minPrice, locale)} – ${compactPrice(building.maxPrice, locale)}`
 
+  // An area's centre is named by the city its listings share: "Hanoi", not a guess at a street.
+  const city = units?.[0]?.location
+  const place = city && units.every((u) => u.location === city) ? (lang === 'vi' ? city : jobPlaceEn(city)) : null
+
   return (
     <div className="overflow-hidden rounded-2xl bg-popover shadow-pop" style={{ width }}>
       {/* The project's own photograph — a developer render, not a unit photo, which is why it sits
           above the strip rather than inside it. */}
-      <div className="relative aspect-[16/7] w-full bg-tint">
+      {!unitsUrl && <div className="relative aspect-[16/7] w-full bg-tint">
         {building.hero && (
           <Image
             src={building.hero}
@@ -113,18 +128,18 @@ export function MapBuildingCard({
             className="object-cover"
           />
         )}
-      </div>
+      </div>}
 
       <div className="p-3">
-        <p className="truncate text-sm font-semibold text-foreground">{building.name}</p>
-        <p className="mt-0.5 text-xs text-body">
+        <p className="truncate text-sm font-semibold text-foreground">{unitsUrl ? placeCount : building.name}</p>
+        {unitsUrl ? approx && <p className="mt-0.5 text-xs text-body">{place ?? tr('Somewhere in this area', 'Trong khu vực này')}</p> : <p className="mt-0.5 text-xs text-body">
           {/* "12 apartments available" — the count is the building pin's own, i.e. the whole
               filtered result set, never the length of the strip below (which is capped at 12). */}
           {/* ONE template with the count in it — "12" + "apartments" + " available" glued together
               left the noun English in the nine machine-translated languages, and the word order wrong. */}
           {fillBilingual(tr(countTpl.en, countTpl.vi), countTpl.en, { n: String(building.count) })}
           {building.district ? ` · ${building.district}` : ''}
-        </p>
+        </p>}
         {range && <p className="mt-0.5 text-xs font-semibold text-foreground">{range}</p>}
 
         <div className="mt-2.5">
@@ -170,7 +185,7 @@ export function MapBuildingCard({
                             `approxClassName="text-3xs"`: <Price>'s ≈ is a fixed 12px, the size of this
                             tile's own figure — and text-xs's 16px line box is taller than this
                             leading-tight line. 10px keeps the estimate a step below the price. */}
-                        <Price native price={u.price} currency={u.currency} priceUnit={u.priceUnit} className="mt-1 block text-xs leading-tight" approxClassName="text-3xs" />
+                        <Price native compact compactAbove={cardCompactAbove(u)} shortUnit price={u.price} currency={u.currency} priceUnit={u.priceUnit} listingType={u.listingType} linked={u.isPartnerBooking} className="mt-1 block text-xs leading-tight" approxClassName="text-3xs" />
                         <span className="block truncate text-2xs text-body">
                           <LocalizedText text={u.title} vi={u.titleVi} i18n={u.titleI18n} fresh={mayHaveSavedRow(u.postedAt, u.sellerId)} />
                         </span>
@@ -200,9 +215,9 @@ export function MapBuildingCard({
             null, so the id was undefined, the card closed and nothing scrolled — stranding the
             reader on the map with the list below the fold, the exact outcome this button exists to
             avoid. A button that cannot yet keep its promise should not be pressable. */}
-        <Button variant="outline" size="sm" disabled={units === null || units.length === 0} onClick={() => onSeeAll(units?.[0]?.id)} className="mt-2.5 w-full">
-          {tr('See all in this building', 'Xem tất cả trong toà này')}
-        </Button>
+        {onSeeAll && <Button variant="outline" size="sm" disabled={units === null || units.length === 0} onClick={() => onSeeAll(units?.[0]?.id)} className="mt-2.5 w-full">
+          {unitsUrl ? tr('Show in the list', 'Xem trong danh sách') : tr('See all in this building', 'Xem tất cả trong toà này')}
+        </Button>}
       </div>
     </div>
   )

@@ -114,6 +114,9 @@ const RENTALS = Array.from({ length: 20 }, (_, i) => row(`rent-${i}`, 'rentals',
 const TEACHERS = Array.from({ length: 5 }, (_, i) => row(`teacher-${i}`, 'teachers', { listingType: 'teacher', price: 0, district: null, location: 'Online' }))
 const TEACHER_IDS = TEACHERS.map((l) => l.id)
 
+/** Every place the result set stands on (/api/listings/map): more than the list has loaded. */
+const PLACES = [{ at: '10.78,106.7', lat: 10.78, lng: 106.7, n: 5502, min: 5_000_000, max: 9_000_000, glyph: 'apartment' }]
+
 const requests: URL[] = []
 /** The map view's own queries (building pins, district shapes, an outline) — map view only. */
 function mapRequests() { return requests.filter((u) => u.pathname === '/api/listings/buildings' || u.pathname.startsWith('/api/geo/boundar')) }
@@ -132,6 +135,7 @@ function stubFetch() {
     requests.push(url)
     const body = url.pathname === '/api/listings' ? answer(url)
       : url.pathname === '/api/listings/buildings' ? { buildings: [] }
+        : url.pathname === '/api/listings/map' ? { points: PLACES }
         : url.pathname.startsWith('/api/geo/boundar') ? { boundaries: [], boundary: null, complete: true }
           : {}
     return { ok: true, status: 200, json: async () => body } as Response
@@ -141,8 +145,9 @@ function stubFetch() {
 const media = (desktop: boolean) => (q: string) => ({
   matches: desktop && q === '(min-width: 768px)', media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false,
 })
+let feedEnd: ReturnType<typeof installFakeIntersectionObserver>
 function installDomStubs() {
-  installFakeIntersectionObserver()
+  feedEnd = installFakeIntersectionObserver()
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
   vi.stubGlobal('matchMedia', media(false))
   window.scrollTo = (() => {}) as typeof window.scrollTo
@@ -460,5 +465,101 @@ describe('the phone results row: one view pill, the count on the title line', ()
     expect(options).toEqual(['List view', 'Grid view', 'Video view'].filter((o) => options.includes(o)))
     expect(options).not.toContain('Map view')
     expect(options).toEqual(expect.arrayContaining(['List view', 'Grid view']))
+  })
+})
+
+/** ⛔ THE MAP SHOWS THE WHOLE RESULT SET, NOT THE LOADED PAGE (26 Dec 2026: 12 pins for 5,502 rentals, on a map of China). */
+describe('the map is handed every place of the result set', () => {
+  const places = () => requests.filter((u) => u.pathname === '/api/listings/map')
+
+  it('asks for them under the feed\'s own filters, once whatever the order, and only while the map is open', async () => {
+    freshTop('/?category=rentals')
+    mount(client())
+    await waitFor(() => expect(gridIds()[0]).toBe('rent-0'))
+    expect(places()).toHaveLength(0)
+    act(() => { mapTab()!.click() })
+    await waitFor(() => expect(h.map.props?.points).toEqual(PLACES))
+    expect(places()).toHaveLength(1)
+    expect(places()[0].searchParams.get('category')).toBe('rentals')
+    expect(places()[0].searchParams.has('sort')).toBe(false)
+  })
+
+  it('"Search this area": the list and its count follow the area; the map keeps every place', async () => {
+    freshTop('/?category=rentals&view=map')
+    mount(client())
+    await waitFor(() => expect(h.map.props?.points).toEqual(PLACES))
+    act(() => { (h.map.props!.onSearchArea as (a: object) => void)({ lat: 10.8, lng: 106.72, radiusKm: 2.5, wideKm: 2 }) })
+    await waitFor(() => expect(requests.some((u) => u.pathname === '/api/listings' && u.searchParams.get('radiusKm') === '2.5')).toBe(true))
+    // The area counts what the map draws there, listings without an exact point too (src/lib/map-area.ts).
+    expect(requests.findLast((u) => u.pathname === '/api/listings')!.searchParams.get('mapArea')).toBe('2')
+    expect(h.map.props!.nearby).toEqual({ lat: 10.8, lng: 106.72, radiusKm: 2.5, wideKm: 2 })
+    expect(places().every((u) => !u.searchParams.has('radiusKm'))).toBe(true)
+    expect(h.map.props!.points).toEqual(PLACES)
+    // The count is the area's own total, not how many rows are loaded.
+    const loaded = (h.map.props!.listings as unknown[]).length
+    const total = Number(document.querySelector('[data-slot="result-line"] p[aria-live]')!.textContent!.match(/[\d,]+/)![0].replace(',', ''))
+    expect(total).toBeGreaterThan(loaded)
+  })
+
+  it('keeps the loaded rows\' pins when the places cannot be read', async () => {
+    const real = globalThis.fetch
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => (String(u).startsWith('/api/listings/map') ? ({ ok: false, status: 503, json: async () => ({}) } as Response) : real(u))))
+    freshTop('/?category=rentals&view=map')
+    mount(client())
+    await waitFor(() => expect(h.map.props?.points).toBeUndefined(), { timeout: 5000 })
+    await waitFor(() => expect((h.map.props?.listings as unknown[])?.length).toBeGreaterThan(0))
+  })
+
+  it('shows them even when the buildings cannot be read', async () => {
+    const real = globalThis.fetch
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => { if (String(u).startsWith('/api/listings/buildings')) throw new Error('offline'); return real(u) }))
+    freshTop('/?category=rentals&view=map')
+    mount(client())
+    await waitFor(() => expect(h.map.props?.points).toEqual(PLACES), { timeout: 5000 })
+    // …and the towers' units come with them, or they would be on no pin at all.
+    expect(places().at(-1)!.searchParams.get('towers')).toBe('0')
+  })
+
+  it('a tower outside the searched area still fills the list: the area steps aside while it is open', async () => {
+    freshTop('/?category=rentals&view=map')
+    mount(client())
+    await waitFor(() => expect(h.map.props?.points).toEqual(PLACES))
+    act(() => { (h.map.props!.onSearchArea as (a: object) => void)({ lat: 10.8, lng: 106.72, radiusKm: 2.5, wideKm: 2 }) })
+    await waitFor(() => expect(requests.some((u) => u.searchParams.get('radiusKm') === '2.5')).toBe(true))
+    act(() => { (h.map.props!.onSelectBuilding as (k: string) => void)('masterise-lumiere-riverside') })
+    await waitFor(() => expect(requests.some((u) => u.pathname === '/api/listings' && u.searchParams.get('building') === 'masterise-lumiere-riverside')).toBe(true))
+    expect(requests.filter((u) => u.searchParams.has('building')).every((u) => !u.searchParams.has('radiusKm'))).toBe(true)
+  })
+
+  it('"near me" is a filter of the map too: a bubble in the circle counts what the list counts', async () => {
+    freshTop('/?category=rentals&view=map')
+    mount(client())
+    await waitFor(() => expect(h.map.props?.points).toEqual(PLACES))
+    act(() => { (h.map.props!.onSearchArea as (a: object) => void)({ lat: 10.8, lng: 106.72, radiusKm: 5 }) })
+    await waitFor(() => expect(places().at(-1)!.searchParams.get('radiusKm')).toBe('5'))
+    expect(places().at(-1)!.searchParams.has('mapArea')).toBe(false)
+  })
+
+  it('a corrected spelling is corrected on the map too', async () => {
+    const real = globalThis.fetch
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => {
+      const r = await real(u)
+      return String(u).startsWith('/api/listings?') ? ({ ok: true, status: 200, json: async () => ({ ...(await r.json()), correctedQuery: 'iphone' }) } as Response) : r
+    }))
+    freshTop('/?q=iphnoe&view=map')
+    mount(client())
+    await waitFor(() => expect(places().at(-1)?.searchParams.get('q')).toBe('iphone'), { timeout: 5000 })
+  })
+
+  it('the list of a searched area goes on past its first page', async () => {
+    freshTop('/?category=rentals&view=map')
+    mount(client())
+    await waitFor(() => expect(h.map.props?.points).toEqual(PLACES))
+    act(() => { (h.map.props!.onSearchArea as (a: object) => void)({ lat: 10.8, lng: 106.72, radiusKm: 2.5, wideKm: 2 }) })
+    await waitFor(() => expect(requests.some((u) => u.pathname === '/api/listings' && u.searchParams.get('radiusKm') === '2.5')).toBe(true))
+    await waitFor(() => expect(feedEnd.observing()).toBeGreaterThan(0))
+    act(() => feedEnd.scrollToSentinel())
+    await waitFor(() => expect(requests.some((u) => u.pathname === '/api/listings' && u.searchParams.get('radiusKm') === '2.5' && u.searchParams.get('offset') === '12')).toBe(true))
+    await waitFor(() => expect(document.querySelectorAll('[data-lid]').length).toBeGreaterThan(12))
   })
 })
