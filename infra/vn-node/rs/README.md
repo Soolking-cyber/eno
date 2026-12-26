@@ -5,7 +5,7 @@
 | `eno-rs-deploy.sh` | puts the image CI built into the idle container (slot a = 3003, b = 3013), checks it, tells nginx, keeps the old one for `--rollback` |
 | `eno-rs-image.py` | what the deploy reads from GitHub without a login: CI's result, the image's manifest and its attestation |
 | `eno-route.sh` | sends a group of addresses to Rust, or back to Next |
-| `../../../rust/routes.toml` | the groups. Everything is off |
+| `../../../rust/routes.toml` | the groups, and which of them may be on |
 | `eno-route-map.py` | `routes.toml` → the nginx map (needs Python 3.11 or newer) |
 | `eno-rs-map.off.conf` | the map with nothing on; `all-off` installs it as it is |
 | `eno-rs-route.conf` | what one line inside `location /` of eno.vn includes: requests of a group that is on go to the location below |
@@ -80,7 +80,8 @@ Tests: `bash eno-rs-deploy.test.sh`, and `python3 -B test_route.py` (a real ngin
 
 ## First installation, by a person, once
 
-The server's `eno.conf` is not the same as `../nginx/eno.conf`. ⛔ Never copy the repo's file over it. Two lines are added to it by hand, both in the server `eno.vn www.eno.vn`.
+The server's `eno.conf` is not the same as `../nginx/eno.conf`. ⛔ Never copy the repo's file over it. Two lines are added to it by hand, both in the server `eno.vn www.eno.vn`. (Done on the live server. The repo's `eno.conf` has them too:
+on a new server the map and the two snippets of step 2 must be there before it, or nginx refuses the whole configuration, and step 3 is not needed.)
 
 Look first, and stop if an answer differs:
 
@@ -102,14 +103,14 @@ Look first, and stop if an answer differs:
 Then:
 
 1. Deploy a Rust release (`eno-rs-deploy.sh --expect=<commit>`). It says that nginx has no route map yet.
-2. `cp -a /etc/nginx/sites-enabled/eno.conf /root/eno.conf.before-rs`, then
+2. ⚠️ `sites-enabled/eno.conf` is a link: work on the file it names. `cp -p "$(readlink -f /etc/nginx/sites-enabled/eno.conf)" /root/eno.conf.before-rs`, then
    `install -m 644 eno-rs-map.off.conf /etc/nginx/conf.d/eno-rs-map.conf` and `install -m 644 eno-rs-route.conf eno-rs-location.conf /etc/nginx/snippets/`.
 3. In the server `eno.vn www.eno.vn`: before `location / {` the line `include /etc/nginx/snippets/eno-rs-location.conf;`, and as the last line
    inside `location / {` the line `include /etc/nginx/snippets/eno-rs-route.conf;`. Not in `*.eno.vn`: only the host eno.vn is mapped.
 4. `nginx -t`, then `systemctl reload nginx`. Compare the headers of a page and of `/api/geo` with those from before.
-   Undo: put `/root/eno.conf.before-rs` back, remove the file from `conf.d`, `nginx -t`, reload.
+   Undo: put `/root/eno.conf.before-rs` back in the place it came from, see that it has neither line, remove the file from `conf.d`, `nginx -t`, reload.
 5. `eno-route.sh on health` (it needs no flag), `eno-route.sh off health`. Both must end with code 0 and `edge purged`.
-6. `bash infra/vn-node/nginx/check-static-boundary.sh /etc/nginx/sites-enabled/eno.conf`, and copy the two new lines into `../nginx/eno.conf` in the repo.
+6. `bash infra/vn-node/nginx/check-static-boundary.sh /etc/nginx/sites-enabled/eno.conf`.
 7. The watchdog: `install -m 644 eno-rs-watchdog.service eno-rs-watchdog.timer /etc/systemd/system/`, `systemctl daemon-reload`,
    `systemctl enable --now eno-rs-watchdog.timer`, then `systemctl start eno-rs-watchdog.service; systemctl status eno-rs-watchdog.service`: ended with 0.
    It runs from the checkout, so a deploy updates it. While nothing is on it reads one file and ends. Off: `systemctl disable --now eno-rs-watchdog.timer`.
