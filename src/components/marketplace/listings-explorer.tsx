@@ -3271,7 +3271,7 @@ export function ListingsExplorer({
     queryFn: async () => {
       const res = await fetch(`/api/listings/map?${placeParams}`)
       if (!res.ok) throw new Error(`places ${res.status}`)
-      return (await res.json()) as { points: MapPoint[] }
+      return (await res.json()) as { points: MapPoint[]; logos?: Record<string, string> }
     },
   })
   // Both answers at once: a rental map without its buildings would open on the wrong part of town.
@@ -6754,6 +6754,7 @@ export function ListingsExplorer({
                       wardAreas={wardAreas ?? null}
                       buildings={buildingPins}
                       points={mapPlaces}
+                      logos={placesData?.logos}
                       onSearchArea={searchMapArea}
                       themedBasemap
                       selectedBuilding={selectedBuilding}

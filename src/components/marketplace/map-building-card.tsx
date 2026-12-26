@@ -14,6 +14,7 @@ import { cardCompactAbove, compactPrice, moneyLocale } from '@/lib/vnd'
 import { LocalizedText } from './listing-content'
 import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
 import { Price } from './price'
+import { logoKey } from '@/lib/map-points'
 import { isPlainClick } from '@/lib/plain-click'
 import { jobPlaceEn } from '@/lib/city-short'
 
@@ -43,6 +44,7 @@ export function MapBuildingCard({
   feedParams,
   unitsUrl,
   approx,
+  logos,
 }: {
   building: BuildingPin
   onOpenListing: (l: SerializedListingCard) => void
@@ -55,6 +57,8 @@ export function MapBuildingCard({
   unitsUrl?: string
   /** …whose listings name only a district or a city: the pin is that area's centre. */
   approx?: boolean
+  /** Employers' logos by `logoKey` (jobs): the real one instead of the cover our importer draws. */
+  logos?: Readonly<Record<string, string>>
 }) {
   const { tr, lang } = useLanguage()
   const [units, setUnits] = useState<SerializedListingCard[] | null>(null)
@@ -169,7 +173,9 @@ export function MapBuildingCard({
                     <Button asChild variant="bare" size="none" className="rounded-2xl block w-full cursor-pointer whitespace-normal text-left font-normal active:scale-100">
                       <a href={`/listings/${u.id}`} draggable={false} onClick={(e) => { if (!isPlainClick(e)) return; e.preventDefault(); onOpenListing(u) }}>
                         <span className="relative block aspect-[4/3] w-full overflow-hidden rounded-lg bg-tint">
-                          {u.images[0] && (
+                          {u.jobEmployer && logos?.[logoKey(u.jobEmployer, u.city)] ? (
+                            <img src={`/schools/logos/${logos[logoKey(u.jobEmployer, u.city)]}`} alt="" width={240} height={120} decoding="async" className="size-full bg-white object-contain p-2" />
+                          ) : u.images[0] && (
                             <Image
                               src={u.images[0]}
                               alt=""

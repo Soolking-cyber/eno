@@ -26,6 +26,14 @@ export type MapPoint = {
   cur?: string
   /** Every listing here is a job (a price of 0 is then "Job", not "Free"). */
   job?: true
+  /** The lowest monthly rent of a home here (a bike by the day beside it is left out). */
+  mo?: number
+  /** How many homes let by the month are here: `startsAt` needs them to be most of the group. */
+  homes?: number
+  /** What every price here is for: `sell/`, `rent/day`. Absent when they differ (a bike for sale beside one by the day). */
+  per?: string
+  /** Real logos of the employers hiring here, busiest first (schools/job-logos.ts); at most `POINT_LOGOS`. */
+  logos?: string[]
   /** No stored point: this is the centre of the district or city the listings name, never an address. */
   approx?: true
 }
@@ -57,6 +65,29 @@ export function rowPlace(
   if (ward) return { lat: ward.lat, lng: ward.lng, approx: true }
   const p = placeCoordinates(r.city, r.district)
   return p.matched ? { lat: p.lat, lng: p.lng, approx: true } : null
+}
+
+/** How a job finds its employer's logo in the map's answer: `ILA Vietnam|Hồ Chí Minh`. */
+export const logoKey = (employer: string, city: string | null | undefined): string => `${employer}|${city ?? ''}`
+
+/** As many logos as fit under a count. */
+export const POINT_LOGOS = 3
+
+/**
+ * What a group "starts at", or null when no one figure says it. ⛔ TRUE FOR WHAT IT NAMES: monthly rents are compared with monthly
+ * rents only and one kind of price with its own kind, so 100K-a-day bikes never make an area of homes "from 100K"; and where the dearest is over ten times the cheapest
+ * (a cable beside a phone), "from 30K" tells nobody anything, as on the place card (map-building-card.tsx).
+ */
+export function startsAt(places: readonly Pick<MapPoint, 'n' | 'min' | 'max' | 'mo' | 'homes' | 'per' | 'cur' | 'job'>[], towerMins: readonly number[] = []): number | null {
+  const count = (l: readonly { n: number }[]) => l.reduce((s, p) => s + p.n, 0)
+  const jobs = places.filter((p) => p.job)
+  if (jobs.length) return count(jobs) * 2 >= count(places) ? null : startsAt(places.filter((p) => !p.job), towerMins)
+  if (!places.length) return null
+  const homes = places.filter((p) => p.mo !== undefined)
+  if (homes.length) return homes.reduce((s, p) => s + (p.homes ?? 0), 0) * 2 >= count(places) ? Math.min(...homes.map((p) => p.mo!), ...towerMins) : null
+  if (towerMins.length || places.some((p) => p.min === null || p.max === null || p.cur || !p.per || p.per !== places[0].per)) return null
+  const low = Math.min(...places.map((p) => p.min!))
+  return Math.max(...places.map((p) => p.max!)) > low * 10 ? null : low
 }
 
 export type Cluster<T> = { items: T[]; n: number; lat: number; lng: number }

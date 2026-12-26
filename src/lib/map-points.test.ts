@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clusterPoints, denseBounds, parseAt, pointAt, rowPlace, searchAreaOf } from './map-points'
+import { startsAt, clusterPoints, denseBounds, parseAt, pointAt, rowPlace, searchAreaOf } from './map-points'
 
 const pt = (lat: number, lng: number, n = 1) => ({ lat, lng, n })
 
@@ -40,5 +40,31 @@ describe('the browse map\'s points', () => {
     expect(searchAreaOf({ lat: 10.80123, lng: 106.7, halfHeightKm: 6, halfWidthKm: 3 })).toEqual({ lat: 10.8012, lng: 106.7, radiusKm: 6, wideKm: 3 })
     expect(searchAreaOf({ lat: 10.8, lng: 106.7, halfHeightKm: 60, halfWidthKm: 40 })).toBeNull()
     expect(searchAreaOf({ lat: 10.8, lng: 106.7, halfHeightKm: 0.1, halfWidthKm: 0.1 })).toEqual({ lat: 10.8, lng: 106.7, radiusKm: 0.2, wideKm: 0.2 })
+  })
+})
+
+describe('what a group starts at', () => {
+  const home = (mo: number, n = 1) => ({ n, min: mo, max: mo, mo, homes: n }), bike = { n: 1, min: 100_000, max: 900_000 }
+  it('is the lowest monthly rent, never a bike by the day beside the homes', () => {
+    expect(startsAt([home(5_000_000, 20), home(3_000_000), bike])).toBe(3_000_000)
+  })
+  it('counts the cheap home that stands among bikes', () => {
+    expect(startsAt([home(5_000_000, 20), { n: 4, min: 100_000, max: 900_000, mo: 2_000_000, homes: 1 }])).toBe(2_000_000)
+  })
+  it('counts a tower\'s cheapest unit too: "from" is the lowest there is', () => {
+    expect(startsAt([home(5_000_000)], [2_500_000])).toBe(2_500_000)
+  })
+  it('says nothing where homes are the minority, where jobs stand, or where the range tells nothing', () => {
+    expect(startsAt([home(5_000_000), { ...bike, n: 9 }])).toBeNull()
+    expect(startsAt([{ n: 3, min: 500_000, max: 500_000, job: true }])).toBeNull()
+    expect(startsAt([{ n: 2, min: 30_000, max: 77_000_000, per: 'sell/' }])).toBeNull()
+    expect(startsAt([])).toBeNull()
+    expect(startsAt([home(5_000_000, 20), { n: 1, min: null, max: null, job: true }])).toBe(5_000_000)
+  })
+  it('is a plain price for goods of one kind', () => {
+    const sale = { n: 12, min: 9_000_000, max: 30_000_000, per: 'sell/' }
+    expect(startsAt([sale, { ...sale, min: 8_000_000 }])).toBe(8_000_000)
+    expect(startsAt([sale, { ...sale, min: 5_000_000, per: 'rent/month' }])).toBeNull()
+    expect(startsAt([{ ...sale, per: undefined }])).toBeNull()
   })
 })

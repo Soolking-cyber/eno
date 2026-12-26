@@ -28,7 +28,9 @@ import { haversineKm, getListingCoordinates, hasRealCoords, wardAreaKey } from '
 import { radiusBoundingBox } from '@/lib/geo-radius'
 import { MAP_GLYPH_LABEL, MAP_GLYPH_PATH, mapGlyphFor, type MapGlyph } from '@/lib/listing-map-glyph'
 import { MapBuildingCard } from './map-building-card'
-import { clusterPoints, denseBounds, MAX_AT, pointAt, parseAt, rowPlace, searchAreaOf, type Cluster, type MapPoint } from '@/lib/map-points'
+import { MapRow } from './map-row'
+import { fillTemplate } from '@/lib/i18n/placeholders'
+import { clusterPoints, denseBounds, MAX_AT, pointAt, parseAt, rowPlace, searchAreaOf, startsAt, POINT_LOGOS, type Cluster, type MapPoint } from '@/lib/map-points'
 import type { Nearby } from './area-filter'
 import { OSM_CREDIT, CARTO_CREDIT } from '@/lib/map-credit'
 import { cn } from '@/lib/utils'
@@ -156,6 +158,8 @@ type Props = {
    * is drawn stays. `undefined` = not this map (the PDP), or the answer failed: the rows it was given are pinned, as before.
    */
   points?: MapPoint[] | null
+  /** Employers' logos by `logoKey`, from the same answer (jobs only). */
+  logos?: Readonly<Record<string, string>>
   /** Search what the map shows (the list follows). Absent: the map does not offer it. */
   onSearchArea?: (area: Nearby | null) => void
 }
@@ -171,10 +175,21 @@ const CLUSTER_PX = 84
 const APART_ZOOM = 17
 
 /** A count bubble, bigger and darker for more, so the crowded part of a city is what the eye lands on first. */
-function clusterHtml(n: number, label: string, active: boolean): string {
+function clusterHtml(n: number, label: string, active: boolean, under = ''): string {
   const size = n < 10 ? 30 : n < 50 ? 36 : n < 200 ? 44 : n < 1000 ? 54 : 66
-  return `<div style="transform:translate(-50%,-50%) scale(${active ? 1.06 : 1});display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;background:${active ? '#0060df' : n < 50 ? '#475569' : '#111827'};color:#fff;border:2px solid #fff;border-radius:9999px;font-size:13px;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);transition:transform .12s ease, background .12s ease;">${escapeHtml(label)}</div>`
+  return `<div style="transform:translate(-50%,-50%) scale(${active ? 1.06 : 1});display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;background:${active ? '#0060df' : n < 50 ? '#475569' : '#111827'};color:#fff;border:2px solid #fff;border-radius:9999px;font-size:13px;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.28);transition:transform .12s ease, background .12s ease;">${escapeHtml(label)}${under && `<div style="position:absolute;top:100%;left:50%;transform:translate(-50%,-6px);display:flex;gap:3px;width:max-content;padding:2px 6px;background:#fff;color:#111827;border-radius:9999px;font-size:12px;font-weight:700;line-height:15px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.24);">${under}</div>`}</div>`
 }
+/** How much of the map's bottom is under the fold or the phone's bottom bar, in pixels; at most half of it. */
+function underFold(map: { getContainer: () => HTMLElement }): number {
+  const r = map.getContainer().getBoundingClientRect()
+  return Math.max(0, Math.min(r.height / 2, r.bottom - (window.innerHeight - (window.innerWidth < 768 ? 72 : 0))))
+}
+/** What the row of cards takes from a phone's map (map-row.tsx: 100px, above the credits), and a count's second line above it. */
+const ROW_ROOM = 180
+/** From this many on a count says what it starts at: under it the label would be wider than the news. */
+const PRICED_FROM = 10
+/** Employers' logos as a count's second line: 2:1 tiles from /schools, on the white they were captured for. */
+const logosHtml = (logos: readonly string[]) => logos.map((l) => `<img src="/schools/logos/${escapeHtml(l)}" alt="" width="40" height="20" style="display:block;flex:none;max-width:none;width:40px;height:20px;border-radius:4px;object-fit:cover">`).join('')
 
 // SELF-HOSTED (public/vendor/leaflet, byte-verified against the npm 1.9.4 tarball) — was
 // unpkg.com, which meant any unpkg compromise = arbitrary JS on eno.vn with full session
@@ -405,7 +420,7 @@ function MapCredit({ className }: { className?: string }) {
   )
 }
 
-export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedId, onHover, focusId, nearby, areaKey, onPinOpen, onMove, buildings, selectedBuilding, onSelectBuilding, feedParams, boundary, districtShapes, onSelectDistrict, approximate = null, themedBasemap = false, wardAreas = null, points, onSearchArea }: Props) {
+export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedId, onHover, focusId, nearby, areaKey, onPinOpen, onMove, buildings, selectedBuilding, onSelectBuilding, feedParams, boundary, districtShapes, onSelectDistrict, approximate = null, themedBasemap = false, wardAreas = null, points, logos, onSearchArea }: Props) {
   const pointMode = points !== undefined
   // Every pin, card and travel estimate reads a row's place through this: its stored point, else its ward's centre, else its city's.
   // …and a listing opened from a place (`points`) stands on that place, so its card opens over the pin that was tapped.
@@ -863,6 +878,8 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   const openBuildingCardRef = useRef(openBuildingCard)
   openBuildingCardRef.current = openBuildingCard
   const closeBuildingCardRef = useRef<() => void>(() => {})
+  /** With a zoom: only when it is further out than the row was opened for. */
+  const closeRowRef = useRef<(zoom?: number) => void>(() => {})
   // ⚠️ DROP THE MEASURED ELEMENT TOO (reviewer): keeping it meant a 2-unit tower opened straight
   // after an 11-unit one was placed against the tall one's stale height.
   const closeBuildingCard = () => { buildingCardElRef.current = null; setBuildingCard(null); setBuildingCardPos(null) }
@@ -924,8 +941,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
      */
     map.on('zoomend', () => setLabelled(map.getZoom() >= LABEL_ZOOM))
     map.on('moveend', () => drawRef.current())
-    map.on('dragend', () => setMoved(true))
-    map.on('zoomend', () => { if (userTouchedRef.current) setMoved(true) })
+    // Dragged away: the row spoke of the area that was tapped.
+    map.on('dragend', () => { setMoved(true); closeRowRef.current() })
+    map.on('zoomend', () => { closeRowRef.current(map.getZoom()); if (userTouchedRef.current) setMoved(true) })
     setLabelled(map.getZoom() >= LABEL_ZOOM)
     queueMicrotask(() => { const c = map.getCenter(); onMoveRef.current?.({ lat: c.lat, lng: c.lng }) })
     // Tile weight: retina (@2x) tiles are ~4× the bytes and TIME OUT on slow mobile networks
@@ -949,7 +967,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
       e.tile.alt = tileAltRef.current
       e.tile.removeAttribute('role')
     })
-    map.on('click', () => { closeCard(); closeBuildingCardRef.current() }) // tap the map background → close both cards
+    map.on('click', () => { closeCard(); closeBuildingCardRef.current(); closeRowRef.current() }) // tap the map background → close both cards
     // Keep the card glued to its pin while the map pans/zooms.
     map.on('move zoom', () => {
       const id = cardIdRef.current
@@ -1046,6 +1064,10 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   const clustersRef = useRef<{ zoom: number; items: MapItem[]; clusters: (Cluster<MapItem> & { beside?: boolean })[] } | null>(null)
   /** The place whose card is open (its pin stays blue). */
   const [picked, setPicked] = useState<string | null>(null)
+  /** The tapped group's places while its row of cards is open (map-row.tsx), busiest first. */
+  const [row, setRow] = useState<string[] | null>(null)
+  /** How far the open row is lifted off the map's bottom (the part under the fold), and the zoom it was opened for. */
+  const rowAtRef = useRef({ up: 0, zoom: 0 })
   /** The area this map asked for itself: the view is already on it, so it is not fitted again. */
   const ownAreaRef = useRef('')
   const searchHereRef = useRef<() => void>(() => {})
@@ -1070,7 +1092,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   const openPoint = async (p: MapPoint, pinned: boolean) => {
     wantRef.current = p.at
     // Pinned from the click, not from the answer: a cursor that moves off while it loads must not call it off.
-    if (pinned) { setPicked(p.at); cardPinnedRef.current = true }
+    if (pinned) { setPicked(p.at); cardPinnedRef.current = true; setRow(null) }
     const l = listingsRef.current.find((x) => x.id === p.id) ?? (await askPlace([p.at]).catch(() => []))[0]
     // The reader has moved on to another pin, or away, while it loaded.
     if (wantRef.current !== p.at || !mapInstanceRef.current) return
@@ -1091,9 +1113,11 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   }
   const openPlace = (at: MapPoint[]) => {
     wantRef.current = ''
-    closeCard()
-    const low = at.reduce<number | null>((m, p) => (p.min !== null && !p.cur ? Math.min(m ?? p.min, p.min) : m), null)
-    const high = at.reduce<number | null>((m, p) => (p.max !== null ? Math.max(m ?? p.max, p.max) : m), null)
+    closeCard(); setRow(null)
+    // Salaries stand apart from prices, unless it is all jobs.
+    const priced = at.every((p) => p.job) ? at : at.filter((p) => !p.job)
+    const low = priced.reduce<number | null>((m, p) => (p.min !== null && !p.cur ? Math.min(m ?? p.min, p.min) : m), null)
+    const high = priced.reduce<number | null>((m, p) => (p.max !== null ? Math.max(m ?? p.max, p.max) : m), null)
     setPicked(at[0].at)
     openBuildingCard({
       key: `at:${at.map((p) => p.at).join(';')}`, name: '', hero: null, lat: at[0].lat, lng: at[0].lng, district: null,
@@ -1103,6 +1127,22 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   }
   const countFmt = new Intl.NumberFormat(uiLang === 'vi' ? 'vi-VN' : 'en-US')
   const listingsWord = tr('listings', 'tin đăng')
+  const fromTpl = tr('from {price}', 'từ {price}')
+  /** A count's second line: who is hiring, else what the group starts at. */
+  const underHtml = (its: readonly MapItem[]): string => {
+    const places = its.flatMap((i) => i.point ?? [])
+    const logos = [...new Set([...places].sort((a, b) => b.n - a.n).flatMap((p) => p.logos ?? []))].slice(0, POINT_LOGOS)
+    // Where jobs are most of what is here: one job among 500 homes does not name the area.
+    const jobs = places.reduce((n, p) => n + (p.job || p.logos ? p.n : 0), 0)
+    if (logos.length && jobs * 2 >= its.reduce((n, i) => n + i.n, 0)) return logosHtml(logos)
+    if (its.reduce((n, i) => n + i.n, 0) < PRICED_FROM) return ''
+    const low = startsAt(places, its.flatMap((i) => i.building?.minPrice ?? []))
+    if (!low) return ''
+    const price = pinLabel({ price: low, currency: '₫', listingType: 'rent' } as SerializedListingCard, locale, displayCurrency, displayRate)
+    // No "/mo" on every label: the price buttons above the map ("Under 5M") leave it out too.
+    return escapeHtml(fillTemplate(fromTpl, 'from {price}', { price }))
+  }
+  closeRowRef.current = (zoom) => { if (zoom === undefined || zoom < rowAtRef.current.zoom) setRow(null) }
   drawRef.current = () => {
     const map = mapInstanceRef.current
     if (!pointMode || !map || !items) {
@@ -1149,7 +1189,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
         title = `${b.name} — ${b.count} ${tr('available', 'căn còn trống')}`
         // As the building pins always did: the tower's card and its list together; the open tower's pin closes both.
         act = { click: () => {
-          closeCard(); setPicked(null)
+          closeCard(); setPicked(null); setRow(null)
           if (buildingCardRef.current?.key === b.key) { onSelectBuildingRef.current?.(null); closeBuildingCardRef.current() }
           else { onSelectBuildingRef.current?.(b.key); openBuildingCardRef.current(b) }
         } }
@@ -1172,15 +1212,17 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           }
         } else {
           // Several listings on one point: what they start at, and how many.
-          html = p.min === null || p.approx ? clusterHtml(p.n, countFmt.format(p.n), active) : buildingPinHtml(`${label}+`, p.n, active, p.glyph, true)
+          html = p.min === null || p.approx ? clusterHtml(p.n, countFmt.format(p.n), active, underHtml([one])) : buildingPinHtml(`${label}+`, p.n, active, p.glyph, true)
           title = `${countFmt.format(p.n)} ${listingsWord}`
           act = { click: () => openPlace([p]) }
         }
       } else {
-        html = clusterHtml(c.n, countFmt.format(c.n), active)
+        html = clusterHtml(c.n, countFmt.format(c.n), active, underHtml(c.items))
         title = `${countFmt.format(c.n)} ${listingsWord}`
         act = { click: () => {
           const box = L.latLngBounds(c.items.map((i) => [i.lat, i.lng]))
+          // The group lands in the part of the map that can be seen: above the fold, and above the row it opens.
+          const beside = listIsBeside(), under = Math.min(map.getSize().y / 2, underFold(map) + (beside || !c.items.some((i) => i.point) ? 0 : ROW_ROOM))
           // Not past a street or two: deeper, the group is one address and its card says more than a rooftop.
           const to = Math.min(map.getBoundsZoom(box, false, L.point(56, 56)), 16)
           const places = c.items.flatMap((i) => i.point ?? [])
@@ -1192,7 +1234,12 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
             // The tap is the question "what is here?": the list and its count answer it as the map arrives.
             // Not while the reader has picked a district, a city or "near me": a closer look must not undo their filter.
             if (!namedArea && !(nearby && !nearby.wideKm)) map.once('moveend', () => searchHereRef.current())
-            map.setView(box.getCenter(), Math.max(to, zoom + 1))
+            // Whole in the part that can be seen where a closer look allows it, else one step closer.
+            const z = Math.max(Math.min(to, map.getBoundsZoom(box, false, L.point(56, 56 + under))), zoom + 1)
+            // Beside a list the list answers; under it, a row of cards does at once (owner, 2026-12-26).
+            rowAtRef.current = { up: underFold(map), zoom: z }
+            setRow(places.length && !beside ? [...places].sort((a, b) => b.n - a.n).slice(0, MAX_AT).map((p) => p.at) : null)
+            map.setView(map.unproject(map.project(box.getCenter(), z).add([0, under / 2]), z), z)
           }
           else if (places.length) openPlace(places)
         } }
@@ -1222,7 +1269,8 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     }
     placeMarkersRef.current.forEach(({ marker }, key) => { if (!seen.has(key)) { map.removeLayer(marker); placeMarkersRef.current.delete(key) } })
   }
-  useEffect(() => { if (ready) drawRef.current() }, [ready, pointMode, items, selectedId, selectedBuilding, picked, card, buildingCard, locale, displayCurrency, displayRate, zeroFree, zeroJob, glyphNamesKey, listingsWord])
+  useEffect(() => { if (ready) drawRef.current() }, [ready, pointMode, items, selectedId, selectedBuilding, picked, card, buildingCard, locale, displayCurrency, displayRate, zeroFree, zeroJob, glyphNamesKey, listingsWord, fromTpl])
+  const rowShown = ready && !!row && !card && !buildingCard
   // New filters: a card of the old answer closes with it, and the view goes to where the new one is.
   const placeFilters = (feedParams ?? '').replace(/(^|&)sort=[^&]*/, '')
   const filtersRef = useRef(placeFilters)
@@ -1230,7 +1278,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     if (!pointMode || filtersRef.current === placeFilters) return
     filtersRef.current = placeFilters
     placedRef.current.clear(); cardsRef.current.clear(); wantRef.current = ''
-    closeCard(); if (buildingCardRef.current?.at) closeBuildingCard()
+    closeCard(); setRow(null); if (buildingCardRef.current?.at) closeBuildingCard()
   }, [placeFilters, pointMode])
   const placeFitRef = useRef<string | null>(null)
   const placeFitNearRef = useRef('')
@@ -1265,8 +1313,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     userTouchedRef.current = false
     // Where only a city or a district is known, the streets around its centre say nothing: stay out where the area reads.
     // The part of the map under the fold or the phone's bottom bar is not where a pin may land on opening.
-    const r = map.getContainer().getBoundingClientRect()
-    const under = Math.max(0, Math.min(r.height / 2, r.bottom - (window.innerHeight - (window.innerWidth < 768 ? 72 : 0))))
+    const under = underFold(map)
     map.fitBounds(box, { paddingTopLeft: [36, 36], paddingBottomRight: [36, 36 + under], maxZoom: sure.length * 2 > items.length || items.some((i) => i.building) ? 15 : 11, animate: !first })
   }, [ready, items, placeFilters, nearby])
   // "My location": the map goes there and marks it. Asked only by the button, never on opening the map.
@@ -1921,7 +1968,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
       {/* `bg-transparent!` (owner, 2026-12-19: near-miss q41.4): Leaflet's own stylesheet paints the container #ddd until the tiles
           arrive, a grey off both the placeholder's field grey and the canon's; transparent shows the wrapper's bg-tint instead.
           Important because leaflet.css is unlayered and would beat a layered utility. */}
-      <div ref={mapRef} className="h-full w-full bg-transparent!" />
+      {/* Under an open row the zoom buttons step aside: two fingers zoom, and the row needs the bottom edge. ⛔ Said on the box AROUND the
+          map: Leaflet writes its own classes on the map's element, and a changed `className` there wipes them (a grey map). */}
+      <div className={cn('h-full w-full', rowShown && '[&_.leaflet-control-zoom]:hidden')}><div ref={mapRef} className="h-full w-full bg-transparent!" /></div>
 
       {/* Gated on `ready` for the same reason as the trip map: no tiles, nothing to credit, and the
           loading/retry panel should not have a credit sitting over it.
@@ -1935,7 +1984,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           opened themselves does not undo that. */}
       {ready && <MapCredit className="bottom-1 left-2" />}
 
-      {ready && onSearchArea && !card && !buildingCard && (
+      {ready && onSearchArea && !card && !buildingCard && !rowShown && (
         <IconButton
           size="md"
           onClick={() => { goHereRef.current = true; requestLoc() }}
@@ -1946,6 +1995,19 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
         >
           <LocateFixed className="size-5" />
         </IconButton>
+      )}
+
+      {rowShown && (
+        <div
+          data-map-row=""
+          // A swipe on the row is the row's, never the map's (as on the building card above).
+          ref={(node) => { const L = (window as any).L; if (node && L?.DomEvent) { L.DomEvent.disableScrollPropagation(node); L.DomEvent.disableClickPropagation(node) } }}
+          // Above the credits, which stay readable (a licence condition).
+          style={{ bottom: 32 + rowAtRef.current.up }}
+          className="absolute inset-x-0 z-[1045] duration-150 ease-out animate-in fade-in slide-in-from-bottom-2"
+        >
+          <MapRow load={() => askPlace(row!)} loadKey={placeUrl(row!)} logos={logos} onOpenListing={onOpenListing} onEmpty={() => setRow(null)} />
+        </div>
       )}
 
       {ready && onSearchArea && moved && !selectedBuilding && !card && !buildingCard && (
@@ -2047,6 +2109,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
               // A tapped place: its own listings, and no building to name.
               unitsUrl={buildingCard.at ? placeUrl(buildingCard.at) : undefined}
               approx={buildingCard.approx}
+              logos={logos}
               width={Math.min(360, (mapRef.current?.clientWidth ?? 360) - 24)}
               feedParams={feedParams}
               onOpenListing={(l) => { closeBuildingCard(); activateCard(l) }}
