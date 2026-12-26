@@ -18,7 +18,8 @@ import { staleBelowFloor } from '@/lib/stale-noindex'
 import { fold } from '@/lib/fold'
 import { compactVndRange, formatInteger } from '@/lib/vnd'
 import { SITE_NAME } from '@/lib/edition'
-import { fillDescription } from '@/lib/meta-description'
+import { fillDescription, titleWithSite } from '@/lib/meta-description'
+import { TITLE_MAX_PX, titlePx } from '@/lib/serp-width'
 import { pageShare } from '@/lib/site-identity'
 import { siteOrigin } from '@/lib/sitemap'
 import type { SerializedListingCard } from '@/lib/types'
@@ -267,12 +268,27 @@ export const loadModelPage = cache(async (slug: string, lang: ModelPageLang): Pr
   return { entry, params, total, band: askingBand(prices), indexable, listings }
 })
 
+/**
+ * The page's title in a result: the price itself, in the words people type (Search Console, 28 days to 2026-12-24: "iphone 17 pro max giá bao nhiêu", "ip 17 pro
+ * max giá bao nhiêu"; the Vietnamese pages were seen 8th to 17th and hardly ever opened). ⛔ Only with a band that can claim a market, the same one the
+ * description and the page print; without it, or past a result's width, the plain title. "iPhone 13", not "Apple iPhone 13": nobody types the maker there.
+ */
+function modelPageTitle(entry: ModelPageEntry, range: string, lang: ModelPageLang): string {
+  const vi = lang === 'vi'
+  if (range) {
+    const name = entry.brandSlug === 'apple' && /^(?:iPhone|iPad|Mac|AirPods)/.test(entry.model) ? entry.model : entry.name
+    const t = vi ? `${name} giá bao nhiêu? ${range}` : `${name} price in Vietnam: ${range}`
+    if (titlePx(t) <= TITLE_MAX_PX) return titleWithSite(t, SITE_NAME)
+  }
+  return vi ? `Giá ${entry.name} tại Việt Nam | ${SITE_NAME}` : `${entry.name} price in Vietnam | ${SITE_NAME}`
+}
+
 export function modelPageMetadata(entry: ModelPageEntry, page: Pick<ModelPage, 'band' | 'indexable'>, lang: ModelPageLang): Metadata {
   const vi = lang === 'vi'
   const b = page.band?.claim ? page.band : null
   const range = b ? compactVndRange(b.p25, b.p75, lang) : ''
   const n = b ? formatInteger(b.n, lang) : ''
-  const title = vi ? `Giá ${entry.name} tại Việt Nam | ${SITE_NAME}` : `${entry.name} price in Vietnam | ${SITE_NAME}`
+  const title = modelPageTitle(entry, range, lang)
   // Filled to fillDescription's floor with the page's own advice (SEO Site Checkup 2026-11-29: these measured 86–95 characters).
   const description = b
     ? fillDescription(

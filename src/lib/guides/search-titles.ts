@@ -38,4 +38,10 @@ export const GUIDE_SEARCH: Readonly<Record<string, SearchTitle>> = {
     description: 'Seven places to sell used furniture, phones and clothes in Vietnam: what each charges, which work in English, and how to sell everything before you leave.',
     says: ['**Chợ Tốt**', '**Facebook Marketplace**', '**Oreka**', '**Voggee**', '**SafeMart Vietnam**', '**EcoRing**', '**eno.vn**', 'Can I sell used items in Vietnam in English?', 'How do I sell everything before leaving Vietnam?'],
   },
+  // "app bán đồ cũ (việt nam)", "web bán đồ cũ", "trang bán đồ cũ", "app thanh lý đồ cũ": 6th to 9th, no click (Search Console, 2026-11-27 to 2026-12-24); the title said neither app nor fee.
+  'ban-do-cu-o-dau-web-app-thanh-ly': {
+    title: 'App, web bán đồ cũ ở Việt Nam: so sánh phí 7 nơi',
+    description: 'Bán đồ cũ ở đâu? So sánh Chợ Tốt, Facebook Marketplace, Oreka, Voggee, eno.vn và hai nơi khác: phí, ngôn ngữ, và cách bán hết đồ trước khi rời Việt Nam.',
+    says: ['**Chợ Tốt**', '**Facebook Marketplace**', '**Oreka**', '**Voggee**', '**SafeMart Vietnam**', '**EcoRing**', '**eno.vn**', 'ứng dụng', 'Làm sao bán hết đồ trước khi rời Việt Nam?'],
+  },
 }

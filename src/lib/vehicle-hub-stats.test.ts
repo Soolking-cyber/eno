@@ -232,6 +232,10 @@ describe('modelLines (owner, 2026-12-20)', () => {
   // Two more models, so the list is long enough to be one.
   const others = [bike('x1', 'Honda Vision motorbike rental', 2_800_000, 'monthly', '280000'), bike('x2', 'Yamaha Janus motorbike rental', 2_800_000, 'monthly', '280000')]
   const nvx = (...rows: ReturnType<typeof bike>[]) => modelLines([...rows, ...others]).find((m) => m.name === 'Yamaha NVX 155')
+  it('one model that two shops write with and without "cc" is one line, the cheaper by the month', () => {
+    const lines = modelLines([bike('c1', 'Kymco Candy 50cc (2025-2026) motorbike rental', 2_800_000, 'monthly', '280000'), bike('c2', 'Kymco Candy 50 (2023-2026) motorbike rental', 180_000, 'daily'), ...others])
+    expect(lines.filter((m) => m.name.startsWith('Kymco'))).toEqual([{ name: 'Kymco Candy 50', href: '/listings/c1', day: 280_000, month: 2_800_000 }])
+  })
   it('an electric scooter is a model too; a bike in Hanoi is not on this page\'s list', () => {
     expect(modelLines([
       bike('k', 'VinFast Klara S V1 (2021-2023) e-scooter rental', 3_000_000, 'monthly', '300000'),

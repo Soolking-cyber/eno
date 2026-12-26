@@ -230,6 +230,7 @@ export type ModelLine = { name: string; href: string; day: number | null; month:
  * of several bikes) gives no line rather than a wrong one. ⛔ AN IMPORTED ROW NEEDS NO KNOWN MAKE (owner, 2026-12-20: "so we dont have to do manual addition
  * every time"): our importers write these titles from the shop's own list of models (moto-partners.ts extraMileTitle), so a partner's first Yadea or GPX is on
  * the list by itself. A title typed by hand can say anything before "motorbike rental", a district included, so there the make must be one of MAKES.
+ * "50cc" and "50" are one model too: two shops wrote the Kymco Candy both ways and it was two lines (2026-12-26).
  * Two years of one model are one line: the cheaper bike's, both its prices its own, so the page it links to shows the same two. Fewer than MODELS_MIN models is
  * no list: no table, and no model in the title.
  */
@@ -241,7 +242,7 @@ export function modelLines(rows: readonly (HubRow & { id: string; title: string;
   // By the month, a day-only bike at thirty days; the same month: the lower day price, a bike without one last.
   const perMonth = (l: ModelLine) => l.month ?? (l.day ?? Infinity) * 30
   for (const r of rows) {
-    const name = r.partner ? r.title.trim().match(MODEL_TITLE)?.[1]?.replace(/\s+ABS$/i, '').trim() : undefined
+    const name = r.partner ? r.title.trim().match(MODEL_TITLE)?.[1]?.replace(/\s+ABS$/i, '').replace(/(\d)\s?cc$/i, '$1').trim() : undefined
     if (!name?.includes(' ') || !(r.imported || MAKES.test(name))) continue
     const d = publishedDayPrice(r)
     const line: ModelLine = { name, href: `/listings/${r.id}`, day: d == null ? null : round1k(d), month: periodOf(r) === 'monthly' && r.price > 0 ? round1k(r.price) : null }

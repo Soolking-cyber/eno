@@ -219,12 +219,12 @@ const BAND = askingBand([8, 9, 10, 11, 12, 13].map((x, i) => ({ price: x * 1_000
 describe('modelPageMetadata', () => {
   it('titles and the claim description in each language, with reciprocal alternates', () => {
     const en = modelPageMetadata(ENTRY, { band: BAND, indexable: true }, 'en')
-    expect(en.title).toBe(`Apple iPhone 13 price in Vietnam | ${SITE_NAME}`)
+    expect(en.title).toBe(`iPhone 13 price in Vietnam: 9.3M–11.8M đ | ${SITE_NAME}`)
     expect(en.description).toBe(`Typical asking price 9.3M–11.8M đ for Apple iPhone 13, from 6 listings on ${SITE_NAME}. Cheapest first. One far below that deserves a closer look.`)
     expect(en.alternates).toEqual({ canonical: '/price/apple-iphone-13', languages: { en: '/price/apple-iphone-13', 'vi-VN': '/gia/apple-iphone-13', 'x-default': '/price/apple-iphone-13' } })
     expect(en.robots).toBeUndefined()
     const vi = modelPageMetadata(ENTRY, { band: BAND, indexable: true }, 'vi')
-    expect(vi.title).toBe(`Giá Apple iPhone 13 tại Việt Nam | ${SITE_NAME}`)
+    expect(vi.title).toBe(`iPhone 13 giá bao nhiêu? 9,3tr–11,8tr | ${SITE_NAME}`)
     expect(vi.description).toBe(`Giá rao phổ biến 9,3tr–11,8tr cho Apple iPhone 13, từ 6 tin trên ${SITE_NAME}. Rẻ nhất trước. Giá thấp hơn hẳn mức đó nên được xem kỹ hơn.`)
     expect((vi.alternates as { canonical: string }).canonical).toBe('/gia/apple-iphone-13')
   })
@@ -232,6 +232,10 @@ describe('modelPageMetadata', () => {
   it('no claim: the plain description; noindex only when the page says so', () => {
     const plain = modelPageMetadata(ENTRY, { band: { ...BAND, claim: false }, indexable: false }, 'en')
     expect(plain.description).toBe(`Apple iPhone 13 listings on ${SITE_NAME}, cheapest first. Too few prices to compare yet, so judge each listing on its own details.`)
+    expect(plain.title).toBe(`Apple iPhone 13 price in Vietnam | ${SITE_NAME}`)
+    // Too wide for a result with the price in it: the plain title, never a cut price.
+    const long = { ...ENTRY, brandSlug: 'samsung', name: 'Samsung Galaxy Book4 Pro 360 16 inch Special Edition' }
+    expect(modelPageMetadata(long, { band: BAND, indexable: true }, 'vi').title).toBe(`Giá ${long.name} tại Việt Nam | ${SITE_NAME}`)
     expect(plain.robots).toEqual({ index: false, follow: true })
     expect(modelPageMetadata(ENTRY, { band: null, indexable: true }, 'vi').description).toBe(`Tin rao Apple iPhone 13 trên ${SITE_NAME}, rẻ nhất trước. Chưa đủ mức giá để so sánh nên hãy xem kỹ từng tin.`)
   })
