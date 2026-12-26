@@ -1,7 +1,7 @@
 /**
  * eno's motorbike rental partners (src/lib/moto-partners.ts) → their own storefronts: The Extra Mile's bikes, Saigon
  * Scooter Centre's one scooter listing, HIMOTO's six models + its rent-to-own plan (Hà Nội, 2026-11-30) and Dung Motorbikes'
- * fourteen listings (2026-12-25), created ONCE.
+ * seventeen listings (2026-12-25 and 26), created ONCE.
  *
  * What is written and why: src/lib/moto-partners.ts. This file is the I/O around it, after scripts/import-car-partners.ts.
  *
@@ -53,7 +53,7 @@ import {
   type DungResearch, type Fx, type HimotoResearch, type MotoPartner, type MotoPartnerRow, type MotoPartnerSeller, type ResearchBike,
 } from '../src/lib/moto-partners'
 import { PARTNER_AVATAR_MIN_VISIBLE_PCT, renderPartnerAvatar } from '../src/lib/partner-avatar'
-import { minPhotosFor } from '../src/lib/publish-guard'
+import { isOnePhotoImport, minPhotosFor } from '../src/lib/publish-guard'
 import { browseRankScore } from '../src/lib/ranking-formula'
 
 const argv = process.argv.slice(2)
@@ -77,6 +77,8 @@ const SEAT = 'moto-partners'
 const MAX_PHOTOS = 6
 /** ⛔ The category's own floor (3 distinct for rentals), as import-car-partners.ts: an admin's edit re-checks it. */
 const MIN_PHOTOS = minPhotosFor('rentals')
+/** One for a shop the owner allows fewer photos (publish-guard.ts), so an admin's later edit asks for what this wrote. */
+const minPhotosOf = (externalId: string) => (isOnePhotoImport(externalId) ? 1 : MIN_PHOTOS)
 const PHOTO_FLOOR = { minShortEdge: 300 }
 /** USD base (honeycomb-listing.ts vndPerUsdFrom: the VND-base feed was 1.3% off), as import-saigoncribs.ts. */
 const FX_URL = 'https://open.er-api.com/v6/latest/USD'
@@ -254,7 +256,7 @@ async function main() {
       for (const i of todo) {
         // Measured as the write would (decode + size floor), so the dry run's count is the run's.
         const n = (await passingPhotos(keptPhotos(p, v, i.folder))).length
-        console.log(`    ${i.row.title.slice(0, 58).padEnd(58)} ${String(i.row.price).padStart(10)} ${i.row.priceUnit.padEnd(9)} ${n >= MIN_PHOTOS ? `${n} photos` : `only ${n} usable — left out`}`)
+        console.log(`    ${i.row.title.slice(0, 58).padEnd(58)} ${String(i.row.price).padStart(10)} ${i.row.priceUnit.padEnd(9)} ${n >= minPhotosOf(i.row.externalId) ? `${n} photos` : `only ${n} usable — left out`}`)
       }
       plans.push({ p, v, seller, createdAt: s?.owner?.createdAt ?? null, avatarUrl: s?.avatarUrl ?? null, todo })
     }
@@ -290,14 +292,14 @@ async function main() {
       try {
         for (const { row, folder } of todo) {
           const files = await passingPhotos(keptPhotos(p, v, folder))
-          if (files.length < MIN_PHOTOS) { skippedNoPhoto++; continue }
+          if (files.length < minPhotosOf(row.externalId)) { skippedNoPhoto++; continue }
           const urls: string[] = []
           for (const { file, body } of files) {
             const url = await host.fromBuffer(body, `${p.handle}-${sha1(body).slice(0, 16)}`)
             if (url) { recordDurably(UPLOADED, url); urls.push(url) } else console.warn(`  ! ${folder}: upload failed ${file}`)
           }
           const distinct = [...new Set(urls)] // the host keys a photo by its bytes: the same shot twice is one URL
-          if (distinct.length < MIN_PHOTOS) { failed++; console.warn(`  ⛔ ${folder}: only ${distinct.length} distinct photos hosted, not created`); continue }
+          if (distinct.length < minPhotosOf(row.externalId)) { failed++; console.warn(`  ⛔ ${folder}: only ${distinct.length} distinct photos hosted, not created`); continue }
           recordDurably(CREATED, JSON.stringify({ planned: row.externalId, at: new Date().toISOString() }))
           const now = new Date()
           const made = await db.listing.create({
@@ -354,7 +356,7 @@ async function main() {
       }
     }
 
-    console.log(`\ncreated ${created} · left out (fewer than ${MIN_PHOTOS} usable photos) ${skippedNoPhoto} · failed ${failed}`)
+    console.log(`\ncreated ${created} · left out (too few usable photos) ${skippedNoPhoto} · failed ${failed}`)
     // Run BEFORE the deploy that puts these shops on the home strip: an empty storefront 404s.
     console.log('NEXT: the deploy (strip, inbox, feed seat), purge Cloudflare by tag {eno-html,eno-public} on both zones, then Reach › Translations › Run now.')
     if (failed) process.exitCode = 1

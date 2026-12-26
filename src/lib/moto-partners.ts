@@ -587,8 +587,9 @@ export type DungBike = {
 
 /**
  * Cheapest first. Each price is the bike's OWN page's: the "related bikes" tiles still show older ones (Wave 7 against 6 on its
- * page, Nouvo 9 against 7). ⛔ LEFT OUT, fewer than the 3 photos a rental needs: Detech Win (2), CB500X (2), Yamaha FZ (1).
- * The Nouvo 5 SX is 125 cc (Yamaha, 2014-10-28 release); the shop's page and address say 135cc, the older Nouvo LX's size.
+ * page, Nouvo 9 against 7). Detech Win (2 photos), CB500X (2) and Yamaha FZ (1) are here with fewer than a rental's three (owner,
+ * 2026-12-26: "still post them with less photos"; publish-guard.ts ONE_PHOTO_IMPORT_PREFIXES, held equal by the test).
+ * The Nouvo 5 SX is 125 cc (Yamaha, 2014-10-28 release); the shop's page and address say 135cc, the older Nouvo LX's size (125 confirmed by the owner, 2026-12-26).
  * The Wave RSX, the older Wave and the Blade have 1 to 2 photos each and ONE price, so they are one listing.
  */
 export const DUNG_BIKES: readonly DungBike[] = [
@@ -597,15 +598,18 @@ export const DUNG_BIKES: readonly DungBike[] = [
   { slug: 'white-black-kymco-candy-50cc-scooter-2023-2026', name: 'Kymco Candy 50 (2023-2026)', gears: 'automatic', cc: 50, dayUsd: 7, monthUsd: null },
   { slug: 'yamaha-nouvo-5-sx-135cc-fi', name: 'Yamaha Nouvo 5 SX 125', gears: 'automatic', cc: 125, dayUsd: 7, monthUsd: 150, monthTravel: true },
   { slug: 'honda-future-125cc', name: 'Honda Future 125', gears: 'semi', cc: 125, dayUsd: 7, monthUsd: 181, monthTravel: true },
+  { slug: 'detech-win-120cc', name: 'Detech Win 120', gears: 'manual', cc: 120, dayUsd: 7, monthUsd: 150 },
   { slug: 'suzuki-gd-110cc', name: 'Suzuki GD 110', gears: 'manual', cc: 110, dayUsd: 8, monthUsd: 180 },
   { slug: 'honda-airblade-110cc', name: 'Honda Air Blade 110', gears: 'automatic', cc: 110, dayUsd: 9, monthUsd: 180, monthTravel: true },
   { slug: 'honda-winner-150cc-2020-model', name: 'Honda Winner 150 (2020)', gears: 'manual', cc: 150, dayUsd: 9, monthUsd: 200, monthTravel: true },
   { slug: 'honda-pcx-125cc-automatic', name: 'Honda PCX 125', gears: 'automatic', cc: 125, dayUsd: 9, monthUsd: 250 },
   { slug: 'yamaha-nvx-155cc', name: 'Yamaha NVX 155', gears: 'automatic', cc: 155, dayUsd: 9, monthUsd: 250 },
+  { slug: 'yamaha-fz-150icc', name: 'Yamaha FZ 150', gears: 'manual', cc: 150, dayUsd: 10, monthUsd: 250, monthTravel: true },
   { slug: 'honda-vario-150cc', name: 'Honda Vario 150', gears: 'automatic', cc: 150, dayUsd: 10, monthUsd: 250, monthTravel: true },
   { slug: 'honda-xr-150cc-2018-2019', name: 'Honda XR 150 (2018-2023)', gears: 'manual', cc: 150, dayUsd: 13, monthUsd: 300, monthTravel: true },
   { slug: 'honda-cb150x-2024', name: 'Honda CB150X (2025)', gears: 'manual', cc: 150, dayUsd: 20, monthUsd: 450 },
   { slug: 'honda-cb300r-2', name: 'Honda CB300R', gears: 'manual', cc: 300, dayUsd: 28, monthUsd: 600 },
+  { slug: 'honda-cb500x-3', name: 'Honda CB500X', gears: 'manual', cc: 500, dayUsd: 50, monthUsd: null },
 ]
 
 export function dungTitle(b: DungBike, lang: Lang): string {

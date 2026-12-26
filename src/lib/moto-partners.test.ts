@@ -6,7 +6,7 @@ import {
   himotoResearchProblem, himotoTitle, motoPartner, motoPartnerSellerRefusal, sscDescription, sscResearchProblem, sscTitle,
   stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing, type Fx, type HimotoResearch,
 } from './moto-partners'
-import { assertCleanTexts } from './publish-guard'
+import { assertCleanTexts, isOnePhotoImport } from './publish-guard'
 import { richTextGroups } from './rich-text-blocks'
 
 const LANGS = ['en', 'vi'] as const
@@ -307,10 +307,11 @@ describe('HIMOTO', () => {
 describe('Dung Motorbikes', () => {
   const research = () => ({ bikes: DUNG_BIKES.flatMap((b) => (b.pages ?? [b.slug]).map((slug) => ({ slug, dayUsd: b.dayUsd, monthUsd: b.monthUsd, monthTravel: !!b.monthTravel }))) })
 
-  it('fourteen listings, cheapest first; the bikes with fewer than 3 photos are not among them', () => {
-    expect(DUNG_BIKES).toHaveLength(14)
+  it('seventeen listings, cheapest first; every row may be edited with one photo, no other shop\'s may', () => {
+    expect(DUNG_BIKES).toHaveLength(17)
     expect(DUNG_BIKES.map((b) => b.dayUsd)).toEqual([...DUNG_BIKES.map((b) => b.dayUsd)].sort((a, b) => a - b))
-    expect(DUNG_BIKES.map((b) => b.slug).join(' ')).not.toMatch(/detech|cb500x|yamaha-fz/)
+    for (const b of DUNG_BIKES) expect(isOnePhotoImport(stageDungBike(b, FX).externalId), b.slug).toBe(true)
+    expect(isOnePhotoImport('theextramile:honda-xr-150')).toBe(false)
   })
 
   it('a moved price stops the run, on every page a grouped listing stands for', () => {
