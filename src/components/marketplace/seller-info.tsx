@@ -34,6 +34,9 @@ export type { SellerInfoProps }
  * ⚠️ PROPS ARE PLAIN STRINGS picked on the server from the raw row — the serialized seller deliberately
  * carries none of the identity columns, and this component must not become the reason it starts to.
  */
+/** The linked shop's single row, inline from md too (lap 3, 26 Dec 2026). */
+const INLINE_ROW = '[&>div]:justify-start [&>div]:gap-1 [&>div]:py-0 [&_dd]:text-left [&_dd]:font-bold'
+
 export function SellerInfo({ info, variant = 'pdp', className, sheet = false, panel = false, labelId, sourceLine }: { info: SellerInfoProps; variant?: 'pdp' | 'storefront'; className?: string; /** The heading's id, where a page renders a second copy (a linked job's phone panel, `md:hidden`): ids stay unique. */ labelId?: string; /** The rental sheet's rows and 16px heading step below md (owner-approved 2026-11-14, cook r05 "rental-c"; src/lib/rental-sheet.ts) — the same rows as Costs and Details there. */ sheet?: boolean; /**
    * ⛔ THE GOODS SHEET'S COUNSEL, BELOW md (owner-approved 2026-11-14, cook r06 "item"; src/lib/goods-sheet.ts). Quieter than
    * the table: the heading in the sub-section role, 8px over the lines, each row inline as "Source: <shop>" (label muted with its
@@ -66,6 +69,8 @@ export function SellerInfo({ info, variant = 'pdp', className, sheet = false, pa
   if (rows.length === 0) return null
   // The goods sheet's source line takes the one "Source" row's place below md (`sourceLine`): a linked shop's section only.
   const lineForRow = info.kind === 'source' && sourceLine != null
+  // A linked shop's one row reads as a line ("Source: <shop>") at every width: on a desktop its value stood ~530px from its label.
+  const inlineSource = info.kind === 'source' && variant === 'pdp'
 
   return (
     <section aria-labelledby={labelId ?? `seller-info-${variant}`} data-seller-info={info.kind} className={cn('space-y-2', sheet && SHEET_HEAD_GAP, panel && 'max-md:space-y-1', className)}>
@@ -77,11 +82,11 @@ export function SellerInfo({ info, variant = 'pdp', className, sheet = false, pa
       {/* The goods sheet's source line, in place of the row below md (`sourceLine`, the prop's note). */}
       {lineForRow && sourceLine}
       {/* The Details table's row grammar: hairline dividers, muted label, strong value. */}
-      <dl className={cn('divide-y divide-border text-sm', sheet && SHEET_ROWS, panel && PANEL_ROWS, lineForRow && 'max-md:hidden')}>
+      <dl className={cn('divide-y divide-border text-sm', sheet && SHEET_ROWS, panel && PANEL_ROWS, inlineSource && INLINE_ROW, lineForRow && 'max-md:hidden')}>
         {rows.map((r) => (
           <div key={r.key} className="flex items-start justify-between gap-4 py-2.5">
             {/* The panel's inline row: the colon is the label's own, below md only. */}
-            <dt className="shrink-0 text-muted-foreground">{r.label}{panel && <span className="md:hidden">:</span>}</dt>
+            <dt className="shrink-0 text-muted-foreground">{r.label}{inlineSource ? ':' : panel && <span className="md:hidden">:</span>}</dt>
             {/* Names and addresses are shown as written — never machine-translated (a name translated is a
                 different name). `[overflow-wrap:anywhere]` so a long unbroken address cannot widen the row. */}
             <dd data-fab-avoid className="min-w-0 text-right font-medium text-foreground [overflow-wrap:anywhere]">{r.value}</dd>

@@ -127,7 +127,7 @@ describe('batch 79: one hairline over each listing-page section, below md only',
     expect(PAGE).toContain("const costsPhoneHidden = factsLine && deposit ? ['deposit'] : []")
     // Details: decided on the rows that REMAIN after the facts line, the H1 and the price unit took theirs.
     expect(PAGE).toContain('const showDetails = !!providerValues || detailAttrs.length > 0 || detailSpecs.length > 0 || detailOnlySpecs.length > 0 || detailFactRows.length > 0')
-    expect(PAGE).toMatch(/\{showDetails && \(\s*<div className=\{cn\('space-y-2', goodsSheet \|\| isJob \|\| detailsPhoneHidden \? 'max-md:hidden' : sectionLine\(rentalSheet\)/)
+    expect(PAGE).toMatch(/\{hasDetailRows && \(\s*<div className=\{cn\('space-y-2', goodsSheet \|\| isJob \|\| detailsPhoneHidden \? 'max-md:hidden' : sectionLine\(rentalSheet\)/)
   })
 
   it('every PDP_SECTION_TITLE h2 the page draws itself sits directly in a wrapper that carries the line (none missed)', () => {

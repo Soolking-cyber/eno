@@ -10,6 +10,9 @@ import { useScrollArrows } from '@/hooks/use-scroll-arrows'
 import { localizedHref } from '@/lib/lang-pinned'
 import { cn } from '@/lib/utils'
 
+/** More to the right: the last chip fades out instead of being cut through its word (lap 3, 26 Dec 2026). */
+const STRIP_FADE = '[mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)]'
+
 /**
  * THE CHIPS THAT OPEN A CATEGORY'S ONE CONTROL ROW FROM sm (SellerListings `deskLead`) on /c/rentals and /c/teachers, as the cities do
  * on /c/jobs (job-city-chips.tsx `strip`, the same shape): one line that scrolls sideways when it outgrows its share, with a ‹ ›
@@ -22,7 +25,7 @@ export function StripLead({ of, children }: { of: 'rentals' | 'teachers'; childr
   return (
     <div className="flex min-w-0 items-center gap-1">
       {canLeft && <IconButton size="sm" className={arrow} onClick={() => page(-1)} aria-label={tr('Scroll left', 'Cuộn trái')}><ChevronLeft className="size-4" /></IconButton>}
-      <div ref={scrollerRef} role="group" aria-label={of === 'rentals' ? tr('Area and price', 'Khu vực và giá') : tr('Place and subject', 'Nơi dạy và môn dạy')} className="scrollbar-none flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1">
+      <div ref={scrollerRef} role="group" aria-label={of === 'rentals' ? tr('Area and price', 'Khu vực và giá') : tr('Place and subject', 'Nơi dạy và môn dạy')} className={cn('scrollbar-none flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1', canRight && STRIP_FADE)}>
         {children}
       </div>
       {canRight && <IconButton size="sm" className={arrow} onClick={() => page(1)} aria-label={tr('Scroll right', 'Cuộn phải')}><ChevronRight className="size-4" /></IconButton>}

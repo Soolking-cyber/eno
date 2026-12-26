@@ -141,6 +141,7 @@ export function SellerListings({
   phoneHead,
   deskLead,
   stayStrip = false,
+  countTeachers = false,
   phoneChips,
   look,
   quietCount = false,
@@ -250,6 +251,8 @@ export function SellerListings({
   deskLead?: ReactNode
   /** The pinned strip stays on screen at EVERY width while the header is away (/c/rentals and /c/teachers, 25 Dec 2026). */
   stayStrip?: boolean
+  /** The strip's count says "205 teachers", not "listings" (/c/teachers). */
+  countTeachers?: boolean
   /** A phone's quick choices after Filters, the row one swipe as a goods category's (/c/teachers, 25 Dec 2026). */
   phoneChips?: ReactNode
   /** The order `listings` is already in, so the strip opens on the truth. */
@@ -701,6 +704,11 @@ export function SellerListings({
   // `max-sm:py-1`: the phone pills' air above the hairline and the room their 44px hit area needs (ui/chip-style PILL_BOX).
   // `phoneOneRow` (batch 93): below sm the root itself is the one-axis scroller instead of a wrapping row — the hairline stays
   // on its content box, `py-1` keeps the 44px hit areas inside its clip, and nothing sets touch-action.
+  /** From xl the count stands in the strip and the sentence under it is announced only — while a query runs too, so the grid never moves. */
+  const stripCounts = pinStrip && sortable && !!deskSortPill && !PhoneRow && !(phoneWide && oneRow) && serverMode
+  const countInStrip = !stripCounts || loadError ? null
+    : awaitingFirstRows ? tr('Searching…', 'Đang tìm…')
+    : (countTeachers ? plural(resultTotal, tr('{total} teacher', '{total} giáo viên'), tr('{total} teachers', '{total} giáo viên')) : plural(resultTotal, tr('{total} listing', '{total} tin đăng'), tr('{total} listings', '{total} tin đăng'))).replace('{total}', grouped(resultTotal))
   const sortStrip = (
     <Tabs
       value={subcatTabs ? (subcat || 'all') : tabValue}
@@ -780,6 +788,9 @@ export function SellerListings({
         </TabsTrigger>
         </>)}
       </TabsList>}
+      {/* The count beside the order it is in (lap 3, 26 Dec 2026): it took a line of its own over the grid. The sentence below stays the
+          announced copy. */}
+      {countInStrip && <span aria-hidden data-strip-count="" className="shrink-0 whitespace-nowrap pr-3 text-t-meta text-muted-foreground tabular-nums max-xl:hidden">{countInStrip}</span>}
       {deskSortPill}
       {phoneOneRow?.deskEnd != null && <div className="flex shrink-0 items-center gap-2 max-lg:hidden">{phoneOneRow.deskEnd}</div>}
       {/* At the far end from sm (the tablist takes the rest); right after the pill on a phone. The short rule
@@ -820,7 +831,7 @@ export function SellerListings({
   // budget) in the same ink.
   // ⛔ Said, not drawn, on /c/jobs and /c/rentals (owner-approved 2026-12-23, hub questions 62 and 63): the list starts a line higher.
   const serverNote = serverMode && !loadError && (
-    <p className={cn('text-sm text-body', (PhoneRow || (phoneWide && oneRow)) && 'sm:sr-only', sortable ? 'max-sm:hidden' : quietCount === 'always' ? 'sr-only' : quietCount && 'max-sm:sr-only')} aria-live="polite">
+    <p className={cn('text-sm text-body', (PhoneRow || (phoneWide && oneRow)) && 'sm:sr-only', stripCounts && 'xl:sr-only', sortable ? 'max-sm:hidden' : quietCount === 'always' ? 'sr-only' : quietCount && 'max-sm:sr-only')} aria-live="polite">
       {awaitingFirstRows
         ? tr('Searching all listings…', 'Đang tìm trong tất cả tin đăng…')
         : (shown.length >= resultTotal

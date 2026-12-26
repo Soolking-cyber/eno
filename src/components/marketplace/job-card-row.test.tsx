@@ -105,9 +105,12 @@ describe('the card', () => {
     expect(c.querySelector('a[data-row-link]')!.textContent).toBe('Primary PE Teacher — Nord Anglia Education')
   })
 
-  it('who and where: employer · place · type, wrapping, never truncated; with no pay stated the age ends it', () => {
-    expect(who(card()).textContent).toMatch(/^Nord Anglia Education · Hanoi · Part-time · .+$/)
-    expect(foot(card())).toBeNull()
+  it('who and where: employer · place · type, wrapping, never truncated; with no pay stated the place and type stand at the foot, before the age', () => {
+    const bare = card()
+    expect(who(bare).textContent).toBe('Nord Anglia Education')
+    expect(foot(bare)!.firstElementChild!.textContent).toBe('Hanoi · Part-time')
+    expect(cls(foot(bare)!.firstElementChild!)).toContain('lg:hidden')
+    expect(cls(foot(bare)!.querySelector('time')!)).toContain('ml-auto')
     cleanup()
     const c = card({ price: 80_000_000 })
     expect(who(c).textContent).toBe('Nord Anglia Education · Hanoi · Part-time')
@@ -170,9 +173,9 @@ describe('the pay', () => {
   })
   // Hub question 73: the "By city" buttons' spelling.
   it('names the place in English', () => {
-    expect(who(card({ city: 'Hồ Chí Minh', jobEmployer: null })).textContent).toMatch(/^Ho Chi Minh City · /)
+    expect(foot(card({ city: 'Hồ Chí Minh', jobEmployer: null }))!.textContent).toMatch(/^Ho Chi Minh City · /)
     cleanup()
-    expect(who(card({ district: 'Bình Thạnh', city: 'Hồ Chí Minh', jobEmployer: null })).textContent).toMatch(/^Binh Thanh · /)
+    expect(foot(card({ district: 'Bình Thạnh', city: 'Hồ Chí Minh', jobEmployer: null }))!.textContent).toMatch(/^Binh Thanh · /)
   })
   it('an employer\'s own job with no figure: <Price>\'s "Negotiable" there, regular body ink', () => {
     const price = foot(card({ isPartnerBooking: false }))!.querySelector('[data-price]')!
@@ -181,8 +184,9 @@ describe('the pay', () => {
   })
   it('⛔ a linked job that states no pay prints none, and no words about it', () => {
     const c = card({ jobEmployer: null })
-    expect(foot(c)).toBeNull()
     expect(c.querySelector('[data-price], [data-job-pay]')).toBeNull()
+    // No employer either: no empty line over the foot.
+    expect(c.querySelector('[data-job-who]')).toBeNull()
   })
   it('"Urgent hiring" in words beside its bolt', () => {
     const s = part(card({ urgent: true }), 'chips')!
@@ -220,10 +224,11 @@ describe('the row, from lg', () => {
 describe('hideEmployerNamed — a job page\'s own rail', () => {
   it('hides only a card whose employer is the page\'s (case, spacing and Unicode form aside)', () => {
     const own = card({}, { hideEmployerNamed: '  nord   ANGLIA education ' })
-    expect(who(own).textContent).toMatch(/^Hanoi · /)
+    expect(own.querySelector('[data-job-who]')).toBeNull()
+    expect(foot(own)!.textContent).toMatch(/^Hanoi · /)
     expect(part(own, 'employer')).toBeNull()
     cleanup()
-    expect(who(card({}, { hideEmployerNamed: 'CareerLink.vn' })).textContent).toMatch(/^Nord Anglia Education · /)
+    expect(who(card({}, { hideEmployerNamed: 'CareerLink.vn' })).textContent).toBe('Nord Anglia Education')
   })
   it('keeps the pay and the urgent flag', () => {
     expect(part(card({ urgent: true }, { hideEmployerNamed: 'Nord Anglia Education' }), 'chips')!.textContent).toBe('Urgent hiring')

@@ -284,8 +284,8 @@ describe('SellerInfo — who is selling (Decree 248 Art 18.1.c)', () => {
 
   it('a linked shop names its source and says eno is not the seller', () => {
     const { en, vi } = both(() => text(renderToString(<SellerInfo info={{ kind: 'source', source: 'Tiki', action: 'buy' }} />)))
-    expect(en).toContain('Source Tiki')
-    expect(vi).toContain('Nguồn Tiki')
+    expect(en).toContain('Source: Tiki')
+    expect(vi).toContain('Nguồn: Tiki')
     expect(en).toContain('is not the seller here; you contact or buy on the source website.')
   })
 
@@ -295,7 +295,7 @@ describe('SellerInfo — who is selling (Decree 248 Art 18.1.c)', () => {
     expect(job.en).toContain('eno.forum is not the employer — you apply on the source website.')
     expect(job.vi).toContain('eno.forum không phải là nhà tuyển dụng — bạn ứng tuyển trên website gốc.')
     const rent = both(() => text(renderToString(<SellerInfo info={{ kind: 'source', source: 'Batdongsan.com.vn', action: 'rent' }} />)))
-    expect(rent.en).toContain('Source Batdongsan.com.vn')
+    expect(rent.en).toContain('Source: Batdongsan.com.vn')
     expect(rent.en).toContain('eno.forum does not rent this out — you contact or book on the source website.')
     expect(rent.vi).toContain('eno.forum không phải là bên cho thuê — bạn liên hệ hoặc đặt thuê trên website gốc.')
     const mixed = text(renderToString(<SellerInfo info={{ kind: 'source', source: 'X', action: 'any' }} />))

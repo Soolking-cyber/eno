@@ -53,7 +53,7 @@ describe('batch 89 — the facts line', () => {
     expect(PAGE).toMatch(/numericSpecs\.push\(\{ label: 'Mileage', value: <><CountValue value=\{listing\.mileageKm\} \/> km<\/> \}\)/)
     expect(BUILD).toContain('for (const s of numericSpecs) facts.push({ key: `spec-${s.label}`, node: <><Tr text={s.label} /> {s.value}</> })')
     expect(PAGE).toContain('const detailSpecs = factsLine ? [] : numericSpecs')
-    expect(PAGE).toContain('{[...detailSpecs, ...detailOnlySpecs].map((s) => (')
+    expect(PAGE).toContain('{[...detailSpecs, ...tableSpecs].map((s) => (')
   })
 
   it('bedrooms and floor only where the rental facts apply, from attribute keys — and Details drops them there', () => {

@@ -97,7 +97,6 @@ export const VI_OVERRIDES: Record<string, string> = {
   "About eno.vn": "Về eno.vn",
   "About us": "Về chúng tôi",
   "About you": "Về bạn",
-  "Above typical": "Cao hơn bình thường",
   "Accept": "Chấp nhận",
   "Accepted": "Đã chấp nhận",
   "Accessories": "Phụ kiện",

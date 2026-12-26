@@ -472,7 +472,7 @@ export function ContactComposer({
   // `noPersonLine` (hub question 48): a goods listing's person seller has no line here.
   const noLine = noPersonLine && lineKind === 'person'
   const safetyLine = noLine ? null : (
-    <p className={cn('text-center max-md:text-t-meta md:text-xs text-muted-foreground lg:text-sm lg:text-body', pinned && 'max-md:text-balance', pinned && lineInPage && 'max-md:hidden')}>
+    <p className={cn('max-md:text-center max-md:text-t-meta md:text-xs text-muted-foreground lg:text-sm lg:text-body', pinned && 'max-md:text-balance', pinned && lineInPage && 'max-md:hidden')}>
       {contactLine(lineKind, tr)}
     </p>
   )

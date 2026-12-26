@@ -95,7 +95,7 @@ function skeletonCard({ className, teacher = false, wide = false, look }: Skelet
             {/* The goods card's price is LAST below sm (build 8): this bar is the shell's, from sm only; the phone's is after the meta. */}
             {wide ? bar("h-[22px] w-1/2 max-sm:my-0.75") : goods ? bar("h-[22px] w-1/2 max-sm:hidden") : bar("h-[22px] w-1/2")}
             {/* TITLE — `truncate` `text-t-card`: one 20px line (the wide card's 24px body line below `sm`). */}
-            {bar(wide ? 'h-5 w-4/5 max-sm:h-6' : goods ? 'h-5 w-4/5 max-sm:mb-5' : 'h-5 w-4/5')}
+            {bar(wide ? 'h-5 w-4/5 max-sm:h-6' : goods ? 'h-5 w-4/5 mb-5' : 'h-5 w-4/5')}
           </>
         )}
         {/* PROOF — a teacher cell only: the card's one fixed 14/20 slot (TEACHER_PROOF, or its empty reserve in the same place). */}
