@@ -48,6 +48,9 @@ function pageExtOf(file: string): string | null {
   return m ? m[1] : null
 }
 
+/** By name: Bun lists a folder in disk order (Node sorts), and this list is compiled into the rewrites and the bundle. */
+const entries = (dir: string) => readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))
+
 export function appRootSegments(pageExtensions: string[], appDir?: string): string[] {
   const dir = appDir ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'app')
   const enabled = new Set(pageExtensions)
@@ -56,7 +59,7 @@ export function appRootSegments(pageExtensions: string[], appDir?: string): stri
   const hasRouteForThisEdition = (base: string, depth: number): boolean => {
     if (depth > 4) return false
     let found = false
-    for (const e of readdirSync(base, { withFileTypes: true })) {
+    for (const e of entries(base)) {
       if (!e.isDirectory()) {
         const ext = pageExtOf(e.name)
         if (ext && enabled.has(ext)) found = true
@@ -71,7 +74,7 @@ export function appRootSegments(pageExtensions: string[], appDir?: string): stri
 
   const walk = (base: string, depth: number) => {
     if (depth > 4) return
-    for (const e of readdirSync(base, { withFileTypes: true })) {
+    for (const e of entries(base)) {
       const name = e.name
       if (!e.isDirectory()) {
         const url = depth === 0 ? metadataRouteFor(name) : null

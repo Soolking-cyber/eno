@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { appRootSegments, markdown404Source } from './root-segments'
 
@@ -98,6 +101,13 @@ describe('markdown-404 rewrite scope', () => {
 
   it('never claims a nested path (single segment only)', () => {
     expect(matcher(appRootSegments(SERVICES))('/nope/xyz/abc')).toBe(false)
+  })
+
+  it('comes out the same whatever order the disk lists a folder in (Bun does not sort, Node does)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'segments-'))
+    for (const d of ['zeta', 'alpha', 'mid', 'beta']) { mkdirSync(join(dir, d)); writeFileSync(join(dir, d, 'page.tsx'), '') }
+    expect(appRootSegments(['tsx'], dir)).toEqual(['alpha', 'beta', 'mid', 'zeta'])
+    rmSync(dir, { recursive: true })
   })
 
   it('FAILS SAFE: an unreadable app dir disables the rewrite instead of claiming everything', () => {

@@ -94,9 +94,14 @@ echo "building $TAG (edition=$ED, $(grep -c '=' "$B") build vars, NEXT_PUBLIC_AP
 # reporting success, which is worse than failing: nobody goes looking.
 # ⚡ ZSTD LAYERS (2026-12-22): nothing pulls this image, yet the default `-t` export gzipped 1.7 GB of layers on every deploy.
 # Same files measured on the box: gzip 118 s, uncompressed 53 s, zstd 40 s. `unpack=true` is what `-t` implies: the swap starts at once.
+# ⛔ THE BUILD'S MEMORY CEILING (2026-12-26). `next build` runs on Bun, which ignores --max-old-space-size, and an uncapped build froze this
+# box on 2026-12-17. The kernel enforces this one on each RUN step as a whole, all its processes together: at the limit the step is killed and
+# the deploy stops with the old image still serving. memory-swap = memory means NO swap (without it the step spills into the box's swap, which
+# is full). Measured peak: about 4 GB of its own memory (6 GB with file cache, which the kernel takes back).
+MEM=7g
 PRE=$(docker images --no-trunc --format '{{.ID}}' "$TAG" 2>/dev/null | head -1)
 set +e
-DOCKER_BUILDKIT=1 docker build --progress=plain --no-cache --network=host --secret id=buildenv,src="$B" --label "vn.eno.apple-signin=$APPLE_FLAG" --output "type=image,name=docker.io/library/$TAG,compression=zstd,unpack=true" . > "/opt/eno/build-$ED.log" 2>&1
+DOCKER_BUILDKIT=1 docker build --progress=plain --no-cache --network=host --resource "memory=$MEM" --resource "memory-swap=$MEM" --secret id=buildenv,src="$B" --label "vn.eno.apple-signin=$APPLE_FLAG" --output "type=image,name=docker.io/library/$TAG,compression=zstd,unpack=true" . > "/opt/eno/build-$ED.log" 2>&1
 RC=$?
 set -e
 tail -20 "/opt/eno/build-$ED.log"

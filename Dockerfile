@@ -6,11 +6,11 @@
 # video transcode route) ships a glibc binary that ENOENTs on musl.
 
 # ---------- deps: install node_modules (incl. dev, needed to build) ----------
-FROM node:24-slim AS deps
+# Bun in every stage (owner 2026-12-26: the build too), Bun's official Debian image pinned by digest so a re-pushed tag cannot change it.
+# Its PATH ends in a `node` that IS Bun, for install scripts that say `node`. The three FROM lines carry one digest: change them together.
+FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS deps
 WORKDIR /app
-# Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Its binary comes from Bun's
-# official Debian image, pinned by digest so a re-pushed tag cannot change it; Node still runs `next build`.
-COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
+# Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile).
 # prisma.config.ts EAGERLY resolves env('DIRECT_URL') when the CLI loads it, and
 # postinstall runs `prisma generate` — generate never connects, so a placeholder
 # satisfies the config here. The real value arrives in the builder stage's secret.
@@ -36,17 +36,15 @@ RUN ok=0; for i in 1 2 3; do \
     [ "$ok" = 1 ] && test -x node_modules/ffmpeg-static/ffmpeg && test -f src/generated/prisma/client.ts
 
 # ---------- builder: next build → .next/standalone ----------
-FROM node:24-slim AS builder
+FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS builder
 WORKDIR /app
-# Bun runs the build's scripts (owner 2026-12-19/21: Bun for everything we run); `next build` itself stays on Node, because Bun
-# ignores --max-old-space-size and an uncapped build froze the box on 2026-12-17 (NODE_OPTIONS below caps it). The same pinned binary.
-COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-# A ceiling for every Node process of the build: the box also serves production. The type check needs 2.4–2.7 GB without the test files
-# (tsconfig.build.json); with them it needed 4 GB and died at Node's default limit on 2026-12-02. This stage only; the runtime image sets its own.
-ENV NODE_OPTIONS=--max-old-space-size=3584
+# ⛔ The build's memory ceiling is NOT here: Bun ignores --max-old-space-size, and an uncapped build froze the box on 2026-12-17. The cap is
+# `docker build --resource memory=…` in infra/vn-node/eno-build.sh, which stops the whole step. So that no build can miss it, the build step below
+# first fails when it has no limit (in the same RUN: a separate one could be answered from the layer cache). `--build-arg ALLOW_UNCAPPED_BUILD=1` is for a machine that serves nothing.
+ARG ALLOW_UNCAPPED_BUILD=0
 # Build-time env arrives as a BuildKit secret (docker build --secret id=buildenv,src=…):
 # NEXT_PUBLIC_* values are INLINED into the client bundle, and DATABASE_URL is read if
 # any route pre-renders against the DB. A secret mount — unlike --build-arg — never
@@ -92,6 +90,11 @@ ENV NODE_OPTIONS=--max-old-space-size=3584
 # this layer and the deploy swaps nothing. ENO_PRUNE_FORUM_ROUTE_DIRS=0 in the build env
 # (eno-build.sh) turns it off.
 RUN --mount=type=secret,id=buildenv \
+    m=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max); s=$(cat /sys/fs/cgroup/memory.swap.max 2>/dev/null || echo max); \
+    echo "build memory limit: $m, swap: $s"; \
+    if [ "$ALLOW_UNCAPPED_BUILD" != 1 ] && { [ "$m" = max ] || [ "$s" != 0 ]; }; then \
+      echo "NO MEMORY LIMIT ON THIS BUILD: use infra/vn-node/eno-build.sh (docker build --resource memory=7g --resource memory-swap=7g)"; exit 1; \
+    fi; \
     sh -c 'set -a; [ -f /run/secrets/buildenv ] && . /run/secrets/buildenv; set +a; \
            if [ "$NEXT_PUBLIC_ENO_EDITION" = "marketplace" ] && [ "${ENO_PRUNE_FORUM_ROUTE_DIRS:-1}" = "1" ]; then \
              bun scripts/marketplace-route-prune.mjs --delete || exit 1; \
@@ -111,7 +114,7 @@ RUN bun scripts/patch-next-ssg-query.mjs --check-built .next
 # ⛔ BUN'S OWN IMAGE, NO NODE IN IT (owner 2026-12-23). Until then this was node:24-slim with Bun copied in, because the deploy's
 # in-image checks had to work on a rolled-back :prev without Bun; every image since 2026-12-21 has it, and the checks run `bun -e`.
 # Debian 13 slim, glibc (ffmpeg-static and sharp need it). Its PATH ends in a `node` that IS Bun, so a box script that still says
-# `node` keeps working. The same digest as the binary the build stages copy: change all three together.
+# `node` keeps working. The same digest as the build stages: change all three together.
 FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS runner
 WORKDIR /app
 ENV NODE_ENV=production
@@ -122,8 +125,7 @@ ENV HOSTNAME=0.0.0.0
 RUN groupadd -g 1001 nodejs && useradd -u 1001 -g nodejs -m nextjs
 # ⛔ THE SERVER RUNS ON BUN (owner 2026-12-19/21: "exclusive bun … everything related to eno.vn"). Measured before the switch
 # (2026-12-21, the live image with Bun beside it on the box): 46 pages, en and vi, gave the same DOM, the same JSON-LD and the same
-# RSC rows as Node, apart from render timestamps and row order. The BUILD stays on Node: Bun ignores --max-old-space-size, and an
-# uncapped build froze the box on 2026-12-17.
+# RSC rows as Node, apart from render timestamps and row order. The build runs on Bun too since 2026-12-26.
 # The standalone bundle is self-contained; static/ and public/ are copied alongside it
 # (the build script already nests them, but copy explicitly so the image is correct
 # regardless of the host shell that ran the build).

@@ -55,8 +55,9 @@ from memory.
   when a script needs it. Playwright runs on Bun too (`bunx --bun playwright test`, the `e2e*` scripts; Playwright ≥ 1.65, 2026-12-22; without `--bun`
   bunx hands it to Node) except `e2e:ui` (UI mode under Bun drops test console output) and `e2e:report` (serves a folder). The build's type check runs on Bun: `bun run build` checks tsconfig.build.json with TypeScript 7 native
   after `next typegen` and only then sets `ENO_TYPES_CHECKED=native`, which tells `next build` to skip its own TypeScript 6 pass
-  (2.0 min on the box; next.config.ts `typescript`). Node stays ONLY here: `next build` itself (Bun 1.5.0 still ignores
-  `--max-old-space-size`, measured 2026-12-22; an uncapped build froze the box on 2026-12-17), the published `eno-vn`
+  (2.0 min on the box; next.config.ts `typescript`). `next build` runs on Bun too (owner 2026-12-26); Bun
+  ignores `--max-old-space-size`, so the box's build is capped by `docker build --resource memory=…` (`infra/vn-node/eno-build.sh`): never build
+  on the box without it. Node stays ONLY here: the published `eno-vn`
   CLI package (users' machines; its test and the CLDR word check run on Node in CI, `bunx vitest run …`), and the PayPal MCP launcher
   (`.claude/scripts/paypal-mcp.sh`: its environment keep-list was security-reviewed for npx). The live image has no Node since 2026-12-23: the runner stage is
   Bun's own image, and the deploy's in-image checks and the healthcheck run `bun -e`.

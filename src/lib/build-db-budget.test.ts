@@ -27,10 +27,30 @@ describe("a build's memory on the box", () => {
     expect(Number(read('next.config.ts').match(/BOX_BUILD_CPUS = (\d+)/)?.[1])).toBeLessThanOrEqual(4)
   })
 
-  it('the heap ceiling holds the type check (2.7 GB) and no more than the box can spare', () => {
-    const heap = Number(read('Dockerfile').match(/^ENV NODE_OPTIONS=--max-old-space-size=(\d+)$/m)?.[1])
-    expect(heap).toBeGreaterThanOrEqual(3072)
-    expect(heap).toBeLessThanOrEqual(4096)
+  it('the build is stopped at a limit the box can spare, without swap: Bun has no heap limit of its own', () => {
+    const sh = read('infra/vn-node/eno-build.sh')
+    const gb = Number(sh.match(/^MEM=(\d+)g$/m)?.[1])
+    expect(gb).toBeGreaterThanOrEqual(6)
+    expect(gb).toBeLessThanOrEqual(8)
+    const builds = sh.split('\n').filter((l) => /^[^#]*docker build /.test(l))
+    expect(builds).toHaveLength(1)
+    expect(builds[0]).toContain('--resource "memory=$MEM" --resource "memory-swap=$MEM"')
+  })
+
+  it('the image refuses to build without that limit, before the build itself', () => {
+    const d = read('Dockerfile')
+    const guard = d.indexOf('NO MEMORY LIMIT ON THIS BUILD')
+    expect(guard).toBeGreaterThan(d.indexOf(' AS builder'))
+    expect(guard).toBeLessThan(d.indexOf('bun run build && \\'))
+    expect(d).toContain('ARG ALLOW_UNCAPPED_BUILD=0\n')
+    expect(read('infra/vn-node/eno-build.sh')).not.toContain('ALLOW_UNCAPPED_BUILD')
+  })
+
+  it('every stage is the same pinned Bun image, and nothing in it runs Node', () => {
+    const from = read('Dockerfile').match(/^FROM .+$/gm) ?? []
+    expect(from).toHaveLength(3)
+    expect(new Set(from.map((l) => l.split(' ')[1])).size).toBe(1)
+    expect(from[0]).toMatch(/^FROM oven\/bun:[\d.]+-slim@sha256:[0-9a-f]{64} AS deps$/)
   })
 
   it('the build leaves out the test files and nothing else; tsc over tsconfig.json still reads them', () => {
@@ -56,9 +76,9 @@ describe("the build's one type check", () => {
     const steps = build.split(' && ')
     const gen = steps.indexOf('NODE_ENV=production bun --bun next typegen')
     const check = steps.indexOf('bun node_modules/typescript-native/lib/tsc.js --noEmit -p tsconfig.build.json')
-    const next = steps.indexOf('ENO_TYPES_CHECKED=native next build')
+    const next = steps.indexOf('ENO_TYPES_CHECKED=native bun --bun next build')
     expect({ gen: gen >= 0, check: check === gen + 1, next: next === check + 1 }).toEqual({ gen: true, check: true, next: true })
-    expect(steps.filter((s) => s.includes('next build'))).toEqual(['ENO_TYPES_CHECKED=native next build'])
+    expect(steps.filter((s) => s.includes('next build'))).toEqual(['ENO_TYPES_CHECKED=native bun --bun next build'])
     expect(build.match(/ENO_TYPES_CHECKED/g)).toHaveLength(1)
     expect(read('next.config.ts')).toContain("ignoreBuildErrors: process.env.ENO_TYPES_CHECKED === 'native',")
     // The route validator typegen writes is only checked if the build config reads it: inherited from tsconfig.json, not replaced.
