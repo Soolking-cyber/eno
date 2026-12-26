@@ -2388,9 +2388,9 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
         </Alert>
       )}
 
-      <div className={cn('mt-8 grid grid-cols-1 gap-10', startScreen ? 'max-w-3xl' : 'lg:grid-cols-[1fr_19rem]', !embedded && !draftNotice && !resumeCanPublish && 'post-bar:mt-0')}>
-        {/* ── FORM ── */}
-        <div className="min-w-0 space-y-10">
+      <div className={cn('mt-8 grid grid-cols-1 gap-10', startScreen ? 'lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-y-4' : 'lg:grid-cols-[1fr_19rem]', !embedded && !draftNotice && !resumeCanPublish && 'post-bar:mt-0')}>
+        {/* ── FORM ── (the start screen on a computer: the photo, and beside it what starts without one; lap 6, 26 Dec 2026: the right 40 % stood empty) */}
+        <div className={cn('min-w-0 space-y-10', startScreen && 'lg:contents lg:space-y-0')}>
           {/* Photos (+ optional video) — moved verbatim to post-wizard-sections.tsx */}
 {startScreen
             ? <StartPhoto addPhotos={(f) => void media.addPhotos(f)} converting={media.converting} error={err.photo} aiEnabled={aiEnabled} t={t} />

@@ -227,6 +227,7 @@ export function SortStrip({
   phoneScope,
   phonePrices,
   deskScope,
+  deskTail,
   look,
   priceLabel = 'price',
   stayPinned = false,
@@ -263,6 +264,8 @@ export function SortStrip({
    * they are what the chip opens (listings-explorer.tsx `deskRow`).
    */
   deskScope?: React.ReactNode
+  /** After the order on that same row: the map's count and its views. */
+  deskTail?: React.ReactNode
   /**
    * The view can carry good prices at all, so the toggle may still come (it is held a place from 1200px until it does: the
    * reserve at its render). The explorer says so for the views that can hold Electronics — the home, a search and the
@@ -582,7 +585,7 @@ export function SortStrip({
           longer words took the bar to a second line under every result (Russian: CLS 0.36 at 1440px; Polish, German, Spanish, Tamil,
           Filipino… at 1200–1366). The pills keep their width and the sort row, already a scroller, gives way. */}
       {/* Beside `deskScope` the pills share the chip's line at every width (they wrap inside their own box): never a line for one chip. */}
-      {leading ? <div className={cn('min-w-0 max-sm:shrink-0 max-sm:basis-auto min-[1200px]:shrink-0 min-[1200px]:grow min-[1200px]:basis-auto', deskScope ? 'max-w-[calc(100%-11rem)] grow basis-auto' : 'basis-full')}>{leading}</div> : null}
+      {leading ? <div className={cn('min-w-0 max-sm:shrink-0 max-sm:basis-auto min-[1200px]:shrink-0 min-[1200px]:grow min-[1200px]:basis-auto', deskScope ? cn('grow basis-auto', deskTail ? 'max-w-[calc(100%-32rem)]' : 'max-w-[calc(100%-11rem)]') : 'basis-full')}>{leading}</div> : null}
       {/* ⚠️ THE TABLIST AND THE GOOD-PRICE TOGGLE SHARE ONE FLEX ROW, AND THE WRAPPER IS WHAT KEEPS THEM
           ON ONE LINE. The TabsList is `w-full` on a phone (its own line, see `leading`); as a direct child
           of the wrapping row above, anything after it would wrap onto a third line. Inside this row the
@@ -760,6 +763,7 @@ export function SortStrip({
       ) : null}
       </div>
       {deskScope && sortSelect}
+      {deskTail && <div className="flex shrink-0 items-center gap-3">{deskTail}</div>}
       </div>
       {/**
         * THE PHONE ROW'S EDGE "›" — category-rail.tsx's, class for class: the static plated chevron at the

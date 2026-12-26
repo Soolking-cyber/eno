@@ -1000,6 +1000,22 @@ export function ListingsExplorer({
   /** The view on screen, for handlers registered once (the map switch is a committed change only when it is one). */
   const viewModeRef = useRef<ViewMode>(viewMode)
   useEffect(() => { viewModeRef.current = viewMode }, [viewMode])
+  /**
+   * THE RENTALS MAP OPENS ON HOMES (lap 6, 26 Dec 2026): a motorbike by the day beside a flat by the month made every "from" price
+   * unreadable. The map's own choice, not the reader's: named in the category chip, taken back when they leave the map, and not made
+   * again once they picked "All" there.
+   */
+  const mapHomesRef = useRef<'idle' | 'on' | 'declined'>('idle')
+  const rentalsRef = useRef({ all: false, homes: false, priced: false })
+  useEffect(() => {
+    const all = !sellerId && !query.trim() && homesOnlyView(activeCategory, activeSubcategory, HOMES_ONLY_PARAM.value)
+    // A price is asked of homes only (`rentalPriceButtons`): with one on, the homes stay.
+    rentalsRef.current = { all, homes: homesOnly, priced: priceRange !== 'all' }
+    if (!all) mapHomesRef.current = 'idle'
+    else if (mapHomesRef.current === 'on' && !homesOnly && viewModeRef.current === 'map') mapHomesRef.current = 'declined'
+  }, [sellerId, query, activeCategory, activeSubcategory, homesOnly, priceRange])
+  // Left by the browser's Back: the address brought its own filters, and the next visit starts afresh.
+  useEffect(() => { if (viewMode !== 'map' && mapHomesRef.current === 'on') mapHomesRef.current = 'idle' }, [viewMode])
   /** `mapOffered`, for the same once-registered handlers (the header's Map, "show on map"). */
   const mapOfferedRef = useRef(mapOffered)
   useEffect(() => { mapOfferedRef.current = mapOffered }, [mapOffered])
@@ -1012,6 +1028,9 @@ export function ListingsExplorer({
      */
     const cur = viewModeRef.current
     if (m !== cur && m !== 'video' && cur !== 'video' && (m === 'map' || cur === 'map')) commitView()
+    const r = rentalsRef.current
+    if (m === 'map' && cur !== 'map' && r.all && !r.homes && mapHomesRef.current === 'idle') { setHomesOnly(true); mapHomesRef.current = 'on' }
+    else if (m !== 'map' && cur === 'map' && mapHomesRef.current === 'on') { if (r.homes && !r.priced) setHomesOnly(false); mapHomesRef.current = 'idle' }
     setViewMode((c) => { if (m === 'video' && c !== 'video') prevViewRef.current = c; return m })
     /**
      * ⛔ INTO THE MAP FROM BELOW IT, LAND ON THE MAP (owner, 2026-11-23: "when scrolled … and clicked it shows another product
@@ -4936,6 +4955,8 @@ export function ListingsExplorer({
     [appliedChips, commitView],
   )
 
+  /** The computer's map with nothing for the results row to say: its count, views and Save search stand in the strip (`deskTail`). */
+  const deskOneRow = deskMap && !resultFilters.length && appliedChips.length < 2 // two and more: the row says "Clear all"
 
   const clearAllFilters = () => {
     setQuery('')
@@ -5453,7 +5474,7 @@ export function ListingsExplorer({
     // 24px above the footer) closes it, with no band of this section's own before it.
     // ⛔ A storefront's phone section ends on its last row too (UI climb r12, cook store-r12c S7): the page's "More from other sellers"
     // carries the 24px over its hairline (s/[handle]/page.tsx), so the shop's 2 cards are no longer 92px above it.
-    <section ref={listingsRef} id="listings" className={cn('scroll-mt-20 relative overflow-x-clip pc:overflow-visible pt-0 pb-5 max-sm:-mx-3 max-sm:px-3 sm:pt-2 sm:pb-8', !sellerId && viewMode !== 'map' && viewMode !== 'video' && 'min-h-svh max-sm:min-h-[calc(100svh-4.5rem)]', (goodsLook || sellerId) && 'max-sm:pb-0')}>
+    <section ref={listingsRef} id="listings" className={cn('scroll-mt-20 relative overflow-x-clip pc:overflow-visible pt-0 pb-5 max-sm:-mx-3 max-sm:px-3 sm:pt-2 sm:pb-8', !sellerId && viewMode !== 'map' && viewMode !== 'video' && 'min-h-svh max-sm:min-h-[calc(100svh-4.5rem)]', (goodsLook || sellerId) && 'max-sm:pb-0', deskMap && 'sm:-mt-2 sm:pt-0')}>
       <TeacherFlagsReader onChange={setTeacherFlags} />
       {/* Width + edge gutter are owned by the parent page <main> (canonical
           max-w-7xl px-3 sm:px-6 lg:px-8) so the feed lines up with Header/Footer. */}
@@ -5907,6 +5928,16 @@ export function ListingsExplorer({
             // an undirected storefront, below). Every width gets it in the server HTML and a class keeps it to phones, as the row's
             // other phone-only pills do. Its look is the goods circle, filled like every pill of the shop's strip (`look`, above).
             deskScope={deskRow ? <ScopeChip expanded={ladderOpen} label={scopeLabel} /> : undefined}
+            // The map's count and views stand at the end of its one row (lap 6, 26 Dec 2026): the row they had held nothing else.
+            deskTail={deskOneRow ? (
+              <>
+                {resultLineCount !== null && <span aria-hidden className="shrink-0 whitespace-nowrap text-sm text-muted-foreground">{resultCountLabel(resultLineCount, lang, tr)}</span>}
+                {saveSearch && shouldOfferSaveSearch(appliedChips.length + ladderCrumbs.length) && (
+                  <IconButton size="md" onClick={saveSearch} aria-label={tr('Save search', 'Lưu tìm kiếm')}><Bookmark className="size-5" /></IconButton>
+                )}
+                <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} />
+              </>
+            ) : undefined}
             phoneView={oneRow ? <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} circle floatMapAfter={rentalsWide ? resultsRowRef : undefined} barsHidden={rentalsWide ? headerHiddenSignal : undefined} /> : sellerId ? <ViewChoices viewMode={shownView} onViewMode={changeView} showMap={mapOffered} videoProbeParams={videoProbeParams} circle className="sm:hidden" /> : <ViewPickReserve />}
             phoneScope={oneRow ? (
               <>
@@ -6098,7 +6129,7 @@ export function ListingsExplorer({
               draws it from the first frame (`storeRowHold`), so it never drops in after hydration — in the directed row's flex shape,
               not the undirected home's grid (`data-home-row`, globals.css), which would re-lay it on the answer. From sm nothing
               changes. */}
-          <div ref={resultsRowRef} id="results" tabIndex={-1} data-home-row={showDiscovery && !storeRowHold ? '' : undefined} data-results-hidden={oneRow || undefined} className={cn(SECTION_HEADER_ROW, 'scroll-mt-40 select-none max-sm:flex-wrap max-sm:gap-y-1.5 sm:scroll-mt-32', (oneRow || (sellerId && showDiscovery && !storeRowHold)) && 'max-sm:sr-only')}>
+          <div ref={resultsRowRef} id="results" tabIndex={-1} data-home-row={showDiscovery && !storeRowHold ? '' : undefined} data-results-hidden={oneRow || undefined} className={cn(SECTION_HEADER_ROW, 'scroll-mt-40 select-none max-sm:flex-wrap max-sm:gap-y-1.5 sm:scroll-mt-32', (oneRow || (sellerId && showDiscovery && !storeRowHold)) && 'max-sm:sr-only', deskOneRow && 'sr-only')}>
             {/* ⚠️ THE HEADING NO LONGER WRAPS <ResultLine>, WHICH IS WHAT LETS IT MOVE. They were
                 nested — heading and line inside one `flex-1` box — and a nested child cannot
                 reorder past its parent's SIBLING, so the line could never get below the toggles.
@@ -6176,7 +6207,7 @@ export function ListingsExplorer({
               // the path is "Electronics › Phones", and ResultLine draws a rung with a handler as a focusable <Button> — a Tab stop
               // with a clipped, invisible focus ring (WCAG 2.4.7). The handlers go; a handler-less rung is text (result-line.tsx),
               // so the path is still read out. The category chip in the strip is the visible way up — its ladder holds the rails.
-              crumbs={oneRow ? ladderCrumbs.map(({ label }) => ({ label })) : ladderCrumbs}
+              crumbs={oneRow || deskOneRow ? ladderCrumbs.map(({ label }) => ({ label })) : ladderCrumbs}
               filters={chipsInStrip ? [] : resultFilters}
               appliedCount={chipsInStrip ? 0 : appliedChips.length}
               onClearAll={!chipsInStrip && appliedChips.length > 1 ? () => { commitView(); clearAllFilters() } : undefined}
@@ -6243,7 +6274,7 @@ export function ListingsExplorer({
                 this pill on a category link is gone (owner, 2026-11-10). */}
             {/* ⛔ Not on the goods search's phone (`oneRow`): its Save search ends the title line and its view pick leads the control
                 row (build 7). */}
-            {!oneRow && (
+            {!oneRow && !deskOneRow && (
             // A storefront's phone picks its view in the strip (S3, `phoneView` above): this cluster's phone pill is not drawn there.
             <div data-view-cluster="" className={cn('order-3 flex shrink-0 items-center gap-1 max-sm:ml-auto', chipsInStrip && 'max-sm:order-5', sellerId && 'max-sm:hidden')}>
               {/* ⚠️ THE LADDER COUNTS AS FILTERS HERE, AND LEAVING IT OUT HID THIS BUTTON ON THE

@@ -179,10 +179,11 @@ const APART_ZOOM = 17
  * 2026, six of six judges: near-black discs with a tab hung under them crowded the centre and hid the place names). More listings:
  * larger figures, so the crowded part of a city still reads first.
  */
-function clusterHtml(n: number, label: string, active: boolean, under = ''): string {
+function clusterHtml(n: number, label: string, active: boolean, under = '', strong = false): string {
   const size = n < 50 ? 13 : n < 1000 ? 15 : 17
   const ink = active ? '#fff' : '#111827'
-  return `<div style="transform:translate(-50%,-50%) scale(${active ? 1.06 : 1});display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:max-content;min-width:32px;min-height:32px;padding:${under ? '5px 9px' : '4px 8px'};background:${active ? '#0060df' : '#fff'};color:${ink};border:1px solid ${active ? '#0060df' : 'rgba(17,24,39,.16)'};border-radius:${under ? 12 : 9999}px;font-size:${size}px;font-weight:700;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:transform .12s ease, background .12s ease;">${escapeHtml(label)}${under && `<div style="display:flex;gap:3px;font-size:11px;font-weight:400;line-height:14px;white-space:nowrap;color:${active ? '#fff' : '#475569'};">${under}</div>`}</div>`
+  // The busiest areas on the screen carry a light blue plate: where the homes are is read before any figure is (lap 6, 26 Dec 2026).
+  return `<div style="transform:translate(-50%,-50%) scale(${active ? 1.06 : 1});display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:max-content;min-width:32px;min-height:32px;padding:${under ? '5px 9px' : '4px 8px'};background:${active ? '#0060df' : strong ? '#dbeafe' : '#fff'};color:${ink};border:1px solid ${active ? '#0060df' : strong ? '#93c5fd' : 'rgba(17,24,39,.16)'};border-radius:${under ? 12 : 9999}px;font-size:${size}px;font-weight:700;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:transform .12s ease, background .12s ease;">${escapeHtml(label)}${under && `<div style="display:flex;gap:3px;font-size:11px;font-weight:400;line-height:14px;white-space:nowrap;color:${active ? '#fff' : '#475569'};">${under}</div>`}</div>`
 }
 /** How much of the map's bottom is under the fold or the phone's bottom bar, in pixels; at most half of it. */
 function underFold(map: { getContainer: () => HTMLElement }): number {
@@ -1203,10 +1204,32 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
       ? i.building.key === selectedBuilding || (!!sel?.buildingKey && i.building.key === sel.buildingKey)
       : !!i.point && (i.point.at === openAt || i.point.at === selAt)
     const view = map.getBounds().pad(0.25)
+    const size = map.getSize(), beside = listIsBeside()
+    const groups = clustersRef.current!.clusters.filter((c) => c.items.length > 1 && map.getBounds().contains([c.lat, c.lng])).map((c) => c.n).sort((a, b) => b - a)
+    const strongFrom = groups.length > 3 ? groups[Math.floor(groups.length / 5)] : Infinity
+    /**
+     * A group's label stands at the middle of many places, so a few pixels inward cost it nothing, and at the map's edge or under the
+     * zoom buttons it was cut in half ("fror", lap 6). Only a group: one listing's or one tower's pin never leaves its place.
+     */
+    const inward = (c: { lat: number; lng: number }): string => {
+      const p = map.latLngToContainerPoint([c.lat, c.lng])
+      if (p.x < -45 || p.y < -30 || p.x > size.x + 45 || p.y > size.y + 30) return ''
+      const right = beside && p.y < 160 ? 92 : 40
+      const dx = Math.round(Math.max(40, Math.min(size.x - right, p.x)) - p.x), dy = Math.round(Math.max(24, Math.min(size.y - 24, p.y)) - p.y)
+      if (!dx && !dy) return ''
+      // Straight inward, else a line up, down or further in: never onto a neighbour.
+      const others = clustersRef.current!.clusters.filter((o) => o.lat !== c.lat || o.lng !== c.lng).map((o) => map.latLngToContainerPoint([o.lat, o.lng]))
+      const to = [[dx, dy], [dx, dy + 40], [dx, dy - 40], [dx + Math.sign(dx) * 64, dy]].find(([x, y]) =>
+        p.y + y >= 24 && p.y + y <= size.y - 24 && others.every((q) => Math.abs(q.x - p.x - x) >= 60 || Math.abs(q.y - p.y - y) >= 38))
+      return to ? `left:${to[0]}px;top:${to[1]}px;` : ''
+    }
+    // Under an open row of cards nothing is drawn: counts cut in half by its edges read as a fault, and no finger could reach them.
+    const rowEdge = size.y - rowAtRef.current.up - ROW_ROOM + 24
+    const rowTop = row && !card && !buildingCard && rowEdge > 120 ? rowEdge : Infinity
     const seen = new Set<string>()
     placeActionsRef.current.clear()
     for (const c of clustersRef.current!.clusters) {
-      if (!view.contains([c.lat, c.lng])) continue
+      if (!view.contains([c.lat, c.lng]) || map.latLngToContainerPoint([c.lat, c.lng]).y > rowTop) continue
       const one = c.items.length === 1 ? c.items[0] : null
       const key = one?.building ? `b:${one.building.key}` : one?.point ? `p:${one.point.at}` : `c:${zoom}:${c.lat},${c.lng}`
       seen.add(key)
@@ -1246,12 +1269,14 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           act = { click: () => openPlace([p]) }
         }
       } else {
-        html = clusterHtml(c.n, countFmt.format(c.n), active, underHtml(c.items))
+        html = clusterHtml(c.n, countFmt.format(c.n), active, underHtml(c.items), c.n >= strongFrom)
+        const shift = inward(c)
+        if (shift) html = `<div style="position:absolute;${shift}">${html}</div>`
         title = `${countFmt.format(c.n)} ${listingsWord}`
         act = { click: () => {
           const box = L.latLngBounds(c.items.map((i) => [i.lat, i.lng]))
           // The group lands in the part of the map that can be seen: above the fold, and above the row it opens.
-          const beside = listIsBeside(), under = Math.min(map.getSize().y / 2, underFold(map) + (beside ? 0 : ROW_ROOM))
+          const under = Math.min(map.getSize().y / 2, underFold(map) + (beside ? 0 : ROW_ROOM))
           // Not past a street or two: deeper, the group is one address and its card says more than a rooftop.
           const to = Math.min(map.getBoundsZoom(box, false, L.point(56, 56)), 16)
           const places = c.items.flatMap((i) => i.point ?? [])
@@ -1299,7 +1324,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     }
     placeMarkersRef.current.forEach(({ marker }, key) => { if (!seen.has(key)) { map.removeLayer(marker); placeMarkersRef.current.delete(key) } })
   }
-  useEffect(() => { if (ready) drawRef.current() }, [ready, pointMode, items, selectedId, selectedBuilding, picked, card, buildingCard, locale, displayCurrency, displayRate, zeroFree, zeroJob, glyphNamesKey, listingsWord, fromTpl, fromDayTpl])
+  useEffect(() => { if (ready) drawRef.current() }, [ready, pointMode, items, selectedId, selectedBuilding, picked, card, buildingCard, locale, displayCurrency, displayRate, zeroFree, zeroJob, glyphNamesKey, listingsWord, fromTpl, fromDayTpl, row])
   const rowShown = ready && !!row && !card && !buildingCard
   // New filters: a card of the old answer closes with it, and the view goes to where the new one is.
   const placeFilters = (feedParams ?? '').replace(/(^|&)sort=[^&]*/, '')
@@ -1343,8 +1368,22 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     userTouchedRef.current = false
     // Where only a city or a district is known, the streets around its centre say nothing: stay out where the area reads.
     // The part of the map under the fold or the phone's bottom bar is not where a pin may land on opening.
-    const under = underFold(map)
-    map.fitBounds(box, { paddingTopLeft: [36, 36], paddingBottomRight: [36, 36 + under], maxZoom: sure.length * 2 > items.length || items.some((i) => i.building) ? 15 : 11, animate: !first })
+    // A phone's map opens with its row of cards (lap 6, 26 Dec 2026): homes with their prices on the first screen, not counts alone.
+    // Not on a map too low for both (a phone held sideways): there the counts are the first screen.
+    const opens = first && !listIsBeside() && !focusId && map.getSize().y - underFold(map) >= 320
+    const under = underFold(map), maxZoom = sure.length * 2 > items.length || items.some((i) => i.building) ? 15 : 11
+    if (opens) {
+      rowAtRef.current = { up: under, zoom: 0 }
+      setRow([...items].sort((a, b) => b.n - a.n).slice(0, MAX_AT).flatMap((i) => (i.building ? `b:${i.building.key}` : i.point?.at ?? [])))
+      // As close as without the row, only higher: making room for it all lost a whole zoom level, and five counts read as none.
+      // A handful of places is another matter: each of them has to be seen, so there the row's room is kept.
+      const room = items.length <= 12 ? ROW_ROOM : 0
+      const L = (window as any).L, b = L.latLngBounds(box), z = Math.min(maxZoom, map.getBoundsZoom(b, false, L.point(72, Math.min(72 + under + room, map.getSize().y * 0.7))))
+      map.setView(map.unproject(map.project(b.getCenter(), z).add([0, (under + (room || ROW_ROOM / 2)) / 2]), z), z, { animate: false })
+      return
+    }
+    const edge = Math.min(48, Math.round(map.getSize().y * 0.15))
+    map.fitBounds(box, { paddingTopLeft: [48, edge], paddingBottomRight: [listIsBeside() ? 72 : 48, edge + under], maxZoom, animate: !first })
   }, [ready, items, placeFilters, nearby])
   // "My location": the map goes there and marks it. Asked only by the button, never on opening the map.
   const meRef = useRef<any>(null)
@@ -2000,7 +2039,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           Important because leaflet.css is unlayered and would beat a layered utility. */}
       {/* Under an open row the zoom buttons step aside: two fingers zoom, and the row needs the bottom edge. ⛔ Said on the box AROUND the
           map: Leaflet writes its own classes on the map's element, and a changed `className` there wipes them (a grey map). */}
-      <div className={cn('h-full w-full', rowShown && '[&_.leaflet-control-zoom]:hidden')}><div ref={mapRef} className="h-full w-full bg-transparent!" /></div>
+      <div className={cn('h-full w-full [&_.leaflet-control-zoom]:overflow-hidden [&_.leaflet-control-zoom]:rounded-xl! [&_.leaflet-control-zoom]:border! [&_.leaflet-control-zoom]:border-line-strong! [&_.leaflet-control-zoom]:shadow-pop!', rowShown && '[&_.leaflet-control-zoom]:hidden')}><div ref={mapRef} className="h-full w-full bg-transparent!" /></div>
 
       {/* Gated on `ready` for the same reason as the trip map: no tiles, nothing to credit, and the
           loading/retry panel should not have a credit sitting over it.

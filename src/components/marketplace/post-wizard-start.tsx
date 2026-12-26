@@ -65,18 +65,20 @@ export function StartCategories({ categories, onPick, onMore, tr, t }: {
   tr: (en: string, vi: string) => string
   t: T
 }) {
-  const chip = 'relative gap-1.5 rounded-full bg-tint px-4 py-2.5 text-sm font-semibold text-body transition-colors hover:text-foreground tap-44 post-bar:min-h-12 post-bar:justify-center'
+  // Grey pills on a phone; on a computer a column of rows beside the photo (lap 6, 26 Dec 2026). One icon style with the photo box: the
+  // 3D category pictures beside its line icon lost 0 of 3 there.
+  const tile = 'relative gap-1.5 rounded-full bg-tint px-4 py-2.5 text-sm font-semibold text-body transition-colors hover:text-foreground tap-44 post-bar:min-h-12 post-bar:justify-center lg:min-h-14 lg:justify-start lg:gap-3 lg:rounded-2xl lg:border lg:border-line-strong lg:bg-background lg:text-base lg:text-foreground lg:hover:bg-tint'
   return (
-    <Section title={t('Hoặc bắt đầu với', 'Or start with')}>
-      <div className="flex flex-wrap gap-2 post-bar:grid post-bar:grid-cols-2" data-start-categories>
+    <Section title={t('Không có ảnh? Chọn danh mục', 'No photos? Pick a category')}>
+      <div className="flex flex-wrap gap-2 post-bar:grid post-bar:grid-cols-2 lg:grid lg:grid-cols-1" data-start-categories>
         {START_SLUGS.flatMap((slug) => categories.filter((c) => c.slug === slug)).map((c) => (
-          <Button key={c.slug} type="button" variant="bare" size="none" onClick={() => onPick(c.slug)} className={chip}>
-            <CategoryIcon name={c.icon} stroke={STROKE_UI} className="h-4 w-4 text-body" />
+          <Button key={c.slug} type="button" variant="bare" size="none" onClick={() => onPick(c.slug)} className={tile}>
+            <CategoryIcon name={c.icon} stroke={STROKE_UI} className="h-4 w-4 text-body lg:h-5 lg:w-5" />
             {tr(c.name, c.nameVi)}
           </Button>
         ))}
-        <Button type="button" variant="bare" size="none" onClick={onMore} className={chip}>
-          <LayoutGrid className="h-4 w-4 text-body" aria-hidden />
+        <Button type="button" variant="bare" size="none" onClick={onMore} className={tile}>
+          <LayoutGrid className="h-4 w-4 text-body lg:h-5 lg:w-5" aria-hidden />
           {t('Khác…', 'More…')}
         </Button>
       </div>

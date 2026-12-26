@@ -62,7 +62,8 @@ const order = () => [...document.querySelectorAll('#pw-photo, #pw-price, #pw-loc
 describe('the start (54)', () => {
   it('one photo button and three shelves; nothing else is asked yet', () => {
     render(<PostWizard categories={CATS} />)
-    expect(screen.getByText('Add photos', { selector: '#pw-photo span' })).toBeTruthy()
+    expect(document.querySelector('#pw-photo input[type=file]')).toBeTruthy()
+    expect(document.getElementById('pw-photo')!.textContent).toContain('Add photos')
     // One blue button for it, and no empty preview or Publish beside it.
     expect(document.querySelector('aside')).toBeNull()
     expect([...document.querySelectorAll('[data-start-categories] button')].map((b) => b.textContent)).toEqual(['Rentals', 'Jobs', 'Services', 'More…'])

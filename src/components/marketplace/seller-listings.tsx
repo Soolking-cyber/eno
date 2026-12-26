@@ -675,7 +675,7 @@ export function SellerListings({
     </div>
   ) : null
   /** Its chips, pinned like every other list's (blind test of 26 Dec 2026): 40 jobs down, the city and the pay are still at hand. */
-  const headChips = phoneHead?.subhead ? <PinnedStrip stayAll className="border-b border-transparent pb-2 data-stuck:border-border sm:hidden">{phoneHead.subhead}</PinnedStrip> : null
+  const headChips = phoneHead?.subhead ? <PinnedStrip stayAll className="mb-1! border-b border-transparent pb-2 data-stuck:border-border sm:hidden">{phoneHead.subhead}</PinnedStrip> : null
   /**
    * ⛔ THE COUNT RIDES THE PHONE'S SORT ROW (owner, 2026-10-18: "Showing N of M" into the toolbar line) — in short
    * form, "48 of 736" / "736 listings", so the row holds it; from sm the sentence below the strip is unchanged.

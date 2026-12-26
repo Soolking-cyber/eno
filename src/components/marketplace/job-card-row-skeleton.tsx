@@ -10,16 +10,16 @@ import { Skeleton } from '@/components/ui/skeleton'
  *     ("Associate Lecturer/Lecturer, Computing Technologies (hourly)"); the common card is the one a CLS budget sees;
  *   · the employer and place, mt-1: text-t-card on a 20px line;
  *   · the pay and the age, mt-2: text-t-card on a 20px line.
- *   · from md the employer's 48px tile stands left of them, in 80px of left padding (it sets no height).
+ *   · from md the employer's 64 × 48px tile stands left of them, in 96px of left padding (it sets no height).
  * → 16 + 48 + 4 + 20 + 8 + 20 + 16 + 2 (border) = 134px. The heart (a 44px box pulled into the role's line) sets nothing.
  * From lg the same bones are a row of the list (hub question 81): the 76px floor most rows stand at, the pay in the second column, the
  * place in the third.
  */
 export function JobCardRowSkeleton() {
   return (
-    <div className="relative rounded-2xl border border-line-strong py-4 pl-4 pr-1 md:pl-20 lg:grid lg:min-h-19 lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:items-center lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3">
+    <div className="relative rounded-2xl border border-line-strong py-4 pl-4 pr-1 md:pl-24 lg:grid lg:min-h-19 lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:items-center lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3">
       {/* the employer's tile, from md (job-card-row.tsx EmployerTile) */}
-      <Skeleton className="absolute left-4 top-4 size-12 rounded-xl max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
+      <Skeleton className="absolute left-4 top-4 h-12 w-16 rounded-xl max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
       <div className="pr-12">
         {/* the role — two 24px lines */}
         <div className="flex h-6 items-center"><Skeleton className="h-4 w-11/12" /></div>

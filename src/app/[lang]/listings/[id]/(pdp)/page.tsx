@@ -141,7 +141,7 @@ import { homeHead, homeShort, isCut, plainHead, titleApart } from '@/lib/listing
 import { sameHeadTitles } from '@/lib/listing-head.server'
 import { SafetyStrip } from '@/components/marketplace/safety-strip'
 import { isBusinessVerified } from '@/lib/business-verification'
-import { COUNSEL_BLOCK, COUNSEL_INFO, COUNSEL_REPORT, COUNSEL_STRIP, COUNSEL_WELL_ALONE, COUNSEL_WELL_JOINED, GOODS_BAND, GOODS_DESC_SECTION, GOODS_DETAILS_ROWS, GOODS_DETAILS_TWIN, GOODS_FACT, GOODS_FACTS, GOODS_HEAD, GOODS_MAP_BOX, GOODS_NOTE, GOODS_PHOTO, GOODS_PLATES_GAP, GOODS_PRICE, GOODS_PRICE_ROW, GOODS_SECTION, GOODS_SHELF_GAP, GOODS_TITLE, PIN_TIER, isGoodsSheet, pinsAction } from '@/lib/goods-sheet'
+import { COUNSEL_BLOCK, COUNSEL_INFO, COUNSEL_REPORT, COUNSEL_STRIP, COUNSEL_WELL_ALONE, COUNSEL_WELL_JOINED, GOODS_BAND, GOODS_DESC_SECTION, GOODS_DETAILS_ROWS, GOODS_DETAILS_TWIN, GOODS_FACT, GOODS_FACT_DOT, GOODS_FACTS, GOODS_HEAD, GOODS_MAP_BOX, GOODS_NOTE, GOODS_PHOTO, GOODS_PLATES_GAP, GOODS_PRICE, GOODS_PRICE_ROW, GOODS_SECTION, GOODS_SHELF_GAP, GOODS_TITLE, PIN_TIER, isGoodsSheet, pinsAction } from '@/lib/goods-sheet'
 import { contactLine } from '@/lib/contact-line'
 import { PinnedRegion, StickyActionBarSpacer } from '@/components/ui/sticky-action-bar'
 import { isCommissionLink } from '@/lib/affiliate-commission'
@@ -164,6 +164,7 @@ type Props = {
 const FACT_SEP = '\u00a0· '
 /** FACT_SEP without its breaking space: the goods sheet keeps the dot inside a fact's box and the space outside it. */
 const FACT_DOT = '\u00a0·'
+const LEAD_DOT = '·'
 
 // ISR: render on-demand, then cache the HTML at the global edge (the #1 SEO page,
 // served ~globally in tens of ms instead of a function+DB hit in Singapore per
@@ -1443,10 +1444,12 @@ export default async function ListingPage({ params }: Props) {
           )}
           {lineFacts.map((f, i) => {
             const tail = factSeps[i] === 'all' ? FACT_SEP : factSeps[i] === 'phone' ? <span className="md:hidden">{FACT_SEP}</span> : null
-            if (goodsSheet && f.key !== 'condition') {
-              // The dot (no-break space + '·') inside the box, the breaking space after it outside.
-              const dot = factSeps[i] === 'all' ? FACT_DOT : factSeps[i] === 'phone' ? <span className="md:hidden">{FACT_DOT}</span> : null
-              return <Fragment key={f.key}><span className={cn(GOODS_FACT, f.phoneOnly && 'md:hidden')}>{f.node}{dot}</span>{dot ? ' ' : null}</Fragment>
+            if (goodsSheet) {
+              // Below md each dot stands before its fact and the line's start hides it (GOODS_FACTS), so a line neither ends nor opens on
+              // one (lap 6, 26 Dec 2026: "Hồ Chí Minh ·" over "1mo ago"). From md the dot follows its fact, as everywhere. The seller's
+              // free-text condition is a box like the rest: too long for the line, it takes lines of its own and wraps inside them.
+              const dot = factSeps[i] === 'all' ? <span className="max-md:hidden">{FACT_DOT}</span> : null
+              return <Fragment key={f.key}><span className={cn(GOODS_FACT, f.phoneOnly && 'md:hidden')}><span aria-hidden className={GOODS_FACT_DOT}>{i ? LEAD_DOT : null}</span>{f.node}{dot}</span>{' '}</Fragment>
             }
             return f.phoneOnly
               ? <span key={f.key} className="md:hidden">{f.node}{tail}</span>

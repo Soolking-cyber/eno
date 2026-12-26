@@ -99,12 +99,14 @@ export const GOODS_PRICE_ROW = 'max-md:gap-1'
 export const GOODS_PRICE = 'text-t-figure'
 /** The H1 below md: the sub-section role (17/24, 700); from md exactly PAGE_TITLE's md paint (24px, leading-tight). */
 export const GOODS_TITLE = 'text-t-h3 font-bold text-foreground [overflow-wrap:anywhere] max-md:text-pretty md:text-2xl md:leading-tight'
-/** The facts line below md: 14px (16 elsewhere). */
-export const GOODS_FACTS = 'max-md:text-sm'
+/** The facts line below md: 14px (16 elsewhere). Its first 14px, where a line's opening dot falls, are pulled out of the column and clipped. */
+export const GOODS_FACTS = 'max-md:text-sm max-md:-ml-3.5 max-md:[clip-path:inset(-1rem_-1rem_-1rem_0.875rem)]'
+/** The dot before a fact, in the 14px every line of the fact leaves free: only a dot is ever in the clipped strip, never a word. */
+export const GOODS_FACT_DOT = 'max-md:absolute max-md:left-0 max-md:w-3.5 max-md:pr-1 max-md:text-center md:hidden'
 /** One fact and its dot: one box below md, so a line breaks BETWEEN facts, never inside a short one ("Ho Chi / Minh"). An
  *  atomic inline wider than the line still wraps inside itself (the line's `[overflow-wrap:anywhere]`): nothing overflows,
  *  nothing is cut (batch 89's ⛔ against truncation and nowrap holds). */
-export const GOODS_FACT = 'max-md:inline-block'
+export const GOODS_FACT = 'max-md:relative max-md:inline-block max-md:pl-3.5'
 
 /**
  * Details below md, under the head (the phone twin, in the seller band's slot): label left in muted, value right in ink and

@@ -48,14 +48,14 @@ function EmployerTile({ name, logo }: { name: string | null | undefined; logo?: 
   // The 2:1 tile the school's own page shows, whole on white: a square would cut the words out of it.
   if (logo) return (
     // eslint-disable-next-line @next/next/no-img-element -- a 240×120 file of a few KB, already the drawn size at 2x
-    <img src={`/schools/logos/${logo}`} alt="" width={64} height={32} loading="lazy" data-employer-tile="logo" className="absolute left-2 top-4 h-12 w-16 rounded-xl border border-border bg-white object-contain p-0.5 max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
+    <img src={`/schools/logos/${logo}`} alt="" width={64} height={32} loading="lazy" data-employer-tile="logo" className="absolute left-4 top-4 h-12 w-16 rounded-xl border border-border bg-white object-contain p-0.5 max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
   )
   return (
     <span
       aria-hidden
       data-employer-tile=""
       style={letter ? ({ '--tile-hue': employerHue(name!) } as CSSProperties) : undefined}
-      className={cn('absolute left-4 top-4 flex size-12 items-center justify-center rounded-xl text-lg font-bold max-md:hidden lg:top-1/2 lg:-translate-y-1/2', letter ? 'employer-tile' : 'bg-muted text-muted-foreground')}
+      className={cn('absolute left-4 top-4 flex h-12 w-16 items-center justify-center rounded-xl text-lg font-bold max-md:hidden lg:top-1/2 lg:-translate-y-1/2', letter ? 'employer-tile' : 'bg-muted text-muted-foreground')}
     >
       {letter ?? <Briefcase className="size-5" />}
     </span>
@@ -136,7 +136,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       onMouseEnter={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // The press belongs to what was pressed (the row's `has-[button:active]` rule): the heart or the chat press themselves.
-      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 lg:min-h-19 lg:content-center lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3 lg:active:scale-100 lg:data-pending:scale-100 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-20 transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
+      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 lg:min-h-19 lg:content-center lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3 lg:active:scale-100 lg:data-pending:scale-100 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-24 lg:hover:bg-muted/50 lg:active:bg-muted transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
     >
       <a
         href={`/listings/${l.id}`}
