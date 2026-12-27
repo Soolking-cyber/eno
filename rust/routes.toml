@@ -65,7 +65,7 @@ probe_has = '"areas":\{"'
 [[group]]
 name = "geo-boundary"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/geo/boundary"]
 probe = "/api/geo/boundary?kind=district&name=Qu%E1%BA%ADn%201&province=H%E1%BB%93%20Ch%C3%AD%20Minh"
@@ -105,7 +105,7 @@ probe_has = '"results":\[\{'
 [[group]]
 name = "reverse-geocode"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/reverse-geocode"]
 probe = "/api/reverse-geocode?lat=10.7769&lng=106.7009"
