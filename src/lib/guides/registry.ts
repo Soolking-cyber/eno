@@ -32,7 +32,7 @@ export type GuideEntry = {
 export const GUIDES: readonly GuideEntry[] = [
   // <generated-guides>
   { slug: 'international-driving-permit-vietnam', lang: 'en', published: '2026-11-05', updated: '2026-12-08', released: '2026-11-05', reviewed: '2026-12-08', reviewedDigest: '851d9cde5d5de35e', pair: 'bang-lai-xe-quoc-te-lai-xe-o-viet-nam' },
-  { slug: 'thue-xe-dien-vinfast-tphcm', lang: 'vi', published: '2026-11-05', updated: '2026-12-27', released: '2026-11-05', reviewed: '2026-12-27', reviewedDigest: 'd5a3541b075a19d0', pair: 'vinfast-electric-scooter-and-car-rental-ho-chi-minh-city' },
+  { slug: 'thue-xe-dien-vinfast-tphcm', lang: 'vi', published: '2026-11-05', updated: '2026-12-27', released: '2026-11-05', reviewed: '2026-12-27', reviewedDigest: '78621b3a2e24459d', pair: 'vinfast-electric-scooter-and-car-rental-ho-chi-minh-city' },
   { slug: 'thue-xe-may-sai-gon-kinh-nghiem', lang: 'vi', published: '2026-11-06', updated: '2026-12-04', released: '2026-11-06', reviewed: '2026-12-04', reviewedDigest: 'c102ad1a3b54e6aa', pair: 'renting-a-motorbike-in-ho-chi-minh-city' },
   { slug: 'renting-a-motorbike-in-vietnam', lang: 'en', published: '2026-11-09', updated: '2026-12-18', released: '2026-11-09', reviewed: '2026-12-18', reviewedDigest: '688097569c8d49d5', pair: 'kinh-nghiem-thue-xe-may-viet-nam' },
   { slug: 'hire-a-foreign-english-teacher-in-vietnam', lang: 'en', published: '2026-11-11', updated: '2026-12-25', released: '2026-11-11', reviewed: '2026-12-25', reviewedDigest: 'f6aee872fe8c1c0e', pair: 'tuyen-giao-vien-nuoc-ngoai-day-tieng-anh' },

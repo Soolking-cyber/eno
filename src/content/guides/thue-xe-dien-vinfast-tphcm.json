@@ -6,7 +6,7 @@
   "eyebrow": "Di chuyển ở TP.HCM",
   "intro": "Thuê xe máy điện VinFast TP.HCM là lựa chọn rẻ nhất nếu chỉ chạy trong thành phố, theo bảng giá Izigo và Green Future đọc ngày 20/12/2026; cần chở cả nhà hoặc đi xa thì thuê ô tô. Giá và cọc chênh nhau nhiều giữa các bên, nên hãy so tổng chi phí gồm phụ phí cuối tuần, giới hạn km và tiền sạc. Về bằng lái, Izigo ghi Evo Max Lite không cần bằng nhưng yêu cầu bằng với Feliz II và Evo Max. Giá cụ thể nằm trong các bảng bên dưới.",
   "keyPoints": [
-    "Xe máy điện: theo [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), ngày 20/12/2026, Evo Max Lite, Evo Max và Feliz II đều {{vnd:200000}} một ngày; gói tháng là {{vnd:1950000}} với Evo Max Lite, Evo Max và {{vnd:2250000}} với Feliz II.",
+    "Xe máy điện: theo [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), ngày 20/12/2026, Evo Max Lite, Evo Max và Feliz II đều {{vnd:200000}} một ngày; gói tháng là {{vnd:1950000}} với Evo Max Lite, Evo Max và {{vnd:2250000}} với Feliz II. [EVBattery](https://evbattery.vn/cho-thue-xe-may-dien/), đọc ngày 27/12/2026, cho thuê cả Yadea, Honda, Yamaha với giá {{vnd:200000}} một ngày khi thuê 1–3 ngày, giảm còn {{vnd:160000}} khi thuê trên 7 ngày.",
     "Ô tô điện: bảng giá chính của [Green Future](https://greenfuture.tech/thue-xe-tu-lai), đọc ngày 20/12/2026, từ {{vnd:550000}} một ngày cho VF 3, cộng {{vnd:100000}} mỗi ngày thứ Bảy, Chủ nhật; thuê tháng từ {{vnd:9900000}}.",
     "Cọc ô tô dao động lớn: từ {{vnd:5000000}} ở Green Future tới {{vnd:15000000-20000000}} tiền mặt ở Nhiều Xe. Xe máy: Izigo ghi cọc {{vnd:2000000}}, Motogo ghi {{vnd:1000000-5000000}} tùy xe và cửa hàng.",
     "Giá sạc công bố của V-Green là {{vnd:3858}}/kWh. Green Future ghi miễn phí sạc tại V-Green tới hết năm 2027 trên hai trang; BonbonCar thì để khách trả lại tiền sạc khi trả xe.",
@@ -59,7 +59,7 @@
               "Cọc chung như trên"
             ],
             [
-              "VinFast Klara S V1 (2021–2023) ở Quận 2 trên [trang thuê xe máy TP.HCM của eno.vn](/motorbike-rental-ho-chi-minh-city)",
+              "VinFast Klara S V1 (2021–2023) của [The Extra Mile](/theextramile), đối tác của eno.vn, ở Quận 2",
               "{{vnd:300000}}",
               "{{vnd:3000000}}",
               "Thỏa thuận với chủ xe qua chat trên eno.vn; hãy hỏi vận tốc thiết kế và công suất động cơ, vì hai thông số này quyết định loại bằng lái"
@@ -81,6 +81,65 @@
         {
           "type": "p",
           "text": "Để so sánh thêm, bạn có thể hỏi [Saigon Scooter Centre](/saigonscootercentre), đối tác chính thức của eno.vn về cho thuê xe máy ở TP.HCM. Hãy hỏi họ có những mẫu nào vào ngày bạn cần và có xe điện hay không, rồi mới so giá với bảng trên."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê xe máy điện Yadea, Honda, Yamaha và Dat Bike"
+        },
+        {
+          "type": "p",
+          "text": "Ngoài VinFast, bạn thuê được xe máy điện Yadea, Honda, Yamaha và Dat Bike ở TP.HCM. [EVBattery](https://evbattery.vn/cho-thue-xe-may-dien/) có hai điểm giao nhận xe ở khu Tân Bình và niêm yết cùng một mức giá cho xe VinFast, Yadea, Honda và Yamaha; Dat Bike có giá riêng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá EVBattery tự công bố trên trang thuê xe, đọc ngày 27/12/2026. Điều khoản của EVBattery ghi giá chỉ để tham khảo và có thể đổi mà không báo trước.",
+          "headers": [
+            "Hãng xe",
+            "1–3 ngày",
+            "4–7 ngày",
+            "Trên 7 ngày",
+            "Theo tháng"
+          ],
+          "rows": [
+            [
+              "[VinFast](https://evbattery.vn/cho-thue-xe-may-dien/vinfast/), [Yadea](https://evbattery.vn/cho-thue-xe-may-dien/yadea/), [Honda](https://evbattery.vn/cho-thue-xe-may-dien/honda/), [Yamaha](https://evbattery.vn/cho-thue-xe-may-dien/yamaha/)",
+              "{{vnd:200000}}/ngày",
+              "{{vnd:180000}}/ngày",
+              "{{vnd:160000}}/ngày",
+              "{{vnd:2500000}}"
+            ],
+            [
+              "[Dat Bike Quantum](https://evbattery.vn/cho-thue-xe-may-dien/dat-bike/)",
+              "{{vnd:140000}}/ngày",
+              "{{vnd:135000}}/ngày",
+              "{{vnd:130000}}/ngày",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "[Dat Bike Weaver, Era](https://evbattery.vn/cho-thue-xe-may-dien/dat-bike/)",
+              "{{vnd:170000}}/ngày",
+              "{{vnd:150000}}/ngày",
+              "{{vnd:130000}}/ngày",
+              "{{vnd:2200000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo [thủ tục của EVBattery](https://evbattery.vn/cho-thue-xe-may-dien/thu-tuc-thue-xe/), bạn cần CCCD gắn chip bản gốc (khách nước ngoài dùng hộ chiếu), bằng A1 trở lên với các dòng xe công suất lớn, và cọc {{vnd:1000000-3000000}} tùy xe hoặc để lại xe máy chính chủ kèm cà vẹt. Các trang xe đều ghi tốc độ 60 km/h và quãng đường 90 km, trong khi [phần hỏi đáp](https://evbattery.vn/cho-thue-xe-may-dien/faq-cau-hoi-thuong-gap/) ghi 50–80 km mỗi lần sạc. Hãy hỏi vận tốc thiết kế, công suất và quãng đường của đúng chiếc xe; nếu vận tốc thiết kế trên 50 km/h hoặc công suất trên 4 kW thì phải có bằng lái."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê xe máy điện theo tháng"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Izigo:** {{vnd:1950000}} với Evo Max Lite, Evo Max và {{vnd:2250000}} với Feliz II.",
+            "**EVBattery:** {{vnd:2500000}} với VinFast, Yadea, Honda, Yamaha; có lợi hơn mức {{vnd:160000}} một ngày khi thuê từ 16 ngày. Dat Bike Weaver, Era là {{vnd:2200000}}, có lợi từ 17 ngày; Dat Bike Quantum là {{vnd:3000000}}, có lợi từ 24 ngày.",
+            "**Trả xe sớm:** [EVBattery](https://evbattery.vn/cho-thue-xe-may-dien/quy-dinh-thue-xe/) không hoàn tiền phần còn lại nếu bạn trả xe trước hạn hợp đồng, nên chỉ chọn gói tháng khi chắc số ngày cần thuê.",
+            "**Hỏi trước khi ký:** ai trả tiền sạc hoặc đổi pin, ai lo bảo dưỡng, và có xe thay thế khi xe hỏng hay không. Mạng V-Green chỉ phục vụ xe VinFast, nên với hãng khác hãy hỏi thêm sạc ở đâu."
+          ]
         },
         {
           "type": "callout",
@@ -475,6 +534,10 @@
       "a": "Theo trang Izigo TP.HCM đọc ngày 20/12/2026, gói tháng của Evo Max Lite và Evo Max thấp hơn gói tháng của Feliz II, còn giá ngày của ba dòng xe này bằng nhau. Gói tháng của Izigo có lợi hơn giá ngày khi thuê từ khoảng 10 ngày với Evo Max Lite hoặc Evo Max, và khoảng 12 ngày với Feliz II. Mức giá cụ thể nằm trong bảng giá xe máy điện ở đầu bài."
     },
     {
+      "q": "Ở TP.HCM có thuê được xe máy điện Yadea, Honda hay Dat Bike không?",
+      "a": "Có. Theo trang của EVBattery đọc ngày 27/12/2026, đơn vị này có hai điểm giao nhận xe ở khu Tân Bình và cho thuê xe VinFast, Yadea, Honda, Yamaha và Dat Bike. Bốn hãng đầu có cùng mức giá, còn Dat Bike có giá riêng theo dòng xe. Mức giá cụ thể nằm trong bảng ở phần giá thuê xe máy điện. Hãy hỏi mẫu xe còn sẵn vào ngày bạn cần."
+    },
+    {
       "q": "Thuê xe máy điện VinFast có cần bằng lái không?",
       "a": "Tùy đúng mẫu xe. Theo Luật 36/2024/QH15, thuê xe máy điện VinFast chỉ không cần bằng lái khi xe có vận tốc thiết kế không quá 50 km/h, công suất động cơ không quá 4 kW và người lái đủ 16 tuổi. Xe như Feliz II, tối đa 70 km/h, là mô tô và cần bằng A1. Izigo ghi Evo Max Lite không yêu cầu bằng, còn Feliz II và Evo Max yêu cầu có bằng lái. Hãy hỏi bên cho thuê tên phiên bản và thông số của đúng chiếc xe."
     },
@@ -618,6 +681,16 @@
       "title": "Cho thuê xe VinFast VF5 tự lái",
       "publisher": "Sigo",
       "url": "https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai"
+    },
+    {
+      "title": "Cho thuê xe máy điện tại TP. Hồ Chí Minh",
+      "publisher": "EVBattery",
+      "url": "https://evbattery.vn/cho-thue-xe-may-dien/"
+    },
+    {
+      "title": "Thủ tục thuê xe",
+      "publisher": "EVBattery",
+      "url": "https://evbattery.vn/cho-thue-xe-may-dien/thu-tuc-thue-xe/"
     }
   ],
   "related": [

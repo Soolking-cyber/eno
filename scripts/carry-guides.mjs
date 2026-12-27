@@ -82,6 +82,7 @@ export const SUPERSEDED = new Set([
   '627388d5fb287a97', // thue-can-ho-da-nang-cvr-gia-thue-dieu-kien (place names with their marks, 2026-12-27)
   '614f415393de7ab9', // thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan (place names with their marks, 2026-12-27)
   '145821e196f84d71', // viec-lam-giao-vien-tieng-anh-tphcm (place names with their marks, 2026-12-27)
+  'd5a3541b075a19d0', // thue-xe-dien-vinfast-tphcm (other electric brands and monthly rental, 2026-12-27)
 ])
 /** The same value as src/lib/teach-guides/digest.ts (carry.test.ts) and Reach's digestOf (its test/content.test.ts). */
 export const digestOf = (doc) => createHash('sha256').update(JSON.stringify(doc)).digest('hex').slice(0, 16)
