@@ -32,6 +32,18 @@ methods = ["GET", "HEAD"]
 paths = ["/.well-known/openai-apps-challenge"]
 probe = "/.well-known/openai-apps-challenge"
 
+# The first write. It costs money on a miss, and it can work longer than the 15 seconds that eno-rs-location.conf gives Rust
+# (a model call alone may take that long): raise the limit for writes there before the first `on`. A write is never repeated:
+# Rust down means 502. No probe: there is no GET. `eno-route.sh on` asks the container for the route's methods and sends one
+# POST with a foreign Origin, which the guard refuses, so it costs nothing and saves nothing. The settings are its own lines
+# of eno-rs.env (infra/vn-node/rs/README.md).
+[[group]]
+name = "translate"
+owner = "ai"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/translate"]
+
 # The pilot, one group for each route: when one outside service has a problem, only what asks it goes back to Next. From here down in the
 # order they are switched on. `geo` needs nothing; from `geo-boundaries` on the container needs ENO_RS_DATABASE_URL.
 [[group]]

@@ -1,0 +1,87 @@
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":null,"strict":false,"checked":false,"ret":{"Thủ Đức":{"en":"Thu Duc","vi":"Thủ Đức"},"Quận 7":{"en":"District 7","vi":"Quận 7"}},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":null,"strict":false,"checked":true,"ret":{"Thủ Đức":{"en":"Thu Duc","vi":"Thủ Đức"},"Quận 7":{"en":"District 7","vi":"Quận 7"}},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":null,"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":null,"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":[],"strict":false,"checked":false,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":[],"strict":false,"checked":true,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":[],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":[],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["de"],"strict":false,"checked":false,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["de"],"strict":false,"checked":true,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["de"],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["de"],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["en"],"strict":false,"checked":false,"ret":{"Thủ Đức":{"en":"Thu Duc"},"Quận 7":{"en":"District 7"}},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["en"],"strict":false,"checked":true,"ret":{"Thủ Đức":{"en":"Thu Duc"},"Quận 7":{"en":"District 7"}},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["en"],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["en"],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["vi","en"],"strict":false,"checked":false,"ret":{"Thủ Đức":{"en":"Thu Duc","vi":"Thủ Đức"},"Quận 7":{"en":"District 7","vi":"Quận 7"}},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["vi","en"],"strict":false,"checked":true,"ret":{"Thủ Đức":{"en":"Thu Duc","vi":"Thủ Đức"},"Quận 7":{"en":"District 7","vi":"Quận 7"}},"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["vi","en"],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"langs":["vi","en"],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"saved","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"de","ret":[null,null,null,null,null,null,null],"read":true,"asked":0}
+{"fn":"batch","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"de","throws":true,"read":true,"asked":0}
+{"fn":"stats","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"de","throws":true,"read":true,"asked":0}
+{"fn":"saved","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"en","ret":[null,null,null,"Thu Duc",null,"District 7","Thu Duc"],"read":true,"asked":0}
+{"fn":"batch","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"en","throws":true,"read":true,"asked":0}
+{"fn":"stats","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"en","throws":true,"read":true,"asked":0}
+{"fn":"saved","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"vi","ret":[null,null,null,"Thủ Đức",null,"Quận 7","Thủ Đức"],"read":true,"asked":0}
+{"fn":"batch","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"vi","throws":true,"read":true,"asked":0}
+{"fn":"stats","texts":["iPhone 15","Sofa for sale","","Thủ Đức","   ","Quận 7","Thủ Đức"],"target":"vi","throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":null,"strict":false,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":null,"strict":false,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":null,"strict":true,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":null,"strict":true,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":[],"strict":false,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":[],"strict":false,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":[],"strict":true,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":[],"strict":true,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["de"],"strict":false,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["de"],"strict":false,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["de"],"strict":true,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["de"],"strict":true,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["en"],"strict":false,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["en"],"strict":false,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["en"],"strict":true,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["en"],"strict":true,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["vi","en"],"strict":false,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["vi","en"],"strict":false,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["vi","en"],"strict":true,"checked":false,"ret":{},"read":false,"asked":0}
+{"fn":"cached","texts":[""," "],"langs":["vi","en"],"strict":true,"checked":true,"ret":{},"read":false,"asked":0}
+{"fn":"saved","texts":[""," "],"target":"de","ret":[null,null],"read":false,"asked":0}
+{"fn":"batch","texts":[""," "],"target":"de","ret":[""," "],"read":false,"asked":0}
+{"fn":"stats","texts":[""," "],"target":"de","ret":[0,0],"read":false,"asked":0}
+{"fn":"saved","texts":[""," "],"target":"en","ret":[null,null],"read":false,"asked":0}
+{"fn":"batch","texts":[""," "],"target":"en","ret":[""," "],"read":false,"asked":0}
+{"fn":"stats","texts":[""," "],"target":"en","ret":[0,0],"read":false,"asked":0}
+{"fn":"saved","texts":[""," "],"target":"vi","ret":[null,null],"read":false,"asked":0}
+{"fn":"batch","texts":[""," "],"target":"vi","ret":[""," "],"read":false,"asked":0}
+{"fn":"stats","texts":[""," "],"target":"vi","ret":[0,0],"read":false,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":null,"strict":false,"checked":false,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":null,"strict":false,"checked":true,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":null,"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":null,"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":[],"strict":false,"checked":false,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":[],"strict":false,"checked":true,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":[],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":[],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["de"],"strict":false,"checked":false,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["de"],"strict":false,"checked":true,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["de"],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["de"],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["en"],"strict":false,"checked":false,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["en"],"strict":false,"checked":true,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["en"],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["en"],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["vi","en"],"strict":false,"checked":false,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["vi","en"],"strict":false,"checked":true,"ret":{},"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["vi","en"],"strict":true,"checked":false,"throws":true,"read":true,"asked":0}
+{"fn":"cached","texts":["Sofa for sale"],"langs":["vi","en"],"strict":true,"checked":true,"throws":true,"read":true,"asked":0}
+{"fn":"saved","texts":["Sofa for sale"],"target":"de","ret":[null],"read":true,"asked":0}
+{"fn":"batch","texts":["Sofa for sale"],"target":"de","throws":true,"read":true,"asked":0}
+{"fn":"stats","texts":["Sofa for sale"],"target":"de","throws":true,"read":true,"asked":0}
+{"fn":"saved","texts":["Sofa for sale"],"target":"en","ret":[null],"read":true,"asked":0}
+{"fn":"batch","texts":["Sofa for sale"],"target":"en","throws":true,"read":true,"asked":0}
+{"fn":"stats","texts":["Sofa for sale"],"target":"en","throws":true,"read":true,"asked":0}
+{"fn":"saved","texts":["Sofa for sale"],"target":"vi","ret":[null],"read":true,"asked":0}
+{"fn":"batch","texts":["Sofa for sale"],"target":"vi","throws":true,"read":true,"asked":0}
+{"fn":"stats","texts":["Sofa for sale"],"target":"vi","throws":true,"read":true,"asked":0}

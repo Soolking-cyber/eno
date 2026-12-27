@@ -1,5 +1,32 @@
 {
  "/.well-known/openai-apps-challenge": {"rust":"rust/crates/eno-server/src/documents.rs","files":{"src/app/api/well-known/openai-apps-challenge/route.ts":"e847d9ffda4d133e"}},
+ "/api/translate": {
+  "rust": "rust/crates/eno-ai/src/routes/translate.rs",
+  "files": {
+   "src/app/api/translate/route.ts": "b933e78ba009d714",
+   "src/lib/ai/claude-first.ts": "4c4579b71548ff16",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/city-short.ts": "98212480995507ad",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
+   "src/lib/gemini-model.ts": "90ddd5f8a6b52c63",
+   "src/lib/gemini.ts": "9d30664d87b02ac2",
+   "src/lib/i18n/gemini-translate.ts": "462e553b99fd9d6e",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
+   "src/lib/i18n/mt-saved.ts": "a705fa3376e5369e",
+   "src/lib/i18n/place-names.ts": "64bccf27ae91ec19",
+   "src/lib/i18n/placeholders.ts": "ba7c25921ffa1b57",
+   "src/lib/log.ts": "686bf10904a9e718",
+   "src/lib/mt-gate.ts": "086b776a0595664c",
+   "src/lib/mt-local.ts": "fc1d8565d5b4f4f5",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1",
+   "src/lib/teachers/district-hanoi.ts": "8fad194712d52389",
+   "src/lib/translate.ts": "f3b9962fb727620b",
+   "src/lib/vn-areas.ts": "4fd70e68e9f9eb61"
+  }
+ },
  "/api/geo": {
   "rust": "rust/crates/eno-geo/src/units.rs",
   "files": {

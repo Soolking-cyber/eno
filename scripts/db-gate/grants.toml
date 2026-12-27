@@ -48,3 +48,10 @@ plan_cache_mode = "force_custom_plan"
 select = ["key", "geojson", "found", "fetchedAt"]
 insert = ["key", "geojson", "found", "fetchedAt"]
 update = ["geojson", "found", "fetchedAt"]
+
+# POST /api/translate: the rows of machine translations. Read by (hash, target), written as an upsert; a row of a language only
+# the interface has takes a new `id` when it changes.
+[tables.Translation]
+select = ["id", "hash", "target", "value"]
+insert = ["id", "hash", "target", "value", "createdAt"]
+update = ["id", "value"]

@@ -6,6 +6,7 @@ use axum::{
     http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
+use http_body_util::{BodyExt, LengthLimitError, Limited};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -161,6 +162,50 @@ pub async fn read_json(request: Request) -> Result<Value, ApiError> {
     serde_json::from_str(text).map_err(|_| ApiError::bad_request())
 }
 
+/// `NextResponse.json({ error: text }, { status })` for a text that is not one of the shared codes. A client may compare it, so it is copied
+/// from the TypeScript route letter by letter.
+pub fn error_text(status: StatusCode, text: impl Into<String>) -> Response {
+    (status, Json(json!({ "error": text.into() }))).into_response()
+}
+
+/// Why a body gave no JSON. A route that takes a default for a body it cannot read may do so for [`BodyFault::Broken`] only.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BodyFault {
+    TooLarge,
+    /// The visitor's connection ended before the body did.
+    CutOff,
+    Broken,
+    /// JavaScript would have read it: a number beyond a double, or more than 128 levels.
+    OnlyJavaScript,
+}
+
+/// The body of a request, of at most `most` bytes, whatever the layers around the route allow. A length named above it is refused unread.
+async fn read_bytes(request: Request, most: usize) -> Result<Bytes, BodyFault> {
+    let named = request.headers().get(header::CONTENT_LENGTH);
+    let named = named.and_then(|length| length.to_str().ok()?.parse::<u64>().ok());
+    if named.is_some_and(|length| usize::try_from(length).map_or(true, |length| length > most)) {
+        return Err(BodyFault::TooLarge);
+    }
+    let body = Limited::new(request.into_body(), most);
+    match body.collect().await {
+        Ok(body) => Ok(body.to_bytes()),
+        Err(error) if error.is::<LengthLimitError>() => Err(BodyFault::TooLarge),
+        Err(_) => Err(BodyFault::CutOff),
+    }
+}
+
+/// [`read_bytes`] and then `JSON.parse`, by the one reader for all of the service, [`js_compat::json::parse_bytes`].
+pub async fn read_json_within(request: Request, most: usize) -> Result<Value, BodyFault> {
+    let bytes = read_bytes(request, most).await?;
+    js_compat::json::parse_bytes(&bytes).map_err(|error| {
+        if js_compat::json::only_javascript_reads(&error) {
+            BodyFault::OnlyJavaScript
+        } else {
+            BodyFault::Broken
+        }
+    })
+}
+
 /// `Authorization: Bearer <CRON_SECRET>`. An unset secret refuses everyone.
 #[must_use]
 pub fn cron_allowed(secret: Option<&Secret>, headers: &HeaderMap) -> bool {
@@ -168,4 +213,28 @@ pub fn cron_allowed(secret: Option<&Secret>, headers: &HeaderMap) -> bool {
         .get(header::AUTHORIZATION)
         .and_then(|value| value.as_bytes().strip_prefix(b"Bearer "));
     matches!((secret, token), (Some(secret), Some(token)) if secret.is(token))
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    /// The cap holds whether the length is named or the body just keeps coming, and what only JavaScript reads is told apart.
+    #[tokio::test]
+    async fn a_body_is_read_up_to_its_cap() {
+        let ask = |body: &'static str, length: Option<&'static str>| {
+            let mut request = Request::builder();
+            if let Some(length) = length {
+                request = request.header(header::CONTENT_LENGTH, length);
+            }
+            read_json_within(request.body(axum::body::Body::from(body)).unwrap(), 8)
+        };
+        assert_eq!(ask("[1]", None).await, Ok(json!([1])));
+        assert_eq!(ask("[1]", Some("9")).await, Err(BodyFault::TooLarge));
+        assert_eq!(ask("[1,2,3,4]", None).await, Err(BodyFault::TooLarge));
+        assert_eq!(ask("[1", None).await, Err(BodyFault::Broken));
+        assert_eq!(ask("", None).await, Err(BodyFault::Broken));
+        assert_eq!(ask("1e999", None).await, Err(BodyFault::OnlyJavaScript));
+    }
 }

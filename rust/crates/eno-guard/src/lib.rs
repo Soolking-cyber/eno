@@ -16,7 +16,8 @@ mod secret;
 
 pub use decide::{Answer, By, Decision, Guard, Settings};
 pub use error::{
-    ApiError, ErrorCode, JSON_BODY_CAP, JSON_CONTENT_TYPE, Json, cron_allowed, read_json,
+    ApiError, BodyFault, ErrorCode, JSON_BODY_CAP, JSON_CONTENT_TYPE, Json, cron_allowed,
+    error_text, read_json, read_json_within,
 };
 pub use ip::{ClientIp, rate_key_for_ip};
 pub use layer::{guard, not_here};

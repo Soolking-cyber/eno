@@ -130,7 +130,12 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
         .lines()
         .filter(|line| *line == "[[group]]")
         .count();
-    assert_eq!(probes.len(), groups);
+    // A group that only writes has no probe: `eno-route.sh` proves it by a write that the guard refuses.
+    let writers = include_str!("../../../routes.toml")
+        .lines()
+        .filter(|line| line.starts_with("methods = ") && !line.contains("\"GET\""))
+        .count();
+    assert_eq!(probes.len(), groups - writers);
     let app = everything();
     for path in probes {
         let answer = ask(app.clone(), "GET", path).await;
@@ -140,6 +145,28 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
         let answer = ask(app.clone(), "PROBE", path).await;
         assert_eq!(answer.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
         assert!(answer.headers().contains_key("allow"), "{path}");
+    }
+}
+
+/// The first write: `OPTIONS` as Next answers it, no GET, and a write of another website refused before the route runs.
+#[tokio::test]
+async fn a_ported_write_is_guarded_and_answers_methods_as_next_does() {
+    let app = everything();
+    for path in WRITES {
+        let options = ask(app.clone(), "OPTIONS", path).await;
+        assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
+        assert_eq!(options.headers()["allow"], "OPTIONS, POST", "{path}");
+        for method in ["GET", "HEAD", "PUT", "PATCH", "DELETE", "PROBE"] {
+            let refused = ask(app.clone(), method, path).await;
+            assert_eq!(refused.status(), StatusCode::METHOD_NOT_ALLOWED, "{method}");
+        }
+        // What `eno-route.sh on` sends to prove the switch: no edge secret, a foreign Origin.
+        let request = Request::post(path)
+            .header("host", "eno.vn")
+            .header("origin", "https://probe.invalid")
+            .body(Body::empty());
+        let answer = app.clone().oneshot(request.unwrap()).await.unwrap();
+        assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{path}");
     }
 }
 
@@ -185,6 +212,8 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
+const WRITES: [&str; 1] = ["/api/translate"];
+
 /// What Next adds to a route handler, as read from the running TypeScript server.
 #[tokio::test]
 async fn a_ported_route_answers_methods_and_compression_as_next_does() {
@@ -192,6 +221,9 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
     let app = everything();
     for path in ported() {
+        if WRITES.contains(&path) {
+            continue;
+        }
         let options = ask(app.clone(), "OPTIONS", path).await;
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
         assert_eq!(options.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");

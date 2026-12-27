@@ -58,6 +58,24 @@ async function fixedAnswers() {
   return out
 }
 
+/** What POST /api/translate reads of src/lib/i18n (the code lists are in languages.json). */
+async function i18n() {
+  const L = await import('../../../src/lib/i18n/langs')
+  const places = await import('../../../src/lib/i18n/place-names') as typeof import('../../../src/lib/i18n/place-names') & WithPrivate
+  const { translationInstruction } = await import('../../../src/lib/i18n/gemini-translate')
+  const P = places.__contract
+  const sets = ['SAFE_SINGLE_EN', 'ANY_CASE', 'FOLD_SAFE', 'RUN_TOGETHER_EN', 'NO_EN_TO_VI', 'AMBIGUOUS', 'AMBIGUOUS_UNMARKED', 'LOCATIVES', 'HONORIFICS', 'EN_PLACE_WORDS', 'ONE_READING_VI']
+  return {
+    geminiInstructions: Object.fromEntries(L.LANGS.map((l) => [l, translationInstruction(l)])),
+    places: {
+      terms: places.PLACE_TERMS,
+      toneSwaps: P.TONE_SWAPS,
+      samePlace: P.SAME_PLACE,
+      ...Object.fromEntries(sets.map((n) => [n, [...(P[n] as Iterable<string>)]])),
+    },
+  }
+}
+
 export async function tables(): Promise<Record<string, unknown>> {
   return {
     'robots-txt.json': await robotsTxt(),
@@ -67,5 +85,6 @@ export async function tables(): Promise<Record<string, unknown>> {
     'promo-slides.json': await promoSlides(),
     'app-page.json': await appPage(),
     'fixed-answers.json': await fixedAnswers(),
+    'i18n.json': await i18n(),
   }
 }

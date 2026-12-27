@@ -35,3 +35,9 @@ insert = ["id", "listingId", "oldPrice", "newPrice", "createdAt"]
 select = ["key", "geojson", "found", "fetchedAt"]
 insert = ["key", "geojson", "found", "fetchedAt"]
 update = ["geojson", "found", "fetchedAt"]
+
+# POST /api/translate, for rust/db-tests/tests/translate.rs: as in ../grants.toml.
+[tables.Translation]
+select = ["id", "hash", "target", "value"]
+insert = ["id", "hash", "target", "value", "createdAt"]
+update = ["id", "value"]

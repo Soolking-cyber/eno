@@ -1,0 +1,480 @@
+{"f":"number","a":" ","out":{"text":" ","names":[]}}
+{"f":"restore","a":" ","names":["$&"],"out":" "}
+{"f":"intact","a":"Предложение {цена}, наличные","b":"Offer {price}, cash","out":false}
+{"f":"number","a":"{99999999999999999999999}","out":{"text":"{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"{99999999999999999999999}","names":["title",""],"out":"{99999999999999999999999}"}
+{"f":"intact","a":"可用","b":"{n} available","out":false}
+{"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
+{"f":"restore","a":"🏠","names":[""],"out":"🏠"}
+{"f":"intact","a":"{a} {b}","b":"{n}","out":false}
+{"f":"number","a":"{1a}{цена}🏠","out":{"text":"{1a}{цена}🏠","names":[]}}
+{"f":"restore","a":"{1a}{цена}🏠","names":[],"out":"{1a}{цена}🏠"}
+{"f":"intact","a":"{x} {y}","b":"{n} of {n}","out":false}
+{"f":"number","a":" ","out":{"text":" ","names":[]}}
+{"f":"restore","a":" ","names":["$&","title"],"out":" "}
+{"f":"intact","a":"{{x}}","b":"{n}","out":false}
+{"f":"number","a":"{v1}ß{constructor}{ 2}","out":{"text":"{0}ß{1}{ 2}","names":["v1","constructor"]}}
+{"f":"restore","a":"{v1}ß{constructor}{ 2}","names":["title","$&"],"out":"{v1}ß{constructor}{ 2}"}
+{"f":"intact","a":"Футболка {размер M}","b":"T-shirt {size M}","out":true}
+{"f":"number","a":"｛0｝{constructor}🏠ß","out":{"text":"｛0｝{0}🏠ß","names":["constructor"]}}
+{"f":"restore","a":"｛0｝{constructor}🏠ß","names":["","price",""],"out":"{}{constructor}🏠ß"}
+{"f":"intact","a":"{}","b":"{a}","out":false}
+{"f":"number","a":"$1{v1}$1","out":{"text":"$1{0}$1","names":["v1"]}}
+{"f":"restore","a":"$1{v1}$1","names":["title","title"],"out":"$1{v1}$1"}
+{"f":"intact","a":"{n} шт. {размер M}","b":"{n} items {size M}","out":true}
+{"f":"number","a":"{title}}}ß","out":{"text":"{0}}}ß","names":["title"]}}
+{"f":"restore","a":"{title}}}ß","names":[],"out":"{title}}}ß"}
+{"f":"intact","a":"{title} — фото {n}","b":"{title} — photo {n}","out":true}
+{"f":"number","a":"}}Offer ","out":{"text":"}}Offer ","names":[]}}
+{"f":"restore","a":"}}Offer ","names":[""],"out":"}}Offer "}
+{"f":"intact","a":"Цена: $&","b":"Price: {p}","out":false}
+{"f":"number","a":"{v1}$&{0｝","out":{"text":"{0}$&{0｝","names":["v1"]}}
+{"f":"restore","a":"{v1}$&{0｝","names":["price"],"out":"{v1}$&{price}"}
+{"f":"intact","a":"{y}{n}{{{n}","b":"","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["title","title",""],"out":""}
+{"f":"intact","a":"｛ 1 }{}","b":"}}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[""],"out":""}
+{"f":"intact","a":"{x}","b":" {price}{x}","out":false}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[""],"out":""}
+{"f":"intact","a":"","b":"｛ 1 }","out":true}
+{"f":"number","a":"{_a}\u0000{5}","out":{"text":"{_a}\u0000{5}","names":[]}}
+{"f":"restore","a":"{_a}\u0000{5}","names":["$&",""],"out":"{_a}\u0000{5}"}
+{"f":"intact","a":null,"b":"{y}{99999999999999999999999}{}","out":true}
+{"f":"number","a":", cash{99999999999999999999999}{__proto__}{}","out":{"text":", cash{99999999999999999999999}{__proto__}{}","names":[]}}
+{"f":"restore","a":", cash{99999999999999999999999}{__proto__}{}","names":[],"out":", cash{99999999999999999999999}{__proto__}{}"}
+{"f":"intact","a":"{١}","b":"{__proto__}{﻿0 }\n","out":true}
+{"f":"number","a":"\n{constructor}{title}","out":{"text":"\n{0}{1}","names":["constructor","title"]}}
+{"f":"restore","a":"\n{constructor}{title}","names":[""],"out":"\n{constructor}{title}"}
+{"f":"intact","a":"","b":"{ 1 }ß","out":true}
+{"f":"number","a":"\u0000{цена}","out":{"text":"\u0000{цена}","names":[]}}
+{"f":"restore","a":"\u0000{цена}","names":[],"out":"\u0000{цена}"}
+{"f":"intact","a":"$1{١}{ 1 }","b":"{price}{99999999999999999999999}","out":true}
+{"f":"number","a":"{x}{ 2}{0}{constructor}","out":{"text":"{x}{ 2}{0}{constructor}","names":[]}}
+{"f":"restore","a":"{x}{ 2}{0}{constructor}","names":["price",""],"out":"{x}{ 2}{price}{constructor}"}
+{"f":"intact","a":"{x}{price}","b":"","out":true}
+{"f":"number","a":"{constructor} { 1 }{n}","out":{"text":"{constructor} { 1 }{n}","names":[]}}
+{"f":"restore","a":"{constructor} { 1 }{n}","names":["price","title"],"out":"{constructor} {title}{n}"}
+{"f":"intact","a":" {constructor}","b":"$1\u0000{ 1 }{ 2}","out":true}
+{"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
+{"f":"restore","a":"｛ 1 }","names":["price","price"],"out":"{price}"}
+{"f":"intact","a":" {1a} ","b":"$1, cash","out":true}
+{"f":"number","a":"{ 2}{цена}","out":{"text":"{ 2}{цена}","names":[]}}
+{"f":"restore","a":"{ 2}{цена}","names":["title"],"out":"{ 2}{цена}"}
+{"f":"intact","a":"Offer {0}｛0｝","b":"{n}{5}","out":true}
+{"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
+{"f":"restore","a":"｛ 1 }","names":["title"],"out":"｛ 1 }"}
+{"f":"intact","a":"","b":"","out":true}
+{"f":"number","a":"{x}","out":{"text":"{0}","names":["x"]}}
+{"f":"restore","a":"{x}","names":[],"out":"{x}"}
+{"f":"intact","a":null,"b":"{_a}{0｝{١}","out":true}
+{"f":"number","a":"{размер M}$1","out":{"text":"{размер M}$1","names":[]}}
+{"f":"restore","a":"{размер M}$1","names":[],"out":"{размер M}$1"}
+{"f":"intact","a":null,"b":"","out":true}
+{"f":"number","a":"{99999999999999999999999}","out":{"text":"{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"{99999999999999999999999}","names":["price","price"],"out":"{99999999999999999999999}"}
+{"f":"intact","a":"{0}｛0｝{constructor}","b":"{y}{цена}\n{﻿0 }","out":true}
+{"f":"number","a":"{00}","out":{"text":"{00}","names":[]}}
+{"f":"restore","a":"{00}","names":[],"out":"{00}"}
+{"f":"intact","a":"{99999999999999999999999}{0｝, cash","b":"{0}{99999999999999999999999}Offer }}","out":true}
+{"f":"number","a":"\u0000","out":{"text":"\u0000","names":[]}}
+{"f":"restore","a":"\u0000","names":[],"out":"\u0000"}
+{"f":"intact","a":"｛0｝","b":"Offer ","out":true}
+{"f":"number","a":"{y}ß, cash","out":{"text":"{0}ß, cash","names":["y"]}}
+{"f":"restore","a":"{y}ß, cash","names":["price","title"],"out":"{y}ß, cash"}
+{"f":"intact","a":"{размер M}{constructor}🏠{y}","b":"{0｝$1{x}","out":false}
+{"f":"number","a":"{n}{﻿0 }{y}","out":{"text":"{n}{﻿0 }{y}","names":[]}}
+{"f":"restore","a":"{n}{﻿0 }{y}","names":[],"out":"{n}{﻿0 }{y}"}
+{"f":"intact","a":"{","b":"{_a}\u0000{ 2}{_a}","out":true}
+{"f":"number","a":"{0x}","out":{"text":"{0x}","names":[]}}
+{"f":"restore","a":"{0x}","names":[""],"out":"{0x}"}
+{"f":"intact","a":"{0x}｛0｝","b":"{размер M}","out":true}
+{"f":"number","a":"{title}","out":{"text":"{0}","names":["title"]}}
+{"f":"restore","a":"{title}","names":["","price"],"out":"{title}"}
+{"f":"intact","a":null,"b":"｛ 1 }{0｝\u0000{1a}","out":true}
+{"f":"number","a":"｛0｝ {١}","out":{"text":"｛0｝ {١}","names":[]}}
+{"f":"restore","a":"｛0｝ {١}","names":["$&","price","title"],"out":"{$&} {١}"}
+{"f":"intact","a":null,"b":"}{0x}","out":true}
+{"f":"number","a":"{y}｛0｝{v1}\n","out":{"text":"{0}｛0｝{1}\n","names":["y","v1"]}}
+{"f":"restore","a":"{y}｛0｝{v1}\n","names":["$&","",""],"out":"{y}{$&}{v1}\n"}
+{"f":"intact","a":"{﻿0 }{n}{﻿0 }{}","b":"{_a}","out":false}
+{"f":"number","a":"$1{x}","out":{"text":"$1{0}","names":["x"]}}
+{"f":"restore","a":"$1{x}","names":["","title","price"],"out":"$1{x}"}
+{"f":"intact","a":"$&","b":"ß","out":true}
+{"f":"number","a":"{v1}{﻿0 }","out":{"text":"{v1}{﻿0 }","names":[]}}
+{"f":"restore","a":"{v1}{﻿0 }","names":["","","title"],"out":"{v1}{}"}
+{"f":"intact","a":"{{","b":"","out":true}
+{"f":"number","a":"{_a}","out":{"text":"{0}","names":["_a"]}}
+{"f":"restore","a":"{_a}","names":[],"out":"{_a}"}
+{"f":"intact","a":"{5}","b":"{5}\u0000","out":true}
+{"f":"number","a":"Offer ","out":{"text":"Offer ","names":[]}}
+{"f":"restore","a":"Offer ","names":["price","title"],"out":"Offer "}
+{"f":"intact","a":"","b":"{y}{1a}{0x}","out":true}
+{"f":"number","a":", cash{﻿0 }}}{ 1 }","out":{"text":", cash{﻿0 }}}{ 1 }","names":[]}}
+{"f":"restore","a":", cash{﻿0 }}}{ 1 }","names":["price","price"],"out":", cash{price}}}{price}"}
+{"f":"intact","a":"","b":"","out":true}
+{"f":"number","a":" ","out":{"text":" ","names":[]}}
+{"f":"restore","a":" ","names":["$&","title","title"],"out":" "}
+{"f":"intact","a":null,"b":"","out":true}
+{"f":"number","a":"$&{0｝","out":{"text":"$&{0｝","names":[]}}
+{"f":"restore","a":"$&{0｝","names":[],"out":"$&{0｝"}
+{"f":"intact","a":"{__proto__}","b":"$1｛ 1 }{x}{00}","out":true}
+{"f":"number","a":"{x}{{$&{00}","out":{"text":"{x}{{$&{00}","names":[]}}
+{"f":"restore","a":"{x}{{$&{00}","names":["title"],"out":"{x}{{$&{title}"}
+{"f":"intact","a":", cash","b":"{x}{0｝{1a}","out":true}
+{"f":"number","a":"{0}}}","out":{"text":"{0}}}","names":[]}}
+{"f":"restore","a":"{0}}}","names":[],"out":"{0}}}"}
+{"f":"intact","a":"{constructor}$&{v1}🏠","b":"{0x}｛ 1 }","out":true}
+{"f":"number","a":"{constructor}{$&","out":{"text":"{0}{$&","names":["constructor"]}}
+{"f":"restore","a":"{constructor}{$&","names":["",""],"out":"{constructor}{$&"}
+{"f":"intact","a":"","b":"\u0000{00}ß{_a}","out":true}
+{"f":"number","a":"{title}, cashß","out":{"text":"{0}, cashß","names":["title"]}}
+{"f":"restore","a":"{title}, cashß","names":["title"],"out":"{title}, cashß"}
+{"f":"intact","a":"{0x}$1{}","b":"","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["price","$&"],"out":""}
+{"f":"intact","a":"}$&{цена}","b":"{цена} {цена}","out":true}
+{"f":"number","a":"{{{0}{ 1 }","out":{"text":"{{{0}{ 1 }","names":[]}}
+{"f":"restore","a":"{{{0}{ 1 }","names":["$&"],"out":"{{{$&}{ 1 }"}
+{"f":"intact","a":"","b":"{размер M}{constructor}{0x}","out":true}
+{"f":"number","a":"{5}{﻿0 }}}","out":{"text":"{5}{﻿0 }}}","names":[]}}
+{"f":"restore","a":"{5}{﻿0 }}}","names":[],"out":"{5}{﻿0 }}}"}
+{"f":"intact","a":"{__proto__}$&{n}{99999999999999999999999}","b":" {constructor}{{","out":false}
+{"f":"number","a":"{n}{﻿0 }{{","out":{"text":"{n}{﻿0 }{{","names":[]}}
+{"f":"restore","a":"{n}{﻿0 }{{","names":[],"out":"{n}{﻿0 }{{"}
+{"f":"intact","a":"ß{1a}{1a}","b":"}{размер M}{﻿0 }{constructor}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["title"],"out":""}
+{"f":"intact","a":"$1{y}$&","b":"{1a}}}","out":true}
+{"f":"number","a":"{ 1 }}}{}, cash","out":{"text":"{ 1 }}}{}, cash","names":[]}}
+{"f":"restore","a":"{ 1 }}}{}, cash","names":["price","title",""],"out":"{title}}}{}, cash"}
+{"f":"intact","a":"{١}{n}{n}","b":"","out":true}
+{"f":"number","a":"{0}, cash","out":{"text":"{0}, cash","names":[]}}
+{"f":"restore","a":"{0}, cash","names":[],"out":"{0}, cash"}
+{"f":"intact","a":"{00}{ 2}","b":"｛0｝","out":true}
+{"f":"number","a":"{, cash{constructor}{{","out":{"text":"{, cash{0}{{","names":["constructor"]}}
+{"f":"restore","a":"{, cash{constructor}{{","names":["price","$&","title"],"out":"{, cash{constructor}{{"}
+{"f":"intact","a":", cash","b":"｛ 1 }｛0｝{0x}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["","$&"],"out":""}
+{"f":"intact","a":"{0x}{price}, cash","b":"","out":true}
+{"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
+{"f":"restore","a":"🏠","names":["title","title"],"out":"🏠"}
+{"f":"intact","a":"{99999999999999999999999}{ 2} }","b":"｛ 1 }{0x}{0｝","out":true}
+{"f":"number","a":"$1$1{99999999999999999999999}{99999999999999999999999}","out":{"text":"$1$1{99999999999999999999999}{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"$1$1{99999999999999999999999}{99999999999999999999999}","names":[],"out":"$1$1{99999999999999999999999}{99999999999999999999999}"}
+{"f":"intact","a":"{ 1 }","b":"","out":true}
+{"f":"number","a":"{١}}{__proto__}\n","out":{"text":"{١}}{0}\n","names":["__proto__"]}}
+{"f":"restore","a":"{١}}{__proto__}\n","names":["price"],"out":"{١}}{__proto__}\n"}
+{"f":"intact","a":"{ß{title}{١}","b":"ß{١}{﻿0 }🏠","out":true}
+{"f":"number","a":"{0｝","out":{"text":"{0｝","names":[]}}
+{"f":"restore","a":"{0｝","names":["$&"],"out":"{$&}"}
+{"f":"intact","a":"","b":"｛ 1 }","out":true}
+{"f":"number","a":"}}","out":{"text":"}}","names":[]}}
+{"f":"restore","a":"}}","names":["title","$&","price"],"out":"}}"}
+{"f":"intact","a":"｛0｝{n}ß{1a}","b":"$&{}, cash","out":true}
+{"f":"number","a":"{ß{ 2}","out":{"text":"{ß{ 2}","names":[]}}
+{"f":"restore","a":"{ß{ 2}","names":[],"out":"{ß{ 2}"}
+{"f":"intact","a":"{цена}{title}","b":"\u0000{__proto__}$1","out":false}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["price"],"out":""}
+{"f":"intact","a":"{x}{0｝{}{","b":"","out":true}
+{"f":"number","a":"\u0000Offer {price}{цена}","out":{"text":"\u0000Offer {0}{цена}","names":["price"]}}
+{"f":"restore","a":"\u0000Offer {price}{цена}","names":["price","price"],"out":"\u0000Offer {price}{цена}"}
+{"f":"intact","a":"{00}}{1a} ","b":"\u0000{title}｛0｝🏠","out":false}
+{"f":"number","a":"{{цена}｛ 1 }{00}","out":{"text":"{{цена}｛ 1 }{00}","names":[]}}
+{"f":"restore","a":"{{цена}｛ 1 }{00}","names":["$&"],"out":"{{цена}｛ 1 }{$&}"}
+{"f":"intact","a":"","b":"{00}}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[],"out":""}
+{"f":"intact","a":null,"b":"{١}{ 1 }","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["title","title","$&"],"out":""}
+{"f":"intact","a":"","b":"{00}\n{00}","out":true}
+{"f":"number","a":"}}{99999999999999999999999}","out":{"text":"}}{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"}}{99999999999999999999999}","names":["title"],"out":"}}{99999999999999999999999}"}
+{"f":"intact","a":"","b":"$&","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["price","$&"],"out":""}
+{"f":"intact","a":"","b":"","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["$&"],"out":""}
+{"f":"intact","a":"{_a}}}Offer \n","b":"🏠{цена}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[""],"out":""}
+{"f":"intact","a":"{0}","b":"","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["title","","price"],"out":""}
+{"f":"intact","a":"ß","b":"$1🏠 ","out":true}
+{"f":"number","a":"{{x}{constructor}","out":{"text":"{{0}{1}","names":["x","constructor"]}}
+{"f":"restore","a":"{{x}{constructor}","names":[""],"out":"{{x}{constructor}"}
+{"f":"intact","a":"{__proto__}","b":"{0}ß","out":true}
+{"f":"number","a":"{1a}{00}","out":{"text":"{1a}{00}","names":[]}}
+{"f":"restore","a":"{1a}{00}","names":["$&","title"],"out":"{1a}{$&}"}
+{"f":"intact","a":"｛ 1 }","b":"{{v1}{١}","out":true}
+{"f":"number","a":"{price}{1a}｛0｝, cash","out":{"text":"{0}{1a}｛0｝, cash","names":["price"]}}
+{"f":"restore","a":"{price}{1a}｛0｝, cash","names":[""],"out":"{price}{1a}{}, cash"}
+{"f":"intact","a":"{цена}{5}","b":"｛0｝","out":true}
+{"f":"number","a":"｛ 1 }{x}","out":{"text":"｛ 1 }{0}","names":["x"]}}
+{"f":"restore","a":"｛ 1 }{x}","names":["$&"],"out":"｛ 1 }{x}"}
+{"f":"intact","a":"","b":"$&","out":true}
+{"f":"number","a":"🏠Offer ｛ 1 }","out":{"text":"🏠Offer ｛ 1 }","names":[]}}
+{"f":"restore","a":"🏠Offer ｛ 1 }","names":["$&",""],"out":"🏠Offer {}"}
+{"f":"intact","a":"","b":"ß{x}{1a}｛ 1 }","out":true}
+{"f":"number","a":"{__proto__}{ 1 }}}\n","out":{"text":"{__proto__}{ 1 }}}\n","names":[]}}
+{"f":"restore","a":"{__proto__}{ 1 }}}\n","names":[],"out":"{__proto__}{ 1 }}}\n"}
+{"f":"intact","a":"{цена}｛ 1 }","b":"{v1}{__proto__}","out":false}
+{"f":"number","a":"{title}","out":{"text":"{0}","names":["title"]}}
+{"f":"restore","a":"{title}","names":["$&"],"out":"{title}"}
+{"f":"intact","a":null,"b":"{}{цена}","out":true}
+{"f":"number","a":"🏠{__proto__} ","out":{"text":"🏠{0} ","names":["__proto__"]}}
+{"f":"restore","a":"🏠{__proto__} ","names":["title"],"out":"🏠{__proto__} "}
+{"f":"intact","a":null,"b":"","out":true}
+{"f":"number","a":"{x}{5}","out":{"text":"{x}{5}","names":[]}}
+{"f":"restore","a":"{x}{5}","names":["price","price","title"],"out":"{x}{5}"}
+{"f":"intact","a":"","b":"{constructor}{размер M}, cash","out":true}
+{"f":"number","a":"{цена}","out":{"text":"{цена}","names":[]}}
+{"f":"restore","a":"{цена}","names":[],"out":"{цена}"}
+{"f":"intact","a":null,"b":"｛0｝{1a}$1{}","out":true}
+{"f":"number","a":" ","out":{"text":" ","names":[]}}
+{"f":"restore","a":" ","names":[],"out":" "}
+{"f":"intact","a":"","b":"","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["$&",""],"out":""}
+{"f":"intact","a":"\n}} {n}","b":"{5}{0}{x}{y}","out":true}
+{"f":"number","a":"Offer {n}{﻿0 }{99999999999999999999999}","out":{"text":"Offer {n}{﻿0 }{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"Offer {n}{﻿0 }{99999999999999999999999}","names":["price"],"out":"Offer {n}{price}{99999999999999999999999}"}
+{"f":"intact","a":"","b":", cash","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["$&","price","price"],"out":""}
+{"f":"intact","a":null,"b":"","out":true}
+{"f":"number","a":"{}{5}{price}{x}","out":{"text":"{}{5}{price}{x}","names":[]}}
+{"f":"restore","a":"{}{5}{price}{x}","names":["","$&","$&"],"out":"{}{5}{price}{x}"}
+{"f":"intact","a":"\n","b":"\n","out":true}
+{"f":"number","a":"\n{1a}{title}{0x}","out":{"text":"\n{1a}{0}{0x}","names":["title"]}}
+{"f":"restore","a":"\n{1a}{title}{0x}","names":[],"out":"\n{1a}{title}{0x}"}
+{"f":"intact","a":"ß\n","b":"}{{{constructor}","out":false}
+{"f":"number","a":"\n","out":{"text":"\n","names":[]}}
+{"f":"restore","a":"\n","names":["","","title"],"out":"\n"}
+{"f":"intact","a":"{размер M}{_a}{price}{1a}","b":"{цена}","out":true}
+{"f":"number","a":"{١}{١}{00}","out":{"text":"{١}{١}{00}","names":[]}}
+{"f":"restore","a":"{١}{١}{00}","names":[],"out":"{١}{١}{00}"}
+{"f":"intact","a":null,"b":"","out":true}
+{"f":"number","a":"{price}{﻿0 }","out":{"text":"{price}{﻿0 }","names":[]}}
+{"f":"restore","a":"{price}{﻿0 }","names":["price"],"out":"{price}{price}"}
+{"f":"intact","a":"{0}{n}{размер M}","b":"","out":true}
+{"f":"number","a":"{00}｛ 1 }{99999999999999999999999}","out":{"text":"{00}｛ 1 }{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"{00}｛ 1 }{99999999999999999999999}","names":["title","","$&"],"out":"{title}{}{99999999999999999999999}"}
+{"f":"intact","a":"$1{0x}{n}{_a}","b":"{{","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["","",""],"out":""}
+{"f":"intact","a":"","b":"{price}{0x}$1","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[""],"out":""}
+{"f":"intact","a":"Offer {размер M}, cash{размер M}","b":" $1{0}}}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[],"out":""}
+{"f":"intact","a":"","b":"{١}","out":true}
+{"f":"number","a":"\n$&｛ 1 }{99999999999999999999999}","out":{"text":"\n$&｛ 1 }{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"\n$&｛ 1 }{99999999999999999999999}","names":["price"],"out":"\n$&｛ 1 }{99999999999999999999999}"}
+{"f":"intact","a":"{0｝{١}{_a}{00}","b":"{цена}}｛ 1 }","out":true}
+{"f":"number","a":"{1a}$1","out":{"text":"{1a}$1","names":[]}}
+{"f":"restore","a":"{1a}$1","names":["","title","$&"],"out":"{1a}$1"}
+{"f":"intact","a":"｛0｝","b":"{1a}","out":true}
+{"f":"number","a":"Offer 🏠","out":{"text":"Offer 🏠","names":[]}}
+{"f":"restore","a":"Offer 🏠","names":["","price","price"],"out":"Offer 🏠"}
+{"f":"intact","a":"$&","b":"{00}🏠{v1}","out":true}
+{"f":"number","a":"｛ 1 }{constructor}🏠","out":{"text":"｛ 1 }{0}🏠","names":["constructor"]}}
+{"f":"restore","a":"｛ 1 }{constructor}🏠","names":[],"out":"｛ 1 }{constructor}🏠"}
+{"f":"intact","a":"{y}{5}{0｝🏠","b":"{99999999999999999999999}{constructor}","out":true}
+{"f":"number","a":"\n{_a}","out":{"text":"\n{0}","names":["_a"]}}
+{"f":"restore","a":"\n{_a}","names":[""],"out":"\n{_a}"}
+{"f":"intact","a":"\u0000🏠{00}","b":"","out":true}
+{"f":"number","a":"{ 1 }{{","out":{"text":"{ 1 }{{","names":[]}}
+{"f":"restore","a":"{ 1 }{{","names":["","price",""],"out":"{price}{{"}
+{"f":"intact","a":null,"b":"{price}","out":false}
+{"f":"number","a":"{цена}{99999999999999999999999}🏠","out":{"text":"{цена}{99999999999999999999999}🏠","names":[]}}
+{"f":"restore","a":"{цена}{99999999999999999999999}🏠","names":["$&",""],"out":"{цена}{99999999999999999999999}🏠"}
+{"f":"intact","a":"{}{ 2}{5}{n}","b":"{price}}}}$1","out":false}
+{"f":"number","a":"{﻿0 }{x}{0｝","out":{"text":"{﻿0 }{x}{0｝","names":[]}}
+{"f":"restore","a":"{﻿0 }{x}{0｝","names":["$&","$&","price"],"out":"{$&}{x}{$&}"}
+{"f":"intact","a":"{0｝{__proto__}","b":"","out":true}
+{"f":"number","a":"{y}{}{99999999999999999999999}{_a}","out":{"text":"{y}{}{99999999999999999999999}{_a}","names":[]}}
+{"f":"restore","a":"{y}{}{99999999999999999999999}{_a}","names":[],"out":"{y}{}{99999999999999999999999}{_a}"}
+{"f":"intact","a":"Offer {n}","b":"{0}{ 2}{ 1 }","out":true}
+{"f":"number","a":" \u0000","out":{"text":" \u0000","names":[]}}
+{"f":"restore","a":" \u0000","names":["$&"],"out":" \u0000"}
+{"f":"intact","a":"","b":"Offer ","out":true}
+{"f":"number","a":"{title}{00}{{{0｝","out":{"text":"{title}{00}{{{0｝","names":[]}}
+{"f":"restore","a":"{title}{00}{{{0｝","names":["$&","","$&"],"out":"{title}{$&}{{{$&}"}
+{"f":"intact","a":", cash{99999999999999999999999}","b":"{1a}｛0｝","out":true}
+{"f":"number","a":"{{цена}","out":{"text":"{{цена}","names":[]}}
+{"f":"restore","a":"{{цена}","names":[],"out":"{{цена}"}
+{"f":"intact","a":null,"b":"{﻿0 }{ 1 }｛ 1 }{v1}","out":true}
+{"f":"number","a":"{ 2}{x}{0}","out":{"text":"{ 2}{x}{0}","names":[]}}
+{"f":"restore","a":"{ 2}{x}{0}","names":["title"],"out":"{ 2}{x}{title}"}
+{"f":"intact","a":"{y}","b":"｛0｝{﻿0 }{﻿0 }","out":true}
+{"f":"number","a":"{v1}🏠 {١}","out":{"text":"{0}🏠 {١}","names":["v1"]}}
+{"f":"restore","a":"{v1}🏠 {١}","names":[],"out":"{v1}🏠 {١}"}
+{"f":"intact","a":"}}{1a}{0｝{١}","b":"｛ 1 }, cash{price}{__proto__}","out":false}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["title"],"out":""}
+{"f":"intact","a":"}{__proto__}","b":"{title}Offer $&{__proto__}","out":false}
+{"f":"number","a":"{1a}{constructor}","out":{"text":"{1a}{0}","names":["constructor"]}}
+{"f":"restore","a":"{1a}{constructor}","names":[],"out":"{1a}{constructor}"}
+{"f":"intact","a":"{price}｛ 1 }{5}{x}","b":"🏠{١}{\n","out":true}
+{"f":"number","a":"\n{0｝","out":{"text":"\n{0｝","names":[]}}
+{"f":"restore","a":"\n{0｝","names":["price","price"],"out":"\n{price}"}
+{"f":"intact","a":"｛0｝{title}","b":"{1a}{constructor}","out":true}
+{"f":"number","a":"{__proto__}\u0000Offer {99999999999999999999999}","out":{"text":"{__proto__}\u0000Offer {99999999999999999999999}","names":[]}}
+{"f":"restore","a":"{__proto__}\u0000Offer {99999999999999999999999}","names":[],"out":"{__proto__}\u0000Offer {99999999999999999999999}"}
+{"f":"intact","a":"{x}{١}{y}","b":"{_a}{00}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["","price","title"],"out":""}
+{"f":"intact","a":"$1{}{y}","b":"{price}Offer {размер M}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[""],"out":""}
+{"f":"intact","a":"{x}{}｛0｝🏠","b":"}Offer {١}ß","out":true}
+{"f":"number","a":"{١}","out":{"text":"{١}","names":[]}}
+{"f":"restore","a":"{١}","names":["$&","","title"],"out":"{١}"}
+{"f":"intact","a":"","b":"{цена}","out":true}
+{"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
+{"f":"restore","a":"｛ 1 }","names":["$&","price"],"out":"{price}"}
+{"f":"intact","a":" 🏠{0x}","b":"{0｝{цена}","out":true}
+{"f":"number","a":"{﻿0 }{price}","out":{"text":"{﻿0 }{price}","names":[]}}
+{"f":"restore","a":"{﻿0 }{price}","names":["","price"],"out":"{}{price}"}
+{"f":"intact","a":"{n}$&\nOffer ","b":"{n}{5}{ 1 }}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[],"out":""}
+{"f":"intact","a":"{x}}}","b":"{__proto__}{_a}{title}","out":false}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["price","","price"],"out":""}
+{"f":"intact","a":null,"b":"","out":true}
+{"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
+{"f":"restore","a":"🏠","names":["$&","price","price"],"out":"🏠"}
+{"f":"intact","a":"{١}｛0｝{{","b":"{price}ß{﻿0 }{","out":true}
+{"f":"number","a":"{y}{0}{99999999999999999999999}","out":{"text":"{y}{0}{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"{y}{0}{99999999999999999999999}","names":["$&"],"out":"{y}{$&}{99999999999999999999999}"}
+{"f":"intact","a":"{y}{constructor}{x}","b":"}}{0x}\n","out":true}
+{"f":"number","a":"}","out":{"text":"}","names":[]}}
+{"f":"restore","a":"}","names":["price","title","price"],"out":"}"}
+{"f":"intact","a":"}}{title}{1a}","b":"{١}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["title","price","title"],"out":""}
+{"f":"intact","a":"{00}{constructor}{1a}","b":"\u0000{constructor}}","out":false}
+{"f":"number","a":"{размер M}{title}","out":{"text":"{размер M}{0}","names":["title"]}}
+{"f":"restore","a":"{размер M}{title}","names":["","$&",""],"out":"{размер M}{title}"}
+{"f":"intact","a":"\u0000{__proto__}","b":"{﻿0 }{x}Offer ","out":true}
+{"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
+{"f":"restore","a":"｛ 1 }","names":["","$&","$&"],"out":"{$&}"}
+{"f":"intact","a":"{١}{v1}$1","b":"\n{v1}{x}","out":false}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[],"out":""}
+{"f":"intact","a":"｛0｝\u0000","b":"{v1}{price}\u0000{1a}","out":true}
+{"f":"number","a":"{x}{{}","out":{"text":"{0}{{}","names":["x"]}}
+{"f":"restore","a":"{x}{{}","names":["title","price"],"out":"{x}{{}"}
+{"f":"intact","a":"{0}{0x}{0}{price}","b":"{_a}\u0000{constructor}","out":false}
+{"f":"number","a":"{__proto__}{}","out":{"text":"{0}{}","names":["__proto__"]}}
+{"f":"restore","a":"{__proto__}{}","names":[],"out":"{__proto__}{}"}
+{"f":"intact","a":"{{﻿0 }","b":"{0｝{price}{00}, cash","out":true}
+{"f":"number","a":"{цена}{_a}","out":{"text":"{цена}{0}","names":["_a"]}}
+{"f":"restore","a":"{цена}{_a}","names":["price"],"out":"{цена}{_a}"}
+{"f":"intact","a":"{0x}","b":"{x}{n}\u0000\u0000","out":false}
+{"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
+{"f":"restore","a":"｛ 1 }","names":["","price"],"out":"{price}"}
+{"f":"intact","a":"{1a}{x}","b":"\u0000{1a}ß🏠","out":true}
+{"f":"number","a":"{1a}","out":{"text":"{1a}","names":[]}}
+{"f":"restore","a":"{1a}","names":["$&","price","price"],"out":"{1a}"}
+{"f":"intact","a":"Offer {0｝","b":"{constructor}{ 2}{}}","out":true}
+{"f":"number","a":"{0}🏠｛ 1 }{00}","out":{"text":"{0}🏠｛ 1 }{00}","names":[]}}
+{"f":"restore","a":"{0}🏠｛ 1 }{00}","names":[],"out":"{0}🏠｛ 1 }{00}"}
+{"f":"intact","a":"{{ {цена}","b":"","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["","$&",""],"out":""}
+{"f":"intact","a":null,"b":"{_a}{0｝}","out":true}
+{"f":"number","a":"🏠{0x}{١}{v1}","out":{"text":"🏠{0x}{١}{0}","names":["v1"]}}
+{"f":"restore","a":"🏠{0x}{١}{v1}","names":["price","title","title"],"out":"🏠{0x}{١}{v1}"}
+{"f":"intact","a":"","b":"","out":true}
+{"f":"number","a":"{_a}{ 1 }","out":{"text":"{_a}{ 1 }","names":[]}}
+{"f":"restore","a":"{_a}{ 1 }","names":["","price","title"],"out":"{_a}{price}"}
+{"f":"intact","a":"","b":", cash","out":true}
+{"f":"number","a":"ß｛ 1 }{0｝","out":{"text":"ß｛ 1 }{0｝","names":[]}}
+{"f":"restore","a":"ß｛ 1 }{0｝","names":[],"out":"ß｛ 1 }{0｝"}
+{"f":"intact","a":"{ 1 }{__proto__}$1","b":"{y}{ 2}{_a}{5}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["","$&"],"out":""}
+{"f":"intact","a":"{0}$1{title}{﻿0 }","b":"Offer ","out":true}
+{"f":"number","a":"{ 1 }{99999999999999999999999}{x}{00}","out":{"text":"{ 1 }{99999999999999999999999}{x}{00}","names":[]}}
+{"f":"restore","a":"{ 1 }{99999999999999999999999}{x}{00}","names":[],"out":"{ 1 }{99999999999999999999999}{x}{00}"}
+{"f":"intact","a":"$1{цена}{размер M}","b":"","out":true}
+{"f":"number","a":"{1a}","out":{"text":"{1a}","names":[]}}
+{"f":"restore","a":"{1a}","names":["$&",""],"out":"{1a}"}
+{"f":"intact","a":"{١}{__proto__}{0}","b":"{$1Offer ","out":true}
+{"f":"number","a":"｛0｝{{{n}","out":{"text":"｛0｝{{{0}","names":["n"]}}
+{"f":"restore","a":"｛0｝{{{n}","names":["",""],"out":"{}{{{n}"}
+{"f":"intact","a":"{5}{5}}}","b":"{﻿0 }","out":true}
+{"f":"number","a":"｛ 1 }{{","out":{"text":"｛ 1 }{{","names":[]}}
+{"f":"restore","a":"｛ 1 }{{","names":["price","title"],"out":"{title}{{"}
+{"f":"intact","a":"ß","b":"{}{{, cash","out":true}
+{"f":"number","a":"{00}｛ 1 }{цена}","out":{"text":"{00}｛ 1 }{цена}","names":[]}}
+{"f":"restore","a":"{00}｛ 1 }{цена}","names":[],"out":"{00}｛ 1 }{цена}"}
+{"f":"intact","a":"$&{x}{цена}{1a}","b":"{__proto__}","out":false}
+{"f":"number","a":"🏠{__proto__}{n}","out":{"text":"🏠{0}{1}","names":["__proto__","n"]}}
+{"f":"restore","a":"🏠{__proto__}{n}","names":["$&"],"out":"🏠{__proto__}{n}"}
+{"f":"intact","a":"{price}$&","b":"{{__proto__}","out":false}
+{"f":"number","a":"{price}","out":{"text":"{0}","names":["price"]}}
+{"f":"restore","a":"{price}","names":["price","","$&"],"out":"{price}"}
+{"f":"intact","a":"{00}","b":"{v1}{цена}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[""],"out":""}
+{"f":"intact","a":"{5}{__proto__}{99999999999999999999999}","b":"{١}{цена}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["$&",""],"out":""}
+{"f":"intact","a":"ß","b":"{v1}{1a}","out":true}
+{"f":"number","a":"｛0｝{","out":{"text":"｛0｝{","names":[]}}
+{"f":"restore","a":"｛0｝{","names":[],"out":"｛0｝{"}
+{"f":"intact","a":"ß\u0000","b":", cash{цена}{constructor}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["$&"],"out":""}
+{"f":"intact","a":"\u0000","b":"{}{1a}\n","out":true}
+{"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
+{"f":"restore","a":"🏠","names":[],"out":"🏠"}
+{"f":"intact","a":null,"b":"","out":true}
+{"f":"number","a":"\u0000","out":{"text":"\u0000","names":[]}}
+{"f":"restore","a":"\u0000","names":["","price"],"out":"\u0000"}
+{"f":"intact","a":"{{, cash","b":"$&{_a}{0x}","out":true}
+{"f":"number","a":"｛0｝","out":{"text":"｛0｝","names":[]}}
+{"f":"restore","a":"｛0｝","names":["title","price","title"],"out":"{title}"}
+{"f":"intact","a":"{_a}{размер M}\n{x}","b":"{｛0｝{v1}{00}","out":true}
+{"f":"number","a":"{99999999999999999999999}Offer {v1}\u0000","out":{"text":"{99999999999999999999999}Offer {v1}\u0000","names":[]}}
+{"f":"restore","a":"{99999999999999999999999}Offer {v1}\u0000","names":[],"out":"{99999999999999999999999}Offer {v1}\u0000"}
+{"f":"intact","a":"","b":"{00}}{0}","out":true}
+{"f":"number","a":"{x}","out":{"text":"{0}","names":["x"]}}
+{"f":"restore","a":"{x}","names":[""],"out":"{x}"}
+{"f":"intact","a":"{__proto__}{﻿0 }{размер M}","b":"","out":true}
+{"f":"number","a":"{﻿0 }}{constructor}","out":{"text":"{﻿0 }}{constructor}","names":[]}}
+{"f":"restore","a":"{﻿0 }}{constructor}","names":["price","price","$&"],"out":"{price}}{constructor}"}
+{"f":"intact","a":"{размер M}{5}{﻿0 }","b":"{١}{y}\n","out":true}
+{"f":"number","a":"{__proto__}{99999999999999999999999}","out":{"text":"{__proto__}{99999999999999999999999}","names":[]}}
+{"f":"restore","a":"{__proto__}{99999999999999999999999}","names":["$&","title","$&"],"out":"{__proto__}{99999999999999999999999}"}
+{"f":"intact","a":"{y}","b":"{_a}","out":false}
+{"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
+{"f":"restore","a":"🏠","names":["$&"],"out":"🏠"}
+{"f":"intact","a":"","b":"{n}","out":false}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":["price"],"out":""}
+{"f":"intact","a":"{0x}","b":"{ 2}{n}$1$1","out":true}
+{"f":"number","a":"{00}\u0000{y}","out":{"text":"{00}\u0000{y}","names":[]}}
+{"f":"restore","a":"{00}\u0000{y}","names":["$&",""],"out":"{$&}\u0000{y}"}
+{"f":"intact","a":"{x}\u0000{constructor}","b":"{0x}{__proto__}{0｝","out":true}
+{"f":"number","a":"{{｛ 1 }{١}","out":{"text":"{{｛ 1 }{١}","names":[]}}
+{"f":"restore","a":"{{｛ 1 }{١}","names":["$&","$&","price"],"out":"{{{$&}{١}"}
+{"f":"intact","a":"{_a}\n","b":"🏠{__proto__}","out":false}
+{"f":"number","a":"Offer ","out":{"text":"Offer ","names":[]}}
+{"f":"restore","a":"Offer ","names":["price"],"out":"Offer "}
+{"f":"intact","a":"{١}{0x}","b":"{99999999999999999999999}{x}{x}{}","out":true}
+{"f":"number","a":"","out":{"text":"","names":[]}}
+{"f":"restore","a":"","names":[],"out":""}
+{"f":"intact","a":"{﻿0 }","b":"{0｝{размер M}{{{","out":true}

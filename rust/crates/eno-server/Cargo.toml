@@ -11,6 +11,8 @@ workspace = true
 axum = "0.8.9"
 eno-account = { path = "../eno-account" }
 eno-agents = { path = "../eno-agents" }
+eno-ai = { path = "../eno-ai" }
+eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
 eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }

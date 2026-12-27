@@ -1,0 +1,12 @@
+[package]
+name = "eno-core"
+description = "What every area stands on: the context"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+eno-db = { path = "../eno-db" }

@@ -13,6 +13,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
+use eno_core::cx::{Config, Cx};
 use eno_db::{Db, DbConfig};
 use eno_geo::{Geo, GoogleKey, Services};
 use eno_guard::{Guard, Secret, Settings, as_next_sends, guard, not_here};
@@ -68,10 +69,38 @@ pub fn database(var: impl Fn(&str) -> Option<String>) -> Result<Option<Db>, Stri
         .map_err(|error| error.to_string())
 }
 
+/// The settings the ported routes read through [`Config`]; no other variable reaches it. Those of models and translators must say
+/// what the Next container has: absent there, absent here.
+const SETTINGS: [&str; 13] = [
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_BASE_URL",
+    "ANTHROPIC_CUSTOM_HEADERS",
+    "GEMINI_PROJECT",
+    "GOOGLE_VERTEX_PROJECT",
+    "GEMINI_LOCATION",
+    "GEMINI_CREDENTIALS",
+    "GOOGLE_VERTEX_CREDENTIALS",
+    "AZURE_TRANSLATOR_KEY",
+    "AZURE_TRANSLATOR_REGION",
+    "AZURE_TRANSLATOR_ENDPOINT",
+    "MT_LOCAL_URL",
+    "MT_CHAT_URL",
+];
+
+/// Each is optional: without a provider a translation is the source text, as in Next. A value is never printed.
+fn config(var: impl Fn(&str) -> Option<String>) -> Config {
+    Config::new(
+        SETTINGS
+            .iter()
+            .filter_map(|name| Some(((*name).to_owned(), var(name)?))),
+    )
+}
+
 /// What the routes that were Next's need.
 pub struct Pilot {
     geo: Arc<Geo>,
     google: Option<GoogleKey>,
+    config: Arc<Config>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -88,6 +117,7 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
     Ok(Pilot {
         geo: Geo::new(services)?,
         google: var("GOOGLE_MAPS_API_KEY").and_then(GoogleKey::new),
+        config: Arc::new(config(var)),
     })
 }
 
@@ -119,7 +149,12 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         .merge(documents_of_next())
         .merge(eno_geo::open_routes(&pilot.geo)?);
     if let Some(db) = &db {
-        ported = ported.merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google));
+        ported = ported
+            .merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google))
+            .merge(eno_ai::routes::translate::routes().with_state(Cx {
+                db: db.clone(),
+                config: pilot.config,
+            }));
     }
     let routes = guarded(
         as_next_sends(ported)

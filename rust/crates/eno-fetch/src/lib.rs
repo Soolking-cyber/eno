@@ -2,10 +2,12 @@
 //! our own network, only public addresses to go to, wherever a redirect or a name server points.
 
 mod address;
+mod call;
 
 use std::{error::Error as _, io, net::SocketAddr, time::Duration};
 
 pub use address::is_public;
+pub use call::Call;
 use reqwest::{
     Client, Response,
     dns::{Addrs, Name, Resolve, Resolving},
@@ -32,6 +34,11 @@ pub enum Failure {
     Cut,
     #[error("the answer is too large")]
     TooLarge,
+    #[error("the answer is not JSON")]
+    NotJson,
+    /// The call itself cannot be written: a header with a line break, for example.
+    #[error("not a valid call")]
+    BadCall,
 }
 
 /// How long the whole call may take, body included, and the most bytes its body may have, unpacked.
@@ -39,6 +46,13 @@ pub enum Failure {
 pub struct Bounds {
     pub time: Duration,
     pub bytes: usize,
+}
+
+impl Bounds {
+    #[must_use]
+    pub const fn new(time: Duration, bytes: usize) -> Self {
+        Self { time, bytes }
+    }
 }
 
 /// What a service that closes the connection without an answer means for the call.
@@ -94,6 +108,33 @@ impl Fetch {
             .build()
             .map(|client| Self { client, hang_up })
             .map_err(|error| format!("the client for outgoing calls: {error}"))
+    }
+
+    /// Asks once and waits for the head of the answer. Any status is an answer: see [`Reply::ok`].
+    pub async fn send(&self, call: Call, bounds: Bounds) -> Result<Reply, Failure> {
+        let deadline = Instant::now() + bounds.time;
+        let call = call.checked()?;
+        let mut request = self
+            .client
+            .request(call.method, call.url.as_str())
+            .headers(call.headers);
+        if let Some(body) = call.body {
+            request = request.body(body);
+        }
+        // Never a second time, whatever the client: a question sent with a body can cost money.
+        let answer = timeout_at(deadline, request.send()).await;
+        let response = answer.map_err(|_| Failure::Timeout)?.map_err(|error| {
+            if error.is_builder() {
+                Failure::BadCall
+            } else {
+                Failure::Unreachable
+            }
+        })?;
+        Ok(Reply {
+            response,
+            deadline,
+            most: bounds.bytes,
+        })
     }
 
     /// `agent`: the name the TypeScript code gives itself, if it does.
@@ -160,6 +201,23 @@ impl Reply {
     #[must_use]
     pub fn ok(&self) -> bool {
         self.response.status().is_success()
+    }
+
+    #[must_use]
+    pub fn headers(&self) -> &HeaderMap {
+        self.response.headers()
+    }
+
+    /// `response.headers.get(name)`. None also for a value that is not plain text; of several, the first.
+    #[must_use]
+    pub fn header(&self, name: &str) -> Option<&str> {
+        self.headers().get(name)?.to_str().ok()
+    }
+
+    /// `response.json()`
+    pub async fn json(self) -> Result<serde_json::Value, Failure> {
+        let text = self.text().await?;
+        js_compat::json::parse(&text).map_err(|_| Failure::NotJson)
     }
 
     /// The body as `response.text()` reads it: a byte-order mark is dropped, a broken byte becomes U+FFFD.
@@ -334,6 +392,23 @@ mod tests {
                 tokio::time::sleep(Duration::from_millis(50)).await;
                 assert_eq!(count.load(Ordering::SeqCst), asked, "{answer}");
             }
+        }
+    }
+
+    /// A question with a body can cost money: no kind of client sends it a second time.
+    #[tokio::test]
+    async fn a_call_with_a_body_is_sent_once() {
+        for fetch in [
+            Fetch::public(),
+            Fetch::inside(HangUp::Fails),
+            Fetch::inside(HangUp::AsksAgain),
+        ] {
+            let (url, count) = counting("").await;
+            let call = Call::post(url).json("text");
+            let got = fetch.unwrap().send(call, BOUNDS).await;
+            assert_eq!(got.unwrap_err(), Failure::Unreachable);
+            tokio::time::sleep(Duration::from_millis(50)).await;
+            assert_eq!(count.load(Ordering::SeqCst), 1);
         }
     }
 

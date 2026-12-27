@@ -13,6 +13,9 @@ workspace = true
 hyper = { version = "1.13.1", default-features = false }
 # HTTP/1.1, as Bun's fetch speaks it. No proxy from the environment, no cookies.
 reqwest = { version = "0.13.5", default-features = false, features = ["gzip", "rustls"] }
+js-compat = { path = "../js-compat" }
+serde = "1.0.230"
+serde_json = "1.0.157"
 thiserror = "2"
 tokio = { version = "1.55.0", features = ["net", "time"] }
 

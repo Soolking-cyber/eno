@@ -52,6 +52,7 @@ const PRIVATE: Record<string, string[]> = {
   'app/api/geocode/search/route.ts': ['VN', 'CACHE_MS', 'CACHE_MAX'],
   'app/api/geocode/suggest/route.ts': ['TIMEOUT_MS', 'DOWN_MS', 'CACHE_MS', 'CACHE_MAX'],
   'app/api/reverse-geocode/route.ts': ['DISTRICT_KEYS', 'GEOCODE_CACHE_TTL_MS', 'GEOCODE_CACHE_MAX'],
+  'lib/i18n/place-names.ts': ['TONE_SWAPS', 'SAFE_SINGLE_EN', 'SAME_PLACE', 'ANY_CASE', 'FOLD_SAFE', 'RUN_TOGETHER_EN', 'NO_EN_TO_VI', 'AMBIGUOUS', 'AMBIGUOUS_UNMARKED', 'LOCATIVES', 'HONORIFICS', 'EN_PLACE_WORDS', 'ONE_READING_VI'],
 }
 export type WithPrivate = { __contract: Record<string, unknown> }
 

@@ -12,6 +12,8 @@ workspace = true
 axum = "0.8.9"
 flate2 = "1"
 form_urlencoded = "1.2.3"
+http-body-util = "0.1"
+js-compat = { path = "../js-compat" }
 percent-encoding = "2.3.2"
 regress = "0.12.0"
 serde = { version = "1.0.230", features = ["derive"] }

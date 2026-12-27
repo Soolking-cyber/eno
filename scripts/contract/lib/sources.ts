@@ -18,6 +18,7 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/geo/ward-areas': { route: 'api/geo/ward-areas', rust: `${GEO}/ward_areas.rs` },
   '/api/geo/boundary': { route: 'api/geo/boundary', rust: `${GEO}/boundary.rs` },
   '/api/fx': { route: 'api/fx', rust: `${GEO}/fx.rs` },
+  '/api/translate': { route: 'api/translate', rust: 'rust/crates/eno-ai/src/routes/translate.rs' },
   '/api/geocode/suggest': { route: 'api/geocode/suggest', rust: `${GEO}/suggest.rs` },
   '/api/geocode/search': { route: 'api/geocode/search', rust: `${GEO}/search.rs` },
   '/api/reverse-geocode': { route: 'api/reverse-geocode', rust: `${GEO}/reverse.rs` },

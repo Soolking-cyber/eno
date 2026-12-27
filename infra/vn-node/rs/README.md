@@ -30,7 +30,7 @@ fine: they ask no outside service.
 **When nginx cannot be told.** On a full disk the map cannot be written, and a mistake in any file of nginx's configuration keeps it from
 loading a new one. Then `off <group>` ends with "IS NOT OFF". `all-off` stops the containers `eno-rs-a` and `eno-rs-b` instead: nginx finds
 nobody there and asks Next for every GET and HEAD. A write to an address that is on ends with a 502 until nginx has loaded the map, and
-nothing is saved; no group of `routes.toml` has a write today. Exit code 4 says that this is so and that Next was seen to answer. Mend
+nothing is saved; `translate` is the one group of `routes.toml` with a write (the screen then shows the English text). Exit code 4 says that this is so and that Next was seen to answer. Mend
 what nginx says, then `all-off` again, and only then deploy Rust again. Until an `off` is proved, the map that nginx may still run is in
 `/run/eno-route/map-still-loaded`; the watchdog and `eno-deploy.sh` take it as "on", and `on` and `eno-rs-deploy.sh` refuse.
 
@@ -67,6 +67,18 @@ What a group needs in `/opt/eno/secrets/eno-rs.env` besides the two lines below;
 | `canary`, `geo`, `fx`, `robots`, `ads`, `openapi`, `schemamap`, `app-link`, `auth-md`, `pricing-md`, `promo-slides` | none |
 | `geo-boundaries`, `geo-ward-areas`, `geo-boundary`, `geocode-search`, `reverse-geocode` | `ENO_RS_DATABASE_URL=postgres://eno_rust:…@<the database container>:5432/<database>` (`scripts/db-gate/role.mjs`) |
 | `geocode-suggest` | the same, and `PHOTON_URL=…` if Next has one (else `http://eno-photon:2322`, as Next) |
+| `translate` | `ENO_RS_DATABASE_URL`, and every line of the list below that the Next container has |
+
+`translate` pays for model calls, so its settings are those of Next, line by line (absent there, absent here; nothing refuses if they differ):
+`ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL`, `ANTHROPIC_CUSTOM_HEADERS`, `GEMINI_PROJECT`, `GOOGLE_VERTEX_PROJECT`, `GEMINI_LOCATION`,
+`GEMINI_CREDENTIALS`, `GOOGLE_VERTEX_CREDENTIALS`, `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION`, `AZURE_TRANSLATOR_ENDPOINT`,
+`MT_LOCAL_URL`, `MT_CHAT_URL`. The two `MT_` addresses must answer from the Rust container's network too.
+The route writes the table `"Translation"`: the login needs the rights of `grants.toml` (`role.mjs --apply`) before the group is on;
+`on` does not check them.
+⛔ **Before the first `on` of `translate`:** `eno-rs-location.conf` gives Rust 15 seconds, and a translation can work longer (a model
+call may take that long, the translator more). Raise the limit for writes there (Next's location has 240 s) and have a person install
+the snippet, or visitors get a gateway timeout for work that is already paid. Then compare its answers with Next's, a few paid
+texts: a provider setting that is missing answers the source text with 200 and no other sign.
 
 The document groups answer for `https://eno.vn` and the default store address. If the build of Next was given another
 `NEXT_PUBLIC_APP_URL` or a `NEXT_PUBLIC_ANDROID_APP_URL`, the settings file needs the same line. The `openapi` group has no setting:
