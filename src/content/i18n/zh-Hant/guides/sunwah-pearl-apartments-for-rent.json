@@ -1,5 +1,5 @@
 {
- "source": "c1050b5d6542857c",
+ "source": "8b54ec6ec51f6f0d",
  "strings": {
   "Sunwah Pearl apartments for rent: rents, towers and fees": "Sunwah Pearl 公寓出租：租金、三棟大樓與各項費用",
   "Sunwah Pearl rents by size against the Binh Thanh median, how White, Silver and Golden House differ, what net rent leaves out, and checks before you sign.": "依坪數大小比較 Sunwah Pearl 租金與 Binh Thanh 中位數，了解 White、Silver、Golden House 的差異、淨租金不含哪些費用，以及簽約前的檢查重點。",
@@ -34,7 +34,7 @@
   "Who is Premier Realty, and what can they show you?": "Premier Realty 是誰？能帶你看哪些房子？",
   "[Premier Realty](/premierrealty) is a Ho Chi Minh City property agency and an official eno.vn partner. Its office is in Saigon Pearl Villas at 92 Nguyen Huu Canh, next door to Sunwah Pearl, according to [its website](https://premierrealty.vn/gioi-thieu/), read in December 2026.": "[Premier Realty](/premierrealty) 是胡志明市的房地產仲介公司，也是 eno.vn 的官方合作夥伴。根據 2026 年 12 月查閱的[公司網站](https://premierrealty.vn/gioi-thieu/)，其辦公室位於 92 Nguyen Huu Canh 的 Saigon Pearl Villas，就在 Sunwah Pearl 隔壁。",
   "**What it handles:** apartments for sale and rent at Sunwah Pearl, Saigon Pearl, Opal Tower and Pearl Plaza, among others.": "**經手物件：**Sunwah Pearl、Saigon Pearl、Opal Tower 和 Pearl Plaza 等社區的公寓買賣與租賃。",
-  "**On eno.vn now:** five furnished Sunwah Pearl homes, the ones in the rent table above, from one to three bedrooms.": "**目前在 eno.vn 上：**五間附家具的 Sunwah Pearl 公寓，也就是上方租金表中的物件，從一房到三房都有。",
+  "**On eno.vn on 24 December 2026:** five furnished Sunwah Pearl homes, the ones in the rent table above, from one to three bedrooms. Its shop shows what is available today.": "**2026年12月24日 eno.vn 上的房源：**5 間附家具的 Sunwah Pearl 住宅，也就是上方租金表所列的房源，從 1 房到 3 房都有。目前可租的房源請見其商店頁面。",
   "**Useful to read:** its [guide to Sunwah Pearl's monthly costs](https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/), in Vietnamese, sets out the fees by apartment size.": "**值得一讀：**該公司的 [Sunwah Pearl 每月費用指南](https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/)(越南文)，依公寓面積列出各項費用。",
   "Message Premier Realty from its eno.vn shop and ask for five things: the monthly total with fees, the deposit, the lease length, the balcony direction and the furniture list. For other buildings, compare [homes for rent](/c/rentals) or read [what each district is like](/guides/ho-chi-minh-city-districts).": "從 Premier Realty 的 eno.vn 商店頁面傳訊息，詢問五件事：含各項費用的每月總額、押金、租期、陽台朝向和家具清單。若想看其他大樓，可以比較[出租房源](/c/rentals)，或閱讀[各郡的特色](/guides/ho-chi-minh-city-districts)。",
   "White House, Silver House or Golden House: which should you choose?": "White House、Silver House 還是 Golden House：該選哪一棟？",
@@ -143,6 +143,10 @@
   "How big are the apartments at Sunwah Pearl?": "Sunwah Pearl 的公寓有多大？",
   "The developer gives net areas of about 53 to 56 m² for one bedroom, 88 to 113 m² for two bedrooms and 122 to 133 m² for three bedrooms, as read on its website in December 2026. Check the size on the ownership document, because the management fee is charged per square metre.": "根據 2026 年 12 月查閱的開發商網站，淨面積約為一房 53 至 56 m²、兩房 88 至 113 m²、三房 122 至 133 m²。管理費按每平方公尺計收，因此請核對產權文件上的面積。",
   "Is Sunwah Pearl the same as Saigon Pearl?": "Sunwah Pearl 和 Saigon Pearl 是同一個社區嗎？",
-  "No. Saigon Pearl is a separate complex next door. Check the name and the address, 90 Nguyen Huu Canh, before you travel to a viewing, because adverts for the two can appear side by side.": "不是。Saigon Pearl 是隔壁的另一個社區。兩者的廣告可能會並列出現，所以出發看房前，請先確認名稱和地址 90 Nguyen Huu Canh。"
+  "No. Saigon Pearl is a separate complex next door. Check the name and the address, 90 Nguyen Huu Canh, before you travel to a viewing, because adverts for the two can appear side by side.": "不是。Saigon Pearl 是隔壁的另一個社區。兩者的廣告可能會並列出現，所以出發看房前，請先確認名稱和地址 90 Nguyen Huu Canh。",
+  "Three stylized apartment towers rise beside a river, with trees along the waterfront and a distant skyline.": "三棟風格化的公寓大樓矗立河畔，水岸綠樹成排，遠方可見城市天際線。",
+  "A conceptual illustration of Sunwah Pearl’s riverside setting.": "Sunwah Pearl 河畔環境的概念插圖。",
+  "An apartment building, key and coins sit beside symbols for maintenance, scooter parking, water and electricity.": "一棟公寓大樓、鑰匙和硬幣，旁邊是代表維護、機車停車、水和電的圖示。",
+  "Management fees, parking and utilities can come on top of net rent.": "除了淨租金，可能還要另付管理費、停車費和水電費。"
  }
 }

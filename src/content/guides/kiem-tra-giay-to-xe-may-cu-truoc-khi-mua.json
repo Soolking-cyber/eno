@@ -1,0 +1,428 @@
+{
+  "slug": "kiem-tra-giay-to-xe-may-cu-truoc-khi-mua",
+  "title": "Cách kiểm tra giấy tờ xe máy cũ tại Việt Nam",
+  "description": "Cần xem giấy tờ nào, đối chiếu số nào, tra cứu công an và khoản vay theo biển số hoặc số khung ra sao, và người ta mua xe máy cũ ở đâu tại Việt Nam.",
+  "h1": "Cách kiểm tra giấy tờ xe máy cũ trước khi mua tại Việt Nam",
+  "eyebrow": "Xe máy cũ",
+  "intro": "Để kiểm tra giấy tờ xe máy cũ tại Việt Nam, hãy đối chiếu bản gốc giấy đăng ký xe với giấy tờ tùy thân của người bán, biển số, số khung và số máy dập trên xe, rồi tra cứu ba nguồn chính thức trước khi trả tiền. Giấy này do công an cấp, thường gọi là cà vẹt xanh. Theo Thông tư 79/2024 của Bộ Công an, chủ xe đứng tên có 30 ngày kể từ ngày làm giấy bán xe để làm thủ tục thu hồi đăng ký cũ.",
+  "keyPoints": [
+    "**Đối chiếu bốn thứ:** tên chủ xe, biển số, số khung và số máy. Chỉ một chỗ không khớp là đủ để dừng lại.",
+    "**Số bị sửa có thể khiến xe không đăng ký được.** Xe có số khung hoặc số máy bị cắt, hàn, tẩy xóa hay đục lại trái phép thuộc trường hợp bị từ chối theo [Thông tư 79/2024, Điều 31](https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361).",
+    "**Tra cứu ba nguồn:** [xe mất cắp hoặc đăng ký đã bị thu hồi](https://csgt.bocongan.gov.vn/tra-cuu-mat-dk-nh-xe), [phạt nguội](https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi) và [khoản vay đã đăng ký](https://dktructuyen.moj.gov.vn/dtn_str/search/public/).",
+    "**Điểm dễ nhầm:** quy định yêu cầu người bán giữ lại cà vẹt và biển số để nộp lại cho công an. Được đưa cà vẹt không có nghĩa là bạn đã đứng tên chủ xe.",
+    "**Ảnh chụp không chứng minh được gì.** Tháng 9 năm 2026, [công an Quảng Ngãi cảnh báo](https://cafef.vn/cong-an-phat-thong-bao-quan-trong-lien-quan-den-giay-dang-ky-xe-nguoi-dan-luu-y-188260919150418342.chn) về giấy đăng ký xe bị làm giả bằng AI và công cụ chỉnh sửa ảnh."
+  ],
+  "sections": [
+    {
+      "id": "which-papers-to-see",
+      "title": "Xe máy cũ tại Việt Nam cần có những giấy tờ gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy yêu cầu xem giấy đăng ký xe (cà vẹt), giấy tờ tùy thân của người bán và giấy bán xe bằng văn bản. Nếu người bán không phải là người đứng tên trên cà vẹt, hãy hỏi thêm giấy tờ cho thấy chiếc xe đến tay họ bằng cách nào."
+        },
+        {
+          "type": "table",
+          "caption": "Cần hỏi gì, giấy phải thể hiện gì và khi nào nên dừng. Danh sách dựa trên thông tư về đăng ký xe và luật trật tự giao thông đường bộ 2024, đọc ngày 24 tháng 12 năm 2026.",
+          "headers": [
+            "Giấy tờ",
+            "Cần thể hiện gì",
+            "Dừng lại nếu"
+          ],
+          "rows": [
+            [
+              "Giấy đăng ký xe",
+              "Tên chủ xe, biển số, số khung và số máy, tất cả khớp với xe và người bán",
+              "Bạn chỉ được cho xem ảnh chụp hoặc bản photo thường"
+            ],
+            [
+              "Giấy tờ tùy thân của người bán",
+              "Cùng tên với giấy đăng ký xe",
+              "Tên khác nhau mà không có giấy bán xe nối hai người"
+            ],
+            [
+              "Giấy bán xe",
+              "Hai bên mua bán, biển số, số khung, số máy, giá, ngày và chữ ký",
+              "Người bán không chịu ký hoặc không chịu ghi các số này vào"
+            ],
+            [
+              "Xác nhận giải chấp khoản vay",
+              "Chỉ cần khi xe đang hoặc từng bị thế chấp",
+              "Khoản vay vẫn chưa tất toán"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nếu người bán chỉ có bản sao giấy đăng ký xe thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bản sao chứng thực có thể là dấu hiệu xe đang vay. [Điều 56 Luật Trật tự, an toàn giao thông đường bộ](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) cho phép người lái mang bản sao chứng thực kèm bản gốc giấy xác nhận của bên cho vay trong thời gian xe bị thế chấp. Hãy yêu cầu tất toán khoản vay trước khi bạn trả tiền."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu người bán cho xem giấy đăng ký xe trên điện thoại thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Giấy đó có thể là thật. Từ ngày 8 tháng 6 năm 2026, [giấy đăng ký xe điện tử có thể hiển thị trên ứng dụng VNeID và VNeTraffic](https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html). Hãy yêu cầu người bán mở ứng dụng ngay trước mặt bạn. Đừng chấp nhận ảnh chụp màn hình."
+        }
+      ]
+    },
+    {
+      "id": "check-in-order",
+      "title": "Kiểm tra xe máy cũ trước khi mua tại Việt Nam thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đối chiếu xe với giấy tờ trước, rồi tra cứu các nguồn chính thức, sau cùng mới trả tiền. Thứ tự này quan trọng vì các trang tra cứu tìm theo biển số hoặc số khung, mà số giả thì cho kết quả sai."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu tên",
+              "text": "So giấy đăng ký xe với giấy tờ tùy thân của người bán. Nếu tên khác nhau, hãy yêu cầu mọi giấy bán xe ngược về đến chủ xe đứng tên."
+            },
+            {
+              "title": "Đọc các số dập trên xe",
+              "text": "Tìm số khung và số máy trên phần kim loại, không phải trên tem dán. So với giấy đăng ký xe từng ký tự một. Vết giũa, vết hàn hoặc ký tự không đều là lý do để bỏ đi."
+            },
+            {
+              "title": "Kiểm tra xem có cà số được không",
+              "text": "Hồ sơ thu hồi đăng ký thông thường cần [hai bản chà số máy, số khung](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm). [Thông tư 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html) chỉ bỏ yêu cầu này khi làm thủ tục thu hồi trực tuyến và công an đã có sẵn dữ liệu số của các số đó. Nếu gỉ sét che mất chữ số, hãy hỏi cơ quan đăng ký xe trước khi mua."
+            },
+            {
+              "title": "Tra cứu ba nguồn",
+              "text": "Dùng biển số để tra xe mất cắp và phạt nguội, dùng số khung để tra khoản vay. Phần tiếp theo so sánh các nguồn này."
+            },
+            {
+              "title": "Cùng nhau đến công an",
+              "text": "Công an phường Hoài Nhơn, tỉnh Gia Lai, [khuyên người mua vào tháng 10 năm 2026](https://cafef.vn/toan-bo-nguoi-dan-chuan-bi-mua-xe-tren-ca-nuoc-chu-y-khuyen-cao-quan-trong-tu-cong-an-188261014182705543.chn) nên kiểm tra xe cũ tại cơ quan công an có thẩm quyền, có mặt người bán."
+            },
+            {
+              "title": "Ký rồi mới trả tiền",
+              "text": "Ghi biển số, số khung và số máy vào giấy bán xe. Ghi rõ ai làm thủ tục thu hồi đăng ký và hạn chót là ngày nào."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng đặt cọc chỉ vì một tấm ảnh",
+          "text": "Cũng trong cảnh báo đó, công an Hoài Nhơn khuyên không chuyển tiền cọc khi chưa gặp người bán, chưa xem xe và chưa kiểm tra bản gốc giấy đăng ký xe."
+        }
+      ]
+    },
+    {
+      "id": "official-lookups",
+      "title": "Tra cứu chính thức nào cho biết xe mất cắp, phạt nguội hay khoản vay?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không có trang tra cứu nào bao quát tất cả. Trang của cảnh sát giao thông lo phần xe mất cắp và phạt nguội, trang của Bộ Tư pháp lo phần khoản vay đã đăng ký, còn cơ quan công an có thể đối chiếu giấy tờ với chính chiếc xe."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách kiểm tra hồ sơ xe máy cũ. Ba dòng trực tuyến lấy từ trang của chính từng dịch vụ, đọc ngày 24 tháng 12 năm 2026.",
+          "headers": [
+            "Cách kiểm tra",
+            "Cần nhập gì",
+            "Phù hợp nhất để",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Cảnh sát giao thông: xe mất đăng ký, hết hạn hoặc mất cắp](https://csgt.bocongan.gov.vn/tra-cuu-mat-dk-nh-xe)",
+              "Loại xe và biển số",
+              "Kiểm tra bước đầu xem xe có bị mất cắp không",
+              "Không có ô nhập số khung hay số máy, nên biển số bị tráo có thể che giấu vấn đề"
+            ],
+            [
+              "[Cảnh sát giao thông: phạt nguội](https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi)",
+              "Loại xe và biển số",
+              "Tìm các vi phạm giao thông đã được ghi nhận",
+              "Cần tài khoản VNeTraffic đã định danh mức 2"
+            ],
+            [
+              "[Bộ Tư pháp: biện pháp bảo đảm đã đăng ký](https://dktructuyen.moj.gov.vn/dtn_str/search/public/)",
+              "Số khung",
+              "Tìm khoản vay đã đăng ký có xe làm tài sản bảo đảm",
+              "Biểu mẫu yêu cầu mã số sử dụng cơ sở dữ liệu, bạn xin cấp ngay trên trang; trang không ghi mức phí nào"
+            ],
+            [
+              "Trực tiếp tại cơ quan công an đăng ký xe",
+              "Xe, giấy tờ xe và người bán",
+              "Đối chiếu giấy tờ với xe",
+              "Phải đi cùng người bán; hãy hỏi trước cơ quan này kiểm tra những gì khi xe chưa bán"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nếu tôi không đăng nhập được trang tra cứu phạt nguội thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy nhờ người bán đăng nhập và tra biển số trong lúc bạn xem. Cảnh sát giao thông TP. Hồ Chí Minh cũng có trang tra cứu chỉ yêu cầu biển số và mã xác nhận, [theo Phattien, trang đã kiểm tra vào ngày 13 tháng 12 năm 2026](https://phattien.com/tra-cuu-phat-nguoi-xe-may.html/)."
+        },
+        {
+          "type": "h3",
+          "text": "Chưa nộp phạt có bị chặn sang tên không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể. [Điều 3 của thông tư hợp nhất](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) quy định chưa giải quyết đăng ký đối với xe liên quan cho đến khi chủ xe thực hiện xong yêu cầu của cơ quan chức năng về vi phạm. Hãy để người bán nộp phạt xong trước khi bạn trả tiền."
+        },
+        {
+          "type": "h3",
+          "text": "Tra khoản vay không ra gì thì đã yên tâm chưa?"
+        },
+        {
+          "type": "p",
+          "text": "Chưa. Trang này chỉ có các biện pháp bảo đảm đã đăng ký, nên đừng mong nó cho thấy nợ riêng hay cà vẹt đang bị cầm cố. Vì vậy bạn vẫn cần xem bản gốc. Nếu xe đang thế chấp, [Điều 33](https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361) yêu cầu có văn bản xác nhận giải chấp trước khi sang tên."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Mọi người mua xe máy cũ ở đâu, và ai kiểm tra giấy tờ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dù mua ở đâu, hãy coi việc kiểm tra giấy tờ là của bạn. Trong các trang chúng tôi đọc hôm nay về bốn lựa chọn dưới đây, không trang nào nhận kiểm tra cà vẹt của người bán giúp bạn."
+        },
+        {
+          "type": "table",
+          "caption": "Bốn nơi tìm xe máy cũ, xếp theo bảng chữ cái. Giá rao là ví dụ đọc ngày 24 tháng 12 năm 2026, không phải giá trung bình. Dòng eno.vn là trang của chính chúng tôi.",
+          "headers": [
+            "Lựa chọn",
+            "Giá",
+            "Phù hợp nhất để",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh)",
+              "Do từng người bán đặt; một chiếc Honda Air Blade 2008 được rao giá {{vnd:11000000}}",
+              "So sánh nhiều xe trong khu vực: trang TP. Hồ Chí Minh hiển thị 31.808 xe cũ",
+              "Trang không nói đến việc kiểm định xe hay kiểm tra giấy tờ; lời hứa sang tên là của riêng người bán"
+            ],
+            [
+              "[Mục xe cộ trên eno.vn](/c/vehicles)",
+              "Do từng người bán đặt; xem tin và nhắn tin cho người bán hiện không mất phí",
+              "Đọc tin rao và nhắn tin cho người bán bằng tiếng Anh",
+              "Khâu kiểm tra tự động tin mới có thể bỏ sót, và trang [không nhận thanh toán, không giữ tiền trung gian](/safety)"
+            ],
+            [
+              "[Facebook Marketplace](https://www.facebook.com/marketplace/hochiminhcity/motorcycles)",
+              "Do từng người bán đặt; một chiếc Honda Wave Alpha 2014 được rao giá {{vnd:8900000}}",
+              "Xem xe của người bán cá nhân gần bạn",
+              "Năm trong số 11 xe chúng tôi thấy để giá bằng không, nên giá hiển thị có thể không thật. [Trang trợ giúp, đọc bằng tiếng Việt](https://www.facebook.com/help/228307904608701), cho biết chính sách bảo vệ người mua chưa áp dụng trong khu vực"
+            ],
+            [
+              "[Xe39](https://xe39.com), một cửa hàng ở Phú Nhuận",
+              "Do cửa hàng đặt; một chiếc Cub 50 đời 2022 được rao giá {{vnd:9000000}}",
+              "Xem nhiều xe tại một địa chỉ",
+              "Trang chủ không giải thích về giấy tờ hay bảo hành, và chỉ một tiêu đề tin nhắc đến việc sang tên"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chọn Chợ Tốt Xe** nếu bạn đọc được tiếng Việt, hoặc có người giúp, và muốn so giá của cùng một mẫu xe.",
+            "**Chọn cửa hàng** nếu bạn muốn có địa chỉ cố định để quay lại. Hãy yêu cầu họ ghi việc sang tên vào biên nhận.",
+            "**Chọn Facebook Marketplace** nếu bạn có thể gặp người bán ở gần và tự làm mọi bước kiểm tra.",
+            "**Chọn eno.vn** nếu bạn muốn giao dịch bằng tiếng Anh và sẵn sàng tự kiểm tra giấy tờ."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Để biết các khoảng giá theo ngân sách, xem [mua xe máy cũ tại Việt Nam](/huong-dan/mua-xe-may-cu-o-dau). Để kiểm tra người bán thay vì chiếc xe, xem [cách kiểm tra người bán trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        }
+      ]
+    },
+    {
+      "id": "after-the-sale",
+      "title": "Cà vẹt xanh sẽ ra sao sau khi bạn mua xe?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người bán phải giữ lại. [Điều 6 của thông tư hợp nhất](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) yêu cầu chủ xe không giao giấy đăng ký và biển số cho người mua, mà nộp lại khi làm thủ tục thu hồi đăng ký trong vòng 30 ngày kể từ ngày làm giấy bán xe."
+        },
+        {
+          "type": "p",
+          "text": "Vì vậy, giấy bạn cần chờ là **giấy chứng nhận thu hồi**, cho thấy đăng ký cũ đã bị hủy. Sau đó bạn nộp hồ sơ đăng ký xe theo tên mình. Hãy hỏi cơ quan đăng ký danh sách giấy tờ hiện hành."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thời gian:** công an có 2 ngày làm việc kể từ khi nhận đủ hồ sơ để cấp giấy đăng ký xe sau khi đổi chủ, theo [Thông tư 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html), ký ngày 18 tháng 5 năm 2026.",
+            "**Thuế:** mức thu là 1% từ lần nộp lệ phí trước bạ thứ hai của xe máy trở đi, theo [cổng thông tin chính sách của Chính phủ về Nghị định 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), có hiệu lực từ ngày 1 tháng 7 năm 2025. Hãy hỏi cơ quan thuế mức này được tính trên giá trị nào.",
+            "**Công chứng:** danh mục giấy tờ chuyển quyền sở hữu trong thông tư không nhắc đến công chứng. Hãy hỏi cơ quan đăng ký xe chấp nhận loại giấy nào trước khi ký."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nếu không tìm được chủ xe đứng tên thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn vẫn nộp hồ sơ được, nhưng sẽ lâu hơn. Nếu bạn không có giấy tờ chuyển quyền sở hữu, cơ quan đăng ký cấp giấy hẹn 30 ngày cho phép bạn sử dụng xe, gửi thông báo cho chủ xe, niêm yết công khai và tra cứu dữ liệu xe mất cắp, theo [trả lời của Bộ Công an cho câu hỏi gửi vào tháng 4 năm 2026](https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F). Cũng theo trả lời này, cá nhân không hoàn tất đăng ký sau khi đổi chủ bị phạt {{vnd:800000-1000000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Người nước ngoài có mua và đăng ký xe máy tại Việt Nam được không?"
+        },
+        {
+          "type": "p",
+          "text": "Được, quy định đăng ký xe có tính đến chủ xe là người nước ngoài, nhưng loại giấy tờ tùy thân được chấp nhận tùy vào trường hợp của bạn. Thông tư giao chủ xe cá nhân là người nước ngoài cho phòng cảnh sát giao thông cấp tỉnh, nên hãy bắt đầu từ đó. Hỏi rõ cần giấy tờ tùy thân nào **trước khi** trả tiền. Lái xe là chuyện khác: xem [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Kiểm tra máy móc và động cơ.** Hãy đưa theo thợ do bạn chọn, không phải thợ người bán giới thiệu.",
+            "**Lệ phí biển số và giấy đăng ký xe.** Hôm nay chúng tôi chưa xác nhận được mức hiện hành. Hãy hỏi cơ quan đăng ký xe.",
+            "**Xe bạn đã mua đang có tranh chấp hoặc có thể là xe mất cắp.** Hãy trao đổi với công an hoặc luật sư.",
+            "**Bán xe của bạn.** Xem [bán xe máy cũ tại TP. Hồ Chí Minh](/huong-dan/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Làm sao kiểm tra số VIN của xe máy cũ tại Việt Nam?",
+      "a": "Đọc số khung dập trên kim loại và so với giấy đăng ký xe từng ký tự một. Sau đó nhập số này vào thẻ tra cứu theo số khung trên hệ thống đăng ký biện pháp bảo đảm của Bộ Tư pháp để tìm khoản vay đã đăng ký. Trang tra cứu xe mất cắp của cảnh sát giao thông không có ô số khung mà chỉ tìm theo biển số."
+    },
+    {
+      "q": "Mua xe máy tại Việt Nam có cà vẹt xanh đứng tên người khác có an toàn không?",
+      "a": "Có rủi ro, trừ khi người bán có giấy bán xe nối ngược về chủ xe đứng tên. Nếu không có giấy tờ chuyển quyền sở hữu nào, thủ tục của công an gồm thời gian chờ 30 ngày và bước tra cứu dữ liệu xe mất cắp, và chỉ được giải quyết tiếp nếu không ai tranh chấp chiếc xe, theo Bộ Công an."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consolidated circular on issuing and revoking vehicle registration certificates and plates",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm"
+    },
+    {
+      "title": "Lookup: vehicles with lost registration, expired or stolen",
+      "publisher": "Traffic Police Department, Ministry of Public Security",
+      "url": "https://csgt.bocongan.gov.vn/tra-cuu-mat-dk-nh-xe"
+    },
+    {
+      "title": "Lookup: traffic fines",
+      "publisher": "Traffic Police Department, Ministry of Public Security",
+      "url": "https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi"
+    },
+    {
+      "title": "Public search of registered security interests",
+      "publisher": "Ministry of Justice",
+      "url": "https://dktructuyen.moj.gov.vn/dtn_str/search/public/"
+    },
+    {
+      "title": "Answer on registering a motorbike without transfer papers",
+      "publisher": "Ministry of Public Security",
+      "url": "https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F"
+    },
+    {
+      "title": "Decree 175/2025 on registration tax",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm"
+    },
+    {
+      "title": "Circular 79/2024/TT-BCA, full text",
+      "publisher": "Hoatieu",
+      "url": "https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361"
+    },
+    {
+      "title": "Circular 62/2026/TT-BCA",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html"
+    },
+    {
+      "title": "Article 56, Law on Road Traffic Order and Safety 2024",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56"
+    },
+    {
+      "title": "Vehicle registration records to go digital on VNeID, VNeTraffic from June 8",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html"
+    },
+    {
+      "title": "Hoai Nhon ward police advice to vehicle buyers, October 2026",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/toan-bo-nguoi-dan-chuan-bi-mua-xe-tren-ca-nuoc-chu-y-khuyen-cao-quan-trong-tu-cong-an-188261014182705543.chn"
+    },
+    {
+      "title": "Quang Ngai police warning on forged registration certificates, September 2026",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/cong-an-phat-thong-bao-quan-trong-lien-quan-den-giay-dang-ky-xe-nguoi-dan-luu-y-188260919150418342.chn"
+    },
+    {
+      "title": "Where to look up motorbike fines",
+      "publisher": "Phattien",
+      "url": "https://phattien.com/tra-cuu-phat-nguoi-xe-may.html/"
+    },
+    {
+      "title": "Motorbikes for sale in Ho Chi Minh City",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh"
+    },
+    {
+      "title": "Motorcycles for sale in Ho Chi Minh City",
+      "publisher": "Facebook Marketplace",
+      "url": "https://www.facebook.com/marketplace/hochiminhcity/motorcycles"
+    },
+    {
+      "title": "Purchase protection help page",
+      "publisher": "Facebook",
+      "url": "https://www.facebook.com/help/228307904608701"
+    },
+    {
+      "title": "Used motorbikes for sale",
+      "publisher": "Xe39",
+      "url": "https://xe39.com"
+    },
+    {
+      "title": "Safety on eno.vn",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-24",
+  "images": {
+    "hero": {
+      "id": "0e665ebe6ef7d90384dc765ac0b24fc2dd1035b7fce24ea5c1feb419a95f0d14",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc xe máy bên cạnh hình minh họa giấy đăng ký xe và thẻ căn cước, một chiếc kính lúp và ba dấu tích.",
+      "caption": "Kiểm tra xe máy cũ và giấy tờ xe trước khi trả tiền."
+    },
+    "figures": [
+      {
+        "id": "18393c46ab8eb870719ed9409d6364d59abf26756888a82c3e994bb2637c7b6c",
+        "w": 1448,
+        "h": 1086,
+        "after": "check-in-order",
+        "alt": "Các đường nối từ hình giấy đăng ký xe cách điệu đến biển số, khung và máy của xe máy, kèm các vùng kiểm tra được phóng to.",
+        "caption": "Đối chiếu thông tin trên giấy đăng ký với biển số, số khung và số máy được dập trên xe."
+      }
+    ]
+  }
+}

@@ -95,7 +95,7 @@
           "type": "ul",
           "items": [
             "**What it handles:** apartments for sale and rent at Sunwah Pearl, Saigon Pearl, Opal Tower and Pearl Plaza, among others.",
-            "**On eno.vn now:** five furnished Sunwah Pearl homes, the ones in the rent table above, from one to three bedrooms.",
+            "**On eno.vn on 24 December 2026:** five furnished Sunwah Pearl homes, the ones in the rent table above, from one to three bedrooms. Its shop shows what is available today.",
             "**Useful to read:** its [guide to Sunwah Pearl's monthly costs](https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/), in Vietnamese, sets out the fees by apartment size."
           ]
         },
@@ -522,5 +522,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-24"
+  "lastChecked": "2026-12-24",
+  "images": {
+    "hero": {
+      "id": "b5af7c5600d898eed26bcd1fa10ddf2e09753760f3ac33c880a8739c93c57425",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three stylized apartment towers rise beside a river, with trees along the waterfront and a distant skyline.",
+      "caption": "A conceptual illustration of Sunwah Pearl’s riverside setting."
+    },
+    "figures": [
+      {
+        "id": "c833c6055a2f58c2a03bcf668009d82373e163c9607f6b2761c641687462c01c",
+        "w": 1448,
+        "h": 1086,
+        "after": "net-rent-and-costs",
+        "alt": "An apartment building, key and coins sit beside symbols for maintenance, scooter parking, water and electricity.",
+        "caption": "Management fees, parking and utilities can come on top of net rent."
+      }
+    ]
+  }
 }

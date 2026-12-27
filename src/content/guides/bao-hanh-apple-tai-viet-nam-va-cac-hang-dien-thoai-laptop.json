@@ -1,0 +1,422 @@
+{
+  "slug": "bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop",
+  "title": "Bảo hành Apple tại Việt Nam và so sánh với 8 hãng khác",
+  "description": "Bảo hành tại Việt Nam của Apple, Samsung, Xiaomi, OPPO, Dell, HP, Lenovo, Asus và Acer: thời hạn, hàng xách tay, chủ thứ hai và cách tra serial trong một bảng.",
+  "h1": "Bảo hành điện thoại và laptop tại Việt Nam theo từng hãng: thời hạn, hàng mua ở nước ngoài và chủ thứ hai",
+  "eyebrow": "Điện thoại và laptop",
+  "intro": "Bảo hành Apple tại Việt Nam kéo dài một năm kể từ ngày mua lẻ ban đầu, và Apple có thể giới hạn dịch vụ ở quốc gia bán máy lần đầu, theo điều khoản bảo hành của Apple, đọc vào tháng 12 năm 2026. Các hãng khác bảo hành từ 12 đến 24 tháng. Khác biệt lớn nhất nằm ở máy mua từ nước ngoài và máy cũ: Asus cho biết bảo hành chỉ dành cho người mua đầu tiên, còn Acer vẫn bảo hành cho chủ sau hợp pháp có hóa đơn đầu tiên.",
+  "keyPoints": [
+    "**Apple bảo hành một năm.** [Điều khoản của Apple](https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html) cho phép hãng giới hạn dịch vụ iPhone và iPad ở quốc gia bán máy lần đầu, tính đến tháng 12 năm 2026.",
+    "**Điện thoại Xiaomi có thời hạn bảo hành tiêu chuẩn dài nhất trong nhóm điện thoại ở đây: 18 tháng**, nhưng pin chỉ được 6 tháng, theo [Xiaomi Việt Nam](https://www.mi.com/vn/support/warranty/), tính đến tháng 12 năm 2026.",
+    "**Laptop Asus cũ là cái bẫy lớn nhất.** [Asus Việt Nam](https://www.asus.com/vn/content/bao-hanh-asus/) cho biết bảo hành tiêu chuẩn không được chuyển nhượng và chỉ áp dụng cho người mua đầu tiên, tính đến tháng 12 năm 2026.",
+    "**Mua Acer cũ cần có hóa đơn đầu tiên.** [Acer Việt Nam](https://www.acervietnam.com.vn/tin-tuc/chinh-sach-bao-hanh-san-pham-acer-viet-nam) bảo hành cho chủ sau hợp pháp nếu xuất trình được hóa đơn này, tính đến tháng 12 năm 2026.",
+    "**Tra serial chỉ cho biết ngày tháng, không phải lời cam kết.** Kết quả tra không khẳng định được trung tâm tại Việt Nam có nhận máy mua từ nước ngoài hoặc máy đã bị can thiệp hay không."
+  ],
+  "sections": [
+    {
+      "id": "warranty-by-brand-table",
+      "title": "Mỗi hãng bảo hành bao lâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đa số điện thoại và laptop được bảo hành 12 tháng. Điện thoại Xiaomi được 18 tháng, còn hầu hết laptop Asus và các laptop Acer đủ điều kiện được 2 năm. Bảo hành này do nhà sản xuất hoặc trung tâm bảo hành ủy quyền của hãng thực hiện, tách biệt với mọi cam kết của cửa hàng."
+        },
+        {
+          "type": "table",
+          "caption": "Bảo hành chính hãng tại Việt Nam, theo trang của hãng ở từng dòng, đến tháng 12 năm 2026. \"Không nêu\": các trang đã đọc không có quy định.",
+          "headers": [
+            "Hãng",
+            "Thời hạn tiêu chuẩn",
+            "Mua ở nước ngoài: có được bảo hành tại Việt Nam?",
+            "Chủ thứ hai",
+            "Trang tra cứu chính thức"
+          ],
+          "rows": [
+            [
+              "**Apple**",
+              "1 năm kể từ ngày mua lẻ ban đầu ([Apple](https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html))",
+              "Không chắc chắn. Apple có thể giới hạn dịch vụ ở quốc gia bán máy lần đầu",
+              "Không nêu. Apple có thể yêu cầu bằng chứng mua hàng",
+              "[Kiểm tra bảo hành Apple](https://checkcoverage.apple.com/?locale=vi_VN)"
+            ],
+            [
+              "**Samsung**",
+              "12 tháng cho điện thoại, máy tính bảng và laptop, tính từ lần kích hoạt đầu tiên ([Samsung Việt Nam](https://www.samsung.com/vn/support/warranty/))",
+              "Có giới hạn. Điện thoại sản xuất từ 2023 gắn với quốc gia bán máy lần đầu. Ở nơi khác, hãy hỏi trung tâm được ủy quyền toàn cầu; bảo hành tối đa 1 năm",
+              "Không nêu. Thời hạn tính từ lần kích hoạt đầu tiên, không phải từ lúc bán lại",
+              "[Kiểm tra bảo hành Samsung](https://www.samsung.com/vn/support/mobile-devices/warranty-check/)"
+            ],
+            [
+              "**Xiaomi**",
+              "18 tháng cho điện thoại, 6 tháng cho pin; 24 tháng cho laptop ([Xiaomi Việt Nam](https://www.mi.com/vn/support/warranty/))",
+              "Thường là không. Điện thoại phải được phân phối chính thức tại Việt Nam. Một số mẫu cao cấp có bảo hành quốc tế",
+              "Không nêu. Thời hạn tính từ hóa đơn của người mua đầu tiên",
+              "[Xác thực sản phẩm Xiaomi](https://www.mi.com/global/verify/), dùng để kiểm tra máy có phải hàng thật không"
+            ],
+            [
+              "**OPPO**",
+              "12 tháng cho điện thoại và pin, 6 tháng cho phụ kiện ([OPPO Việt Nam](https://www.oppo.com/vn/store/events/terms-and-conditions/oppo-protection-plan))",
+              "Thường là không, trừ các mẫu có dịch vụ quốc tế. Có thể được sửa chữa có tính phí",
+              "Hóa đơn bán lại không làm thời hạn tính lại từ đầu",
+              "[Kiểm tra thiết bị OPPO](https://support.oppo.com/vn/warranty-check/)"
+            ],
+            [
+              "**Dell**",
+              "Tùy mẫu máy; hãng không công bố một thời hạn chung cho Việt Nam ([Dell Việt Nam](https://www.dell.com/support/contractservices/en-vn/))",
+              "Có giới hạn. Hỗ trợ khi đi nước ngoài áp dụng cho chuyến đi dưới 6 tháng, nếu có sẵn linh kiện và nhân công",
+              "Có thể, qua công cụ chuyển quyền sở hữu của Dell",
+              "[Dịch vụ hỗ trợ Dell](https://www.dell.com/support/contractservices/en-vn/), tra theo Service Tag"
+            ],
+            [
+              "**HP**",
+              "1 năm theo trang mẫu máy của HP Việt Nam đã kiểm tra ([HP Việt Nam](https://www.hp.com/vn-vi/products/laptops/product-details/product-specifications/2103584352))",
+              "Có thể. HP cho biết bảo hành cơ bản vẫn tiếp tục khi máy được chuyển sang nước khác; hãy xác nhận đúng mẫu máy",
+              "Chưa rõ. Hãy hỏi HP trước khi mua",
+              "[Kiểm tra bảo hành HP](https://support.hp.com/vn-en/check-warranty)"
+            ],
+            [
+              "**Lenovo**",
+              "1 năm với mẫu LOQ bán tại Việt Nam đã kiểm tra; thay đổi tùy mẫu ([Lenovo](https://psref.lenovo.com/Detail/LOQ_15ARP10E?M=83S0004FVN))",
+              "Có thể, nếu mẫu đó được bán và có dịch vụ tại Việt Nam. Có thể cần bằng chứng mua hàng hoặc nhập khẩu",
+              "Có. Bảo hành đi theo máy và số serial",
+              "[Tra cứu bảo hành Lenovo](https://pcsupport.lenovo.com/vn/en/warranty-lookup)"
+            ],
+            [
+              "**Asus**",
+              "Thường là 2 năm cho laptop, 1 năm cho pin ([Asus Việt Nam](https://www.asus.com/vn/content/bao-hanh-asus/))",
+              "Có, với hầu hết laptop phổ thông và laptop gaming mua từ nơi bán được ủy quyền",
+              "Không. Chỉ người mua đầu tiên",
+              "[Tình trạng bảo hành Asus](https://www.asus.com/vn/support/warranty-status-inquiry/)"
+            ],
+            [
+              "**Acer**",
+              "1 năm; 2 năm cho laptop đủ điều kiện có hóa đơn từ ngày 1 tháng 1 năm 2025 ([Acer Việt Nam](https://www.acervietnam.com.vn/bao-hanh-3s1))",
+              "Không, trừ chế độ bảo hành laptop cho khách đi quốc tế",
+              "Có, nếu có hóa đơn gốc",
+              "Chưa xác nhận được trang tra cứu trực tuyến. Hãy hỏi Acer Việt Nam qua số 1900 969601"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Xem riêng thời hạn bảo hành pin",
+          "text": "Pin thường được bảo hành ngắn hơn máy. Asus và Acer bảo hành pin 1 năm ngay cả khi laptop được 2 năm, theo [Asus Việt Nam](https://www.asus.com/vn/content/bao-hanh-asus/) và [Acer Việt Nam](https://www.acervietnam.com.vn/bao-hanh-3s1), tính đến tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "apple-warranty-vietnam",
+      "title": "Bảo hành Apple tại Việt Nam gồm những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bảo hành áp dụng cho lỗi vật liệu và lỗi gia công trong một năm. Đơn vị bảo hành được nêu tên tại Việt Nam là Công ty TNHH Apple Việt Nam, theo [điều khoản của Apple](https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Cũng theo điều khoản này, bảo hành không áp dụng cho tai nạn, hư hỏng do chất lỏng, hư hỏng về hình thức bên ngoài, hao mòn pin thông thường và việc sửa chữa do bên không phải Apple hoặc nhà cung cấp được ủy quyền thực hiện."
+        },
+        {
+          "type": "h3",
+          "text": "Bảo hành Apple có áp dụng quốc tế không?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn không nên trông chờ vào điều đó. Với iPhone, iPad, Apple TV và HomePod, Apple có quyền giới hạn dịch vụ ở quốc gia mà hãng hoặc nhà phân phối ủy quyền bán máy lần đầu. [Điều khoản cho Mac](https://www.apple.com/legal/warranty/products/embedded-mac-warranty-rest-of-apac-vietnamese.html) cũng có giới hạn tương tự với phần cứng. Từ ngữ được dùng là \"có thể\", nên hãy hỏi Apple về số serial của bạn trước khi đến trung tâm bảo hành."
+        },
+        {
+          "type": "h3",
+          "text": "Apple có thể từ chối máy vẫn còn trong năm đầu tiên không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu hãng phát hiện trường hợp loại trừ như sửa chữa không được ủy quyền. Vào tháng 5 năm 2023, [VietNamNet](https://vietnamnet.vn/en/apple-stores-in-vietnam-denied-providing-warranty-to-local-users-2149203.html) đưa tin một số yêu cầu bảo hành iPhone tại Việt Nam bị từ chối vì nghi máy đã bị can thiệp, trong đó có một chủ máy nói rằng chưa từng có tiệm sửa chữa nào mở chiếc điện thoại này. Hãy giữ hóa đơn, và nếu bị từ chối thì yêu cầu văn bản ghi rõ lý do."
+        }
+      ]
+    },
+    {
+      "id": "imported-devices",
+      "title": "Điện thoại hoặc laptop mua ở nước ngoài có còn được bảo hành tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đôi khi có với laptop, và ít khi hơn với điện thoại. Lời người bán nói \"bảo hành quốc tế\" là chưa đủ: mẫu máy, quốc gia bán lần đầu và kênh bán hàng đều quan trọng. Hàng mang tay về nước hoặc hàng ngoài kênh chính thức được bán ở Việt Nam với tên gọi \"xách tay\"."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Samsung:** ngoài quốc gia bán máy lần đầu, việc sửa chữa có thể lâu hơn, và pin, đế sạc, ốp lưng không được bảo hành, theo [Samsung Việt Nam](https://www.samsung.com/vn/support/warranty/), với chính sách có hiệu lực từ ngày 20 tháng 11 năm 2026.",
+            "**Xiaomi:** dịch vụ quốc tế chỉ dành cho [các mẫu cao cấp được nêu tên](https://www.mi.com/global/support/xiaomi-iws/) và kéo dài 24 tháng kể từ ngày mua, tính đến tháng 12 năm 2026. [Điều khoản của Xiaomi 13 Pro](https://www.mi.com/vn/service/support/xiaomi13pro-iws.html) có Việt Nam trong danh sách và loại trừ điện thoại mua từ nơi bán không chính thức.",
+            "**Lenovo:** Việt Nam nằm trong số các quốc gia mà bạn có thể được yêu cầu xuất trình giấy tờ như biên lai mua hàng, theo [trang dịch vụ quốc tế của Lenovo](https://support.lenovo.com/us/en/solutions/ht505335), tính đến tháng 12 năm 2026.",
+            "**Asus:** Việt Nam có trong [danh sách bảo hành quốc tế](https://www.asus.com/kh/content/2-year-warranty/) cho laptop phổ thông và laptop gaming, tính đến tháng 12 năm 2026. Dịch vụ khác nhau tùy khu vực và có thể phát sinh phí.",
+            "**Acer:** chế độ bảo hành cho khách đi quốc tế dành cho khách du lịch và người đi công tác, không dành cho người sinh sống tại nơi đó, theo [Acer Việt Nam](https://www.acervietnam.com.vn/tin-tuc/chinh-sach-bao-hanh-san-pham-acer-viet-nam), tính đến tháng 12 năm 2026.",
+            "**Dell:** [hỗ trợ khi đi nước ngoài](https://www.dell.com/support/contents/en-vn/article/contact-information/international-support-services/dell-international-support) dành cho chuyến đi dưới 6 tháng, tính đến tháng 12 năm 2026. Nếu bạn đã chuyển đến Việt Nam, hãy hỏi Dell xem có thể chuyển bảo hành theo không."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đang phân vân giữa mua trong nước và xách điện thoại từ nước ngoài về, hãy tính cả phần bảo hành bị mất vào giá. Xem [giá iPhone ở Việt Nam và nước ngoài](/huong-dan/mua-iphone-o-viet-nam-co-re-hon-khong)."
+        }
+      ]
+    },
+    {
+      "id": "second-hand-devices",
+      "title": "Bảo hành có được chuyển cho chủ thứ hai tại Việt Nam không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tùy hãng. Lenovo gắn bảo hành với máy, Acer chấp nhận chủ sau hợp pháp có hóa đơn gốc, còn Asus không cho chuyển nhượng. Apple, Samsung và Xiaomi không nêu quy định trong các chính sách đã đọc cho bài này."
+        },
+        {
+          "type": "p",
+          "text": "Quan điểm của Lenovo nằm ở trang [Bảo hành Lenovo có chuyển nhượng được không?](https://support.lenovo.com/do/en/solutions/ht117676). Với HP, một [văn bản bảo hành toàn cầu cũ](https://h10032.www1.hp.com/ctg/Manual/c00298237.pdf) ghi rằng bảo hành không được chuyển nhượng. Chúng tôi không tìm thấy quy định hiện hành cho Việt Nam, nên hãy hỏi HP để có câu trả lời cho đúng số serial đó."
+        },
+        {
+          "type": "h3",
+          "text": "Kiểm tra máy cũ thế nào trước khi trả tiền?"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đọc số ngay trên máy",
+              "text": "Tìm số serial hoặc IMEI trong phần cài đặt, rồi đối chiếu với hộp và hóa đơn. Trên điện thoại, bấm *#06# để hiện IMEI."
+            },
+            {
+              "title": "Tự mình nhập số",
+              "text": "Dùng trang của hãng trong bảng trên. Đừng tin vào ảnh chụp màn hình hay đường link người bán gửi."
+            },
+            {
+              "title": "Hỏi hóa đơn đầu tiên",
+              "text": "Hóa đơn cần thể hiện cửa hàng bán ban đầu, ngày mua và số serial. Giấy viết tay giữa hai cá nhân không làm bảo hành tính lại từ đầu."
+            },
+            {
+              "title": "Hỏi hãng một câu thật cụ thể",
+              "text": "Gửi số serial và hỏi: \"Trung tâm tại Việt Nam có sửa máy này theo bảo hành cho tôi, với tư cách chủ thứ hai, không?\" Hãy giữ lại câu trả lời bằng văn bản."
+            },
+            {
+              "title": "Tách bảo hành cửa hàng với bảo hành hãng",
+              "text": "Nếu cửa hàng có bảo hành riêng, hãy yêu cầu ghi rõ bằng văn bản thời hạn, các trường hợp loại trừ và địa chỉ sửa chữa."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể xem điện thoại và laptop trong [mục đồ điện tử trên eno.vn](/c/electronics). Hãy hỏi người bán số serial và hóa đơn đầu tiên qua chat, và đọc [cách kiểm tra người bán trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien). Với iPhone tân trang, xem [CPO cho bạn biết điều gì](/huong-dan/iphone-cpo-la-gi)."
+        }
+      ]
+    },
+    {
+      "id": "warranty-claim-rights",
+      "title": "Bạn có quyền gì khi sửa chữa bảo hành tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thời gian sửa chữa không bị trừ vào thời hạn bảo hành của bạn. Điều 30 của [Luật Bảo vệ quyền lợi người tiêu dùng 19/2023/QH15](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html) quy định điều này cùng các nghĩa vụ khác của bên bảo hành."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Phải cấp cho bạn giấy tiếp nhận bảo hành bằng văn bản hoặc hình thức ghi nhận tương đương.",
+            "Phải cho bạn mượn một món tương tự trong thời gian sửa chữa, hoặc thỏa thuận với bạn cách giải quyết khác.",
+            "Phải chịu chi phí sửa chữa và chi phí vận chuyển từ nhà bạn.",
+            "Phải đổi hàng hoặc hoàn tiền cho bạn trong các trường hợp luật quy định, chẳng hạn lỗi đã sửa nhiều lần mà không khắc phục được.",
+            "Vẫn phải chịu trách nhiệm kể cả khi thuê công ty khác sửa chữa."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các nghĩa vụ này áp dụng cho hàng hóa còn bảo hành. Chúng không biến một máy nhập từ nước ngoài thuộc diện loại trừ thành máy được bảo hành."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu bảo hành đã hết hoặc không áp dụng thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn sẽ phải sửa chữa có tính phí. Nếu máy còn phần bảo hành nào, trung tâm ủy quyền của hãng là lựa chọn an toàn hơn, vì sửa bên ngoài có thể làm mất bảo hành. Khi bảo hành đã hết, tiệm sửa chữa độc lập là một lựa chọn khác: [HAGA Smartech](/hagasmartech), đối tác chính thức của eno.vn, sửa iPhone, điện thoại Samsung và MacBook."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Quyết định cho máy của bạn.** Chỉ hãng hoặc trung tâm ủy quyền của hãng mới có thể chấp nhận yêu cầu bảo hành.",
+            "**Mọi mẫu máy.** Ưu đãi khi ra mắt và laptop doanh nghiệp có thể được bảo hành lâu hơn. Hãy kiểm tra số serial và hóa đơn.",
+            "**Toàn văn tài liệu Lenovo và tài liệu HP cũ.** Một số trang này chặn việc đọc trực tiếp, nên các mục đó dựa vào nội dung hiển thị trong kết quả tìm kiếm ngày 25 tháng 12 năm 2026. Hãy xác nhận lại với hãng.",
+            "**Bảo hành của cửa hàng.** Mỗi nơi bán tự đặt chính sách riêng. So sánh các nơi bán trong bài [mua đồ điện tử cũ ở đâu tại Việt Nam](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "AppleCare có áp dụng tại Việt Nam không?",
+      "a": "Có. Apple bán AppleCare+ tại Việt Nam. Theo Apple Việt Nam, tính đến tháng 12 năm 2026, bạn có thể thêm gói này khi mua máy mới hoặc trong vòng 60 ngày kể từ ngày mua. Gói bổ sung quyền lợi cho sự cố như rơi máy và đổ chất lỏng, cùng với việc thay pin khi dung lượng xuống dưới 80%."
+    },
+    {
+      "q": "Bảo hành Apple là 1 hay 2 năm?",
+      "a": "Bảo hành tiêu chuẩn của Apple tại Việt Nam là 1 năm cho hầu hết sản phẩm, theo Apple Việt Nam, tính đến tháng 12 năm 2026. Con số 2 năm thường nói đến AppleCare+, gói trả phí có thời hạn 2 năm cho iPhone, iPad và Apple Watch, và 3 năm cho Mac."
+    },
+    {
+      "q": "Gói bảo hành Apple 2 năm giá bao nhiêu?",
+      "a": "Giá AppleCare+ tùy vào đúng mẫu máy, và Apple có thể thay đổi. Hãy xem giá cho máy của bạn trên trang AppleCare của Apple Việt Nam hoặc trong ứng dụng Cài đặt trên máy trước khi hết thời hạn mua 60 ngày."
+    },
+    {
+      "q": "AppleCare+ có chuyển cho chủ mới được không?",
+      "a": "Thường là được, nhưng không phải lúc nào cũng vậy. Apple Support cho biết bạn có thể chuyển gói AppleCare khi bán hoặc tặng máy, tùy gói và quốc gia. Gói trả theo tháng hoặc theo năm và đã liên kết với Tài khoản Apple thì không chuyển được. Apple yêu cầu số thỏa thuận, số serial và biên lai mua hàng gốc."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apple One (1) Year Limited Warranty, iPhone and iPad (Vietnamese)",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html"
+    },
+    {
+      "title": "Apple One (1) Year Limited Warranty, Mac (Vietnamese)",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/legal/warranty/products/embedded-mac-warranty-rest-of-apac-vietnamese.html"
+    },
+    {
+      "title": "AppleCare+ in Vietnam",
+      "publisher": "Apple Vietnam",
+      "url": "https://apple.com/vn/applecare/"
+    },
+    {
+      "title": "Transfer your AppleCare plan",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-vn/111801"
+    },
+    {
+      "title": "Samsung Vietnam warranty policy",
+      "publisher": "Samsung Vietnam",
+      "url": "https://www.samsung.com/vn/support/warranty/"
+    },
+    {
+      "title": "Xiaomi Vietnam warranty policy",
+      "publisher": "Xiaomi Vietnam",
+      "url": "https://www.mi.com/vn/support/warranty/"
+    },
+    {
+      "title": "Xiaomi Smartphone International Warranty Service",
+      "publisher": "Xiaomi",
+      "url": "https://www.mi.com/global/support/xiaomi-iws/"
+    },
+    {
+      "title": "Xiaomi 13 Pro international warranty service",
+      "publisher": "Xiaomi Vietnam",
+      "url": "https://www.mi.com/vn/service/support/xiaomi13pro-iws.html"
+    },
+    {
+      "title": "OPPO Protection Plan and warranty terms",
+      "publisher": "OPPO Vietnam",
+      "url": "https://www.oppo.com/vn/store/events/terms-and-conditions/oppo-protection-plan"
+    },
+    {
+      "title": "Support Services & Warranty",
+      "publisher": "Dell Vietnam",
+      "url": "https://www.dell.com/support/contractservices/en-vn/"
+    },
+    {
+      "title": "Dell Support when traveling internationally",
+      "publisher": "Dell Vietnam",
+      "url": "https://www.dell.com/support/contents/en-vn/article/contact-information/international-support-services/dell-international-support"
+    },
+    {
+      "title": "HP Laptop 14-em0023AU specifications",
+      "publisher": "HP Vietnam",
+      "url": "https://www.hp.com/vn-vi/products/laptops/product-details/product-specifications/2103584352"
+    },
+    {
+      "title": "Understanding HP's Warranty and Support Services",
+      "publisher": "HP",
+      "url": "https://www.hp.com/us-en/tech-takes/laptops/explainer/understanding-hp-warranty-support.html"
+    },
+    {
+      "title": "Worldwide Limited Warranty and Technical Support (older edition)",
+      "publisher": "HP",
+      "url": "https://h10032.www1.hp.com/ctg/Manual/c00298237.pdf"
+    },
+    {
+      "title": "LOQ 15ARP10E, Vietnam model 83S0004FVN",
+      "publisher": "Lenovo",
+      "url": "https://psref.lenovo.com/Detail/LOQ_15ARP10E?M=83S0004FVN"
+    },
+    {
+      "title": "International Warranty Service (IWS)",
+      "publisher": "Lenovo Support",
+      "url": "https://support.lenovo.com/us/en/solutions/ht505335"
+    },
+    {
+      "title": "Is Lenovo Warranty Transferable?",
+      "publisher": "Lenovo Support",
+      "url": "https://support.lenovo.com/do/en/solutions/ht117676"
+    },
+    {
+      "title": "ASUS Vietnam warranty",
+      "publisher": "Asus Vietnam",
+      "url": "https://www.asus.com/vn/content/bao-hanh-asus/"
+    },
+    {
+      "title": "ASUS International Warranty",
+      "publisher": "Asus",
+      "url": "https://www.asus.com/kh/content/2-year-warranty/"
+    },
+    {
+      "title": "Acer Vietnam product warranty policy",
+      "publisher": "Acer Vietnam",
+      "url": "https://www.acervietnam.com.vn/tin-tuc/chinh-sach-bao-hanh-san-pham-acer-viet-nam"
+    },
+    {
+      "title": "Acer 3S1 warranty",
+      "publisher": "Acer Vietnam",
+      "url": "https://www.acervietnam.com.vn/bao-hanh-3s1"
+    },
+    {
+      "title": "Law on Consumer Rights Protection 19/2023/QH15, Article 30",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html"
+    },
+    {
+      "title": "Apple stores in Vietnam denied providing warranty to local users",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/apple-stores-in-vietnam-denied-providing-warranty-to-local-users-2149203.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-25",
+  "images": {
+    "hero": {
+      "id": "a3c61cd0c6f4f886718b4caa4d2a03883b4118306b98529993127be3d6ef77ac",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình cách điệu máy tính xách tay và điện thoại đứng trước một tấm khiên, xung quanh là các vòng cung nhiều màu và những tấm thẻ trống.",
+      "caption": "So sánh các chế độ bảo hành đồ điện tử tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "09e09edf9dea968d1a0863c624617743592aa2db893f055688dbd68d4ed859a7",
+        "w": 1448,
+        "h": 1086,
+        "after": "imported-devices",
+        "alt": "Máy bay và một đường cong nối máy tính xách tay, vali với chiếc điện thoại nằm cạnh tấm khiên chưa hoàn chỉnh.",
+        "caption": "Điều kiện bảo hành đối với thiết bị mua ở nước ngoài."
+      },
+      {
+        "id": "332fd78c48826831837bb458b70d742c49590c9116fd9e392fbfb514373f8ade",
+        "w": 1448,
+        "h": 1086,
+        "after": "second-hand-devices",
+        "alt": "Hai bàn tay trao nhau chiếc máy tính xách tay cách điệu, phía dưới là một tờ giấy trắng và một tấm khiên nhỏ.",
+        "caption": "Thiết bị cũ, hóa đơn gốc và điều kiện chuyển nhượng bảo hành."
+      }
+    ]
+  }
+}

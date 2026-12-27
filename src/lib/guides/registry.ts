@@ -362,9 +362,9 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'gia-thue-can-ho-binh-tan-tphcm', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: 'd906425175c85837', pair: 'binh-tan-apartment-rents-ho-chi-minh-city' },
   { slug: 'samsung-z-fold-7-cu', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: '4917e13a1674650a', pair: 'used-samsung-z-fold-7-price-in-vietnam' },
   { slug: 'international-primary-schools-in-vietnam', lang: 'en', published: '2026-12-24', updated: '2026-12-24', released: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: 'c4e34c5efa536b42', pair: 'truong-tieu-hoc-quoc-te' },
-  { slug: 'sunwah-pearl-apartments-for-rent', lang: 'en', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: '773e39a7a33f5d9f', pair: 'thue-can-ho-sunwah-pearl-binh-thanh' },
+  { slug: 'sunwah-pearl-apartments-for-rent', lang: 'en', published: '2026-12-24', updated: '2026-12-26', released: '2026-12-24', reviewed: '2026-12-26', reviewedDigest: '780b03f13e95c9e1', pair: 'thue-can-ho-sunwah-pearl-binh-thanh' },
   { slug: 'truong-tieu-hoc-quoc-te', lang: 'vi', published: '2026-12-24', updated: '2026-12-24', released: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: 'bc15c52e775f1502', pair: 'international-primary-schools-in-vietnam' },
-  { slug: 'thue-can-ho-sunwah-pearl-binh-thanh', lang: 'vi', published: '2026-12-24', reviewed: '2026-12-24', reviewedDigest: '52d550abc19c6a25', pair: 'sunwah-pearl-apartments-for-rent' },
+  { slug: 'thue-can-ho-sunwah-pearl-binh-thanh', lang: 'vi', published: '2026-12-24', updated: '2026-12-26', released: '2026-12-24', reviewed: '2026-12-26', reviewedDigest: '340f0f3ebc97965a', pair: 'sunwah-pearl-apartments-for-rent' },
   { slug: 'buy-used-car-ho-chi-minh-city', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: 'f8cd5985ae6bf41d', pair: 'mua-xe-o-to-cu-tphcm' },
   { slug: 'himoto-motorbike-rental-hanoi', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '2fcd41b23bec61d6', pair: 'thue-xe-may-himoto-ha-noi' },
   { slug: 'ai-for-selling-online-small-shop-vietnam', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '126c8c06b679facf', pair: 'ai-ban-hang' },
@@ -373,6 +373,12 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'thue-xe-may-himoto-ha-noi', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '70d9839dfea48dbe', pair: 'himoto-motorbike-rental-hanoi' },
   { slug: 'dung-motorbikes-rental-ho-chi-minh-city', lang: 'en', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '7219f09b55b613ee', pair: 'thue-xe-may-dung-motorbikes-sai-gon' },
   { slug: 'thue-xe-may-dung-motorbikes-sai-gon', lang: 'vi', published: '2026-12-26', reviewed: '2026-12-26', reviewedDigest: '56a04691c2e315d7', pair: 'dung-motorbikes-rental-ho-chi-minh-city' },
+  { slug: 'how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam', lang: 'en', published: '2026-12-27', reviewed: '2026-12-26', reviewedDigest: '63d4d6a7c63681b9', pair: 'kiem-tra-giay-to-xe-may-cu-truoc-khi-mua' },
+  { slug: 'used-50cc-motorbike-ho-chi-minh-city', lang: 'en', published: '2026-12-27', reviewed: '2026-12-26', reviewedDigest: '7c9788b1d7d07f66', pair: 'xe-may-50cc-cu' },
+  { slug: 'kiem-tra-giay-to-xe-may-cu-truoc-khi-mua', lang: 'vi', published: '2026-12-27', reviewed: '2026-12-26', reviewedDigest: '1384105f3999493b', pair: 'how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam' },
+  { slug: 'xe-may-50cc-cu', lang: 'vi', published: '2026-12-27', reviewed: '2026-12-26', reviewedDigest: 'a4734e3b9b7cfb74', pair: 'used-50cc-motorbike-ho-chi-minh-city' },
+  { slug: 'phone-laptop-warranty-vietnam-by-brand', lang: 'en', published: '2026-12-27', reviewed: '2026-12-26', reviewedDigest: '264f5120a2e3f9d1', pair: 'bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop' },
+  { slug: 'bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop', lang: 'vi', published: '2026-12-27', reviewed: '2026-12-26', reviewedDigest: '3580b05c9f215def', pair: 'phone-laptop-warranty-vietnam-by-brand' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

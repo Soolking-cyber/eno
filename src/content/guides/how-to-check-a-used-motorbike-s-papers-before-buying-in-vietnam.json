@@ -1,0 +1,428 @@
+{
+  "slug": "how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam",
+  "title": "How to check a used motorbike's papers in Vietnam",
+  "description": "Which papers to see, which numbers to match, the police and loan lookups to run by plate or frame number, and where people buy used motorbikes in Vietnam.",
+  "h1": "How to check a used motorbike's papers before buying in Vietnam",
+  "eyebrow": "Used motorbikes",
+  "intro": "To check a used motorbike's papers in Vietnam, match the original registration certificate to the seller's ID, the plate and the stamped frame and engine numbers, then run three official lookups before you pay. The police issue that certificate, often called the blue card. Under Circular 79/2024 of the Ministry of Public Security, the registered owner has 30 days from the sale paper to apply to cancel the old registration.",
+  "keyPoints": [
+    "**Match four things:** the owner's name, the plate, the frame number and the engine number. One mismatch is enough to stop.",
+    "**Altered numbers can block registration.** A bike whose frame or engine number was illegally cut, welded, erased or re-stamped falls under the refusal rule in [Circular 79/2024, Article 31](https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361).",
+    "**Run three lookups:** [stolen or cancelled registration](https://csgt.bocongan.gov.vn/tra-cuu-mat-dk-nh-xe), [traffic fines](https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi) and [registered loans](https://dktructuyen.moj.gov.vn/dtn_str/search/public/).",
+    "**The catch:** the rules tell the seller to keep the card and plate and hand them back to the police. Being given the card does not make you the registered owner.",
+    "**A photo proves nothing.** In September 2026 [Quang Ngai police warned](https://cafef.vn/cong-an-phat-thong-bao-quan-trong-lien-quan-den-giay-dang-ky-xe-nguoi-dan-luu-y-188260919150418342.chn) of certificates forged with AI and image-editing tools."
+  ],
+  "sections": [
+    {
+      "id": "which-papers-to-see",
+      "title": "Which papers should a used motorbike in Vietnam have?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask for the registration certificate (cà vẹt), the seller's ID and a written sale paper. If the seller is not the person named on the certificate, also ask for the papers showing how the bike reached them."
+        },
+        {
+          "type": "table",
+          "caption": "What to ask for, what it should show and when to stop. A checklist based on the vehicle registration circular and the 2024 road traffic order law, read on 24 December 2026.",
+          "headers": [
+            "Paper",
+            "What it should show",
+            "Stop if"
+          ],
+          "rows": [
+            [
+              "Registration certificate",
+              "Owner's name, plate, frame number and engine number, all matching the bike and the seller",
+              "You are offered only a photo or a plain photocopy"
+            ],
+            [
+              "Seller's ID",
+              "The same name as the certificate",
+              "The names differ and there is no sale paper linking them"
+            ],
+            [
+              "Sale paper",
+              "Both parties, plate, frame and engine numbers, price, date and signatures",
+              "The seller will not sign or will not put the numbers in"
+            ],
+            [
+              "Loan release confirmation",
+              "Needed only if the bike is or was mortgaged",
+              "The loan is still open"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What if the seller only has a copy of the certificate?"
+        },
+        {
+          "type": "p",
+          "text": "A certified copy can point to a loan. [Article 56 of the road traffic order law](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) lets a rider carry a certified copy with the lender's original confirmation while the bike is mortgaged. Ask for the loan to be cleared before you pay."
+        },
+        {
+          "type": "h3",
+          "text": "What if the seller shows the certificate on a phone?"
+        },
+        {
+          "type": "p",
+          "text": "It can be genuine. Since 8 June 2026, [electronic certificates can be displayed in the VNeID and VNeTraffic apps](https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html). Ask the seller to open the app in front of you. Do not accept a screenshot."
+        }
+      ]
+    },
+    {
+      "id": "check-in-order",
+      "title": "How do I check a used motorbike before buying in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the bike against the papers first, then run the official lookups, then pay. The order matters because the lookups search by plate or frame number, and a false number gives a false result."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Match the name",
+              "text": "Compare the certificate with the seller's ID. If the names differ, ask for every sale paper back to the registered owner."
+            },
+            {
+              "title": "Read the stamped numbers",
+              "text": "Find the frame number (số khung) and engine number (số máy) on the metal, not on a sticker. Compare them with the certificate character by character. Filing marks, welds or uneven characters are a reason to leave."
+            },
+            {
+              "title": "Check that rubbings are possible",
+              "text": "The usual cancellation file needs [two rubbings of the engine and frame numbers](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm). [Circular 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html) drops them only for an online cancellation where the police already hold the numbers digitally. If rust hides the digits, ask the registration office before you buy."
+            },
+            {
+              "title": "Run the three lookups",
+              "text": "Search the plate for theft and fines, and the frame number for loans. The next section compares them."
+            },
+            {
+              "title": "Go to the police together",
+              "text": "Police in Hoai Nhon ward, Gia Lai province, [advised buyers in October 2026](https://cafef.vn/toan-bo-nguoi-dan-chuan-bi-mua-xe-tren-ca-nuoc-chu-y-khuyen-cao-quan-trong-tu-cong-an-188261014182705543.chn) to check a used vehicle with the competent police office, with the seller present."
+            },
+            {
+              "title": "Sign, then pay",
+              "text": "Put the plate and both numbers in the sale paper. Write down who files the cancellation and by what date."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "No deposit on a photo",
+          "text": "The same Hoai Nhon police warning says not to send a deposit until you have met the seller, inspected the vehicle and checked the original certificate."
+        }
+      ]
+    },
+    {
+      "id": "official-lookups",
+      "title": "Which official lookup shows theft, fines or a loan?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No single lookup covers everything. The traffic police site handles theft and fines, the Ministry of Justice site handles registered loans, and a police office can compare the papers with the bike itself."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to check a used motorbike's record. The three online rows are from each service's own page, read on 24 December 2026.",
+          "headers": [
+            "Check",
+            "What you enter",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Traffic police: lost registration, expired or stolen](https://csgt.bocongan.gov.vn/tra-cuu-mat-dk-nh-xe)",
+              "Vehicle type and plate",
+              "A first check for theft",
+              "No field for the frame or engine number, so a swapped plate can hide a problem"
+            ],
+            [
+              "[Traffic police: fines](https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi)",
+              "Vehicle type and plate",
+              "Finding recorded traffic violations",
+              "Needs a VNeTraffic account with level 2 identity verification"
+            ],
+            [
+              "[Ministry of Justice: registered security](https://dktructuyen.moj.gov.vn/dtn_str/search/public/)",
+              "Frame number",
+              "Finding a loan registered against the bike",
+              "The form asks for a database usage code, which you request on the site; no fee is shown on the page"
+            ],
+            [
+              "Police registration office, in person",
+              "The bike, its papers and the seller",
+              "Comparing the papers with the bike",
+              "Takes a trip with the seller; ask the office what it will check before a sale"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What if I cannot log in to the fines lookup?"
+        },
+        {
+          "type": "p",
+          "text": "Ask the seller to log in and search the plate while you watch. The Ho Chi Minh City traffic police also run a lookup that asks for the plate and a confirmation code, [according to Phattien, which checked it on 13 December 2026](https://phattien.com/tra-cuu-phat-nguoi-xe-may.html/)."
+        },
+        {
+          "type": "h3",
+          "text": "Do unpaid fines block the transfer?"
+        },
+        {
+          "type": "p",
+          "text": "They can. [Article 3 of the consolidated circular](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) says registration of the vehicle involved is not processed until its owner has met the authority's requirements on the violation. Have the seller settle fines before you pay."
+        },
+        {
+          "type": "h3",
+          "text": "Does a clean loan search settle it?"
+        },
+        {
+          "type": "p",
+          "text": "No. It covers security that was registered, so do not expect it to show a private debt or a pawned certificate. That is why you still need to see the original. If the bike is mortgaged, [Article 33](https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361) requires written confirmation of release before the transfer."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Where do people buy used motorbikes, and who checks the papers?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Assume the paper check is yours wherever you buy. None of the pages we read today for the four options below offers to check a seller's certificate for you."
+        },
+        {
+          "type": "table",
+          "caption": "Four places to find a used motorbike, in alphabetical order. Asking prices are examples read on 24 December 2026, not averages. The eno.vn row is our own site.",
+          "headers": [
+            "Option",
+            "Price",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh)",
+              "Set by each seller; a 2008 Honda Air Blade was listed at {{vnd:11000000}}",
+              "Comparing many local bikes: its Ho Chi Minh City page showed 31,808 used ones",
+              "The page describes no inspection or paper check; promises about name transfer are the sellers' own"
+            ],
+            [
+              "[eno.vn vehicles](/c/vehicles)",
+              "Set by each seller; browsing and messaging sellers currently cost nothing",
+              "Reading listings and messaging sellers in English",
+              "Automatic checks on new listings can miss things, and it [takes no payment and holds no escrow](/safety)"
+            ],
+            [
+              "[Facebook Marketplace](https://www.facebook.com/marketplace/hochiminhcity/motorcycles)",
+              "Set by each seller; a 2014 Honda Wave Alpha was listed at {{vnd:8900000}}",
+              "Browsing private sellers near you",
+              "Five of the 11 bikes we saw were priced at zero, so the price shown may not be real. Its [help page, read in Vietnamese](https://www.facebook.com/help/228307904608701), said purchase protection did not yet apply in the region"
+            ],
+            [
+              "[Xe39](https://xe39.com), a shop in Phu Nhuan",
+              "Set by the shop; a 2022 Cub 50 was listed at {{vnd:9000000}}",
+              "Seeing several bikes at one address",
+              "Its home page does not explain papers or warranty, and only one listing title mentioned name transfer"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Pick Chợ Tốt Xe** if you read Vietnamese, or have help, and want to compare prices for one model.",
+            "**Pick a shop** if you want a fixed address to return to. Ask it to write the name transfer into the receipt.",
+            "**Pick Facebook Marketplace** if you can meet the seller nearby and run every check yourself.",
+            "**Pick eno.vn** if you want to deal in English and are ready to do the paper checks yourself."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For price bands by budget, see [buying a used motorbike in Vietnam](/guides/buy-used-motorbike-vietnam). For checks on the person rather than the bike, see [how to check a seller before you pay](/guides/check-seller-before-paying-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "after-the-sale",
+      "title": "What happens to the blue card after you buy?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The seller should keep it. [Article 6 of the consolidated circular](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) tells the owner not to give the certificate and plate to the buyer, and to surrender them when applying to cancel the registration within 30 days of the sale paper."
+        },
+        {
+          "type": "p",
+          "text": "So the paper to wait for is the **revocation certificate**, which shows the old registration has been cancelled. You then apply to register the bike in your own name. Ask the office for its current document list."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Time:** the police have 2 working days from a complete file to issue the certificate after a change of owner, under [Circular 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html), signed on 18 May 2026.",
+            "**Tax:** the rate is 1% from a motorbike's second registration tax payment onwards, according to the [government's policy portal on Decree 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), in force since 1 July 2025. Ask the tax office what value it applies the rate to.",
+            "**Notary:** the circular's list of transfer papers does not mention notarisation. Ask the registration office what it accepts before you sign."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What if the registered owner cannot be found?"
+        },
+        {
+          "type": "p",
+          "text": "You can still apply, but it is slower. If you have no transfer papers, the office issues a 30-day slip that lets you use the bike, notifies the owner, posts a notice and checks stolen-vehicle records, according to a [Ministry of Public Security answer to a question sent in April 2026](https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F). The same answer gives a fine of {{vnd:800000-1000000}} for an individual who does not complete registration after a change of owner."
+        },
+        {
+          "type": "h3",
+          "text": "Can a foreigner purchase a motorbike in Vietnam and register it?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, the registration rules provide for foreign owners, but the ID papers accepted depend on your situation. The circular puts individual foreign owners under the provincial traffic police office, so start there. Ask which ID papers it needs **before** you pay. Riding is a separate matter: see [motorbike licences for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Engine and mechanical checks.** Take a mechanic you chose, not one the seller suggests.",
+            "**Plate and certificate fees.** We did not confirm the current amounts today. Ask the registration office.",
+            "**A disputed or possibly stolen bike you already own.** Speak to the police or a lawyer.",
+            "**Selling your bike.** See [selling a used motorbike in Ho Chi Minh City](/guides/sell-used-motorbike-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I check an old motorcycle's VIN in Vietnam?",
+      "a": "Read the frame number stamped on the metal and compare it with the registration certificate, character by character. Then enter it in the frame number tab of the Ministry of Justice's security register to look for a registered loan. The traffic police stolen-vehicle lookup has no frame number field: it searches by plate only."
+    },
+    {
+      "q": "Is it safe to buy a motorbike in Vietnam with a blue card in someone else's name?",
+      "a": "It is a risk unless the seller has sale papers leading back to the registered owner. Without any transfer papers, the police process includes a 30-day waiting period and a check of stolen-vehicle records, and it goes ahead only if nobody disputes the bike, according to the Ministry of Public Security."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consolidated circular on issuing and revoking vehicle registration certificates and plates",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm"
+    },
+    {
+      "title": "Lookup: vehicles with lost registration, expired or stolen",
+      "publisher": "Traffic Police Department, Ministry of Public Security",
+      "url": "https://csgt.bocongan.gov.vn/tra-cuu-mat-dk-nh-xe"
+    },
+    {
+      "title": "Lookup: traffic fines",
+      "publisher": "Traffic Police Department, Ministry of Public Security",
+      "url": "https://csgt.bocongan.gov.vn/tra-cuu-phat-nguoi"
+    },
+    {
+      "title": "Public search of registered security interests",
+      "publisher": "Ministry of Justice",
+      "url": "https://dktructuyen.moj.gov.vn/dtn_str/search/public/"
+    },
+    {
+      "title": "Answer on registering a motorbike without transfer papers",
+      "publisher": "Ministry of Public Security",
+      "url": "https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F"
+    },
+    {
+      "title": "Decree 175/2025 on registration tax",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm"
+    },
+    {
+      "title": "Circular 79/2024/TT-BCA, full text",
+      "publisher": "Hoatieu",
+      "url": "https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361"
+    },
+    {
+      "title": "Circular 62/2026/TT-BCA",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html"
+    },
+    {
+      "title": "Article 56, Law on Road Traffic Order and Safety 2024",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56"
+    },
+    {
+      "title": "Vehicle registration records to go digital on VNeID, VNeTraffic from June 8",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html"
+    },
+    {
+      "title": "Hoai Nhon ward police advice to vehicle buyers, October 2026",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/toan-bo-nguoi-dan-chuan-bi-mua-xe-tren-ca-nuoc-chu-y-khuyen-cao-quan-trong-tu-cong-an-188261014182705543.chn"
+    },
+    {
+      "title": "Quang Ngai police warning on forged registration certificates, September 2026",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/cong-an-phat-thong-bao-quan-trong-lien-quan-den-giay-dang-ky-xe-nguoi-dan-luu-y-188260919150418342.chn"
+    },
+    {
+      "title": "Where to look up motorbike fines",
+      "publisher": "Phattien",
+      "url": "https://phattien.com/tra-cuu-phat-nguoi-xe-may.html/"
+    },
+    {
+      "title": "Motorbikes for sale in Ho Chi Minh City",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh"
+    },
+    {
+      "title": "Motorcycles for sale in Ho Chi Minh City",
+      "publisher": "Facebook Marketplace",
+      "url": "https://www.facebook.com/marketplace/hochiminhcity/motorcycles"
+    },
+    {
+      "title": "Purchase protection help page",
+      "publisher": "Facebook",
+      "url": "https://www.facebook.com/help/228307904608701"
+    },
+    {
+      "title": "Used motorbikes for sale",
+      "publisher": "Xe39",
+      "url": "https://xe39.com"
+    },
+    {
+      "title": "Safety on eno.vn",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-24",
+  "images": {
+    "hero": {
+      "id": "0e665ebe6ef7d90384dc765ac0b24fc2dd1035b7fce24ea5c1feb419a95f0d14",
+      "w": 1672,
+      "h": 941,
+      "alt": "A motorbike sits beside illustrated registration and identity cards, a magnifying glass and three check marks.",
+      "caption": "Checking a used motorbike and its papers before paying."
+    },
+    "figures": [
+      {
+        "id": "18393c46ab8eb870719ed9409d6364d59abf26756888a82c3e994bb2637c7b6c",
+        "w": 1448,
+        "h": 1086,
+        "after": "check-in-order",
+        "alt": "Lines connect an abstract registration card to a motorbike's plate, frame and engine, with enlarged inspection areas.",
+        "caption": "Match the registration details to the plate and stamped frame and engine numbers."
+      }
+    ]
+  }
+}
