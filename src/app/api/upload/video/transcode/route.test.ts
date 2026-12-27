@@ -70,7 +70,8 @@ const poll = async () => {
 const runAfter = async () => { for (const fn of h.after.splice(0)) await fn() }
 const job = () => JSON.parse(h.store.get(`xc:${PATH}`) ?? 'null') as Job | null
 
-beforeEach(() => {
+beforeEach(async () => {
+  await runAfter() // an encode a test left behind still holds its slot
   h.store.clear(); h.sets = []; h.kvDown = false; h.after = []; h.transcodes = []
   h.result = Buffer.from('ok'); h.uploads = 0; h.removes = 0; h.owner = 'p1'
   vi.stubGlobal('fetch', vi.fn(async () => new Response(new Uint8Array(64))))
@@ -180,5 +181,33 @@ describe('ownership of the raw upload', () => {
     h.owner = null
     expect((await post({ path: PATH, hevc: false, kind: 'listing' })).status).toBe(403)
     expect(h.transcodes).toEqual([])
+  })
+})
+
+describe('POST /api/upload/video/transcode: encodes at once', () => {
+  const nth = (n: number) => `179230000000${n}-abc123.mp4`
+  it('⛔ one account holds two slots until its encodes END, not until they are answered; a third is told to retry, unclaimed', async () => {
+    expect((await post({ path: nth(1) })).status).toBe(202)
+    expect((await post({ path: nth(2) })).status).toBe(202)
+    expect(await post({ path: nth(3) })).toEqual({ status: 503, body: { error: 'retry' } })
+    expect(h.store.has(`xc:${nth(3)}`)).toBe(false)
+    expect((await post({ path: nth(1) })).status).toBe(202) // its own running job: no second slot asked for
+    await runAfter()
+    expect((await post({ path: nth(3) })).status).toBe(202)
+    await runAfter()
+  })
+
+  it('a slot comes back from every other way out: a finished job, a failed encode, a refused claim, a dead store', async () => {
+    for (let i = 0; i < 5; i++) {
+      h.store.clear()
+      await post({ path: nth(1) }); await runAfter()
+      await post({ path: nth(1) }) // done already
+      h.result = null; await post({ path: nth(2), hevc: true }); await runAfter(); h.result = Buffer.from('ok')
+      h.kvDown = true; await post({ path: nth(4), kind: 'teacher_intro' }); await post({ path: nth(5) }); h.kvDown = false
+    }
+    h.store.clear()
+    expect((await post({ path: nth(6) })).status).toBe(202)
+    expect((await post({ path: nth(7) })).status).toBe(202)
+    await runAfter()
   })
 })

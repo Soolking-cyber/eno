@@ -1,8 +1,10 @@
 # Backups — what runs, and what to check when it matters
 
 `eno-backup.sh` runs nightly via `eno-backup.timer`. It dumps every schema with
-`pg_dump -Fc`, verifies the archive parses, prunes past `KEEP_DAYS=14`, and copies the
-dump to Bizfly Simple Storage (`eno-offsite:eno`, VN-resident for Decree 53).
+`pg_dump -Fc`, verifies the archive parses, and prunes past `KEEP_DAYS=14`.
+
+**The upload of our own is switched off; the second copy is the hosting provider's backup of the server (owner,
+2026-12-22).** Everything below about Bizfly describes the switched-off upload: it starts again when `ENO_BACKUP_REMOTE` is set.
 
 ## ⛔ The dump excludes `public.next_cache`, and that is the whole story of its size
 

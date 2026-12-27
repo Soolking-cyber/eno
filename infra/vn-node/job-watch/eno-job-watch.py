@@ -7,7 +7,8 @@ Run every ten minutes by eno-job-watch.timer as /opt/eno/bin/eno-job-watch.py. P
 has no pip packages). Tests: `python3 -B -m unittest test_eno_job_watch` in this directory. Install: README.md.
 
 WHAT IT WATCHES: every eno-* / reach-* unit that has an ACTIVE timer, read from systemd itself — a new job is watched without
-a line here, and a disabled timer is not (a retired job stays "failed" for ever). It reads, and changes nothing.
+a line here, and a disabled timer is not (a retired job stays "failed" for ever), except the few in REQUIRED: those are
+reported when their timer is gone. It reads, and changes nothing.
 
 WHEN IT WRITES (replayed over 2026-11-14 → 12-13: 20 emails, ten of them affiliate-crawl; alerting on every failure: 45):
   · a job whose next run is 13 h away or more: its first failure; 6–13 h: the 2nd failed run in a row; sooner: the 3rd. (13,
@@ -51,6 +52,11 @@ STUCK_LONG = {"reach-facebook-import.service": 6 * 3600, "reach-facebook-questio
               "reach-facebook-check.service": 11 * 3600}  # the check carries out a "Run now" itself
 # Started by another job, so no timer lists it: watched while that job's timer is on, with that job's gap.
 STARTED_BY = {"reach-facebook-questions.service": "reach-facebook-leads.service"}
+# Jobs that delete personal data on a deadline, and the backup: a timer that is off or missing is itself the fault, and the scan
+# below cannot see it (it reads ACTIVE timers). Retired one on purpose? Take its line out here.
+REQUIRED = ("eno-backup.service", "eno-restore-drill.service", "eno-cron-business-verification-retention.service",
+            "eno-cron-school-proof-retention.service", "eno-cron-storage-tombstones.service",
+            "eno-cron-teacher-draft-retention.service", "eno-cron-visa-retention.service")
 DETAILS_S = 60
 HOUR = 3600
 ICT = timezone(timedelta(hours=7))
@@ -155,6 +161,11 @@ def decide(state, seen, now):
         if status == "ok":
             failing.pop(unit, None)
             continue
+        if status == "off":  # a REQUIRED job without an active timer; `ended` is 0
+            f = failing.setdefault(unit, {"since": now, "runs": []})
+            if now - f["since"] >= SETTLE_S and now - mailed.get(unit, 0) >= COOLDOWN_S:
+                due.append(unit)
+            continue
         if status not in ("failed", "stuck"):
             continue  # running now, or not readable: keep what we know
         f = failing.setdefault(unit, {"since": now, "runs": []})
@@ -190,6 +201,9 @@ def compose(reports):
     out = ["A scheduled job on the eno.vn server failed and has not recovered by itself." if len(names) == 1
            else "These scheduled jobs on the eno.vn server failed and have not recovered by themselves.", ""]
     for r in reports:
+        if r.get("off"):
+            out += [short(r["unit"]), "  Switched off: its timer is not active, so it does not run at all", ""]
+            continue
         out += [short(r["unit"]), f"  Stuck: running since {when(r['ended'])} (Vietnam time)" if r.get("stuck")
                 else f"  Failed: {when(r['ended'])} (Vietnam time)" + streak(r)]
         out.append(f"  Last worked: {when(r['good'])}" if r["good"] else "  Last worked: not known")
@@ -293,6 +307,7 @@ def scan(now, dry=False):
         raise RuntimeError("systemd lists no watched job")
     states = unit_states(list(jobs), now)
     seen = {unit: (gap, *states[unit]) for unit, gap in jobs.items()}
+    seen.update({unit: (24 * HOUR, "off", 0) for unit in REQUIRED if unit not in seen})
     due = decide(state, seen, now)
     print(f"job-watch: {len(seen)} jobs, {len(state['failing'])} failing, {len(due)} to report" + (f": {', '.join(map(short, due))}" if due else ""))
     ok = True
@@ -302,7 +317,7 @@ def scan(now, dry=False):
         until = time.monotonic() + DETAILS_S
         more = lambda ask, u: ask(u) if time.monotonic() < until else None
         subject, text = compose([{
-            "unit": u, "gap": seen[u][0], "stuck": seen[u][1] == "stuck", "ended": seen[u][2], "runs": len(state["failing"][u]["runs"]), "good": more(last_good, u), "words": more(last_words, u),
+            "unit": u, "gap": seen[u][0], "off": seen[u][1] == "off", "stuck": seen[u][1] == "stuck", "ended": seen[u][2], "runs": len(state["failing"][u]["runs"]), "good": more(last_good, u), "words": more(last_words, u),
         } for u in due])
         if dry:
             print(subject + "\n\n" + text)

@@ -16,5 +16,7 @@ systemctl daemon-reload && systemctl enable --now eno-job-watch.timer
 - `eno-job-watch.py --dry-run` prints what a scan would send and changes nothing.
 - `eno-job-watch.py --test` sends one test email; `--test resend` sends it through the fallback.
 - Off: `systemctl disable --now eno-job-watch.timer`. What it remembers is `/run/eno-job-watch/state.json` (gone after a reboot).
-- It cannot report the whole server, or the mail server on it, being down: support@eno.vn is a mailbox on this server.
+- The jobs in `REQUIRED` (backup, restore drill, deletion deadlines) are also reported when their timer is off.
+- It cannot report the whole server, or the mail server on it, being down: support@eno.vn is a mailbox on this server
+  (`.github/workflows/outside-check.yml` does that from outside).
   Nor can it report itself: `systemctl status eno-job-watch.service` shows its last scan.

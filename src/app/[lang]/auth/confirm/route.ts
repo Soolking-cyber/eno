@@ -2,6 +2,7 @@ import type { EmailOtpType } from '@supabase/supabase-js'
 import { createSupabaseServer } from '@/lib/supabase/server'
 import { authRedirect, finishSignIn } from '@/lib/auth-finish'
 import { authFailurePath } from '@/lib/auth-landing'
+import { signInLinkIsOurs } from '@/lib/auth/link-signature'
 import { safeNextPath } from '@/lib/url'
 import { serverAuthUsesRequestOrigin, isLoopbackHost, loopbackOrigin } from '@/lib/auth-origin'
 
@@ -53,7 +54,8 @@ export async function GET(request: Request) {
   const type = url.searchParams.get('type')
   const next = safeNextPath(url.searchParams.get('next'), origin)
 
-  if (!tokenHash || !type || !ALLOWED.has(type)) {
+  // Only a link this server signed reaches GoTrue (src/lib/auth/link-signature.ts).
+  if (!tokenHash || !type || !ALLOWED.has(type) || !signInLinkIsOurs(tokenHash, type, url.searchParams.get('sig'))) {
     return authRedirect(`${origin}${authFailurePath(next, '1')}`)
   }
 

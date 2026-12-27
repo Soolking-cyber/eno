@@ -1,7 +1,9 @@
 # eno.vn — Documentation
 
 Engineering + integration docs for **eno.vn**, a verified marketplace for Vietnamese expats
-(Next.js 16 App Router · Prisma 7 · Supabase Postgres · **Cloud Run** + Cloudflare).
+(Next.js 16 App Router on Bun · Prisma 7 · self-hosted Supabase · our own server + Cloudflare).
+
+**What runs where, and which runbook to open: [operations.md](./operations.md).**
 
 <!-- docs-lint-allow: this warning DESCRIBES the drift; naming Vercel/Upstash is its whole purpose -->
 > ⚠️ **These docs drifted badly and are being corrected.** Audited 2026-08-05: `ARCHITECTURE.md`
@@ -13,6 +15,8 @@ Engineering + integration docs for **eno.vn**, a verified marketplace for Vietna
 > claims, so this class cannot silently return.
 
 ## ⚠️ Two editions, one codebase — the fact everything else depends on
+
+> Since 2026-11-26 only the marketplace edition is built; eno.forum is a separate app. The rule below still holds for eno.vn.
 
 **eno.vn is a licensed Vietnamese company (sàn TMĐT) and may not legally offer e-visa services,
 itinerary services, or PayPal checkout.** Those live on **eno.forum**. Both are built from THIS
@@ -45,6 +49,8 @@ This was documented in **none** of the core docs before 2026-08-05, which is why
 
 | Doc | What it covers |
 |---|---|
+| [operations.md](./operations.md) | What runs where, what to open when something is wrong, copies, deletion, database logins. |
+| [privacy-incident.md](./privacy-incident.md) | The first hours after personal data may have leaked. |
 | [vertex-search-setup.md](./vertex-search-setup.md) | Vertex AI Search (the AI concierge / semantic search backend) setup. |
 
 ## History

@@ -1,4 +1,8 @@
 <!--
+⛔ 2026-12-27: §2.5, §3.2 rows 1–4, C16 and C29 describe the hosting BEFORE August 2026 (hosted Supabase, Cloud Run,
+Secret Manager). The app, database, files and logs now run on our own server in Vietnam: docs/operations.md. Redo both tables before filing.
+C28: the internal procedure is docs/privacy-incident.md; its deputy and counsel are still to be named.
+
 ⚠️ DRAFT — NOT FILED, NOT LEGAL ADVICE. Prepared 2026-08-14 from the live codebase and the
 production database, for review by Vietnamese counsel before lodgement with A05, Bộ Công an.
 

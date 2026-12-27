@@ -47,6 +47,7 @@ describe('which calls move to the gateway', () => {
     ['POST', `${PUBLIC}/auth/v1/token?grant_type=pkce`, `${INTERNAL}/auth/v1/token?grant_type=pkce`],
     ['POST', `${PUBLIC}/auth/v1/token?grant_type=refresh_token&x=1`, `${INTERNAL}/auth/v1/token?grant_type=refresh_token&x=1`],
     ['POST', `${PUBLIC}/auth/v1/logout?scope=global`, `${INTERNAL}/auth/v1/logout?scope=global`],
+    ['POST', `${PUBLIC}/auth/v1/verify`, `${INTERNAL}/auth/v1/verify`],
     ['GET', `${PUBLIC}/auth/v1/.well-known/jwks.json`, `${INTERNAL}/auth/v1/.well-known/jwks.json`],
     // The default port is the same origin.
     ['GET', `${PUBLIC}:443/auth/v1/user`, `${INTERNAL}/auth/v1/user`],
@@ -60,7 +61,6 @@ describe('which calls move to the gateway', () => {
     ['GET', `${PUBLIC}/auth/v1/authorize?provider=google`],
     ['GET', `${PUBLIC}/auth/v1/user/identities/authorize?provider=linkedin_oidc`],
     ['PUT', `${PUBLIC}/auth/v1/user`],
-    ['POST', `${PUBLIC}/auth/v1/verify`],
     ['GET', `${PUBLIC}/auth/v1/verify?token=x&type=signup`],
     ['POST', `${PUBLIC}/auth/v1/otp`],
     ['GET', `${PUBLIC}/auth/v1/callback`],

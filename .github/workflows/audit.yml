@@ -1,0 +1,33 @@
+name: Package audit
+
+# `bun audit` on the whole lockfile: every Monday, because a new advisory arrives without any change of ours, and on each change of
+# the lockfile. The Rust crates have their own (rust.yml, cargo-deny). Red = an advisory against a package we install: GitHub
+# emails the owner, who triages it. Accept one only with `--ignore <id>` below AND a line in docs/security-checklist.md
+# "Dependency advisories" saying why and until when.
+on:
+  schedule:
+    - cron: '0 2 * * 1' # Mondays 09:00 ICT
+  push:
+    branches: [main]
+    paths: [bun.lock, package.json, .github/workflows/audit.yml, scripts/brand-icons.sh]
+  pull_request:
+    paths: [bun.lock, package.json, .github/workflows/audit.yml, scripts/brand-icons.sh]
+  workflow_dispatch:
+
+# Read-only token and SHA-pinned actions, as in ci.yml.
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - name: Installed packages
+        run: bun audit

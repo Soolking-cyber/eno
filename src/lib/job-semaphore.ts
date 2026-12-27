@@ -47,3 +47,31 @@ export function createJobSemaphore(max: number) {
     },
   }
 }
+
+/**
+ * The same cap, plus a smaller one per key (an account): one person's uploads cannot take every slot. `take(key)` hands back
+ * an idempotent release, or null when either is full; the caller owns the release on every path (see tryAcquire above).
+ */
+export function createSharedSlots(max: number, perKey: number) {
+  const all = createJobSemaphore(max)
+  const held = new Map<string, number>()
+  return {
+    get inFlight() { return all.inFlight },
+    take(key: string): null | (() => void) {
+      const mine = held.get(key) ?? 0
+      if (mine >= perKey) return null
+      const release = all.tryAcquire()
+      if (!release) return null
+      held.set(key, mine + 1)
+      let released = false
+      return () => {
+        if (released) return
+        released = true
+        release()
+        const left = (held.get(key) ?? 1) - 1
+        if (left > 0) held.set(key, left)
+        else held.delete(key)
+      }
+    },
+  }
+}

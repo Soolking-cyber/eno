@@ -1,0 +1,32 @@
+name: Outside check
+
+# The one alarm that does not live on our server. Job watch and the deploy watch run there and write to a mailbox there, so neither
+# can report the server, or its mail, being down. This asks from GitHub's machines; a red scheduled run makes GitHub email the owner
+# at the address of their GitHub account. ⚠️ GitHub may start a scheduled run late: an outage shorter than half an hour can pass unseen.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: The site, sign-in and the mail server's web page answer
+        run: |
+          # Three tries, two minutes apart: a deploy swaps the app in seconds, and one lost packet is not an outage.
+          site()   { [ "$(curl -s -m 30 --compressed -o /dev/null -w '%{http_code}' https://eno.vn/)" = 200 ]; }
+          signin() { [ "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://sb.eno.vn/robots.txt)" = 200 ]; }
+          mail()   { [ "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://mail.eno.vn/)" = 200 ]; }
+          for try in 1 2 3; do
+            down=
+            for what in site signin mail; do "$what" || down="$down $what"; done
+            [ -z "$down" ] && { echo "all answer"; exit 0; }
+            echo "try $try: no answer from:$down"
+            [ "$try" = 3 ] || sleep 120
+          done
+          echo "::error::No answer from:$down. The runbook: docs/operations.md"
+          exit 1

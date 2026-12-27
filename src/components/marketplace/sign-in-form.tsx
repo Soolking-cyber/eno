@@ -63,8 +63,7 @@ const EMAIL_RESEND_STEPS = [30, 60, 300, 900]
  * ⛔ THE DROP FROM 8 TO 6 IS A SECURITY CHANGE NOBODY DECIDED, AND THIS CONSTANT ONLY REFLECTS IT.
  * It coincides with the move to self-hosted sb.eno.vn, where GoTrue defaults to
  * `MAILER_OTP_LENGTH=6` and `MAILER_OTP_EXP=86400` (24h) unless set. Six digits is a 100x smaller
- * brute-force space than eight, `verifyOtp` runs against Supabase directly rather than through our
- * Postgres rate limiter, and every magic-link send also mints a live `email_otp`. ⚠️ OPEN QUESTION
+ * brute-force space than eight (since 2026-12-27 `verifyOtp` passes api/auth/verify, which counts per account), and every magic-link send also mints a live `email_otp`. ⚠️ OPEN QUESTION
  * FOR THE BOX, not for this file: confirm `GOTRUE_MAILER_OTP_EXP` is short (minutes, not 24h) and
  * that /auth/v1/verify is rate-limited. Raising `MAILER_OTP_LENGTH` back to 8 there is a one-line
  * change — and then this constant must move with it, or sign-in breaks the same way again.
@@ -1219,7 +1218,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
     })
     setLoading(false)
     if (error) {
-      setError(/expired|invalid/i.test(error.message) ? { code: 'bad_code' } : authErrorToCode(error.message))
+      setError(error.status === 429 ? { code: 'rate_limited' } : /expired|invalid/i.test(error.message) ? { code: 'bad_code' } : authErrorToCode(error.message))
       lastSubmitted.current = '' // unlock retry, same as verifyPhone
     }
     // success → auth-context's onAuthStateChange closes the modal / redirects / hands the

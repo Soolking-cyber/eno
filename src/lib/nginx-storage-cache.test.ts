@@ -54,8 +54,21 @@ describe('sb.eno.vn storage reads', () => {
     expect(pick(uri)).toBe(PUBLIC.src)
   })
 
-  it.each(['/storage/v1/bucket', '/rest/v1/listings', '/auth/v1/verify', '/realtime/v1/websocket'])('%s is not a storage read → location /', (uri) => {
+  it.each(['/storage/v1/bucket', '/rest/v1/listings', '/auth/v1/token', '/realtime/v1/websocket'])('%s is not a storage read → location /', (uri) => {
     expect(pick(uri)).toBe('/')
+  })
+
+  it('a sign-in code goes to the app, its preflight and the changed-address link to the gateway, and nothing else is answered', () => {
+    for (const uri of ['/auth/v1/verify', '/auth/v1/verify/', '/AUTH/V1/VERIFY', '//auth//v1/verify']) expect(pick(uri)).toContain('verify')
+    const body = LOCS.find((l) => l.src.includes('verify'))!.body
+    expect(body.split('\n').map((l) => l.trim()).filter(Boolean)).toEqual([
+      'if ($request_method = POST) { rewrite ^ /api/auth/verify last; }',
+      'if ($eno_verify_change = 1) { rewrite ^ /auth-email-change last; }',
+      'if ($request_method != OPTIONS) { return 404; }',
+      'proxy_pass http://127.0.0.1:8000;',
+      'include /etc/nginx/snippets/eno-proxy.conf;',
+    ])
+    expect(SB).toMatch(/location = \/api\/auth\/verify \{\s+internal;\s+proxy_pass http:\/\/127\.0\.0\.1:3001;/)
   })
 
   it('the private location REPLACES Cache-Control — hides the upstream one, adds no-store on every status', () => {

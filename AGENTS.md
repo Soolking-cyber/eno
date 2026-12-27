@@ -1,10 +1,8 @@
-# Agent orientation — what is deployed, from where (verified 2026-09-05)
+# Agent orientation — what is deployed, from where (verified 2026-12-27)
 
-- **One codebase, deployed twice.** The repository ROOT is the whole product. It is built into two
-  images on the VN box — `eno-vn` (eno.vn, the licensed marketplace, :3001) and `eno-forum`
-  (eno.forum, marketplace + visa/itinerary/PayPal, :3002) — by `infra/vn-node/eno-deploy.sh`, the
-  only path to users. An edition flag inlined at BUILD time decides which surfaces exist in each
-  image; see the "Shipping" section of CLAUDE.md for the legal boundary and its leak modes.
+- **One product, one server.** The repository ROOT is eno.vn. `infra/vn-node/eno-deploy.sh` builds it into one image on our server
+  (`eno-vn-app`, :3001) and is the only path to users. eno.forum is another app (Reach) since 2026-11-26: the services edition in this
+  code is not built. What runs where, and which runbook to open: `docs/operations.md`.
 - **A push is not a deploy.** Nothing deploys automatically from `main`. The owner runs the deploy
   script on the box; it purges Cloudflare's HTML itself (by tag — never purge_everything). Vercel and Cloud Run are retired (July/August
   2026) — a doc that says a push deploys, or names a Vercel project, is describing history.

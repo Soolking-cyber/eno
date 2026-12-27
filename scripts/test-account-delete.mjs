@@ -25,7 +25,7 @@ async function cookieHeaderFor(email) {
   })
   const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email })
   if (error) throw new Error('generateLink: ' + error.message)
-  const { error: v } = await supa.auth.verifyOtp({ type: 'email', token_hash: data.properties.hashed_token })
+  const { error: v } = await supa.auth.verifyOtp({ type: 'email', email, token: data.properties.email_otp })
   if (v) throw new Error('verifyOtp: ' + v.message)
   return jar.map((c) => `${c.name}=${c.value}`).join('; ')
 }

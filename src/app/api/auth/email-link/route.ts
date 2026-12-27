@@ -1,3 +1,4 @@
+import { signSignInLink } from '@/lib/auth/link-signature'
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { verifyTurnstile } from '@/lib/turnstile-verify'
@@ -209,7 +210,7 @@ export const POST = route({ auth: 'public' }, async ({ req }) => {
   // of that route for why the hosted hop cannot work for a server-minted token.
   const actionLink = wantCode
     ? null
-    : `${origin}/auth/confirm?${new URLSearchParams({ token_hash: hashedToken!, type: verifyType, next }).toString()}`
+    : `${origin}/auth/confirm?${new URLSearchParams({ token_hash: hashedToken!, type: verifyType, sig: signSignInLink(hashedToken!, verifyType)!, next }).toString()}`
 
   // 5) Deliver it ourselves.
   // 'signup' means this address had no account and one is being created. The HTTP

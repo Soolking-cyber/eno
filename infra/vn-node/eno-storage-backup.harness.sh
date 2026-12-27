@@ -142,8 +142,16 @@ exec $(command -v rclone) "\$@"
 EOF
 chmod +x $H/skiprc/rclone
 mk listings/skipped.webp/vs image/webp 777
+# The verdict line lists EVERY reason of the night, in the order they were found, and tonight's random sample may have picked the
+# skipped file too. So the reason is looked for anywhere in that line. Both cases on purpose: a sample that cannot see the file
+# (none of it), then one that must (all files); and a line without the reason must not count.
+named() { grep -cE 'STORAGE BACKUP FAILED: .*[0-9]+ of tonight.s 1 public uploads are still not in the bucket at their size' "$1"; }
 PATH=$H/skiprc:$PATH bash $S > $H/n17.log 2>&1; ok $? 1 "exit 1"
-ok "$(grep -c 'FAILED: 1 of tonight.s 1 public uploads are still not in the bucket at their size' $H/n17.log)" 1 "named"
+ok "$(named $H/n17.log)" 1 "named"
+PATH=$H/skiprc:$PATH ENO_STORAGE_SAMPLE=100000 bash $S > $H/n17b.log 2>&1; ok $? 1 "exit 1 when the sample sees it too"
+ok "$(named $H/n17b.log)" 1 "still named, behind the sample's own reason"
+echo 'STORAGE BACKUP FAILED: sample check (public): bucket does not match the volume' > $H/other.log
+ok "$(named $H/other.log)" 0 "another reason alone is not this one"
 bash $S > /dev/null 2>&1; ok $? 0 "a real upload next night clears it"
 mkdir -p $H/shortrc; cat > $H/shortrc/rclone <<EOF
 #!/bin/bash

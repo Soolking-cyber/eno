@@ -195,7 +195,7 @@ class Scan(unittest.TestCase):
     def test_an_email_that_did_not_go_out_is_tried_again(self):
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.object(w, "STATE", os.path.join(d, "s", "state.json")), \
-                mock.patch.object(w, "timers", return_value={CRAWL: DAILY}), \
+                mock.patch.object(w, "timers", return_value={CRAWL: DAILY}), mock.patch.object(w, "REQUIRED", ()), \
                 mock.patch.object(w, "unit_states", side_effect=lambda units, now: {u: ("failed", T0) for u in units}), \
                 mock.patch.object(w, "last_good", return_value=None), mock.patch.object(w, "last_words", return_value=""), \
                 contextlib.redirect_stdout(io.StringIO()):
@@ -210,13 +210,31 @@ class Scan(unittest.TestCase):
         clock = iter(range(0, 10_000, 40))  # every look at the clock finds 40 s gone
         jobs = {f"eno-cron-j{n}.service": DAILY for n in range(30)}
         with tempfile.TemporaryDirectory() as d, \
-                mock.patch.object(w, "STATE", os.path.join(d, "state.json")), mock.patch.object(w, "timers", return_value=jobs), \
+                mock.patch.object(w, "STATE", os.path.join(d, "state.json")), mock.patch.object(w, "timers", return_value=jobs), mock.patch.object(w, "REQUIRED", ()), \
                 mock.patch.object(w, "unit_states", side_effect=lambda units, now: {u: ("stuck", T0) for u in units}), mock.patch.object(w.time, "monotonic", lambda: next(clock)), \
                 mock.patch.object(w, "last_good", return_value=T0) as good, mock.patch.object(w, "last_words", return_value="x") as words, \
                 mock.patch.object(w, "send", return_value="mail server") as send, contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(w.scan(T0 + 3 * H), 0)
         self.assertLessEqual(good.call_count + words.call_count, 2)
         self.assertIn("30 server jobs failed", send.call_args.args[0])
+
+    def test_a_required_job_that_is_switched_off_is_reported_once_a_day_until_it_is_back(self):
+        gone = "eno-cron-business-verification-retention.service"
+        self.assertIn(gone, w.REQUIRED)
+        active = {u: DAILY for u in w.REQUIRED if u != gone}
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(w, "STATE", os.path.join(d, "state.json")), mock.patch.object(w, "timers", return_value=active), \
+                mock.patch.object(w, "unit_states", side_effect=lambda units, now: {u: ("ok", T0) for u in units}), \
+                mock.patch.object(w, "last_good", return_value=None), mock.patch.object(w, "last_words", return_value=""), \
+                mock.patch.object(w, "send", return_value="mail server") as send, contextlib.redirect_stdout(io.StringIO()):
+            for s in (0, 600, 1200, 1800, 21 * H):
+                w.scan(T0 + s)
+            self.assertEqual(send.call_count, 2)
+            self.assertIn("business-verification-retention", send.call_args.args[0])
+            self.assertIn("its timer is not active", send.call_args.args[1])
+            active[gone] = DAILY
+            w.scan(T0 + 48 * H)
+            self.assertEqual(send.call_count, 2)
 
     def test_systemd_giving_no_list_is_a_failure_not_a_quiet_scan(self):
         with mock.patch.object(w, "run", return_value=""), self.assertRaises(RuntimeError):

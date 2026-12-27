@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createJobSemaphore } from './job-semaphore'
+import { createJobSemaphore, createSharedSlots } from './job-semaphore'
 
 describe('job semaphore', () => {
   it('admits up to the cap and refuses beyond it', async () => {
@@ -62,5 +62,21 @@ describe('tryAcquire — for work that outlives the request', () => {
     const release = s.tryAcquire()!
     release(); release(); release()
     expect(s.inFlight).toBe(0)
+  })
+})
+
+describe('shared slots', () => {
+  it('caps the server and each account, and a slot given back twice counts once', () => {
+    const s = createSharedSlots(3, 2)
+    const a1 = s.take('a')!, a2 = s.take('a')!
+    expect(s.take('a')).toBeNull()
+    const b1 = s.take('b')!
+    expect(s.take('c')).toBeNull()
+    a1(); a1()
+    expect(s.inFlight).toBe(2)
+    expect(s.take('c')).not.toBeNull()
+    expect(s.take('a')).toBeNull() // full again
+    a2(); b1()
+    expect(s.take('a')).not.toBeNull()
   })
 })

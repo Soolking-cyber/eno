@@ -14,6 +14,7 @@ import { VIDEO_PATH_RE, VIDEO_MAX_BYTES } from '@/lib/core/media'
 import { TRANSCODE_PLAN, transcodeToMp4 } from '@/lib/core/video-transcode'
 import { logError } from '@/lib/log'
 import { recordVideoOwner, videoOwner } from '@/lib/core/video-owner'
+import { createSharedSlots } from '@/lib/job-semaphore'
 import { isVideoUploadKind, type VideoUploadKind } from '@/lib/video-length'
 
 export const runtime = 'nodejs'
@@ -39,7 +40,7 @@ export const maxDuration = 300 // Vercel Pro ceiling, from the Vercel days — n
 // the raw may be the over-long clip the encode exists to refuse (`too_long`), and its own length
 // cannot be trusted to say — ffmpeg reads a WebKit recording's header as 7,158,338 s for 60 s
 // (src/lib/core/video-transcode.ts) — so the teacher is asked to try again instead. An intro
-// video never runs synchronously (below). ⛔ No per-account lock and no slot queue (gate rounds 2–5
+// video never runs synchronously (below). ⛔ No slot queue (gate rounds 2–5
 // found a new edge in each, every round — see TRANSCODE_PLAN): an account's share is this route's
 // strict 30/h, each encode's wall, and nice.
 //
@@ -57,6 +58,12 @@ type JobState =
   | { state: 'running'; startedAt: number; token?: string }
   | { state: 'done'; url: string; fallback?: boolean }
   | { state: 'failed'; reason?: 'too_long' }
+
+// ⛔ AT MOST FOUR ENCODES AT ONCE ON THIS SERVER, TWO OF THEM ONE ACCOUNT'S (2026-12-27): each takes several cores the pages are
+// served from. NOT the slot queue the header warns about: nothing waits here and nothing is written. A full server answers 503
+// `retry` BEFORE the job is claimed, so no "busy" can stick to an upload, and the client asks again. The slot is held until the
+// encode ends (after()), whatever its outcome.
+const slots = createSharedSlots(4, 2)
 
 const jobKey = (path: string) => `xc:${path}`
 // > the encode wall + a download/upload margin; a crashed job frees in ≤6 min (a listing's clip) or 11.5 min (an intro
@@ -81,7 +88,7 @@ async function runTranscode(path: string, hevc: boolean, persist?: (s: JobState)
   const dir = await mkdtemp(join(tmpdir(), 'xin-'))
   const inPath = join(dir, 'in')
   try {
-    const res = await fetch(rawUrl)
+    const res = await fetch(rawUrl, { signal: AbortSignal.timeout(120_000) }) // the job holds a slot: it may not hang
     if (!res.ok || !res.body) return fallback()
     await pipeline(Readable.fromWeb(res.body as import('stream/web').ReadableStream), createWriteStream(inPath))
     const { size } = await stat(inPath)
@@ -184,56 +191,68 @@ export const POST = route(
       // an expired record reads as "not yours" by design (video-owner.ts) — the upload is re-done, never adopted.
       if (!owner) return NextResponse.json({ error: 'forbidden' }, { status: 403 })
 
-      // Claim the job. NX means a double-submit (retry, double-tap) attaches to the running
-      // job instead of racing a second encode against the same source. The token FENCES the
-      // worker: if the lease somehow expires mid-job and a successor claims, the stale worker
-      // sees a token mismatch and neither writes state nor deletes the raw (external review).
-      const token = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
-      const claim: JobState = { state: 'running', startedAt: Date.now(), token }
-      let won: unknown
+      // A job that runs or is done answers without a slot of its own: a second tap must not be told "busy".
+      const before = await kv.get<string | JobState>(jobKey(path)).catch(() => null)
+      const standing = typeof before === 'string' ? (JSON.parse(before) as JobState) : before
+      if (standing && (standing.state !== 'failed' || standing.reason)) return respond(standing)
+      const release = slots.take(userId)
+      if (!release) return NextResponse.json({ error: 'retry' }, { status: 503 })
+      let handedOver = false // to after(), which then owns the release
       try {
-        won = await kv.set(jobKey(path), JSON.stringify(claim), { nx: true, ex: claimTtlS(kind) })
-      } catch (e) {
-        // A kv outage must not lose the old fail-open behavior — run synchronously instead. (Rare by construction: the strict
-        // limiter above reads the same Postgres store and refuses the request when it is down.) Never an intro video: its
-        // encode runs minutes, past any proxy's patience (Cloudflare's ~100 s) — the client is told to try again.
-        console.error('[transcode] claim', e)
-        if (kind === 'teacher_intro') return NextResponse.json({ error: 'retry' }, { status: 503 })
-        return respond(await runTranscode(path, hevc, undefined, owner, kind))
-      }
-      if (won !== 'OK') {
-        const existing = await kv.get<string | JobState>(jobKey(path))
-        const known = typeof existing === 'string' ? (JSON.parse(existing) as JobState) : existing
-        // A failed encode is no lasting answer: this try takes its place (a video that is too long stays too long).
-        // One retry at a time: a second one must not delete the claim the first has just made.
-        if (known?.state === 'failed' && !known.reason) {
-          if ((await kv.set(`${jobKey(path)}:retry`, '1', { nx: true, ex: 15 })) !== 'OK') return NextResponse.json({ error: 'retry' }, { status: 503 })
-          await kv.del(jobKey(path))
+        // Claim the job. NX means a double-submit (retry, double-tap) attaches to the running
+        // job instead of racing a second encode against the same source. The token FENCES the
+        // worker: if the lease somehow expires mid-job and a successor claims, the stale worker
+        // sees a token mismatch and neither writes state nor deletes the raw (external review).
+        const token = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+        const claim: JobState = { state: 'running', startedAt: Date.now(), token }
+        let won: unknown
+        try {
           won = await kv.set(jobKey(path), JSON.stringify(claim), { nx: true, ex: claimTtlS(kind) })
-        } else if (known) return respond(known)
-        // Claim raced its own expiry, or another retry — extremely narrow; ask the client to retry.
-        if (won !== 'OK') return NextResponse.json({ error: 'retry' }, { status: 503 })
-      }
-
-      after(async () => {
-        const persist = async (s: JobState) => {
-          try {
-            // Fence: only the claim holder may write. (GET→SET is a narrow window, but the
-            // hazard it guards — a lease lost DURING a job under a TTL 150 s past its wall — needs
-            // minutes-scale drift, so best-effort fencing is proportionate here.)
-            const cur = await kv.get<string | JobState>(jobKey(path))
-            const curJob = cur == null ? null : typeof cur === 'string' ? (JSON.parse(cur) as JobState) : cur
-            if (curJob && curJob.state === 'running' && curJob.token !== token) return false
-            await kv.set(jobKey(path), JSON.stringify(s), { ex: DONE_TTL_S })
-            return true
-          } catch (e) { console.error('[transcode] state write', e); return false }
+        } catch (e) {
+          // A kv outage must not lose the old fail-open behavior — run synchronously instead. (Rare by construction: the strict
+          // limiter above reads the same Postgres store and refuses the request when it is down.) Never an intro video: its
+          // encode runs minutes, past any proxy's patience (Cloudflare's ~100 s) — the client is told to try again.
+          console.error('[transcode] claim', e)
+          if (kind === 'teacher_intro') return NextResponse.json({ error: 'retry' }, { status: 503 })
+          return respond(await runTranscode(path, hevc, undefined, owner, kind))
         }
-        const final = await runTranscode(path, hevc, persist, owner, kind)
-        // Success already persisted pre-delete (idempotent re-write); this records the
-        // failure/fallback outcomes, which have no destructive step to order against.
-        await persist(final)
-      })
-      return respond(claim)
+        if (won !== 'OK') {
+          const existing = await kv.get<string | JobState>(jobKey(path))
+          const known = typeof existing === 'string' ? (JSON.parse(existing) as JobState) : existing
+          // A failed encode is no lasting answer: this try takes its place (a video that is too long stays too long).
+          // One retry at a time: a second one must not delete the claim the first has just made.
+          if (known?.state === 'failed' && !known.reason) {
+            if ((await kv.set(`${jobKey(path)}:retry`, '1', { nx: true, ex: 15 })) !== 'OK') return NextResponse.json({ error: 'retry' }, { status: 503 })
+            await kv.del(jobKey(path))
+            won = await kv.set(jobKey(path), JSON.stringify(claim), { nx: true, ex: claimTtlS(kind) })
+          } else if (known) return respond(known)
+          // Claim raced its own expiry, or another retry — extremely narrow; ask the client to retry.
+          if (won !== 'OK') return NextResponse.json({ error: 'retry' }, { status: 503 })
+        }
+
+        after(async () => {
+          const persist = async (s: JobState) => {
+            try {
+              // Fence: only the claim holder may write. (GET→SET is a narrow window, but the
+              // hazard it guards — a lease lost DURING a job under a TTL 150 s past its wall — needs
+              // minutes-scale drift, so best-effort fencing is proportionate here.)
+              const cur = await kv.get<string | JobState>(jobKey(path))
+              const curJob = cur == null ? null : typeof cur === 'string' ? (JSON.parse(cur) as JobState) : cur
+              if (curJob && curJob.state === 'running' && curJob.token !== token) return false
+              await kv.set(jobKey(path), JSON.stringify(s), { ex: DONE_TTL_S })
+              return true
+            } catch (e) { console.error('[transcode] state write', e); return false }
+          }
+          try {
+            const final = await runTranscode(path, hevc, persist, owner, kind)
+            // Success already persisted pre-delete (idempotent re-write); this records the
+            // failure/fallback outcomes, which have no destructive step to order against.
+            await persist(final)
+          } finally { release() }
+        })
+        handedOver = true
+        return respond(claim)
+      } finally { if (!handedOver) release() }
     } catch (e) {
       console.error('[POST /api/upload/video/transcode]', e)
       return NextResponse.json({ error: 'transcode_failed' }, { status: 500 })

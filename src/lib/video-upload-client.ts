@@ -64,6 +64,9 @@ export async function hasHevcTrack(f: Blob): Promise<boolean> {
  */
 export const TRANSCODE_WAIT_MS: Record<VideoUploadKind, number> = { listing: 330_000, teacher_intro: 720_000 }
 
+const BUSY_RETRY_MS = 30_000
+const BUSY_TRIES = 8
+
 export type VideoUploadOptions = {
   /** True when the source is HEVC, which fails CLOSED — see the transcode note below. */
   hevc?: boolean
@@ -168,11 +171,18 @@ async function upload(file: File, opts: VideoUploadOptions, kind: VideoUploadKin
   // server-side: H.264 falls open to the raw clip ({fallback}); HEVC fails closed (422 /
   // status:'failed') — a raw HEVC clip plays black on most Android buyers, so we surface a retry
   // rather than publish a broken video.
-  const xc = await fetch('/api/upload/video/transcode', {
+  const submit = () => fetch('/api/upload/video/transcode', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ path, hevc: opts.hevc === true, kind }),
   })
+  let xc = await submit()
+  // 503 = every encode slot is taken right now. Four minutes of asking, longer than a listing's encode may run (210 s), and few
+  // enough tries for the route's 30 an hour.
+  for (let i = 0; i < BUSY_TRIES && xc.status === 503; i++) {
+    await new Promise((r) => setTimeout(r, BUSY_RETRY_MS))
+    xc = await submit()
+  }
   if (xc.status === 422) {
     // A listing's 422 is the HEVC clip failing closed; an intro video fails closed whatever its codec, so its own is 'video'.
     const failed = (await xc.json().catch(() => ({}))) as { error?: string }

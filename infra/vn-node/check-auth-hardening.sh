@@ -50,8 +50,9 @@ ENV_DUMP=$(ssh -i "$KEY" -p "$PORT" -o StrictHostKeyChecking=accept-new "$HOST" 
   || { echo "cannot reach the box or read the auth container (ssh $HOST, $SB_DIR)"; exit 2; }
 [ -n "$ENV_DUMP" ] || { echo "the auth container is not running or has no env"; exit 2; }
 
-# Last occurrence wins, matching docker/compose.
-val(){ printf '%s\n' "$ENV_DUMP" | grep -E "^$1=" | tail -1 | cut -d= -f2-; }
+# Last occurrence wins, matching docker/compose. `|| true`: an unset name is an answer (empty), and under `set -e` it used to end the
+# whole check on its first line without a verdict.
+val(){ printf '%s\n' "$ENV_DUMP" | grep -E "^$1=" | tail -1 | cut -d= -f2- || true; }
 
 echo "auth hardening check — $HOST:$SB_DIR"
 

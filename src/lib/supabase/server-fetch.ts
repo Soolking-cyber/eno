@@ -16,8 +16,8 @@ import 'server-only'
  * ⚠️ AN ALLOWLIST, BY METHOD AND EXACT PATH — never "everything under sb.eno.vn". The public route passes the nginx sb
  * vhost (infra/vn-node/nginx/eno.conf: the /authorize guard, the identities 403, the 64m body cap) and Cloudflare's rules,
  * and anything not listed here keeps them. Listed: the four calls the server makes per request or per session refresh
- * (for /token only the refresh and PKCE grants), none of which builds a link — GoTrue reads Host / X-Forwarded-Host only to shape mailer links
- * (internal/api/middleware.go isValidExternalHost, v2.189), which is why PUT /user (an email change mails one), /verify,
+ * (for /token only the refresh and PKCE grants) and the emailed link's POST /verify, none of which builds a link — GoTrue reads Host / X-Forwarded-Host only to shape mailer links
+ * (internal/api/middleware.go isValidExternalHost, v2.189), which is why PUT /user (an email change mails one),
  * /otp, /admin/*, storage and rest stay public until each is measured on its own (plan review, 2026-10-16).
  * ⚠️ WHAT DOES CHANGE, STATED: GoTrue records the caller's address on a refreshed session and in its audit log. For these
  * server-made calls that was the box's public IP (through Cloudflare) and is now the gateway's container address — neither
@@ -48,6 +48,8 @@ const INTERNAL_ROUTES: Readonly<Record<string, { method: string; grants?: readon
   // The session refresh (every request near expiry) and the OAuth return's PKCE exchange — only those two grants.
   '/auth/v1/token': { method: 'POST', grants: ['refresh_token', 'pkce'] },
   '/auth/v1/logout': { method: 'POST' }, // signOut()
+  // /auth/confirm's signed link, and api/auth/verify behind it: the public address is that route (nginx), which takes codes only.
+  '/auth/v1/verify': { method: 'POST' },
   '/auth/v1/.well-known/jwks.json': { method: 'GET' }, // getClaims()' key fetch, every 10 minutes per process
 })
 
