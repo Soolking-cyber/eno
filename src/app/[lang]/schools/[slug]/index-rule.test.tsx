@@ -154,7 +154,8 @@ vi.mock('@/lib/lang-alternates', async (orig) => {
   const real = await orig<typeof import('@/lib/lang-alternates')>()
   const { VI_PILOT_MARKETPLACE } = await import('@/lib/lang-pinned')
   type Args = Parameters<typeof real.langAlternatesFor>
-  return { ...real, langAlternatesFor: (p: Args[0], v: Args[1], r: Args[2], o?: Args[3], l?: Args[4]) => real.langAlternatesFor(p, v, r, o, l ?? (twins.on ? VI_PILOT_MARKETPLACE : undefined)) }
+  return { ...real, langAlternatesFor: (p: Args[0], v: Args[1], r: Args[2], o?: Args[3], l?: Args[4]) => real.langAlternatesFor(p, v, r, o, l ?? (twins.on ? VI_PILOT_MARKETPLACE : undefined)),
+    ownPath: (p: string, v: string) => real.ownPath(p, v, twins.on ? VI_PILOT_MARKETPLACE : undefined) }
 })
 
 vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn')
@@ -224,7 +225,9 @@ describe('the index rule: pages.xml submits exactly the school pages that answer
           expect(en.alternates, s.slug).toEqual({ canonical: plain, languages })
           expect(vin.alternates, s.slug).toEqual({ canonical: `/vi${plain}`, languages })
         } else {
-          for (const m of [en, vin]) expect(m.alternates, s.slug).toEqual({ canonical: plain })
+          // Its own address, never the English page's: noindex beside a canonical to another page are two different requests.
+          expect(en.alternates, s.slug).toEqual({ canonical: plain })
+          expect(vin.alternates, s.slug).toEqual({ canonical: `/vi${plain}` })
         }
         // The English share card keeps the plain og:url on both variants.
         for (const m of [en, vin]) expect(m.openGraph?.url, s.slug).toBe(plain)

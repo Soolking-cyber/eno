@@ -9,9 +9,9 @@
     "Xe máy điện: theo [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), ngày 20/12/2026, Evo Max Lite, Evo Max và Feliz II đều {{vnd:200000}} một ngày; gói tháng là {{vnd:1950000}} với Evo Max Lite, Evo Max và {{vnd:2250000}} với Feliz II.",
     "Ô tô điện: bảng giá chính của [Green Future](https://greenfuture.tech/thue-xe-tu-lai), đọc ngày 20/12/2026, từ {{vnd:550000}} một ngày cho VF 3, cộng {{vnd:100000}} mỗi ngày thứ Bảy, Chủ nhật; thuê tháng từ {{vnd:9900000}}.",
     "Cọc ô tô dao động lớn: từ {{vnd:5000000}} ở Green Future tới {{vnd:15000000-20000000}} tiền mặt ở Nhiều Xe. Xe máy: Izigo ghi cọc {{vnd:2000000}}, Motogo ghi {{vnd:1000000-5000000}} tùy xe và cửa hàng.",
-    "Giá sạc công bố của V-Green là {{vnd:3858}}/kWh. Green Future ghi miễn phí sạc tại V-Green tới hết năm 2027 trên một số trang; BonbonCar thì để khách trả lại tiền sạc khi trả xe.",
-    "Xe không cần bằng phải vừa có vận tốc thiết kế không quá 50 km/h, vừa có công suất động cơ không quá 4 kW. Evo200 bản thường và Feliz II, được các bài báo ghi tối đa 70 km/h, không thuộc nhóm này.",
-    "Sau khi sạc ô tô, từ phút thứ 11 V-Green tính phí đỗ, tối đa {{vnd:1000000}} mỗi lần. Hãy hỏi trước ai chịu khoản này."
+    "Giá sạc công bố của V-Green là {{vnd:3858}}/kWh. Green Future ghi miễn phí sạc tại V-Green tới hết năm 2027 trên hai trang; BonbonCar thì để khách trả lại tiền sạc khi trả xe.",
+    "Xe không cần bằng phải vừa có vận tốc thiết kế không quá 50 km/h, vừa có công suất động cơ không quá 4 kW. Evo200 bản thường và Feliz II đạt tối đa 70 km/h nên cần bằng A1.",
+    "Từ phút thứ 11 sau khi ô tô sạc xong, V-Green tính phí cắm sạc quá giờ theo từng phút xe vẫn cắm sạc, tối đa {{vnd:1000000}} mỗi lần. Hãy hỏi trước ai chịu khoản này."
   ],
   "sections": [
     {
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "table",
-          "caption": "Giá xe máy điện do các bên tự công bố. Izigo và Motogo đọc ngày 20/12/2026; Motogo là giá tham khảo nhiều thành phố, trang này hiển thị ngày 8/9/2026.",
+          "caption": "Giá xe máy điện do các bên tự công bố. Izigo và Motogo đọc ngày 20/12/2026; Motogo là giá tham khảo nhiều thành phố, trang này hiển thị ngày 8/9/2026. Tin trên eno.vn ghi theo nội dung hiển thị ngày 20/12/2026.",
           "headers": [
             "Bên / dòng xe",
             "Theo ngày",
@@ -55,24 +55,32 @@
             [
               "Motogo: Klara S",
               "{{vnd:220000-300000}}",
-              "{{vnd:2500000-3500000}}; một cửa hàng báo {{vnd:3000000}} kèm đổi pin tại trạm",
-              "Cọc chung như trên; bài không nêu mức riêng cho xe VinFast"
+              "{{vnd:2500000-3500000}}",
+              "Cọc chung như trên"
             ],
             [
-              "[Trang thuê xe máy TP.HCM của eno.vn](/motorbike-rental-ho-chi-minh-city)",
-              "Theo từng tin đăng",
-              "Theo từng tin đăng",
-              "Thỏa thuận với chủ tin qua tin nhắn trong ứng dụng; hỏi rõ phiên bản xe vì liên quan tới bằng lái"
+              "VinFast Klara S V1 (2021–2023) ở Quận 2 trên [trang thuê xe máy TP.HCM của eno.vn](/motorbike-rental-ho-chi-minh-city)",
+              "{{vnd:300000}}",
+              "{{vnd:3000000}}",
+              "Thỏa thuận với chủ xe qua chat trên eno.vn; hãy hỏi vận tốc thiết kế và công suất động cơ, vì hai thông số này quyết định loại bằng lái"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Các mức công bố tập trung quanh {{vnd:150000-200000}} một ngày, và thuê theo tháng rẻ hơn nhiều so với cộng dồn giá ngày. Theo [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), ngày 20/12/2026, gói tháng bắt đầu có lợi khi bạn thuê từ khoảng 10 ngày với Evo Max Lite, hoặc 12 ngày với Feliz II."
+          "text": "Giá thuê xe máy điện VinFast được công bố ở TP.HCM từ {{vnd:80000}} đến {{vnd:300000}} một ngày tùy dòng xe, và gói tháng rẻ hơn nhiều so với trả theo ngày. Theo [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), ngày 20/12/2026, gói tháng bắt đầu có lợi khi bạn thuê từ khoảng 10 ngày với Evo Max Lite hoặc Evo Max, và khoảng 12 ngày với Feliz II."
         },
         {
           "type": "p",
-          "text": "Izigo ghi giá thuê đã gồm 2 mũ bảo hiểm, áo mưa, bộ sạc và giá đỡ điện thoại. Khi đặt, hãy yêu cầu ghi rõ tên xe, mức giá và số ngày trong tin nhắn hoặc hợp đồng."
+          "text": "VinFast là hãng xe Việt Nam sản xuất các dòng xe máy điện Evo, Feliz, Klara và dòng ô tô VF. Công ty cùng hệ thống là **V-Green** vận hành mạng lưới sạc và đổi pin, chỉ phục vụ xe VinFast. Xe cho thuê là của các cửa hàng và đơn vị độc lập, không phải của VinFast."
+        },
+        {
+          "type": "p",
+          "text": "Izigo ghi giá thuê đã gồm 2 mũ bảo hiểm, áo mưa, bộ sạc và giá đỡ điện thoại. Trang này xếp Evo Max Lite chung với Evo Max trong bảng giá nhưng ghi chỉ bản Lite không cần bằng, nên hãy yêu cầu xác nhận tên xe, mức giá và số ngày qua tin nhắn trước khi trả tiền."
+        },
+        {
+          "type": "p",
+          "text": "Để so sánh thêm, bạn có thể hỏi [Saigon Scooter Centre](/saigonscootercentre), đối tác chính thức của eno.vn về cho thuê xe máy ở TP.HCM. Hãy hỏi họ có những mẫu nào vào ngày bạn cần và có xe điện hay không, rồi mới so giá với bảng trên."
         },
         {
           "type": "callout",
@@ -88,11 +96,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Green Future là đơn vị duy nhất trong bài công bố bảng giá đầy đủ các dòng VF 3, VF 6, VF 8 và VF 9. [Trang dịch vụ chính](https://greenfuture.tech/thue-xe-tu-lai) và [trang Quận 12](https://greenfuture.tech/tin-tuc/thue-xe-tu-lai-quan-12) ghi giá ngày khác nhau, trong khi giá tháng giống nhau. Phần hỏi đáp của trang chính còn ghi giá ngày tới {{vnd:2600000}}, cao hơn mức {{vnd:2100000}} trong bảng của chính trang đó, nên hãy xin báo giá theo đúng ngày thuê."
+          "text": "Thuê ô tô VinFast tự lái ở TP.HCM có giá từ khoảng {{vnd:500000}} một ngày với VF 3 đến hơn {{vnd:2000000}} với VF 9, chưa gồm phụ phí cuối tuần. Green Future, đơn vị chỉ cho thuê xe VinFast, công bố bảng giá đầy đủ nhất. [Trang dịch vụ chính](https://greenfuture.tech/thue-xe-tu-lai) và [trang Quận 12](https://greenfuture.tech/tin-tuc/thue-xe-tu-lai-quan-12) ghi giá ngày khác nhau, trong khi giá tháng giống nhau. Phần hỏi đáp của trang chính còn ghi giá ngày tới {{vnd:2600000}}, cao hơn mức {{vnd:2100000}} trong bảng của chính trang đó, nên hãy xin báo giá theo đúng ngày thuê."
         },
         {
           "type": "table",
-          "caption": "Giá tự lái của Green Future: trang dịch vụ chính đọc ngày 20/12/2026, trang Quận 12 đọc ngày 5/11/2026. Giá ngày chưa gồm phụ phí cuối tuần {{vnd:100000}} một ngày. Giá trang chính gồm VAT, phí bảo dưỡng, phí đường bộ và pin; trang Quận 12 ghi gồm cả bảo hiểm.",
+          "caption": "Giá tự lái của Green Future: trang dịch vụ chính đọc ngày 20/12/2026, trang Quận 12 đọc ngày 11/11/2026. Giá ngày chưa gồm phụ phí cuối tuần {{vnd:100000}} một ngày. Giá trang chính gồm VAT, phí bảo dưỡng, phí đường bộ và pin; trang Quận 12 ghi gồm cả bảo hiểm.",
           "headers": [
             "Xe",
             "Trang dịch vụ chính: theo ngày",
@@ -121,7 +129,7 @@
             [
               "Limo Green (7 chỗ)",
               "Không ghi",
-              "Không có trong lần đọc ngày 5/11/2026",
+              "Không có trong lần đọc ngày 11/11/2026",
               "{{vnd:21200000}} (trang chính)"
             ],
             [
@@ -152,7 +160,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá do các bên khác tự công bố. Nhiều Xe đọc lại ngày 20/12/2026; BonbonCar và Sigo đọc ngày 5/11/2026. Ngày trong ngoặc là ngày đăng, nếu trang có ghi.",
+          "caption": "Giá do các bên khác tự công bố. Nhiều Xe đọc lại ngày 20/12/2026; BonbonCar và Sigo đọc ngày 11/11/2026. Ngày trong ngoặc là ngày đăng, nếu trang có ghi.",
           "headers": [
             "Bên",
             "Xe",
@@ -178,7 +186,7 @@
             [
               "[Sigo](https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai) (25/8/2025)",
               "VF 5",
-              "{{vnd:650000}} một ngày, {{vnd:12000000}} một tháng",
+              "{{vnd:650000}} một ngày (24 giờ), {{vnd:12000000}} một tháng",
               "Không nêu mức; miễn cọc với hợp đồng từ 6 tháng",
               "Không nêu"
             ]
@@ -189,13 +197,19 @@
           "text": "Hãy coi giá trong bài blog là mức tham khảo. Giá để chốt là giá hiện trên trang đặt xe của đúng chiếc bạn thuê."
         },
         {
+          "type": "p",
+          "text": "Để có thêm một báo giá, hãy hỏi [KarPlus](/karplus), đối tác chính thức của eno.vn về cho thuê ô tô tự lái ở TP.HCM. Hỏi họ có xe VinFast vào ngày bạn cần không, cùng các câu hỏi về cọc, giới hạn km và tiền sạc như với những bên ở trên."
+        },
+        {
           "type": "h3",
-          "text": "Ba tình huống tính nhanh"
+          "text": "Tính nhanh vài tình huống"
         },
         {
           "type": "ul",
           "items": [
             "**Xe máy một tuần:** theo [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), 7 × {{vnd:200000}} = {{vnd:1400000}}, cộng cọc {{vnd:2000000}}.",
+            "**Evo Max Lite hoặc Evo Max một tháng ở Izigo:** {{vnd:1950000}}, so với 30 × {{vnd:200000}} = {{vnd:6000000}} nếu trả theo ngày.",
+            "**Feliz II một tháng ở Izigo:** {{vnd:2250000}}, có lợi hơn giá ngày từ khoảng ngày thứ 12.",
             "**VF 3 cuối tuần ở Green Future:** 2 × ({{vnd:550000}} + {{vnd:100000}}) = {{vnd:1300000}} theo bảng giá chính, cộng cọc từ {{vnd:5000000}}.",
             "**VF 3 cả tháng ở Green Future:** {{vnd:9900000}}, so với {{vnd:16500000}} nếu tính 30 ngày theo giá ngày, chưa kể phụ phí cuối tuần."
           ]
@@ -208,10 +222,9 @@
           "type": "ul",
           "items": [
             "**Vượt km:** Green Future giới hạn 300 km/ngày, 3.000 km/tháng; [trang bảng giá xe 4 chỗ](https://greenfuture.tech/tin-tuc/thue-xe-4-cho-tu-lai-va-co-tai) ghi phí vượt {{vnd:2500}}/km ở gói ngày biển trắng. Nhiều Xe tính khoảng {{vnd:3000}}/km.",
-            "**Giao xe:** trang Quận 12 của Green Future miễn phí trong bán kính 1 km, sau đó {{vnd:20000}}/km trong giờ hành chính, {{vnd:25000}}/km ngoài giờ và {{vnd:40000}}/km dịp lễ, Tết. Quận 12 là tên cũ: sau tháng 7/2025 giấy tờ dùng tên phường mới.",
-            "**Lễ, Tết:** Green Future có phụ phí nhưng không ghi số tiền, và yêu cầu đặt trước ít nhất 5 ngày làm việc vào dịp cao điểm.",
-            "**Vệ sinh:** Green Future có phí vệ sinh nếu xe trả về bị bẩn, nhưng trang chính không ghi số tiền.",
-            "**Phạt nguội:** BonbonCar ghi khách chịu toàn bộ tiền phạt phát sinh trong thời gian thuê. Với bên khác, hãy hỏi rõ điểm này."
+            "**Giao xe:** trang Quận 12 của Green Future miễn phí trong bán kính 1 km, sau đó {{vnd:20000}}/km từ 8:00 đến 18:00, {{vnd:25000}}/km ngoài khung giờ này và {{vnd:40000}}/km dịp lễ, Tết. Quận 12 là tên cũ: sau tháng 7/2025 giấy tờ dùng tên phường mới.",
+            "**Lễ, Tết:** trang chính của Green Future ghi có phụ phí dịp lễ và cao điểm nhưng không nêu số tiền.",
+            "**Phạt giao thông:** BonbonCar ghi khách chịu toàn bộ tiền phạt phát sinh trong thời gian thuê, kể cả phạt nguội được thông báo sau đó. Với bên khác, hãy hỏi rõ điểm này."
           ]
         }
       ]
@@ -222,7 +235,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ở Green Future, khách **trả trước tiền thuê và đặt cọc từ {{vnd:5000000}}** tùy dòng xe; trang Quận 12 ghi {{vnd:5000000-10000000}}. Vì vậy số tiền cần chuẩn bị ngay từ đầu cao hơn nhiều so với giá một ngày."
+          "text": "Tiền cọc thuê ô tô ở TP.HCM từ {{vnd:5000000}} đến {{vnd:20000000}}, còn cọc xe máy điện từ {{vnd:1000000}} đến {{vnd:5000000}}. Theo trang chính đọc ngày 20/12/2026, Green Future yêu cầu **cọc từ {{vnd:5000000}}** tùy dòng xe; trang Quận 12, đọc ngày 11/11/2026, ghi {{vnd:5000000-10000000}}. Izigo yêu cầu cọc {{vnd:2000000}} cho xe máy điện."
         },
         {
           "type": "p",
@@ -232,7 +245,7 @@
           "type": "ol",
           "items": [
             "Hỏi mức cọc, hình thức cọc và số ngày hoàn lại, rồi yêu cầu ghi vào hợp đồng hoặc tin nhắn.",
-            "Nếu bên thuê giữ giấy tờ gốc hoặc xe thế chấp, yêu cầu biên nhận ghi rõ từng món.",
+            "Nếu bên cho thuê giữ giấy tờ gốc hoặc xe thế chấp, hãy yêu cầu biên nhận ghi rõ từng món.",
             "Quay video toàn xe, đồng hồ km và mức pin ngay khi nhận và khi trả.",
             "Hỏi phần cọc có được giữ lại để chờ phạt nguội hay không, và giữ trong bao lâu."
           ]
@@ -254,7 +267,7 @@
         {
           "type": "ul",
           "items": [
-            "**Green Future:** [trang Quận 12](https://greenfuture.tech/tin-tuc/thue-xe-tu-lai-quan-12) và [trang xe 4 chỗ](https://greenfuture.tech/tin-tuc/thue-xe-4-cho-tu-lai-va-co-tai) ghi miễn phí sạc tới hết năm 2027, nhưng trang dịch vụ chính không nhắc ưu đãi này và các trang này không nói có bao gồm phí đỗ sau sạc hay không.",
+            "**Green Future:** [trang Quận 12](https://greenfuture.tech/tin-tuc/thue-xe-tu-lai-quan-12) và [trang xe 4 chỗ](https://greenfuture.tech/tin-tuc/thue-xe-4-cho-tu-lai-va-co-tai) ghi miễn phí sạc tới hết năm 2027, nhưng trang dịch vụ chính không nhắc ưu đãi này và các trang này không nói ưu đãi có gồm phí cắm sạc quá giờ hay không.",
             "**BonbonCar:** tiền sạc ghi vào tài khoản ứng dụng VinFast của chủ xe, khách trả lại khi trả xe.",
             "**Nhiều Xe:** gói tháng của VF 3 gồm cả tiền sạc. Với gói ngày, hãy hỏi rõ.",
             "**Chi phí tham khảo:** Nhiều Xe ước tính sạc đầy VF 3 (khoảng 18,6 kWh) tốn khoảng {{vnd:72000}}. Với pin 37,23 kWh của VF 5 theo Sigo, tính theo đơn giá V-Green sẽ vào khoảng {{vnd:144000}}.",
@@ -268,9 +281,9 @@
         },
         {
           "type": "table",
-          "caption": "Phí sau khi sạc xong tại trạm ô tô của V-Green, áp dụng từ 1/11/2025. Không áp dụng cho xe máy điện và trụ sạc AC 11 kW.",
+          "caption": "Phí cắm sạc quá giờ của V-Green: tính theo từng phút ô tô vẫn cắm sạc sau khi sạc xong, áp dụng từ 1/11/2025. Không áp dụng cho xe máy điện và trụ sạc AC 11 kW.",
           "headers": [
-            "Thời gian đỗ sau khi sạc xong",
+            "Thời gian còn cắm sạc sau khi sạc xong",
             "Đơn giá"
           ],
           "rows": [
@@ -295,7 +308,7 @@
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Rời trụ ngay khi sạc xong",
+          "title": "Rút sạc và rời trụ ngay khi sạc xong",
           "text": "BonbonCar khuyên rời chỗ trong 30 phút sau khi đầy pin, nhưng bảng của V-Green tính phí từ phút thứ 11, nên hãy theo mốc sớm hơn. [V-Green](https://vgreen.net/vi/san-pham-dich-vu) còn có phí chiếm dụng {{vnd:200000}} một giờ, tối đa {{vnd:1500000}} mỗi lần, với xe đỗ ở vị trí sạc mà không cắm sạc. Ở TP.HCM, phí này áp dụng tại sảnh chính Vincom Center Landmark 81."
         },
         {
@@ -305,7 +318,7 @@
         {
           "type": "ul",
           "items": [
-            "**Sạc tại trạm công cộng:** cùng đơn giá {{vnd:3858}}/kWh, không có phí quá giờ. V-Green cho biết [một lần sạc đầy tiêu chuẩn mất khoảng 4 giờ](https://vgreen.net/en/tram-sac-xe-may-dien), nên cách này hợp khi đỗ xe lâu.",
+            "**Sạc tại trạm công cộng:** cùng đơn giá {{vnd:3858}}/kWh, không có phí cắm sạc quá giờ. V-Green cho biết [một lần sạc đầy tiêu chuẩn mất khoảng 4 giờ](https://vgreen.net/en/tram-sac-xe-may-dien), nên cách này hợp khi đỗ xe lâu.",
             "**Xe thuê của Izigo:** theo [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), ngày 20/12/2026, giá thuê có kèm bộ sạc, 2 mũ bảo hiểm, áo mưa và giá đỡ điện thoại, và khách có thể đổi pin tại trạm VinFast trong vài phút thay vì chờ sạc.",
             "**Đổi pin:** V-Green tính {{vnd:9000}} một lần, có VAT. Ưu đãi 20 lần miễn phí mỗi tháng tới 30/6/2028 chỉ dành cho bản MAX hỗ trợ đổi pin.",
             "**Điều cần hỏi trước:** V-Green ghi điều kiện đổi pin là khách là chủ xe, xe có hợp đồng thuê pin còn hiệu lực và không nợ quá hạn. Vì vậy, hãy hỏi bên cho thuê xe có đổi pin được không, dùng tài khoản nào và ai trả tiền."
@@ -355,7 +368,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Công suất nhỏ chưa chắc là được miễn bằng",
-          "text": "[VietNamNet](https://vietnamnet.vn/xe-may-dien-co-phai-dang-ky-bien-so-khong-va-can-gplx-gi-trong-nam-2026-2486106.html) tóm tắt quy tắc bằng lái theo ngưỡng 4 kW, nhưng định nghĩa mà chính bài đó dẫn còn có giới hạn 50 km/h. Hãy hỏi bên thuê tên phiên bản, vận tốc thiết kế và công suất của đúng chiếc xe. Lái mô tô đến 11 kW khi không có bằng, hoặc với bằng không phù hợp loại xe như bằng B1 cấp trước 1/1/2025, có thể bị phạt {{vnd:2000000-4000000}}, theo điểm a khoản 5 Điều 18 [Nghị định 168/2024/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm). Người từ đủ 16 tuổi tới dưới 18 tuổi lái mô tô bị phạt {{vnd:400000-600000}}, theo [Cục CSGT](https://lsvn.vn/cuc-csgt-lam-ro-quy-dinh-ve-xu-phat-nguoi-16-18-tuoi-lai-xe-moto-tu-15-8-a175536.html). [Nghị định 238/2026/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-238-2026-nd-cp-sua-doi-quy-dinh-xu-phat-vi-pham-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe-119260630142033452.htm) sửa nghị định này từ 15/8/2026 nhưng **không đổi hai mức phạt trên**. Trong Điều 18, nghị định này chỉ sửa câu chữ ở điểm a khoản 4 về người từ đủ 16 tới dưới 18 tuổi, điều mà Cục CSGT cho biết không làm đổi mức phạt, và thay một cụm từ ở điểm c khoản 3; khoản 5 không bị sửa. Trang Chính phủ mở được nhưng chỉ đăng các điểm sửa đổi chính và không nhắc Điều 18; file PDF toàn văn trên trang đó là bản quét mà bài này không đọc được chữ, nên kết luận về khoản 5 dựa trên [bản đăng lại toàn văn của ketoananpha.vn](https://ketoananpha.vn/nghi-dinh-238-2026-nd-cp). [Luật 118/2025/QH15](https://lsvn.vn/nhung-chinh-sach-giao-thong-dang-chu-y-co-hieu-luc-tu-nam-2026-a168245.html) cũng sửa một số quy định về giao thông từ 1/7/2026; bài tổng hợp đó không nhắc tới định nghĩa xe gắn máy. Nếu còn băn khoăn, cơ quan cảnh sát giao thông là nơi trả lời có giá trị nhất."
+          "text": "[VietNamNet](https://vietnamnet.vn/xe-may-dien-co-phai-dang-ky-bien-so-khong-va-can-gplx-gi-trong-nam-2026-2486106.html) tóm tắt quy tắc bằng lái theo ngưỡng 4 kW, nhưng định nghĩa mà chính bài đó dẫn còn có giới hạn 50 km/h. Hãy hỏi bên cho thuê tên phiên bản, vận tốc thiết kế và công suất của đúng chiếc xe. Lái mô tô đến 11 kW khi không có bằng, hoặc với bằng không phù hợp loại xe như bằng B1 cấp trước 1/1/2025, có thể bị phạt {{vnd:2000000-4000000}}, theo điểm a khoản 5 Điều 18 [Nghị định 168/2024/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm). Người từ đủ 16 tuổi tới dưới 18 tuổi lái mô tô bị phạt {{vnd:400000-600000}}, theo [Cục CSGT](https://lsvn.vn/cuc-csgt-lam-ro-quy-dinh-ve-xu-phat-nguoi-16-18-tuoi-lai-xe-moto-tu-15-8-a175536.html). [Nghị định 238/2026/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-238-2026-nd-cp-sua-doi-quy-dinh-xu-phat-vi-pham-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe-119260630142033452.htm) sửa nghị định này từ 15/8/2026 nhưng **không đổi hai mức phạt trên**. Trong Điều 18, nghị định này chỉ sửa câu chữ ở điểm a khoản 4 về người từ đủ 16 tới dưới 18 tuổi, điều mà Cục CSGT cho biết không làm đổi mức phạt, và thay một cụm từ ở điểm c khoản 3; khoản 5 không bị sửa. Trang Chính phủ mở được nhưng chỉ đăng các điểm sửa đổi chính và không nhắc Điều 18; file PDF toàn văn trên trang đó là bản quét mà bài này không đọc được chữ, nên kết luận về khoản 5 dựa trên [bản đăng lại toàn văn của ketoananpha.vn](https://ketoananpha.vn/nghi-dinh-238-2026-nd-cp). [Luật 118/2025/QH15](https://lsvn.vn/nhung-chinh-sach-giao-thong-dang-chu-y-co-hieu-luc-tu-nam-2026-a168245.html) cũng sửa một số quy định về giao thông từ 1/7/2026; bài tổng hợp đó không nhắc tới định nghĩa xe gắn máy. Nếu còn băn khoăn, cơ quan cảnh sát giao thông là nơi trả lời có giá trị nhất."
         },
         {
           "type": "p",
@@ -371,8 +384,8 @@
             "**Green Future:** CCCD hoặc CMND và bằng lái hợp lệ; trang Quận 12 ghi cần bản gốc.",
             "**BonbonCar:** CCCD gắn chip bản gốc hoặc VNeID mức 2, cùng bằng B1, B2 hoặc C còn hiệu lực.",
             "**Sigo:** CCCD và bằng B1 trở lên, kèm khoản đặt cọc.",
-            "**Lưu ý tên hạng bằng:** từ năm 2025, người lái ô tô được cấp hạng B, còn hạng B1 mới dành cho mô tô ba bánh và các xe thuộc hạng A1, trong khi nhiều trang thuê xe vẫn dùng tên hạng cũ. [Bằng B1, B2 cấp trước 1/1/2025](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html) vẫn dùng tới hết thời hạn ghi trên bằng; riêng bằng B1 cũ chỉ để lái ô tô, xe tải và máy kéo theo Điều 89, không dùng để lái mô tô. Nếu bằng của bạn cấp theo phân hạng mới, hãy gửi ảnh cho bên thuê xác nhận.",
-            "**Chở trẻ em:** từ 1/7/2026, [trẻ dưới 10 tuổi và cao dưới 1,35 m](https://lsvn.vn/nhung-chinh-sach-giao-thong-dang-chu-y-co-hieu-luc-tu-nam-2026-a168245.html) không ngồi cùng hàng ghế với người lái, trừ xe chỉ có một hàng ghế, và phải dùng thiết bị an toàn phù hợp. Nếu đi cùng con nhỏ, hãy hỏi bên thuê có ghế trẻ em không."
+            "**Lưu ý tên hạng bằng:** từ năm 2025, người lái ô tô được cấp hạng B, còn hạng B1 mới dành cho mô tô ba bánh và các xe thuộc hạng A1, trong khi nhiều trang thuê xe vẫn dùng tên hạng cũ. [Bằng B1, B2 cấp trước 1/1/2025](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html) vẫn dùng tới hết thời hạn ghi trên bằng; riêng bằng B1 cũ chỉ để lái ô tô, xe tải và máy kéo theo Điều 89, không dùng để lái mô tô. Nếu bằng của bạn cấp theo phân hạng mới, hãy gửi ảnh cho bên cho thuê để xác nhận.",
+            "**Chở trẻ em:** từ 1/7/2026, [trẻ dưới 10 tuổi và cao dưới 1,35 m](https://lsvn.vn/nhung-chinh-sach-giao-thong-dang-chu-y-co-hieu-luc-tu-nam-2026-a168245.html) không ngồi cùng hàng ghế với người lái, trừ xe chỉ có một hàng ghế, và phải dùng thiết bị an toàn phù hợp. Nếu đi cùng con nhỏ, hãy hỏi bên cho thuê có ghế trẻ em không."
           ]
         },
         {
@@ -381,7 +394,7 @@
         },
         {
           "type": "p",
-          "text": "Trước khi xem từng bên cho thuê yêu cầu gì, hãy biết luật Việt Nam yêu cầu gì. Để lái ô tô, người nước ngoài cần **bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế do một nước tham gia Công ước Viên 1968 cấp, mang kèm bằng lái gốc cùng hạng xe** (khoản 6 và 8 [Điều 57 Luật 36/2024/QH15](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html)). Cũng theo khoản 6, bằng lái của nước mà Việt Nam đã ký điều ước hoặc thỏa thuận công nhận giấy phép lái xe của nhau có giá trị cho hạng xe ghi trên bằng. Nếu bạn có bằng của một nước ASEAN, hãy hỏi cơ quan cảnh sát giao thông xem bằng của mình có thuộc diện này không."
+          "text": "Trước khi xem từng bên cho thuê yêu cầu gì, hãy biết luật Việt Nam yêu cầu gì. Để lái ô tô, người nước ngoài cần **bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế do một nước tham gia Công ước Viên 1968 cấp, mang kèm bằng lái gốc cùng hạng xe** (khoản 6 và 8 [Điều 57 Luật 36/2024/QH15](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html)). Cũng theo khoản 6, bằng lái của nước mà Việt Nam đã ký điều ước hoặc thỏa thuận công nhận giấy phép lái xe của nhau có giá trị cho hạng xe ghi trên bằng. Bằng lái do một nước ASEAN cấp được dùng để lái đúng hạng xe ghi trên bằng."
         },
         {
           "type": "p",
@@ -389,7 +402,7 @@
         },
         {
           "type": "p",
-          "text": "Với mô tô điện (loại cần bằng), người nước ngoài cũng cần bằng Việt Nam đúng hạng (A1 cho xe đến 11 kW, A cho xe trên 11 kW), bằng của nước có điều ước công nhận lẫn nhau cho hạng xe đó, hoặc giấy phép quốc tế theo Công ước 1968 kèm bằng mô tô gốc. Xe gắn máy (tối đa 50 km/h và 4 kW) thì không cần bằng, người lái đủ 16 tuổi. **Bên cho thuê nhận bằng của bạn không có nghĩa là bạn được phép lái**: hãy tự đối chiếu giấy tờ mình có với các điều kiện trên."
+          "text": "Với mô tô điện (loại cần bằng), người nước ngoài cũng cần bằng Việt Nam đúng hạng (A1 cho xe đến 11 kW, A cho xe trên 11 kW), bằng do một nước ASEAN hoặc nước có điều ước công nhận lẫn nhau cấp cho hạng xe đó, hoặc giấy phép quốc tế theo Công ước 1968 kèm bằng mô tô gốc. Xe gắn máy (tối đa 50 km/h và 4 kW) thì không cần bằng, người lái đủ 16 tuổi. **Bên cho thuê nhận bằng của bạn không có nghĩa là bạn được phép lái**: hãy tự đối chiếu giấy tờ mình có với các điều kiện trên."
         },
         {
           "type": "p",
@@ -418,7 +431,7 @@
             [
               "Chạy quanh thành phố, hai tới bốn người",
               "VF 3",
-              "Giá ô tô thấp nhất trong bảng Green Future; Nhiều Xe khuyên cân nhắc nếu chở hơn 3 người lớn kèm hành lý cồng kềnh"
+              "Giá ô tô thấp nhất trong bảng Green Future; Nhiều Xe khuyên không nên dùng cho chuyến đi xa chở hơn 3 người lớn kèm hành lý cồng kềnh"
             ],
             [
               "Đi xa cuối tuần với gia đình",
@@ -428,7 +441,7 @@
             [
               "Chưa có bằng lái xe máy",
               "Xe gắn máy như Evo200 Lite",
-              "Không cần bằng nếu xe đúng là xe gắn máy, nhưng bị giới hạn tốc độ"
+              "Không cần bằng nếu xe đúng là xe gắn máy, nhưng tốc độ tối đa dưới 50 km/h"
             ]
           ]
         },
@@ -441,7 +454,7 @@
             },
             {
               "title": "So từ hai tới ba nguồn",
-              "text": "Xem xe máy tại [trang thuê xe máy trên eno.vn](/motorbike-rental-ho-chi-minh-city), nơi bạn nhắn chủ tin trong ứng dụng để thỏa thuận giá, cọc và giấy tờ. Xem ô tô tại [trang thuê ô tô](/car-rental-ho-chi-minh-city), nơi các cửa hàng cho thuê và chủ xe đăng tin trên eno.vn và bạn nhắn tin cho họ trong ứng dụng; ngày 20/12/2026 trang này ghi chưa có tin ô tô điện VinFast. Sau đó đối chiếu với [bảng giá Green Future](https://greenfuture.tech/thue-xe-tu-lai)."
+              "text": "Với xe máy, xem [trang thuê xe máy trên eno.vn](/motorbike-rental-ho-chi-minh-city), nơi bạn nhắn chủ xe qua chat trên eno.vn để thỏa thuận giá, cọc và giấy tờ, hoặc hỏi [Saigon Scooter Centre](/saigonscootercentre), đối tác chính thức của eno.vn về cho thuê xe máy ở TP.HCM. Với ô tô, xem [trang thuê ô tô của eno.vn](/car-rental-ho-chi-minh-city) hoặc hỏi [KarPlus](/karplus), đối tác chính thức của eno.vn về cho thuê ô tô tự lái ở TP.HCM. Sau đó đối chiếu với [bảng giá Green Future](https://greenfuture.tech/thue-xe-tu-lai)."
             },
             {
               "title": "Hỏi cùng một danh sách câu hỏi",
@@ -449,7 +462,7 @@
             },
             {
               "title": "Chốt bằng văn bản",
-              "text": "Đừng chuyển cọc khi chưa có hợp đồng hoặc tin nhắn ghi đủ các điều trên. eno.vn không nhận đặt xe: với tin đăng trên eno.vn, bạn thỏa thuận giá, ký hợp đồng và giao cọc trực tiếp với cửa hàng hoặc chủ xe, nên hãy kiểm tra cọc, phí giao xe, giới hạn km và bảo hiểm trước khi chuyển tiền. Với Green Future, hãy xác nhận mức cọc và phụ phí qua tổng đài ghi trên trang của họ."
+              "text": "Đừng chuyển cọc khi chưa có hợp đồng hoặc tin nhắn ghi đủ các điều trên. Nếu nút trên tin đăng mở bài đăng gốc ở trang khác, bạn đặt xe, thanh toán và ký hợp đồng tại đó, nên hãy kiểm tra tiền cọc, phí giao xe, giới hạn km và bảo hiểm trên trang đó. Với Green Future, hãy xác nhận mức cọc và phụ phí qua tổng đài ghi trên trang của họ. eno.vn không nhận đặt xe: với tin đăng trực tiếp trên eno.vn, bạn thỏa thuận giá, ký hợp đồng và giao cọc với cửa hàng hoặc chủ xe."
             }
           ]
         }
@@ -459,15 +472,15 @@
   "faqs": [
     {
       "q": "Thuê xe máy điện VinFast theo tháng ở TP.HCM giá bao nhiêu?",
-      "a": "Theo trang Izigo TP.HCM đọc ngày 20/12/2026, gói tháng của Evo Max Lite và Evo Max thấp hơn gói tháng của Feliz II, còn giá ngày của ba dòng xe này bằng nhau. Gói tháng của Izigo có lợi hơn giá ngày khi thuê từ khoảng 10 ngày với Evo Max Lite hoặc 12 ngày với Feliz II. Mức giá cụ thể nằm trong bảng giá xe máy điện ở đầu bài."
+      "a": "Theo trang Izigo TP.HCM đọc ngày 20/12/2026, gói tháng của Evo Max Lite và Evo Max thấp hơn gói tháng của Feliz II, còn giá ngày của ba dòng xe này bằng nhau. Gói tháng của Izigo có lợi hơn giá ngày khi thuê từ khoảng 10 ngày với Evo Max Lite hoặc Evo Max, và khoảng 12 ngày với Feliz II. Mức giá cụ thể nằm trong bảng giá xe máy điện ở đầu bài."
     },
     {
       "q": "Thuê xe máy điện VinFast có cần bằng lái không?",
-      "a": "Thuê xe máy điện VinFast không cần bằng lái chỉ khi xe là xe gắn máy, tức vận tốc thiết kế không quá 50 km/h và công suất không quá 4 kW theo Luật 36/2024/QH15. Izigo ghi Evo Max Lite không yêu cầu bằng, còn Feliz II và Evo Max yêu cầu có bằng lái. Hãy hỏi bên cho thuê tên phiên bản và thông số của đúng chiếc xe."
+      "a": "Tùy đúng mẫu xe. Theo Luật 36/2024/QH15, thuê xe máy điện VinFast chỉ không cần bằng lái khi xe có vận tốc thiết kế không quá 50 km/h, công suất động cơ không quá 4 kW và người lái đủ 16 tuổi. Xe như Feliz II, tối đa 70 km/h, là mô tô và cần bằng A1. Izigo ghi Evo Max Lite không yêu cầu bằng, còn Feliz II và Evo Max yêu cầu có bằng lái. Hãy hỏi bên cho thuê tên phiên bản và thông số của đúng chiếc xe."
     },
     {
       "q": "Thuê theo ngày có được dùng đủ 24 giờ không?",
-      "a": "Ở Green Future, gói ngày được tính 24 giờ liên tục kể từ lúc nhận xe. Các bên khác có thể quy định khác, nên hãy hỏi giờ nhận, giờ trả và phí trả muộn trước khi đặt."
+      "a": "Ở Green Future, gói ngày được tính 24 giờ liên tục kể từ lúc nhận xe. Sigo cũng tính giá ngày của VF 5 theo 24 giờ. Các bên khác có thể quy định khác, nên hãy hỏi giờ nhận, giờ trả và phí trả muộn trước khi đặt."
     },
     {
       "q": "Có thuê được VF 5 ở Green Future không?",
@@ -475,19 +488,19 @@
     },
     {
       "q": "Xe hết pin giữa đường thì làm sao?",
-      "a": "Hãy gọi ngay số hỗ trợ của bên cho thuê. Nhiều Xe cho biết có đội hỗ trợ 24/7, nhưng trang này không nói chi phí cứu hộ, còn trang chính của Green Future không đề cập tình huống này, nên hãy hỏi trước ai trả khoản đó."
+      "a": "Hãy gọi ngay số hỗ trợ của bên cho thuê. Nhiều Xe cho biết có đội hỗ trợ 24/7, nhưng trang VF 3 của họ không nêu chi phí cứu hộ, còn trang chính của Green Future không đề cập tình huống này. Trước khi đặt, hãy hỏi ai trả tiền cứu hộ, và lên kế hoạch điểm sạc theo mức thấp của quãng đường được công bố."
     },
     {
       "q": "Có sạc xe VinFast thuê ở trạm không phải V-Green được không?",
-      "a": "Các nguồn đã đọc không xác nhận điều này cho từng mạng sạc, nên hãy hỏi bên cho thuê trước. Tiền và cách thanh toán khi đó không theo bảng giá V-Green; Tuổi Trẻ ghi nhận TMT Egreen và Bitcharge có đơn giá thay đổi theo khung giờ."
+      "a": "Các nguồn đã đọc không xác nhận xe VinFast thuê có dùng được từng mạng sạc ngoài V-Green hay không, cũng không nói cách thanh toán ở đó. V-Green chỉ phục vụ xe VinFast và công bố một đơn giá cho mỗi kWh. Trước khi trông cậy vào mạng sạc khác, hãy hỏi bên cho thuê xem xe có dùng được không và thanh toán bằng tài khoản của ai."
     },
     {
       "q": "Chuyến đi Vũng Tàu có nên thuê VF 3 không?",
-      "a": "Nhiều Xe xem VF 3 phù hợp cho chuyến cuối tuần gần Sài Gòn như Vũng Tàu, Hồ Tràm, nhưng ít phù hợp với chuyến liên tỉnh dài. Hãy tính cả lượt về, chọn trạm sạc từ trước và không dựa vào quãng đường tối đa do hãng công bố."
+      "a": "Nhiều Xe xem VF 3 phù hợp cho chuyến cuối tuần gần Sài Gòn như Vũng Tàu, Hồ Tràm, nhưng ít phù hợp với chuyến liên tỉnh dài. Nhiều Xe ước tính VF 3 chạy khoảng 180–200 km mỗi lần sạc đầy. Hãy tính cả lượt về, chọn trạm sạc từ trước và không lên kế hoạch theo quãng đường tối đa."
     },
     {
       "q": "Người nước ngoài có thuê và tự lái xe VinFast ở TP.HCM được không?",
-      "a": "Người nước ngoài thuê được xe VinFast ở TP.HCM, nhưng chỉ được tự lái khi có giấy phép hợp lệ theo luật Việt Nam. Lái ô tô cần bằng Việt Nam, giấy phép quốc tế theo Công ước Viên 1968 kèm bằng gốc cùng hạng, hoặc bằng của nước có điều ước công nhận lẫn nhau với Việt Nam. Giấy phép quốc tế của Mỹ, Canada, Úc không có giá trị. Mô tô điện cần giấy tờ tương tự cho hạng A1 hoặc A; xe gắn máy (tối đa 50 km/h và 4 kW) không cần bằng. Bên cho thuê nhận bằng không có nghĩa là được phép lái."
+      "a": "Người nước ngoài thuê được xe VinFast ở TP.HCM, nhưng chỉ được tự lái khi có giấy phép hợp lệ theo luật Việt Nam. Lái ô tô cần bằng Việt Nam, giấy phép quốc tế theo Công ước Viên 1968 kèm bằng gốc cùng hạng, hoặc bằng của nước có điều ước công nhận lẫn nhau với Việt Nam. Bằng do một nước ASEAN cấp được dùng cho đúng hạng xe ghi trên bằng. Giấy phép quốc tế của Mỹ, Canada, Úc không có giá trị. Mô tô điện cần giấy tờ tương tự cho hạng A1 hoặc A; xe gắn máy (tối đa 50 km/h và 4 kW) không cần bằng. Bên cho thuê nhận bằng không có nghĩa là bạn được phép lái. Green Future yêu cầu hộ chiếu và bằng lái; BonbonCar yêu cầu giấy phép lái xe quốc tế, hộ chiếu và một người Việt Nam bảo lãnh."
     }
   ],
   "sources": [
@@ -585,11 +598,6 @@
       "title": "VinFast miễn phí sạc pin ô tô đến đầu năm 2029, xe máy điện miễn phí đổi pin đến giữa năm 2028",
       "publisher": "Tuổi Trẻ",
       "url": "https://tuoitre.vn/vinfast-mien-phi-sac-pin-o-to-den-dau-nam-2029-xe-may-dien-mien-phi-doi-pin-den-giua-nam-2028-20260209080709921.htm"
-    },
-    {
-      "title": "Cuộc chơi trạm sạc xe điện cho cả tài xế lẫn nhà đầu tư",
-      "publisher": "Tuổi Trẻ",
-      "url": "https://tuoitre.vn/cuoc-choi-tram-sac-xe-dien-cho-ca-tai-xe-lan-nha-dau-tu-100260721233954397.htm"
     },
     {
       "title": "Giá thuê xe máy điện: Bảng giá chi tiết các dòng xe phổ biến 2026",

@@ -141,9 +141,9 @@ const MARKETPLACE_WHAT = [
   // (src/lib/import-viewing-disclaimer.ts) — the eno team checks availability on any rental, linked
   // or not. A linked listing also has its own page here; only its button opens the source.
   'Listings posted here belong to the people who post them, and linked listings to the sites they come from. eno.vn does not own or supply what you see, and it is not a party to the deal you make — there is no checkout, no escrow and no payment on the platform. For a listing posted here, you message the seller in the app, agree between yourselves, and settle directly; a linked listing names the source site it comes from and links to the original posting.',
-  // ⚠️ LISTINGS: ALL 23 SINCE 2 DECEMBER 2026, OLDER ONES 11 (as /guide and llms.txt say). "listings in 11" alone was
-  // quoted by Google's AI answers as eno.vn translating listings into 11 languages (Reach AEO fact 32, 2026-12-19).
-  'Prices are set in Vietnamese đồng, and the site reads in 23 languages: the interface and chat in all of them, and listings posted since 2 December 2026 too (older listings in 11).',
+  // ⚠️ LISTINGS: ALL 23 SINCE 2 DECEMBER 2026 (as /guide and llms.txt say). ⛔ Never name the older listings' 11 here or on the home page:
+  // Google's AI answers kept quoting it as eno.vn's language count, also from "older ones into 11 of them" (Reach AEO, 2026-12-19 and 12-25).
+  'Prices are set in Vietnamese đồng, and the site reads in 23 languages: the interface and chat in all of them, and listings posted since 2 December 2026 too.',
 ]
 
 // ⚠️ "EACH SERVICE", SINGULAR AND SCOPED, ON PURPOSE. "our licensed partners" would imply a roster

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { isNoindex, langAlternatesFor } from './lang-alternates'
+import { isNoindex, langAlternatesFor, ownPath } from './lang-alternates'
 import { hasViTwin, langAlternates, VI_PILOT_MARKETPLACE, type ViPilot } from './lang-pinned'
 
 // vitest runs as the services edition (vitest.config.ts), where VI_PILOT is empty: pass the marketplace's lists.
@@ -96,6 +96,15 @@ const REDIRECT_ONLY: Record<string, string> = {
   'schools/awards/page.tsx': "redirects to the open year's page through localizedHref; no metadata",
 }
 
+describe('ownPath: a copy names itself', () => {
+  it('each language names its own address, and a language without a copy names the plain page', () => {
+    const p = '/schools/i-can-read-vietnam'
+    expect([ownPath(p, 'en', VI_PILOT_MARKETPLACE), ownPath(p, 'vi', VI_PILOT_MARKETPLACE), ownPath(p, 'lo', VI_PILOT_MARKETPLACE)]).toEqual([p, `/vi${p}`, `/lo${p}`])
+    expect(ownPath(p, 'lo', MARKET)).toBe(p)
+    expect(ownPath(p, 'vi', { ...MARKET, live: [], families: [] })).toBe(p)
+  })
+})
+
 describe('the /vi families: every page calls langAlternatesFor (route-tree guard)', () => {
   const files = ['c', 'help', 'schools'].flatMap((d) => pages(join(APP, d)))
   const rel = (f: string) => relative(APP, f)
@@ -133,7 +142,7 @@ describe('the /vi families: every page calls langAlternatesFor (route-tree guard
       return
     }
     // …and folderIndexing, every folder template's last step (folder-indexing.test.ts walks the whole tree for it).
-    expect(s, file).toMatch(/import \{ folderIndexing, langAlternatesFor \} from '@\/lib\/lang-alternates'/)
+    expect(s, file).toMatch(/import \{ folderIndexing, langAlternatesFor(?:, ownPath)? \} from '@\/lib\/lang-alternates'/)
     const calls = [...s.matchAll(/langAlternatesFor\(([^\n]*)\)/g)].map((m) => m[1])
     expect(calls, file).toHaveLength(1)
     expect(calls[0], file).toMatch(/,\s*(?:meta|METADATA)\.robots\b/)

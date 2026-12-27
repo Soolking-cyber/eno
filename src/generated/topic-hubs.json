@@ -69,6 +69,14 @@
    "money": "/motorbike-rental-ho-chi-minh-city",
    "pages": [
     {
+     "path": "/guides/dung-motorbikes-rental-ho-chi-minh-city",
+     "title": "Dung Motorbikes, Ho Chi Minh City: bikes, day and month prices, and one-way rentals"
+    },
+    {
+     "path": "/guides/himoto-motorbike-rental-hanoi",
+     "title": "HIMOTO motorbike rental in Hanoi: prices by the day and month, deposit and licences"
+    },
+    {
      "path": "/guides/international-driving-permit-vietnam",
      "title": "International driving permit in Vietnam: is yours valid?"
     },
@@ -104,6 +112,10 @@
    "money": "/car-rental-ho-chi-minh-city",
    "pages": [
     {
+     "path": "/guides/7-seat-car-rental-ho-chi-minh-city",
+     "title": "Renting a 7-seat car in Ho Chi Minh City: self-drive or with a driver"
+    },
+    {
      "path": "/guides/car-rental-with-driver-ho-chi-minh-city",
      "title": "Car rental in Ho Chi Minh City: self-drive or with a driver, and what each really takes"
     },
@@ -122,6 +134,14 @@
     {
      "path": "/guides/renting-a-car-in-vietnam-mistakes-to-avoid",
      "title": "Renting a car in Vietnam: the mistakes that cost renters money, and how to avoid them"
+    },
+    {
+     "path": "/guides/self-drive-car-rental-hanoi",
+     "title": "Self-drive car rental in Hanoi: what it costs, where to rent and the licence you need"
+    },
+    {
+     "path": "/guides/vietnam-used-car-market",
+     "title": "Vietnam's used car market: how big it is, how it is changing and what it means for buyers and sellers"
     },
     {
      "path": "/guides/xe-16-cho",
@@ -351,6 +371,10 @@
      "title": "Best schools to work for in Ho Chi Minh City: how teachers rate employers, and how to review yours"
     },
     {
+     "path": "/guides/international-primary-schools-in-vietnam",
+     "title": "International primary schools in Vietnam: types, 2026-2027 fees and what to check"
+    },
+    {
      "path": "/guides/international-schools-in-ho-chi-minh-city",
      "title": "International school fees in Ho Chi Minh City 2026-2027: curriculum, area and tuition"
     },
@@ -546,6 +570,10 @@
      "title": "Used iPhone prices in Vietnam: iPhone 11 to iPhone 17 Pro Max, by model and storage"
     },
     {
+     "path": "/guides/used-samsung-z-fold-7-price-in-vietnam",
+     "title": "Used Samsung Z Fold 7 in Vietnam: prices by grade, warranty and what to check"
+    },
+    {
      "path": "/guides/where-to-buy-a-cheap-phone-in-vietnam",
      "title": "Where to buy a cheap phone in Vietnam: prices, used phones with a warranty and the VoLTE check"
     },
@@ -629,8 +657,16 @@
      "title": "Apartments for rent in Ho Chi Minh City: shortlist by district and price"
     },
     {
+     "path": "/guides/apartments-for-rent-in-thao-dien-and-district-7",
+     "title": "Apartments for rent in Thao Dien and District 7: what they cost and where to look"
+    },
+    {
      "path": "/guides/best-apartment-rental-websites-ho-chi-minh-city",
      "title": "Websites to find an apartment in Ho Chi Minh City, side by side"
+    },
+    {
+     "path": "/guides/binh-tan-apartment-rents-ho-chi-minh-city",
+     "title": "Binh Tan apartment rent: the median, studios, larger flats and price per m²"
     },
     {
      "path": "/guides/binh-thanh-apartment-rents-ho-chi-minh-city",
@@ -681,8 +717,16 @@
      "title": "Electricity price per kWh in Vietnam: EVN's household tiers and what a landlord may bill you"
     },
     {
+     "path": "/guides/free-rental-listing-sites-vietnam",
+     "title": "Websites for posting an apartment for rent in Vietnam: what costs nothing, what costs money"
+    },
+    {
      "path": "/guides/furnished-apartments-for-rent-ho-chi-minh-city",
      "title": "Furnished or unfurnished apartments for rent in Ho Chi Minh City: what each budget and size gets you"
+    },
+    {
+     "path": "/guides/go-vap-apartment-rents-ho-chi-minh-city",
+     "title": "Go Vap apartment rent: median prices by size and per m²"
     },
     {
      "path": "/guides/ho-chi-minh-city-districts",
@@ -729,8 +773,16 @@
      "title": "Apartment rents in Nha Be District, Ho Chi Minh City: median, by size and per m²"
     },
     {
+     "path": "/guides/pet-friendly-apartment-ho-chi-minh-city",
+     "title": "Renting a pet-friendly apartment in Ho Chi Minh City on a mid-range budget"
+    },
+    {
      "path": "/guides/phu-nhuan-apartment-rents-ho-chi-minh-city",
      "title": "Apartment rent in Phu Nhuan, Ho Chi Minh City: median, studio to 2-bedroom and per m²"
+    },
+    {
+     "path": "/guides/rent-apartment-direct-from-owner-ho-chi-minh-city",
+     "title": "Websites for renting an apartment directly from the owner in Ho Chi Minh City, and how to check the owner"
     },
     {
      "path": "/guides/renting-an-apartment-in-hanoi",
@@ -773,6 +825,10 @@
      "title": "What is a studio apartment, how big is it, and what does one cost in Ho Chi Minh City?"
     },
     {
+     "path": "/guides/sunwah-pearl-apartments-for-rent",
+     "title": "Sunwah Pearl apartments for rent: rents by size, the three towers and what to check before you sign"
+    },
+    {
      "path": "/guides/tan-binh-apartment-rents-ho-chi-minh-city",
      "title": "Apartment rents in Tan Binh District, Ho Chi Minh City: what the eno.vn Rent Index shows"
     },
@@ -783,6 +839,10 @@
     {
      "path": "/guides/tap-water-tiers-ho-chi-minh-city",
      "title": "Water price per m³ in Ho Chi Minh City: SAWACO's 2026 tiers and what your landlord can bill"
+    },
+    {
+     "path": "/guides/thu-duc-apartment-rents-ho-chi-minh-city",
+     "title": "Thu Duc apartment rent: what studios to three-bedrooms cost, and where"
     },
     {
      "path": "/guides/vietnam-cities-compared",
@@ -953,7 +1013,15 @@
     },
     {
      "path": "/huong-dan/thue-xe-dien-vinfast-tphcm",
-     "title": "Thuê xe điện VinFast ở TP.HCM: chi phí thực tế, tiền cọc, sạc pin và bằng lái"
+     "title": "Thuê xe máy điện VinFast TP.HCM và ô tô điện VinFast: chi phí thực tế, tiền cọc, sạc pin và bằng lái"
+    },
+    {
+     "path": "/huong-dan/thue-xe-may-dung-motorbikes-sai-gon",
+     "title": "Dung Motorbikes, TP. Hồ Chí Minh: các loại xe, giá thuê theo ngày, theo tháng và thuê xe một chiều"
+    },
+    {
+     "path": "/huong-dan/thue-xe-may-himoto-ha-noi",
+     "title": "Thuê xe máy HIMOTO ở Hà Nội: giá theo ngày và tháng, tiền cọc và bằng lái"
     },
     {
      "path": "/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi",
@@ -979,6 +1047,10 @@
    "money": "/thue-xe-tu-lai-tphcm",
    "pages": [
     {
+     "path": "/huong-dan/thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban",
+     "title": "Thị trường ô tô cũ Việt Nam: quy mô, xu hướng thay đổi và ý nghĩa với người mua, người bán"
+    },
+    {
      "path": "/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap",
      "title": "Thuê ô tô ở Việt Nam: những sai lầm khiến người thuê tốn tiền và cách tránh"
     },
@@ -987,12 +1059,20 @@
      "title": "Thuê xe 16 chỗ hoặc 7 chỗ có tài xế: số người, giá và phần đã bao gồm"
     },
     {
+     "path": "/huong-dan/thue-xe-7-cho-tphcm",
+     "title": "Thuê xe 7 chỗ ở TP. Hồ Chí Minh: tự lái hay có tài xế"
+    },
+    {
      "path": "/huong-dan/thue-xe-co-tai-xe-quan-2-quan-7",
      "title": "Thuê xe có tài xế riêng tại Quận 2 và Quận 7: giá, ứng dụng và cách đặt xe"
     },
     {
      "path": "/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm",
      "title": "Thuê xe ô tô ở HCM: tự lái hay có tài xế, và mỗi cách cần những gì"
+    },
+    {
+     "path": "/huong-dan/thue-xe-tu-lai-ha-noi",
+     "title": "Thuê xe tự lái Hà Nội: chi phí, nơi thuê và bằng lái cần có"
     },
     {
      "path": "/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien",
@@ -1015,7 +1095,7 @@
    "pages": [
     {
      "path": "/huong-dan/dang-ho-so-giao-vien-tieng-anh-o-dau",
-     "title": "Giáo viên tiếng Anh ở Việt Nam đăng hồ sơ ở đâu để trường tìm đến mình?"
+     "title": "Giáo viên tiếng Anh ở Việt Nam đăng hồ sơ ở đâu để trường tìm thấy"
     },
     {
      "path": "/huong-dan/danh-gia-noi-lam-viec-giao-vien-tphcm",
@@ -1064,6 +1144,10 @@
     {
      "path": "/huong-dan/truong-quoc-te-tphcm",
      "title": "Học phí trường quốc tế TP.HCM 2026-2027: SSIS, ISHCMC, BIS Quận 2, BVIS theo chương trình và khu vực"
+    },
+    {
+     "path": "/huong-dan/truong-tieu-hoc-quoc-te",
+     "title": "Trường tiểu học quốc tế tại Việt Nam: các loại hình, học phí 2026-2027 và những điều cần kiểm tra"
     }
    ]
   },
@@ -1253,6 +1337,10 @@
      "title": "Remote tivi Sony thay thế: tìm đúng mã, so giá nơi bán và kiểm tra trước khi nhận"
     },
     {
+     "path": "/huong-dan/samsung-z-fold-7-cu",
+     "title": "Samsung Z Fold 7 cũ tại Việt Nam: giá theo tình trạng, bảo hành và những điều cần kiểm tra"
+    },
+    {
      "path": "/huong-dan/thay-man-hinh-macbook-quan-thu-duc",
      "title": "Thay màn hình MacBook ở quận Thủ Đức: nơi sửa, bảng giá theo đời máy và bảo hành"
     },
@@ -1340,6 +1428,10 @@
      "title": "Cho thuê căn hộ TP.HCM: chọn quận, lọc theo giá và hỏi căn còn trống"
     },
     {
+     "path": "/huong-dan/dang-tin-cho-thue-can-ho-mien-phi",
+     "title": "Trang web đăng tin cho thuê căn hộ ở Việt Nam: chỗ nào không mất phí, chỗ nào phải trả tiền"
+    },
+    {
      "path": "/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue",
      "title": "Giá điện mỗi kWh ở Việt Nam: bậc giá sinh hoạt của EVN và chủ nhà được thu bao nhiêu"
     },
@@ -1352,12 +1444,20 @@
      "title": "Giá thuê này có hợp lý cho căn hộ 1 phòng ngủ Quận 1 không? Giá chào thuê tháng 12 năm 2026 cho thấy gì"
     },
     {
+     "path": "/huong-dan/gia-thue-can-ho-binh-tan-tphcm",
+     "title": "Giá thuê căn hộ Bình Tân: trung vị, studio, căn lớn hơn và giá mỗi m²"
+    },
+    {
      "path": "/huong-dan/gia-thue-can-ho-binh-thanh-theo-dien-tich",
      "title": "Giá thuê căn hộ Bình Thạnh: từ studio đến 3 phòng ngủ và theo m², theo eno.vn Rent Index"
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-district-6-trung-vi",
-     "title": "Giá thuê căn hộ tại District 6, Ho Chi Minh City: trung vị, studio và giá thuê theo m²"
+     "title": "Giá thuê căn hộ Quận 6, TP. Hồ Chí Minh: trung vị, studio và giá thuê theo m²"
+    },
+    {
+     "path": "/huong-dan/gia-thue-can-ho-go-vap-tphcm",
+     "title": "Giá thuê căn hộ Gò Vấp: giá trung vị theo cỡ căn và theo m²"
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-nha-be-tphcm-theo-dien-tich",
@@ -1365,7 +1465,7 @@
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-phu-nhuan-tphcm",
-     "title": "Giá thuê căn hộ ở Phu Nhuan, Ho Chi Minh City: trung vị, từ studio đến 2 phòng ngủ và mỗi m²"
+     "title": "Giá thuê căn hộ tại Phú Nhuận, TP. Hồ Chí Minh: trung vị, từ studio đến 2 phòng ngủ và theo m²"
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-quan-10-tphcm",
@@ -1377,7 +1477,7 @@
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-quan-2-tphcm-trung-vi",
-     "title": "Giá thuê căn hộ Quận 2 TP.HCM: trung vị theo số phòng ngủ và theo m²"
+     "title": "Giá thuê căn hộ Quận 2, TP. Hồ Chí Minh: trung vị theo loại căn và theo m²"
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-quan-3-tphcm",
@@ -1393,7 +1493,11 @@
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-tan-phu-tphcm",
-     "title": "Giá thuê căn hộ tại Tan Phu District, Ho Chi Minh City: trung vị, studio và theo m²"
+     "title": "Giá thuê căn hộ quận Tân Phú, TP. Hồ Chí Minh: trung vị, studio và giá mỗi m²"
+    },
+    {
+     "path": "/huong-dan/gia-thue-can-ho-thu-duc",
+     "title": "Giá thuê căn hộ Thủ Đức: từ studio đến 3 phòng ngủ giá bao nhiêu, ở khu nào"
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-tp-ho-chi-minh-theo-quan",
@@ -1401,7 +1505,7 @@
     },
     {
      "path": "/huong-dan/gia-thue-nha-tphcm-theo-quan",
-     "title": "Giá thuê nhà ở TP.HCM: studio, căn hộ 1 và 2 phòng ngủ đang chào giá bao nhiêu ở từng quận"
+     "title": "Giá thuê nhà ở TP. Hồ Chí Minh: căn studio, 1 phòng ngủ hay 2 phòng ngủ giá bao nhiêu ở từng quận"
     },
     {
      "path": "/huong-dan/hop-dong-thue-la-gi-ben-cho-thue-ben-thue",
@@ -1410,6 +1514,10 @@
     {
      "path": "/huong-dan/hop-dong-thue-phong-tro",
      "title": "Hợp đồng thuê phòng trọ, thuê nhà ở Việt Nam: nội dung cần có và mẫu song ngữ"
+    },
+    {
+     "path": "/huong-dan/lua-dao-thue-nha-dat-coc-cach-phong-tranh",
+     "title": "Cách tránh tin cho thuê nhà giả và lừa đảo tiền cọc ở Việt Nam"
     },
     {
      "path": "/huong-dan/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam",
@@ -1432,6 +1540,10 @@
      "title": "Alpha Housing ở Hanoi: cho thuê gì, giá bao nhiêu và thuê thế nào"
     },
     {
+     "path": "/huong-dan/thue-can-ho-chinh-chu-tphcm",
+     "title": "Trang web thuê căn hộ trực tiếp từ chủ nhà ở TP. Hồ Chí Minh và cách kiểm tra chủ nhà"
+    },
+    {
      "path": "/huong-dan/thue-can-ho-da-nang-cvr-gia-thue-dieu-kien",
      "title": "Central Vietnam Realty (CVR): cho thuê gì ở Da Nang, giá bao nhiêu và cách liên hệ"
     },
@@ -1448,6 +1560,10 @@
      "title": "Thuê căn hộ ngắn hạn ở TP. Hồ Chí Minh 1–3 tháng mà không phải đặt cọc nhiều"
     },
     {
+     "path": "/huong-dan/thue-can-ho-nuoi-thu-cung-tphcm",
+     "title": "Thuê căn hộ cho nuôi thú cưng ở TP. Hồ Chí Minh với ngân sách tầm trung"
+    },
+    {
      "path": "/huong-dan/thue-can-ho-o-ha-noi",
      "title": "Người nước ngoài thuê căn hộ ở Hà Nội: khu vực, giá thuê và những điều cần kiểm tra"
     },
@@ -1460,8 +1576,16 @@
      "title": "Cho thuê căn hộ quận 8, Thành phố Hồ Chí Minh: tòa nhà, giá thuê và phường mới"
     },
     {
+     "path": "/huong-dan/thue-can-ho-sunwah-pearl-binh-thanh",
+     "title": "Thuê căn hộ Sunwah Pearl: giá theo diện tích, ba tòa tháp và những điều cần kiểm tra trước khi ký"
+    },
+    {
      "path": "/huong-dan/thue-can-ho-tay-ho",
      "title": "Thuê căn hộ ở Tây Hồ, Hà Nội: giá bao nhiêu, tìm ở khu nào và cần kiểm tra gì"
+    },
+    {
+     "path": "/huong-dan/thue-can-ho-thao-dien-quan-7-gia-thue",
+     "title": "Căn hộ cho thuê ở Thảo Điền và Quận 7: giá bao nhiêu, tìm ở đâu"
     },
     {
      "path": "/huong-dan/thue-can-ho-tphcm-housing-saigon",
@@ -1497,7 +1621,7 @@
     },
     {
      "path": "/huong-dan/trang-web-thue-nha-cho-nguoi-nuoc-ngoai",
-     "title": "Tìm nhà thuê và rao vặt ở Việt Nam bằng tiếng Anh, Hàn, Nhật hoặc Trung"
+     "title": "Tìm nhà thuê và tin rao vặt ở Việt Nam bằng tiếng Anh, Hàn, Nhật hoặc Trung"
     }
    ]
   },

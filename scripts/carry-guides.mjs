@@ -59,6 +59,12 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
 export const SUPERSEDED = new Set([
   'fafdc6c888f34fd3', // thue-can-ho-quan-8 (place names with their marks, the district's own page, 2026-12-26)
   'e0ba75d158ae8061', // thue-chung-cu-tphcm (a one-bedroom section, 2026-12-26)
+  'ff624b7a75deeb75', // free-rental-listing-sites-vietnam (eno.vn has 23 languages, not 11, 2026-12-27)
+  '972fc2d1526874f3', // rent-apartment-direct-from-owner-ho-chi-minh-city (the same, 2026-12-27)
+  'ce6f25364941d9a5', // dang-tin-cho-thue-can-ho-mien-phi (the same, 2026-12-27)
+  '3e2933c734334b10', // thue-can-ho-chinh-chu-tphcm (the same, 2026-12-27)
+  '857e711fda783ff5', // thue-xe-dien-vinfast-tphcm (28 corrections against its English page, 2026-12-27)
+  '94b971d1137814f6', // chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai (a link to Saigon Moving, 2026-12-27)
 ])
 /** The same value as src/lib/teach-guides/digest.ts (carry.test.ts) and Reach's digestOf (its test/content.test.ts). */
 export const digestOf = (doc) => createHash('sha256').update(JSON.stringify(doc)).digest('hex').slice(0, 16)

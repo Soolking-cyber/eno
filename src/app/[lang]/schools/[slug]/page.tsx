@@ -4,7 +4,7 @@ import { liveFolderOf } from '@/lib/lang-pinned'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageShare, withinResult } from '@/lib/site-identity'
-import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor, ownPath } from '@/lib/lang-alternates'
 import { SITE_NAME } from '@/lib/edition'
 import { formatInteger, moneyLocale } from '@/lib/vnd'
 import { BreadcrumbNav } from '@/components/schools/breadcrumb-nav'
@@ -92,9 +92,9 @@ async function baseMetadata({ params }: Props): Promise<Metadata> {
   }
   // ⛔ The canonical follows the variant (phase-1 /vi families, 2026-11-19 — src/lib/lang-alternates.ts): the Vietnamese
   // one says `/vi/schools/<slug>`, with reciprocal hreflang. Null on a noindex school (nothing of its own yet —
-  // `meta.robots`, the one this head emits) and on eno.forum: the plain canonical alone. The English card keeps og:url.
+  // `meta.robots`, the one this head emits): its own address alone. The English card keeps og:url.
   const twin = langAlternatesFor(path, lang, meta.robots)
-  return { ...meta, alternates: twin ?? { canonical: path } }
+  return { ...meta, alternates: twin ?? { canonical: ownPath(path, lang) } }
 }
 
 export default async function SchoolPageRoute({ params }: Props) {

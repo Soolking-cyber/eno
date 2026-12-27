@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SITE_ROBOTS } from '@/lib/site-robots'
-import { alternateSet, folderIndexed, folderPath, hasFolderTwin, liveFolderOf, viTwinPath, VI_PILOT, type ViPilot } from '@/lib/lang-pinned'
+import { alternateSet, folderIndexed, folderPath, hasFolderTwin, hasViTwin, liveFolderOf, viTwinPath, VI_PILOT, type ViPilot } from '@/lib/lang-pinned'
 
 /**
  * The reciprocal hreflang set every page with a `/vi` twin declares — one code for Vietnamese site-wide (`vi-VN`), plus one per
@@ -16,6 +16,16 @@ export function isNoindex(robots: Metadata['robots'] | undefined): boolean {
   if (!robots) return false
   if (typeof robots === 'string') return /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(robots)
   return robots.index === false
+}
+
+/**
+ * The address of THIS language's copy of a plain path: `/vi/…`, `/lo/…`, or the plain one. Also the whole canonical of a copy Google may not index:
+ * noindex beside a canonical to another page are two different requests (Google's canonical docs; Reach work items 143 and 144, 2026-12-27).
+ */
+export function ownPath(path: string, lang: string, lists: ViPilot = VI_PILOT): string {
+  const folder = liveFolderOf(lang, lists)
+  if (lang === 'vi') return hasViTwin(path, lists) ? viTwinPath(path) : path
+  return folder && hasFolderTwin(path, folder, lists) ? folderPath(folder, path) : path
 }
 
 /**
@@ -60,8 +70,7 @@ export function langAlternatesFor(
   // A live folder's render is canonical at its folder (it is one of the set when Google may index it; when not, folderIndexing
   // keeps this canonical and drops the set); a folder language without a copy of this path never renders it (the proxy 404s),
   // so the English fallback below is not reached for one.
-  const folder = liveFolderOf(lang, lists)
-  const canonical = lang === 'vi' ? at(viTwinPath(path)) : folder && hasFolderTwin(path, folder, lists) ? at(folderPath(folder, path)) : set.en
+  const canonical = at(ownPath(path, lang, lists))
   return { canonical, languages: set as HreflangSet }
 }
 

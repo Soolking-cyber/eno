@@ -4,7 +4,7 @@
   "description": "So sánh Batdongsan, Nhà Tốt, Muaban, nhóm Facebook và eno.vn cho chủ nhà: phí đăng tin, thời gian hiển thị, tin tiếng Anh, thuế và quy định 12 giờ.",
   "h1": "Trang web đăng tin cho thuê căn hộ ở Việt Nam: chỗ nào không mất phí, chỗ nào phải trả tiền",
   "eyebrow": "Chủ nhà",
-  "intro": "Ở Việt Nam, chủ nhà có thể đăng tin cho thuê mà không mất phí trong các nhóm Facebook về nhà ở và trên eno.vn. Nhà Tốt (Chợ Tốt) cho mỗi cá nhân một tin bất động sản miễn phí mỗi 365 ngày, còn Batdongsan.com.vn thu phí mọi tin đăng. eno.vn là đơn vị xuất bản hướng dẫn này và cũng là một trong các trang được nêu ở đây. eno.vn có 11 ngôn ngữ. Muaban.net cho biết chương trình đăng tin miễn phí đang được điều chỉnh từ ngày 2 tháng 11 năm 2026.",
+  "intro": "Ở Việt Nam, chủ nhà có thể đăng tin cho thuê mà không mất phí trong các nhóm Facebook về nhà ở và trên eno.vn. Nhà Tốt (Chợ Tốt) cho mỗi cá nhân một tin bất động sản miễn phí mỗi 365 ngày, còn Batdongsan.com.vn thu phí mọi tin đăng. eno.vn là đơn vị xuất bản hướng dẫn này và cũng là một trong các trang được nêu ở đây. eno.vn có 23 ngôn ngữ. Muaban.net cho biết chương trình đăng tin miễn phí đang được điều chỉnh từ ngày 2 tháng 11 năm 2026.",
   "keyPoints": [
     "**Nhà Tốt (Chợ Tốt)** cho mỗi cá nhân 1 tin bất động sản miễn phí mỗi 365 ngày, theo [trung tâm trợ giúp của Chợ Tốt](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/), xem ngày 21 tháng 12 năm 2026. Các tin cho thuê tiếp theo phải trả phí và hiển thị 15 hoặc 30 ngày.",
     "**Batdongsan.com.vn** cho biết mọi tin đăng trên trang đều phải trả phí. Tin thường hiển thị 10, 15 hoặc 30 ngày, theo [trung tâm trợ giúp của trang](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang), xem ngày 21 tháng 12 năm 2026.",
@@ -66,7 +66,7 @@
             ],
             [
               "[eno.vn](/post) (đơn vị xuất bản hướng dẫn này)",
-              "Đăng tin không mất phí. Trang có 11 ngôn ngữ",
+              "Đăng tin không mất phí. Trang có 23 ngôn ngữ",
               "Không mất gì để đăng tin",
               "Không ghi trên trang đăng tin",
               "Tin cho thuê hầu hết ở TP. Hồ Chí Minh, một ít ở Hà Nội và Đà Nẵng"
@@ -164,7 +164,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Để tiếp cận người thuê nước ngoài, hãy viết tin bằng tiếng Anh và đăng ở nơi người nước ngoài hay tìm. Đó là các nhóm Facebook về nhà ở bằng tiếng Anh dành cho người nước ngoài, và các trang hiển thị tin bằng nhiều ngôn ngữ. eno.vn có 11 ngôn ngữ."
+          "text": "Để tiếp cận người thuê nước ngoài, hãy viết tin bằng tiếng Anh và đăng ở nơi người nước ngoài hay tìm. Đó là các nhóm Facebook về nhà ở bằng tiếng Anh dành cho người nước ngoài, và các trang hiển thị tin bằng nhiều ngôn ngữ. eno.vn có 23 ngôn ngữ."
         },
         {
           "type": "p",
@@ -230,7 +230,7 @@
           "items": [
             "**Người thuê Việt Nam, một căn mỗi năm:** tin miễn phí trên Nhà Tốt đủ cho một tin trong 365 ngày.",
             "**Nhiều tin, hoặc muốn tin nổi bật có trả phí:** Batdongsan.com.vn và Nhà Tốt bán thời gian hiển thị dài hơn và các gói cao hơn. So sánh giá ở màn hình thanh toán.",
-            "**Người thuê nước ngoài:** đăng trong các nhóm Facebook về nhà ở bằng tiếng Anh ở khu vực của bạn và trên eno.vn, trang có 11 ngôn ngữ.",
+            "**Người thuê nước ngoài:** đăng trong các nhóm Facebook về nhà ở bằng tiếng Anh ở khu vực của bạn và trên eno.vn, trang có 23 ngôn ngữ.",
             "**Căn nhà ngoài TP. Hồ Chí Minh:** tin cho thuê trên eno.vn hầu hết ở TP. Hồ Chí Minh, nên chủ nhà ở thành phố khác có thể tiếp cận nhiều người thuê hơn trên các trang toàn quốc hoặc trong nhóm địa phương."
           ]
         }
@@ -266,7 +266,7 @@
     },
     {
       "q": "Tôi có căn hộ ở Sài Gòn và muốn cho người nước ngoài thuê. Nên đăng tin tiếng Anh ở đâu?",
-      "a": "Bạn có thể đăng tin tiếng Anh không mất phí trên eno.vn và trong các nhóm Facebook về nhà ở bằng tiếng Anh dành cho người nước ngoài. eno.vn là đơn vị xuất bản hướng dẫn này và có 11 ngôn ngữ. Batdongsan.com.vn và Nhà Tốt là các trang bất động sản tiếng Việt, thu phí sau phần miễn phí (nếu có). Nhiều chủ nhà đăng cùng một căn trên hai hoặc ba trang, với giá, diện tích và ảnh giống nhau ở mọi nơi."
+      "a": "Bạn có thể đăng tin tiếng Anh không mất phí trên eno.vn và trong các nhóm Facebook về nhà ở bằng tiếng Anh dành cho người nước ngoài. eno.vn là đơn vị xuất bản hướng dẫn này và có 23 ngôn ngữ. Batdongsan.com.vn và Nhà Tốt là các trang bất động sản tiếng Việt, thu phí sau phần miễn phí (nếu có). Nhiều chủ nhà đăng cùng một căn trên hai hoặc ba trang, với giá, diện tích và ảnh giống nhau ở mọi nơi."
     },
     {
       "q": "Chủ nhà ở Việt Nam có phải nộp thuế cho thuê nhà năm 2026 không?",
