@@ -1,0 +1,5 @@
+[
+ {"path":"/api/v1/openapi.json","status":200,"headers":{"cache-control":"public, max-age=3600","content-type":"application/json;charset=utf-8"}},
+ {"path":"/openapi.json","status":200,"headers":{"cache-control":"public, max-age=0, s-maxage=86400, stale-while-revalidate=604800","content-type":"application/json;charset=utf-8"}},
+ {"path":"/api/v1/sandbox/openapi.json","status":200,"headers":{"cache-control":"public, max-age=3600","content-type":"application/json;charset=utf-8","x-sandbox":"true"}}
+]

@@ -8,8 +8,10 @@ import { ROOT } from './env'
 import { parse, resolveModule } from './source'
 
 const GEO = 'rust/crates/eno-geo/src'
+const PAGES = 'rust/crates/eno-pages/src/routes'
+const AGENTS = 'rust/crates/eno-agents/src/routes'
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
-const PORTED: Record<string, { route: string; rust: string }> = {
+const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
   '/api/geo': { route: 'api/geo', rust: `${GEO}/units.rs` },
   '/api/geo/boundaries': { route: 'api/geo/boundaries', rust: `${GEO}/boundaries.rs` },
@@ -19,6 +21,20 @@ const PORTED: Record<string, { route: string; rust: string }> = {
   '/api/geocode/suggest': { route: 'api/geocode/suggest', rust: `${GEO}/suggest.rs` },
   '/api/geocode/search': { route: 'api/geocode/search', rust: `${GEO}/search.rs` },
   '/api/reverse-geocode': { route: 'api/reverse-geocode', rust: `${GEO}/reverse.rs` },
+  // Documents. What they say is in a file of rust/contract, which --check compares with the code, so `only` names the files
+  // that decide headers and logic; what those import is not counted.
+  '/robots.txt': { route: 'robots.txt', rust: `${PAGES}/robots_txt.rs`, only: [] },
+  '/ads.txt': { route: 'ads.txt', rust: `${PAGES}/ads_txt.rs`, only: [] },
+  '/app-ads.txt': { route: 'app-ads.txt', rust: `${PAGES}/app_ads_txt.rs`, only: [] },
+  '/openapi.json': { route: 'openapi.json', rust: `${PAGES}/openapi_json.rs`, only: [] },
+  '/api/v1/openapi.json': { route: 'api/v1/openapi.json', rust: 'rust/crates/eno-partner/src/routes/v1_openapi_json.rs', only: [] },
+  '/schemamap.xml': { route: 'schemamap.xml', rust: `${PAGES}/schemamap_xml.rs`, only: [] },
+  '/app': { route: 'app', rust: `${PAGES}/app.rs`, only: ['src/lib/app-store-links.ts', 'src/lib/i18n/langs.ts'] },
+  '/auth.md': { route: 'md/auth', rust: `${AGENTS}/md_auth.rs`, only: [] },
+  '/md/auth': { route: 'md/auth', rust: `${AGENTS}/md_auth.rs`, only: [] },
+  '/pricing.md': { route: 'md/pricing', rust: `${AGENTS}/md_pricing.rs`, only: [] },
+  '/md/pricing': { route: 'md/pricing', rust: `${AGENTS}/md_pricing.rs`, only: [] },
+  '/api/native/promo-slides': { route: 'api/native/promo-slides', rust: 'rust/crates/eno-account/src/routes/native_promo_slides.rs', only: [] },
 }
 /** Rust's own, not Next's. */
 const NEW = new Set(['/api/rs/healthz'])
@@ -43,15 +59,15 @@ function imported(file: ts.SourceFile): string[] {
   })
 }
 
-function filesOf(route: string): Record<string, string> {
+function filesOf(route: string, only?: string[]): Record<string, string> {
   const found = new Map<string, string>()
-  const open = [join(ROOT, 'src/app', route, 'route.ts')]
+  const open = [join(ROOT, 'src/app', route, 'route.ts'), ...(only ?? []).map((file) => join(ROOT, file))]
   for (let file = open.pop(); file; file = open.pop()) {
     const name = relative(ROOT, file)
     if (found.has(name) || LEFT_OUT.some((r) => r.test(name))) continue
     const source = parse(file)
     found.set(name, fingerprint(source))
-    if (!NOT_FOLLOWED.has(name)) open.push(...imported(source))
+    if (!only && !NOT_FOLLOWED.has(name)) open.push(...imported(source))
   }
   return Object.fromEntries([...found].sort(([a], [b]) => (a < b ? -1 : 1)))
 }
@@ -67,7 +83,7 @@ export function sources(): Sources {
   const paths = rustPaths()
   const missing = paths.filter((p) => !PORTED[p] && !NEW.has(p))
   if (missing.length) throw new Error(`scripts/contract/lib/sources.ts: PORTED does not say which files answer ${missing.join(', ')}`)
-  return Object.fromEntries(paths.filter((p) => PORTED[p]).map((p) => [p, { rust: PORTED[p].rust, files: filesOf(PORTED[p].route) }]))
+  return Object.fromEntries(paths.filter((p) => PORTED[p]).map((p) => [p, { rust: PORTED[p].rust, files: filesOf(PORTED[p].route, PORTED[p].only) }]))
 }
 
 /** One line for each file that differs, with every Rust file that has to follow it. */

@@ -17,7 +17,8 @@
     bash infra/vn-node/rs/eno-route.sh off health
     bash infra/vn-node/rs/eno-route.sh all-off        # at any time, also during a deploy; works without Python, routes.toml, the secret or a running Rust server
 
-Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names.
+Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names. Outside `/api/`,
+`/.well-known/` and `/feeds/` a group may name only the single files that `eno-route-map.py` lists (`FILES`).
 
 **When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next, a write ends as an error and is never sent
 twice. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
@@ -63,9 +64,13 @@ What a group needs in `/opt/eno/secrets/eno-rs.env` besides the two lines below;
 
 | Groups | Line |
 |---|---|
-| `canary`, `geo`, `fx` | none |
+| `canary`, `geo`, `fx`, `robots`, `ads`, `openapi`, `schemamap`, `app-link`, `auth-md`, `pricing-md`, `promo-slides` | none |
 | `geo-boundaries`, `geo-ward-areas`, `geo-boundary`, `geocode-search`, `reverse-geocode` | `ENO_RS_DATABASE_URL=postgres://eno_rust:…@<the database container>:5432/<database>` (`scripts/db-gate/role.mjs`) |
 | `geocode-suggest` | the same, and `PHOTON_URL=…` if Next has one (else `http://eno-photon:2322`, as Next) |
+
+The document groups answer for `https://eno.vn` and the default store address. If the build of Next was given another
+`NEXT_PUBLIC_APP_URL` or a `NEXT_PUBLIC_ANDROID_APP_URL`, the settings file needs the same line. The `openapi` group has no setting:
+its documents name the addresses they were exported with.
 
 `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has: absent there, absent here. Nothing refuses if they differ.
 

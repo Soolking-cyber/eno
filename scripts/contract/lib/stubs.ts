@@ -28,7 +28,8 @@ const SOURCES: Record<string, string> = {
     export const getCurrentProfile = async () => (${S}.profileId ? { id: ${S}.profileId } : null)`,
   'lib/ratelimit.ts': `
     export const rateLimit = async (_n: string, _k: string, limit: number) =>
-      ({ success: !${S}.limited, remaining: 0, limit, resetSec: ${S}.resetSec, windowSec: 60 })`,
+      ({ success: !${S}.limited, remaining: 0, limit, resetSec: ${S}.resetSec, windowSec: 60 })
+    export const kv = new Proxy({}, { get: (_t, name) => { throw new Error('the export must not use kv.' + String(name)) } }) as any`,
   'lib/log.ts': 'export const logError = () => {}; export const logWarn = () => {}',
 }
 
@@ -42,6 +43,7 @@ const PRIVATE: Record<string, string[]> = {
   'lib/handle-format.ts': ['RESERVED'],
   'lib/ios-hide-visa-api.ts': ['ALLOWED_METHODS'],
   'lib/client-ip.ts': ['OFF_EDGE_BUCKET'],
+  'app/app/route.ts': ['COPY'],
   'lib/geo-suggest.ts': ['VN'],
   'app/api/geo/route.ts': ['CACHE'],
   'app/api/geo/boundary/route.ts': ['MISS_TTL_DAYS'],

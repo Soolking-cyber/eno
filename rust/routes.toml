@@ -109,3 +109,77 @@ on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/reverse-geocode"]
 probe = "/api/reverse-geocode?lat=10.7769&lng=106.7009"
+
+# Documents that are files of their own in Next: no database, no outside service, and the same answer for everybody but `/app`.
+# `/auth.md` and `/pricing.md` are the public spellings of `/md/auth` and `/md/pricing`.
+[[group]]
+name = "robots"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/robots.txt"]
+probe = "/robots.txt"
+probe_has = 'Sitemap: https://eno\.vn/sitemap\.xml'
+
+[[group]]
+name = "ads"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/ads.txt", "/app-ads.txt"]
+probe = "/ads.txt"
+probe_has = 'pub-8024177228787683, DIRECT'
+
+[[group]]
+name = "openapi"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/openapi.json", "/api/v1/openapi.json"]
+probe = "/openapi.json"
+probe_has = '"openapi":"3\.'
+
+[[group]]
+name = "schemamap"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/schemamap.xml"]
+probe = "/schemamap.xml"
+probe_has = '<loc>https://eno\.vn/schema-feed\.jsonl</loc>'
+
+[[group]]
+name = "app-link"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/app"]
+probe = "/app"
+probe_has = 'href="https://apps\.apple\.com/'
+
+[[group]]
+name = "auth-md"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/auth.md", "/md/auth"]
+probe = "/auth.md"
+probe_has = 'auth\.md'
+
+[[group]]
+name = "pricing-md"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/pricing.md", "/md/pricing"]
+probe = "/pricing.md"
+probe_has = 'content-type: text/markdown'
+
+[[group]]
+name = "promo-slides"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/native/promo-slides"]
+probe = "/api/native/promo-slides"
+probe_has = '"slides":\[\{'

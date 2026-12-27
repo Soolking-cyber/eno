@@ -18,6 +18,9 @@ use crate::{
     rules::{Asked, ProxyMatcher, Rule, fill, header, pattern},
 };
 
+/// The routes outside `/api` that are rewritten to and that this service has: `/auth.md` and `/pricing.md`.
+const DOCUMENTS: [&str; 2] = ["/md/auth", "/md/pricing"];
+
 /// What differs between servers. Both values must be the ones the Next container has.
 #[derive(Debug, Default)]
 pub struct Settings {
@@ -163,10 +166,12 @@ impl Guard {
         }
         for rewrite in &self.rewrites {
             if rewrite.rule.matches(&asked).is_some() {
-                // Every document Rust may serve is rewritten to one fixed `/api` address. The rest lead to pages and
-                // their Markdown, or build a new query, which is Next's work.
+                // A document Rust may serve is rewritten to one fixed address, under `/api` or one of [`DOCUMENTS`]. The rest
+                // lead to pages and their Markdown, or build a new query, which is Next's work.
                 let to = &rewrite.destination;
-                return if to.starts_with("/api/") && !to.contains([':', '?']) {
+                return if (to.starts_with("/api/") || DOCUMENTS.contains(&to.as_str()))
+                    && !to.contains([':', '?'])
+                {
                     Decision::Allow {
                         target: format!("{to}{search}"),
                         headers: extra,

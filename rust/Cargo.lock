@@ -404,6 +404,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "eno-account"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-base",
+ "eno-guard",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower",
+]
+
+[[package]]
+name = "eno-agents"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-base",
+ "eno-guard",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower",
+]
+
+[[package]]
+name = "eno-base"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "js-compat",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "eno-db"
 version = "0.0.0"
 dependencies = [
@@ -469,13 +507,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "eno-listings"
+version = "0.0.0"
+
+[[package]]
+name = "eno-pages"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-base",
+ "eno-guard",
+ "eno-listings",
+ "eno-partner",
+ "js-compat",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "eno-partner"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-guard",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower",
+]
+
+[[package]]
 name = "eno-server"
 version = "0.0.0"
 dependencies = [
  "axum",
+ "eno-account",
+ "eno-agents",
  "eno-db",
  "eno-geo",
  "eno-guard",
+ "eno-pages",
+ "eno-partner",
  "serde",
  "serde_json",
  "tokio",

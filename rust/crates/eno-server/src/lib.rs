@@ -91,11 +91,33 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
     })
 }
 
+/// Pages and documents that are files of their own in Next: no database and no outside service.
+fn documents_of_next() -> Router {
+    use eno_account::routes::native_promo_slides;
+    use eno_agents::routes::{md_auth, md_pricing};
+    use eno_pages::routes::{ads_txt, app, app_ads_txt, openapi_json, robots_txt, schemamap_xml};
+    use eno_partner::routes::v1_openapi_json;
+
+    Router::new()
+        .merge(robots_txt::routes())
+        .merge(ads_txt::routes())
+        .merge(app_ads_txt::routes())
+        .merge(openapi_json::routes())
+        .merge(v1_openapi_json::routes())
+        .merge(schemamap_xml::routes())
+        .merge(app::routes())
+        .merge(md_auth::routes())
+        .merge(md_pricing::routes())
+        .merge(native_promo_slides::routes())
+}
+
 /// Every route a visitor can reach is behind the guard. `/healthz` and `/readyz` are not: only this machine asks them.
 ///
 /// Without a database only the routes that need none are there, so that no address can be sent here that would only fail.
 pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String> {
-    let mut ported = documents::routes()?.merge(eno_geo::open_routes(&pilot.geo)?);
+    let mut ported = documents::routes()?
+        .merge(documents_of_next())
+        .merge(eno_geo::open_routes(&pilot.geo)?);
     if let Some(db) = &db {
         ported = ported.merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google));
     }

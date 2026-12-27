@@ -1,0 +1,17 @@
+{
+ "/ads.txt": {
+  "status": 200,
+  "headers": {"cache-control":"public, max-age=86400","content-type":"text/plain; charset=utf-8"},
+  "body": "google.com, pub-8024177228787683, DIRECT, f08c47fec0942fa0\n"
+ },
+ "/app-ads.txt": {
+  "status": 200,
+  "headers": {"cache-control":"public, max-age=86400","content-type":"text/plain; charset=utf-8"},
+  "body": "google.com, pub-8024177228787683, DIRECT, f08c47fec0942fa0\n"
+ },
+ "/schemamap.xml": {
+  "status": 200,
+  "headers": {"cache-control":"public, s-maxage=3600, stale-while-revalidate=600","content-type":"application/xml; charset=utf-8"},
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:sf=\"http://schema.org/schemas/schemafeed/0.1\">\n  <url>\n    <loc>https://eno.vn/schema-feed.jsonl</loc>\n    <sf:contentType>structuredData/schema.org</sf:contentType>\n  </url>\n</urlset>\n"
+ }
+}

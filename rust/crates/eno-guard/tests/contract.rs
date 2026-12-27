@@ -98,7 +98,8 @@ fn plain(headers: &HeaderMap) -> BTreeMap<String, String> {
 fn is_next_own(case: &Case) -> bool {
     let target = case.decision.target.as_deref().unwrap_or_default();
     match case.decision.action.as_str() {
-        "rewrite" => !target.starts_with("/api/"),
+        // The two Markdown documents that are Rust's too.
+        "rewrite" => !target.starts_with("/api/") && !["/md/auth", "/md/pricing"].contains(&target),
         // A page asked of a host that has none: `cdn.eno.vn/` goes to the apex. By its target, as `/api/%2e%2e/x` is a page.
         "redirect" => {
             case.decision.by == "proxy"

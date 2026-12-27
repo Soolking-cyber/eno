@@ -1460,6 +1460,11 @@ class Routes(unittest.TestCase):
                 result = self.tool("list", routes=good.replace(old, new))
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("routes.toml: ", result.stderr)
+        # A single file outside those roots is taken by its whole address only.
+        self.assertEqual(self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", "/robots.txt",')).returncode, 0)
+        for other in ('"/robots.txt.bak",', '"/app/x",', '"/md/home",'):
+            with self.subTest(other):
+                self.assertEqual(self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", ' + other)).returncode, 1)
         # Next's own routes beside a pattern.
         beside = good.replace('"/api/demo/{id}/x"', '"/api/geocode/{what}"')
         self.assertIn("/api/geocode/search", self.tool("list", routes=beside).stderr)

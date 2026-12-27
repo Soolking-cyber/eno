@@ -1,0 +1,9 @@
+[package]
+name = "eno-listings"
+description = "Listings and what is made of them"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -21,6 +21,8 @@ READS = {"GET", "HEAD"}
 METHODS = READS | {"POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
 # The guard (rust/crates/eno-guard) answers for these; everything else is a page or a file of Next's.
 ROOTS = ("/api/", "/.well-known/", "/feeds/")
+# And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
+FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing".split())
 SEGMENT = r"[A-Za-z0-9_~-][A-Za-z0-9._~-]*"
 KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_has"}
 
@@ -63,7 +65,7 @@ def check(group):
     if not paths:
         raise Refused(f"{name}: no paths")
     for path in paths:
-        fine = path.startswith(ROOTS) and all(
+        fine = (path.startswith(ROOTS) or path in FILES) and all(
             re.fullmatch(SEGMENT, s) or re.fullmatch(r"\{[a-z_]+\}", s) or (i == 0 and s == ".well-known") for i, s in enumerate(segments(path))
         )
         if not fine:

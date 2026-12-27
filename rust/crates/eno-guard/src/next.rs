@@ -17,8 +17,6 @@ use flate2::{Compression, write::GzEncoder};
 const VARY: &str =
     "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
 const VARY_COMPRESSED: &str = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding";
-/// Below this a compressed answer saves nothing.
-const WORTH_COMPRESSING: u64 = 1024;
 /// More than this is compressed on a thread of its own, so that it does not hold up other requests.
 const LONG: usize = 64 * 1024;
 
@@ -136,6 +134,12 @@ where
     exports().get(handler).done()
 }
 
+/// What Next answers when a handler throws: nothing but the status. The cause belongs in the log.
+#[must_use]
+pub fn bare_500() -> Response {
+    StatusCode::INTERNAL_SERVER_ERROR.into_response()
+}
+
 /// Around the routes that were route handlers of Next's.
 pub fn as_next_sends<S: Clone + Send + Sync + 'static>(routes: Router<S>) -> Router<S> {
     routes.layer(from_fn(finish))
@@ -145,18 +149,38 @@ async fn finish(request: Request, next: Next) -> Response {
     let gzip = request.method() != Method::HEAD && accepts_gzip(request.headers());
     let mut response = next.run(request).await;
     let text = is_text(response.headers());
-    let vary = if text { VARY_COMPRESSED } else { VARY };
     let headers = response.headers_mut();
-    headers.insert(header::VARY, HeaderValue::from_static(vary));
+    let vary = vary_of(headers, text);
+    headers.insert(header::VARY, vary);
     let size = response.body().size_hint().exact().unwrap_or(0);
     if gzip
         && text
-        && size >= WORTH_COMPRESSING
+        // As Next: every text that has a body, however short.
+        && size > 0
         && !response.headers().contains_key(header::CONTENT_ENCODING)
     {
         return compressed(response).await;
     }
     response
+}
+
+/// One line, as Next writes it: its own list, then what the handler named, then `Accept-Encoding` for an answer that could be
+/// compressed. Each name once.
+fn vary_of(headers: &HeaderMap, text: bool) -> HeaderValue {
+    let base = if text { VARY_COMPRESSED } else { VARY };
+    let own = headers.get_all(header::VARY).iter();
+    let own = own.filter_map(|value| value.to_str().ok());
+    let mut names: Vec<&str> = VARY.split(", ").collect();
+    for name in own.flat_map(|value| value.split(',')).map(str::trim) {
+        let known = names.iter().any(|known| known.eq_ignore_ascii_case(name));
+        if !name.is_empty() && !known && !(text && name.eq_ignore_ascii_case("accept-encoding")) {
+            names.push(name);
+        }
+    }
+    if text {
+        names.push("Accept-Encoding");
+    }
+    HeaderValue::try_from(names.join(", ")).unwrap_or(HeaderValue::from_static(base))
 }
 
 /// Not by `*`: nobody who understands gzip leaves it out of the list.
@@ -297,5 +321,22 @@ mod tests {
         ] {
             assert_eq!(probed(route).await, (405, allow.to_owned()));
         }
+    }
+
+    #[tokio::test]
+    async fn a_route_adds_to_vary_and_repeats_nothing() {
+        let own = async || {
+            let mut answer = "text".into_response();
+            for value in ["Accept, RSC", "Origin", "accept-encoding"] {
+                let value = HeaderValue::from_static(value);
+                answer.headers_mut().append(header::VARY, value);
+            }
+            answer
+        };
+        let routes = as_next_sends(Router::new().route("/x", only_get(own)));
+        let request = Request::builder().uri("/x").body(Body::empty()).unwrap();
+        let answer = routes.oneshot(request).await.unwrap();
+        let vary: Vec<_> = answer.headers().get_all(header::VARY).iter().collect();
+        assert_eq!(vary, [&format!("{VARY}, Accept, Origin, Accept-Encoding")]);
     }
 }

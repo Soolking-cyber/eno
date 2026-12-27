@@ -1,0 +1,25 @@
+[package]
+name = "eno-pages"
+description = "Sitemaps, feeds, files for search engines"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false }
+eno-base = { path = "../eno-base" }
+eno-guard = { path = "../eno-guard" }
+eno-listings = { path = "../eno-listings" }
+eno-partner = { path = "../eno-partner" }
+js-compat = { path = "../js-compat" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+tracing = "0.1.45"
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["macros", "rt"] }
+tower = { version = "0.5.3", features = ["util"] }

@@ -19,6 +19,7 @@ const { hasPageList, limitDrift, namedInRust, takePageLists } = await import('./
 const { documents, geoData } = await import('./lib/geo')
 const { geoCases } = await import('./lib/geo-cases')
 const { sourceDrift, sources } = await import('./lib/sources')
+const { tables } = await import('./lib/tables')
 type Private = import('./lib/stubs').WithPrivate
 const priv = async <T>(m: Promise<T>) => (await m as T & Private)
 
@@ -227,6 +228,7 @@ const files: Record<string, unknown> = {
   'documents.json': await documents(),
   'geo.json': await geoData(),
   'geo-cases.json': await geoCases(),
+  ...await tables(),
   'sources.json': sources(),
 }
 

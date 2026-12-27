@@ -73,7 +73,7 @@ async fn what_is_not_served_here_is_an_uncached_empty_404() {
         "/api/anything",
         "/",
         "/c/rentals",
-        "/robots.txt",
+        "/sitemap.xml",
         "/api/%2e%2e/healthz",
     ] {
         let answer = get(path, Some(SECRET)).await;
@@ -115,6 +115,7 @@ fn ported() -> Vec<&'static str> {
     include_str!("../../../routes.toml")
         .lines()
         .filter_map(|line| line.strip_prefix("paths = [\"")?.strip_suffix("\"]"))
+        .flat_map(|list| list.split("\", \""))
         .filter(|path| *path != "/api/rs/healthz")
         .collect()
 }
@@ -125,11 +126,17 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
         .lines()
         .filter_map(|line| line.strip_prefix("probe = \"")?.strip_suffix('"'))
         .collect();
-    assert_eq!(probes.len(), ported().len() + 1);
+    let groups = include_str!("../../../routes.toml")
+        .lines()
+        .filter(|line| *line == "[[group]]")
+        .count();
+    assert_eq!(probes.len(), groups);
     let app = everything();
     for path in probes {
         let answer = ask(app.clone(), "GET", path).await;
         assert_ne!(answer.status(), StatusCode::NOT_FOUND, "{path}");
+    }
+    for path in ported() {
         let answer = ask(app.clone(), "PROBE", path).await;
         assert_eq!(answer.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
         assert!(answer.headers().contains_key("allow"), "{path}");
@@ -141,7 +148,23 @@ async fn a_route_that_lacks_what_it_needs_is_not_here() {
     let bare = || app(guard(), ours(), None).unwrap();
     for path in ported() {
         let answer = ask(bare(), "PROBE", path).await;
-        let free = ["/api/geo", "/api/fx", "/.well-known/openai-apps-challenge"];
+        let free = [
+            "/api/geo",
+            "/api/fx",
+            "/.well-known/openai-apps-challenge",
+            "/robots.txt",
+            "/ads.txt",
+            "/app-ads.txt",
+            "/openapi.json",
+            "/api/v1/openapi.json",
+            "/schemamap.xml",
+            "/app",
+            "/auth.md",
+            "/md/auth",
+            "/pricing.md",
+            "/md/pricing",
+            "/api/native/promo-slides",
+        ];
         let expected = if free.contains(&path) { 405 } else { 404 };
         assert_eq!(answer.status(), expected, "{path}");
     }

@@ -15,6 +15,10 @@ What a server answering for eno.vn must do, taken from the TypeScript app. Both 
 | `sources.json` | a fingerprint, without comments, of each ported route file and the library files it runs. When one changes, `--check` names the Rust file that must follow; then export again | export |
 | `geo-cases.json` | made-up requests, outside answers and rows in; the answer, calls and stored row of the TypeScript handlers out. `rust/crates/eno-geo/tests/cases.rs` replays them | export |
 | `documents.json` | answers that depend on nothing in the request, as the route gives them | export |
+| `robots-txt.json`, `pricing-md.json`, `auth-md.json` | the answers of `/robots.txt`, `/pricing.md` and `/auth.md`, with the site's (and the MCP server's) address left open | export |
+| `openapi.json` | the partner API's OpenAPI document, `SPEC` of `src/app/api/v1/openapi.json/route.ts`; served without the line breaks | export |
+| `promo-slides.json`, `app-page.json` | the slides of the apps' home banner; the words of the page at `/app` in each language | export |
+| `fixed-answers.json` | the answers of `/ads.txt`, `/app-ads.txt` and `/schemamap.xml`, which a Rust test holds its own to | export |
 | `cases/`, `upstream/`, `fixtures/` | runner cases, recorded outside answers, table rows | by hand |
 
     bun scripts/contract/export.ts             # write; run it when the check below fails, then review the diff
