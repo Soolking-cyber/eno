@@ -455,7 +455,7 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
   // deprecation policy, both shared by the two editions like /developers.
   // `langUrlEntries`: of these, only /help has a `/vi` twin (a phase-1 family); the rest stay one entry each.
   // 'advertising-policy' JOINED 2026-11-25 with the page (both editions, beside /prohibited).
-  for (const p of ['about', 'safety', 'help', 'guide', 'trust', 'terms', 'privacy', 'regulations', 'returns', 'prohibited', 'advertising-policy', 'brands', 'developers', 'developers/mcp', 'developers/cli', 'developers/versioning', 'contact', 'partners', 'legal/ranking']) {
+  for (const p of ['about', 'safety', 'help', 'guide', 'trust', 'terms', 'privacy', 'regulations', 'returns', 'account-deletion', 'prohibited', 'advertising-policy', 'brands', 'developers', 'developers/mcp', 'developers/cli', 'developers/versioning', 'contact', 'partners', 'legal/ranking']) {
     urls.push(...langUrlEntries(hostUrl, `/${p}`))
   }
   // "How we make guides" (2026-12-21) and its `/vi` twin, a phase-1 family pair: marketplace only, as the guides it explains.
