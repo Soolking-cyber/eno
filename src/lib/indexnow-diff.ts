@@ -172,6 +172,7 @@ export function guardTrip(d: Pick<Diff, 'removed' | 'prevCount' | 'currCount'> &
       ? `removed ${counted} URLs (more than ${GUARD_MAX_REMOVALS})`
       : `removed ${d.removed.length} URLs, ${counted} with a page's languages as one (more than ${GUARD_MAX_REMOVALS})`
   }
+  // ⛔ Every address counts here, languages too: this is what catches a lost translation read, which leaves every plain page standing.
   if (d.prevCount > 0 && d.currCount < d.prevCount * (1 - GUARD_MAX_DROP)) {
     return `URL count fell from ${d.prevCount} to ${d.currCount} (more than ${GUARD_MAX_DROP * 100}%)`
   }

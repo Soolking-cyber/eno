@@ -1,7 +1,7 @@
 import { db } from '@/lib/db'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
-import { folderIndexed, folderPath } from '@/lib/lang-pinned'
-import { listingAlternates, servesListingLangs } from '@/lib/listing-langs'
+import { folderIndexed, folderPath, type ViPilot } from '@/lib/lang-pinned'
+import { listingAlternates, servesListingLangs, type SavedLang } from '@/lib/listing-langs'
 import { listingFolderLangs } from '@/lib/listing-langs-server'
 import { LISTINGS_PER_SITEMAP, siteOrigin, sitemapViLists, submittedListingWhere } from '@/lib/sitemap'
 
@@ -13,6 +13,9 @@ async function submittedSlice(k: number) {
   // affiliate exclusion (src/lib/sitemap.ts) — the edition scope is inside the helper.
   return db.listing.findMany({ where: await submittedListingWhere(), select: LISTING_WORDS, orderBy: { id: 'asc' }, skip: k * LISTINGS_PER_SITEMAP, take: LISTINGS_PER_SITEMAP })
 }
+
+/** The saved languages the alternates ask about: Google's folders, and English for a listing written in Vietnamese. None where no folder is served. */
+const servedLangs = (lists: ViPilot): SavedLang[] => (lists.rowFamilies?.length ? ['en', ...(lists.folders ?? []).filter((l) => folderIndexed(l, lists))] : [])
 
 /**
  * THE `<url>` ENTRIES OF THE k-TH LISTING SLICE, OUT OF ITS ROUTE FILE (2026-11-18) so /sitemap.xml can
@@ -26,7 +29,7 @@ export async function listingSitemapEntries(k: number): Promise<string[]> {
   const rows = await submittedSlice(k)
   const host = siteOrigin()
   const lists = sitemapViLists()
-  const langs = await listingFolderLangs(rows.filter((l) => l.listingType !== TEACHER_LISTING_TYPE), (lists.folders ?? []).filter((l) => folderIndexed(l, lists)))
+  const langs = await listingFolderLangs(rows.filter((l) => l.listingType !== TEACHER_LISTING_TYPE), servedLangs(lists))
   return rows.flatMap((l) => {
     const lastmod = `<lastmod>${l.updatedAt.toISOString()}</lastmod>`
     const set = l.listingType === TEACHER_LISTING_TYPE ? null : listingAlternates(l.id, l, langs.get(l.id) ?? [], host, lists)
@@ -41,5 +44,5 @@ export async function bingListingEntries(): Promise<string[]> {
   if (!hidden.length) return []
   const rows = (await submittedSlice(0)).filter((l) => l.listingType !== TEACHER_LISTING_TYPE && servesListingLangs(l.id, lists))
   const langs = await listingFolderLangs(rows, hidden)
-  return rows.flatMap((l) => (langs.get(l.id) ?? []).map((f) => `  <url><loc>${siteOrigin()}${folderPath(f, `/listings/${l.id}`)}</loc><lastmod>${l.updatedAt.toISOString()}</lastmod></url>\n`))
+  return rows.flatMap((l) => (langs.get(l.id) ?? []).flatMap((f) => (f === 'en' ? [] : [f])).map((f) => `  <url><loc>${siteOrigin()}${folderPath(f, `/listings/${l.id}`)}</loc><lastmod>${l.updatedAt.toISOString()}</lastmod></url>\n`))
 }

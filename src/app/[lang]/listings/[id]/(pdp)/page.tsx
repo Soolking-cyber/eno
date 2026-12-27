@@ -30,7 +30,7 @@ import { formatMoneyFull, dropPercent, rateCompactAbove, formatInteger } from '@
 import { serializeListing, safeParse } from '@/lib/serialize'
 import { notFound } from 'next/navigation'
 import { logError } from '@/lib/log'
-import { hasListingViTwin, listingAlternates, servesListingLangs } from '@/lib/listing-langs'
+import { hasListingViTwin, listingAlternates, servesListingLangs, viDescription, writtenInVietnamese } from '@/lib/listing-langs'
 import { listingFolderLangs, listingFolderTexts, readableFolders, readAgainWithinADay } from '@/lib/listing-langs-server'
 import { folderIndexing, isNoindex } from '@/lib/lang-alternates'
 import type { Metadata } from 'next'
@@ -237,26 +237,32 @@ const keptOutOfSearch = cache(async (listing: NonNullable<Awaited<ReturnType<typ
 /**
  * THE LANGUAGES OF ONE LISTING PAGE (src/lib/listing-langs.ts), once per render for the head and the body: the alternate set (null for a
  * page kept out of search, a teacher's, a sold one or one language) and `own`, this render's address and words when `lang` is one the
- * listing is written or saved in — null when the page falls back to the plain URL.
+ * listing is written or saved in — null when the page falls back to the plain URL. `english`: the plain page's description when the
+ * listing is written in Vietnamese and its page reads English (listing-content.tsx), so the search result reads as the page does.
  */
 const listingLangs = cache(async (listing: NonNullable<Awaited<ReturnType<typeof getListing>>>, lang: string | undefined, hostUrl: string) => {
-  const none = { languages: null, own: null, incomplete: false }
+  const none = { languages: null, own: null, english: null, incomplete: false }
   if (!servesListingLangs(listing.id) || listing.listingType === TEACHER_LISTING_TYPE || !listing.verified || listing.status !== 'active' || await keptOutOfSearch(listing)) return none
   // A failed read is no reason to fail the page: it is the listing at its plain address, read again within a day (`incomplete`).
-  const folders = await listingFolderLangs([listing], VI_PILOT.folders ?? []).then((m) => m.get(listing.id) ?? [], (e) => { logError(e, { op: 'pdp.listingLangs' }); return null })
+  const folders = await listingFolderLangs([listing], ['en', ...(VI_PILOT.folders ?? [])]).then((m) => m.get(listing.id) ?? [], (e) => { logError(e, { op: 'pdp.listingLangs' }); return null })
   if (!folders) return { ...none, incomplete: true }
   // A language still to come (the nightly translation): every render of this listing is read again within a day, so its languages name each other.
-  const incomplete = readableFolders(listing, VI_PILOT.folders ?? []).some((l) => !folders.includes(l))
+  const incomplete = readableFolders(listing, VI_PILOT.folders ?? []).some((l) => !folders.includes(l)) || (writtenInVietnamese(listing) && !folders.includes('en'))
   const languages = listingAlternates(listing.id, listing, folders, hostUrl)
   const path = `/listings/${listing.id}`
-  if (lang === 'vi') return { languages, incomplete, own: hasListingViTwin(listing) ? { url: `${hostUrl}${viTwinPath(path)}`, title: null, description: listing.descriptionVi ?? '' } : null }
+  if (lang === 'vi') return { languages, incomplete, english: null, own: hasListingViTwin(listing, folders) ? { url: `${hostUrl}${viTwinPath(path)}`, title: null, description: viDescription(listing) } : null }
   const folder = liveFolderOf(lang ?? 'en')
-  if (!folder || !folders.includes(folder)) return { languages, incomplete, own: null }
+  if (!folder) {
+    if (!writtenInVietnamese(listing) || !folders.includes('en')) return { languages, incomplete, own: null, english: null }
+    const texts = await listingFolderTexts(listing, [listing.description], 'en').catch((e) => { logError(e, { op: 'pdp.listingTexts' }); return null })
+    return texts ? { languages, incomplete, own: null, english: texts[listing.description]?.en ?? null } : { ...none, incomplete: true }
+  }
+  if (!folders.includes(folder)) return { languages, incomplete, own: null, english: null }
   const texts = await listingFolderTexts(listing, [listing.title, listing.description], folder).catch((e) => { logError(e, { op: 'pdp.listingTexts' }); return null })
   if (!texts) return { ...none, incomplete: true }
   const title = texts[listing.title]?.[folder]
   const description = texts[listing.description]?.[folder]
-  return { languages, incomplete, own: title && description ? { url: `${hostUrl}${folderPath(folder, path)}`, title, description } : null }
+  return { languages, incomplete, english: null, own: title && description ? { url: `${hostUrl}${folderPath(folder, path)}`, title, description } : null }
 })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -312,7 +318,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? (await cachedTranslations([listing.title], { langs: [vi ? 'vi' : 'en'] }).catch(() => ({} as Record<string, Record<string, string>>)))[listing.title]
     : undefined
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
-  const { languages, own } = await listingLangs(listing, lang, hostUrl)
+  const { languages, own, english } = await listingLangs(listing, lang, hostUrl)
   const folder = liveFolderOf(lang ?? 'en')
   const titleFor = own?.title ?? (vi ? viTitle(listing.title, listing.titleVi, titleI18n) : titleI18n?.en || listing.title)
   if (listing.status === 'sold') {
@@ -362,7 +368,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Flattened: a rich body's headings and bullets must not reach the meta tag as literal ** and - (plainSnippet).
   // A render at an address of its own language describes the listing in it (listingLangs): that address is offered to searches in the
   // language, and its result must not read English.
-  const bodyDesc = own ? plainSnippet(own.description) : plainSnippet(listing.description)
+  // The share card keeps the seller's own words, as its title does (`shareTitle` below).
+  const cardDesc = own ? plainSnippet(own.description) : plainSnippet(listing.description)
+  const bodyDesc = english ? plainSnippet(english) : cardDesc
   const facts = [priceLabel, listing.category.name].filter(Boolean).join(', ')
   // SITE_NAME, not "eno.vn": this page renders on eno.forum too (CS-3 claim 8).
   const fallbackDesc = `${displayTitle}${facts ? ` — ${facts}` : ''}${listing.location ? ` in ${listing.location}` : ''} on ${SITE_NAME}`
@@ -384,12 +392,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // description, and the kilometres are what a buyer compares).
   const km = listing.category.slug === 'vehicles' && listing.listingType === 'sell' && listing.mileageKm ? `${formatInteger(listing.mileageKm, vi ? 'vi' : 'en')} km` : ''
   const lead = [titlePrice, km].filter(Boolean).join(' · ')
-  const desc = bodyDesc && titlePrice
-    ? clipDescription(`${lead} · ${fillDescription(bodyDesc, [place && `${place}.`, siteLine], { max: 155 - lead.length - 3 })}`)
-    : bodyDesc
-    ? fillDescription(bodyDesc, [[titlePrice, place].filter(Boolean).join(', ') && `${[titlePrice, place].filter(Boolean).join(', ')}.`, siteLine])
+  const describe = (body: string) => body && titlePrice
+    ? clipDescription(`${lead} · ${fillDescription(body, [place && `${place}.`, siteLine], { max: 155 - lead.length - 3 })}`)
+    : body
+    ? fillDescription(body, [[titlePrice, place].filter(Boolean).join(', ') && `${[titlePrice, place].filter(Boolean).join(', ')}.`, siteLine])
     // The composed fallback is English on both variants (above), so its closing line is too.
     : fillDescription(fallbackDesc, [POSTING_IS_FREE && 'Free classifieds for expats and locals in Vietnam.'])
+  const desc = describe(bodyDesc)
   // The fallback already carries the price — only prefix it onto a real body.
   // ⛔ THE ENGLISH SHARE CARD KEEPS THE SOURCE TITLE (2026-11-26): a link-preview scraper (Facebook, Zalo) sends no Accept-Language
   // and gets the English variant, so an English machine translation here would be the preview a Vietnamese seller's own friends
@@ -399,7 +408,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The card's price matches its title's (review: dots in og:title, commas in og:description on vi). The
   // composed fallback sentence is English, so it keeps the English price with it.
   // ⛔ The card leads with the price, so its body is filled WITHOUT it (review, 2026-11-20: the price twice, two formats on vi).
-  const ogDesc = titlePrice && bodyDesc ? `${titlePrice} · ${fillDescription(bodyDesc, [place && `${place}.`, siteLine], { max: 157 - titlePrice.length })}` : desc
+  const ogDesc = titlePrice && cardDesc ? `${titlePrice} · ${fillDescription(cardDesc, [place && `${place}.`, siteLine], { max: 157 - titlePrice.length })}` : describe(cardDesc)
 
   /**
    * ⛔ A TEACHER PROFILE'S <title> AND ROBOTS COME FROM ITS PROFILE ROW (SEO plan P1 items 14 and 15, owner 2026-10-20) —
@@ -717,7 +726,7 @@ export default async function ListingPage({ params }: Props) {
   const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000
   // A language folder's page (`/ko/…`) embeds its own language too, so the listing's words are in the HTML a crawler reads.
   const folder = liveFolderOf(lang ?? 'en')
-  const { own, incomplete } = await listingLangs(rawListing, lang, process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn')
+  const { own, english, incomplete } = await listingLangs(rawListing, lang, process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn')
   if (incomplete) await readAgainWithinADay()
   const [pageI18n, folderI18n, brand, ownerEnforcement, reviewsPreview, moreFromSeller, convoCount90, priceBand, partnerListingCount, modelSlug, areaRent, brandCategory] = await Promise.all([
     // English and Vietnamese only (PAGE_EMBED_LANGS, owner 2026-11-25): a machine-translated reader's text comes from the client path.
@@ -1033,7 +1042,7 @@ export default async function ListingPage({ params }: Props) {
         id: listing.id,
         url: ldUrl,
         title: entityTitle,
-        description: own ? own.description : displayDesc,
+        description: own ? own.description : english ?? displayDesc,
         images: listing.images,
         price: listing.price,
         currency: currencyCode(listing.currency),

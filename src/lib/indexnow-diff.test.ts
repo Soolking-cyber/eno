@@ -124,6 +124,8 @@ describe('the guard and a page\'s other languages', () => {
     const next = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [U(`/listings/x${i}`), '']))
     expect(guardedRemovals(removed, next)).toBe(0)
     expect(guardedRemovals(removed)).toBe(60)
+    // Every listing's languages gone at once is still caught, by the drop.
+    expect(guardTrip({ removed, next, prevCount: 120, currCount: 60 })).toMatch(/fell from 120 to 60/)
     expect(guardedRemovals([U('/ko/c/a')], { [U('/c/a')]: '' })).toBe(1)
   })
 

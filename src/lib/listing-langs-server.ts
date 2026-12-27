@@ -5,6 +5,8 @@ import { db } from '@/lib/db'
 import { inEveryLanguage, UI_ONLY_LANGS } from '@/lib/i18n/langs'
 import type { FolderLang } from '@/lib/lang-pinned'
 import { listingFoldersTag } from '@/lib/listing-folders-tag'
+import { titleShownTranslatedInEnglish } from '@/lib/detect-lang'
+import type { SavedLang } from '@/lib/listing-langs'
 import { cachedTranslations, writtenByMachine } from '@/lib/translate'
 
 export type ListingWords = { id: string; title: string; description: string | null; createdAt: Date; sellerId: string }
@@ -17,14 +19,15 @@ const CHUNK = 2_000
  * ⛔ MAY A LISTING BE READ IN THIS LANGUAGE FROM SAVED ROWS — what its page prints (listing-content.tsx useLocalizedSource): in the
  * twelve interface-only languages only a new listing's CHECKED rows are shown (translate.ts writtenByMachine), in the others any row.
  */
-const mayRead = (l: Pick<ListingWords, 'createdAt' | 'sellerId'>, lang: FolderLang) => !UI_ONLY_LANGS.has(lang) || inEveryLanguage(l.createdAt.getTime(), l.sellerId)
+const mayRead = (l: Pick<ListingWords, 'createdAt' | 'sellerId'>, lang: SavedLang) => !UI_ONLY_LANGS.has(lang) || inEveryLanguage(l.createdAt.getTime(), l.sellerId)
 
 /** The folders a listing can be read in once its words are saved. */
 export const readableFolders = (l: Pick<ListingWords, 'createdAt' | 'sellerId'>, langs: readonly FolderLang[]): FolderLang[] => langs.filter((lang) => mayRead(l, lang))
 
-/** Which of `langs` each listing's title AND description are both saved in. Reads keys only, never the texts: a sitemap asks for thousands. */
-export async function listingFolderLangs(listings: readonly ListingWords[], langs: readonly FolderLang[]): Promise<Map<string, FolderLang[]>> {
-  const out = new Map<string, FolderLang[]>()
+/** Which of `langs` each listing's title AND description are both saved in. Reads keys only, never the texts: a sitemap asks for
+ * thousands. `en` needs no title row where the English page shows the title as written. */
+export async function listingFolderLangs(listings: readonly ListingWords[], langs: readonly SavedLang[]): Promise<Map<string, SavedLang[]>> {
+  const out = new Map<string, SavedLang[]>()
   if (!langs.length || !listings.length) return out
   const keys = listings.map((l) => ({ l, title: hash(l.title), body: l.description?.trim() ? hash(l.description) : null }))
   const hashes = [...new Set(keys.flatMap((k) => (k.body ? [k.title, k.body] : [])))]
@@ -34,13 +37,13 @@ export async function listingFolderLangs(listings: readonly ListingWords[], lang
     for (const r of rows) if (!UI_ONLY_LANGS.has(r.target as FolderLang) || !writtenByMachine(r.id)) have.add(`${r.target} ${r.hash}`)
   }
   for (const { l, title, body } of keys) {
-    out.set(l.id, body ? langs.filter((lang) => mayRead(l, lang) && have.has(`${lang} ${title}`) && have.has(`${lang} ${body}`)) : [])
+    out.set(l.id, body ? langs.filter((lang) => mayRead(l, lang) && (have.has(`${lang} ${title}`) || (lang === 'en' && !titleShownTranslatedInEnglish(l.title, null))) && have.has(`${lang} ${body}`)) : [])
   }
   return out
 }
 
 /** The listing's saved texts in a folder's language, as `{ [source]: { [lang]: text } }` — what the page embeds; {} where it may not be read. */
-export async function listingFolderTexts(l: ListingWords, texts: string[], lang: FolderLang): Promise<Record<string, Record<string, string>>> {
+export async function listingFolderTexts(l: ListingWords, texts: string[], lang: SavedLang): Promise<Record<string, Record<string, string>>> {
   return mayRead(l, lang) ? cachedTranslations(texts, { langs: [lang], checked: UI_ONLY_LANGS.has(lang) }) : {}
 }
 
