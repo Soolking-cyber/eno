@@ -119,5 +119,9 @@ Then:
 **A run that was killed.** Between nginx's switch and its own record `eno-rs-deploy.sh` can be killed, and then they name different slots.
 The next deploy or rollback refuses and prints the command that mends it. A lost SSH connection does not stop a run in between.
 
+The database login the first time: `db-login/run.sh` on the server (`--look` only reads). It makes a random password, creates the login with
+exactly the rights in `grants.toml`, writes the address into the settings file and prints no password. It refuses during a deploy, and when the
+settings file has an address already. The service takes the login with its next start: `eno-rs-deploy.sh --expect=<active commit> --again`.
+
 The database login: `bun scripts/db-gate/role.mjs --check`, `--apply` or `--undo`. It asks for the owner's login and the new password
 without showing them, or reads them from files with mode 600 (`--owner-file`, `--password-file`). Before `--undo`: `all-off`, and stop both containers.

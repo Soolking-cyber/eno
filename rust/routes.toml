@@ -46,7 +46,7 @@ probe_has = '"provinces":\[\{'
 [[group]]
 name = "geo-boundaries"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/geo/boundaries"]
 probe = "/api/geo/boundaries?province=H%E1%BB%93%20Ch%C3%AD%20Minh"
@@ -55,7 +55,7 @@ probe_has = 'x-boundary-count: [1-9]'
 [[group]]
 name = "geo-ward-areas"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/geo/ward-areas"]
 probe = "/api/geo/ward-areas?w=H%E1%BB%93%20Ch%C3%AD%20Minh%7CB%E1%BA%BFn%20Th%C3%A0nh"
