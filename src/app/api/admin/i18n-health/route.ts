@@ -15,8 +15,9 @@ export const dynamic = 'force-dynamic'
 //     uncached string, ~30 chars billed) proving the lazy path works in THIS env.
 // Sister endpoint to /api/admin/ai-health. The daily self-heal cron
 // (/api/cron/warm-translations) keeps coverage at 100%; if a language shows a gap
-// here for more than a day, the provider env (AZURE_TRANSLATOR_* /
-// GOOGLE_TRANSLATE_API_KEY without referer restriction) is the first suspect.
+// here for more than a day, the provider env (AZURE_TRANSLATOR_KEY,
+// ANTHROPIC_API_KEY, GEMINI_CREDENTIALS) is the first suspect. ⚠️ The probe asks THIS process. Visitors' POST /api/translate is
+// answered by the Rust service (rust/routes.toml), which has settings of its own: test that one through the public address.
 //
 // ⚠️ WS6 MIGRATION — THE AUTH PREAMBLE ONLY, which is all this route had. `auth: 'admin'` is the
 // same getAdmin() and answers a non-admin with `{"error":"Forbidden"}` 403, capital F. A GET has no
@@ -51,10 +52,8 @@ export const GET = route({ auth: 'admin' }, async ({ req }) => {
     coverage[lang] = { have, total: UI_STRINGS.length, pct: Math.round((have / UI_STRINGS.length) * 1000) / 10 }
   }
 
-  /* ⚠️ AZURE ONLY since 2026-09-19 — the Google Translation key was removed from the runtime
-     (owner: "we use azure only from now on"), so asking about it here would report a provider that
-     no longer exists and mask a genuinely unconfigured deployment. */
-  const providerConfigured = !!process.env.AZURE_TRANSLATOR_KEY
+  // Any of translate.ts's paid providers: Azure, Claude, Gemini on Vertex.
+  const providerConfigured = ['AZURE_TRANSLATOR_KEY', 'ANTHROPIC_API_KEY', 'GEMINI_CREDENTIALS'].some((name) => !!process.env[name])
   const base = { strings: UI_STRINGS.length, providerConfigured, coverage }
 
   if (new URL(req.url).searchParams.get('probe') !== '1') return base
