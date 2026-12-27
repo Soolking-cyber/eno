@@ -65,7 +65,7 @@ export async function hasHevcTrack(f: Blob): Promise<boolean> {
 export const TRANSCODE_WAIT_MS: Record<VideoUploadKind, number> = { listing: 330_000, teacher_intro: 720_000 }
 
 const BUSY_RETRY_MS = 30_000
-const BUSY_TRIES = 8
+const BUSY_TRIES = { listing: 8, teacher_intro: 20 } // 4 and 10 minutes: each longer than its own kind of encode may run
 
 export type VideoUploadOptions = {
   /** True when the source is HEVC, which fails CLOSED — see the transcode note below. */
@@ -177,9 +177,8 @@ async function upload(file: File, opts: VideoUploadOptions, kind: VideoUploadKin
     body: JSON.stringify({ path, hevc: opts.hevc === true, kind }),
   })
   let xc = await submit()
-  // 503 = every encode slot is taken right now. Four minutes of asking, longer than a listing's encode may run (210 s), and few
-  // enough tries for the route's 30 an hour.
-  for (let i = 0; i < BUSY_TRIES && xc.status === 503; i++) {
+  // 503 = every encode slot of this kind is taken right now. Few enough tries for the route's 60 an hour.
+  for (let i = 0; i < BUSY_TRIES[kind] && xc.status === 503; i++) {
     await new Promise((r) => setTimeout(r, BUSY_RETRY_MS))
     xc = await submit()
   }

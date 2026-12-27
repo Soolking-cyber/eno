@@ -52,18 +52,20 @@ export const maxDuration = 300 // Vercel Pro ceiling, from the Vercel days — n
 // isCanonicalVideoUrl: a minted name is all it asks), and the sign route mints a raw upload's name
 // the same way, so a client that skips this route keeps a raw clip of any length today. A caller
 // naming 'teacher_intro' gains only a longer encode of the same ≤50 MB file — under this route's
-// strict 30/h, on four threads at nice 10 (TRANSCODE_PLAN).
+// strict 60/h, on four threads at nice 10 (TRANSCODE_PLAN).
 
 type JobState =
   | { state: 'running'; startedAt: number; token?: string }
   | { state: 'done'; url: string; fallback?: boolean }
   | { state: 'failed'; reason?: 'too_long' }
 
-// ⛔ AT MOST FOUR ENCODES AT ONCE ON THIS SERVER, TWO OF THEM ONE ACCOUNT'S (2026-12-27): each takes several cores the pages are
+// ⛔ AT MOST THREE LISTING CLIPS (TWO OF ONE ACCOUNT) AND TWO INTRO VIDEOS AT ONCE ON THIS SERVER (2026-12-27): each takes several cores the pages are
 // served from. NOT the slot queue the header warns about: nothing waits here and nothing is written. A full server answers 503
 // `retry` BEFORE the job is claimed, so no "busy" can stick to an upload, and the client asks again. The slot is held until the
 // encode ends (after()), whatever its outcome.
-const slots = createSharedSlots(4, 2)
+const slots = createSharedSlots(3, 2)
+/** Intro videos wait for each other only: one may take nine minutes, longer than a seller's upload keeps asking. */
+const introSlots = createSharedSlots(2, 1)
 
 const jobKey = (path: string) => `xc:${path}`
 // > the encode wall + a download/upload margin; a crashed job frees in ≤6 min (a listing's clip) or 11.5 min (an intro
@@ -160,7 +162,7 @@ export const POST = route(
     // threads). Video is optional on a listing and the wizard already tolerates a transcode
     // failure, so failing closed costs an optional attachment during a limiter outage rather than
     // an unbounded compute bill.
-    rateLimit: { bucket: 'upload-video-transcode', limit: 30, window: '1 h', strict: true },
+    rateLimit: { bucket: 'upload-video-transcode', limit: 60, window: '1 h', strict: true },
   },
   async ({ req, userId }) => {
     try {
@@ -195,7 +197,7 @@ export const POST = route(
       const before = await kv.get<string | JobState>(jobKey(path)).catch(() => null)
       const standing = typeof before === 'string' ? (JSON.parse(before) as JobState) : before
       if (standing && (standing.state !== 'failed' || standing.reason)) return respond(standing)
-      const release = slots.take(userId)
+      const release = (kind === 'teacher_intro' ? introSlots : slots).take(userId)
       if (!release) return NextResponse.json({ error: 'retry' }, { status: 503 })
       let handedOver = false // to after(), which then owns the release
       try {

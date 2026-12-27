@@ -58,6 +58,10 @@ describe('sb.eno.vn storage reads', () => {
     expect(pick(uri)).toBe('/')
   })
 
+  it('a changed-address link is not written to the error log', () => {
+    expect(SB).toMatch(/location = \/auth-email-change \{\s+internal;[^}]*error_log \S+ crit;/)
+  })
+
   it('a sign-in code goes to the app, its preflight and the changed-address link to the gateway, and nothing else is answered', () => {
     for (const uri of ['/auth/v1/verify', '/auth/v1/verify/', '/AUTH/V1/VERIFY', '//auth//v1/verify']) expect(pick(uri)).toContain('verify')
     const body = LOCS.find((l) => l.src.includes('verify'))!.body

@@ -115,7 +115,7 @@ describe('uploadListingVideo — kinds', () => {
   it('an intro video refused for too many tries (429) or asked to try again (503) is video_busy; a listing\'s clip keeps "video"', async () => {
     for (const status of [429, 503]) {
       h.transcode = { status, body: { error: status === 429 ? 'rate_limited' : 'retry' } }
-      expect(await settle(uploadListingVideo(clip(), { kind: 'teacher_intro' }), 245_000)).toEqual({ error: 'video_busy' }) // a 503 is asked eight times more, 30 s apart
+      expect(await settle(uploadListingVideo(clip(), { kind: 'teacher_intro' }), 605_000)).toEqual({ error: 'video_busy' }) // a 503 is asked for ten minutes, a clip's for four
       expect(await settle(uploadListingVideo(clip()), 245_000)).toEqual({ error: 'video' })
     }
   })

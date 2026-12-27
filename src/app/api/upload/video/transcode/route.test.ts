@@ -197,6 +197,14 @@ describe('POST /api/upload/video/transcode: encodes at once', () => {
     await runAfter()
   })
 
+  it('⛔ intro videos never take a listing clip\'s slot', async () => {
+    expect((await post({ path: nth(1), kind: 'teacher_intro' })).status).toBe(202)
+    expect((await post({ path: nth(2), kind: 'teacher_intro' })).status).toBe(503)
+    expect((await post({ path: nth(3) })).status).toBe(202)
+    expect((await post({ path: nth(4) })).status).toBe(202)
+    await runAfter()
+  })
+
   it('a slot comes back from every other way out: a finished job, a failed encode, a refused claim, a dead store', async () => {
     for (let i = 0; i < 5; i++) {
       h.store.clear()
