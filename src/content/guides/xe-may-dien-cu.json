@@ -1,0 +1,650 @@
+{
+  "slug": "xe-may-dien-cu",
+  "title": "Xe máy điện cũ tại Việt Nam: giá, pin và giấy tờ",
+  "description": "Giá rao xe máy điện cũ VinFast, Yadea, Dat Bike theo mẫu và đời xe, chi phí thay pin, cách nhận biết xe thuê pin, quy định về biển số và sang tên.",
+  "h1": "Xe máy điện cũ tại Việt Nam: giá bán, cách kiểm tra pin và giấy tờ cần có",
+  "eyebrow": "Mua xe cũ",
+  "intro": "Một chiếc xe máy điện cũ tại Việt Nam còn khoảng 45–60% giá mới sau hai đến ba năm, theo đơn vị thu mua thumuaxemaycu.com vào tháng 9 năm 2026. Xe nằm ở mức nào trong khoảng đó là do pin quyết định. Trước khi trả tiền, hãy hỏi rõ pin đã mua hay đang thuê, chạy thử để đo quãng đường và chắc chắn rằng người đứng tên trên giấy đăng ký xe sẽ làm thủ tục thu hồi đăng ký cũ.",
+  "keyPoints": [
+    "Ngày 26 tháng 12 năm 2026, giá rao xe cũ trung bình trên [Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44) là {{vnd:17300000}} với VinFast Evo200 và {{vnd:18500000}} với Feliz S.",
+    "Phần lớn tiêu đề tin rao chúng tôi đọc không nói pin thuộc về ai. **Hãy hỏi trước khi đến xem xe**: pin thuê là của VinFast, không phải của người bán.",
+    "Thay một bộ ắc quy chì 60V-20Ah tốn khoảng {{vnd:2500000}}, còn bộ pin Dat Bike có giá {{vnd:13000000-18000000}}, theo [Osakar](https://osakar.com.vn/tin-tuc/pin-xe-dien/) và [trang giá ắc quy chì](https://osakar.com.vn/tin-tuc/gia-ac-quy-xe-may-dien/) của hãng, cả hai cập nhật lần cuối vào tháng 11 năm 2026.",
+    "Xe được thiết kế để chạy nhanh hơn 50 km/h là xe mô tô theo luật, dù động cơ nhỏ. Xe phải có biển số và người lái phải có giấy phép lái xe.",
+    "Người bán phải giữ lại biển số và giấy đăng ký xe, rồi làm thủ tục thu hồi trong vòng 30 ngày kể từ ngày lập giấy bán xe, theo [Vietnam Lawyer Magazine](https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html) vào tháng 10 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "used-electric-scooter-prices",
+      "title": "Xe máy điện cũ tại Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn xe VinFast cũ được rao ở mức {{vnd:8000000-32000000}}, tùy mẫu xe. Các con số dưới đây là mức trung bình hoặc khoảng giá phổ biến mà người bán đưa ra, không phải giá chốt, nên hãy xem đó là điểm khởi đầu để trả giá."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao xe cũ theo mẫu, theo Chợ Tốt Xe, tính đến ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Mẫu xe",
+            "Giá rao xe cũ",
+            "Trang nguồn"
+          ],
+          "rows": [
+            [
+              "VinFast Motio",
+              "{{vnd:8160000-8840000}}",
+              "[Chợ Tốt Xe, VinFast](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44)"
+            ],
+            [
+              "VinFast Klara S",
+              "{{vnd:11140000-12060000}}",
+              "[Chợ Tốt Xe, VinFast](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44)"
+            ],
+            [
+              "VinFast Evo200",
+              "Trung bình {{vnd:17300000}}",
+              "[Chợ Tốt Xe, VinFast](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44)"
+            ],
+            [
+              "VinFast Feliz S",
+              "Trung bình {{vnd:18500000}}",
+              "[Chợ Tốt Xe, VinFast](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44)"
+            ],
+            [
+              "VinFast Vento S",
+              "{{vnd:29570000-32030000}}",
+              "[Chợ Tốt Xe, VinFast](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44)"
+            ],
+            [
+              "Yadea S3 Pro",
+              "Trung bình {{vnd:13000000}}",
+              "[Chợ Tốt Xe, Yadea](https://xe.chotot.com/mua-ban-xe-may-yadea-sdmb45)"
+            ],
+            [
+              "Yadea Oris",
+              "Trung bình {{vnd:14000000}}",
+              "[Chợ Tốt Xe, Yadea](https://xe.chotot.com/mua-ban-xe-may-yadea-sdmb45)"
+            ],
+            [
+              "Dat Bike Quantum S3",
+              "Trung bình {{vnd:29800000}}",
+              "[Chợ Tốt Xe, Dat Bike](https://xe.chotot.com/mua-ban-xe-may-datbike-sdmb54)"
+            ],
+            [
+              "Dat Bike Quantum S1",
+              "Trung bình {{vnd:38950000}}",
+              "[Chợ Tốt Xe, Dat Bike](https://xe.chotot.com/mua-ban-xe-may-datbike-sdmb54)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Đời xe ảnh hưởng đến giá thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Đời xe ít quan trọng hơn bạn nghĩ: hai chiếc cùng mẫu, cùng năm có thể chênh giá rất xa. Dưới đây là từng tin rao chúng tôi đọc trên [Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44) ngày 26 tháng 12 năm 2026. Đây là một mẫu nhỏ, không phải mức trung bình."
+        },
+        {
+          "type": "table",
+          "caption": "Từng tin rao xe VinFast theo đời xe, đều được mở trên Chợ Tốt Xe ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Mẫu và đời xe",
+            "Giá rao",
+            "Nội dung tin rao"
+          ],
+          "rows": [
+            [
+              "Klara, 2019",
+              "{{vnd:11500000-11800000}}",
+              "[Xe rẻ hơn](https://xe.chotot.com/mua-ban-xe-may-thanh-pho-pleiku-gia-lai/136472516.htm) ghi đã nâng cấp mạch quản lý pin; [xe đắt hơn](https://xe.chotot.com/mua-ban-xe-may-huyen-hoc-mon-tp-ho-chi-minh/133892182.htm) quảng cáo đi được 40–50 km mỗi lần sạc"
+            ],
+            [
+              "Ludo, 2021–2022",
+              "{{vnd:4300000-5500000}}",
+              "Cả [xe rẻ hơn](https://xe.chotot.com/mua-ban-xe-may-quan-ba-dinh-ha-noi/136575708.htm) lẫn [xe đắt hơn](https://xe.chotot.com/mua-ban-xe-may-quan-7-tp-ho-chi-minh/136574191.htm) đều không nói pin mua hay thuê"
+            ],
+            [
+              "Feliz dùng ắc quy chì, 2021",
+              "{{vnd:10500000-12000000}}",
+              "Cả hai đều có sáu bình ắc quy; [xe rẻ hơn](https://xe.chotot.com/mua-ban-xe-may-quan-12-tp-ho-chi-minh/136400059.htm) quảng cáo đi được 35 km mỗi lần sạc, [xe đắt hơn](https://xe.chotot.com/mua-ban-xe-may-quan-12-tp-ho-chi-minh/136400136.htm) ghi đã thay bình vào tháng 6 năm 2026"
+            ],
+            [
+              "Feliz S, 2022",
+              "{{vnd:15000000-18500000}}",
+              "Cả [xe rẻ hơn](https://xe.chotot.com/mua-ban-xe-may-quan-12-tp-ho-chi-minh/136241455.htm) và [xe đắt hơn](https://xe.chotot.com/mua-ban-xe-may-quan-12-tp-ho-chi-minh/134971451.htm) đều ghi pin 3,5 kWh đã mua"
+            ],
+            [
+              "Evo200, 2023",
+              "{{vnd:11000000-18500000}}",
+              "[Xe rẻ hơn](https://xe.chotot.com/mua-ban-xe-may-quan-phu-nhuan-tp-ho-chi-minh/136524711.htm) dùng pin thuê; [xe đắt hơn](https://xe.chotot.com/mua-ban-xe-may-quan-cau-giay-ha-noi/136202205.htm) ghi pin đã mua"
+            ],
+            [
+              "Evo200, 2025",
+              "{{vnd:13500000-26800000}}",
+              "[Xe rẻ hơn](https://xe.chotot.com/mua-ban-xe-may-quan-12-tp-ho-chi-minh/136544211.htm) chỉ ghi là có kèm pin; [xe đắt hơn](https://xe.chotot.com/mua-ban-xe-may-huyen-hoc-mon-tp-ho-chi-minh/136145268.htm) ghi pin đã mua"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Để đối chiếu, [thumuaxemaycu.com](https://thumuaxemaycu.com/bang-gia-thu-mua-xe-may-dien-cu-2026-vinfast-yadea-pega-va-nhung-dieu-can-biet/), đơn vị thu mua xe cũ, ước tính vào tháng 9 năm 2026 rằng xe còn 65–75% giá mới sau khoảng một năm, 45–60% sau hai đến ba năm và 25–40% về sau. Hãy so với giá xe mới hiện tại, vì khi xe mới giảm giá thì xe cũ cũng giảm theo."
+        }
+      ]
+    },
+    {
+      "id": "leased-or-owned-battery",
+      "title": "Pin đã mua hay đang thuê?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy yêu cầu xem hóa đơn mua pin hoặc hợp đồng thuê pin, vì người bán không có quyền bán pin thuê. Trong tin rao, \"pin mua\" nghĩa là pin đã được mua đứt, còn \"pin thuê\" nghĩa là pin đang thuê."
+        },
+        {
+          "type": "p",
+          "text": "**Điểm dễ nhầm nằm ở giá.** Ngày 26 tháng 12 năm 2026, hai chiếc Feliz II cũ dùng pin thuê được rao trên Chợ Tốt Xe, [một chiếc](https://xe.chotot.com/mua-ban-xe-may-huyen-binh-chanh-tp-ho-chi-minh/136581598.htm) giá {{vnd:17500000}} và [chiếc còn lại](https://xe.chotot.com/mua-ban-xe-may-quan-tan-phu-tp-ho-chi-minh/136570399.htm) giá {{vnd:19500000}}. Đại lý [VinFast Thịnh Phát](https://vinfastthinhphat.vn/thue-pin-hay-mua-pin-xe-may-dien-vinfast/) niêm yết Feliz II mới không kèm pin ở mức {{vnd:19000000}} và kèm pin ở mức {{vnd:25700000}} trong chương trình kéo dài đến ngày 19 tháng 12 năm 2026. Vì vậy, xe dùng pin thuê cần được so với giá xe mới không kèm pin."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê pin VinFast tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Phí thuê là {{vnd:175000}} mỗi tháng cho một pin hoặc {{vnd:300000}} cho hai pin với các mẫu 2026, theo [VinFast Thịnh Phát](https://vinfastthinhphat.vn/thue-pin-hay-mua-pin-xe-may-dien-vinfast/), tính đến tháng 10 năm 2026. Hợp đồng cũ có thể có mức phí và giới hạn quãng đường khác, nên hãy đọc chính hợp đồng của người bán."
+        },
+        {
+          "type": "h3",
+          "text": "Có chuyển pin thuê sang chủ mới được không?"
+        },
+        {
+          "type": "p",
+          "text": "Được, nhưng phải qua VinFast, không phải bằng giấy mua bán giữa hai bên. [Điều khoản về pin do đại lý Bắc Việt công bố](https://xemaydienbacviet.vn/dieu-khoan-dich-vu-pin/) nêu rằng người bán trả pin và thanh lý hợp đồng, sau đó công ty kinh doanh của VinFast ký hợp đồng thuê mới với chủ mới."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Đối chiếu số khung của xe với hợp đồng thuê pin, theo lời khuyên của đơn vị cho thuê xe [iziGo](https://izigo.vn/xe-may-dien-vinfast-thue-pin/).",
+            "Yêu cầu xác nhận bằng văn bản về số tiền còn nợ và tình trạng tiền cọc. Cũng theo điều khoản của đại lý nói trên, xe có thể bị **khóa từ xa** khi thanh toán trễ quá 6 ngày.",
+            "Hỏi VinFast để xác nhận hãng sẽ ký hợp đồng thuê pin cho chiếc xe đó. Các đại lý đưa thông tin trái ngược nhau về những gói thuê còn áp dụng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battery-health-check",
+      "title": "Kiểm tra pin thế nào trước khi mua?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chạy thử khi xe đã sạc đầy và đo xem mỗi km tốn bao nhiêu pin. Số phần trăm trên màn hình cho biết mức sạc, không cho biết pin còn bao nhiêu dung lượng."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Yêu cầu sạc đầy",
+              "text": "Hẹn xem xe khi pin ở mức 100% và cắm đúng bộ sạc của người bán. Kiểm tra xem xe có vào điện rồi tự ngắt bình thường không."
+            },
+            {
+              "title": "Đọc nhãn pin",
+              "text": "Ghi lại loại pin, điện áp và dung lượng. Cửa hàng xe cũ [Việt Cường](https://xedapdiencuvietcuong.com/tu-khoa/xe-dien-yadea-cu/) lưu ý rằng loại pin trên xe có thể khác với nguyên bản."
+            },
+            {
+              "title": "Chạy thử ít nhất 10 km",
+              "text": "Đi với tốc độ và tải trọng thường ngày của bạn. Nếu 10 km tốn 10% pin, xe đi được khoảng 100 km. Nếu pin tụt đột ngột, bạn nên dừng lại, không mua."
+            },
+            {
+              "title": "So với quãng đường thực tế",
+              "text": "[Một người bán Feliz S 2024](https://xe.chotot.com/mua-ban-xe-may-quan-tan-phu-tp-ho-chi-minh/136567765.htm) quảng cáo xe đi được khoảng 100 km với pin 3,5 kWh, trong tin rao đọc ngày 26 tháng 12 năm 2026."
+            },
+            {
+              "title": "Nhờ xưởng dịch vụ kiểm tra",
+              "text": "Hỏi trung tâm dịch vụ của hãng xem có đo được dung lượng còn lại của pin không, và số khung đó còn được bảo hành những gì."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các nhà sản xuất thường coi pin là đã chai khi chỉ còn giữ được 70–80% dung lượng ban đầu, theo [Osakar](https://osakar.com.vn/tin-tuc/pin-xe-dien/), tính đến tháng 11 năm 2026. Nếu pin dưới mức đó, hãy trừ chi phí thay pin vào giá bạn trả."
+        },
+        {
+          "type": "h3",
+          "text": "Thay pin tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Giá hiện hành chúng tôi tìm được dao động từ khoảng {{vnd:2000000}} cho một bộ ắc quy chì đến {{vnd:18000000}} cho một bộ pin lithium lớn. Pin cho các mẫu VinFast đời cũ có thể đắt hơn."
+        },
+        {
+          "type": "table",
+          "caption": "Giá pin và ắc quy thay thế do hãng xe Osakar công bố, các trang cập nhật lần cuối vào tháng 11 năm 2026",
+          "headers": [
+            "Loại pin",
+            "Giá",
+            "Trang nguồn"
+          ],
+          "rows": [
+            [
+              "Bộ ắc quy chì, 48V-20Ah",
+              "{{vnd:2000000}}",
+              "[Osakar, ắc quy chì](https://osakar.com.vn/tin-tuc/gia-ac-quy-xe-may-dien/)"
+            ],
+            [
+              "Bộ ắc quy chì, 60V-20Ah",
+              "{{vnd:2500000}}",
+              "[Osakar, ắc quy chì](https://osakar.com.vn/tin-tuc/gia-ac-quy-xe-may-dien/)"
+            ],
+            [
+              "Bộ ắc quy chì, 72V-20Ah",
+              "{{vnd:3000000}}",
+              "[Osakar, ắc quy chì](https://osakar.com.vn/tin-tuc/gia-ac-quy-xe-may-dien/)"
+            ],
+            [
+              "VinFast 1,5 kWh (Evo, Feliz II)",
+              "{{vnd:5300000-5700000}} (Osakar ước tính)",
+              "[Osakar, lithium](https://osakar.com.vn/tin-tuc/pin-xe-dien/)"
+            ],
+            [
+              "Yadea lithium, 72V-30Ah",
+              "{{vnd:10500000}}",
+              "[Osakar, lithium](https://osakar.com.vn/tin-tuc/pin-xe-dien/)"
+            ],
+            [
+              "Dat Bike, 4,3–6,4 kWh",
+              "{{vnd:13000000-18000000}}",
+              "[Osakar, lithium](https://osakar.com.vn/tin-tuc/pin-xe-dien/)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chúng tôi không tìm được giá hiện hành đã xác nhận cho pin 3,5 kWh của Evo200 và Feliz S. Pin cho các mẫu đời cũ, gồm cả Feliz S, có giá {{vnd:8600000-19900000}} trong bảng giá năm 2022 của VinFast và nay đã khan hiếm, theo [Osakar](https://osakar.com.vn/tin-tuc/pin-xe-dien/), tính đến tháng 11 năm 2026. So với giá rao trung bình {{vnd:18500000}} của Feliz S cũ, **riêng pin có thể tốn hơn một nửa giá xe**. Hãy hỏi báo giá từ trung tâm dịch vụ VinFast trước khi mua một trong hai mẫu này với pin yếu."
+        }
+      ]
+    },
+    {
+      "id": "charger",
+      "title": "Cần kiểm tra gì ở bộ sạc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chắc chắn xe có kèm bộ sạc nguyên bản, đúng điện áp và đúng loại pin. Mua lại bộ sạc VinFast bị thiếu tốn {{vnd:3100000-3200000}}, còn bộ sạc cho bình 60V-20Ah có giá {{vnd:170000-700000}}, theo [Osakar](https://osakar.com.vn/tin-tuc/sac-xe-dien/), tính đến tháng 10 năm 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Cũng trang này cảnh báo: dùng sạc 60V cho xe 48V sẽ gây quá nhiệt, có thể làm phồng hoặc cháy pin.",
+            "Pin lithium cần bộ sạc dành cho lithium, không dùng loại dành cho ắc quy chì.",
+            "Từ chối bộ sạc có dây quấn băng keo, có mùi khét hoặc phải dùng đầu chuyển."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "licence-and-plate",
+      "title": "Xe máy điện có cần bằng lái và biển số không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mọi xe máy điện đều cần biển số, và cần giấy phép lái xe nếu xe được thiết kế chạy quá 50 km/h hoặc động cơ trên 4 kW. Chỉ xe đạp điện đúng nghĩa mới không cần cả hai. Cách phân loại này lấy từ [luật giao thông đường bộ năm 2024](https://luatvietnam.vn/an-ninh-trat-tu/luat-trat-tu-an-toan-giao-thong-duong-bo-2024-so-36-2024-qh15-360844-d1.html), còn [VietNamNet](https://vietnamnet.vn/xe-may-dien-co-phai-dang-ky-bien-so-khong-va-can-gplx-gi-trong-nam-2026-2486106.html) đã nêu quy định về biển số và độ tuổi vào tháng 1 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Xe điện hai bánh theo phân loại pháp lý, theo luật giao thông đường bộ năm 2024 và VietNamNet, tháng 1 năm 2026",
+          "headers": [
+            "Loại xe",
+            "Định nghĩa theo luật",
+            "Biển số",
+            "Bằng lái và độ tuổi"
+          ],
+          "rows": [
+            [
+              "Xe đạp điện",
+              "Động cơ tự ngắt khi ngừng đạp hoặc khi đạt 25 km/h",
+              "Không",
+              "Không cần bằng lái, không quy định tuổi"
+            ],
+            [
+              "Xe gắn máy (nhóm xe 50cc)",
+              "Tốc độ thiết kế tối đa 50 km/h **và** động cơ tối đa 4 kW",
+              "Có",
+              "Không cần bằng lái, từ 16 tuổi"
+            ],
+            [
+              "Xe lớn hơn, động cơ tối đa 11 kW",
+              "Trên 50 km/h hoặc trên 4 kW",
+              "Có",
+              "Hạng A1, từ 18 tuổi"
+            ],
+            [
+              "Xe lớn hơn, động cơ trên 11 kW",
+              "Trên 11 kW",
+              "Có",
+              "Hạng A, từ 18 tuổi"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Đi VinFast Evo200 có cần bằng lái không?"
+        },
+        {
+          "type": "p",
+          "text": "Theo câu chữ của luật thì có. Động cơ xe chỉ 1,5 kW nhưng tốc độ tối đa là 70 km/h, nên xe không còn thuộc nhóm 50cc. Evo200 Lite dùng cùng động cơ nhưng giới hạn ở 49 km/h, theo [bài đánh giá của Home Credit](https://www.homecredit.vn/blog/review-xe-dien-vinfast-evo200-lite-tw), nên vẫn thuộc nhóm này."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Bán là xe đạp, luật coi là xe máy",
+          "text": "Nhiều xe được rao là xe đạp điện nhưng chạy bằng tay ga, không cần đạp. Như vậy là không khớp với định nghĩa xe đạp điện trong luật. Hãy yêu cầu xem giấy đăng ký xe và kiểm tra tốc độ thiết kế trước khi tin câu \"không cần biển số\"."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bằng lái của bạn được cấp ở nước ngoài, hãy đọc trước bài hướng dẫn về [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "ownership-transfer",
+      "title": "Sang tên xe máy điện cũ như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người bán làm thủ tục thu hồi đăng ký cũ trước, sau đó bạn đăng ký xe theo tên mình. Cảnh sát giao thông giải quyết cả hai bước, theo Thông tư 79/2024 được sửa đổi năm 2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra số khung, số máy",
+              "text": "Số khung và số động cơ phải khớp với giấy đăng ký xe, và người bán nên là người đứng tên trên giấy đó."
+            },
+            {
+              "title": "Ký giấy bán xe",
+              "text": "Hai bên ký giấy tờ chuyển quyền sở hữu. Trước khi trả tiền, hãy hỏi cơ quan công an đăng ký xe xem giấy này có phải công chứng hoặc chứng thực không. Giữ lại một bản gốc. Bài hướng dẫn mua xe máy cũ của chúng tôi nêu rõ [các bước sang tên](/huong-dan/mua-xe-may-cu-o-dau)."
+            },
+            {
+              "title": "Người bán làm thủ tục thu hồi đăng ký",
+              "text": "Chủ xe đứng tên giữ lại biển số và giấy đăng ký, rồi nộp cho công an trong vòng 30 ngày, theo [Vietnam Lawyer Magazine](https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html). Cho đến khi đó, người này vẫn chịu trách nhiệm với tư cách chủ xe."
+            },
+            {
+              "title": "Bạn khai lệ phí trước bạ",
+              "text": "Hồ sơ của bạn cần có chứng từ này, kể cả khi số tiền phải nộp được giảm về 0."
+            },
+            {
+              "title": "Bạn đăng ký xe",
+              "text": "Nộp tờ khai, giấy tờ tùy thân, giấy bán xe, chứng từ lệ phí trước bạ và giấy chứng nhận thu hồi đăng ký. Hồ sơ đầy đủ được giải quyết trong tối đa 2 ngày làm việc, theo [LuatVietnam](https://luatvietnam.vn/giao-thong/ho-so-sang-ten-xe-may-khong-chinh-chu-nam-2026-moi-nhat-863-109803-article.html)."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tiếp tục đi xe mà không sang tên, cá nhân bị phạt {{vnd:800000-1000000}}, theo Nghị định 168/2024 được [LuatVietnam](https://luatvietnam.vn/giao-thong/ho-so-sang-ten-xe-may-khong-chinh-chu-nam-2026-moi-nhat-863-109803-article.html) dẫn lại năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Xe cũ có được miễn lệ phí trước bạ không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể, đến hết ngày 28 tháng 2 năm 2027, với công dân Việt Nam khai trực tuyến bằng tài khoản VNeID mức độ 2 đã tích hợp các giấy tờ cần thiết. Nghị quyết 66.22/2026 áp dụng cho xe mô tô, xe máy đăng ký từ lần thứ 2 trở đi, mỗi năm một lần và có mức trần, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html). Bài viết không nhắc riêng đến xe máy điện, nên hãy hỏi lại cơ quan thuế."
+        },
+        {
+          "type": "p",
+          "text": "Nếu xe thiếu giấy tờ, người bán không phải người đứng tên, hoặc người mua là người nước ngoài, hãy xem bài [mua xe máy cũ tại Việt Nam](/huong-dan/mua-xe-may-cu-o-dau). Cơ quan công an nơi bạn đăng ký xe là nơi quyết định cuối cùng."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Mua xe máy điện cũ ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn trang rao vặt nếu muốn nhiều lựa chọn và liên hệ trực tiếp với chủ xe, hoặc chọn cửa hàng nếu bạn muốn có bảo hành bằng văn bản cho một chiếc xe ắc quy chì đời cũ."
+        },
+        {
+          "type": "table",
+          "caption": "Các nơi tìm mua, theo trang riêng của từng bên, tính đến ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Nơi mua",
+            "Giá",
+            "Phù hợp nhất để",
+            "Điểm hạn chế"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44)",
+              "Giá trung bình các mẫu VinFast từ khoảng {{vnd:8500000}}",
+              "So sánh cùng một mẫu: 1.629 tin rao xe VinFast cũ",
+              "Phần lớn tiêu đề tin rao chúng tôi đọc không nói pin thuộc về ai"
+            ],
+            [
+              "[Việt Cường](https://xedapdiencuvietcuong.com/tu-khoa/xe-may-dien-cu/), Hà Nội",
+              "{{vnd:8000000-20000000}} với các xe máy điện cũ đang niêm yết",
+              "Có bảo hành 6 tháng cho bộ pin cũ, 3 tháng cho động cơ",
+              "Chỉ có một cửa hàng; giấy tờ tùy từng xe"
+            ],
+            [
+              "[Mục xe cộ trên eno.vn](/c/vehicles), trang của chính chúng tôi",
+              "Do từng người bán đặt",
+              "Nhắn tin với người bán bằng tiếng Anh hoặc tiếng Việt",
+              "Người mua và người bán tự thỏa thuận việc thanh toán và giao xe"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Xe đạp điện cũ rẻ hơn: cũng cửa hàng ở Hà Nội nói trên niêm yết các mẫu phổ biến ở mức {{vnd:3000000-6500000}} trên [trang xe đạp điện của họ](https://xedapdiencuvietcuong.com/xe-dap-dien-cu/), đọc ngày 26 tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "rent-first",
+      "title": "Có nên thuê xe máy điện VinFast theo tháng trước không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy thuê trước nếu bạn chưa chắc về việc sạc tại nhà hoặc chưa biết mình có ở lại đủ lâu để bán lại xe không. Đi thử một tháng, bạn sẽ biết quãng đường thực tế xe chạy được trên cung đường của mình."
+        },
+        {
+          "type": "p",
+          "text": "Tại TP. Hồ Chí Minh, giá thuê xe VinFast tự lái của iziGo là {{vnd:200000}} mỗi ngày, và {{vnd:1950000}} mỗi tháng cho Evo Max hoặc {{vnd:2250000}} cho Feliz II, đặt cọc {{vnd:2000000}}. Các mức giá này được đọc ngày 20 tháng 12 năm 2026 cho bài hướng dẫn [thuê xe điện VinFast tại TP. Hồ Chí Minh](/huong-dan/thue-xe-dien-vinfast-tphcm), trong đó có so sánh các cửa hàng khác và giấy tờ họ yêu cầu."
+        },
+        {
+          "type": "p",
+          "text": "Với mức giá đó, thuê Evo Max sáu tháng tốn {{vnd:11700000}}, bằng khoảng hai phần ba giá rao trung bình của một chiếc Evo200 cũ."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá xe VinFast mới của mọi mẫu.** Giá thay đổi theo từng chương trình, nên hãy hỏi đại lý giá kèm pin và không kèm pin ngay trong ngày mua.",
+            "**Người nước ngoài có đứng tên đăng ký xe được không.** Các nguồn của chúng tôi chưa trả lời dứt khoát. Hãy hỏi cơ quan công an nơi bạn sẽ đăng ký xe.",
+            "**Bán xe của chính bạn.** Xem bài [bán xe máy cũ tại TP. Hồ Chí Minh](/huong-dan/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai).",
+            "**Ô tô điện cũ.** Chi phí pin và sang tên khác với xe máy. Hãy bắt đầu với bài [mua bán ô tô cũ tại Việt Nam](/huong-dan/mua-ban-o-to-cu-gia-kiem-tra-sang-ten)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Pin xe máy điện cũ dùng được bao lâu?",
+      "a": "Tùy loại pin. Nhiều loại ắc quy chì phổ biến dùng được khoảng 300 đến 500 chu kỳ sạc, theo Viettel Store vào tháng 12 năm 2026. Pin lithium sắt phosphate (LFP), có trên nhiều mẫu xe VinFast gần đây, dùng được khoảng 1.500 đến hơn 2.500 chu kỳ, tức khoảng 7 đến 10 năm, theo Osakar vào tháng 11 năm 2026. Pin cũ thì đã dùng hết một phần tuổi thọ đó."
+    },
+    {
+      "q": "Bảo hành pin VinFast có chuyển sang chủ thứ hai không?",
+      "a": "Trang bảo hành của đại lý VinFast mà chúng tôi đọc không nói rõ. Trang này nêu thời hạn tối đa 8 năm cho pin LFP và 3 năm cho các mẫu dùng loại pin khác, với sổ bảo hành riêng cho xe xuất hóa đơn trước và sau ngày 15 tháng 8 năm 2025. Hãy đưa số khung cho trung tâm dịch vụ VinFast và hỏi xe còn được bảo hành những gì trước khi trả tiền."
+    },
+    {
+      "q": "Bằng A1 cũ có đi được xe máy điện không?",
+      "a": "Được, trong giới hạn nhất định. Bằng A1 của Việt Nam cấp trước ngày 1 tháng 1 năm 2025 vẫn dùng được cho xe máy điện từ 4 kW đến dưới 14 kW, theo LuatVietnam. Bằng A1 cấp từ ngày đó trở đi dùng được cho xe có động cơ tối đa 11 kW."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, No. 36/2024/QH15 (full text)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/an-ninh-trat-tu/luat-trat-tu-an-toan-giao-thong-duong-bo-2024-so-36-2024-qh15-360844-d1.html"
+    },
+    {
+      "title": "New points on vehicle registration under Circular 62/2026/TT-BCA",
+      "publisher": "Ca Mau Provincial Police",
+      "url": "https://congan.camau.gov.vn/ch9/8887-Diem-moi-ve-dang-ky-xe-theo-Thong-tu-so-622026TT-BCA-cua-Bo-Cong-an.html"
+    },
+    {
+      "title": "Rules on buying, selling and giving used vehicles",
+      "publisher": "Vietnam Lawyer Magazine",
+      "url": "https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html"
+    },
+    {
+      "title": "Papers for transferring a motorbike not in your name, 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/ho-so-sang-ten-xe-may-khong-chinh-chu-nam-2026-moi-nhat-863-109803-article.html"
+    },
+    {
+      "title": "Registration tax waiver for motorbikes from the second registration, from 15 August 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "The A1 licence under the 2024 road traffic law",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/luat-trat-tu-an-toan-giao-thong-duong-bo-2024-quy-dinh-nhu-the-nao-ve-giay-phep-lai-xe-hang-a1-863-100479-article.html"
+    },
+    {
+      "title": "Do electric motorbikes need a plate and which licence in 2026?",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/xe-may-dien-co-phai-dang-ky-bien-so-khong-va-can-gplx-gi-trong-nam-2026-2486106.html"
+    },
+    {
+      "title": "Used VinFast electric scooters: adverts and average prices",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-vinfast-sdmb44"
+    },
+    {
+      "title": "Used VinFast Evo200: adverts and average price",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-vinfast-evo200-sdmb44mm439"
+    },
+    {
+      "title": "Used Yadea scooters: adverts and average prices",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-yadea-sdmb45"
+    },
+    {
+      "title": "Used Dat Bike motorbikes: adverts and average prices",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-datbike-sdmb54"
+    },
+    {
+      "title": "Buying prices for used electric motorbikes 2026",
+      "publisher": "thumuaxemaycu.com",
+      "url": "https://thumuaxemaycu.com/bang-gia-thu-mua-xe-may-dien-cu-2026-vinfast-yadea-pega-va-nhung-dieu-can-biet/"
+    },
+    {
+      "title": "Lease or buy a VinFast scooter battery? 2026 costs compared",
+      "publisher": "VinFast Thịnh Phát",
+      "url": "https://vinfastthinhphat.vn/thue-pin-hay-mua-pin-xe-may-dien-vinfast/"
+    },
+    {
+      "title": "VinFast scooter battery service terms",
+      "publisher": "Xe máy điện Bắc Việt",
+      "url": "https://xemaydienbacviet.vn/dieu-khoan-dich-vu-pin/"
+    },
+    {
+      "title": "VinFast scooters with a leased battery: 2026 policy",
+      "publisher": "iziGo",
+      "url": "https://izigo.vn/xe-may-dien-vinfast-thue-pin/"
+    },
+    {
+      "title": "VinFast scooter warranty policy",
+      "publisher": "xemaydienvinfast.vn",
+      "url": "https://xemaydienvinfast.vn/chinh-sach-bao-hanh"
+    },
+    {
+      "title": "Electric scooter battery prices 2026 by type and brand",
+      "publisher": "Osakar",
+      "url": "https://osakar.com.vn/tin-tuc/pin-xe-dien/"
+    },
+    {
+      "title": "Lead-acid battery prices for electric scooters 2026",
+      "publisher": "Osakar",
+      "url": "https://osakar.com.vn/tin-tuc/gia-ac-quy-xe-may-dien/"
+    },
+    {
+      "title": "Electric scooter charger prices 2026",
+      "publisher": "Osakar",
+      "url": "https://osakar.com.vn/tin-tuc/sac-xe-dien/"
+    },
+    {
+      "title": "Lithium or lead-acid battery for an electric scooter?",
+      "publisher": "Viettel Store",
+      "url": "https://viettelstore.vn/tin-tuc/xe-may-dien-nen-dung-pin-hay-ac-quy"
+    },
+    {
+      "title": "VinFast Evo200 specifications",
+      "publisher": "Di Động Việt",
+      "url": "https://didongviet.vn/xe-dien/xe-may-dien-vinfast-evo-200.html"
+    },
+    {
+      "title": "VinFast Evo200 Lite review",
+      "publisher": "Home Credit Vietnam",
+      "url": "https://www.homecredit.vn/blog/review-xe-dien-vinfast-evo200-lite-tw"
+    },
+    {
+      "title": "Used electric motorbikes: prices and warranty",
+      "publisher": "Việt Cường",
+      "url": "https://xedapdiencuvietcuong.com/tu-khoa/xe-may-dien-cu/"
+    },
+    {
+      "title": "Used Yadea electric scooters: prices and battery types",
+      "publisher": "Việt Cường",
+      "url": "https://xedapdiencuvietcuong.com/tu-khoa/xe-dien-yadea-cu/"
+    },
+    {
+      "title": "Used electric bicycles in Hanoi: prices by model",
+      "publisher": "Việt Cường",
+      "url": "https://xedapdiencuvietcuong.com/xe-dap-dien-cu/"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "a87eaaf9a7357f041b3c0c81b128167b736f54ed47c600ceddd32379a9f30c49",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc xe máy điện đứng cạnh pin và bộ sạc, hai bàn tay trao chìa khóa phía trên các tờ giấy trắng.",
+      "caption": "Mua xe máy điện cũ tại Việt Nam: pin, bộ sạc và giấy tờ."
+    },
+    "figures": [
+      {
+        "id": "374a6b5035a8f7d25c5a515372b49a0b346c29388e631cd1fd84cf24a24cec21",
+        "w": 1448,
+        "h": 1086,
+        "after": "battery-health-check",
+        "alt": "Kính lúp soi vào một viên pin tháo rời cạnh chiếc xe máy điện đang mở yên.",
+        "caption": "Kiểm tra pin và chạy thử để đo quãng đường trước khi mua."
+      },
+      {
+        "id": "8b0a378d577a50e1a233a6fb7c74ff7d22027f5a4643385ad662dbe0b05dcbbc",
+        "w": 1448,
+        "h": 1086,
+        "after": "ownership-transfer",
+        "alt": "Hình minh họa hai người trao chìa khóa xe phía trên các tờ giấy trắng, phía sau là một chiếc xe máy điện.",
+        "caption": "Kiểm tra giấy đăng ký xe và làm thủ tục sang tên."
+      }
+    ]
+  }
+}

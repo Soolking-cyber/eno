@@ -1,0 +1,542 @@
+{
+  "slug": "tim-nguoi-o-ghep-thue-phong-tro-tphcm",
+  "title": "Tìm người ở ghép, phòng trong nhà chung tại TP. Hồ Chí Minh",
+  "description": "Nơi đăng tin phòng và tìm người ở ghép ở Sài Gòn, giá phòng và studio theo quận có ghi ngày, nội dung thỏa thuận ở chung và cách kiểm tra trước khi đặt cọc.",
+  "h1": "Tìm người ở ghép hoặc phòng trong nhà chung ở Sài Gòn ở đâu?",
+  "eyebrow": "Thuê nhà ở Sài Gòn",
+  "intro": "Để tìm người ở ghép hoặc phòng trong nhà chung ở Sài Gòn, hãy thử các nhóm houseshare trên Facebook, trang đăng tin phòng như Muaban.net và các nhà coliving, có giá từ US$366 một tháng trên Coliving.com vào ngày 26 tháng 12 năm 2026. Bạn cũng có thể thuê cả căn hộ rồi tự tìm người cho phòng ngủ thứ hai. Tại bốn trong tám quận được so sánh bên dưới, Chỉ số giá thuê eno.vn cho thấy giá chào thuê trung vị của studio thấp hơn một nửa giá căn hai phòng ngủ vào ngày 26 tháng 12 năm 2026.",
+  "keyPoints": [
+    "**Tin cho thuê phòng trong nước chủ yếu bằng tiếng Việt.** Trong 40 tin đầu tiên trên [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh) ngày 26 tháng 12 năm 2026, phòng đơn ở Quận 7 được rao giá {{vnd:1700000-4000000}} một tháng.",
+    "**Ở chung không phải lúc nào cũng tiết kiệm hơn.** Ngày 26 tháng 12 năm 2026, [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ghi nhận studio ở Quận 1 có giá {{vnd:5500000}} một tháng, trong khi một nửa giá trung vị của căn hai phòng ngủ tại đây là {{vnd:17800000}}.",
+    "**Người thuê phải được chủ nhà đồng ý mới được cho bạn thuê lại**, theo [Điều 170 Luật Nhà ở 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-170). Hãy yêu cầu xem văn bản đồng ý.",
+    "**Chủ nhà, hoặc người được chủ nhà ủy quyền, khai báo người thuê nước ngoài với công an ngay khi họ đến ở**, theo [Thông tư 87/2026](https://english.luatvietnam.vn/circular-no-87-2026-tt-bca-dated-june-09-2026-of-the-ministry-of-public-security-providing-for-the-methods-of-declaration-and-receipt-of-information-437955-doc1.html) của Bộ Công an, có hiệu lực từ ngày 24 tháng 7 năm 2026.",
+    "**Không đặt cọc khi chưa đến xem phòng và gặp chủ nhà.** Đó là [cảnh báo của Công an TP. Hồ Chí Minh](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html) vào tháng 9 năm 2025."
+  ],
+  "sections": [
+    {
+      "id": "where-to-find-rooms-and-roommates",
+      "title": "Tìm người ở ghép hoặc phòng ở Sài Gòn tại đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dùng các nhóm Facebook để tìm người, Muaban.net để tìm phòng giá thấp của chủ nhà trong nước, và đơn vị vận hành coliving nếu bạn muốn phòng có nội thất với bạn cùng nhà sẵn có. Nếu đã có bạn để ở chung, hãy tìm thuê cả căn hộ."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi tìm phòng, người ở ghép tại TP. Hồ Chí Minh. Đọc trên từng trang ngày 26 tháng 12 năm 2026; riêng nhóm Facebook: tháng 9 năm 2024.",
+          "headers": [
+            "Nơi tìm",
+            "Phù hợp nhất với",
+            "Chi phí hoặc giá chào",
+            "Yêu cầu",
+            "Hạn chế"
+          ],
+          "rows": [
+            [
+              "Các nhóm Facebook, như Houseshare / Flatshare / Room For Rent in Saigon",
+              "Gặp bạn cùng nhà và nhận lại phòng của người chuyển đi",
+              "Do từng người đăng đặt ra",
+              "Tài khoản Facebook; quy định khác nhau tùy nhóm",
+              "[Housing Saigon](https://housingsgn.com/top-5-active-facebook-groups-for-expats-community/), một công ty môi giới cho thuê, cho biết các nhóm nhà ở thường có nhiều bài của môi giới"
+            ],
+            [
+              "[Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh)",
+              "Phòng đơn giá thấp của chủ nhà trong nước",
+              "Phòng đơn giá {{vnd:1700000-5700000}} một tháng trong 40 tin đầu tiên",
+              "Liên hệ với từng người đăng",
+              "Tin đăng bằng tiếng Việt và ít tin ghi rõ tiền cọc"
+            ],
+            [
+              "[Coliving.com](https://coliving.com/ho-chi-minh-city)",
+              "Phòng có nội thất, đặt trước từ nước ngoài",
+              "Sáu nhà, từ US$366 đến US$920 một tháng",
+              "Ở tối thiểu hai tháng tại bốn trong sáu nhà",
+              "Hóa đơn và tiền cọc khác nhau tùy nhà"
+            ],
+            [
+              "[Kolab Living](https://www.kolabliving.com/)",
+              "Phòng ở trung tâm, đã gồm hóa đơn và dọn dẹp",
+              "Từ US$500 một tháng ở Đa Kao và US$600 ở Tân Định",
+              "Đơn đăng ký và thời gian ở tối thiểu một tháng",
+              "Trang này không nhắc đến tiền cọc, vì vậy hãy hỏi"
+            ],
+            [
+              "[Expat.com](https://www.expat.com/en/housing/asia/vietnam/ho-chi-minh-city/)",
+              "Tin tiếng Anh của những người nước ngoài khác",
+              "Do từng người đăng đặt ra",
+              "Liên hệ với từng người đăng",
+              "Trang của thành phố chỉ có hai phòng cho thuê và một tin ở chung nhà"
+            ],
+            [
+              "[Find My Flatmates](https://www.findmyflatmates.app/)",
+              "Ghép người theo thói quen và ngân sách",
+              "Không thu phí sử dụng",
+              "Hồ sơ cá nhân và địa chỉ email đã xác nhận",
+              "Trang này nói rõ xác nhận email không phải là xác minh danh tính"
+            ],
+            [
+              "[Nhà cho thuê trên eno.vn](/c/rentals) (trang của chúng tôi)",
+              "Studio riêng, hoặc cả căn hộ hay cả nhà để ở chung",
+              "Do từng chủ nhà, môi giới hoặc đối tác đặt ra",
+              "Tài khoản để nhắn tin cho người đăng",
+              "Hầu hết nhà ở TP. Hồ Chí Minh; tin dạng liên kết sẽ đưa bạn đến trang gốc"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Cách dễ nhất để tìm người ở ghép là gì?"
+        },
+        {
+          "type": "p",
+          "text": "Đăng một bài ngắn trong nhóm houseshare, nêu ngân sách, quận, ngày dọn vào và thời gian ở, rồi gặp mọi người trước khi đồng ý bất cứ điều gì. Hãy cẩn thận với các phản hồi: [báo Pháp Luật Việt Nam](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) đưa tin vào tháng 9 năm 2026 rằng môi giới giả liên hệ với những người đăng nhu cầu tìm nhà trong các nhóm trên mạng."
+        },
+        {
+          "type": "p",
+          "text": "Khi tìm bằng tiếng Việt, hãy dùng từ khóa “ở ghép” hoặc “phòng trọ”. Tin ở ghép có thể chỉ là một chỗ ngủ chung phòng với người khác, nên hãy hỏi phòng ngủ có riêng không. Một chỗ như vậy ở Bình Thạnh được rao giá {{vnd:1600000}} một tháng trên Muaban.net ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Có nên thuê cả căn hộ rồi mới tìm người ở ghép?"
+        },
+        {
+          "type": "p",
+          "text": "Cách này phù hợp nếu bạn đủ khả năng trả toàn bộ tiền thuê khi phòng thứ hai còn trống. [Saigon Cribs](/saigoncribs), đối tác chính thức của eno.vn, đăng căn hộ và nhà cho thuê trong thành phố. Hãy có văn bản chủ nhà đồng ý cho người ở ghép trước khi ký hợp đồng."
+        }
+      ]
+    },
+    {
+      "id": "room-rents-by-district",
+      "title": "Giá thuê phòng ở TP. Hồ Chí Minh theo quận là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phòng đơn được rao giá {{vnd:1700000-5700000}} một tháng trong 40 tin đầu tiên trên [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh) ngày 26 tháng 12 năm 2026. Đây là một mẫu nhỏ về giá chào, không phải mức trung bình."
+        },
+        {
+          "type": "p",
+          "text": "[Chỉ số giá thuê eno.vn](/hcmc-rent-index) cho biết giá chào thuê trung vị của nhà đăng trên eno.vn. Ngày 26 tháng 12 năm 2026, chỉ số có quá ít tin phòng đơn để công bố số liệu về phòng. Vì vậy, bảng dưới đây dùng giá trung vị của studio và căn hai phòng ngủ để làm mốc so sánh cho giá phòng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào/tháng. Phòng đơn trong 40 tin đầu Muaban.net 26/12/2026; trung vị studio/hai PN: eno.vn Rent Index 26/12/2026. Cột cuối tự chia đôi",
+          "headers": [
+            "Quận",
+            "Tin phòng đã xem",
+            "Trung vị studio",
+            "Trung vị căn hai phòng ngủ",
+            "Một nửa giá căn hai phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Quận 1",
+              "{{vnd:4800000}} (1 tin)",
+              "{{vnd:5500000}}",
+              "{{vnd:35600000}}",
+              "{{vnd:17800000}}"
+            ],
+            [
+              "Quận 2 (Thảo Điền, An Phú)",
+              "Không có trong mẫu",
+              "Không có số liệu",
+              "{{vnd:30000000}}",
+              "{{vnd:15000000}}"
+            ],
+            [
+              "Quận 3",
+              "{{vnd:3000000-5700000}} (5 tin)",
+              "{{vnd:5500000}}",
+              "Không có số liệu",
+              "Không có số liệu"
+            ],
+            [
+              "Quận 4",
+              "Không có trong mẫu",
+              "{{vnd:6500000}}",
+              "{{vnd:22800000}}",
+              "{{vnd:11400000}}"
+            ],
+            [
+              "Quận 7 (Phú Mỹ Hưng)",
+              "{{vnd:1700000-4000000}} (6 tin)",
+              "{{vnd:5700000}}",
+              "{{vnd:16800000}}",
+              "{{vnd:8400000}}"
+            ],
+            [
+              "Quận 10",
+              "{{vnd:1700000-3800000}} (4 tin)",
+              "{{vnd:6100000}}",
+              "{{vnd:18600000}}",
+              "{{vnd:9300000}}"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:3100000-4000000}} (2 tin)",
+              "{{vnd:5400000}}",
+              "{{vnd:10400000}}",
+              "{{vnd:5200000}}"
+            ],
+            [
+              "Gò Vấp",
+              "{{vnd:3000000-5200000}} (5 tin)",
+              "{{vnd:4200000}}",
+              "{{vnd:7000000}}",
+              "{{vnd:3500000}}"
+            ],
+            [
+              "Phú Nhuận",
+              "{{vnd:2500000-3300000}} (2 tin)",
+              "{{vnd:5800000}}",
+              "{{vnd:9800000}}",
+              "{{vnd:4900000}}"
+            ],
+            [
+              "Tân Bình",
+              "{{vnd:3500000}} (1 tin)",
+              "{{vnd:5000000}}",
+              "{{vnd:8700000}}",
+              "{{vnd:4350000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ở chung có rẻ hơn thuê studio không?"
+        },
+        {
+          "type": "p",
+          "text": "Điều này tùy từng quận. Theo giá trung vị ngày 26 tháng 12 năm 2026, một nửa giá căn hai phòng ngủ cao hơn giá studio ở Quận 1, 4, 7 và 10. Mức này thấp hơn giá studio ở Bình Thạnh, Gò Vấp, Phú Nhuận và Tân Bình."
+        },
+        {
+          "type": "p",
+          "text": "Tuy vậy, các loại nhà này không giống nhau. Căn hai phòng ngủ có thể nằm trong tòa chung cư có hồ bơi, còn studio có thể là một phòng trong tòa căn hộ dịch vụ nhỏ. Trang chỉ số cũng cho biết số liệu studio ngày 26 tháng 12 năm 2026 chủ yếu phản ánh tin đăng của một đơn vị vận hành."
+        },
+        {
+          "type": "p",
+          "text": "Ở Thảo Điền, coliving có thể lấp khoảng trống này. The Đường, một nhà tại đây, có giá từ US$404 một tháng trên [Coliving.com](https://coliving.com/ho-chi-minh-city/rooms-for-rent) ngày 26 tháng 12 năm 2026, với thời gian ở tối thiểu hai tháng."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Tên quận và địa chỉ mới",
+          "text": "Từ ngày 1 tháng 7 năm 2025, thành phố không còn đơn vị hành chính cấp quận và địa chỉ dùng tên phường mới. Tin cho thuê phòng và Chỉ số giá thuê vẫn dùng tên quận cũ. Xem [đặc điểm của từng quận](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "shared-house-agreement-and-deposit",
+      "title": "Thỏa thuận ở chung nhà và tiền cọc gồm những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thỏa thuận ở chung nhà nên ghi rõ ai thuê phòng nào, tiền thuê, tiền cọc, cách chia hóa đơn và cách một người dọn đi. Tiền cọc thuê nhà thường là một tháng tiền thuê; mức hai tháng phổ biến với căn hộ dịch vụ và một số căn có nội thất, theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam), cập nhật vào tháng 9 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Một ví dụ về coliving khớp với mức này. The Đường Số yêu cầu đặt cọc một tháng tiền thuê, trả cho chủ nhà trước khi dọn vào, theo [trang Coliving.com](https://coliving.com/spaces/m2wxuwbh) của nhà này ngày 26 tháng 12 năm 2026. Trong 40 tin trên Muaban.net mà chúng tôi đọc hôm đó, chỉ một tin, cho thuê nguyên căn, ghi tiền cọc, nên hãy hỏi trước khi đi xem phòng."
+        },
+        {
+          "type": "h3",
+          "text": "Nên ký hợp đồng với ai?"
+        },
+        {
+          "type": "p",
+          "text": "Nếu được, hãy ký với chủ nhà, bằng hợp đồng thuê chung hoặc hợp đồng riêng cho phòng của bạn. Nếu bạn trả tiền cho người ở cùng đang đứng tên hợp đồng thuê, đó là thuê lại, và [Điều 170](https://hethongphapluat.com/luat-nha-o-2023/dieu-170) chỉ cho phép khi chủ nhà đồng ý. Tự ý cho thuê lại là một trong những căn cứ để chủ nhà chấm dứt hợp đồng trước hạn theo [Điều 172](https://hethongphapluat.com/luat-nha-o-2023/dieu-172)."
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng về nhà ở phải lập thành văn bản theo [Điều 163](https://hethongphapluat.com/luat-nha-o-2023/dieu-163). Bạn có thể bắt đầu từ mẫu [hợp đồng thuê phòng song ngữ](/huong-dan/hop-dong-thue-phong-tro) này và bổ sung những điểm cần cho nhà ở chung:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Không gian của bạn:** phòng ngủ và phòng tắm nào là của bạn, khu vực nào dùng chung.",
+            "**Tiền cọc:** số tiền, ai giữ, các khoản được khấu trừ và số ngày phải hoàn trả.",
+            "**Hóa đơn:** cách chia tiền điện, nước, internet và dọn dẹp, kèm ảnh chụp đồng hồ vào ngày dọn vào.",
+            "**Dọn đi:** thời hạn báo trước. Luật quy định ít nhất 30 ngày khi chấm dứt hợp đồng trước hạn, trừ khi các bên có thỏa thuận khác.",
+            "**Người thay thế:** ai tìm người ở ghép tiếp theo và ai trả tiền cho phòng trống.",
+            "**Nội quy nhà:** khách ngủ lại, giờ yên tĩnh, hút thuốc và thú cưng."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nên chia tiền điện thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy chia theo hóa đơn thực tế, không theo mức giá do ai đó tự đặt ra. Khi người thuê không ký hợp đồng mua điện trực tiếp, chủ nhà không được thu tổng số tiền cao hơn hóa đơn hằng tháng, theo [bài tóm tắt Thông tư 60/2025 của LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html)."
+        },
+        {
+          "type": "p",
+          "text": "Một tin cho thuê phòng ở Quận 10 trên Muaban.net ngày 26 tháng 12 năm 2026 ghi giá điện {{vnd:4000}} mỗi kWh. Điện sinh hoạt có năm bậc giá từ ngày 1 tháng 11 năm 2026 theo Quyết định 2892/QĐ-BCT, và bậc cao nhất là {{vnd:3844}} mỗi kWh chưa gồm VAT, theo [báo Sài Gòn Giải Phóng](https://sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html) vào tháng 11 năm 2026. Cộng thêm VAT 8% áp dụng trong tháng 12 năm 2026, mức này là khoảng {{vnd:4152}}; thuế suất 8% [sẽ hết hiệu lực vào ngày 31 tháng 12 năm 2026](https://vov.vn/kinh-te/chinh-sach-giam-2-thue-gia-tri-gia-tang-sap-het-han-post1359820.vov) nếu không được gia hạn. Nếu gặp mức giá cố định như vậy, hãy yêu cầu xem hóa đơn: tiêu chí pháp lý là chủ nhà có thu cao hơn hóa đơn thực tế hay không."
+        }
+      ]
+    },
+    {
+      "id": "temporary-residence-registration",
+      "title": "Ai lo khai báo tạm trú khi thuê phòng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với người thuê nước ngoài, chủ nhà, người đại diện hợp pháp của chủ nhà hoặc người được họ ủy quyền thực hiện khai báo tạm trú. [Thông tư 87/2026](https://english.luatvietnam.vn/circular-no-87-2026-tt-bca-dated-june-09-2026-of-the-ministry-of-public-security-providing-for-the-methods-of-declaration-and-receipt-of-information-437955-doc1.html) của Bộ Công an, có hiệu lực từ ngày 24 tháng 7 năm 2026, quy định phải khai báo ngay khi người đó đến. Quy định này áp dụng kể cả khi chỉ ở một đêm, theo [báo Gia Lai](https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html) vào tháng 11 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Việc khai báo được thực hiện trực tuyến. Nếu không dùng được hệ thống, phải nộp phiếu giấy cho công an phường trong vòng 12 giờ kể từ khi đến, theo [báo Gia Lai](https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html) vào tháng 11 năm 2026. Hãy đưa cho chủ nhà hộ chiếu và các giấy tờ công an yêu cầu, đồng thời xin một bản sao xác nhận."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu tôi thuê từ người ở cùng chứ không phải chủ nhà thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy hỏi ai sẽ khai báo cho bạn trước khi trả tiền. Cũng bài báo đó khuyên nên ghi tên người chịu trách nhiệm trong hợp đồng thuê hoặc trong văn bản ủy quyền. Nếu người ở cùng nói không được để chủ nhà biết về bạn, đừng nhận phòng: chủ nhà chưa đồng ý cho thuê lại, cũng chưa thu xếp việc khai báo cho bạn."
+        },
+        {
+          "type": "h3",
+          "text": "Điều gì xảy ra nếu không ai khai báo cho tôi?"
+        },
+        {
+          "type": "p",
+          "text": "Người chịu trách nhiệm về chỗ ở có thể bị phạt. Theo Nghị định 282/2025, có hiệu lực từ ngày 15 tháng 12 năm 2025, mức phạt là {{vnd:3000000-5000000}} khi không khai báo cho một đến ba người nước ngoài và {{vnd:10000000-15000000}} với bốn đến tám người, theo [Luật sư Việt Nam](https://lsvn.vn/nha-nghi-khach-san-khong-khai-bao-tam-tru-cho-khach-nuoc-ngoai-se-bi-phat-toi-20-trieu-dong-a166232.html). Vì vậy, một nhà ở chung đủ người có thể rơi vào khung phạt cao hơn."
+        },
+        {
+          "type": "h3",
+          "text": "Với người ở ghép là người Việt Nam thì có khác không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Công dân Việt Nam sống ngoài xã, phường nơi mình đăng ký ở lâu dài từ 30 ngày trở lên phải đăng ký tạm trú theo [luật về đăng ký nơi ở](https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html). Họ nộp tờ khai và giấy tờ chứng minh chỗ ở hợp pháp, và công an cập nhật thông tin trong vòng ba ngày làm việc kể từ khi nhận đủ hồ sơ."
+        },
+        {
+          "type": "p",
+          "text": "Về các bước còn lại khi thuê nhà, xem [hướng dẫn thuê căn hộ cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying-a-deposit",
+      "title": "Làm sao tránh tin cho thuê phòng giả trước khi đặt cọc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy xem phòng, gặp chủ nhà và kiểm tra quyền cho thuê của họ trước khi chuyển bất kỳ khoản tiền nào. Chỉ xem phòng thôi chưa đủ để chứng minh: vào tháng 9 năm 2026, [báo Pháp Luật Việt Nam](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) mô tả cách kẻ lừa đảo thuê nhà theo ngày rồi dẫn khách xem như nhà của mình."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "So sánh giá",
+              "text": "Đối chiếu tiền thuê với bảng ở trên. Công an thành phố nêu giá thấp bất thường và việc hối thúc trả tiền nhanh là dấu hiệu cảnh báo."
+            },
+            {
+              "title": "Đến xem và gặp người ở cùng nhà",
+              "text": "Xem đúng căn phòng bạn sẽ thuê, không phải phòng tương tự. Hỏi những người đang ở đó họ trả tiền cho ai, hóa đơn chia thế nào và những người ở trước có được trả lại tiền cọc không."
+            },
+            {
+              "title": "Kiểm tra quyền cho thuê",
+              "text": "Yêu cầu chủ nhà cho xem giấy tờ tùy thân và giấy chứng nhận quyền sở hữu, rồi đối chiếu tên. Nếu người cho thuê là người thuê nhà, hãy yêu cầu xem hợp đồng thuê và văn bản chủ nhà đồng ý cho thuê lại."
+            },
+            {
+              "title": "Thống nhất việc khai báo với công an",
+              "text": "Hỏi ai sẽ khai báo cho bạn và khi nào. [Trang an toàn của eno.vn](/safety) cho biết người cho thuê từ chối đăng ký cho khách thuê nước ngoài thường không phải là chủ nhà."
+            },
+            {
+              "title": "Ký trước, trả tiền sau",
+              "text": "Chuyển khoản ngân hàng cho đúng người có tên trong hợp đồng, ghi địa chỉ phòng trong nội dung chuyển khoản. Nhận biên nhận có chữ ký."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Tiền giữ chỗ",
+          "text": "Cũng bài báo đó cho biết khoản trả đầu tiên thường đủ nhỏ để người ta chấp nhận rủi ro, và nỗi sợ mất số tiền ấy có thể khiến nạn nhân trả thêm. Hãy từ chối mọi khoản tiền để giữ một phòng bạn chưa xem."
+        },
+        {
+          "type": "p",
+          "text": "Nếu đã trả tiền, hãy gọi cho ngân hàng, lưu lại tin nhắn và chứng từ chuyển khoản, rồi trình báo công an phường. Hướng dẫn về [tin cho thuê giả và lừa đảo tiền cọc](/huong-dan/lua-dao-thue-nha-dat-coc-cach-phong-tranh) có thêm chi tiết."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những điều hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá thuê phòng trung bình theo quận.** Chúng tôi không tìm thấy giá trung vị nào được công bố cho phòng đơn, nên giá rao ở đây chỉ là một mẫu. Với nhà nguyên căn, hãy dùng [Chỉ số giá thuê](/hcmc-rent-index).",
+            "**Quy định hiện tại của từng nhóm Facebook.** Chúng tôi không thể đọc nếu không có tài khoản. Hãy xem quy định của nhóm trước khi đăng bài.",
+            "**Tranh chấp giữa những người ở chung.** Kết quả phụ thuộc vào những gì bạn đã ký. Hãy hỏi luật sư nếu liên quan đến khoản cọc lớn.",
+            "**Phòng ở Hà Nội hoặc Đà Nẵng.** Hãy bắt đầu với [nhà ở tại ba thành phố Việt Nam](/huong-dan/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Hồ Chí Minh, HCMC và Sài Gòn có phải là cùng một nơi không?",
+      "a": "Phải. TP. Hồ Chí Minh là tên chính thức, HCMC là tên viết tắt tiếng Anh, còn Sài Gòn là tên cũ mà mọi người vẫn dùng hằng ngày. Hãy tìm phòng bằng cả ba tên, vì người đăng dùng lẫn lộn. Từ tháng 7 năm 2025, thành phố còn bao gồm tỉnh Bình Dương và tỉnh Bà Rịa-Vũng Tàu trước đây, nên hãy kiểm tra địa chỉ chính xác của phòng nào chỉ ghi là Hồ Chí Minh."
+    },
+    {
+      "q": "Trang web tìm người ở ghép nào tốt nhất ở TP. Hồ Chí Minh?",
+      "a": "Không có trang nào phù hợp với tất cả mọi người. Các nhóm houseshare trên Facebook hợp với người muốn gặp trực tiếp bạn cùng nhà, Muaban.net hợp với người đọc được tin tiếng Việt, còn Coliving.com hợp với người đặt phòng có nội thất từ nước ngoài. Find My Flatmates ghép người theo thói quen và ngân sách, nhưng trang chủ không nêu TP. Hồ Chí Minh trong danh sách thành phố vào ngày 26 tháng 12 năm 2026, nên hãy kiểm tra xem có hồ sơ tại địa phương không trước đã."
+    },
+    {
+      "q": "Airbnb có bị cấm ở TP. Hồ Chí Minh không?",
+      "a": "Không phải trong mọi trường hợp. The Star đưa tin vào tháng 5 năm 2026 rằng Quyết định 19 của thành phố cho phép chủ căn hộ cho thuê ngắn ngày qua các nền tảng như Airbnb nếu đáp ứng điều kiện về sử dụng hợp pháp, đăng ký kinh doanh, thuế và khai báo tạm trú. Nếu bạn thuê ngắn ngày trong lúc tìm phòng, hãy yêu cầu chủ nhà xác nhận tòa nhà cho phép cho thuê ngắn ngày."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Circular 87/2026/TT-BCA of the Ministry of Public Security: declaring foreigners' temporary residence",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/circular-no-87-2026-tt-bca-dated-june-09-2026-of-the-ministry-of-public-security-providing-for-the-methods-of-declaration-and-receipt-of-information-437955-doc1.html"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Housing Law 2023, Article 170: lease term, rent and subletting",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-170"
+    },
+    {
+      "title": "Housing Law 2023, Article 172: ending a lease early",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-172"
+    },
+    {
+      "title": "Housing Law 2023, Article 163: housing contracts",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-163"
+    },
+    {
+      "title": "Law on Residence 2020, No. 68/2020/QH14",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html"
+    },
+    {
+      "title": "Fines for not declaring foreign guests under Decree 282/2025",
+      "publisher": "Luật sư Việt Nam",
+      "url": "https://lsvn.vn/nha-nghi-khach-san-khong-khai-bao-tam-tru-cho-khach-nuoc-ngoai-se-bi-phat-toi-20-trieu-dong-a166232.html"
+    },
+    {
+      "title": "Relatives staying from abroad: must the home owner declare temporary residence?",
+      "publisher": "Gia Lai newspaper",
+      "url": "https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html"
+    },
+    {
+      "title": "Ho Chi Minh City police warning on room rental scams",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html"
+    },
+    {
+      "title": "Online rental scams: seeing a real home and still losing money",
+      "publisher": "Pháp Luật Việt Nam newspaper",
+      "url": "https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html"
+    },
+    {
+      "title": "How household electricity is charged to tenants from 2 December 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+    },
+    {
+      "title": "Retail electricity prices in force from 1 November 2026",
+      "publisher": "Sài Gòn Giải Phóng newspaper",
+      "url": "https://sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html"
+    },
+    {
+      "title": "Is the 2% value-added tax reduction about to expire?",
+      "publisher": "VOV",
+      "url": "https://vov.vn/kinh-te/chinh-sach-giam-2-thue-gia-tri-gia-tang-sap-het-han-post1359820.vov"
+    },
+    {
+      "title": "Rooms for rent in Ho Chi Minh City",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh"
+    },
+    {
+      "title": "Coliving spaces in Ho Chi Minh City",
+      "publisher": "Coliving.com",
+      "url": "https://coliving.com/ho-chi-minh-city"
+    },
+    {
+      "title": "Rooms for rent in Ho Chi Minh City",
+      "publisher": "Coliving.com",
+      "url": "https://coliving.com/ho-chi-minh-city/rooms-for-rent"
+    },
+    {
+      "title": "Coliving in the Đường Số Home, Ho Chi Minh City",
+      "publisher": "Coliving.com",
+      "url": "https://coliving.com/spaces/m2wxuwbh"
+    },
+    {
+      "title": "Coliving in Ho Chi Minh City",
+      "publisher": "Kolab Living",
+      "url": "https://www.kolabliving.com/"
+    },
+    {
+      "title": "Housing in Ho Chi Minh City",
+      "publisher": "Expat.com",
+      "url": "https://www.expat.com/en/housing/asia/vietnam/ho-chi-minh-city/"
+    },
+    {
+      "title": "Find My Flatmates",
+      "publisher": "Find My Flatmates",
+      "url": "https://www.findmyflatmates.app/"
+    },
+    {
+      "title": "Top 5 active Facebook groups for expats community",
+      "publisher": "Housing Saigon",
+      "url": "https://housingsgn.com/top-5-active-facebook-groups-for-expats-community/"
+    },
+    {
+      "title": "Ho Chi Minh City reopens short-term apartment rental market under new rules",
+      "publisher": "The Star",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/15/ho-chi-minh-city-reopens-short-term-apartment-rental-market-under-new-rules"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Safety on eno.vn",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe",
+    "learning-vietnamese-and-finding-your-people-in-saigon"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "a7f474bafe8269ed429d260938edfb7e80f5e1b2d8ffd82e3d1acaeb41d70118",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba người ở chung nhà quây quần bên chiếc bàn giữa hai phòng ngủ, phía ngoài ban công là đường chân trời Sài Gòn.",
+      "caption": "Tìm phòng và ở chung nhà tại TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "2afef09941dbbefc009a2714438004b388094c63ca491ba79e7f3a5795c54015",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying-a-deposit",
+        "alt": "Một người thuê dùng kính lúp xem xét phòng ngủ, trong khi một người khác cầm chìa khóa đứng cạnh cánh cửa mở.",
+        "caption": "Kiểm tra phòng trước khi đặt cọc."
+      }
+    ]
+  }
+}

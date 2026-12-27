@@ -25,430 +25,450 @@ import g20 from '@/content/guides/apartments-for-rent-ho-chi-minh-city-by-distri
 import g21 from '@/content/guides/apartments-for-rent-in-thao-dien-and-district-7.json'
 import g22 from '@/content/guides/app-giup-viec-don-dep-sua-chua-tai-nha.json'
 import g23 from '@/content/guides/apple-watch-series-10-cu.json'
-import g24 from '@/content/guides/ban-do-cu-o-dau-web-app-thanh-ly.json'
-import g25 from '@/content/guides/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai.json'
-import g26 from '@/content/guides/bang-lai-xe-quoc-te-lai-xe-o-viet-nam.json'
-import g27 from '@/content/guides/bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop.json'
-import g28 from '@/content/guides/best-apartment-rental-websites-ho-chi-minh-city.json'
-import g29 from '@/content/guides/best-classifieds-site-in-vietnam-for-expats.json'
-import g30 from '@/content/guides/best-classifieds-sites-vietnam-foreigners.json'
-import g31 from '@/content/guides/best-schools-to-work-for-in-ho-chi-minh-city.json'
-import g32 from '@/content/guides/best-site-to-buy-a-second-hand-car-in-ho-chi-minh-city.json'
-import g33 from '@/content/guides/binh-tan-apartment-rents-ho-chi-minh-city.json'
-import g34 from '@/content/guides/binh-thanh-apartment-rents-ho-chi-minh-city.json'
-import g35 from '@/content/guides/buy-phone-in-vietnam.json'
-import g36 from '@/content/guides/buy-used-car-ho-chi-minh-city.json'
-import g37 from '@/content/guides/buy-used-motorbike-vietnam.json'
-import g38 from '@/content/guides/cac-loai-samsung.json'
-import g39 from '@/content/guides/cac-quan-tphcm-nen-thue-nha-o-dau.json'
-import g40 from '@/content/guides/cac-thanh-pho-lon-viet-nam-nen-song-o-dau.json'
-import g41 from '@/content/guides/cach-chon-truong-quoc-te-tphcm-cho-con.json'
-import g42 from '@/content/guides/can-ho-dich-vu-hay-can-ho-thuong-tphcm.json'
-import g43 from '@/content/guides/can-ho-dich-vu-tphcm-la-gi-gia-thue.json'
-import g44 from '@/content/guides/can-ho-gia-re-o-viet-nam.json'
-import g45 from '@/content/guides/can-ho-mini-tan-binh.json'
-import g46 from '@/content/guides/can-ho-studio-la-gi-dien-tich-gia-thue.json'
-import g47 from '@/content/guides/car-rental-with-driver-ho-chi-minh-city.json'
-import g48 from '@/content/guides/carbi-self-drive-car-rental-saigon.json'
-import g49 from '@/content/guides/cellphones-gia-dien-thoai-laptop-bao-hanh-doi-tra.json'
-import g50 from '@/content/guides/cellphones-vietnam-phones-and-laptops.json'
-import g51 from '@/content/guides/central-vietnam-realty-da-nang-rentals.json'
-import g52 from '@/content/guides/cheap-apartments-in-vietnam.json'
-import g53 from '@/content/guides/cheapest-phones-in-vietnam-after-2g.json'
-import g54 from '@/content/guides/check-seller-before-paying-vietnam.json'
-import g55 from '@/content/guides/cho-do-cu-quan-1-binh-thanh-sai-gon.json'
-import g56 from '@/content/guides/cho-nguoi-nuoc-ngoai-thue-nha-tphcm.json'
-import g57 from '@/content/guides/cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm.json'
-import g58 from '@/content/guides/cho-thue-can-ho-tphcm.json'
-import g59 from '@/content/guides/choosing-an-english-centre-in-ho-chi-minh-city.json'
-import g60 from '@/content/guides/chuyen-do-ra-khoi-viet-nam-container-m3-duong-bien.json'
-import g61 from '@/content/guides/chuyen-nha-district-2-district-7-binh-thanh.json'
-import g62 from '@/content/guides/chuyen-nha-tphcm-5-dieu-kiem-tra-truoc-khi-thue.json'
-import g63 from '@/content/guides/chuyen-nha-tphcm-bang-cong-ty-chuyen-nha.json'
-import g64 from '@/content/guides/chuyen-nha-tphcm-checklist-chi-phi-xe-tai.json'
-import g65 from '@/content/guides/chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai.json'
-import g66 from '@/content/guides/chuyen-nha-tphcm-nhung-loi-can-tranh.json'
-import g67 from '@/content/guides/chuyen-nha-tron-goi-ha-noi.json'
-import g68 from '@/content/guides/classifieds-sites-vietnam.json'
-import g69 from '@/content/guides/cpo-iphone-meaning.json'
-import g70 from '@/content/guides/cu-chi-tunnels.json'
-import g71 from '@/content/guides/cua-hang-ban-iphone-gan-day.json'
-import g72 from '@/content/guides/cua-hang-noi-that-quan-7-binh-thanh.json'
-import g73 from '@/content/guides/dang-ho-so-giao-vien-tieng-anh-o-dau.json'
-import g74 from '@/content/guides/dang-ky-tam-tru-cho-nguoi-thue-nha.json'
-import g75 from '@/content/guides/dang-tin-cho-thue-can-ho-mien-phi.json'
-import g76 from '@/content/guides/dang-tin-rao-vat-mien-phi.json'
-import g77 from '@/content/guides/danh-gia-noi-lam-viec-giao-vien-tphcm.json'
-import g78 from '@/content/guides/day-trips-from-ho-chi-minh-city-to-vung-tau-and-the-mekong-delta.json'
-import g79 from '@/content/guides/dell-inspiron-vs-vostro.json'
-import g80 from '@/content/guides/di-vung-tau-mien-tay-trong-ngay-tu-tphcm.json'
-import g81 from '@/content/guides/dia-dao-cu-chi-gia-ve-cach-di.json'
-import g82 from '@/content/guides/dich-vu-chuyen-nha-tron-goi-tphcm.json'
-import g83 from '@/content/guides/dich-vu-don-dep-nha-tphcm-gia-va-cach-dat.json'
-import g84 from '@/content/guides/dien-thoai-gia-re-nhat-viet-nam.json'
-import g85 from '@/content/guides/dien-thoai-vui-gia-may-cu-bao-hanh-sua-chua.json'
-import g86 from '@/content/guides/dien-thoai-vui-phones-and-repairs.json'
-import g87 from '@/content/guides/district-1-ho-chi-minh-city.json'
-import g88 from '@/content/guides/district-10-apartment-rents-ho-chi-minh-city.json'
-import g89 from '@/content/guides/district-12-apartment-rents-ho-chi-minh-city.json'
-import g90 from '@/content/guides/district-2-apartment-rents-ho-chi-minh-city.json'
-import g91 from '@/content/guides/district-3-apartment-rents-ho-chi-minh-city.json'
-import g92 from '@/content/guides/district-4-apartment-rents-ho-chi-minh-city.json'
-import g93 from '@/content/guides/district-6-apartment-rents-ho-chi-minh-city.json'
-import g94 from '@/content/guides/district-7-ho-chi-minh-city.json'
-import g95 from '@/content/guides/don-nha-thanh-ly-tu-quan-ao.json'
-import g96 from '@/content/guides/dung-motorbikes-rental-ho-chi-minh-city.json'
-import g97 from '@/content/guides/electricity-tiers-rented-home-vietnam.json'
-import g98 from '@/content/guides/english-teacher-profile-sites-vietnam.json'
-import g99 from '@/content/guides/english-teaching-jobs-in-ho-chi-minh-city.json'
-import g100 from '@/content/guides/english-teaching-jobs-in-vietnam.json'
-import g101 from '@/content/guides/esim-du-lich-viet-nam-hay-sim-noi-dia.json'
-import g102 from '@/content/guides/evisa-saigon-work-permit-and-trc-ho-chi-minh-city.json'
-import g103 from '@/content/guides/facebook-marketplace-alternatives-vietnam.json'
-import g104 from '@/content/guides/ford-everest-ambiente-for-sale.json'
-import g105 from '@/content/guides/fpt-telecom-home-internet-for-expats.json'
-import g106 from '@/content/guides/free-classifieds-vietnam.json'
-import g107 from '@/content/guides/free-rental-listing-sites-vietnam.json'
-import g108 from '@/content/guides/freedos-laptop.json'
-import g109 from '@/content/guides/furnished-apartments-for-rent-ho-chi-minh-city.json'
-import g110 from '@/content/guides/furniture-shops-in-district-7-and-binh-thanh.json'
-import g111 from '@/content/guides/germ-clothing.json'
-import g112 from '@/content/guides/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue.json'
-import g113 from '@/content/guides/gia-nuoc-sinh-hoat-tp-hcm-2026.json'
-import g114 from '@/content/guides/gia-su-tieng-viet-cho-nguoi-nuoc-ngoai-tphcm.json'
-import g115 from '@/content/guides/gia-thue-can-ho-1-phong-ngu-quan-1-tphcm.json'
-import g116 from '@/content/guides/gia-thue-can-ho-binh-tan-tphcm.json'
-import g117 from '@/content/guides/gia-thue-can-ho-binh-thanh-theo-dien-tich.json'
-import g118 from '@/content/guides/gia-thue-can-ho-district-6-trung-vi.json'
-import g119 from '@/content/guides/gia-thue-can-ho-go-vap-tphcm.json'
-import g120 from '@/content/guides/gia-thue-can-ho-nha-be-tphcm-theo-dien-tich.json'
-import g121 from '@/content/guides/gia-thue-can-ho-phu-nhuan-tphcm.json'
-import g122 from '@/content/guides/gia-thue-can-ho-quan-10-tphcm.json'
-import g123 from '@/content/guides/gia-thue-can-ho-quan-12-tphcm.json'
-import g124 from '@/content/guides/gia-thue-can-ho-quan-2-tphcm-trung-vi.json'
-import g125 from '@/content/guides/gia-thue-can-ho-quan-3-tphcm.json'
-import g126 from '@/content/guides/gia-thue-can-ho-quan-4-tphcm.json'
-import g127 from '@/content/guides/gia-thue-can-ho-tan-binh-tphcm.json'
-import g128 from '@/content/guides/gia-thue-can-ho-tan-phu-tphcm.json'
-import g129 from '@/content/guides/gia-thue-can-ho-thu-duc.json'
-import g130 from '@/content/guides/gia-thue-can-ho-tp-ho-chi-minh-theo-quan.json'
-import g131 from '@/content/guides/gia-thue-nha-tphcm-theo-quan.json'
-import g132 from '@/content/guides/gia-thue-xe-may-theo-thang-o-sai-gon.json'
-import g133 from '@/content/guides/gia-ve-vinwonders-phu-quoc-nha-trang-nam-hoi-an.json'
-import g134 from '@/content/guides/giao-vien-ban-ngu-tieng-anh-tphcm.json'
-import g135 from '@/content/guides/giay-phep-lao-dong-the-trc-tphcm-evisa-saigon.json'
-import g136 from '@/content/guides/giup-viec-nha.json'
-import g137 from '@/content/guides/go-vap-apartment-rents-ho-chi-minh-city.json'
-import g138 from '@/content/guides/goplus-rentals-ho-chi-minh-city.json'
-import g139 from '@/content/guides/goplus-thue-nha.json'
-import g140 from '@/content/guides/ha-giang-loop-tour.json'
-import g141 from '@/content/guides/haga-smartech-ho-chi-minh-city.json'
-import g142 from '@/content/guides/haga-smartech-thao-dien-gia-sua-chua-bao-hanh.json'
-import g143 from '@/content/guides/hieu-truong-phai-biet-tieng-anh-thong-tu-94.json'
-import g144 from '@/content/guides/himoto-motorbike-rental-hanoi.json'
-import g145 from '@/content/guides/hire-a-foreign-english-teacher-in-vietnam.json'
-import g146 from '@/content/guides/hiring-a-housekeeper-in-ho-chi-minh-city.json'
-import g147 from '@/content/guides/hiring-foreign-teachers-work-permit-costs-vietnam.json'
-import g148 from '@/content/guides/ho-chi-minh-city-districts.json'
-import g149 from '@/content/guides/ho-chi-minh-city-districts-for-families-with-children.json'
-import g150 from '@/content/guides/hoang-ha-mobile-buying-a-phone-in-vietnam.json'
-import g151 from '@/content/guides/hoang-ha-mobile-gia-dien-thoai-laptop-bao-hanh.json'
-import g152 from '@/content/guides/hoc-phi-truong-quoc-te-tphcm.json'
-import g153 from '@/content/guides/home-services-apps-vietnam.json'
-import g154 from '@/content/guides/honda-wave-s-for-sale.json'
-import g155 from '@/content/guides/hop-dong-thue-la-gi-ben-cho-thue-ben-thue.json'
-import g156 from '@/content/guides/hop-dong-thue-phong-tro.json'
-import g157 from '@/content/guides/hourly-housekeeping-jobs-in-ho-chi-minh-city.json'
-import g158 from '@/content/guides/house-for-rent-in-da-nang.json'
-import g159 from '@/content/guides/house-or-villa-for-rent-in-vietnam.json'
-import g160 from '@/content/guides/housing-in-vietnam-for-expats.json'
-import g161 from '@/content/guides/housing-saigon-apartments-for-rent.json'
-import g162 from '@/content/guides/how-big-is-a-14-inch-laptop.json'
-import g163 from '@/content/guides/how-much-is-a-motorbike-rental-per-month-in-saigon.json'
-import g164 from '@/content/guides/how-much-is-rent-for-an-apartment-in-ho-chi-minh-city-by-district-right-now.json'
-import g165 from '@/content/guides/how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam.json'
-import g166 from '@/content/guides/how-to-book-a-cleaning-service-in-ho-chi-minh-city.json'
-import g167 from '@/content/guides/how-to-buy-furniture-and-appliances-when-you-arrive-in-ho-chi-minh-city.json'
-import g168 from '@/content/guides/how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam.json'
-import g169 from '@/content/guides/how-to-choose-an-international-school-in-ho-chi-minh-city.json'
-import g170 from '@/content/guides/how-to-find-a-job-in-ho-chi-minh-city-as-a-foreigner.json'
-import g171 from '@/content/guides/how-to-find-an-apartment-in-ho-chi-minh-city.json'
-import g172 from '@/content/guides/how-to-move-house-in-ho-chi-minh-city-with-a-moving-company.json'
-import g173 from '@/content/guides/how-to-rent-an-apartment-in-vietnam-as-a-foreigner-step-by-step.json'
-import g174 from '@/content/guides/hp-pavilion-14-ce3xxx.json'
-import g175 from '@/content/guides/hp-pavilion-15-cs1xxx.json'
-import g176 from '@/content/guides/hp-pavilion-3168ngw-la-gi-cau-hinh-gia.json'
-import g177 from '@/content/guides/hp-pavilion-3168ngw-specs.json'
-import g178 from '@/content/guides/hp-vs-lenovo-used-laptop.json'
-import g179 from '@/content/guides/international-driving-permit-vietnam.json'
-import g180 from '@/content/guides/international-primary-schools-in-vietnam.json'
-import g181 from '@/content/guides/international-school-fees-ho-chi-minh-city.json'
-import g182 from '@/content/guides/international-schools-in-ho-chi-minh-city.json'
-import g183 from '@/content/guides/iphone-cpo-la-gi.json'
-import g184 from '@/content/guides/iphone-cu.json'
-import g185 from '@/content/guides/iphone-mau-cam-bi-chuyen-hong.json'
-import g186 from '@/content/guides/iphone-price-in-vietnam-vs-abroad.json'
-import g187 from '@/content/guides/iphones-for-sale-near-me.json'
-import g188 from '@/content/guides/is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1.json'
-import g189 from '@/content/guides/jhouse-apartments-ho-chi-minh-city.json'
-import g190 from '@/content/guides/job-offer-checklist-what-to-check-before-you-sign-in-vietnam.json'
-import g191 from '@/content/guides/job-scams-in-vietnam-and-how-to-avoid-them.json'
-import g192 from '@/content/guides/jobs-for-foreigners-in-ho-chi-minh-city.json'
-import g193 from '@/content/guides/karplus-car-rental-ho-chi-minh-city.json'
-import g194 from '@/content/guides/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai.json'
-import g195 from '@/content/guides/kich-thuoc-laptop-14-inch-bao-nhieu-cm.json'
-import g196 from '@/content/guides/kich-thuoc-tivi-42-inch.json'
-import g197 from '@/content/guides/kiem-tra-giay-to-xe-may-cu-truoc-khi-mua.json'
-import g198 from '@/content/guides/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien.json'
-import g199 from '@/content/guides/kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai.json'
-import g200 from '@/content/guides/kinh-nghiem-thue-xe-may-viet-nam.json'
-import g201 from '@/content/guides/landlord-rental-income-tax-vietnam-2026.json'
-import g202 from '@/content/guides/lap-mang-internet-fpt-cho-nguoi-nuoc-ngoai.json'
-import g203 from '@/content/guides/laptop-free-dos-co-nen-mua.json'
-import g204 from '@/content/guides/letfind-me-tim-su-kien-dia-diem-viet-nam.json'
-import g205 from '@/content/guides/letfind-me-vietnam-events-and-places.json'
-import g206 from '@/content/guides/lop-o-to-cu-ha-dong.json'
-import g207 from '@/content/guides/lua-dao-mua-ban-do-cu-cach-phong-tranh.json'
-import g208 from '@/content/guides/lua-dao-thue-nha-dat-coc-cach-phong-tranh.json'
-import g209 from '@/content/guides/lua-dao-viec-lam-cach-nhan-biet-va-phong-tranh.json'
-import g210 from '@/content/guides/luat-hoang-phi-dich-vu-chi-phi-thanh-lap-cong-ty.json'
-import g211 from '@/content/guides/luat-hoang-phi-law-firm-vietnam.json'
-import g212 from '@/content/guides/luong-giao-vien-tieng-anh-tphcm.json'
-import g213 from '@/content/guides/ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84.json'
-import g214 from '@/content/guides/macbook-cu.json'
-import g215 from '@/content/guides/macbook-screen-replacement-thu-duc.json'
-import g216 from '@/content/guides/man-hinh-dell-24-inch-cu.json'
-import g217 from '@/content/guides/man-hinh-nvision-ns24x.json'
-import g218 from '@/content/guides/manage-apartment-from-abroad-vietnam.json'
-import g219 from '@/content/guides/master-of-tesol-in-vietnam.json'
-import g220 from '@/content/guides/mau-hop-dong-thue-nha.json'
-import g221 from '@/content/guides/mau-sac-samsung-s26-ultra.json'
-import g222 from '@/content/guides/meat-grinder-for-sale-vietnam.json'
-import g223 from '@/content/guides/mini-apartments-for-rent-in-tan-binh-ho-chi-minh-city.json'
-import g224 from '@/content/guides/mitsubishi-pajero-v6-3-0-for-sale.json'
-import g225 from '@/content/guides/monthly-rental-hoi-an.json'
-import g226 from '@/content/guides/moving-company-or-a-truck-you-load-yourself-in-ho-chi-minh-city-which-is-better.json'
-import g227 from '@/content/guides/moving-house-checklist-for-ho-chi-minh-city.json'
-import g228 from '@/content/guides/moving-house-in-district-2-district-7-and-binh-thanh.json'
-import g229 from '@/content/guides/moving-house-in-hanoi.json'
-import g230 from '@/content/guides/moving-house-in-ho-chi-minh-city-mistakes-to-avoid.json'
-import g231 from '@/content/guides/moving-house-in-ho-chi-minh-city-what-expats-need-to-know.json'
-import g232 from '@/content/guides/moving-service-thing-to-check-before-hiring.json'
-import g233 from '@/content/guides/moving-truck-sizes-ho-chi-minh-city.json'
-import g234 from '@/content/guides/mua-ban-hyundai-avante-2005-cu.json'
-import g235 from '@/content/guides/mua-ban-o-to-cu-gia-kiem-tra-sang-ten.json'
-import g236 from '@/content/guides/mua-ban-pajero-v6-3-0-cu.json'
-import g237 from '@/content/guides/mua-dien-thoai-gia-re-o-dau.json'
-import g238 from '@/content/guides/mua-dien-thoai-laptop-cu-o-dau-uy-tin.json'
-import g239 from '@/content/guides/mua-dien-thoai-o-dau-uy-tin.json'
-import g240 from '@/content/guides/mua-do-noi-that-cu-ha-noi.json'
-import g241 from '@/content/guides/mua-do-noi-that-cu-o-dau.json'
-import g242 from '@/content/guides/mua-ford-everest-ambiente-cu.json'
-import g243 from '@/content/guides/mua-honda-wave-s-cu.json'
-import g244 from '@/content/guides/mua-iphone-o-viet-nam-co-re-hon-khong.json'
-import g245 from '@/content/guides/mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin.json'
-import g246 from '@/content/guides/mua-laptop-hp-pavilion-15-cs1xxx-cu.json'
-import g247 from '@/content/guides/mua-lexus-rx350-2019-cu.json'
-import g248 from '@/content/guides/mua-may-xay-thit.json'
-import g249 from '@/content/guides/mua-noi-that-do-dien-may-tphcm.json'
-import g250 from '@/content/guides/mua-o-to-cu-tphcm-trang-nao-tot-nhat.json'
-import g251 from '@/content/guides/mua-quan-ao-germe-o-dau.json'
-import g252 from '@/content/guides/mua-sofa-cu-tphcm.json'
-import g253 from '@/content/guides/mua-tivi-4k-55-inch.json'
-import g254 from '@/content/guides/mua-tivi-tcl-55-inch.json'
-import g255 from '@/content/guides/mua-xe-camry-2008-cu.json'
-import g256 from '@/content/guides/mua-xe-luot-tphcm-gia-sang-ten.json'
-import g257 from '@/content/guides/mua-xe-may-cu-o-dau.json'
-import g258 from '@/content/guides/mua-xe-o-to-cu-tphcm.json'
-import g259 from '@/content/guides/muaban-net-alternative.json'
-import g260 from '@/content/guides/my-son-sanctuary.json'
-import g261 from '@/content/guides/native-english-tutor-ho-chi-minh-city.json'
-import g262 from '@/content/guides/nen-mua-dell-inspiron-hay-vostro.json'
-import g263 from '@/content/guides/nen-mua-laptop-14-inch-hay-15-6-inch.json'
-import g264 from '@/content/guides/nen-mua-laptop-cu-hp-hay-lenovo.json'
-import g265 from '@/content/guides/nen-o-quan-nao-tphcm-gia-dinh-co-con-nho.json'
-import g266 from '@/content/guides/ngay-nghi-le-viet-nam-2027-tet.json'
-import g267 from '@/content/guides/nha-be-apartment-rents-ho-chi-minh-city.json'
-import g268 from '@/content/guides/nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca.json'
-import g269 from '@/content/guides/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam.json'
-import g270 from '@/content/guides/notarisation-certified-translation-fees-vietnam.json'
-import g271 from '@/content/guides/nvision-ns24x-monitor.json'
-import g272 from '@/content/guides/o-to-luot-sai-gon-used-cars-ho-chi-minh-city.json'
-import g273 from '@/content/guides/olx-carousell-o-viet-nam.json'
-import g274 from '@/content/guides/olx-carousell-vietnam.json'
-import g275 from '@/content/guides/orange-iphone-turning-pink.json'
-import g276 from '@/content/guides/pet-friendly-apartment-ho-chi-minh-city.json'
-import g277 from '@/content/guides/phi-cong-chung-chung-thuc-giay-to-ban-dich.json'
-import g278 from '@/content/guides/phone-laptop-warranty-vietnam-by-brand.json'
-import g279 from '@/content/guides/phong-tro-sinh-vien-gan-rmit-quan-7.json'
-import g280 from '@/content/guides/phu-nhuan-apartment-rents-ho-chi-minh-city.json'
-import g281 from '@/content/guides/private-driver-and-car-rental-in-district-2-and-district-7.json'
-import g282 from '@/content/guides/private-vietnamese-tutor-ho-chi-minh-city.json'
-import g283 from '@/content/guides/quan-1-tphcm-thue-can-ho.json'
-import g284 from '@/content/guides/quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai.json'
-import g285 from '@/content/guides/que-huong-car-rental-ho-chi-minh-city.json'
-import g286 from '@/content/guides/remote-tivi-sony.json'
-import g287 from '@/content/guides/rent-apartment-direct-from-owner-ho-chi-minh-city.json'
-import g288 from '@/content/guides/rent-car-motorbike-hanoi.json'
-import g289 from '@/content/guides/rent-prices.json'
-import g290 from '@/content/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city.json'
-import g291 from '@/content/guides/rental-car-classes-vietnam-seats-luggage-licence.json'
-import g292 from '@/content/guides/renting-a-car-in-vietnam-mistakes-to-avoid.json'
-import g293 from '@/content/guides/renting-a-motorbike-in-ho-chi-minh-city.json'
-import g294 from '@/content/guides/renting-a-motorbike-in-vietnam.json'
-import g295 from '@/content/guides/renting-an-apartment-in-hanoi.json'
-import g296 from '@/content/guides/renting-an-electric-scooter-by-the-month-in-ho-chi-minh-city-where-do-i-go.json'
-import g297 from '@/content/guides/renting-in-ho-chi-minh-city-scams-and-mistakes-to-avoid.json'
-import g298 from '@/content/guides/renting-to-foreigners-ho-chi-minh-city.json'
-import g299 from '@/content/guides/review-trung-tam-tieng-anh-tphcm.json'
-import g300 from '@/content/guides/room-rental-contract-vietnam-template.json'
-import g301 from '@/content/guides/saigon-cribs-apartments-for-rent.json'
-import g302 from '@/content/guides/saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan.json'
-import g303 from '@/content/guides/saigon-scooter-centre-rentals.json'
-import g304 from '@/content/guides/saigonmoving.json'
-import g305 from '@/content/guides/samsung-cu.json'
-import g306 from '@/content/guides/samsung-galaxy-s26-ultra-colors.json'
-import g307 from '@/content/guides/samsung-galaxy-s8-imei-on-box.json'
-import g308 from '@/content/guides/samsung-z-fold-7-cu.json'
-import g309 from '@/content/guides/scooter-models-vietnam-engine-fuel-seat-height.json'
-import g310 from '@/content/guides/second-hand-marketplace-scams-in-vietnam-and-how-to-avoid-them.json'
-import g311 from '@/content/guides/second-hand-markets-in-district-1-and-binh-thanh.json'
-import g312 from '@/content/guides/self-drive-car-rental-hanoi.json'
-import g313 from '@/content/guides/sell-second-hand-goods-vietnam.json'
-import g314 from '@/content/guides/sell-used-motorbike-ho-chi-minh-city.json'
-import g315 from '@/content/guides/selling-an-old-wardrobe-when-moving-house-ho-chi-minh-city.json'
-import g316 from '@/content/guides/selling-up-before-leaving-vietnam.json'
-import g317 from '@/content/guides/serviced-apartment.json'
-import g318 from '@/content/guides/serviced-apartment-vs-apartment-ho-chi-minh-city.json'
-import g319 from '@/content/guides/shipping-household-goods-out-of-vietnam.json'
-import g320 from '@/content/guides/shopdunk-apple-reseller-vietnam.json'
-import g321 from '@/content/guides/shopdunk-gia-iphone-cua-hang-bao-hanh.json'
-import g322 from '@/content/guides/short-term-apartment-rental-ho-chi-minh-city.json'
-import g323 from '@/content/guides/so-sanh-xe-tay-ga-chieu-cao-yen-muc-tieu-hao-xang.json'
-import g324 from '@/content/guides/son-doong-tours.json'
-import g325 from '@/content/guides/sony-tv-remote-replacement.json'
-import g326 from '@/content/guides/student-room-near-rmit-saigon.json'
-import g327 from '@/content/guides/studio-apartment.json'
-import g328 from '@/content/guides/sunwah-pearl-apartments-for-rent.json'
-import g329 from '@/content/guides/tan-binh-apartment-rents-ho-chi-minh-city.json'
-import g330 from '@/content/guides/tan-phu-apartment-rents-ho-chi-minh-city.json'
-import g331 from '@/content/guides/tap-water-tiers-ho-chi-minh-city.json'
-import g332 from '@/content/guides/tcl-55-inch-tv-vietnam.json'
-import g333 from '@/content/guides/teaching-teachers-jobs.json'
-import g334 from '@/content/guides/temple-of-literature-hanoi.json'
-import g335 from '@/content/guides/temporary-residence-declaration-foreign-tenants-vietnam.json'
-import g336 from '@/content/guides/temporary-residence-registration-renters-vietnam.json'
-import g337 from '@/content/guides/thac-si-tesol-tai-viet-nam.json'
-import g338 from '@/content/guides/thanh-dia-my-son-gia-ve-cach-di.json'
-import g339 from '@/content/guides/thanh-ly-do-cu.json'
-import g340 from '@/content/guides/thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may.json'
-import g341 from '@/content/guides/thay-man-hinh-macbook-quan-thu-duc.json'
-import g342 from '@/content/guides/thay-the-facebook-marketplace-o-viet-nam.json'
-import g343 from '@/content/guides/thay-the-muaban-net-dang-tin-mien-phi.json'
-import g344 from '@/content/guides/the-extra-mile-motorbike-rental.json'
-import g345 from '@/content/guides/thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban.json'
-import g346 from '@/content/guides/thu-duc-apartment-rents-ho-chi-minh-city.json'
-import g347 from '@/content/guides/thu-moi-lam-viec-can-kiem-tra-gi-truoc-khi-ky.json'
-import g348 from '@/content/guides/thu-tuc-sang-ten-xe-may-cu.json'
-import g349 from '@/content/guides/thue-can-ho-alpha-housing-hanoi.json'
-import g350 from '@/content/guides/thue-can-ho-chinh-chu-tphcm.json'
-import g351 from '@/content/guides/thue-can-ho-da-nang-cvr-gia-thue-dieu-kien.json'
-import g352 from '@/content/guides/thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich.json'
-import g353 from '@/content/guides/thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan.json'
-import g354 from '@/content/guides/thue-can-ho-ngan-han-sai-gon-1-3-thang.json'
-import g355 from '@/content/guides/thue-can-ho-nuoi-thu-cung-tphcm.json'
-import g356 from '@/content/guides/thue-can-ho-o-ha-noi.json'
-import g357 from '@/content/guides/thue-can-ho-quan-12.json'
-import g358 from '@/content/guides/thue-can-ho-quan-8.json'
-import g359 from '@/content/guides/thue-can-ho-sunwah-pearl-binh-thanh.json'
-import g360 from '@/content/guides/thue-can-ho-tay-ho.json'
-import g361 from '@/content/guides/thue-can-ho-thao-dien-quan-7-gia-thue.json'
-import g362 from '@/content/guides/thue-can-ho-tphcm-housing-saigon.json'
-import g363 from '@/content/guides/thue-can-ho-viet-nam-cho-nguoi-nuoc-ngoai.json'
-import g364 from '@/content/guides/thue-cho-thue-nha-2026-cach-ke-khai.json'
-import g365 from '@/content/guides/thue-chung-cu-tphcm.json'
-import g366 from '@/content/guides/thue-nha-da-nang-gia-theo-khu-vuc.json'
-import g367 from '@/content/guides/thue-nha-hoi-an-theo-thang.json'
-import g368 from '@/content/guides/thue-nha-nguyen-can-biet-thu-o-viet-nam.json'
-import g369 from '@/content/guides/thue-nha-quan-7-phu-my-hung.json'
-import g370 from '@/content/guides/thue-nha-tphcm-lua-dao-va-sai-lam-can-tranh.json'
-import g371 from '@/content/guides/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap.json'
-import g372 from '@/content/guides/thue-o-to-viet-nam-can-kiem-tra-gi.json'
-import g373 from '@/content/guides/thue-xe-16-cho-co-tai-xe.json'
-import g374 from '@/content/guides/thue-xe-7-cho-tphcm.json'
-import g375 from '@/content/guides/thue-xe-co-tai-xe-quan-2-quan-7.json'
-import g376 from '@/content/guides/thue-xe-dien-vinfast-tphcm.json'
-import g377 from '@/content/guides/thue-xe-may-dien-theo-thang-tphcm.json'
-import g378 from '@/content/guides/thue-xe-may-dung-motorbikes-sai-gon.json'
-import g379 from '@/content/guides/thue-xe-may-himoto-ha-noi.json'
-import g380 from '@/content/guides/thue-xe-may-o-to-tu-lai-ha-noi.json'
-import g381 from '@/content/guides/thue-xe-may-sai-gon-kinh-nghiem.json'
-import g382 from '@/content/guides/thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc.json'
-import g383 from '@/content/guides/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm.json'
-import g384 from '@/content/guides/thue-xe-tai-chuyen-nha-tphcm-kich-thuoc-gio-cam.json'
-import g385 from '@/content/guides/thue-xe-tai-tu-boc-hay-cong-ty-chuyen-nha-tphcm.json'
-import g386 from '@/content/guides/thue-xe-tu-lai-an-khanh-travel-gia-tien-coc.json'
-import g387 from '@/content/guides/thue-xe-tu-lai-can-bang-lai-hang-gi.json'
-import g388 from '@/content/guides/thue-xe-tu-lai-carbi-go-vap-tphcm-gia-tien-coc.json'
-import g389 from '@/content/guides/thue-xe-tu-lai-ha-noi.json'
-import g390 from '@/content/guides/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien.json'
-import g391 from '@/content/guides/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to.json'
-import g392 from '@/content/guides/thue-xe-vespa-co-sai-gon-gia-thue.json'
-import g393 from '@/content/guides/tim-viec-day-tieng-anh-o-viet-nam.json'
-import g394 from '@/content/guides/tim-viec-giup-viec-nha-theo-gio-tai-tphcm.json'
-import g395 from '@/content/guides/tim-viec-lam-tphcm-cho-nguoi-nuoc-ngoai.json'
-import g396 from '@/content/guides/tour-hang-son-doong-gia-dieu-kien-dat-cho.json'
-import g397 from '@/content/guides/trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam.json'
-import g398 from '@/content/guides/trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam.json'
-import g399 from '@/content/guides/trang-rao-vat-viet-nam.json'
-import g400 from '@/content/guides/trang-web-thue-can-ho-ha-noi.json'
-import g401 from '@/content/guides/trang-web-thue-can-ho-tphcm-uy-tin.json'
-import g402 from '@/content/guides/trang-web-thue-nha-cho-nguoi-nuoc-ngoai.json'
-import g403 from '@/content/guides/transfer-motorbike-ownership-vietnam.json'
-import g404 from '@/content/guides/truong-quoc-te-tphcm.json'
-import g405 from '@/content/guides/truong-tieu-hoc-quoc-te.json'
-import g406 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai.json'
-import g407 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh.json'
-import g408 from '@/content/guides/types-of-samsung-phones.json'
-import g409 from '@/content/guides/used-50cc-motorbike-ho-chi-minh-city.json'
-import g410 from '@/content/guides/used-apple-watch-series-10-vietnam.json'
-import g411 from '@/content/guides/used-car-tyres-ha-dong-hanoi.json'
-import g412 from '@/content/guides/used-cars-for-sale-vietnam.json'
-import g413 from '@/content/guides/used-dell-24-inch-monitor.json'
-import g414 from '@/content/guides/used-furniture-hanoi.json'
-import g415 from '@/content/guides/used-furniture-vietnam.json'
-import g416 from '@/content/guides/used-iphone-prices-vietnam-by-model.json'
-import g417 from '@/content/guides/used-macbook-prices-vietnam-by-model.json'
-import g418 from '@/content/guides/used-samsung-prices-vietnam-by-model.json'
-import g419 from '@/content/guides/used-samsung-z-fold-7-price-in-vietnam.json'
-import g420 from '@/content/guides/used-sofa.json'
-import g421 from '@/content/guides/used-xiaomi-prices-vietnam-by-model.json'
-import g422 from '@/content/guides/van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua.json'
-import g423 from '@/content/guides/viec-lam-cho-nguoi-nuoc-ngoai-tai-tphcm.json'
-import g424 from '@/content/guides/viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026.json'
-import g425 from '@/content/guides/viec-lam-giao-vien-tieng-anh-tphcm.json'
-import g426 from '@/content/guides/vietkite-hoc-luot-van-dieu-mui-ne-phan-rang.json'
-import g427 from '@/content/guides/vietkite-kitesurfing-lessons-vietnam.json'
-import g428 from '@/content/guides/vietnam-cities-compared.json'
-import g429 from '@/content/guides/vietnam-dialing-codes.json'
-import g430 from '@/content/guides/vietnam-esim-or-a-local-sim-card-which-is-better.json'
-import g431 from '@/content/guides/vietnam-listings-in-your-language.json'
-import g432 from '@/content/guides/vietnam-public-holidays-2027.json'
-import g433 from '@/content/guides/vietnam-school-leaders-english-requirements.json'
-import g434 from '@/content/guides/vietnam-used-car-market.json'
-import g435 from '@/content/guides/vietnamese-english-teacher-salary-ho-chi-minh-city.json'
-import g436 from '@/content/guides/vinfast-electric-scooter-and-car-rental-ho-chi-minh-city.json'
-import g437 from '@/content/guides/vinpearl-theatre-ocean-city.json'
-import g438 from '@/content/guides/vinwonders-ticket-prices-vietnam.json'
-import g439 from '@/content/guides/what-is-a-lease.json'
-import g440 from '@/content/guides/what-to-check-before-renting-a-car-in-vietnam.json'
-import g441 from '@/content/guides/where-to-buy-a-cheap-phone-in-vietnam.json'
-import g442 from '@/content/guides/where-to-buy-used-electronics-vietnam.json'
-import g443 from '@/content/guides/where-to-sell-used-items-vietnam.json'
-import g444 from '@/content/guides/xe-16-cho.json'
-import g445 from '@/content/guides/xe-may-50cc-cu.json'
-import g446 from '@/content/guides/xem-imei-samsung-s8-tren-vo-hop.json'
-import g447 from '@/content/guides/xiaomi-cu.json'
+import g24 from '@/content/guides/average-salary-in-vietnam.json'
+import g25 from '@/content/guides/ban-do-cu-o-dau-web-app-thanh-ly.json'
+import g26 from '@/content/guides/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai.json'
+import g27 from '@/content/guides/bang-lai-xe-quoc-te-lai-xe-o-viet-nam.json'
+import g28 from '@/content/guides/bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop.json'
+import g29 from '@/content/guides/best-apartment-rental-websites-ho-chi-minh-city.json'
+import g30 from '@/content/guides/best-classifieds-site-in-vietnam-for-expats.json'
+import g31 from '@/content/guides/best-classifieds-sites-vietnam-foreigners.json'
+import g32 from '@/content/guides/best-schools-to-work-for-in-ho-chi-minh-city.json'
+import g33 from '@/content/guides/best-site-to-buy-a-second-hand-car-in-ho-chi-minh-city.json'
+import g34 from '@/content/guides/binh-tan-apartment-rents-ho-chi-minh-city.json'
+import g35 from '@/content/guides/binh-thanh-apartment-rents-ho-chi-minh-city.json'
+import g36 from '@/content/guides/buy-phone-in-vietnam.json'
+import g37 from '@/content/guides/buy-used-car-ho-chi-minh-city.json'
+import g38 from '@/content/guides/buy-used-motorbike-vietnam.json'
+import g39 from '@/content/guides/cac-loai-samsung.json'
+import g40 from '@/content/guides/cac-quan-tphcm-nen-thue-nha-o-dau.json'
+import g41 from '@/content/guides/cac-thanh-pho-lon-viet-nam-nen-song-o-dau.json'
+import g42 from '@/content/guides/cach-chon-truong-quoc-te-tphcm-cho-con.json'
+import g43 from '@/content/guides/can-ho-dich-vu-hay-can-ho-thuong-tphcm.json'
+import g44 from '@/content/guides/can-ho-dich-vu-tphcm-la-gi-gia-thue.json'
+import g45 from '@/content/guides/can-ho-gia-re-o-viet-nam.json'
+import g46 from '@/content/guides/can-ho-mini-tan-binh.json'
+import g47 from '@/content/guides/can-ho-studio-la-gi-dien-tich-gia-thue.json'
+import g48 from '@/content/guides/car-rental-with-driver-ho-chi-minh-city.json'
+import g49 from '@/content/guides/carbi-self-drive-car-rental-saigon.json'
+import g50 from '@/content/guides/cellphones-gia-dien-thoai-laptop-bao-hanh-doi-tra.json'
+import g51 from '@/content/guides/cellphones-vietnam-phones-and-laptops.json'
+import g52 from '@/content/guides/central-vietnam-realty-da-nang-rentals.json'
+import g53 from '@/content/guides/cheap-apartments-in-vietnam.json'
+import g54 from '@/content/guides/cheapest-phones-in-vietnam-after-2g.json'
+import g55 from '@/content/guides/check-seller-before-paying-vietnam.json'
+import g56 from '@/content/guides/cho-do-cu-quan-1-binh-thanh-sai-gon.json'
+import g57 from '@/content/guides/cho-nguoi-nuoc-ngoai-thue-nha-tphcm.json'
+import g58 from '@/content/guides/cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm.json'
+import g59 from '@/content/guides/cho-thue-can-ho-tphcm.json'
+import g60 from '@/content/guides/choosing-an-english-centre-in-ho-chi-minh-city.json'
+import g61 from '@/content/guides/chuyen-do-ra-khoi-viet-nam-container-m3-duong-bien.json'
+import g62 from '@/content/guides/chuyen-nha-district-2-district-7-binh-thanh.json'
+import g63 from '@/content/guides/chuyen-nha-tphcm-5-dieu-kiem-tra-truoc-khi-thue.json'
+import g64 from '@/content/guides/chuyen-nha-tphcm-bang-cong-ty-chuyen-nha.json'
+import g65 from '@/content/guides/chuyen-nha-tphcm-checklist-chi-phi-xe-tai.json'
+import g66 from '@/content/guides/chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai.json'
+import g67 from '@/content/guides/chuyen-nha-tphcm-nhung-loi-can-tranh.json'
+import g68 from '@/content/guides/chuyen-nha-tron-goi-ha-noi.json'
+import g69 from '@/content/guides/classifieds-sites-vietnam.json'
+import g70 from '@/content/guides/cpo-iphone-meaning.json'
+import g71 from '@/content/guides/cu-chi-tunnels.json'
+import g72 from '@/content/guides/cua-hang-ban-iphone-gan-day.json'
+import g73 from '@/content/guides/cua-hang-noi-that-quan-7-binh-thanh.json'
+import g74 from '@/content/guides/dang-ho-so-giao-vien-tieng-anh-o-dau.json'
+import g75 from '@/content/guides/dang-ky-tam-tru-cho-nguoi-thue-nha.json'
+import g76 from '@/content/guides/dang-tin-cho-thue-can-ho-mien-phi.json'
+import g77 from '@/content/guides/dang-tin-rao-vat-mien-phi.json'
+import g78 from '@/content/guides/danh-gia-noi-lam-viec-giao-vien-tphcm.json'
+import g79 from '@/content/guides/day-trips-from-ho-chi-minh-city-to-vung-tau-and-the-mekong-delta.json'
+import g80 from '@/content/guides/dell-inspiron-vs-vostro.json'
+import g81 from '@/content/guides/di-vung-tau-mien-tay-trong-ngay-tu-tphcm.json'
+import g82 from '@/content/guides/dia-dao-cu-chi-gia-ve-cach-di.json'
+import g83 from '@/content/guides/dich-vu-chuyen-nha-tron-goi-tphcm.json'
+import g84 from '@/content/guides/dich-vu-don-dep-nha-tphcm-gia-va-cach-dat.json'
+import g85 from '@/content/guides/dien-thoai-gia-re-nhat-viet-nam.json'
+import g86 from '@/content/guides/dien-thoai-vui-gia-may-cu-bao-hanh-sua-chua.json'
+import g87 from '@/content/guides/dien-thoai-vui-phones-and-repairs.json'
+import g88 from '@/content/guides/district-1-ho-chi-minh-city.json'
+import g89 from '@/content/guides/district-10-apartment-rents-ho-chi-minh-city.json'
+import g90 from '@/content/guides/district-12-apartment-rents-ho-chi-minh-city.json'
+import g91 from '@/content/guides/district-2-apartment-rents-ho-chi-minh-city.json'
+import g92 from '@/content/guides/district-3-apartment-rents-ho-chi-minh-city.json'
+import g93 from '@/content/guides/district-4-apartment-rents-ho-chi-minh-city.json'
+import g94 from '@/content/guides/district-6-apartment-rents-ho-chi-minh-city.json'
+import g95 from '@/content/guides/district-7-ho-chi-minh-city.json'
+import g96 from '@/content/guides/don-nha-thanh-ly-tu-quan-ao.json'
+import g97 from '@/content/guides/dung-motorbikes-rental-ho-chi-minh-city.json'
+import g98 from '@/content/guides/electricity-tiers-rented-home-vietnam.json'
+import g99 from '@/content/guides/english-teacher-profile-sites-vietnam.json'
+import g100 from '@/content/guides/english-teaching-jobs-in-ho-chi-minh-city.json'
+import g101 from '@/content/guides/english-teaching-jobs-in-vietnam.json'
+import g102 from '@/content/guides/esim-du-lich-viet-nam-hay-sim-noi-dia.json'
+import g103 from '@/content/guides/esl-jobs-vietnam.json'
+import g104 from '@/content/guides/evisa-saigon-work-permit-and-trc-ho-chi-minh-city.json'
+import g105 from '@/content/guides/facebook-marketplace-alternatives-vietnam.json'
+import g106 from '@/content/guides/ford-everest-ambiente-for-sale.json'
+import g107 from '@/content/guides/fpt-telecom-home-internet-for-expats.json'
+import g108 from '@/content/guides/free-classifieds-vietnam.json'
+import g109 from '@/content/guides/free-rental-listing-sites-vietnam.json'
+import g110 from '@/content/guides/freedos-laptop.json'
+import g111 from '@/content/guides/furnished-apartments-for-rent-ho-chi-minh-city.json'
+import g112 from '@/content/guides/furniture-shops-in-district-7-and-binh-thanh.json'
+import g113 from '@/content/guides/germ-clothing.json'
+import g114 from '@/content/guides/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue.json'
+import g115 from '@/content/guides/gia-nuoc-sinh-hoat-tp-hcm-2026.json'
+import g116 from '@/content/guides/gia-su-tieng-viet-cho-nguoi-nuoc-ngoai-tphcm.json'
+import g117 from '@/content/guides/gia-thue-can-ho-1-phong-ngu-quan-1-tphcm.json'
+import g118 from '@/content/guides/gia-thue-can-ho-binh-tan-tphcm.json'
+import g119 from '@/content/guides/gia-thue-can-ho-binh-thanh-theo-dien-tich.json'
+import g120 from '@/content/guides/gia-thue-can-ho-district-6-trung-vi.json'
+import g121 from '@/content/guides/gia-thue-can-ho-go-vap-tphcm.json'
+import g122 from '@/content/guides/gia-thue-can-ho-nha-be-tphcm-theo-dien-tich.json'
+import g123 from '@/content/guides/gia-thue-can-ho-phu-nhuan-tphcm.json'
+import g124 from '@/content/guides/gia-thue-can-ho-quan-10-tphcm.json'
+import g125 from '@/content/guides/gia-thue-can-ho-quan-12-tphcm.json'
+import g126 from '@/content/guides/gia-thue-can-ho-quan-2-tphcm-trung-vi.json'
+import g127 from '@/content/guides/gia-thue-can-ho-quan-3-tphcm.json'
+import g128 from '@/content/guides/gia-thue-can-ho-quan-4-tphcm.json'
+import g129 from '@/content/guides/gia-thue-can-ho-tan-binh-tphcm.json'
+import g130 from '@/content/guides/gia-thue-can-ho-tan-phu-tphcm.json'
+import g131 from '@/content/guides/gia-thue-can-ho-thu-duc.json'
+import g132 from '@/content/guides/gia-thue-can-ho-tp-ho-chi-minh-theo-quan.json'
+import g133 from '@/content/guides/gia-thue-nha-tphcm-theo-quan.json'
+import g134 from '@/content/guides/gia-thue-xe-may-theo-thang-o-sai-gon.json'
+import g135 from '@/content/guides/gia-ve-vinwonders-phu-quoc-nha-trang-nam-hoi-an.json'
+import g136 from '@/content/guides/giao-vien-ban-ngu-tieng-anh-tphcm.json'
+import g137 from '@/content/guides/giay-phep-lao-dong-the-trc-tphcm-evisa-saigon.json'
+import g138 from '@/content/guides/giup-viec-cham-nguoi-benh.json'
+import g139 from '@/content/guides/giup-viec-nha.json'
+import g140 from '@/content/guides/go-vap-apartment-rents-ho-chi-minh-city.json'
+import g141 from '@/content/guides/goplus-rentals-ho-chi-minh-city.json'
+import g142 from '@/content/guides/goplus-thue-nha.json'
+import g143 from '@/content/guides/ha-giang-loop-tour.json'
+import g144 from '@/content/guides/haga-smartech-ho-chi-minh-city.json'
+import g145 from '@/content/guides/haga-smartech-thao-dien-gia-sua-chua-bao-hanh.json'
+import g146 from '@/content/guides/hieu-truong-phai-biet-tieng-anh-thong-tu-94.json'
+import g147 from '@/content/guides/himoto-motorbike-rental-hanoi.json'
+import g148 from '@/content/guides/hire-a-foreign-english-teacher-in-vietnam.json'
+import g149 from '@/content/guides/hiring-a-housekeeper-in-ho-chi-minh-city.json'
+import g150 from '@/content/guides/hiring-foreign-teachers-work-permit-costs-vietnam.json'
+import g151 from '@/content/guides/ho-chi-minh-city-districts.json'
+import g152 from '@/content/guides/ho-chi-minh-city-districts-for-families-with-children.json'
+import g153 from '@/content/guides/hoang-ha-mobile-buying-a-phone-in-vietnam.json'
+import g154 from '@/content/guides/hoang-ha-mobile-gia-dien-thoai-laptop-bao-hanh.json'
+import g155 from '@/content/guides/hoc-phi-truong-quoc-te-tphcm.json'
+import g156 from '@/content/guides/home-carer-for-elderly-or-sick-relative-vietnam.json'
+import g157 from '@/content/guides/home-services-apps-vietnam.json'
+import g158 from '@/content/guides/honda-wave-s-for-sale.json'
+import g159 from '@/content/guides/hop-dong-thue-la-gi-ben-cho-thue-ben-thue.json'
+import g160 from '@/content/guides/hop-dong-thue-phong-tro.json'
+import g161 from '@/content/guides/hourly-housekeeping-jobs-in-ho-chi-minh-city.json'
+import g162 from '@/content/guides/house-for-rent-in-da-nang.json'
+import g163 from '@/content/guides/house-or-villa-for-rent-in-vietnam.json'
+import g164 from '@/content/guides/housing-in-vietnam-for-expats.json'
+import g165 from '@/content/guides/housing-saigon-apartments-for-rent.json'
+import g166 from '@/content/guides/how-big-is-a-14-inch-laptop.json'
+import g167 from '@/content/guides/how-much-is-a-motorbike-rental-per-month-in-saigon.json'
+import g168 from '@/content/guides/how-much-is-rent-for-an-apartment-in-ho-chi-minh-city-by-district-right-now.json'
+import g169 from '@/content/guides/how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam.json'
+import g170 from '@/content/guides/how-to-book-a-cleaning-service-in-ho-chi-minh-city.json'
+import g171 from '@/content/guides/how-to-buy-furniture-and-appliances-when-you-arrive-in-ho-chi-minh-city.json'
+import g172 from '@/content/guides/how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam.json'
+import g173 from '@/content/guides/how-to-choose-an-international-school-in-ho-chi-minh-city.json'
+import g174 from '@/content/guides/how-to-find-a-job-in-ho-chi-minh-city-as-a-foreigner.json'
+import g175 from '@/content/guides/how-to-find-an-apartment-in-ho-chi-minh-city.json'
+import g176 from '@/content/guides/how-to-move-house-in-ho-chi-minh-city-with-a-moving-company.json'
+import g177 from '@/content/guides/how-to-rent-an-apartment-in-vietnam-as-a-foreigner-step-by-step.json'
+import g178 from '@/content/guides/hp-pavilion-14-ce3xxx.json'
+import g179 from '@/content/guides/hp-pavilion-15-cs1xxx.json'
+import g180 from '@/content/guides/hp-pavilion-3168ngw-la-gi-cau-hinh-gia.json'
+import g181 from '@/content/guides/hp-pavilion-3168ngw-specs.json'
+import g182 from '@/content/guides/hp-vs-lenovo-used-laptop.json'
+import g183 from '@/content/guides/international-driving-permit-vietnam.json'
+import g184 from '@/content/guides/international-primary-schools-in-vietnam.json'
+import g185 from '@/content/guides/international-school-fees-ho-chi-minh-city.json'
+import g186 from '@/content/guides/international-schools-in-ho-chi-minh-city.json'
+import g187 from '@/content/guides/iphone-cpo-la-gi.json'
+import g188 from '@/content/guides/iphone-cu.json'
+import g189 from '@/content/guides/iphone-mau-cam-bi-chuyen-hong.json'
+import g190 from '@/content/guides/iphone-price-in-vietnam-vs-abroad.json'
+import g191 from '@/content/guides/iphones-for-sale-near-me.json'
+import g192 from '@/content/guides/is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1.json'
+import g193 from '@/content/guides/jhouse-apartments-ho-chi-minh-city.json'
+import g194 from '@/content/guides/job-offer-checklist-what-to-check-before-you-sign-in-vietnam.json'
+import g195 from '@/content/guides/job-scams-in-vietnam-and-how-to-avoid-them.json'
+import g196 from '@/content/guides/jobs-for-foreigners-in-ho-chi-minh-city.json'
+import g197 from '@/content/guides/karplus-car-rental-ho-chi-minh-city.json'
+import g198 from '@/content/guides/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai.json'
+import g199 from '@/content/guides/kich-thuoc-laptop-14-inch-bao-nhieu-cm.json'
+import g200 from '@/content/guides/kich-thuoc-tivi-42-inch.json'
+import g201 from '@/content/guides/kiem-tra-giay-to-xe-may-cu-truoc-khi-mua.json'
+import g202 from '@/content/guides/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien.json'
+import g203 from '@/content/guides/kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai.json'
+import g204 from '@/content/guides/kinh-nghiem-thue-xe-may-viet-nam.json'
+import g205 from '@/content/guides/landlord-rental-income-tax-vietnam-2026.json'
+import g206 from '@/content/guides/lap-mang-internet-fpt-cho-nguoi-nuoc-ngoai.json'
+import g207 from '@/content/guides/laptop-free-dos-co-nen-mua.json'
+import g208 from '@/content/guides/letfind-me-tim-su-kien-dia-diem-viet-nam.json'
+import g209 from '@/content/guides/letfind-me-vietnam-events-and-places.json'
+import g210 from '@/content/guides/lop-o-to-cu-ha-dong.json'
+import g211 from '@/content/guides/lua-dao-mua-ban-do-cu-cach-phong-tranh.json'
+import g212 from '@/content/guides/lua-dao-thue-nha-dat-coc-cach-phong-tranh.json'
+import g213 from '@/content/guides/lua-dao-viec-lam-cach-nhan-biet-va-phong-tranh.json'
+import g214 from '@/content/guides/luat-hoang-phi-dich-vu-chi-phi-thanh-lap-cong-ty.json'
+import g215 from '@/content/guides/luat-hoang-phi-law-firm-vietnam.json'
+import g216 from '@/content/guides/luong-giao-vien-tieng-anh-tphcm.json'
+import g217 from '@/content/guides/luong-trung-binh-o-viet-nam-theo-thanh-pho-nganh-nghe.json'
+import g218 from '@/content/guides/ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84.json'
+import g219 from '@/content/guides/macbook-cu.json'
+import g220 from '@/content/guides/macbook-screen-replacement-thu-duc.json'
+import g221 from '@/content/guides/man-hinh-dell-24-inch-cu.json'
+import g222 from '@/content/guides/man-hinh-nvision-ns24x.json'
+import g223 from '@/content/guides/manage-apartment-from-abroad-vietnam.json'
+import g224 from '@/content/guides/master-of-tesol-in-vietnam.json'
+import g225 from '@/content/guides/mau-hop-dong-thue-nha.json'
+import g226 from '@/content/guides/mau-sac-samsung-s26-ultra.json'
+import g227 from '@/content/guides/meat-grinder-for-sale-vietnam.json'
+import g228 from '@/content/guides/mini-apartments-for-rent-in-tan-binh-ho-chi-minh-city.json'
+import g229 from '@/content/guides/mitsubishi-pajero-v6-3-0-for-sale.json'
+import g230 from '@/content/guides/monthly-rental-hoi-an.json'
+import g231 from '@/content/guides/moving-company-or-a-truck-you-load-yourself-in-ho-chi-minh-city-which-is-better.json'
+import g232 from '@/content/guides/moving-house-checklist-for-ho-chi-minh-city.json'
+import g233 from '@/content/guides/moving-house-in-district-2-district-7-and-binh-thanh.json'
+import g234 from '@/content/guides/moving-house-in-hanoi.json'
+import g235 from '@/content/guides/moving-house-in-ho-chi-minh-city-mistakes-to-avoid.json'
+import g236 from '@/content/guides/moving-house-in-ho-chi-minh-city-what-expats-need-to-know.json'
+import g237 from '@/content/guides/moving-service-thing-to-check-before-hiring.json'
+import g238 from '@/content/guides/moving-truck-sizes-ho-chi-minh-city.json'
+import g239 from '@/content/guides/mua-ban-hyundai-avante-2005-cu.json'
+import g240 from '@/content/guides/mua-ban-o-to-cu-gia-kiem-tra-sang-ten.json'
+import g241 from '@/content/guides/mua-ban-pajero-v6-3-0-cu.json'
+import g242 from '@/content/guides/mua-dien-thoai-gia-re-o-dau.json'
+import g243 from '@/content/guides/mua-dien-thoai-laptop-cu-o-dau-uy-tin.json'
+import g244 from '@/content/guides/mua-dien-thoai-o-dau-uy-tin.json'
+import g245 from '@/content/guides/mua-do-noi-that-cu-ha-noi.json'
+import g246 from '@/content/guides/mua-do-noi-that-cu-o-dau.json'
+import g247 from '@/content/guides/mua-ford-everest-ambiente-cu.json'
+import g248 from '@/content/guides/mua-honda-wave-s-cu.json'
+import g249 from '@/content/guides/mua-iphone-o-viet-nam-co-re-hon-khong.json'
+import g250 from '@/content/guides/mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin.json'
+import g251 from '@/content/guides/mua-laptop-hp-pavilion-15-cs1xxx-cu.json'
+import g252 from '@/content/guides/mua-lexus-rx350-2019-cu.json'
+import g253 from '@/content/guides/mua-may-xay-thit.json'
+import g254 from '@/content/guides/mua-noi-that-do-dien-may-tphcm.json'
+import g255 from '@/content/guides/mua-o-to-cu-tphcm-trang-nao-tot-nhat.json'
+import g256 from '@/content/guides/mua-quan-ao-germe-o-dau.json'
+import g257 from '@/content/guides/mua-sofa-cu-tphcm.json'
+import g258 from '@/content/guides/mua-tivi-4k-55-inch.json'
+import g259 from '@/content/guides/mua-tivi-tcl-55-inch.json'
+import g260 from '@/content/guides/mua-xe-camry-2008-cu.json'
+import g261 from '@/content/guides/mua-xe-luot-tphcm-gia-sang-ten.json'
+import g262 from '@/content/guides/mua-xe-may-cu-o-dau.json'
+import g263 from '@/content/guides/mua-xe-o-to-cu-tphcm.json'
+import g264 from '@/content/guides/muaban-net-alternative.json'
+import g265 from '@/content/guides/my-son-sanctuary.json'
+import g266 from '@/content/guides/native-english-tutor-ho-chi-minh-city.json'
+import g267 from '@/content/guides/nen-mua-dell-inspiron-hay-vostro.json'
+import g268 from '@/content/guides/nen-mua-laptop-14-inch-hay-15-6-inch.json'
+import g269 from '@/content/guides/nen-mua-laptop-cu-hp-hay-lenovo.json'
+import g270 from '@/content/guides/nen-o-quan-nao-tphcm-gia-dinh-co-con-nho.json'
+import g271 from '@/content/guides/ngay-nghi-le-viet-nam-2027-tet.json'
+import g272 from '@/content/guides/nha-be-apartment-rents-ho-chi-minh-city.json'
+import g273 from '@/content/guides/nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca.json'
+import g274 from '@/content/guides/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam.json'
+import g275 from '@/content/guides/notarisation-certified-translation-fees-vietnam.json'
+import g276 from '@/content/guides/nvision-ns24x-monitor.json'
+import g277 from '@/content/guides/o-to-luot-sai-gon-used-cars-ho-chi-minh-city.json'
+import g278 from '@/content/guides/olx-carousell-o-viet-nam.json'
+import g279 from '@/content/guides/olx-carousell-vietnam.json'
+import g280 from '@/content/guides/orange-iphone-turning-pink.json'
+import g281 from '@/content/guides/pet-friendly-apartment-ho-chi-minh-city.json'
+import g282 from '@/content/guides/phi-cong-chung-chung-thuc-giay-to-ban-dich.json'
+import g283 from '@/content/guides/phone-laptop-warranty-vietnam-by-brand.json'
+import g284 from '@/content/guides/phong-tro-sinh-vien-gan-rmit-quan-7.json'
+import g285 from '@/content/guides/phu-nhuan-apartment-rents-ho-chi-minh-city.json'
+import g286 from '@/content/guides/plumber-prices-ho-chi-minh-city.json'
+import g287 from '@/content/guides/private-driver-and-car-rental-in-district-2-and-district-7.json'
+import g288 from '@/content/guides/private-vietnamese-tutor-ho-chi-minh-city.json'
+import g289 from '@/content/guides/quan-1-tphcm-thue-can-ho.json'
+import g290 from '@/content/guides/quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai.json'
+import g291 from '@/content/guides/que-huong-car-rental-ho-chi-minh-city.json'
+import g292 from '@/content/guides/remote-tivi-sony.json'
+import g293 from '@/content/guides/rent-apartment-direct-from-owner-ho-chi-minh-city.json'
+import g294 from '@/content/guides/rent-car-motorbike-hanoi.json'
+import g295 from '@/content/guides/rent-prices.json'
+import g296 from '@/content/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city.json'
+import g297 from '@/content/guides/rental-car-classes-vietnam-seats-luggage-licence.json'
+import g298 from '@/content/guides/renting-a-car-in-vietnam-mistakes-to-avoid.json'
+import g299 from '@/content/guides/renting-a-motorbike-in-ho-chi-minh-city.json'
+import g300 from '@/content/guides/renting-a-motorbike-in-vietnam.json'
+import g301 from '@/content/guides/renting-an-apartment-in-hanoi.json'
+import g302 from '@/content/guides/renting-an-electric-scooter-by-the-month-in-ho-chi-minh-city-where-do-i-go.json'
+import g303 from '@/content/guides/renting-in-ho-chi-minh-city-scams-and-mistakes-to-avoid.json'
+import g304 from '@/content/guides/renting-to-foreigners-ho-chi-minh-city.json'
+import g305 from '@/content/guides/review-trung-tam-tieng-anh-tphcm.json'
+import g306 from '@/content/guides/room-rental-contract-vietnam-template.json'
+import g307 from '@/content/guides/roommate-shared-house-room-ho-chi-minh-city.json'
+import g308 from '@/content/guides/saigon-cribs-apartments-for-rent.json'
+import g309 from '@/content/guides/saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan.json'
+import g310 from '@/content/guides/saigon-scooter-centre-rentals.json'
+import g311 from '@/content/guides/saigonmoving.json'
+import g312 from '@/content/guides/samsung-cu.json'
+import g313 from '@/content/guides/samsung-galaxy-s26-ultra-colors.json'
+import g314 from '@/content/guides/samsung-galaxy-s8-imei-on-box.json'
+import g315 from '@/content/guides/samsung-z-fold-7-cu.json'
+import g316 from '@/content/guides/scooter-hire-near-me.json'
+import g317 from '@/content/guides/scooter-models-vietnam-engine-fuel-seat-height.json'
+import g318 from '@/content/guides/second-hand-marketplace-scams-in-vietnam-and-how-to-avoid-them.json'
+import g319 from '@/content/guides/second-hand-markets-in-district-1-and-binh-thanh.json'
+import g320 from '@/content/guides/self-drive-car-rental-hanoi.json'
+import g321 from '@/content/guides/sell-second-hand-goods-vietnam.json'
+import g322 from '@/content/guides/sell-used-motorbike-ho-chi-minh-city.json'
+import g323 from '@/content/guides/selling-an-old-wardrobe-when-moving-house-ho-chi-minh-city.json'
+import g324 from '@/content/guides/selling-up-before-leaving-vietnam.json'
+import g325 from '@/content/guides/serviced-apartment.json'
+import g326 from '@/content/guides/serviced-apartment-vs-apartment-ho-chi-minh-city.json'
+import g327 from '@/content/guides/shipping-household-goods-out-of-vietnam.json'
+import g328 from '@/content/guides/shopdunk-apple-reseller-vietnam.json'
+import g329 from '@/content/guides/shopdunk-gia-iphone-cua-hang-bao-hanh.json'
+import g330 from '@/content/guides/short-term-apartment-rental-ho-chi-minh-city.json'
+import g331 from '@/content/guides/so-sanh-xe-tay-ga-chieu-cao-yen-muc-tieu-hao-xang.json'
+import g332 from '@/content/guides/son-doong-tours.json'
+import g333 from '@/content/guides/sony-tv-remote-replacement.json'
+import g334 from '@/content/guides/student-room-near-rmit-saigon.json'
+import g335 from '@/content/guides/studio-apartment.json'
+import g336 from '@/content/guides/sunwah-pearl-apartments-for-rent.json'
+import g337 from '@/content/guides/tan-binh-apartment-rents-ho-chi-minh-city.json'
+import g338 from '@/content/guides/tan-phu-apartment-rents-ho-chi-minh-city.json'
+import g339 from '@/content/guides/tap-water-tiers-ho-chi-minh-city.json'
+import g340 from '@/content/guides/tcl-55-inch-tv-vietnam.json'
+import g341 from '@/content/guides/teaching-teachers-jobs.json'
+import g342 from '@/content/guides/temple-of-literature-hanoi.json'
+import g343 from '@/content/guides/temporary-residence-declaration-foreign-tenants-vietnam.json'
+import g344 from '@/content/guides/temporary-residence-registration-renters-vietnam.json'
+import g345 from '@/content/guides/thac-si-tesol-tai-viet-nam.json'
+import g346 from '@/content/guides/thanh-dia-my-son-gia-ve-cach-di.json'
+import g347 from '@/content/guides/thanh-ly-do-cu.json'
+import g348 from '@/content/guides/thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may.json'
+import g349 from '@/content/guides/thanh-ly-ghe-van-phong.json'
+import g350 from '@/content/guides/thay-man-hinh-macbook-quan-thu-duc.json'
+import g351 from '@/content/guides/thay-the-facebook-marketplace-o-viet-nam.json'
+import g352 from '@/content/guides/thay-the-muaban-net-dang-tin-mien-phi.json'
+import g353 from '@/content/guides/the-extra-mile-motorbike-rental.json'
+import g354 from '@/content/guides/thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban.json'
+import g355 from '@/content/guides/tho-sua-ong-nuoc.json'
+import g356 from '@/content/guides/thu-duc-apartment-rents-ho-chi-minh-city.json'
+import g357 from '@/content/guides/thu-moi-lam-viec-can-kiem-tra-gi-truoc-khi-ky.json'
+import g358 from '@/content/guides/thu-tuc-sang-ten-xe-may-cu.json'
+import g359 from '@/content/guides/thue-can-ho-alpha-housing-hanoi.json'
+import g360 from '@/content/guides/thue-can-ho-chinh-chu-tphcm.json'
+import g361 from '@/content/guides/thue-can-ho-da-nang-cvr-gia-thue-dieu-kien.json'
+import g362 from '@/content/guides/thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich.json'
+import g363 from '@/content/guides/thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan.json'
+import g364 from '@/content/guides/thue-can-ho-ngan-han-sai-gon-1-3-thang.json'
+import g365 from '@/content/guides/thue-can-ho-nuoi-thu-cung-tphcm.json'
+import g366 from '@/content/guides/thue-can-ho-o-ha-noi.json'
+import g367 from '@/content/guides/thue-can-ho-quan-12.json'
+import g368 from '@/content/guides/thue-can-ho-quan-8.json'
+import g369 from '@/content/guides/thue-can-ho-sunwah-pearl-binh-thanh.json'
+import g370 from '@/content/guides/thue-can-ho-tay-ho.json'
+import g371 from '@/content/guides/thue-can-ho-thao-dien-quan-7-gia-thue.json'
+import g372 from '@/content/guides/thue-can-ho-tphcm-housing-saigon.json'
+import g373 from '@/content/guides/thue-can-ho-viet-nam-cho-nguoi-nuoc-ngoai.json'
+import g374 from '@/content/guides/thue-cho-thue-nha-2026-cach-ke-khai.json'
+import g375 from '@/content/guides/thue-chung-cu-tphcm.json'
+import g376 from '@/content/guides/thue-nha-da-nang-gia-theo-khu-vuc.json'
+import g377 from '@/content/guides/thue-nha-hoi-an-theo-thang.json'
+import g378 from '@/content/guides/thue-nha-nguyen-can-biet-thu-o-viet-nam.json'
+import g379 from '@/content/guides/thue-nha-quan-7-phu-my-hung.json'
+import g380 from '@/content/guides/thue-nha-tphcm-lua-dao-va-sai-lam-can-tranh.json'
+import g381 from '@/content/guides/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap.json'
+import g382 from '@/content/guides/thue-o-to-viet-nam-can-kiem-tra-gi.json'
+import g383 from '@/content/guides/thue-xe-16-cho-co-tai-xe.json'
+import g384 from '@/content/guides/thue-xe-7-cho-tphcm.json'
+import g385 from '@/content/guides/thue-xe-co-tai-xe-quan-2-quan-7.json'
+import g386 from '@/content/guides/thue-xe-dien-vinfast-tphcm.json'
+import g387 from '@/content/guides/thue-xe-may-dien-theo-thang-tphcm.json'
+import g388 from '@/content/guides/thue-xe-may-dung-motorbikes-sai-gon.json'
+import g389 from '@/content/guides/thue-xe-may-himoto-ha-noi.json'
+import g390 from '@/content/guides/thue-xe-may-o-to-tu-lai-ha-noi.json'
+import g391 from '@/content/guides/thue-xe-may-sai-gon-kinh-nghiem.json'
+import g392 from '@/content/guides/thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc.json'
+import g393 from '@/content/guides/thue-xe-may-theo-thang-sai-gon.json'
+import g394 from '@/content/guides/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm.json'
+import g395 from '@/content/guides/thue-xe-tai-chuyen-nha-tphcm-kich-thuoc-gio-cam.json'
+import g396 from '@/content/guides/thue-xe-tai-tu-boc-hay-cong-ty-chuyen-nha-tphcm.json'
+import g397 from '@/content/guides/thue-xe-tay-ga-gan-day-giao-xe-tan-noi.json'
+import g398 from '@/content/guides/thue-xe-tu-lai-an-khanh-travel-gia-tien-coc.json'
+import g399 from '@/content/guides/thue-xe-tu-lai-can-bang-lai-hang-gi.json'
+import g400 from '@/content/guides/thue-xe-tu-lai-carbi-go-vap-tphcm-gia-tien-coc.json'
+import g401 from '@/content/guides/thue-xe-tu-lai-ha-noi.json'
+import g402 from '@/content/guides/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien.json'
+import g403 from '@/content/guides/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to.json'
+import g404 from '@/content/guides/thue-xe-vespa-co-sai-gon-gia-thue.json'
+import g405 from '@/content/guides/tim-nguoi-o-ghep-thue-phong-tro-tphcm.json'
+import g406 from '@/content/guides/tim-viec-day-tieng-anh-o-viet-nam.json'
+import g407 from '@/content/guides/tim-viec-giup-viec-nha-theo-gio-tai-tphcm.json'
+import g408 from '@/content/guides/tim-viec-lam-tphcm-cho-nguoi-nuoc-ngoai.json'
+import g409 from '@/content/guides/tour-hang-son-doong-gia-dieu-kien-dat-cho.json'
+import g410 from '@/content/guides/trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam.json'
+import g411 from '@/content/guides/trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam.json'
+import g412 from '@/content/guides/trang-rao-vat-viet-nam.json'
+import g413 from '@/content/guides/trang-web-thue-can-ho-ha-noi.json'
+import g414 from '@/content/guides/trang-web-thue-can-ho-tphcm-uy-tin.json'
+import g415 from '@/content/guides/trang-web-thue-nha-cho-nguoi-nuoc-ngoai.json'
+import g416 from '@/content/guides/transfer-motorbike-ownership-vietnam.json'
+import g417 from '@/content/guides/truong-quoc-te-tphcm.json'
+import g418 from '@/content/guides/truong-tieu-hoc-quoc-te.json'
+import g419 from '@/content/guides/tu-lanh-cu.json'
+import g420 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai.json'
+import g421 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh.json'
+import g422 from '@/content/guides/types-of-samsung-phones.json'
+import g423 from '@/content/guides/used-50cc-motorbike-ho-chi-minh-city.json'
+import g424 from '@/content/guides/used-apple-watch-series-10-vietnam.json'
+import g425 from '@/content/guides/used-car-tyres-ha-dong-hanoi.json'
+import g426 from '@/content/guides/used-cars-for-sale-vietnam.json'
+import g427 from '@/content/guides/used-dell-24-inch-monitor.json'
+import g428 from '@/content/guides/used-electric-scooters-vietnam.json'
+import g429 from '@/content/guides/used-fridge-prices-vietnam.json'
+import g430 from '@/content/guides/used-furniture-hanoi.json'
+import g431 from '@/content/guides/used-furniture-vietnam.json'
+import g432 from '@/content/guides/used-iphone-prices-vietnam-by-model.json'
+import g433 from '@/content/guides/used-macbook-prices-vietnam-by-model.json'
+import g434 from '@/content/guides/used-office-chairs-vietnam.json'
+import g435 from '@/content/guides/used-samsung-prices-vietnam-by-model.json'
+import g436 from '@/content/guides/used-samsung-z-fold-7-price-in-vietnam.json'
+import g437 from '@/content/guides/used-sofa.json'
+import g438 from '@/content/guides/used-xiaomi-prices-vietnam-by-model.json'
+import g439 from '@/content/guides/van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua.json'
+import g440 from '@/content/guides/viec-lam-cho-nguoi-nuoc-ngoai-tai-tphcm.json'
+import g441 from '@/content/guides/viec-lam-giao-vien-tieng-anh-nguoi-nuoc-ngoai-tai-viet-nam.json'
+import g442 from '@/content/guides/viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026.json'
+import g443 from '@/content/guides/viec-lam-giao-vien-tieng-anh-tphcm.json'
+import g444 from '@/content/guides/vietkite-hoc-luot-van-dieu-mui-ne-phan-rang.json'
+import g445 from '@/content/guides/vietkite-kitesurfing-lessons-vietnam.json'
+import g446 from '@/content/guides/vietnam-cities-compared.json'
+import g447 from '@/content/guides/vietnam-dialing-codes.json'
+import g448 from '@/content/guides/vietnam-esim-or-a-local-sim-card-which-is-better.json'
+import g449 from '@/content/guides/vietnam-listings-in-your-language.json'
+import g450 from '@/content/guides/vietnam-public-holidays-2027.json'
+import g451 from '@/content/guides/vietnam-school-leaders-english-requirements.json'
+import g452 from '@/content/guides/vietnam-used-car-market.json'
+import g453 from '@/content/guides/vietnamese-english-teacher-salary-ho-chi-minh-city.json'
+import g454 from '@/content/guides/vinfast-electric-scooter-and-car-rental-ho-chi-minh-city.json'
+import g455 from '@/content/guides/vinpearl-theatre-ocean-city.json'
+import g456 from '@/content/guides/vinwonders-ticket-prices-vietnam.json'
+import g457 from '@/content/guides/what-is-a-lease.json'
+import g458 from '@/content/guides/what-to-check-before-renting-a-car-in-vietnam.json'
+import g459 from '@/content/guides/where-to-buy-a-cheap-phone-in-vietnam.json'
+import g460 from '@/content/guides/where-to-buy-used-electronics-vietnam.json'
+import g461 from '@/content/guides/where-to-rent-a-motorbike-monthly-in-saigon.json'
+import g462 from '@/content/guides/where-to-sell-used-items-vietnam.json'
+import g463 from '@/content/guides/xe-16-cho.json'
+import g464 from '@/content/guides/xe-may-50cc-cu.json'
+import g465 from '@/content/guides/xe-may-dien-cu.json'
+import g466 from '@/content/guides/xem-imei-samsung-s8-tren-vo-hop.json'
+import g467 from '@/content/guides/xiaomi-cu.json'
 
 export const GUIDE_CONTENT: Readonly<Record<string, unknown>> = {
   '14-inch-vs-15-6-inch-laptop': g0,
@@ -475,428 +495,448 @@ export const GUIDE_CONTENT: Readonly<Record<string, unknown>> = {
   'apartments-for-rent-in-thao-dien-and-district-7': g21,
   'app-giup-viec-don-dep-sua-chua-tai-nha': g22,
   'apple-watch-series-10-cu': g23,
-  'ban-do-cu-o-dau-web-app-thanh-ly': g24,
-  'ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai': g25,
-  'bang-lai-xe-quoc-te-lai-xe-o-viet-nam': g26,
-  'bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop': g27,
-  'best-apartment-rental-websites-ho-chi-minh-city': g28,
-  'best-classifieds-site-in-vietnam-for-expats': g29,
-  'best-classifieds-sites-vietnam-foreigners': g30,
-  'best-schools-to-work-for-in-ho-chi-minh-city': g31,
-  'best-site-to-buy-a-second-hand-car-in-ho-chi-minh-city': g32,
-  'binh-tan-apartment-rents-ho-chi-minh-city': g33,
-  'binh-thanh-apartment-rents-ho-chi-minh-city': g34,
-  'buy-phone-in-vietnam': g35,
-  'buy-used-car-ho-chi-minh-city': g36,
-  'buy-used-motorbike-vietnam': g37,
-  'cac-loai-samsung': g38,
-  'cac-quan-tphcm-nen-thue-nha-o-dau': g39,
-  'cac-thanh-pho-lon-viet-nam-nen-song-o-dau': g40,
-  'cach-chon-truong-quoc-te-tphcm-cho-con': g41,
-  'can-ho-dich-vu-hay-can-ho-thuong-tphcm': g42,
-  'can-ho-dich-vu-tphcm-la-gi-gia-thue': g43,
-  'can-ho-gia-re-o-viet-nam': g44,
-  'can-ho-mini-tan-binh': g45,
-  'can-ho-studio-la-gi-dien-tich-gia-thue': g46,
-  'car-rental-with-driver-ho-chi-minh-city': g47,
-  'carbi-self-drive-car-rental-saigon': g48,
-  'cellphones-gia-dien-thoai-laptop-bao-hanh-doi-tra': g49,
-  'cellphones-vietnam-phones-and-laptops': g50,
-  'central-vietnam-realty-da-nang-rentals': g51,
-  'cheap-apartments-in-vietnam': g52,
-  'cheapest-phones-in-vietnam-after-2g': g53,
-  'check-seller-before-paying-vietnam': g54,
-  'cho-do-cu-quan-1-binh-thanh-sai-gon': g55,
-  'cho-nguoi-nuoc-ngoai-thue-nha-tphcm': g56,
-  'cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm': g57,
-  'cho-thue-can-ho-tphcm': g58,
-  'choosing-an-english-centre-in-ho-chi-minh-city': g59,
-  'chuyen-do-ra-khoi-viet-nam-container-m3-duong-bien': g60,
-  'chuyen-nha-district-2-district-7-binh-thanh': g61,
-  'chuyen-nha-tphcm-5-dieu-kiem-tra-truoc-khi-thue': g62,
-  'chuyen-nha-tphcm-bang-cong-ty-chuyen-nha': g63,
-  'chuyen-nha-tphcm-checklist-chi-phi-xe-tai': g64,
-  'chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai': g65,
-  'chuyen-nha-tphcm-nhung-loi-can-tranh': g66,
-  'chuyen-nha-tron-goi-ha-noi': g67,
-  'classifieds-sites-vietnam': g68,
-  'cpo-iphone-meaning': g69,
-  'cu-chi-tunnels': g70,
-  'cua-hang-ban-iphone-gan-day': g71,
-  'cua-hang-noi-that-quan-7-binh-thanh': g72,
-  'dang-ho-so-giao-vien-tieng-anh-o-dau': g73,
-  'dang-ky-tam-tru-cho-nguoi-thue-nha': g74,
-  'dang-tin-cho-thue-can-ho-mien-phi': g75,
-  'dang-tin-rao-vat-mien-phi': g76,
-  'danh-gia-noi-lam-viec-giao-vien-tphcm': g77,
-  'day-trips-from-ho-chi-minh-city-to-vung-tau-and-the-mekong-delta': g78,
-  'dell-inspiron-vs-vostro': g79,
-  'di-vung-tau-mien-tay-trong-ngay-tu-tphcm': g80,
-  'dia-dao-cu-chi-gia-ve-cach-di': g81,
-  'dich-vu-chuyen-nha-tron-goi-tphcm': g82,
-  'dich-vu-don-dep-nha-tphcm-gia-va-cach-dat': g83,
-  'dien-thoai-gia-re-nhat-viet-nam': g84,
-  'dien-thoai-vui-gia-may-cu-bao-hanh-sua-chua': g85,
-  'dien-thoai-vui-phones-and-repairs': g86,
-  'district-1-ho-chi-minh-city': g87,
-  'district-10-apartment-rents-ho-chi-minh-city': g88,
-  'district-12-apartment-rents-ho-chi-minh-city': g89,
-  'district-2-apartment-rents-ho-chi-minh-city': g90,
-  'district-3-apartment-rents-ho-chi-minh-city': g91,
-  'district-4-apartment-rents-ho-chi-minh-city': g92,
-  'district-6-apartment-rents-ho-chi-minh-city': g93,
-  'district-7-ho-chi-minh-city': g94,
-  'don-nha-thanh-ly-tu-quan-ao': g95,
-  'dung-motorbikes-rental-ho-chi-minh-city': g96,
-  'electricity-tiers-rented-home-vietnam': g97,
-  'english-teacher-profile-sites-vietnam': g98,
-  'english-teaching-jobs-in-ho-chi-minh-city': g99,
-  'english-teaching-jobs-in-vietnam': g100,
-  'esim-du-lich-viet-nam-hay-sim-noi-dia': g101,
-  'evisa-saigon-work-permit-and-trc-ho-chi-minh-city': g102,
-  'facebook-marketplace-alternatives-vietnam': g103,
-  'ford-everest-ambiente-for-sale': g104,
-  'fpt-telecom-home-internet-for-expats': g105,
-  'free-classifieds-vietnam': g106,
-  'free-rental-listing-sites-vietnam': g107,
-  'freedos-laptop': g108,
-  'furnished-apartments-for-rent-ho-chi-minh-city': g109,
-  'furniture-shops-in-district-7-and-binh-thanh': g110,
-  'germ-clothing': g111,
-  'gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue': g112,
-  'gia-nuoc-sinh-hoat-tp-hcm-2026': g113,
-  'gia-su-tieng-viet-cho-nguoi-nuoc-ngoai-tphcm': g114,
-  'gia-thue-can-ho-1-phong-ngu-quan-1-tphcm': g115,
-  'gia-thue-can-ho-binh-tan-tphcm': g116,
-  'gia-thue-can-ho-binh-thanh-theo-dien-tich': g117,
-  'gia-thue-can-ho-district-6-trung-vi': g118,
-  'gia-thue-can-ho-go-vap-tphcm': g119,
-  'gia-thue-can-ho-nha-be-tphcm-theo-dien-tich': g120,
-  'gia-thue-can-ho-phu-nhuan-tphcm': g121,
-  'gia-thue-can-ho-quan-10-tphcm': g122,
-  'gia-thue-can-ho-quan-12-tphcm': g123,
-  'gia-thue-can-ho-quan-2-tphcm-trung-vi': g124,
-  'gia-thue-can-ho-quan-3-tphcm': g125,
-  'gia-thue-can-ho-quan-4-tphcm': g126,
-  'gia-thue-can-ho-tan-binh-tphcm': g127,
-  'gia-thue-can-ho-tan-phu-tphcm': g128,
-  'gia-thue-can-ho-thu-duc': g129,
-  'gia-thue-can-ho-tp-ho-chi-minh-theo-quan': g130,
-  'gia-thue-nha-tphcm-theo-quan': g131,
-  'gia-thue-xe-may-theo-thang-o-sai-gon': g132,
-  'gia-ve-vinwonders-phu-quoc-nha-trang-nam-hoi-an': g133,
-  'giao-vien-ban-ngu-tieng-anh-tphcm': g134,
-  'giay-phep-lao-dong-the-trc-tphcm-evisa-saigon': g135,
-  'giup-viec-nha': g136,
-  'go-vap-apartment-rents-ho-chi-minh-city': g137,
-  'goplus-rentals-ho-chi-minh-city': g138,
-  'goplus-thue-nha': g139,
-  'ha-giang-loop-tour': g140,
-  'haga-smartech-ho-chi-minh-city': g141,
-  'haga-smartech-thao-dien-gia-sua-chua-bao-hanh': g142,
-  'hieu-truong-phai-biet-tieng-anh-thong-tu-94': g143,
-  'himoto-motorbike-rental-hanoi': g144,
-  'hire-a-foreign-english-teacher-in-vietnam': g145,
-  'hiring-a-housekeeper-in-ho-chi-minh-city': g146,
-  'hiring-foreign-teachers-work-permit-costs-vietnam': g147,
-  'ho-chi-minh-city-districts': g148,
-  'ho-chi-minh-city-districts-for-families-with-children': g149,
-  'hoang-ha-mobile-buying-a-phone-in-vietnam': g150,
-  'hoang-ha-mobile-gia-dien-thoai-laptop-bao-hanh': g151,
-  'hoc-phi-truong-quoc-te-tphcm': g152,
-  'home-services-apps-vietnam': g153,
-  'honda-wave-s-for-sale': g154,
-  'hop-dong-thue-la-gi-ben-cho-thue-ben-thue': g155,
-  'hop-dong-thue-phong-tro': g156,
-  'hourly-housekeeping-jobs-in-ho-chi-minh-city': g157,
-  'house-for-rent-in-da-nang': g158,
-  'house-or-villa-for-rent-in-vietnam': g159,
-  'housing-in-vietnam-for-expats': g160,
-  'housing-saigon-apartments-for-rent': g161,
-  'how-big-is-a-14-inch-laptop': g162,
-  'how-much-is-a-motorbike-rental-per-month-in-saigon': g163,
-  'how-much-is-rent-for-an-apartment-in-ho-chi-minh-city-by-district-right-now': g164,
-  'how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam': g165,
-  'how-to-book-a-cleaning-service-in-ho-chi-minh-city': g166,
-  'how-to-buy-furniture-and-appliances-when-you-arrive-in-ho-chi-minh-city': g167,
-  'how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam': g168,
-  'how-to-choose-an-international-school-in-ho-chi-minh-city': g169,
-  'how-to-find-a-job-in-ho-chi-minh-city-as-a-foreigner': g170,
-  'how-to-find-an-apartment-in-ho-chi-minh-city': g171,
-  'how-to-move-house-in-ho-chi-minh-city-with-a-moving-company': g172,
-  'how-to-rent-an-apartment-in-vietnam-as-a-foreigner-step-by-step': g173,
-  'hp-pavilion-14-ce3xxx': g174,
-  'hp-pavilion-15-cs1xxx': g175,
-  'hp-pavilion-3168ngw-la-gi-cau-hinh-gia': g176,
-  'hp-pavilion-3168ngw-specs': g177,
-  'hp-vs-lenovo-used-laptop': g178,
-  'international-driving-permit-vietnam': g179,
-  'international-primary-schools-in-vietnam': g180,
-  'international-school-fees-ho-chi-minh-city': g181,
-  'international-schools-in-ho-chi-minh-city': g182,
-  'iphone-cpo-la-gi': g183,
-  'iphone-cu': g184,
-  'iphone-mau-cam-bi-chuyen-hong': g185,
-  'iphone-price-in-vietnam-vs-abroad': g186,
-  'iphones-for-sale-near-me': g187,
-  'is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1': g188,
-  'jhouse-apartments-ho-chi-minh-city': g189,
-  'job-offer-checklist-what-to-check-before-you-sign-in-vietnam': g190,
-  'job-scams-in-vietnam-and-how-to-avoid-them': g191,
-  'jobs-for-foreigners-in-ho-chi-minh-city': g192,
-  'karplus-car-rental-ho-chi-minh-city': g193,
-  'khai-bao-tam-tru-cho-nguoi-nuoc-ngoai': g194,
-  'kich-thuoc-laptop-14-inch-bao-nhieu-cm': g195,
-  'kich-thuoc-tivi-42-inch': g196,
-  'kiem-tra-giay-to-xe-may-cu-truoc-khi-mua': g197,
-  'kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien': g198,
-  'kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai': g199,
-  'kinh-nghiem-thue-xe-may-viet-nam': g200,
-  'landlord-rental-income-tax-vietnam-2026': g201,
-  'lap-mang-internet-fpt-cho-nguoi-nuoc-ngoai': g202,
-  'laptop-free-dos-co-nen-mua': g203,
-  'letfind-me-tim-su-kien-dia-diem-viet-nam': g204,
-  'letfind-me-vietnam-events-and-places': g205,
-  'lop-o-to-cu-ha-dong': g206,
-  'lua-dao-mua-ban-do-cu-cach-phong-tranh': g207,
-  'lua-dao-thue-nha-dat-coc-cach-phong-tranh': g208,
-  'lua-dao-viec-lam-cach-nhan-biet-va-phong-tranh': g209,
-  'luat-hoang-phi-dich-vu-chi-phi-thanh-lap-cong-ty': g210,
-  'luat-hoang-phi-law-firm-vietnam': g211,
-  'luong-giao-vien-tieng-anh-tphcm': g212,
-  'ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84': g213,
-  'macbook-cu': g214,
-  'macbook-screen-replacement-thu-duc': g215,
-  'man-hinh-dell-24-inch-cu': g216,
-  'man-hinh-nvision-ns24x': g217,
-  'manage-apartment-from-abroad-vietnam': g218,
-  'master-of-tesol-in-vietnam': g219,
-  'mau-hop-dong-thue-nha': g220,
-  'mau-sac-samsung-s26-ultra': g221,
-  'meat-grinder-for-sale-vietnam': g222,
-  'mini-apartments-for-rent-in-tan-binh-ho-chi-minh-city': g223,
-  'mitsubishi-pajero-v6-3-0-for-sale': g224,
-  'monthly-rental-hoi-an': g225,
-  'moving-company-or-a-truck-you-load-yourself-in-ho-chi-minh-city-which-is-better': g226,
-  'moving-house-checklist-for-ho-chi-minh-city': g227,
-  'moving-house-in-district-2-district-7-and-binh-thanh': g228,
-  'moving-house-in-hanoi': g229,
-  'moving-house-in-ho-chi-minh-city-mistakes-to-avoid': g230,
-  'moving-house-in-ho-chi-minh-city-what-expats-need-to-know': g231,
-  'moving-service-thing-to-check-before-hiring': g232,
-  'moving-truck-sizes-ho-chi-minh-city': g233,
-  'mua-ban-hyundai-avante-2005-cu': g234,
-  'mua-ban-o-to-cu-gia-kiem-tra-sang-ten': g235,
-  'mua-ban-pajero-v6-3-0-cu': g236,
-  'mua-dien-thoai-gia-re-o-dau': g237,
-  'mua-dien-thoai-laptop-cu-o-dau-uy-tin': g238,
-  'mua-dien-thoai-o-dau-uy-tin': g239,
-  'mua-do-noi-that-cu-ha-noi': g240,
-  'mua-do-noi-that-cu-o-dau': g241,
-  'mua-ford-everest-ambiente-cu': g242,
-  'mua-honda-wave-s-cu': g243,
-  'mua-iphone-o-viet-nam-co-re-hon-khong': g244,
-  'mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin': g245,
-  'mua-laptop-hp-pavilion-15-cs1xxx-cu': g246,
-  'mua-lexus-rx350-2019-cu': g247,
-  'mua-may-xay-thit': g248,
-  'mua-noi-that-do-dien-may-tphcm': g249,
-  'mua-o-to-cu-tphcm-trang-nao-tot-nhat': g250,
-  'mua-quan-ao-germe-o-dau': g251,
-  'mua-sofa-cu-tphcm': g252,
-  'mua-tivi-4k-55-inch': g253,
-  'mua-tivi-tcl-55-inch': g254,
-  'mua-xe-camry-2008-cu': g255,
-  'mua-xe-luot-tphcm-gia-sang-ten': g256,
-  'mua-xe-may-cu-o-dau': g257,
-  'mua-xe-o-to-cu-tphcm': g258,
-  'muaban-net-alternative': g259,
-  'my-son-sanctuary': g260,
-  'native-english-tutor-ho-chi-minh-city': g261,
-  'nen-mua-dell-inspiron-hay-vostro': g262,
-  'nen-mua-laptop-14-inch-hay-15-6-inch': g263,
-  'nen-mua-laptop-cu-hp-hay-lenovo': g264,
-  'nen-o-quan-nao-tphcm-gia-dinh-co-con-nho': g265,
-  'ngay-nghi-le-viet-nam-2027-tet': g266,
-  'nha-be-apartment-rents-ho-chi-minh-city': g267,
-  'nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca': g268,
-  'nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam': g269,
-  'notarisation-certified-translation-fees-vietnam': g270,
-  'nvision-ns24x-monitor': g271,
-  'o-to-luot-sai-gon-used-cars-ho-chi-minh-city': g272,
-  'olx-carousell-o-viet-nam': g273,
-  'olx-carousell-vietnam': g274,
-  'orange-iphone-turning-pink': g275,
-  'pet-friendly-apartment-ho-chi-minh-city': g276,
-  'phi-cong-chung-chung-thuc-giay-to-ban-dich': g277,
-  'phone-laptop-warranty-vietnam-by-brand': g278,
-  'phong-tro-sinh-vien-gan-rmit-quan-7': g279,
-  'phu-nhuan-apartment-rents-ho-chi-minh-city': g280,
-  'private-driver-and-car-rental-in-district-2-and-district-7': g281,
-  'private-vietnamese-tutor-ho-chi-minh-city': g282,
-  'quan-1-tphcm-thue-can-ho': g283,
-  'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai': g284,
-  'que-huong-car-rental-ho-chi-minh-city': g285,
-  'remote-tivi-sony': g286,
-  'rent-apartment-direct-from-owner-ho-chi-minh-city': g287,
-  'rent-car-motorbike-hanoi': g288,
-  'rent-prices': g289,
-  'rent-your-apartment-to-foreigners-ho-chi-minh-city': g290,
-  'rental-car-classes-vietnam-seats-luggage-licence': g291,
-  'renting-a-car-in-vietnam-mistakes-to-avoid': g292,
-  'renting-a-motorbike-in-ho-chi-minh-city': g293,
-  'renting-a-motorbike-in-vietnam': g294,
-  'renting-an-apartment-in-hanoi': g295,
-  'renting-an-electric-scooter-by-the-month-in-ho-chi-minh-city-where-do-i-go': g296,
-  'renting-in-ho-chi-minh-city-scams-and-mistakes-to-avoid': g297,
-  'renting-to-foreigners-ho-chi-minh-city': g298,
-  'review-trung-tam-tieng-anh-tphcm': g299,
-  'room-rental-contract-vietnam-template': g300,
-  'saigon-cribs-apartments-for-rent': g301,
-  'saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan': g302,
-  'saigon-scooter-centre-rentals': g303,
-  'saigonmoving': g304,
-  'samsung-cu': g305,
-  'samsung-galaxy-s26-ultra-colors': g306,
-  'samsung-galaxy-s8-imei-on-box': g307,
-  'samsung-z-fold-7-cu': g308,
-  'scooter-models-vietnam-engine-fuel-seat-height': g309,
-  'second-hand-marketplace-scams-in-vietnam-and-how-to-avoid-them': g310,
-  'second-hand-markets-in-district-1-and-binh-thanh': g311,
-  'self-drive-car-rental-hanoi': g312,
-  'sell-second-hand-goods-vietnam': g313,
-  'sell-used-motorbike-ho-chi-minh-city': g314,
-  'selling-an-old-wardrobe-when-moving-house-ho-chi-minh-city': g315,
-  'selling-up-before-leaving-vietnam': g316,
-  'serviced-apartment': g317,
-  'serviced-apartment-vs-apartment-ho-chi-minh-city': g318,
-  'shipping-household-goods-out-of-vietnam': g319,
-  'shopdunk-apple-reseller-vietnam': g320,
-  'shopdunk-gia-iphone-cua-hang-bao-hanh': g321,
-  'short-term-apartment-rental-ho-chi-minh-city': g322,
-  'so-sanh-xe-tay-ga-chieu-cao-yen-muc-tieu-hao-xang': g323,
-  'son-doong-tours': g324,
-  'sony-tv-remote-replacement': g325,
-  'student-room-near-rmit-saigon': g326,
-  'studio-apartment': g327,
-  'sunwah-pearl-apartments-for-rent': g328,
-  'tan-binh-apartment-rents-ho-chi-minh-city': g329,
-  'tan-phu-apartment-rents-ho-chi-minh-city': g330,
-  'tap-water-tiers-ho-chi-minh-city': g331,
-  'tcl-55-inch-tv-vietnam': g332,
-  'teaching-teachers-jobs': g333,
-  'temple-of-literature-hanoi': g334,
-  'temporary-residence-declaration-foreign-tenants-vietnam': g335,
-  'temporary-residence-registration-renters-vietnam': g336,
-  'thac-si-tesol-tai-viet-nam': g337,
-  'thanh-dia-my-son-gia-ve-cach-di': g338,
-  'thanh-ly-do-cu': g339,
-  'thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may': g340,
-  'thay-man-hinh-macbook-quan-thu-duc': g341,
-  'thay-the-facebook-marketplace-o-viet-nam': g342,
-  'thay-the-muaban-net-dang-tin-mien-phi': g343,
-  'the-extra-mile-motorbike-rental': g344,
-  'thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban': g345,
-  'thu-duc-apartment-rents-ho-chi-minh-city': g346,
-  'thu-moi-lam-viec-can-kiem-tra-gi-truoc-khi-ky': g347,
-  'thu-tuc-sang-ten-xe-may-cu': g348,
-  'thue-can-ho-alpha-housing-hanoi': g349,
-  'thue-can-ho-chinh-chu-tphcm': g350,
-  'thue-can-ho-da-nang-cvr-gia-thue-dieu-kien': g351,
-  'thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich': g352,
-  'thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan': g353,
-  'thue-can-ho-ngan-han-sai-gon-1-3-thang': g354,
-  'thue-can-ho-nuoi-thu-cung-tphcm': g355,
-  'thue-can-ho-o-ha-noi': g356,
-  'thue-can-ho-quan-12': g357,
-  'thue-can-ho-quan-8': g358,
-  'thue-can-ho-sunwah-pearl-binh-thanh': g359,
-  'thue-can-ho-tay-ho': g360,
-  'thue-can-ho-thao-dien-quan-7-gia-thue': g361,
-  'thue-can-ho-tphcm-housing-saigon': g362,
-  'thue-can-ho-viet-nam-cho-nguoi-nuoc-ngoai': g363,
-  'thue-cho-thue-nha-2026-cach-ke-khai': g364,
-  'thue-chung-cu-tphcm': g365,
-  'thue-nha-da-nang-gia-theo-khu-vuc': g366,
-  'thue-nha-hoi-an-theo-thang': g367,
-  'thue-nha-nguyen-can-biet-thu-o-viet-nam': g368,
-  'thue-nha-quan-7-phu-my-hung': g369,
-  'thue-nha-tphcm-lua-dao-va-sai-lam-can-tranh': g370,
-  'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap': g371,
-  'thue-o-to-viet-nam-can-kiem-tra-gi': g372,
-  'thue-xe-16-cho-co-tai-xe': g373,
-  'thue-xe-7-cho-tphcm': g374,
-  'thue-xe-co-tai-xe-quan-2-quan-7': g375,
-  'thue-xe-dien-vinfast-tphcm': g376,
-  'thue-xe-may-dien-theo-thang-tphcm': g377,
-  'thue-xe-may-dung-motorbikes-sai-gon': g378,
-  'thue-xe-may-himoto-ha-noi': g379,
-  'thue-xe-may-o-to-tu-lai-ha-noi': g380,
-  'thue-xe-may-sai-gon-kinh-nghiem': g381,
-  'thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc': g382,
-  'thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm': g383,
-  'thue-xe-tai-chuyen-nha-tphcm-kich-thuoc-gio-cam': g384,
-  'thue-xe-tai-tu-boc-hay-cong-ty-chuyen-nha-tphcm': g385,
-  'thue-xe-tu-lai-an-khanh-travel-gia-tien-coc': g386,
-  'thue-xe-tu-lai-can-bang-lai-hang-gi': g387,
-  'thue-xe-tu-lai-carbi-go-vap-tphcm-gia-tien-coc': g388,
-  'thue-xe-tu-lai-ha-noi': g389,
-  'thue-xe-tu-lai-tphcm-gia-thue-dieu-kien': g390,
-  'thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to': g391,
-  'thue-xe-vespa-co-sai-gon-gia-thue': g392,
-  'tim-viec-day-tieng-anh-o-viet-nam': g393,
-  'tim-viec-giup-viec-nha-theo-gio-tai-tphcm': g394,
-  'tim-viec-lam-tphcm-cho-nguoi-nuoc-ngoai': g395,
-  'tour-hang-son-doong-gia-dieu-kien-dat-cho': g396,
-  'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam': g397,
-  'trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam': g398,
-  'trang-rao-vat-viet-nam': g399,
-  'trang-web-thue-can-ho-ha-noi': g400,
-  'trang-web-thue-can-ho-tphcm-uy-tin': g401,
-  'trang-web-thue-nha-cho-nguoi-nuoc-ngoai': g402,
-  'transfer-motorbike-ownership-vietnam': g403,
-  'truong-quoc-te-tphcm': g404,
-  'truong-tieu-hoc-quoc-te': g405,
-  'tuyen-giao-vien-nuoc-ngoai': g406,
-  'tuyen-giao-vien-nuoc-ngoai-day-tieng-anh': g407,
-  'types-of-samsung-phones': g408,
-  'used-50cc-motorbike-ho-chi-minh-city': g409,
-  'used-apple-watch-series-10-vietnam': g410,
-  'used-car-tyres-ha-dong-hanoi': g411,
-  'used-cars-for-sale-vietnam': g412,
-  'used-dell-24-inch-monitor': g413,
-  'used-furniture-hanoi': g414,
-  'used-furniture-vietnam': g415,
-  'used-iphone-prices-vietnam-by-model': g416,
-  'used-macbook-prices-vietnam-by-model': g417,
-  'used-samsung-prices-vietnam-by-model': g418,
-  'used-samsung-z-fold-7-price-in-vietnam': g419,
-  'used-sofa': g420,
-  'used-xiaomi-prices-vietnam-by-model': g421,
-  'van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua': g422,
-  'viec-lam-cho-nguoi-nuoc-ngoai-tai-tphcm': g423,
-  'viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026': g424,
-  'viec-lam-giao-vien-tieng-anh-tphcm': g425,
-  'vietkite-hoc-luot-van-dieu-mui-ne-phan-rang': g426,
-  'vietkite-kitesurfing-lessons-vietnam': g427,
-  'vietnam-cities-compared': g428,
-  'vietnam-dialing-codes': g429,
-  'vietnam-esim-or-a-local-sim-card-which-is-better': g430,
-  'vietnam-listings-in-your-language': g431,
-  'vietnam-public-holidays-2027': g432,
-  'vietnam-school-leaders-english-requirements': g433,
-  'vietnam-used-car-market': g434,
-  'vietnamese-english-teacher-salary-ho-chi-minh-city': g435,
-  'vinfast-electric-scooter-and-car-rental-ho-chi-minh-city': g436,
-  'vinpearl-theatre-ocean-city': g437,
-  'vinwonders-ticket-prices-vietnam': g438,
-  'what-is-a-lease': g439,
-  'what-to-check-before-renting-a-car-in-vietnam': g440,
-  'where-to-buy-a-cheap-phone-in-vietnam': g441,
-  'where-to-buy-used-electronics-vietnam': g442,
-  'where-to-sell-used-items-vietnam': g443,
-  'xe-16-cho': g444,
-  'xe-may-50cc-cu': g445,
-  'xem-imei-samsung-s8-tren-vo-hop': g446,
-  'xiaomi-cu': g447,
+  'average-salary-in-vietnam': g24,
+  'ban-do-cu-o-dau-web-app-thanh-ly': g25,
+  'ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai': g26,
+  'bang-lai-xe-quoc-te-lai-xe-o-viet-nam': g27,
+  'bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop': g28,
+  'best-apartment-rental-websites-ho-chi-minh-city': g29,
+  'best-classifieds-site-in-vietnam-for-expats': g30,
+  'best-classifieds-sites-vietnam-foreigners': g31,
+  'best-schools-to-work-for-in-ho-chi-minh-city': g32,
+  'best-site-to-buy-a-second-hand-car-in-ho-chi-minh-city': g33,
+  'binh-tan-apartment-rents-ho-chi-minh-city': g34,
+  'binh-thanh-apartment-rents-ho-chi-minh-city': g35,
+  'buy-phone-in-vietnam': g36,
+  'buy-used-car-ho-chi-minh-city': g37,
+  'buy-used-motorbike-vietnam': g38,
+  'cac-loai-samsung': g39,
+  'cac-quan-tphcm-nen-thue-nha-o-dau': g40,
+  'cac-thanh-pho-lon-viet-nam-nen-song-o-dau': g41,
+  'cach-chon-truong-quoc-te-tphcm-cho-con': g42,
+  'can-ho-dich-vu-hay-can-ho-thuong-tphcm': g43,
+  'can-ho-dich-vu-tphcm-la-gi-gia-thue': g44,
+  'can-ho-gia-re-o-viet-nam': g45,
+  'can-ho-mini-tan-binh': g46,
+  'can-ho-studio-la-gi-dien-tich-gia-thue': g47,
+  'car-rental-with-driver-ho-chi-minh-city': g48,
+  'carbi-self-drive-car-rental-saigon': g49,
+  'cellphones-gia-dien-thoai-laptop-bao-hanh-doi-tra': g50,
+  'cellphones-vietnam-phones-and-laptops': g51,
+  'central-vietnam-realty-da-nang-rentals': g52,
+  'cheap-apartments-in-vietnam': g53,
+  'cheapest-phones-in-vietnam-after-2g': g54,
+  'check-seller-before-paying-vietnam': g55,
+  'cho-do-cu-quan-1-binh-thanh-sai-gon': g56,
+  'cho-nguoi-nuoc-ngoai-thue-nha-tphcm': g57,
+  'cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm': g58,
+  'cho-thue-can-ho-tphcm': g59,
+  'choosing-an-english-centre-in-ho-chi-minh-city': g60,
+  'chuyen-do-ra-khoi-viet-nam-container-m3-duong-bien': g61,
+  'chuyen-nha-district-2-district-7-binh-thanh': g62,
+  'chuyen-nha-tphcm-5-dieu-kiem-tra-truoc-khi-thue': g63,
+  'chuyen-nha-tphcm-bang-cong-ty-chuyen-nha': g64,
+  'chuyen-nha-tphcm-checklist-chi-phi-xe-tai': g65,
+  'chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai': g66,
+  'chuyen-nha-tphcm-nhung-loi-can-tranh': g67,
+  'chuyen-nha-tron-goi-ha-noi': g68,
+  'classifieds-sites-vietnam': g69,
+  'cpo-iphone-meaning': g70,
+  'cu-chi-tunnels': g71,
+  'cua-hang-ban-iphone-gan-day': g72,
+  'cua-hang-noi-that-quan-7-binh-thanh': g73,
+  'dang-ho-so-giao-vien-tieng-anh-o-dau': g74,
+  'dang-ky-tam-tru-cho-nguoi-thue-nha': g75,
+  'dang-tin-cho-thue-can-ho-mien-phi': g76,
+  'dang-tin-rao-vat-mien-phi': g77,
+  'danh-gia-noi-lam-viec-giao-vien-tphcm': g78,
+  'day-trips-from-ho-chi-minh-city-to-vung-tau-and-the-mekong-delta': g79,
+  'dell-inspiron-vs-vostro': g80,
+  'di-vung-tau-mien-tay-trong-ngay-tu-tphcm': g81,
+  'dia-dao-cu-chi-gia-ve-cach-di': g82,
+  'dich-vu-chuyen-nha-tron-goi-tphcm': g83,
+  'dich-vu-don-dep-nha-tphcm-gia-va-cach-dat': g84,
+  'dien-thoai-gia-re-nhat-viet-nam': g85,
+  'dien-thoai-vui-gia-may-cu-bao-hanh-sua-chua': g86,
+  'dien-thoai-vui-phones-and-repairs': g87,
+  'district-1-ho-chi-minh-city': g88,
+  'district-10-apartment-rents-ho-chi-minh-city': g89,
+  'district-12-apartment-rents-ho-chi-minh-city': g90,
+  'district-2-apartment-rents-ho-chi-minh-city': g91,
+  'district-3-apartment-rents-ho-chi-minh-city': g92,
+  'district-4-apartment-rents-ho-chi-minh-city': g93,
+  'district-6-apartment-rents-ho-chi-minh-city': g94,
+  'district-7-ho-chi-minh-city': g95,
+  'don-nha-thanh-ly-tu-quan-ao': g96,
+  'dung-motorbikes-rental-ho-chi-minh-city': g97,
+  'electricity-tiers-rented-home-vietnam': g98,
+  'english-teacher-profile-sites-vietnam': g99,
+  'english-teaching-jobs-in-ho-chi-minh-city': g100,
+  'english-teaching-jobs-in-vietnam': g101,
+  'esim-du-lich-viet-nam-hay-sim-noi-dia': g102,
+  'esl-jobs-vietnam': g103,
+  'evisa-saigon-work-permit-and-trc-ho-chi-minh-city': g104,
+  'facebook-marketplace-alternatives-vietnam': g105,
+  'ford-everest-ambiente-for-sale': g106,
+  'fpt-telecom-home-internet-for-expats': g107,
+  'free-classifieds-vietnam': g108,
+  'free-rental-listing-sites-vietnam': g109,
+  'freedos-laptop': g110,
+  'furnished-apartments-for-rent-ho-chi-minh-city': g111,
+  'furniture-shops-in-district-7-and-binh-thanh': g112,
+  'germ-clothing': g113,
+  'gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue': g114,
+  'gia-nuoc-sinh-hoat-tp-hcm-2026': g115,
+  'gia-su-tieng-viet-cho-nguoi-nuoc-ngoai-tphcm': g116,
+  'gia-thue-can-ho-1-phong-ngu-quan-1-tphcm': g117,
+  'gia-thue-can-ho-binh-tan-tphcm': g118,
+  'gia-thue-can-ho-binh-thanh-theo-dien-tich': g119,
+  'gia-thue-can-ho-district-6-trung-vi': g120,
+  'gia-thue-can-ho-go-vap-tphcm': g121,
+  'gia-thue-can-ho-nha-be-tphcm-theo-dien-tich': g122,
+  'gia-thue-can-ho-phu-nhuan-tphcm': g123,
+  'gia-thue-can-ho-quan-10-tphcm': g124,
+  'gia-thue-can-ho-quan-12-tphcm': g125,
+  'gia-thue-can-ho-quan-2-tphcm-trung-vi': g126,
+  'gia-thue-can-ho-quan-3-tphcm': g127,
+  'gia-thue-can-ho-quan-4-tphcm': g128,
+  'gia-thue-can-ho-tan-binh-tphcm': g129,
+  'gia-thue-can-ho-tan-phu-tphcm': g130,
+  'gia-thue-can-ho-thu-duc': g131,
+  'gia-thue-can-ho-tp-ho-chi-minh-theo-quan': g132,
+  'gia-thue-nha-tphcm-theo-quan': g133,
+  'gia-thue-xe-may-theo-thang-o-sai-gon': g134,
+  'gia-ve-vinwonders-phu-quoc-nha-trang-nam-hoi-an': g135,
+  'giao-vien-ban-ngu-tieng-anh-tphcm': g136,
+  'giay-phep-lao-dong-the-trc-tphcm-evisa-saigon': g137,
+  'giup-viec-cham-nguoi-benh': g138,
+  'giup-viec-nha': g139,
+  'go-vap-apartment-rents-ho-chi-minh-city': g140,
+  'goplus-rentals-ho-chi-minh-city': g141,
+  'goplus-thue-nha': g142,
+  'ha-giang-loop-tour': g143,
+  'haga-smartech-ho-chi-minh-city': g144,
+  'haga-smartech-thao-dien-gia-sua-chua-bao-hanh': g145,
+  'hieu-truong-phai-biet-tieng-anh-thong-tu-94': g146,
+  'himoto-motorbike-rental-hanoi': g147,
+  'hire-a-foreign-english-teacher-in-vietnam': g148,
+  'hiring-a-housekeeper-in-ho-chi-minh-city': g149,
+  'hiring-foreign-teachers-work-permit-costs-vietnam': g150,
+  'ho-chi-minh-city-districts': g151,
+  'ho-chi-minh-city-districts-for-families-with-children': g152,
+  'hoang-ha-mobile-buying-a-phone-in-vietnam': g153,
+  'hoang-ha-mobile-gia-dien-thoai-laptop-bao-hanh': g154,
+  'hoc-phi-truong-quoc-te-tphcm': g155,
+  'home-carer-for-elderly-or-sick-relative-vietnam': g156,
+  'home-services-apps-vietnam': g157,
+  'honda-wave-s-for-sale': g158,
+  'hop-dong-thue-la-gi-ben-cho-thue-ben-thue': g159,
+  'hop-dong-thue-phong-tro': g160,
+  'hourly-housekeeping-jobs-in-ho-chi-minh-city': g161,
+  'house-for-rent-in-da-nang': g162,
+  'house-or-villa-for-rent-in-vietnam': g163,
+  'housing-in-vietnam-for-expats': g164,
+  'housing-saigon-apartments-for-rent': g165,
+  'how-big-is-a-14-inch-laptop': g166,
+  'how-much-is-a-motorbike-rental-per-month-in-saigon': g167,
+  'how-much-is-rent-for-an-apartment-in-ho-chi-minh-city-by-district-right-now': g168,
+  'how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam': g169,
+  'how-to-book-a-cleaning-service-in-ho-chi-minh-city': g170,
+  'how-to-buy-furniture-and-appliances-when-you-arrive-in-ho-chi-minh-city': g171,
+  'how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam': g172,
+  'how-to-choose-an-international-school-in-ho-chi-minh-city': g173,
+  'how-to-find-a-job-in-ho-chi-minh-city-as-a-foreigner': g174,
+  'how-to-find-an-apartment-in-ho-chi-minh-city': g175,
+  'how-to-move-house-in-ho-chi-minh-city-with-a-moving-company': g176,
+  'how-to-rent-an-apartment-in-vietnam-as-a-foreigner-step-by-step': g177,
+  'hp-pavilion-14-ce3xxx': g178,
+  'hp-pavilion-15-cs1xxx': g179,
+  'hp-pavilion-3168ngw-la-gi-cau-hinh-gia': g180,
+  'hp-pavilion-3168ngw-specs': g181,
+  'hp-vs-lenovo-used-laptop': g182,
+  'international-driving-permit-vietnam': g183,
+  'international-primary-schools-in-vietnam': g184,
+  'international-school-fees-ho-chi-minh-city': g185,
+  'international-schools-in-ho-chi-minh-city': g186,
+  'iphone-cpo-la-gi': g187,
+  'iphone-cu': g188,
+  'iphone-mau-cam-bi-chuyen-hong': g189,
+  'iphone-price-in-vietnam-vs-abroad': g190,
+  'iphones-for-sale-near-me': g191,
+  'is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1': g192,
+  'jhouse-apartments-ho-chi-minh-city': g193,
+  'job-offer-checklist-what-to-check-before-you-sign-in-vietnam': g194,
+  'job-scams-in-vietnam-and-how-to-avoid-them': g195,
+  'jobs-for-foreigners-in-ho-chi-minh-city': g196,
+  'karplus-car-rental-ho-chi-minh-city': g197,
+  'khai-bao-tam-tru-cho-nguoi-nuoc-ngoai': g198,
+  'kich-thuoc-laptop-14-inch-bao-nhieu-cm': g199,
+  'kich-thuoc-tivi-42-inch': g200,
+  'kiem-tra-giay-to-xe-may-cu-truoc-khi-mua': g201,
+  'kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien': g202,
+  'kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai': g203,
+  'kinh-nghiem-thue-xe-may-viet-nam': g204,
+  'landlord-rental-income-tax-vietnam-2026': g205,
+  'lap-mang-internet-fpt-cho-nguoi-nuoc-ngoai': g206,
+  'laptop-free-dos-co-nen-mua': g207,
+  'letfind-me-tim-su-kien-dia-diem-viet-nam': g208,
+  'letfind-me-vietnam-events-and-places': g209,
+  'lop-o-to-cu-ha-dong': g210,
+  'lua-dao-mua-ban-do-cu-cach-phong-tranh': g211,
+  'lua-dao-thue-nha-dat-coc-cach-phong-tranh': g212,
+  'lua-dao-viec-lam-cach-nhan-biet-va-phong-tranh': g213,
+  'luat-hoang-phi-dich-vu-chi-phi-thanh-lap-cong-ty': g214,
+  'luat-hoang-phi-law-firm-vietnam': g215,
+  'luong-giao-vien-tieng-anh-tphcm': g216,
+  'luong-trung-binh-o-viet-nam-theo-thanh-pho-nganh-nghe': g217,
+  'ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84': g218,
+  'macbook-cu': g219,
+  'macbook-screen-replacement-thu-duc': g220,
+  'man-hinh-dell-24-inch-cu': g221,
+  'man-hinh-nvision-ns24x': g222,
+  'manage-apartment-from-abroad-vietnam': g223,
+  'master-of-tesol-in-vietnam': g224,
+  'mau-hop-dong-thue-nha': g225,
+  'mau-sac-samsung-s26-ultra': g226,
+  'meat-grinder-for-sale-vietnam': g227,
+  'mini-apartments-for-rent-in-tan-binh-ho-chi-minh-city': g228,
+  'mitsubishi-pajero-v6-3-0-for-sale': g229,
+  'monthly-rental-hoi-an': g230,
+  'moving-company-or-a-truck-you-load-yourself-in-ho-chi-minh-city-which-is-better': g231,
+  'moving-house-checklist-for-ho-chi-minh-city': g232,
+  'moving-house-in-district-2-district-7-and-binh-thanh': g233,
+  'moving-house-in-hanoi': g234,
+  'moving-house-in-ho-chi-minh-city-mistakes-to-avoid': g235,
+  'moving-house-in-ho-chi-minh-city-what-expats-need-to-know': g236,
+  'moving-service-thing-to-check-before-hiring': g237,
+  'moving-truck-sizes-ho-chi-minh-city': g238,
+  'mua-ban-hyundai-avante-2005-cu': g239,
+  'mua-ban-o-to-cu-gia-kiem-tra-sang-ten': g240,
+  'mua-ban-pajero-v6-3-0-cu': g241,
+  'mua-dien-thoai-gia-re-o-dau': g242,
+  'mua-dien-thoai-laptop-cu-o-dau-uy-tin': g243,
+  'mua-dien-thoai-o-dau-uy-tin': g244,
+  'mua-do-noi-that-cu-ha-noi': g245,
+  'mua-do-noi-that-cu-o-dau': g246,
+  'mua-ford-everest-ambiente-cu': g247,
+  'mua-honda-wave-s-cu': g248,
+  'mua-iphone-o-viet-nam-co-re-hon-khong': g249,
+  'mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin': g250,
+  'mua-laptop-hp-pavilion-15-cs1xxx-cu': g251,
+  'mua-lexus-rx350-2019-cu': g252,
+  'mua-may-xay-thit': g253,
+  'mua-noi-that-do-dien-may-tphcm': g254,
+  'mua-o-to-cu-tphcm-trang-nao-tot-nhat': g255,
+  'mua-quan-ao-germe-o-dau': g256,
+  'mua-sofa-cu-tphcm': g257,
+  'mua-tivi-4k-55-inch': g258,
+  'mua-tivi-tcl-55-inch': g259,
+  'mua-xe-camry-2008-cu': g260,
+  'mua-xe-luot-tphcm-gia-sang-ten': g261,
+  'mua-xe-may-cu-o-dau': g262,
+  'mua-xe-o-to-cu-tphcm': g263,
+  'muaban-net-alternative': g264,
+  'my-son-sanctuary': g265,
+  'native-english-tutor-ho-chi-minh-city': g266,
+  'nen-mua-dell-inspiron-hay-vostro': g267,
+  'nen-mua-laptop-14-inch-hay-15-6-inch': g268,
+  'nen-mua-laptop-cu-hp-hay-lenovo': g269,
+  'nen-o-quan-nao-tphcm-gia-dinh-co-con-nho': g270,
+  'ngay-nghi-le-viet-nam-2027-tet': g271,
+  'nha-be-apartment-rents-ho-chi-minh-city': g272,
+  'nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca': g273,
+  'nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam': g274,
+  'notarisation-certified-translation-fees-vietnam': g275,
+  'nvision-ns24x-monitor': g276,
+  'o-to-luot-sai-gon-used-cars-ho-chi-minh-city': g277,
+  'olx-carousell-o-viet-nam': g278,
+  'olx-carousell-vietnam': g279,
+  'orange-iphone-turning-pink': g280,
+  'pet-friendly-apartment-ho-chi-minh-city': g281,
+  'phi-cong-chung-chung-thuc-giay-to-ban-dich': g282,
+  'phone-laptop-warranty-vietnam-by-brand': g283,
+  'phong-tro-sinh-vien-gan-rmit-quan-7': g284,
+  'phu-nhuan-apartment-rents-ho-chi-minh-city': g285,
+  'plumber-prices-ho-chi-minh-city': g286,
+  'private-driver-and-car-rental-in-district-2-and-district-7': g287,
+  'private-vietnamese-tutor-ho-chi-minh-city': g288,
+  'quan-1-tphcm-thue-can-ho': g289,
+  'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai': g290,
+  'que-huong-car-rental-ho-chi-minh-city': g291,
+  'remote-tivi-sony': g292,
+  'rent-apartment-direct-from-owner-ho-chi-minh-city': g293,
+  'rent-car-motorbike-hanoi': g294,
+  'rent-prices': g295,
+  'rent-your-apartment-to-foreigners-ho-chi-minh-city': g296,
+  'rental-car-classes-vietnam-seats-luggage-licence': g297,
+  'renting-a-car-in-vietnam-mistakes-to-avoid': g298,
+  'renting-a-motorbike-in-ho-chi-minh-city': g299,
+  'renting-a-motorbike-in-vietnam': g300,
+  'renting-an-apartment-in-hanoi': g301,
+  'renting-an-electric-scooter-by-the-month-in-ho-chi-minh-city-where-do-i-go': g302,
+  'renting-in-ho-chi-minh-city-scams-and-mistakes-to-avoid': g303,
+  'renting-to-foreigners-ho-chi-minh-city': g304,
+  'review-trung-tam-tieng-anh-tphcm': g305,
+  'room-rental-contract-vietnam-template': g306,
+  'roommate-shared-house-room-ho-chi-minh-city': g307,
+  'saigon-cribs-apartments-for-rent': g308,
+  'saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan': g309,
+  'saigon-scooter-centre-rentals': g310,
+  'saigonmoving': g311,
+  'samsung-cu': g312,
+  'samsung-galaxy-s26-ultra-colors': g313,
+  'samsung-galaxy-s8-imei-on-box': g314,
+  'samsung-z-fold-7-cu': g315,
+  'scooter-hire-near-me': g316,
+  'scooter-models-vietnam-engine-fuel-seat-height': g317,
+  'second-hand-marketplace-scams-in-vietnam-and-how-to-avoid-them': g318,
+  'second-hand-markets-in-district-1-and-binh-thanh': g319,
+  'self-drive-car-rental-hanoi': g320,
+  'sell-second-hand-goods-vietnam': g321,
+  'sell-used-motorbike-ho-chi-minh-city': g322,
+  'selling-an-old-wardrobe-when-moving-house-ho-chi-minh-city': g323,
+  'selling-up-before-leaving-vietnam': g324,
+  'serviced-apartment': g325,
+  'serviced-apartment-vs-apartment-ho-chi-minh-city': g326,
+  'shipping-household-goods-out-of-vietnam': g327,
+  'shopdunk-apple-reseller-vietnam': g328,
+  'shopdunk-gia-iphone-cua-hang-bao-hanh': g329,
+  'short-term-apartment-rental-ho-chi-minh-city': g330,
+  'so-sanh-xe-tay-ga-chieu-cao-yen-muc-tieu-hao-xang': g331,
+  'son-doong-tours': g332,
+  'sony-tv-remote-replacement': g333,
+  'student-room-near-rmit-saigon': g334,
+  'studio-apartment': g335,
+  'sunwah-pearl-apartments-for-rent': g336,
+  'tan-binh-apartment-rents-ho-chi-minh-city': g337,
+  'tan-phu-apartment-rents-ho-chi-minh-city': g338,
+  'tap-water-tiers-ho-chi-minh-city': g339,
+  'tcl-55-inch-tv-vietnam': g340,
+  'teaching-teachers-jobs': g341,
+  'temple-of-literature-hanoi': g342,
+  'temporary-residence-declaration-foreign-tenants-vietnam': g343,
+  'temporary-residence-registration-renters-vietnam': g344,
+  'thac-si-tesol-tai-viet-nam': g345,
+  'thanh-dia-my-son-gia-ve-cach-di': g346,
+  'thanh-ly-do-cu': g347,
+  'thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may': g348,
+  'thanh-ly-ghe-van-phong': g349,
+  'thay-man-hinh-macbook-quan-thu-duc': g350,
+  'thay-the-facebook-marketplace-o-viet-nam': g351,
+  'thay-the-muaban-net-dang-tin-mien-phi': g352,
+  'the-extra-mile-motorbike-rental': g353,
+  'thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban': g354,
+  'tho-sua-ong-nuoc': g355,
+  'thu-duc-apartment-rents-ho-chi-minh-city': g356,
+  'thu-moi-lam-viec-can-kiem-tra-gi-truoc-khi-ky': g357,
+  'thu-tuc-sang-ten-xe-may-cu': g358,
+  'thue-can-ho-alpha-housing-hanoi': g359,
+  'thue-can-ho-chinh-chu-tphcm': g360,
+  'thue-can-ho-da-nang-cvr-gia-thue-dieu-kien': g361,
+  'thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich': g362,
+  'thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan': g363,
+  'thue-can-ho-ngan-han-sai-gon-1-3-thang': g364,
+  'thue-can-ho-nuoi-thu-cung-tphcm': g365,
+  'thue-can-ho-o-ha-noi': g366,
+  'thue-can-ho-quan-12': g367,
+  'thue-can-ho-quan-8': g368,
+  'thue-can-ho-sunwah-pearl-binh-thanh': g369,
+  'thue-can-ho-tay-ho': g370,
+  'thue-can-ho-thao-dien-quan-7-gia-thue': g371,
+  'thue-can-ho-tphcm-housing-saigon': g372,
+  'thue-can-ho-viet-nam-cho-nguoi-nuoc-ngoai': g373,
+  'thue-cho-thue-nha-2026-cach-ke-khai': g374,
+  'thue-chung-cu-tphcm': g375,
+  'thue-nha-da-nang-gia-theo-khu-vuc': g376,
+  'thue-nha-hoi-an-theo-thang': g377,
+  'thue-nha-nguyen-can-biet-thu-o-viet-nam': g378,
+  'thue-nha-quan-7-phu-my-hung': g379,
+  'thue-nha-tphcm-lua-dao-va-sai-lam-can-tranh': g380,
+  'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap': g381,
+  'thue-o-to-viet-nam-can-kiem-tra-gi': g382,
+  'thue-xe-16-cho-co-tai-xe': g383,
+  'thue-xe-7-cho-tphcm': g384,
+  'thue-xe-co-tai-xe-quan-2-quan-7': g385,
+  'thue-xe-dien-vinfast-tphcm': g386,
+  'thue-xe-may-dien-theo-thang-tphcm': g387,
+  'thue-xe-may-dung-motorbikes-sai-gon': g388,
+  'thue-xe-may-himoto-ha-noi': g389,
+  'thue-xe-may-o-to-tu-lai-ha-noi': g390,
+  'thue-xe-may-sai-gon-kinh-nghiem': g391,
+  'thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc': g392,
+  'thue-xe-may-theo-thang-sai-gon': g393,
+  'thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm': g394,
+  'thue-xe-tai-chuyen-nha-tphcm-kich-thuoc-gio-cam': g395,
+  'thue-xe-tai-tu-boc-hay-cong-ty-chuyen-nha-tphcm': g396,
+  'thue-xe-tay-ga-gan-day-giao-xe-tan-noi': g397,
+  'thue-xe-tu-lai-an-khanh-travel-gia-tien-coc': g398,
+  'thue-xe-tu-lai-can-bang-lai-hang-gi': g399,
+  'thue-xe-tu-lai-carbi-go-vap-tphcm-gia-tien-coc': g400,
+  'thue-xe-tu-lai-ha-noi': g401,
+  'thue-xe-tu-lai-tphcm-gia-thue-dieu-kien': g402,
+  'thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to': g403,
+  'thue-xe-vespa-co-sai-gon-gia-thue': g404,
+  'tim-nguoi-o-ghep-thue-phong-tro-tphcm': g405,
+  'tim-viec-day-tieng-anh-o-viet-nam': g406,
+  'tim-viec-giup-viec-nha-theo-gio-tai-tphcm': g407,
+  'tim-viec-lam-tphcm-cho-nguoi-nuoc-ngoai': g408,
+  'tour-hang-son-doong-gia-dieu-kien-dat-cho': g409,
+  'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam': g410,
+  'trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam': g411,
+  'trang-rao-vat-viet-nam': g412,
+  'trang-web-thue-can-ho-ha-noi': g413,
+  'trang-web-thue-can-ho-tphcm-uy-tin': g414,
+  'trang-web-thue-nha-cho-nguoi-nuoc-ngoai': g415,
+  'transfer-motorbike-ownership-vietnam': g416,
+  'truong-quoc-te-tphcm': g417,
+  'truong-tieu-hoc-quoc-te': g418,
+  'tu-lanh-cu': g419,
+  'tuyen-giao-vien-nuoc-ngoai': g420,
+  'tuyen-giao-vien-nuoc-ngoai-day-tieng-anh': g421,
+  'types-of-samsung-phones': g422,
+  'used-50cc-motorbike-ho-chi-minh-city': g423,
+  'used-apple-watch-series-10-vietnam': g424,
+  'used-car-tyres-ha-dong-hanoi': g425,
+  'used-cars-for-sale-vietnam': g426,
+  'used-dell-24-inch-monitor': g427,
+  'used-electric-scooters-vietnam': g428,
+  'used-fridge-prices-vietnam': g429,
+  'used-furniture-hanoi': g430,
+  'used-furniture-vietnam': g431,
+  'used-iphone-prices-vietnam-by-model': g432,
+  'used-macbook-prices-vietnam-by-model': g433,
+  'used-office-chairs-vietnam': g434,
+  'used-samsung-prices-vietnam-by-model': g435,
+  'used-samsung-z-fold-7-price-in-vietnam': g436,
+  'used-sofa': g437,
+  'used-xiaomi-prices-vietnam-by-model': g438,
+  'van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua': g439,
+  'viec-lam-cho-nguoi-nuoc-ngoai-tai-tphcm': g440,
+  'viec-lam-giao-vien-tieng-anh-nguoi-nuoc-ngoai-tai-viet-nam': g441,
+  'viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026': g442,
+  'viec-lam-giao-vien-tieng-anh-tphcm': g443,
+  'vietkite-hoc-luot-van-dieu-mui-ne-phan-rang': g444,
+  'vietkite-kitesurfing-lessons-vietnam': g445,
+  'vietnam-cities-compared': g446,
+  'vietnam-dialing-codes': g447,
+  'vietnam-esim-or-a-local-sim-card-which-is-better': g448,
+  'vietnam-listings-in-your-language': g449,
+  'vietnam-public-holidays-2027': g450,
+  'vietnam-school-leaders-english-requirements': g451,
+  'vietnam-used-car-market': g452,
+  'vietnamese-english-teacher-salary-ho-chi-minh-city': g453,
+  'vinfast-electric-scooter-and-car-rental-ho-chi-minh-city': g454,
+  'vinpearl-theatre-ocean-city': g455,
+  'vinwonders-ticket-prices-vietnam': g456,
+  'what-is-a-lease': g457,
+  'what-to-check-before-renting-a-car-in-vietnam': g458,
+  'where-to-buy-a-cheap-phone-in-vietnam': g459,
+  'where-to-buy-used-electronics-vietnam': g460,
+  'where-to-rent-a-motorbike-monthly-in-saigon': g461,
+  'where-to-sell-used-items-vietnam': g462,
+  'xe-16-cho': g463,
+  'xe-may-50cc-cu': g464,
+  'xe-may-dien-cu': g465,
+  'xem-imei-samsung-s8-tren-vo-hop': g466,
+  'xiaomi-cu': g467,
 }

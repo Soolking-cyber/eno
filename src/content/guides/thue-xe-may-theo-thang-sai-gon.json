@@ -1,0 +1,526 @@
+{
+  "slug": "thue-xe-may-theo-thang-sai-gon",
+  "title": "Thuê xe máy theo tháng ở Sài Gòn: nên thuê ở đâu (2026)",
+  "description": "Thuê xe máy theo tháng ở Sài Gòn: so sánh sáu cửa hàng về giá, tiền cọc, khu vực và bằng lái, kèm giới hạn km và quy định trả sớm cần xem trước khi trả tiền.",
+  "h1": "Thuê xe máy theo tháng ở Sài Gòn: so sánh cửa hàng, giá và điều khoản",
+  "eyebrow": "Thuê xe máy",
+  "intro": "Để thuê xe máy theo tháng ở Sài Gòn, hãy so sánh VietRide, The Extra Mile, VIETMOTO, 247 Motorbikes, Saigon Motorcycles và Mr Hanh, sáu cửa hàng có đăng giá tháng trên trang của mình vào ngày 26 tháng 12 năm 2026. VietRide và Saigon Motorcycles hợp với xe tay ga đi lại giá rẻ, The Extra Mile có xe mới hoặc lớn hơn, VIETMOTO có xe điện hay xe 50cc, còn 247 Motorbikes giao xe đến địa chỉ ở trung tâm. Trước khi trả tiền, hãy xem tiền cọc, giới hạn km và điều gì xảy ra nếu bạn trả xe sớm.",
+  "keyPoints": [
+    "Cùng một mẫu xe, giá chênh nhiều tùy cửa hàng và đời xe: Honda Vision có giá {{vnd:1600000}} một tháng tại [VietRide](https://vietride.vn/motorbikes/) và {{vnd:2800000}} tại [The Extra Mile](https://theextramile.co/city-rental-prices/), theo trang của từng cửa hàng ngày 26 tháng 12 năm 2026.",
+    "Hợp đồng thuê trong thành phố của The Extra Mile cho đi khoảng 1.500 km một tháng và không được ra ngoài thành phố, theo [trang hỏi đáp của cửa hàng](https://theextramile.co/faq) vào tháng 12 năm 2026.",
+    "VietRide trả lại tiền cọc nhưng không hoàn tiền thuê chưa dùng nếu bạn trả xe sớm, theo [trang về trả xe sớm của cửa hàng](https://vietride.vn/guides/exchange-and-early-return/) vào tháng 12 năm 2026.",
+    "Mỗi nơi xử lý tiền cọc một kiểu: 247 Motorbikes và The Extra Mile không giữ hộ chiếu, VIETMOTO nhận hộ chiếu thay cho tiền mặt, còn Mr Hanh giữ một giấy tờ gốc.",
+    "Bằng lái hạng A1 chỉ đến 125 cc. Nhiều xe tay ga phổ biến như Honda Vario 160 và PCX 160 cần bằng hạng A theo [Điều 57 của luật giao thông đường bộ năm 2024](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57)."
+  ],
+  "sections": [
+    {
+      "id": "motorbike-rental-ho-chi-minh-city-compared",
+      "title": "Thuê xe máy ở TP. Hồ Chí Minh: cửa hàng nào cho thuê theo tháng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sáu cửa hàng có đăng giá tháng trên trang web của mình khi chúng tôi đọc vào ngày 26 tháng 12 năm 2026. Bảng còn có một dòng cho eno.vn, nơi đăng bài hướng dẫn này và là trang rao vặt, không phải cửa hàng cho thuê. Các dòng xếp theo thứ tự bảng chữ cái."
+        },
+        {
+          "type": "table",
+          "caption": "Các lựa chọn thuê xe máy theo tháng ở TP. Hồ Chí Minh, theo trang của từng bên, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Lựa chọn",
+            "Giá tháng",
+            "Tiền cọc và giấy tờ",
+            "Hợp nhất với",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[247 Motorbikes](https://247motorbikes.com/rental/monthly)",
+              "Xe tay ga từ US$90, xe số từ US$140, xe adventure từ US$350",
+              "Cọc tiền mặt, có hoàn lại; không giữ hộ chiếu",
+              "Giao xe miễn phí ở các quận trung tâm; hỗ trợ đổi bằng lái",
+              "Trang không ghi giá từng mẫu xe và không ghi mức cọc"
+            ],
+            [
+              "[eno.vn](/motorbike-rental-ho-chi-minh-city) (trang của chúng tôi)",
+              "{{vnd:2800000-7000000}} ở các tin có giá tháng",
+              "Do từng cửa hàng quy định",
+              "Xem tin của nhiều cửa hàng và nhắn tin cho cửa hàng qua khung chat",
+              "Không tự cho thuê xe; bạn thỏa thuận việc thanh toán và giao xe với cửa hàng"
+            ],
+            [
+              "[Mr Hanh](https://chothuexemaysaigon.com/en/bang-gia)",
+              "Giá mỗi ngày khi thuê trọn tháng: Wave {{vnd:50000}}, Vision {{vnd:100000}}, Air Blade {{vnd:120000}}",
+              "Từ {{vnd:500000}} (Wave) hoặc {{vnd:1000000}} (Vision)",
+              "Xe số cơ bản và mức cọc nhỏ",
+              "Nhân viên giữ một giấy tờ gốc trong thời gian thuê"
+            ],
+            [
+              "[Saigon Motorcycles](https://saigonmotorcycles.com/rentals/)",
+              "Wave {{vnd:1600000}}, Vision đời cũ {{vnd:1800000}}, Vision đời mới {{vnd:2000000}}, PCX {{vnd:3500000}}",
+              "{{vnd:2000000}} với xe tay ga đi trong thành phố",
+              "Bảng giá dài theo từng mẫu xe, có ghi tiền cọc",
+              "Giá đi trong thành phố không áp dụng cho chuyến đi xa; giá đi xa cao hơn nhiều"
+            ],
+            [
+              "[The Extra Mile](https://theextramile.co/city-rental-prices/)",
+              "{{vnd:2800000}} (Vision, Janus) đến {{vnd:9500000}} (XMAX 300)",
+              "Xe nào cũng phải cọc, trang giá không ghi mức cọc; không nhận hộ chiếu làm cọc",
+              "Xe được liệt kê theo đời; có gói miễn trừ hư hỏng tùy chọn",
+              "Khoảng 1.500 km một tháng; người lái phải từ 21 tuổi trở lên"
+            ],
+            [
+              "[VietRide](https://vietride.vn/motorbikes/)",
+              "Vision {{vnd:1600000}}, Lead 110 {{vnd:1700000}}, Air Blade {{vnd:2500000}}",
+              "Tiền cọc tùy xe; chỉ lấy bản sao, không giữ bản gốc",
+              "Xe tay ga đi lại giá rẻ, nhận tại Thảo Điền",
+              "Hôm đó chỉ còn ba trong số 22 xe được đăng"
+            ],
+            [
+              "[VIETMOTO](https://vietmoto.vn/services/rental)",
+              "Giá mỗi ngày khi thuê từ 30 ngày: VinFast Evo Lite {{vnd:60000}}, SYM Shark hoặc Honda ICON-e {{vnd:80000}}",
+              "{{vnd:2000000-5000000}}, hoặc hộ chiếu gốc của bạn",
+              "Xe điện và xe tay ga 50cc",
+              "Không ghi giá tháng cố định cho xe xăng lớn hơn"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Extra Mile cũng là đối tác chính thức của eno.vn, và bạn có thể nhắn tin cho họ từ [gian hàng trên eno.vn](/theextramile). Hãy so sánh hai trang trước khi chốt: ngày 26 tháng 12 năm 2026, Honda ADV 160 đời 2026 có giá {{vnd:6400000}} một tháng trên trang giá của cửa hàng và {{vnd:7000000}} trên eno.vn. Hãy yêu cầu cửa hàng xác nhận giá bằng văn bản."
+        }
+      ]
+    },
+    {
+      "id": "who-should-pick-which",
+      "title": "Nên chọn chỗ thuê xe theo tháng nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo cách bạn sẽ dùng xe, rồi so giá giữa các cửa hàng phù hợp. Giá tháng thấp nhất cũng không đáng nếu hợp đồng không cho đi tuyến đường của bạn hoặc bạn có thể phải trả xe sớm."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Bạn cần một chiếc tay ga đơn giản để đi lại:** hỏi VietRide và Saigon Motorcycles trước. Cả hai đều đăng giá dưới {{vnd:2000000}} một tháng cho một số mẫu đời cũ.",
+            "**Bạn muốn một mẫu tay ga cụ thể, mới hơn hoặc lớn hơn:** The Extra Mile ghi đời xe cùng với giá. Gói miễn trừ hư hỏng nâng giá thuê từ {{vnd:2800000}} lên {{vnd:3394000}} cho 30 ngày, và không bao gồm mất cắp, thương tích hay thiệt hại cho bên thứ ba.",
+            "**Bạn không có bằng lái xe máy:** xem xe tay ga 50cc của VIETMOTO, Saigon Motorcycles hoặc The Extra Mile, và đọc phần về bằng lái bên dưới.",
+            "**Bạn ở trung tâm và muốn xe được giao tận nơi:** 247 Motorbikes giao miễn phí đến Quận 1, 3, 4, 5, 7, Bình Thạnh và Phú Nhuận. Hãy hỏi mẫu xe, giá và tiền cọc trong cùng một tin nhắn, vì trang của họ chỉ ghi giá khởi điểm.",
+            "**Bạn muốn đặt cọc ít nhất:** Mr Hanh có mức khởi điểm thấp nhất trong số các cửa hàng công bố tiền cọc. Đổi lại, bạn phải để lại một giấy tờ gốc.",
+            "**Bạn định đi xa:** hỏi hợp đồng dành cho đi đường dài. Giá đi trong thành phố của The Extra Mile và Saigon Motorcycles không dành cho việc đó."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-much-does-it-cost",
+      "title": "Thuê xe máy theo tháng giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Honda Vision, một trong số ít mẫu xe được nhiều cửa hàng báo giá, có giá từ {{vnd:1600000}} đến khoảng {{vnd:3000000}} một tháng vào ngày 26 tháng 12 năm 2026. Đời xe giải thích một phần mức chênh, nên hãy hỏi năm sản xuất và xin ảnh của đúng chiếc xe đó."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê Honda Vision một tháng, theo trang giá của từng cửa hàng, ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Cửa hàng",
+            "Xe theo mô tả",
+            "Giá một tháng"
+          ],
+          "rows": [
+            [
+              "[VietRide](https://vietride.vn/motorbikes/)",
+              "Vision 110, thế hệ thứ hai",
+              "{{vnd:1600000}}"
+            ],
+            [
+              "[Saigon Motorcycles](https://saigonmotorcycles.com/rentals/)",
+              "Vision 110, bản cũ",
+              "{{vnd:1800000}}"
+            ],
+            [
+              "[Saigon Motorcycles](https://saigonmotorcycles.com/rentals/)",
+              "Vision 110, bản mới hơn",
+              "{{vnd:2000000}}"
+            ],
+            [
+              "[The Extra Mile](https://theextramile.co/city-rental-prices/)",
+              "Vision v2, 2019-2020",
+              "{{vnd:2800000}}"
+            ],
+            [
+              "[Mr Hanh](https://chothuexemaysaigon.com/en/bang-gia)",
+              "Vision, không ghi đời xe",
+              "{{vnd:3000000}} (chúng tôi tính: {{vnd:100000}} một ngày trong 30 ngày)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Trả trước ba tháng trở lên có rẻ hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể. VIETMOTO giảm 10% khi trả trước 90 ngày, 20% cho 180 ngày và 30% cho một năm, theo [trang cho thuê của cửa hàng](https://vietmoto.vn/services/rental) vào tháng 12 năm 2026. [247 Motorbikes](https://247motorbikes.com/rental/monthly) có giảm giá từ ba tháng nhưng không công bố tỷ lệ. Hãy hỏi về việc hoàn tiền trước khi trả trước."
+        },
+        {
+          "type": "h3",
+          "text": "Tiền thuê nhà ở TP. Hồ Chí Minh là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đang tìm giá thuê nhà thì tiền thuê xe là khoản nhỏ hơn. Ngày 26 tháng 12 năm 2026, [Chỉ số giá thuê eno.vn](/hcmc-rent-index) cho thấy giá chào thuê trung vị là {{vnd:4500000}} một tháng với căn studio và {{vnd:9500000}} với căn một phòng ngủ, tính trên nhà đăng tại eno.vn. [Hướng dẫn giá thuê theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) có thêm chi tiết."
+        }
+      ]
+    },
+    {
+      "id": "motorbike-rental-near-me-district-1",
+      "title": "Thuê xe máy gần đây: Quận 1, Thảo Điền và các khu vực khác",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không cửa hàng nào trong sáu nơi này ghi địa chỉ ở Quận 1 trên các trang chúng tôi đã đọc, nhưng 247 Motorbikes và The Extra Mile đều giao xe miễn phí đến đó. Bảng dùng tên quận cũ, vốn vẫn được mọi người dùng dù địa chỉ chính thức đã đổi sang tên phường mới từ tháng 7 năm 2025."
+        },
+        {
+          "type": "table",
+          "caption": "Vị trí từng cửa hàng và thông tin giao xe, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Khu vực",
+            "Cửa hàng và địa chỉ",
+            "Giao xe"
+          ],
+          "rows": [
+            [
+              "Quận 4, cạnh Quận 1",
+              "[247 Motorbikes](https://247motorbikes.com/locations/ho-chi-minh-city), 33 Vĩnh Hội",
+              "Miễn phí đến Quận 1, 3, 4, 5, 7, Bình Thạnh và Phú Nhuận"
+            ],
+            [
+              "Bình Thạnh",
+              "[VIETMOTO](https://vietmoto.vn/), 04 Đinh Bộ Lĩnh",
+              "Miễn phí trong phạm vi 3 km; xa hơn là {{vnd:300000}}"
+            ],
+            [
+              "Phú Nhuận",
+              "[Mr Hanh](https://chothuexemaysaigon.com/en/), 95/38 Nguyễn Văn Trỗi",
+              "Miễn phí khi thuê dài ngày; hãy hỏi về địa chỉ của bạn"
+            ],
+            [
+              "Quận 2 (Thảo Điền)",
+              "[VietRide](https://vietride.vn/), 40 Nguyễn Bá Huân",
+              "Hỏi cửa hàng"
+            ],
+            [
+              "Quận 2 (Thảo Điền) và Quận 7",
+              "[Saigon Motorcycles](https://saigonmotorcycles.com/), 36 Quốc Hương và 21 Lê Văn Thiêm",
+              "Hỏi cửa hàng"
+            ],
+            [
+              "Quận 2 (Bình Trưng Tây)",
+              "[The Extra Mile](https://theextramile.co/faq), 2 đường N1",
+              "Miễn phí trong giờ làm việc đến Quận 1, 3, 4, 7, Bình Thạnh, Phú Nhuận, Tân Bình và Thủ Đức"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Khi thuê cả tháng, cửa hàng gần nhà hoặc chỗ làm quan trọng hơn cửa hàng gần khách sạn. Bạn sẽ quay lại để bảo dưỡng, sửa chữa hoặc đổi xe."
+        }
+      ]
+    },
+    {
+      "id": "licence-to-rent-a-motorbike",
+      "title": "Thuê xe máy ở Việt Nam có cần bằng lái không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, để lái xe trên 50cc bạn cần bằng lái được Việt Nam công nhận và đúng với dung tích xi-lanh. Việc cửa hàng đồng ý cho thuê không có nghĩa là bạn được phép chạy xe hợp pháp trên đường."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Hạng A1** dành cho xe hai bánh đến 125 cc hoặc 11 kW. **Hạng A** dành cho mọi xe trên mức đó, theo [Điều 57 của Luật Trật tự, an toàn giao thông đường bộ](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57).",
+            "**Bằng lái quốc tế** có giá trị nếu do một nước thành viên Công ước Vienna 1968 cấp. Bạn phải mang theo cùng bằng lái trong nước còn hiệu lực cho cùng hạng xe. Bằng do nơi khác cấp chỉ có giá trị khi có điều ước với Việt Nam áp dụng cho bằng đó.",
+            "**Mức phạt** khi lái xe không có bằng lái hợp lệ là {{vnd:2000000-4000000}} với xe đến 125 cc và {{vnd:6000000-8000000}} với xe trên mức đó, theo [Điều 18 của Nghị định 168/2024](https://hethongphapluat.com/nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-trong-linh-vuc-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe/dieu-18), đọc vào tháng 12 năm 2026."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có thể thuê xe 50cc hoặc xe điện mà không cần bằng lái không?"
+        },
+        {
+          "type": "p",
+          "text": "Với xe 50cc thì có: [VIETMOTO](https://vietmoto.vn/), [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/) và [The Extra Mile](https://theextramile.co/faq) đều nói không cần bằng lái. Hãy cẩn thận hơn với xe điện. Cửa hàng thường nói xe điện không cần bằng, nhưng luật xếp xe mô tô điện đến 11 kW vào hạng A1. Hãy hỏi đúng mẫu xe đó được đăng ký theo loại nào và xin câu trả lời bằng văn bản."
+        },
+        {
+          "type": "p",
+          "text": "Để đổi bằng lái nước ngoài hoặc thi lấy bằng, xem [hướng dẫn về bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "monthly-contract-catches",
+      "title": "Hợp đồng thuê tháng có những điểm nào dễ vướng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ba điều khoản khiến người thuê tốn tiền nhất: giới hạn km, quy định trả xe sớm và ai chịu khi xe bị mất cắp. Mỗi cửa hàng quy định một khác và hiếm khi ghi cạnh giá."
+        },
+        {
+          "type": "table",
+          "caption": "Điều khoản hợp đồng do ba trong số các cửa hàng công bố, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Điều khoản",
+            "The Extra Mile",
+            "VietRide",
+            "VIETMOTO"
+          ],
+          "rows": [
+            [
+              "Quãng đường và khu vực",
+              "[20-50 km một ngày, khoảng 1.500 km một tháng](https://theextramile.co/faq); mỗi km vượt mức {{vnd:2000-10000}}; chỉ trong thành phố",
+              "Không ghi giới hạn; [mất cọc](https://vietride.vn/guides/rental-agreement/) nếu chạy đường địa hình, trên bãi biển hoặc qua biên giới",
+              "[Phải ở trong Việt Nam](https://vietmoto.vn/legal/rental-agreement)"
+            ],
+            [
+              "Trả xe sớm",
+              "[Hoàn 50% cho thời gian còn lại](https://theextramile.co/faq); không hoàn nếu chỉ còn một ngày",
+              "[Không hoàn tiền thuê](https://vietride.vn/guides/exchange-and-early-return/); trả lại tiền cọc",
+              "Không ghi; hãy hỏi"
+            ],
+            [
+              "Hỏng xe",
+              "Cửa hàng lo sửa chữa; bạn trả tiền vá lốp, và mỗi lần gọi cứu hộ là {{vnd:150000}}",
+              "[Cửa hàng trả](https://vietride.vn/guides/breakdown-support/) trừ khi hỏng do dùng sai cách",
+              "Cửa hàng sửa hoặc đổi xe nếu lỗi không do bạn gây ra"
+            ],
+            [
+              "Mất cắp",
+              "Gói miễn trừ hư hỏng không bao gồm",
+              "Bạn trả theo giá thị trường",
+              "Bạn trả theo giá trị ghi trong hợp đồng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Extra Mile còn thu khoản đặt trước không hoàn lại US$100 mỗi xe để xác nhận đặt xe, hoặc US$200 mỗi xe nếu nhận xe tại Đà Nẵng hay Hà Nội, theo [trang hỏi đáp của cửa hàng](https://theextramile.co/faq) vào tháng 12 năm 2026. Khoản này được trừ vào tiền thuê, nhưng bạn sẽ mất nếu hủy."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Thống nhất giá trị xe trước khi ký",
+          "text": "Nếu mất cắp phải đền theo giá thị trường, bạn không thể biết trước số tiền. Hãy yêu cầu cửa hàng ghi một con số vào hợp đồng, rồi cân nhắc xem ổ khóa và chỗ gửi xe của bạn có đủ an toàn cho mức đó không."
+        },
+        {
+          "type": "h3",
+          "text": "Xe máy chạy xăng có bị hạn chế ở trung tâm không?"
+        },
+        {
+          "type": "p",
+          "text": "Chưa, và xe cá nhân thuê trong vài tháng tới có lẽ không bị ảnh hưởng. Theo dự thảo của thành phố, vùng phát thải thấp sẽ được thí điểm ở khu trung tâm và Thủ Thiêm từ tháng 7 năm 2027, còn tiêu chuẩn khí thải cho xe máy cá nhân áp dụng từ 2029, theo [VietNamNet](https://vietnamnet.vn/en/hcm-city-to-restrict-high-emission-vehicles-from-center-in-2027-2549421.html) vào tháng 8 năm 2026. Xe giao hàng và xe công nghệ sẽ có hạn sớm hơn, vào năm 2028."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-by-the-month",
+      "title": "Cách thuê xe máy theo tháng",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy xin đầy đủ điều khoản bằng văn bản từ hai hoặc ba cửa hàng, rồi xem xe trước khi trả tiền cả tháng."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gửi cùng một tin nhắn cho từng cửa hàng",
+              "text": "Hỏi mẫu xe và đời xe, giá tháng, tiền cọc, giới hạn quãng đường, quy định trả xe sớm và việc giao xe đến địa chỉ của bạn."
+            },
+            {
+              "title": "Đối chiếu bằng lái với dung tích xi-lanh",
+              "text": "Xe tay ga 150cc hoặc 160cc cần bằng hạng A, dù trông giống xe 125."
+            },
+            {
+              "title": "Chạy thử và quay phim xe",
+              "text": "Thử phanh, đèn, còi và lốp. Quay lại mọi vết xước và đồng hồ km khi có mặt nhân viên."
+            },
+            {
+              "title": "Thỏa thuận tiền cọc",
+              "text": "Đề nghị cọc tiền mặt hoặc tạm giữ tiền trên thẻ, kèm bản sao hộ chiếu. Nếu cửa hàng nhất định đòi bản gốc, hãy cân nhắc so với một cửa hàng khác trong bảng."
+            },
+            {
+              "title": "Nhận giấy tờ",
+              "text": "Lấy hợp đồng đã ký, biên nhận tiền cọc, giấy đăng ký xe và giấy chứng nhận bảo hiểm bắt buộc. Hỏi ai thay nhớt và bao lâu thay một lần."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn ở đủ lâu để mua hẳn một chiếc xe? Hãy so sánh [giá và giấy tờ khi mua xe máy cũ](/huong-dan/mua-xe-may-cu-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Tình trạng xe của các cửa hàng.** Chúng tôi đọc trang web, không chạy thử hay kiểm tra chiếc nào. Xe có sẵn và giá đều thay đổi, nên hãy xác nhận cả hai.",
+            "**Các thay đổi về mức phạt sau này.** Nghị định có thể được sửa đổi, và chúng tôi không kiểm tra hết mọi lần sửa đổi. Cảnh sát giao thông là bên quyết định cuối cùng.",
+            "**Thuê theo ngày và theo tuần.** Xem [thuê xe máy ở TP. Hồ Chí Minh](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem).",
+            "**Hà Nội.** Xem [thuê xe máy ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Khách du lịch có thuê được xe máy ở Việt Nam không?",
+      "a": "Có. Các cửa hàng ở TP. Hồ Chí Minh cho khách du lịch thuê, thường cần bản sao hộ chiếu, địa chỉ tại chỗ như khách sạn, số điện thoại và tiền cọc. Để lái xe trên 50cc hợp pháp, khách còn cần bằng lái được công nhận, chẳng hạn bằng lái quốc tế do nước thuộc Công ước Vienna 1968 cấp, mang theo cùng bằng lái xe máy trong nước. Giới hạn tuổi mỗi nơi một khác: The Extra Mile yêu cầu 21 tuổi và Mr Hanh 18 tuổi, theo trang web của họ vào tháng 12 năm 2026."
+    },
+    {
+      "q": "Có được chạy xe máy thuê tháng ra ngoài TP. Hồ Chí Minh không?",
+      "a": "Tùy hợp đồng. The Extra Mile không cho đi xa với hợp đồng thuê trong thành phố, còn Saigon Motorcycles tính giá riêng cho chuyến đi nhiều ngày, theo trang web của họ vào tháng 12 năm 2026. Hợp đồng do VIETMOTO công bố chỉ cấm đưa xe ra khỏi Việt Nam. Hãy cho cửa hàng biết tuyến đường của bạn và xin phép bằng văn bản."
+    },
+    {
+      "q": "Thuê xe máy theo tháng có kèm bảo hiểm không?",
+      "a": "Thường chỉ có bảo hiểm cơ bản cho bên thứ ba. VIETMOTO nói đã gồm trách nhiệm dân sự với bên thứ ba, nhưng xe thuê bị hư hỏng hoặc mất cắp thì người thuê chịu. The Extra Mile nói bảo hiểm bắt buộc chi trả rất ít và khuyên nên có bảo hiểm du lịch hoặc bảo hiểm cá nhân. Hãy kiểm tra xem hợp đồng bảo hiểm của bạn có bao gồm việc lái xe máy không và yêu cầu bằng lái nào."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Motorbikes: monthly prices and availability",
+      "publisher": "VietRide",
+      "url": "https://vietride.vn/motorbikes/"
+    },
+    {
+      "title": "City rental prices",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/city-rental-prices/"
+    },
+    {
+      "title": "FAQ",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/faq"
+    },
+    {
+      "title": "Motorbike rental: rates, deposit and FAQ",
+      "publisher": "VIETMOTO",
+      "url": "https://vietmoto.vn/services/rental"
+    },
+    {
+      "title": "Monthly Motorbike Rental in Ho Chi Minh City",
+      "publisher": "247 Motorbikes",
+      "url": "https://247motorbikes.com/rental/monthly"
+    },
+    {
+      "title": "Motorbike Rental Saigon",
+      "publisher": "Saigon Motorcycles",
+      "url": "https://saigonmotorcycles.com/rentals/"
+    },
+    {
+      "title": "Motorbike rental price list",
+      "publisher": "Mr Hanh (chothuexemaysaigon.com)",
+      "url": "https://chothuexemaysaigon.com/en/bang-gia"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 57",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP, Article 18",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-trong-linh-vuc-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe/dieu-18"
+    },
+    {
+      "title": "Exchange and early return",
+      "publisher": "VietRide",
+      "url": "https://vietride.vn/guides/exchange-and-early-return/"
+    },
+    {
+      "title": "Rental agreement",
+      "publisher": "VietRide",
+      "url": "https://vietride.vn/guides/rental-agreement/"
+    },
+    {
+      "title": "Breakdown support",
+      "publisher": "VietRide",
+      "url": "https://vietride.vn/guides/breakdown-support/"
+    },
+    {
+      "title": "Scooter & Motorbike Rental in Ho Chi Minh City",
+      "publisher": "VietRide",
+      "url": "https://vietride.vn/"
+    },
+    {
+      "title": "Rental agreement",
+      "publisher": "VIETMOTO",
+      "url": "https://vietmoto.vn/legal/rental-agreement"
+    },
+    {
+      "title": "Vietmoto Motorbike Rental & Services",
+      "publisher": "VIETMOTO",
+      "url": "https://vietmoto.vn/"
+    },
+    {
+      "title": "Motorbike rental in Ho Chi Minh City: location and delivery",
+      "publisher": "247 Motorbikes",
+      "url": "https://247motorbikes.com/locations/ho-chi-minh-city"
+    },
+    {
+      "title": "Saigon Motorcycles: store addresses",
+      "publisher": "Saigon Motorcycles",
+      "url": "https://saigonmotorcycles.com/"
+    },
+    {
+      "title": "Motorbike rental in Saigon: terms and delivery",
+      "publisher": "Mr Hanh (chothuexemaysaigon.com)",
+      "url": "https://chothuexemaysaigon.com/en/"
+    },
+    {
+      "title": "HCM City to restrict high-emission vehicles from center in 2027",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/hcm-city-to-restrict-high-emission-vehicles-from-center-in-2027-2549421.html"
+    },
+    {
+      "title": "Scooter & Motorbike Rental in Saigon (HCMC)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "19bf5f57fdf0f2e8bb4d8dd15499d991f8847b46ee2522f95a433f8d35d3800b",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một người thuê đội mũ bảo hiểm ngắm dãy xe tay ga trên con phố rợp bóng cây, trong khung cảnh Sài Gòn cách điệu.",
+      "caption": "Chọn xe máy để thuê theo tháng ở Sài Gòn."
+    },
+    "figures": [
+      {
+        "id": "43d55514b9a4d601b24742abb4058a63cac6aa4f5e65e10b69dcc4025e2543c5",
+        "w": 1448,
+        "h": 1086,
+        "after": "monthly-contract-catches",
+        "alt": "Một chiếc xe tay ga với các biểu tượng xung quanh về tiền cọc, giới hạn km và trả xe sớm.",
+        "caption": "Kiểm tra tiền cọc, giới hạn km và điều khoản trả xe sớm trước khi trả tiền."
+      }
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "slug": "tu-lanh-cu",
+  "title": "Giá tủ lạnh cũ tại Việt Nam theo dung tích và hãng (2026)",
+  "description": "Giá rao bán tủ lạnh cũ loại mini, hai cửa, inverter và side by side tại Việt Nam, xem tháng 12 năm 2026, kèm những điểm cần kiểm tra trước khi trả tiền.",
+  "h1": "Tủ lạnh cũ tại Việt Nam: giá theo dung tích, theo hãng và những điểm cần kiểm tra trước khi trả tiền",
+  "eyebrow": "Đồ điện máy cũ",
+  "intro": "Tại Việt Nam, tủ lạnh inverter cũ 205–211 lít có giá khoảng 55–62% giá khuyến mãi của tủ mới cùng cỡ, theo giá rao bán tại Điện Máy Phát Đạt và Điện máy XANH ngày 26 tháng 12 năm 2026. Có một chiếc side by side cao cấp đã qua sử dụng còn đắt hơn tủ mới cùng cỡ. Các bảng dưới đây ghi giá rao bán theo dung tích, loại và hãng, sau đó là các bước kiểm tra, điều kiện giao hàng và bảo hành quyết định một chiếc tủ lạnh cũ có đáng mua hay không.",
+  "keyPoints": [
+    "**Cỡ rẻ nhất:** tủ mini cũ dưới 100 lít có giá {{vnd:1100000-1800000}} tại một cửa hàng ở TP. Hồ Chí Minh, theo [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh), tính đến tháng 12 năm 2026.",
+    "**Cỡ gia đình phổ biến:** tủ lạnh cũ 201–300 lít có giá {{vnd:2300000-3200000}} với máy nén thường và {{vnd:3300000-4800000}} với máy inverter, theo [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh), tính đến tháng 12 năm 2026.",
+    "**Xem giá mới hôm nay trước:** một chiếc Samsung đổi trả được quảng cáo chưa bằng nửa giá mới, nhưng chính mẫu đó đang bán mới với giá thấp hơn nhiều so với mức giá tham chiếu ấy.",
+    "**Bảo hành mỗi nơi một khác:** một cửa hàng chúng tôi xem bảo hành 6 tháng, một cửa hàng khác ghi \"BH 12\" mà không nêu đơn vị, còn phần lớn tin rao cá nhân không ghi gì. Hãy yêu cầu ghi rõ bằng văn bản thời hạn và bên trả phí vận chuyển.",
+    "**Sau khi giao:** nếu tủ bị đặt nằm khi vận chuyển, hãy dựng đứng ít nhất 2 giờ trước khi cắm điện, theo [LG](https://www.lg.com/us/support/help-library/can-i-move-my-lg-refrigerator-on-its-side-how-to-move-and-install-it-safely--20155255782623)."
+  ],
+  "sections": [
+    {
+      "id": "used-fridge-prices-by-size",
+      "title": "Tủ lạnh cũ ở Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn tủ lạnh cũ gia đình được rao từ {{vnd:1000000}} đến {{vnd:5000000}}, còn các mẫu side by side cỡ lớn thường đắt hơn. Bảng dưới đây đặt bảng giá của một cửa hàng cạnh từng tin rao trên Chợ Tốt, một trang rao vặt của Việt Nam."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao bán tủ lạnh cũ tại TP. Hồ Chí Minh, xem ngày 26 tháng 12 năm 2026. Nguồn: bảng giá của [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh) và trang tin rao đầu tiên trên [Chợ Tốt](https://www.chotot.com/mua-ban-tu-lanh-tp-ho-chi-minh).",
+          "headers": [
+            "Dung tích và loại",
+            "Cửa hàng, máy nén thường",
+            "Cửa hàng, inverter",
+            "Ví dụ trên Chợ Tốt"
+          ],
+          "rows": [
+            [
+              "Mini, dưới 100 lít",
+              "{{vnd:1100000-1800000}}",
+              "Không có trong bảng giá",
+              "Aqua mini: {{vnd:1250000}}"
+            ],
+            [
+              "100–200 lít",
+              "{{vnd:1400000-2400000}}",
+              "{{vnd:3300000-3800000}}",
+              "Sharp 140 L: {{vnd:1000000}}; LG 165 L: {{vnd:1550000}}; Sharp 180 L: {{vnd:2500000}}"
+            ],
+            [
+              "201–300 lít",
+              "{{vnd:2300000-3200000}}",
+              "{{vnd:3300000-4800000}}",
+              "Panasonic 234 L: {{vnd:3500000}}; LG 266 L inverter: {{vnd:3800000}}"
+            ],
+            [
+              "Hai cửa, trên 300 lít",
+              "{{vnd:3200000-4500000}}",
+              "{{vnd:5200000}}",
+              "Samsung 390 L: {{vnd:2500000}}; Samsung 305 L inverter: {{vnd:4400000}}; Toshiba 359 L inverter: {{vnd:5000000}}"
+            ],
+            [
+              "Side by side hoặc nhiều cửa",
+              "{{vnd:5900000-7900000}}",
+              "{{vnd:9500000-23000000}}",
+              "LG 668 L inverter: {{vnd:5200000}}; side by side, tiêu đề không ghi hãng: {{vnd:7500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đây là giá rao bán, không phải giá chốt. Các tin rao chỉ là ví dụ riêng lẻ trên một trang trong một ngày, nên hãy dùng để đánh giá một lời chào bán chứ đừng coi là giá trung bình."
+        },
+        {
+          "type": "h3",
+          "text": "Tủ lạnh cũ 90 lít giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Tại cửa hàng, loại 90–94 lít có giá khoảng {{vnd:1300000-1800000}}. Tháng 12 năm 2026, [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh) niêm yết tủ Toshiba 90 lít giá {{vnd:1300000}}, Beko 90 lít giá {{vnd:1400000}} và Electrolux 94 lít giá {{vnd:1800000}}. [Điện Máy Minh](https://dienmayminh.com/tu-lanh-cu) niêm yết tủ Sanyo 90 lít giá {{vnd:1500000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Tủ lạnh cũ ở Hà Nội giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Các tin rao ở Hà Nội mà chúng tôi xem có mức giá tương tự. Ngày 26 tháng 12 năm 2026, [trang Hà Nội của Chợ Tốt](https://www.chotot.com/mua-ban-tu-lanh-ha-noi) có tủ Electrolux 211 L giá {{vnd:1700000}}, LG 205 L inverter giá {{vnd:3000000}}, Electrolux 347 L giá {{vnd:3600000}} và Electrolux 636 L giá {{vnd:6500000}}."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Bỏ qua các mức giá điền cho có",
+          "text": "Một số tin rao ghi con số tự bịa như {{vnd:123456}} hoặc {{vnd:1234567}}. Tin khác lại ghi \"từ\" một mức giá thấp. Hãy hỏi giá của đúng chiếc tủ trong ảnh."
+        }
+      ]
+    },
+    {
+      "id": "used-fridge-brands",
+      "title": "Nên mua tủ lạnh cũ hãng nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy xét tuổi máy, tình trạng và bảo hành trước rồi mới đến hãng. Ở cùng dung tích, loại máy nén làm giá chênh lệch nhiều hơn so với tên hãng trên cửa tủ."
+        },
+        {
+          "type": "table",
+          "caption": "Giá tủ cũ theo hãng ở dung tích gần nhau, từ [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh), xem ngày 26 tháng 12 năm 2026. Chúng tôi xếp tủ vào loại thường khi cửa hàng không ghi là inverter.",
+          "headers": [
+            "Hãng",
+            "Máy nén thường",
+            "Inverter"
+          ],
+          "rows": [
+            [
+              "Panasonic",
+              "161 L: {{vnd:2000000}}",
+              "167 L: {{vnd:3800000}}"
+            ],
+            [
+              "Hitachi",
+              "170 L: {{vnd:2000000}}",
+              "Không có mẫu nào gần cỡ này"
+            ],
+            [
+              "Sanyo",
+              "170 L: {{vnd:2100000}}",
+              "Không có mẫu nào gần cỡ này"
+            ],
+            [
+              "Toshiba",
+              "170 L: {{vnd:2200000}}",
+              "188 L: {{vnd:3600000}}"
+            ],
+            [
+              "Sharp",
+              "165 L: {{vnd:2300000}}",
+              "Không có mẫu nào gần cỡ này"
+            ],
+            [
+              "LG",
+              "210 L: {{vnd:2300000}}",
+              "205 L: {{vnd:3300000}}"
+            ],
+            [
+              "Aqua",
+              "185 L: {{vnd:2400000}}",
+              "205 L: {{vnd:3700000}}"
+            ],
+            [
+              "Samsung",
+              "Không có mẫu nào gần cỡ này",
+              "211 L: {{vnd:3500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các mẫu thường của bảy hãng đều nằm trong khoảng {{vnd:2000000-2400000}}, còn các mẫu inverter có giá {{vnd:3300000-3800000}}. Chúng tôi không tìm thấy số liệu độc lập nào về độ bền của tủ lạnh cũ theo hãng tại Việt Nam, nên nếu người bán đưa ra con số, hãy hỏi nguồn. Cũng nên hỏi gần nhà bạn có ai sửa hãng đó."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying",
+      "title": "Cần kiểm tra gì ở tủ lạnh cũ trước khi trả tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy xem tủ khi đang chạy, rồi kiểm tra độ lạnh, máy nén, gioăng cửa, mùi và các nhãn. Đề nghị người bán bật tủ vài giờ trước khi bạn đến, vì một chiếc tủ vừa cắm điện chẳng chứng minh được gì nhiều."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đo độ lạnh",
+              "text": "Mang theo nhiệt kế tủ lạnh. [Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ](https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety) khuyến nghị ngăn mát ở mức 40°F (khoảng 4°C) trở xuống và ngăn đá ở mức 0°F (khoảng -18°C). Cơ quan này lưu ý rằng ít có bộ điều khiển gắn sẵn nào hiển thị nhiệt độ thực tế."
+            },
+            {
+              "title": "Nghe tiếng máy nén",
+              "text": "Tiếng ù nhẹ, tiếng xì và tiếng ọc ọc nhìn chung là bình thường, theo [Samsung](https://www.samsung.com/us/support/troubleshooting/TSG10007113/). Hãy cẩn thận với tiếng ồn rất to hoặc kéo dài liên tục. Nán lại đủ lâu để nghe máy nén ngắt rồi chạy lại."
+            },
+            {
+              "title": "Thử gioăng cửa bằng tờ giấy",
+              "text": "Kẹp một tờ giấy vào cửa tủ, đóng lại rồi kéo. Nếu cửa lỏng và tờ giấy tuột ra, gioăng có thể đã hỏng, theo [Điện máy XANH](https://www.dienmayxanh.com/kinh-nghiem-hay/kinh-nghiem-chon-mua-tu-lanh-cu-723326). Làm lại ở mọi cạnh của cả hai cửa."
+            },
+            {
+              "title": "Ngửi mùi, rồi nhìn xuống dưới",
+              "text": "Mở cả hai ngăn và ngửi trước khi người bán kịp để tủ thoáng khí. Kiểm tra cả khay hứng nước: khay bị rò có thể gây mùi hôi."
+            },
+            {
+              "title": "Đọc nhãn năng lượng",
+              "text": "Nhãn ghi mã sản phẩm, dung tích, số sao và điện năng tiêu thụ tính bằng kWh mỗi năm, theo [Điện máy XANH](https://www.dienmayxanh.com/kinh-nghiem-hay/nhan-nang-luong-tren-tu-lanh-706574). Kiểm tra xem mã có khớp với tin rao không."
+            },
+            {
+              "title": "Đọc tem thông số",
+              "text": "Tìm điện áp và ngày sản xuất nếu có. Điều này quan trọng nhất với tủ được rao là hàng nội địa Nhật: hãy hỏi tủ có cần biến áp không."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tủ lạnh cũ bao nhiêu tuổi là quá cũ?"
+        },
+        {
+          "type": "p",
+          "text": "Nên tránh tủ trên 10 năm tuổi, theo [lời khuyên chọn mua của Điện máy XANH](https://www.dienmayxanh.com/kinh-nghiem-hay/kinh-nghiem-chon-mua-tu-lanh-cu-723326), cập nhật tháng 9 năm 2024. Nếu không ai chứng minh được tuổi máy, hãy trả giá như với một chiếc tủ đời cũ."
+        }
+      ]
+    },
+    {
+      "id": "electricity-cost",
+      "title": "Tủ lạnh cũ tốn bao nhiêu điện mỗi tháng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lấy số kWh mỗi năm trên nhãn chia cho 12, rồi nhân với giá điện bạn trả. Một nhãn đời cũ ghi 597 kWh mỗi năm tương đương khoảng 50 kWh mỗi tháng."
+        },
+        {
+          "type": "table",
+          "caption": "Chúng tôi tính theo giá {{vnd:2894}} mỗi kWh chưa gồm VAT, bậc 201–400 kWh áp dụng từ ngày 1 tháng 11 năm 2026, theo [EVN Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054).",
+          "headers": [
+            "Tủ lạnh",
+            "Nhãn",
+            "Mỗi tháng",
+            "Tiền điện mỗi tháng chưa gồm VAT"
+          ],
+          "rows": [
+            [
+              "Ví dụ một nhãn đời cũ (tiêu chuẩn 2013)",
+              "[597 kWh mỗi năm](https://www.dienmayxanh.com/kinh-nghiem-hay/nhan-nang-luong-tren-tu-lanh-706574)",
+              "Khoảng 50 kWh",
+              "Khoảng {{vnd:144000}}"
+            ],
+            [
+              "Samsung 208 L inverter, bán mới",
+              "[338 kWh mỗi năm](https://www.dienmayxanh.com/tu-lanh/samsung-rt20har8dbu-sv)",
+              "Khoảng 28 kWh",
+              "Khoảng {{vnd:82000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Số trên nhãn là giá trị công bố, và hai nhãn có thể dùng hai phiên bản thử nghiệm khác nhau. Gioăng mòn hoặc bếp nóng sẽ làm hóa đơn thực tế tăng thêm. Nếu bạn thuê nhà, hãy xem mình trả theo bậc giá chính thức hay theo giá chủ nhà đặt ra: xem [giá điện cho người thuê nhà](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue)."
+        }
+      ]
+    },
+    {
+      "id": "shop-or-private-seller",
+      "title": "Nên mua tủ lạnh cũ ở cửa hàng hay của cá nhân?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy mua ở cửa hàng nếu bạn cần giao hàng và bảo hành. Hãy mua của cá nhân nếu bạn có thể chạy thử tủ, tự chở về và chấp nhận rủi ro để được giá thấp hơn."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi mua tủ lạnh cũ, theo trang của từng bên bán, xem ngày 26 tháng 12 năm 2026. eno.vn là đơn vị xuất bản bài hướng dẫn này.",
+          "headers": [
+            "Nơi mua",
+            "Giá ghi nhận",
+            "Phù hợp nhất với",
+            "Điều cần lưu ý"
+          ],
+          "rows": [
+            [
+              "[Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh), cửa hàng điện máy cũ",
+              "{{vnd:1100000-23000000}}",
+              "Bảo hành tại nhà 6 tháng, đã gồm giao hàng và lắp đặt trong TP. Hồ Chí Minh",
+              "Hỏi về việc khiêng cầu thang bộ, khu vực ngoài thành phố và những lỗi được bảo hành"
+            ],
+            [
+              "[Điện Máy Minh](https://dienmayminh.com/tu-lanh-cu), cửa hàng điện máy cũ",
+              "{{vnd:1400000-3900000}} ở trang đầu tiên",
+              "Tủ nhỏ; tin niêm yết ghi \"BH 12\" (BH là viết tắt của bảo hành) mà không có đơn vị",
+              "Hỏi cửa hàng \"BH 12\" bao gồm những gì và trong bao lâu. Hỏi cả việc giao hàng; chúng tôi không thấy điều kiện nào trong tin niêm yết"
+            ],
+            [
+              "[Điện máy XANH](https://www.dienmayxanh.com/may-doi-tra/tu-lanh), hàng đổi trả và trưng bày",
+              "{{vnd:6990000-35090000}} trong bảng giá tháng 11 năm 2026",
+              "Các mẫu lớn hơn từ một chuỗi toàn quốc",
+              "Bảng giá không có mẫu nhỏ, nhưng khoảng giá chung của trang bắt đầu từ {{vnd:3690000}}; máy có thể đã qua sửa chữa"
+            ],
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-tu-lanh-tp-ho-chi-minh), rao vặt",
+              "{{vnd:450000-8400000}} cho tủ lạnh ở trang đầu tiên; lần xem sau trong cùng ngày là {{vnd:800000-8499000}}",
+              "Nhiều lựa chọn, từ tủ nhỏ đời cũ đến side by side",
+              "Điều kiện tùy từng người bán"
+            ],
+            [
+              "[eno.vn](/c/furniture-appliances), rao vặt (trang của chúng tôi)",
+              "Do từng người bán đặt",
+              "Nhắn tin với người bán, nội dung chat được dịch hai chiều",
+              "Người mua và người bán tự thỏa thuận việc thanh toán và giao hàng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các nhóm Facebook cũng là một kênh phổ biến, nhưng chúng tôi không có giá đã kiểm chứng từ đó. Dù tìm thấy tủ ở đâu, đừng gửi tiền cọc trước khi xem tận mắt. Bài hướng dẫn [kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien) trình bày các bước còn lại."
+        },
+        {
+          "type": "h3",
+          "text": "Luật bảo vệ bạn đến đâu?"
+        },
+        {
+          "type": "p",
+          "text": "Luật bảo vệ quyền lợi người tiêu dùng của Việt Nam, [Luật 19/2023/QH15](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html), áp dụng cho doanh nghiệp và cá nhân kinh doanh thường xuyên, kể cả người không đăng ký kinh doanh. Theo Điều 9, những cá nhân này phải đổi hàng hoặc hoàn tiền khi hàng không đúng như họ đã nói với bạn. Định nghĩa này dựa trên việc kinh doanh thường xuyên, nên đừng trông cậy vào luật khi một hộ gia đình bán chiếc tủ cũ duy nhất của họ."
+        }
+      ]
+    },
+    {
+      "id": "delivery-and-warranty",
+      "title": "Nên yêu cầu giao hàng và bảo hành thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy yêu cầu cửa hàng bảo hành bằng văn bản ít nhất 6 tháng, đúng thời hạn [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh) công bố, và báo giá giao hàng tính đến tận tầng nhà bạn. Trên [Chợ Tốt](https://www.chotot.com/mua-ban-tu-lanh-tp-ho-chi-minh) vào tháng 12 năm 2026, một vài tin rao cho đổi trong 30 ngày, bảo hành 6 tháng hoặc 1 năm, nhưng phần lớn tiêu đề không ghi bảo hành."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ai trả tiền sửa:** khi hàng còn bảo hành, Điều 30 của [luật bảo vệ quyền lợi người tiêu dùng](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html) buộc bên kinh doanh trả chi phí sửa chữa và vận chuyển cả hai chiều.",
+            "**Bảo hành những gì:** yêu cầu ghi rõ máy nén, rò rỉ gas lạnh và bo mạch trên biên nhận, kèm mã máy và ngày mua.",
+            "**Đổi sớm:** [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh) cho biết sẽ đổi tủ nếu bạn không hài lòng về chất lượng trong tháng đầu tiên.",
+            "**Hàng đổi trả tại chuỗi:** với lỗi của nhà sản xuất, [Điện máy XANH](https://www.dienmayxanh.com/bao-hanh-doi-tra?id=1147) hoàn tiền toàn bộ trong 7 ngày, thu 10% giá trị hóa đơn từ ngày 8 đến ngày 30, và sau đó không nhận trả hàng."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Cần làm gì khi tủ lạnh cũ được giao đến?"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đo trước khi tủ rời chỗ người bán",
+              "text": "So kích thước tủ với thang máy, lối cầu thang, cửa chính và chỗ đặt trong bếp."
+            },
+            {
+              "title": "Giữ tủ thẳng đứng",
+              "text": "LG khuyên giữ tủ càng thẳng đứng càng tốt. Nếu tủ từng bị đặt nằm dù chỉ một lúc, hãy chờ [ít nhất 2 giờ](https://www.lg.com/us/support/help-library/can-i-move-my-lg-refrigerator-on-its-side-how-to-move-and-install-it-safely--20155255782623) trước khi cắm điện."
+            },
+            {
+              "title": "Vệ sinh trong lúc chờ",
+              "text": "Rửa kệ, ngăn kéo, gioăng cửa và khay hứng nước, rồi lau khô."
+            },
+            {
+              "title": "Chạy thử lại khi tủ trống",
+              "text": "Cho tủ chạy với nhiệt kế đặt bên trong. Chỉ xếp thực phẩm vào khi tủ giữ được khoảng 4°C, và báo mọi lỗi cho người bán ngay trong ngày."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "used-or-new",
+      "title": "Khi nào nên mua tủ lạnh mới?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy mua mới khi số tiền chênh lệch nhỏ, như với tủ mini, hoặc khi một mẫu cao cấp đã qua sử dụng còn đắt hơn tủ mới. Mua cũ hợp lý nhất với tủ hai cửa loại thường từ cửa hàng có bảo hành."
+        },
+        {
+          "type": "table",
+          "caption": "Giá tủ cũ từ [Điện Máy Phát Đạt](https://dienmayphatdat.vn/tu-lanh). Giá tủ mới từ các trang của Điện máy XANH về [tủ mini](https://www.dienmayxanh.com/tu-lanh-mini), [tủ Samsung 208 L](https://www.dienmayxanh.com/tu-lanh/samsung-rt20har8dbu-sv) và [side by side](https://www.dienmayxanh.com/tu-lanh-side-by-side). Tất cả xem ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Loại",
+            "Cũ",
+            "Mới, dung tích tương tự",
+            "Nên mua"
+          ],
+          "rows": [
+            [
+              "Mini",
+              "Aqua 93 L: {{vnd:1700000}}",
+              "Funiki 90 L: {{vnd:2690000}}; Aqua 90 L: {{vnd:3130000}}",
+              "Mới, nếu bạn sẽ dùng nhiều năm"
+            ],
+            [
+              "Hai cửa, loại thường",
+              "LG 210 L: {{vnd:2300000}}",
+              "Samsung 208 L inverter: {{vnd:5990000}}",
+              "Cũ, có bảo hành"
+            ],
+            [
+              "Hai cửa, inverter",
+              "LG 205 L: {{vnd:3300000}}",
+              "Samsung 208 L inverter: {{vnd:5990000}}",
+              "Cũ nếu ở ngắn hạn; mới nếu ở lâu dài"
+            ],
+            [
+              "Side by side, tầm trung",
+              "Samsung 548 L inverter: {{vnd:10900000}}",
+              "Samsung 583 L inverter: {{vnd:13990000}}",
+              "Mới, vì có bảo hành"
+            ],
+            [
+              "Side by side, cao cấp",
+              "Hitachi 625 L inverter: {{vnd:23000000}}",
+              "Xiaomi 635 L inverter: {{vnd:13890000}}",
+              "Mới, trừ khi bạn muốn đúng mẫu đó"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tủ Samsung 208 lít mới được nhà sản xuất bảo hành 2 năm và bảo hành máy nén 10 năm, theo [Điện máy XANH](https://www.dienmayxanh.com/tu-lanh/samsung-rt20har8dbu-sv), tính đến tháng 12 năm 2026. Giá hôm đó là giá khuyến mãi và chưa gồm phí giao hàng."
+        },
+        {
+          "type": "h3",
+          "text": "Tủ lạnh inverter mới có tự hoàn vốn không?"
+        },
+        {
+          "type": "p",
+          "text": "Không nhanh. Trong ví dụ hai nhãn ở trên, tủ mới tiết kiệm 259 kWh mỗi năm, tức khoảng {{vnd:750000}} chưa gồm VAT. Chênh lệch giữa tủ LG thường 210 lít cũ và tủ Samsung mới là {{vnd:3690000}}, nên với mức tiết kiệm đó, chỉ riêng tiền điện phải mất khoảng 5 năm mới bù được. Đây chỉ là minh họa: chúng tôi không biết mức tiêu thụ của tủ LG cũ. Lý do thuyết phục hơn để mua mới là có bảo hành và biết rõ tuổi máy."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Mức giảm có thể được tính từ giá cũ",
+          "text": "Một chiếc Samsung đổi trả 406 lít (RT42CG6584B1SV) có giá {{vnd:7600000}} so với giá mới {{vnd:16190000}} trong [bảng giá hàng cũ của Điện máy XANH](https://www.dienmayxanh.com/may-doi-tra/tu-lanh), ghi ngày 17 tháng 11 năm 2026. Cũng mẫu đó được bán mới với giá {{vnd:10690000}} trên [trang tủ lạnh mới của chuỗi](https://www.dienmayxanh.com/tu-lanh-side-by-side) ngày 26 tháng 12 năm 2026. Như vậy mức tiết kiệm giảm từ 53% xuống khoảng 29%. Hãy tìm theo mã máy và so với giá mới hôm nay."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Tủ đông và tủ mát trưng bày của cửa hàng:** chúng xuất hiện trong cùng danh sách rao bán nhưng có cách định giá khác.",
+            "**Giá ở Đà Nẵng và các thành phố khác:** chúng tôi chỉ xem tin rao ở TP. Hồ Chí Minh và Hà Nội.",
+            "**Chi phí sửa chữa:** chúng tôi không có bảng giá đã kiểm chứng. Hãy hỏi thợ báo giá trước khi mua tủ bị lỗi.",
+            "**Các đồ khác trong nhà:** xem [sắm nội thất cho nhà ở Việt Nam](/furnishing-a-home-in-vietnam) và [nội thất cũ tại TP. Hồ Chí Minh](/secondhand-furniture-ho-chi-minh-city).",
+            "**Bán tủ lạnh cũ của bạn:** xem [nơi bán đồ cũ tại Việt Nam](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tủ lạnh trưng bày hoặc đổi trả có giống tủ lạnh cũ không?",
+      "a": "Không hẳn. Tủ trưng bày là tủ đã đặt tại cửa hàng, còn tủ đổi trả là tủ đã bán rồi được mang trả lại. Điện máy XANH cho biết hàng cũ của họ có thể có dấu hiệu hao mòn hoặc trầy xước, có thể đã qua sửa chữa và có thể thiếu hộp, giấy tờ hoặc một số phụ kiện. Hãy hỏi tủ thuộc loại nào, đã sửa chữa chưa và bảo hành của nhà sản xuất còn bao lâu."
+    },
+    {
+      "q": "Có đáng trả thêm tiền cho tủ lạnh inverter cũ không?",
+      "a": "Có thể đáng, nếu tủ chạy quanh năm và có bảo hành. Hãy so số kWh mỗi năm trên hai nhãn năng lượng, đừng chỉ nhìn chữ \"inverter\" trên cửa tủ. Hỏi xem bảo hành có ghi rõ máy nén và bo mạch không, và yêu cầu ghi điều đó bằng văn bản. Nếu chỉ ở vài tháng, một chiếc tủ loại thường còn tốt thường có tổng chi phí thấp hơn."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Used fridges in Ho Chi Minh City: price list by capacity",
+      "publisher": "Điện Máy Phát Đạt",
+      "url": "https://dienmayphatdat.vn/tu-lanh"
+    },
+    {
+      "title": "Household electricity tariff under Decision 2892/QĐ-BCT",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Law on Protection of Consumers' Rights, No. 19/2023/QH15",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html"
+    },
+    {
+      "title": "Used and returned fridges",
+      "publisher": "Điện máy XANH",
+      "url": "https://www.dienmayxanh.com/may-doi-tra/tu-lanh"
+    },
+    {
+      "title": "Warranty and returns policy",
+      "publisher": "Điện máy XANH",
+      "url": "https://www.dienmayxanh.com/bao-hanh-doi-tra?id=1147"
+    },
+    {
+      "title": "Used fridges in Ho Chi Minh City",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-tu-lanh-tp-ho-chi-minh"
+    },
+    {
+      "title": "Used fridges in Hanoi",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-tu-lanh-ha-noi"
+    },
+    {
+      "title": "Used fridges",
+      "publisher": "Điện Máy Minh",
+      "url": "https://dienmayminh.com/tu-lanh-cu"
+    },
+    {
+      "title": "New mini fridges",
+      "publisher": "Điện máy XANH",
+      "url": "https://www.dienmayxanh.com/tu-lanh-mini"
+    },
+    {
+      "title": "New side-by-side fridges",
+      "publisher": "Điện máy XANH",
+      "url": "https://www.dienmayxanh.com/tu-lanh-side-by-side"
+    },
+    {
+      "title": "Samsung Inverter 208-litre fridge RT20HAR8DBU/SV",
+      "publisher": "Điện máy XANH",
+      "url": "https://www.dienmayxanh.com/tu-lanh/samsung-rt20har8dbu-sv"
+    },
+    {
+      "title": "The energy label on a fridge",
+      "publisher": "Điện máy XANH",
+      "url": "https://www.dienmayxanh.com/kinh-nghiem-hay/nhan-nang-luong-tren-tu-lanh-706574"
+    },
+    {
+      "title": "Advice on choosing a used fridge",
+      "publisher": "Điện máy XANH",
+      "url": "https://www.dienmayxanh.com/kinh-nghiem-hay/kinh-nghiem-chon-mua-tu-lanh-cu-723326"
+    },
+    {
+      "title": "Refrigerator Thermometers: Cold Facts about Food Safety",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety"
+    },
+    {
+      "title": "Can I move my LG refrigerator on its side? How to move and install it safely",
+      "publisher": "LG",
+      "url": "https://www.lg.com/us/support/help-library/can-i-move-my-lg-refrigerator-on-its-side-how-to-move-and-install-it-safely--20155255782623"
+    },
+    {
+      "title": "Understanding the different noises coming from your Samsung refrigerator",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/us/support/troubleshooting/TSG10007113/"
+    }
+  ],
+  "related": [
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "8a688cf01c0f688c712e14652764778b707b2ddcf1cef946b7e67fd249e110d4",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba chiếc tủ lạnh khác cỡ đứng cạnh các thẻ giá trống và một chiếc cân thăng bằng trong căn bếp màu sắc dịu nhẹ.",
+      "caption": "So sánh dung tích, tình trạng và giá trị khi chọn tủ lạnh cũ."
+    },
+    "figures": [
+      {
+        "id": "43d7c0fe973b1c127800e1057bdb311f180f97ecad40e6013618543477246d18",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying",
+        "alt": "Một chiếc tủ lạnh mở cửa, xung quanh là hình phóng to gioăng cửa, kệ, ngăn kéo và máy nén phía sau.",
+        "caption": "Các bộ phận cần kiểm tra trước khi trả tiền mua tủ lạnh cũ."
+      }
+    ]
+  }
+}

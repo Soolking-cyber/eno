@@ -1,0 +1,693 @@
+{
+  "slug": "average-salary-in-vietnam",
+  "title": "Average Salary in Vietnam (2026): by City and Job",
+  "description": "Official average pay in Vietnam for Q3 2026, by sector, city and job, with foreign pay kept apart, then set against Ho Chi Minh City rent, food and power.",
+  "h1": "Average salary in Vietnam: by city, by job, and what it covers in Ho Chi Minh City",
+  "eyebrow": "Pay and living costs",
+  "intro": "The average salary in Vietnam in the third quarter of 2026 was 9.9% higher than a year earlier, according to the National Statistics Office; the monthly đồng figure opens the first section below. In Ho Chi Minh City, the median studio rent on the eno.vn Rent Index on 26 December 2026 equalled about 49% of that national average, and the median one-bedroom rent was more than all of it.",
+  "keyPoints": [
+    "Workers in Vietnam averaged {{vnd:9200000}} a month in the third quarter of 2026, according to the [National Statistics Office](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/).",
+    "People in waged jobs averaged more: {{vnd:10100000}} a month over the first nine months of 2026, and {{vnd:11200000}} in urban areas, according to the [same release](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/).",
+    "Hanoi and Ho Chi Minh City lead the 2025 income ranking, but that ranking divides household income by every resident, children included. It is not a salary.",
+    "A basic month alone in a median Ho Chi Minh City studio comes to about {{vnd:8400000}} on our sums, using the [eno.vn Rent Index](/hcmc-rent-index) of 26 December 2026.",
+    "We found no official average for foreign workers. The ranges published online are estimates, mostly drawn from job adverts."
+  ],
+  "sections": [
+    {
+      "id": "how-much-is-the-salary-in-vietnam",
+      "title": "How much is the salary in Vietnam in 2026?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The average worker in Vietnam earned {{vnd:9200000}} a month in the third quarter of 2026, according to the [National Statistics Office](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/), the government body that publishes labour figures each quarter. That was {{vnd:823800}} more than a year earlier."
+        },
+        {
+          "type": "p",
+          "text": "This headline covers all workers, including farmers and the self-employed. If you are comparing a job offer, the figure for waged employees is the closer match."
+        },
+        {
+          "type": "table",
+          "caption": "Average monthly income in Vietnam, 2026. Source: National Statistics Office, October 2026",
+          "headers": [
+            "Who is counted",
+            "Average a month",
+            "Period",
+            "Source"
+          ],
+          "rows": [
+            [
+              "All workers",
+              "{{vnd:9200000}}",
+              "Third quarter",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "All workers",
+              "{{vnd:9100000}}",
+              "First nine months",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "All workers, urban areas",
+              "{{vnd:10700000}}",
+              "First nine months",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "All workers, rural areas",
+              "{{vnd:8000000}}",
+              "First nine months",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Men, all workers",
+              "{{vnd:10200000}}",
+              "First nine months",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Women, all workers",
+              "{{vnd:7800000}}",
+              "First nine months",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Waged employees",
+              "{{vnd:10100000}}",
+              "First nine months",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Waged employees, urban areas",
+              "{{vnd:11200000}}",
+              "First nine months",
+              "[NSO, Q3 2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Is the average the same as the median or the minimum wage?"
+        },
+        {
+          "type": "p",
+          "text": "No, they are three different numbers. An average is pulled up by a few very high salaries. A median is the middle worker's pay, and the releases we read do not give one, so treat any \"median salary\" you see online with care."
+        },
+        {
+          "type": "p",
+          "text": "The minimum wage is a legal floor set by region. In Region I, which includes much of Ho Chi Minh City, it is about {{vnd:5310000}} a month, as [Việc Làm Tốt](https://www.vieclamtot.com/kinh-nghiem/luong-nhan-vien-phuc-vu-co-du-song.html) reported in April 2026. It rises to {{vnd:5700000}} on 1 January 2027, according to [Tuổi Trẻ](https://tuoitre.vn/nguoi-lao-dong-nhung-khu-vuc-nao-tai-tphcm-co-luong-tang-2-lan-trong-nam-2027-100261110144510141.htm), under [Decree 399/2026/ND-CP](https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tu-1-1-2027-muc-luong-toi-thieu-thang-tang-them-tu-310-000-390-000-dong)."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Why the average feels low",
+          "text": "Informal work made up 61.5% of employment in the first nine months of 2026, according to the [National Statistics Office](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/). An office job in a big city is not the typical job behind the headline."
+        }
+      ]
+    },
+    {
+      "id": "average-salary-by-city",
+      "title": "What is the average salary by city and region?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hanoi ranks first and Ho Chi Minh City second for income, but we found no official 2026 average salary that compares cities on the same basis. The ranking usually quoted is income per resident, which includes children and retired people, so it runs below what a worker earns."
+        },
+        {
+          "type": "table",
+          "caption": "Average monthly income per resident in 2025 (not a salary). Source: National Statistics Office household survey, reported by Dân trí, July 2026",
+          "headers": [
+            "Place",
+            "Income per resident a month",
+            "Source"
+          ],
+          "rows": [
+            [
+              "Hanoi",
+              "{{vnd:8374000}}",
+              "[Dân trí, July 2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Ho Chi Minh City",
+              "{{vnd:8064000}}",
+              "[Dân trí, July 2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Dong Nai",
+              "{{vnd:7174000}}",
+              "[Dân trí, July 2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Hai Phong",
+              "{{vnd:7139000}}",
+              "[Dân trí, July 2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Quang Ninh",
+              "{{vnd:6917000}}",
+              "[Dân trí, July 2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Whole country",
+              "{{vnd:6000000}}",
+              "[Dân trí, July 2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What do workers earn in Ho Chi Minh City?"
+        },
+        {
+          "type": "p",
+          "text": "Workers in Ho Chi Minh City averaged {{vnd:12390000}} a month in the first half of 2026, according to the city's Labour Federation, quoted by [Tiền Phong](https://tienphong.vn/chi-phi-cua-nguoi-lao-dong-tai-tphcm-cao-gap-ruoi-muc-thu-nhap-post1877232.tpo) in September 2026. The report does not explain how the figure was collected, so do not set it directly against the national statistics."
+        },
+        {
+          "type": "p",
+          "text": "For the wider Southeast region, which includes the city, the average was {{vnd:10090000}} a month per worker in 2025. That was the highest of the six regions, according to a [finance journal citing the statistics office](https://nghiencuu.tapchikinhtetaichinh.vn/phat-trien-nguon-nhan-luc-chat-luong-cao-vung-dong-nam-bo-trong-ky-nguyen-moi-167495.html)."
+        },
+        {
+          "type": "h3",
+          "text": "What do workers earn in Da Nang?"
+        },
+        {
+          "type": "p",
+          "text": "In Da Nang, a survey of 240 companies put 2026 average monthly income at {{vnd:12700000}} in private firms and {{vnd:10079000}} in foreign-invested ones, according to [Nhân Dân](https://nhandan.vn/muc-thuong-tet-2027-tai-da-nang-cao-nhat-gan-16-ty-dong-doanh-nghiep-fdi-dan-dau-post1007524.html) in December 2026. It covers registered companies only, so it leaves out informal work."
+        }
+      ]
+    },
+    {
+      "id": "average-salary-by-job",
+      "title": "What is the average salary by sector and type of job?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Services pay the most and farming the least: about {{vnd:10900000}} against {{vnd:5400000}} a month in the third quarter of 2026, according to the [National Statistics Office](https://www.nso.gov.vn/tin-tuc-khac/2026/10/nhung-tin-hieu-tich-cuc-cua-thi-truong-lao-dong-trong-9-thang-nam-2026/). Who owns the company also matters."
+        },
+        {
+          "type": "table",
+          "caption": "Average monthly pay by sector (income of all workers, third quarter 2026) and by company type (wages, 2026 estimate). The two sets are measured differently",
+          "headers": [
+            "Group",
+            "Average a month",
+            "Source"
+          ],
+          "rows": [
+            [
+              "Services",
+              "{{vnd:10900000}}",
+              "[National Statistics Office](https://www.nso.gov.vn/tin-tuc-khac/2026/10/nhung-tin-hieu-tich-cuc-cua-thi-truong-lao-dong-trong-9-thang-nam-2026/)"
+            ],
+            [
+              "Industry and construction",
+              "{{vnd:9900000}}",
+              "National Statistics Office"
+            ],
+            [
+              "Farming, forestry and fishing",
+              "{{vnd:5400000}}",
+              "National Statistics Office"
+            ],
+            [
+              "Wholly state-owned companies",
+              "{{vnd:14330000}}",
+              "[Government policy portal](https://xaydungchinhsach.chinhphu.vn/thong-tin-ve-tien-thuong-tet-nam-2027-119261202165520876.htm)"
+            ],
+            [
+              "Foreign-invested companies",
+              "{{vnd:11390000}}",
+              "Government policy portal"
+            ],
+            [
+              "Private Vietnamese companies",
+              "{{vnd:9750000}}",
+              "Government policy portal"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The company figures are preliminary. They come from 63,705 enterprises that had reported by 1 December 2026, and the portal notes that many others had not."
+        },
+        {
+          "type": "h3",
+          "text": "What do job adverts offer?"
+        },
+        {
+          "type": "p",
+          "text": "Adverts offer more than the official averages. They show what employers say they will pay for posts they need to fill, not what people already in work receive."
+        },
+        {
+          "type": "table",
+          "caption": "Average advertised monthly pay, from adverts on CV Work, read 26 December 2026. This table is national; CV Work also publishes [advertised pay by province](https://cvwork.vn/viec-lam/luong-tinh)",
+          "headers": [
+            "Job",
+            "Average advertised",
+            "Adverts counted",
+            "Source"
+          ],
+          "rows": [
+            [
+              "Manager",
+              "{{vnd:25000000}}",
+              "2,099",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Software developer",
+              "{{vnd:18000000}}",
+              "574",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Sales",
+              "{{vnd:16000000}}",
+              "1,451",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Accountant",
+              "{{vnd:15000000}}",
+              "700",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Marketing",
+              "{{vnd:15000000}}",
+              "464",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Factory worker",
+              "{{vnd:14000000}}",
+              "128",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Human resources",
+              "{{vnd:13000000}}",
+              "550",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Driver",
+              "{{vnd:12500000}}",
+              "55",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Receptionist",
+              "{{vnd:12000000}}",
+              "30",
+              "[CV Work](https://cvwork.vn/luong)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How much do waiters get paid in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "Waiters' total income, counting tips, service charge and allowances, is about {{vnd:6000000-8000000}} a month in budget restaurants. It is {{vnd:9000000-13000000}} in big chains or upscale places in cities such as Hanoi and Ho Chi Minh City. Those totals come from adverts on [Việc Làm Tốt](https://www.vieclamtot.com/kinh-nghiem/luong-nhan-vien-phuc-vu-co-du-song.html), as of April 2026."
+        }
+      ]
+    },
+    {
+      "id": "foreign-worker-salary",
+      "title": "How much do foreigners earn in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We found no official average for foreign workers, so any single \"average expat salary\" is an estimate. Published ranges sit far above local averages because they mostly describe managers, engineers and other specialists."
+        },
+        {
+          "type": "table",
+          "caption": "Indicative monthly pay for foreign hires, 2026. Source: Vietnam Launchpad, which bases its ranges on job postings and industry surveys and gives no sample size",
+          "headers": [
+            "Role",
+            "Estimated range a month",
+            "Source"
+          ],
+          "rows": [
+            [
+              "Software engineer",
+              "US$2,500–6,000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Operations manager",
+              "US$2,500–6,000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Marketing manager",
+              "US$2,000–5,000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Accountant or finance manager",
+              "US$2,000–5,500",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Hotel manager",
+              "US$2,000–6,000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Graphic or UX designer",
+              "US$1,200–3,500",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Use these as a starting point for negotiation, not as proof of a going rate. Ask whether an offer is before or after tax and insurance, and whether housing is included."
+        },
+        {
+          "type": "p",
+          "text": "Teaching has its own pay scales: see [English teacher salary in Vietnam](/teach-in-vietnam/english-teacher-salary-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "what-an-average-salary-covers-in-ho-chi-minh-city",
+      "title": "What does an average salary cover in Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The national average covers a frugal month alone in a studio, with little left over. It does not cover a median one-bedroom flat: on 26 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put that at {{vnd:9500000}} a month, more than the whole average."
+        },
+        {
+          "type": "table",
+          "caption": "A basic month for one person in Ho Chi Minh City. Totals are eno.vn's own sums from the sources linked",
+          "headers": [
+            "Cost",
+            "A month",
+            "How we got it"
+          ],
+          "rows": [
+            [
+              "Rent, median studio",
+              "{{vnd:4500000}}",
+              "[eno.vn Rent Index](/hcmc-rent-index), asking rents, 26 December 2026"
+            ],
+            [
+              "Food, 60 simple meals out",
+              "{{vnd:3000000}}",
+              "{{vnd:50000}} a meal, [Numbeo](https://www.numbeo.com/cost-of-living/in/Ho-Chi-Minh-City), 24 December 2026"
+            ],
+            [
+              "Electricity, 150 kWh",
+              "{{vnd:600000}}",
+              "{{vnd:4000}} per kWh, a rate many landlords charged in May 2026, according to [Tuổi Trẻ](https://tuoitre.vn/chu-tro-thu-tien-dien-sai-se-bi-phat-nang-nguoi-thue-va-chu-nha-deu-co-noi-niem-rieng-20260503075052179.htm). Charging above the official bill can be fined under Decree 133/2026, in force since 25 May 2026, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html)"
+            ],
+            [
+              "Transport, metro monthly pass",
+              "{{vnd:300000}}",
+              "Line 1 fare set in November 2024, [Tuổi Trẻ](https://tuoitre.vn/tp-hcm-chinh-thuc-chot-gia-ve-di-tau-dien-metro-so-1-20241121100826513.htm)"
+            ],
+            [
+              "**Total**",
+              "**{{vnd:8400000}}**",
+              "Leaves out breakfast, water, phone, internet, a motorbike, health costs and savings"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Against the national average of {{vnd:9200000}}, that leaves {{vnd:800000}}. Against the Labour Federation's city figure of {{vnd:12390000}}, it leaves {{vnd:3990000}}. If your offer is quoted before deductions, take off insurance and tax first."
+        },
+        {
+          "type": "h3",
+          "text": "How much of the salary goes on rent in each district?"
+        },
+        {
+          "type": "p",
+          "text": "Rent takes from a third of the national average to well over all of it, depending on the area and the type of home. District names here are the old ones people still use; official addresses have used new ward names since July 2025."
+        },
+        {
+          "type": "table",
+          "caption": "Median asking rent on the eno.vn Rent Index, 26 December 2026, as a share of two average incomes",
+          "headers": [
+            "Home",
+            "Rent a month",
+            "Share of national average",
+            "Share of city worker average"
+          ],
+          "rows": [
+            [
+              "Studio, Hoc Mon",
+              "{{vnd:3000000}}",
+              "33%",
+              "24%"
+            ],
+            [
+              "Studio, Go Vap",
+              "{{vnd:4200000}}",
+              "46%",
+              "34%"
+            ],
+            [
+              "Studio, whole city",
+              "{{vnd:4500000}}",
+              "49%",
+              "36%"
+            ],
+            [
+              "Studio, District 1",
+              "{{vnd:5500000}}",
+              "60%",
+              "44%"
+            ],
+            [
+              "One-bedroom, Go Vap",
+              "{{vnd:5800000}}",
+              "63%",
+              "47%"
+            ],
+            [
+              "One-bedroom, whole city",
+              "{{vnd:9500000}}",
+              "103%",
+              "77%"
+            ],
+            [
+              "One-bedroom, District 1",
+              "{{vnd:23000000}}",
+              "250%",
+              "186%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are asking rents for homes listed on eno.vn, not signed leases. The index page says one partner supplied most of the listings in December 2026, chiefly studios and one-bedroom flats, so read those two medians, and every district studio figure, as a guide. For more areas, see [apartment rent by district](/guides/how-much-is-rent-for-an-apartment-in-ho-chi-minh-city-by-district-right-now)."
+        },
+        {
+          "type": "h3",
+          "text": "Can you cut the electricity and transport bills?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. The same 150 kWh costs about {{vnd:304550}} before VAT at the state tariff in force since 1 November 2026, published by [EVN's southern power company](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054). That is roughly half the landlord rate in our budget, so ask who bills you before you sign. Under Decree 133/2026/ND-CP, a landlord who collects more than the official bill risks a fine of {{vnd:20000000-30000000}}, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html), and must repay the excess, as [Tuổi Trẻ](https://tuoitre.vn/chu-tro-thu-tien-dien-sai-se-bi-phat-nang-nguoi-thue-va-chu-nha-deu-co-noi-niem-rieng-20260503075052179.htm) reported in May 2026. Our guide to [electricity tiers for renters](/guides/electricity-tiers-rented-home-vietnam) shows how to check."
+        },
+        {
+          "type": "p",
+          "text": "City buses can bring transport close to zero. On 9 December 2026 the People's Council approved full fare support for all of 2027 on bus routes that run entirely within the city, according to [Báo Xây dựng](https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm)."
+        }
+      ]
+    },
+    {
+      "id": "what-is-a-good-salary-in-vietnam",
+      "title": "What is a good or middle class salary in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For one person living alone in Ho Chi Minh City, about {{vnd:13400000}} a month is what our basic budget costs with a median one-bedroom flat in place of the studio, using the 26 December 2026 rent. Pay above that starts to leave room for savings, a motorbike or family."
+        },
+        {
+          "type": "p",
+          "text": "The city's Labour Federation sets the bar higher. It put the cost of a minimum urban living standard at about {{vnd:18000000}} a month, [Tiền Phong](https://tienphong.vn/chi-phi-cua-nguoi-lao-dong-tai-tphcm-cao-gap-ruoi-muc-thu-nhap-post1877232.tpo) reported in September 2026. The report does not say whether that is for one person or a household."
+        },
+        {
+          "type": "h3",
+          "text": "What is a middle class salary in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "We found no official cut-off, and most definitions use household income, not one salary. A 2026 Q&Me survey found average household income of {{vnd:27500000}} a month in Ho Chi Minh City and {{vnd:25900000}} in Hanoi, according to [Vietnam Briefing](https://www.vietnam-briefing.com/news/understanding-vietnams-middle-class-size-spending-patterns-and-opportunities-for-businesses.html/), updated in July 2026. A household often has two or more earners."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Take-home pay after tax and insurance.** It depends on your contract, dependants and tax status. Foreign teachers can start with [personal income tax for teachers](/teach-in-vietnam/personal-income-tax-for-teachers-in-vietnam); others should ask their employer for a net figure in writing.",
+            "**A like-for-like salary average for every city.** We did not find one for 2026. The statistics office of each city or province is the place to ask.",
+            "**Living costs in Hanoi and Da Nang.** The budget here uses Ho Chi Minh City prices. For rents elsewhere, see [housing in three cities compared](/guides/housing-in-vietnam-for-expats)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is $1000 USD a good salary in Vietnam?",
+      "a": "It is well above average for Vietnam: about 2.8 times the average worker's income for the third quarter of 2026, at Vietcombank's transfer buying rate on 25 December 2026. In Ho Chi Minh City it covers our basic one-person budget with a median one-bedroom flat. It is low beside the published estimates for foreign managers and engineers, and it would not stretch to a median one-bedroom in District 1 plus normal living costs."
+    },
+    {
+      "q": "Is 4000 USD a good salary in Vietnam?",
+      "a": "Yes. A salary of 4,000 US dollars a month is about 11 times the average worker's income for the third quarter of 2026, at Vietcombank's transfer buying rate on 25 December 2026. It falls inside the ranges Vietnam Launchpad estimates for foreign engineers and managers. If you have children, check who pays the school fees before you judge the offer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Press release on labour and employment, third quarter and nine months of 2026 (Vietnamese)",
+      "publisher": "National Statistics Office of Vietnam",
+      "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+    },
+    {
+      "title": "Positive signals in the labour market in the first nine months of 2026 (Vietnamese)",
+      "publisher": "National Statistics Office of Vietnam",
+      "url": "https://www.nso.gov.vn/tin-tuc-khac/2026/10/nhung-tin-hieu-tich-cuc-cua-thi-truong-lao-dong-trong-9-thang-nam-2026/"
+    },
+    {
+      "title": "Press release: Socio-Economic Performance in the Q3 and the nine months of 2026",
+      "publisher": "National Statistics Office of Vietnam",
+      "url": "https://www.nso.gov.vn/en/data-and-statistics/2026/11/press-release-socio-economic-performance-in-the-q3-and-the-nine-months-of-2026/"
+    },
+    {
+      "title": "Information on Tet bonuses for 2027, with 2026 average wages (Vietnamese)",
+      "publisher": "Government policy portal (xaydungchinhsach.chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/thong-tin-ve-tien-thuong-tet-nam-2027-119261202165520876.htm"
+    },
+    {
+      "title": "Minimum wage rises from 1 January 2027 (Vietnamese)",
+      "publisher": "Ho Chi Minh City People's Council",
+      "url": "https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tu-1-1-2027-muc-luong-toi-thieu-thang-tang-them-tu-310-000-390-000-dong"
+    },
+    {
+      "title": "Retail electricity tariff (Vietnamese)",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "HCMC Rent Index, snapshot of 26 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Hanoi leads the country in income per person (Vietnamese)",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm"
+    },
+    {
+      "title": "Workers' costs in Ho Chi Minh City are one and a half times their income (Vietnamese)",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/chi-phi-cua-nguoi-lao-dong-tai-tphcm-cao-gap-ruoi-muc-thu-nhap-post1877232.tpo"
+    },
+    {
+      "title": "Developing a high-quality workforce in the Southeast region (Vietnamese)",
+      "publisher": "Tạp chí Kinh tế - Tài chính",
+      "url": "https://nghiencuu.tapchikinhtetaichinh.vn/phat-trien-nguon-nhan-luc-chat-luong-cao-vung-dong-nam-bo-trong-ky-nguyen-moi-167495.html"
+    },
+    {
+      "title": "Tet 2027 bonuses and 2026 income in Da Nang (Vietnamese)",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/muc-thuong-tet-2027-tai-da-nang-cao-nhat-gan-16-ty-dong-doanh-nghiep-fdi-dan-dau-post1007524.html"
+    },
+    {
+      "title": "Which areas of Ho Chi Minh City get two wage rises in 2027 (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/nguoi-lao-dong-nhung-khu-vuc-nao-tai-tphcm-co-luong-tang-2-lan-trong-nam-2027-100261110144510141.htm"
+    },
+    {
+      "title": "Pay by job, averages from job adverts (Vietnamese)",
+      "publisher": "CV Work",
+      "url": "https://cvwork.vn/luong"
+    },
+    {
+      "title": "Pay by province and city 2026, from job adverts (Vietnamese)",
+      "publisher": "CV Work",
+      "url": "https://cvwork.vn/viec-lam/luong-tinh"
+    },
+    {
+      "title": "Is a waiter's pay in 2026 enough to live on in the city? (Vietnamese)",
+      "publisher": "Việc Làm Tốt",
+      "url": "https://www.vieclamtot.com/kinh-nghiem/luong-nhan-vien-phuc-vu-co-du-song.html"
+    },
+    {
+      "title": "Expat Salary Guide Vietnam 2026",
+      "publisher": "Vietnam Launchpad",
+      "url": "https://www.vietnamlaunchpad.com/salary"
+    },
+    {
+      "title": "Cost of Living in Ho Chi Minh City",
+      "publisher": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Ho-Chi-Minh-City"
+    },
+    {
+      "title": "From 25 May 2026, landlords who overcharge tenants for electricity face fines (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
+    },
+    {
+      "title": "Landlords who overcharge for electricity face heavy fines (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/chu-tro-thu-tien-dien-sai-se-bi-phat-nang-nguoi-thue-va-chu-nha-deu-co-noi-niem-rieng-20260503075052179.htm"
+    },
+    {
+      "title": "Ho Chi Minh City sets Metro Line 1 fares (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tp-hcm-chinh-thuc-chot-gia-ve-di-tau-dien-metro-so-1-20241121100826513.htm"
+    },
+    {
+      "title": "Ho Chi Minh City waives bus fares across the city in 2027 (Vietnamese)",
+      "publisher": "Báo Xây dựng",
+      "url": "https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm"
+    },
+    {
+      "title": "Vietnam's Middle Class: Size, Consumer Trends, & Business Opportunities",
+      "publisher": "Vietnam Briefing",
+      "url": "https://www.vietnam-briefing.com/news/understanding-vietnams-middle-class-size-spending-patterns-and-opportunities-for-businesses.html/"
+    },
+    {
+      "title": "US dollar rate on 25 December 2026 (Vietnamese)",
+      "publisher": "VTC News",
+      "url": "https://vtcnews.vn/1-do-la-my-hom-nay-25-12-2026-bang-bao-nhieu-tien-viet-nam-ar1059633.html"
+    }
+  ],
+  "related": [
+    "english-teacher-salary-in-vietnam",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "personal-income-tax-for-teachers-in-vietnam",
+    "is-teaching-english-in-vietnam-worth-it"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "ff72936f7267be5c7b5e238004f4856e1c0411906c41898c4cf2bd453365e1da",
+      "w": 1672,
+      "h": 941,
+      "alt": "Workers from several occupations stand beside a balance holding coins, a house and groceries against a Vietnamese city skyline.",
+      "caption": "Salaries, occupations and living costs in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "860d948e02d15b80e00f1a1b69074c39309730d7067f44fe1b16d1c8505a2580",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-an-average-salary-covers-in-ho-chi-minh-city",
+        "alt": "A bowl of blank coins connects to an apartment, groceries, a meal and a scooter against a Ho Chi Minh City skyline.",
+        "caption": "Housing and everyday expenses in Ho Chi Minh City."
+      }
+    ]
+  }
+}

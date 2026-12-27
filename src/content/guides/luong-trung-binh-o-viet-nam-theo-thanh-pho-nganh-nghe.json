@@ -1,0 +1,693 @@
+{
+  "slug": "luong-trung-binh-o-viet-nam-theo-thanh-pho-nganh-nghe",
+  "title": "Lương trung bình ở Việt Nam 2026: theo thành phố, nghề",
+  "description": "Lương trung bình chính thức ở Việt Nam quý 3/2026 theo ngành, thành phố, nghề; lương người nước ngoài tách riêng, so với tiền nhà, ăn, điện ở TP. Hồ Chí Minh.",
+  "h1": "Lương trung bình ở Việt Nam: theo thành phố, theo nghề và đủ chi những gì ở TP. Hồ Chí Minh",
+  "eyebrow": "Lương và chi phí sinh hoạt",
+  "intro": "Lương trung bình ở Việt Nam trong quý III năm 2026 cao hơn 9,9% so với một năm trước, theo Cục Thống kê; con số theo tháng tính bằng đồng nằm ngay đầu phần thứ nhất bên dưới. Tại TP. Hồ Chí Minh, giá thuê studio trung vị theo eno.vn Rent Index ngày 26/12/2026 bằng khoảng 49% mức trung bình cả nước đó, còn giá thuê trung vị của căn hộ một phòng ngủ cao hơn toàn bộ mức này.",
+  "keyPoints": [
+    "Người lao động ở Việt Nam có thu nhập trung bình {{vnd:9200000}} một tháng trong quý III năm 2026, theo [Cục Thống kê](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/).",
+    "Người làm công hưởng lương có mức trung bình cao hơn: {{vnd:10100000}} một tháng trong chín tháng đầu năm 2026, và {{vnd:11200000}} ở khu vực thành thị, theo [cùng thông cáo](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/).",
+    "Hà Nội và TP. Hồ Chí Minh dẫn đầu bảng xếp hạng thu nhập năm 2025, nhưng bảng này lấy thu nhập hộ gia đình chia cho mọi người dân, kể cả trẻ em. Đó không phải là tiền lương.",
+    "Một tháng sống cơ bản một mình trong căn studio có giá thuê trung vị ở TP. Hồ Chí Minh tốn khoảng {{vnd:8400000}} theo tính toán của chúng tôi, dựa trên [eno.vn Rent Index](/hcmc-rent-index) ngày 26/12/2026.",
+    "Chúng tôi không tìm thấy mức trung bình chính thức nào cho lao động nước ngoài. Các khoảng lương đăng trên mạng là ước tính, phần lớn lấy từ tin tuyển dụng."
+  ],
+  "sections": [
+    {
+      "id": "how-much-is-the-salary-in-vietnam",
+      "title": "Lương ở Việt Nam năm 2026 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người lao động ở Việt Nam có thu nhập trung bình {{vnd:9200000}} một tháng trong quý III năm 2026, theo [Cục Thống kê](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/), cơ quan nhà nước công bố số liệu lao động hằng quý. Mức này cao hơn {{vnd:823800}} so với một năm trước."
+        },
+        {
+          "type": "p",
+          "text": "Con số chung này tính mọi người lao động, gồm cả nông dân và người tự làm chủ. Nếu bạn đang cân nhắc một lời mời làm việc, số liệu của người làm công hưởng lương sát hơn."
+        },
+        {
+          "type": "table",
+          "caption": "Thu nhập trung bình tháng ở Việt Nam, 2026. Nguồn: Cục Thống kê, tháng 10/2026",
+          "headers": [
+            "Nhóm được tính",
+            "Trung bình một tháng",
+            "Giai đoạn",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Mọi người lao động",
+              "{{vnd:9200000}}",
+              "Quý III",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Mọi người lao động",
+              "{{vnd:9100000}}",
+              "Chín tháng đầu năm",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Mọi người lao động, thành thị",
+              "{{vnd:10700000}}",
+              "Chín tháng đầu năm",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Mọi người lao động, nông thôn",
+              "{{vnd:8000000}}",
+              "Chín tháng đầu năm",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Nam, mọi người lao động",
+              "{{vnd:10200000}}",
+              "Chín tháng đầu năm",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Nữ, mọi người lao động",
+              "{{vnd:7800000}}",
+              "Chín tháng đầu năm",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Người làm công hưởng lương",
+              "{{vnd:10100000}}",
+              "Chín tháng đầu năm",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ],
+            [
+              "Người làm công hưởng lương, thành thị",
+              "{{vnd:11200000}}",
+              "Chín tháng đầu năm",
+              "[Cục Thống kê, quý 3/2026](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Lương trung bình có giống lương trung vị hay lương tối thiểu không?"
+        },
+        {
+          "type": "p",
+          "text": "Không, đó là ba con số khác nhau. Mức trung bình bị một số ít người lương rất cao kéo lên. Trung vị là mức lương của người đứng giữa, và các thông cáo chúng tôi đã đọc không nêu con số này, nên hãy thận trọng với mọi “lương trung vị” bạn thấy trên mạng."
+        },
+        {
+          "type": "p",
+          "text": "Lương tối thiểu là mức sàn theo luật, quy định theo vùng. Ở Vùng I, gồm phần lớn TP. Hồ Chí Minh, mức này là khoảng {{vnd:5310000}} một tháng, theo [Việc Làm Tốt](https://www.vieclamtot.com/kinh-nghiem/luong-nhan-vien-phuc-vu-co-du-song.html) hồi tháng 4/2026. Mức này tăng lên {{vnd:5700000}} từ ngày 1/1/2027, theo [Tuổi Trẻ](https://tuoitre.vn/nguoi-lao-dong-nhung-khu-vuc-nao-tai-tphcm-co-luong-tang-2-lan-trong-nam-2027-100261110144510141.htm), căn cứ [Nghị định 399/2026/ND-CP](https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tu-1-1-2027-muc-luong-toi-thieu-thang-tang-them-tu-310-000-390-000-dong)."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Vì sao mức trung bình có vẻ thấp",
+          "text": "Lao động phi chính thức chiếm 61,5% số người có việc làm trong chín tháng đầu năm 2026, theo [Cục Thống kê](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/). Việc văn phòng ở thành phố lớn không phải là công việc điển hình đằng sau con số chung."
+        }
+      ]
+    },
+    {
+      "id": "average-salary-by-city",
+      "title": "Lương trung bình theo thành phố và vùng là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hà Nội đứng đầu và TP. Hồ Chí Minh đứng thứ hai về thu nhập, nhưng chúng tôi không tìm thấy mức lương trung bình chính thức năm 2026 nào so sánh các thành phố trên cùng một cơ sở. Bảng xếp hạng thường được trích dẫn là thu nhập bình quân đầu người, tính cả trẻ em và người nghỉ hưu, nên thấp hơn mức một người lao động kiếm được."
+        },
+        {
+          "type": "table",
+          "caption": "Thu nhập bình quân đầu người một tháng năm 2025 (không phải lương). Nguồn: khảo sát hộ gia đình của Cục Thống kê, Dân trí đăng tháng 7/2026",
+          "headers": [
+            "Địa phương",
+            "Thu nhập đầu người một tháng",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Hà Nội",
+              "{{vnd:8374000}}",
+              "[Dân trí, tháng 7/2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "TP. Hồ Chí Minh",
+              "{{vnd:8064000}}",
+              "[Dân trí, tháng 7/2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Đồng Nai",
+              "{{vnd:7174000}}",
+              "[Dân trí, tháng 7/2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Hải Phòng",
+              "{{vnd:7139000}}",
+              "[Dân trí, tháng 7/2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Quảng Ninh",
+              "{{vnd:6917000}}",
+              "[Dân trí, tháng 7/2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ],
+            [
+              "Cả nước",
+              "{{vnd:6000000}}",
+              "[Dân trí, tháng 7/2026](https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Người lao động ở TP. Hồ Chí Minh kiếm được bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Người lao động ở TP. Hồ Chí Minh có thu nhập trung bình {{vnd:12390000}} một tháng trong nửa đầu năm 2026, theo Liên đoàn Lao động Thành phố, được [Tiền Phong](https://tienphong.vn/chi-phi-cua-nguoi-lao-dong-tai-tphcm-cao-gap-ruoi-muc-thu-nhap-post1877232.tpo) dẫn lại vào tháng 9/2026. Bài báo không giải thích cách thu thập con số này, nên đừng so trực tiếp với số liệu thống kê cả nước."
+        },
+        {
+          "type": "p",
+          "text": "Với cả vùng Đông Nam Bộ, bao gồm Thành phố, mức trung bình là {{vnd:10090000}} một tháng mỗi người lao động trong năm 2025. Đây là mức cao nhất trong sáu vùng, theo một [tạp chí tài chính dẫn số liệu của cơ quan thống kê](https://nghiencuu.tapchikinhtetaichinh.vn/phat-trien-nguon-nhan-luc-chat-luong-cao-vung-dong-nam-bo-trong-ky-nguyen-moi-167495.html)."
+        },
+        {
+          "type": "h3",
+          "text": "Người lao động ở Đà Nẵng kiếm được bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Tại Đà Nẵng, một khảo sát 240 doanh nghiệp cho thấy thu nhập trung bình tháng năm 2026 là {{vnd:12700000}} ở doanh nghiệp tư nhân và {{vnd:10079000}} ở doanh nghiệp có vốn đầu tư nước ngoài, theo [Nhân Dân](https://nhandan.vn/muc-thuong-tet-2027-tai-da-nang-cao-nhat-gan-16-ty-dong-doanh-nghiep-fdi-dan-dau-post1007524.html) tháng 12/2026. Khảo sát chỉ gồm doanh nghiệp có đăng ký, nên không tính lao động phi chính thức."
+        }
+      ]
+    },
+    {
+      "id": "average-salary-by-job",
+      "title": "Lương trung bình theo ngành và loại công việc là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dịch vụ trả cao nhất và nông nghiệp thấp nhất: khoảng {{vnd:10900000}} so với {{vnd:5400000}} một tháng trong quý III năm 2026, theo [Cục Thống kê](https://www.nso.gov.vn/tin-tuc-khac/2026/10/nhung-tin-hieu-tich-cuc-cua-thi-truong-lao-dong-trong-9-thang-nam-2026/). Doanh nghiệp thuộc sở hữu của ai cũng ảnh hưởng đến mức lương."
+        },
+        {
+          "type": "table",
+          "caption": "Mức trung bình tháng theo ngành (thu nhập của mọi người lao động, quý III năm 2026) và theo loại doanh nghiệp (tiền lương, ước tính 2026). Hai nhóm số liệu có cách đo khác nhau",
+          "headers": [
+            "Nhóm",
+            "Trung bình một tháng",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Dịch vụ",
+              "{{vnd:10900000}}",
+              "[Cục Thống kê](https://www.nso.gov.vn/tin-tuc-khac/2026/10/nhung-tin-hieu-tich-cuc-cua-thi-truong-lao-dong-trong-9-thang-nam-2026/)"
+            ],
+            [
+              "Công nghiệp và xây dựng",
+              "{{vnd:9900000}}",
+              "Cục Thống kê"
+            ],
+            [
+              "Nông, lâm nghiệp và thủy sản",
+              "{{vnd:5400000}}",
+              "Cục Thống kê"
+            ],
+            [
+              "Doanh nghiệp nhà nước sở hữu toàn bộ vốn",
+              "{{vnd:14330000}}",
+              "[Trang Xây dựng chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/thong-tin-ve-tien-thuong-tet-nam-2027-119261202165520876.htm)"
+            ],
+            [
+              "Doanh nghiệp có vốn đầu tư nước ngoài",
+              "{{vnd:11390000}}",
+              "Trang Xây dựng chính sách của Chính phủ"
+            ],
+            [
+              "Doanh nghiệp tư nhân Việt Nam",
+              "{{vnd:9750000}}",
+              "Trang Xây dựng chính sách của Chính phủ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Số liệu theo loại doanh nghiệp là số sơ bộ. Chúng đến từ 63.705 doanh nghiệp đã báo cáo tính đến ngày 1/12/2026, và trang này lưu ý rằng nhiều doanh nghiệp khác chưa báo cáo."
+        },
+        {
+          "type": "h3",
+          "text": "Tin tuyển dụng đưa ra mức lương bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Tin tuyển dụng đưa ra mức cao hơn số trung bình chính thức. Chúng cho thấy mức nhà tuyển dụng nói sẽ trả cho vị trí cần người, không phải mức người đang đi làm nhận được."
+        },
+        {
+          "type": "table",
+          "caption": "Lương tháng trung bình trong tin tuyển dụng trên CV Work, xem ngày 26/12/2026. Bảng này tính cả nước; CV Work cũng công bố [lương tuyển dụng theo tỉnh](https://cvwork.vn/viec-lam/luong-tinh)",
+          "headers": [
+            "Công việc",
+            "Lương đăng tuyển trung bình",
+            "Số tin được tính",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Quản lý",
+              "{{vnd:25000000}}",
+              "2.099",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Lập trình viên",
+              "{{vnd:18000000}}",
+              "574",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Kinh doanh, bán hàng",
+              "{{vnd:16000000}}",
+              "1.451",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Kế toán",
+              "{{vnd:15000000}}",
+              "700",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Marketing",
+              "{{vnd:15000000}}",
+              "464",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Công nhân nhà máy",
+              "{{vnd:14000000}}",
+              "128",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Nhân sự",
+              "{{vnd:13000000}}",
+              "550",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Tài xế",
+              "{{vnd:12500000}}",
+              "55",
+              "[CV Work](https://cvwork.vn/luong)"
+            ],
+            [
+              "Lễ tân",
+              "{{vnd:12000000}}",
+              "30",
+              "[CV Work](https://cvwork.vn/luong)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nhân viên phục vụ ở Việt Nam được trả bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Tổng thu nhập của nhân viên phục vụ, tính cả tiền tip, phí dịch vụ và phụ cấp, là khoảng {{vnd:6000000-8000000}} một tháng ở quán ăn bình dân. Ở chuỗi lớn hoặc nơi cao cấp tại các thành phố như Hà Nội và TP. Hồ Chí Minh, mức này là {{vnd:9000000-13000000}}. Các con số này lấy từ tin tuyển dụng trên [Việc Làm Tốt](https://www.vieclamtot.com/kinh-nghiem/luong-nhan-vien-phuc-vu-co-du-song.html), tính đến tháng 4/2026."
+        }
+      ]
+    },
+    {
+      "id": "foreign-worker-salary",
+      "title": "Người nước ngoài kiếm được bao nhiêu ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chúng tôi không tìm thấy mức trung bình chính thức nào cho lao động nước ngoài, nên bất kỳ con số “lương trung bình của người nước ngoài” nào cũng là ước tính. Các khoảng lương được công bố cao hơn nhiều so với mức trung bình trong nước vì chủ yếu nói về quản lý, kỹ sư và các chuyên gia khác."
+        },
+        {
+          "type": "table",
+          "caption": "Lương tháng tham khảo cho nhân sự nước ngoài, 2026. Nguồn: Vietnam Launchpad, dựa trên tin tuyển dụng và khảo sát ngành, không nêu cỡ mẫu",
+          "headers": [
+            "Vị trí",
+            "Khoảng ước tính một tháng",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Kỹ sư phần mềm",
+              "US$2.500–6.000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Quản lý vận hành",
+              "US$2.500–6.000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Quản lý marketing",
+              "US$2.000–5.000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Kế toán hoặc quản lý tài chính",
+              "US$2.000–5.500",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Quản lý khách sạn",
+              "US$2.000–6.000",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ],
+            [
+              "Nhà thiết kế đồ họa hoặc UX",
+              "US$1.200–3.500",
+              "[Vietnam Launchpad](https://www.vietnamlaunchpad.com/salary)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy dùng các con số này làm điểm khởi đầu khi thương lượng, không phải bằng chứng về mặt bằng lương. Hãy hỏi mức đề nghị là trước hay sau thuế và bảo hiểm, và có bao gồm nhà ở hay không."
+        },
+        {
+          "type": "p",
+          "text": "Nghề dạy học có thang lương riêng: xem [lương giáo viên tiếng Anh ở Việt Nam](/teach-in-vietnam/english-teacher-salary-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "what-an-average-salary-covers-in-ho-chi-minh-city",
+      "title": "Lương trung bình đủ chi những gì ở TP. Hồ Chí Minh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mức trung bình cả nước đủ cho một tháng sống tiết kiệm một mình trong căn studio, gần như không còn dư. Mức này không đủ cho căn hộ một phòng ngủ có giá thuê trung vị: ngày 26/12/2026, [eno.vn Rent Index](/hcmc-rent-index) ghi nhận giá {{vnd:9500000}} một tháng, cao hơn toàn bộ mức thu nhập trung bình."
+        },
+        {
+          "type": "table",
+          "caption": "Một tháng cơ bản cho một người ở TP. Hồ Chí Minh. Tổng do eno.vn tự tính từ các nguồn có liên kết",
+          "headers": [
+            "Khoản chi",
+            "Một tháng",
+            "Cách tính"
+          ],
+          "rows": [
+            [
+              "Tiền thuê, studio giá trung vị",
+              "{{vnd:4500000}}",
+              "[eno.vn Rent Index](/hcmc-rent-index), giá chào thuê, 26/12/2026"
+            ],
+            [
+              "Ăn uống, 60 bữa đơn giản ở quán",
+              "{{vnd:3000000}}",
+              "{{vnd:50000}} một bữa, [Numbeo](https://www.numbeo.com/cost-of-living/in/Ho-Chi-Minh-City), 24/12/2026"
+            ],
+            [
+              "Điện, 150 kWh",
+              "{{vnd:600000}}",
+              "{{vnd:4000}} mỗi kWh, mức nhiều chủ nhà thu vào tháng 5/2026, theo [Tuổi Trẻ](https://tuoitre.vn/chu-tro-thu-tien-dien-sai-se-bi-phat-nang-nguoi-thue-va-chu-nha-deu-co-noi-niem-rieng-20260503075052179.htm). Thu cao hơn hóa đơn chính thức có thể bị phạt theo Nghị định 133/2026, có hiệu lực từ ngày 25/5/2026, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html)"
+            ],
+            [
+              "Đi lại, vé tháng metro",
+              "{{vnd:300000}}",
+              "Giá vé tuyến số 1 được chốt vào tháng 11/2024, [Tuổi Trẻ](https://tuoitre.vn/tp-hcm-chinh-thuc-chot-gia-ve-di-tau-dien-metro-so-1-20241121100826513.htm)"
+            ],
+            [
+              "**Tổng cộng**",
+              "**{{vnd:8400000}}**",
+              "Chưa gồm bữa sáng, nước, điện thoại, internet, xe máy, chi phí y tế và tiền tiết kiệm"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So với mức trung bình cả nước {{vnd:9200000}}, bạn còn lại {{vnd:800000}}. So với con số {{vnd:12390000}} của Liên đoàn Lao động Thành phố, bạn còn lại {{vnd:3990000}}. Nếu mức lương được đề nghị là trước khấu trừ, hãy trừ bảo hiểm và thuế trước."
+        },
+        {
+          "type": "h3",
+          "text": "Tiền thuê nhà chiếm bao nhiêu phần lương ở từng quận?"
+        },
+        {
+          "type": "p",
+          "text": "Tiền thuê chiếm từ một phần ba cho đến vượt xa toàn bộ mức trung bình cả nước, tùy khu vực và loại nhà. Tên quận, huyện ở đây là tên cũ mà mọi người vẫn dùng; địa chỉ chính thức đã dùng tên phường mới từ tháng 7/2025."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê trung vị theo eno.vn Rent Index, 26/12/2026, tính theo tỷ lệ của hai mức thu nhập trung bình",
+          "headers": [
+            "Loại nhà",
+            "Tiền thuê một tháng",
+            "Tỷ lệ so với trung bình cả nước",
+            "Tỷ lệ so với trung bình lao động Thành phố"
+          ],
+          "rows": [
+            [
+              "Studio, Hóc Môn",
+              "{{vnd:3000000}}",
+              "33%",
+              "24%"
+            ],
+            [
+              "Studio, Gò Vấp",
+              "{{vnd:4200000}}",
+              "46%",
+              "34%"
+            ],
+            [
+              "Studio, toàn thành phố",
+              "{{vnd:4500000}}",
+              "49%",
+              "36%"
+            ],
+            [
+              "Studio, Quận 1",
+              "{{vnd:5500000}}",
+              "60%",
+              "44%"
+            ],
+            [
+              "Một phòng ngủ, Gò Vấp",
+              "{{vnd:5800000}}",
+              "63%",
+              "47%"
+            ],
+            [
+              "Một phòng ngủ, toàn thành phố",
+              "{{vnd:9500000}}",
+              "103%",
+              "77%"
+            ],
+            [
+              "Một phòng ngủ, Quận 1",
+              "{{vnd:23000000}}",
+              "250%",
+              "186%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đây là giá chào thuê của nhà đăng trên eno.vn, không phải giá trong hợp đồng đã ký. Trang chỉ số cho biết một đối tác cung cấp phần lớn tin đăng trong tháng 12/2026, chủ yếu là studio và căn hộ một phòng ngủ, nên hãy xem hai mức trung vị đó, cùng mọi số liệu studio theo quận, là để tham khảo. Để biết thêm các khu vực khác, xem [giá thuê căn hộ theo quận](/huong-dan/gia-thue-can-ho-tp-ho-chi-minh-theo-quan)."
+        },
+        {
+          "type": "h3",
+          "text": "Có thể giảm tiền điện và chi phí đi lại không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Cũng 150 kWh đó chỉ tốn khoảng {{vnd:304550}} chưa gồm VAT theo biểu giá nhà nước áp dụng từ ngày 1/11/2026, do [Tổng công ty Điện lực miền Nam của EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054) công bố. Số này bằng khoảng một nửa mức chủ nhà thu trong bảng chi phí của chúng tôi, nên hãy hỏi ai thu tiền điện trước khi ký. Theo Nghị định 133/2026/ND-CP, chủ nhà thu cao hơn hóa đơn chính thức có thể bị phạt {{vnd:20000000-30000000}}, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html), và phải hoàn trả phần thu thừa, như [Tuổi Trẻ](https://tuoitre.vn/chu-tro-thu-tien-dien-sai-se-bi-phat-nang-nguoi-thue-va-chu-nha-deu-co-noi-niem-rieng-20260503075052179.htm) đưa tin vào tháng 5/2026. Bài hướng dẫn về [các bậc giá điện cho người thuê](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue) chỉ cách kiểm tra."
+        },
+        {
+          "type": "p",
+          "text": "Xe buýt có thể đưa chi phí đi lại về gần bằng không. Ngày 9/12/2026, Hội đồng nhân dân Thành phố đã thông qua việc hỗ trợ toàn bộ giá vé trong cả năm 2027 cho các tuyến xe buýt chạy hoàn toàn trong địa bàn thành phố, theo [Báo Xây dựng](https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm)."
+        }
+      ]
+    },
+    {
+      "id": "what-is-a-good-salary-in-vietnam",
+      "title": "Lương bao nhiêu là tốt hoặc thuộc tầng lớp trung lưu ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với một người sống một mình ở TP. Hồ Chí Minh, khoảng {{vnd:13400000}} một tháng là tổng chi phí cơ bản theo cách tính của chúng tôi khi thay studio bằng căn hộ một phòng ngủ giá trung vị, theo giá thuê ngày 26/12/2026. Mức lương cao hơn thế mới bắt đầu có dư để tiết kiệm, mua xe máy hoặc lo cho gia đình."
+        },
+        {
+          "type": "p",
+          "text": "Liên đoàn Lao động Thành phố đặt mức cao hơn. Đơn vị này ước tính chi phí cho mức sống tối thiểu ở đô thị là khoảng {{vnd:18000000}} một tháng, [Tiền Phong](https://tienphong.vn/chi-phi-cua-nguoi-lao-dong-tai-tphcm-cao-gap-ruoi-muc-thu-nhap-post1877232.tpo) đưa tin vào tháng 9/2026. Bài báo không nói rõ đó là cho một người hay một hộ gia đình."
+        },
+        {
+          "type": "h3",
+          "text": "Lương tầng lớp trung lưu ở Việt Nam là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Chúng tôi không tìm thấy ngưỡng chính thức nào, và phần lớn định nghĩa dùng thu nhập hộ gia đình chứ không phải lương của một người. Một khảo sát năm 2026 của Q&Me cho thấy thu nhập hộ gia đình trung bình là {{vnd:27500000}} một tháng ở TP. Hồ Chí Minh và {{vnd:25900000}} ở Hà Nội, theo [Vietnam Briefing](https://www.vietnam-briefing.com/news/understanding-vietnams-middle-class-size-spending-patterns-and-opportunities-for-businesses.html/), cập nhật tháng 7/2026. Một hộ gia đình thường có từ hai người đi làm trở lên."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Lương thực nhận sau thuế và bảo hiểm.** Khoản này tùy thuộc hợp đồng, người phụ thuộc và tình trạng thuế của bạn. Giáo viên nước ngoài có thể bắt đầu với bài [thuế thu nhập cá nhân cho giáo viên](/teach-in-vietnam/personal-income-tax-for-teachers-in-vietnam); những người khác nên yêu cầu công ty cho biết mức lương net bằng văn bản.",
+            "**Mức lương trung bình so sánh tương đương cho mọi thành phố.** Chúng tôi không tìm thấy số liệu này cho năm 2026. Cơ quan thống kê của từng tỉnh, thành phố là nơi nên hỏi.",
+            "**Chi phí sinh hoạt ở Hà Nội và Đà Nẵng.** Bảng chi phí ở đây dùng giá tại TP. Hồ Chí Minh. Về giá thuê ở nơi khác, xem bài [so sánh nhà ở tại ba thành phố](/huong-dan/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Lương 1000 USD ở Việt Nam có tốt không?",
+      "a": "Mức này cao hơn hẳn trung bình ở Việt Nam: khoảng 2,8 lần thu nhập của người lao động trung bình trong quý III năm 2026, theo tỷ giá mua chuyển khoản của Vietcombank ngày 25/12/2026. Ở TP. Hồ Chí Minh, mức này đủ cho chi phí cơ bản của một người theo cách tính của chúng tôi, với căn hộ một phòng ngủ giá trung vị. Mức này thấp so với các ước tính đã công bố cho quản lý và kỹ sư nước ngoài, và không đủ cho căn một phòng ngủ giá trung vị ở Quận 1 cộng với chi phí sinh hoạt thông thường."
+    },
+    {
+      "q": "Lương 4000 USD ở Việt Nam có tốt không?",
+      "a": "Có. Mức lương 4.000 đô la Mỹ một tháng gấp khoảng 11 lần thu nhập của người lao động trung bình trong quý III năm 2026, theo tỷ giá mua chuyển khoản của Vietcombank ngày 25/12/2026. Mức này nằm trong khoảng Vietnam Launchpad ước tính cho kỹ sư và quản lý nước ngoài. Nếu bạn có con, hãy hỏi rõ ai trả học phí trước khi đánh giá lời mời làm việc."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Press release on labour and employment, third quarter and nine months of 2026 (Vietnamese)",
+      "publisher": "National Statistics Office of Vietnam",
+      "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+    },
+    {
+      "title": "Positive signals in the labour market in the first nine months of 2026 (Vietnamese)",
+      "publisher": "National Statistics Office of Vietnam",
+      "url": "https://www.nso.gov.vn/tin-tuc-khac/2026/10/nhung-tin-hieu-tich-cuc-cua-thi-truong-lao-dong-trong-9-thang-nam-2026/"
+    },
+    {
+      "title": "Press release: Socio-Economic Performance in the Q3 and the nine months of 2026",
+      "publisher": "National Statistics Office of Vietnam",
+      "url": "https://www.nso.gov.vn/en/data-and-statistics/2026/11/press-release-socio-economic-performance-in-the-q3-and-the-nine-months-of-2026/"
+    },
+    {
+      "title": "Information on Tet bonuses for 2027, with 2026 average wages (Vietnamese)",
+      "publisher": "Government policy portal (xaydungchinhsach.chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/thong-tin-ve-tien-thuong-tet-nam-2027-119261202165520876.htm"
+    },
+    {
+      "title": "Minimum wage rises from 1 January 2027 (Vietnamese)",
+      "publisher": "Ho Chi Minh City People's Council",
+      "url": "https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tu-1-1-2027-muc-luong-toi-thieu-thang-tang-them-tu-310-000-390-000-dong"
+    },
+    {
+      "title": "Retail electricity tariff (Vietnamese)",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "HCMC Rent Index, snapshot of 26 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Hanoi leads the country in income per person (Vietnamese)",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/lao-dong-viec-lam/ha-noi-dung-dau-ca-nuoc-ve-muc-thu-nhap-binh-quan-dau-nguoi-20260713160052668.htm"
+    },
+    {
+      "title": "Workers' costs in Ho Chi Minh City are one and a half times their income (Vietnamese)",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/chi-phi-cua-nguoi-lao-dong-tai-tphcm-cao-gap-ruoi-muc-thu-nhap-post1877232.tpo"
+    },
+    {
+      "title": "Developing a high-quality workforce in the Southeast region (Vietnamese)",
+      "publisher": "Tạp chí Kinh tế - Tài chính",
+      "url": "https://nghiencuu.tapchikinhtetaichinh.vn/phat-trien-nguon-nhan-luc-chat-luong-cao-vung-dong-nam-bo-trong-ky-nguyen-moi-167495.html"
+    },
+    {
+      "title": "Tet 2027 bonuses and 2026 income in Da Nang (Vietnamese)",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/muc-thuong-tet-2027-tai-da-nang-cao-nhat-gan-16-ty-dong-doanh-nghiep-fdi-dan-dau-post1007524.html"
+    },
+    {
+      "title": "Which areas of Ho Chi Minh City get two wage rises in 2027 (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/nguoi-lao-dong-nhung-khu-vuc-nao-tai-tphcm-co-luong-tang-2-lan-trong-nam-2027-100261110144510141.htm"
+    },
+    {
+      "title": "Pay by job, averages from job adverts (Vietnamese)",
+      "publisher": "CV Work",
+      "url": "https://cvwork.vn/luong"
+    },
+    {
+      "title": "Pay by province and city 2026, from job adverts (Vietnamese)",
+      "publisher": "CV Work",
+      "url": "https://cvwork.vn/viec-lam/luong-tinh"
+    },
+    {
+      "title": "Is a waiter's pay in 2026 enough to live on in the city? (Vietnamese)",
+      "publisher": "Việc Làm Tốt",
+      "url": "https://www.vieclamtot.com/kinh-nghiem/luong-nhan-vien-phuc-vu-co-du-song.html"
+    },
+    {
+      "title": "Expat Salary Guide Vietnam 2026",
+      "publisher": "Vietnam Launchpad",
+      "url": "https://www.vietnamlaunchpad.com/salary"
+    },
+    {
+      "title": "Cost of Living in Ho Chi Minh City",
+      "publisher": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Ho-Chi-Minh-City"
+    },
+    {
+      "title": "From 25 May 2026, landlords who overcharge tenants for electricity face fines (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
+    },
+    {
+      "title": "Landlords who overcharge for electricity face heavy fines (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/chu-tro-thu-tien-dien-sai-se-bi-phat-nang-nguoi-thue-va-chu-nha-deu-co-noi-niem-rieng-20260503075052179.htm"
+    },
+    {
+      "title": "Ho Chi Minh City sets Metro Line 1 fares (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tp-hcm-chinh-thuc-chot-gia-ve-di-tau-dien-metro-so-1-20241121100826513.htm"
+    },
+    {
+      "title": "Ho Chi Minh City waives bus fares across the city in 2027 (Vietnamese)",
+      "publisher": "Báo Xây dựng",
+      "url": "https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm"
+    },
+    {
+      "title": "Vietnam's Middle Class: Size, Consumer Trends, & Business Opportunities",
+      "publisher": "Vietnam Briefing",
+      "url": "https://www.vietnam-briefing.com/news/understanding-vietnams-middle-class-size-spending-patterns-and-opportunities-for-businesses.html/"
+    },
+    {
+      "title": "US dollar rate on 25 December 2026 (Vietnamese)",
+      "publisher": "VTC News",
+      "url": "https://vtcnews.vn/1-do-la-my-hom-nay-25-12-2026-bang-bao-nhieu-tien-viet-nam-ar1059633.html"
+    }
+  ],
+  "related": [
+    "english-teacher-salary-in-vietnam",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "personal-income-tax-for-teachers-in-vietnam",
+    "is-teaching-english-in-vietnam-worth-it"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "ff72936f7267be5c7b5e238004f4856e1c0411906c41898c4cf2bd453365e1da",
+      "w": 1672,
+      "h": 941,
+      "alt": "Người lao động thuộc nhiều ngành nghề đứng cạnh chiếc cân đựng tiền xu, ngôi nhà và thực phẩm, phía sau là đường chân trời một thành phố Việt Nam.",
+      "caption": "Tiền lương, nghề nghiệp và chi phí sinh hoạt ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "860d948e02d15b80e00f1a1b69074c39309730d7067f44fe1b16d1c8505a2580",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-an-average-salary-covers-in-ho-chi-minh-city",
+        "alt": "Bát đựng những đồng xu trơn nối với căn hộ, thực phẩm, bữa ăn và xe tay ga, phía sau là đường chân trời TP. Hồ Chí Minh.",
+        "caption": "Nhà ở và chi tiêu hằng ngày ở TP. Hồ Chí Minh."
+      }
+    ]
+  }
+}

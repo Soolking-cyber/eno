@@ -1,0 +1,509 @@
+{
+  "slug": "giup-viec-cham-nguoi-benh",
+  "title": "Thuê giúp việc chăm người bệnh: giá, công việc, hợp đồng",
+  "description": "Giá giúp việc chăm người bệnh theo ca, ngày và tháng tại nhà, bệnh viện ở Việt Nam; việc nào cần điều dưỡng có giấy phép; hợp đồng, nghỉ ngơi, bảo hiểm.",
+  "h1": "Thuê người chăm người bệnh, người cao tuổi tại nhà ở Việt Nam: giá, công việc và hợp đồng",
+  "eyebrow": "Chăm sóc tại nhà",
+  "intro": "Ở Việt Nam, bạn có thể thuê người chăm sóc theo ca 4, 8, 12 hoặc 24 giờ, hoặc ở lại nhà theo tháng. Nếu bạn trực tiếp thuê, Bộ luật Lao động 2019 yêu cầu hợp đồng bằng văn bản và báo trước 15 ngày khi chấm dứt. Người chăm sóc giúp tắm rửa, ăn uống, đi lại và bầu bạn. Tiêm, truyền dịch và các việc chuyên môn y tế khác thuộc về nhân viên có giấy phép. Giá dưới đây được xem ngày 26 tháng 12 năm 2026.",
+  "keyPoints": [
+    "Chăm người bệnh tại nhà hoặc bệnh viện có giá {{vnd:9000000-12000000}} một tháng ở TP. Hồ Chí Minh, theo [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tính đến tháng 11 năm 2026. Với người ở lại nhà, bạn còn lo thêm chỗ ăn, chỗ ngủ.",
+    "Một ca 24 giờ được [SAN trên Medpro](https://medpro.vn/san-care) niêm yết giá {{vnd:1196000}}, xem ngày 26 tháng 12 năm 2026. Thuê theo ca hợp với nhu cầu vài ngày, không hợp với nhu cầu nhiều tháng.",
+    "Một người ở lại nhà không thể trực mọi đêm. [Nghị định 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668) yêu cầu được nghỉ ít nhất 8 giờ mỗi ngày, trong đó có 6 giờ liên tục.",
+    "Điều dưỡng phải có giấy phép hành nghề theo [Luật Khám bệnh, chữa bệnh](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm). Hãy yêu cầu xem giấy phép trước khi để bất kỳ ai tiêm.",
+    "Giữ giấy tờ tùy thân của người chăm sóc, hoặc không trả khoản tiền bảo hiểm phải trả, bị phạt {{vnd:10000000-15000000}} từ ngày 10 tháng 9 năm 2026, theo [VietTimes](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html)."
+  ],
+  "sections": [
+    {
+      "id": "carer-prices",
+      "title": "Thuê người chăm sóc theo ca, theo ngày và ở lại nhà giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với các đơn vị dưới đây, một ca 12 giờ vào khoảng {{vnd:450000-700000}}, còn người chăm sóc do công ty môi giới giới thiệu vào khoảng {{vnd:8000000-12000000}} một tháng. Giúp việc chăm người bệnh là lao động giúp việc gia đình hoặc nhân viên hỗ trợ chăm sóc, không phải điều dưỡng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá niêm yết cho dịch vụ chăm sóc không mang tính y tế, xem ngày 26 tháng 12 năm 2026. Đây là số liệu của chính các đơn vị; báo giá cuối cùng tùy tình trạng người bệnh.",
+          "headers": [
+            "Đơn vị và thời điểm",
+            "Nơi chăm sóc",
+            "Hình thức",
+            "Giá",
+            "Hợp với ai và cần hỏi gì"
+          ],
+          "rows": [
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026",
+              "Tại nhà hoặc bệnh viện, TP. Hồ Chí Minh",
+              "Chăm người bệnh, theo tháng",
+              "{{vnd:9000000-12000000}} một tháng",
+              "Mức giá chăm người bệnh mới hơn của công ty. Với người ở lại nhà, bạn còn lo chỗ ăn, chỗ ngủ"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 8 năm 2026",
+              "Tại nhà, TP. Hồ Chí Minh",
+              "Ở lại nhà, theo tháng",
+              "{{vnd:9000000-11000000}} một tháng",
+              "Chăm sóc dài hạn. Bạn còn lo chỗ ăn, chỗ ngủ. Hãy hỏi phí riêng của công ty là bao nhiêu"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 8 năm 2026",
+              "Tại nhà, TP. Hồ Chí Minh",
+              "Ca ngày, 8–10 giờ",
+              "{{vnd:9000000-10000000}} một tháng",
+              "Gia đình tự lo được buổi tối và ban đêm"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026",
+              "Tại nhà, TP. Hồ Chí Minh",
+              "Chăm người cao tuổi, ở lại nhà",
+              "{{vnd:8000000-10000000}} một tháng",
+              "Người cao tuổi không mắc bệnh. Chăm người bệnh có giá cao hơn"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 8 năm 2026",
+              "Bệnh viện, TP. Hồ Chí Minh",
+              "Cả ngày lẫn đêm",
+              "{{vnd:500000-800000}} một ngày, hoặc {{vnd:10000000-12000000}} một tháng",
+              "Giá theo ngày cho đợt nằm viện 1–4 tuần. Ca nặng có giá cao hơn"
+            ],
+            [
+              "[SAN trên Medpro](https://medpro.vn/san-care), trang không ghi ngày",
+              "Tại nhà hoặc bệnh viện",
+              "8, 12 hoặc 24 giờ",
+              "{{vnd:520000}}, {{vnd:696000}} hoặc {{vnd:1196000}} một ca",
+              "Cần người trong vài ngày. Không bao gồm thủ thuật y tế"
+            ],
+            [
+              "[bTaskee, do Medpro đăng](https://medpro.vn/tin-tuc/dich-vu-cham-soc-nguoi-benh), tháng 7 năm 2026",
+              "Hỏi khi đặt dịch vụ",
+              "4 hoặc 8 giờ",
+              "{{vnd:240000}} hoặc {{vnd:440000}} một buổi",
+              "Cần người vài giờ ban ngày. Giá có thể thay đổi theo khu vực, giờ cao điểm và ngày lễ"
+            ],
+            [
+              "[Cô Tấm](https://giupvieccotam.com/tim-giup-viec-cham-nguoi-benh-tai-benh-vien.html), trang không ghi ngày",
+              "Bệnh viện",
+              "8, 12 hoặc 24 giờ",
+              "{{vnd:300000-400000}}, {{vnd:450000-550000}} hoặc {{vnd:750000-950000}} một ngày",
+              "Người bệnh nằm viện. Cho ăn qua ống thông hoặc phòng loét do tì đè có thể cộng thêm {{vnd:100000-200000}} một ngày"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Trả theo ngày hay theo tháng rẻ hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Theo tháng, khi cần chăm sóc lâu hơn hai hoặc ba tuần. Ba mươi ca 24 giờ theo giá niêm yết của SAN là {{vnd:35880000}}, gấp khoảng ba đến bốn lần lương tháng của Cô Giúp Việc. Hai dịch vụ này không giống nhau: người ở lại nhà ngủ tại nhà bạn và phải được nghỉ ngơi, ăn uống và có ngày nghỉ."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao có nơi báo giá khởi điểm cao hơn nhiều?"
+        },
+        {
+          "type": "p",
+          "text": "Công ty chăm sóc và các gói chuyên biệt có giá cao hơn thuê người qua công ty môi giới. Các trung tâm chăm sóc tại nhà thường thu {{vnd:15000000-20000000}} một tháng, theo [VnExpress](https://vnexpress.net/duong-lao-tai-nha-len-ngoi-4942761.html), tính đến tháng 10 năm 2025. Gói 24 giờ của Elite Care cho người bệnh đột quỵ nằm liệt giường được niêm yết {{vnd:43600000}} một tháng, theo [Medpro](https://medpro.vn/elite-care), xem ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê người chăm sóc dịp Tết Nguyên đán giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy dự trù khoảng gấp đôi nếu thuê theo ngày. Lương tháng thường giữ nguyên, nhưng ngày lễ đi làm được trả thêm: ít nhất 300%, theo [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tính đến tháng 11 năm 2026. Hãy sớm thỏa thuận con số bằng văn bản. Tháng 1 năm 2025, WeCare 247 cho [Thời báo Tài chính Việt Nam](https://thoibaotaichinhvietnam.vn/gia-dich-vu-cham-nguoi-benh-dip-tet-len-toi-2-trieu-dongngay-van-kho-tim-169518.html) biết mức thường ngày {{vnd:500000-700000}} một ngày đã tăng lên {{vnd:1000000-2000000}} trong mười ngày Tết. Cô Giúp Việc khuyên [đặt người trước ngày 25 tháng Chạp](https://cogiupviec.com/bang-gia/)."
+        }
+      ]
+    },
+    {
+      "id": "carer-or-nurse",
+      "title": "Người chăm sóc được làm gì, việc nào cần điều dưỡng có giấy phép?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người chăm sóc hỗ trợ sinh hoạt hằng ngày. Việc chuyên môn y tế cần người có giấy phép hành nghề. Điều dưỡng là một trong các chức danh phải có giấy phép hành nghề theo Điều 26 của [Luật Khám bệnh, chữa bệnh](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm), còn Điều 7 cấm khám bệnh, chữa bệnh khi không đáp ứng các điều kiện của luật."
+        },
+        {
+          "type": "table",
+          "caption": "Cách các đơn vị phân chia công việc, theo trang của Cô Giúp Việc, SAN và bCare by bTaskee, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Công việc",
+            "Ai làm"
+          ],
+          "rows": [
+            [
+              "Tắm rửa, đi vệ sinh, thay quần áo, ăn uống",
+              "Người chăm sóc"
+            ],
+            [
+              "Trở mình trên giường, hỗ trợ đi lại theo hướng dẫn",
+              "Người chăm sóc"
+            ],
+            [
+              "Nhắc uống thuốc theo đơn, theo dõi thay đổi, gọi điều dưỡng hoặc gia đình",
+              "Người chăm sóc"
+            ],
+            [
+              "Giặt đồ, lấy cơm, làm giấy tờ ở bệnh viện, trực đêm",
+              "Người chăm sóc, nếu có ghi trong hợp đồng"
+            ],
+            [
+              "Cho ăn qua ống thông",
+              "Mỗi đơn vị một khác. [Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/) cho phép làm khi có điều dưỡng hướng dẫn, còn [bCare](https://medpro.vn/tin-tuc/cham-soc-suc-khoe-chuan-y-khoa-tai-nha-bcare-by-btaskee) xếp vào việc của người chăm sóc. Hãy hỏi ê-kíp điều trị"
+            ],
+            [
+              "Thay băng",
+              "Nhân viên y tế, tại Cô Giúp Việc và [SAN](https://medpro.vn/san-care). Người chăm sóc của bCare chỉ thay băng cho vết thương ngoài da đã lành"
+            ],
+            [
+              "Tiêm và truyền dịch",
+              "Bác sĩ hoặc điều dưỡng"
+            ],
+            [
+              "Đặt hoặc thay các loại ống thông, loét tì đè sâu, thiết bị hỗ trợ thở, thay đổi thuốc",
+              "Nhân viên y tế. bCare cho biết người chăm sóc của họ không làm việc nào trong số này"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có thể chỉ đặt điều dưỡng cho phần chuyên môn y tế không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, và một lần đến nhà rẻ hơn nhiều so với cả ngày chăm sóc y tế. Tại Tokyo Family Clinic, tiêm tại nhà theo chỉ định có giá {{vnd:200000-300000}}, chăm sóc vết thương hoặc cắt chỉ có giá {{vnd:350000-900000}}. Dịch vụ chăm sóc y tế 12 giờ tại đây là {{vnd:1800000}}. Giá do [Medpro](https://medpro.vn/tin-tuc/dich-vu-cham-soc-nguoi-benh) công bố, tính đến tháng 7 năm 2026."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Chức danh không phải là giấy phép",
+          "text": "Công ty có thể gọi nhân viên là đã qua đào tạo, có tay nghề hoặc nhân viên y tế. Nếu là việc chuyên môn y tế, hãy yêu cầu xem giấy phép hành nghề của chính người đó và đối chiếu tên với thẻ căn cước. Hãy hỏi bác sĩ điều trị xem người thân của bạn cần những việc gì: bài viết này không đưa ra lời khuyên y tế."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-hiring",
+      "title": "Cần kiểm tra gì trước khi người chăm sóc bắt đầu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra danh tính, kinh nghiệm gần đây với người bệnh tương tự, và ai là người sử dụng lao động. Làm việc này trước ca đầu tiên, vì người chăm sóc có thể ở một mình với người không thể tự báo khi có chuyện."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Ghi rõ nhu cầu chăm sóc",
+              "text": "Ghi cân nặng, khả năng vận động, việc đi vệ sinh, thức giấc ban đêm, cách ăn uống và thiết bị. Giá tùy tình trạng người bệnh, nên mô tả mơ hồ sẽ cho bạn một báo giá có thể thay đổi."
+            },
+            {
+              "title": "Xem thẻ căn cước bản gốc",
+              "text": "Đối chiếu ảnh và tên, rồi ghi lại số thẻ. Trả lại thẻ ngay: bạn không được giữ."
+            },
+            {
+              "title": "Gọi cho hai gia đình thuê gần đây",
+              "text": "Hỏi người bệnh khi đó trong tình trạng nào, ban đêm ra sao và vì sao công việc kết thúc. Hãy xin công ty số điện thoại nếu họ giữ."
+            },
+            {
+              "title": "Hỏi sức khỏe được kiểm tra thế nào",
+              "text": "Cô Giúp Việc cho biết người chăm sóc của họ [tự khai tình trạng sức khỏe](https://cogiupviec.com/cham-soc-nguoi-benh/). Tự khai không phải là khám sức khỏe, nên hãy yêu cầu giấy khám gần đây nếu người thân của bạn dễ bị nhiễm trùng, và thống nhất ai trả chi phí."
+            },
+            {
+              "title": "Hỏi ai ký với tư cách người sử dụng lao động",
+              "text": "Nếu công ty chỉ giới thiệu người, bạn là bên trả lương và ký hợp đồng lao động. Công ty chăm sóc thì có thể tự tuyển người và bán dịch vụ cho bạn. Hãy lấy câu trả lời bằng văn bản."
+            },
+            {
+              "title": "Giám sát ca đầu tiên",
+              "text": "Quan sát một lần đỡ người bệnh chuyển chỗ, một bữa ăn và một lần tắm rửa. Ghi sổ hằng ngày về bữa ăn, việc nhắc uống thuốc và các thay đổi, đồng thời cất tiền mặt và đồ quý ở nơi khác."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nếu người bệnh đang nằm viện thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy hỏi khoa điều trị trước khi đặt cọc. Tại Bệnh viện Đại học Y Dược TP. Hồ Chí Minh, mỗi người bệnh có [một người nuôi bệnh mỗi lần và được đăng ký hai người thay phiên](https://alobacsi.com/dich-vu-y/quy-dinh-danh-cho-nguoi-nuoi-benh-cua-benh-vien-dai-hoc-y-duoc-tphcm.html), theo AloBacsi, tính đến tháng 9 năm 2024. Người nuôi bệnh phải đeo thẻ, và muốn đổi người phải báo trước một ngày. Các bệnh viện khác có quy định riêng."
+        }
+      ]
+    },
+    {
+      "id": "contract-rest-insurance",
+      "title": "Hợp đồng, giờ nghỉ và bảo hiểm phải có những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu thuê trực tiếp, bạn là người sử dụng lao động của một lao động giúp việc gia đình. Điều 161 của [Bộ luật Lao động](https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11) xếp việc chăm sóc người bệnh và người cao tuổi vào công việc gia đình, còn Điều 162 yêu cầu hợp đồng bằng văn bản."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Công việc:** liệt kê từng việc chăm sóc, và ghi rõ có bao gồm nấu ăn, dọn dẹp cho những người khác trong nhà hay không. Điều 165 cấm giao việc ngoài hợp đồng.",
+            "**Tiền lương:** ghi mức lương, ngày trả lương, tiền làm ngày lễ và ai trả tiền ăn. Tiền ăn và chỗ ở cộng lại không được vượt quá [50% mức lương theo công việc](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html).",
+            "**Lương tối thiểu:** ở Vùng I là {{vnd:5310000}} một tháng trong năm 2026, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html). Mức này tăng lên {{vnd:5700000}} từ ngày 1 tháng 1 năm 2027 theo Nghị định 399/2026, theo [VTV](https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm).",
+            "**Giờ nghỉ:** ít nhất 8 giờ trong mỗi 24 giờ, trong đó có 6 giờ liên tục. Nếu không thể bố trí ngày nghỉ hằng tuần, phải cho nghỉ bình quân ít nhất 4 ngày một tháng.",
+            "**Nghỉ phép:** [12 ngày có lương sau 12 tháng](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html), cộng thêm các ngày lễ, tết.",
+            "**Thông báo:** báo cho Ủy ban nhân dân phường, xã [trong vòng 10 ngày](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html) kể từ khi ký, và báo lại trong vòng 10 ngày kể từ khi chấm dứt hợp đồng."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có phải đóng bảo hiểm xã hội cho người chăm sóc không?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn trả khoản tiền này cho người chăm sóc, không nộp vào quỹ bảo hiểm. Lao động giúp việc gia đình [không thuộc diện bảo hiểm xã hội bắt buộc](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm), nhưng [Nghị định 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668) buộc bạn trả thêm trong mỗi kỳ lương một khoản bằng phần đóng bảo hiểm xã hội và bảo hiểm y tế của người sử dụng lao động. Người chăm sóc sau đó tự lo tham gia bảo hiểm."
+        },
+        {
+          "type": "p",
+          "text": "Các quy định chúng tôi đã đọc không nêu một tỷ lệ chung nào cho lao động giúp việc gia đình. Phần đóng của người sử dụng lao động thông thường là 17% cho [ốm đau, thai sản, hưu trí và tử tuất](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm) và [3% cho bảo hiểm y tế](https://hethongphapluat.com/phap-luat/huong-dan/muc-dong-bao-hiem-y-te-2025-cap-nhat-chi-tiet-theo-luat-sua-doi-va-nghi-dinh-188.html). Theo cách tính của chúng tôi, đó là khoảng {{vnd:2000000}} trên mức lương {{vnd:10000000}}. Hãy xác nhận tỷ lệ và mức lương làm căn cứ với cơ quan bảo hiểm xã hội địa phương, và ghi khoản này thành một dòng riêng trong hợp đồng."
+        },
+        {
+          "type": "h3",
+          "text": "Một người chăm sóc có thể làm việc 24 giờ một ngày không?"
+        },
+        {
+          "type": "p",
+          "text": "Người chăm sóc có thể ở lại nhà bạn, nhưng không thể trực suốt 24 giờ. Nếu người thân của bạn cần giúp nhiều lần trong đêm, khó mà bảo đảm 6 giờ nghỉ liên tục. Hãy thuê thêm người thứ hai, chia phiên trong gia đình hoặc thuê riêng ca đêm, và tính cả chi phí đó khi so sánh báo giá."
+        },
+        {
+          "type": "table",
+          "caption": "Mức phạt với hộ gia đình thuê người giúp việc, áp dụng từ ngày 10 tháng 9 năm 2026 theo Nghị định 283/2026, do [VietTimes](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html) đưa tin tháng 8 năm 2026",
+          "headers": [
+            "Vi phạm",
+            "Mức phạt"
+          ],
+          "rows": [
+            [
+              "Không có hợp đồng bằng văn bản, hoặc không trả tiền tàu xe về nhà khi phải trả",
+              "Cảnh cáo, sau đó phạt {{vnd:1000000-3000000}} nếu tái phạm"
+            ],
+            [
+              "Không thông báo cho phường, xã",
+              "{{vnd:1000000-3000000}}"
+            ],
+            [
+              "Giữ giấy tờ tùy thân, hoặc không trả khoản tiền bảo hiểm",
+              "{{vnd:10000000-15000000}}"
+            ],
+            [
+              "Ngược đãi, quấy rối tình dục, cưỡng bức lao động hoặc dùng vũ lực, chưa đến mức là tội phạm",
+              "{{vnd:50000000-75000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Về các quy định chung hơn khi thuê người làm trong nhà, xem [thuê giúp việc nhà ở TP. Hồ Chí Minh](/huong-dan/giup-viec-nha)."
+        }
+      ]
+    },
+    {
+      "id": "if-it-does-not-work-out",
+      "title": "Nếu người chăm sóc không phù hợp thì sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước hết hãy yêu cầu công ty đổi người. Nếu bạn trực tiếp thuê, mỗi bên đều có thể chấm dứt hợp đồng mà không cần nêu lý do, miễn là báo trước ít nhất 15 ngày. Nếu báo trước ít hơn, bạn phải trả lương cho những ngày còn thiếu, theo [Nghị định 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Điều kiện đổi người rất khác nhau.** Cô Giúp Việc cho [đổi người miễn phí không giới hạn trong 45 ngày](https://cogiupviec.com/bang-gia/). Cô Tấm cho đổi người [trong 1–3 ngày làm việc đầu tiên](https://giupvieccotam.com/tim-giup-viec-cham-nguoi-benh-tai-benh-vien.html).",
+            "**Đổi người có thể mất vài ngày.** Cô Giúp Việc cho biết nếu người chăm sóc nghỉ đột ngột trong 45 ngày đó, thường có người thay sau [2–3 ngày làm việc](https://cogiupviec.com), nên hãy lưu sẵn số của một đơn vị nhận theo ca.",
+            "**Nếu người chăm sóc tự ý bỏ việc,** bạn có thể chấm dứt hợp đồng mà không cần báo trước sau khi họ vắng mặt từ 5 ngày làm việc liên tục trở lên mà không có lý do chính đáng.",
+            "**Người chăm sóc có thể nghỉ mà không cần báo trước** trong một số trường hợp, chẳng hạn khi bị trả lương trễ hoặc không trả đủ."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Bảo đảm an toàn cho người thân",
+              "text": "Nếu nghi ngờ có hành vi gây hại hoặc trộm cắp, trước hết hãy bố trí người khác chăm sóc. Giữ lại ảnh, tin nhắn và sổ ghi hằng ngày, rồi trình báo công an phường."
+            },
+            {
+              "title": "Báo trước bằng văn bản",
+              "text": "Ghi rõ ngày làm việc cuối cùng. Báo cho công ty ngay trong ngày để không mất thời hạn đổi người."
+            },
+            {
+              "title": "Thanh toán mọi khoản còn nợ",
+              "text": "Trả lương và khoản tiền bảo hiểm, đồng thời hỏi xem có phải trả trợ cấp thôi việc không. Bạn cũng phải trả [tiền tàu xe về nhà](https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11), trừ khi người chăm sóc chấm dứt hợp đồng trước thời hạn."
+            },
+            {
+              "title": "Thông báo cho phường, xã",
+              "text": "Làm việc này trong vòng 10 ngày kể từ khi hợp đồng chấm dứt."
+            },
+            {
+              "title": "Đưa tranh chấp lên cấp tiếp theo",
+              "text": "Hòa giải viên lao động có thể giúp, nhưng hòa giải [không bắt buộc với lao động giúp việc gia đình](https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-188). Tranh chấp có thể đưa thẳng ra trọng tài lao động hoặc tòa án."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài viết này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Người thân của bạn cần kiểu chăm sóc nào, hoặc ở nhà có an toàn cho họ không. Hãy hỏi bác sĩ điều trị.",
+            "Viện dưỡng lão và trung tâm chăm sóc ban ngày, nơi có cách tính phí và hợp đồng khác.",
+            "Giá của các đơn vị ngoài danh sách. Nhiều con số ở đây chỉ áp dụng cho TP. Hồ Chí Minh, nên ở nơi khác hãy xin báo giá bằng văn bản.",
+            "Bệnh viện và bảo hiểm y tế. Xem [chăm sóc sức khỏe và bảo hiểm y tế ở TP. Hồ Chí Minh](/teach-in-vietnam/healthcare-and-health-insurance-in-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Bảo hiểm y tế có chi trả cho người chăm sóc tại nhà ở Việt Nam không?",
+      "a": "Đừng trông chờ vào khoản này. VnExpress đưa tin tháng 10 năm 2025 rằng người dùng dịch vụ chăm sóc tại nhà ở Việt Nam tự trả toàn bộ chi phí. Nếu bạn có bảo hiểm tư nhân, hãy hỏi công ty bảo hiểm bằng văn bản xem hợp đồng có chi trả cho điều dưỡng tại nhà hoặc người chăm sóc không, và cần những giấy tờ gì."
+    },
+    {
+      "q": "Công ty có thể cử người chăm sóc đến nhanh đến mức nào?",
+      "a": "Thường trong vòng một ngày với việc chăm ở bệnh viện hoặc ở lại nhà. Cô Giúp Việc ở TP. Hồ Chí Minh cho biết, tính đến tháng 8 năm 2026, ca bệnh viện được bố trí người trong vòng 24 giờ, còn ca ở lại nhà thường có người ngay trong ngày nếu sẵn người. Công ty cho biết ca ngày tại nhà thường mất 2–3 ngày làm việc."
+    },
+    {
+      "q": "Người chăm sóc được thuê ngủ ở đâu trong bệnh viện?",
+      "a": "Thường là trên ghế gấp hoặc giường xếp cạnh người bệnh. Cô Giúp Việc cho biết gia đình lo chỗ ngủ này, và lo bữa ăn cho người chăm sóc hoặc trả một khoản tiền ăn đã thỏa thuận. Hãy hỏi khoa điều trị trước xem có cho người chăm sóc ở lại qua đêm và dùng giường xếp không."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law 15/2023/QH15 on Medical Examination and Treatment (full text)",
+      "publisher": "Government of Vietnam, Policy Portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm"
+    },
+    {
+      "title": "Law 41/2024/QH15 on Social Insurance (full text)",
+      "publisher": "Government of Vietnam, Policy Portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm"
+    },
+    {
+      "title": "Decree 145/2020/ND-CP, Articles 88–91 on domestic workers",
+      "publisher": "LawPlayer",
+      "url": "https://lawplayer.com/vn/act/vn-vbpl-152668"
+    },
+    {
+      "title": "Labour Code 2019, Chapter 11 (Articles 161–165)",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11"
+    },
+    {
+      "title": "Labour Code 2019, Article 188 on labour disputes",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-188"
+    },
+    {
+      "title": "Domestic workers: wages and days off",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html"
+    },
+    {
+      "title": "Penalties for households hiring domestic workers from 10 September 2026",
+      "publisher": "VietTimes",
+      "url": "https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html"
+    },
+    {
+      "title": "Regional minimum wage from 1 January 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html"
+    },
+    {
+      "title": "Regional minimum wage from 1 January 2027",
+      "publisher": "VTV",
+      "url": "https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm"
+    },
+    {
+      "title": "Health insurance contribution rates under Decree 188/2025",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/phap-luat/huong-dan/muc-dong-bao-hiem-y-te-2025-cap-nhat-chi-tiet-theo-luat-sua-doi-va-nghi-dinh-188.html"
+    },
+    {
+      "title": "Care of the sick: prices and duties",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com/cham-soc-nguoi-benh/"
+    },
+    {
+      "title": "Price list",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com/bang-gia/"
+    },
+    {
+      "title": "Home page: replacement policy",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com"
+    },
+    {
+      "title": "SAN care services and prices",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/san-care"
+    },
+    {
+      "title": "Four patient care services in Ho Chi Minh City",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/tin-tuc/dich-vu-cham-soc-nguoi-benh"
+    },
+    {
+      "title": "bCare by bTaskee: home care scope and limits",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/tin-tuc/cham-soc-suc-khoe-chuan-y-khoa-tai-nha-bcare-by-btaskee"
+    },
+    {
+      "title": "Elite Care packages and prices",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/elite-care"
+    },
+    {
+      "title": "Finding a carer for a patient in hospital",
+      "publisher": "Giúp Việc Cô Tấm",
+      "url": "https://giupvieccotam.com/tim-giup-viec-cham-nguoi-benh-tai-benh-vien.html"
+    },
+    {
+      "title": "Home care for older people is on the rise",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/duong-lao-tai-nha-len-ngoi-4942761.html"
+    },
+    {
+      "title": "Patient care prices over Tết",
+      "publisher": "Thời báo Tài chính Việt Nam",
+      "url": "https://thoibaotaichinhvietnam.vn/gia-dich-vu-cham-nguoi-benh-dip-tet-len-toi-2-trieu-dongngay-van-kho-tim-169518.html"
+    },
+    {
+      "title": "Rules for carers at the University Medical Center, Ho Chi Minh City",
+      "publisher": "AloBacsi",
+      "url": "https://alobacsi.com/dich-vu-y/quy-dinh-danh-cho-nguoi-nuoi-benh-cua-benh-vien-dai-hoc-y-duoc-tphcm.html"
+    }
+  ],
+  "related": [
+    "healthcare-and-health-insurance-in-ho-chi-minh-city",
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "4ea8c76aee429b434b9518fb1372c25beb4a4888349b30ed31b14ad4ebd3c690",
+      "w": 1672,
+      "h": 941,
+      "alt": "Người chăm sóc tại nhà mời một người cao tuổi dùng bữa bên cạnh khung tập đi, trong một ngôi nhà Việt Nam yên tĩnh.",
+      "caption": "Hỗ trợ sinh hoạt hằng ngày tại nhà."
+    },
+    "figures": [
+      {
+        "id": "ec55a6282497cf235defc9ebec1d0c4a33efadd70b1183ebf3026a600b90c5dc",
+        "w": 1448,
+        "h": 1086,
+        "after": "carer-or-nurse",
+        "alt": "Hai cảnh riêng biệt: người chăm sóc đỡ một người cao tuổi đi lại và điều dưỡng theo dõi dây truyền dịch.",
+        "caption": "Hỗ trợ sinh hoạt và chăm sóc y tế là những công việc khác nhau."
+      }
+    ]
+  }
+}

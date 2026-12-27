@@ -1,0 +1,486 @@
+{
+  "slug": "tho-sua-ong-nuoc",
+  "title": "Giá thợ sửa ống nước TP. Hồ Chí Minh: việc thường gặp (2026)",
+  "description": "Giá công thợ sửa ống nước bốn công ty ở TP. Hồ Chí Minh công bố cho cống, rò rỉ, vòi, bồn cầu, máy nước nóng, máy bơm, cùng phụ phí và ai trả khi ở nhà thuê.",
+  "h1": "Giá thợ sửa ống nước ở TP. Hồ Chí Minh: chi phí các việc thường gặp và điều cần chốt trước khi làm",
+  "eyebrow": "Sửa chữa nhà cửa",
+  "intro": "Thợ sửa ống nước ở TP. Hồ Chí Minh phần lớn tính tiền theo việc, vật tư tính riêng; các bảng giá xem ngày 26 tháng 12 năm 2026 chênh nhau nhiều: giá thông chậu rửa mặt cao nhất của công ty này gấp hơn hai lần công ty khác. Công ty sửa chữa 1Fix cho biết 16–18% đơn trong quý III năm 2026 có chi phí phát sinh ngoài dự kiến. Hãy chốt tổng tiền, vật tư và phí đến tận nơi (nếu có) bằng văn bản trước khi làm. Ở nhà thuê, chủ nhà trả phần lớn hư hỏng không do người thuê gây ra.",
+  "keyPoints": [
+    "Thay vòi nước có giá {{vnd:120000-185000}} theo [bảng giá tháng 12 năm 2026 của Thợ Việt](https://thoviet.com.vn/bang-gia-dich-vu-tho-viet), và {{vnd:180000-450000}} theo [số liệu quý III năm 2026 của 1Fix](https://1fix.vn/bang-gia-sua-dien-nuoc). Mức giá của 1Fix chưa gồm vòi.",
+    "Nhiều công ty quảng cáo kiểm tra miễn phí, nhưng [Gọi Thợ 24/7](https://goitho247.com/tho-dien-nuoc/) có thu phí nếu bạn chỉ cần xác định lỗi, và trang của họ không nói rõ là bao nhiêu.",
+    "Đừng bao giờ chấp nhận giá tính theo mét mà không có tổng tiền tối đa. Tháng 8 năm 2026, một nhóm thợ thông cống đòi {{vnd:17500000}} tại một căn hộ ở phường An Khánh, và số tiền giảm còn {{vnd:1000000}} sau khi công an vào cuộc, theo [Dân trí](https://dantri.com.vn/thoi-su/doi-thong-cong-bao-phi-175-trieu-chu-nha-o-tphcm-chi-tra-1-trieu-dong-20260814112006068.htm).",
+    "Nếu chủ nhà không bảo trì, [Điều 132 Luật Nhà ở](https://vi.wikisource.org/wiki/Luật_Nhà_ở_nước_Cộng_hòa_xã_hội_chủ_nghĩa_Việt_Nam_2023/Chương_VIII) cho phép người thuê tự làm sau khi thông báo bằng văn bản trước 15 ngày và được hoàn lại chi phí. Điều 477 Bộ luật Dân sự cũng áp dụng cho chi phí sửa chữa hợp lý khi chủ nhà đã được báo mà không sửa kịp thời."
+  ],
+  "sections": [
+    {
+      "id": "prices-for-common-jobs",
+      "title": "Thợ sửa ống nước lấy bao nhiêu cho các việc thường gặp?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn việc nhỏ được niêm yết từ {{vnd:120000}} đến {{vnd:850000}}, thường chỉ là tiền công. Thợ sửa ống nước chỉ chốt giá sau khi xem hư hỏng, vì vậy hãy dùng bảng này để đánh giá báo giá, đừng coi là biểu giá cố định."
+        },
+        {
+          "type": "table",
+          "caption": "Giá công bố theo từng việc, xem ngày 26 tháng 12 năm 2026. Nguồn: [Thợ Việt](https://thoviet.com.vn/bang-gia-dich-vu-tho-viet), [1Fix](https://1fix.vn/bang-gia-sua-dien-nuoc), [Hưng Thịnh](https://diennuochungthinh.com/tho-sua-ong-nuoc-tai-nha/), [Thanh Phong](https://suachuanhathanhphong.com/tho-sua-ong-nuoc/). Thứ tự không phải là xếp hạng.",
+          "headers": [
+            "Việc",
+            "Thợ Việt (bảng giá tháng 12 năm 2026)",
+            "1Fix (việc đã làm, quý III năm 2026)",
+            "Hưng Thịnh (bảng giá không ghi ngày)",
+            "Thanh Phong (bảng giá không ghi ngày)"
+          ],
+          "rows": [
+            [
+              "Nghẹt chậu rửa mặt",
+              "{{vnd:270000-380000}}",
+              "{{vnd:200000-550000}}",
+              "{{vnd:400000-850000}}",
+              "{{vnd:500000}}"
+            ],
+            [
+              "Nghẹt bồn rửa chén",
+              "{{vnd:380000-490000}}",
+              "Không niêm yết riêng",
+              "Từ {{vnd:400000}}",
+              "{{vnd:700000}}"
+            ],
+            [
+              "Nghẹt bồn cầu",
+              "{{vnd:485000-595000}}",
+              "{{vnd:200000-550000}}",
+              "Không niêm yết",
+              "{{vnd:700000}}"
+            ],
+            [
+              "Nghẹt thoát sàn nhà tắm",
+              "{{vnd:485000-595000}}",
+              "Không niêm yết riêng",
+              "Cống chính từ {{vnd:450000}}",
+              "{{vnd:850000}}"
+            ],
+            [
+              "Ống nước rò rỉ",
+              "{{vnd:165000-380000}} nếu ống đi nổi",
+              "{{vnd:300000-850000}}",
+              "Ống âm tường: báo giá sau khi khảo sát",
+              "{{vnd:500000}} với ống PVC"
+            ],
+            [
+              "Vòi nước",
+              "Thay: {{vnd:120000-185000}}",
+              "Sửa hoặc thay: {{vnd:180000-450000}}",
+              "Thay: {{vnd:150000-200000}}",
+              "Sửa vòi hỏng: {{vnd:550000-650000}}"
+            ],
+            [
+              "Van xả bồn cầu",
+              "{{vnd:140000-250000}}",
+              "Phao hoặc phụ kiện nắp: {{vnd:250000-500000}}, đã gồm vật tư",
+              "{{vnd:150000-250000}}",
+              "{{vnd:750000}}"
+            ],
+            [
+              "Lắp đặt máy nước nóng",
+              "Loại trực tiếp: {{vnd:250000-435000}}",
+              "{{vnd:300000-650000}}",
+              "Năng lượng mặt trời, dưới 200 lít: {{vnd:300000-500000}}",
+              "Không niêm yết"
+            ],
+            [
+              "Máy bơm nước",
+              "Lắp đặt: {{vnd:250000-435000}}",
+              "Sửa hoặc thay: {{vnd:450000-1100000}}",
+              "Lắp đặt: {{vnd:300000-400000}}",
+              "Sửa: {{vnd:800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các cột không hoàn toàn tương đương. 1Fix ghi chi phí của những việc đã làm xong, còn các công ty khác công bố giá tham khảo. Thanh Phong không tách vật tư khỏi tiền công, đó có thể là lý do một số mức giá của họ cao hơn."
+        },
+        {
+          "type": "h3",
+          "text": "Dò tìm chỗ rò rỉ ngầm tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Dò chỗ rò trên ống đi ngầm bằng máy là một việc tính riêng. [Trang dò rò rỉ nước của Thợ Việt](https://thoviet.com.vn/do-nuoc-ri) ghi {{vnd:800000-1200000}} cho tháng 12 năm 2026, trong khi [bảng giá chính](https://thoviet.com.vn/bang-gia-dich-vu-tho-viet) ghi {{vnd:865000-1300000}}. Hãy hỏi giá đó đã gồm việc sửa và hoàn trả tường hoặc sàn hay chưa."
+        },
+        {
+          "type": "h3",
+          "text": "Sửa máy nước nóng và máy bơm tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Chi phí tùy vào bộ phận bị hỏng. Các ví dụ dưới đây lấy từ trang tháng 12 năm 2026 của Thợ Việt về [máy nước nóng](https://thoviet.com.vn/sua-may-nuoc-nong) và [máy bơm](https://thoviet.com.vn/sua-may-bom-nuoc-tai-nha-tphcm)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Thanh đốt, máy nước nóng trực tiếp: {{vnd:430000-650000}}",
+            "Thanh đốt, máy nước nóng gián tiếp: {{vnd:650000-970000}}",
+            "Hàn bình chứa bị rò: {{vnd:970000-1500000}}",
+            "Phớt máy bơm: {{vnd:165000}}",
+            "Tụ điện cho máy bơm ly tâm, từ 350 W đến 1.000 W: {{vnd:250000-435000}}",
+            "Khắc phục tạm máy bơm không hút nước, chưa gồm vật tư: {{vnd:165000}}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "call-out-fee-and-materials",
+      "title": "Có phí đến tận nơi không, và giá đã gồm vật tư chưa?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Việc kiểm tra thường được quảng cáo là miễn phí, còn vật tư lớn thường tính thêm. Hai câu hỏi làm thay đổi hóa đơn là bạn phải trả bao nhiêu nếu không sửa, và khoản cộng thêm cho ban đêm, cuối tuần và quãng đường xa."
+        },
+        {
+          "type": "table",
+          "caption": "Thông tin từng công ty đưa ra về phí, vật tư và bảo hành, xem ngày 26 tháng 12 năm 2026. Nguồn được dẫn ở cột đầu tiên.",
+          "headers": [
+            "Công ty",
+            "Nếu bạn không sửa",
+            "Vật tư",
+            "Bảo hành công bố"
+          ],
+          "rows": [
+            [
+              "[Thợ Việt](https://thoviet.com.vn/)",
+              "Khảo sát và báo giá miễn phí",
+              "Tính thêm, theo [trang sửa ống nước](https://thoviet.com.vn/sua-ong-nuoc/)",
+              "Máy nước nóng: 30 ngày cho tiền công, 3–12 tháng cho linh kiện"
+            ],
+            [
+              "[1Fix](https://1fix.vn/bang-gia-sua-dien-nuoc)",
+              "Kiểm tra miễn phí trong nội thành",
+              "Đã gồm băng keo và ốc vít; vòi, máy bơm và ống tính thêm",
+              "3 tháng cho tiền công, nhưng một banner trên trang ghi 12"
+            ],
+            [
+              "[Gọi Thợ 24/7](https://goitho247.com/tho-dien-nuoc/) (trang cập nhật tháng 4 năm 2025)",
+              "Có thu phí nếu chỉ xác định lỗi; không công bố số tiền",
+              "Tính thêm",
+              "1–3 tháng cho phần nước"
+            ],
+            [
+              "[Hưng Thịnh](https://diennuochungthinh.com/tho-sua-ong-nuoc-tai-nha/)",
+              "Không nêu",
+              "Tính thêm",
+              "Có cam kết, không nêu thời hạn"
+            ],
+            [
+              "[Thanh Phong](https://suachuanhathanhphong.com/tho-sua-ong-nuoc/)",
+              "Không tính phí",
+              "Không tách khỏi tiền công",
+              "Tối đa 12 tháng, tùy việc"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Gọi thợ ban đêm, cuối tuần hoặc gấp thì đắt hơn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Trong các công ty được so sánh ở đây, chỉ 1Fix công bố các khoản phụ thu này. Đây là các mức trên [trang giá của họ](https://1fix.vn/bang-gia-sua-dien-nuoc), cập nhật ngày 26 tháng 12 năm 2026:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Từ 22:00 đến 06:00: thêm {{vnd:100000-300000}}",
+            "Gấp, trong ngày: thêm {{vnd:100000-300000}}",
+            "Cuối tuần và ngày lễ: tiền công tăng thêm 10–20%",
+            "Củ Chi, Hóc Môn, Nhà Bè và Bình Chánh: thêm {{vnd:50000-150000}} vì đường xa"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cũng trang này cho biết chi phí phát sinh ngoài dự kiến trung bình khoảng {{vnd:550000-650000}} ở những đơn có phát sinh. Một ví dụ họ nêu là phát hiện ống mục bên trong tường."
+        }
+      ]
+    },
+    {
+      "id": "agree-in-writing",
+      "title": "Nên thỏa thuận những gì bằng văn bản trước khi làm?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chốt một mức tổng tối đa, mức đó gồm những gì, và cách xử lý nếu thợ phát hiện thêm vấn đề khác. Một tin nhắn là đủ để làm bằng chứng: sau vụ ở phường An Khánh, [Techz](https://www.techz.vn/196-826-1-tho-thong-cong-bao-gia-175-trieu-chu-can-ho-thay-bat-thuong-goi-cong-an-va-chi-phai-tra-1-trieu-ylt705189.html) khuyên nên yêu cầu báo giá bằng văn bản và giữ lại tin nhắn, hóa đơn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gửi ảnh và một đoạn video ngắn",
+              "text": "Quay rõ chỗ rò, van khóa và tem ghi model của máy nước nóng hoặc máy bơm. Nói rõ bạn ở tầng mấy và ống đi nổi hay âm tường."
+            },
+            {
+              "title": "Hỏi về phí đến kiểm tra",
+              "text": "Hỏi bạn phải trả bao nhiêu nếu không sửa, và có phụ thu ban đêm, cuối tuần hoặc đường xa hay không."
+            },
+            {
+              "title": "Chốt tổng tiền trước khi thợ lấy đồ nghề ra",
+              "text": "Yêu cầu ghi riêng từng dòng: tiền công, từng vật tư kèm nhãn hiệu và giá, và VAT. Với việc thông cống, hãy hỏi giá trọn gói, không tính theo mét."
+            },
+            {
+              "title": "Đặt quy tắc cho chi phí phát sinh",
+              "text": "Ghi rõ không được cộng thêm khoản nào khi bạn chưa đồng ý. Nếu phải đục tường hoặc sàn, ghi rõ ai lát lại gạch."
+            },
+            {
+              "title": "Thử trước, trả tiền sau",
+              "text": "Xả nước, kiểm tra mối nối có khô không và yêu cầu xem bộ phận cũ. Lấy biên nhận ghi tên công ty, việc đã làm và thời hạn bảo hành."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Tin nhắn mẫu để gửi",
+          "text": "Vui lòng xác nhận tổng giá gồm công và vật tư, phí nếu tôi không sửa, và thời gian bảo hành. Không phát sinh chi phí khi tôi chưa đồng ý."
+        }
+      ]
+    },
+    {
+      "id": "price-tricks",
+      "title": "Cần cảnh giác với những chiêu báo giá nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chiêu gây tốn kém nhất là đơn giá không giới hạn khối lượng. Nghe qua điện thoại thì rẻ, và tổng tiền chỉ lộ ra khi việc đã xong."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Số mét không ai đo.** Tại chung cư Masteri An Phú vào tháng 8 năm 2026, một nhóm thợ báo giá {{vnd:350000}} một mét rồi tính thành 50 mét, theo [Dân trí](https://dantri.com.vn/thoi-su/doi-thong-cong-bao-phi-175-trieu-chu-nha-o-tphcm-chi-tra-1-trieu-dong-20260814112006068.htm). [Alo Thông Tắc](https://alothongtac.com/gia-thong-cong-nghet/), cũng là một công ty thông cống, cho biết có nhóm thợ luồn dây quá chỗ nghẹt để tăng số mét.",
+            "**Giá quảng cáo rất thấp.** Alo Thông Tắc cho biết các quảng cáo giá {{vnd:50000-99000}} chỉ là phí đi lại, không gồm sửa chữa.",
+            "**Ép giá khi nước đang tràn.** Cũng công ty này kể có nhóm thợ tăng giá khi nước bẩn còn lênh láng trên sàn. Hãy khóa van trước, rồi mới bàn chuyện tiền.",
+            "**Một công ty, hai mức giá.** [Bảng giá chính](https://thoviet.com.vn/bang-gia-dich-vu-tho-viet) của Thợ Việt ghi thay vòi nước {{vnd:120000-185000}}, trong khi [trang sửa ống nước](https://thoviet.com.vn/sua-ong-nuoc/) ghi {{vnd:162000-216000}}. 1Fix ghi thông bồn cầu {{vnd:200000-550000}} trên [một trang](https://1fix.vn/bang-gia-sua-dien-nuoc) và {{vnd:550000-1000000}} trên [trang khác](https://1fix.vn/dich-vu-sua-ong-nuoc-tai-nha). Có thể chỉ do trang cũ chưa cập nhật, nhưng hãy gửi ảnh chụp màn hình mức giá bạn mong đợi."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Nếu hóa đơn cao hơn nhiều so với báo giá",
+          "text": "Đừng tranh cãi một mình. Trong vụ Masteri An Phú, chủ nhà từ chối trả tiền và báo công an phường. Công an ở đó khuyên không gọi các số điện thoại tìm thấy trên mạng hoặc dán trên tường, cột điện; khi bị nghẹt cống, hãy hỏi ban quản lý tòa nhà trước tiên, theo [Dân trí ngày 14 tháng 8 năm 2026](https://dantri.com.vn/thoi-su/doi-thong-cong-bao-phi-175-trieu-chu-nha-o-tphcm-chi-tra-1-trieu-dong-20260814112006068.htm)."
+        },
+        {
+          "type": "p",
+          "text": "Để tìm nơi đặt thợ, xem [các ứng dụng sửa chữa và dịch vụ tại nhà](/huong-dan/app-giup-viec-don-dep-sua-chua-tai-nha)."
+        }
+      ]
+    },
+    {
+      "id": "tenant-or-landlord",
+      "title": "Ở nhà thuê, người thuê hay chủ nhà trả tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà phải sửa các hư hỏng trong nhà, trừ hư hỏng nhỏ mà theo tập quán người thuê tự lo. Đó là quy định tại Điều 477 [Bộ luật Dân sự](https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=183188), theo trích dẫn của [Báo Xây dựng](https://baoxaydung.vn/tai-san-thue-bi-hong-ai-la-nguoi-co-nghia-vu-phai-sua-chua-292853.html). Điều luật không liệt kê việc sửa ống nước nào là nhỏ, nên hợp đồng của bạn rất quan trọng."
+        },
+        {
+          "type": "table",
+          "caption": "Cách hiểu quy định theo hướng thực tế, không phải tư vấn pháp lý. Hãy xem hợp đồng của bạn trước.",
+          "headers": [
+            "Hư hỏng",
+            "Ai thường phải trả",
+            "Lý do"
+          ],
+          "rows": [
+            [
+              "Ống cũ bị vỡ hoặc rò trong tường",
+              "Chủ nhà",
+              "Hư hỏng của căn nhà không do người thuê gây ra"
+            ],
+            [
+              "Máy nước nóng hoặc máy bơm có sẵn trong nhà hỏng do cũ",
+              "Thường là chủ nhà",
+              "Là một phần của tài sản thuê, trừ khi hợp đồng quy định khác"
+            ],
+            [
+              "Gioăng mòn hoặc chi tiết nhỏ tương tự",
+              "Thường là người thuê",
+              "Có thể được coi là hư hỏng nhỏ theo tập quán"
+            ],
+            [
+              "Cống nghẹt do người thuê làm rơi đồ vào",
+              "Người thuê",
+              "Do người thuê gây ra"
+            ],
+            [
+              "Nghẹt ở đường cống chung của tòa nhà",
+              "Ban quản lý tòa nhà xử lý",
+              "Hệ thống thoát nước và bể phốt thuộc phần sở hữu chung theo [Điều 142 Luật Nhà ở](https://vi.wikisource.org/wiki/Luật_Nhà_ở_nước_Cộng_hòa_xã_hội_chủ_nghĩa_Việt_Nam_2023/Chương_IX)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Người thuê có thể trả tiền thợ rồi trừ vào tiền thuê nhà không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu bạn báo cho chủ nhà trước. Luật Nhà ở quy định thông báo bằng văn bản trước 15 ngày đối với việc bảo trì; [Điều 477 Bộ luật Dân sự](https://baoxaydung.vn/tai-san-thue-bi-hong-ai-la-nguoi-co-nghia-vu-phai-sua-chua-292853.html) cũng cho phép bạn đòi lại chi phí sửa chữa hợp lý khi chủ nhà đã được báo mà không sửa kịp thời. Nếu chủ nhà không bảo trì, [Điều 132 Luật Nhà ở](https://vi.wikisource.org/wiki/Luật_Nhà_ở_nước_Cộng_hòa_xã_hội_chủ_nghĩa_Việt_Nam_2023/Chương_VIII) cho phép người thuê tự làm sau khi thông báo bằng văn bản trước ít nhất 15 ngày, nêu rõ mức độ công việc và chi phí. Khi đó chủ nhà phải hoàn lại chi phí hoặc để trừ vào tiền thuê."
+        },
+        {
+          "type": "p",
+          "text": "Luật Nhà ở mới (56/2026/QH16) sẽ thay thế luật này từ ngày 1 tháng 7 năm 2027, theo [Người Quan Sát](https://nguoiquansat.vn/luat-nha-o-2026-chi-giu-nguyen-16-so-dieu-khoan-doanh-nghiep-bat-dong-san-can-chuan-bi-gi-truoc-ngay-1-7-2027-334964.html), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Ống vỡ thì không thể chờ 15 ngày. Hãy khóa van, gửi chủ nhà video cùng báo giá, và nhận được lời đồng ý bằng văn bản về số tiền trước khi thợ bắt đầu. Giữ lại biên nhận, vì một khoản sửa chữa chưa thanh toán có thể thành tranh cãi về [tiền cọc](/rental-deposit-vietnam)."
+        },
+        {
+          "type": "p",
+          "text": "Nếu chưa ký hợp đồng, hãy thêm điều khoản sửa chữa nêu rõ máy bơm, máy nước nóng và đường cống, đồng thời đặt một mức tiền mà dưới mức đó người thuê tự trả. [Mẫu hợp đồng thuê nhà](/huong-dan/hop-dong-thue-phong-tro) là điểm khởi đầu phù hợp. Nếu vẫn đang tìm nhà, [Housing Saigon](/housingsaigon), đối tác chính thức của eno.vn, đăng căn hộ và nhà cho thuê ở TP. Hồ Chí Minh. Hãy hỏi ai lo việc sửa ống nước trước khi ký."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Thợ sửa ống nước nào tốt nhất. Giá lấy từ trang của chính các công ty, và không ai kiểm tra tay nghề của họ cho bài này.",
+            "Cải tạo toàn bộ phòng tắm và đi mới đường ống cho cả căn nhà, những việc cần khảo sát tại chỗ và hợp đồng ghi chi tiết từng hạng mục.",
+            "Giá ngoài TP. Hồ Chí Minh. Thợ Việt cho biết việc dò rò rỉ ở các tỉnh khác cần báo giá riêng.",
+            "Tranh chấp với chủ nhà đang diễn ra. Hãy mang hợp đồng, tin nhắn và biên nhận đến gặp luật sư.",
+            "Tiền nước sinh hoạt. Xem [giá nước theo m³](/huong-dan/gia-nuoc-sinh-hoat-tp-hcm-2026)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thợ sửa ống nước ở TP. Hồ Chí Minh có xuất hóa đơn VAT không?",
+      "a": "Một số công ty có, nhưng hãy hỏi trước khi làm. Gọi Thợ 24/7 cho biết có xuất hóa đơn VAT khi khách yêu cầu, và Thợ Việt cũng ghi như vậy trên trang máy nước nóng. 1Fix cho biết giá trên trang sửa ống nước chưa gồm VAT, nên hãy hỏi tổng tiền được báo là trước hay sau thuế."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thợ Việt service price list, December 2026",
+      "publisher": "Thợ Việt",
+      "url": "https://thoviet.com.vn/bang-gia-dich-vu-tho-viet"
+    },
+    {
+      "title": "Electrical and plumbing repair prices in Ho Chi Minh City, third quarter 2026",
+      "publisher": "1Fix",
+      "url": "https://1fix.vn/bang-gia-sua-dien-nuoc"
+    },
+    {
+      "title": "Civil Code, Law No. 91/2015/QH13",
+      "publisher": "Vietnamese Government Portal",
+      "url": "https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=183188"
+    },
+    {
+      "title": "Housing Law 2023, Chapter VIII (Article 132, maintenance of rented homes)",
+      "publisher": "Wikisource",
+      "url": "https://vi.wikisource.org/wiki/Luật_Nhà_ở_nước_Cộng_hòa_xã_hội_chủ_nghĩa_Việt_Nam_2023/Chương_VIII"
+    },
+    {
+      "title": "Housing Law 2023, Chapter IX (Article 142, common property in apartment buildings)",
+      "publisher": "Wikisource",
+      "url": "https://vi.wikisource.org/wiki/Luật_Nhà_ở_nước_Cộng_hòa_xã_hội_chủ_nghĩa_Việt_Nam_2023/Chương_IX"
+    },
+    {
+      "title": "Who must repair a rented property when it is damaged? (Article 477 of the Civil Code)",
+      "publisher": "Báo Xây dựng",
+      "url": "https://baoxaydung.vn/tai-san-thue-bi-hong-ai-la-nguoi-co-nghia-vu-phai-sua-chua-292853.html"
+    },
+    {
+      "title": "Housing Law 2026 (No. 56/2026/QH16): what property firms need to prepare before 1 July 2027",
+      "publisher": "Người Quan Sát",
+      "url": "https://nguoiquansat.vn/luat-nha-o-2026-chi-giu-nguyen-16-so-dieu-khoan-doanh-nghiep-bat-dong-san-can-chuan-bi-gi-truoc-ngay-1-7-2027-334964.html"
+    },
+    {
+      "title": "Drain crew's bill at a Ho Chi Minh City apartment cut after police stepped in, 14 August 2026",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/thoi-su/doi-thong-cong-bao-phi-175-trieu-chu-nha-o-tphcm-chi-tra-1-trieu-dong-20260814112006068.htm"
+    },
+    {
+      "title": "Drain crew's quote, the apartment owner's police report and advice on written quotes, 13 August 2026",
+      "publisher": "Techz",
+      "url": "https://www.techz.vn/196-826-1-tho-thong-cong-bao-gia-175-trieu-chu-can-ho-thay-bat-thuong-goi-cong-an-va-chi-phai-tra-1-trieu-ylt705189.html"
+    },
+    {
+      "title": "Home plumbing repair prices",
+      "publisher": "Hưng Thịnh",
+      "url": "https://diennuochungthinh.com/tho-sua-ong-nuoc-tai-nha/"
+    },
+    {
+      "title": "Home plumbing repair prices",
+      "publisher": "Thanh Phong",
+      "url": "https://suachuanhathanhphong.com/tho-sua-ong-nuoc/"
+    },
+    {
+      "title": "Plumbing repair at home: price list",
+      "publisher": "Thợ Việt",
+      "url": "https://thoviet.com.vn/sua-ong-nuoc/"
+    },
+    {
+      "title": "Thợ Việt home page: surveys and quotes",
+      "publisher": "Thợ Việt",
+      "url": "https://thoviet.com.vn/"
+    },
+    {
+      "title": "Water heater repair prices, December 2026",
+      "publisher": "Thợ Việt",
+      "url": "https://thoviet.com.vn/sua-may-nuoc-nong"
+    },
+    {
+      "title": "Water pump repair prices, December 2026",
+      "publisher": "Thợ Việt",
+      "url": "https://thoviet.com.vn/sua-may-bom-nuoc-tai-nha-tphcm"
+    },
+    {
+      "title": "Water leak detection prices, December 2026",
+      "publisher": "Thợ Việt",
+      "url": "https://thoviet.com.vn/do-nuoc-ri"
+    },
+    {
+      "title": "Plumbing repair at home: price list",
+      "publisher": "1Fix",
+      "url": "https://1fix.vn/dich-vu-sua-ong-nuoc-tai-nha"
+    },
+    {
+      "title": "Electrician and plumber service: prices, survey fee and warranty",
+      "publisher": "Gọi Thợ 24/7",
+      "url": "https://goitho247.com/tho-dien-nuoc/"
+    },
+    {
+      "title": "Drain unblocking prices 2026 and low-price traps",
+      "publisher": "Alo Thông Tắc",
+      "url": "https://alothongtac.com/gia-thong-cong-nghet/"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "19218edf360007e95462e0f4658d9290cbdccaafaaed0dbd4fadd6836ed6491c",
+      "w": 1672,
+      "h": 941,
+      "alt": "Thợ sửa ống nước làm việc dưới chậu rửa, một người trong nhà cầm tấm thẻ trống bên cạnh tiền xu và phụ kiện ống nước.",
+      "caption": "Sửa ống nước và chi phí tại một căn nhà ở TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "cd2ac6b2c9ae137a47915e45812840137f0296e66cc9c8611282580927db92f5",
+        "w": 1448,
+        "h": 1086,
+        "after": "agree-in-writing",
+        "alt": "Hai bàn tay chỉ vào tờ giấy trống bên dưới các biểu tượng tiền công, phụ kiện ống nước và thợ đến nhà, mỗi biểu tượng đi kèm tiền xu.",
+        "caption": "Chốt tổng tiền, vật tư và phí đến tận nơi (nếu có) bằng văn bản trước khi làm."
+      }
+    ]
+  }
+}

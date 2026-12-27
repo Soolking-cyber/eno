@@ -1,0 +1,459 @@
+{
+  "slug": "viec-lam-giao-vien-tieng-anh-nguoi-nuoc-ngoai-tai-viet-nam",
+  "title": "Việc làm ESL ở Việt Nam 2026: lương, quy định, nơi ứng tuyển",
+  "description": "Việc làm ESL ở Việt Nam qua tin tuyển dụng đọc ngày 26/12/2026: lương theo giờ, ai tuyển ở thành phố nào và quy định về giáo viên thay đổi từ 15/1/2027.",
+  "h1": "Việc làm ESL ở Việt Nam: ai đang tuyển, trả bao nhiêu và điều gì thay đổi từ tháng 1/2027",
+  "eyebrow": "Việc làm giảng dạy",
+  "intro": "Việc làm ESL ở Việt Nam có ở trung tâm ngoại ngữ, trường công, trường mầm non và trường tư; toàn thời gian tại VUS, một chuỗi trung tâm lớn, là 20 đến 25 giờ dạy mỗi tuần, theo trang tuyển dụng của VUS vào tháng 12/2026. Thường bạn cần có bằng đại học và chứng chỉ giảng dạy. Tiêu chuẩn mới cho giáo viên nước ngoài áp dụng từ 15/1/2027 theo Nghị định 411/2026, nên ngày ký hợp đồng rất quan trọng. Mức lương được so sánh trong bảng đầu tiên bên dưới.",
+  "keyPoints": [
+    "**Lương khởi điểm:** {{vnd:450000}} một giờ trước thuế cho phần lớn giáo viên nước ngoài mới tại VUS, theo [VUS](https://teachenglish.vus.edu.vn/?p=979), tính đến tháng 12/2026.",
+    "**Mốc cần lưu ý:** từ 15/1/2027, giáo viên nước ngoài tại trường học và lớp ngoại ngữ phải đáp ứng tiêu chuẩn mới, theo [Nghị định 411/2026/ND-CP](https://luatvietnam.vn/giao-duc/nghi-dinh-411-2026-nd-cp-quy-dinh-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-viet-nam-457732-d1.html). Có lời mời làm việc mà chưa ký hợp đồng thì bạn không được áp dụng tiêu chuẩn cũ.",
+    "**Nhiều tin không ghi lương:** trong 32 tin trên [Vietnam Teaching Jobs](https://vietnamteachingjobs.com/jobs) ngày 26/12/2026, chỉ 9 tin nêu con số cụ thể.",
+    "**\"Lên đến\" là mức trần.** Hãy so sánh bằng cách lấy số giờ được đảm bảo nhân với mức lương ghi trong văn bản gửi cho bạn.",
+    "**Bạn không phải trả tiền để được tuyển.** [Bộ luật Lao động](https://dulieuphapluat.vn/van-ban/lao-dong/bo-luat-lao-dong-2019-45716.html) của Việt Nam quy định người lao động không phải chịu chi phí tuyển dụng."
+  ],
+  "sections": [
+    {
+      "id": "what-esl-jobs-pay",
+      "title": "Việc làm ESL ở Việt Nam trả lương bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn mức lương theo giờ chúng tôi tìm thấy trong tháng 12/2026 nằm trong khoảng {{vnd:450000}} đến {{vnd:650000}} trước thuế. Số giờ được đảm bảo ảnh hưởng đến thu nhập của bạn nhiều hơn mức lương mỗi giờ."
+        },
+        {
+          "type": "table",
+          "caption": "Lương việc làm ESL và dạy tiếng Anh ở Việt Nam, theo các trang đọc ngày 26/12/2026",
+          "headers": [
+            "Loại công việc",
+            "Mức lương công bố",
+            "Số giờ và thời gian làm việc",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Trung tâm ngoại ngữ, giáo viên mới",
+              "{{vnd:450000}} một giờ trước thuế",
+              "20–25 giờ một tuần nếu làm toàn thời gian, 12–18 giờ nếu làm bán thời gian; buổi tối ngày thường và cuối tuần",
+              "[VUS](https://teachenglish.vus.edu.vn/?p=979), tính đến tháng 12/2026"
+            ],
+            [
+              "Trung tâm ngoại ngữ, giáo viên mới",
+              "Lên đến {{vnd:500000}} một giờ",
+              "Toàn thời gian; không nêu số giờ",
+              "[Tin tuyển dụng của ILA](https://vietnamteachingjobs.com/jobs/view/becoming-full-time-esl-teachers-at-ila-fast-track-your-career-for-expatriates-currently-in-vietnam), nhận hồ sơ đến 1/1/2027"
+            ],
+            [
+              "Chương trình tại trường công, Hà Nội",
+              "{{vnd:480000-550000}} một giờ",
+              "Đảm bảo 60 giờ một tháng, chỉ trong học kỳ",
+              "[Eslbase](https://www.eslbase.com/teach-english/vietnam), tính đến tháng 12/2026"
+            ],
+            [
+              "Trường tư, giáo viên tiếng Anh, Hà Nội",
+              "{{vnd:600000-650000}} một giờ trước thuế",
+              "Bắt đầu tháng 2/2027",
+              "Tin của Sakura Schools trên [Vietnam Teaching Jobs](https://vietnamteachingjobs.com/jobs), đăng tháng 10/2026"
+            ],
+            [
+              "Trường quốc tế",
+              "Khoảng {{vnd:52000000}} và {{vnd:68000000}} một tháng tại hai trường ở TP. Hồ Chí Minh",
+              "Thường dành cho giáo viên phổ thông có bằng cấp chính quy",
+              "Khảo sát năm 2026 do [Eslbase](https://www.eslbase.com/teach-english/vietnam) dẫn lại, tính đến tháng 12/2026"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Lương theo giờ quy ra một tháng được bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Với mức khởi điểm của VUS, một tháng bốn tuần, mỗi tuần 20 đến 25 giờ, sẽ được {{vnd:36000000-45000000}} trước thuế. Nếu làm bán thời gian, 12 đến 18 giờ một tuần, cùng mức đó cho {{vnd:21600000-32400000}}. Đây là phép tính của chúng tôi, không phải con số VUS cam kết."
+        },
+        {
+          "type": "p",
+          "text": "Ví dụ về trường công cho thấy điểm cần lưu ý. Sáu mươi giờ dạy được bảo đảm với mức {{vnd:480000}} mỗi giờ là {{vnd:28800000}} một tháng, và khoản bảo đảm này dừng lại khi học kỳ kết thúc. Hãy hỏi rõ bạn được trả bao nhiêu trong dịp hè và dịp Tết Nguyên đán. Bài [hướng dẫn về mức lương](/teach-in-vietnam/english-teacher-salary-in-vietnam) nói kỹ hơn về thu nhập theo từng loại đơn vị tuyển dụng."
+        }
+      ]
+    },
+    {
+      "id": "where-in-vietnam",
+      "title": "Việc làm ESL tập trung ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn tin chúng tôi đọc là ở TP. Hồ Chí Minh và Hà Nội. Đà Nẵng và các thành phố biển nhỏ hơn có ít tin hơn, và ít nhất một nhà tuyển dụng lớn đòi hỏi nhiều kinh nghiệm hơn ở những nơi này."
+        },
+        {
+          "type": "table",
+          "caption": "Ví dụ tin tuyển giáo viên theo thành phố, đọc ngày 26/12/2026",
+          "headers": [
+            "Thành phố",
+            "Ai đang đăng tin",
+            "Điều cần biết"
+          ],
+          "rows": [
+            [
+              "TP. Hồ Chí Minh",
+              "VIA English Academy, bán thời gian, {{vnd:500000-560000}} một giờ; EIV, tuyển cho một trường công ở Quận 9 ([Vietnam Teaching Jobs](https://vietnamteachingjobs.com/jobs))",
+              "Vị trí ở trường công có thể xa trung tâm, nên hãy kiểm tra địa chỉ. VUS cho biết các cơ sở xa trung tâm hơn thường có nhiều giờ dạy hơn."
+            ],
+            [
+              "Hà Nội",
+              "Language Link, lên đến {{vnd:800000}} một giờ cho giáo viên ESL bậc trung học; Sakura Schools ([Vietnam Teaching Jobs](https://vietnamteachingjobs.com/jobs))",
+              "Mức trần theo giờ cao nhất chúng tôi thấy là ở đây, cho một vị trí tại trường cao cấp."
+            ],
+            [
+              "Đà Nẵng, Nha Trang và Vũng Tàu",
+              "ILA ([tin tuyển dụng](https://vietnamteachingjobs.com/jobs/view/becoming-full-time-esl-teachers-at-ila-fast-track-your-career-for-expatriates-currently-in-vietnam))",
+              "ILA yêu cầu ít nhất ba năm kinh nghiệm dạy tiếng Anh ở các thành phố này."
+            ],
+            [
+              "Đồng Nai và Bến Tre",
+              "IGC, một vị trí ESL toàn thời gian ([Vietnam Teaching Jobs](https://vietnamteachingjobs.com/jobs))",
+              "Tin tuyển dụng nêu mức lương tháng US$1.800–2.000."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mức lương ngoài các thành phố lớn chênh lệch nhiều. Một tin ở Quảng Ngãi, được dẫn từ [trang việc làm của eno.vn](/jobs-vietnam-expats) ngày 26/12/2026, trả US$400–800 một tháng, chưa bằng một nửa mức lương tháng trong tin ở Đồng Nai."
+        },
+        {
+          "type": "p",
+          "text": "Quận 9 là tên cũ mà các tin tuyển dụng vẫn dùng. Từ tháng 7/2025, địa chỉ chính thức dùng tên phường mới, nên hãy hỏi địa chỉ đầy đủ trước khi ước lượng quãng đường đi làm. Để cân nhắc giữa các thành phố, xem [so sánh Hà Nội, TP. Hồ Chí Minh và Đà Nẵng cho giáo viên](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)."
+        }
+      ]
+    },
+    {
+      "id": "requirements",
+      "title": "Cần những gì để dạy ESL ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chuẩn bị bằng cử nhân, chứng chỉ TEFL, TESOL hoặc CELTA, lý lịch tư pháp không có án tích và giấy phép lao động. VUS và ILA đều yêu cầu chứng chỉ ít nhất 120 giờ; đây là tiêu chuẩn tuyển dụng riêng của họ."
+        },
+        {
+          "type": "h3",
+          "text": "Điều gì thay đổi từ 15/1/2027?"
+        },
+        {
+          "type": "p",
+          "text": "[Nghị định 411/2026/ND-CP](https://luatvietnam.vn/giao-duc/nghi-dinh-411-2026-nd-cp-quy-dinh-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-viet-nam-457732-d1.html) do Chính phủ ban hành đặt ra một bộ tiêu chuẩn chung cho giáo viên nước ngoài ở trường phổ thông và áp dụng cả cho lớp ngoại ngữ."
+        },
+        {
+          "type": "table",
+          "caption": "Tiêu chuẩn giáo viên ngoại ngữ người nước ngoài ở trường phổ thông và lớp ngoại ngữ từ 15/1/2027 (Nghị định 411/2026, Điều 4, 7 và 11)",
+          "headers": [
+            "Nội dung xét",
+            "Người bản ngữ",
+            "Giáo viên nước ngoài khác"
+          ],
+          "rows": [
+            [
+              "Ai thuộc nhóm này",
+              "Công dân nước có tiếng Anh là ngôn ngữ chính thức, có bằng tốt nghiệp trung học phổ thông trở lên học bằng tiếng Anh do cơ sở nước ngoài cấp",
+              "Tất cả những người còn lại"
+            ],
+            [
+              "Bằng cấp",
+              "Bằng đại học trở lên",
+              "Bằng đại học trở lên thuộc ngành phù hợp với môn dạy"
+            ],
+            [
+              "Chứng minh năng lực giảng dạy",
+              "Chứng chỉ giảng dạy ngôn ngữ đó, hoặc chứng chỉ quốc tế được công nhận",
+              "Chứng chỉ nghiệp vụ sư phạm, hoặc ít nhất 2 năm giảng dạy ở trường phổ thông"
+            ],
+            [
+              "Trình độ tiếng Anh",
+              "Không phải kiểm tra",
+              "Ít nhất B2, trừ khi bạn đã học đại học toàn thời gian bằng tiếng Anh ở nước ngoài và bằng đó được công nhận"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cột bên phải dựa theo [cách LuatVietnam diễn giải nghị định](https://luatvietnam.vn/giao-duc/dieu-kien-doi-voi-giao-vien-nuoc-ngoai-giang-day-tai-cac-lop-ngoai-ngu-tu-15-01-2027-la-gi-886-117185-article.html), tính đến tháng 12/2026. Ở nhóm này, học vị tiến sĩ hoặc chức danh giáo sư được chấp nhận thay cho bằng cấp và giấy tờ chứng minh năng lực giảng dạy. Nghị định ghi là \"lớp ngoại ngữ\", nên hãy hỏi trung tâm ngoại ngữ sẽ áp dụng tiêu chuẩn nào cho bạn. Nếu trung tâm được coi là cơ sở giáo dục thường xuyên theo Điều 8, 2 năm giảng dạy tại các cơ sở như vậy cũng được tính."
+        },
+        {
+          "type": "p",
+          "text": "Trường mầm non thì khác. Giáo viên ngoại ngữ là người bản ngữ ở đó cần bằng cao đẳng trở lên, chứng chỉ giảng dạy và 90 tiết thực tập tại một cơ sở mầm non ở Việt Nam, theo [bản tóm tắt của Tạp chí Luật sư Việt Nam](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Lời mời làm việc không phải là hợp đồng",
+          "text": "Theo Điều 21, giáo viên được tuyển và đã ký hợp đồng trước 15/1/2027 vẫn có thể xin giấy phép theo tiêu chuẩn trước đây. Nếu bạn đã được chọn nhưng chưa ký trước ngày đó, tiêu chuẩn mới sẽ áp dụng. Tiêu chuẩn mới cũng áp dụng cho các đề nghị gia hạn hợp đồng từ ngày đó. Giáo viên đang làm việc có thể tiếp tục cho đến khi giấy phép hiện tại hết hạn."
+        },
+        {
+          "type": "h3",
+          "text": "Giấy phép lao động liên quan thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Giấy phép lao động được xét riêng, và nhà tuyển dụng là bên nộp hồ sơ. [Nghị định 393/2026/ND-CP](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) điều chỉnh việc này từ 5/12/2026, thay thế Nghị định 219/2025. Các trang vẫn dẫn Nghị định 219 đã lỗi thời đối với hồ sơ mới."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Diện chuyên gia thông thường:** bằng đại học cộng với ít nhất 2 năm kinh nghiệm phù hợp.",
+            "**Diện giảng dạy:** văn bản của cơ sở giáo dục xác nhận bạn đáp ứng tiêu chuẩn nghề nghiệp đối với giáo viên.",
+            "**Thời gian:** nhà tuyển dụng nộp hồ sơ ít nhất 10 ngày làm việc và nhiều nhất 60 ngày trước khi bạn bắt đầu làm. Cơ quan có thẩm quyền có 10 ngày làm việc để quyết định khi hồ sơ đầy đủ.",
+            "**Lý lịch tư pháp:** được cấp không quá 6 tháng trước khi nộp hồ sơ.",
+            "**Đổi nhà tuyển dụng:** bạn cần giấy phép mới, dù làm cùng loại công việc."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn có dưới 2 năm kinh nghiệm, hãy hỏi nhà tuyển dụng sẽ dùng diện nào và lấy câu trả lời bằng văn bản trước khi lên đường. Chúng tôi không tìm thấy hướng dẫn nào được công bố về cách từng tỉnh áp dụng diện giảng dạy, và cơ quan có thẩm quyền là bên quyết định cuối cùng. [Hướng dẫn về giấy phép lao động](/teach-in-vietnam/vietnam-work-permit-for-english-teachers) trình bày phần giấy tờ."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-esl-jobs",
+      "title": "Tìm việc làm ESL ở Việt Nam ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dùng trang việc làm để biết ai đang tuyển, rồi ứng tuyển qua trang tuyển dụng riêng của nhà tuyển dụng nếu có. Mỗi kênh dưới đây đều có phần còn thiếu."
+        },
+        {
+          "type": "table",
+          "caption": "Các nơi tìm việc làm ESL ở Việt Nam, so sánh ngày 26/12/2026",
+          "headers": [
+            "Nơi tìm",
+            "Chi phí với bạn",
+            "Phù hợp với",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Vietnam Teaching Jobs](https://vietnamteachingjobs.com/) (trang việc làm)",
+              "Đăng ký miễn phí",
+              "So sánh các trung tâm và trường tư; lưu việc làm và đặt thông báo qua email",
+              "Phải đăng nhập mới ứng tuyển được, và nhiều tin không ghi lương"
+            ],
+            [
+              "[Trang tuyển dụng VUS](https://teachenglish.vus.edu.vn/?p=979) (chuỗi trung tâm)",
+              "Không phải trả tiền; VUS coi mọi yêu cầu đóng tiền là lừa đảo",
+              "Người muốn có mức khởi điểm công khai và hợp đồng 12 tháng",
+              "Chỉ một nhà tuyển dụng; không có hợp đồng thời vụ ngắn hạn"
+            ],
+            [
+              "[EIV](https://recruitment.eiv.edu.vn/) (đơn vị cung ứng giáo viên cho trường học)",
+              "Trang của họ không nhắc đến khoản phí nào",
+              "Công việc ở trường học và trường mầm non tại TP. Hồ Chí Minh, Hà Nội và Đà Nẵng",
+              "Yêu cầu người bản ngữ hoặc người châu Âu thạo tiếng Anh, và đã có kinh nghiệm giảng dạy"
+            ],
+            [
+              "[Việc làm trên eno.vn](/jobs-vietnam-expats) (trang của chúng tôi)",
+              "Miễn phí; việc làm được dẫn liên kết không cần tài khoản eno.vn",
+              "Xem việc làm dẫn từ các trang việc làm và trang tuyển dụng của trường, kèm hạn nộp hồ sơ",
+              "eno.vn chưa xác minh các nhà tuyển dụng và không xử lý hồ sơ ứng tuyển"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu đã chọn được một chuỗi trung tâm, hãy bỏ qua các trang việc làm và dùng biểu mẫu của chính họ. Nếu bạn có giấy phép hành nghề giáo viên, hãy bắt đầu với [việc làm ở trường quốc tế](/teach-in-vietnam/international-school-jobs-in-vietnam), nơi có cách tuyển khác."
+        },
+        {
+          "type": "p",
+          "text": "Bạn cũng có thể để các trường tự tìm đến mình. [Trang giáo viên tiếng Anh trên eno.vn](/c/teachers) hiển thị hồ sơ công khai của giáo viên, gồm môn dạy, độ tuổi học viên và khu vực. Video giới thiệu không bắt buộc nhưng giúp các trường chọn bạn. Số điện thoại, email và CV của bạn được ẩn cho đến khi bạn chọn chia sẻ trong cuộc trò chuyện."
+        }
+      ]
+    },
+    {
+      "id": "when-to-apply",
+      "title": "Khi nào các trường ở Việt Nam tuyển dụng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trung tâm ngoại ngữ tuyển quanh năm, còn trường công tuyển nhiều nhất từ tháng 7 hoặc tháng 8 đến tháng 9 hoặc tháng 10, theo [Eslbase](https://www.eslbase.com/teach-english/vietnam), tính đến tháng 12/2026. Việc tuyển dụng chậm lại rõ rệt quanh Tết Nguyên đán, rơi vào [đầu tháng 2/2027](/huong-dan/ngay-nghi-le-viet-nam-2027-tet)."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đọc bài này vào cuối tháng 12 hoặc tháng 1, trung tâm là mục tiêu thực tế, cùng với các trường tư đang tuyển cho đợt bắt đầu vào tháng 2. Hai trường ở Hà Nội, Sakura và Nguyen Sieu, có đăng tin cho vị trí bắt đầu tháng 2/2027 vào ngày 26/12/2026. Với trường công, hãy chuẩn bị giấy tờ vào mùa xuân và nộp hồ sơ từ tháng 7."
+        }
+      ]
+    },
+    {
+      "id": "how-to-apply",
+      "title": "Ứng tuyển và kiểm tra lời mời làm việc thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy có văn bản ghi rõ số giờ, mức lương và phần giấy tờ trước khi ký, và đừng bao giờ đưa tiền hay để nhà tuyển dụng giữ giấy tờ gốc của bạn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chuẩn bị giấy tờ",
+              "text": "Chuẩn bị sẵn bằng cấp, chứng chỉ giảng dạy và thư xác nhận kinh nghiệm có chữ ký. Xin lý lịch tư pháp đủ muộn để giấy còn dưới 6 tháng khi nhà tuyển dụng nộp hồ sơ. Bằng cấp nước ngoài còn cần [chứng thực để dùng tại Việt Nam](/teach-in-vietnam/getting-your-degree-authenticated-for-vietnam)."
+            },
+            {
+              "title": "Hỏi các con số trước",
+              "text": "Trước khi dạy thử, hãy hỏi mức lương thực tế, đó có phải mức trước thuế không, và mỗi tháng được đảm bảo bao nhiêu giờ, kể cả dịp nghỉ lễ."
+            },
+            {
+              "title": "Phỏng vấn và dạy thử",
+              "text": "Mỗi nhà tuyển dụng làm một cách. VUS phỏng vấn qua video khoảng một giờ, rồi dự giờ bạn trong tháng đầu tiên."
+            },
+            {
+              "title": "Thống nhất về giấy phép bằng văn bản",
+              "text": "Hỏi ai nộp hồ sơ, theo diện nào và họ chi trả những gì. Chẳng hạn, VUS trả chi phí giấy phép và hoàn lại tiền chứng thực giấy tờ ba tháng sau khi giấy phép được cấp. Hãy hỏi ai lo và trả tiền cho các giấy tờ còn lại của bạn sau khi có giấy phép."
+            },
+            {
+              "title": "Kiểm tra hợp đồng rồi mới ký",
+              "text": "Đối chiếu hợp đồng với những gì bạn đã được nghe, dùng danh sách [những điều cần kiểm tra trong hợp đồng giảng dạy](/teach-in-vietnam/english-teaching-contracts-in-vietnam). Lưu ý ngày ký nếu gần 15/1/2027."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Đâu là dấu hiệu cảnh báo?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thu phí hoặc tiền đặt cọc.** [Bộ luật Lao động](https://dulieuphapluat.vn/van-ban/lao-dong/bo-luat-lao-dong-2019-45716.html) cấm người sử dụng lao động thu tiền để bảo đảm cho hợp đồng và giữ giấy tờ gốc của bạn.",
+            "**Giả mạo thương hiệu.** VUS cảnh báo có [các trang giả dùng logo của họ](https://teachenglish.vus.edu.vn/fake-job-warning) để thu thập dữ liệu cá nhân. Email thật của VUS có đuôi @vus-etsc.edu.vn.",
+            "**\"Cứ làm trước, giấy phép tính sau.\"** Làm việc không có giấy phép có thể khiến bạn bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất, theo [Tuoi Tre News](https://news.tuoitre.vn/foreign-workers-in-vietnam-what-to-know-as-new-penalty-rules-take-effect-september-10-103260824152235374.htm) viết về quy định có hiệu lực từ 10/9/2026."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Hồ sơ của riêng bạn có được duyệt hay không.** Chỉ nhà tuyển dụng và cơ quan cấp phép mới trả lời được.",
+            "**Việc làm cho giáo viên tiếng Anh người Việt.** Lương và tiêu chuẩn khác nhau; xem [lương giáo viên tiếng Anh người Việt ở TP. Hồ Chí Minh](/huong-dan/luong-giao-vien-tieng-anh-tphcm).",
+            "**Dạy kèm và dạy trực tuyến.** Xem [dạy kèm tại nhà và dạy trực tuyến](/teach-in-vietnam/private-tutoring-and-online-teaching-in-vietnam).",
+            "**Bạn sẽ chi tiêu bao nhiêu.** Xem [chi phí sinh hoạt của giáo viên ở TP. Hồ Chí Minh](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Không có bằng đại học thì có dạy tiếng Anh ở Việt Nam được không?",
+      "a": "Nhìn chung là không, nếu dạy ở trường phổ thông hoặc lớp ngoại ngữ theo tiêu chuẩn mới. Từ 15/1/2027, Nghị định 411/2026 yêu cầu giáo viên ngoại ngữ người nước ngoài ở đó có bằng đại học. Quy định về giấy phép lao động có một diện dựa trên 5 năm kinh nghiệm phù hợp, nhưng điều đó không xóa bỏ tiêu chuẩn giảng dạy riêng. Trường mầm non chấp nhận bằng cao đẳng với người bản ngữ, kèm thêm điều kiện."
+    },
+    {
+      "q": "Người không phải bản ngữ có xin được việc làm ESL ở Việt Nam không?",
+      "a": "Có, nhưng một số nhà tuyển dụng không nhận. VUS cho biết có thể xem xét người không phải bản ngữ nếu họ gửi video giới thiệu, còn một tin của ILA đang mở trong tháng 12/2026 yêu cầu người bản ngữ. Từ 15/1/2027, giáo viên không được tính là người bản ngữ thường cần tiếng Anh B2, bằng cấp phù hợp, và chứng chỉ nghiệp vụ sư phạm hoặc 2 năm giảng dạy ở trường phổ thông (hoặc, theo Điều 8, ở cơ sở giáo dục thường xuyên)."
+    },
+    {
+      "q": "Việc làm ESL ở Việt Nam có bao gồm chỗ ở không?",
+      "a": "Đừng mặc định là có nếu làm ở trung tâm ngoại ngữ. Tin tháng 12/2026 của ILA hỗ trợ tối đa 6 đêm chỗ ở khi mới đến, chứ không phải nhà ở lâu dài. Gói đãi ngộ của trường quốc tế có thể gồm nhà ở, vé máy bay và bảo hiểm y tế, theo Eslbase vào tháng 12/2026. Hãy yêu cầu ghi mọi khoản phụ cấp nhà ở vào hợp đồng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Decree 411/2026/ND-CP on foreigners working at education institutions in Vietnam (Vietnamese text)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-duc/nghi-dinh-411-2026-nd-cp-quy-dinh-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-viet-nam-457732-d1.html"
+    },
+    {
+      "title": "Decree No. 393/2026/ND-CP providing for foreign workers working in Vietnam (English text)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html"
+    },
+    {
+      "title": "Labour Code 2019, Law No. 45/2019/QH14 (Vietnamese text)",
+      "publisher": "Dữ Liệu Pháp Luật",
+      "url": "https://dulieuphapluat.vn/van-ban/lao-dong/bo-luat-lao-dong-2019-45716.html"
+    },
+    {
+      "title": "Teach English at VUS: frequently asked questions",
+      "publisher": "VUS",
+      "url": "https://teachenglish.vus.edu.vn/?p=979"
+    },
+    {
+      "title": "Fake job warning",
+      "publisher": "VUS",
+      "url": "https://teachenglish.vus.edu.vn/fake-job-warning"
+    },
+    {
+      "title": "Becoming Full-time ESL Teachers at ILA (job advert)",
+      "publisher": "ILA Vietnam, on Vietnam Teaching Jobs",
+      "url": "https://vietnamteachingjobs.com/jobs/view/becoming-full-time-esl-teachers-at-ila-fast-track-your-career-for-expatriates-currently-in-vietnam"
+    },
+    {
+      "title": "Teaching Jobs in Vietnam (current adverts)",
+      "publisher": "Vietnam Teaching Jobs",
+      "url": "https://vietnamteachingjobs.com/jobs"
+    },
+    {
+      "title": "Vietnam Teaching Jobs home page",
+      "publisher": "Vietnam Teaching Jobs",
+      "url": "https://vietnamteachingjobs.com/"
+    },
+    {
+      "title": "EIV Recruitment: English teaching jobs",
+      "publisher": "EIV International Education",
+      "url": "https://recruitment.eiv.edu.vn/"
+    },
+    {
+      "title": "Conditions for foreign teachers in language classes from 15 January 2027 (in Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-duc/dieu-kien-doi-voi-giao-vien-nuoc-ngoai-giang-day-tai-cac-lop-ngoai-ngu-tu-15-01-2027-la-gi-886-117185-article.html"
+    },
+    {
+      "title": "Conditions and standards for foreigners working in preschools and general schools (in Vietnamese)",
+      "publisher": "Vietnam Lawyer Journal (LSVN)",
+      "url": "https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html"
+    },
+    {
+      "title": "Foreign workers in Vietnam: what to know as new penalty rules take effect September 10",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/foreign-workers-in-vietnam-what-to-know-as-new-penalty-rules-take-effect-september-10-103260824152235374.htm"
+    },
+    {
+      "title": "Teaching English in Vietnam",
+      "publisher": "Eslbase",
+      "url": "https://www.eslbase.com/teach-english/vietnam"
+    },
+    {
+      "title": "Jobs in Vietnam for expats",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/jobs-vietnam-expats"
+    }
+  ],
+  "related": [
+    "finding-a-teaching-job-in-vietnam",
+    "requirements-to-teach-english-in-vietnam",
+    "types-of-english-teaching-jobs-in-vietnam",
+    "english-teacher-salary-in-vietnam",
+    "teaching-job-scams-in-vietnam",
+    "vietnam-work-permit-for-english-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "1ebff37fa4024f2e6119b690a33f56e1a835c286b911ffe2ad19df5f07ffc368",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một giáo viên không rõ mặt giới thiệu các hình khối cho học viên giữa những tòa nhà Việt Nam cách điệu và cây nhiệt đới.",
+      "caption": "Dạy tiếng Anh ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "3220cfb978392dd3042dad754e52dea7afb2caf9009674b17c2899b14ffe94e2",
+        "w": 1448,
+        "h": 1086,
+        "after": "requirements",
+        "alt": "Một giáo viên không rõ mặt đứng cạnh mũ tốt nghiệp, huy hiệu chứng chỉ, các bong bóng thoại trống và một cuốn sách mở.",
+        "caption": "Bằng cấp cần chuẩn bị cho việc làm dạy ESL."
+      }
+    ]
+  }
+}

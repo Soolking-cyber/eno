@@ -1,0 +1,509 @@
+{
+  "slug": "home-carer-for-elderly-or-sick-relative-vietnam",
+  "title": "Hiring a home carer in Vietnam: prices, duties, contract",
+  "description": "Carer prices per shift, day and month in Vietnam, at home and in hospital, what needs a licensed nurse, and the contract, rest and insurance rules.",
+  "h1": "Hiring a home carer for a sick or elderly relative in Vietnam: prices, duties and contract",
+  "eyebrow": "Care at home",
+  "intro": "In Vietnam you can hire a carer by the 4-, 8-, 12- or 24-hour shift, or live-in by the month. If you employ the carer yourself, the 2019 Labour Code requires a written contract and 15 days' notice to end it. A carer helps with washing, meals, moving and company. Injections, drips and other clinical work belong to licensed staff. Prices below were read on 26 December 2026.",
+  "keyPoints": [
+    "Care of a sick person, at home or in hospital, costs {{vnd:9000000-12000000}} a month in Ho Chi Minh City, according to [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), as of November 2026. For a live-in carer you also provide food and lodging.",
+    "A single 24-hour shift is listed at {{vnd:1196000}} by [SAN on Medpro](https://medpro.vn/san-care), read on 26 December 2026. Shifts suit days, not months.",
+    "One live-in carer cannot cover every night. [Decree 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668) requires at least 8 hours' rest a day, 6 of them in a row.",
+    "Nurses need a practising licence under the [Law on Medical Examination and Treatment](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm). Ask to see it before anyone gives an injection.",
+    "Keeping a carer's identity papers, or not paying the insurance money due, carries a fine of {{vnd:10000000-15000000}} since 10 September 2026, according to [VietTimes](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html)."
+  ],
+  "sections": [
+    {
+      "id": "carer-prices",
+      "title": "How much does a carer cost per shift, per day and live-in?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Expect roughly {{vnd:450000-700000}} for a 12-hour shift from the providers below, and {{vnd:8000000-12000000}} a month for a carer placed by an agency. A home carer (giúp việc chăm người bệnh) is a domestic worker or care assistant, not a nurse."
+        },
+        {
+          "type": "table",
+          "caption": "Published prices for non-medical care, read on 26 December 2026. These are the providers' own figures, and the final quote depends on the patient's condition.",
+          "headers": [
+            "Provider and date",
+            "Where",
+            "Arrangement",
+            "Price",
+            "Best for, and what to check"
+          ],
+          "rows": [
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026",
+              "Home or hospital, Ho Chi Minh City",
+              "Care of a sick person, by the month",
+              "{{vnd:9000000-12000000}} a month",
+              "The firm's newer figure for care of the sick. For a live-in carer you also provide food and lodging"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), August 2026",
+              "Home, Ho Chi Minh City",
+              "Live-in, by the month",
+              "{{vnd:9000000-11000000}} a month",
+              "Long-term care. You also provide food and lodging. Ask what the agency's own fee is"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), August 2026",
+              "Home, Ho Chi Minh City",
+              "Day shift, 8–10 hours",
+              "{{vnd:9000000-10000000}} a month",
+              "Families who can cover evenings and nights"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026",
+              "Home, Ho Chi Minh City",
+              "Live-in care of an older person",
+              "{{vnd:8000000-10000000}} a month",
+              "An older person who is not ill. Care of a sick person costs more"
+            ],
+            [
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), August 2026",
+              "Hospital, Ho Chi Minh City",
+              "Round the clock",
+              "{{vnd:500000-800000}} a day, or {{vnd:10000000-12000000}} a month",
+              "Daily rate for stays of 1–4 weeks. Heavy cases cost more"
+            ],
+            [
+              "[SAN on Medpro](https://medpro.vn/san-care), page undated",
+              "Home or hospital",
+              "8, 12 or 24 hours",
+              "{{vnd:520000}}, {{vnd:696000}} or {{vnd:1196000}} a shift",
+              "A few days of cover. Medical procedures are excluded"
+            ],
+            [
+              "[bTaskee, listed by Medpro](https://medpro.vn/tin-tuc/dich-vu-cham-soc-nguoi-benh), July 2026",
+              "Ask when booking",
+              "4 or 8 hours",
+              "{{vnd:240000}} or {{vnd:440000}} a session",
+              "Short daytime cover. Prices can change by area, peak hour and holiday"
+            ],
+            [
+              "[Cô Tấm](https://giupvieccotam.com/tim-giup-viec-cham-nguoi-benh-tai-benh-vien.html), page undated",
+              "Hospital",
+              "8, 12 or 24 hours",
+              "{{vnd:300000-400000}}, {{vnd:450000-550000}} or {{vnd:750000-950000}} a day",
+              "Hospital stays. Tube feeding or bedsore prevention can add {{vnd:100000-200000}} a day"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Is it cheaper to pay by the day or by the month?"
+        },
+        {
+          "type": "p",
+          "text": "By the month, once care lasts more than two or three weeks. Thirty 24-hour shifts at SAN's listed price come to {{vnd:35880000}}, about three to four times Cô Giúp Việc's monthly wage. The two are not the same service: the live-in carer sleeps in your home and must be given rest, food and days off."
+        },
+        {
+          "type": "h3",
+          "text": "Why do some quotes start much higher?"
+        },
+        {
+          "type": "p",
+          "text": "Care companies and specialist packages cost more than an agency placement. Home care centres commonly charged {{vnd:15000000-20000000}} a month, according to [VnExpress](https://vnexpress.net/duong-lao-tai-nha-len-ngoi-4942761.html), as of October 2025. Elite Care's 24-hour package for a bedridden stroke patient is listed at {{vnd:43600000}} a month, according to [Medpro](https://medpro.vn/elite-care), read on 26 December 2026."
+        },
+        {
+          "type": "h3",
+          "text": "What does a carer cost over Lunar New Year (Tết)?"
+        },
+        {
+          "type": "p",
+          "text": "Budget for about double if you hire by the day. A monthly wage normally stays the same, but holidays worked are paid extra: at least 300%, according to [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), as of November 2026. Agree the figure in writing early. WeCare 247 told [Thời báo Tài chính Việt Nam](https://thoibaotaichinhvietnam.vn/gia-dich-vu-cham-nguoi-benh-dip-tet-len-toi-2-trieu-dongngay-van-kho-tim-169518.html) in January 2025 that its usual {{vnd:500000-700000}} a day rose to {{vnd:1000000-2000000}} over ten days of the holiday. Cô Giúp Việc advises [booking before the 25th day of the last lunar month](https://cogiupviec.com/bang-gia/)."
+        }
+      ]
+    },
+    {
+      "id": "carer-or-nurse",
+      "title": "What can a carer do, and what needs a licensed nurse?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A carer supports daily life. Clinical work needs a licensed practitioner. Nursing is one of the titles that requires a practising licence under Article 26 of the [Law on Medical Examination and Treatment](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm), and Article 7 bans treating patients without meeting the law's conditions."
+        },
+        {
+          "type": "table",
+          "caption": "How providers divide the work, from the pages of Cô Giúp Việc, SAN and bCare by bTaskee, read on 26 December 2026",
+          "headers": [
+            "Task",
+            "Who does it"
+          ],
+          "rows": [
+            [
+              "Washing, toileting, changing clothes, meals",
+              "Carer"
+            ],
+            [
+              "Turning in bed, help with walking as directed",
+              "Carer"
+            ],
+            [
+              "Reminders to take prescribed medicine, watching for changes, calling the nurse or family",
+              "Carer"
+            ],
+            [
+              "Laundry, collecting meals, hospital paperwork, night watch",
+              "Carer, if it is in the contract"
+            ],
+            [
+              "Tube feeding",
+              "Providers differ. [Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/) allows it under a nurse's guidance, and [bCare](https://medpro.vn/tin-tuc/cham-soc-suc-khoe-chuan-y-khoa-tai-nha-bcare-by-btaskee) lists it as a carer's task. Ask the treating team"
+            ],
+            [
+              "Changing dressings",
+              "Medical staff at Cô Giúp Việc and [SAN](https://medpro.vn/san-care). bCare's carers change them only on healed external wounds"
+            ],
+            [
+              "Injections and drips",
+              "Doctor or nurse"
+            ],
+            [
+              "Placing or changing tubes and catheters, deep bedsores, breathing equipment, changes to medicine",
+              "Medical staff. bCare says its carers do none of these"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Can I book a nurse only for the clinical part?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, and a single visit costs far less than a full day of medical care. At Tokyo Family Clinic a prescribed injection at home is {{vnd:200000-300000}}, and wound care or stitch removal is {{vnd:350000-900000}}. Its 12-hour medical care is {{vnd:1800000}}. The prices are published by [Medpro](https://medpro.vn/tin-tuc/dich-vu-cham-soc-nguoi-benh), as of July 2026."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "A job title is not a licence",
+          "text": "Agencies may call staff trained, skilled or medical. If the work is clinical, ask for the person's practising licence and match the name to their identity card. Ask the treating doctor which tasks your relative needs: this guide gives no medical advice."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-hiring",
+      "title": "What should you check before a carer starts?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check identity, recent experience with the same kind of patient, and who the employer is. Do it before the first shift, because the carer may be alone with someone who cannot report a problem."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Write down the care needed",
+              "text": "List weight, mobility, toileting, night waking, feeding and equipment. Prices depend on the patient's condition, so a vague description gives you a quote that may not hold."
+            },
+            {
+              "title": "See the original identity card",
+              "text": "Compare the photo and name, and note the number. Give the card back: you may not keep it."
+            },
+            {
+              "title": "Call two recent families",
+              "text": "Ask what condition the patient had, how nights went, and why the job ended. Ask the agency for the numbers if it holds them."
+            },
+            {
+              "title": "Ask how health was checked",
+              "text": "Cô Giúp Việc says its carers [declare their own health](https://cogiupviec.com/cham-soc-nguoi-benh/). A declaration is not a medical examination, so ask for a recent certificate if your relative is vulnerable to infection, and agree who pays for it."
+            },
+            {
+              "title": "Ask who signs as employer",
+              "text": "An agency that only introduces the carer leaves you to pay the wage and sign the labour contract. A care company may employ the carer and sell you a service. Get the answer in writing."
+            },
+            {
+              "title": "Supervise a first shift",
+              "text": "Watch a transfer, a meal and a wash. Keep a daily log of meals, medicine reminders and changes, and store cash and valuables elsewhere."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What if the patient is in hospital?"
+        },
+        {
+          "type": "p",
+          "text": "Ask the ward before you pay a deposit. At the University Medical Center in Ho Chi Minh City, a patient has [one carer at a time and may register two who take turns](https://alobacsi.com/dich-vu-y/quy-dinh-danh-cho-nguoi-nuoi-benh-cua-benh-vien-dai-hoc-y-duoc-tphcm.html), according to AloBacsi, as of September 2024. The carer wears a card, and a change needs a day's notice. Other hospitals set their own rules."
+        }
+      ]
+    },
+    {
+      "id": "contract-rest-insurance",
+      "title": "What must the contract, rest and insurance cover?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If you hire the carer directly, you are the employer of a domestic worker. Article 161 of the [Labour Code](https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11) names care of sick and elderly people as domestic work, and Article 162 requires a written contract."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Duties:** list each care task, and say whether cooking and cleaning for the rest of the family are included. Article 165 bans giving work outside the contract.",
+            "**Pay:** state the wage, pay day, holiday pay, and who pays for meals. Meals and lodging together may not exceed [50% of the job wage](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html).",
+            "**Minimum wage:** in Region I it is {{vnd:5310000}} a month in 2026, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html). It rises to {{vnd:5700000}} from 1 January 2027 under Decree 399/2026, according to [VTV](https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm).",
+            "**Rest:** at least 8 hours in every 24, with 6 in a row. If a weekly day off is not possible, give at least 4 days off a month on average.",
+            "**Leave:** [12 paid days after 12 months](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html), plus public holidays.",
+            "**Notification:** tell the ward or commune People's Committee [within 10 days](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html) of signing, and again within 10 days of ending the contract."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Do I have to pay the carer's social insurance?"
+        },
+        {
+          "type": "p",
+          "text": "You pay the money to the carer, not to the insurance fund. Domestic workers are [outside compulsory social insurance](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm), but [Decree 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668) makes you add a sum equal to an employer's social and health insurance share to each wage. The carer then arranges their own cover."
+        },
+        {
+          "type": "p",
+          "text": "The rules we read give no single percentage for domestic workers. An ordinary employer's share is 17% for [sickness, maternity, pension and death benefits](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm) and [3% for health insurance](https://hethongphapluat.com/phap-luat/huong-dan/muc-dong-bao-hiem-y-te-2025-cap-nhat-chi-tiet-theo-luat-sua-doi-va-nghi-dinh-188.html). By our calculation, that is about {{vnd:2000000}} on a wage of {{vnd:10000000}}. Confirm the rate and the wage it applies to with the local social insurance office, and show the sum as its own line in the contract."
+        },
+        {
+          "type": "h3",
+          "text": "Can one carer work 24 hours a day?"
+        },
+        {
+          "type": "p",
+          "text": "A carer can live in, but cannot be on duty for 24 hours. If your relative needs help several times a night, the 6-hour unbroken rest is hard to give. Use a second carer, a family rota or separate night shifts, and include that cost when you compare quotes."
+        },
+        {
+          "type": "table",
+          "caption": "Penalties for households employing a domestic worker, in force since 10 September 2026 under Decree 283/2026, as reported by [VietTimes](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html) in August 2026",
+          "headers": [
+            "Breach",
+            "Penalty"
+          ],
+          "rows": [
+            [
+              "No written contract, or not paying the fare home when it is due",
+              "Warning, then {{vnd:1000000-3000000}} if repeated"
+            ],
+            [
+              "Not notifying the ward or commune",
+              "{{vnd:1000000-3000000}}"
+            ],
+            [
+              "Keeping identity papers, or not paying the insurance money",
+              "{{vnd:10000000-15000000}}"
+            ],
+            [
+              "Abuse, sexual harassment, forced labour or violence, short of a crime",
+              "{{vnd:50000000-75000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For the wider rules on household staff, see [hiring a housekeeper in Ho Chi Minh City](/guides/hiring-a-housekeeper-in-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "if-it-does-not-work-out",
+      "title": "What if the carer does not work out?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask the agency for a replacement first. If you employ the carer directly, either side can end the contract without a reason by giving at least 15 days' notice. If you give less, you owe wages for the missing days, under [Decree 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Replacement terms vary widely.** Cô Giúp Việc offers [unlimited free changes for 45 days](https://cogiupviec.com/bang-gia/). Cô Tấm offers a change [within the first 1–3 working days](https://giupvieccotam.com/tim-giup-viec-cham-nguoi-benh-tai-benh-vien.html).",
+            "**A replacement can take days.** Cô Giúp Việc says a carer who leaves suddenly within the 45 days is usually replaced in [2–3 working days](https://cogiupviec.com), so keep a shift provider's number ready.",
+            "**If the carer walks out,** you can end the contract without notice after 5 or more consecutive working days of absence with no valid reason.",
+            "**The carer can leave without notice** in some cases, such as when wages are late or not paid in full."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Make your relative safe",
+              "text": "If you suspect harm or theft, arrange other cover first. Keep photos, messages and the daily log, and report it to the ward police."
+            },
+            {
+              "title": "Give notice in writing",
+              "text": "State the last working day. Tell the agency on the same day so that the replacement period is not lost."
+            },
+            {
+              "title": "Settle everything owed",
+              "text": "Pay wages and insurance money, and ask whether severance is due. You also pay the [fare home](https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11), unless the carer ended the contract early."
+            },
+            {
+              "title": "Notify the ward or commune",
+              "text": "Do this within 10 days of the contract ending."
+            },
+            {
+              "title": "Take a dispute further",
+              "text": "A labour conciliator can help, but conciliation is [not compulsory for domestic workers](https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-188). The dispute can go straight to labour arbitration or to court."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Which care your relative needs, or whether home is safe for them. Ask the treating doctor.",
+            "Nursing homes and day centres, which charge and contract differently.",
+            "Prices outside the providers listed. Several figures here are for Ho Chi Minh City only, so ask for a written quote elsewhere.",
+            "Hospitals and medical insurance. See [healthcare and health insurance in Ho Chi Minh City](/teach-in-vietnam/healthcare-and-health-insurance-in-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does health insurance pay for a home carer in Vietnam?",
+      "a": "Do not count on it. VnExpress reported in October 2025 that people using home care services in Vietnam pay the full cost themselves. If you have a private policy, ask the insurer in writing whether it covers home nursing or a carer, and which papers it needs."
+    },
+    {
+      "q": "How quickly can an agency send a carer?",
+      "a": "Often within a day for hospital or live-in care. Cô Giúp Việc in Ho Chi Minh City says, as of August 2026, that hospital cases are matched within 24 hours and live-in home cases usually the same day if someone is available. It says day shifts at home usually take 2–3 working days."
+    },
+    {
+      "q": "Where does a hired carer sleep in hospital?",
+      "a": "Usually on a folding chair or camp bed beside the patient. Cô Giúp Việc says the family provides it, and either covers the carer's meals or pays an agreed food allowance. Ask the ward first whether an overnight carer and a folding bed are allowed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law 15/2023/QH15 on Medical Examination and Treatment (full text)",
+      "publisher": "Government of Vietnam, Policy Portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm"
+    },
+    {
+      "title": "Law 41/2024/QH15 on Social Insurance (full text)",
+      "publisher": "Government of Vietnam, Policy Portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm"
+    },
+    {
+      "title": "Decree 145/2020/ND-CP, Articles 88–91 on domestic workers",
+      "publisher": "LawPlayer",
+      "url": "https://lawplayer.com/vn/act/vn-vbpl-152668"
+    },
+    {
+      "title": "Labour Code 2019, Chapter 11 (Articles 161–165)",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11"
+    },
+    {
+      "title": "Labour Code 2019, Article 188 on labour disputes",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-188"
+    },
+    {
+      "title": "Domestic workers: wages and days off",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html"
+    },
+    {
+      "title": "Penalties for households hiring domestic workers from 10 September 2026",
+      "publisher": "VietTimes",
+      "url": "https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html"
+    },
+    {
+      "title": "Regional minimum wage from 1 January 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html"
+    },
+    {
+      "title": "Regional minimum wage from 1 January 2027",
+      "publisher": "VTV",
+      "url": "https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm"
+    },
+    {
+      "title": "Health insurance contribution rates under Decree 188/2025",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/phap-luat/huong-dan/muc-dong-bao-hiem-y-te-2025-cap-nhat-chi-tiet-theo-luat-sua-doi-va-nghi-dinh-188.html"
+    },
+    {
+      "title": "Care of the sick: prices and duties",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com/cham-soc-nguoi-benh/"
+    },
+    {
+      "title": "Price list",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com/bang-gia/"
+    },
+    {
+      "title": "Home page: replacement policy",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com"
+    },
+    {
+      "title": "SAN care services and prices",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/san-care"
+    },
+    {
+      "title": "Four patient care services in Ho Chi Minh City",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/tin-tuc/dich-vu-cham-soc-nguoi-benh"
+    },
+    {
+      "title": "bCare by bTaskee: home care scope and limits",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/tin-tuc/cham-soc-suc-khoe-chuan-y-khoa-tai-nha-bcare-by-btaskee"
+    },
+    {
+      "title": "Elite Care packages and prices",
+      "publisher": "Medpro",
+      "url": "https://medpro.vn/elite-care"
+    },
+    {
+      "title": "Finding a carer for a patient in hospital",
+      "publisher": "Giúp Việc Cô Tấm",
+      "url": "https://giupvieccotam.com/tim-giup-viec-cham-nguoi-benh-tai-benh-vien.html"
+    },
+    {
+      "title": "Home care for older people is on the rise",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/duong-lao-tai-nha-len-ngoi-4942761.html"
+    },
+    {
+      "title": "Patient care prices over Tết",
+      "publisher": "Thời báo Tài chính Việt Nam",
+      "url": "https://thoibaotaichinhvietnam.vn/gia-dich-vu-cham-nguoi-benh-dip-tet-len-toi-2-trieu-dongngay-van-kho-tim-169518.html"
+    },
+    {
+      "title": "Rules for carers at the University Medical Center, Ho Chi Minh City",
+      "publisher": "AloBacsi",
+      "url": "https://alobacsi.com/dich-vu-y/quy-dinh-danh-cho-nguoi-nuoi-benh-cua-benh-vien-dai-hoc-y-duoc-tphcm.html"
+    }
+  ],
+  "related": [
+    "healthcare-and-health-insurance-in-ho-chi-minh-city",
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "4ea8c76aee429b434b9518fb1372c25beb4a4888349b30ed31b14ad4ebd3c690",
+      "w": 1672,
+      "h": 941,
+      "alt": "A home carer offers a meal to an older adult beside a walking frame in a calm Vietnamese home.",
+      "caption": "Help with daily life at home."
+    },
+    "figures": [
+      {
+        "id": "ec55a6282497cf235defc9ebec1d0c4a33efadd70b1183ebf3026a600b90c5dc",
+        "w": 1448,
+        "h": 1086,
+        "after": "carer-or-nurse",
+        "alt": "Separate scenes show a carer helping an older adult walk and a nurse tending an intravenous drip.",
+        "caption": "Daily assistance and clinical care involve different duties."
+      }
+    ]
+  }
+}
