@@ -40,7 +40,7 @@ export const employerLetter = (name: string | null | undefined) =>
 const employerHue = (name: string) => [255, 150, 75, 25, 305, 205][[...nameKey(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6]
 
 /**
- * The employer's initial on a soft tint, from md (hub question 71); a job whose employer the card does not know shows a grey
+ * The employer's logo, else its initial on a soft tint (from md: hub question 71; on a phone too since 2026-12-27, question 93); a job whose employer the card does not know shows a grey
  * briefcase, so every title starts on one line. Decorative: the card names the employer in words where it has one.
  */
 function EmployerTile({ name, logo }: { name: string | null | undefined; logo?: string }) {
@@ -48,14 +48,14 @@ function EmployerTile({ name, logo }: { name: string | null | undefined; logo?: 
   // The 2:1 tile the school's own page shows, whole on white: a square would cut the words out of it.
   if (logo) return (
     // eslint-disable-next-line @next/next/no-img-element -- a 240×120 file of a few KB, already the drawn size at 2x
-    <img src={`/schools/logos/${logo}`} alt="" width={64} height={32} loading="lazy" data-employer-tile="logo" className="absolute left-4 top-4 h-12 w-16 rounded-xl border border-border bg-white object-contain p-0.5 max-md:hidden lg:top-1/2 lg:-translate-y-1/2" />
+    <img src={`/schools/logos/${logo}`} alt="" width={64} height={32} loading="lazy" data-employer-tile="logo" className="absolute left-4 top-4 h-12 w-16 rounded-xl border border-border bg-white object-contain p-0.5 max-md:left-3 max-md:h-11 max-md:w-14 lg:top-1/2 lg:-translate-y-1/2" />
   )
   return (
     <span
       aria-hidden
       data-employer-tile=""
       style={letter ? ({ '--tile-hue': employerHue(name!) } as CSSProperties) : undefined}
-      className={cn('absolute left-4 top-4 flex h-12 w-16 items-center justify-center rounded-xl text-lg font-bold max-md:hidden lg:top-1/2 lg:-translate-y-1/2', letter ? 'employer-tile' : 'bg-muted text-muted-foreground')}
+      className={cn('absolute left-4 top-4 flex h-12 w-16 items-center justify-center rounded-xl text-lg font-bold max-md:left-3 max-md:h-11 max-md:w-14 lg:top-1/2 lg:-translate-y-1/2', letter ? 'employer-tile' : 'bg-muted text-muted-foreground')}
     >
       {letter ?? <Briefcase className="size-5" />}
     </span>
@@ -73,8 +73,8 @@ const PAY_LINE = 'min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-ce
  * not this component: they keep CompactListingRow and the ruled list (listings-explorer.tsx; from `sm` it draws this, `jobCards`).
  * What batch 78 and b54 decided and this keeps, word for word (compact-listing-row.tsx has the record):
  *   · NO TILE: no thumbnail, no initials, no glyph. The role is the strongest line. ⛔ BELOW md ONLY SINCE 2026-12-24 (owner-approved,
- *     hub question 71: a small tile with the employer's initial, on a computer): from md, where two cards stand abreast, a 48px
- *     tile (EmployerTile) opens the card. ONE letter, never two: judges read "AI" for ASQ International as a word.
+ *     hub question 71: a small tile with the employer's initial, on a computer), AND NOWHERE SINCE 2026-12-27 (owner, question 93, from a
+ *     picture: real logos on phones too): a tile (EmployerTile) opens the card at every width. ONE letter, never two: judges read "AI" for ASQ International as a word.
  *   · ONE MEANING OF "LINKED" — the flag. The slot line prints a linked job's EMPLOYER (beside its pay too since 2026-12-24) and the title then
  *     drops the importer's " — <employer>" tail (card-title.ts); a linked job with no pay and no employer prints NO slot; an
  *     employer's own job keeps <Price>'s "Negotiable" (cardWords).
@@ -136,7 +136,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
       onMouseEnter={() => onPrefetch(l.id)}
       data-pending={pending || undefined}
       // The press belongs to what was pressed (the row's `has-[button:active]` rule): the heart or the chat press themselves.
-      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 lg:min-h-19 lg:content-center lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3 lg:active:scale-100 lg:data-pending:scale-100 rounded-2xl border border-line-strong bg-background py-4 pl-4 pr-1 text-left md:pl-24 lg:hover:bg-muted/50 lg:active:bg-muted transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
+      className="group relative grid h-full content-start cursor-pointer grid-cols-[minmax(0,1fr)_2.75rem] gap-x-1 lg:min-h-19 lg:content-center lg:grid-cols-[minmax(0,1fr)_13.5rem_13.5rem_2.75rem] xl:grid-cols-[minmax(0,1fr)_17rem_13rem_2.75rem] lg:gap-x-4 lg:rounded-none lg:border-0 lg:py-3.5 lg:pr-3 lg:active:scale-100 lg:data-pending:scale-100 rounded-2xl border border-line-strong bg-background py-4 pl-19 pr-1 text-left md:pl-24 lg:hover:bg-muted/50 lg:active:bg-muted transition-[background-color,scale] duration-100 active:scale-[0.99] active:bg-muted has-[button:active]:scale-100 has-[button:active]:bg-background data-pending:scale-[0.99]"
     >
       <a
         href={`/listings/${l.id}`}
@@ -184,7 +184,7 @@ export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefe
         </div>
       )}
       {/* No stated pay (lap 3, 26 Dec 2026): the place and the type stand at the foot, so the age keeps its corner and never wraps alone. */}
-      <div data-job-foot="" className="col-span-2 row-start-4 mt-2 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 pr-3 lg:contents">
+      <div data-job-foot="" className="col-span-2 row-start-4 mt-2 flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 pr-3 max-md:gap-x-2 lg:contents">
         {/* The figure in the cards' form (batch 94: "80M đ / month", "8,5 triệu / tháng"); its unit always (a rate). It may wrap
             at <Price>'s own break, never clip. */}
         {slot === 'pay' && <span className={PAY_LINE}>{l.jobPay ? <span data-job-pay="" className="text-t-card font-bold text-foreground">{jobPayText(l.jobPay, lang, tr)}{!l.jobPay.usd && <ApproxPay lo={l.jobPay.lo} hi={l.jobPay.hi} className="ml-1.5 text-t-meta font-medium text-muted-foreground lg:max-xl:hidden" />}</span> : <Price {...priceProps} className="text-t-card font-bold" />}</span>}

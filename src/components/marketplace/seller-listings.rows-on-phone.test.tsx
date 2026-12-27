@@ -88,7 +88,7 @@ describe('SellerListings phoneRow', () => {
     expect(cls).toEqual(expect.arrayContaining(['md:grid-cols-2', 'md:gap-3', 'lg:grid-cols-1', 'lg:gap-0', 'lg:border', 'lg:[&>*+*]:border-t']))
   })
 
-  it('…and while a sort is on its way, the rows\' placeholder is the job card\'s: the card\'s box, two role lines, no tile', async () => {
+  it('…and while a sort is on its way, the rows\' placeholder is the job card\'s: the card\'s box, two role lines, no photo', async () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
     render(<SellerListings listings={JOBS} phoneRow={Row} sortable initialSort="recent" serverScope={{ params: { category: 'jobs' }, total: 900, pageSize: 6 }} />)
     await userEvent.click(screen.getByRole('tab', { name: /price/i }))
@@ -97,7 +97,7 @@ describe('SellerListings phoneRow', () => {
     expect(held.className.split(' ')).toEqual(expect.arrayContaining(JOB_CARD_LIST.split(' ')))
     expect(held.children.length).toBe(6)
     for (const sk of Array.from(held.children)) {
-      expect(sk.className.split(' ')).toEqual(expect.arrayContaining(['rounded-2xl', 'border', 'border-line-strong', 'py-4', 'pl-4', 'pr-1']))
+      expect(sk.className.split(' ')).toEqual(expect.arrayContaining(['rounded-2xl', 'border', 'border-line-strong', 'py-4', 'pl-19', 'pr-1']))
       expect(sk.querySelector('.h-14')).toBeNull()
     }
   })

@@ -83,7 +83,7 @@ describe('the card', () => {
   it('is one bordered white card under its seller id, with no picture', () => {
     const c = card()
     const cls = root(c).className.split(' ')
-    expect(cls).toEqual(expect.arrayContaining(['rounded-2xl', 'border', 'border-line-strong', 'bg-background', 'py-4', 'pl-4', 'pr-1']))
+    expect(cls).toEqual(expect.arrayContaining(['rounded-2xl', 'border', 'border-line-strong', 'bg-background', 'py-4', 'pl-19', 'pr-1']))
     expect(root(c).getAttribute('data-sid')).toBe('linked-jobs')
     expect(c.querySelector('img')).toBeNull()
   })
@@ -120,15 +120,16 @@ describe('the card', () => {
   })
 })
 
-// ⛔ owner-approved 2026-12-24, hub question 71: the employer's initial, on a computer only; one letter, never two.
+// ⛔ owner-approved 2026-12-24, hub question 71: the employer's initial; one letter, never two.
+// On a phone too since 2026-12-27 (owner, hub question 93).
 describe('the employer tile', () => {
   const tile = (c: HTMLElement) => c.querySelector('[data-employer-tile]') as HTMLElement
-  it('one decorative letter in a 64 × 48px tile, from md, the card padded for it there only', () => {
+  it('one decorative letter in a tile at every width, smaller on a phone, the card padded for it', () => {
     const c = card()
     expect(tile(c).textContent).toBe('N')
     expect(tile(c).getAttribute('aria-hidden')).toBe('true')
-    expect(tile(c).className.split(' ')).toEqual(expect.arrayContaining(['absolute', 'h-12', 'w-16', 'max-md:hidden', 'employer-tile']))
-    expect(root(c).className.split(' ')).toEqual(expect.arrayContaining(['pl-4', 'md:pl-24']))
+    expect(tile(c).className.split(' ')).toEqual(expect.arrayContaining(['absolute', 'h-12', 'w-16', 'max-md:h-11', 'max-md:w-14', 'employer-tile']))
+    expect(root(c).className.split(' ')).toEqual(expect.arrayContaining(['pl-19', 'md:pl-24']))
   })
   it('one name, one hue, whatever its spacing or case', () => {
     const hue = (n: string) => tile(card({ jobEmployer: n })).style.getPropertyValue('--tile-hue')
