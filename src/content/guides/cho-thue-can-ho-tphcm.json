@@ -185,7 +185,7 @@
         },
         {
           "type": "p",
-          "text": "Ngày 24/11/2026, theo Chỉ số giá thuê eno.vn, Quận 7 (Phú Mỹ Hưng) có studio trung vị {{vnd:5400000}}, căn 1 phòng ngủ {{vnd:15000000}} và căn 2 phòng ngủ {{vnd:16800000}}, trên 103 căn hộ đăng. Trên [trang cho thuê](/c/rentals), chọn Quận 7 ở mục \"By area\" để xem các căn đang đăng ở khu này. Lưu ý cột 2 phòng ngủ của Quận 7 chỉ dựa trên 17 tin."
+          "text": "Ngày 24/11/2026, theo Chỉ số giá thuê eno.vn, Quận 7 (Phú Mỹ Hưng) có studio trung vị {{vnd:5400000}}, căn 1 phòng ngủ {{vnd:15000000}} và căn 2 phòng ngủ {{vnd:16800000}}, trên 103 căn hộ đăng. Trên [trang cho thuê](/c/rentals), chọn Quận 7 ở mục \"Theo khu vực\" để xem các căn đang đăng ở khu này. Lưu ý cột 2 phòng ngủ của Quận 7 chỉ dựa trên 17 tin."
         }
       ]
     },
@@ -222,7 +222,7 @@
           "items": [
             {
               "title": "Chọn khu vực",
-              "text": "Ở mục \"By area\", chọn từng quận một, ví dụ \"Go Vap District\", \"District 12\" hay \"Binh Thanh District\". Mỗi lần xem một quận giúp bạn so giá với đúng trung vị của quận đó."
+              "text": "Ở mục \"Theo khu vực\", chọn từng quận một, ví dụ \"Gò Vấp\", \"Quận 12\" hay \"Bình Thạnh\". Mỗi lần xem một quận giúp bạn so giá với đúng trung vị của quận đó."
             },
             {
               "title": "Thu hẹp kết quả",

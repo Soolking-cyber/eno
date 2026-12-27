@@ -8,7 +8,7 @@
   "keyPoints": [
     "Theo Điều 172 Luật Nhà ở 2023, bên chấm dứt hợp đồng thuê sớm phải báo trước cho bên kia ít nhất **30 ngày báo trước** trừ khi hợp đồng có quy định khác. Người thuê chỉ được tự chấm dứt hợp đồng trong 3 trường hợp.",
     "Theo mức giá thông thường của Saigon Moving tính đến tháng 11 năm 2026, từ bảng giá của họ trên eno.vn, gói chuyển nhỏ nhất có giá {{vnd:1250000}}: xe van 800 kg cho 10 km đầu cộng bốc xếp ở cả hai đầu.",
-    "Dự thảo của thành phố được Tuoi Tre đưa tin ngày 28 tháng 8 năm 2026 sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế nội thành từ 6:00 đến 22:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ sẽ áp dụng khung giờ nào.",
+    "Dự thảo của thành phố được Tuổi Trẻ đưa tin ngày 28 tháng 8 năm 2026 sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế nội thành từ 6:00 đến 22:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ sẽ áp dụng khung giờ nào.",
     "Mỗi tòa chung cư có quy định riêng về chuyển nhà. Hãy đăng ký việc chuyển nhà với ban quản lý ở **cả hai** đầu và đặt trước thang máy.",
     "FPT chỉ chuyển dịch vụ internet đến địa chỉ trong cùng tỉnh hoặc thành phố. Phí phụ thuộc vào chi nhánh và thời gian bạn đã sử dụng dịch vụ."
   ],
@@ -226,7 +226,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Có. Xe tải bị hạn chế trong nội thành, và một quy định nghiêm ngặt hơn đã được đề xuất. Theo Tuoi Tre ngày 28 tháng 8 năm 2026, Sở Xây dựng thành phố đang hoàn thiện dự thảo để trình Ủy ban Nhân dân. Theo dự thảo, xe tải và xe chuyên dùng chở trên 1 tấn không được vào khu vực hạn chế từ 6:00 đến 22:00 hàng ngày. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00 ([Tuoi Tre](https://tuoitre.vn/de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-22h-can-can-nhac-anh-huong-luu-thong-hang-hoa-100260828141502627.htm))."
+          "text": "Có. Xe tải bị hạn chế trong nội thành, và một quy định nghiêm ngặt hơn đã được đề xuất. Theo Tuổi Trẻ ngày 28 tháng 8 năm 2026, Sở Xây dựng thành phố đang hoàn thiện dự thảo để trình Ủy ban Nhân dân. Theo dự thảo, xe tải và xe chuyên dùng chở trên 1 tấn không được vào khu vực hạn chế từ 6:00 đến 22:00 hàng ngày. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00 ([Tuổi Trẻ](https://tuoitre.vn/de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-22h-can-can-nhac-anh-huong-luu-thong-hang-hoa-100260828141502627.htm))."
         },
         {
           "type": "p",
@@ -307,7 +307,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy ghi địa chỉ hành chính chính thức mới trong hợp đồng thuê và tên quận cũ mà mọi người vẫn dùng. Theo [Nghị quyết 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html), TP HCM có 168 đơn vị hành chính cấp phường và xã từ ngày 1 tháng 7 năm 2025, và các quận không còn tồn tại chính thức. Tài xế, đơn vị chuyển nhà và tin đăng vẫn ghi \"District 1\", \"Binh Thanh\" hoặc \"District 7\"."
+          "text": "Hãy ghi địa chỉ hành chính chính thức mới trong hợp đồng thuê và tên quận cũ mà mọi người vẫn dùng. Theo [Nghị quyết 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html), TP HCM có 168 đơn vị hành chính cấp phường và xã từ ngày 1 tháng 7 năm 2025, và các quận không còn tồn tại chính thức. Tài xế, đơn vị chuyển nhà và tin đăng vẫn ghi \"Quận 1\", \"Bình Thạnh\" hoặc \"Quận 7\"."
         },
         {
           "type": "table",
@@ -319,14 +319,14 @@
           ],
           "rows": [
             [
-              "Thao Dien (District 2, Thu Duc)",
-              "An Khanh",
-              "Thao Dien, An Khanh, Thu Thiem, An Loi Dong và phần còn lại của An Phu"
+              "Thảo Điền (Quận 2, Thủ Đức)",
+              "An Khánh",
+              "Thảo Điền, An Khánh, Thủ Thiêm, An Lợi Đông và phần còn lại của An Phú"
             ],
             [
-              "Tan Phu, District 7 (một phần của Phu My Hung)",
-              "Tan My",
-              "Tan Phu (District 7) và phần còn lại của Phu My (District 7)"
+              "Tân Phú, Quận 7 (một phần của Phú Mỹ Hưng)",
+              "Tân Mỹ",
+              "Tân Phú (Quận 7) và phần còn lại của Phú Mỹ (Quận 7)"
             ]
           ]
         },
@@ -366,7 +366,7 @@
     },
     {
       "q": "Xe tải có được chạy ban ngày ở TP HCM không?",
-      "a": "Xe tải bị hạn chế ở trung tâm TP HCM, và một quy định nghiêm ngặt hơn đã được đề xuất năm 2026. Tuoi Tre đưa tin ngày 28 tháng 8 năm 2026 rằng dự thảo của thành phố sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ dùng khung giờ nào."
+      "a": "Xe tải bị hạn chế ở trung tâm TP HCM, và một quy định nghiêm ngặt hơn đã được đề xuất năm 2026. Tuổi Trẻ đưa tin ngày 28 tháng 8 năm 2026 rằng dự thảo của thành phố sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ dùng khung giờ nào."
     },
     {
       "q": "Tôi có cần báo cho ban quản lý tòa nhà trước khi chuyển khỏi căn hộ ở TP HCM không?",
@@ -377,8 +377,8 @@
       "a": "Có. FPT chỉ chuyển đường truyền internet đến địa chỉ mới trong cùng tỉnh hoặc thành phố. Theo hướng dẫn thủ tục của FPT, đọc ngày 2 tháng 12 năm 2026, khách hàng nước ngoài mang theo hộ chiếu và hợp đồng dịch vụ, nếu có. FPT cho biết việc chuyển đường truyền có thể miễn phí hoặc tính phí, tùy chi nhánh và thời gian dịch vụ đã được sử dụng. Đường dây nóng và cửa hàng của FPT sẽ trả lời thắc mắc về phí."
     },
     {
-      "q": "Phường mới của Thao Dien ở TP HCM là gì?",
-      "a": "Thao Dien nay thuộc phường An Khanh. Theo Nghị quyết 1685/NQ-UBTVQH15, Thao Dien, An Khanh, Thu Thiem, An Loi Dong và phần còn lại của An Phu được nhập vào phường An Khanh từ ngày 1 tháng 7 năm 2025. TP HCM hiện có 168 đơn vị hành chính cấp phường và xã, và không còn quận chính thức. Đơn vị chuyển nhà và tài xế vẫn dùng tên cũ, vì vậy hãy cung cấp cả hai."
+      "q": "Phường mới của Thảo Điền ở TP HCM là gì?",
+      "a": "Thảo Điền nay thuộc phường An Khánh. Theo Nghị quyết 1685/NQ-UBTVQH15, Thảo Điền, An Khánh, Thủ Thiêm, An Lợi Đông và phần còn lại của An Phú được nhập vào phường An Khánh từ ngày 1 tháng 7 năm 2025. TP HCM hiện có 168 đơn vị hành chính cấp phường và xã, và không còn quận chính thức. Đơn vị chuyển nhà và tài xế vẫn dùng tên cũ, vì vậy hãy cung cấp cả hai."
     }
   ],
   "sources": [

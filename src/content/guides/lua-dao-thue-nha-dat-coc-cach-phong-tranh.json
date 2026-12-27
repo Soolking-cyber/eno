@@ -7,7 +7,7 @@
   "intro": "Để tránh bị lừa tiền cọc thuê nhà ở Việt Nam, đừng trả bất kỳ khoản nào cho đến khi bạn tận mắt xem đúng căn nhà và gặp chủ nhà, như Công an TP. Hồ Chí Minh đã cảnh báo vào tháng Chín năm 2025. Sau đó, kiểm tra tên trên giấy chứng nhận quyền sở hữu có khớp với giấy tờ tùy thân của người ký hợp đồng hay không. Ghi rõ tiền thuê, tiền cọc và điều kiện hoàn cọc bằng văn bản, rồi chuyển khoản cho đúng người đó.",
   "keyPoints": [
     "**Chưa xem nhà thì chưa trả tiền.** Tháng Chín năm 2025, Công an TP. Hồ Chí Minh khuyến cáo tuyệt đối không chuyển tiền cọc trước khi đến xem nhà và gặp chủ nhà ([VOH](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html)).",
-    "**Đã xem nhà vẫn chưa đủ để tin.** Ngày 4 tháng Chín năm 2026, [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) đưa tin một kẻ giả làm chủ nhà đã thuê căn hộ theo ngày rồi dẫn người thuê đến xem đúng căn hộ thật. Hãy kiểm tra giấy chứng nhận quyền sở hữu hoặc hỏi ban quản lý tòa nhà.",
+    "**Đã xem nhà vẫn chưa đủ để tin.** Ngày 4 tháng Chín năm 2026, [Báo Pháp Luật](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) đưa tin một kẻ giả làm chủ nhà đã thuê căn hộ theo ngày rồi dẫn người thuê đến xem đúng căn hộ thật. Hãy kiểm tra giấy chứng nhận quyền sở hữu hoặc hỏi ban quản lý tòa nhà.",
     "**Tiền cọc thường là một tháng tiền thuê.** Căn hộ dịch vụ hoặc căn hộ nội thất đầy đủ thường cọc hai tháng, theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam). Nếu bị đòi cọc hơn hai tháng, hãy hỏi lại bằng văn bản.",
     "**Từ ngày 1 tháng Một năm 2025, người môi giới bất động sản phải có chứng chỉ hành nghề** và phải làm việc trong một doanh nghiệp, không được hành nghề tự do ([Luật sư Việt Nam](https://lsvn.vn/moi-gioi-bat-dong-san-khong-duoc-hanh-nghe-tu-do-tu-01-01-2025-1703232771.html)).",
     "**Nếu đã lỡ chuyển tiền**, hãy gọi ngay cho ngân hàng, giữ lại mọi tin nhắn và chứng từ chuyển khoản, rồi trình báo công an phường. Đừng bao giờ trả “phí lấy lại tiền”."
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy làm ba bước kiểm tra trước khi trả bất kỳ khoản nào: xem đúng căn nhà, gặp người đang quản lý căn nhà đó và xác nhận họ có quyền cho thuê. Công an TP. Hồ Chí Minh đưa ra trình tự này trong [cảnh báo tháng Chín năm 2025](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html), và [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) nhắc lại vào ngày 4 tháng Chín năm 2026."
+          "text": "Hãy làm ba bước kiểm tra trước khi trả bất kỳ khoản nào: xem đúng căn nhà, gặp người đang quản lý căn nhà đó và xác nhận họ có quyền cho thuê. Công an TP. Hồ Chí Minh đưa ra trình tự này trong [cảnh báo tháng Chín năm 2025](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html), và [Báo Pháp Luật](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) nhắc lại vào ngày 4 tháng Chín năm 2026."
         },
         {
           "type": "p",
@@ -62,7 +62,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Xem được nhà không chứng minh ai là chủ",
-          "text": "Trong một vụ việc được [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) đưa tin ngày 4 tháng Chín năm 2026, kẻ lừa đảo thuê một căn hộ theo ngày, giả làm chủ nhà và dẫn người thuê xem căn hộ thật. Nạn nhân trả trước sáu tháng tiền thuê. Một tuần sau, chủ nhà thật đến với chìa khóa và giấy tờ sở hữu. Hãy kiểm tra giấy tờ, đừng chỉ xem căn hộ."
+          "text": "Trong một vụ việc được [Báo Pháp Luật](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) đưa tin ngày 4 tháng Chín năm 2026, kẻ lừa đảo thuê một căn hộ theo ngày, giả làm chủ nhà và dẫn người thuê xem căn hộ thật. Nạn nhân trả trước sáu tháng tiền thuê. Một tuần sau, chủ nhà thật đến với chìa khóa và giấy tờ sở hữu. Hãy kiểm tra giấy tờ, đừng chỉ xem căn hộ."
         }
       ]
     },
@@ -112,7 +112,7 @@
               "Môi giới giả trong hội nhóm",
               "Sau khi bạn đăng bài “tìm phòng”, một “môi giới” nói chủ nhà sẽ trả phí cho họ và yêu cầu bạn chuyển một tháng tiền thuê để giữ phòng.",
               "Bị giục trả tiền vì “nhiều người đang hỏi”, rồi đến ngày xem nhà thì bị chặn số",
-              "[Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html), tháng Chín năm 2026"
+              "[Báo Pháp Luật](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html), tháng Chín năm 2026"
             ],
             [
               "Chủ nhà ở nước ngoài",
@@ -134,7 +134,7 @@
         },
         {
           "type": "p",
-          "text": "Mỗi lần mất thường không nhiều, nhưng kẻ gian lặp lại cùng một chiêu với rất nhiều nạn nhân. Theo [Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) ngày 4 tháng Chín năm 2026, tiền cọc trong các vụ môi giới giả thường là khoản nhỏ, tối đa {{vnd:1000000}}. Cũng bài báo ngày 4 tháng Chín năm 2026 của Bao Phap Luat cho biết công an đã bắt một nghi phạm bị cáo buộc chiếm đoạt hơn {{vnd:300000000}} của 150 nạn nhân. Theo [Batdongsan.com.vn](https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333), trong một vụ năm 2023, chủ nhà giả đòi cọc {{vnd:3000000}} trước khi cho xem nhà."
+          "text": "Mỗi lần mất thường không nhiều, nhưng kẻ gian lặp lại cùng một chiêu với rất nhiều nạn nhân. Theo [Báo Pháp Luật](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) ngày 4 tháng Chín năm 2026, tiền cọc trong các vụ môi giới giả thường là khoản nhỏ, tối đa {{vnd:1000000}}. Cũng bài báo ngày 4 tháng Chín năm 2026 của Báo Pháp Luật cho biết công an đã bắt một nghi phạm bị cáo buộc chiếm đoạt hơn {{vnd:300000000}} của 150 nạn nhân. Theo [Batdongsan.com.vn](https://wiki.batdongsan.com.vn/wiki/lua-dao-thue-nha-769333), trong một vụ năm 2023, chủ nhà giả đòi cọc {{vnd:3000000}} trước khi cho xem nhà."
         },
         {
           "type": "h3",
@@ -190,7 +190,7 @@
               "Hội nhóm Facebook và Zalo",
               "Không được nêu trong các bài báo đã đọc",
               "Đăng nhu cầu và nhanh chóng nhận phản hồi từ chủ nhà, môi giới",
-              "Bài đăng không được kiểm duyệt. Môi giới giả liên hệ người đăng bài trong nhóm ([Bao Phap Luat](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html)), và cuộc trò chuyện bị chuyển sang Zalo hoặc Viber ([VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov))"
+              "Bài đăng không được kiểm duyệt. Môi giới giả liên hệ người đăng bài trong nhóm ([Báo Pháp Luật](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html)), và cuộc trò chuyện bị chuyển sang Zalo hoặc Viber ([VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov))"
             ],
             [
               "Batdongsan.com.vn",
@@ -296,7 +296,7 @@
     },
     {
       "q": "Đặt cọc thuê nhà ở Việt Nam trước khi xem nhà có an toàn không?",
-      "a": "Không. Đặt cọc trước khi xem nhà là cách người thuê ở Việt Nam mất tiền phổ biến nhất. Công an TP. Hồ Chí Minh, Bao Phap Luat và muaban.net đều khuyên chỉ đặt cọc sau khi đã tận mắt xem nhà. Trang an toàn của eno.vn gọi một kiểu là chiêu lừa điển hình: chủ nhà nói mình đang ở nước ngoài và sẽ gửi chìa khóa qua chuyển phát khi nhận được tiền cọc."
+      "a": "Không. Đặt cọc trước khi xem nhà là cách người thuê ở Việt Nam mất tiền phổ biến nhất. Công an TP. Hồ Chí Minh, Báo Pháp Luật và muaban.net đều khuyên chỉ đặt cọc sau khi đã tận mắt xem nhà. Trang an toàn của eno.vn gọi một kiểu là chiêu lừa điển hình: chủ nhà nói mình đang ở nước ngoài và sẽ gửi chìa khóa qua chuyển phát khi nhận được tiền cọc."
     },
     {
       "q": "Tiền cọc thuê nhà ở Việt Nam bao nhiêu là bình thường?",
@@ -312,11 +312,11 @@
     },
     {
       "q": "Môi giới bất động sản ở Việt Nam có cần chứng chỉ không?",
-      "a": "Có. Từ ngày 1 tháng Một năm 2025, môi giới bất động sản ở Việt Nam phải có chứng chỉ hành nghề môi giới và phải làm việc trong một doanh nghiệp thay vì hành nghề tự do, theo bài viết của tạp chí Luật sư Việt Nam về Luật Kinh doanh bất động sản. Cách kiểm tra nhanh là đề nghị môi giới cho xem chứng chỉ và tên công ty. Hãy cảnh giác với “môi giới” liên hệ bạn sau khi bạn đăng bài trong nhóm và nói chủ nhà trả phí: Bao Phap Luat đã đưa tin đúng chiêu lừa này vào tháng Chín năm 2026."
+      "a": "Có. Từ ngày 1 tháng Một năm 2025, môi giới bất động sản ở Việt Nam phải có chứng chỉ hành nghề môi giới và phải làm việc trong một doanh nghiệp thay vì hành nghề tự do, theo bài viết của tạp chí Luật sư Việt Nam về Luật Kinh doanh bất động sản. Cách kiểm tra nhanh là đề nghị môi giới cho xem chứng chỉ và tên công ty. Hãy cảnh giác với “môi giới” liên hệ bạn sau khi bạn đăng bài trong nhóm và nói chủ nhà trả phí: Báo Pháp Luật đã đưa tin đúng chiêu lừa này vào tháng Chín năm 2026."
     },
     {
       "q": "Các chiêu lừa đảo thuê nhà phổ biến ở Việt Nam là gì?",
-      "a": "Tháng Chín năm 2025, Công an TP. Hồ Chí Minh nêu bốn chiêu lừa đảo thuê nhà phổ biến. Đó là tin đăng giả với phòng giá rẻ và ảnh sao chép, người giả làm chủ nhà hoặc môi giới, người thuê cho nhiều người thuê lại cùng một phòng và giữ hết tiền cọc, và hợp đồng có chữ ký, con dấu giả. Tháng Chín năm 2026, Bao Phap Luat còn đưa tin một chủ nhà giả đã thuê căn hộ theo ngày và dẫn người thuê xem đúng căn hộ thật."
+      "a": "Tháng Chín năm 2025, Công an TP. Hồ Chí Minh nêu bốn chiêu lừa đảo thuê nhà phổ biến. Đó là tin đăng giả với phòng giá rẻ và ảnh sao chép, người giả làm chủ nhà hoặc môi giới, người thuê cho nhiều người thuê lại cùng một phòng và giữ hết tiền cọc, và hợp đồng có chữ ký, con dấu giả. Tháng Chín năm 2026, Báo Pháp Luật còn đưa tin một chủ nhà giả đã thuê căn hộ theo ngày và dẫn người thuê xem đúng căn hộ thật."
     }
   ],
   "sources": [
