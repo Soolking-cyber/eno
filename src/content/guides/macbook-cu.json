@@ -1,0 +1,668 @@
+{
+  "slug": "macbook-cu",
+  "title": "Giá MacBook cũ tại Việt Nam theo đời máy (tháng 12/2026)",
+  "description": "Giá rao MacBook cũ dòng Air và Pro, chip M1 đến M4 và Intel, đọc ngày 26 tháng 12 năm 2026, kèm phân hạng của shop, giá thu mua và khóa máy cần kiểm tra trước.",
+  "h1": "Mua MacBook cũ tại Việt Nam: giá theo đời máy và những điều cần kiểm tra trước khi trả tiền",
+  "eyebrow": "Đồ điện tử cũ",
+  "intro": "MacBook cũ tại Việt Nam đáng mua từ chip M1 (2020) trở đi: theo MacRumors, máy Intel không chạy được macOS 27, phát hành ngày 14 tháng 9 năm 2026. Dưới đây là giá rao theo đời máy, RAM và ổ cứng, đọc trên eno.vn ngày 26 tháng 12 năm 2026, đặt cạnh giá cửa hàng và giá thu mua. Trước khi trả tiền, hãy kiểm tra bốn điều ngay trên máy: Khóa kích hoạt (Activation Lock), quyền quản lý của công ty, tình trạng pin và số sê-ri.",
+  "keyPoints": [
+    "**Air M1, 256GB:** {{vnd:13490000-15490000}} tùy hạng ngoại hình, theo [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu), tính đến ngày 26 tháng 12 năm 2026.",
+    "**Nâng RAM tốn hơn nâng ổ cứng.** Trong các tin đăng trên eno.vn đọc ngày 26 tháng 12 năm 2026, từ 8GB lên 16GB trên Air M2 15 inch tốn thêm {{vnd:4640000}}, còn từ 256GB lên 512GB tốn thêm {{vnd:2270000}}.",
+    "**Không có MacBook Intel nào trong danh sách hỗ trợ macOS 27 của Apple.** Đời cũ nhất được hỗ trợ là [các máy M1 năm 2020](https://support.apple.com/en-us/127255).",
+    "**Pin chai làm thay đổi giá máy.** Thay pin chính hãng cho Air M1 tốn {{vnd:4600000}}, theo [bảng giá của TopCare](https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948), tính đến ngày 14 tháng 10 năm 2026.",
+    "**Chỉ trả tiền sau khi máy đã được xóa sạch trước mặt bạn**, đã kết nối Wi-Fi và bắt đầu thiết lập mà không đòi tài khoản của người khác hay hiện màn hình Remote Management."
+  ],
+  "sections": [
+    {
+      "id": "used-macbook-prices-by-model",
+      "title": "MacBook cũ tại Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trên eno.vn, MacBook cũ như mới dùng chip Apple được rao từ {{vnd:18680000}} cho Air M1 vào ngày 26 tháng 12 năm 2026. Các máy Intel có giá từ {{vnd:7780000}}."
+        },
+        {
+          "type": "p",
+          "text": "Hãy xem bảng này như bảng giá máy như mới của một cửa hàng, không phải giá trung bình thị trường. Gần như tất cả máy cũ đều được mô tả là như mới và nằm ở An Khánh (Thảo Điền), TP. Hồ Chí Minh. Tin đăng chúng tôi mở xem là của một cửa hàng, HAGA Smartech, đối tác chính thức của eno.vn. Máy hạng thấp hơn và máy do cá nhân bán có ở phần tiếp theo."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao MacBook Air cũ trên [eno.vn](/c/electronics), đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Đời máy",
+            "RAM / ổ cứng",
+            "Giá rao"
+          ],
+          "rows": [
+            [
+              "Air M1 13 inch (2020)",
+              "8GB / 256GB",
+              "{{vnd:18680000}}"
+            ],
+            [
+              "Air M1 13 inch (2020)",
+              "8GB / 512GB",
+              "{{vnd:19650000}}"
+            ],
+            [
+              "Air M2 13 inch (2022)",
+              "16GB / 512GB",
+              "{{vnd:27620000-30750000}}"
+            ],
+            [
+              "Air M2 13 inch (2022)",
+              "16GB / 1TB",
+              "{{vnd:32890000-33220000}}"
+            ],
+            [
+              "Air M2 15 inch (2023)",
+              "8GB / 256GB",
+              "{{vnd:24810000}}"
+            ],
+            [
+              "Air M2 15 inch (2023)",
+              "16GB / 256GB",
+              "{{vnd:29450000}}"
+            ],
+            [
+              "Air M3 13 inch (2024)",
+              "16GB / 256GB",
+              "{{vnd:30100000}}"
+            ],
+            [
+              "Air M3 13 inch (2024)",
+              "16GB / 512GB",
+              "{{vnd:32140000}}"
+            ],
+            [
+              "Air M3 15 inch (2024)",
+              "8GB / 256GB",
+              "{{vnd:25890000}}"
+            ],
+            [
+              "Air M3 15 inch (2024)",
+              "16GB / 512GB",
+              "{{vnd:33220000}}"
+            ],
+            [
+              "Air M4 13 inch (2025)",
+              "16GB / 512GB",
+              "{{vnd:33970000}}"
+            ],
+            [
+              "Air M4 15 inch (2025)",
+              "16GB / 512GB",
+              "{{vnd:38180000}}"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao MacBook Pro và máy Intel cũ trên [eno.vn](/c/electronics), đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Đời máy",
+            "RAM / ổ cứng",
+            "Giá rao"
+          ],
+          "rows": [
+            [
+              "Pro 13 inch M1 (2020)",
+              "8GB / 256GB",
+              "{{vnd:21480000}}"
+            ],
+            [
+              "Pro 13 inch M1 (2020)",
+              "16GB / 512GB",
+              "{{vnd:26100000}}"
+            ],
+            [
+              "Pro 13 inch M2 (2022)",
+              "16GB / 512GB",
+              "{{vnd:29130000}}"
+            ],
+            [
+              "Pro 14 inch M1 Pro (2021)",
+              "16GB / 512GB",
+              "{{vnd:33650000}}"
+            ],
+            [
+              "Pro 16 inch M1 Pro (2021)",
+              "16GB / 512GB",
+              "{{vnd:32890000}}"
+            ],
+            [
+              "Pro 14 inch M2 Pro (2023)",
+              "16GB / 512GB",
+              "{{vnd:40780000-42400000}}"
+            ],
+            [
+              "Pro 16 inch M2 Pro (2023)",
+              "16GB / 512GB",
+              "{{vnd:41750000}}"
+            ],
+            [
+              "Pro 14 inch M3 Pro (2023)",
+              "18GB / 512GB",
+              "{{vnd:46500000}}"
+            ],
+            [
+              "Pro 16 inch M3 Pro (2023)",
+              "18GB / 512GB",
+              "{{vnd:48230000}}"
+            ],
+            [
+              "Pro 16 inch M4 Max (2024)",
+              "48GB / 1TB",
+              "{{vnd:76990000}}"
+            ],
+            [
+              "Air Intel 13 inch (2017)",
+              "8GB / 128GB",
+              "{{vnd:7780000}}"
+            ],
+            [
+              "Air Intel 13 inch (2020, Core i3)",
+              "8GB / 256GB",
+              "{{vnd:11760000}}"
+            ],
+            [
+              "Pro Intel 13 inch (2020, Core i7)",
+              "16GB / 512GB",
+              "{{vnd:16840000}}"
+            ],
+            [
+              "Pro Intel 16 inch (2019)",
+              "16GB / 512GB đến 64GB / 1TB",
+              "{{vnd:17060000-24380000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nên chi tiền cho RAM hay ổ cứng?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy chi cho RAM nếu bạn định dùng máy nhiều năm, vì sau này không thể nâng thêm. Đây là khoản nâng cấp đắt hơn: với Air M2 15 inch ở trên, bản 8GB và 512GB có giá {{vnd:27080000}}, còn bản 16GB và 256GB là {{vnd:29450000}}. Ổ cứng ngoài có thể bù cho ổ trong nhỏ."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao hai chiếc MacBook giống hệt nhau lại khác giá?"
+        },
+        {
+          "type": "p",
+          "text": "Hạng máy, pin, bộ sạc và nước xuất xứ đều ảnh hưởng đến giá. Một chiếc Air M2 16GB và 512GB có ghi \"(J)\" được rao {{vnd:27620000}}, trong khi máy cùng cấu hình không có ký hiệu này là {{vnd:30750000}}. Tiêu đề tin không giải thích ký hiệu. Hãy hỏi rõ ý nghĩa của mọi mã chữ cái và xem kiểu bàn phím trước khi chốt giá."
+        }
+      ]
+    },
+    {
+      "id": "shop-prices-and-dealer-offers",
+      "title": "Cửa hàng, người bán cá nhân và nơi thu mua ra giá bao nhiêu cho cùng một đời máy?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trên thị trường chung, Air M1 cũ bản 256GB có giá từ khoảng {{vnd:10000000}} đến {{vnd:15500000}}, theo [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook), tính đến ngày 28 tháng 11 năm 2026. Giá thu mua cùng chiếc máy đó thấp hơn nhiều, và đó là mức sàn để bạn tham khảo khi trả giá."
+        },
+        {
+          "type": "table",
+          "caption": "Giá cửa hàng từ [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) (26 tháng 12 năm 2026), khoảng giá thị trường từ [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook) (28 tháng 11 năm 2026), giá thu mua tham khảo từ [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/) tại TP. Hồ Chí Minh (tháng 11 năm 2026)",
+          "headers": [
+            "Đời máy",
+            "Giá cửa hàng",
+            "Khoảng giá thị trường",
+            "Giá thu mua"
+          ],
+          "rows": [
+            [
+              "Air M1, 256GB",
+              "{{vnd:13490000-15490000}}",
+              "{{vnd:10000000-15500000}}",
+              "{{vnd:7000000-9500000}} (8GB)"
+            ],
+            [
+              "Air M2 13 inch, 16GB / 256GB",
+              "{{vnd:17090000-19090000}}",
+              "{{vnd:15700000-22000000}} (mọi phiên bản)",
+              "{{vnd:12000000-15000000}}"
+            ],
+            [
+              "Air M4 13 inch, 16GB / 512GB",
+              "{{vnd:26990000-30490000}}",
+              "{{vnd:21000000-27000000}} (mọi phiên bản)",
+              "{{vnd:19000000-23000000}}"
+            ],
+            [
+              "Pro 14 inch M4, 16GB / 512GB",
+              "{{vnd:35590000}}",
+              "{{vnd:33500000-35600000}}",
+              "{{vnd:27000000-33000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Khoảng giá cửa hàng trải từ máy bị móp đến máy đẹp. Với Air M4 bản 512GB, ngày 26 tháng 12 năm 2026 Điện Thoại Vui rao máy móp giá {{vnd:26990000}}, máy trầy {{vnd:28490000}} và máy đẹp từ {{vnd:29990000}}. Nếu bạn không ngại vài vết trên nắp máy, đó là khoản tiết kiệm thật sự cho cùng một chiếc máy tính. Nhiều máy trong số này ghi \"sắp về hàng\", nên hãy gọi điện trước khi đến."
+        },
+        {
+          "type": "p",
+          "text": "Người bán cá nhân có thể còn rẻ hơn. Ngày 26 tháng 12 năm 2026, một chiếc Air M1 8GB, 256GB còn hộp được rao {{vnd:11500000}} ở Quận 6, theo [Chợ Tốt](https://www.chotot.com/mua-ban-laptop-apple-macbook-air-sdpb3pm5). Mức giá trung bình toàn thành phố mà trang này công bố gộp chung máy Intel và máy chip Apple, nên đừng dùng để định giá máy M1 hay M2."
+        }
+      ]
+    },
+    {
+      "id": "which-used-macbook-to-buy",
+      "title": "Nên mua MacBook cũ nào, và máy Intel còn đáng mua không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Để học tập và làm việc văn phòng, hãy bắt đầu từ Air M1 hoặc M2. Chỉ chọn Pro 14 hoặc 16 inch nếu bạn dựng video, lập trình phần mềm hoặc cần màn hình lớn hơn. Bỏ qua máy Intel, trừ khi giá rất thấp và nhu cầu đơn giản."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**macOS 27:** [danh sách tương thích của Apple](https://support.apple.com/en-us/127255) bắt đầu từ Air M1 và Pro M1 năm 2020. Danh sách không có MacBook Intel nào.",
+            "**macOS 26:** chỉ có hai laptop Intel trong [danh sách này](https://support.apple.com/en-us/122867), là Pro 16 inch năm 2019 và Pro 13 inch năm 2020 có bốn cổng Thunderbolt 3. Không có Air Intel nào, kể cả đời 2020.",
+            "**Bản cập nhật bảo mật:** Apple cho biết máy Mac Intel sẽ tiếp tục được cập nhật trong ba năm, theo [MacRumors](https://www.macrumors.com/2026/09/14/macos-golden-gate-marks-the-end-of-an-era-2/), tính đến tháng 9 năm 2026."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "So sánh với MacBook Neo trước khi mua máy M1",
+          "text": "Một chiếc MacBook Neo cũ (2026, 8GB / 256GB) tình trạng tốt có giá {{vnd:15690000}} tại [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) ngày 26 tháng 12 năm 2026, gần bằng mức {{vnd:15490000}} của một chiếc Air M1 2020 đẹp cũng tại đây. Neo mới hơn khoảng sáu năm, nên pin nhiều khả năng ít chai hơn hẳn."
+        }
+      ]
+    },
+    {
+      "id": "used-versus-new",
+      "title": "Mua máy cũ tiết kiệm được bao nhiêu so với MacBook mới?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với các đời đang bán, mức tiết kiệm khá nhỏ: khoảng 5% đến 13% tại một chuỗi lớn. Ở nhóm này, máy mới còn đủ bảo hành thường là lựa chọn đáng tiền hơn. Mức tiết kiệm lớn hơn nằm ở các đời cũ."
+        },
+        {
+          "type": "table",
+          "caption": "Giá máy cũ và máy mới tại cùng một chuỗi, theo [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook), tính đến ngày 28 tháng 11 năm 2026; mức chênh lệch do chúng tôi tính",
+          "headers": [
+            "Đời máy",
+            "Máy cũ",
+            "Máy mới",
+            "Chênh lệch"
+          ],
+          "rows": [
+            [
+              "MacBook Neo, 8GB / 256GB",
+              "{{vnd:16320000}}",
+              "{{vnd:18190000}}",
+              "10%"
+            ],
+            [
+              "Air M5 13 inch, 16GB / 512GB",
+              "{{vnd:31320000}}",
+              "{{vnd:32990000}}",
+              "5%"
+            ],
+            [
+              "Air M5 15 inch, 16GB / 512GB",
+              "{{vnd:33400000}}",
+              "{{vnd:38490000}}",
+              "13%"
+            ],
+            [
+              "Pro 16 inch M5 Pro, 24GB / 1TB",
+              "{{vnd:69050000}}",
+              "{{vnd:78690000}}",
+              "12%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cũng trên trang đó, danh sách sản phẩm lại hiện giá khác cho một số đời máy này, nên hãy xác nhận giá của đúng chiếc bạn mua. Hãy tính cả bảo hành: chuỗi này bảo hành MacBook cũ một tháng. Sau đó bạn chỉ còn trông vào phần bảo hành Apple còn lại, nếu có."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying",
+      "title": "Cần kiểm tra gì trước khi trả tiền mua MacBook cũ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kiểm tra quyền sở hữu và các loại khóa trước, rồi đến pin, sau cùng là phần cứng. Một vết trầy chỉ làm bạn thiệt chút ít, nhưng máy Mac bị khóa có thể không dùng được. Hãy hẹn ở nơi có ổ điện và Wi-Fi, và dành ra nửa giờ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu số sê-ri",
+              "text": "Mở menu Apple > About This Mac rồi so số sê-ri với hóa đơn và hộp máy. Nhập số này vào [trang kiểm tra bảo hành của Apple](https://checkcoverage.apple.com/) để xác nhận đời máy. Ngày bảo hành ở đó là ước tính dựa trên [ngày mua mà Apple lưu](https://support.apple.com/en-us/102865)."
+            },
+            {
+              "title": "Xem trạng thái Activation Lock",
+              "text": "Giữ phím Option, chọn menu Apple > System Information rồi chọn Hardware. Trên máy Mac chip Apple và máy có chip T2, mục Activation Lock Status nằm ở cuối phần tổng quan và [phải ở trạng thái tắt trước khi bạn nhận máy](https://eclecticlight.co/2026/04/02/buying-a-used-mac/). Đây chính là khóa iCloud: [Apple cho biết](https://support.apple.com/en-us/102541) phải có mật khẩu của chủ máy mới xóa hoặc kích hoạt lại được máy."
+            },
+            {
+              "title": "Tìm dấu hiệu máy do công ty hoặc trường học quản lý",
+              "text": "Trong System Settings, tìm \"Device Management\" hoặc \"Profiles\". Nếu có hồ sơ của công ty hoặc trường học, máy có thể vẫn thuộc về tổ chức đó. Trường hợp này thường được gọi là khóa MDM."
+            },
+            {
+              "title": "Kiểm tra pin",
+              "text": "Trong System Settings > Battery, mục Battery Health phải ghi [Normal, không phải Service Recommended](https://support.apple.com/108376). Sau đó mở System Information > Power và ghi lại số chu kỳ sạc."
+            },
+            {
+              "title": "Thử phần cứng",
+              "text": "Bấm từng phím, rồi thử bàn di chuột, camera, loa, micro và mọi cổng kết nối. Mở màn hình trắng trơn và đen trơn ở độ sáng tối đa để tìm sọc, đốm và vết ép. Sau đó chạy [Apple Diagnostics](https://support.apple.com/en-us/102550)."
+            },
+            {
+              "title": "Sạc máy bằng chính bộ sạc bạn sẽ nhận",
+              "text": "Xác nhận máy có vào điện, đồng thời hỏi bộ sạc có phải của Apple không và công suất bao nhiêu. Các cửa hàng rao Air kèm sạc 30W hoặc 70W."
+            },
+            {
+              "title": "Yêu cầu người bán xóa máy, rồi mới trả tiền",
+              "text": "Nhờ người bán chạy [Xóa tất cả nội dung và cài đặt (Erase All Content and Settings)](https://support.apple.com/en-us/102773). Tự bạn kết nối Wi-Fi và đi qua các màn hình thiết lập đầu tiên. Chỉ trả tiền khi không thấy tài khoản cũ và không thấy màn hình Remote Management."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng bỏ qua bước Wi-Fi khi thiết lập",
+          "text": "Khi không có mạng, máy Mac đang bị quản lý [có thể bỏ qua hoàn toàn màn hình Remote Management](https://support.apple.com/en-gb/guide/platform-support/sup1c7ed3669/web). Khi đó máy trông vẫn sạch lúc xem ở quán cà phê, rồi về sau mới hiện khóa."
+        },
+        {
+          "type": "h3",
+          "text": "Pin bao nhiêu chu kỳ sạc là quá nhiều?"
+        },
+        {
+          "type": "p",
+          "text": "Mọi MacBook chip Apple đều có định mức [1.000 chu kỳ](https://support.apple.com/en-us/102888). Apple thiết kế để pin bình thường giữ được [tối đa 80% dung lượng ban đầu](https://support.apple.com/en-us/102589) ở mốc đó. Vì vậy, 300 chu kỳ là bình thường. Từ 800 trở lên, hãy dự trù tiền thay pin."
+        },
+        {
+          "type": "p",
+          "text": "Máy đời cũ mà số chu kỳ rất thấp có thể đơn giản là đã thay pin mới. Hãy hỏi ai đã thay và xin xem biên nhận."
+        }
+      ]
+    },
+    {
+      "id": "repair-costs-to-deduct",
+      "title": "Nên trừ bao nhiêu tiền khi pin chai hoặc màn hình hỏng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy trừ toàn bộ chi phí sửa, vì thay một màn hình hỏng có thể ngốn gần hết giá trị của một chiếc Air đời cũ. Màn hình chính hãng cho Air M1 có giá {{vnd:11100000}}, khoảng 72% mức {{vnd:15490000}} mà cửa hàng bán một chiếc máy đẹp."
+        },
+        {
+          "type": "table",
+          "caption": "Giá sửa chữa chính hãng tại TopCare, theo bảng giá [pin](https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948) và [màn hình](https://www.thegioididong.com/hoi-dap/bang-gia-thay-man-hinh-macbook-1580939) của Thế Giới Di Động, đều tính đến ngày 14 tháng 10 năm 2026",
+          "headers": [
+            "Đời máy",
+            "Pin",
+            "Màn hình"
+          ],
+          "rows": [
+            [
+              "Air M1 (2020)",
+              "{{vnd:4600000}}",
+              "{{vnd:11100000}}"
+            ],
+            [
+              "Air M2 (2022)",
+              "{{vnd:4900000}}",
+              "{{vnd:14000000}}"
+            ],
+            [
+              "Air M4 13 inch (2025)",
+              "{{vnd:5000000}}",
+              "{{vnd:13800000}}"
+            ],
+            [
+              "Pro 13 inch M1 (2020)",
+              "{{vnd:7100000}}",
+              "{{vnd:15300000}}"
+            ],
+            [
+              "Pro 14 inch (2021)",
+              "{{vnd:7400000}}",
+              "{{vnd:19900000}}"
+            ],
+            [
+              "Pro 16 inch (2021)",
+              "{{vnd:7400000}}",
+              "{{vnd:22800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pin của hãng thứ ba rẻ hơn: {{vnd:1500000-2400000}} cho Air M1, theo [Điện Thoại Vui](https://dienthoaivui.com.vn/sua-chua-macbook/thay-pin-macbook), tính đến ngày 26 tháng 12 năm 2026. Về màn hình, bài hướng dẫn [thay màn hình MacBook ở Thủ Đức](/huong-dan/thay-man-hinh-macbook-quan-thu-duc) của chúng tôi giải thích sự khác nhau giữa tấm nền và nguyên cụm màn hình. [HAGA Smartech](/hagasmartech), đối tác chính thức của eno.vn, cũng sửa MacBook; hãy hỏi báo giá trước khi chốt giá với người bán."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy-and-sell",
+      "title": "Mọi người mua bán MacBook cũ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn mọi người chọn giữa chuỗi cửa hàng có bảo hành bằng văn bản và trang rao vặt nơi người bán tự đặt điều kiện. Hãy mua ở chuỗi nếu bạn không tự kiểm tra được máy Mac. Hãy chọn rao vặt nếu bạn tự kiểm tra được và muốn có chỗ để thương lượng."
+        },
+        {
+          "type": "table",
+          "caption": "Các nơi mua MacBook cũ, đọc ngày 26 tháng 12 năm 2026; giá là ví dụ cho chiếc máy được nêu",
+          "headers": [
+            "Nơi mua",
+            "Giá ví dụ",
+            "Bảo hành sau khi trả tiền",
+            "Phù hợp nhất với",
+            "Điểm hạn chế"
+          ],
+          "rows": [
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook)",
+              "Air M4 15 inch, 16GB / 256GB: từ {{vnd:24250000}}",
+              "1 tháng; trả máy hoàn tiền do lỗi kỹ thuật mất phí 10% hóa đơn",
+              "Các đời máy gần đây",
+              "Không nhận trả máy từ tháng thứ hai"
+            ],
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu)",
+              "Air M1, 256GB: {{vnd:13490000-15490000}}",
+              "6 tháng với máy cũ, 12 tháng với máy \"đã kích hoạt\"; đổi máy trong 30 ngày nếu lỗi phần cứng",
+              "Chọn máy theo hạng ngoại hình",
+              "Nhiều máy ghi \"sắp về hàng\""
+            ],
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-laptop-apple-macbook-air-sdpb3pm5)",
+              "Air M1, 8GB / 256GB: {{vnd:11500000}} (một tin đăng)",
+              "Tùy thỏa thuận với người bán",
+              "Người mua có thể trực tiếp kiểm tra máy Mac",
+              "Không có cách phân hạng chung giữa những người bán"
+            ],
+            [
+              "[eno.vn](/c/electronics) (trang này)",
+              "Air M1, 8GB / 256GB: {{vnd:18680000}}",
+              "Do người bán quy định; tin của HAGA mà chúng tôi mở xem ghi 6 tháng",
+              "Trò chuyện với người bán bằng ngôn ngữ của bạn",
+              "Không thanh toán hay đặt giao hàng trong khung chat; bạn tự thỏa thuận cả hai với người bán"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các nhóm Facebook cũng được dùng nhiều, nhưng chúng tôi không có dữ liệu giá từ đó. Để xem kỹ hơn điều kiện của các cửa hàng, đọc [nơi mua đồ điện tử cũ tại Việt Nam](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin). Trước khi chuyển tiền cho người lạ, hãy đọc [cách kiểm tra người bán](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu bạn đang muốn bán MacBook thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bán cho nơi thu mua nhanh hơn nhưng được giá thấp hơn nhiều. Giá tham khảo cho Air M1 8GB và 256GB là {{vnd:7000000-9500000}}, theo [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/), tính đến tháng 11 năm 2026. Để bán trực tiếp, hãy [so sánh các trang](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly) hoặc [đăng tin trên eno.vn](/post). Trong ảnh, hãy cho thấy số chu kỳ sạc, tình trạng pin và kết quả kiểm tra số sê-ri, nhưng che bớt một phần số sê-ri."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá bán cuối cùng.** Đây là giá rao và giá thu mua tham khảo. Không nguồn nào chúng tôi đọc công bố số tiền người mua thực trả.",
+            "**Máy M4 Pro cũ hoặc bản Pro M3 tiêu chuẩn.** Chúng tôi không tìm thấy tin đăng máy cũ phù hợp trên eno.vn ngày 26 tháng 12 năm 2026, nên hãy xem các cửa hàng ở trên.",
+            "**Một chiếc Mac cụ thể có còn bảo hành Apple hay không.** Hãy nhập số sê-ri của máy vào [trang kiểm tra bảo hành của Apple](https://checkcoverage.apple.com/).",
+            "**iPhone cũ.** Xem [giá iPhone cũ theo đời máy](/huong-dan/iphone-cu)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Phải làm gì nếu MacBook cũ đòi Tài khoản Apple của chủ trước?",
+      "a": "Đó là Activation Lock. Chủ trước có thể gỡ bằng cách tắt Find My Mac, hoặc xóa máy khỏi tài khoản tại iCloud.com/find. Nếu bạn không liên lạc được với họ, Apple có nhận yêu cầu hỗ trợ về Activation Lock nhưng đòi giấy tờ chứng minh việc mua máy, vì vậy hãy giữ hóa đơn và thông tin của người bán."
+    },
+    {
+      "q": "Vì sao số sê-ri trên vỏ máy khác với số trên màn hình?",
+      "a": "Có thể bo mạch chủ đã được thay. Apple cho biết số sê-ri in trên máy có thể không còn hiệu lực sau lần sửa đó, và bạn nên dùng số trong About This Mac. Hãy hỏi người bán giấy tờ sửa chữa. Nếu không có, hãy coi việc lệch số là lý do để không mua."
+    },
+    {
+      "q": "Sau này có nâng thêm RAM cho MacBook Air hoặc Pro cũ được không?",
+      "a": "Không, với MacBook chip Apple thì không được. RAM được tích hợp sẵn trong cụm chip, nên bạn mua bao nhiêu thì dùng bấy nhiêu. Ổ cứng trong cũng không được thiết kế để nâng cấp, nhưng bạn có thể cắm ổ cứng ngoài."
+    }
+  ],
+  "sources": [
+    {
+      "title": "macOS 27 Golden Gate is compatible with these computers",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/127255"
+    },
+    {
+      "title": "macOS Tahoe 26 compatible computers",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/122867"
+    },
+    {
+      "title": "Battery cycle count for Mac laptops",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102888"
+    },
+    {
+      "title": "If you see battery \"Service Recommended\" on your Mac laptop",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/108376"
+    },
+    {
+      "title": "About battery health management in Mac laptops with Apple silicon",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102589"
+    },
+    {
+      "title": "Activation Lock for Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102541"
+    },
+    {
+      "title": "Resolving issues during Mac setup in Setup Assistant",
+      "publisher": "Apple Platform Support",
+      "url": "https://support.apple.com/en-gb/guide/platform-support/sup1c7ed3669/web"
+    },
+    {
+      "title": "Find the model name and serial number of your Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102767"
+    },
+    {
+      "title": "Apple warranty and service coverage",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102865"
+    },
+    {
+      "title": "Check coverage",
+      "publisher": "Apple",
+      "url": "https://checkcoverage.apple.com/"
+    },
+    {
+      "title": "What to do before you sell, give away or trade in your Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102773"
+    },
+    {
+      "title": "Use Apple Diagnostics to test your Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102550"
+    },
+    {
+      "title": "Used MacBooks: prices and warranty terms",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook"
+    },
+    {
+      "title": "MacBook battery replacement price list (TopCare)",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948"
+    },
+    {
+      "title": "MacBook screen replacement price list (TopCare)",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/hoi-dap/bang-gia-thay-man-hinh-macbook-1580939"
+    },
+    {
+      "title": "Used MacBooks",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/may-cu/macbook-cu"
+    },
+    {
+      "title": "Used MacBook Air",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu"
+    },
+    {
+      "title": "MacBook battery replacement",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/sua-chua-macbook/thay-pin-macbook"
+    },
+    {
+      "title": "Used MacBook Air listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-laptop-apple-macbook-air-sdpb3pm5"
+    },
+    {
+      "title": "Used MacBook buy-in price list, Ho Chi Minh City",
+      "publisher": "Thu Mua Đồ Cũ Top 1",
+      "url": "https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/"
+    },
+    {
+      "title": "macOS Golden Gate Marks the End of an Era",
+      "publisher": "MacRumors",
+      "url": "https://www.macrumors.com/2026/09/14/macos-golden-gate-marks-the-end-of-an-era-2/"
+    },
+    {
+      "title": "Buying a used Mac",
+      "publisher": "The Eclectic Light Company",
+      "url": "https://eclecticlight.co/2026/04/02/buying-a-used-mac/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "e3b2308cc9faefc290e897e059d06b0bb9e76d83dbf8a2f2216d4c764c651248",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba chiếc laptop cách điệu đặt cạnh các chồng tiền xu, biểu tượng bộ nhớ và ổ lưu trữ, cùng những bàn tay gợi cảnh mua bán.",
+      "caption": "So sánh giá MacBook cũ theo đời máy và cấu hình tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "3f8a0e6ddd9e3eb71973ffb7e29a1fba27c29a567b1a5835a9a13a48b344bfa3",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying",
+        "alt": "Một chiếc laptop được bao quanh bởi các biểu tượng ổ khóa mở, quyền quản lý của công ty, tình trạng pin và kiểm tra số sê-ri.",
+        "caption": "Kiểm tra Activation Lock, quyền quản lý của công ty, tình trạng pin và số sê-ri trước khi trả tiền."
+      }
+    ]
+  }
+}

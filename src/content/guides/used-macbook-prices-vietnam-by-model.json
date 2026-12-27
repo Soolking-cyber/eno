@@ -1,0 +1,668 @@
+{
+  "slug": "used-macbook-prices-vietnam-by-model",
+  "title": "Used MacBook prices in Vietnam by model (December 2026)",
+  "description": "Asking prices for used MacBook Air and Pro models, M1 to M4 and Intel, read on 26 December 2026, with shop grades, buy-in offers and lock checks to do first.",
+  "h1": "Buying a used MacBook in Vietnam: prices by model and what to check before paying",
+  "eyebrow": "Used electronics",
+  "intro": "A used MacBook in Vietnam is worth buying from the M1 chip (2020) onwards: Intel models cannot run macOS 27, released on 14 September 2026, according to MacRumors. Below are asking prices by model, memory and storage, read on eno.vn on 26 December 2026, next to shop prices and what dealers pay. Before you pay, check four things on the machine itself: Activation Lock, company management, battery condition and the serial number.",
+  "keyPoints": [
+    "**Air M1, 256GB:** {{vnd:13490000-15490000}} depending on cosmetic grade, according to [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu), as of 26 December 2026.",
+    "**Memory costs more than storage.** In the eno.vn listings read on 26 December 2026, going from 8GB to 16GB on a 15-inch Air M2 added {{vnd:4640000}}, while going from 256GB to 512GB added {{vnd:2270000}}.",
+    "**No Intel MacBook is on Apple's list for macOS 27.** The oldest supported models are the [M1 machines from 2020](https://support.apple.com/en-us/127255).",
+    "**A worn battery changes the price.** An authorised replacement for an Air M1 costs {{vnd:4600000}}, according to [TopCare's price list](https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948), as of 14 October 2026.",
+    "**Pay only after the Mac has been erased in front of you**, joined Wi-Fi and started setup without asking for someone else's account or showing a Remote Management screen."
+  ],
+  "sections": [
+    {
+      "id": "used-macbook-prices-by-model",
+      "title": "How much does a used MacBook cost in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On eno.vn, like-new used MacBooks (macbook cũ) with Apple chips were listed from {{vnd:18680000}} for an Air M1 on 26 December 2026. The Intel models started at {{vnd:7780000}}."
+        },
+        {
+          "type": "p",
+          "text": "Read this table as a dealer's like-new price list, not a market average. The used machines were nearly all described as like new and located in An Khanh (Thao Dien), Ho Chi Minh City. The listing we opened was from one shop, HAGA Smartech, an official eno.vn partner. Lower grades and private sales are in the next section."
+        },
+        {
+          "type": "table",
+          "caption": "Asking prices for used MacBook Air models on [eno.vn](/c/electronics), read on 26 December 2026",
+          "headers": [
+            "Model",
+            "Memory / storage",
+            "Asking price"
+          ],
+          "rows": [
+            [
+              "Air M1 13-inch (2020)",
+              "8GB / 256GB",
+              "{{vnd:18680000}}"
+            ],
+            [
+              "Air M1 13-inch (2020)",
+              "8GB / 512GB",
+              "{{vnd:19650000}}"
+            ],
+            [
+              "Air M2 13-inch (2022)",
+              "16GB / 512GB",
+              "{{vnd:27620000-30750000}}"
+            ],
+            [
+              "Air M2 13-inch (2022)",
+              "16GB / 1TB",
+              "{{vnd:32890000-33220000}}"
+            ],
+            [
+              "Air M2 15-inch (2023)",
+              "8GB / 256GB",
+              "{{vnd:24810000}}"
+            ],
+            [
+              "Air M2 15-inch (2023)",
+              "16GB / 256GB",
+              "{{vnd:29450000}}"
+            ],
+            [
+              "Air M3 13-inch (2024)",
+              "16GB / 256GB",
+              "{{vnd:30100000}}"
+            ],
+            [
+              "Air M3 13-inch (2024)",
+              "16GB / 512GB",
+              "{{vnd:32140000}}"
+            ],
+            [
+              "Air M3 15-inch (2024)",
+              "8GB / 256GB",
+              "{{vnd:25890000}}"
+            ],
+            [
+              "Air M3 15-inch (2024)",
+              "16GB / 512GB",
+              "{{vnd:33220000}}"
+            ],
+            [
+              "Air M4 13-inch (2025)",
+              "16GB / 512GB",
+              "{{vnd:33970000}}"
+            ],
+            [
+              "Air M4 15-inch (2025)",
+              "16GB / 512GB",
+              "{{vnd:38180000}}"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Asking prices for used MacBook Pro and Intel models on [eno.vn](/c/electronics), read on 26 December 2026",
+          "headers": [
+            "Model",
+            "Memory / storage",
+            "Asking price"
+          ],
+          "rows": [
+            [
+              "Pro 13-inch M1 (2020)",
+              "8GB / 256GB",
+              "{{vnd:21480000}}"
+            ],
+            [
+              "Pro 13-inch M1 (2020)",
+              "16GB / 512GB",
+              "{{vnd:26100000}}"
+            ],
+            [
+              "Pro 13-inch M2 (2022)",
+              "16GB / 512GB",
+              "{{vnd:29130000}}"
+            ],
+            [
+              "Pro 14-inch M1 Pro (2021)",
+              "16GB / 512GB",
+              "{{vnd:33650000}}"
+            ],
+            [
+              "Pro 16-inch M1 Pro (2021)",
+              "16GB / 512GB",
+              "{{vnd:32890000}}"
+            ],
+            [
+              "Pro 14-inch M2 Pro (2023)",
+              "16GB / 512GB",
+              "{{vnd:40780000-42400000}}"
+            ],
+            [
+              "Pro 16-inch M2 Pro (2023)",
+              "16GB / 512GB",
+              "{{vnd:41750000}}"
+            ],
+            [
+              "Pro 14-inch M3 Pro (2023)",
+              "18GB / 512GB",
+              "{{vnd:46500000}}"
+            ],
+            [
+              "Pro 16-inch M3 Pro (2023)",
+              "18GB / 512GB",
+              "{{vnd:48230000}}"
+            ],
+            [
+              "Pro 16-inch M4 Max (2024)",
+              "48GB / 1TB",
+              "{{vnd:76990000}}"
+            ],
+            [
+              "Intel Air 13-inch (2017)",
+              "8GB / 128GB",
+              "{{vnd:7780000}}"
+            ],
+            [
+              "Intel Air 13-inch (2020, Core i3)",
+              "8GB / 256GB",
+              "{{vnd:11760000}}"
+            ],
+            [
+              "Intel Pro 13-inch (2020, Core i7)",
+              "16GB / 512GB",
+              "{{vnd:16840000}}"
+            ],
+            [
+              "Intel Pro 16-inch (2019)",
+              "16GB / 512GB to 64GB / 1TB",
+              "{{vnd:17060000-24380000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Is it better to pay for memory or storage?"
+        },
+        {
+          "type": "p",
+          "text": "Pay for memory if you will keep the Mac for years, because you cannot add it later. It is the dearer upgrade: on the 15-inch Air M2 above, 8GB with 512GB was {{vnd:27080000}}, while 16GB with 256GB was {{vnd:29450000}}. An external drive can make up for a small disk."
+        },
+        {
+          "type": "h3",
+          "text": "Why can two identical MacBooks differ in price?"
+        },
+        {
+          "type": "p",
+          "text": "Grade, battery, charger and country of origin all move the price. One Air M2 with 16GB and 512GB was marked \"(J)\" and listed at {{vnd:27620000}}, against {{vnd:30750000}} for the same specification without the mark. The title did not explain it. Ask what any letter code means, and look at the keyboard layout before you agree a price."
+        }
+      ]
+    },
+    {
+      "id": "shop-prices-and-dealer-offers",
+      "title": "What do shops, private sellers and dealers ask for the same model?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A used Air M1 runs from about {{vnd:10000000}} to {{vnd:15500000}} on the wider market for the 256GB version, according to [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook), as of 28 November 2026. What a dealer pays for the same machine is far lower, which gives you a floor when you bargain."
+        },
+        {
+          "type": "table",
+          "caption": "Shop prices from [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) (26 December 2026), market ranges from [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook) (28 November 2026), dealer buy-in guide prices from [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/) in Ho Chi Minh City (November 2026)",
+          "headers": [
+            "Model",
+            "Shop price",
+            "Market range",
+            "What a dealer pays"
+          ],
+          "rows": [
+            [
+              "Air M1, 256GB",
+              "{{vnd:13490000-15490000}}",
+              "{{vnd:10000000-15500000}}",
+              "{{vnd:7000000-9500000}} (8GB)"
+            ],
+            [
+              "Air M2 13-inch, 16GB / 256GB",
+              "{{vnd:17090000-19090000}}",
+              "{{vnd:15700000-22000000}} (all versions)",
+              "{{vnd:12000000-15000000}}"
+            ],
+            [
+              "Air M4 13-inch, 16GB / 512GB",
+              "{{vnd:26990000-30490000}}",
+              "{{vnd:21000000-27000000}} (all versions)",
+              "{{vnd:19000000-23000000}}"
+            ],
+            [
+              "Pro 14-inch M4, 16GB / 512GB",
+              "{{vnd:35590000}}",
+              "{{vnd:33500000-35600000}}",
+              "{{vnd:27000000-33000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The shop ranges run from a dented unit to a clean one. For the Air M4 with 512GB, Điện Thoại Vui listed a dented machine at {{vnd:26990000}}, a scratched one at {{vnd:28490000}} and clean ones from {{vnd:29990000}} on 26 December 2026. If marks on the lid do not bother you, that is a real saving on the same computer. Several of these were marked \"coming soon\", so ring before you travel."
+        },
+        {
+          "type": "p",
+          "text": "Private sellers can be lower again. On 26 December 2026 one Air M1 with 8GB, 256GB and its box was listed at {{vnd:11500000}} in District 6, according to [Chợ Tốt](https://www.chotot.com/mua-ban-laptop-apple-macbook-air-sdpb3pm5). The city-wide averages that site prints mix Intel and Apple-chip machines, so do not use them to value an M1 or M2."
+        }
+      ]
+    },
+    {
+      "id": "which-used-macbook-to-buy",
+      "title": "Which used MacBook should you buy, and is Intel still worth it?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For study and office work, start with an Air M1 or M2. Choose a 14 or 16-inch Pro only if you edit video, build software or need its larger screen. Skip Intel unless the price is very low and the job is simple."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**macOS 27:** [Apple's compatibility list](https://support.apple.com/en-us/127255) starts with the 2020 M1 Air and M1 Pro. It names no Intel MacBook.",
+            "**macOS 26:** only two Intel laptops are on [that list](https://support.apple.com/en-us/122867), the 16-inch Pro from 2019 and the 2020 13-inch Pro with four Thunderbolt 3 ports. No Intel Air is included, even the 2020 one.",
+            "**Security updates:** Apple says Intel Macs will keep getting them for three years, according to [MacRumors](https://www.macrumors.com/2026/09/14/macos-golden-gate-marks-the-end-of-an-era-2/), as of September 2026."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Compare the MacBook Neo before buying an M1",
+          "text": "A used MacBook Neo (2026, 8GB / 256GB) in good condition was {{vnd:15690000}} at [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) on 26 December 2026, close to its {{vnd:15490000}} for a clean 2020 Air M1. The Neo is about six years newer, so its battery is likely to have far less wear."
+        }
+      ]
+    },
+    {
+      "id": "used-versus-new",
+      "title": "How much do you save compared with a new MacBook?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On current models the saving is small: about 5% to 13% at one large chain. On those, a new machine with a full warranty is often the better buy. The larger savings are on older models."
+        },
+        {
+          "type": "table",
+          "caption": "Used and new prices at the same chain, according to [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook), as of 28 November 2026; the gap is our calculation",
+          "headers": [
+            "Model",
+            "Used",
+            "New",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "MacBook Neo, 8GB / 256GB",
+              "{{vnd:16320000}}",
+              "{{vnd:18190000}}",
+              "10%"
+            ],
+            [
+              "Air M5 13-inch, 16GB / 512GB",
+              "{{vnd:31320000}}",
+              "{{vnd:32990000}}",
+              "5%"
+            ],
+            [
+              "Air M5 15-inch, 16GB / 512GB",
+              "{{vnd:33400000}}",
+              "{{vnd:38490000}}",
+              "13%"
+            ],
+            [
+              "Pro 16-inch M5 Pro, 24GB / 1TB",
+              "{{vnd:69050000}}",
+              "{{vnd:78690000}}",
+              "12%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The same page showed different prices for some of these models in its product list, so confirm the figure for the exact unit. Count the warranty too: that chain covers a used MacBook for one month. After that you rely on whatever Apple warranty is left."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying",
+      "title": "What should you check before paying for a used MacBook?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check ownership and locks first, then the battery, then the hardware. A scratch costs you a little, but a locked Mac may be unusable. Meet where there is power and Wi-Fi, and allow half an hour."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Match the serial number",
+              "text": "Open Apple menu > About This Mac and compare the serial number with the invoice and the box. Enter it on [Apple's coverage page](https://checkcoverage.apple.com/) to confirm the model. Coverage dates there are estimates based on [the purchase date Apple holds](https://support.apple.com/en-us/102865)."
+            },
+            {
+              "title": "Read the Activation Lock status",
+              "text": "Hold Option, choose Apple menu > System Information and select Hardware. On Apple-chip and T2 Macs, Activation Lock Status is at the foot of the overview and [must be disabled before you take the Mac](https://eclecticlight.co/2026/04/02/buying-a-used-mac/). This is the iCloud lock: [Apple says](https://support.apple.com/en-us/102541) the owner's password is needed to erase or reactivate the machine."
+            },
+            {
+              "title": "Look for company or school management",
+              "text": "Search System Settings for \"Device Management\" or \"Profiles\". A company or school profile means the Mac may still belong to that organisation. This is often called an MDM lock."
+            },
+            {
+              "title": "Check the battery",
+              "text": "In System Settings > Battery, Battery Health should say [Normal, not Service Recommended](https://support.apple.com/108376). Then open System Information > Power and note the cycle count."
+            },
+            {
+              "title": "Test the hardware",
+              "text": "Press every key, then try the trackpad, camera, speakers, microphone and every port. View a plain white and a plain black screen at full brightness to find lines, spots and pressure marks. Then run [Apple Diagnostics](https://support.apple.com/en-us/102550)."
+            },
+            {
+              "title": "Charge it with the charger you will receive",
+              "text": "Confirm it charges, and ask whether the charger is Apple's and what wattage it is. Shops list the Air with either a 30W or a 70W charger."
+            },
+            {
+              "title": "Have the seller erase it, then pay",
+              "text": "Ask the seller to run [Erase All Content and Settings](https://support.apple.com/en-us/102773). Join Wi-Fi and go through the first setup screens yourself. Pay once no previous account and no Remote Management screen appears."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not skip Wi-Fi during setup",
+          "text": "Without a network connection, a managed Mac [may skip the Remote Management screen entirely](https://support.apple.com/en-gb/guide/platform-support/sup1c7ed3669/web). It can then look clean in the café and show the lock later."
+        },
+        {
+          "type": "h3",
+          "text": "How many battery cycles are too many?"
+        },
+        {
+          "type": "p",
+          "text": "Every MacBook with an Apple chip is rated for [1,000 cycles](https://support.apple.com/en-us/102888). Apple designs a normal battery to keep [up to 80% of its original capacity](https://support.apple.com/en-us/102589) at that point. A count of 300 is therefore ordinary. At 800 or more, budget for a replacement."
+        },
+        {
+          "type": "p",
+          "text": "A very low count on an old machine can simply mean a new battery. Ask who fitted it and for the receipt."
+        }
+      ]
+    },
+    {
+      "id": "repair-costs-to-deduct",
+      "title": "How much should you deduct for a worn battery or damaged screen?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Deduct the full repair price, because a damaged screen can cost most of what an older Air is worth. An authorised Air M1 screen is {{vnd:11100000}}, about 72% of the {{vnd:15490000}} shop price for a clean one."
+        },
+        {
+          "type": "table",
+          "caption": "Authorised repair prices at TopCare, according to Thế Giới Di Động's [battery](https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948) and [screen](https://www.thegioididong.com/hoi-dap/bang-gia-thay-man-hinh-macbook-1580939) lists, both as of 14 October 2026",
+          "headers": [
+            "Model",
+            "Battery",
+            "Screen"
+          ],
+          "rows": [
+            [
+              "Air M1 (2020)",
+              "{{vnd:4600000}}",
+              "{{vnd:11100000}}"
+            ],
+            [
+              "Air M2 (2022)",
+              "{{vnd:4900000}}",
+              "{{vnd:14000000}}"
+            ],
+            [
+              "Air M4 13-inch (2025)",
+              "{{vnd:5000000}}",
+              "{{vnd:13800000}}"
+            ],
+            [
+              "Pro 13-inch M1 (2020)",
+              "{{vnd:7100000}}",
+              "{{vnd:15300000}}"
+            ],
+            [
+              "Pro 14-inch (2021)",
+              "{{vnd:7400000}}",
+              "{{vnd:19900000}}"
+            ],
+            [
+              "Pro 16-inch (2021)",
+              "{{vnd:7400000}}",
+              "{{vnd:22800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Third-party batteries cost less: {{vnd:1500000-2400000}} for an Air M1, according to [Điện Thoại Vui](https://dienthoaivui.com.vn/sua-chua-macbook/thay-pin-macbook), as of 26 December 2026. For screens, our guide to [MacBook screen replacement in Thu Duc](/guides/macbook-screen-replacement-thu-duc) explains the difference between a panel and a whole assembly. [HAGA Smartech](/hagasmartech), an official eno.vn partner, also repairs MacBooks; ask for a quote before you agree a price with the seller."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy-and-sell",
+      "title": "Where do people buy and sell used MacBooks in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most people choose between a chain store with a written warranty and a classifieds site where the seller sets the terms. Buy from a chain if you cannot test a Mac yourself. Use classifieds if you can and want room to negotiate."
+        },
+        {
+          "type": "table",
+          "caption": "Places to buy a used MacBook, read on 26 December 2026; prices are examples for the unit named",
+          "headers": [
+            "Where",
+            "Example price",
+            "Cover after you pay",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook)",
+              "Air M4 15-inch, 16GB / 256GB: from {{vnd:24250000}}",
+              "1 month; a refund for a technical fault costs 10% of the invoice",
+              "Recent models",
+              "No returns from the second month"
+            ],
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu)",
+              "Air M1, 256GB: {{vnd:13490000-15490000}}",
+              "6 months on used units, 12 on \"activated\" ones; 30-day exchange for hardware faults",
+              "Choosing by cosmetic grade",
+              "Many units marked \"coming soon\""
+            ],
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-laptop-apple-macbook-air-sdpb3pm5)",
+              "Air M1, 8GB / 256GB: {{vnd:11500000}} (one listing)",
+              "Whatever the seller agrees",
+              "Buyers who can test a Mac in person",
+              "No common grading between sellers"
+            ],
+            [
+              "[eno.vn](/c/electronics) (this site)",
+              "Air M1, 8GB / 256GB: {{vnd:18680000}}",
+              "Set by the seller; the HAGA listing we opened stated 6 months",
+              "Chatting with a seller in your own language",
+              "No payment or courier booking in the chat; you arrange both with the seller"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Facebook groups are also widely used, but we have no price data from them. For shop terms in more detail, see [where to buy used electronics in Vietnam](/guides/where-to-buy-used-electronics-vietnam). Before sending money to a stranger, read [how to check a seller](/guides/check-seller-before-paying-vietnam)."
+        },
+        {
+          "type": "h3",
+          "text": "What if you are selling your MacBook?"
+        },
+        {
+          "type": "p",
+          "text": "A dealer is quicker but pays much less. The guide price for an Air M1 with 8GB and 256GB is {{vnd:7000000-9500000}}, according to [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/), as of November 2026. To sell directly, [compare the sites](/guides/where-to-sell-used-items-vietnam) or [post a listing on eno.vn](/post). Show the cycle count, battery status and serial check in your photos, but cover part of the serial number."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Final sale prices.** These are asking prices and dealer guide prices. Nobody we read publishes what buyers actually paid.",
+            "**A used M4 Pro or a standard M3 Pro model.** We found no matching used listing on eno.vn on 26 December 2026, so check the shops above.",
+            "**Whether one particular Mac still has Apple cover.** Enter its serial number on [Apple's coverage page](https://checkcoverage.apple.com/).",
+            "**Used iPhones.** See [used iPhone prices by model](/guides/used-iphone-prices-vietnam-by-model)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What if a used MacBook asks for the previous owner's Apple Account?",
+      "a": "That is Activation Lock. The previous owner can remove it by turning off Find My Mac, or by removing the Mac at iCloud.com/find. If you cannot reach them, Apple accepts Activation Lock support requests but asks for proof of purchase documents, so keep the invoice and the seller's details."
+    },
+    {
+      "q": "Why does the serial number on the case differ from the one on screen?",
+      "a": "The logic board may have been replaced. Apple says the printed serial number may no longer be active after that repair, and that you should use the number in About This Mac. Ask the seller for the repair paperwork. If there is none, treat the mismatch as a reason not to buy."
+    },
+    {
+      "q": "Can I add memory to a used MacBook Air or Pro later?",
+      "a": "No, not on a MacBook with an Apple chip. The memory is built into the chip package, so the amount you buy is the amount you keep. The internal storage is not designed to be upgraded either, but you can plug in an external drive."
+    }
+  ],
+  "sources": [
+    {
+      "title": "macOS 27 Golden Gate is compatible with these computers",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/127255"
+    },
+    {
+      "title": "macOS Tahoe 26 compatible computers",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/122867"
+    },
+    {
+      "title": "Battery cycle count for Mac laptops",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102888"
+    },
+    {
+      "title": "If you see battery \"Service Recommended\" on your Mac laptop",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/108376"
+    },
+    {
+      "title": "About battery health management in Mac laptops with Apple silicon",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102589"
+    },
+    {
+      "title": "Activation Lock for Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102541"
+    },
+    {
+      "title": "Resolving issues during Mac setup in Setup Assistant",
+      "publisher": "Apple Platform Support",
+      "url": "https://support.apple.com/en-gb/guide/platform-support/sup1c7ed3669/web"
+    },
+    {
+      "title": "Find the model name and serial number of your Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102767"
+    },
+    {
+      "title": "Apple warranty and service coverage",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102865"
+    },
+    {
+      "title": "Check coverage",
+      "publisher": "Apple",
+      "url": "https://checkcoverage.apple.com/"
+    },
+    {
+      "title": "What to do before you sell, give away or trade in your Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102773"
+    },
+    {
+      "title": "Use Apple Diagnostics to test your Mac",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102550"
+    },
+    {
+      "title": "Used MacBooks: prices and warranty terms",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook"
+    },
+    {
+      "title": "MacBook battery replacement price list (TopCare)",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948"
+    },
+    {
+      "title": "MacBook screen replacement price list (TopCare)",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/hoi-dap/bang-gia-thay-man-hinh-macbook-1580939"
+    },
+    {
+      "title": "Used MacBooks",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/may-cu/macbook-cu"
+    },
+    {
+      "title": "Used MacBook Air",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu"
+    },
+    {
+      "title": "MacBook battery replacement",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/sua-chua-macbook/thay-pin-macbook"
+    },
+    {
+      "title": "Used MacBook Air listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-laptop-apple-macbook-air-sdpb3pm5"
+    },
+    {
+      "title": "Used MacBook buy-in price list, Ho Chi Minh City",
+      "publisher": "Thu Mua Đồ Cũ Top 1",
+      "url": "https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/"
+    },
+    {
+      "title": "macOS Golden Gate Marks the End of an Era",
+      "publisher": "MacRumors",
+      "url": "https://www.macrumors.com/2026/09/14/macos-golden-gate-marks-the-end-of-an-era-2/"
+    },
+    {
+      "title": "Buying a used Mac",
+      "publisher": "The Eclectic Light Company",
+      "url": "https://eclecticlight.co/2026/04/02/buying-a-used-mac/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "e3b2308cc9faefc290e897e059d06b0bb9e76d83dbf8a2f2216d4c764c651248",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three stylized laptops sit beside coin stacks, memory and storage symbols, with hands suggesting a sale.",
+      "caption": "Comparing used MacBook prices by model and configuration in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "3f8a0e6ddd9e3eb71973ffb7e29a1fba27c29a567b1a5835a9a13a48b344bfa3",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying",
+        "alt": "A laptop is surrounded by symbols of an open padlock, company management, battery condition and serial inspection.",
+        "caption": "Check Activation Lock, company management, battery condition and the serial number before paying."
+      }
+    ]
+  }
+}

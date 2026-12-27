@@ -1,0 +1,536 @@
+{
+  "slug": "thu-moi-lam-viec-can-kiem-tra-gi-truoc-khi-ky",
+  "title": "Thư mời làm việc tại Việt Nam: cần kiểm tra gì trước khi ký",
+  "description": "Soát kỹ thư mời làm việc tại Việt Nam: lương gross hay net, lương đóng bảo hiểm, thử việc, nghỉ phép, báo trước, giấy phép lao động và mức luật định tháng 12/2026.",
+  "h1": "Thư mời làm việc tại Việt Nam: cần kiểm tra gì trước khi ký",
+  "eyebrow": "Thư mời làm việc",
+  "intro": "Trước khi ký thư mời làm việc tại Việt Nam, hãy có văn bản ghi rõ bảy điều: pháp nhân tuyển dụng, lương gross hay net, lương đóng bảo hiểm, thử việc, giờ làm và nghỉ phép, thời hạn và điều kiện nghỉ việc, cùng giấy phép lao động nếu bạn là người nước ngoài. Bộ luật Lao động giới hạn thử việc tối đa 60 ngày với phần lớn công việc cần bằng đại học, hưởng ít nhất 85% lương của công việc đó. Luật cũng cấm giữ giấy tờ gốc hoặc thu tiền đặt cọc của bạn. Quy định được kiểm tra ngày 26 tháng 12 năm 2026.",
+  "keyPoints": [
+    "**Hỏi hai con số lương, không phải một:** lương gross hằng tháng và mức lương dùng để đóng bảo hiểm. Con số thứ hai thấp nghĩa là đóng ít hơn và sau này hưởng ít hơn.",
+    "**Một hợp đồng riêng ngắn hạn sẽ làm thay đổi phiếu lương của bạn.** Với hợp đồng dưới 3 tháng, mỗi lần chi trả từ {{vnd:5000000}} trở lên bị khấu trừ 10% thuế, theo công văn tháng 9 năm 2026 của cơ quan thuế TP. Hồ Chí Minh [do MAN đăng tải](https://man.net.vn/cong-van-so-13510-ttphcm-qldn3-khau-tru-thue-tncn).",
+    "**Không bao giờ giao giấy tờ gốc hoặc tiền đặt cọc.** Điều 17 Bộ luật Lao động cấm người sử dụng lao động nhận cả hai thứ này. Hành vi giữ giấy tờ gốc bị phạt {{vnd:20000000-25000000}} đối với người sử dụng lao động là cá nhân và {{vnd:40000000-50000000}} đối với tổ chức như công ty, đồng thời phải trả lại giấy tờ, [Luật Nguyễn cho biết](https://luatnguyen.vn/van-ban-moi/giu-giay-to-goc-cua-nguoi-lao-dong-bi-phat-den-50-trieu-2953.html), theo Nghị định 283/2026, có hiệu lực từ ngày 10 tháng 9 năm 2026.",
+    "**Người lao động nước ngoài ký hợp đồng lao động chính thức sau khi được cấp giấy phép lao động** và trước ngày bắt đầu làm việc, theo [Nghị định 393/2026](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), có hiệu lực từ ngày 5 tháng 12 năm 2026.",
+    "**Hai quy định thay đổi vào đầu năm 2027:** lương tối thiểu tăng từ ngày 1 tháng 1, và ngày 27 tháng 7 trở thành ngày nghỉ lễ hưởng lương theo [một luật có hiệu lực từ ngày 1 tháng 3](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html)."
+  ],
+  "sections": [
+    {
+      "id": "job-offer-checklist",
+      "title": "Cần kiểm tra gì trong thư mời làm việc tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy đối chiếu bảy mục dưới đây với thư mời bằng văn bản và yêu cầu sửa trước khi ký. Các giới hạn lấy từ [Bộ luật Lao động](https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html), luật của Quốc hội về lao động, trừ những chỗ ghi nguồn khác."
+        },
+        {
+          "type": "table",
+          "caption": "Danh mục kiểm tra thư mời làm việc tại Việt Nam, kiểm tra ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Mục trong thư mời",
+            "Nội dung cần có",
+            "Cần hỏi lại nếu"
+          ],
+          "rows": [
+            [
+              "Người sử dụng lao động",
+              "Tên pháp lý đầy đủ, địa chỉ, họ tên và chức danh người ký",
+              "Tên khác với thương hiệu đã phỏng vấn bạn"
+            ],
+            [
+              "Tiền lương",
+              "Lương gross hằng tháng, từng khoản phụ cấp, ngày và hình thức trả lương",
+              "Chỉ ghi \"trọn gói\" hoặc lương net mà không có lương gross"
+            ],
+            [
+              "Lương đóng bảo hiểm",
+              "Mức lương dùng để tính đóng bảo hiểm",
+              "Thấp hơn nhiều so với lương gross của bạn"
+            ],
+            [
+              "Thử việc",
+              "Thời gian, mức lương và có phải hợp đồng riêng hay không",
+              "Vượt giới hạn cho công việc của bạn, hoặc trả dưới 85%"
+            ],
+            [
+              "Giờ làm và nghỉ phép",
+              "Số giờ mỗi ngày và mỗi tuần, mức lương làm thêm giờ, phép năm",
+              "Ghi làm thêm giờ \"đã bao gồm\" mà không nêu mức trả"
+            ],
+            [
+              "Thời hạn và nghỉ việc",
+              "Ngày bắt đầu, ngày kết thúc nếu có, và thời gian báo trước",
+              "Có thêm khoản phạt khi nghỉ trong thời gian thử việc"
+            ],
+            [
+              "Giấy phép lao động, nếu là người nước ngoài",
+              "Ai nộp hồ sơ, ai trả chi phí và xử lý thế nào nếu bị từ chối",
+              "Bạn được yêu cầu bắt đầu làm trước khi có giấy phép"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Thư mời làm việc có phải là hợp đồng không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể, vì nội dung mới quyết định chứ không phải tên gọi. Theo Điều 13 Bộ luật Lao động, thỏa thuận về việc làm có trả công, tiền lương và sự quản lý hoặc giám sát của một bên là hợp đồng lao động, dù được gọi bằng tên gì. Hãy thận trọng với hợp đồng \"dịch vụ\" hoặc \"cộng tác viên\" cho công việc có giờ giấc cố định và có người quản lý: hãy hỏi vì sao đó không phải hợp đồng lao động."
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng lao động phải lập bằng văn bản, mỗi bên giữ một bản, và hợp đồng điện tử có giá trị tương đương. Chỉ được thỏa thuận bằng lời nói với thời hạn dưới một tháng, trừ một số trường hợp."
+        }
+      ]
+    },
+    {
+      "id": "gross-or-net-salary",
+      "title": "Lương là gross hay net, và bạn thực nhận bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy hỏi lương gross, vì bảo hiểm và thuế thu nhập được trừ từ số này. Người lao động Việt Nam đóng 10,5% lương đóng bảo hiểm: 8% bảo hiểm xã hội, 1,5% bảo hiểm y tế và 1% bảo hiểm thất nghiệp, theo [công cụ tính lương 2026 của Báo Hà Tĩnh](https://baohatinh.vn/cong-cu/tinh-luong-gross-net)."
+        },
+        {
+          "type": "p",
+          "text": "Người lao động nước ngoài không đóng bảo hiểm thất nghiệp. Bảo hiểm xã hội áp dụng với người có giấy phép lao động và hợp đồng lao động Việt Nam từ một năm trở lên, theo [PwC, tính đến tháng 9 năm 2026](https://taxsummaries.pwc.com/vietnam/individual/other-taxes)."
+        },
+        {
+          "type": "table",
+          "caption": "Lương thực nhận mỗi tháng do chúng tôi tính: đối tượng thuế nội địa, không người phụ thuộc, đóng bảo hiểm trên toàn bộ lương, mức 2026. Cột người nước ngoài giả định đóng bảo hiểm xã hội và y tế 9,5%.",
+          "headers": [
+            "Lương gross mỗi tháng",
+            "Thực nhận, người lao động Việt Nam",
+            "Thực nhận, người lao động nước ngoài"
+          ],
+          "rows": [
+            [
+              "{{vnd:20000000}}",
+              "{{vnd:17780000}}",
+              "{{vnd:17970000}}"
+            ],
+            [
+              "{{vnd:30000000}}",
+              "{{vnd:26215000}}",
+              "{{vnd:26485000}}"
+            ],
+            [
+              "{{vnd:50000000}}",
+              "{{vnd:42325000}}",
+              "{{vnd:42775000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bảng này dùng mức giảm trừ bản thân năm 2026 là {{vnd:15500000}} mỗi tháng và các bậc thuế từ 5% đến 35%, như nêu trong cùng công cụ tính của Báo Hà Tĩnh. Mỗi người phụ thuộc đã đăng ký giúp giảm thêm {{vnd:6200000}} thu nhập tính thuế mỗi tháng. Nếu xét về thuế, bạn không được coi là người sinh sống tại Việt Nam (dù mang quốc tịch nào), thu nhập từ tiền lương chịu thuế suất cố định 20%, theo [PwC, tính đến tháng 9 năm 2026](https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income)."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao lương đóng bảo hiểm lại quan trọng?"
+        },
+        {
+          "type": "p",
+          "text": "Mức này quyết định cả quyền lợi lẫn các khoản trừ của bạn. Chẳng hạn, trợ cấp thất nghiệp bằng 60% mức lương đóng bình quân của sáu tháng gần nhất, có mức trần, theo [VnEconomy](https://vneconomy.vn/cach-dong-bao-hiem-that-nghiep-nam-2026.htm). Thư mời chỉ đóng bảo hiểm trên một phần lương sẽ làm lương thực nhận hiện tại cao hơn nhưng giảm khoản trợ cấp đó về sau."
+        },
+        {
+          "type": "p",
+          "text": "Có một mức trần hợp pháp. Từ ngày 1 tháng 7 năm 2026, bảo hiểm xã hội được tính trên tối đa {{vnd:50600000}} mỗi tháng, theo [Báo Nhân Dân](https://nhandan.vn/ocop/cac-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-dieu-chinh-theo-luong-co-so-moi-tu-172026-post963727.html)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Nếu thư mời ghi lương net",
+          "text": "Hãy yêu cầu ghi mức gross tương đương trong hợp đồng, và hỏi ai được lợi hoặc phải chịu khi mức thuế hay bảo hiểm thay đổi. Nếu không có điều khoản này, việc giảm thuế có thể có lợi cho công ty chứ không phải bạn."
+        },
+        {
+          "type": "h3",
+          "text": "Mức lương thấp nhất theo luật là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Từ ngày 1 tháng 1 năm 2027, lương tối thiểu tháng dao động từ {{vnd:4040000}} ở Vùng 4 đến {{vnd:5700000}} ở Vùng 1, tăng so với {{vnd:3700000}} và {{vnd:5310000}} năm 2026, theo [VietnamPlus](https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp). Hãy hỏi công ty nơi làm việc của bạn thuộc vùng nào."
+        }
+      ]
+    },
+    {
+      "id": "probation-rules",
+      "title": "Thử việc được kéo dài bao lâu và phải trả bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thử việc có thể kéo dài tối đa 6 ngày làm việc, 30 ngày, 60 ngày hoặc 180 ngày tùy công việc, và phải được trả ít nhất 85% mức lương của công việc đó. Người sử dụng lao động chỉ được cho thử việc một lần với cùng một công việc, và không được áp dụng với hợp đồng dưới một tháng."
+        },
+        {
+          "type": "table",
+          "caption": "Thời gian thử việc tối đa theo Điều 25 Bộ luật Lao động",
+          "headers": [
+            "Loại công việc",
+            "Thử việc tối đa"
+          ],
+          "rows": [
+            [
+              "Người quản lý doanh nghiệp",
+              "180 ngày"
+            ],
+            [
+              "Công việc cần trình độ từ cao đẳng trở lên",
+              "60 ngày"
+            ],
+            [
+              "Công việc cần trình độ trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ",
+              "30 ngày"
+            ],
+            [
+              "Công việc khác",
+              "6 ngày làm việc"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Hợp đồng thử việc riêng có bất lợi hơn cho bạn không?"
+        },
+        {
+          "type": "p",
+          "text": "Hình thức này có thể làm thay đổi cả thuế lẫn bảo hiểm, nên hãy hỏi bạn sẽ ký loại nào. Khoản 10% khấu trừ với hợp đồng dưới 3 tháng được tính ngay trên số tiền chi trả. Với công việc lương {{vnd:20000000}}, lương thử việc 85% là {{vnd:17000000}}, và 10% của số đó là {{vnd:1700000}}. Hãy hỏi bộ phận tính lương xem có khấu trừ khoản này từ lương thử việc của bạn không."
+        },
+        {
+          "type": "p",
+          "text": "Khi ký hợp đồng thử việc riêng, bạn cũng không thuộc diện đóng bảo hiểm xã hội bắt buộc. Khi đó công ty phải trả thêm vào lương của bạn một khoản bằng phần bảo hiểm mà công ty phải đóng, theo Bảo hiểm xã hội Việt Nam trong [phần trả lời được CafeF đăng lại vào tháng 11 năm 2026](https://cafef.vn/cong-ty-co-phai-tra-them-tien-bao-hiem-vao-luong-thu-viec-188261110114455329.chn). Nếu thư mời không nhắc đến khoản này, hãy hỏi nó nằm ở đâu trên phiếu lương."
+        },
+        {
+          "type": "p",
+          "text": "Mỗi bên đều có thể chấm dứt thử việc mà không cần báo trước hay bồi thường, vì vậy đừng bỏ một công việc ổn định chỉ vì tin rằng mình sẽ đạt."
+        }
+      ]
+    },
+    {
+      "id": "hours-overtime-leave",
+      "title": "Thư mời nên ghi giờ làm, làm thêm và nghỉ phép ra sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giờ làm bình thường không được quá 8 giờ một ngày và 48 giờ một tuần, và phép năm hưởng lương tối thiểu là 12 ngày làm việc sau 12 tháng. Nếu tính giờ làm theo tuần, có thể làm tối đa 10 giờ một ngày trong cùng giới hạn 48 giờ. Nhà nước khuyến khích tuần làm việc 40 giờ nhưng không bắt buộc, nên hãy kiểm tra xem thứ Bảy có phải ngày làm việc không."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Lương làm thêm giờ:** ít nhất 150% vào ngày thường, 200% vào ngày nghỉ hằng tuần và 300% vào ngày lễ hoặc ngày nghỉ có hưởng lương.",
+            "**Giới hạn làm thêm giờ:** 200 giờ một năm, hoặc 300 giờ trong một số ngành và trường hợp, và chỉ khi bạn đồng ý.",
+            "**Làm việc ban đêm:** trả thêm ít nhất 30%.",
+            "**Phiếu lương:** mỗi lần trả lương, công ty phải đưa bạn bảng kê tiền lương, tiền làm thêm giờ, tiền làm đêm và các khoản khấu trừ.",
+            "**Thưởng:** chỉ nên trông chờ vào \"lương tháng 13\" nếu hợp đồng cam kết khoản này. Bộ luật Lao động gắn tiền thưởng với kết quả kinh doanh và mức độ hoàn thành công việc."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ở Việt Nam bạn được nghỉ bao nhiêu ngày lễ?"
+        },
+        {
+          "type": "p",
+          "text": "Hiện có 12 ngày hưởng lương: 11 ngày theo Bộ luật Lao động cộng với ngày 24 tháng 11, [ngày nghỉ hưởng lương từ năm 2026](https://hatinh.gov.vn/vi/bai-viet/ngay-van-hoa-viet-nam---2411-nguoi-lao-dong-duoc-nghi-huong-nguyen-luong). Tổng số thành 13 ngày khi [Luật 52/2026](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html) có hiệu lực vào ngày 1 tháng 3 năm 2027 và bổ sung ngày 27 tháng 7. Người lao động nước ngoài còn được nghỉ một ngày Tết cổ truyền và một ngày Quốc khánh của nước mình. Xem các ngày cụ thể trong [hướng dẫn ngày nghỉ lễ 2027](/huong-dan/ngay-nghi-le-viet-nam-2027-tet)."
+        }
+      ]
+    },
+    {
+      "id": "contract-length-and-leaving",
+      "title": "Hợp đồng kéo dài bao lâu và nghỉ sớm thì mất gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hợp đồng có thể không xác định thời hạn hoặc xác định thời hạn tối đa 36 tháng, và điều đó quyết định thời gian báo trước của bạn. Nghỉ việc không có căn cứ pháp luật hoặc không báo trước đúng quy định có thể khiến bạn mất nửa tháng tiền lương cộng với tiền lương của những ngày không báo trước."
+        },
+        {
+          "type": "table",
+          "caption": "Thời gian người lao động báo trước theo Điều 35 Bộ luật Lao động, và khi thử việc theo Điều 27. Một số nghề đặc thù có quy định khác.",
+          "headers": [
+            "Hợp đồng của bạn",
+            "Thời gian bạn báo trước"
+          ],
+          "rows": [
+            [
+              "Không xác định thời hạn",
+              "45 ngày"
+            ],
+            [
+              "Xác định thời hạn, 12 đến 36 tháng",
+              "30 ngày"
+            ],
+            [
+              "Xác định thời hạn, dưới 12 tháng",
+              "3 ngày làm việc"
+            ],
+            [
+              "Trong thời gian thử việc",
+              "Không cần"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong một số trường hợp, bạn có thể nghỉ mà không cần báo trước, chẳng hạn khi lương không được trả đủ hoặc đúng hạn, hoặc công việc không đúng như thỏa thuận. Sau khi bạn nghỉ, công ty có 14 ngày làm việc để thanh toán các khoản còn nợ. Thời hạn này có thể kéo dài đến 30 ngày trong các trường hợp luật liệt kê."
+        },
+        {
+          "type": "h3",
+          "text": "Công ty có được bắt bạn trả chi phí đào tạo không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ xem xét điều khoản hoàn trả khi có kèm hợp đồng đào tạo. Theo Điều 62, hợp đồng đó phải nêu nội dung đào tạo, chi phí, thời gian bạn phải làm việc sau đào tạo và khi nào bạn phải hoàn trả. Hãy hỏi rõ số tiền và ngày kết thúc cam kết trước khi đồng ý với cả hai."
+        },
+        {
+          "type": "h3",
+          "text": "Công ty có được chuyển bạn sang việc khác không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, tạm thời, vì những lý do luật liệt kê như nhu cầu sản xuất. Công ty phải báo trước 3 ngày làm việc, và nếu quá 60 ngày làm việc trong một năm thì cần bạn đồng ý bằng văn bản. Nếu thư mời ghi nơi làm việc là \"bất kỳ địa điểm nào\", hãy hỏi địa chỉ cụ thể."
+        }
+      ]
+    },
+    {
+      "id": "work-permit-for-foreign-hires",
+      "title": "Người nước ngoài cần kiểm tra gì về giấy phép lao động?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra ai nộp hồ sơ, ai trả chi phí và xử lý thế nào nếu hồ sơ không được duyệt, vì người nộp hồ sơ là công ty chứ không phải bạn. Quy định hiện hành nằm trong [Nghị định 393/2026](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), thay thế Nghị định 219/2025 từ ngày 5 tháng 12 năm 2026. Thư mời còn dẫn nghị định cũ thì cần cập nhật."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Thống nhất điều khoản trong thư mời bằng văn bản",
+              "text": "Hợp đồng chính thức được ký sau, nên thư mời cần chốt sẵn lương, giờ làm, ngày bắt đầu và ai trả từng khoản chi phí giấy phép."
+            },
+            {
+              "title": "Hỏi công ty sẽ nộp hồ sơ theo diện nào",
+              "text": "Một cách để thuộc diện chuyên gia là có bằng đại học và ít nhất 2 năm kinh nghiệm phù hợp. Cách khác là có ít nhất 5 năm kinh nghiệm phù hợp. Hãy xin danh sách giấy tờ bạn phải cung cấp."
+            },
+            {
+              "title": "Kiểm tra ngày nộp hồ sơ",
+              "text": "Công ty nộp hồ sơ ít nhất 10 ngày làm việc và nhiều nhất 60 ngày trước ngày bạn dự kiến bắt đầu. Sau đó cơ quan chức năng có 10 ngày làm việc kể từ khi nhận đủ hồ sơ."
+            },
+            {
+              "title": "Ký hợp đồng lao động khi đã có giấy phép",
+              "text": "Việc này phải diễn ra trước ngày bắt đầu làm việc. Hãy so từng mục với thư mời: lương, thử việc, chức danh và nơi làm việc."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giấy phép có thời hạn tối đa 2 năm và được gia hạn một lần, thêm tối đa 2 năm. Giấy phép gắn với người sử dụng lao động, nên khi chuyển sang công ty khác bạn cần giấy phép mới, dù vẫn làm công việc cũ. Công ty sẽ lo phần giấy tờ còn lại của bạn sau khi có giấy phép: hãy hỏi chính xác gồm những gì và chi phí bao nhiêu."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng bắt đầu làm khi chưa có giấy phép",
+          "text": "Người nước ngoài làm việc mà không có giấy phép hoặc giấy xác nhận miễn giấy phép có thể bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất, [Sức khỏe & Đời sống đưa tin tháng 8 năm 2026](https://suckhoedoisong.vn/tu-10-9-2026-lao-dong-nuoc-ngoai-se-bi-phat-neu-khong-co-giay-phep-lao-dong-169260824224738.htm)."
+        }
+      ]
+    },
+    {
+      "id": "check-the-employer",
+      "title": "Làm sao biết công ty và thư mời là thật?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy đối chiếu tên pháp lý trong thư mời với dữ liệu đăng ký doanh nghiệp và từ chối mọi yêu cầu nộp tiền. [Cổng thông tin quốc gia về đăng ký doanh nghiệp](https://dangkykinhdoanh.gov.vn) có ô tra cứu công ty ở đầu trang chủ, ghi là \"Tìm doanh nghiệp\"."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Hỏi mã số doanh nghiệp** và tên tiếng Việt chính xác, rồi tra cứu. Nếu không có mã số hoặc tên không khớp, công ty cần giải thích trước khi bạn ký.",
+            "**Kiểm tra người ký.** Yêu cầu giấy ủy quyền nếu người ký không phải người đại diện theo pháp luật của công ty.",
+            "**Từ chối các khoản phí.** Những kẻ giả danh nhà tuyển dụng đã đòi phí hồ sơ, tiền đồng phục hoặc tiền đặt cọc giữ chỗ làm, [Nhân Dân đưa tin](https://nhandan.vn/ocop/canh-giac-voi-hanh-vi-lua-dao-gioi-thieu-viec-lam-tren-mang-post742536.html).",
+            "**Đưa bản sao, không đưa bản gốc.** Công ty có thể kiểm tra bằng cấp của bạn nhưng không được giữ.",
+            "**Đến xem nơi làm việc** hoặc đề nghị gọi video từ đó, và nói chuyện với người đang làm công việc này."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các bước kiểm tra này cũng áp dụng cho việc làm bạn tìm qua eno.vn. [Trang việc làm](/jobs-vietnam-expats) dẫn đến tin tuyển dụng bên ngoài và có cả tin đăng trực tiếp, và eno.vn chưa xác minh các nhà tuyển dụng đó. Với trường học và trung tâm ngoại ngữ tại TP. Hồ Chí Minh, [danh bạ trường học](/schools) cho phép giáo viên để lại đánh giá, dù phần lớn các mục hiện có ít hoặc chưa có đánh giá nào."
+        }
+      ]
+    },
+    {
+      "id": "questions-to-send",
+      "title": "Nên hỏi gì bằng văn bản trước khi nhận việc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy gửi các câu hỏi này trong một email và giữ lại thư trả lời. Theo Điều 16 Bộ luật Lao động, người sử dụng lao động phải trả lời trung thực khi bạn hỏi về công việc, nơi làm việc, tiền lương, giờ làm và bảo hiểm."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Lương gross hằng tháng của tôi là bao nhiêu, và có những khoản phụ cấp nào ngoài mức đó?",
+            "Bảo hiểm của tôi sẽ được đóng trên mức lương nào?",
+            "Thử việc nằm trong hợp đồng lao động hay là hợp đồng riêng, và tôi được trả bao nhiêu trong thời gian đó?",
+            "Ngày và giờ làm việc của tôi thế nào, giờ làm thêm được ghi nhận và trả ra sao?",
+            "Có khoản thưởng nào được bảo đảm không, và tôi nhận được gì nếu nghỉ giữa năm?",
+            "Hợp đồng xác định thời hạn hay không xác định thời hạn, và có điều khoản nào buộc tôi hoàn trả tiền không?",
+            "Nếu tôi cần giấy phép lao động: ai nộp hồ sơ, ai trả chi phí, và thư mời sẽ ra sao nếu bị từ chối?",
+            "Nếu hợp đồng có hai ngôn ngữ, bản nào được ưu tiên áp dụng?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu công ty đồng ý thay đổi qua điện thoại, hãy yêu cầu gửi thư mời đã sửa. Sau khi ký, mọi thay đổi cần có phụ lục hoặc hợp đồng mới do hai bên ký, và đề xuất phải được báo trước ít nhất 3 ngày làm việc."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Chi tiết hợp đồng giảng dạy**, như giờ đứng lớp và lớp bị hủy: xem [hợp đồng dạy tiếng Anh tại Việt Nam](/teach-in-vietnam/english-teaching-contracts-in-vietnam).",
+            "**Mức lương có hợp lý với ngành của bạn không.** Với nghề dạy học, xem [lương giáo viên tiếng Anh tại Việt Nam](/teach-in-vietnam/english-teacher-salary-in-vietnam). Với nghề khác, hãy so sánh các tin tuyển dụng hiện tại cho cùng vị trí và thành phố.",
+            "**Điều khoản không cạnh tranh và bảo mật.** Một điều khoản cụ thể có hiệu lực hay không là câu hỏi dành cho luật sư lao động Việt Nam.",
+            "**Tình trạng thuế của riêng bạn**, chẳng hạn khi có thu nhập ở hai nước: hãy hỏi cơ quan thuế hoặc chuyên gia tư vấn thuế."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tôi có thể làm cho hai công ty tại Việt Nam không?",
+      "a": "Có. Bộ luật Lao động cho phép người lao động ký hợp đồng lao động với nhiều người sử dụng lao động, miễn là thực hiện đầy đủ từng hợp đồng. Hãy xem thư mời có điều khoản hạn chế làm thêm bên ngoài không. Người lao động nước ngoài nên hỏi trước cả hai công ty xem giấy phép lao động sẽ áp dụng cho công việc thứ hai như thế nào."
+    },
+    {
+      "q": "Hợp đồng lao động điện tử có giá trị tại Việt Nam không?",
+      "a": "Có. Bộ luật Lao động công nhận hợp đồng lao động giao kết bằng thông điệp dữ liệu điện tử, theo pháp luật về giao dịch điện tử, có giá trị như hợp đồng giấy. Hãy lưu bản đã ký của riêng bạn và kiểm tra xem có khớp với thư mời bạn đã nhận lời không."
+    },
+    {
+      "q": "Điều gì xảy ra nếu tôi vẫn làm việc sau khi hợp đồng xác định thời hạn kết thúc?",
+      "a": "Nếu bạn vẫn làm việc và không ký hợp đồng mới trong vòng 30 ngày kể từ khi hợp đồng cũ hết hạn, Bộ luật Lao động coi đó là hợp đồng không xác định thời hạn. Người lao động nước ngoài là trường hợp riêng, vì hợp đồng của họ không được dài hơn thời hạn giấy phép lao động."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Labor Code, Law No. 45/2019/QH14 (English text)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html"
+    },
+    {
+      "title": "Decree 393/2026/ND-CP on foreign workers in Vietnam",
+      "publisher": "National Law Portal (phapluat.gov.vn)",
+      "url": "https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484"
+    },
+    {
+      "title": "Two more days off on full pay",
+      "publisher": "Ministry of Justice (moj.gov.vn)",
+      "url": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/bo-sung-2-ngay-nghi-uoc-huong-nguyen-luong-toy2w9952f.html"
+    },
+    {
+      "title": "Law No. 52/2026/QH16 amending the Labor Code, Law on Employment, Law on Gender Equality, and others issued",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html"
+    },
+    {
+      "title": "Probation, employment contract and termination of employment contract",
+      "publisher": "Invest Vietnam (investvietnam.gov.vn)",
+      "url": "https://investvietnam.gov.vn/en/labor.nd/probation-employment-contract-and-termination-of-employment-contract.html"
+    },
+    {
+      "title": "National Business Registration Portal",
+      "publisher": "National Business Registration Portal (dangkykinhdoanh.gov.vn)",
+      "url": "https://dangkykinhdoanh.gov.vn"
+    },
+    {
+      "title": "Vietnam Culture Day, 24 November: workers get a paid day off",
+      "publisher": "Hà Tĩnh Province portal",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/ngay-van-hoa-viet-nam---2411-nguoi-lao-dong-duoc-nghi-huong-nguyen-luong"
+    },
+    {
+      "title": "Vietnam: Individual, other taxes (social, health and unemployment insurance)",
+      "publisher": "PwC",
+      "url": "https://taxsummaries.pwc.com/vietnam/individual/other-taxes"
+    },
+    {
+      "title": "Vietnam: Individual, taxes on personal income",
+      "publisher": "PwC",
+      "url": "https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income"
+    },
+    {
+      "title": "Gross to net salary calculator 2026",
+      "publisher": "Hà Tĩnh newspaper",
+      "url": "https://baohatinh.vn/cong-cu/tinh-luong-gross-net"
+    },
+    {
+      "title": "Insurance contributions and benefits adjusted to the new base salary from 1 July 2026",
+      "publisher": "Nhân Dân newspaper",
+      "url": "https://nhandan.vn/ocop/cac-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-dieu-chinh-theo-luong-co-so-moi-tu-172026-post963727.html"
+    },
+    {
+      "title": "How unemployment insurance is paid in 2026",
+      "publisher": "VnEconomy",
+      "url": "https://vneconomy.vn/cach-dong-bao-hiem-that-nghiep-nam-2026.htm"
+    },
+    {
+      "title": "Must a company add insurance money to probation pay? (Vietnam Social Security's answer)",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/cong-ty-co-phai-tra-them-tien-bao-hiem-vao-luong-thu-viec-188261110114455329.chn"
+    },
+    {
+      "title": "Official letter 13510/TTPHCM-QLDN3 on withholding personal income tax",
+      "publisher": "MAN",
+      "url": "https://man.net.vn/cong-van-so-13510-ttphcm-qldn3-khau-tru-thue-tncn"
+    },
+    {
+      "title": "Minimum wage officially rises from the start of 2027",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp"
+    },
+    {
+      "title": "Keeping workers' original papers is fined up to 50 million",
+      "publisher": "Luật Nguyễn",
+      "url": "https://luatnguyen.vn/van-ban-moi/giu-giay-to-goc-cua-nguoi-lao-dong-bi-phat-den-50-trieu-2953.html"
+    },
+    {
+      "title": "Fines for businesses that keep workers' papers",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/phat-den-25-trieu-dong-voi-doanh-nghiep-giu-giay-to-cua-nguoi-lao-dong-5103298.html"
+    },
+    {
+      "title": "From 10 September 2026, foreign workers are fined for having no work permit",
+      "publisher": "Sức khỏe & Đời sống",
+      "url": "https://suckhoedoisong.vn/tu-10-9-2026-lao-dong-nuoc-ngoai-se-bi-phat-neu-khong-co-giay-phep-lao-dong-169260824224738.htm"
+    },
+    {
+      "title": "Beware of online job-referral scams",
+      "publisher": "Nhân Dân newspaper",
+      "url": "https://nhandan.vn/ocop/canh-giac-voi-hanh-vi-lua-dao-gioi-thieu-viec-lam-tren-mang-post742536.html"
+    }
+  ],
+  "related": [
+    "english-teaching-contracts-in-vietnam",
+    "teaching-job-scams-in-vietnam",
+    "personal-income-tax-for-teachers-in-vietnam",
+    "social-and-health-insurance-for-foreign-teachers-in-vietnam",
+    "english-teacher-salary-in-vietnam"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "085b78e5d345b8ffc1cf8986cc1d8b30958c26cadfb1ffdffb8bd1bae1c781cd",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một ứng viên xem xét thư mời làm việc để trống, xung quanh là các biểu tượng về lương, bảo hiểm, thử việc, giờ làm và điều khoản hợp đồng.",
+      "caption": "Những điều cần kiểm tra trước khi ký thư mời làm việc tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "8d7ac3cbe0e4a18a1b58138c6911e07dd7fb78c76e8a84f9664e696ce2e99088",
+        "w": 1448,
+        "h": 1086,
+        "after": "gross-or-net-salary",
+        "alt": "Các mũi tên chia một chồng tiền xu cho tòa nhà công quyền, tấm khiên bảo hiểm và ví cá nhân.",
+        "caption": "Làm rõ lương gross, các khoản khấu trừ và số tiền bạn thực nhận."
+      }
+    ]
+  }
+}

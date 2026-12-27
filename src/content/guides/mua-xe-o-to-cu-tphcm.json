@@ -6,7 +6,7 @@
   "eyebrow": "Mua ô tô cũ",
   "intro": "Các website mua bán ô tô cũ tại TP. Hồ Chí Minh gồm có Bonbanh, Chợ Tốt Xe, Oto.com.vn và eno.vn. Ngày 25 tháng 12 năm 2026, Bonbanh hiển thị 5.186 tin ô tô cũ tại thành phố, còn Chợ Tốt Xe hiển thị 11.834 tin. eno.vn là đơn vị đăng bài hướng dẫn này và cũng là một trong các trang được mô tả. Dù dùng trang nào, hãy xem xe và giấy tờ trước khi đặt cọc, và thỏa thuận rõ ai sẽ làm thủ tục sang tên.",
   "keyPoints": [
-    "Hãy so sánh cùng mẫu xe, năm sản xuất và phiên bản trên ít nhất hai trang. Ngày 25 tháng 12 năm 2026, xe Toyota Veloz Cross 2022 được rao {{vnd:400000000-445000000}} trên [Bonbanh](https://bonbanh.com/tp-hcm/oto/toyota-veloz-cu-da-qua-su-dung).",
+    "So sánh cùng mẫu xe, cùng năm và cùng phiên bản trên ít nhất hai trang. Ngày 25 tháng 12 năm 2026, xe Toyota Veloz Cross 2022 bản 1.5 CVT, không phải bản Top, được rao giá {{vnd:400000000-445000000}} trên [Bonbanh](https://bonbanh.com/tp-hcm/oto/toyota-veloz-cu-da-qua-su-dung).",
     "Chủ xe đứng tên phải làm thủ tục thu hồi đăng ký cũ trong vòng 30 ngày kể từ ngày ký giấy tờ chuyển quyền sở hữu, theo [Thông tư 79/2024](https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361).",
     "Lệ phí trước bạ với ô tô cũ là 2% của giá trị do cơ quan nhà nước quy định, không phải của giá hai bên thỏa thuận, theo [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html), xem vào tháng 12 năm 2026.",
     "Với xe từ tỉnh khác chuyển về, bạn cần hỏi thêm một câu. Các nguồn đã đăng không thống nhất về việc biển số có giá {{vnd:105000}} hay {{vnd:14000000}}.",
@@ -129,7 +129,7 @@
               "[Bonbanh](https://bonbanh.com/tp-hcm/oto/mitsubishi-xpander-cu-da-qua-su-dung), [eno.vn](/otoluotsaigon)"
             ],
             [
-              "Toyota Veloz Cross, 2022",
+              "Toyota Veloz Cross 1.5 CVT (không phải bản Top), 2022",
               "66.000–95.000 km; một tin không ghi",
               "{{vnd:400000000-445000000}}",
               "[Bonbanh](https://bonbanh.com/tp-hcm/oto/toyota-veloz-cu-da-qua-su-dung)"
@@ -232,11 +232,15 @@
         },
         {
           "type": "p",
-          "text": "Mức thu là 2% giá trị xe do cơ quan nhà nước quy định, áp dụng từ lần đăng ký thứ hai trở đi, kể cả ô tô điện, theo [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html), xem vào tháng 12 năm 2026. [Thông tư 13/2022](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html) lấy giá trị khi xe còn mới rồi giảm theo tuổi xe: 70% với xe trên 1 đến 3 năm, 50% với xe trên 3 đến 6 năm, 30% với xe trên 6 đến 10 năm và 20% với xe lâu hơn."
+          "text": "Mức thu là 2% giá trị xe theo quy định của nhà nước kể từ lần đăng ký thứ hai trở đi, kể cả ô tô điện, theo [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html), xem vào tháng 12 năm 2026. [Thông tư 13/2022](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html) lấy giá trị khi xe còn mới rồi giảm dần theo tuổi xe: 90% trong vòng 1 năm, 70% nếu trên 1 đến 3 năm, 50% nếu trên 3 đến 6 năm, 30% nếu trên 6 đến 10 năm và 20% sau đó."
         },
         {
           "type": "p",
-          "text": "Ví dụ, một chiếc xe 2022 kê khai năm 2026 có giá trị quy định khi mới là {{vnd:600000000}}. Xe được tính ở mức 50%, nên lệ phí là {{vnd:6000000}}. Hãy hỏi cơ quan thuế về giá trị quy định của mẫu xe bạn mua."
+          "text": "Theo [Điều 3 của thông tư](https://hoatieu.vn/phap-luat/thong-tu-13-2022-tt-btc-huong-dan-nghi-dinh-10-2022-nd-cp-ve-le-phi-truoc-ba-213437), thời gian được tính từ năm sản xuất đến năm bạn kê khai lệ phí, nên xe đời 2025 kê khai năm 2026 được tính là trong vòng 1 năm. Thông tư 67/2025 không thay đổi các tỷ lệ này: [văn bản hợp nhất của Bộ Tài chính](https://luatvietnam.vn/thue/van-ban-hop-nhat-22-vbhn-btc-408283-d5.html) ngày 5 tháng 8 năm 2025 vẫn ghi các tỷ lệ đó."
+        },
+        {
+          "type": "p",
+          "text": "Ví dụ, một chiếc xe đời 2022 kê khai năm 2026 có giá trị xe mới theo quy định là {{vnd:600000000}}. Xe được tính ở mức 50%, nên lệ phí là {{vnd:6000000}}. Hãy hỏi cơ quan thuế về giá trị theo quy định của mẫu xe bạn chọn."
         },
         {
           "type": "h3",
@@ -244,11 +248,11 @@
         },
         {
           "type": "p",
-          "text": "[Thông tư 155/2025](https://ketoananpha.vn/thong-tu-155-2025-tt-btc), có hiệu lực từ ngày 1 tháng 1 năm 2026, xếp việc sang tên vào nhóm cấp đổi. Nhóm này ghi mức {{vnd:105000}} cho giấy đăng ký ô tô kèm biển số."
+          "text": "[Thông tư 155/2025](https://ketoananpha.vn/thong-tu-155-2025-tt-btc), có hiệu lực từ ngày 1 tháng 1 năm 2026, xếp việc sang tên xe vào nhóm cấp đổi. Nhóm này ghi mức {{vnd:105000}} cho giấy chứng nhận đăng ký ô tô kèm biển số."
         },
         {
           "type": "p",
-          "text": "Tuy nhiên, [Chợ Tốt Xe](https://xe.chotot.com/kinh-nghiem/phi-ra-bien-so-xe-tai-ha-noi-va-tphcm-giam.html) viết vào tháng 2 năm 2026 rằng xe từ tỉnh khác chuyển về phải nộp phí cấp biển số mới của thành phố là {{vnd:14000000}}. Nếu xe mang biển số tỉnh khác, hãy hỏi cơ quan đăng ký xe số tiền chính xác trước khi chốt giá."
+          "text": "Tuy nhiên, [Chợ Tốt Xe](https://xe.chotot.com/kinh-nghiem/phi-ra-bien-so-xe-tai-ha-noi-va-tphcm-giam.html) viết vào tháng 2 năm 2026 rằng ô tô chuyển từ tỉnh khác về phải nộp phí cấp biển số mới của thành phố là {{vnd:14000000}}. Nếu xe mang biển số tỉnh khác, hãy hỏi cơ quan đăng ký xe số tiền chính xác trước khi chốt giá."
         }
       ]
     },
@@ -310,6 +314,16 @@
       "title": "Circular 13/2022/TT-BTC on the registration fee",
       "publisher": "LuatVietnam (Ministry of Finance circular)",
       "url": "https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html"
+    },
+    {
+      "title": "Circular 13/2022/TT-BTC on the registration fee (full text, Vietnamese)",
+      "publisher": "HoaTieu.vn (text of the Ministry of Finance circular)",
+      "url": "https://hoatieu.vn/phap-luat/thong-tu-13-2022-tt-btc-huong-dan-nghi-dinh-10-2022-nd-cp-ve-le-phi-truoc-ba-213437"
+    },
+    {
+      "title": "Consolidated text 22/VBHN-BTC on the registration fee, including Circular 67/2025 (Vietnamese)",
+      "publisher": "LuatVietnam (text of the Ministry of Finance document)",
+      "url": "https://luatvietnam.vn/thue/van-ban-hop-nhat-22-vbhn-btc-408283-d5.html"
     },
     {
       "title": "Registration fee 2026: rates, file and deadline (Vietnamese)",
@@ -377,7 +391,7 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-26",
   "images": {
     "hero": {
       "id": "e7a8f2d0ea875bb77c75575baf57d8d136b12322aa659df25b82352b684db401",

@@ -1,0 +1,448 @@
+{
+  "slug": "rental-car-classes-vietnam-seats-luggage-licence",
+  "title": "Self-drive car rental in Vietnam: car classes and licences",
+  "description": "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.",
+  "h1": "Rental cars in Vietnam by class: seats, luggage, models and the licence each needs",
+  "eyebrow": "Car rental",
+  "intro": "Self-drive car rental in Vietnam needs a class B licence for cars with up to 8 passenger seats and class D1 for a 16-seat van, under the road traffic law in force since 1 January 2025. Hatchbacks, sedans and 7-seaters are therefore all class B. Foreign drivers need a licence Vietnam recognises for the same class. The table below was checked on 26 December 2026.",
+  "keyPoints": [
+    "**Class B covers up to 8 passenger seats plus the driver**, so it is enough for a hatchback, a sedan, a 7-seater or an 8-seat Kia Carnival, according to [the Government's policy portal](https://xaydungchinhsach.chinhphu.vn/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-119240812165630751.htm).",
+    "**A 16-seat van needs class D1**, which has a minimum age of 24 and is reached by upgrading from a lower class, not as a first licence.",
+    "A 7-seater with every seat in use can have less boot space than a small hatchback: 259 litres in a Ford Everest against 260 in a Hyundai i10.",
+    "Driving a car on the wrong class of licence carries a fine of {{vnd:18000000-20000000}} under [Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), read in December 2026.",
+    "An international driving permit counts if a 1968 Convention country issued it, or if a treaty or agreement with Vietnam recognises it, as with South Korea. Carry your home licence with it."
+  ],
+  "sections": [
+    {
+      "id": "rental-car-classes-table",
+      "title": "Which rental car class do you need, and which licence?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose by passengers and suitcases first, then check the licence column. Class B covers the first three rows, and only the van needs class D1."
+        },
+        {
+          "type": "table",
+          "caption": "Rental car classes in Vietnam, checked 26 December 2026. Seats include the driver. Licence classes: [Government policy portal](https://xaydungchinhsach.chinhphu.vn/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-119240812165630751.htm). Models: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) and [eno.vn car rental listings](/car-rental-ho-chi-minh-city).",
+          "headers": [
+            "Class",
+            "Seats",
+            "Luggage",
+            "Models on rental fleets",
+            "Licence"
+          ],
+          "rows": [
+            [
+              "Small hatchback",
+              "5",
+              "About 260 litres in a 2025 Hyundai i10, per [Bonbanh](https://bonbanh.com/so-sanh-xe-hyundai-i10-nam-2025-va-kia-morning-nam-2019)",
+              "Hyundai i10, Kia Morning",
+              "**B**"
+            ],
+            [
+              "Sedan",
+              "5, often advertised as 4",
+              "506 litres in a 2024 Toyota Vios E, per [Bonbanh](https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-toyota-vios-e-1.5-mt-2024-15705)",
+              "Toyota Vios, Hyundai Accent, Honda City, Kia Cerato, Mazda 3",
+              "**B**"
+            ],
+            [
+              "7-seat SUV or MPV",
+              "7 (Kia Carnival: 7 or 8)",
+              "Ford Everest: 259 litres with all rows up, 898 with the third row folded, per [CarExpert](https://www.carexpert.com.au/car-news/the-large-suvs-with-the-most-boot-space-in-australia)",
+              "Mitsubishi Xpander, Toyota Innova, Toyota Veloz, Suzuki XL7, Ford Everest",
+              "**B**"
+            ],
+            [
+              "16-seat van",
+              "16, so 15 passengers",
+              "About one suitcase each for 8 to 14 people, per [Travelcar](https://travelcar.vn/blog/hinh-anh-ben-trong-xe-16-cho-10931.html); some operators allow fewer",
+              "Ford Transit, Hyundai Solati",
+              "**D1**"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The classes come from Article 57 of the Law on Road Traffic Order and Safety, No. 36/2024/QH15, passed by the National Assembly and **in force since 1 January 2025**. An amending law took effect on 1 July 2026, but [its text](https://luatvietnam.vn/an-ninh-trat-tu/luat-so-118-2025-qh15-sua-doi-bo-sung-10-luat-ve-an-ninh-trat-tu-2025-422147-d1.html) changes only clause 9 of that article, on the licence form and procedures. The seat limits stayed the same."
+        }
+      ]
+    },
+    {
+      "id": "how-the-seat-count-works",
+      "title": "How does the law count seats?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The law leaves out the driver's seat, while rental adverts usually count it. Take one off the advertised number before you compare it with the licence limit."
+        },
+        {
+          "type": "table",
+          "caption": "Licence class by passenger seats, from [Article 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), read 26 December 2026",
+          "headers": [
+            "Passenger seats, driver excluded",
+            "Total seats",
+            "Licence class"
+          ],
+          "rows": [
+            [
+              "Up to 8",
+              "Up to 9",
+              "B"
+            ],
+            [
+              "9 to 16",
+              "10 to 17",
+              "D1"
+            ],
+            [
+              "17 to 29",
+              "18 to 30",
+              "D2"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Not every Ford Transit is a 16-seater",
+          "text": "The Transit Premium+ has up to 18 seats, according to [CafeF](https://cafef.vn/ford-transit-kien-tao-nen-tang-vung-chac-cho-dich-vu-van-tai-hanh-khach-188261128110511436.chn) in November 2026. That is 17 passengers plus the driver, which goes past D1 and into class D2. Ask for the seat number on the vehicle's registration."
+        },
+        {
+          "type": "h3",
+          "text": "Does a van converted to fewer seats need a lower licence?"
+        },
+        {
+          "type": "p",
+          "text": "No. Under clause 4 of [Article 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), a car designed or converted to have fewer seats needs the licence class for the car of the same type and equivalent size with the most seats. A 16-seat van refitted with 9 seats therefore still needs at least class D1, not class B."
+        },
+        {
+          "type": "h3",
+          "text": "Can I get class D1 just to rent a van?"
+        },
+        {
+          "type": "p",
+          "text": "Not quickly. The minimum age is [24 for D1, against 18 for B](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59). [Article 60](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-60) makes D1 an upgrade: you need a valid lower licence, safe driving time in that class, lower secondary education and further training."
+        },
+        {
+          "type": "h3",
+          "text": "Is an older B1, B2 or D licence still good?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, until the date printed on it. The [transitional rules](https://xaydungchinhsach.chinhphu.vn/hieu-luc-su-dung-cua-giay-phep-lai-xe-duoc-cap-truoc-1-1-2025-neu-chua-doi-cap-lai-theo-luat-ttatgt-duong-bo-119240813160704423.htm) let car licences B1 and B2 issued before 2025 cover up to 8 passenger seats, and an old class D cover 9 to 29. An automatic-only licence covers automatic cars only, so check the gearbox before you book."
+        }
+      ]
+    },
+    {
+      "id": "how-much-luggage-fits",
+      "title": "How much luggage fits in each class?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A sedan often beats a full 7-seater for suitcases. The third row of a 7-seater takes up most of the boot, so decide how many seats you will really use."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Up to 4 people with suitcases:** the Vios boot is almost twice the size of the i10's, 506 litres against 260.",
+            "**5 people:** a 7-seater with the third row folded gives the most room. A Mitsubishi Xpander then has 495 litres, according to [Mitsubishi Motors Malaysia](https://www.mitsubishi-motors.com.my/model/xpander).",
+            "**6 or 7 people:** expect cabin bags, not large cases. CarExpert lists 259 litres in the Ford Everest and 200 in the Toyota Fortuner with all three rows up.",
+            "**8 or more with suitcases:** you need a van, and not a full one."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Operators disagree about vans. Travelcar, in a page updated on 12 December 2026, says 8 to 14 people with one suitcase each fit. [Viet Map Travel](https://vietmaptravel.vn/thue-xe-16-cho-phu-quoc.html) in Phu Quoc describes a 16-seat package limited to 8 passengers with 8 cases of 22 inches. Plan on the lower figure unless the owner confirms your bag count in writing."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Ask for one photo",
+          "text": "Before you pay a deposit, ask for a photo of the open boot with every seat you need in place. Boot figures vary by model year and version, and some published figures assume folded seats."
+        }
+      ]
+    },
+    {
+      "id": "foreign-licence",
+      "title": "What does a foreign licence holder need for a self-drive car?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You need a licence that clause 6 of [Article 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) accepts, and it must suit the class of vehicle. A car-only licence therefore does not cover a 16-seat van. The clause accepts:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A Vietnamese licence.",
+            "An international driving permit issued by a member of the 1968 Convention on Road Traffic, together with your valid home licence.",
+            "A licence from a country or territory that has a treaty or agreement with Vietnam to recognise each other's licences.",
+            "A foreign licence from a country recognised under an international treaty that Vietnam has joined."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "South Korea is one example of an agreement. It has been in force since 23 July 2023 and covers international driving permits shown with the matching national licence, for up to one year after arrival, according to [Ha Tinh province's portal](https://hatinh.gov.vn/vi/bai-viet/ke-hoach-thuc-hien-hiep-dinh-cong-nhan-giay-phep-lai-xe-giua-viet-nam-va-han-quoc) in February 2024."
+        },
+        {
+          "type": "p",
+          "text": "The [UN treaty record](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en), read on 26 December 2026, lists Vietnam and the United Kingdom as parties. It does not list the United States, Canada, Australia, New Zealand, Japan or India, so a permit from those countries does not meet the 1968 Convention rule. If you rely on another treaty or agreement instead, ask the traffic police whether it covers your licence and vehicle class. Our [international driving permit guide](/guides/international-driving-permit-vietnam) covers other countries and how to exchange a foreign licence for a Vietnamese one."
+        },
+        {
+          "type": "h3",
+          "text": "What is the fine for the wrong licence?"
+        },
+        {
+          "type": "p",
+          "text": "For a car driver, Article 18 of [Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), as read in December 2026, sets these fines:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "No licence, or a licence of the wrong class: {{vnd:18000000-20000000}}.",
+            "A 1968 Convention permit without the matching home licence: {{vnd:8000000-10000000}}."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you."
+        }
+      ]
+    },
+    {
+      "id": "self-drive-prices",
+      "title": "What does it cost to rent a car in Vietnam by class?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet."
+        },
+        {
+          "type": "table",
+          "caption": "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.",
+          "headers": [
+            "Class",
+            "Muaban.net",
+            "eno.vn listings"
+          ],
+          "rows": [
+            [
+              "Small hatchback",
+              "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)",
+              "None among the cars read"
+            ],
+            [
+              "Sedan",
+              "{{vnd:800000}} (Toyota Vios)",
+              "{{vnd:700000-1300000}}, luxury cars excluded; the top price is a 2022 Mazda 6"
+            ],
+            [
+              "7-seat SUV or MPV",
+              "{{vnd:1000000}} (Xpander, Innova)",
+              "{{vnd:800000-1200000}} for most; {{vnd:1400000}} (Kia Sedona); {{vnd:1800000}} (8-seat Kia Carnival)"
+            ],
+            [
+              "16-seat van",
+              "No daily price shown",
+              "{{vnd:1800000}} (Ford Transit)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The cheapest car is not always the cheapest choice. If a hatchback cannot take your bags, a sedan may cost little more. For a van, compare the price [with a driver](/guides/xe-16-cho) first, since few people hold class D1."
+        }
+      ]
+    },
+    {
+      "id": "car-rental-ho-chi-minh-city",
+      "title": "Where can you find car rental in Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start with eno.vn's page for [car rental in Ho Chi Minh City](/car-rental-ho-chi-minh-city), which shows the model, seat count and daily price on each listing. [Quê Hương Group](/quehuong), an official eno.vn partner, lists sedans, 7-seaters, an 8-seat Kia Carnival and a 16-seat Ford Transit for self-drive."
+        },
+        {
+          "type": "p",
+          "text": "eno.vn's page suits someone comparing cars in this one city. If you want an app for self-drive cars and cars with a driver, [Mioto](https://www.mioto.vn) covers 4 to 7 seats, so it does not suit a group that needs a van."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Count people and suitcases",
+              "text": "Use the first table to pick a class, and count only the seats left after you fold a row for bags."
+            },
+            {
+              "title": "Match the licence",
+              "text": "Send the owner a photo of your licence, and of your permit if you have one. Ask them to confirm that they accept it for that vehicle."
+            },
+            {
+              "title": "Get the terms in writing",
+              "text": "Ask for the deposit, daily distance limit, insurance excess and delivery fee. These differ between owners."
+            },
+            {
+              "title": "Check the car at handover",
+              "text": "Compare the seat number and plate with the registration, then film the bodywork before you drive away."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For contract problems and damage claims, read [mistakes to avoid when renting a car](/guides/renting-a-car-in-vietnam-mistakes-to-avoid)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Motorbikes:** they use different licence classes. See [the motorbike licence guide](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners).",
+            "**Hanoi prices:** see [self-drive car rental in Hanoi](/guides/self-drive-car-rental-hanoi).",
+            "**Whether your insurer will pay:** only your insurer can confirm that, for your own licence and vehicle."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I need to rent a car in Vietnam?",
+      "a": "No. Within Ho Chi Minh City, ride-hailing apps such as Grab cover most trips without a licence or parking. A rental car makes more sense for a family or group leaving the city with luggage. If your licence is not valid in Vietnam, hire a car with a driver."
+    },
+    {
+      "q": "Does self drive car rental mean the car drives itself?",
+      "a": "No. In Vietnam, self-drive car rental means you rent the car without a driver and drive it yourself. You therefore need a licence that is valid in Vietnam for that class of vehicle."
+    },
+    {
+      "q": "Can I drive a 9-seat car in Vietnam on a class B licence?",
+      "a": "Yes, if the 9 seats include the driver's and the car is not a larger model converted to fewer seats. Class B covers up to 8 passenger seats, not counting the driver. A vehicle with 10 seats in total has 9 passenger seats and needs class D1."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Từ 1/1/2025, có những hạng Giấy phép lái xe nào?",
+      "publisher": "Government policy portal (Xây dựng chính sách, chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-119240812165630751.htm"
+    },
+    {
+      "title": "Hiệu lực của giấy phép lái xe được cấp trước 1/1/2025",
+      "publisher": "Government policy portal (Xây dựng chính sách, chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/hieu-luc-su-dung-cua-giay-phep-lai-xe-duoc-cap-truoc-1-1-2025-neu-chua-doi-cap-lai-theo-luat-ttatgt-duong-bo-119240813160704423.htm"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP, full text",
+      "publisher": "Government policy portal (Xây dựng chính sách, chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Convention on Road Traffic, Vienna, 8 November 1968: status",
+      "publisher": "United Nations Treaty Collection",
+      "url": "https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en"
+    },
+    {
+      "title": "Kế hoạch thực hiện Hiệp định công nhận giấy phép lái xe giữa Việt Nam và Hàn Quốc",
+      "publisher": "Ha Tinh province portal (hatinh.gov.vn)",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/ke-hoach-thuc-hien-hiep-dinh-cong-nhan-giay-phep-lai-xe-giua-viet-nam-va-han-quoc"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 57",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 59",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 60",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-60"
+    },
+    {
+      "title": "Law 118/2025/QH15 amending 10 laws on security and order",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/an-ninh-trat-tu/luat-so-118-2025-qh15-sua-doi-bo-sung-10-luat-ve-an-ninh-trat-tu-2025-422147-d1.html"
+    },
+    {
+      "title": "Xpander specifications",
+      "publisher": "Mitsubishi Motors Malaysia",
+      "url": "https://www.mitsubishi-motors.com.my/model/xpander"
+    },
+    {
+      "title": "The large SUVs with the most boot space in Australia",
+      "publisher": "CarExpert",
+      "url": "https://www.carexpert.com.au/car-news/the-large-suvs-with-the-most-boot-space-in-australia"
+    },
+    {
+      "title": "Toyota Vios E 1.5 MT 2024 specifications",
+      "publisher": "Bonbanh",
+      "url": "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-toyota-vios-e-1.5-mt-2024-15705"
+    },
+    {
+      "title": "Hyundai i10 2025 and Kia Morning 2019 compared",
+      "publisher": "Bonbanh",
+      "url": "https://bonbanh.com/so-sanh-xe-hyundai-i10-nam-2025-va-kia-morning-nam-2019"
+    },
+    {
+      "title": "Hình ảnh bên trong xe 16 chỗ: Ford Transit, Solati",
+      "publisher": "Travelcar",
+      "url": "https://travelcar.vn/blog/hinh-anh-ben-trong-xe-16-cho-10931.html"
+    },
+    {
+      "title": "Thuê xe 16 chỗ Phú Quốc",
+      "publisher": "Viet Map Travel",
+      "url": "https://vietmaptravel.vn/thue-xe-16-cho-phu-quoc.html"
+    },
+    {
+      "title": "Ford Transit as a passenger transport van",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/ford-transit-kien-tao-nen-tang-vung-chac-cho-dich-vu-van-tai-hanh-khach-188261128110511436.chn"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City: listings and price table",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43"
+    },
+    {
+      "title": "Mioto: self-drive and chauffeured car rental app, 4 to 7 seats",
+      "publisher": "Mioto",
+      "url": "https://www.mioto.vn"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "is-ho-chi-minh-city-safe",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "7b7cd163aa374bddbfe198c3e0cbc1519fb40e8df77b932d2b71f5cd162c5475",
+      "w": 1672,
+      "h": 941,
+      "alt": "A hatchback, sedan, family car and passenger van line a stylised Vietnamese street beneath a steering wheel symbol.",
+      "caption": "Car classes for self-drive rental in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "04e456aabad57aefa8625e2eae3031b8c296f03983e984a7a649a388522e48dd",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-much-luggage-fits",
+        "alt": "Open luggage compartments of a hatchback, sedan and family car show suitcases and travel bags beside upright rear seats.",
+        "caption": "Luggage space across rental car classes, shown conceptually."
+      }
+    ]
+  }
+}

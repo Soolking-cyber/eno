@@ -1,0 +1,586 @@
+{
+  "slug": "hoc-phi-truong-quoc-te-tphcm",
+  "title": "Học phí trường quốc tế TP. Hồ Chí Minh năm học 2026-27",
+  "description": "Học phí một năm của mười trường quốc tế tại TP. Hồ Chí Minh theo từng cấp, kèm phí một lần, mức đóng theo đợt và tổng năm đầu, theo biểu phí từng trường.",
+  "h1": "Học phí trường quốc tế tại TP. Hồ Chí Minh: mức phí một năm của mười trường theo từng cấp",
+  "eyebrow": "Học phí",
+  "intro": "Học phí trường quốc tế ở TP. Hồ Chí Minh tăng theo độ tuổi: theo biểu phí của mười trường, đọc ngày 26 tháng 12 năm 2026, hai năm cuối có giá gấp 1,2 đến 2,2 lần năm đầu tiểu học. Bảng dưới đây nêu học phí một năm theo từng cấp và các khoản phí một lần của mỗi trường, gần như đều cho năm học 2026-27. Mỗi trường tự định giá, và mức thấp hơn khi đóng một lần cho cả năm thường có hạn chót vào mùa hè.",
+  "keyPoints": [
+    "Học phí năm cuối từ {{vnd:634426000}} tại Singapore International School @ Saigon South đến {{vnd:1055300000}} tại ISHCMC, theo [SIS](https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/SIS@SS_International%20Programme_EN.pdf) và [ISHCMC](https://www.ishcmc.com/admission/tuition-fees), đọc vào tháng 12 năm 2026.",
+    "Mức giá được nêu nổi bật thường là giá đóng một lần. Ở Year 7, đóng theo kỳ đắt hơn khoảng 17,6% tại [BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees) và [BVIS HCMC](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees), và khoảng 6% tại ISHCMC, AIS và EIS, theo biểu phí 2026-27 của các trường.",
+    "Các khoản phí nhập học không hoàn lại cho một học sinh Year 7 lên tới {{vnd:78000000}} tại BIS HCMC, theo [biểu phí 2026-27 của trường](https://www.nordangliaeducation.com/bis-hcmc/-/media/bis-hcmc/admissions/tuition-fees/school-fees-26-27/bis-hcmc---whole-school---schedule-of-fees_2026-2027-2.pdf?rev=8623038880e0493e9c7eff6fdae67b60&hash=4D77B5E2608E1653FB84D092E17FE9D6).",
+    "Vào học từ tháng 1, bạn đóng 60% học phí cả năm tại [AIS](https://www.aisvietnam.com/sites/school77/files/2026-05/ais_fees_schedule_2026-2027.pdf) và [EIS](https://www.eishcmc.com/sites/school73/files/2026-05/eis_tuition_fee_schedule_2026-2027.pdf), theo biểu phí 2026-27 của hai trường.",
+    "Hãy so sánh những gì đã bao gồm: học phí 2026-27 của [BVIS](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees) gồm cả bữa trưa và các kỳ thi quốc tế, còn [ISHCMC](https://www.ishcmc.com/admission/tuition-fees) thu riêng tiền ăn trưa và lệ phí thi IB."
+  ],
+  "sections": [
+    {
+      "id": "international-school-fees-table",
+      "title": "Học phí trường quốc tế ở TP. Hồ Chí Minh là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trong mười trường này, một năm tiểu học có giá {{vnd:350300000-837100000}} và một năm cuối cấp có giá {{vnd:634426000-1055300000}}. Mọi con số đều lấy từ trang web hoặc tài liệu học phí của chính trường, đọc ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Để khớp tên lớp của hệ Anh và hệ Mỹ, \"tiểu học\" ở đây bắt đầu từ Year 1, cùng độ tuổi với Kindergarten của hệ Mỹ. \"Trung học\" là Year 7-11 hoặc Grade 6-10, còn \"năm cuối\" là Year 12-13 hoặc Grade 11-12."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí một năm khi đóng một lần và các khoản phí một lần, theo biểu phí từng trường công bố. Đọc ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Trường và năm học của biểu phí",
+            "Mầm non",
+            "Tiểu học",
+            "Trung học, rồi hai năm cuối",
+            "Phí một lần"
+          ],
+          "rows": [
+            [
+              "[ISHCMC](https://www.ishcmc.com/admission/tuition-fees), 2026-27",
+              "{{vnd:396000000-514800000}}; nửa ngày {{vnd:287400000}}",
+              "{{vnd:702400000-837100000}}",
+              "{{vnd:942400000-982400000}}; năm cuối {{vnd:1055300000}}",
+              "Phí tuyển sinh {{vnd:25000000}} đến hết Kindergarten, {{vnd:50000000}} cho Grade 1-12"
+            ],
+            [
+              "[BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc/-/media/bis-hcmc/admissions/tuition-fees/school-fees-26-27/bis-hcmc---whole-school---schedule-of-fees_2026-2027-2.pdf?rev=8623038880e0493e9c7eff6fdae67b60&hash=4D77B5E2608E1653FB84D092E17FE9D6), 2026-27",
+              "{{vnd:333300000-521000000}}; nửa ngày {{vnd:246500000}}",
+              "{{vnd:679900000-759600000}}",
+              "{{vnd:875600000-923600000}}; năm cuối {{vnd:999300000}}",
+              "Phí nộp đơn {{vnd:4700000}}; phí ghi danh {{vnd:73300000}} (mầm non {{vnd:24500000}}); tiền cọc được hoàn lại {{vnd:24500000}} từ tiểu học"
+            ],
+            [
+              "[SSIS](https://resources.finalsite.net/images/v1772693385/saigon/mdwplrmltvaxycfqzbt5/TuitionFeesScheduleSY2627.pdf), 2026-27",
+              "{{vnd:498380000}}",
+              "{{vnd:567008000-686960000}}",
+              "{{vnd:735726000-782481000}}; năm cuối {{vnd:869073000}}",
+              "Phí nộp đơn {{vnd:10000000}}; phí ghi danh {{vnd:60000000}}; tiền cọc {{vnd:45000000}}, trừ vào học phí"
+            ],
+            [
+              "[AIS](https://www.aisvietnam.com/sites/school77/files/2026-05/ais_fees_schedule_2026-2027.pdf), 2026-27",
+              "{{vnd:311900000-322200000}}",
+              "{{vnd:597100000-689800000}}",
+              "{{vnd:749600000-836400000}}; năm cuối {{vnd:908000000}}",
+              "Phí nộp đơn {{vnd:3500000}}; phí nhận chỗ {{vnd:64000000}} cho Year 1-11, {{vnd:32000000}} cho mẫu giáo và Year 12-13"
+            ],
+            [
+              "[EIS](https://www.eishcmc.com/sites/school73/files/2026-05/eis_tuition_fee_schedule_2026-2027.pdf), 2026-27",
+              "{{vnd:289900000-333100000}}",
+              "{{vnd:511300000-647400000}}",
+              "{{vnd:679300000-774700000}}; năm cuối {{vnd:814100000}}",
+              "Phí nộp đơn {{vnd:3500000}}; phí nhận chỗ {{vnd:20000000}} đến hết Kindergarten 2, {{vnd:40000000}} đến hết Grade 10, {{vnd:32000000}} cho Grade 11-12"
+            ],
+            [
+              "[ABCIS](https://www.theabcis.com/admission/school-fees/), 2026-27",
+              "{{vnd:325500000-385800000}}; nửa ngày {{vnd:196350000}}",
+              "{{vnd:531190000-630890000}}",
+              "{{vnd:734580000-803480000}}; năm cuối {{vnd:837930000}}",
+              "Phí ghi danh {{vnd:14500000-38400000}} tùy khối lớp; có nhắc đến tiền cọc nhưng không nêu số tiền"
+            ],
+            [
+              "[TAS](https://tas.edu.vn/admissions-page/fee-schedule), 2026-27",
+              "{{vnd:254200000-312900000}}",
+              "{{vnd:350300000-573000000}}",
+              "{{vnd:638600000-708300000}}; năm cuối {{vnd:767000000}}",
+              "Phí nộp đơn {{vnd:5800000}}; phí ghi danh {{vnd:30000000-55000000}} tùy lớp"
+            ],
+            [
+              "[BVIS HCMC](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees), 2026-27",
+              "{{vnd:259200000-350800000}}",
+              "{{vnd:489400000-513500000}}",
+              "{{vnd:614700000-640200000}}; năm cuối {{vnd:708800000}}",
+              "Phí nộp đơn {{vnd:3700000}}; phí ghi danh {{vnd:73300000}} (mầm non {{vnd:24500000}}); tiền cọc được hoàn lại {{vnd:36700000}}"
+            ],
+            [
+              "[SIS @ Saigon South](https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/SIS@SS_International%20Programme_EN.pdf), Chương trình Quốc tế; đề ngày 2 tháng 2 năm 2026, không ghi năm học",
+              "{{vnd:280615000-358797000}}, theo [biểu phí mẫu giáo](https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/KIK@SS_International%20Kindergarten_EN.pdf) của trường",
+              "{{vnd:528283000-532425000}}",
+              "{{vnd:559264000-622728000}}; AS và A Level {{vnd:634426000-663575000}}",
+              "Từ Year 1: kiểm tra xếp lớp {{vnd:2940000}}, phí ghi danh {{vnd:21500000}}, tiền cọc {{vnd:15000000}}"
+            ],
+            [
+              "[VFIS](https://vfis.tdtu.edu.vn/Admissions/Tuition-Fees), Chương trình Quốc tế, 2026-27",
+              "Không có (bắt đầu từ Grade 1)",
+              "{{vnd:457590000}}",
+              "{{vnd:499230000-525690000}}; năm cuối {{vnd:639240000}}",
+              "Phí nộp đơn {{vnd:2250000-4500000}}; tiền cọc {{vnd:25000000}}, trừ vào lần đóng học phí đầu tiên"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**ISHCMC:** mức phí Grade 1-12 đã gồm phí phát triển hằng năm {{vnd:67500000}}.",
+            "**SSIS:** bảng ghi giá đóng một lần, thấp hơn 6% so với mức phí chuẩn. Mức phí chuẩn cho Grade 11-12 là {{vnd:924546000}}. Đừng nhầm SSIS (Saigon South International School) với SIS @ Saigon South.",
+            "**TAS:** mức {{vnd:350300000}} là của Kindergarten. Lên Grade 1, học phí tăng vọt đến {{vnd:564600000}}.",
+            "**VFIS:** bảng ghi học phí cả năm chưa giảm. Gia đình đóng cả năm trước hoặc trong ngày 27 tháng 5 năm 2026 được giảm 10%, trước hoặc trong ngày 16 tháng 7 năm 2026 được giảm 5%. Chương trình Song ngữ riêng của trường rẻ hơn, ở mức {{vnd:246162000-313740000}} một năm trong năm học 2026-27."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Học ở ISHCMC tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "International School Ho Chi Minh City (ISHCMC) thu {{vnd:287400000-1055300000}} một năm trong năm học 2026-27, cộng thêm phí tuyển sinh khi nhập học, theo [trang học phí của trường](https://www.ishcmc.com/admission/tuition-fees), đọc vào tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Với Grade 1-10, [biểu phí của trường](https://www.ishcmc.com/wp-content/uploads/sites/37/2026/10/ISHCMC_2026-27_Fee_Schedule_07.10.26.pdf) còn có lựa chọn mua một lần Certificate of Entitlement với giá {{vnd:337500000}} thay cho phí phát triển hằng năm. Số tiền này bằng năm năm phí phát triển theo mức 2026-27, vì vậy hãy hỏi điều kiện hoàn tiền nếu con bạn có thể nghỉ sớm hơn."
+        }
+      ]
+    },
+    {
+      "id": "first-year-cost",
+      "title": "Năm học đầu tiên thực sự tốn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Năm đầu tốn hơn học phí vì phải cộng thêm các khoản phí nhập học. Với học sinh vào Year 7 hoặc Grade 6, tổng chi phí ở mười trường dao động từ {{vnd:503730000}} đến {{vnd:992400000}}, chưa tính ăn trưa, xe đưa đón và đồng phục."
+        },
+        {
+          "type": "table",
+          "caption": "Chi phí năm đầu vào Year 7 hoặc Grade 6, học phí đóng một lần. Chúng tôi tự cộng từ biểu phí từng trường, đọc ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Trường",
+            "Học phí một năm",
+            "Phí nhập học không hoàn lại",
+            "Tổng năm đầu",
+            "Tiền cọc, chưa tính vào tổng"
+          ],
+          "rows": [
+            [
+              "[ISHCMC](https://www.ishcmc.com/admission/tuition-fees)",
+              "{{vnd:942400000}}",
+              "{{vnd:50000000}}",
+              "{{vnd:992400000}}",
+              "Không nêu"
+            ],
+            [
+              "[BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees)",
+              "{{vnd:875600000}}",
+              "{{vnd:78000000}}",
+              "{{vnd:953600000}}",
+              "{{vnd:24500000}}, được hoàn nếu báo trước"
+            ],
+            [
+              "[AIS](https://www.aisvietnam.com/sites/school77/files/2026-05/ais_fees_schedule_2026-2027.pdf)",
+              "{{vnd:749600000}}",
+              "{{vnd:67500000}}",
+              "{{vnd:817100000}}",
+              "{{vnd:30000000}} với học sinh mới đóng theo đợt"
+            ],
+            [
+              "[SSIS](https://resources.finalsite.net/images/v1772693385/saigon/mdwplrmltvaxycfqzbt5/TuitionFeesScheduleSY2627.pdf)",
+              "{{vnd:735726000}}",
+              "{{vnd:70000000}}",
+              "{{vnd:805726000}}",
+              "{{vnd:45000000}}, trừ vào học phí"
+            ],
+            [
+              "[ABCIS](https://www.theabcis.com/admission/school-fees/)",
+              "{{vnd:734580000}}",
+              "{{vnd:38400000}}",
+              "{{vnd:772980000}}",
+              "Không công bố số tiền"
+            ],
+            [
+              "[EIS](https://www.eishcmc.com/sites/school73/files/2026-05/eis_tuition_fee_schedule_2026-2027.pdf)",
+              "{{vnd:679300000}}",
+              "{{vnd:43500000}}",
+              "{{vnd:722800000}}",
+              "{{vnd:30000000}} với học sinh mới đóng theo đợt"
+            ],
+            [
+              "[TAS](https://tas.edu.vn/admissions-page/fee-schedule)",
+              "{{vnd:638600000}}",
+              "{{vnd:60800000}}",
+              "{{vnd:699400000}}",
+              "Trang học phí không nêu"
+            ],
+            [
+              "[BVIS HCMC](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees)",
+              "{{vnd:614700000}}",
+              "{{vnd:77000000}}",
+              "{{vnd:691700000}}",
+              "{{vnd:36700000}}, được hoàn nếu báo trước"
+            ],
+            [
+              "[SIS @ Saigon South](https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/SIS@SS_International%20Programme_EN.pdf)",
+              "{{vnd:559264000}}",
+              "{{vnd:24440000}}",
+              "{{vnd:583704000}}",
+              "{{vnd:15000000}}; nên hỏi điều kiện hoàn tiền"
+            ],
+            [
+              "[VFIS](https://vfis.tdtu.edu.vn/Admissions/Tuition-Fees)",
+              "{{vnd:499230000}}",
+              "Tối đa {{vnd:4500000}}",
+              "Tối đa {{vnd:503730000}}",
+              "{{vnd:25000000}}, trừ vào học phí"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Kiểm tra khung ngày sinh",
+          "text": "Tên lớp Year và Grade không khớp nhau giữa các trường: EIS ghi Grade 6 của mình là Year 7. Hãy hỏi ngày sinh của con bạn thuộc lớp nào trước khi so sánh hai mức giá."
+        }
+      ]
+    },
+    {
+      "id": "paying-by-instalments",
+      "title": "Đóng học phí theo đợt đắt hơn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đắt hơn khoảng 6% đến 18% cho cùng một năm học, tùy trường. Chênh lệch lớn nhất là ở hai trường thuộc Nord Anglia trong danh sách, BIS HCMC và BVIS HCMC, nơi giá đóng cả năm là mức đã giảm so với tổng phí ba kỳ."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí một năm Year 7 hoặc Grade 6: đóng một lần so với tổng các đợt. Chúng tôi tính từ biểu phí trường, đọc ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Trường",
+            "Đóng một lần",
+            "Tổng các đợt",
+            "Chi phí tăng thêm"
+          ],
+          "rows": [
+            [
+              "[BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees)",
+              "{{vnd:875600000}}",
+              "{{vnd:1030120000}} (3 kỳ)",
+              "{{vnd:154520000}}, 17,6%"
+            ],
+            [
+              "[BVIS HCMC](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees)",
+              "{{vnd:614700000}}",
+              "{{vnd:723180000}} (3 kỳ)",
+              "{{vnd:108480000}}, 17,6%"
+            ],
+            [
+              "[TAS](https://tas.edu.vn/admissions-page/fee-schedule)",
+              "{{vnd:638600000}}",
+              "{{vnd:703600000}} (2 học kỳ)",
+              "{{vnd:65000000}}, 10,2%"
+            ],
+            [
+              "[ABCIS](https://www.theabcis.com/admission/school-fees/)",
+              "{{vnd:734580000}}",
+              "{{vnd:808020000}} (3 đợt)",
+              "{{vnd:73440000}}, 10%"
+            ],
+            [
+              "[SIS @ Saigon South](https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/SIS@SS_International%20Programme_EN.pdf)",
+              "{{vnd:559264000}}",
+              "{{vnd:615191000}} (4 đợt)",
+              "{{vnd:55927000}}, 10%"
+            ],
+            [
+              "[VFIS](https://vfis.tdtu.edu.vn/Admissions/Tuition-Fees), chưa tính giảm giá đóng sớm",
+              "{{vnd:499230000}}",
+              "{{vnd:539170000}} (2 kỳ)",
+              "{{vnd:39940000}}, 8%"
+            ],
+            [
+              "[SSIS](https://resources.finalsite.net/images/v1772693385/saigon/mdwplrmltvaxycfqzbt5/TuitionFeesScheduleSY2627.pdf)",
+              "{{vnd:735726000}}",
+              "{{vnd:782687000}} (4 đợt)",
+              "{{vnd:46961000}}, 6,4%"
+            ],
+            [
+              "[ISHCMC](https://www.ishcmc.com/wp-content/uploads/sites/37/2026/10/ISHCMC_2026-27_Fee_Schedule_07.10.26.pdf), không gồm phí phát triển",
+              "{{vnd:874900000}}",
+              "{{vnd:927300000}} (4 đợt)",
+              "{{vnd:52400000}}, 6%"
+            ],
+            [
+              "[AIS](https://www.aisvietnam.com/admissions/fees)",
+              "{{vnd:749600000}}",
+              "{{vnd:794600000}} (4 đợt)",
+              "{{vnd:45000000}}, 6%"
+            ],
+            [
+              "[EIS](https://www.eishcmc.com/admissions/fees)",
+              "{{vnd:679300000}}",
+              "{{vnd:720100000}} (4 đợt)",
+              "{{vnd:40800000}}, 6%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhiều hạn chót đóng một lần cho năm học 2026-27 đã qua: 25 tháng 6 năm 2026 tại SSIS, 1 tháng 7 tại ISHCMC, 3 tháng 7 tại AIS và EIS, 1 tháng 8 tại ABCIS và 3 tháng 8 tại BIS HCMC, theo các biểu phí có liên kết ở trên. Nếu con bạn nhập học lúc này, hãy hỏi mức giá nào được áp dụng."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Tiền đã đóng theo đợt thường không được hoàn",
+          "text": "SSIS, AIS, EIS và ABCIS nêu rõ rằng các đợt đã đóng sẽ không được trả lại. Với học phí đóng cả năm, khoản được hoàn giảm dần theo thời gian trong năm học, vì vậy hãy đọc bảng quy định thôi học trước khi chọn."
+        }
+      ]
+    },
+    {
+      "id": "joining-mid-year",
+      "title": "Nếu con bắt đầu học từ tháng 1 thì đóng bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thường là một phần học phí cả năm, khoảng 60% ở ba trong số các trường dưới đây. Mức giảm chỉ áp dụng cho học phí, vì vậy hãy dự trù đầy đủ các khoản phí nhập học."
+        },
+        {
+          "type": "table",
+          "caption": "Quy định đã công bố khi vào học giữa năm học 2026-27, theo biểu phí từng trường, đọc ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Trường",
+            "Bắt đầu vào tháng 1",
+            "Bắt đầu muộn hơn"
+          ],
+          "rows": [
+            [
+              "[AIS](https://www.aisvietnam.com/sites/school77/files/2026-05/ais_fees_schedule_2026-2027.pdf)",
+              "60% học phí cả năm",
+              "50% vào tháng 2, 40% vào tháng 3, 30% vào tháng 4, 20% từ ngày 1 tháng 5"
+            ],
+            [
+              "[EIS](https://www.eishcmc.com/sites/school73/files/2026-05/eis_tuition_fee_schedule_2026-2027.pdf)",
+              "60% học phí cả năm",
+              "50% vào tháng 2, 40% vào tháng 3, 30% vào tháng 4, 20% từ ngày 1 tháng 5"
+            ],
+            [
+              "[SSIS](https://resources.finalsite.net/images/v1772693385/saigon/mdwplrmltvaxycfqzbt5/TuitionFeesScheduleSY2627.pdf)",
+              "60% trong quý thứ ba của năm học (5 tháng 1 đến 25 tháng 3)",
+              "35% trong quý thứ tư của năm học (5 tháng 4 đến 10 tháng 6)"
+            ],
+            [
+              "[BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees)",
+              "Nếu vào từ Kỳ 2, đóng phí Kỳ 2 và Kỳ 3: {{vnd:560390000}} ở Year 7",
+              "Chỉ đóng phí Kỳ 3: {{vnd:222510000}} ở Year 7"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BIS HCMC tính phí theo kỳ với học sinh vào muộn, không áp dụng mức giảm khi đóng cả năm. Vì vậy, hai trong ba kỳ của Year 7 có giá bằng 64% mức đóng một lần cho cả năm."
+        }
+      ]
+    },
+    {
+      "id": "extra-costs",
+      "title": "Học phí chưa bao gồm những khoản nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ăn trưa, xe đưa đón, đồng phục và lệ phí thi là những khoản phát sinh thường gặp, nhưng mỗi trường quy định một khác. Dưới đây là những khác biệt đã công bố có ảnh hưởng nhiều nhất khi so sánh."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ăn trưa:** [BVIS](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees) đã gồm trong học phí 2026-27. [EIS](https://www.eishcmc.com/sites/school73/files/2026-05/eis_tuition_fee_schedule_2026-2027.pdf) thu phí căng tin bắt buộc {{vnd:22000000}} một năm cho Grade 1-12. BIS HCMC và AIS không gồm bữa trưa trong học phí trung học.",
+            "**Xe đưa đón:** [SIS @ Saigon South](https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/EN_SIS_SS_Meal%20&%20Transportation%20Fee.pdf) thu {{vnd:28528000-100987000}} một năm cho hai chiều trong năm học 2026-27, tùy khoảng cách. Vào tháng 12 năm 2026, [TAS](https://tas.edu.vn/admissions-page/fee-schedule) vẫn đăng giá xe của năm học 2025-26, ở mức {{vnd:14800000-56300000}} một năm.",
+            "**Thi cử:** [ABCIS](https://www.theabcis.com/admission/school-fees/) thu {{vnd:4800000}} mỗi môn IGCSE và {{vnd:5500000}} mỗi môn AS hoặc A2 trong năm học 2026-27. BVIS đã gồm các kỳ thi quốc tế. ISHCMC và SSIS thu riêng lệ phí thi IB.",
+            "**Hỗ trợ tiếng Anh:** khi học sinh cần, [AIS](https://www.aisvietnam.com/sites/school77/files/2026-05/ais_fees_schedule_2026-2027.pdf) thu {{vnd:36100000}} một năm ở Year 2-6 và {{vnd:45800000}} ở Year 7-11. TAS thu {{vnd:39900000}} ở tiểu học và {{vnd:50700000}} ở trung học cơ sở và trung học phổ thông. Cả hai đều là mức phí 2026-27. BVIS đã gồm khoản này trong học phí.",
+            "**Thiết bị:** ISHCMC cấp iPad hoặc MacBook Air từ Grade 2. SSIS yêu cầu học sinh Grade 4-12 tự mang MacBook."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Khoảng cách ảnh hưởng đến cả tiền xe lẫn một ngày của con bạn. Bài [nên ở quận nào tại Sài Gòn khi có con nhỏ](/huong-dan/nen-o-quan-nao-tphcm-gia-dinh-co-con-nho) so sánh các khu vực để bạn tham khảo trước khi ký hợp đồng thuê nhà."
+        },
+        {
+          "type": "h3",
+          "text": "Có giảm học phí cho anh chị em ruột không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, ở một số trường, nhưng có nơi áp dụng từ con thứ hai, có nơi chỉ từ con thứ ba. Trong năm học 2026-27, [ABCIS](https://www.theabcis.com/admission/school-fees/) giảm 15% học phí từ con thứ hai, còn EIS giảm 5% cho con thứ hai và 10% từ con thứ ba. BIS HCMC giảm 10% từ con thứ ba, và AIS giảm 20% cho con thứ ba. [ISHCMC](https://www.ishcmc.com/admission/tuition-fees) giảm một nửa phí tuyển sinh cho các em vào học sau, theo điều kiện của trường."
+        }
+      ]
+    },
+    {
+      "id": "best-international-school",
+      "title": "Trường quốc tế nào tốt nhất ở TP. Hồ Chí Minh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không có trường nào tốt nhất cho mọi đứa trẻ, và học phí cao hơn không chứng minh dạy tốt hơn. Hãy thu hẹp danh sách theo bằng cấp cuối cùng bạn muốn, quãng đường đi học hằng ngày và tổng chi phí năm đầu, rồi đến thăm hai hoặc ba trường."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Bằng cấp cuối cùng:** bài so sánh [các trường quốc tế ở TP. Hồ Chí Minh](/huong-dan/truong-quoc-te-tphcm) của chúng tôi trình bày chương trình học, khu vực và kiểm định.",
+            "**Học phí công bố thấp hơn:** VFIS, SIS @ Saigon South và BVIS HCMC có học phí Year 7 thấp nhất trong mười trường. Hãy so sánh thời lượng học bằng tiếng Anh mỗi ngày và những kỳ thi học sinh sẽ dự.",
+            "**Ý kiến của giáo viên:** [danh bạ trường học ở Sài Gòn](/schools) của eno.vn hiển thị bình chọn và đánh giá từ những giáo viên từng làm việc hoặc phỏng vấn tại đó. Đây không phải bảng xếp hạng của phụ huynh, không nêu học phí, và phần lớn các trường còn ít hoặc chưa có đánh giá."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nên hỏi gì trước khi đóng tiền cọc?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Những khoản phí nào sẽ mất nếu bạn từ chối chỗ học sau khi đã nhận.",
+            "Phải báo trước bao lâu khi thôi học, và dùng mẫu đơn nào. AIS, EIS, BIS HCMC, BVIS HCMC và ABCIS yêu cầu 90 ngày; SSIS hoàn nhiều hơn nếu báo trước hơn 60 ngày.",
+            "Giá có thể thay đổi trong năm học hay không. AIS cho phép tăng phí nếu lạm phát hoặc tỷ giá vượt ngưỡng đã định, còn ABCIS cho biết học phí có thể thay đổi mà không báo trước do tỷ giá.",
+            "Biểu phí năm sau ghi gì, nếu đã được công bố."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài viết này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Canadian International School và Renaissance International School Saigon:** cả hai đều công bố biểu phí, nhưng chúng tôi không đọc được số tiền một cách chắc chắn. Hãy xem [trang học phí của CIS](https://cis.edu.vn/vi/tuyen-sinh/hoc-phi) và [trang học phí của Renaissance](https://renaissance.edu.vn/fees/).",
+            "**Toàn bộ trường quốc tế trong thành phố:** bảng này gồm mười trường có mức phí bằng đồng mà chúng tôi kiểm tra được. Việc một trường vắng mặt không phải là lời đánh giá về trường đó.",
+            "**Học bổng và chỗ học do công ty chi trả:** các khoản này được thỏa thuận theo từng trường hợp. Hãy hỏi phòng tuyển sinh, hoặc hỏi công ty bạn nếu chỗ học nằm trong gói đãi ngộ.",
+            "**Trường tiểu học ở các thành phố khác:** xem [các trường tiểu học quốc tế tại Việt Nam](/huong-dan/truong-tieu-hoc-quoc-te)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Học trường quốc tế ở Việt Nam tốn bao nhiêu?",
+      "a": "Tùy thành phố, trường và độ tuổi của con. Bài viết này chỉ nói về TP. Hồ Chí Minh: xem chi phí của mười trường ở trên. Học phí tại nhiều trường quốc tế trong thành phố đã tăng 3 đến 6 phần trăm cho năm học 2026-27, theo Tuoi Tre News vào tháng 8 năm 2026."
+    },
+    {
+      "q": "Học phí trường quốc tế ở TP. Hồ Chí Minh thu bằng đồng hay đô la?",
+      "a": "Cả mười trường trong bài đều công bố học phí bằng đồng. Một số trường nhận chuyển khoản đô la từ nước ngoài: The American School và Saigon South International School đều nêu cách này, có áp dụng tỷ giá. Hãy hỏi tỷ giá nào được dùng vào ngày bạn đóng tiền."
+    },
+    {
+      "q": "Khi nào các trường quốc tế ở TP. Hồ Chí Minh công bố học phí 2027-28?",
+      "a": "Một số trường đã công bố. Vào ngày 26 tháng 12 năm 2026, trang học phí của Canadian International School và Renaissance International School Saigon đều có liên kết đến biểu phí 2027-28. Các trang học phí và biểu phí dùng cho bảng ở trên chưa chuyển sang năm học 2027-28, vì vậy hãy hỏi phòng tuyển sinh về ngày công bố."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tuition Fees 2026-27",
+      "publisher": "International School Ho Chi Minh City (ISHCMC)",
+      "url": "https://www.ishcmc.com/admission/tuition-fees"
+    },
+    {
+      "title": "ISHCMC 2026-27 Fee Schedule (PDF)",
+      "publisher": "International School Ho Chi Minh City (ISHCMC)",
+      "url": "https://www.ishcmc.com/wp-content/uploads/sites/37/2026/10/ISHCMC_2026-27_Fee_Schedule_07.10.26.pdf"
+    },
+    {
+      "title": "Whole School Schedule of Fees 2026-2027 (PDF)",
+      "publisher": "British International School Ho Chi Minh City (BIS HCMC)",
+      "url": "https://www.nordangliaeducation.com/bis-hcmc/-/media/bis-hcmc/admissions/tuition-fees/school-fees-26-27/bis-hcmc---whole-school---schedule-of-fees_2026-2027-2.pdf?rev=8623038880e0493e9c7eff6fdae67b60&hash=4D77B5E2608E1653FB84D092E17FE9D6"
+    },
+    {
+      "title": "Tuition Fees",
+      "publisher": "British International School Ho Chi Minh City (BIS HCMC)",
+      "url": "https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees"
+    },
+    {
+      "title": "Tuition and Fees Schedule 2026/2027 (PDF)",
+      "publisher": "Saigon South International School (SSIS)",
+      "url": "https://resources.finalsite.net/images/v1772693385/saigon/mdwplrmltvaxycfqzbt5/TuitionFeesScheduleSY2627.pdf"
+    },
+    {
+      "title": "Fees Schedule 2026-2027 (PDF)",
+      "publisher": "Australian International School (AIS)",
+      "url": "https://www.aisvietnam.com/sites/school77/files/2026-05/ais_fees_schedule_2026-2027.pdf"
+    },
+    {
+      "title": "Tuition Fees 2026-2027",
+      "publisher": "Australian International School (AIS)",
+      "url": "https://www.aisvietnam.com/admissions/fees"
+    },
+    {
+      "title": "Tuition and Fees Schedule 2026-2027 (PDF)",
+      "publisher": "European International School Ho Chi Minh City (EIS)",
+      "url": "https://www.eishcmc.com/sites/school73/files/2026-05/eis_tuition_fee_schedule_2026-2027.pdf"
+    },
+    {
+      "title": "Fees 2026-2027",
+      "publisher": "European International School Ho Chi Minh City (EIS)",
+      "url": "https://www.eishcmc.com/admissions/fees"
+    },
+    {
+      "title": "School Fees 2026-2027",
+      "publisher": "The ABC International School (ABCIS)",
+      "url": "https://www.theabcis.com/admission/school-fees/"
+    },
+    {
+      "title": "Tuition Fees 2026-2027",
+      "publisher": "The American School (TAS)",
+      "url": "https://tas.edu.vn/admissions-page/fee-schedule"
+    },
+    {
+      "title": "Tuition Fees at BVIS HCMC 2026-2027",
+      "publisher": "British Vietnamese International School Ho Chi Minh City (BVIS HCMC)",
+      "url": "https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees"
+    },
+    {
+      "title": "International Programme school fees, 2 February 2026 (PDF)",
+      "publisher": "Singapore International School @ Saigon South",
+      "url": "https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/SIS@SS_International%20Programme_EN.pdf"
+    },
+    {
+      "title": "International Kindergarten school fees, 2 February 2026 (PDF)",
+      "publisher": "Singapore International School @ Saigon South",
+      "url": "https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/KIK@SS_International%20Kindergarten_EN.pdf"
+    },
+    {
+      "title": "Meal and Transportation Fee 2026-2027 (PDF)",
+      "publisher": "Singapore International School @ Saigon South",
+      "url": "https://saigonsouth.sis.edu.vn/wp-content/uploads/pdf/EN_SIS_SS_Meal%20&%20Transportation%20Fee.pdf"
+    },
+    {
+      "title": "Tuition Fees 2026-2027",
+      "publisher": "VFIS, Ton Duc Thang University",
+      "url": "https://vfis.tdtu.edu.vn/Admissions/Tuition-Fees"
+    },
+    {
+      "title": "Tuition fees (2027-2028 schedule)",
+      "publisher": "Canadian International School (CIS)",
+      "url": "https://cis.edu.vn/vi/tuyen-sinh/hoc-phi"
+    },
+    {
+      "title": "Tuition Fees (2026-2027 and 2027-2028 schedules)",
+      "publisher": "Renaissance International School Saigon",
+      "url": "https://renaissance.edu.vn/fees/"
+    },
+    {
+      "title": "In Ho Chi Minh City, int'l school tuition for 2026-27 tops $38,000 a year",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/in-ho-chi-minh-city-intl-school-tuition-for-2026-27-tops-38000-a-year-103260826094559599.htm"
+    }
+  ],
+  "related": [
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "international-school-jobs-in-vietnam",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "93a92426570f0fdf9c0f6bfda2242b3e174121c9ce5854b88a5adc12708952d6",
+      "w": 1672,
+      "h": 941,
+      "alt": "Cặp sách và các chồng tiền xu cao dần trên ba bục, phía sau là khuôn viên trường rợp bóng cây và đường chân trời thành phố.",
+      "caption": "Lên kế hoạch học phí trường quốc tế qua các cấp học tại TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "af68615650c3254fc4f922e2a4b55cba0fc5fad3fadad389dbab583908a44527",
+        "w": 1448,
+        "h": 1086,
+        "after": "first-year-cost",
+        "alt": "Chiếc cặp sách mở đựng một chồng tiền xu lớn, bên cạnh là hai chồng nhỏ hơn và đồ dùng học tập.",
+        "caption": "Lên kế hoạch cho năm đầu tiên cần tính cả học phí và các khoản phí đóng một lần."
+      }
+    ]
+  }
+}

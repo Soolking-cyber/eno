@@ -1,0 +1,657 @@
+{
+  "slug": "mau-hop-dong-thue-nha",
+  "title": "Mẫu hợp đồng thuê nhà chung cư song ngữ Việt - Anh",
+  "description": "Mẫu hợp đồng thuê nhà chung cư song ngữ Việt - Anh, các điều khoản cần có kèm căn cứ pháp luật, quy định về tiền đặt cọc và việc trả nhà trước hạn.",
+  "h1": "Hợp đồng thuê căn hộ tại Việt Nam: các điều khoản bắt buộc và mẫu song ngữ Việt - Anh",
+  "eyebrow": "Thuê căn hộ",
+  "intro": "Hợp đồng thuê căn hộ tại Việt Nam phải lập thành văn bản và có đủ các nội dung nêu tại Điều 163 Luật Nhà ở 2023, có hiệu lực từ ngày 1 tháng 8 năm 2024; không bắt buộc công chứng. Luật không ấn định mức đặt cọc và không cho người thuê quyền chung để trả nhà sớm vì lý do cá nhân, nên hợp đồng phải quy định rõ cả hai. Dưới đây là các điều khoản, căn cứ của từng điều khoản và mẫu song ngữ để bạn điền.",
+  "keyPoints": [
+    "Hợp đồng thuê phải bằng văn bản, nhưng [Điều 164 Luật Nhà ở](https://hethongphapluat.com/luat-nha-o-2023/dieu-164) để các bên tự quyết định việc công chứng. Nếu không thỏa thuận ngày khác, hợp đồng có hiệu lực khi ký.",
+    "Hãy ghi rõ tiền đặt cọc bảo đảm cho **việc thực hiện hợp đồng thuê**, không chỉ cho việc ký kết. Theo [hướng dẫn của tòa án có hiệu lực từ ngày 15 tháng 10 năm 2026](https://tapchitoaan.vn/nghi-quyet-cua-hoi-dong-tham-phan-tandtc-huong-dan-ap-dung-phap-luat-trong-giai-quyet-tranh-chap-ve-dat-coc16557.html), cách ghi này có thể quyết định ai được giữ tiền cọc.",
+    "Muốn chấm dứt hợp đồng theo căn cứ luật định, phải báo trước ít nhất 30 ngày, trừ khi hợp đồng quy định khác, theo [Điều 172](https://hethongphapluat.com/luat-nha-o-2023/dieu-172). Đổi việc hay chuyển về quê không nằm trong các căn cứ dành cho người thuê.",
+    "Hãy ghi tiền thuê bằng đồng. Từ ngày 1 tháng 12 năm 2026, một [luật mới](https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx) cấm định giá hợp đồng bằng ngoại tệ, trừ các trường hợp được phép.",
+    "Luật Nhà ở mới [có hiệu lực từ ngày 1 tháng 7 năm 2027](https://hethongphapluat.com/luat-nha-o-2026.html). Hợp đồng thuê 12 tháng ký bây giờ đến lúc đó vẫn còn hạn, nên hãy ghi đầy đủ điều khoản báo trước và chấm dứt hợp đồng."
+  ],
+  "sections": [
+    {
+      "id": "what-an-apartment-lease-must-say",
+      "title": "Hợp đồng thuê căn hộ phải có những nội dung gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hợp đồng phải xác định các bên và căn hộ, đồng thời nêu giá thuê, cách thanh toán, thời hạn thuê, ngày giao nhà, quyền và nghĩa vụ, cam kết, ngày có hiệu lực và ngày ký, kèm chữ ký. Danh mục này lấy từ [Điều 163 Luật Nhà ở](https://hethongphapluat.com/luat-nha-o-2023/dieu-163), được Quốc hội thông qua là Luật số 27/2023/QH15. Luật này [áp dụng từ ngày 1 tháng 8 năm 2024](https://luatvietnam.vn/dat-dai/luat-nha-o-2023-so-27-2023-qh15-284800-d1.html)."
+        },
+        {
+          "type": "p",
+          "text": "Một hợp đồng thuê nhà có thể đủ các nội dung trên mà vẫn để bạn gặp rủi ro. Năm dòng cuối trong bảng dưới đây không được nêu tên trong Điều 163, và mỗi dòng giải quyết một vấn đề mà danh mục còn bỏ ngỏ."
+        },
+        {
+          "type": "table",
+          "caption": "Các điều khoản của hợp đồng thuê căn hộ và căn cứ của từng điều khoản, kiểm tra ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Điều khoản",
+            "Nội dung cần ghi",
+            "Căn cứ và thời điểm áp dụng"
+          ],
+          "rows": [
+            [
+              "Các bên",
+              "Họ tên đầy đủ và địa chỉ; ghi thêm số căn cước hoặc hộ chiếu",
+              "[Luật Nhà ở, Điều 163](https://hethongphapluat.com/luat-nha-o-2023/dieu-163), từ ngày 1 tháng 8 năm 2024"
+            ],
+            [
+              "Căn hộ",
+              "Số căn, tầng, tòa nhà, diện tích và đặc điểm",
+              "Luật Nhà ở, Điều 163, từ ngày 1 tháng 8 năm 2024"
+            ],
+            [
+              "Tiền thuê và thanh toán",
+              "Số tiền bằng đồng, ngày đến hạn và phương thức trả",
+              "Luật Nhà ở, Điều 163; [quy định về ngoại tệ](https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx), từ ngày 1 tháng 12 năm 2026"
+            ],
+            [
+              "Thời hạn và bàn giao",
+              "Ngày bắt đầu, ngày kết thúc và ngày giao nhà",
+              "Luật Nhà ở, Điều 163, từ ngày 1 tháng 8 năm 2024"
+            ],
+            [
+              "Quyền, nghĩa vụ và cam kết",
+              "Mục đích sử dụng, người ở, nội quy tòa nhà và việc cho thuê lại",
+              "Luật Nhà ở, Điều 163 và [Điều 170](https://hethongphapluat.com/luat-nha-o-2023/dieu-170), từ ngày 1 tháng 8 năm 2024"
+            ],
+            [
+              "Hiệu lực và chữ ký",
+              "Ngày có hiệu lực, ngày ký và họ tên đầy đủ",
+              "Luật Nhà ở, Điều 163, từ ngày 1 tháng 8 năm 2024"
+            ],
+            [
+              "Đặt cọc",
+              "Số tiền, mục đích, ngày hoàn trả và các khoản khấu trừ",
+              "[Bộ luật Dân sự 2015, Điều 328](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328); [Nghị quyết 03/2026](https://tapchitoaan.vn/nghi-quyet-cua-hoi-dong-tham-phan-tandtc-huong-dan-ap-dung-phap-luat-trong-giai-quyet-tranh-chap-ve-dat-coc16557.html), từ ngày 15 tháng 10 năm 2026"
+            ],
+            [
+              "Hóa đơn điện, nước và dịch vụ",
+              "Ai trả từng khoản và theo mức giá nào",
+              "[Thông tư 60/2025](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html) đối với tiền điện, từ ngày 2 tháng 12 năm 2025"
+            ],
+            [
+              "Sửa chữa",
+              "Ai sửa phần nào và trong thời gian bao lâu",
+              "[Bộ luật Dân sự 2015, Điều 477](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-477) và [Điều 479](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-479)"
+            ],
+            [
+              "Chấm dứt trước hạn và gia hạn",
+              "Thời gian báo trước, thời điểm được trả nhà sớm, chi phí khi trả nhà sớm",
+              "[Luật Nhà ở, Điều 172](https://hethongphapluat.com/luat-nha-o-2023/dieu-172), từ ngày 1 tháng 8 năm 2024"
+            ],
+            [
+              "Khai báo tạm trú",
+              "Chủ nhà khai báo tạm trú cho người thuê nước ngoài với công an địa phương ngay khi họ đến",
+              "[Thông tư 87/2026](https://lawplayer.com/vn/act/vn-congbao-469804), từ ngày 24 tháng 7 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tiền thuê có bắt buộc ghi bằng đồng không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, về nguyên tắc là vậy. Từ ngày 1 tháng 12 năm 2026, Luật số 23/2026/QH16 quy định giá trong hợp đồng tại Việt Nam không được ấn định bằng ngoại tệ, trừ trường hợp ngoại lệ, [theo Công an Lâm Đồng](https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx). Bản tóm tắt này không nêu riêng việc thuê nhà ở."
+        },
+        {
+          "type": "p",
+          "text": "Trả bằng đồng chưa chắc đã khắc phục được việc định giá bằng đô la. Một công ty luật Việt Nam, [Luật Long Phan](https://luatlongphan.vn/hop-dong-ngoai-te-ky-truoc-01-12-2026-co-vo-hieu), cho rằng hợp đồng định giá bằng đô la nhưng thanh toán bằng đồng vẫn có thể vi phạm, và gợi ý ký phụ lục để chuyển đổi các hợp đồng cũ."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê nhà ở Hà Nội có cần hợp đồng khác không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Luật Nhà ở và Bộ luật Dân sự áp dụng trên cả nước, nên các điều khoản này dùng được ở Hà Nội, TP. Hồ Chí Minh và Đà Nẵng. Khác biệt nằm ở giá thuê và khu vực: xem [thuê căn hộ ở Hà Nội](/huong-dan/thue-can-ho-o-ha-noi)."
+        }
+      ]
+    },
+    {
+      "id": "bilingual-lease-template",
+      "title": "Mẫu hợp đồng thuê căn hộ song ngữ Việt - Anh",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy sao chép các điều khoản dưới đây, điền vào chỗ trống và xóa những lựa chọn bạn không đồng ý. Đây là bản thảo ngắn gọn của eno.vn, soạn theo các quy định nêu trong bài này, không phải biểu mẫu chính thức, nên hãy nhờ luật sư kiểm tra nếu tiền thuê lớn hoặc thời hạn dài."
+        },
+        {
+          "type": "table",
+          "caption": "Mẫu hợp đồng thuê nhà chung cư, tiếng Việt và tiếng Anh song song",
+          "headers": [
+            "Điều khoản",
+            "Tiếng Việt",
+            "English"
+          ],
+          "rows": [
+            [
+              "1. Các bên",
+              "Bên A (bên cho thuê): ……, số giấy tờ tùy thân ……, địa chỉ ……, là chủ sở hữu / người được chủ sở hữu ủy quyền. Bên B (bên thuê): ……, số hộ chiếu/căn cước ……, địa chỉ ……",
+              "Party A (landlord): ……, ID number ……, address ……, being the owner / the person authorised by the owner. Party B (tenant): ……, passport/ID number ……, address ……"
+            ],
+            [
+              "2. Căn hộ",
+              "Bên A cho Bên B thuê căn hộ số ……, tầng ……, tòa nhà ……, địa chỉ ……, diện tích …… m², để ở, cho …… người. Danh mục và tình trạng nội thất nêu tại Phụ lục 1.",
+              "Party A lets to Party B apartment ……, floor ……, building ……, address ……, area …… m², as a home for …… people. Contents and their condition are listed in Appendix 1."
+            ],
+            [
+              "3. Thời hạn",
+              "Thời hạn thuê từ ngày …… đến ngày ……. Ngày bàn giao căn hộ: ……",
+              "The lease runs from …… to ……. Handover date: ……"
+            ],
+            [
+              "4. Tiền thuê",
+              "Tiền thuê mỗi tháng là …… đồng, trả trước ngày …… bằng chuyển khoản vào tài khoản ……. Tiền thuê không thay đổi trong thời hạn thuê.",
+              "The monthly rent is …… đồng, paid before day …… by transfer to account ……. The rent does not change during the term."
+            ],
+            [
+              "5. Đặt cọc",
+              "Bên B đặt cọc …… đồng để bảo đảm thực hiện hợp đồng này. Bên A trả lại tiền cọc trong …… ngày sau khi nhận lại căn hộ, sau khi trừ tiền thuê, hóa đơn chưa trả và thiệt hại ngoài hao mòn tự nhiên, có bảng kê và chứng từ.",
+              "Party B pays a deposit of …… đồng to secure performance of this contract. Party A returns it within …… days of taking back the apartment, less unpaid rent, unpaid bills and damage beyond natural wear, with an itemised list and receipts."
+            ],
+            [
+              "6. Hóa đơn điện, nước và dịch vụ",
+              "Bên A trả: ……. Bên B trả: ……. Tiền điện thu theo hóa đơn của đơn vị bán lẻ điện. Phí quản lý do Bên …… trả.",
+              "Party A pays: ……. Party B pays: ……. Electricity is charged according to the supplier's invoice. The management fee is paid by Party ……."
+            ],
+            [
+              "7. Sửa chữa",
+              "Bên A sửa chữa hư hỏng, khuyết tật của căn hộ và thiết bị trong …… ngày kể từ khi được thông báo. Bên B sửa chữa nhỏ và hư hỏng do mình gây ra.",
+              "Party A repairs damage and defects in the apartment and its equipment within …… days of being told. Party B handles minor repairs and damage it causes."
+            ],
+            [
+              "8. Sử dụng căn hộ",
+              "Bên B tuân thủ nội quy tòa nhà, không cho thuê lại hoặc thay đổi kết cấu nếu Bên A không đồng ý bằng văn bản. Bên A cam kết có quyền cho thuê căn hộ và báo trước …… giờ khi cần vào căn hộ.",
+              "Party B follows the building rules and does not sublet or alter the structure without Party A's written consent. Party A undertakes that it has the right to let the apartment and gives …… hours' notice before entering."
+            ],
+            [
+              "9. Chấm dứt trước hạn",
+              "Sau …… tháng, Bên B được chấm dứt hợp đồng nếu báo trước bằng văn bản …… ngày; khi đó Bên A trả lại …… % tiền cọc. Các trường hợp khác theo pháp luật, báo trước ít nhất 30 ngày.",
+              "After …… months, Party B may end the contract with …… days' written notice; Party A then returns ……% of the deposit. Other cases follow the law, with at least 30 days' notice."
+            ],
+            [
+              "10. Gia hạn",
+              "Hai bên thông báo về việc gia hạn trước …… ngày. Tiền thuê khi gia hạn tăng không quá …… %. Việc gia hạn lập thành phụ lục có chữ ký.",
+              "The parties give …… days' notice about renewal. The rent on renewal rises by no more than ……%. Renewal is made in a signed appendix."
+            ],
+            [
+              "11. Khai báo tạm trú",
+              "Bên A đăng ký địa chỉ của Bên B với công an cấp xã ngay khi Bên B nhận căn hộ và gửi Bên B bản xác nhận.",
+              "Party A registers Party B's address with the commune-level police as soon as Party B moves into the apartment and sends Party B the confirmation."
+            ],
+            [
+              "12. Hiệu lực và chữ ký",
+              "Hợp đồng có hiệu lực từ ngày ……, lập thành …… bản tiếng Việt và tiếng Anh. Nếu có khác biệt, bản …… được ưu tiên. Ngày ký: ……. Bên A và Bên B ký, ghi rõ họ tên.",
+              "This contract takes effect on …… and is made in …… copies in Vietnamese and English. If they differ, the …… version prevails. Signing date: ……. Signed by Party A and Party B with full names."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Nếu bạn được đưa mẫu của Nhà nước",
+          "text": "Một số mẫu tiếng Việt chép theo Phụ lục II của Nghị định 96/2024. Trong [bản đăng trên LuatVietnam tháng 5 năm 2026](https://luatvietnam.vn/bieu-mau/mau-hop-dong-thue-nha-571-19399-article.html) không có điều khoản đặt cọc, nên hãy bổ sung điều khoản 5. Mẫu này cũng có một điều ghi giá thuê đã gồm chi phí vận hành, trong khi điều khác lại có dòng về việc trả phí quản lý. Hãy gạch bỏ nội dung không đúng ý bạn."
+        },
+        {
+          "type": "p",
+          "text": "Nếu thuê một phòng riêng hoặc nhà nguyên căn, hãy dùng [hướng dẫn về hợp đồng thuê phòng trọ và thuê nhà](/huong-dan/hop-dong-thue-phong-tro)."
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "title": "Đặt cọc bao nhiêu và khi nào được trả lại?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mức thường gặp là một hoặc hai tháng tiền thuê, và tiền cọc được trả lại vào ngày ghi trong hợp đồng. Trong các quy định về nhà ở và đặt cọc mà chúng tôi đã đọc, không có quy định nào ấn định số tiền hay số ngày phải hoàn trả."
+        },
+        {
+          "type": "p",
+          "text": "[Hướng dẫn về tiền đặt cọc](/rental-deposit-vietnam) của eno.vn, đọc vào tháng 12 năm 2026, nêu mức phổ biến là một tháng, còn mức hai tháng gặp ở căn hộ dịch vụ, căn hộ có nội thất đắt tiền và hợp đồng trên một năm. Trang cho thuê nhà [VinNhà](https://vinnha.vn/blog/expat-renting-hcmc-guide) vào tháng 5 năm 2026 cho biết khoảng hai tháng là mức thường gặp ở TP. Hồ Chí Minh."
+        },
+        {
+          "type": "table",
+          "caption": "Tiền đặt cọc bảo đảm hợp đồng thuê được xử lý thế nào nếu hợp đồng không quy định khác, theo Điều 328 Bộ luật Dân sự 2015",
+          "headers": [
+            "Tình huống",
+            "Ai nhận tiền đặt cọc"
+          ],
+          "rows": [
+            [
+              "Hợp đồng được thực hiện",
+              "Trả lại cho người thuê hoặc trừ vào khoản tiền còn nợ"
+            ],
+            [
+              "Người thuê từ chối thực hiện",
+              "Chủ nhà được giữ"
+            ],
+            [
+              "Chủ nhà từ chối thực hiện",
+              "Người thuê được nhận lại tiền cọc cộng một khoản tương đương"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao mục đích đặt cọc lại quan trọng?"
+        },
+        {
+          "type": "p",
+          "text": "Vì khoản cọc chỉ bảo đảm cho việc ký kết sẽ không còn tác dụng phạt cọc sau khi bạn đã ký. Theo Nghị quyết 03/2026 của Tòa án nhân dân tối cao, vi phạm xảy ra sau đó được [giải quyết theo quy định chung của pháp luật](https://lsvn.vn/tand-toi-cao-huong-dan-xu-ly-vi-pham-thoa-thuan-dat-coc-a180706.html), không bên nào bị phạt cọc."
+        },
+        {
+          "type": "p",
+          "text": "Hướng dẫn này áp dụng cho đặt cọc nói chung, không riêng hợp đồng thuê nhà. Nếu bạn trả tiền giữ chỗ trước, hãy ghi trong hợp đồng thuê rằng khoản này chuyển thành tiền đặt cọc thuê nhà."
+        },
+        {
+          "type": "h3",
+          "text": "Chủ nhà được trừ những khoản nào?"
+        },
+        {
+          "type": "p",
+          "text": "Tiền thuê chưa trả, hóa đơn chưa thanh toán và hư hỏng do bạn gây ra, nhưng không gồm hao mòn thông thường: người thuê trả lại nhà như tình trạng khi nhận, [trừ hao mòn tự nhiên](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-482). Hãy đính kèm ảnh có ghi ngày và danh mục tài sản có chữ ký, nếu không cả hai bên đều khó chứng minh \"tình trạng khi nhận\" là thế nào."
+        }
+      ]
+    },
+    {
+      "id": "notarisation",
+      "title": "Hợp đồng thuê nhà có cần công chứng không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không. [Điều 164 Luật Nhà ở](https://hethongphapluat.com/luat-nha-o-2023/dieu-164) xếp việc thuê nhà vào các giao dịch không cần công chứng hay chứng thực, trừ khi các bên có nhu cầu."
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn, bạn công chứng tại tổ chức hành nghề công chứng, còn chứng thực thì làm tại Ủy ban nhân dân cấp xã nơi có nhà. Việc này có thể đáng làm khi thuê dài hạn hoặc trả trước một khoản lớn."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Quy định có thể thay đổi từ ngày 1 tháng 7 năm 2027",
+          "text": "Điều 120 của [Luật Nhà ở 2026](https://hethongphapluat.com/luat-nha-o-2026.html) (Luật số 56/2026/QH16) giao Chính phủ quy định loại hợp đồng về nhà ở nào phải công chứng. Trong điều khoản chuyển tiếp, chúng tôi không thấy quy định cụ thể nào cho hợp đồng thuê nhà ở tư nhân đã ký; Chính phủ sẽ quy định những phần còn thiếu này. Hãy kiểm tra lại trước khi gia hạn sau ngày đó."
+        }
+      ]
+    },
+    {
+      "id": "bills-fees-and-repairs",
+      "title": "Ai trả tiền điện nước, phí quản lý và sửa chữa?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thông thường người thuê trả cho phần mình sử dụng, chủ nhà chịu chi phí cho hư hỏng thực sự của nhà, còn phí quản lý do bên được ghi trong hợp đồng trả. Hãy ghi rõ từng khoản, vì \"đã bao gồm hóa đơn\" không có ý nghĩa gì nếu thiếu danh sách cụ thể."
+        },
+        {
+          "type": "table",
+          "caption": "Ai trả khoản nào trong hợp đồng thuê căn hộ và nội dung cần ghi",
+          "headers": [
+            "Chi phí",
+            "Nguyên tắc ban đầu",
+            "Nội dung cần ghi"
+          ],
+          "rows": [
+            [
+              "Tiền điện",
+              "Nếu bạn không trực tiếp ký hợp đồng với bên bán điện, chủ nhà [không được thu quá số tiền trên hóa đơn hằng tháng](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html)",
+              "\"Theo hóa đơn của bên bán điện\", kèm chỉ số công tơ ban đầu"
+            ],
+            [
+              "Nước và internet",
+              "Theo thỏa thuận",
+              "Tính theo đồng hồ hay khoản cố định, và ai đứng tên tài khoản"
+            ],
+            [
+              "Phí quản lý",
+              "Theo thỏa thuận giữa hai bên; tòa nhà thu [theo m² diện tích sử dụng](https://hethongphapluat.com/luat-nha-o-2023/dieu-151)",
+              "Ghi rõ bên trả và bên chịu phần tăng thêm"
+            ],
+            [
+              "Gửi xe",
+              "Chi phí trông giữ xe [không nằm trong phí quản lý](https://hethongphapluat.com/luat-nha-o-2023/dieu-151)",
+              "Số lượng xe và bên trả tiền"
+            ],
+            [
+              "Kinh phí bảo trì tòa nhà",
+              "[2% giá trị căn hộ, do người mua đóng](https://thuviennhadat.vn/phap-ly-nha-dat/nguoi-thue-can-ho-co-can-dong-kinh-phi-bao-tri-chung-cu-khong-603073.html)",
+              "Không cần ghi: đây không phải chi phí của người thuê"
+            ],
+            [
+              "Hư hỏng và khuyết tật",
+              "[Chủ nhà](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-477), trừ những sửa chữa nhỏ mà theo tập quán người thuê tự làm",
+              "Thời hạn sửa chữa tính theo ngày"
+            ],
+            [
+              "Bảo dưỡng nhỏ",
+              "[Người thuê](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-479)",
+              "Mức chi tối đa để xác định thế nào là \"nhỏ\", và ai bảo dưỡng điều hòa"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[Hướng dẫn về các bậc giá điện](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue) giúp bạn đối chiếu hóa đơn với biểu giá chính thức."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu chủ nhà không sửa thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể tự sửa với chi phí hợp lý rồi yêu cầu hoàn lại tiền, với điều kiện đã báo cho chủ nhà trước mà họ không xử lý kịp thời. Đó là quy định tại [Điều 477 Bộ luật Dân sự](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-477), điều luật này còn cho phép bạn đề nghị giảm tiền thuê khi giá trị sử dụng của nhà giảm sút không do lỗi của bạn. Hãy báo hư hỏng bằng văn bản và giữ lại hóa đơn, biên nhận."
+        }
+      ]
+    },
+    {
+      "id": "ending-early-and-renewing",
+      "title": "Có thể chấm dứt sớm hoặc gia hạn hợp đồng không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể chấm dứt sớm nếu hai bên đồng ý, nếu hợp đồng có điều khoản cho phép trả nhà trước hạn, hoặc khi có căn cứ luật định như các căn cứ tại [Điều 172 Luật Nhà ở](https://hethongphapluat.com/luat-nha-o-2023/dieu-172). Với các căn cứ này, phải báo trước ít nhất 30 ngày, trừ khi hai bên thỏa thuận thời hạn khác; bên vi phạm quy định báo trước phải bồi thường thiệt hại mình gây ra."
+        },
+        {
+          "type": "table",
+          "caption": "Các căn cứ chính để một bên chấm dứt hợp đồng thuê căn hộ tư nhân, Điều 172 Luật Nhà ở 2023",
+          "headers": [
+            "Người thuê được chấm dứt nếu",
+            "Chủ nhà được chấm dứt nếu"
+          ],
+          "rows": [
+            [
+              "Chủ nhà không sửa chữa hư hỏng nặng",
+              "Tiền thuê không được trả từ 3 tháng trở lên mà không có lý do đã thỏa thuận"
+            ],
+            [
+              "Tiền thuê tăng bất hợp lý, hoặc tăng mà không báo trước như hợp đồng đã thỏa thuận",
+              "Nhà bị sử dụng sai mục đích đã thỏa thuận, hoặc bị cho thuê lại, cho mượn khi chưa được đồng ý"
+            ],
+            [
+              "Quyền sử dụng nhà bị hạn chế do lợi ích của bên thứ ba",
+              "Người thuê tự ý cải tạo nhà, hoặc vẫn gây mất trật tự cho hàng xóm sau khi bị lập biên bản lần thứ ba"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đổi việc, ốm đau hay chuyển ra nước ngoài không nằm trong danh sách dành cho người thuê. Nếu không có điều khoản cho phép trả nhà trước hạn, bạn có thể mất toàn bộ tiền cọc và có thể bị yêu cầu bồi thường thiệt hại. Điều khoản 9 của mẫu là điều khoản cần thương lượng kỹ nhất."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu chủ nhà bán căn hộ thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn được ở đến hết hạn hợp đồng. Chủ mới phải tiếp tục thực hiện hợp đồng đang có, trừ khi các bên thỏa thuận khác, theo [Điều 173](https://hethongphapluat.com/luat-nha-o-2023/dieu-173). Hãy để ý điều khoản cho phép chủ nhà chấm dứt hợp đồng khi bán nhà, vì ký vào đó có thể khiến bạn mất sự bảo vệ này."
+        },
+        {
+          "type": "h3",
+          "text": "Gia hạn hợp đồng như thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng chấm dứt vào ngày hết hạn, nên hãy thống nhất thời hạn và giá thuê mới bằng phụ lục có chữ ký trước ngày đó. Nếu hợp đồng không xác định thời hạn, hợp đồng chấm dứt [sau 90 ngày kể từ khi chủ nhà thông báo](https://hethongphapluat.com/luat-nha-o-2023/dieu-171)."
+        },
+        {
+          "type": "p",
+          "text": "Từ ngày 1 tháng 7 năm 2027, [Điều 122 của Luật Nhà ở mới](https://hethongphapluat.com/luat-nha-o-2026.html) giao Chính phủ quy định các trường hợp đơn phương chấm dứt. Khi đó, hợp đồng chỉ ghi \"theo quy định của pháp luật\" có thể mang nghĩa khác, nên hãy ghi rõ các căn cứ và thời hạn báo trước vào hợp đồng."
+        }
+      ]
+    },
+    {
+      "id": "foreign-tenant-checks",
+      "title": "Người thuê nước ngoài cần kiểm tra gì trước khi ký?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra ai là người ký, bản ngôn ngữ nào được ưu tiên và ai sẽ khai báo tạm trú cho bạn với công an địa phương. Hãy làm việc này trước khi đặt cọc."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu người ký với chủ sở hữu",
+              "text": "Đề nghị xem giấy chứng nhận quyền sở hữu và giấy tờ tùy thân của người ký. Nếu người ký là môi giới hoặc người thân, hãy yêu cầu văn bản ủy quyền của chủ sở hữu. Nếu người ký cũng là người đi thuê, [việc cho thuê lại cần được chủ nhà đồng ý](https://hethongphapluat.com/luat-nha-o-2023/dieu-170)."
+            },
+            {
+              "title": "So sánh hai bản ngôn ngữ",
+              "text": "Nhờ người đọc được tiếng Việt đối chiếu các điều khoản về tiền thuê, đặt cọc, báo trước và phạt với bản tiếng Anh. Xem bản nào được ưu tiên nếu có khác biệt."
+            },
+            {
+              "title": "Đọc nội quy tòa nhà",
+              "text": "Hỏi quy định về thú cưng, cho thuê ngắn ngày, gửi xe và cải tạo căn hộ. Điều khoản 8 của mẫu ràng buộc bạn phải tuân theo."
+            },
+            {
+              "title": "Thống nhất việc khai báo tạm trú",
+              "text": "Ghi rõ tên người sẽ khai báo và xin một bản sao xác nhận."
+            },
+            {
+              "title": "Ghi nhận việc bàn giao",
+              "text": "Chụp ảnh các đồng hồ điện nước, thiết bị và hư hỏng có sẵn, rồi để hai bên cùng ký vào danh mục tài sản."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ai khai báo tạm trú cho người thuê nước ngoài với công an địa phương?"
+        },
+        {
+          "type": "p",
+          "text": "Chủ nhà hoặc người được chủ nhà ủy quyền. [Thông tư 87/2026](https://lawplayer.com/vn/act/vn-congbao-469804) của Bộ Công an giao trách nhiệm này cho chủ sở hữu nơi người nước ngoài ngủ lại, người đại diện theo pháp luật của nơi đó hoặc người được ủy quyền. Một thông báo của Công an Hưng Yên [được đưa tin vào tháng 12 năm 2026](https://soha.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-198261214081136091.htm) nêu rõ nhà ở tư nhân cũng thuộc diện này."
+        },
+        {
+          "type": "p",
+          "text": "Theo thông tư, có hiệu lực từ ngày 24 tháng 7 năm 2026, việc khai báo trực tuyến được thực hiện ngay khi người thuê đến. Nếu dùng phiếu giấy, thông tin phải được báo ngay cho công an cấp xã, còn phiếu phải được gửi đến trong vòng 12 giờ, hoặc 24 giờ ở vùng sâu, vùng xa."
+        },
+        {
+          "type": "p",
+          "text": "Chủ nhà là cá nhân không khai báo tạm trú cho một đến ba người nước ngoài có thể bị phạt {{vnd:3000000-5000000}} theo Nghị định 282/2025, [theo Soha tháng 12 năm 2026](https://soha.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-198261214081136091.htm). Công ty bị phạt gấp đôi. Bài hướng dẫn [thuê nhà dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) trình bày bước này chi tiết hơn."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn vẫn đang tìm nhà, [JHouse](/jhouse), đối tác chính thức của eno.vn, có đăng căn hộ và nhà cho thuê tại TP. Hồ Chí Minh. Hãy yêu cầu điều khoản về đặt cọc, báo trước và hóa đơn của đúng căn nhà đó bằng văn bản, như với bất kỳ chủ nhà nào."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những nội dung bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Phòng trọ và việc đăng ký tạm trú cho người thuê là người Việt Nam: xem [hướng dẫn về hợp đồng thuê phòng trọ và thuê nhà](/huong-dan/hop-dong-thue-phong-tro).",
+            "Hợp đồng thuê văn phòng, cửa hàng hoặc thuê cho công ty. Hãy hỏi luật sư, vì có thể áp dụng quy định khác.",
+            "Chủ nhà tư nhân có bắt buộc dùng mẫu của Nghị định 96/2024 hay không. Các trang chúng tôi đã đọc không trả lời dứt khoát, nên hãy hỏi công chứng viên hoặc luật sư.",
+            "Tranh chấp đang diễn ra. Hãy mang hợp đồng đã ký, chứng từ thanh toán và ảnh chụp đến gặp luật sư."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Hợp đồng thuê nhà viết tay hoặc đơn giản có giá trị tại Việt Nam không?",
+      "a": "Luật Nhà ở yêu cầu hợp đồng về nhà ở phải lập thành văn bản và có các nội dung tại Điều 163. Luật không bắt buộc công chứng hợp đồng thuê. Hợp đồng ngắn vẫn dùng được nếu có đủ các nội dung đó và hai bên ký, ghi rõ họ tên, nhưng nên bổ sung điều khoản về đặt cọc, sửa chữa và chấm dứt trước hạn."
+    },
+    {
+      "q": "Hợp đồng thuê căn hộ có thể chỉ viết bằng tiếng Anh không?",
+      "a": "Các điều của Luật Nhà ở về nội dung hợp đồng thuê mà chúng tôi đã đọc không nêu ngôn ngữ cụ thể. Dù vậy, có bản tiếng Việt vẫn là lựa chọn thiết thực, vì công an, ban quản lý tòa nhà và tòa án làm việc bằng tiếng Việt. Hãy trình bày hai ngôn ngữ song song và ghi rõ bản nào được ưu tiên nếu có khác biệt."
+    },
+    {
+      "q": "Chủ nhà có được tăng tiền thuê khi hợp đồng còn hạn không?",
+      "a": "Chỉ khi hợp đồng cho phép. Nếu chủ nhà tăng tiền thuê bất hợp lý, hoặc không báo trước như đã thỏa thuận trong hợp đồng, Điều 172 Luật Nhà ở 2023 cho phép người thuê chấm dứt hợp đồng. Một ngoại lệ là khi nhà được cải tạo với sự đồng ý của người thuê và thời hạn thuê còn lại từ một phần ba trở xuống. Khi đó hai bên thỏa thuận giá thuê mới; nếu không thống nhất được, chủ nhà có thể chấm dứt hợp đồng nhưng phải bồi thường cho người thuê."
+    },
+    {
+      "q": "Căn hộ có cần giấy chứng nhận quyền sở hữu mới được cho thuê không?",
+      "a": "Theo luật thì không. Điều 160 Luật Nhà ở 2023 miễn yêu cầu về giấy chứng nhận đối với việc cho thuê. Nếu chủ nhà chưa có giấy chứng nhận, chẳng hạn ở tòa nhà mới hoàn thành, hãy đề nghị xem hợp đồng mua bán và biên bản bàn giao, rồi kiểm tra tên trên đó có khớp với người ký hợp đồng thuê với bạn không."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Housing Law 2023 (Law 27/2023/QH15), Article 163: housing contracts",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-163"
+    },
+    {
+      "title": "Housing Law 2023, Article 164: notarisation and effective date of contracts",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-164"
+    },
+    {
+      "title": "Housing Law 2023, Article 172: ending a lease unilaterally",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-172"
+    },
+    {
+      "title": "New finance and currency rules in force from December 2026",
+      "publisher": "Lam Dong Provincial Police",
+      "url": "https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx"
+    },
+    {
+      "title": "Resolution 03/2026/NQ-HĐTP on deposit disputes",
+      "publisher": "People's Court Journal (Tạp chí Tòa án)",
+      "url": "https://tapchitoaan.vn/nghi-quyet-cua-hoi-dong-tham-phan-tandtc-huong-dan-ap-dung-phap-luat-trong-giai-quyet-tranh-chap-ve-dat-coc16557.html"
+    },
+    {
+      "title": "Circular 87/2026/TT-BCA on registering foreigners' addresses with the police: full text",
+      "publisher": "LawPlayer",
+      "url": "https://lawplayer.com/vn/act/vn-congbao-469804"
+    },
+    {
+      "title": "Police notice to owners of homes and apartments let to foreigners",
+      "publisher": "Soha",
+      "url": "https://soha.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-198261214081136091.htm"
+    },
+    {
+      "title": "Supreme People's Court guidance on breach of deposit agreements",
+      "publisher": "Vietnam Lawyers Journal (Luật sư Việt Nam)",
+      "url": "https://lsvn.vn/tand-toi-cao-huong-dan-xu-ly-vi-pham-thoa-thuan-dat-coc-a180706.html"
+    },
+    {
+      "title": "Housing Law 2023: summary and effective date",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai/luat-nha-o-2023-so-27-2023-qh15-284800-d1.html"
+    },
+    {
+      "title": "Housing Law 2023, Article 151: apartment management service prices",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-151"
+    },
+    {
+      "title": "Housing Law 2023, Article 160: conditions for homes in transactions",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-160"
+    },
+    {
+      "title": "Housing Law 2023, Article 170: lease term, rent and subletting",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-170"
+    },
+    {
+      "title": "Housing Law 2023, Article 171: when a lease ends",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-171"
+    },
+    {
+      "title": "Housing Law 2023, Article 173: right to continue a lease",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-173"
+    },
+    {
+      "title": "Civil Code 2015, Article 328: deposits",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328"
+    },
+    {
+      "title": "Civil Code 2015, Article 477: landlord's duty to keep the property usable",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-477"
+    },
+    {
+      "title": "Civil Code 2015, Article 479: tenant's duty to look after the property",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-479"
+    },
+    {
+      "title": "Civil Code 2015, Article 482: returning leased property",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-482"
+    },
+    {
+      "title": "Housing Law 2026 (Law 56/2026/QH16)",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2026.html"
+    },
+    {
+      "title": "How tenants' electricity is charged from 2 December 2025 (Circular 60/2025/TT-BCT)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+    },
+    {
+      "title": "Home lease template, Appendix II of Decree 96/2024/NĐ-CP",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/bieu-mau/mau-hop-dong-thue-nha-571-19399-article.html"
+    },
+    {
+      "title": "Does an apartment tenant have to pay the building maintenance fund?",
+      "publisher": "Thư Viện Nhà Đất",
+      "url": "https://thuviennhadat.vn/phap-ly-nha-dat/nguoi-thue-can-ho-co-can-dong-kinh-phi-bao-tri-chung-cu-khong-603073.html"
+    },
+    {
+      "title": "Foreign-currency contracts signed before 1 December 2026",
+      "publisher": "Luật Long Phan",
+      "url": "https://luatlongphan.vn/hop-dong-ngoai-te-ky-truoc-01-12-2026-co-vo-hieu"
+    },
+    {
+      "title": "Expat guide to renting in Ho Chi Minh City",
+      "publisher": "VinNhà",
+      "url": "https://vinnha.vn/blog/expat-renting-hcmc-guide"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "e3e179ab4c3d8af84b6c3ec1d07610bd861405543c9060002e1293201ef63a23",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai bàn tay đưa ra các tờ thỏa thuận cách điệu phía trên một chiếc chìa khóa, trong căn hộ màu dịu có cây xanh và ban công.",
+      "caption": "Hợp đồng thuê căn hộ song ngữ tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "85bdf9a605bf4f8423324ca00f7411117575ed460accb690eca93c3b3d660fe2",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit",
+        "alt": "Hai bàn tay mở ở hai bên một bát tiền xu, phía sau là các mũi tên cong, cửa căn hộ và một bản thỏa thuận cách điệu.",
+        "caption": "Thỏa thuận số tiền đặt cọc và điều kiện hoàn trả."
+      },
+      {
+        "id": "a2bc9288427903a86bbf57f58f6898538bd4a684917a1397d86558219a940796",
+        "w": 1448,
+        "h": 1086,
+        "after": "bills-fees-and-repairs",
+        "alt": "Biểu tượng nước, điện, sửa chữa và phí tòa nhà bao quanh một tòa chung cư, bên dưới là hai bàn tay cầm tờ giấy trắng.",
+        "caption": "Làm rõ ai trả tiền điện nước, phí quản lý và sửa chữa."
+      }
+    ]
+  }
+}

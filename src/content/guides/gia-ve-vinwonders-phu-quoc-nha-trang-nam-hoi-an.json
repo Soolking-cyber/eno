@@ -1,0 +1,622 @@
+{
+  "slug": "gia-ve-vinwonders-phu-quoc-nha-trang-nam-hoi-an",
+  "title": "Giá vé VinWonders từng khu 2026: người lớn, trẻ em, cao tuổi",
+  "description": "Giá vé VinWonders tại từng khu ở Việt Nam: người lớn, trẻ em, người cao tuổi, giờ mở cửa, vé gồm những gì và công viên nước nào đóng cửa mùa đông này.",
+  "h1": "Giá vé VinWonders tại Việt Nam: từng khu bao nhiêu tiền, mở cửa lúc nào và vé gồm những gì",
+  "eyebrow": "Vé và vui chơi",
+  "intro": "Giá vé VinWonders tính theo chiều cao, không theo tuổi: người lớn từ 140 cm, trẻ em từ 100 cm ở hầu hết các khu, người cao tuổi từ 60 tuổi, theo VinWonders, tính đến tháng 12 năm 2026. Phú Quốc và Nha Trang đắt nhất. Vé người lớn tiêu chuẩn ở Nam Hội An thấp hơn hai nơi này khoảng 38%. VinWonders là thương hiệu công viên chủ đề của Vinpearl tại Việt Nam. Hai điều dễ gây bất ngờ: một số khu không giảm giá cho người cao tuổi, và hoạt động dưới nước gần Hà Nội đang tạm ngừng.",
+  "keyPoints": [
+    "Vé người lớn tiêu chuẩn là {{vnd:1050000}} ở cả Phú Quốc và Nha Trang, theo [VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/), tính đến tháng 12 năm 2026.",
+    "Người cao tuổi từ 60 tuổi trở lên trả giá vé trẻ em ở Phú Quốc, Nha Trang và Nam Hội An, nhưng trả đủ giá người lớn ở Vũ Yên và Cửa Hội, theo [trang ưu đãi của VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/), tính đến tháng 12 năm 2026.",
+    "Các hoạt động dưới nước tại Wave Park & Water Park gần Hà Nội đã tạm ngừng từ ngày 2 tháng 11 năm 2026 cho đến khi có thông báo mới, theo [VinWonders](https://vinwonders.com/en/vinwonders-wave-park-water-park/).",
+    "Vào cửa muộn rẻ hơn ở hai khu, theo VinWonders, tính đến tháng 12 năm 2026: {{vnd:700000}} cho người lớn sau 4 giờ chiều ở [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), và {{vnd:450000}} sau 2 giờ chiều ở [Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/).",
+    "Vé tiêu chuẩn ở Nha Trang đã gồm cáp treo khứ hồi ra đảo. Zipline tính tiền riêng."
+  ],
+  "sections": [
+    {
+      "id": "vinwonders-price-in-vietnam",
+      "title": "Giá vé VinWonders tại Việt Nam ở từng khu là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vé người lớn tiêu chuẩn dao động từ {{vnd:200000}} ở Cửa Hội đến {{vnd:1050000}} ở Phú Quốc và Nha Trang. Đây là giá niêm yết trên các trang của chính VinWonders, xem ngày 26 tháng 12 năm 2026. Giá khi thanh toán có thể khác, và có thể thay đổi theo ngày bạn chọn."
+        },
+        {
+          "type": "table",
+          "caption": "Giá niêm yết tiêu chuẩn mỗi người, theo trang VinWonders dẫn ở từng dòng, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Khu và trang chính thức",
+            "Người lớn (từ 140 cm trở lên)",
+            "Trẻ em (từ 100 đến dưới 140 cm)",
+            "Người cao tuổi (từ 60 tuổi trở lên)"
+          ],
+          "rows": [
+            [
+              "[VinWonders Phú Quốc](https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/)",
+              "{{vnd:1050000}}",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "[VinWonders Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), gồm cáp treo khứ hồi",
+              "{{vnd:1050000}}",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "[VinWonders Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/)",
+              "{{vnd:650000}}",
+              "{{vnd:450000}}",
+              "{{vnd:450000}}"
+            ],
+            [
+              "[VinWonders Vũ Yên](https://vinwonders.com/en/offers/flash-sale-double-day/), Hải Phòng",
+              "{{vnd:550000}}",
+              "{{vnd:400000}}",
+              "{{vnd:550000}}"
+            ],
+            [
+              "[VinWonders Cửa Hội](https://vinwonders.com/en/offers/flash-sale-double-day/), Nghệ An",
+              "{{vnd:200000}}",
+              "{{vnd:120000}}",
+              "{{vnd:200000}}"
+            ],
+            [
+              "[Wave Park hoặc Water Park](https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/), gần Hà Nội, một công viên, thứ Hai đến thứ Sáu",
+              "{{vnd:250000}}",
+              "{{vnd:150000}} (80 đến 140 cm)",
+              "Không niêm yết giá cho người cao tuổi"
+            ],
+            [
+              "[Wave Park hoặc Water Park](https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/), một công viên, cuối tuần và ngày lễ",
+              "{{vnd:300000}}",
+              "{{vnd:210000}} (80 đến 140 cm)",
+              "Không niêm yết giá cho người cao tuổi"
+            ],
+            [
+              "[Vinpearl Aquarium](https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/), Times City, Hà Nội, thứ Hai đến thứ Sáu",
+              "{{vnd:210000}}",
+              "{{vnd:160000}} (80 đến 139 cm)",
+              "Không niêm yết giá cho người cao tuổi"
+            ],
+            [
+              "[Vinpearl Aquarium](https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/), cuối tuần và ngày lễ",
+              "{{vnd:270000}}",
+              "{{vnd:210000}} (80 đến 139 cm)",
+              "Không niêm yết giá cho người cao tuổi"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với hai người lớn và một trẻ em cao từ 100 đến 140 cm, tổng giá niêm yết là {{vnd:2900000}} ở Phú Quốc hoặc Nha Trang, {{vnd:1750000}} ở Nam Hội An và {{vnd:1500000}} ở Vũ Yên."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao một số trang ghi giá vé Phú Quốc thấp hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Có lẽ các trang đó đã cũ. Một [ưu đãi VinWonders đăng vào tháng 2 năm 2026](https://vinwonders.com/en/offers/vinwonders-phu-quoc-ultimate-offers-for-wonder-trip/) vẫn ghi {{vnd:950000}} cho người lớn, nhưng thời gian đặt vé đã kết thúc ngày 30 tháng 6 năm 2026. Trang giá vé hiện tại và trang ưu đãi cho ngày 1 tháng 1 năm 2027 đều ghi {{vnd:1050000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Ai được vào cửa không mất tiền?"
+        },
+        {
+          "type": "p",
+          "text": "Trẻ dưới 100 cm được vào cửa miễn phí ở [Phú Quốc](https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/), [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), [Nam Hội An](https://vinwonders.com/en/offers/vinwonders-nam-hoi-an-ticket-prices/) và [Vũ Yên](https://vinwonders.com/vi/wonderpedia/news/gia-ve-vinwonders-vu-yen/), theo VinWonders, tính đến tháng 12 năm 2026. Các điểm ở Hà Nội tính vé trẻ em từ 80 cm, nên trẻ cao 90 cm phải mua vé ở đó. Người cao tuổi phải xuất trình giấy tờ tùy thân có ảnh hoặc hộ chiếu tại cổng để được giảm giá."
+        }
+      ]
+    },
+    {
+      "id": "cheaper-tickets-and-combos",
+      "title": "Loại vé VinWonders nào rẻ hơn giá tiêu chuẩn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vé vào cửa muộn, vé nhiều ngày và combo safari ở Phú Quốc là ba cách được niêm yết để giảm chi phí cho mỗi lượt vào. Mỗi loại hợp với một kiểu đi chơi khác nhau."
+        },
+        {
+          "type": "table",
+          "caption": "Giá vé vào cửa muộn, vé nhiều ngày và combo theo các trang giá vé của VinWonders, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Loại vé",
+            "Người lớn",
+            "Trẻ em hoặc người cao tuổi",
+            "Đáng mua khi"
+          ],
+          "rows": [
+            [
+              "[Nha Trang sau 4 giờ chiều](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), gồm cáp treo",
+              "{{vnd:700000}}",
+              "{{vnd:550000}}",
+              "Bạn muốn chơi buổi tối và xem Tata Show, không cần công viên nước"
+            ],
+            [
+              "[Nha Trang, 2 ngày](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
+              "{{vnd:1350000}}",
+              "{{vnd:1050000}}",
+              "Bạn muốn quay lại: ngày thứ hai chỉ thêm {{vnd:300000}} cho người lớn"
+            ],
+            [
+              "[Nha Trang, 3 ngày](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
+              "{{vnd:1600000}}",
+              "{{vnd:1200000}}",
+              "Bạn nghỉ gần đó cùng trẻ em"
+            ],
+            [
+              "[Nam Hội An sau 2 giờ chiều](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/)",
+              "{{vnd:450000}}",
+              "{{vnd:340000}}",
+              "Bạn đi cuối tuần, khi công viên mở cửa thêm một tiếng"
+            ],
+            [
+              "[Phú Quốc và Vinpearl Safari, 1 ngày](https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/)",
+              "{{vnd:1500000}}",
+              "{{vnd:1100000}}",
+              "Bạn chỉ có một ngày và chấp nhận đi vội"
+            ],
+            [
+              "[Phú Quốc và Vinpearl Safari, 2 ngày](https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/)",
+              "{{vnd:1700000}}",
+              "{{vnd:1300000}}",
+              "Bạn muốn tham quan kỹ cả hai nơi"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các trang của chính VinWonders không thống nhất về giá vé riêng cho safari. [Thông báo giá vé tháng 1 năm 2026](https://vinwonders.com/en/wonderpedia/news/notice-of-adjustment-to-entrance-ticket-prices-at-vinpearl-safari-phu-quoc/) đưa ra mức {{vnd:850000}} cho người lớn và {{vnd:650000}} cho trẻ em hoặc người cao tuổi. [Trang ưu đãi cho ngày 1 tháng 1 năm 2027](https://vinwonders.com/en/offers/flash-sale-double-day/) lại ghi {{vnd:950000}} và {{vnd:710000}}. Hãy căn cứ vào giá khi thanh toán cho ngày bạn đi."
+        },
+        {
+          "type": "p",
+          "text": "Thông báo tháng 1 đó cũng có giá safari thấp hơn cho người dân địa phương, {{vnd:510000}} cho người lớn. Hãy gọi hotline 1900 6677 để hỏi ai được áp dụng và cần giấy tờ gì để chứng minh."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Ưu đãi ngày 1 tháng 1 năm 2027",
+          "text": "[VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/) công bố các mã chỉ dùng khi mua vé trong ngày đó: giảm 15% vé tiêu chuẩn ở Phú Quốc và Nha Trang, giảm 30% ở Nam Hội An, giảm 15% vé vườn thú và trò chơi ở Vũ Yên, và giảm 30% một combo ở Cửa Hội. Mức giảm tối đa là {{vnd:300000}}. Mã dùng trên website hoặc ứng dụng của VinWonders, mỗi tài khoản một lần, và có thể hết sớm."
+        }
+      ]
+    },
+    {
+      "id": "opening-hours",
+      "title": "Giờ mở cửa của VinWonders như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hầu hết các khu mở cửa lúc 09:00 và đóng cửa trong khoảng 18:00 đến 20:00. Từng phân khu thường đóng sớm hơn cổng chính, và mùa đông ảnh hưởng đến các công viên nước ở miền Bắc."
+        },
+        {
+          "type": "table",
+          "caption": "Giờ mở cửa theo các trang của VinWonders, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Khu",
+            "Giờ mở cửa",
+            "Điều cần biết"
+          ],
+          "rows": [
+            [
+              "[Phú Quốc](https://vinwonders.com/en/wonderpedia/news/vinwonders-phu-quoc-opening-hours/)",
+              "Hằng ngày 09:00–19:30",
+              "Hầu hết các phân khu hoạt động từ 10:00 đến 17:30 hoặc 18:00. Show Once diễn lúc 19:00"
+            ],
+            [
+              "[Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang/)",
+              "Hằng ngày 09:00–20:00",
+              "Tata Show được ghi diễn từ 19:30 đến 20:10"
+            ],
+            [
+              "[Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an/)",
+              "Thứ Hai đến thứ Sáu 09:00–18:00, cuối tuần 09:00–19:00",
+              "Show 3D mapping và nhạc nước chỉ diễn vào cuối tuần"
+            ],
+            [
+              "[Vũ Yên](https://vinwonders.com/vi/vinwonders-vu-yen/)",
+              "Thứ Hai đến thứ Sáu 09:00–18:30, cuối tuần 08:30–19:30",
+              "[Các trò chơi dừng 30 phút trước giờ đóng cửa](https://vinwonders.com/vi/wonderpedia/news/cap-nhat-moi-nhat-gio-mo-cua-lich-hoat-dong-vinwonders-vu-yen/)"
+            ],
+            [
+              "[Wave Park & Water Park](https://vinwonders.com/en/vinwonders-wave-park-water-park/)",
+              "Hằng ngày 09:00–18:00",
+              "Hoạt động dưới nước tạm ngừng từ ngày 2 tháng 11 năm 2026"
+            ],
+            [
+              "[Cửa Hội](https://vinwonders.com/vi/vinwonders-cua-hoi/)",
+              "Hằng ngày 09:00–20:00",
+              "Hỏi về công viên nước trước khi đi: xem bên dưới"
+            ],
+            [
+              "[Vinpearl Aquarium](https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/)",
+              "Thứ Hai đến thứ Sáu 10:00–22:00, cuối tuần và ngày lễ 09:30–22:00",
+              "Nằm ở tầng hầm trung tâm thương mại Times City"
+            ],
+            [
+              "[Vinpearl Safari Phú Quốc](https://vinwonders.com/en/vinpearl-safari-phu-quoc-ticket-price)",
+              "09:00–16:00",
+              "Không nhận khách vào sau 15:00"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đóng cửa mùa đông ở miền Bắc",
+          "text": "Thông báo của Wave Park & Water Park không nêu ngày mở lại. Năm 2026, công viên nước này [mở cửa vào ngày 2 tháng 4](https://vinwonders.com/vi/wonderpedia/news/thong-bao-mo-cua-cong-vien-nuoc-tai-vinwonders-wave-park-water-park/). [Trang giờ mở cửa Cửa Hội](https://vinwonders.com/vi/wonderpedia/news/vinwonders-cua-hoi-gio-mo-cua/) của VinWonders ghi công viên nước đóng cửa đến ngày 10 tháng 4 năm 2027, nhưng ngày bắt đầu có vẻ bị in sai. Hãy gọi 1900 6677 trước khi đến một trong hai nơi."
+        },
+        {
+          "type": "p",
+          "text": "Cáp treo Nha Trang dự kiến dừng để bảo trì từ ngày 26 tháng 10 năm 2026 đến đầu tháng 11, thay bằng tàu cao tốc, theo một [thông báo của VinWonders](https://vinwonders.com/en/wonderpedia/news/notice-temporary-suspension-vinpearl-nha-trang-cable-car/) tháng 10 năm 2026. Chúng tôi không tìm thấy thông báo xác nhận cáp treo đã chạy lại, nên hãy kiểm tra trước khi đi. Tàu cao tốc cũng thay cáp treo khi thời tiết xấu."
+        }
+      ]
+    },
+    {
+      "id": "what-is-included",
+      "title": "Vé VinWonders bao gồm những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở Phú Quốc, Nha Trang và Nam Hội An, một vé dùng cho tất cả trò chơi và khu vực, trừ các dịch vụ bán riêng. Ở Vũ Yên và Cửa Hội, hãy xem vé của bạn ghi những phân khu nào, vì hai nơi này còn bán vé riêng cho từng phân khu."
+        },
+        {
+          "type": "table",
+          "caption": "Vé gồm những gì và khoản nào tính thêm, theo các trang của VinWonders, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Khu",
+            "Đã bao gồm",
+            "Chưa bao gồm"
+          ],
+          "rows": [
+            [
+              "Phú Quốc",
+              "[Tất cả trò chơi và khu vực](https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/)",
+              "Fastpass cho bốn trò chơi, từ {{vnd:300000}}, và ghế ưu tiên tại show Colors of the Ocean, từ {{vnd:250000}} ([dịch vụ mua thêm ở Phú Quốc](https://vinwonders.com/en/offers/phu-quoc-deals/))"
+            ],
+            [
+              "Nha Trang",
+              "[Tất cả trò chơi và khu vực, cùng cáp treo khứ hồi](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
+              "Zipline"
+            ],
+            [
+              "Nam Hội An",
+              "[Cả năm phân khu, gồm River Safari](https://vinwonders.com/en/offers/vinwonders-nam-hoi-an-ticket-prices/)",
+              "Xe điện: vé kèm xe điện đang có giá ưu đãi {{vnd:740000}}"
+            ],
+            [
+              "Vũ Yên",
+              "[Chỉ các phân khu ghi trên vé](https://vinwonders.com/vi/wonderpedia/news/gia-ve-vinwonders-vu-yen/): riêng công viên nước {{vnd:150000}}, trò chơi và vườn thú {{vnd:300000}}, cả ba {{vnd:450000}}",
+              "Buffet và suất ăn theo set, trừ khi bạn mua combo kèm bữa ăn"
+            ],
+            [
+              "Wave Park & Water Park",
+              "[Vào cửa và vui chơi tại công viên bạn chọn](https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/), hoặc cả hai nếu mua combo",
+              "Trò chơi dùng xu, kayak và đồ nướng BBQ"
+            ],
+            [
+              "Cửa Hội",
+              "[Tùy loại vé](https://vinwonders.com/vi/wonderpedia/news/vinwonders-cua-hoi-gio-mo-cua/): cáp treo khứ hồi {{vnd:140000}}, khu vui chơi trong nhà và ngoài trời {{vnd:140000}}",
+              "Những gì không ghi trên vé"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giá từng phân khu ở Vũ Yên lấy từ một bài viết của VinWonders vào tháng 1 năm 2026 và có vẻ đã cũ. [Trang ưu đãi](https://vinwonders.com/en/offers/flash-sale-double-day/) mới hơn ghi vé vườn thú và trò chơi là {{vnd:400000}} trước khi giảm, còn vé tiêu chuẩn là {{vnd:550000}}. Hãy so tên loại vé khi thanh toán."
+        },
+        {
+          "type": "h3",
+          "text": "Ai cũng chơi được các trò chơi nước chứ?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Với các trò chơi nước cảm giác mạnh ở Nha Trang, bạn phải cao trên 130 cm, nặng dưới 100 kg và dưới 50 tuổi, theo [VinWonders](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), tính đến tháng 12 năm 2026. Trẻ thấp hơn hoặc người lớn tuổi hơn vẫn mua vé vào công viên dù có một số trò không được chơi."
+        },
+        {
+          "type": "p",
+          "text": "Trang giá vé của [Phú Quốc](https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/) và [Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/) quy định không mang đồ ăn, thức uống từ ngoài vào, trừ đồ cho trẻ em hoặc người ăn kiêng đặc biệt. Hãy tính thêm tiền một bữa ăn ngoài tiền vé."
+        }
+      ]
+    },
+    {
+      "id": "which-park",
+      "title": "Khu VinWonders nào hợp với chuyến đi của bạn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo nơi bạn đang ở, rồi mới đến thời tiết và độ tuổi. Nếu chỉ xét về giá, không khu nào ở đây đáng để bay đến."
+        },
+        {
+          "type": "table",
+          "caption": "Nhận định của chúng tôi từ giá, giờ mở cửa và các mục đã bao gồm ở trên, tính đến ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Chuyến đi của bạn",
+            "Khu",
+            "Cân nhắc lại nếu"
+          ],
+          "rows": [
+            [
+              "Kỳ nghỉ trên đảo, còn dư hai ngày",
+              "VinWonders Phú Quốc, kèm Vinpearl Safari",
+              "Bạn chỉ có một buổi chiều: trang giá vé không có vé vào cửa muộn"
+            ],
+            [
+              "Kỳ nghỉ biển và muốn đi chơi một buổi tối",
+              "VinWonders Nha Trang, sau 4 giờ chiều",
+              "Bạn chủ yếu muốn chơi trò chơi nước và đã từ 50 tuổi trở lên"
+            ],
+            [
+              "Đà Nẵng hoặc Hội An, đi cùng ông bà hoặc trẻ nhỏ",
+              "VinWonders Nam Hội An",
+              "Bạn muốn xem các show buổi tối vào ngày trong tuần"
+            ],
+            [
+              "Cuối tuần ở Hải Phòng với vườn thú và trò chơi",
+              "VinWonders Vũ Yên",
+              "Bạn trông đợi giá giảm cho người cao tuổi"
+            ],
+            [
+              "Đi chơi trong ngày nóng từ Hà Nội",
+              "Wave Park & Water Park",
+              "Đang là mùa đông: các hoạt động dưới nước tạm ngừng"
+            ],
+            [
+              "Ngày lạnh hoặc mưa ở Hà Nội",
+              "Vinpearl Aquarium, Times City",
+              "Bạn có thể đi vào ngày trong tuần: cuối tuần giá cao hơn"
+            ],
+            [
+              "Đi chơi tiết kiệm ở Nghệ An",
+              "VinWonders Cửa Hội",
+              "Bạn đến chủ yếu vì công viên nước"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "eno.vn đăng vé VinWonders trong mục [vé và du lịch](/c/tickets-travel). Mỗi khu có một tin đăng riêng, kèm nút mở trang đặt vé của VinWonders."
+        },
+        {
+          "type": "p",
+          "text": "Nam Hội An còn có lợi thế về đi lại. VinWonders cho biết có [xe đưa đón không thu tiền](https://vinwonders.com/en/wonderpedia/news/vinwonders-nam-hoi-an/) từ Đà Nẵng và Hội An, khởi hành từ 09:00 và quay về lúc 18:00, tính đến tháng 1 năm 2026. Hãy gọi 1900 6677 để xác nhận điểm đón và giờ xe."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn ở Hà Nội và muốn xem show hơn là chơi trò chơi, hãy đọc bài hướng dẫn về [Nhà hát Vinpearl ở Ocean City](/huong-dan/nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca). Nếu bạn chưa chọn được thành phố, hãy bắt đầu với bài [so sánh các thành phố ở Việt Nam](/huong-dan/cac-thanh-pho-lon-viet-nam-nen-song-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book",
+      "title": "Cách đặt vé VinWonders Phú Quốc và các khu khác",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể đặt trên website hoặc ứng dụng VinWonders, hoặc mua tại quầy gần lối vào. Các bước dưới đây dựa trên [hướng dẫn đặt vé của chính VinWonders](https://vinwonders.com/en/wonderpedia/news/vinwonders-ticket/)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đo chiều cao của trẻ",
+              "text": "Giá vé tính theo chiều cao. Dưới 100 cm, từ 100 đến dưới 140 cm, và từ 140 cm trở lên là ba mức giá khác nhau ở các khu nghỉ dưỡng."
+            },
+            {
+              "title": "Chọn khu và ngày đi",
+              "text": "Nhập số người lớn, trẻ em và người cao tuổi. Cuối tuần và ngày lễ đắt hơn ở các điểm tại Hà Nội, nên hãy xem [các ngày nghỉ lễ năm 2027](/huong-dan/ngay-nghi-le-viet-nam-2027-tet)."
+            },
+            {
+              "title": "Đọc kỹ tên loại vé",
+              "text": "Xem vé ghi là tiêu chuẩn, vào cửa muộn, một phân khu hay combo. Mức giá thấp nhất hiển thị có thể không phải vé cả ngày."
+            },
+            {
+              "title": "Đăng nhập và nhập mã",
+              "text": "Muốn được giảm giá thành viên, bạn cần có tài khoản. VinWonders công bố mã WOW5 giảm 5% ở [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/) và WONDERHOIAN5 giảm 5% ở [Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/), tính đến tháng 12 năm 2026."
+            },
+            {
+              "title": "Thanh toán và giữ xác nhận",
+              "text": "Có thể trả bằng thẻ, quét mã QR và MoMo. Hãy kiểm tra ngày trước khi trả tiền: vé không hoàn và không đổi."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có thể mua ở đâu khác?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Website hoặc ứng dụng VinWonders:** chính là bên bán, có giá thành viên và mã ưu đãi. Phù hợp với hầu hết những ai đã chốt ngày đi.",
+            "**Quầy vé tại công viên:** tiện nếu thời tiết có thể làm bạn đổi kế hoạch. Mã ưu đãi cho ngày 1 tháng 1 năm 2027 không áp dụng ở đây.",
+            "**Ứng dụng du lịch như Klook, Trip.com và Traveloka:** tiện nếu bạn đang dùng sẵn. Hãy so giá cuối cùng tính bằng đồng, cho cùng tên loại vé, với giá thanh toán trên VinWonders.",
+            "**eno.vn (trang này):** các [tin đăng du lịch](/c/tickets-travel) dẫn đến trang đặt vé của VinWonders. eno.vn không bán vé, không thu tiền, không hoàn tiền, và có thể nhận hoa hồng mà bạn không phải trả. Nếu đã biết mình muốn đến khu nào, bạn cứ vào thẳng VinWonders."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Về giá \"từ\" trên eno.vn",
+          "text": "Ngày 26 tháng 12 năm 2026, tin đăng Phú Quốc trên eno.vn ghi \"từ {{vnd:250000}}\". Tin đăng gọi đó là vé người lớn thấp nhất và cho biết giá cuối cùng được xác định khi thanh toán. Đó không phải vé ngày tiêu chuẩn, loại mà VinWonders niêm yết ở mức {{vnd:1050000}}."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá thực tế cho ngày bạn đi:** chúng tôi đọc các trang VinWonders đã công bố, không xem bước thanh toán. Giá khi thanh toán mới là giá cuối cùng.",
+            "**Gói khách sạn kèm công viên:** hãy hỏi khách sạn xem giá phòng có gồm vé vào công viên không, và được mấy ngày.",
+            "**Giá cho đoàn và đại lý:** VinWonders giới hạn đơn đặt trực tuyến ở mức 20 khách tại một số khu. Đoàn đông hơn nên gọi 1900 6677.",
+            "**Giới hạn chiều cao của từng trò chơi:** mỗi trò một khác, nên hãy xem trang của khu đó hoặc ứng dụng VinWonders."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Đi VinWonders trong một ngày có đủ không?",
+      "a": "Có, một ngày là đủ cho một khu VinWonders nếu bạn đến từ lúc mở cửa. Ở Phú Quốc, hầu hết các phân khu hoạt động từ 10:00 đến khoảng 18:00 và show kết thúc ngày diễn lúc 19:00. Thêm Vinpearl Safari trong cùng ngày thì khá gấp, vì safari đóng cửa lúc 16:00 và không nhận khách vào sau 15:00. Hãy đi safari trước, hoặc chọn combo hai ngày."
+    },
+    {
+      "q": "VinWonders có đáng đi không?",
+      "a": "VinWonders đáng tiền nếu bạn ở lại gần cả ngày, vì một vé ở các khu nghỉ dưỡng dùng cho tất cả trò chơi và khu vực. Nếu chỉ ghé một lúc mà trả đủ giá thì không đáng. Nếu đi nửa ngày, hãy xem vé vào cửa muộn ở Nha Trang hoặc Nam Hội An. Vào mùa đông, đừng mua vé một khu ở miền Bắc chủ yếu vì trò chơi nước."
+    },
+    {
+      "q": "Vé VinWonders có được hoàn tiền không?",
+      "a": "Không. Các trang giá vé của VinWonders ghi vé đã mua không hoàn và không đổi, tính đến tháng 12 năm 2026. Bài viết về Vũ Yên của VinWonders cho biết các thay đổi do sự kiện ngoài tầm kiểm soát của bạn sẽ theo chính sách áp dụng tại thời điểm đó. Nếu có trục trặc, hãy gọi 1900 6677 trước ngày đi."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VinWonders Phu Quoc: Price & Regulations",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/"
+    },
+    {
+      "title": "VinWonders Nha Trang: Price & Regulations",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An: Price & Regulations",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/"
+    },
+    {
+      "title": "Flash sale double day: ticket prices and codes by park",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/flash-sale-double-day/"
+    },
+    {
+      "title": "VinWonders Wave Park & Water Park: price and regulations (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/"
+    },
+    {
+      "title": "VinWonders Wave Park & Water Park: hours and suspension notice",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-wave-park-water-park/"
+    },
+    {
+      "title": "Vinpearl Aquarium Times City: address, prices and hours (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/"
+    },
+    {
+      "title": "VinWonders Phu Quoc: Price & Regulations, with two-day combo (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/"
+    },
+    {
+      "title": "Notice of adjustment to entrance ticket prices at Vinpearl Safari Phu Quoc",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/notice-of-adjustment-to-entrance-ticket-prices-at-vinpearl-safari-phu-quoc/"
+    },
+    {
+      "title": "Vinpearl Safari Phu Quoc ticket price",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinpearl-safari-phu-quoc-ticket-price"
+    },
+    {
+      "title": "VinWonders Phu Quoc opening hours",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/vinwonders-phu-quoc-opening-hours/"
+    },
+    {
+      "title": "VinWonders Nha Trang: hours and shows",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nha-trang/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An: hours and zones",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nam-hoi-an/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An ticket prices",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/vinwonders-nam-hoi-an-ticket-prices/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An: guide and shuttle buses",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/vinwonders-nam-hoi-an/"
+    },
+    {
+      "title": "VinWonders Vu Yen: hours and zones (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-vu-yen/"
+    },
+    {
+      "title": "VinWonders Vu Yen ticket prices (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/gia-ve-vinwonders-vu-yen/"
+    },
+    {
+      "title": "VinWonders Vu Yen: opening hours by zone (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/cap-nhat-moi-nhat-gio-mo-cua-lich-hoat-dong-vinwonders-vu-yen/"
+    },
+    {
+      "title": "VinWonders Cua Hoi (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-cua-hoi/"
+    },
+    {
+      "title": "VinWonders Cua Hoi: opening hours and prices (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/vinwonders-cua-hoi-gio-mo-cua/"
+    },
+    {
+      "title": "Temporary suspension notice for the VinWonders Nha Trang cable car service",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/notice-temporary-suspension-vinpearl-nha-trang-cable-car/"
+    },
+    {
+      "title": "VinWonders ticket: prices and booking guide",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/vinwonders-ticket/"
+    },
+    {
+      "title": "Phu Quoc deals: combos, Fastpass and add-ons",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/phu-quoc-deals/"
+    },
+    {
+      "title": "VinWonders Phu Quoc: ultimate offers (posted February 2026)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/vinwonders-phu-quoc-ultimate-offers-for-wonder-trip/"
+    },
+    {
+      "title": "Notice of the 2026 water park opening at Wave Park & Water Park (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/thong-bao-mo-cua-cong-vien-nuoc-tai-vinwonders-wave-park-water-park/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "a4789838980fe3be3844c622b74cd4207a79d56487a69e40e17a300f098b8227",
+      "w": 1672,
+      "h": 941,
+      "alt": "Những du khách không rõ mặt đứng trước cổng công viên giải trí, phía trên là tàu lượn siêu tốc, các tháp lâu đài và những tấm vé trống lơ lửng.",
+      "caption": "Hình minh họa tổng quan về việc tham quan VinWonders và chọn vé vào cổng."
+    },
+    "figures": [
+      {
+        "id": "eb2c82f1f5ede09755e7940a981730d7da60250fc9485dbcc13b563939788a7f",
+        "w": 1448,
+        "h": 1086,
+        "after": "cheaper-tickets-and-combos",
+        "alt": "Một em nhỏ, một người lớn và một du khách tóc bạc cầm vé trống bên khung đo chiều cao và vòng quay ngựa gỗ.",
+        "caption": "Chiều cao và điều kiện dành cho người cao tuổi là căn cứ để xác định loại vé."
+      }
+    ]
+  }
+}

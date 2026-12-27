@@ -1,0 +1,552 @@
+{
+  "slug": "an-khanh-travel-car-rental-saigon",
+  "title": "An Khánh Travel car rental: prices, deposit, drivers (2026)",
+  "description": "An Khánh Travel's day rates for 17 self-drive cars in Ho Chi Minh City, the deposit, late fees, licence rules, and what it leaves out about cars with a driver.",
+  "h1": "An Khánh Travel car rental in Ho Chi Minh City: prices, cars with a driver and terms",
+  "eyebrow": "Car rental",
+  "intro": "An Khánh Travel is a car rental company in Ho Chi Minh City whose shop on eno.vn showed 17 self-drive cars, with 4 to 7 seats, on 26 December 2026. It also offers cars with a driver, but publishes no price for them, so you need a quote. The day rates, the deposit and the points where its own pages disagree are set out below.",
+  "keyPoints": [
+    "Self-drive rates on [An Khánh Travel's eno.vn shop](/ankhanhtravel) run from {{vnd:800000}} a day for a Toyota Vios to {{vnd:2200000}} a day for a Kia Carnival, as read on 26 December 2026.",
+    "Those rates may be old: the listings say they come from the shop's car pages dated April 2024. Get today's price in writing.",
+    "The company's [price list](https://ankhanhtravel.com/bang-gia) asks for a motorbike with its registration paper, or {{vnd:20000000}} in cash, as security (read December 2026).",
+    "A car with a driver is on the company's [list of services](https://ankhanhtravel.com/dich-vu), with no price, hours or distance stated as of December 2026.",
+    "The renter pays for fuel and road tolls, and traffic fines recorded during the rental can be charged afterwards."
+  ],
+  "sections": [
+    {
+      "id": "what-an-khanh-travel-offers",
+      "title": "What does An Khánh Travel offer?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An Khánh Travel rents out cars, mainly for customers to drive themselves. It is based in Binh Tan, in the west of Ho Chi Minh City, and is an official eno.vn partner."
+        },
+        {
+          "type": "p",
+          "text": "According to [its own services page](https://ankhanhtravel.com/dich-vu), read in December 2026, it has four services:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Self-drive rental** of cars with 4 to 7 seats, delivered to all districts of Ho Chi Minh City.",
+            "**Cars with a driver**, with pick-up and drop-off at your door.",
+            "**Wedding cars** with a driver.",
+            "**Consignment**, where an owner hands over a car for the company to rent out."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Its eno.vn listings cover only the first of these. They describe the cars as 2018 models or newer, fitted with GPS, and say you can try a car before renting it."
+        }
+      ]
+    },
+    {
+      "id": "self-drive-prices",
+      "title": "How much does a self-drive car cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A small saloon is {{vnd:800000}} a day and most 7-seat cars are {{vnd:1000000-1400000}} a day, according to An Khánh Travel's eno.vn listings, read on 26 December 2026. The Kia Carnival costs far more than the rest."
+        },
+        {
+          "type": "table",
+          "caption": "Self-drive price per day: An Khánh Travel's eno.vn listings beside the company's own [price list](https://ankhanhtravel.com/bang-gia), both read on 26 December 2026. The price list covers 2020–2023 models.",
+          "headers": [
+            "Car on eno.vn",
+            "Seats as listed",
+            "eno.vn listing",
+            "Company price list"
+          ],
+          "rows": [
+            [
+              "Toyota Vios 2023",
+              "4",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "Hyundai Accent 2022",
+              "4",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "Honda City 2020",
+              "5",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "Mazda 3 2022",
+              "4",
+              "{{vnd:1000000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "MG ZS 2020",
+              "5",
+              "{{vnd:1000000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Honda Civic 2022",
+              "5",
+              "{{vnd:1200000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "Mazda CX-5 2020",
+              "5",
+              "{{vnd:1200000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "VinFast Lux A 2020",
+              "4",
+              "{{vnd:1200000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "Toyota Corolla Cross 2023",
+              "5",
+              "{{vnd:1200000}}",
+              "Not listed"
+            ],
+            [
+              "Toyota Innova 2019",
+              "7",
+              "{{vnd:1000000}}",
+              "Not listed"
+            ],
+            [
+              "Mitsubishi Xpander 2022",
+              "7",
+              "{{vnd:1000000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Toyota Innova Venturer 2019",
+              "7",
+              "{{vnd:1000000}}",
+              "{{vnd:1100000}}"
+            ],
+            [
+              "Toyota Veloz 2022",
+              "7",
+              "{{vnd:1100000}}",
+              "{{vnd:1100000}}"
+            ],
+            [
+              "Ford Everest 2020",
+              "7",
+              "{{vnd:1300000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Honda CR-V 2022",
+              "7",
+              "{{vnd:1300000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Mazda CX-8 2020",
+              "7",
+              "{{vnd:1400000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Kia Carnival 2022",
+              "7",
+              "{{vnd:2200000}}",
+              "{{vnd:2200000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two cars differ between the pages: the Innova Venturer and the Mazda CX-8. Some car cards on the company's price page also show higher figures than its table, including {{vnd:1000000}} for a Vios. Quote the price you saw and ask the shop to confirm it."
+        },
+        {
+          "type": "h3",
+          "text": "Are these prices normal for the city?"
+        },
+        {
+          "type": "p",
+          "text": "They are close to the middle of the market shown on eno.vn. Its [car rental page](/car-rental-ho-chi-minh-city) gave median asking rates of {{vnd:900000}} a day for 4–5 seats and {{vnd:1000000}} a day for 7 seats, as read on 26 December 2026. For more on the larger cars, see [7-seat car rental prices](/guides/7-seat-car-rental-ho-chi-minh-city)."
+        },
+        {
+          "type": "h3",
+          "text": "What would a two-day trip cost?"
+        },
+        {
+          "type": "p",
+          "text": "Two days in the Xpander come to {{vnd:2000000}} at the listed rate, before fuel and tolls. The company's price list says it does not raise prices at weekends. It gives no Tết or public holiday rate, so ask for one if your dates fall then."
+        }
+      ]
+    },
+    {
+      "id": "car-with-a-driver",
+      "title": "Can you hire a car with a driver?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, but only by asking for a quote. An Khánh Travel's [page on cars with a driver](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) promises a clean car, door-to-door pick-up and careful driving, and gives no price or limits as of December 2026. The rates in the table above do not include a driver."
+        },
+        {
+          "type": "p",
+          "text": "For a yardstick, another company in the city publishes its rates. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) lists these for a full day of 10 hours and 100 km, as of December 2026:"
+        },
+        {
+          "type": "table",
+          "caption": "Saigon Car's published full-day rates with a driver, December 2026, before 8% VAT. These are not An Khánh Travel's prices.",
+          "headers": [
+            "Vehicle",
+            "Passengers",
+            "Full day"
+          ],
+          "rows": [
+            [
+              "Saloon",
+              "Up to 4",
+              "{{vnd:1500000}}"
+            ],
+            [
+              "7-seat car",
+              "Up to 6",
+              "{{vnd:1800000}}"
+            ],
+            [
+              "Kia Carnival",
+              "6–7",
+              "{{vnd:2500000}}"
+            ],
+            [
+              "16-seat van",
+              "Up to 15",
+              "{{vnd:2200000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Saigon Car says its rates include fuel, tolls and parking. When An Khánh Travel sends a quote, ask about the same items, or the two figures cannot be compared:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "How many hours and kilometres are included, and the charge for each extra one.",
+            "Whether fuel, tolls, parking and VAT are in the price.",
+            "Who pays for the driver's meals and room on an overnight trip.",
+            "Whether the driver speaks English, if you need that."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Our guide to [hiring a car with or without a driver](/guides/car-rental-with-driver-ho-chi-minh-city) compares the two choices in more detail."
+        }
+      ]
+    },
+    {
+      "id": "deposit-and-terms",
+      "title": "What are the deposit and rental terms?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Expect to leave a motorbike or a large cash sum as security. The exact terms need confirming, because the eno.vn listings and the company's own pages do not all say the same thing."
+        },
+        {
+          "type": "table",
+          "caption": "Self-drive terms in An Khánh Travel's eno.vn listings, its [price list](https://ankhanhtravel.com/bang-gia) and its [self-drive page](https://ankhanhtravel.com/cho-thue-xe-tu-lai), read on 26 December 2026.",
+          "headers": [
+            "Term",
+            "eno.vn listings",
+            "Company website"
+          ],
+          "rows": [
+            [
+              "Deposit",
+              "Agreed with the shop, in cash or by bank transfer",
+              "Price list: a motorbike with its registration paper, or {{vnd:20000000}}. Self-drive page: {{vnd:15000000-20000000}} in cash, or a motorbike"
+            ],
+            [
+              "Distance limit",
+              "Not stated",
+              "Price list: no limit. Self-drive page: check the maximum in the contract"
+            ],
+            [
+              "Late return",
+              "Not stated",
+              "Price list: the day ends at 21:00, then {{vnd:100000}} an hour; after midnight counts as a new day. Self-drive page: 20:00, or 24 hours from pick-up"
+            ],
+            [
+              "Fuel and tolls",
+              "Paid by the renter",
+              "Paid by the renter; return the car with a full tank"
+            ],
+            [
+              "Cleaning",
+              "Not stated",
+              "Price list: no washing charge. Self-drive page: a fee if the car comes back dirty"
+            ],
+            [
+              "Delivery",
+              "Every district of Ho Chi Minh City",
+              "Delivered on request; no fee stated"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Get four answers in writing",
+          "text": "Before you pay, have the shop confirm the deposit and when it comes back, the distance limit, the return time, and what you would owe if the car is damaged. On 26 December 2026 the company's [rental procedure page](https://ankhanhtravel.com/thu-tuc-thue-xe) said only that its content was being updated."
+        },
+        {
+          "type": "p",
+          "text": "Late return can add up. On the price list's terms, a car due at 21:00 and returned at 23:00 costs {{vnd:200000}} extra."
+        }
+      ]
+    },
+    {
+      "id": "licence-and-documents",
+      "title": "Which licence and documents do you need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You need a car licence that is valid in Vietnam, plus identity papers. The eno.vn listings ask for an ID card, a household registration book or long-term residence registration (KT3), and a class B2 licence or higher. The company's price list says B1 or higher, so check if yours is B1."
+        },
+        {
+          "type": "h3",
+          "text": "Can a foreigner rent from An Khánh Travel?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, on the company's own terms. Its [self-drive page](https://ankhanhtravel.com/cho-thue-xe-tu-lai) accepts a passport as identification and says foreign renters pay a higher deposit, without giving the amount. Ask for that figure first."
+        },
+        {
+          "type": "p",
+          "text": "The listings accept a Vietnamese licence, or an international driving permit under the 1968 Convention carried with your home licence. Permits from the United States, Canada, Australia and New Zealand do not work here, [Việt Nam News reported in May 2026](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html). Our guide to the [international driving permit](/guides/international-driving-permit-vietnam) covers other countries."
+        },
+        {
+          "type": "h3",
+          "text": "What is the fine for driving without a valid licence?"
+        },
+        {
+          "type": "p",
+          "text": "For a car it is {{vnd:18000000-20000000}}, under Article 18 of [Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm). Carrying an international permit without the matching home licence is {{vnd:8000000-10000000}}. If your licence does not count, hire a driver instead."
+        },
+        {
+          "type": "p",
+          "text": "A current class B licence covers every car in the price table. The [road traffic law](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) sets class B at up to 8 passengers, not counting the driver."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book",
+      "title": "How do you contact An Khánh Travel and book?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Message the shop in eno.vn chat, or call the company. Its [contact page](https://ankhanhtravel.com/lien-he) gives 0913.045.430 for phone and Zalo, with support around the clock, as of December 2026. The listings show no phone number."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pick a car",
+              "text": "Open [An Khánh Travel's shop](/ankhanhtravel) and choose a model, with a second choice in case it is taken."
+            },
+            {
+              "title": "Send your details",
+              "text": "Give the dates, pick-up and return times, delivery address and the type of licence you hold. Say clearly if you want a driver."
+            },
+            {
+              "title": "Agree the full cost",
+              "text": "Ask for the day rate, delivery fee, deposit, distance limit and late fee in one message."
+            },
+            {
+              "title": "Check the car and its papers",
+              "text": "Try the car, photograph every side and the fuel gauge, and check that the papers match the chassis number."
+            },
+            {
+              "title": "Pay the deposit last",
+              "text": "Pay the shop directly once the contract shows the agreed terms. Never pay a deposit through a link."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The office address on its website is 413/109 Lê Văn Quới, Bình Trị Đông A, Binh Tan. Districts stopped being official units in July 2025, so a map may show a new ward name. One line on the price page says Tân Phú instead, so confirm the address before you travel there."
+        }
+      ]
+    },
+    {
+      "id": "when-another-shop-fits",
+      "title": "When would another rental shop suit you better?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Look elsewhere if you want a published driver price or a stated discount for longer rentals. These other official eno.vn partners rent self-drive cars in the city too."
+        },
+        {
+          "type": "table",
+          "caption": "Three car rental shops that are official eno.vn partners. An Khánh Travel read on 26 December 2026; the other two from eno.vn's guides, with prices as of December 2026.",
+          "headers": [
+            "Shop",
+            "Day rates",
+            "Published deposit",
+            "Driver",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[KarPlus](/guides/karplus-car-rental-ho-chi-minh-city)",
+              "{{vnd:600000-2000000}}",
+              "A motorbike with papers, or {{vnd:20000000}}",
+              "{{vnd:500000}} extra for 10 hours",
+              "Limit of 400 km a day; no charge stated for going over"
+            ],
+            [
+              "[Quê Hương](/guides/que-huong-car-rental-ho-chi-minh-city)",
+              "{{vnd:700000-1800000}}",
+              "Not published",
+              "No price published",
+              "Deposit and distance limit not stated"
+            ],
+            [
+              "[An Khánh Travel](/ankhanhtravel)",
+              "{{vnd:800000-2200000}}",
+              "A motorbike with papers, or {{vnd:20000000}}, on its own price list",
+              "Offered, no price published",
+              "Listed prices trace back to April 2024"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "KarPlus suits someone who wants a driver at a known price, or a rental of 3 days or more, where it lists a 10% discount. Quê Hương lists a 16-seat van. An Khánh Travel suits a longer drive if the shop confirms the no-limit distance term in your contract."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Service quality.** We did not rent a car from An Khánh Travel, and found no independent source to judge it by.",
+            "**Insurance cover.** The price list mentions insurance support without giving limits or excess. Ask to see the policy, and read about [car rental mistakes to avoid](/guides/renting-a-car-in-vietnam-mistakes-to-avoid).",
+            "**Rentals in Hanoi.** See [self-drive car rental in Hanoi](/guides/self-drive-car-rental-hanoi)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is An Khánh Travel the same as Khánh An Travel or An Khang Travel?",
+      "a": "Do not assume so: the names are similar, and they appear together in search results. The An Khánh Travel in this guide is a car rental company in Binh Tan, Ho Chi Minh City, with its own website at ankhanhtravel.com. If you are looking for a tour or a flight agency, check the full company name before you pay anyone."
+    },
+    {
+      "q": "Can I rent a car from An Khánh Travel by the month?",
+      "a": "Yes. An Khánh Travel's website says it rents cars by the month, with or without a driver, as read in December 2026. We found no monthly price on its price list, so ask the shop for a monthly quote and check whether servicing is included."
+    },
+    {
+      "q": "Does An Khánh Travel have 16-seat vans?",
+      "a": "An Khánh Travel's website mentions vehicles with 16, 30 and 45 seats, but its price list and its eno.vn listings stop at 7 seats, as read on 26 December 2026. Ask the shop whether a larger vehicle is available on your date, and whether it comes with a driver."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bảng giá thuê xe An Khánh Travel (price list)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/bang-gia"
+    },
+    {
+      "title": "Cho thuê xe tự lái (self-drive rental)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/cho-thue-xe-tu-lai"
+    },
+    {
+      "title": "Cho thuê xe có tài xế (cars with a driver)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/cho-thue-xe-co-tai-xe"
+    },
+    {
+      "title": "Dịch vụ (services)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/dich-vu"
+    },
+    {
+      "title": "Giới thiệu (about the company)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/gioi-thieu"
+    },
+    {
+      "title": "Liên hệ (contact)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/lien-he"
+    },
+    {
+      "title": "Thủ tục thuê xe (rental procedure)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/thu-tuc-thue-xe"
+    },
+    {
+      "title": "An Khánh Travel home page",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP on road traffic penalties (full text)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 57",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Using the roads in Việt Nam as a foreigner",
+      "publisher": "Việt Nam News",
+      "url": "https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html"
+    },
+    {
+      "title": "Ho Chi Minh City private car rental",
+      "publisher": "Saigon Car",
+      "url": "https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "39d3bc818ac3eb6abe1b402c152c648539eb042ac5f1fbc0169f682ef5c5330a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two stylized cars follow a curved city road beneath a floating key, framed by tropical trees and buildings.",
+      "caption": "Car rental in Ho Chi Minh City: an illustrated overview."
+    },
+    "figures": [
+      {
+        "id": "b7b5181f1a62bb410fbad124d057155579bacb9270ffe7d3781b8ae2bdfa12c2",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit-and-terms",
+        "alt": "A car key, stacked coins, abstract agreement cards and a handshake surround a small car silhouette.",
+        "caption": "A conceptual illustration of rental deposits and agreements."
+      }
+    ]
+  }
+}

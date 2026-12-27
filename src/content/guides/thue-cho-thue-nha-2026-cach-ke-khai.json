@@ -1,0 +1,469 @@
+{
+  "slug": "thue-cho-thue-nha-2026-cach-ke-khai",
+  "title": "Thuế cho thuê nhà ở Việt Nam 2026: mức thuế và hạn nộp",
+  "description": "Năm 2026, chủ nhà cho thuê khi nào phải nộp thuế, nộp bao nhiêu kèm ví dụ, kê khai mẫu nào chậm nhất 31 tháng 1 và đưa giấy tờ gì khi khách thuê cần hóa đơn.",
+  "h1": "Thuế cho thuê nhà ở Việt Nam năm 2026: khi nào phải nộp, nộp bao nhiêu và kê khai thế nào",
+  "eyebrow": "Thuế cho chủ nhà",
+  "intro": "Năm 2026, cá nhân cho thuê nhà ở Việt Nam nộp 5% thuế GTGT trên toàn bộ tiền thuê và 5% thuế TNCN trên phần vượt ngưỡng năm, còn bằng hoặc dưới ngưỡng thì không phải nộp, theo Nghị định 68/2026 và 141/2026. Chủ nhà dưới ngưỡng vẫn phải khai báo tiền thuê. Hạn tiếp theo là 31 tháng 1 năm 2027, rơi vào Chủ nhật nên theo quy định được chuyển sang thứ Hai, 1 tháng 2. Đây là thông tin chung, không phải tư vấn thuế.",
+  "keyPoints": [
+    "**Ngưỡng là {{vnd:1000000000}} tiền thuê một năm**, cộng gộp tất cả bất động sản của bạn, theo [Cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/huong-dan-trien-khai-nghi-dinh-so-141-2026-nd-cp-ve-chinh-sach-thue-doi-voi-ho-kinh-doanh-doanh-nghiep-119260502203430701.htm), tính đến tháng 5 năm 2026. Ngưỡng này áp dụng từ ngày 1 tháng 1 năm 2026.",
+    "**Vượt ngưỡng, thuế GTGT là 5% trên toàn bộ tiền thuê**, còn thuế thu nhập cá nhân là 5% chỉ trên phần vượt ngưỡng.",
+    "**Vượt ngưỡng một chút cũng tốn kém.** Theo tính toán của chúng tôi, tiền thuê {{vnd:1010000000}} một năm phải nộp {{vnd:51000000}} tiền thuế, trong khi {{vnd:1000000000}} thì không phải nộp gì.",
+    "**Không phải nộp thuế không có nghĩa là không phải nộp tờ khai.** Chủ nhà dưới ngưỡng vẫn phải khai báo tiền thuê trong năm theo Mẫu 01/BĐS.",
+    "**Chủ nhà không bắt buộc xuất hóa đơn điện tử cho tiền thuê** từ ngày 1 tháng 7 năm 2026, bất kể thu nhập bao nhiêu. Khách thuê là công ty sẽ dùng hợp đồng thuê và chứng từ thanh toán để thay thế."
+  ],
+  "sections": [
+    {
+      "id": "do-you-pay-tax-on-rent-in-vietnam",
+      "title": "Cho thuê nhà ở Việt Nam có phải nộp thuế không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn phải nộp nếu là cá nhân cho thuê và tiền thuê trong năm dương lịch trên {{vnd:1000000000}}. Nếu bằng hoặc dưới mức đó, bạn không phải nộp cả thuế giá trị gia tăng (GTGT) lẫn thuế thu nhập cá nhân (TNCN) cho tiền thuê."
+        },
+        {
+          "type": "p",
+          "text": "Thuế cho thuê nhà ở Việt Nam chính là hai loại thuế này, được khai chung trên một tờ khai và do cơ quan thuế quản lý khu vực có bất động sản thu. Hai nghị định đặt ra quy định cho năm 2026:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Nghị định 68/2026/ND-CP**, ngày 5 tháng 3 năm 2026, quy định ai khai, khai ở đâu và khi nào. Xem [bản Công báo chính thức bằng tiếng Việt](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf) hoặc [bản tiếng Anh](https://english.luatvietnam.vn/decreeno68-2026-nd-cpdatedmarch052026ofthegovernmentprovidingtaxpoliciesandtaxadministrationforbusinesshouseholdsandbusinessind-427630-doc1.html).",
+            "**Nghị định 141/2026/ND-CP**, ngày 29 tháng 4 năm 2026, nâng ngưỡng từ {{vnd:500000000}} lên {{vnd:1000000000}}, có hiệu lực từ ngày 1 tháng 1 năm 2026. Xem [trang của Chính phủ về nghị định](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm) hoặc [bản tiếng Anh](https://english.luatvietnam.vn/decree-no-141-2026-nd-cp-dated-april-29-2026-of-the-government-amending-and-supplementing-a-number-of-articles-of-decree-no-68-2026-nd-cp-providing-433387-doc1.html)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Xem kỹ ngày đăng của mọi bài bạn đọc",
+          "text": "Các trang viết trước ngày 29 tháng 4 năm 2026, kể cả trang chính thức, vẫn ghi {{vnd:500000000}}. Các trang cũ hơn ghi {{vnd:100000000}}. Cả hai đều không phải ngưỡng của năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Ngưỡng tính theo từng căn nhà hay theo chủ nhà?"
+        },
+        {
+          "type": "p",
+          "text": "Tính theo chủ nhà. Tiền thuê từ tất cả bất động sản của bạn được cộng gộp từ ngày 1 tháng 1 đến ngày 31 tháng 12, không tính theo thời hạn của từng hợp đồng, theo [báo Pháp luật Việt Nam](https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Người thuê nhà ở Việt Nam có phải nộp thuế không?"
+        },
+        {
+          "type": "p",
+          "text": "Không, đây là thuế của chủ nhà. Khách thuê là cá nhân không thể khai thay bạn. Công ty hoặc tổ chức khác có thể khai và nộp thay bạn, nhưng chỉ khi hợp đồng thuê ghi rõ như vậy."
+        }
+      ]
+    },
+    {
+      "id": "how-much-tax",
+      "title": "Thuế cho thuê nhà ở Việt Nam năm 2026 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khi vượt ngưỡng, bạn nộp 5% thuế GTGT trên toàn bộ tiền thuê cả năm, cộng 5% thuế thu nhập cá nhân trên phần tiền thuê vượt {{vnd:1000000000}}. [Cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm) đăng cả hai công thức, nhưng dùng ngưỡng cũ. [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/huong-dan-ho-kinh-doanh-khai-thue-cho-thue-bat-dong-san-565-110866-article.html) đã đăng công thức thuế thu nhập với ngưỡng mới vào tháng 7 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Ví dụ tính thuế cho tiền thuê trọn một năm dương lịch, do eno.vn tính theo thuế suất năm 2026",
+          "headers": [
+            "Tiền thuê cả năm",
+            "Thuế GTGT (5% toàn bộ tiền thuê)",
+            "Thuế TNCN (5% phần vượt ngưỡng)",
+            "Tổng tiền thuế"
+          ],
+          "rows": [
+            [
+              "{{vnd:240000000}} (một căn giá {{vnd:20000000}} một tháng)",
+              "Không",
+              "Không",
+              "Không, nhưng phải khai báo"
+            ],
+            [
+              "{{vnd:1000000000}}",
+              "Không",
+              "Không",
+              "Không, nhưng phải khai báo"
+            ],
+            [
+              "{{vnd:1010000000}}",
+              "{{vnd:50500000}}",
+              "{{vnd:500000}}",
+              "{{vnd:51000000}}"
+            ],
+            [
+              "{{vnd:1080000000}} (hai căn giá {{vnd:60000000}} và {{vnd:30000000}} một tháng)",
+              "{{vnd:54000000}}",
+              "{{vnd:4000000}}",
+              "{{vnd:58000000}}"
+            ],
+            [
+              "{{vnd:1200000000}} (một căn giá {{vnd:100000000}} một tháng)",
+              "{{vnd:60000000}}",
+              "{{vnd:10000000}}",
+              "{{vnd:70000000}}"
+            ],
+            [
+              "{{vnd:1500000000}}",
+              "{{vnd:75000000}}",
+              "{{vnd:25000000}}",
+              "{{vnd:100000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vừa vượt ngưỡng một chút thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể thu về ít hơn so với khi cho thuê rẻ hơn một chút. Khi đã vượt ngưỡng, thuế GTGT tính trên từng đồng tiền thuê, nên chủ nhà thu khoảng {{vnd:1055000000}} chỉ còn lại dưới {{vnd:1000000000}} một chút sau thuế. Nếu tổng tiền thuê của bạn sẽ rơi vào khoảng hẹp đó, hãy tính trước khi đồng ý tăng giá thuê hoặc ký hợp đồng mới."
+        },
+        {
+          "type": "h3",
+          "text": "Cho thuê một căn hộ có vượt ngưỡng không?"
+        },
+        {
+          "type": "p",
+          "text": "Thường là không. Ngưỡng này tương đương khoảng {{vnd:83300000}} một tháng trong 12 tháng. Ngày 26 tháng 12 năm 2026, [Chỉ số giá thuê của eno.vn](/hcmc-rent-index) ghi nhận giá thuê chào trung vị của căn hộ từ ba phòng ngủ trở lên là {{vnd:64500000}} một tháng ở Quận 1 và {{vnd:56700000}} ở Quận 2. Hai căn như vậy cộng lại sẽ vượt ngưỡng."
+        },
+        {
+          "type": "p",
+          "text": "Đó là giá chào thuê, không phải giá đã ký. Để so sánh nhà của bạn với những căn khác đang cho thuê, hãy xem các căn do [Saigon Cribs](/saigoncribs) đăng, đối tác chính thức của eno.vn có nhà cho thuê tại TP. Hồ Chí Minh."
+        }
+      ]
+    },
+    {
+      "id": "who-files-and-when",
+      "title": "Ai khai thuế cho thuê nhà và khai khi nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà khai, một hoặc hai lần mỗi năm, và tiền thuế nếu có phải nộp cùng hạn với tờ khai. Với tiền thuê năm 2026, hạn còn lại là 31 tháng 1 năm 2027."
+        },
+        {
+          "type": "table",
+          "caption": "Hạn khai thuế cho tiền thuê năm 2026 theo Nghị định 68/2026/ND-CP",
+          "headers": [
+            "Người khai",
+            "Hạn",
+            "Mẫu"
+          ],
+          "rows": [
+            [
+              "Chủ nhà, mỗi năm một lần",
+              "31 tháng 1 năm 2027",
+              "01/BĐS"
+            ],
+            [
+              "Chủ nhà, mỗi năm hai lần",
+              "31 tháng 7 năm 2026, sau đó 31 tháng 1 năm 2027",
+              "01/BĐS"
+            ],
+            [
+              "Tổ chức thuê nhà của bạn, nếu hợp đồng ghi tổ chức khai",
+              "Theo các kỳ thanh toán tiền thuê trong hợp đồng",
+              "01/TCKT kèm bảng kê 02/BK-KTBĐS"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ngày 31 tháng 1 năm 2027 là Chủ nhật. Theo khoản 7 Điều 3 Nghị định 252/2026/ND-CP, hạn thuế rơi vào ngày nghỉ được chuyển sang ngày làm việc tiếp theo, theo [Tạp chí Luật sư Việt Nam](https://lsvn.vn/xac-dinh-ngay-het-thoi-han-nop-ho-so-khai-thue-va-thoi-han-nop-thue-a177576.html), tính đến tháng 11 năm 2026. Như vậy hạn là thứ Hai, 1 tháng 2 năm 2027. Khai sớm hơn thì bạn còn thời gian xử lý lỗi đăng nhập hoặc tờ khai bị trả lại."
+        },
+        {
+          "type": "h3",
+          "text": "Không phải nộp thuế thì có cần khai không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Chủ nhà có tiền thuê bằng hoặc dưới ngưỡng vẫn phải thông báo cho cơ quan thuế tiền thuê trong năm, cùng tài khoản ngân hàng hoặc ví điện tử nhận tiền, theo [báo Nhân Dân](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html), tính đến tháng 6 năm 2026. Việc thông báo tài khoản chỉ cần làm một lần, nếu cơ quan thuế chưa có thông tin này."
+        }
+      ]
+    },
+    {
+      "id": "how-to-declare",
+      "title": "Kê khai thuế cho thuê nhà ở Việt Nam như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn nộp Mẫu 01/BĐS bằng hình thức điện tử, qua ứng dụng eTax Mobile hoặc dịch vụ trực tuyến của cơ quan thuế tại dichvucong.gdt.gov.vn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Cộng tiền thuê cả năm",
+              "text": "Cộng tiền thuê của mọi căn bạn cho thuê từ ngày 1 tháng 1 đến ngày 31 tháng 12 năm 2026. Giữ lại hợp đồng thuê và sao kê ngân hàng để chứng minh con số này."
+            },
+            {
+              "title": "Chọn cơ quan thuế",
+              "text": "Nộp cho cơ quan thuế quản lý khu vực có căn nhà. Nếu cho thuê nhà ở nhiều nơi, bạn nộp một tờ khai chung tại một trong các cơ quan đó, nhưng phải ghi và nộp thuế riêng cho từng địa điểm."
+            },
+            {
+              "title": "Điền Mẫu 01/BĐS",
+              "text": "Đánh dấu vào ô phù hợp: thông báo tiền thuê từ {{vnd:1000000000}} trở xuống, hoặc khai thuế cho tiền thuê trên mức đó. Điền mã số thuế, tài khoản nhận tiền thuê và tổng số tiền."
+            },
+            {
+              "title": "Đính kèm bảng kê bất động sản",
+              "text": "Nếu cho thuê từ hai căn trở lên, hãy nộp thêm bảng kê 01/BK-BĐS, trong đó liệt kê từng căn."
+            },
+            {
+              "title": "Gửi tờ khai và nộp thuế",
+              "text": "Gửi tờ khai và nộp tiền thuế nếu có, chậm nhất vào hạn khai. Lưu lại xác nhận."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Người cao tuổi, người khuyết tật, người hưởng trợ giúp xã hội và người ở địa bàn đặc biệt khó khăn có thể nộp bản giấy nếu không khai trực tuyến được. Họ có thể nộp trực tiếp hoặc qua bưu điện tại trung tâm phục vụ hành chính công cấp xã."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Hai mẫu tờ khai hay bị nhầm",
+          "text": "Một số bài viết hướng dẫn chủ nhà dưới ngưỡng dùng Mẫu 01/TKN-CNKD, tức thông báo hằng năm dành cho hộ kinh doanh, vốn cũng có phần cho thuê nhà. [Thông tư hợp nhất ngày 5 tháng 8 năm 2026 của Bộ Tài chính](https://luatvietnam.vn/thue/van-ban-hop-nhat-24-2026-vbhn-tt-btc-2026-ve-ho-so-thu-tuc-quan-ly-thue-cho-ho-kinh-doanh-443065-d5.html) nêu Mẫu 01/BĐS cho cá nhân cho thuê bất động sản tự khai thuế, và mẫu này có ô riêng cho tiền thuê dưới ngưỡng. Nếu bạn còn kinh doanh ngành khác, hãy hỏi cơ quan thuế cần nộp mẫu nào."
+        }
+      ]
+    },
+    {
+      "id": "foreign-tenant-invoice",
+      "title": "Khách thuê nước ngoài cần hóa đơn tiền thuê thì sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn không bắt buộc phải xuất hóa đơn. Từ ngày 1 tháng 7 năm 2026, cá nhân có thu nhập từ cho thuê bất động sản thuộc danh sách không bắt buộc dùng hóa đơn điện tử, theo Điều 7 [Nghị định 254/2026/ND-CP](https://english.luatvietnam.vn/decree-no-254-2026-nd-cp-dated-june-30-2026-of-the-government-detailing-a-number-of-articles-of-and-providing-measures-for-organization-and-guidanc-439381-doc1.html). Quốc tịch của khách thuê không làm thay đổi thuế suất hay ngưỡng của bạn."
+        },
+        {
+          "type": "p",
+          "text": "Câu hỏi này thường nảy sinh vì công ty của khách thuê trả hoặc hoàn lại tiền thuê. Cần giấy tờ gì còn tùy vào người ký hợp đồng:"
+        },
+        {
+          "type": "table",
+          "caption": "Cần đưa gì cho khách thuê khi họ hỏi hóa đơn",
+          "headers": [
+            "Khách thuê",
+            "Giấy tờ cần đưa",
+            "Điều cần thỏa thuận trong hợp đồng"
+          ],
+          "rows": [
+            [
+              "Cá nhân tự trả tiền thuê",
+              "Hợp đồng thuê đã ký và chứng từ của từng lần thanh toán",
+              "Không cần thêm gì. Bạn tự khai thuế"
+            ],
+            [
+              "Cá nhân được công ty hoàn lại tiền thuê",
+              "Giấy tờ như trên. Khách thuê nên hỏi công ty chấp nhận giấy tờ nào",
+              "Ai chịu chi phí nếu bạn đồng ý đăng ký hóa đơn điện tử"
+            ],
+            [
+              "Công ty đứng tên thuê",
+              "Hợp đồng thuê và chứng từ thanh toán tiền thuê",
+              "Công ty có khai và nộp thuế thay bạn không, và giá thuê đã gồm thuế chưa"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Công ty có thể tính tiền thuê trả cho cá nhân vào chi phí khi có hợp đồng thuê và chứng từ thanh toán, không cần hóa đơn, theo [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/doanh-nghiep-thue-nha-cua-ca-nhan-khong-co-hoa-don-co-duoc-tinh-chi-phi-duoc-tru-565-112617-article.html), dẫn Thông tư 20/2026/TT-BTC. Các khoản thanh toán từ {{vnd:5000000}} trở lên không được trả bằng tiền mặt. Cục Thuế đã xác nhận việc không cần hóa đơn tại Công văn 4782/CT-CS ngày 13 tháng 7 năm 2026, theo [FACO Vietnam](https://facovietnam.com/cong-van-4782-ct-cs-huong-dan-chi-phi-duoc-tru-doanh-nghiep-thue-tai-san-ca-nhan/)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Vì sao kế toán có thể vẫn đòi hóa đơn",
+          "text": "Các hướng dẫn đăng trước tháng 7 năm 2026 nói rằng chủ nhà thu trên {{vnd:1000000000}} một năm phải xuất hóa đơn điện tử. Nếu công ty dựa vào đó để yêu cầu hóa đơn, hãy chỉ cho họ Điều 7 Nghị định 254/2026/ND-CP và Công văn 4782/CT-CS."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu muốn, bạn có thể xuất hóa đơn điện tử không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu bạn tự nguyện. Người không bắt buộc dùng hóa đơn điện tử vẫn có thể đăng ký sử dụng, theo [Công văn 4831/CT-CS](https://luatvietnam.vn/thue/cong-van-4831-ct-cs-2026-cua-cuc-thue-ve-noi-dung-moi-tai-nghi-dinh-254-2026-nd-cp-va-thong-tu-91-2026-tt-btc-440460-d6.html) của Cục Thuế ngày 15 tháng 7 năm 2026. Hãy hỏi cơ quan thuế về thủ tục đăng ký trước khi hứa xuất hóa đơn trong hợp đồng."
+        },
+        {
+          "type": "h3",
+          "text": "Hợp đồng cần ghi gì nếu công ty nộp thuế thay bạn?"
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng phải ghi rõ công ty khai và nộp thuế thay bạn, đồng thời nêu bao nhiêu trong mức {{vnd:1000000000}} không chịu thuế của bạn được áp dụng cho hợp đồng đó. Đây là một mức chung cho cả năm, nên đừng áp dụng trọn mức này cho cả hai khách thuê. Cũng cần ghi rõ giá thuê là trước hay sau thuế."
+        },
+        {
+          "type": "p",
+          "text": "Về hợp đồng thuê, tiền đặt cọc và khai báo tạm trú cho khách nước ngoài, hãy xem hướng dẫn [cho người nước ngoài thuê căn hộ](/huong-dan/cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm) của chúng tôi."
+        }
+      ]
+    },
+    {
+      "id": "foreign-owners",
+      "title": "Người nước ngoài cho thuê nhà ở Việt Nam theo quy định nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà nước ngoài theo cùng quy định thuế cho thuê nhà như chủ nhà Việt Nam, dù luật thuế có coi họ là người ở Việt Nam lâu dài hay không, theo [Vietnam Briefing](https://www.vietnam-briefing.com/news/vietnam-rental-property-tax-foreign-owners.html/), tính đến tháng 9 năm 2026. Trang này cho biết thuế suất cố định 20% dành cho người không thuộc diện ở lâu dài áp dụng cho thu nhập từ tiền lương và dịch vụ, không áp dụng cho tiền thuê nhà."
+        },
+        {
+          "type": "p",
+          "text": "Có một điểm cần kiểm tra. Điều khoản về thuế thu nhập trong Nghị định 68/2026/ND-CP viết cho cá nhân thuộc diện ở Việt Nam lâu dài theo luật thuế và không nhắc đến chủ nhà ngoài diện này. Nếu bạn ở Việt Nam dưới 183 ngày một năm, hãy đề nghị cơ quan thuế nơi có căn nhà xác nhận trường hợp của bạn bằng văn bản."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn sống ở nước ngoài, một người ở Việt Nam có thể thay mặt bạn theo giấy ủy quyền. Hướng dẫn [quản lý căn hộ khi ở nước ngoài](/huong-dan/quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai) của chúng tôi nói về các việc thực tế cần làm."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Cho thuê ngắn ngày.** Công thức tính thuế cho thuê nhà không áp dụng cho kinh doanh chỗ ở như cho thuê theo đêm. Hãy hỏi cơ quan thuế xếp hoạt động của bạn vào loại nào.",
+            "**Nhà do công ty sở hữu.** Công ty theo quy định về thuế thu nhập doanh nghiệp, nên hãy hỏi kế toán của công ty.",
+            "**Tiền phạt khi khai trễ.** Chúng tôi chưa thể xác nhận mức phạt hiện hành đối với chủ nhà từ một trang chính thức được cập nhật. Cơ quan thuế có thể cho bạn biết.",
+            "**Trường hợp riêng của bạn.** Đây là thông tin chung, không phải tư vấn thuế. Cơ quan thuế nơi có bất động sản hoặc chuyên gia tư vấn thuế có giấy phép mới là nơi đưa ra câu trả lời cuối cùng."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Sở hữu nhà đất ở Việt Nam có phải nộp thuế không?",
+      "a": "Có, có một loại thuế riêng nộp hằng năm là thuế sử dụng đất phi nông nghiệp, và chủ căn hộ chung cư cũng phải nộp. Thuế này không thuộc thuế cho thuê nhà. Sau năm đầu tiên, hạn nộp là 31 tháng 10 mỗi năm; năm 2026 hạn chuyển sang 2 tháng 11 vì 31 tháng 10 là thứ Bảy, theo cơ quan thuế Hà Nội được VOV dẫn lại. Ứng dụng eTax Mobile hiển thị số tiền bạn phải nộp."
+    },
+    {
+      "q": "Đầu năm 2026 tôi đã nộp thuế cho thuê nhà theo ngưỡng cũ. Tôi có được hoàn lại không?",
+      "a": "Có thể được. Nghị định 141/2026 quy định cá nhân có doanh thu năm bằng hoặc dưới ngưỡng mới và đã nộp thuế GTGT, thuế thu nhập cá nhân cho năm 2026 thì khoản đã nộp được xử lý theo Điều 12 Nghị định 68/2026. Điều này cho phép hoàn lại tiền thuế nộp thừa hoặc bù trừ vào khoản thuế khác. Hãy nộp đề nghị tại cơ quan thuế nơi bạn đã nộp tờ khai."
+    },
+    {
+      "q": "Chủ nhà có phải quyết toán thuế thu nhập cá nhân cuối năm cho tiền thuê nhà không?",
+      "a": "Không. Cho thuê nhà không phải quyết toán thuế thu nhập cá nhân cuối năm, theo báo Pháp luật Việt Nam tháng 12 năm 2026. Bạn vẫn phải nộp tờ khai thuế cho thuê nhà hoặc thông báo doanh thu chậm nhất ngày 31 tháng 1. Tiền lương và thu nhập khác theo quy định riêng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Decree 68/2026/ND-CP, Official Gazette No. 152 of 19 March 2026 (Vietnamese)",
+      "publisher": "Government of Vietnam, Official Gazette",
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf"
+    },
+    {
+      "title": "Full text of Decree 141/2026/ND-CP raising the revenue threshold (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm"
+    },
+    {
+      "title": "Guidance on implementing Decree 141/2026/ND-CP (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-trien-khai-nghi-dinh-so-141-2026-nd-cp-ve-chinh-sach-thue-doi-voi-ho-kinh-doanh-doanh-nghiep-119260502203430701.htm"
+    },
+    {
+      "title": "New tax policy for households and individuals letting real estate (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm"
+    },
+    {
+      "title": "Declaring and paying VAT and personal income tax for individuals letting real estate (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/khai-thue-nop-thue-gia-tri-gia-tang-thue-thu-nhap-ca-nhan-voi-ca-nhan-cho-thue-bat-dong-san-119260316111037642.htm"
+    },
+    {
+      "title": "Decree 68/2026/ND-CP (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decreeno68-2026-nd-cpdatedmarch052026ofthegovernmentprovidingtaxpoliciesandtaxadministrationforbusinesshouseholdsandbusinessind-427630-doc1.html"
+    },
+    {
+      "title": "Decree 141/2026/ND-CP (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decree-no-141-2026-nd-cp-dated-april-29-2026-of-the-government-amending-and-supplementing-a-number-of-articles-of-decree-no-68-2026-nd-cp-providing-433387-doc1.html"
+    },
+    {
+      "title": "Decree 254/2026/ND-CP on e-invoices and e-documents (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decree-no-254-2026-nd-cp-dated-june-30-2026-of-the-government-detailing-a-number-of-articles-of-and-providing-measures-for-organization-and-guidanc-439381-doc1.html"
+    },
+    {
+      "title": "Consolidated text 24/2026/VBHN-TT-BTC on tax dossiers for household and individual businesses (Vietnamese)",
+      "publisher": "Ministry of Finance, via LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/van-ban-hop-nhat-24-2026-vbhn-tt-btc-2026-ve-ho-so-thu-tuc-quan-ly-thue-cho-ho-kinh-doanh-443065-d5.html"
+    },
+    {
+      "title": "Official Letter 4831/CT-CS on Decree 254/2026/ND-CP (Vietnamese)",
+      "publisher": "Tax Department, via LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/cong-van-4831-ct-cs-2026-cua-cuc-thue-ve-noi-dung-moi-tai-nghi-dinh-254-2026-nd-cp-va-thong-tu-91-2026-tt-btc-440460-d6.html"
+    },
+    {
+      "title": "How to declare tax on letting real estate (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thue-phi-le-phi/huong-dan-ho-kinh-doanh-khai-thue-cho-thue-bat-dong-san-565-110866-article.html"
+    },
+    {
+      "title": "Can a company deduct rent paid to an individual without an invoice? (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thue-phi-le-phi/doanh-nghiep-thue-nha-cua-ca-nhan-khong-co-hoa-don-co-duoc-tinh-chi-phi-duoc-tru-565-112617-article.html"
+    },
+    {
+      "title": "Official Letter 4782/CT-CS on expenses when renting from individuals (Vietnamese)",
+      "publisher": "FACO Vietnam",
+      "url": "https://facovietnam.com/cong-van-4782-ct-cs-huong-dan-chi-phi-duoc-tru-doanh-nghiep-thue-tai-san-ca-nhan/"
+    },
+    {
+      "title": "Rental revenue under the threshold must still be declared (Vietnamese)",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html"
+    },
+    {
+      "title": "Letting real estate under the threshold: notify before 31 January 2027 (Vietnamese)",
+      "publisher": "Pháp luật Việt Nam",
+      "url": "https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html"
+    },
+    {
+      "title": "When tax filing and payment deadlines end (Vietnamese)",
+      "publisher": "Vietnam Lawyers Journal",
+      "url": "https://lsvn.vn/xac-dinh-ngay-het-thoi-han-nop-ho-so-khai-thue-va-thoi-han-nop-thue-a177576.html"
+    },
+    {
+      "title": "Vietnam rental property tax for foreign owners",
+      "publisher": "Vietnam Briefing",
+      "url": "https://www.vietnam-briefing.com/news/vietnam-rental-property-tax-foreign-owners.html/"
+    },
+    {
+      "title": "Apartment owners and the non-agricultural land use tax deadline (Vietnamese)",
+      "publisher": "VOV",
+      "url": "https://vov.vn/kinh-te/chu-can-ho-chung-cu-can-nop-thue-su-dung-dat-phi-nong-nghiep-truoc-ngay-211-post1341578.vov"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index, 26 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    }
+  ],
+  "related": [
+    "personal-income-tax-for-teachers-in-vietnam",
+    "banking-and-sending-money-home-from-vietnam"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "64e16f43ca27f76767e2cb6a475ac2d9d7908ccf93270768df54f80edd48345c",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ngôi nhà Việt Nam cách điệu bên cạnh chiếc chìa khóa lớn, những đồng xu, giấy trắng và tờ lịch, tông xanh lá dịu và màu kem.",
+      "caption": "Thuế thu nhập từ cho thuê nhà tại Việt Nam: thuế suất, kê khai và thời hạn."
+    },
+    "figures": [
+      {
+        "id": "424bdceaaabe9d2389c9475cee18571e607a7592605677c8938659c9b8429769",
+        "w": 1448,
+        "h": 1086,
+        "after": "who-files-and-when",
+        "alt": "Mũi tên nối hai ô lịch được đánh dấu, bên cạnh là ngôi nhà nhỏ, chiếc chìa khóa, giấy trắng và bìa hồ sơ màu xanh lá.",
+        "caption": "Hạn nộp hồ sơ khai thuế tiếp theo được dời từ Chủ nhật sang thứ Hai, ngày 1 tháng 2 năm 2027."
+      }
+    ]
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "slug": "phi-cong-chung-chung-thuc-giay-to-ban-dich",
+  "title": "Công chứng giấy tờ tại Việt Nam: mức phí chính thức (2026)",
+  "description": "Mức phí chính thức khi chứng thực bản sao, chữ ký, bản dịch tại Việt Nam theo thông tư Bộ Tài chính đang có hiệu lực, kèm nơi làm và giấy tờ cần mang.",
+  "h1": "Công chứng và chứng thực bản dịch tại Việt Nam: mức phí chính thức theo trang và theo chữ ký",
+  "eyebrow": "Giấy tờ và lệ phí",
+  "intro": "Để công chứng giấy tờ tại Việt Nam, hãy mang bản gốc và hộ chiếu đến Ủy ban nhân dân (UBND) phường hoặc văn phòng công chứng. Phí bản sao và chữ ký áp dụng thống nhất toàn quốc theo Thông tư 226/2016/TT-BTC của Bộ Tài chính, có hiệu lực từ ngày 1 tháng 1 năm 2017. Bản sao tính theo trang, chữ ký tính theo văn bản. Chứng thực bản dịch nay là chứng thực chữ ký người dịch, nên phí nhà nước tính theo văn bản, còn tiền dịch trả riêng cho người dịch.",
+  "keyPoints": [
+    "**Chứng thực bản sao:** {{vnd:2000}} một trang cho trang 1 và 2, {{vnd:1000}} một trang từ trang 3, tối đa {{vnd:200000}} một bản, theo [Thông tư 226/2016/TT-BTC](https://luatvietnam.vn/thue/thong-tu-226-2016-tt-btc-bo-tai-chinh-110796-d1.html), tra cứu ngày 26 tháng 12 năm 2026.",
+    "**Chứng thực chữ ký:** {{vnd:10000}} một văn bản, dù có bao nhiêu người ký, theo cùng thông tư.",
+    "**Chứng thực bản dịch:** công chứng viên đã ngừng công chứng bản dịch từ ngày 1 tháng 7 năm 2025. Nay họ [chứng thực chữ ký người dịch](https://lsvn.vn/se-khong-con-can-thuc-hien-cong-chung-ban-dich-tu-01-7-a159826.html), nên các mức phí nhà nước tính theo trang cho bản dịch đã lỗi thời.",
+    "**Nơi làm:** UBND phường và văn phòng công chứng đều có thể chứng thực bản sao, chữ ký và chữ ký người dịch, bất kể bạn sống ở đâu, theo [nghị định hợp nhất về chứng thực](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html).",
+    "**Điểm cần lưu ý:** giấy tờ nước ngoài chưa có apostille hoặc chưa hợp pháp hóa lãnh sự có thể bị từ chối, trừ khi được miễn theo điều ước quốc tế hoặc nguyên tắc có đi có lại."
+  ],
+  "sections": [
+    {
+      "id": "official-fees-table",
+      "title": "Mức phí chính thức khi công chứng giấy tờ tại Việt Nam là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chứng thực bản sao có giá {{vnd:2000}} một trang ở những trang đầu, còn chứng thực chữ ký là {{vnd:10000}} một văn bản. Cả hai mức đều theo [Thông tư 226/2016/TT-BTC](https://luatvietnam.vn/thue/thong-tu-226-2016-tt-btc-bo-tai-chinh-110796-d1.html), do Bộ Tài chính ban hành ngày 11 tháng 11 năm 2016 và [có hiệu lực từ ngày 1 tháng 1 năm 2017](https://vanban.chinhphu.vn/?docid=188026&pageid=27160). [Thông tư 257/2016/TT-BTC](https://hethongphapluat.com/thong-tu-257-2016-tt-btc-quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-phi-tham-dinh-tieu-chuan-dieu-kien-hanh-nghe-cong-chung-phi-tham-dinh-dieu-kien-hoat-dong-van-phong-cong-chung-le-phi.html), có hiệu lực cùng ngày, áp dụng cho công chứng viên và lặp lại các mức phí bản sao và chữ ký này."
+        },
+        {
+          "type": "table",
+          "caption": "Phí nhà nước cho việc chứng thực và các việc công chứng thường gặp, theo Thông tư 226/2016/TT-BTC và 257/2016/TT-BTC của Bộ Tài chính, đều có hiệu lực từ ngày 1 tháng 1 năm 2017. Kiểm tra ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Việc cần làm",
+            "Phí chính thức",
+            "Tính theo",
+            "Căn cứ"
+          ],
+          "rows": [
+            [
+              "Chứng thực bản sao từ bản gốc",
+              "{{vnd:2000}} cho mỗi trang 1 và 2, sau đó {{vnd:1000}} một trang, tối đa {{vnd:200000}} một bản",
+              "Trang của bản gốc, cho mỗi bản sao",
+              "Thông tư 226 và 257"
+            ],
+            [
+              "Chứng thực chữ ký",
+              "{{vnd:10000}}",
+              "Văn bản, có một hoặc nhiều chữ ký",
+              "Thông tư 226 và 257"
+            ],
+            [
+              "Chứng thực bản dịch (chữ ký người dịch)",
+              "{{vnd:10000}}",
+              "Văn bản, không tính theo trang",
+              "[Phí chứng thực chữ ký trong Thông tư 226](https://dichvucong.hungyen.gov.vn/hanoitrangchu/tra-cuu/chi-tiet-thu-tuc?ma-thu-tuc=36495)"
+            ],
+            [
+              "Hợp đồng, giao dịch do UBND chứng thực",
+              "{{vnd:50000}}",
+              "Hợp đồng hoặc giao dịch",
+              "Thông tư 226"
+            ],
+            [
+              "Công chứng giấy ủy quyền (văn bản đơn phương)",
+              "{{vnd:20000}}",
+              "Trường hợp",
+              "Thông tư 257"
+            ],
+            [
+              "Công chứng hợp đồng ủy quyền",
+              "{{vnd:50000}}",
+              "Trường hợp",
+              "[Thông tư 257](https://congchungnguyenhue.com/tin-tuc/quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-189-1154.html)"
+            ],
+            [
+              "Bản sao của văn bản mà công chứng viên đã công chứng",
+              "{{vnd:5000}} cho mỗi trang 1 và 2, sau đó {{vnd:3000}} một trang, tối đa {{vnd:100000}} một bản",
+              "Trang, cho mỗi bản sao",
+              "Thông tư 257"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Giấy tờ 10 trang tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Một bản sao chứng thực từ bản gốc 10 trang có giá {{vnd:12000}}: hai trang giá {{vnd:2000}} và tám trang giá {{vnd:1000}}. Ba bản có giá {{vnd:36000}}, vì mỗi bản được tính lại từ đầu."
+        },
+        {
+          "type": "h3",
+          "text": "Thông tư từ năm 2016 có còn hiệu lực không?"
+        },
+        {
+          "type": "p",
+          "text": "Tính đến ngày 26 tháng 12 năm 2026, chúng tôi không tìm thấy văn bản thay thế. Tháng 12 năm 2025, Bộ trưởng Bộ Tài chính [nêu cả hai thông tư là quy định hiện hành](https://tuoitre.vn/bo-truong-bo-tai-chinh-phan-hoi-de-xuat-mien-le-phi-chung-thuc-ban-sao-cho-nguoi-dan-20251217082458069.htm). Tháng 1 năm 2026, Hà Nội [công bố mức phí bản sao và chữ ký giống như vậy](https://dantri.com.vn/noi-vu/quy-dinh-moi-ve-muc-phi-va-thoi-han-chung-thuc-giay-to-tai-cap-xa-tu-2026-20260128222541284.htm)."
+        },
+        {
+          "type": "p",
+          "text": "Hai thông tư về phí ban hành sau đó không nhắc đến thông tư nào trong hai thông tư này, theo nội dung chính phủ đã đăng: [149/2026/TT-BTC](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-149-2026-tt-btc-sua-doi-bo-sung-mot-so-dieu-cua-cac-thong-tu-quy-dinh-ve-phi-le-phi-119261012162155495.htm), có hiệu lực từ ngày 23 tháng 11 năm 2026, và [177/2026/TT-BTC](https://xaydungchinhsach.chinhphu.vn/thong-tu-so-177-2026-tt-btc-sua-doi-bo-sung-bai-bo-mot-loat-quy-dinh-ve-phi-le-phi-tu-01-02-2027-119261215113605588.htm), có hiệu lực từ ngày 1 tháng 2 năm 2027."
+        }
+      ]
+    },
+    {
+      "id": "certified-translation-cost",
+      "title": "Chứng thực bản dịch tại Việt Nam tốn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn trả hai khoản: phí nhà nước {{vnd:10000}} một văn bản để chứng thực chữ ký người dịch, và tiền dịch do người dịch tự định giá, thường là phần lớn hơn. Cán bộ chứng thực xác nhận ai là người ký. [Người dịch chịu trách nhiệm về tính chính xác](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html)."
+        },
+        {
+          "type": "p",
+          "text": "Thông tư 257 vẫn ghi mức {{vnd:10000}} một trang cho việc công chứng bản dịch. Việc này không còn thuộc phần việc của công chứng viên từ khi [Luật Công chứng 2024](https://lsvn.vn/se-khong-con-can-thuc-hien-cong-chung-ban-dich-tu-01-7-a159826.html) có hiệu lực ngày 1 tháng 7 năm 2025. Nếu được báo phí nhà nước theo trang, hãy hỏi mức đó căn cứ vào quy định nào."
+        },
+        {
+          "type": "h3",
+          "text": "Văn phòng công chứng được thu bao nhiêu tiền dịch?"
+        },
+        {
+          "type": "p",
+          "text": "Mỗi tỉnh, thành [quy định mức giá tối đa](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-109-vbhn-vpqh-2026-luat-cong-chung-436049-d5.html) cho các dịch vụ thêm tại văn phòng công chứng, và mỗi văn phòng phải niêm yết giá. Mức trần của TP. Hồ Chí Minh nằm trong [Quyết định 652/QĐ-UBND ngày 18 tháng 2 năm 2025](https://caselaw.vn/van-ban-phap-luat/583814-quyet-dinh-so-652-qd-ubnd-ngay-18-02-2025-ve-muc-gia-toi-da-doi-voi-dich-vu-theo-yeu-cau-lien-quan-den-cong-viec-cong-chung-ap-dung-tai-cac-to-chuc-hanh-nghe-cong-chung-tren-dia-ban-thanh-pho-ho-chi-minh). Chúng tôi chưa xác nhận được mức này đã được cập nhật từ đó đến nay hay chưa, nên hãy xem bảng giá treo tại văn phòng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá dịch vụ tối đa tại các văn phòng công chứng ở TP. Hồ Chí Minh, theo Quyết định 652/QĐ-UBND ngày 18 tháng 2 năm 2025. Đây là mức trần, tách biệt với phí nhà nước ở trên.",
+          "headers": [
+            "Dịch vụ",
+            "Giá tối đa"
+          ],
+          "rows": [
+            [
+              "Dịch, trang đầu tiên",
+              "{{vnd:200000}}"
+            ],
+            [
+              "Dịch, các trang sau: tiếng Anh, Trung, Hàn, Đức, Pháp, Nga, Nhật",
+              "{{vnd:200000}} một trang"
+            ],
+            [
+              "Dịch, các trang sau: ngôn ngữ khác",
+              "{{vnd:300000}} một trang"
+            ],
+            [
+              "Bản dịch thứ hai",
+              "{{vnd:30000}} một trang"
+            ],
+            [
+              "Phiên dịch, tiếng Anh hoặc tiếng Trung",
+              "{{vnd:500000}} một giờ, tối đa {{vnd:2600000}} một việc"
+            ],
+            [
+              "Soạn thảo văn bản ủy quyền",
+              "{{vnd:350000}} một trường hợp"
+            ],
+            [
+              "Photocopy",
+              "{{vnd:2000}} một tờ A4"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo mức trần đó, bản dịch tiếng Anh năm trang tốn tối đa {{vnd:1000000}}, cộng {{vnd:10000}} để chứng thực chữ ký. Để tìm nơi cung cấp, bạn có thể xem [dịch vụ trên eno.vn](/c/services), là các tin đăng của chính chúng tôi. Trước khi trả tiền cho bất kỳ ai, hãy hỏi nơi nào sẽ chứng thực chữ ký người dịch và giá đã gồm khoản phí đó chưa."
+        }
+      ]
+    },
+    {
+      "id": "ward-or-notary-office",
+      "title": "Có thể công chứng giấy tờ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với bản sao, chữ ký hoặc bản dịch, bạn có thể đến bất kỳ UBND phường hay văn phòng công chứng nào. [Nghị định hợp nhất về chứng thực](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html) trao thẩm quyền cho cả hai và nêu rõ việc chứng thực bản sao, chữ ký không phụ thuộc vào nơi bạn sống."
+        },
+        {
+          "type": "p",
+          "text": "Hai dịch vụ này hay bị nhầm lẫn. Chứng thực là xác nhận bản sao đúng với bản gốc hoặc xác nhận một người đã ký. Công chứng là việc công chứng viên thực hiện đối với một giao dịch, chẳng hạn hợp đồng hoặc văn bản ủy quyền."
+        },
+        {
+          "type": "table",
+          "caption": "UBND phường hay văn phòng công chứng, theo nghị định hợp nhất về chứng thực, Luật Công chứng và đợt chuyển giao tháng 4 năm 2026 của TP. Hồ Chí Minh.",
+          "headers": [
+            "Việc cần làm",
+            "UBND phường",
+            "Văn phòng công chứng"
+          ],
+          "rows": [
+            [
+              "Chứng thực bản sao",
+              "Có",
+              "Có"
+            ],
+            [
+              "Chứng thực chữ ký",
+              "Có",
+              "Có"
+            ],
+            [
+              "Chữ ký người dịch",
+              "Có",
+              "Có"
+            ],
+            [
+              "Hợp đồng về đất, nhà ở hoặc động sản",
+              "Có, trừ 112 phường, xã ở TP. Hồ Chí Minh đã chuyển giao việc này",
+              "Có"
+            ],
+            [
+              "Khoản thu thêm nên hỏi trước",
+              "In, photocopy hoặc đánh máy, không quá mức trần của tỉnh, thành",
+              "Soạn thảo, dịch, sao chụp hoặc làm việc ngoài trụ sở, không quá mức trần của tỉnh, thành"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Hợp đồng tại TP. Hồ Chí Minh",
+          "text": "Từ ngày 27 tháng 4 năm 2026, [112 phường, xã của thành phố](https://tuoitre.vn/plo/tphcm-cong-bo-danh-sach-112-xa-phuong-chuyen-chung-thuc-sang-cong-chung-post904383.html) không còn chứng thực giao dịch; việc này chuyển sang văn phòng công chứng. [Các việc được chuyển giao](https://tuoitre.vn/plo/tu-27-4-nhieu-giao-dich-tai-tphcm-khong-con-do-ubnd-cap-xa-chung-thuc-post904373.html) không gồm bản sao, chữ ký hay chữ ký người dịch."
+        }
+      ]
+    },
+    {
+      "id": "what-to-bring",
+      "title": "Cách công chứng giấy tờ tại Việt Nam và những gì cần mang theo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy mang bản gốc, hộ chiếu và văn bản chưa ký. [Nghị định](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html) quy định trả kết quả trong ngày với yêu cầu tiếp nhận trước hoặc đúng 15:00, và vào ngày làm việc tiếp theo nếu nộp sau giờ đó. Yêu cầu có số lượng lớn hoặc phức tạp có thể mất thêm tối đa 2 ngày làm việc."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra bản gốc",
+              "text": "Bản gốc bị tẩy xóa, sửa chữa, hư hỏng đến mức không đọc được hoặc có dấu không được sao chụp sẽ bị từ chối."
+            },
+            {
+              "title": "Khi chứng thực bản sao",
+              "text": "Mang bản gốc và bản sao. Nếu bạn chỉ mang bản gốc, cơ quan sẽ sao chụp giúp khi có máy và có thể thu tiền."
+            },
+            {
+              "title": "Khi chứng thực chữ ký",
+              "text": "Mang hộ chiếu hoặc căn cước còn hiệu lực và văn bản cần ký. **Đừng ký trước:** bạn phải ký trước mặt cán bộ chứng thực."
+            },
+            {
+              "title": "Khi chứng thực bản dịch",
+              "text": "Bản dịch phải được đính kèm bản gốc. Người dịch đã đăng ký tại nơi đó có chữ ký mẫu lưu sẵn để cán bộ đối chiếu."
+            },
+            {
+              "title": "Trả phí và kiểm tra",
+              "text": "Đếm số trang của bản gốc, so tổng tiền với bảng ở trên và yêu cầu ghi riêng từng dịch vụ thêm."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể tự dịch giấy tờ của mình không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu dùng cho mục đích cá nhân và bạn chứng minh được trình độ ngôn ngữ. Bạn cần giấy tờ tùy thân, bằng cấp về ngôn ngữ đó hoặc bằng đại học được giảng dạy bằng ngôn ngữ đó, và bản dịch đính kèm bản gốc. Bạn ký trước mặt cán bộ chứng thực. Với ngôn ngữ không phổ biến, bản cam kết thông thạo ngôn ngữ có thể thay cho bằng cấp."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể chỉ chứng thực chữ ký trên hợp đồng không?"
+        },
+        {
+          "type": "p",
+          "text": "Thường là không. Nghị định yêu cầu cán bộ từ chối chứng thực chữ ký khi văn bản thực chất là một giao dịch. Văn bản ủy quyền chỉ đủ điều kiện nếu không có thù lao, không kèm nghĩa vụ bồi thường và không chuyển giao tài sản hay quyền sử dụng bất động sản. Nếu không thuộc trường hợp đó, hãy hỏi văn phòng công chứng."
+        },
+        {
+          "type": "p",
+          "text": "Nếu không thạo tiếng Việt, bạn cần có người phiên dịch khi chứng thực giao dịch. Hãy hỏi nơi làm thủ tục xem bạn có phải tự đưa người phiên dịch đến không."
+        }
+      ]
+    },
+    {
+      "id": "foreign-documents",
+      "title": "Làm thế nào để xác thực giấy tờ nước ngoài dùng tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước hết, hãy xin apostille hoặc hợp pháp hóa giấy tờ nước ngoài, sau đó dịch và chứng thực chữ ký người dịch tại Việt Nam. Thiếu bước đầu tiên, nơi tiếp nhận có thể [từ chối cả bản sao lẫn bản dịch](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html), trừ khi giấy tờ được miễn theo điều ước quốc tế hoặc nguyên tắc có đi có lại."
+        },
+        {
+          "type": "p",
+          "text": "Công ước Apostille được áp dụng tại Việt Nam từ ngày 11 tháng 9 năm 2026 theo [Nghị định 293/2026/ND-CP](https://thachkhoi.haiphong.gov.vn/tin-tuc-su-kien/nghi-dinh-so-293-2026-nd-cp-cua-chinh-phu-huong-dan-thuc-thi-cong-uoc-la-hay-ngay-05-10-1961-ve--966800). Apostille hợp lệ của một nước thành viên có quan hệ điều ước với Việt Nam thay thế cho hợp pháp hóa lãnh sự. Giấy tờ từ các nước khác vẫn phải hợp pháp hóa. Với bằng cấp, hãy xem hướng dẫn của chúng tôi về [xác thực bằng cấp để dùng tại Việt Nam](/teach-in-vietnam/getting-your-degree-authenticated-for-vietnam)."
+        },
+        {
+          "type": "h3",
+          "text": "Làm thế nào để hợp pháp hóa giấy tờ Việt Nam dùng ở nước ngoài?"
+        },
+        {
+          "type": "p",
+          "text": "Với nước chấp nhận apostille của Việt Nam, hãy nộp hồ sơ tới Bộ Ngoại giao. Phí là {{vnd:30000}} một apostille, theo [Quyết định 3240/QĐ-BNG ngày 10 tháng 9 năm 2026](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html) của bộ này. Hồ sơ từ một đến bốn giấy tờ bản giấy mất 1 ngày làm việc."
+        },
+        {
+          "type": "p",
+          "text": "Nộp tại 40 Trần Phú, Hà Nội, hoặc tại Sở Ngoại vụ, 6 Alexandre de Rhodes, TP. Hồ Chí Minh. Bạn có thể nộp bản sao chứng thực hoặc bản dịch chứng thực làm giấy tờ đề nghị cấp. Hãy hỏi cơ quan tiếp nhận ở nước ngoài cần dạng nào trước khi trả tiền làm một trong hai."
+        }
+      ]
+    },
+    {
+      "id": "changes-january-2027",
+      "title": "Có gì thay đổi từ ngày 1 tháng 1 năm 2027?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Luật Công chứng sửa đổi có hiệu lực từ ngày 1 tháng 1 năm 2027. Những thay đổi đã công bố đến nay liên quan đến việc giao dịch nào cần công chứng, không phải các mức phí trong bảng ở trên."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sáu loại giao dịch [sẽ không còn phải công chứng](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), theo Hội đồng nhân dân TP. Hồ Chí Minh, còn giao dịch nào phải công chứng sẽ do các luật khác quy định.",
+            "Công chứng viên cần [tra cứu thông tin trong các cơ sở dữ liệu sẵn có](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html) trước khi yêu cầu bạn nộp giấy tờ, theo Sở Tư pháp Quảng Ngãi. Bạn có thể phải trả phí khai thác dữ liệu.",
+            "Các tỉnh, thành có thể chuyển việc chứng thực giao dịch từ UBND sang văn phòng công chứng. Hãy gọi cho phường trước nếu bạn cần chứng thực hợp đồng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Phí công chứng hợp đồng mua bán và các hợp đồng khác tính theo giá trị.** Thông tư 257 có biểu phí riêng, nên hãy đề nghị văn phòng công chứng báo con số bằng văn bản.",
+            "**Giá dịch tối đa ngoài TP. Hồ Chí Minh.** Mỗi tỉnh, thành tự quy định. Hãy đọc bảng giá niêm yết tại văn phòng công chứng.",
+            "**Cơ quan nước ngoài có chấp nhận chứng thực của Việt Nam hay không.** Chỉ nơi yêu cầu giấy tờ mới xác nhận được điều này.",
+            "**Người sử dụng lao động phải nộp những giấy tờ nào.** Xem hướng dẫn của chúng tôi về [giấy phép lao động Việt Nam](/teach-in-vietnam/vietnam-work-permit-for-english-teachers)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Cách dễ nhất để công chứng giấy tờ tại Việt Nam là gì?",
+      "a": "Để chứng thực bản sao, hãy mang bản gốc đến bất kỳ UBND phường hoặc văn phòng công chứng nào trước 15:00; quy định là trả kết quả trong ngày. Bạn không bắt buộc phải đến phường nơi mình sống. Nếu cần cả bản dịch, văn phòng công chứng hoặc phường có sẵn người dịch đã đăng ký có thể giúp bạn bớt một lần đi lại, vì chữ ký mẫu của họ đã được lưu."
+    },
+    {
+      "q": "Bản dịch được công chứng trước tháng 7 năm 2025 có còn giá trị tại Việt Nam không?",
+      "a": "Có, nhưng muốn dùng thì phải làm thêm một bước. Khoản 11 Điều 76 Luật Công chứng 2024 quy định các bản dịch này 'tiếp tục có giá trị sử dụng; trường hợp có nhu cầu sử dụng bản dịch thì thực hiện thủ tục chứng thực chữ ký người dịch'. Nói cách khác: bản dịch vẫn còn giá trị; khi cần dùng thì làm thủ tục chứng thực chữ ký người dịch. Trang pháp luật Thuvienphapluat hiểu quy định này áp dụng cho bất kỳ ai cần dùng bản dịch như vậy, không chỉ người đặt bản dịch mới."
+    },
+    {
+      "q": "Cơ quan tại Việt Nam có được bắt buộc nộp bản sao chứng thực không?",
+      "a": "Không phải lúc nào cũng được. Theo nghị định về chứng thực, khi pháp luật chỉ yêu cầu bản sao, nơi tiếp nhận không được đòi bản sao có chứng thực, nhưng có thể yêu cầu xem bản gốc để đối chiếu. Khi pháp luật yêu cầu bản sao có chứng thực, bạn phải nộp đúng loại đó."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Circular 226/2016/TT-BTC on certification fees (full text)",
+      "publisher": "Ministry of Finance, via LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/thong-tu-226-2016-tt-btc-bo-tai-chinh-110796-d1.html"
+    },
+    {
+      "title": "Circular 226/2016/TT-BTC: official record with issue and effective dates",
+      "publisher": "Government of Vietnam document portal",
+      "url": "https://vanban.chinhphu.vn/?docid=188026&pageid=27160"
+    },
+    {
+      "title": "Circular 257/2016/TT-BTC on notarisation and certification fees (full text)",
+      "publisher": "Ministry of Finance, via Hethongphapluat",
+      "url": "https://hethongphapluat.com/thong-tu-257-2016-tt-btc-quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-phi-tham-dinh-tieu-chuan-dieu-kien-hanh-nghe-cong-chung-phi-tham-dinh-dieu-kien-hoat-dong-van-phong-cong-chung-le-phi.html"
+    },
+    {
+      "title": "Consolidated text 753/VBHN-BTP (2026) on certified copies, signatures and transactions",
+      "publisher": "Ministry of Justice, via LuatVietnam",
+      "url": "https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html"
+    },
+    {
+      "title": "Consolidated text 109/VBHN-VPQH (2026), Law on Notarisation",
+      "publisher": "Office of the National Assembly, via LuatVietnam",
+      "url": "https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-109-vbhn-vpqh-2026-luat-cong-chung-436049-d5.html"
+    },
+    {
+      "title": "Article 76 of the 2024 Law on Notarisation: transitional provisions",
+      "publisher": "National Assembly, via Hethongphapluat",
+      "url": "https://hethongphapluat.com/luat-cong-chung-2024/dieu-76"
+    },
+    {
+      "title": "Circular 149/2026/TT-BTC amending fee circulars (full text)",
+      "publisher": "Government of Vietnam policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-149-2026-tt-btc-sua-doi-bo-sung-mot-so-dieu-cua-cac-thong-tu-quy-dinh-ve-phi-le-phi-119261012162155495.htm"
+    },
+    {
+      "title": "Circular 177/2026/TT-BTC: fee rules amended and repealed from 1 February 2027",
+      "publisher": "Government of Vietnam policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-177-2026-tt-btc-sua-doi-bo-sung-bai-bo-mot-loat-quy-dinh-ve-phi-le-phi-tu-01-02-2027-119261215113605588.htm"
+    },
+    {
+      "title": "Procedure 2.001008: certifying the signature of a translator who is not a registered collaborator",
+      "publisher": "Hung Yen public service portal",
+      "url": "https://dichvucong.hungyen.gov.vn/hanoitrangchu/tra-cuu/chi-tiet-thu-tuc?ma-thu-tuc=36495"
+    },
+    {
+      "title": "Decision 652/QĐ-UBND of 18 February 2025 on maximum prices for notary-related services",
+      "publisher": "Ho Chi Minh City People's Committee, via Caselaw Vietnam",
+      "url": "https://caselaw.vn/van-ban-phap-luat/583814-quyet-dinh-so-652-qd-ubnd-ngay-18-02-2025-ve-muc-gia-toi-da-doi-voi-dich-vu-theo-yeu-cau-lien-quan-den-cong-viec-cong-chung-ap-dung-tai-cac-to-chuc-hanh-nghe-cong-chung-tren-dia-ban-thanh-pho-ho-chi-minh"
+    },
+    {
+      "title": "Decision 3240/QĐ-BNG of 10 September 2026 on the apostille procedure",
+      "publisher": "Ministry of Foreign Affairs, via LuatVietnam",
+      "url": "https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html"
+    },
+    {
+      "title": "Decree 293/2026/ND-CP on implementing the Apostille Convention",
+      "publisher": "Thach Khoi ward, Hai Phong",
+      "url": "https://thachkhoi.haiphong.gov.vn/tin-tuc-su-kien/nghi-dinh-so-293-2026-nd-cp-cua-chinh-phu-huong-dan-thuc-thi-cong-uoc-la-hay-ngay-05-10-1961-ve--966800"
+    },
+    {
+      "title": "Notable changes in the amended Law on Notarisation 2026",
+      "publisher": "Ho Chi Minh City People's Council",
+      "url": "https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026"
+    },
+    {
+      "title": "New notarisation rules from 1 January 2027",
+      "publisher": "Quang Ngai Department of Justice",
+      "url": "https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html"
+    },
+    {
+      "title": "Translations no longer need notarising from 1 July",
+      "publisher": "Vietnam Lawyer Magazine (Luật sư Việt Nam)",
+      "url": "https://lsvn.vn/se-khong-con-can-thuc-hien-cong-chung-ban-dich-tu-01-7-a159826.html"
+    },
+    {
+      "title": "Finance minister responds to a proposal to waive certified copy fees",
+      "publisher": "Tuoi Tre",
+      "url": "https://tuoitre.vn/bo-truong-bo-tai-chinh-phan-hoi-de-xuat-mien-le-phi-chung-thuc-ban-sao-cho-nguoi-dan-20251217082458069.htm"
+    },
+    {
+      "title": "Fees and time limits for certifying documents at commune level from 2026",
+      "publisher": "Dan Tri",
+      "url": "https://dantri.com.vn/noi-vu/quy-dinh-moi-ve-muc-phi-va-thoi-han-chung-thuc-giay-to-tai-cap-xa-tu-2026-20260128222541284.htm"
+    },
+    {
+      "title": "Ho Chi Minh City: 112 communes and wards move certification to notaries",
+      "publisher": "Phap Luat TP.HCM, on Tuoi Tre",
+      "url": "https://tuoitre.vn/plo/tphcm-cong-bo-danh-sach-112-xa-phuong-chuyen-chung-thuc-sang-cong-chung-post904383.html"
+    },
+    {
+      "title": "From 27 April, many transactions in Ho Chi Minh City are no longer certified by communes",
+      "publisher": "Phap Luat TP.HCM, on Tuoi Tre",
+      "url": "https://tuoitre.vn/plo/tu-27-4-nhieu-giao-dich-tai-tphcm-khong-con-do-ubnd-cap-xa-chung-thuc-post904373.html"
+    },
+    {
+      "title": "Notarisation and certification fees under Circular 257/2016/TT-BTC",
+      "publisher": "Nguyen Hue Notary Office",
+      "url": "https://congchungnguyenhue.com/tin-tuc/quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-189-1154.html"
+    }
+  ],
+  "related": [
+    "getting-your-degree-authenticated-for-vietnam",
+    "criminal-record-check-for-a-vietnam-work-permit",
+    "vietnam-work-permit-for-english-teachers",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "d036fc756bb16465d1e459507963f7048a815acf46be8a68c23a0bcc921315a2",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một người khách không rõ mặt đưa cuốn sổ nhỏ và giấy trắng cho nhân viên tại quầy có con dấu và các chồng bản sao.",
+      "caption": "Công chứng giấy tờ tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "3643b09494d2376f284c5345e04a2b483c0bc597b5d1b6eeee88ddb2b15e5e31",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-bring",
+        "alt": "Cuốn sổ trống giống hộ chiếu, một tờ giấy đặt trên bìa hồ sơ và các bản sao xếp chồng nằm cạnh con dấu và hộp mực dấu.",
+        "caption": "Chuẩn bị hộ chiếu và giấy tờ gốc trước khi đi làm thủ tục."
+      }
+    ]
+  }
+}

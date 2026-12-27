@@ -1,0 +1,552 @@
+{
+  "slug": "student-room-near-rmit-saigon",
+  "title": "Student rooms near RMIT Saigon South: where to look (2026)",
+  "description": "Where to search for a room near RMIT Saigon South on a student budget: asking rents by area, dorm beds, bills, deposits, buses and how to avoid deposit scams.",
+  "h1": "Student rooms near RMIT Saigon South: where to look and what a small budget gets you",
+  "eyebrow": "Student housing",
+  "intro": "Start with the room lists on Muaban.net, Phongtro123 and Nhà Tốt, then ask RMIT for its housing list: on 26 December 2026, 17 of the 20 rooms on Muaban.net's first District 7 page were within this budget. Most were private rooms of 12 to 27 m², not serviced studios. RMIT says it has no on-campus housing in Vietnam. Bills can add about a sixth to the advertised rent, so set your search limit below your real one.",
+  "keyPoints": [
+    "On 26 December 2026, 17 of the 20 ads on the first page of [Muaban.net's District 7 room list](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh) asked less than {{vnd:5000000}} a month. The middle asking rent of all 20 was about {{vnd:3900000}}.",
+    "To keep the total under {{vnd:5000000}}, look for an advertised rent of about {{vnd:4300000}} or less. Electricity, water and service fees fill the gap.",
+    "A studio is at the edge of this budget. On 26 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a studio at {{vnd:5700000}} in District 7 and {{vnd:4700000}} in Nha Be.",
+    "Dorm beds near campus were advertised at {{vnd:1800000-2200000}} a month in two Tromoi ads posted in July 2026, [one on Le Van Luong](https://tromoi.com/ky-tuc-xa/sleep-box-gan-dai-hoc-ton-duc-thang-le-van-luong-quan-7) and [one opposite RMIT](https://tromoi.com/ky-tuc-xa/ky-tuc-xa-nu-cao-cap-ngay-doi-dien-rmit), in rooms for 4 to 12 people.",
+    "Do not pay to hold a room you have not visited. [Ho Chi Minh City police](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html) gave students that warning in September 2025."
+  ],
+  "sections": [
+    {
+      "id": "where-to-search",
+      "title": "Where should I search for a room near RMIT Saigon South?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Use a Vietnamese room site for the widest choice, and RMIT's own list if you need help in English. The cheapest rooms are mostly advertised in Vietnamese, so search for \"room for rent District 7\" (phòng trọ Quận 7) and add \"RMIT\" or a street name."
+        },
+        {
+          "type": "table",
+          "caption": "Places to look for a student room near RMIT, checked on 26 December 2026",
+          "headers": [
+            "Where",
+            "Best for",
+            "Prices seen",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh)",
+              "Private rooms; 407 results for District 7",
+              "{{vnd:1700000-11000000}} on the first page",
+              "In Vietnamese; many ads leave out bills, and none on that page stated a deposit"
+            ],
+            [
+              "[Phongtro123](https://phongtro123.com/tags/phong-tro-gan-dai-hoc-rmit-quan-7.html)",
+              "A page of rooms tagged near RMIT, with posting dates",
+              "{{vnd:3200000-8300000}} for first-page ads that mention RMIT",
+              "In Vietnamese; several ads give no street address, and some are months old"
+            ],
+            [
+              "Nhà Tốt (Chợ Tốt's property site)",
+              "Another Vietnamese site to compare",
+              "Not quoted: the page did not open for our check",
+              "In Vietnamese; check prices and dates yourself"
+            ],
+            [
+              "Batdongsan.com.vn",
+              "Rooms and whole flats",
+              "Not quoted: the page did not open for our check",
+              "Check whether the poster is an owner or an agent"
+            ],
+            [
+              "[Tromoi](https://tromoi.com/ky-tuc-xa-tai-ho-chi-minh/quan-7)",
+              "Dorm beds; 12 District 7 dorms listed",
+              "From {{vnd:1100000-2000000}} a month",
+              "The list shows no posting dates, so ask what is still open"
+            ],
+            [
+              "Facebook groups",
+              "Room shares and students passing on a room",
+              "No reliable figure",
+              "Anyone can post; use the scam checks below"
+            ],
+            [
+              "[RMIT Vietnam](https://www.rmit.edu.vn/students/my-studies/international-students/accommodation-for-international-students)",
+              "A recommended housing list, tenant advice and help by email",
+              "Its budget guide is in US dollars only",
+              "The housing on its list is privately run and not affiliated with RMIT; the page is written for international students"
+            ],
+            [
+              "[eno.vn rentals](/c/rentals) (our own site)",
+              "Searching in English by district, with a price filter for under {{vnd:5000000}}",
+              "Studio median of {{vnd:5700000}} in District 7 on the Rent Index",
+              "The Rent Index had too few rooms in District 7 for a room median"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you read Vietnamese and want the lowest rent, choose Muaban.net or Phongtro123. If you want a dorm bed, choose Tromoi. If you are new to Vietnam, email RMIT's International Student Support team first, at the address on its housing page."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Check the date before you travel to a viewing",
+          "text": "On 26 December 2026 the Phongtro123 page for rooms near RMIT still showed ads posted in September. Treat any single room quoted by a search engine or an AI answer as possibly gone, and message the poster before you cross the city."
+        },
+        {
+          "type": "p",
+          "text": "If you decide to share a whole flat on a larger budget, [JHouse](/jhouse), an official eno.vn partner, lists apartments and houses to rent in Ho Chi Minh City."
+        }
+      ]
+    },
+    {
+      "id": "which-areas",
+      "title": "Where in Ho Chi Minh City (HCMC) is RMIT, and which areas are close?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "RMIT's Saigon South campus is at 702 Nguyen Van Linh Boulevard, Tan Hung Ward, according to [RMIT Vietnam](https://www.rmit.edu.vn/contact-us). This is the southern part of Ho Chi Minh City that people still call District 7."
+        },
+        {
+          "type": "p",
+          "text": "Districts stopped being official in July 2025, but ads still use the old names. The new Tan Hung Ward joined the old Tan Hung, Tan Kieng, Tan Phong and Tan Quy wards, so search for all of them. Our [District 7 guide](/guides/district-7-ho-chi-minh-city) covers the area in more detail."
+        },
+        {
+          "type": "table",
+          "caption": "Asking rents by area, read on 26 December 2026. These are advertised examples, not averages.",
+          "headers": [
+            "Area",
+            "Rooms advertised",
+            "Good to know"
+          ],
+          "rows": [
+            [
+              "Tan Hung and Tan Phong (Le Van Luong, Tran Xuan Soan)",
+              "22 m² at {{vnd:3800000}}; furnished 20 m² at {{vnd:4800000}} ([Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh))",
+              "The campus side of the district, and also close to Ton Duc Thang University"
+            ],
+            [
+              "Tan Quy and Tan Kieng (around Lotte Mart)",
+              "25 m² at {{vnd:4000000}}; furnished 27 m² at {{vnd:4500000}} ([Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh))",
+              "Many ads use Lotte Mart as the landmark, so add it to your search"
+            ],
+            [
+              "Tan Thuan, Binh Thuan and Lam Van Ben street",
+              "12 m² at {{vnd:2500000}}; furnished 25 m² at {{vnd:4000000}} ([Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh))",
+              "Cheaper small rooms, further from campus; check the ride first"
+            ],
+            [
+              "Phuoc Kien, Nha Be",
+              "30 m² with a loft at {{vnd:3600000}}; 25 m² studio at {{vnd:4900000}} ([Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-huyen-nha-be-ho-chi-minh))",
+              "South of District 7; often more space for the money"
+            ],
+            [
+              "Trung Son and Binh Hung, Binh Chanh",
+              "Three rooms at {{vnd:3500000-4000000}}, others from {{vnd:5500000}} ([EzHouse](https://ezhouse.vn/gan-truong-dai-hoc/dai-hoc-rmit-viet-nam))",
+              "West of District 7; the page groups them near RMIT but gives no room sizes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Phu My Hung, the planned area around the campus, is mainly apartments. A room advertised as \"near Phu My Hung\" is often in one of the areas above, so ask for the exact street."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What does a small student budget get you?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Under {{vnd:5000000}} a month gets you a private room, often furnished, or a dorm bed with money left over. It gets a studio only at the cheaper end, or a little further out."
+        },
+        {
+          "type": "table",
+          "caption": "Room types compared. Asking prices read on 26 December 2026.",
+          "headers": [
+            "Type",
+            "Typical asking rent",
+            "What you get",
+            "The catch"
+          ],
+          "rows": [
+            [
+              "Dorm bed or sleep box (ký túc xá)",
+              "{{vnd:1800000-2100000}} at [one Le Van Luong dorm](https://tromoi.com/ky-tuc-xa/sleep-box-gan-dai-hoc-ton-duc-thang-le-van-luong-quan-7), posted July 2026",
+              "A bed; electricity, water and wifi included",
+              "8 to 12 people in a room; six-month minimum"
+            ],
+            [
+              "Women's dorm opposite RMIT",
+              "{{vnd:2000000-2200000}} a person at [one dorm](https://tromoi.com/ky-tuc-xa/ky-tuc-xa-nu-cao-cap-ngay-doi-dien-rmit), posted July 2026",
+              "A bed across the road from campus",
+              "4 to 10 people in a room; ask which bills are covered"
+            ],
+            [
+              "Room in a shared flat",
+              "{{vnd:3200000-4400000}} in Hoang Anh Gia Lai buildings on [Phongtro123](https://phongtro123.com/tags/phong-tro-gan-dai-hoc-rmit-quan-7.html), posted December 2026",
+              "25 to 30 m² in an apartment building",
+              "Ask who shares the kitchen and bills, and agree the split in writing"
+            ],
+            [
+              "Private room (phòng trọ)",
+              "{{vnd:1700000-4800000}} for the 17 cheaper [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh) ads",
+              "12 to 40 m²; furniture varies",
+              "The lowest rents often come without furniture or in very small rooms"
+            ],
+            [
+              "Studio",
+              "Median {{vnd:5700000}} in District 7, {{vnd:4700000}} in Nha Be and {{vnd:4500000}} in District 8 ([eno.vn Rent Index](/hcmc-rent-index), 26 December 2026)",
+              "Your own cooking corner and bathroom",
+              "In District 7 most go over this budget once bills are added"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The index figures are asking rents for homes listed on eno.vn, not signed leases. In District 7, the middle half of studios asked {{vnd:4700000-5700000}} on 26 December 2026, so a studio under your limit exists but is not the norm."
+        }
+      ]
+    },
+    {
+      "id": "bills",
+      "title": "How much do bills add to the rent?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Expect about {{vnd:700000}} a month on top of a typical room, going by one real ad. That 20 m² District 7 room on [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh) on 26 December 2026 asked {{vnd:4000000}}, plus {{vnd:4000}} per kWh, {{vnd:100000}} a person for water and {{vnd:200000}} for services."
+        },
+        {
+          "type": "p",
+          "text": "With 100 kWh of electricity, that room costs {{vnd:4700000}} a month. The 100 kWh is our example: heavy air-conditioner use will push it higher."
+        },
+        {
+          "type": "h3",
+          "text": "Can a landlord charge a flat electricity price?"
+        },
+        {
+          "type": "p",
+          "text": "Not above the state price. Landlords who overcharge tenants face a fine of {{vnd:20000000-30000000}} under Decree 133/2026 and must return the extra, according to [Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html), reporting the prices in force from 1 November 2026."
+        },
+        {
+          "type": "p",
+          "text": "The same report gives {{vnd:1901}} per kWh for the first 100 kWh, {{vnd:2289}} for the next 100 and {{vnd:2894}} for 201 to 400 kWh, before VAT. Four tenants count as one household, so a person living alone gets a quarter of each step. By our calculation, 100 kWh then costs about {{vnd:249000}} before VAT, against {{vnd:400000}} at the advertised flat rate."
+        },
+        {
+          "type": "p",
+          "text": "Lift, hallway lighting and similar building costs must be billed separately as a service fee, according to the [Saigon Times](https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/) in May 2026. Ask for both figures before you compare two rooms. Our [electricity guide](/guides/electricity-tiers-rented-home-vietnam) explains the steps."
+        }
+      ]
+    },
+    {
+      "id": "deposit-contract",
+      "title": "What deposit and contract length should I expect?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Plan for a deposit plus the first month in advance, on a lease of 6 to 12 months. If the deposit is one month's rent, a {{vnd:4000000}} room needs {{vnd:8000000}} on signing day."
+        },
+        {
+          "type": "p",
+          "text": "[RMIT](https://www.rmit.edu.vn/students/my-studies/international-students/accommodation-for-international-students) says leases commonly run 6 to 12 months, and that shorter terms may be negotiable. The [Le Van Luong dorm](https://tromoi.com/ky-tuc-xa/sleep-box-gan-dai-hoc-ton-duc-thang-le-van-luong-quan-7) asks for a one-month deposit and a six-month minimum, so a dorm is not automatically the flexible choice."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Leaving early:** ask what happens if you go home or on exchange mid-lease. Without a break clause, you can lose the deposit.",
+            "**Finding a replacement:** get written permission to pass the room to another student.",
+            "**Return date:** write down how many days after handover the deposit comes back.",
+            "**Bills:** put the electricity price, water charge, service fee and parking fee in the contract.",
+            "**Rules:** ask about guests, cooking, closing time and how many people may live there."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "See [how rental deposits work](/rental-deposit-vietnam) and our [room contract template](/guides/room-rental-contract-vietnam-template) before you sign."
+        }
+      ]
+    },
+    {
+      "id": "temporary-residence",
+      "title": "Who handles temporary residence registration?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It depends on your nationality: a Vietnamese student registers, with proof of the tenancy, while a foreign student is declared by whoever runs the accommodation. Settle it before you pay, because both cases need the landlord to cooperate."
+        },
+        {
+          "type": "table",
+          "caption": "Temporary residence (tạm trú) for tenants, checked on 26 December 2026",
+          "headers": [
+            "What to know",
+            "Vietnamese student",
+            "Foreign student"
+          ],
+          "rows": [
+            [
+              "Who acts",
+              "The tenant, according to [LuatVietnam](https://luatvietnam.vn/hanh-chinh/nguoi-thue-hay-cho-thue-phai-di-dang-ky-tam-tru-570-25585-article.html)",
+              "The owner or building manager declares you to the ward police"
+            ],
+            [
+              "When",
+              "If you stay 30 days or more outside the commune or ward of your permanent address",
+              "Within 12 hours of moving in, as our [renting guide](/renting-an-apartment-vietnam-foreigner) explains"
+            ],
+            [
+              "Papers",
+              "Form CT01 and proof of lawful accommodation, such as the lease ([LuatVietnam](https://luatvietnam.vn/hanh-chinh/huong-dan-dang-ky-tam-tru-tren-vneid-de-tranh-bi-phat-tien-tu-15-12-2025-570-105675-article.html))",
+              "Passport and the papers the police ask for"
+            ],
+            [
+              "If nobody does it",
+              "A fine of {{vnd:500000-1000000}} under Decree 282/2025 ([LuatVietnam](https://luatvietnam.vn/hanh-chinh/nguoi-thue-hay-cho-thue-phai-di-dang-ky-tam-tru-570-25585-article.html))",
+              "The accommodation operator can be fined {{vnd:3000000-5000000}} under the same decree"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vietnamese students can register in the VNeID app. The result takes about three working days, according to [Ha Tinh province's guide to the app](https://hatinh.gov.vn/vi/bai-viet/cach-dang-ky-tam-tru-va-nhan-ket-qua-qua-ung-dung-vneid), and a registration lasts up to two years and can be renewed. Foreign students should ask the landlord for a copy or photo of the confirmation."
+        },
+        {
+          "type": "p",
+          "text": "Registration can also affect your bills. If the landlord cannot declare how many people live there, all the electricity is charged at the third step, {{vnd:2894}} per kWh before VAT, according to [Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html)."
+        }
+      ]
+    },
+    {
+      "id": "commute",
+      "title": "How do I get to RMIT by bus, bike or motorbike?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bus routes 34 and 102 stop at the main gate on Nguyen Van Linh, according to [RMIT's transport page](https://www.rmit.edu.vn/student-life/support-services/parking-and-transportation), read on 26 December 2026. A room near either route lets you manage without a motorbike."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Route 34:** every 12 to 15 minutes, between Saigon Bus Station and District 8 Bus Station.",
+            "**Route 102:** every 15 to 20 minutes, between Saigon Bus Station and Mien Tay Bus Station.",
+            "**Bus fares:** routes that start and end within Ho Chi Minh City are due to cost passengers nothing from 1 January to 31 December 2027, according to [Báo Xây dựng](https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm) in December 2026.",
+            "**RMIT shuttle:** one weekday bus from Phu My Hung at 8:00 am, returning at 5:15 pm. Turtle Lake, in the centre, has more departures. Each bus takes 28 people, first come, first served, and you must show your RMIT ID.",
+            "**Motorbike:** students enter the campus motorbike park with their student card. Ask about any fee, and about parking at the room.",
+            "**Bicycle:** the transport page says nothing about bicycle parking, so ask campus security before you buy one."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Try the trip at the time of your first class before you pay a deposit. If you plan to ride, read about [motorbike licences for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) and [monthly motorbike rental](/motorbike-rental-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "deposit-scams",
+      "title": "Which deposit scams target students?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The common one is a good room at a low price that you must pay to \"hold\" before seeing it. [City police](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html) described it in September 2025, along with fake landlords, forged contracts and tenants who re-advertise a rented room and collect several deposits."
+        },
+        {
+          "type": "p",
+          "text": "A viewing alone does not protect you. In September 2026 [Báo Pháp Luật](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html) reported a scammer who rented a home by the day and showed it as their own. The victim signed a contract and paid six months' rent before the real owner arrived."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Visit the room",
+              "text": "Go in person, or send someone you trust. If you are still abroad, book a short stay first and look for a room after you arrive."
+            },
+            {
+              "title": "Check the right to rent it out",
+              "text": "Ask for the landlord's ID and the ownership paper. If the person is a tenant or manager, ask for the owner's written permission."
+            },
+            {
+              "title": "Ask the neighbours",
+              "text": "Ask another tenant or the building guard who the landlord is and how the electricity is charged."
+            },
+            {
+              "title": "Sign, then pay",
+              "text": "Pay only an account in the name of the person you checked. Write the room address in the transfer note and get a signed receipt."
+            },
+            {
+              "title": "Report a fraud quickly",
+              "text": "If the person disappears, take the messages and transfer record to the local police."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "More warning signs are in our guide to [fake rental listings and deposit scams](/guides/how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**RMIT's Hanoi campus:** the areas and rents here are only for Saigon South. RMIT has a separate housing list for Hanoi.",
+            "**Whole flats for families or groups:** see [District 7 and Phu My Hung rents](/guides/district-7-ho-chi-minh-city).",
+            "**Named Facebook groups:** we could not check who runs them, so we recommend none.",
+            "**Exact travel times:** they depend on the street and the hour, so check the address on a map."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does RMIT offer student accommodation?",
+      "a": "Not on campus in Vietnam. RMIT Vietnam's page for international students, read on 26 December 2026, says it does not have on-campus housing. It offers a list of recommended rentals, which are privately run, and help from its International Student Support team."
+    },
+    {
+      "q": "How much is student accommodation at RMIT Vietnam?",
+      "a": "RMIT Vietnam estimates US$250 to US$600 a month for shared or private accommodation, on its international student page read on 26 December 2026. That is a guide to private housing, not a university fee. Local rooms and dorm beds are often advertised for less: see the room types table above."
+    },
+    {
+      "q": "Where do RMIT students live?",
+      "a": "RMIT does not publish a breakdown that we could find. Rooms advertised as near RMIT are mostly in the old Tan Hung, Tan Phong and Tan Quy wards of District 7, in Phuoc Kien in Nha Be, and in Trung Son in Binh Chanh."
+    },
+    {
+      "q": "When should I start looking for a room near RMIT?",
+      "a": "RMIT recommends that international students arrive at least two weeks before their programme starts. Book a short stay for those two weeks, view rooms in person, and sign a lease only after viewing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Accommodation for international students",
+      "publisher": "RMIT Vietnam",
+      "url": "https://www.rmit.edu.vn/students/my-studies/international-students/accommodation-for-international-students"
+    },
+    {
+      "title": "Parking and transport",
+      "publisher": "RMIT Vietnam",
+      "url": "https://www.rmit.edu.vn/student-life/support-services/parking-and-transportation"
+    },
+    {
+      "title": "Contact us",
+      "publisher": "RMIT Vietnam",
+      "url": "https://www.rmit.edu.vn/contact-us"
+    },
+    {
+      "title": "How to register temporary residence in the VNeID app",
+      "publisher": "Ha Tinh Provincial Portal",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/cach-dang-ky-tam-tru-va-nhan-ket-qua-qua-ung-dung-vneid"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Who must register temporary residence, the tenant or the landlord?",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nguoi-thue-hay-cho-thue-phai-di-dang-ky-tam-tru-570-25585-article.html"
+    },
+    {
+      "title": "Registering temporary residence on VNeID to avoid a fine from 15 December 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/huong-dan-dang-ky-tam-tru-tren-vneid-de-tranh-bi-phat-tien-tu-15-12-2025-570-105675-article.html"
+    },
+    {
+      "title": "Rooms for rent in District 7",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-quan-7-ho-chi-minh"
+    },
+    {
+      "title": "Rooms for rent in Nha Be",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-huyen-nha-be-ho-chi-minh"
+    },
+    {
+      "title": "Rooms near RMIT University, District 7",
+      "publisher": "Phongtro123",
+      "url": "https://phongtro123.com/tags/phong-tro-gan-dai-hoc-rmit-quan-7.html"
+    },
+    {
+      "title": "Dormitories in District 7",
+      "publisher": "Tromoi",
+      "url": "https://tromoi.com/ky-tuc-xa-tai-ho-chi-minh/quan-7"
+    },
+    {
+      "title": "Sleep box near Ton Duc Thang University, Le Van Luong",
+      "publisher": "Tromoi",
+      "url": "https://tromoi.com/ky-tuc-xa/sleep-box-gan-dai-hoc-ton-duc-thang-le-van-luong-quan-7"
+    },
+    {
+      "title": "Women's dormitory opposite RMIT",
+      "publisher": "Tromoi",
+      "url": "https://tromoi.com/ky-tuc-xa/ky-tuc-xa-nu-cao-cap-ngay-doi-dien-rmit"
+    },
+    {
+      "title": "Rooms near RMIT University Vietnam",
+      "publisher": "EzHouse",
+      "url": "https://ezhouse.vn/gan-truong-dai-hoc/dai-hoc-rmit-viet-nam"
+    },
+    {
+      "title": "Electricity prices fall: do tenants pay less?",
+      "publisher": "Báo Văn Hóa",
+      "url": "https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html"
+    },
+    {
+      "title": "Ho Chi Minh City tightens rules on electricity overcharging in rented rooms",
+      "publisher": "Saigon Times",
+      "url": "https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/"
+    },
+    {
+      "title": "Ho Chi Minh City police warn of rental scams aimed at students",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html"
+    },
+    {
+      "title": "Online rental scams: a real viewing, and the money still gone",
+      "publisher": "Báo Pháp Luật",
+      "url": "https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html"
+    },
+    {
+      "title": "Ho Chi Minh City waives bus fares across the city in 2027",
+      "publisher": "Báo Xây dựng",
+      "url": "https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "Homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "is-ho-chi-minh-city-safe",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "1067e73130b18952686d0c507239c7cfbfbd95e72908b71f74d091afd18cad3f",
+      "w": 1672,
+      "h": 941,
+      "alt": "A student sits at a desk in a compact room overlooking a leafy neighborhood with apartments and a bus.",
+      "caption": "Looking for a student room near RMIT Saigon South."
+    },
+    "figures": [
+      {
+        "id": "2969c18341cdb73d97fc8a05a6b288229c666b1bd0c2440a7ea51f3bbcf59c4f",
+        "w": 1448,
+        "h": 1086,
+        "after": "bills",
+        "alt": "A room with a bed and desk appears beside electricity, water and internet symbols and unmarked coins.",
+        "caption": "Allow room in your budget for bills beyond the advertised rent."
+      }
+    ]
+  }
+}

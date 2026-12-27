@@ -1,0 +1,552 @@
+{
+  "slug": "thue-xe-tu-lai-an-khanh-travel-gia-tien-coc",
+  "title": "Thuê xe An Khánh Travel: giá, tiền cọc, xe có tài xế (2026)",
+  "description": "Giá thuê theo ngày của 17 xe tự lái An Khánh Travel tại TP. Hồ Chí Minh, tiền cọc, phí trả trễ, yêu cầu bằng lái và những gì còn thiếu về xe có tài xế.",
+  "h1": "Thuê xe An Khánh Travel tại TP. Hồ Chí Minh: giá, xe có tài xế và điều kiện thuê",
+  "eyebrow": "Thuê xe ô tô",
+  "intro": "An Khánh Travel là công ty cho thuê xe ô tô tại TP. Hồ Chí Minh, có gian hàng trên eno.vn đăng 17 xe tự lái từ 4 đến 7 chỗ vào ngày 26 tháng 12 năm 2026. Công ty cũng có xe kèm tài xế nhưng không công bố giá, nên bạn phải hỏi báo giá. Dưới đây là giá thuê theo ngày, tiền cọc và những điểm mà chính các trang của công ty ghi không khớp nhau.",
+  "keyPoints": [
+    "Giá xe tự lái trên [gian hàng eno.vn của An Khánh Travel](/ankhanhtravel) từ {{vnd:800000}} một ngày cho Toyota Vios đến {{vnd:2200000}} một ngày cho Kia Carnival, xem ngày 26 tháng 12 năm 2026.",
+    "Các mức giá này có thể đã cũ: tin đăng ghi rằng giá lấy từ các trang xe của công ty đề tháng 4 năm 2024. Hãy xin giá hiện tại bằng văn bản.",
+    "[Bảng giá](https://ankhanhtravel.com/bang-gia) của công ty yêu cầu thế chấp một xe máy kèm giấy đăng ký xe, hoặc {{vnd:20000000}} tiền mặt (xem tháng 12 năm 2026).",
+    "Xe có tài xế nằm trong [danh sách dịch vụ](https://ankhanhtravel.com/dich-vu) của công ty, nhưng tính đến tháng 12 năm 2026 không ghi giá, số giờ hay số km.",
+    "Người thuê trả tiền nhiên liệu và phí cầu đường; tiền phạt giao thông phát sinh trong thời gian thuê có thể bị thu sau."
+  ],
+  "sections": [
+    {
+      "id": "what-an-khanh-travel-offers",
+      "title": "An Khánh Travel có những dịch vụ gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An Khánh Travel cho thuê xe ô tô, chủ yếu để khách tự lái. Công ty đặt tại Bình Tân, phía tây TP. Hồ Chí Minh, và là đối tác chính thức của eno.vn."
+        },
+        {
+          "type": "p",
+          "text": "Theo [trang dịch vụ của công ty](https://ankhanhtravel.com/dich-vu), xem vào tháng 12 năm 2026, có bốn dịch vụ:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Cho thuê xe tự lái** từ 4 đến 7 chỗ, giao xe đến tất cả các quận, huyện của TP. Hồ Chí Minh.",
+            "**Xe có tài xế**, đưa đón tận nơi.",
+            "**Xe cưới** có tài xế.",
+            "**Ký gửi xe**, tức chủ xe giao xe cho công ty để cho thuê."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng trên eno.vn chỉ có dịch vụ đầu tiên. Theo tin đăng, xe đời 2018 trở lên, có gắn GPS, và bạn có thể lái thử trước khi thuê."
+        }
+      ]
+    },
+    {
+      "id": "self-drive-prices",
+      "title": "Thuê xe tự lái giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sedan cỡ nhỏ có giá {{vnd:800000}} một ngày và phần lớn xe 7 chỗ có giá {{vnd:1000000-1400000}} một ngày, theo tin đăng của An Khánh Travel trên eno.vn, xem ngày 26 tháng 12 năm 2026. Kia Carnival đắt hơn hẳn các xe còn lại."
+        },
+        {
+          "type": "table",
+          "caption": "Giá tự lái mỗi ngày: tin đăng eno.vn và [bảng giá](https://ankhanhtravel.com/bang-gia) của An Khánh Travel, cùng xem 26 tháng 12 năm 2026. Bảng giá áp dụng cho xe đời 2020–2023.",
+          "headers": [
+            "Xe trên eno.vn",
+            "Số chỗ theo tin đăng",
+            "Tin đăng eno.vn",
+            "Bảng giá công ty"
+          ],
+          "rows": [
+            [
+              "Toyota Vios 2023",
+              "4",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "Hyundai Accent 2022",
+              "4",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "Honda City 2020",
+              "5",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "Mazda 3 2022",
+              "4",
+              "{{vnd:1000000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "MG ZS 2020",
+              "5",
+              "{{vnd:1000000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Honda Civic 2022",
+              "5",
+              "{{vnd:1200000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "Mazda CX-5 2020",
+              "5",
+              "{{vnd:1200000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "VinFast Lux A 2020",
+              "4",
+              "{{vnd:1200000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "Toyota Corolla Cross 2023",
+              "5",
+              "{{vnd:1200000}}",
+              "Không có trong bảng"
+            ],
+            [
+              "Toyota Innova 2019",
+              "7",
+              "{{vnd:1000000}}",
+              "Không có trong bảng"
+            ],
+            [
+              "Mitsubishi Xpander 2022",
+              "7",
+              "{{vnd:1000000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Toyota Innova Venturer 2019",
+              "7",
+              "{{vnd:1000000}}",
+              "{{vnd:1100000}}"
+            ],
+            [
+              "Toyota Veloz 2022",
+              "7",
+              "{{vnd:1100000}}",
+              "{{vnd:1100000}}"
+            ],
+            [
+              "Ford Everest 2020",
+              "7",
+              "{{vnd:1300000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Honda CR-V 2022",
+              "7",
+              "{{vnd:1300000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Mazda CX-8 2020",
+              "7",
+              "{{vnd:1400000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Kia Carnival 2022",
+              "7",
+              "{{vnd:2200000}}",
+              "{{vnd:2200000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Có hai xe chênh giá giữa các trang: Innova Venturer và Mazda CX-8. Một số ô giới thiệu xe trên trang giá của công ty cũng ghi cao hơn bảng giá, chẳng hạn {{vnd:1000000}} cho một chiếc Vios. Hãy nêu mức giá bạn đã thấy và nhờ công ty xác nhận."
+        },
+        {
+          "type": "h3",
+          "text": "Các mức giá này có đúng mặt bằng thành phố không?"
+        },
+        {
+          "type": "p",
+          "text": "Giá này gần mức giữa của thị trường trên eno.vn. [Trang thuê xe ô tô](/car-rental-ho-chi-minh-city) của eno.vn ghi giá chào trung vị là {{vnd:900000}} một ngày cho xe 4–5 chỗ và {{vnd:1000000}} một ngày cho xe 7 chỗ, xem ngày 26 tháng 12 năm 2026. Để tìm hiểu thêm về dòng xe lớn hơn, xem [giá thuê xe 7 chỗ](/huong-dan/thue-xe-7-cho-tphcm)."
+        },
+        {
+          "type": "h3",
+          "text": "Chuyến đi hai ngày tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Thuê Xpander hai ngày hết {{vnd:2000000}} theo giá niêm yết, chưa kể nhiên liệu và phí cầu đường. Bảng giá của công ty ghi không tăng giá cuối tuần. Bảng giá không có mức cho Tết hay ngày lễ, nên hãy hỏi trước nếu bạn thuê vào dịp đó."
+        }
+      ]
+    },
+    {
+      "id": "car-with-a-driver",
+      "title": "Có thuê được xe có tài xế không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nhưng bạn phải hỏi báo giá. [Trang xe có tài xế](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) của An Khánh Travel cam kết xe sạch, đón tận nơi và lái cẩn thận, nhưng tính đến tháng 12 năm 2026 không ghi giá hay giới hạn nào. Các mức giá trong bảng trên không bao gồm tài xế."
+        },
+        {
+          "type": "p",
+          "text": "Để có mức tham chiếu, một công ty khác trong thành phố có công bố giá. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) niêm yết các mức sau cho trọn ngày 10 giờ và 100 km, tính đến tháng 12 năm 2026:"
+        },
+        {
+          "type": "table",
+          "caption": "Giá trọn ngày có tài xế do Saigon Car công bố, tháng 12 năm 2026, chưa gồm 8% VAT. Đây không phải giá của An Khánh Travel.",
+          "headers": [
+            "Loại xe",
+            "Số khách",
+            "Trọn ngày"
+          ],
+          "rows": [
+            [
+              "Sedan",
+              "Tối đa 4",
+              "{{vnd:1500000}}"
+            ],
+            [
+              "Xe 7 chỗ",
+              "Tối đa 6",
+              "{{vnd:1800000}}"
+            ],
+            [
+              "Kia Carnival",
+              "6–7",
+              "{{vnd:2500000}}"
+            ],
+            [
+              "Xe 16 chỗ",
+              "Tối đa 15",
+              "{{vnd:2200000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Saigon Car cho biết giá đã gồm nhiên liệu, phí cầu đường và phí đỗ xe. Khi An Khánh Travel gửi báo giá, hãy hỏi về đúng các khoản đó, nếu không thì không thể so sánh hai mức giá:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Giá gồm bao nhiêu giờ, bao nhiêu km, và phụ thu cho mỗi giờ, mỗi km vượt.",
+            "Giá đã gồm nhiên liệu, phí cầu đường, phí đỗ xe và VAT hay chưa.",
+            "Ai trả tiền ăn và phòng nghỉ của tài xế khi đi qua đêm.",
+            "Tài xế có nói được tiếng Anh không, nếu bạn cần."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bài hướng dẫn [thuê xe tự lái hay có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm) so sánh hai lựa chọn này chi tiết hơn."
+        }
+      ]
+    },
+    {
+      "id": "deposit-and-terms",
+      "title": "Tiền cọc và điều kiện thuê ra sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn nên chuẩn bị để lại một xe máy hoặc một khoản tiền mặt lớn làm tài sản bảo đảm. Cần xác nhận lại điều kiện cụ thể, vì tin đăng trên eno.vn và các trang của công ty không hoàn toàn khớp nhau."
+        },
+        {
+          "type": "table",
+          "caption": "Điều kiện tự lái theo tin đăng eno.vn, [bảng giá](https://ankhanhtravel.com/bang-gia) và [trang xe tự lái](https://ankhanhtravel.com/cho-thue-xe-tu-lai) của An Khánh Travel, xem 26 tháng 12 năm 2026.",
+          "headers": [
+            "Điều kiện",
+            "Tin đăng eno.vn",
+            "Website công ty"
+          ],
+          "rows": [
+            [
+              "Tiền cọc",
+              "Thỏa thuận với công ty, bằng tiền mặt hoặc chuyển khoản",
+              "Bảng giá: một xe máy kèm giấy đăng ký xe, hoặc {{vnd:20000000}}. Trang xe tự lái: {{vnd:15000000-20000000}} tiền mặt, hoặc một xe máy"
+            ],
+            [
+              "Giới hạn số km",
+              "Không ghi",
+              "Bảng giá: không giới hạn. Trang xe tự lái: xem mức tối đa trong hợp đồng"
+            ],
+            [
+              "Trả xe trễ",
+              "Không ghi",
+              "Bảng giá: ngày thuê kết thúc lúc 21:00, sau đó {{vnd:100000}} một giờ; quá nửa đêm tính thêm một ngày. Trang xe tự lái: 20:00, hoặc 24 giờ kể từ lúc nhận xe"
+            ],
+            [
+              "Nhiên liệu và phí cầu đường",
+              "Người thuê trả",
+              "Người thuê trả; trả xe với bình đầy"
+            ],
+            [
+              "Vệ sinh xe",
+              "Không ghi",
+              "Bảng giá: không thu phí rửa xe. Trang xe tự lái: thu phí nếu xe trả về bị bẩn"
+            ],
+            [
+              "Giao xe",
+              "Mọi quận, huyện của TP. Hồ Chí Minh",
+              "Giao xe theo yêu cầu; không ghi phí"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Xin bốn câu trả lời bằng văn bản",
+          "text": "Trước khi trả tiền, hãy yêu cầu công ty xác nhận tiền cọc và thời điểm hoàn cọc, giới hạn số km, giờ trả xe, và khoản bạn phải trả nếu xe bị hư hỏng. Ngày 26 tháng 12 năm 2026, [trang thủ tục thuê xe](https://ankhanhtravel.com/thu-tuc-thue-xe) của công ty chỉ ghi rằng nội dung đang được cập nhật."
+        },
+        {
+          "type": "p",
+          "text": "Phí trả trễ có thể cộng dồn khá nhiều. Theo điều kiện trong bảng giá, xe phải trả lúc 21:00 mà đến 23:00 mới trả thì tốn thêm {{vnd:200000}}."
+        }
+      ]
+    },
+    {
+      "id": "licence-and-documents",
+      "title": "Cần bằng lái và giấy tờ gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần bằng lái ô tô có giá trị tại Việt Nam và giấy tờ tùy thân. Tin đăng trên eno.vn yêu cầu căn cước, sổ hộ khẩu hoặc đăng ký tạm trú dài hạn (KT3), và bằng lái hạng B2 trở lên. Bảng giá của công ty ghi B1 trở lên, nên hãy hỏi lại nếu bằng của bạn là B1."
+        },
+        {
+          "type": "h3",
+          "text": "Người nước ngoài có thuê được xe của An Khánh Travel không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, theo điều kiện riêng của công ty. [Trang xe tự lái](https://ankhanhtravel.com/cho-thue-xe-tu-lai) chấp nhận hộ chiếu làm giấy tờ tùy thân và cho biết khách nước ngoài phải đặt cọc cao hơn, nhưng không ghi số tiền. Hãy hỏi con số này trước tiên."
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng chấp nhận bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang kèm bằng lái do nước bạn cấp. Giấy phép quốc tế cấp tại Hoa Kỳ, Canada, Úc và New Zealand không có giá trị ở đây, [Việt Nam News đưa tin vào tháng 5 năm 2026](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html). Bài hướng dẫn về [giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) nói về các nước khác."
+        },
+        {
+          "type": "h3",
+          "text": "Lái xe không có bằng lái hợp lệ bị phạt bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Với ô tô, mức phạt là {{vnd:18000000-20000000}}, theo Điều 18 của [Nghị định 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm). Mang giấy phép quốc tế mà không có bằng lái tương ứng của nước cấp thì bị phạt {{vnd:8000000-10000000}}. Nếu bằng lái của bạn không được công nhận, hãy thuê xe có tài xế."
+        },
+        {
+          "type": "p",
+          "text": "Bằng lái hạng B hiện hành lái được mọi xe trong bảng giá. [Luật giao thông đường bộ](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) quy định hạng B được chở tối đa 8 người, không kể người lái."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book",
+      "title": "Liên hệ và đặt xe An Khánh Travel như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể nhắn cho gian hàng qua chat eno.vn hoặc gọi cho công ty. [Trang liên hệ](https://ankhanhtravel.com/lien-he) ghi số 0913.045.430 cho điện thoại và Zalo, hỗ trợ suốt ngày đêm, tính đến tháng 12 năm 2026. Tin đăng không hiển thị số điện thoại."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn xe",
+              "text": "Mở [gian hàng của An Khánh Travel](/ankhanhtravel) và chọn một mẫu xe, kèm một lựa chọn dự phòng phòng khi xe đã có người thuê."
+            },
+            {
+              "title": "Gửi thông tin của bạn",
+              "text": "Cho biết ngày thuê, giờ nhận và trả xe, địa chỉ giao xe và hạng bằng lái bạn có. Nói rõ nếu bạn cần tài xế."
+            },
+            {
+              "title": "Chốt tổng chi phí",
+              "text": "Hỏi giá thuê ngày, phí giao xe, tiền cọc, giới hạn số km và phí trả trễ trong cùng một tin nhắn."
+            },
+            {
+              "title": "Kiểm tra xe và giấy tờ xe",
+              "text": "Lái thử, chụp ảnh mọi phía của xe và đồng hồ nhiên liệu, đồng thời kiểm tra giấy tờ có khớp số khung không."
+            },
+            {
+              "title": "Đặt cọc sau cùng",
+              "text": "Trả tiền trực tiếp cho công ty khi hợp đồng đã ghi đúng các điều kiện thỏa thuận. Tuyệt đối không đặt cọc qua đường link."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Địa chỉ văn phòng trên website là 413/109 Lê Văn Quới, Bình Trị Đông A, Bình Tân. Từ tháng 7 năm 2025, quận không còn là đơn vị hành chính, nên bản đồ có thể hiện tên phường mới. Một dòng trên trang giá lại ghi Tân Phú, vì vậy hãy xác nhận địa chỉ trước khi đến."
+        }
+      ]
+    },
+    {
+      "id": "when-another-shop-fits",
+      "title": "Khi nào nên chọn nơi cho thuê khác?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy tìm nơi khác nếu bạn muốn có giá tài xế công bố sẵn hoặc mức giảm giá ghi rõ khi thuê dài ngày. Các đối tác chính thức khác của eno.vn dưới đây cũng cho thuê xe tự lái trong thành phố."
+        },
+        {
+          "type": "table",
+          "caption": "Ba đối tác chính thức của eno.vn. An Khánh Travel: xem 26 tháng 12 năm 2026; hai nơi còn lại: theo bài eno.vn, giá tháng 12 năm 2026.",
+          "headers": [
+            "Nơi cho thuê",
+            "Giá theo ngày",
+            "Tiền cọc công bố",
+            "Tài xế",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to)",
+              "{{vnd:600000-2000000}}",
+              "Một xe máy kèm giấy tờ, hoặc {{vnd:20000000}}",
+              "Thêm {{vnd:500000}} cho 10 giờ",
+              "Giới hạn 400 km một ngày; không ghi phí khi vượt"
+            ],
+            [
+              "[Quê Hương](/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien)",
+              "{{vnd:700000-1800000}}",
+              "Không công bố",
+              "Không công bố giá",
+              "Không ghi tiền cọc và giới hạn số km"
+            ],
+            [
+              "[An Khánh Travel](/ankhanhtravel)",
+              "{{vnd:800000-2200000}}",
+              "Một xe máy kèm giấy tờ, hoặc {{vnd:20000000}}, theo bảng giá của công ty",
+              "Có dịch vụ, không công bố giá",
+              "Giá đăng có nguồn từ tháng 4 năm 2024"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "KarPlus hợp với người muốn có tài xế với giá biết trước, hoặc thuê từ 3 ngày trở lên, khi đó nơi này ghi giảm 10%. Quê Hương có đăng xe 16 chỗ. An Khánh Travel hợp với chuyến đi đường dài nếu công ty xác nhận điều khoản không giới hạn số km trong hợp đồng của bạn."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Chất lượng dịch vụ.** Chúng tôi chưa thuê xe của An Khánh Travel và không tìm thấy nguồn độc lập nào để đánh giá.",
+            "**Phạm vi bảo hiểm.** Bảng giá có nhắc đến hỗ trợ bảo hiểm nhưng không ghi hạn mức hay mức khấu trừ. Hãy yêu cầu xem hợp đồng bảo hiểm và đọc về [những lỗi cần tránh khi thuê ô tô](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap).",
+            "**Thuê xe tại Hà Nội.** Xem [thuê xe tự lái ở Hà Nội](/huong-dan/thue-xe-tu-lai-ha-noi)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "An Khánh Travel có phải là Khánh An Travel hay An Khang Travel không?",
+      "a": "Đừng mặc định là một: các tên này giống nhau và cùng xuất hiện trong kết quả tìm kiếm. An Khánh Travel trong bài này là công ty cho thuê xe ô tô tại Bình Tân, TP. Hồ Chí Minh, có website riêng là ankhanhtravel.com. Nếu bạn đang tìm công ty tour hoặc đại lý vé máy bay, hãy kiểm tra tên đầy đủ của công ty trước khi trả tiền cho bất kỳ ai."
+    },
+    {
+      "q": "Có thể thuê xe An Khánh Travel theo tháng không?",
+      "a": "Có. Website của An Khánh Travel ghi có cho thuê xe theo tháng, tự lái hoặc có tài xế, xem vào tháng 12 năm 2026. Chúng tôi không thấy giá thuê tháng trong bảng giá, nên hãy hỏi công ty báo giá theo tháng và kiểm tra xem đã gồm bảo dưỡng hay chưa."
+    },
+    {
+      "q": "An Khánh Travel có xe 16 chỗ không?",
+      "a": "Website của An Khánh Travel có nhắc đến xe 16, 30 và 45 chỗ, nhưng bảng giá và tin đăng trên eno.vn chỉ đến 7 chỗ, xem ngày 26 tháng 12 năm 2026. Hãy hỏi công ty xem có xe lớn hơn vào ngày bạn cần không, và xe có kèm tài xế không."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bảng giá thuê xe An Khánh Travel (price list)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/bang-gia"
+    },
+    {
+      "title": "Cho thuê xe tự lái (self-drive rental)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/cho-thue-xe-tu-lai"
+    },
+    {
+      "title": "Cho thuê xe có tài xế (cars with a driver)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/cho-thue-xe-co-tai-xe"
+    },
+    {
+      "title": "Dịch vụ (services)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/dich-vu"
+    },
+    {
+      "title": "Giới thiệu (about the company)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/gioi-thieu"
+    },
+    {
+      "title": "Liên hệ (contact)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/lien-he"
+    },
+    {
+      "title": "Thủ tục thuê xe (rental procedure)",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/thu-tuc-thue-xe"
+    },
+    {
+      "title": "An Khánh Travel home page",
+      "publisher": "An Khánh Travel",
+      "url": "https://ankhanhtravel.com/"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP on road traffic penalties (full text)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 57",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Using the roads in Việt Nam as a foreigner",
+      "publisher": "Việt Nam News",
+      "url": "https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html"
+    },
+    {
+      "title": "Ho Chi Minh City private car rental",
+      "publisher": "Saigon Car",
+      "url": "https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "39d3bc818ac3eb6abe1b402c152c648539eb042ac5f1fbc0169f682ef5c5330a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai chiếc ô tô cách điệu chạy trên con đường cong trong thành phố, phía trên là chiếc chìa khóa lơ lửng, xung quanh là cây nhiệt đới và các tòa nhà.",
+      "caption": "Thuê ô tô tại TP. Hồ Chí Minh: hình minh họa tổng quan."
+    },
+    "figures": [
+      {
+        "id": "b7b5181f1a62bb410fbad124d057155579bacb9270ffe7d3781b8ae2bdfa12c2",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit-and-terms",
+        "alt": "Chìa khóa ô tô, những chồng tiền xu, các tấm thẻ hợp đồng trừu tượng và một cái bắt tay bao quanh hình bóng chiếc ô tô nhỏ.",
+        "caption": "Hình minh họa ý niệm về tiền đặt cọc và hợp đồng thuê xe."
+      }
+    ]
+  }
+}

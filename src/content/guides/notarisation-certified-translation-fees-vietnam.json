@@ -1,0 +1,477 @@
+{
+  "slug": "notarisation-certified-translation-fees-vietnam",
+  "title": "Notarise documents in Vietnam: official fees (2026)",
+  "description": "Official fees to certify a copy, a signature or a translation in Vietnam, from the Ministry of Finance circular in force, with where to go and what to bring.",
+  "h1": "Notarisation and certified translation in Vietnam: the official fees per page and per signature",
+  "eyebrow": "Documents and fees",
+  "intro": "To notarise documents in Vietnam, take the original and your passport to a ward People's Committee or a notary office. Copy and signature fees are set nationally by Ministry of Finance Circular 226/2016/TT-BTC, in force since 1 January 2017. Copies are charged per page and signatures per document. A certified translation now means a certified translator's signature, so the state fee is per document and the translator's own price is separate.",
+  "keyPoints": [
+    "**Certified copy:** {{vnd:2000}} a page for pages 1 and 2, {{vnd:1000}} a page from page 3, and at most {{vnd:200000}} a copy, under [Circular 226/2016/TT-BTC](https://luatvietnam.vn/thue/thong-tu-226-2016-tt-btc-bo-tai-chinh-110796-d1.html), read on 26 December 2026.",
+    "**Certified signature:** {{vnd:10000}} a document, however many people sign it, under the same circular.",
+    "**Certified translation:** notaries stopped notarising translations on 1 July 2025. They now [certify the translator's signature](https://lsvn.vn/se-khong-con-can-thuc-hien-cong-chung-ban-dich-tu-01-7-a159826.html), so per-page state fees quoted for translations are out of date.",
+    "**Where:** ward People's Committees and notary offices can both certify copies, signatures and translators' signatures, wherever you live, under the [consolidated certification decree](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html).",
+    "**The catch:** a foreign document without an apostille or consular legalisation can be refused, unless a treaty or reciprocity exempts it."
+  ],
+  "sections": [
+    {
+      "id": "official-fees-table",
+      "title": "What are the official fees to notarise documents in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A certified copy costs {{vnd:2000}} a page at first, and a certified signature costs {{vnd:10000}} a document. Both rates come from [Circular 226/2016/TT-BTC](https://luatvietnam.vn/thue/thong-tu-226-2016-tt-btc-bo-tai-chinh-110796-d1.html), issued by the Ministry of Finance on 11 November 2016 and [effective from 1 January 2017](https://vanban.chinhphu.vn/?docid=188026&pageid=27160). [Circular 257/2016/TT-BTC](https://hethongphapluat.com/thong-tu-257-2016-tt-btc-quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-phi-tham-dinh-tieu-chuan-dieu-kien-hanh-nghe-cong-chung-phi-tham-dinh-dieu-kien-hoat-dong-van-phong-cong-chung-le-phi.html), effective the same day, covers notaries and repeats the copy and signature rates."
+        },
+        {
+          "type": "table",
+          "caption": "State fees for certification and common notary work, from Ministry of Finance Circulars 226/2016/TT-BTC and 257/2016/TT-BTC, both effective 1 January 2017. Checked on 26 December 2026.",
+          "headers": [
+            "What you need",
+            "Official fee",
+            "Charged per",
+            "Set by"
+          ],
+          "rows": [
+            [
+              "Certified copy of an original",
+              "{{vnd:2000}} for each of pages 1 and 2, then {{vnd:1000}} a page, up to {{vnd:200000}} a copy",
+              "Page of the original, for each copy",
+              "Circulars 226 and 257"
+            ],
+            [
+              "Certified signature",
+              "{{vnd:10000}}",
+              "Document, with one or more signatures",
+              "Circulars 226 and 257"
+            ],
+            [
+              "Certified translation (translator's signature)",
+              "{{vnd:10000}}",
+              "Document, not page",
+              "[Signature fee in Circular 226](https://dichvucong.hungyen.gov.vn/hanoitrangchu/tra-cuu/chi-tiet-thu-tuc?ma-thu-tuc=36495)"
+            ],
+            [
+              "Contract or transaction certified by a People's Committee",
+              "{{vnd:50000}}",
+              "Contract or transaction",
+              "Circular 226"
+            ],
+            [
+              "Power of attorney notarised as a one-sided paper",
+              "{{vnd:20000}}",
+              "Case",
+              "Circular 257"
+            ],
+            [
+              "Power of attorney notarised as a contract",
+              "{{vnd:50000}}",
+              "Case",
+              "[Circular 257](https://congchungnguyenhue.com/tin-tuc/quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-189-1154.html)"
+            ],
+            [
+              "Copy of a document the notary already notarised",
+              "{{vnd:5000}} for each of pages 1 and 2, then {{vnd:3000}} a page, up to {{vnd:100000}} a copy",
+              "Page, for each copy",
+              "Circular 257"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How much does a 10-page document cost?"
+        },
+        {
+          "type": "p",
+          "text": "One certified copy of a 10-page original costs {{vnd:12000}}: two pages at {{vnd:2000}} and eight at {{vnd:1000}}. Three copies cost {{vnd:36000}}, because the count starts again with each copy."
+        },
+        {
+          "type": "h3",
+          "text": "Is a circular from 2016 still in force?"
+        },
+        {
+          "type": "p",
+          "text": "We found no replacement on 26 December 2026. In December 2025 the finance minister [described both circulars as the current rules](https://tuoitre.vn/bo-truong-bo-tai-chinh-phan-hoi-de-xuat-mien-le-phi-chung-thuc-ban-sao-cho-nguoi-dan-20251217082458069.htm). In January 2026 Hanoi [published the same copy and signature rates](https://dantri.com.vn/noi-vu/quy-dinh-moi-ve-muc-phi-va-thoi-han-chung-thuc-giay-to-tai-cap-xa-tu-2026-20260128222541284.htm)."
+        },
+        {
+          "type": "p",
+          "text": "Two later fee circulars do not name either one in the government's published accounts: [149/2026/TT-BTC](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-149-2026-tt-btc-sua-doi-bo-sung-mot-so-dieu-cua-cac-thong-tu-quy-dinh-ve-phi-le-phi-119261012162155495.htm), effective 23 November 2026, and [177/2026/TT-BTC](https://xaydungchinhsach.chinhphu.vn/thong-tu-so-177-2026-tt-btc-sua-doi-bo-sung-bai-bo-mot-loat-quy-dinh-ve-phi-le-phi-tu-01-02-2027-119261215113605588.htm), effective 1 February 2027."
+        }
+      ]
+    },
+    {
+      "id": "certified-translation-cost",
+      "title": "How much does a certified translation cost in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You pay two amounts: the state fee of {{vnd:10000}} a document for the translator's signature, and the translator's own price, which is usually the larger part. The official certifies who signed. The [translator is responsible for accuracy](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html)."
+        },
+        {
+          "type": "p",
+          "text": "Circular 257 still prints a rate of {{vnd:10000}} a page for notarising a translation. That service left the notary's work when the [2024 Law on Notarisation](https://lsvn.vn/se-khong-con-can-thuc-hien-cong-chung-ban-dich-tu-01-7-a159826.html) took effect on 1 July 2025. If you are quoted a state fee per page, ask which rule it comes from."
+        },
+        {
+          "type": "h3",
+          "text": "What can a notary office charge for translating?"
+        },
+        {
+          "type": "p",
+          "text": "Each province [sets a maximum price](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-109-vbhn-vpqh-2026-luat-cong-chung-436049-d5.html) for extra services at notary offices, and each office must display its prices. Ho Chi Minh City's ceilings are in [Decision 652/QĐ-UBND of 18 February 2025](https://caselaw.vn/van-ban-phap-luat/583814-quyet-dinh-so-652-qd-ubnd-ngay-18-02-2025-ve-muc-gia-toi-da-doi-voi-dich-vu-theo-yeu-cau-lien-quan-den-cong-viec-cong-chung-ap-dung-tai-cac-to-chuc-hanh-nghe-cong-chung-tren-dia-ban-thanh-pho-ho-chi-minh). We could not confirm whether it has been updated since, so check the list on the office wall."
+        },
+        {
+          "type": "table",
+          "caption": "Maximum service prices at Ho Chi Minh City notary offices, from Decision 652/QĐ-UBND dated 18 February 2025. These are ceilings, separate from the state fees above.",
+          "headers": [
+            "Service",
+            "Maximum price"
+          ],
+          "rows": [
+            [
+              "Translation, first page",
+              "{{vnd:200000}}"
+            ],
+            [
+              "Translation, later pages: English, Chinese, Korean, German, French, Russian, Japanese",
+              "{{vnd:200000}} a page"
+            ],
+            [
+              "Translation, later pages: other languages",
+              "{{vnd:300000}} a page"
+            ],
+            [
+              "Second copy of the translation",
+              "{{vnd:30000}} a page"
+            ],
+            [
+              "Interpreting, English or Chinese",
+              "{{vnd:500000}} an hour, up to {{vnd:2600000}} a matter"
+            ],
+            [
+              "Drafting a power of attorney",
+              "{{vnd:350000}} a case"
+            ],
+            [
+              "Photocopying",
+              "{{vnd:2000}} an A4 sheet"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "At those ceilings, a five-page English translation costs at most {{vnd:1000000}}, plus {{vnd:10000}} to certify the signature. To look for a provider, you can browse [services on eno.vn](/c/services), our own listings. Before paying anyone, ask which office will certify the translator's signature and whether that fee is included."
+        }
+      ]
+    },
+    {
+      "id": "ward-or-notary-office",
+      "title": "Where can you get documents notarised in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For a copy, a signature or a translation, use any ward People's Committee or any notary office. The [consolidated certification decree](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html) gives both the power and says copies and signatures do not depend on where you live."
+        },
+        {
+          "type": "p",
+          "text": "Two services are often confused. Certification (chứng thực) confirms that a copy matches its original or that a person signed. Notarisation (công chứng) is a notary's work on a transaction, such as a contract or a power of attorney."
+        },
+        {
+          "type": "table",
+          "caption": "Ward People's Committee or notary office, from the consolidated certification decree, the Law on Notarisation and Ho Chi Minh City's April 2026 transfer.",
+          "headers": [
+            "Task",
+            "Ward People's Committee",
+            "Notary office"
+          ],
+          "rows": [
+            [
+              "Certified copy",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Certified signature",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Translator's signature",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Contracts on land, homes or movable property",
+              "Yes, but not in the 112 Ho Chi Minh City wards and communes that handed this over",
+              "Yes"
+            ],
+            [
+              "Extra charges to ask about",
+              "Printing, photocopying or typing, up to a provincial ceiling",
+              "Drafting, translating, copying or off-site visits, up to a provincial ceiling"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Contracts in Ho Chi Minh City",
+          "text": "Since 27 April 2026, [112 wards and communes in the city](https://tuoitre.vn/plo/tphcm-cong-bo-danh-sach-112-xa-phuong-chuyen-chung-thuc-sang-cong-chung-post904383.html) no longer certify transactions, which go to notary offices. The [points transferred](https://tuoitre.vn/plo/tu-27-4-nhieu-giao-dich-tai-tphcm-khong-con-do-ubnd-cap-xa-chung-thuc-post904373.html) do not include copies, signatures or translators' signatures."
+        }
+      ]
+    },
+    {
+      "id": "what-to-bring",
+      "title": "How to get documents notarised in Vietnam, and what to bring",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bring the original, your passport and the unsigned document. The [decree](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html) sets a same-day result for requests received by 15:00, and the next working day after that. Large or complex requests can take up to 2 more working days."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Check the original",
+              "text": "An original that is altered, too damaged to read, or marked as not to be copied will be refused."
+            },
+            {
+              "title": "For a certified copy",
+              "text": "Bring the original and the copy. If you bring only the original, the office makes the copy when it has a machine, and may charge for it."
+            },
+            {
+              "title": "For a certified signature",
+              "text": "Bring a valid passport or identity card and the document. **Do not sign it beforehand:** you sign in front of the official."
+            },
+            {
+              "title": "For a certified translation",
+              "text": "The translation must be attached to the original. A translator registered with that office has a specimen signature on file, which the official compares."
+            },
+            {
+              "title": "Pay and check",
+              "text": "Count the pages of the original, compare the total with the table above, and ask for any extra service to be listed separately."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Can I translate my own document?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, for personal use, if you can prove the language. You need your identity document, a degree in that language or a university degree taught in it, and the translation attached to the original. You sign in front of the official. For an uncommon language, a written commitment that you are fluent can replace the degree."
+        },
+        {
+          "type": "h3",
+          "text": "Can I just have my signature on a contract certified?"
+        },
+        {
+          "type": "p",
+          "text": "Usually not. The decree tells officials to refuse signature certification when the paper is really a transaction. A power of attorney qualifies only if it is unpaid, carries no duty to compensate, and does not transfer property or rights to use real estate. Otherwise, ask a notary office."
+        },
+        {
+          "type": "p",
+          "text": "If you do not speak Vietnamese well, you need an interpreter when a transaction is certified. Ask the office whether you must bring one."
+        }
+      ]
+    },
+    {
+      "id": "foreign-documents",
+      "title": "How do I authenticate documents for use in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Get the foreign document apostilled or legalised first, then have it translated and the translator's signature certified in Vietnam. Without that first step, an office can [refuse both the copy and the translation](https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html), unless a treaty or reciprocity exempts the document."
+        },
+        {
+          "type": "p",
+          "text": "The Apostille Convention has applied in Vietnam since 11 September 2026 under [Decree 293/2026/ND-CP](https://thachkhoi.haiphong.gov.vn/tin-tuc-su-kien/nghi-dinh-so-293-2026-nd-cp-cua-chinh-phu-huong-dan-thuc-thi-cong-uoc-la-hay-ngay-05-10-1961-ve--966800). A valid apostille from a member country with treaty relations with Vietnam replaces consular legalisation. Documents from other countries still need legalisation. For degrees, see our guide to [getting your degree authenticated for Vietnam](/teach-in-vietnam/getting-your-degree-authenticated-for-vietnam)."
+        },
+        {
+          "type": "h3",
+          "text": "How do I legalise Vietnamese documents for use abroad?"
+        },
+        {
+          "type": "p",
+          "text": "For a country that accepts Vietnam's apostille, apply to the Ministry of Foreign Affairs. The fee is {{vnd:30000}} an apostille, according to the ministry's [Decision 3240/QĐ-BNG of 10 September 2026](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html). One to four paper documents take 1 working day."
+        },
+        {
+          "type": "p",
+          "text": "File at 40 Trần Phú, Hanoi, or at the Department of Foreign Affairs, 6 Alexandre de Rhodes, Ho Chi Minh City. You can submit a certified copy or certified translation as the document. Ask the receiving body abroad which form it wants before you pay for either."
+        }
+      ]
+    },
+    {
+      "id": "changes-january-2027",
+      "title": "What changes on 1 January 2027?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An amended Law on Notarisation takes effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Six types of transaction [will no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.",
+            "Notaries should [look up information in existing databases](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html) before asking you for papers, according to Quang Ngai's Department of Justice. You may pay a data fee.",
+            "Provinces may move the certification of transactions from People's Committees to notary offices. Call your ward first if you need a contract certified."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Fees for notarising sales and other contracts by value.** Circular 257 has separate scales, so ask the notary office for the figure in writing.",
+            "**Translation price ceilings outside Ho Chi Minh City.** Each province sets its own. Read the list displayed at the notary office.",
+            "**Whether a foreign authority will accept a Vietnamese certification.** Only the body asking for the document can confirm that.",
+            "**Which papers an employer must file.** See our guide to the [Vietnam work permit](/teach-in-vietnam/vietnam-work-permit-for-english-teachers)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the easiest way to get a document notarised in Vietnam?",
+      "a": "For a certified copy, take the original to any ward People's Committee or notary office before 15:00; the rule is a same-day result. You do not have to use the ward where you live. If you also need a translation, a notary office or ward with its own registered translators can save a trip, because their specimen signatures are already on file."
+    },
+    {
+      "q": "Is a translation notarised before July 2025 still valid in Vietnam?",
+      "a": "Yes, but using it takes a further step. Article 76(11) of the 2024 Law on Notarisation says such translations 'tiếp tục có giá trị sử dụng; trường hợp có nhu cầu sử dụng bản dịch thì thực hiện thủ tục chứng thực chữ ký người dịch'. In English: they remain valid for use; where the translation needs to be used, the procedure to certify the translator's signature is carried out. The legal site Thuvienphapluat reads this as covering anyone who needs to use such a translation, not only someone ordering a new one."
+    },
+    {
+      "q": "Can an office in Vietnam insist on a certified copy?",
+      "a": "Not always. Under the certification decree, where the law asks only for a copy, the receiving office may not demand a certified one, though it may ask to see the original to compare. Where the law asks for a certified copy, you need one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Circular 226/2016/TT-BTC on certification fees (full text)",
+      "publisher": "Ministry of Finance, via LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/thong-tu-226-2016-tt-btc-bo-tai-chinh-110796-d1.html"
+    },
+    {
+      "title": "Circular 226/2016/TT-BTC: official record with issue and effective dates",
+      "publisher": "Government of Vietnam document portal",
+      "url": "https://vanban.chinhphu.vn/?docid=188026&pageid=27160"
+    },
+    {
+      "title": "Circular 257/2016/TT-BTC on notarisation and certification fees (full text)",
+      "publisher": "Ministry of Finance, via Hethongphapluat",
+      "url": "https://hethongphapluat.com/thong-tu-257-2016-tt-btc-quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-phi-tham-dinh-tieu-chuan-dieu-kien-hanh-nghe-cong-chung-phi-tham-dinh-dieu-kien-hoat-dong-van-phong-cong-chung-le-phi.html"
+    },
+    {
+      "title": "Consolidated text 753/VBHN-BTP (2026) on certified copies, signatures and transactions",
+      "publisher": "Ministry of Justice, via LuatVietnam",
+      "url": "https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-753-vbhn-btp-2026-ve-cap-ban-sao-chung-thuc-ban-sao-va-chu-ky-425876-d5.html"
+    },
+    {
+      "title": "Consolidated text 109/VBHN-VPQH (2026), Law on Notarisation",
+      "publisher": "Office of the National Assembly, via LuatVietnam",
+      "url": "https://luatvietnam.vn/tu-phap/van-ban-hop-nhat-109-vbhn-vpqh-2026-luat-cong-chung-436049-d5.html"
+    },
+    {
+      "title": "Article 76 of the 2024 Law on Notarisation: transitional provisions",
+      "publisher": "National Assembly, via Hethongphapluat",
+      "url": "https://hethongphapluat.com/luat-cong-chung-2024/dieu-76"
+    },
+    {
+      "title": "Circular 149/2026/TT-BTC amending fee circulars (full text)",
+      "publisher": "Government of Vietnam policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-149-2026-tt-btc-sua-doi-bo-sung-mot-so-dieu-cua-cac-thong-tu-quy-dinh-ve-phi-le-phi-119261012162155495.htm"
+    },
+    {
+      "title": "Circular 177/2026/TT-BTC: fee rules amended and repealed from 1 February 2027",
+      "publisher": "Government of Vietnam policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-177-2026-tt-btc-sua-doi-bo-sung-bai-bo-mot-loat-quy-dinh-ve-phi-le-phi-tu-01-02-2027-119261215113605588.htm"
+    },
+    {
+      "title": "Procedure 2.001008: certifying the signature of a translator who is not a registered collaborator",
+      "publisher": "Hung Yen public service portal",
+      "url": "https://dichvucong.hungyen.gov.vn/hanoitrangchu/tra-cuu/chi-tiet-thu-tuc?ma-thu-tuc=36495"
+    },
+    {
+      "title": "Decision 652/QĐ-UBND of 18 February 2025 on maximum prices for notary-related services",
+      "publisher": "Ho Chi Minh City People's Committee, via Caselaw Vietnam",
+      "url": "https://caselaw.vn/van-ban-phap-luat/583814-quyet-dinh-so-652-qd-ubnd-ngay-18-02-2025-ve-muc-gia-toi-da-doi-voi-dich-vu-theo-yeu-cau-lien-quan-den-cong-viec-cong-chung-ap-dung-tai-cac-to-chuc-hanh-nghe-cong-chung-tren-dia-ban-thanh-pho-ho-chi-minh"
+    },
+    {
+      "title": "Decision 3240/QĐ-BNG of 10 September 2026 on the apostille procedure",
+      "publisher": "Ministry of Foreign Affairs, via LuatVietnam",
+      "url": "https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html"
+    },
+    {
+      "title": "Decree 293/2026/ND-CP on implementing the Apostille Convention",
+      "publisher": "Thach Khoi ward, Hai Phong",
+      "url": "https://thachkhoi.haiphong.gov.vn/tin-tuc-su-kien/nghi-dinh-so-293-2026-nd-cp-cua-chinh-phu-huong-dan-thuc-thi-cong-uoc-la-hay-ngay-05-10-1961-ve--966800"
+    },
+    {
+      "title": "Notable changes in the amended Law on Notarisation 2026",
+      "publisher": "Ho Chi Minh City People's Council",
+      "url": "https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026"
+    },
+    {
+      "title": "New notarisation rules from 1 January 2027",
+      "publisher": "Quang Ngai Department of Justice",
+      "url": "https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html"
+    },
+    {
+      "title": "Translations no longer need notarising from 1 July",
+      "publisher": "Vietnam Lawyer Magazine (Luật sư Việt Nam)",
+      "url": "https://lsvn.vn/se-khong-con-can-thuc-hien-cong-chung-ban-dich-tu-01-7-a159826.html"
+    },
+    {
+      "title": "Finance minister responds to a proposal to waive certified copy fees",
+      "publisher": "Tuoi Tre",
+      "url": "https://tuoitre.vn/bo-truong-bo-tai-chinh-phan-hoi-de-xuat-mien-le-phi-chung-thuc-ban-sao-cho-nguoi-dan-20251217082458069.htm"
+    },
+    {
+      "title": "Fees and time limits for certifying documents at commune level from 2026",
+      "publisher": "Dan Tri",
+      "url": "https://dantri.com.vn/noi-vu/quy-dinh-moi-ve-muc-phi-va-thoi-han-chung-thuc-giay-to-tai-cap-xa-tu-2026-20260128222541284.htm"
+    },
+    {
+      "title": "Ho Chi Minh City: 112 communes and wards move certification to notaries",
+      "publisher": "Phap Luat TP.HCM, on Tuoi Tre",
+      "url": "https://tuoitre.vn/plo/tphcm-cong-bo-danh-sach-112-xa-phuong-chuyen-chung-thuc-sang-cong-chung-post904383.html"
+    },
+    {
+      "title": "From 27 April, many transactions in Ho Chi Minh City are no longer certified by communes",
+      "publisher": "Phap Luat TP.HCM, on Tuoi Tre",
+      "url": "https://tuoitre.vn/plo/tu-27-4-nhieu-giao-dich-tai-tphcm-khong-con-do-ubnd-cap-xa-chung-thuc-post904373.html"
+    },
+    {
+      "title": "Notarisation and certification fees under Circular 257/2016/TT-BTC",
+      "publisher": "Nguyen Hue Notary Office",
+      "url": "https://congchungnguyenhue.com/tin-tuc/quy-dinh-muc-thu-che-do-thu-nop-quan-ly-su-dung-phi-cong-chung-phi-chung-thuc-189-1154.html"
+    }
+  ],
+  "related": [
+    "getting-your-degree-authenticated-for-vietnam",
+    "criminal-record-check-for-a-vietnam-work-permit",
+    "vietnam-work-permit-for-english-teachers",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "d036fc756bb16465d1e459507963f7048a815acf46be8a68c23a0bcc921315a2",
+      "w": 1672,
+      "h": 941,
+      "alt": "A faceless visitor presents a booklet and blank papers to a clerk at a counter with a stamp and stacked copies.",
+      "caption": "Getting documents notarised in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "3643b09494d2376f284c5345e04a2b483c0bc597b5d1b6eeee88ddb2b15e5e31",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-bring",
+        "alt": "A blank passport-like booklet, a sheet on a folder and stacked copies sit beside a stamp and ink pad.",
+        "caption": "Preparing your passport and original documents for the visit."
+      }
+    ]
+  }
+}

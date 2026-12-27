@@ -1,0 +1,564 @@
+{
+  "slug": "cach-chon-truong-quoc-te-tphcm-cho-con",
+  "title": "Cách chọn trường quốc tế tại TP. Hồ Chí Minh",
+  "description": "So sánh mười trường quốc tế tại TP. Hồ Chí Minh theo kỳ thi cuối cấp, khu vực, chi phí năm đầu, kiểm định và dự thảo quy định về học sinh Việt Nam.",
+  "h1": "Cách chọn trường quốc tế tại TP. Hồ Chí Minh: kỳ thi, khu vực, chi phí và những điều cần kiểm tra",
+  "eyebrow": "Chọn trường",
+  "intro": "Hãy chọn trường quốc tế tại TP. Hồ Chí Minh bằng cách kiểm tra lần lượt năm điều: bằng cấp cuối cấp, quãng đường đi học, tổng chi phí năm đầu, kiểm định độc lập và mức hỗ trợ tiếng Anh con bạn cần. Chúng tôi không tìm thấy bảng xếp hạng chính thức nào, nên “tốt nhất” là tốt nhất với con bạn. Nếu con có quốc tịch Việt Nam, hãy hỏi thêm một điều trước tiên: dự thảo nghị định được đưa tin tháng 12 năm 2026 sẽ thay đổi chương trình các em được học trước cấp trung học phổ thông.",
+  "keyPoints": [
+    "**Bắt đầu từ kỳ thi cuối cấp.** Mười trường được so sánh ở đây dẫn tới IB Diploma, A Level hoặc các môn Advanced Placement (AP) của Mỹ, và việc đổi hướng trong những năm học cuối rất khó.",
+    "**So sánh tổng tiền năm đầu, không chỉ học phí.** Với trẻ sáu tuổi, [BVIS](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees) niêm yết học phí thấp hơn [TAS](https://tas.edu.vn/admissions-page/fee-schedule) {{vnd:68000000}} cho năm học 2026-2027. Nhưng số tiền phải chi trong năm đầu chỉ chênh {{vnd:21100000}} khi cộng các khoản phí một lần và cả hai khoản đặt cọc được hoàn lại, theo trang web của chính các trường tính đến tháng 12 năm 2026.",
+    "**Tên trường không phải là chương trình học.** [Australian International School](https://www.aisvietnam.com/) dạy chương trình IB và Cambridge, theo trang web của trường tính đến tháng 12 năm 2026.",
+    "**Quy định với học sinh quốc tịch Việt Nam có thể thay đổi.** Một dự thảo nghị định chỉ cho phép các em học trọn chương trình nước ngoài từ cấp trung học phổ thông, theo [VietnamPlus](https://www.vietnamplus.vn/bo-gd-dt-khong-cam-truong-tu-thuc-day-tich-hop-chuong-trinh-quoc-te-post1152456.vnp) ngày 4 tháng 12 năm 2026.",
+    "**Thôi học cũng có thời hạn báo trước.** [BIS](https://www.nordangliaeducation.com/bis-hcmc/faqs), [BVIS](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees) và [ABCIS](https://www.theabcis.com/admission/school-fees/) đều chỉ hoàn tiền đặt cọc khi được báo trước 90 ngày, theo trang web của từng trường tính đến tháng 12 năm 2026. [TAS](https://tas.edu.vn/admissions-page/policy) yêu cầu báo trước bằng văn bản ít nhất 60 ngày làm việc, theo trang chính sách của trường tính đến tháng 12 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "best-international-school-in-ho-chi-minh-city",
+      "title": "Trường quốc tế nào tốt nhất tại TP. Hồ Chí Minh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không có một trường nào là tốt nhất, và chúng tôi không tìm thấy bảng xếp hạng chính thức. Điều đáng so sánh là học sinh tốt nghiệp với bằng cấp gì, cơ sở nằm ở đâu và đơn vị bên ngoài nào đánh giá trường."
+        },
+        {
+          "type": "p",
+          "text": "Trường quốc tế ở đây là trường tư dạy chương trình nước ngoài hoặc quốc tế, thường bằng tiếng Anh. Các trường dưới đây được xếp theo thứ tự bảng chữ cái, không phải xếp hạng. Từ tháng 7 năm 2025, địa chỉ dùng tên phường mới, nên chúng tôi ghi cả tên khu vực cũ."
+        },
+        {
+          "type": "table",
+          "caption": "Mười trường quốc tế tại TP. Hồ Chí Minh, theo trang web của các trường, đọc ngày 26 tháng 12 năm 2026. Thông tin về SSIS lấy từ Wikipedia vì chúng tôi không mở được trang web của trường.",
+          "headers": [
+            "Trường",
+            "Khu vực",
+            "Bằng cấp khi học xong",
+            "Đánh giá bên ngoài mà trường nêu"
+          ],
+          "rows": [
+            [
+              "[ABCIS](https://www.theabcis.com/)",
+              "Trung Sơn (Bình Hưng) và Nhà Bè",
+              "IGCSE, sau đó là AS và A Level",
+              "Đợt thanh tra British Schools Overseas, 2024"
+            ],
+            [
+              "[Australian International School (AIS)](https://www.aisvietnam.com/)",
+              "Thảo Điền (đến Year 6) và Thủ Thiêm (đến Year 13)",
+              "IGCSE, sau đó là IB Diploma",
+              "Council of International Schools, NEASC, IB, Cambridge"
+            ],
+            [
+              "[British International School (BIS)](https://www.nordangliaeducation.com/bis-hcmc)",
+              "Thảo Điền, ba cơ sở",
+              "IGCSE, sau đó là IB Diploma",
+              "IB World School; trường cho biết được chính phủ Anh xếp loại xuất sắc"
+            ],
+            [
+              "[British Vietnamese International School (BVIS)](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees)",
+              "Bình Hưng, cạnh Quận 7",
+              "IGCSE, sau đó là A Level",
+              "Không nêu trên trang chúng tôi đọc"
+            ],
+            [
+              "[Canadian International School](https://cis.edu.vn/en/)",
+              "Phường Tân Mỹ, phía Quận 7",
+              "IB Diploma",
+              "Hiển thị logo của IB, Council of International Schools, Cognia và WASC"
+            ],
+            [
+              "[European International School (EIS)](https://www.eishcmc.com/)",
+              "Thảo Điền",
+              "IB Diploma, phần lớn là song ngữ",
+              "IB, Council of International Schools, WASC"
+            ],
+            [
+              "[International School Ho Chi Minh City (ISHCMC)](https://www.ishcmc.com/accreditations)",
+              "Phía Thảo Điền (An Khánh), hai cơ sở",
+              "IB Diploma",
+              "IB, Council of International Schools, NEASC"
+            ],
+            [
+              "[Renaissance](https://www.renaissance.edu.vn/)",
+              "Phường Tân Thuận, phía Quận 7",
+              "IGCSE và IB Diploma",
+              "Không nêu trên trang chúng tôi đọc"
+            ],
+            [
+              "[Saigon South International School (SSIS)](https://en.wikipedia.org/wiki/Saigon_South_International_School)",
+              "Phú Mỹ Hưng, Quận 7",
+              "Chương trình Mỹ với AP hoặc IB Diploma",
+              "WASC"
+            ],
+            [
+              "[TAS](https://tas.edu.vn/)",
+              "Bình Trưng, cạnh cao tốc Long Thành",
+              "Chương trình Mỹ với AP; ứng viên IB Diploma",
+              "IB cho chương trình tiểu học; trang chúng tôi đọc không nêu kiểm định toàn trường"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có nên tin các danh sách “trường tốt nhất”?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy coi đó là danh sách tên trường, không phải bằng chứng. Hãy xem ai đăng danh sách, vì một số do chính các trường hoặc bên môi giới bất động sản viết. Trên eno.vn, [danh bạ trường học](/schools) có 36 trường quốc tế. Ai đăng nhập eno.vn cũng có thể bình chọn, mỗi tài khoản một phiếu cho mỗi trường; tài khoản doanh nghiệp không được bình chọn, và tài khoản của trường không được bình chọn cho chính trường đó. Ngày 26 tháng 12 năm 2026, chưa trường nào trong 36 trường có phiếu, nên danh bạ này cũng không thể cho bạn biết trường nào tốt nhất."
+        }
+      ]
+    },
+    {
+      "id": "which-curriculum",
+      "title": "Nên chọn chương trình học nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn chương trình con bạn có thể học tiếp nếu gia đình chuyển đi, và dẫn tới kỳ thi bạn muốn ở tuổi 18. Chuyển đổi giữa các chương trình tiểu học khá dễ; với các khóa luyện thi hai năm cuối thì không."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**IB Diploma:** khóa học hai năm với nhiều lĩnh vực, học vào cuối bậc phổ thông. Phù hợp với gia đình có thể chuyển sang nước khác, vì cùng một văn bằng được giảng dạy trên toàn thế giới.",
+            "**IGCSE rồi A Level:** các kỳ thi của Anh vào khoảng 16 và 18 tuổi, học ít môn hơn nhưng sâu hơn. Phù hợp với học sinh đã biết rõ môn thế mạnh của mình.",
+            "**Chương trình Mỹ với AP:** bằng tốt nghiệp trung học kèm các môn AP tự chọn. Phù hợp với gia đình có khả năng quay lại trường theo kiểu Mỹ."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Ứng viên chưa phải là được cấp phép",
+          "text": "Trường tự gọi mình là **ứng viên** IB là trường chưa được cấp phép dạy chương trình đó. [TAS](https://tas.edu.vn/) tự mô tả như vậy đối với IB Diploma tính đến tháng 12 năm 2026. Với bất kỳ trường ứng viên nào, hãy hỏi khi nào trường dự kiến có quyết định và con bạn sẽ lấy bằng gì nếu quyết định đến muộn."
+        },
+        {
+          "type": "h3",
+          "text": "Year 2 có tương đương lớp 1 không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu xét theo độ tuổi. Cách đánh số Year của hệ Anh cao hơn một bậc, nên hãy so sánh giá theo ngày sinh. [EIS](https://www.eishcmc.com/admissions/fees) xếp lớp 1 và Year 2 là cùng một lớp trong bảng phí 2026-2027, dành cho trẻ sinh từ ngày 1 tháng 9 năm 2019 đến ngày 31 tháng 8 năm 2020."
+        }
+      ]
+    },
+    {
+      "id": "international-or-local-school",
+      "title": "Trường quốc tế khác trường Việt Nam như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khác ở chương trình học và bằng cấp cuối cùng. Trường Việt Nam dạy chương trình giáo dục quốc gia, chủ yếu bằng tiếng Việt. Trường quốc tế dạy chương trình nước ngoài, còn trường song ngữ hoặc tích hợp kết hợp cả hai."
+        },
+        {
+          "type": "p",
+          "text": "Từ “quốc tế” trong tên trường không chứng minh được nhiều. Sở giáo dục của thành phố đã yêu cầu các trường rà soát những tên như vậy theo Nghị định 360/2026/ND-CP. Các trường thành lập trước đây có tên dễ gây hiểu lầm về tư cách của trường phải đổi tên trước ngày 17 tháng 9 năm 2027, theo [Giáo dục Việt Nam](https://giaoduc.net.vn/tphcm-so-gddt-yeu-cau-truong-ten-goi-co-chua-cum-tu-quoc-te-quoc-gia-ra-soat-doi-ten-post263866.gd) ngày 6 tháng 11 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Trẻ em Việt Nam có được học trường quốc tế không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nhưng quy định có thể siết chặt hơn. Hiện nay, học sinh Việt Nam phải chiếm dưới 50% số học sinh theo học chương trình nước ngoài tại trường có vốn đầu tư nước ngoài, theo [Luật sư Việt Nam](https://lsvn.vn/truong-tu-thuc-du-kien-chi-duoc-day-chuong-trinh-quoc-te-cho-hoc-sinh-thpt-a183662.html) ngày 6 tháng 12 năm 2026. Vì vậy, việc có được nhận hay không có thể phụ thuộc vào quốc tịch cũng như năng lực."
+        },
+        {
+          "type": "p",
+          "text": "Bộ Giáo dục và Đào tạo đã soạn dự thảo nghị định mới. Khi đó, học sinh Việt Nam chỉ được học trọn chương trình nước ngoài từ cấp trung học phổ thông, nhưng có thể học chương trình tích hợp ở mọi cấp. Học sinh đang theo học được học hết cấp hiện tại. Bộ cho biết dự thảo [không cấm học sinh Việt Nam](https://www.vietnamplus.vn/bo-gd-dt-khong-cam-truong-tu-thuc-day-tich-hop-chuong-trinh-quoc-te-post1152456.vnp) học tại các trường này, và ngày 4 tháng 12 năm 2026 nói rằng sẽ tiếp tục xem xét các ý kiến góp ý."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Hỏi trước khi đóng tiền",
+          "text": "Nếu con bạn có quốc tịch Việt Nam, dù là duy nhất hay cùng một quốc tịch khác, hãy hỏi trường bằng văn bản: “Con tôi sẽ được đăng ký học chương trình nào, và điều gì sẽ xảy ra khi cháu lên lớp 6 và lớp 10 nếu dự thảo nghị định được thông qua?”"
+        }
+      ]
+    },
+    {
+      "id": "how-much-does-it-cost",
+      "title": "Học trường quốc tế tại TP. Hồ Chí Minh tốn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với trẻ sáu tuổi trong năm học 2026-2027, học phí tại sáu trường dưới đây từ {{vnd:496600000}} đến {{vnd:769900000}} một năm, theo trang học phí của các trường tính đến tháng 12 năm 2026. Năm đầu còn phải cộng thêm các khoản phí một lần."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí 2026-2027, phí một lần và tiền đặt cọc, theo trang web của từng trường, đọc ngày 26 tháng 12 năm 2026. Học phí là mức khi đóng một lần cho cả năm. TAS không nêu phí một lần và tiền đặt cọc sách giáo khoa áp dụng cho năm học nào.",
+          "headers": [
+            "Trường",
+            "Học phí, lớp 1 / Year 2",
+            "Phí một lần cho học sinh mới",
+            "Học phí, năm cuối"
+          ],
+          "rows": [
+            [
+              "[BVIS](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees)",
+              "{{vnd:496600000}}",
+              "{{vnd:77000000}}, cộng tiền đặt cọc được hoàn lại {{vnd:36700000}}",
+              "{{vnd:708800000}}"
+            ],
+            [
+              "[ABCIS](https://www.theabcis.com/admission/school-fees/)",
+              "{{vnd:531190000}}",
+              "{{vnd:24000000}}; không ghi số tiền đặt cọc",
+              "{{vnd:837930000}}"
+            ],
+            [
+              "[TAS](https://tas.edu.vn/admissions-page/fee-schedule)",
+              "{{vnd:564600000}}",
+              "{{vnd:45800000}}, cộng tiền đặt cọc sách giáo khoa được hoàn lại {{vnd:21000000}} cho lớp 1-12 ([trang chính sách](https://tas.edu.vn/admissions-page/policy))",
+              "{{vnd:767000000}}"
+            ],
+            [
+              "[EIS](https://www.eishcmc.com/admissions/fees)",
+              "{{vnd:594600000}}",
+              "Không có trên trang; hãy hỏi trường",
+              "{{vnd:814100000}}"
+            ],
+            [
+              "[AIS](https://www.aisvietnam.com/admissions/fees)",
+              "{{vnd:653400000}}",
+              "Không có trên trang; hãy hỏi trường",
+              "{{vnd:908000000}}"
+            ],
+            [
+              "[ISHCMC](https://www.ishcmc.com/admission/tuition-fees)",
+              "{{vnd:769900000}}, đã gồm phí phát triển",
+              "{{vnd:50000000}}",
+              "{{vnd:1055300000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thứ tự thay đổi khi bạn cộng tất cả lại. Trong năm đầu, BVIS tốn {{vnd:610300000}} kể cả tiền đặt cọc, còn TAS tốn {{vnd:631400000}} kể cả tiền đặt cọc sách giáo khoa. ABCIS tốn {{vnd:555190000}} chưa tính tiền đặt cọc, dù học phí cao hơn BVIS."
+        },
+        {
+          "type": "p",
+          "text": "Tổng số tiền của TAS gộp các khoản có thời điểm khác nhau. [Bảng phí](https://tas.edu.vn/admissions-page/fee-schedule) của trường ghi học phí là của năm 2026-2027 nhưng không nêu năm cho phí nộp hồ sơ và phí ghi danh. [Trang chính sách](https://tas.edu.vn/admissions-page/policy) không nêu năm cho tiền đặt cọc sách giáo khoa, và vẫn hiển thị ngày của các học kỳ từ 2024. Hãy đề nghị TAS xác nhận cả ba khoản theo ngày con bạn bắt đầu học."
+        },
+        {
+          "type": "p",
+          "text": "BIS không có trong bảng vì chúng tôi không đọc được các mức phí trên trang web; hãy hỏi trường để lấy bảng phí. [Tuoi Tre News](https://news.tuoitre.vn/in-ho-chi-minh-city-intl-school-tuition-for-2026-27-tops-38000-a-year-103260826094559599.htm) ngày 26 tháng 8 năm 2026 đưa tin BIS có học phí cao nhất trong các trường được khảo sát, và nhiều trường đã tăng phí 3-6% cho năm học này. [Hướng dẫn về học phí trường quốc tế](/huong-dan/truong-quoc-te-tphcm) của chúng tôi đề cập thêm nhiều khối lớp."
+        },
+        {
+          "type": "h3",
+          "text": "Học phí chưa bao gồm những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Mỗi trường mỗi khác, nên hai mức giá gần nhau có thể bao gồm những thứ khác nhau."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Bữa trưa:** [BVIS](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees) đã tính trong học phí. [ISHCMC](https://www.ishcmc.com/admission/tuition-fees) thu riêng tiền ăn trưa và xe đưa đón, nhưng đã gồm một bộ đồng phục.",
+            "**Thi cử:** BVIS đã gồm các kỳ thi quốc tế. ISHCMC thu phí thi IB, còn [ABCIS](https://www.theabcis.com/admission/school-fees/) niêm yết {{vnd:5500000}} cho mỗi môn AS hoặc A Level ở Year 13.",
+            "**Hỗ trợ tiếng Anh:** BVIS và ISHCMC đều ghi khoản này nằm trong học phí khi học sinh cần. Hãy hỏi giá ở tất cả các trường còn lại.",
+            "**Đóng theo đợt:** tại [EIS](https://www.eishcmc.com/admissions/fees), bốn đợt đóng cho lớp 1 cộng lại là {{vnd:630000000}}, cao hơn {{vnd:35400000}} so với đóng một lần."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-are-the-schools",
+      "title": "Các trường quốc tế nằm ở đâu, và quãng đường đi học quan trọng đến mức nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mười trường chia thành hai nhóm: Thảo Điền và Thủ Thiêm ở phía đông, và Quận 7 cùng Bình Hưng và Nhà Bè ở phía nam. Hãy chọn phía của thành phố trước khi ký hợp đồng thuê nhà, vì con bạn đi quãng đường này hai lần mỗi ngày."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Phía đông (Quận 2 cũ):** AIS, BIS, EIS, ISHCMC và TAS.",
+            "**Phía nam (Quận 7 và xa hơn):** ABCIS, BVIS, Canadian International School, Renaissance và SSIS."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra con bạn sẽ học ở cơ sở nào, hiện tại và sau này. [AIS](https://www.aisvietnam.com/) chỉ dạy đến Year 6 tại Thảo Điền, nên học sinh lớn hơn học ở Thủ Thiêm. [ISHCMC](https://www.ishcmc.com/contact-us) có một cơ sở đến lớp 5 và một cơ sở khác từ lớp 6, còn [BIS](https://www.nordangliaeducation.com/bis-hcmc/faqs) chia các độ tuổi ra ba cơ sở. Điều này quan trọng nếu bạn có hai con."
+        },
+        {
+          "type": "p",
+          "text": "Để chọn nhà phù hợp với trường, hãy so sánh [giá thuê tại Thảo Điền và Quận 7](/huong-dan/thue-can-ho-thao-dien-quan-7-gia-thue), hoặc đọc về [các quận phù hợp với gia đình có con nhỏ](/huong-dan/nen-o-quan-nao-tphcm-gia-dinh-co-con-nho)."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-you-pay",
+      "title": "Cần kiểm tra gì trước khi đóng tiền cho trường?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra kết quả đánh giá bên ngoài, điều khoản hoàn phí và nguồn tài chính của trường. Điều cuối cùng dễ bị bỏ qua, và một vụ đổ vỡ tại thành phố này cho thấy vì sao nó quan trọng."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Chuyện đã xảy ra tại AISVN",
+          "text": "Thành phố công bố giải thể American International School Vietnam vào ngày 12 tháng 1 năm 2026. Hơn 900 phụ huynh đã góp tiền vào các gói không lãi suất, với lời hứa được hoàn trả sau khi con tốt nghiệp, theo [VnExpress International](https://e.vnexpress.net/news/news/education/ho-chi-minh-city-dissolves-american-international-school-after-months-of-financial-turmoil-5004874.html). Đây là trường khác với AIS và TAS."
+        },
+        {
+          "type": "p",
+          "text": "Vào tháng 5 năm 2024, chưa có giới hạn về số năm học phí mà trường được thu trước, theo [Giáo dục Việt Nam](https://giaoduc.net.vn/truong-tu-day-chuong-trinh-quoc-te-hoc-phi-cao-phu-huynh-can-tinh-tao-chon-lua-post242759.gd). Một chuyên gia được dẫn lời trong bài ví gói như vậy với khoản phụ huynh cho trường vay. Đóng từng năm hoặc từng học kỳ sẽ hạn chế số tiền bạn có thể mất."
+        },
+        {
+          "type": "h3",
+          "text": "Nghỉ học sớm có được hoàn tiền không?"
+        },
+        {
+          "type": "p",
+          "text": "Thường chỉ được một phần, và điều khoản khác nhau giữa các trường. [BVIS](https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees) hoàn 55% học phí cả năm nếu ngày học cuối rơi vào học kỳ 1, 30% nếu vào học kỳ 2 và không hoàn gì nếu vào học kỳ 3, theo trang của trường tính đến tháng 12 năm 2026. Tiền đặt cọc chỉ được trả lại khi báo trước 90 ngày bằng văn bản, còn phí nộp hồ sơ và phí ghi danh không được hoàn. Nếu công việc có thể khiến bạn phải chuyển đi, hãy đề nghị công ty chi trả cho thời gian báo trước."
+        },
+        {
+          "type": "p",
+          "text": "[TAS](https://tas.edu.vn/admissions-page/policy) yêu cầu báo bằng văn bản ít nhất 60 ngày làm việc trước ngày học cuối, theo trang chính sách của trường tính đến tháng 12 năm 2026. Khoảng thời gian đó tương đương chừng 12 tuần học. Trường hoàn tiền đặt cọc sách giáo khoa sau khi trừ các khoản chưa thanh toán như sách bị mất, tiền ăn trưa và tiền xe đưa đón."
+        },
+        {
+          "type": "h3",
+          "text": "Kiểm định cho bạn biết điều gì?"
+        },
+        {
+          "type": "p",
+          "text": "Kiểm định cho biết một tổ chức bên ngoài đã đánh giá toàn bộ nhà trường. Giấy phép của IB hẹp hơn: nó cho phép trường dạy một chương trình IB cụ thể. Hãy xin bản báo cáo đầy đủ mới nhất kèm ngày lập, rồi đọc phần khuyến nghị, đừng đọc phần tóm tắt."
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose-step-by-step",
+      "title": "Các bước chọn trường quốc tế",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Rút danh sách còn ba trường trên giấy, rồi để các buổi tham quan và bài đánh giá đầu vào của con quyết định."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chốt kỳ thi cuối cấp",
+              "text": "Chọn giữa IB Diploma, A Level và chương trình Mỹ, dựa trên nơi con bạn có thể học tiếp sau này."
+            },
+            {
+              "title": "Chọn phía đông hay phía nam",
+              "text": "Đi thử từ nơi bạn dự định ở vào giờ đưa đón học sinh trong ngày thường, không phải cuối tuần."
+            },
+            {
+              "title": "Xin báo giá đầy đủ bằng văn bản",
+              "text": "Đề nghị một bảng tính theo ngày sinh của con: học phí, mọi khoản phí một lần, tiền đặt cọc, xe đưa đón, ăn trưa, đồng phục, thi cử và hỗ trợ tiếng Anh."
+            },
+            {
+              "title": "Hỏi về hỗ trợ tiếng Anh",
+              "text": "[BIS](https://www.nordangliaeducation.com/bis-hcmc/faqs) bắt buộc học sinh tham gia hỗ trợ khi được nhận với điều kiện đó. Hãy hỏi con bạn sẽ phải bỏ những tiết học nào, chi phí bao nhiêu và khi nào được kết thúc chương trình hỗ trợ."
+            },
+            {
+              "title": "Tham quan vào ngày học bình thường",
+              "text": "Hãy hỏi năm ngoái có bao nhiêu giáo viên nghỉ việc, lớp của con có bao nhiêu học sinh và bao nhiêu em có cùng tiếng mẹ đẻ với con. Để so sánh, BIS nêu sĩ số tối đa là 24 ở các lớp tiểu học và trung học."
+            },
+            {
+              "title": "Đọc điều khoản trước khi đóng tiền",
+              "text": "Tìm thời hạn báo trước, bảng hoàn phí và mức phí trả chậm. Sau đó mới đóng phí ghi danh, khoản mà BIS, BVIS, ABCIS và TAS đều nói là không hoàn lại."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn chuyển đến vì công việc giảng dạy, suất học cho con có thể nằm trong gói đãi ngộ: xem [chuyển đến Việt Nam cùng gia đình](/teach-in-vietnam/moving-to-vietnam-with-family-as-a-teacher)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Mọi trường trong thành phố.** Chúng tôi so sánh mười trường; [danh bạ](/schools) có thêm nhiều trường khác, gồm cả trường song ngữ.",
+            "**Trường tiểu học ở các thành phố khác.** Xem [trường tiểu học quốc tế tại Việt Nam](/huong-dan/truong-tieu-hoc-quoc-te).",
+            "**Hỗ trợ học sinh có nhu cầu giáo dục đặc biệt.** Các trang chúng tôi đọc không nêu rõ dịch vụ này. Hãy gửi trường mọi báo cáo đánh giá và xin kế hoạch bằng văn bản trước khi đóng tiền.",
+            "**Văn bản cuối cùng của dự thảo nghị định.** Các bài báo chúng tôi đọc nói về bản dự thảo, không phải nghị định đã ký. Hãy hỏi trường hoặc Sở Giáo dục và Đào tạo thành phố về tình hình hiện tại."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Việt Nam có trường quốc tế tốt không?",
+      "a": "Có. Một số trường tại TP. Hồ Chí Minh nêu tên các tổ chức bên ngoài được công nhận. ISHCMC nêu Council of International Schools, NEASC và IB. EIS nêu Council of International Schools, WASC và IB. ABCIS dẫn đợt thanh tra British Schools Overseas năm 2024. Đây là thông tin do chính các trường công bố tính đến tháng 12 năm 2026, nên hãy xin từng trường bản báo cáo mới nhất."
+    },
+    {
+      "q": "Top 10 trường quốc tế tốt nhất tại TP. Hồ Chí Minh gồm những trường nào?",
+      "a": "Chúng tôi không tìm thấy top 10 chính thức nào. Mười trường đáng so sánh là ABCIS, AIS, BIS, BVIS, Canadian International School, EIS, ISHCMC, Renaissance, SSIS và TAS. Đây là thứ tự bảng chữ cái, không phải xếp hạng. Hãy chọn lọc theo kỳ thi cuối cấp, phía của thành phố và chi phí năm đầu."
+    },
+    {
+      "q": "Khi nào nên nộp hồ sơ vào trường quốc tế tại TP. Hồ Chí Minh?",
+      "a": "Hãy nộp ngay khi bạn biết ngày chuyển đến. BIS nhận hồ sơ quanh năm và cho hầu hết các độ tuổi bắt đầu học vào bất kỳ lúc nào nếu còn chỗ, theo trang web của trường tính đến tháng 12 năm 2026. Với hai năm luyện thi cuối, trước tiên hãy hỏi trường có nhận học sinh sau khi khóa học đã bắt đầu hay không."
+    },
+    {
+      "q": "Trường quốc tế yêu cầu những giấy tờ gì?",
+      "a": "BIS yêu cầu hộ chiếu và giấy khai sinh của trẻ, một ảnh, hộ chiếu hoặc căn cước của cả cha và mẹ, học bạ gần đây bằng tiếng Anh, phiếu sức khỏe có chữ ký bác sĩ và hồ sơ tiêm chủng, theo yêu cầu nhập học của trường tính đến tháng 12 năm 2026. Các trường khác có thể yêu cầu khác. Hãy xin học bạ trước khi rời trường hiện tại."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISHCMC Tuition Fees 2026-27",
+      "publisher": "International School Ho Chi Minh City",
+      "url": "https://www.ishcmc.com/admission/tuition-fees"
+    },
+    {
+      "title": "Tuition Fees at BVIS HCMC",
+      "publisher": "British Vietnamese International School (Nord Anglia Education)",
+      "url": "https://www.nordangliaeducation.com/bvis-hcmc/admissions/tuition-fees"
+    },
+    {
+      "title": "ABCIS School Fees 2026-2027",
+      "publisher": "The ABC International School",
+      "url": "https://www.theabcis.com/admission/school-fees/"
+    },
+    {
+      "title": "Fee Schedule",
+      "publisher": "TAS",
+      "url": "https://tas.edu.vn/admissions-page/fee-schedule"
+    },
+    {
+      "title": "Policy (textbook deposit, refunds and withdrawal notice)",
+      "publisher": "TAS",
+      "url": "https://tas.edu.vn/admissions-page/policy"
+    },
+    {
+      "title": "Fees 2026-2027",
+      "publisher": "European International School Ho Chi Minh City",
+      "url": "https://www.eishcmc.com/admissions/fees"
+    },
+    {
+      "title": "Fees 2026-2027",
+      "publisher": "Australian International School",
+      "url": "https://www.aisvietnam.com/admissions/fees"
+    },
+    {
+      "title": "Entry requirements",
+      "publisher": "British International School Ho Chi Minh City",
+      "url": "https://www.nordangliaeducation.com/bis-hcmc/admissions/entry-requirements"
+    },
+    {
+      "title": "Essential information about BIS HCMC (FAQs)",
+      "publisher": "British International School Ho Chi Minh City",
+      "url": "https://www.nordangliaeducation.com/bis-hcmc/faqs"
+    },
+    {
+      "title": "BIS HCMC",
+      "publisher": "British International School Ho Chi Minh City",
+      "url": "https://www.nordangliaeducation.com/bis-hcmc"
+    },
+    {
+      "title": "Accreditations",
+      "publisher": "International School Ho Chi Minh City",
+      "url": "https://www.ishcmc.com/accreditations"
+    },
+    {
+      "title": "Contact us (campus addresses)",
+      "publisher": "International School Ho Chi Minh City",
+      "url": "https://www.ishcmc.com/contact-us"
+    },
+    {
+      "title": "Australian International School Vietnam",
+      "publisher": "Australian International School",
+      "url": "https://www.aisvietnam.com/"
+    },
+    {
+      "title": "European International School Ho Chi Minh City",
+      "publisher": "European International School Ho Chi Minh City",
+      "url": "https://www.eishcmc.com/"
+    },
+    {
+      "title": "The ABC International School",
+      "publisher": "The ABC International School",
+      "url": "https://www.theabcis.com/"
+    },
+    {
+      "title": "Canadian International School",
+      "publisher": "Canadian International School",
+      "url": "https://cis.edu.vn/en/"
+    },
+    {
+      "title": "Renaissance International School Saigon",
+      "publisher": "Renaissance International School Saigon",
+      "url": "https://www.renaissance.edu.vn/"
+    },
+    {
+      "title": "TAS",
+      "publisher": "TAS",
+      "url": "https://tas.edu.vn/"
+    },
+    {
+      "title": "Ministry: private schools not barred from integrated international programmes (in Vietnamese)",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/bo-gd-dt-khong-cam-truong-tu-thuc-day-tich-hop-chuong-trinh-quoc-te-post1152456.vnp"
+    },
+    {
+      "title": "Draft: private schools to teach international programmes only at upper secondary (in Vietnamese)",
+      "publisher": "Luật sư Việt Nam",
+      "url": "https://lsvn.vn/truong-tu-thuc-du-kien-chi-duoc-day-chuong-trinh-quoc-te-cho-hoc-sinh-thpt-a183662.html"
+    },
+    {
+      "title": "City schools told to review names containing \"international\" or \"national\" (in Vietnamese)",
+      "publisher": "Giáo dục Việt Nam",
+      "url": "https://giaoduc.net.vn/tphcm-so-gddt-yeu-cau-truong-ten-goi-co-chua-cum-tu-quoc-te-quoc-gia-ra-soat-doi-ten-post263866.gd"
+    },
+    {
+      "title": "Private schools with international programmes and high fees: advice for parents (in Vietnamese)",
+      "publisher": "Giáo dục Việt Nam",
+      "url": "https://giaoduc.net.vn/truong-tu-day-chuong-trinh-quoc-te-hoc-phi-cao-phu-huynh-can-tinh-tao-chon-lua-post242759.gd"
+    },
+    {
+      "title": "Ho Chi Minh City dissolves American International School after months of financial turmoil",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/news/education/ho-chi-minh-city-dissolves-american-international-school-after-months-of-financial-turmoil-5004874.html"
+    },
+    {
+      "title": "In Ho Chi Minh City, int'l school tuition for 2026-27 tops $38,000 a year",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/in-ho-chi-minh-city-intl-school-tuition-for-2026-27-tops-38000-a-year-103260826094559599.htm"
+    },
+    {
+      "title": "Saigon South International School",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saigon_South_International_School"
+    }
+  ],
+  "related": [
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city",
+    "international-school-jobs-in-vietnam"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "166fce75827e878cb554084aafa6ad585f733fad178a131e69d1119b5c453595",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một gia đình đứng trước ngôi trường nhiệt đới, xung quanh là biểu tượng về bằng cấp, đi lại, chi phí, kiểm định và hỗ trợ ngôn ngữ.",
+      "caption": "Chọn trường quốc tế tại TP. Hồ Chí Minh theo nhu cầu của con bạn."
+    },
+    "figures": [
+      {
+        "id": "3a73c23b7b463d19064b59a43c0fed462e65faedab0f857a9ac258701ea625aa",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-much-does-it-cost",
+        "alt": "Cặp sách được bao quanh bởi đồng xu, quyển sách, xe buýt, bữa ăn, đồng phục và dụng cụ hoạt động.",
+        "caption": "Hãy tính tổng chi phí năm đầu khi so sánh các trường."
+      },
+      {
+        "id": "d15d1d4ae7f0791562b9571d0fc4cfca811a0f6f7aa6073c5ccab8bbbc2ddc8f",
+        "w": 1448,
+        "h": 1086,
+        "after": "where-are-the-schools",
+        "alt": "Phụ huynh và con đứng bên con đường nối nhà với trường, phía trên là đồng hồ cát và đám mây mưa.",
+        "caption": "Hãy tính đến thời gian di chuyển và điều kiện đi lại hằng ngày trên đường đến trường."
+      }
+    ]
+  }
+}

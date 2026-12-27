@@ -1,0 +1,622 @@
+{
+  "slug": "vinwonders-ticket-prices-vietnam",
+  "title": "VinWonders ticket price by park: adult, child, senior (2026)",
+  "description": "VinWonders ticket prices for each park in Vietnam: adult, child and senior rates, opening hours, what is included, and which water parks are shut this winter.",
+  "h1": "VinWonders ticket prices in Vietnam: what each park costs, when it opens and what you get",
+  "eyebrow": "Tickets and days out",
+  "intro": "VinWonders ticket prices depend on height, not age: adults from 140 cm, children from 100 cm at most parks, seniors from 60, according to VinWonders, as of December 2026. Phu Quoc and Nha Trang cost the most. The standard adult ticket at Nam Hoi An is about 38% lower than at those two. VinWonders is Vinpearl's theme park brand in Vietnam. Two things catch people out: some parks give seniors no discount, and water activities near Hanoi are suspended.",
+  "keyPoints": [
+    "The standard adult ticket is {{vnd:1050000}} at both Phu Quoc and Nha Trang, according to [VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/), as of December 2026.",
+    "A senior aged 60 or over pays the child price at Phu Quoc, Nha Trang and Nam Hoi An, but the full adult price at Vu Yen and Cua Hoi, according to [VinWonders' sale page](https://vinwonders.com/en/offers/flash-sale-double-day/), as of December 2026.",
+    "Water activities at Wave Park & Water Park near Hanoi have been suspended since 2 November 2026 until further notice, according to [VinWonders](https://vinwonders.com/en/vinwonders-wave-park-water-park/).",
+    "Late entry costs less at two parks, according to VinWonders, as of December 2026: {{vnd:700000}} for an adult after 4 pm at [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), and {{vnd:450000}} after 2 pm at [Nam Hoi An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/).",
+    "The standard Nha Trang ticket includes the return cable car to the island. The zipline is extra."
+  ],
+  "sections": [
+    {
+      "id": "vinwonders-price-in-vietnam",
+      "title": "What is the VinWonders price in Vietnam, park by park?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A standard adult ticket runs from {{vnd:200000}} at Cua Hoi to {{vnd:1050000}} at Phu Quoc and Nha Trang. These are list prices from VinWonders' own pages, read on 26 December 2026. The price at checkout can differ, and it can change with your date."
+        },
+        {
+          "type": "table",
+          "caption": "Standard list prices per person, from the VinWonders page linked in each row, read on 26 December 2026",
+          "headers": [
+            "Park and official page",
+            "Adult (140 cm and over)",
+            "Child (100 to under 140 cm)",
+            "Senior (60 and over)"
+          ],
+          "rows": [
+            [
+              "[VinWonders Phu Quoc](https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/)",
+              "{{vnd:1050000}}",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "[VinWonders Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), with return cable car",
+              "{{vnd:1050000}}",
+              "{{vnd:800000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "[VinWonders Nam Hoi An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/)",
+              "{{vnd:650000}}",
+              "{{vnd:450000}}",
+              "{{vnd:450000}}"
+            ],
+            [
+              "[VinWonders Vu Yen](https://vinwonders.com/en/offers/flash-sale-double-day/), Hai Phong",
+              "{{vnd:550000}}",
+              "{{vnd:400000}}",
+              "{{vnd:550000}}"
+            ],
+            [
+              "[VinWonders Cua Hoi](https://vinwonders.com/en/offers/flash-sale-double-day/), Nghe An",
+              "{{vnd:200000}}",
+              "{{vnd:120000}}",
+              "{{vnd:200000}}"
+            ],
+            [
+              "[Wave Park or Water Park](https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/), near Hanoi, one park, Monday to Friday",
+              "{{vnd:250000}}",
+              "{{vnd:150000}} (80 to 140 cm)",
+              "No senior price listed"
+            ],
+            [
+              "[Wave Park or Water Park](https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/), one park, weekends and holidays",
+              "{{vnd:300000}}",
+              "{{vnd:210000}} (80 to 140 cm)",
+              "No senior price listed"
+            ],
+            [
+              "[Vinpearl Aquarium](https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/), Times City, Hanoi, Monday to Friday",
+              "{{vnd:210000}}",
+              "{{vnd:160000}} (80 to 139 cm)",
+              "No senior price listed"
+            ],
+            [
+              "[Vinpearl Aquarium](https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/), weekends and holidays",
+              "{{vnd:270000}}",
+              "{{vnd:210000}} (80 to 139 cm)",
+              "No senior price listed"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For two adults and one child between 100 and 140 cm, those list prices add up to {{vnd:2900000}} at Phu Quoc or Nha Trang, {{vnd:1750000}} at Nam Hoi An and {{vnd:1500000}} at Vu Yen."
+        },
+        {
+          "type": "h3",
+          "text": "Why do some pages show a lower Phu Quoc price?"
+        },
+        {
+          "type": "p",
+          "text": "They are probably out of date. A [VinWonders offer posted in February 2026](https://vinwonders.com/en/offers/vinwonders-phu-quoc-ultimate-offers-for-wonder-trip/) still gives {{vnd:950000}} for an adult, but its booking period ended on 30 June 2026. The current price page and the sale page for 1 January 2027 both show {{vnd:1050000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Who gets in without paying?"
+        },
+        {
+          "type": "p",
+          "text": "Children under 100 cm enter free at [Phu Quoc](https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/), [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), [Nam Hoi An](https://vinwonders.com/en/offers/vinwonders-nam-hoi-an-ticket-prices/) and [Vu Yen](https://vinwonders.com/vi/wonderpedia/news/gia-ve-vinwonders-vu-yen/), according to VinWonders, as of December 2026. The Hanoi venues start the child ticket at 80 cm, so a 90 cm child pays there. Seniors must show photo ID or a passport at the gate to get a reduced price."
+        }
+      ]
+    },
+    {
+      "id": "cheaper-tickets-and-combos",
+      "title": "Which VinWonders tickets cost less than the standard price?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Late entry, multi-day tickets and the Phu Quoc safari combo are the three listed ways to pay less per visit. Each one suits a different kind of day."
+        },
+        {
+          "type": "table",
+          "caption": "Late-entry, multi-day and combo prices from VinWonders' price pages, read on 26 December 2026",
+          "headers": [
+            "Ticket",
+            "Adult",
+            "Child or senior",
+            "Worth it when"
+          ],
+          "rows": [
+            [
+              "[Nha Trang after 4 pm](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), with cable car",
+              "{{vnd:700000}}",
+              "{{vnd:550000}}",
+              "You want the evening and the Tata Show, not the water park"
+            ],
+            [
+              "[Nha Trang, 2 days](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
+              "{{vnd:1350000}}",
+              "{{vnd:1050000}}",
+              "You would go back: day two adds {{vnd:300000}} for an adult"
+            ],
+            [
+              "[Nha Trang, 3 days](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
+              "{{vnd:1600000}}",
+              "{{vnd:1200000}}",
+              "You are staying nearby with children"
+            ],
+            [
+              "[Nam Hoi An after 2 pm](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/)",
+              "{{vnd:450000}}",
+              "{{vnd:340000}}",
+              "It is a weekend, when the park stays open an hour longer"
+            ],
+            [
+              "[Phu Quoc and Vinpearl Safari, 1 day](https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/)",
+              "{{vnd:1500000}}",
+              "{{vnd:1100000}}",
+              "You only have one day and accept a rush"
+            ],
+            [
+              "[Phu Quoc and Vinpearl Safari, 2 days](https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/)",
+              "{{vnd:1700000}}",
+              "{{vnd:1300000}}",
+              "You want to see both properly"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "VinWonders' own pages disagree on the safari alone. The [January 2026 price notice](https://vinwonders.com/en/wonderpedia/news/notice-of-adjustment-to-entrance-ticket-prices-at-vinpearl-safari-phu-quoc/) sets {{vnd:850000}} for an adult and {{vnd:650000}} for a child or senior. The [sale page for 1 January 2027](https://vinwonders.com/en/offers/flash-sale-double-day/) lists {{vnd:950000}} and {{vnd:710000}}. Go by the checkout price for your date."
+        },
+        {
+          "type": "p",
+          "text": "That January notice also gives local residents a lower safari price, {{vnd:510000}} for an adult. Ask the hotline, 1900 6677, who qualifies and what proof is needed."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Sale on 1 January 2027",
+          "text": "[VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/) lists codes for purchases made that day only: 15% off the standard ticket at Phu Quoc and Nha Trang, 30% off at Nam Hoi An, 15% off the zoo and games ticket at Vu Yen, and 30% off a combo at Cua Hoi. The discount is capped at {{vnd:300000}}. Codes work on its website or app, once per account, and can run out early."
+        }
+      ]
+    },
+    {
+      "id": "opening-hours",
+      "title": "What are the VinWonders opening hours?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most parks open at 09:00 and close between 18:00 and 20:00. Individual zones often close earlier than the gate, and winter affects the northern water parks."
+        },
+        {
+          "type": "table",
+          "caption": "Opening hours from VinWonders' pages, read on 26 December 2026",
+          "headers": [
+            "Park",
+            "Hours",
+            "What to know"
+          ],
+          "rows": [
+            [
+              "[Phu Quoc](https://vinwonders.com/en/wonderpedia/news/vinwonders-phu-quoc-opening-hours/)",
+              "Daily 09:00–19:30",
+              "Most zones run from 10:00 to 17:30 or 18:00. The Once show is at 19:00"
+            ],
+            [
+              "[Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang/)",
+              "Daily 09:00–20:00",
+              "The Tata Show is listed for 19:30 to 20:10"
+            ],
+            [
+              "[Nam Hoi An](https://vinwonders.com/en/vinwonders-nam-hoi-an/)",
+              "Monday to Friday 09:00–18:00, weekends 09:00–19:00",
+              "The 3D mapping and water fountain shows run at weekends only"
+            ],
+            [
+              "[Vu Yen](https://vinwonders.com/vi/vinwonders-vu-yen/)",
+              "Monday to Friday 09:00–18:30, weekends 08:30–19:30",
+              "[Rides stop 30 minutes before closing](https://vinwonders.com/vi/wonderpedia/news/cap-nhat-moi-nhat-gio-mo-cua-lich-hoat-dong-vinwonders-vu-yen/)"
+            ],
+            [
+              "[Wave Park & Water Park](https://vinwonders.com/en/vinwonders-wave-park-water-park/)",
+              "Daily 09:00–18:00",
+              "Water activities suspended since 2 November 2026"
+            ],
+            [
+              "[Cua Hoi](https://vinwonders.com/vi/vinwonders-cua-hoi/)",
+              "Daily 09:00–20:00",
+              "Ask about the water park before you go: see below"
+            ],
+            [
+              "[Vinpearl Aquarium](https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/)",
+              "Monday to Friday 10:00–22:00, weekends and holidays 09:30–22:00",
+              "In the basement of the Times City mall"
+            ],
+            [
+              "[Vinpearl Safari Phu Quoc](https://vinwonders.com/en/vinpearl-safari-phu-quoc-ticket-price)",
+              "09:00–16:00",
+              "No entry after 15:00"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Winter closures in the north",
+          "text": "The Wave Park & Water Park notice gives no reopening date. In 2026 the water park [opened on 2 April](https://vinwonders.com/vi/wonderpedia/news/thong-bao-mo-cua-cong-vien-nuoc-tai-vinwonders-wave-park-water-park/). VinWonders' [Cua Hoi hours page](https://vinwonders.com/vi/wonderpedia/news/vinwonders-cua-hoi-gio-mo-cua/) shows a water park closure ending on 10 April 2027, but its start date appears to be misprinted. Call 1900 6677 before you travel for either one."
+        },
+        {
+          "type": "p",
+          "text": "Nha Trang's cable car was due to stop for maintenance from 26 October 2026 until early November, with speedboats instead, according to a [VinWonders notice](https://vinwonders.com/en/wonderpedia/news/notice-temporary-suspension-vinpearl-nha-trang-cable-car/) of October 2026. We found no notice confirming the restart, so check before you go. Speedboats also replace it in bad weather."
+        }
+      ]
+    },
+    {
+      "id": "what-is-included",
+      "title": "What is included in a VinWonders ticket?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At Phu Quoc, Nha Trang and Nam Hoi An, one ticket covers all the games and areas, except services sold separately. At Vu Yen and Cua Hoi, check which zones your ticket names, because those parks also sell them separately."
+        },
+        {
+          "type": "table",
+          "caption": "What the ticket covers and what costs extra, from VinWonders' pages, read on 26 December 2026",
+          "headers": [
+            "Park",
+            "Included",
+            "Not included"
+          ],
+          "rows": [
+            [
+              "Phu Quoc",
+              "[All games and areas](https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/)",
+              "Fastpass for four rides, from {{vnd:300000}}, and priority seats at the Colors of the Ocean show, from {{vnd:250000}} ([Phu Quoc add-ons](https://vinwonders.com/en/offers/phu-quoc-deals/))"
+            ],
+            [
+              "Nha Trang",
+              "[All games and areas, plus the return cable car](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
+              "The zipline"
+            ],
+            [
+              "Nam Hoi An",
+              "[All five zones, including the River Safari](https://vinwonders.com/en/offers/vinwonders-nam-hoi-an-ticket-prices/)",
+              "The buggy: a ticket with buggy is {{vnd:740000}} on offer"
+            ],
+            [
+              "Vu Yen",
+              "[Only the zones named on the ticket](https://vinwonders.com/vi/wonderpedia/news/gia-ve-vinwonders-vu-yen/): water park alone {{vnd:150000}}, games and zoo {{vnd:300000}}, all three {{vnd:450000}}",
+              "Buffet and set menus, unless you buy a meal combo"
+            ],
+            [
+              "Wave Park & Water Park",
+              "[Entry and play in the park you choose](https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/), or both with the combo",
+              "Coin-operated games, kayaks and barbecue"
+            ],
+            [
+              "Cua Hoi",
+              "[Depends on the ticket](https://vinwonders.com/vi/wonderpedia/news/vinwonders-cua-hoi-gio-mo-cua/): return cable car {{vnd:140000}}, indoor and outdoor play areas {{vnd:140000}}",
+              "Anything the ticket does not name"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vu Yen's zone prices come from a VinWonders article of January 2026 and look out of date. The newer [sale page](https://vinwonders.com/en/offers/flash-sale-double-day/) lists the zoo and games ticket at {{vnd:400000}} before discount, and the standard ticket at {{vnd:550000}}. Compare the ticket names at checkout."
+        },
+        {
+          "type": "h3",
+          "text": "Can everyone use the water rides?"
+        },
+        {
+          "type": "p",
+          "text": "No. On Nha Trang's thrill water rides you must be over 130 cm, under 100 kg and under 50 years old, according to [VinWonders](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), as of December 2026. A smaller child or an older adult pays for a park where some rides are closed to them."
+        },
+        {
+          "type": "p",
+          "text": "The price pages for [Phu Quoc](https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/) and [Nam Hoi An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/) ban outside food and drink, except for children or special diets. Budget for a meal on top of the ticket."
+        }
+      ]
+    },
+    {
+      "id": "which-park",
+      "title": "Which VinWonders park suits which trip?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose by where you already are, then by weather and age. No park here is worth a flight on price alone."
+        },
+        {
+          "type": "table",
+          "caption": "Our reading of the prices, hours and inclusions above, as of 26 December 2026",
+          "headers": [
+            "Your trip",
+            "Park",
+            "Think twice if"
+          ],
+          "rows": [
+            [
+              "An island holiday with two days to spare",
+              "VinWonders Phu Quoc, with Vinpearl Safari",
+              "You only have an afternoon: there is no late ticket on the price page"
+            ],
+            [
+              "A beach stay where you want an evening out",
+              "VinWonders Nha Trang, after 4 pm",
+              "You mainly want water rides and are 50 or over"
+            ],
+            [
+              "Da Nang or Hoi An, with grandparents or small children",
+              "VinWonders Nam Hoi An",
+              "You want the late shows on a weekday"
+            ],
+            [
+              "A weekend in Hai Phong with a zoo and rides",
+              "VinWonders Vu Yen",
+              "You expect a senior discount"
+            ],
+            [
+              "A hot day out from Hanoi",
+              "Wave Park & Water Park",
+              "It is winter: water activities are suspended"
+            ],
+            [
+              "A cold or wet day in Hanoi",
+              "Vinpearl Aquarium, Times City",
+              "You can go midweek instead: weekends cost more"
+            ],
+            [
+              "A low-cost outing in Nghe An",
+              "VinWonders Cua Hoi",
+              "The water park is your reason to go"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "eno.vn lists VinWonders tickets under [tickets and travel](/c/tickets-travel). Each park has its own listing, with a button that opens VinWonders' booking site."
+        },
+        {
+          "type": "p",
+          "text": "Nam Hoi An also has a transport advantage. VinWonders lists [shuttle buses at no charge](https://vinwonders.com/en/wonderpedia/news/vinwonders-nam-hoi-an/) from Da Nang and Hoi An, leaving from 09:00 and returning at 18:00, as of January 2026. Confirm the stop and time on 1900 6677."
+        },
+        {
+          "type": "p",
+          "text": "If you are in Hanoi for a show rather than rides, see our guide to the [Vinpearl Theatre at Ocean City](/guides/vinpearl-theatre-ocean-city). If you have not picked a city yet, start with [Vietnam's cities compared](/guides/vietnam-cities-compared)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book",
+      "title": "How to book tickets for VinWonders Phu Quoc and the other parks",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Book on the VinWonders website or app, or buy at the counter near the entrance. The steps below draw on [VinWonders' own booking guide](https://vinwonders.com/en/wonderpedia/news/vinwonders-ticket/)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Measure the children",
+              "text": "The price goes by height. Under 100 cm, 100 to under 140 cm, and 140 cm or more are three different prices at the resort parks."
+            },
+            {
+              "title": "Pick the park and date",
+              "text": "Enter the number of adults, children and seniors. Weekend and holiday dates cost more at the Hanoi venues, so check the [2027 public holidays](/guides/vietnam-public-holidays-2027)."
+            },
+            {
+              "title": "Read the ticket name",
+              "text": "Check whether it says standard, late entry, one zone or combo. The lowest price shown may not be a full-day ticket."
+            },
+            {
+              "title": "Log in and add a code",
+              "text": "Member discounts need an account. VinWonders lists code WOW5 for 5% off at [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/) and WONDERHOIAN5 for 5% off at [Nam Hoi An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/), as of December 2026."
+            },
+            {
+              "title": "Pay and keep the confirmation",
+              "text": "Cards, QR payment and MoMo are accepted. Check the date before you pay: tickets are non-refundable and non-exchangeable."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Where else can you buy?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**VinWonders website or app:** the seller itself, with member prices and sale codes. It suits most people who have a fixed date.",
+            "**The park counter:** useful if the weather may change your plan. Sale codes for 1 January 2027 do not apply there.",
+            "**Travel apps such as Klook, Trip.com and Traveloka:** convenient if you already use one. Compare the final price in đồng, for the same ticket name, with the VinWonders checkout.",
+            "**eno.vn (this site):** its [travel listings](/c/tickets-travel) link to VinWonders' booking site. eno.vn does not sell the ticket, take payment or give refunds, and may earn a commission that you do not pay. If you already know your park, go straight to VinWonders."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "About the \"from\" prices on eno.vn",
+          "text": "On 26 December 2026 the eno.vn listing for Phu Quoc showed \"from {{vnd:250000}}\". The listing calls that the lowest adult ticket and says the final price is set at checkout. It is not the standard day ticket, which VinWonders lists at {{vnd:1050000}}."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Live prices for your date:** we read VinWonders' published pages, not its checkout. The checkout has the final word.",
+            "**Hotel and park packages:** ask the hotel whether the room rate includes park entry, and for how many days.",
+            "**Group and agency prices:** VinWonders limits online orders to 20 guests at some parks. Larger groups should call 1900 6677.",
+            "**Ride-by-ride height limits:** these differ by ride, so check the park's page or the VinWonders app."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can you do VinWonders in one day?",
+      "a": "Yes, one day is enough for a single VinWonders park if you arrive at opening. At Phu Quoc, most zones run from 10:00 to about 18:00 and the closing show is at 19:00. Adding Vinpearl Safari on the same day is tight, because the safari closes at 16:00 and lets nobody in after 15:00. Go to the safari first, or take the two-day combo."
+    },
+    {
+      "q": "Is VinWonders worth it?",
+      "a": "VinWonders is worth it if you will stay most of the day, because one ticket at the resort parks covers all the games and areas. It is poor value for a short visit at the full price. For a half day, look at the late-entry tickets at Nha Trang or Nam Hoi An. In winter, avoid paying for a northern park mainly for its water rides."
+    },
+    {
+      "q": "Can I get a refund on a VinWonders ticket?",
+      "a": "No. VinWonders' price pages say purchased tickets are non-refundable and non-exchangeable, as of December 2026. Its Vu Yen article says changes for events beyond your control follow the policy in force at the time. Call 1900 6677 before your visit date if something goes wrong."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VinWonders Phu Quoc: Price & Regulations",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/"
+    },
+    {
+      "title": "VinWonders Nha Trang: Price & Regulations",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An: Price & Regulations",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/"
+    },
+    {
+      "title": "Flash sale double day: ticket prices and codes by park",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/flash-sale-double-day/"
+    },
+    {
+      "title": "VinWonders Wave Park & Water Park: price and regulations (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-wave-park-water-park-price-regulations/"
+    },
+    {
+      "title": "VinWonders Wave Park & Water Park: hours and suspension notice",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-wave-park-water-park/"
+    },
+    {
+      "title": "Vinpearl Aquarium Times City: address, prices and hours (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinkeba/thuy-cung-times-city/"
+    },
+    {
+      "title": "VinWonders Phu Quoc: Price & Regulations, with two-day combo (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/"
+    },
+    {
+      "title": "Notice of adjustment to entrance ticket prices at Vinpearl Safari Phu Quoc",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/notice-of-adjustment-to-entrance-ticket-prices-at-vinpearl-safari-phu-quoc/"
+    },
+    {
+      "title": "Vinpearl Safari Phu Quoc ticket price",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinpearl-safari-phu-quoc-ticket-price"
+    },
+    {
+      "title": "VinWonders Phu Quoc opening hours",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/vinwonders-phu-quoc-opening-hours/"
+    },
+    {
+      "title": "VinWonders Nha Trang: hours and shows",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nha-trang/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An: hours and zones",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinwonders-nam-hoi-an/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An ticket prices",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/vinwonders-nam-hoi-an-ticket-prices/"
+    },
+    {
+      "title": "VinWonders Nam Hoi An: guide and shuttle buses",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/vinwonders-nam-hoi-an/"
+    },
+    {
+      "title": "VinWonders Vu Yen: hours and zones (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-vu-yen/"
+    },
+    {
+      "title": "VinWonders Vu Yen ticket prices (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/gia-ve-vinwonders-vu-yen/"
+    },
+    {
+      "title": "VinWonders Vu Yen: opening hours by zone (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/cap-nhat-moi-nhat-gio-mo-cua-lich-hoat-dong-vinwonders-vu-yen/"
+    },
+    {
+      "title": "VinWonders Cua Hoi (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/vinwonders-cua-hoi/"
+    },
+    {
+      "title": "VinWonders Cua Hoi: opening hours and prices (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/vinwonders-cua-hoi-gio-mo-cua/"
+    },
+    {
+      "title": "Temporary suspension notice for the VinWonders Nha Trang cable car service",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/notice-temporary-suspension-vinpearl-nha-trang-cable-car/"
+    },
+    {
+      "title": "VinWonders ticket: prices and booking guide",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/wonderpedia/news/vinwonders-ticket/"
+    },
+    {
+      "title": "Phu Quoc deals: combos, Fastpass and add-ons",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/phu-quoc-deals/"
+    },
+    {
+      "title": "VinWonders Phu Quoc: ultimate offers (posted February 2026)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/offers/vinwonders-phu-quoc-ultimate-offers-for-wonder-trip/"
+    },
+    {
+      "title": "Notice of the 2026 water park opening at Wave Park & Water Park (Vietnamese)",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/thong-bao-mo-cua-cong-vien-nuoc-tai-vinwonders-wave-park-water-park/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "a4789838980fe3be3844c622b74cd4207a79d56487a69e40e17a300f098b8227",
+      "w": 1672,
+      "h": 941,
+      "alt": "Faceless visitors stand at theme park gates beneath a roller coaster, castle towers and floating blank tickets.",
+      "caption": "A conceptual overview of visiting VinWonders and choosing admission tickets."
+    },
+    "figures": [
+      {
+        "id": "eb2c82f1f5ede09755e7940a981730d7da60250fc9485dbcc13b563939788a7f",
+        "w": 1448,
+        "h": 1086,
+        "after": "cheaper-tickets-and-combos",
+        "alt": "A child, an adult and a silver-haired visitor hold blank tickets beside a height-check frame and a carousel.",
+        "caption": "Height and senior eligibility help determine ticket categories."
+      }
+    ]
+  }
+}

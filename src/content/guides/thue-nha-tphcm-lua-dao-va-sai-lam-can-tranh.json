@@ -1,0 +1,537 @@
+{
+  "slug": "thue-nha-tphcm-lua-dao-va-sai-lam-can-tranh",
+  "title": "Thuê nhà ở TP. Hồ Chí Minh: chiêu lừa và sai lầm cần tránh",
+  "description": "Chủ nhà giả dẫn xem căn hộ thật, quy tắc đặt cọc, thu tiền điện quá giá và bẫy hợp đồng ở TP. Hồ Chí Minh, kèm giá thuê tháng 12 năm 2026 và luật liên quan.",
+  "h1": "Thuê nhà ở TP. Hồ Chí Minh: những chiêu lừa và sai lầm khiến người thuê mất tiền",
+  "eyebrow": "Thuê nhà an toàn",
+  "intro": "Khi thuê nhà ở TP. Hồ Chí Minh, đừng trả khoản nào trước khi xem đúng căn nhà và xác minh quyền cho thuê của chủ nhà, theo khuyến cáo của công an thành phố ngày 15 tháng 9 năm 2026. Chỉ đi xem nhà thôi là chưa đủ: có kẻ lừa đảo thuê căn hộ ngắn ngày rồi dẫn khách xem như nhà của mình. Với chủ nhà thật, người thuê thường mất tiền vì tiền cọc, tiền điện bị đội giá và việc trả nhà trước hạn.",
+  "keyPoints": [
+    "**Căn hộ thật vẫn có thể đi kèm chủ nhà giả.** Công an thành phố mô tả những kẻ lừa đảo thuê căn hộ thông minh ngắn hạn, trực tiếp dẫn khách xem rồi nhận cọc sáu tháng, [CafeF đưa tin ngày 15 tháng 9 năm 2026](https://cafef.vn/cong-an-vua-phat-di-canh-bao-ve-1-thu-doan-lua-dao-dang-nham-toi-sinh-vien-dip-dau-nam-hoc-188260915154419624.chn).",
+    "**Kiểm tra giấy tờ, con người và tài khoản ngân hàng.** Cả ba phải cùng một tên, hoặc được liên kết bằng văn bản ủy quyền.",
+    "**Mức cọc thông thường là một tháng tiền nhà**, còn hai tháng là phổ biến với căn hộ dịch vụ hoặc căn hộ đầy đủ nội thất, theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam), tính đến tháng 9 năm 2026.",
+    "**Điện có giá chính thức.** Chủ nhà mua điện theo giá sinh hoạt rồi thu của bạn cao hơn có thể bị phạt {{vnd:20000000-30000000}} theo [Nghị định 133/2026](https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-so-133-2026-nd-cp-1657.html), có hiệu lực từ ngày 25 tháng 5 năm 2026.",
+    "**Có việc làm mới không phải là căn cứ pháp luật để chấm dứt hợp đồng thuê trước hạn.** Hãy yêu cầu ghi điều khoản trả nhà trước hạn vào hợp đồng trước khi ký."
+  ],
+  "sections": [
+    {
+      "id": "scams-to-be-careful-of",
+      "title": "Cần cảnh giác với những chiêu lừa thuê nhà nào ở TP. Hồ Chí Minh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy cảnh giác nhất với hai chiêu: tin đăng giá rẻ đòi đặt cọc trước khi xem nhà, và chủ nhà giả dẫn bạn xem một căn nhà thật. Chiêu thứ nhất sẽ thất bại nếu bạn kiên quyết đòi xem nhà. Chiêu thứ hai thì không."
+        },
+        {
+          "type": "table",
+          "caption": "Các chiêu lừa thuê nhà do công an TP. Hồ Chí Minh và báo chí Việt Nam phản ánh, cùng cách kiểm tra chúng tôi gợi ý cho từng chiêu",
+          "headers": [
+            "Chiêu lừa",
+            "Cách thực hiện",
+            "Cách ngăn chặn"
+          ],
+          "rows": [
+            [
+              "Tin đăng giả",
+              "Ảnh đẹp, giá thấp, rồi đòi \"phí giữ chỗ\" trước khi cho xem nhà ([CafeF, tháng 9 năm 2026](https://cafef.vn/cong-an-vua-phat-di-canh-bao-ve-1-thu-doan-lua-dao-dang-nham-toi-sinh-vien-dip-dau-nam-hoc-188260915154419624.chn))",
+              "Không trả khoản nào trước khi bạn có mặt tại đúng căn đó"
+            ],
+            [
+              "\"Chủ nhà\" thuê ngắn ngày",
+              "Một người thuê căn hộ trong thời gian ngắn, đóng giả chủ nhà và ký hợp đồng thuê với bạn ([CafeF, tháng 9 năm 2026](https://cafef.vn/cong-an-vua-phat-di-canh-bao-ve-1-thu-doan-lua-dao-dang-nham-toi-sinh-vien-dip-dau-nam-hoc-188260915154419624.chn))",
+              "Giấy tờ chứng minh quyền sở hữu, cùng xác nhận của ban quản lý tòa nhà"
+            ],
+            [
+              "Môi giới vắng mặt",
+              "\"Môi giới\" nhờ chủ nhà thật mở cổng từ xa, nhận tiền cọc của bạn rồi chặn liên lạc ([VietNamNet, tháng 1 năm 2025](https://vietnamnet.vn/cong-an-tp-hcm-canh-bao-viec-tim-cho-tro-qua-mang-xa-hoi-2364342.html))",
+              "Tự mình nói chuyện với chủ nhà và chỉ trả tiền cho người đứng tên trong hợp đồng thuê"
+            ],
+            [
+              "Một phòng, nhiều lần nhận cọc",
+              "Một người thuê đăng tin cho thuê lại phòng rồi thu tiền của nhiều người ([VOH, tháng 9 năm 2025](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html))",
+              "Văn bản đồng ý cho thuê lại của chủ nhà"
+            ],
+            [
+              "Hợp đồng giả",
+              "Giả chữ ký và con dấu, rồi thu tiền cọc và \"phí quản lý\" ([VOH, tháng 9 năm 2025](https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html))",
+              "Đối chiếu giấy tờ tùy thân của người ký với giấy tờ sở hữu nhà"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong một vụ việc [Bao Phap Luat đưa tin tháng 9 năm 2026](https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html), người thuê đã trả sáu tháng tiền nhà và dọn vào ở. Một tuần sau, chủ nhà thật đến, mang theo chìa khóa và giấy tờ chứng minh quyền sở hữu."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đòi trả trước nhiều tháng là dấu hiệu cảnh báo",
+          "text": "Trả trước sáu tháng khiến số tiền bạn có thể mất tăng lên gấp nhiều lần. Với giá trung vị của căn một phòng ngủ ở Quận 1 trong bảng dưới đây, sáu tháng là {{vnd:138000000}}."
+        },
+        {
+          "type": "p",
+          "text": "Để biết thêm cách nhận ra tin đăng bịa đặt, hãy xem [tin cho thuê giả và lừa đảo đặt cọc ở Việt Nam](/huong-dan/lua-dao-thue-nha-dat-coc-cach-phong-tranh)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-rent",
+      "title": "Giá thuê nhà ở TP. Hồ Chí Minh là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 26 tháng 12 năm 2026, giá chào thuê trung vị của căn một phòng ngủ dao động từ {{vnd:5800000}} một tháng ở Gò Vấp đến {{vnd:24900000}} ở Quận 2, trong số các khu vực dưới đây. Hãy dùng các con số này để nhận ra mức giá quá thấp, vốn là mồi nhử thường gặp."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê trung vị hằng tháng ngày 26 tháng 12 năm 2026, theo Chỉ số giá thuê eno.vn. Cột cuối do chúng tôi tự cộng: một tháng tiền cọc cộng tháng tiền nhà đầu tiên.",
+          "headers": [
+            "Khu vực",
+            "Một phòng ngủ",
+            "Hai phòng ngủ",
+            "Tiền cần có khi ký, căn một phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Quận 1",
+              "{{vnd:23000000}}",
+              "{{vnd:35600000}}",
+              "{{vnd:46000000}}"
+            ],
+            [
+              "Quận 2 (Thủ Đức)",
+              "{{vnd:24900000}}",
+              "{{vnd:30000000}}",
+              "{{vnd:49800000}}"
+            ],
+            [
+              "Quận 7 (Phú Mỹ Hưng)",
+              "Quá ít tin đăng",
+              "{{vnd:16800000}}",
+              "Không tính"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:9700000}}",
+              "{{vnd:10400000}}",
+              "{{vnd:19400000}}"
+            ],
+            [
+              "Tân Bình",
+              "{{vnd:6800000}}",
+              "{{vnd:8700000}}",
+              "{{vnd:13600000}}"
+            ],
+            [
+              "Gò Vấp",
+              "{{vnd:5800000}}",
+              "{{vnd:7000000}}",
+              "{{vnd:11600000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đây là giá chào của các căn nhà đăng trên eno.vn, không phải giá thuê đã ký. Ngày 26 tháng 12 năm 2026, [trang chỉ số](/hcmc-rent-index) cho biết số liệu căn một phòng ngủ chủ yếu phản ánh tin đăng của một đối tác, vì vậy hãy xem giá trung vị là mức tham khảo và so sánh vài căn tương tự trong cùng khu vực."
+        },
+        {
+          "type": "h3",
+          "text": "Rẻ đến mức nào thì đáng ngờ?"
+        },
+        {
+          "type": "p",
+          "text": "Khoảng một nửa giá thị trường là một ví dụ có thật. Trong một vụ việc [VietNamNet đưa tin tháng 1 năm 2025](https://vietnamnet.vn/cong-an-tp-hcm-canh-bao-viec-tim-cho-tro-qua-mang-xa-hoi-2364342.html), những phòng thường có giá {{vnd:7000000-8000000}} một tháng được kẻ lừa đảo chào với giá {{vnd:3000000-4000000}}."
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng vẫn dùng tên quận cũ, dù địa chỉ chính thức đã dùng tên phường mới từ tháng 7 năm 2025. Vì vậy, tên phường mới trong hợp đồng thuê là bình thường, nhưng tên đường, tòa nhà và số căn phải khớp với căn nhà bạn đã xem. Xem [đặc điểm của từng quận](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-check-before-paying",
+      "title": "Làm sao để chắc chắn mình không bị lừa khi thuê nhà?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra căn nhà, giấy tờ của chủ nhà và tài khoản ngân hàng, theo đúng thứ tự đó, trước khi chuyển bất kỳ khoản tiền nào. Hãy làm vậy ngay cả khi căn hộ là thật và người dẫn xem có chìa khóa."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xem đúng căn sẽ thuê",
+              "text": "Hãy xem chính căn bạn sẽ ở, không phải một căn \"tương tự\". Nếu bạn còn ở nước ngoài, gọi video trực tiếp giúp bạn chọn lọc, nhưng không thể vạch mặt chủ nhà giả. Hãy đặt chỗ ở ngắn ngày và chỉ trả tiền cọc sau khi bạn đến nơi."
+            },
+            {
+              "title": "Yêu cầu bằng chứng về quyền cho thuê",
+              "text": "Yêu cầu xem giấy chứng nhận quyền sở hữu, thường gọi là sổ hồng, và giấy tờ tùy thân của người ký. Đối chiếu tên, địa chỉ và số căn."
+            },
+            {
+              "title": "Hỏi người biết chủ nhà",
+              "text": "Ở chung cư, hãy hỏi ban quản lý xem người đó có phải là chủ sở hữu đã đăng ký của căn hộ không. Với nhà riêng, hãy hỏi hàng xóm. Kẻ chỉ thuê căn hộ vài ngày khó qua được bước kiểm tra này."
+            },
+            {
+              "title": "Yêu cầu ủy quyền bằng văn bản",
+              "text": "Nếu người ký là môi giới, người thân hoặc người đang thuê, hãy yêu cầu văn bản ủy quyền của chủ nhà. Việc cho thuê lại phải được bên cho thuê đồng ý, theo Điều 170 của [Luật Nhà ở](https://english.luatvietnam.vn/dat-dai/housing-law-no-27-2023-qh15-284800-d1.html)."
+            },
+            {
+              "title": "Ký xong mới chuyển khoản cho đúng tên",
+              "text": "Chuyển khoản ngân hàng cho người đứng tên trong hợp đồng thuê, ghi địa chỉ nhà trong nội dung chuyển khoản. Lấy biên nhận có chữ ký, ghi rõ khi nào tiền cọc được hoàn trả."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nếu chủ nhà không có sổ hồng thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Đó không hẳn là lừa đảo. Điều 160 của [Luật Nhà ở](https://english.luatvietnam.vn/dat-dai/housing-law-no-27-2023-qh15-284800-d1.html) cho phép cho thuê nhà khi chưa có giấy chứng nhận. Khi đó chủ nhà phải có giấy tờ khác: hợp đồng mua bán với chủ đầu tư, kèm văn bản chuyển nhượng nếu nhà đã được bán lại, hoặc giấy phép xây dựng hay giấy tờ khác chứng minh quyền sở hữu đối với nhà tự xây, theo [LuatVietnam](https://luatvietnam.vn/dat-dai-nha-o/dieu-kien-cho-thue-nha-567-26489-article.html). Không có giấy tờ nào là lý do để bạn bỏ đi."
+        },
+        {
+          "type": "h3",
+          "text": "Có thể tin môi giới không?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy hỏi hai thứ: chứng chỉ hành nghề của môi giới và công ty nơi họ làm việc. Từ ngày 1 tháng 1 năm 2025, cá nhân môi giới phải có chứng chỉ và không được hành nghề tự do, theo [tạp chí Luật sư Việt Nam](https://lsvn.vn/moi-gioi-bat-dong-san-khong-duoc-hanh-nghe-tu-do-tu-01-01-2025-1703232771.html). Hãy hỏi bằng văn bản ai trả phí môi giới trước khi bạn đi xem nhà."
+        }
+      ]
+    },
+    {
+      "id": "deposit-mistakes",
+      "title": "Những sai lầm nào về tiền cọc khiến người thuê thiệt hại nhiều nhất?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Những sai lầm đắt giá là đặt cọc hơn hai tháng, không có ngày hoàn cọc bằng văn bản và không lưu lại hiện trạng căn nhà. Mức cọc thông thường là một tháng tiền nhà, còn hơn hai tháng là bất thường, theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam), tính đến tháng 9 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Tiền đặt cọc là khoản tiền bảo đảm cho hợp đồng, theo Điều 328 của Bộ luật Dân sự. Nếu các bên không có thỏa thuận khác, điều luật này được áp dụng như sau, theo [phần trình bày của Thu Vien Nha Dat](https://thuviennhadat.vn/hoi-dap/cham-dut-hop-dong-thue-can-ho-diamond-centery-truoc-thoi-han-co-duoc-tra-coc-khong-709875.html):"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Hợp đồng được thực hiện:** tiền cọc được trả lại cho bạn hoặc trừ vào khoản bạn phải trả.",
+            "**Bạn rút lui:** chủ nhà giữ tiền cọc.",
+            "**Chủ nhà rút lui:** bạn nhận lại tiền cọc cộng thêm một khoản tương đương."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cụm từ \"nếu không có thỏa thuận khác\" rất quan trọng, vì một điều khoản trong hợp đồng thuê có thể thay thế sự bảo vệ đó. Hãy tìm xem có điều khoản nào cho phép chủ nhà hủy hợp đồng mà chỉ trả lại tiền cọc không."
+        },
+        {
+          "type": "p",
+          "text": "Hãy ghi vào hợp đồng thời hạn hoàn cọc tính bằng ngày, danh sách các khoản được phép khấu trừ và bản kiểm kê kèm ảnh có ngày chụp cùng chỉ số công tơ, đồng hồ. Người thuê trong một [bài của VOH tháng 7 năm 2026](https://voh.com.vn/doi-song/khi-tien-coc-nha-tro-mat-de-kho-doi-659993.html) kể về những chủ nhà liên tục trì hoãn hoàn cọc, và một người không trả lời nữa. [Mẫu hợp đồng song ngữ](/huong-dan/hop-dong-thue-phong-tro) là điểm khởi đầu cho bạn."
+        }
+      ]
+    },
+    {
+      "id": "electricity-overcharging",
+      "title": "Bạn có đang bị thu tiền điện quá giá không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Rất có thể, nếu hợp đồng thuê của bạn ấn định một giá cố định cho mỗi số điện. Nhiều nhà trọ trong thành phố thu {{vnd:3500-5000}} mỗi kWh, [Tuoi Tre đưa tin tháng 5 năm 2026](https://tuoitre.vn/thu-sai-tien-dien-se-bi-phat-den-30-trieu-dong-chu-tro-ngoi-tren-lua-tinh-tang-tien-phong-20260525143453231.htm). Giá điện sinh hoạt chính thức khởi điểm thấp hơn nhiều."
+        },
+        {
+          "type": "table",
+          "caption": "Giá điện sinh hoạt trước thuế VAT, từ ngày 1 tháng 11 năm 2026, theo Quyết định 2892/QĐ-BCT, do [Tổng công ty Điện lực miền Nam thuộc EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054) công bố",
+          "headers": [
+            "Lượng điện dùng mỗi tháng",
+            "Giá mỗi kWh"
+          ],
+          "rows": [
+            [
+              "100 kWh đầu tiên",
+              "{{vnd:1901}}"
+            ],
+            [
+              "Từ 101 đến 200 kWh",
+              "{{vnd:2289}}"
+            ],
+            [
+              "Từ 201 đến 400 kWh",
+              "{{vnd:2894}}"
+            ],
+            [
+              "Từ 401 đến 700 kWh",
+              "{{vnd:3456}}"
+            ],
+            [
+              "Từ 701 kWh trở lên",
+              "{{vnd:3844}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lấy ví dụ một hộ dùng 250 kWh một tháng với công tơ riêng. Theo tính toán của chúng tôi, tiền điện theo giá chính thức là {{vnd:563700}} trước thuế VAT. Với giá cố định {{vnd:4000}} mỗi kWh, cùng lượng điện đó tốn {{vnd:1000000}}."
+        },
+        {
+          "type": "p",
+          "text": "Ở nhà thuê chung, bốn người thuê có đăng ký được tính là một hộ, nên mỗi người được tính một phần tư định mức của từng bậc. Xem [cách tính các bậc giá điện cho người thuê nhà](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue)."
+        },
+        {
+          "type": "p",
+          "text": "Mức phạt theo [Nghị định 133/2026](https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-so-133-2026-nd-cp-1657.html) áp dụng khi chủ nhà mua điện theo giá sinh hoạt, và phần thu vượt phải được trả lại cho bạn. Với căn hộ dịch vụ, hãy hỏi tòa nhà đang trả tiền điện theo biểu giá nào. Bạn có thể phản ánh việc thu quá giá với Ủy ban nhân dân phường hoặc công ty điện lực, theo [Phap Luat TP.HCM](https://tuoitre.vn/plo/nguoi-thue-tro-duoc-quyen-mua-dien-dung-gia-post909396.html)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Câu chữ nên yêu cầu ghi vào hợp đồng",
+          "text": "\"Tiền điện được tính theo giá của công ty điện lực, theo chỉ số công tơ, có xuất trình hóa đơn.\" Chi phí thang máy, vệ sinh và camera phải nằm trong một khoản phí dịch vụ riêng mà bạn có thể xem và thương lượng."
+        }
+      ]
+    },
+    {
+      "id": "lease-mistakes",
+      "title": "Nên tránh những sai lầm nào khi ký hợp đồng thuê?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tránh ký khi hợp đồng chưa có điều khoản trả nhà trước hạn, chưa nêu tên người chịu trách nhiệm khai báo địa chỉ của bạn, hoặc khi bạn chưa kiểm tra hình thức thuê của mình có được phép không. Hợp đồng thuê phải được lập thành văn bản, theo Điều 163 của [Luật Nhà ở](https://english.luatvietnam.vn/dat-dai/housing-law-no-27-2023-qh15-284800-d1.html)."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể trả nhà trước hạn nếu báo trước 30 ngày không?"
+        },
+        {
+          "type": "p",
+          "text": "Không thể chỉ bằng cách báo trước. Điều 172 cho phép người thuê đơn phương chấm dứt hợp đồng trong ba trường hợp: chủ nhà không sửa chữa hư hỏng nặng, tăng giá thuê bất hợp lý hoặc không báo trước như đã thỏa thuận, hoặc quyền sử dụng nhà của bạn bị hạn chế do lợi ích của người thứ ba. Ngay cả khi đó, bạn vẫn phải báo trước ít nhất 30 ngày, trừ khi hợp đồng quy định khác."
+        },
+        {
+          "type": "p",
+          "text": "Có việc làm mới hay chuyển về quê nhà không nằm trong danh sách đó. Hãy thương lượng một điều khoản trả nhà trước hạn, nêu rõ thời gian báo trước và chính xác tiền cọc được xử lý thế nào."
+        },
+        {
+          "type": "h3",
+          "text": "Ai khai báo địa chỉ của người thuê nước ngoài?"
+        },
+        {
+          "type": "p",
+          "text": "Chủ nhà hoặc người quản lý căn nhà làm việc này, không phải bạn. Việc khai báo tạm trú phải được thực hiện trực tuyến ngay khi bạn đến. Nếu không dùng được hệ thống trực tuyến, phiếu khai báo giấy phải đến công an phường trong vòng 12 giờ, theo [Bao Gia Lai](https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html), dẫn Thông tư 87/2026, có hiệu lực từ ngày 24 tháng 7 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Mức phạt là {{vnd:3000000-5000000}} khi có từ một đến ba người không được khai báo, theo cùng bài báo. Chủ nhà từ chối khai báo cho bạn có thể không phải là chủ thật, hoặc đang che giấu việc cho thuê. Hãy xin một bản xác nhận khai báo, và xem [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) để biết phần còn lại của quy trình."
+        },
+        {
+          "type": "h3",
+          "text": "Có được thuê ngắn ngày trong chung cư không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ trong một số trường hợp: riêng việc chủ nhà đăng ký là chưa đủ. Theo Quyết định 19/2026/QĐ-UBND của thành phố, việc sử dụng còn phải phù hợp với loại hình, công năng và thiết kế được duyệt của căn hộ, và căn cho khách du lịch thuê phải được đăng ký là chỗ ở phục vụ khách du lịch, theo [VietNamNet](https://vietnamnet.vn/dung-can-ho-cho-thue-theo-ngay-khi-nao-bi-phat-den-130-trieu-dong-2553712.html), tính đến tháng 9 năm 2026. Quyết định có hiệu lực từ ngày 25 tháng 4 năm 2026, và chủ căn hộ còn phải nộp đủ thuế và bảo đảm khách tuân thủ nội quy tòa nhà, [Vietnam Investment Review đưa tin](https://vir.com.vn/ho-chi-minh-city-issues-regulations-on-airbnb-style-rentals-150785.html)."
+        },
+        {
+          "type": "p",
+          "text": "Sử dụng căn hộ vào mục đích không phải để ở bị phạt {{vnd:100000000-130000000}} theo Nghị định 339/2026/NĐ-CP, có hiệu lực từ ngày 26 tháng 8 năm 2026, theo cùng [bài báo của VietNamNet](https://vietnamnet.vn/dung-can-ho-cho-thue-theo-ngay-khi-nao-bi-phat-den-130-trieu-dong-2553712.html). Việc cho thuê căn hộ để ở theo đúng quy định là trường hợp ngoại lệ. Hãy hỏi ban quản lý về căn hộ trước khi trả tiền."
+        },
+        {
+          "type": "p",
+          "text": "Luật Nhà ở sửa đổi có hiệu lực từ ngày 1 tháng 7 năm 2027 và quy định rõ cho phép cho thuê căn hộ chung cư để khách ở ngắn ngày, theo [VietNamNet](https://vietnamnet.vn/en/key-changes-in-vietnam-s-revised-housing-law-2579669.html). Số điều luật trong bài hướng dẫn này lấy từ luật năm 2023, vì vậy nếu hợp đồng thuê của bạn kéo dài qua ngày đó, hãy kiểm tra lại quy định vào lúc ấy."
+        }
+      ]
+    },
+    {
+      "id": "already-lost-money",
+      "title": "Nên làm gì nếu bạn đã mất tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước hết hãy xác định đó là lừa đảo hay tranh chấp, vì mỗi loại do một nơi khác nhau giải quyết. Chủ nhà giả là việc của công an. Chủ nhà thật không chịu trả tiền cọc là chuyện hợp đồng, thuộc thẩm quyền của tòa án chứ không phải công an, một luật sư nói với [VOH vào tháng 7 năm 2026](https://voh.com.vn/doi-song/khi-tien-coc-nha-tro-mat-de-kho-doi-659993.html)."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi cần đến sau khi mất tiền thuê hoặc tiền cọc",
+          "headers": [
+            "Chuyện đã xảy ra",
+            "Nơi cần đến",
+            "Mang theo"
+          ],
+          "rows": [
+            [
+              "Chủ nhà giả, môi giới giả hoặc tin đăng giả",
+              "Ngân hàng của bạn ngay lập tức, sau đó là đồn công an gần nhất",
+              "Tin nhắn, số điện thoại, tài khoản nhận tiền, chứng từ chuyển khoản và đường dẫn tin đăng"
+            ],
+            [
+              "Chủ nhà thật giữ tiền cọc",
+              "Gửi văn bản yêu cầu có ghi thời hạn, sau đó ra tòa án",
+              "Hợp đồng thuê, biên nhận cọc, ảnh bàn giao và bằng chứng bạn đã báo trước"
+            ],
+            [
+              "Tiền điện bị thu cao hơn giá chính thức",
+              "Ủy ban nhân dân phường hoặc công ty điện lực",
+              "Hợp đồng thuê, ảnh công tơ và chứng từ thanh toán"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cũng luật sư này lưu ý rằng việc khởi kiện có thể kéo dài và tốn kém, không đáng với một khoản cọc nhỏ. Đó là lý do ngày hoàn cọc và ảnh chụp mà hai bên thống nhất từ đầu lại quan trọng đến vậy."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Ngân sách của bạn có đủ sống không.** Điều đó không chỉ phụ thuộc vào tiền thuê nhà: xem [chi phí sinh hoạt ở TP. Hồ Chí Minh](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers).",
+            "**Tìm nhà ở đâu.** So sánh [các trang web thuê căn hộ ở TP. Hồ Chí Minh](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin).",
+            "**Mức phí môi giới chuẩn.** Chúng tôi không tìm thấy nguồn đáng tin cậy nào cho biết ai thường trả phí này, vì vậy hãy yêu cầu trả lời bằng văn bản.",
+            "**Bạn có thắng kiện đòi tiền cọc không.** Điều đó tùy thuộc vào hợp đồng thuê và bằng chứng của bạn: hãy hỏi luật sư Việt Nam trước khi nộp đơn."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Người nước ngoài có được thuê nhà ở Việt Nam không?",
+      "a": "Có. Người nước ngoài có thể ký hợp đồng thuê nhà ở tại Việt Nam như một hợp đồng thông thường với chủ nhà. Chủ nhà hoặc người quản lý phải khai báo địa chỉ của người thuê nước ngoài với công an, vì vậy hãy thống nhất ai sẽ làm việc này trước khi ký."
+    },
+    {
+      "q": "Hợp đồng thuê nhà ở Việt Nam có cần công chứng không?",
+      "a": "Không. Theo Điều 164 của Luật Nhà ở 2023, hợp đồng thuê nhà ở không bắt buộc phải công chứng hoặc chứng thực, trừ khi các bên có nhu cầu. Hợp đồng vẫn phải được lập thành văn bản."
+    },
+    {
+      "q": "Hợp đồng thuê của tôi sẽ ra sao nếu chủ nhà bán căn hộ?",
+      "a": "Thông thường bạn được ở đến khi hết hạn hợp đồng. Theo Điều 173 của Luật Nhà ở 2023, chủ sở hữu mới phải tiếp tục thực hiện hợp đồng thuê hiện có, trừ khi các bên có thỏa thuận khác. Hãy kiểm tra để chắc chắn hợp đồng của bạn không có điều khoản chấm dứt khi nhà được bán."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Housing Law No. 27/2023/QH15 (English text)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/dat-dai/housing-law-no-27-2023-qh15-284800-d1.html"
+    },
+    {
+      "title": "Household electricity tariff under Decision 2892/QĐ-BCT",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Decree 133/2026/NĐ-CP (text)",
+      "publisher": "Luat Nguyen",
+      "url": "https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-so-133-2026-nd-cp-1657.html"
+    },
+    {
+      "title": "Police warning on a scam aimed at students at the start of the school year (15 September 2026)",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/cong-an-vua-phat-di-canh-bao-ve-1-thu-doan-lua-dao-dang-nham-toi-sinh-vien-dip-dau-nam-hoc-188260915154419624.chn"
+    },
+    {
+      "title": "Ho Chi Minh City police warn of rental scams aimed at students (7 September 2025)",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html"
+    },
+    {
+      "title": "Online rental scams: a real viewing, and the money still lost (4 September 2026)",
+      "publisher": "Bao Phap Luat Viet Nam",
+      "url": "https://baophapluat.vn/bay-lua-dao-thue-nha-tro-online-xem-nha-that-van-mat-tien.html"
+    },
+    {
+      "title": "Warning about looking for rooms on social media in Ho Chi Minh City (11 January 2025)",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/cong-an-tp-hcm-canh-bao-viec-tim-cho-tro-qua-mang-xa-hoi-2364342.html"
+    },
+    {
+      "title": "When a rental deposit is easy to lose and hard to get back (14 July 2026)",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/doi-song/khi-tien-coc-nha-tro-mat-de-kho-doi-659993.html"
+    },
+    {
+      "title": "Ending an apartment lease early and the deposit: Civil Code Article 328 and Housing Law Article 172",
+      "publisher": "Thu Vien Nha Dat",
+      "url": "https://thuviennhadat.vn/hoi-dap/cham-dut-hop-dong-thue-can-ho-diamond-centery-truoc-thoi-han-co-duoc-tra-coc-khong-709875.html"
+    },
+    {
+      "title": "Letting a home without an ownership certificate: the conditions",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai-nha-o/dieu-kien-cho-thue-nha-567-26489-article.html"
+    },
+    {
+      "title": "Property brokers may not work independently from 1 January 2025",
+      "publisher": "Vietnam Lawyers journal (LSVN)",
+      "url": "https://lsvn.vn/moi-gioi-bat-dong-san-khong-duoc-hanh-nghe-tu-do-tu-01-01-2025-1703232771.html"
+    },
+    {
+      "title": "Fines for overcharging tenants for electricity (25 May 2026)",
+      "publisher": "Tuoi Tre",
+      "url": "https://tuoitre.vn/thu-sai-tien-dien-se-bi-phat-den-30-trieu-dong-chu-tro-ngoi-tren-lua-tinh-tang-tien-phong-20260525143453231.htm"
+    },
+    {
+      "title": "Tenants have the right to buy electricity at the correct price",
+      "publisher": "Phap Luat TP.HCM",
+      "url": "https://tuoitre.vn/plo/nguoi-thue-tro-duoc-quyen-mua-dien-dung-gia-post909396.html"
+    },
+    {
+      "title": "Must a host declare the temporary residence of a relative from abroad?",
+      "publisher": "Bao Gia Lai",
+      "url": "https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html"
+    },
+    {
+      "title": "Letting an apartment by the day: when the fine reaches its maximum (11 September 2026)",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/dung-can-ho-cho-thue-theo-ngay-khi-nao-bi-phat-den-130-trieu-dong-2553712.html"
+    },
+    {
+      "title": "Ho Chi Minh City issues regulations on Airbnb-style rentals",
+      "publisher": "Vietnam Investment Review",
+      "url": "https://vir.com.vn/ho-chi-minh-city-issues-regulations-on-airbnb-style-rentals-150785.html"
+    },
+    {
+      "title": "Key changes in Vietnam's revised Housing Law",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/key-changes-in-vietnam-s-revised-housing-law-2579669.html"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Rental deposits in Vietnam: what is fair, and how to get yours back",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "02ded4dbdb1e0aea68cdd5eecbb6329a22ca23bec299cf64a8ec2c22bc13dcca",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một người thuê nhà cầm chiếc ví đóng kín bên cửa căn hộ, xung quanh là biểu tượng chìa khóa, giấy tờ và tấm khiên cỡ lớn.",
+      "caption": "Tránh lừa đảo thuê nhà và những sai lầm tốn kém ở TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "b5205cd2f249088a27e0eedc5ee6dc66461156e997867b309048f86a8e53b6a9",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-check-before-paying",
+        "alt": "Hai người đứng trước mô hình căn hộ và chìa khóa, bên dưới chiếc kính lúp làm nổi bật biểu tượng ngôi nhà và chìa khóa.",
+        "caption": "Xem đúng căn nhà và xác minh quyền cho thuê của chủ nhà trước khi trả tiền."
+      }
+    ]
+  }
+}

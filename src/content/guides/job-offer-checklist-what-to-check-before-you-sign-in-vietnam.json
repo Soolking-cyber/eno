@@ -1,0 +1,536 @@
+{
+  "slug": "job-offer-checklist-what-to-check-before-you-sign-in-vietnam",
+  "title": "Job offer checklist: what to check before you sign in Vietnam",
+  "description": "Check a Vietnam job offer line by line: gross or net pay, insured salary, probation, leave, notice and work permit, with the legal limits in December 2026.",
+  "h1": "Job offer checklist: what to check before you sign in Vietnam",
+  "eyebrow": "Job offers",
+  "intro": "Before you sign a job offer in Vietnam, get seven things in writing: legal employer, gross or net pay, insured salary, probation, hours and leave, length and exit terms, and the work permit if you are foreign. The Labour Code caps probation at 60 days for most degree-level jobs, on at least 85% of the job's pay. It also bans employers from keeping your original papers or taking a deposit. Rules checked on 26 December 2026.",
+  "keyPoints": [
+    "**Ask for two salary figures, not one:** the gross monthly pay and the salary your insurance will be paid on. A low second figure means smaller contributions and smaller benefits later.",
+    "**A short separate contract changes your pay slip.** On a contract under 3 months, 10% tax is withheld from each payment of {{vnd:5000000}} or more, according to a Ho Chi Minh City tax letter of September 2026 [reported by MAN](https://man.net.vn/cong-van-so-13510-ttphcm-qldn3-khau-tru-thue-tncn).",
+    "**Never hand over original papers or a deposit.** Article 17 of the Labour Code bans employers from taking either. For keeping original papers, the fine is {{vnd:20000000-25000000}} for an individual employer and {{vnd:40000000-50000000}} for an organisation such as a company, and the papers must be returned, [Luật Nguyễn reports](https://luatnguyen.vn/van-ban-moi/giu-giay-to-goc-cua-nguoi-lao-dong-bi-phat-den-50-trieu-2953.html), under Decree 283/2026, in force since 10 September 2026.",
+    "**Foreign hires sign the formal labour contract after the work permit is issued** and before the start date, under [Decree 393/2026](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), in force since 5 December 2026.",
+    "**Two rules change in early 2027:** minimum wages rise on 1 January, and 27 July becomes a paid holiday under [a law in force from 1 March](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html)."
+  ],
+  "sections": [
+    {
+      "id": "job-offer-checklist",
+      "title": "What should you check in a job offer in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the seven lines below against the written offer, and ask for a correction before you sign. The limits come from the [Labour Code](https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html), the National Assembly's law on employment, except where another source is named."
+        },
+        {
+          "type": "table",
+          "caption": "Job offer checklist for Vietnam, checked on 26 December 2026",
+          "headers": [
+            "Line in the offer",
+            "What it should say",
+            "Query it if"
+          ],
+          "rows": [
+            [
+              "Employer",
+              "Full legal name, address, and the name and title of the person signing",
+              "The name differs from the brand that interviewed you"
+            ],
+            [
+              "Pay",
+              "Gross monthly amount, each allowance, pay date and method",
+              "It gives only a \"package\" or a net figure with no gross"
+            ],
+            [
+              "Insured salary",
+              "The amount used for insurance contributions",
+              "It is far below your gross pay"
+            ],
+            [
+              "Probation",
+              "Length, pay, and whether it is a separate contract",
+              "It is over the limit for your job, or pays under 85%"
+            ],
+            [
+              "Hours and leave",
+              "Daily and weekly hours, overtime rate, annual leave",
+              "It says overtime is \"included\" with no rate"
+            ],
+            [
+              "Length and exit",
+              "Start date, end date if any, and notice",
+              "It adds a penalty for leaving during probation"
+            ],
+            [
+              "Work permit, if foreign",
+              "Who files, who pays, and what happens if it is refused",
+              "You are asked to start work before it is issued"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Is an offer letter the same as a contract?"
+        },
+        {
+          "type": "p",
+          "text": "It can be, because the content counts and not the title. Under Article 13 of the Labour Code, an agreement on paid work, wages and one party's management or supervision is a labour contract whatever it is called. Be careful with a \"service\" or \"collaborator\" agreement for a job with fixed hours and a manager: ask why it is not a labour contract."
+        },
+        {
+          "type": "p",
+          "text": "A labour contract must be in writing, with a copy for each side, and an electronic contract is equally valid. A spoken agreement is allowed only for a term under one month, with some exceptions."
+        }
+      ]
+    },
+    {
+      "id": "gross-or-net-salary",
+      "title": "Is the salary gross or net, and what will you take home?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask for the gross figure, because insurance and income tax come out of it. A Vietnamese employee pays 10.5% of insured salary: 8% social, 1.5% health and 1% unemployment insurance, according to [Hà Tĩnh newspaper's 2026 pay calculator](https://baohatinh.vn/cong-cu/tinh-luong-gross-net)."
+        },
+        {
+          "type": "p",
+          "text": "Foreign employees do not pay unemployment insurance. Social insurance covers those with a work permit and a Vietnamese labour contract of at least one year, according to [PwC, as of September 2026](https://taxsummaries.pwc.com/vietnam/individual/other-taxes)."
+        },
+        {
+          "type": "table",
+          "caption": "Our calculation of monthly take-home pay: tax resident, no dependants, whole salary insured, 2026 rates. The foreign column assumes social and health insurance at 9.5%.",
+          "headers": [
+            "Gross a month",
+            "Take-home, Vietnamese employee",
+            "Take-home, foreign employee"
+          ],
+          "rows": [
+            [
+              "{{vnd:20000000}}",
+              "{{vnd:17780000}}",
+              "{{vnd:17970000}}"
+            ],
+            [
+              "{{vnd:30000000}}",
+              "{{vnd:26215000}}",
+              "{{vnd:26485000}}"
+            ],
+            [
+              "{{vnd:50000000}}",
+              "{{vnd:42325000}}",
+              "{{vnd:42775000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The table uses the 2026 personal deduction of {{vnd:15500000}} a month and tax bands from 5% to 35%, as set out in the same Hà Tĩnh calculator. Each registered dependant takes a further {{vnd:6200000}} a month off taxable income. If you are not a tax resident, employment income is taxed at a flat 20%, according to [PwC, as of September 2026](https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income)."
+        },
+        {
+          "type": "h3",
+          "text": "Why does the insured salary matter?"
+        },
+        {
+          "type": "p",
+          "text": "It sets your benefits as well as your deductions. Unemployment benefit, for example, is 60% of the average salary you contributed on over the last six months, up to a cap, according to [VnEconomy](https://vneconomy.vn/cach-dong-bao-hiem-that-nghiep-nam-2026.htm). An offer that insures you on a fraction of your pay raises take-home pay now and cuts that benefit later."
+        },
+        {
+          "type": "p",
+          "text": "There is a legitimate ceiling. Since 1 July 2026, social insurance has been charged on at most {{vnd:50600000}} a month, according to [Nhân Dân newspaper](https://nhandan.vn/ocop/cac-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-dieu-chinh-theo-luong-co-so-moi-tu-172026-post963727.html)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "If the offer is net",
+          "text": "Ask for the gross equivalent in the contract, and ask who gains or pays when tax or insurance rates change. Without that line, a tax cut may benefit the employer and not you."
+        },
+        {
+          "type": "h3",
+          "text": "What is the lowest legal salary?"
+        },
+        {
+          "type": "p",
+          "text": "From 1 January 2027 the monthly minimum runs from {{vnd:4040000}} in Region 4 to {{vnd:5700000}} in Region 1, up from {{vnd:3700000}} and {{vnd:5310000}} in 2026, according to [VietnamPlus](https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp). Ask the employer which region your workplace falls in."
+        }
+      ]
+    },
+    {
+      "id": "probation-rules",
+      "title": "How long can probation last, and what must it pay?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Probation (thử việc) can last up to 6 working days, 30 days, 60 days or 180 days depending on the job, and must pay at least 85% of the job's wage. An employer may use it only once for the same job, and not at all on a contract shorter than one month."
+        },
+        {
+          "type": "table",
+          "caption": "Maximum probation under Article 25 of the Labour Code",
+          "headers": [
+            "Type of job",
+            "Longest probation"
+          ],
+          "rows": [
+            [
+              "Enterprise manager",
+              "180 days"
+            ],
+            [
+              "Job needing a college-level qualification or higher",
+              "60 days"
+            ],
+            [
+              "Job needing an intermediate qualification, technical worker, operator",
+              "30 days"
+            ],
+            [
+              "Any other job",
+              "6 working days"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Is a separate probation contract worse for you?"
+        },
+        {
+          "type": "p",
+          "text": "It can change both tax and insurance, so ask which form you are getting. The 10% withheld on contracts under 3 months is taken from the payment itself. For a job paying {{vnd:20000000}}, probation at 85% is {{vnd:17000000}}, and 10% of that is {{vnd:1700000}}. Ask payroll whether it will withhold this from your probation pay."
+        },
+        {
+          "type": "p",
+          "text": "You also fall outside compulsory social insurance on a separate probation contract. The employer must then add an amount equal to its own insurance contributions to your pay, Vietnam Social Security said in [an answer republished by CafeF in November 2026](https://cafef.vn/cong-ty-co-phai-tra-them-tien-bao-hiem-vao-luong-thu-viec-188261110114455329.chn). If the offer does not mention this, ask where it appears on the pay slip."
+        },
+        {
+          "type": "p",
+          "text": "Either side can end probation without notice or compensation, so do not give up a secure job on the assumption that you will pass."
+        }
+      ]
+    },
+    {
+      "id": "hours-overtime-leave",
+      "title": "What hours, overtime and leave should the offer give?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Normal hours may not exceed 8 a day and 48 a week, and the minimum paid annual leave is 12 working days after 12 months. A weekly schedule can allow up to 10 hours a day within the same 48. The State encourages a 40-hour week but does not require it, so check whether Saturdays are working days."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Overtime pay:** at least 150% on a normal day, 200% on a weekly day off and 300% on a public holiday or paid leave day.",
+            "**Overtime limit:** 200 hours a year, or 300 in certain sectors and cases, and only with your consent.",
+            "**Night work:** at least 30% extra.",
+            "**Pay slip:** the employer must give you a breakdown of wages, overtime, night pay and deductions each time it pays you.",
+            "**Bonus:** a \"13th-month salary\" is safe to count on only if the contract promises it. The Labour Code ties bonuses to business results and performance."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How many public holidays do you get in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "There are 12 paid days now: the 11 in the Labour Code plus 24 November, [a paid day off since 2026](https://hatinh.gov.vn/vi/bai-viet/ngay-van-hoa-viet-nam---2411-nguoi-lao-dong-duoc-nghi-huong-nguyen-luong). The total becomes 13 when [Law 52/2026](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html) takes effect on 1 March 2027 and adds 27 July. Foreign employees also get one day for their traditional New Year and one for their national day. The dates are in our [2027 public holiday guide](/guides/vietnam-public-holidays-2027)."
+        }
+      ]
+    },
+    {
+      "id": "contract-length-and-leaving",
+      "title": "How long is the contract, and what does leaving early cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A contract is either open-ended or fixed for up to 36 months, and that decides your notice period. Leaving without a legal ground or proper notice can cost you half a month's wage plus your pay for the days of notice you missed."
+        },
+        {
+          "type": "table",
+          "caption": "Notice an employee gives under Article 35 of the Labour Code, and during probation under Article 27. Some special jobs have other rules.",
+          "headers": [
+            "Your contract",
+            "Notice you give"
+          ],
+          "rows": [
+            [
+              "Open-ended",
+              "45 days"
+            ],
+            [
+              "Fixed, 12 to 36 months",
+              "30 days"
+            ],
+            [
+              "Fixed, under 12 months",
+              "3 working days"
+            ],
+            [
+              "During probation",
+              "None"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You can leave without notice in some cases, for example if wages are not paid in full or on time, or if the job is not the one agreed. After you leave, the employer has 14 working days to settle what it owes. That can stretch to 30 days in listed cases."
+        },
+        {
+          "type": "h3",
+          "text": "Can the employer charge you for training?"
+        },
+        {
+          "type": "p",
+          "text": "Only look at a repayment clause alongside a training contract. Under Article 62, that contract must state the training, its cost, how long you must stay afterwards and when you repay. Ask for the amount and the end date before you agree to either."
+        },
+        {
+          "type": "h3",
+          "text": "Can the employer move you to different work?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, temporarily, for listed reasons such as production needs. It must give 3 working days' notice, and going past 60 working days in a year needs your written agreement. If the offer lists \"any location\" as your workplace, ask for the actual address."
+        }
+      ]
+    },
+    {
+      "id": "work-permit-for-foreign-hires",
+      "title": "What should a foreigner check about the work permit?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check who files, who pays and what happens if the application fails, because the employer makes the application and not you. The current rules are in [Decree 393/2026](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), which replaced Decree 219/2025 on 5 December 2026. An offer that still cites the older decree needs updating."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Agree the terms in a written offer",
+              "text": "The formal contract comes later, so the offer should already fix pay, hours, start date and who pays each permit cost."
+            },
+            {
+              "title": "Ask which category the employer will file under",
+              "text": "One route for an expert is a degree plus at least 2 years of relevant experience. Another is at least 5 years of relevant experience. Get the list of documents you must supply."
+            },
+            {
+              "title": "Check the filing date",
+              "text": "The employer files at least 10 working days and at most 60 days before your planned start. The authority then has 10 working days from a complete file."
+            },
+            {
+              "title": "Sign the labour contract once the permit is issued",
+              "text": "This must happen before the start date. Compare it line by line with the offer: pay, probation, job title and workplace."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A permit lasts up to 2 years and can be renewed once, for up to 2 more. It is tied to the employer, so moving to another company needs a new one, even in the same job. Your employer arranges the rest of your paperwork once the permit is issued: ask exactly what it covers and what it costs."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not start before the permit",
+          "text": "A foreigner working without a permit or an exemption certificate faces a fine of {{vnd:15000000-25000000}} and possible deportation, [Sức khỏe & Đời sống reported in August 2026](https://suckhoedoisong.vn/tu-10-9-2026-lao-dong-nuoc-ngoai-se-bi-phat-neu-khong-co-giay-phep-lao-dong-169260824224738.htm)."
+        }
+      ]
+    },
+    {
+      "id": "check-the-employer",
+      "title": "How do you check that the employer and the offer are real?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Match the legal name in the offer to the company register, and refuse any request for money. The [National Business Registration Portal](https://dangkykinhdoanh.gov.vn) has a company search at the top of its home page, labelled \"Tìm doanh nghiệp\"."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ask for the enterprise code** and the exact Vietnamese name, then search for them. No code, or a different name, needs an explanation before you sign.",
+            "**Check who is signing.** Ask for written authority if the signatory is not the company's legal representative.",
+            "**Refuse fees.** Fake recruiters have asked for application fees, a uniform fee or a deposit to hold the job, [Nhân Dân reported](https://nhandan.vn/ocop/canh-giac-voi-hanh-vi-lua-dao-gioi-thieu-viec-lam-tren-mang-post742536.html).",
+            "**Give copies, not originals.** An employer may check your degree but may not keep it.",
+            "**Visit the workplace** or ask for a video call from it, and speak to someone who does the job now."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The same checks apply to jobs you find through eno.vn. Its [jobs page](/jobs-vietnam-expats) links to outside postings and carries direct ones, and eno.vn has not verified those employers. For schools and language centres in Ho Chi Minh City, the [school directory](/schools) lets teachers leave reviews, though most entries have few or none yet."
+        }
+      ]
+    },
+    {
+      "id": "questions-to-send",
+      "title": "What should you ask in writing before you accept?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Send these questions in one email and keep the reply. Under Article 16 of the Labour Code, an employer must answer truthfully when you ask about the job, workplace, wages, hours and insurance."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "What is my gross monthly salary, and which allowances are on top of it?",
+            "What salary will my insurance contributions be based on?",
+            "Is probation part of the labour contract or a separate contract, and what will I be paid during it?",
+            "What are my working days and hours, and how is overtime recorded and paid?",
+            "Is any bonus guaranteed, and what do I receive if I leave mid-year?",
+            "Is the contract fixed-term or open-ended, and does any clause make me repay money?",
+            "If I need a work permit: who files, who pays, and what happens to the offer if it is refused?",
+            "If the contract is in two languages, which version prevails?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If the employer agrees to a change by phone, ask for a corrected offer. After signing, a change needs an annex or a new contract that both sides sign, with at least 3 working days' notice of the proposal."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Teaching contracts in detail**, such as contact hours and cancelled classes: see [English teaching contracts in Vietnam](/teach-in-vietnam/english-teaching-contracts-in-vietnam).",
+            "**Whether the salary is fair for your field.** For teaching, see [English teacher salary in Vietnam](/teach-in-vietnam/english-teacher-salary-in-vietnam). For other jobs, compare current advertisements for the same role and city.",
+            "**Non-compete and confidentiality clauses.** Whether a given clause holds is a question for a Vietnamese labour lawyer.",
+            "**Your own tax position**, for example income in two countries: ask the tax office or a tax adviser."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I work for two employers in Vietnam?",
+      "a": "Yes. The Labour Code lets an employee hold labour contracts with more than one employer, as long as each contract is fully performed. Check the offer for a clause that limits outside work. A foreign employee should first ask both employers how the work permit would cover the second job."
+    },
+    {
+      "q": "Is an electronic job contract valid in Vietnam?",
+      "a": "Yes. The Labour Code gives a labour contract made by electronic data message, under the law on electronic transactions, the same value as a paper one. Save your own signed copy and check that it matches the offer you accepted."
+    },
+    {
+      "q": "What happens if I keep working after a fixed-term contract ends?",
+      "a": "If you keep working and no new contract is signed within 30 days of the old one expiring, the Labour Code treats the contract as open-ended. Foreign employees are a special case, because their contract may not run longer than their work permit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Labor Code, Law No. 45/2019/QH14 (English text)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html"
+    },
+    {
+      "title": "Decree 393/2026/ND-CP on foreign workers in Vietnam",
+      "publisher": "National Law Portal (phapluat.gov.vn)",
+      "url": "https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484"
+    },
+    {
+      "title": "Two more days off on full pay",
+      "publisher": "Ministry of Justice (moj.gov.vn)",
+      "url": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/bo-sung-2-ngay-nghi-uoc-huong-nguyen-luong-toy2w9952f.html"
+    },
+    {
+      "title": "Law No. 52/2026/QH16 amending the Labor Code, Law on Employment, Law on Gender Equality, and others issued",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html"
+    },
+    {
+      "title": "Probation, employment contract and termination of employment contract",
+      "publisher": "Invest Vietnam (investvietnam.gov.vn)",
+      "url": "https://investvietnam.gov.vn/en/labor.nd/probation-employment-contract-and-termination-of-employment-contract.html"
+    },
+    {
+      "title": "National Business Registration Portal",
+      "publisher": "National Business Registration Portal (dangkykinhdoanh.gov.vn)",
+      "url": "https://dangkykinhdoanh.gov.vn"
+    },
+    {
+      "title": "Vietnam Culture Day, 24 November: workers get a paid day off",
+      "publisher": "Hà Tĩnh Province portal",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/ngay-van-hoa-viet-nam---2411-nguoi-lao-dong-duoc-nghi-huong-nguyen-luong"
+    },
+    {
+      "title": "Vietnam: Individual, other taxes (social, health and unemployment insurance)",
+      "publisher": "PwC",
+      "url": "https://taxsummaries.pwc.com/vietnam/individual/other-taxes"
+    },
+    {
+      "title": "Vietnam: Individual, taxes on personal income",
+      "publisher": "PwC",
+      "url": "https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income"
+    },
+    {
+      "title": "Gross to net salary calculator 2026",
+      "publisher": "Hà Tĩnh newspaper",
+      "url": "https://baohatinh.vn/cong-cu/tinh-luong-gross-net"
+    },
+    {
+      "title": "Insurance contributions and benefits adjusted to the new base salary from 1 July 2026",
+      "publisher": "Nhân Dân newspaper",
+      "url": "https://nhandan.vn/ocop/cac-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-dieu-chinh-theo-luong-co-so-moi-tu-172026-post963727.html"
+    },
+    {
+      "title": "How unemployment insurance is paid in 2026",
+      "publisher": "VnEconomy",
+      "url": "https://vneconomy.vn/cach-dong-bao-hiem-that-nghiep-nam-2026.htm"
+    },
+    {
+      "title": "Must a company add insurance money to probation pay? (Vietnam Social Security's answer)",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/cong-ty-co-phai-tra-them-tien-bao-hiem-vao-luong-thu-viec-188261110114455329.chn"
+    },
+    {
+      "title": "Official letter 13510/TTPHCM-QLDN3 on withholding personal income tax",
+      "publisher": "MAN",
+      "url": "https://man.net.vn/cong-van-so-13510-ttphcm-qldn3-khau-tru-thue-tncn"
+    },
+    {
+      "title": "Minimum wage officially rises from the start of 2027",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp"
+    },
+    {
+      "title": "Keeping workers' original papers is fined up to 50 million",
+      "publisher": "Luật Nguyễn",
+      "url": "https://luatnguyen.vn/van-ban-moi/giu-giay-to-goc-cua-nguoi-lao-dong-bi-phat-den-50-trieu-2953.html"
+    },
+    {
+      "title": "Fines for businesses that keep workers' papers",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/phat-den-25-trieu-dong-voi-doanh-nghiep-giu-giay-to-cua-nguoi-lao-dong-5103298.html"
+    },
+    {
+      "title": "From 10 September 2026, foreign workers are fined for having no work permit",
+      "publisher": "Sức khỏe & Đời sống",
+      "url": "https://suckhoedoisong.vn/tu-10-9-2026-lao-dong-nuoc-ngoai-se-bi-phat-neu-khong-co-giay-phep-lao-dong-169260824224738.htm"
+    },
+    {
+      "title": "Beware of online job-referral scams",
+      "publisher": "Nhân Dân newspaper",
+      "url": "https://nhandan.vn/ocop/canh-giac-voi-hanh-vi-lua-dao-gioi-thieu-viec-lam-tren-mang-post742536.html"
+    }
+  ],
+  "related": [
+    "english-teaching-contracts-in-vietnam",
+    "teaching-job-scams-in-vietnam",
+    "personal-income-tax-for-teachers-in-vietnam",
+    "social-and-health-insurance-for-foreign-teachers-in-vietnam",
+    "english-teacher-salary-in-vietnam"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "085b78e5d345b8ffc1cf8986cc1d8b30958c26cadfb1ffdffb8bd1bae1c781cd",
+      "w": 1672,
+      "h": 941,
+      "alt": "An applicant considers a blank offer surrounded by symbols of pay, insurance, probation, hours and contract terms.",
+      "caption": "What to check before signing a job offer in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "8d7ac3cbe0e4a18a1b58138c6911e07dd7fb78c76e8a84f9664e696ce2e99088",
+        "w": 1448,
+        "h": 1086,
+        "after": "gross-or-net-salary",
+        "alt": "Arrows divide a pile of coins between a civic building, an insurance shield and a personal wallet.",
+        "caption": "Clarify gross pay, deductions and the amount you take home."
+      }
+    ]
+  }
+}

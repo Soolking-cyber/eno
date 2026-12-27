@@ -6,7 +6,7 @@
   "eyebrow": "Buying a used car",
   "intro": "Websites for used cars for sale in Ho Chi Minh City include Bonbanh, Chợ Tốt Xe, Oto.com.vn and eno.vn. On 25 December 2026, Bonbanh showed 5,186 used-car ads for the city and Chợ Tốt Xe showed 11,834. eno.vn publishes this guide and is one of the sites described. Whichever you use, see the car and its papers before you pay a deposit, and agree who completes the ownership transfer.",
   "keyPoints": [
-    "Compare the same model, year and version on at least two sites. On 25 December 2026, 2022 Toyota Veloz Cross cars were advertised at {{vnd:400000000-445000000}} on [Bonbanh](https://bonbanh.com/tp-hcm/oto/toyota-veloz-cu-da-qua-su-dung).",
+    "Compare the same model, year and version on at least two sites. On 25 December 2026, 2022 Toyota Veloz Cross cars in the 1.5 CVT version, not the Top, were advertised at {{vnd:400000000-445000000}} on [Bonbanh](https://bonbanh.com/tp-hcm/oto/toyota-veloz-cu-da-qua-su-dung).",
     "The registered owner must cancel the old registration within 30 days of signing the transfer papers, according to [Circular 79/2024](https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361).",
     "The registration fee on a used car is 2% of an official value, not of the price you agreed, according to [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html), read in December 2026.",
     "A car coming from another province needs one extra question. Published sources disagree on whether its plate costs {{vnd:105000}} or {{vnd:14000000}}.",
@@ -129,7 +129,7 @@
               "[Bonbanh](https://bonbanh.com/tp-hcm/oto/mitsubishi-xpander-cu-da-qua-su-dung), [eno.vn](/otoluotsaigon)"
             ],
             [
-              "Toyota Veloz Cross, 2022",
+              "Toyota Veloz Cross 1.5 CVT (not the Top), 2022",
               "66,000–95,000 km; one ad gave none",
               "{{vnd:400000000-445000000}}",
               "[Bonbanh](https://bonbanh.com/tp-hcm/oto/toyota-veloz-cu-da-qua-su-dung)"
@@ -232,7 +232,11 @@
         },
         {
           "type": "p",
-          "text": "It is 2% of the car's official value from the second registration onwards, electric cars included, according to [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html), read in December 2026. [Circular 13/2022](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html) takes the value when new and reduces it by age: 70% for over 1 to 3 years, 50% for over 3 to 6 years, 30% for over 6 to 10 years and 20% after that."
+          "text": "It is 2% of the car's official value from the second registration onwards, electric cars included, according to [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html), read in December 2026. [Circular 13/2022](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html) takes the value when new and reduces it by age: 90% within 1 year, 70% for over 1 to 3 years, 50% for over 3 to 6 years, 30% for over 6 to 10 years and 20% after that."
+        },
+        {
+          "type": "p",
+          "text": "Under [Article 3 of the circular](https://hoatieu.vn/phap-luat/thong-tu-13-2022-tt-btc-huong-dan-nghi-dinh-10-2022-nd-cp-ve-le-phi-truoc-ba-213437), the time is counted from the year of manufacture to the year you declare the fee, so a 2025 car declared in 2026 counts as within 1 year. Circular 67/2025 did not change these percentages: the [Ministry of Finance's consolidated text](https://luatvietnam.vn/thue/van-ban-hop-nhat-22-vbhn-btc-408283-d5.html) of 5 August 2025 still lists them."
         },
         {
           "type": "p",
@@ -312,6 +316,16 @@
       "url": "https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html"
     },
     {
+      "title": "Circular 13/2022/TT-BTC on the registration fee (full text, Vietnamese)",
+      "publisher": "HoaTieu.vn (text of the Ministry of Finance circular)",
+      "url": "https://hoatieu.vn/phap-luat/thong-tu-13-2022-tt-btc-huong-dan-nghi-dinh-10-2022-nd-cp-ve-le-phi-truoc-ba-213437"
+    },
+    {
+      "title": "Consolidated text 22/VBHN-BTC on the registration fee, including Circular 67/2025 (Vietnamese)",
+      "publisher": "LuatVietnam (text of the Ministry of Finance document)",
+      "url": "https://luatvietnam.vn/thue/van-ban-hop-nhat-22-vbhn-btc-408283-d5.html"
+    },
+    {
       "title": "Registration fee 2026: rates, file and deadline (Vietnamese)",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html"
@@ -377,7 +391,7 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-26",
   "images": {
     "hero": {
       "id": "e7a8f2d0ea875bb77c75575baf57d8d136b12322aa659df25b82352b684db401",

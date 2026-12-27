@@ -1,0 +1,448 @@
+{
+  "slug": "thue-xe-tu-lai-can-bang-lai-hang-gi",
+  "title": "Thuê xe tự lái ở Việt Nam: các hạng xe và hạng bằng lái",
+  "description": "Số chỗ, hành lý, mẫu xe cho thuê và hạng bằng lái cần có, từ hatchback nhỏ đến xe 16 chỗ, lưu ý với xe 18 chỗ và giấy tờ người lái nước ngoài phải mang.",
+  "h1": "Các hạng xe cho thuê ở Việt Nam: số chỗ, hành lý, mẫu xe và hạng bằng lái cần có",
+  "eyebrow": "Thuê ô tô",
+  "intro": "Thuê xe tự lái ở Việt Nam cần bằng lái hạng B với xe chở tối đa 8 khách và hạng D1 với xe 16 chỗ, theo luật giao thông đường bộ có hiệu lực từ 1 tháng 1 năm 2025. Vì vậy hatchback, sedan và xe 7 chỗ đều thuộc hạng B. Người lái nước ngoài cần bằng lái được Việt Nam công nhận cho đúng hạng xe đó. Bảng dưới đây được kiểm tra ngày 26 tháng 12 năm 2026.",
+  "keyPoints": [
+    "**Hạng B cho phép chở tối đa 8 khách, chưa kể người lái**, nên đủ để lái hatchback, sedan, xe 7 chỗ hoặc Kia Carnival 8 chỗ, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-119240812165630751.htm).",
+    "**Xe 16 chỗ cần bằng hạng D1**, hạng này yêu cầu tối thiểu 24 tuổi và phải nâng lên từ hạng thấp hơn, không thể thi lấy làm bằng đầu tiên.",
+    "Xe 7 chỗ khi dùng hết ghế có thể có cốp nhỏ hơn cả hatchback cỡ nhỏ: Ford Everest 259 lít, còn Hyundai i10 là 260.",
+    "Lái ô tô bằng giấy phép sai hạng bị phạt {{vnd:18000000-20000000}} theo [Nghị định 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), tra cứu vào tháng 12 năm 2026.",
+    "Giấy phép lái xe quốc tế có giá trị nếu do một nước tham gia Công ước 1968 cấp, hoặc được công nhận theo điều ước hay thỏa thuận với Việt Nam, như trường hợp Hàn Quốc. Hãy mang kèm bằng lái gốc của nước bạn."
+  ],
+  "sections": [
+    {
+      "id": "rental-car-classes-table",
+      "title": "Bạn cần hạng xe nào và bằng lái nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo số người và số vali trước, rồi xem cột bằng lái. Hạng B dùng được cho ba dòng đầu, chỉ xe 16 chỗ mới cần hạng D1."
+        },
+        {
+          "type": "table",
+          "caption": "Các hạng xe cho thuê, kiểm tra 26 tháng 12 năm 2026. Số chỗ gồm cả ghế lái. Hạng bằng: [cổng chính sách Chính phủ](https://xaydungchinhsach.chinhphu.vn/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-119240812165630751.htm). Mẫu xe: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) và [tin thuê xe trên eno.vn](/car-rental-ho-chi-minh-city).",
+          "headers": [
+            "Hạng xe",
+            "Số chỗ",
+            "Hành lý",
+            "Mẫu xe thường cho thuê",
+            "Bằng lái"
+          ],
+          "rows": [
+            [
+              "Hatchback nhỏ",
+              "5",
+              "Khoảng 260 lít ở Hyundai i10 đời 2025, theo [Bonbanh](https://bonbanh.com/so-sanh-xe-hyundai-i10-nam-2025-va-kia-morning-nam-2019)",
+              "Hyundai i10, Kia Morning",
+              "**B**"
+            ],
+            [
+              "Sedan",
+              "5, thường được quảng cáo là 4",
+              "506 lít ở Toyota Vios E đời 2024, theo [Bonbanh](https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-toyota-vios-e-1.5-mt-2024-15705)",
+              "Toyota Vios, Hyundai Accent, Honda City, Kia Cerato, Mazda 3",
+              "**B**"
+            ],
+            [
+              "SUV hoặc MPV 7 chỗ",
+              "7 (Kia Carnival: 7 hoặc 8)",
+              "Ford Everest: 259 lít khi dựng hết các hàng ghế, 898 khi gập hàng ghế thứ ba, theo [CarExpert](https://www.carexpert.com.au/car-news/the-large-suvs-with-the-most-boot-space-in-australia)",
+              "Mitsubishi Xpander, Toyota Innova, Toyota Veloz, Suzuki XL7, Ford Everest",
+              "**B**"
+            ],
+            [
+              "Xe 16 chỗ",
+              "16, tức là 15 khách",
+              "Khoảng một vali mỗi người cho đoàn 8 đến 14 người, theo [Travelcar](https://travelcar.vn/blog/hinh-anh-ben-trong-xe-16-cho-10931.html); một số nhà xe cho phép ít hơn",
+              "Ford Transit, Hyundai Solati",
+              "**D1**"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các hạng bằng được quy định tại Điều 57 của Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, do Quốc hội thông qua và **có hiệu lực từ 1 tháng 1 năm 2025**. Một luật sửa đổi có hiệu lực từ 1 tháng 7 năm 2026, nhưng [văn bản luật này](https://luatvietnam.vn/an-ninh-trat-tu/luat-so-118-2025-qh15-sua-doi-bo-sung-10-luat-ve-an-ninh-trat-tu-2025-422147-d1.html) chỉ sửa khoản 9 của điều đó, về mẫu giấy phép và thủ tục. Giới hạn số chỗ vẫn giữ nguyên."
+        }
+      ]
+    },
+    {
+      "id": "how-the-seat-count-works",
+      "title": "Luật tính số chỗ như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Luật không tính ghế lái, còn tin cho thuê xe thường tính cả ghế này. Hãy lấy số chỗ quảng cáo trừ đi một rồi mới so với giới hạn của bằng lái."
+        },
+        {
+          "type": "table",
+          "caption": "Hạng bằng lái theo số chỗ của khách, theo [Điều 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), tra cứu ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Số chỗ của khách, không kể ghế lái",
+            "Tổng số chỗ",
+            "Hạng bằng lái"
+          ],
+          "rows": [
+            [
+              "Tối đa 8",
+              "Tối đa 9",
+              "B"
+            ],
+            [
+              "9 đến 16",
+              "10 đến 17",
+              "D1"
+            ],
+            [
+              "17 đến 29",
+              "18 đến 30",
+              "D2"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Không phải chiếc Ford Transit nào cũng là xe 16 chỗ",
+          "text": "Transit Premium+ có tới 18 chỗ, theo [CafeF](https://cafef.vn/ford-transit-kien-tao-nen-tang-vung-chac-cho-dich-vu-van-tai-hanh-khach-188261128110511436.chn) vào tháng 11 năm 2026. Như vậy là 17 khách cộng người lái, vượt quá hạng D1 và thuộc hạng D2. Hãy hỏi số chỗ ghi trên giấy đăng ký xe."
+        },
+        {
+          "type": "h3",
+          "text": "Xe cải tạo để giảm số chỗ có cần bằng hạng thấp hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Theo khoản 4 [Điều 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), xe được thiết kế hoặc cải tạo có số chỗ ít hơn vẫn cần hạng bằng của xe cùng loại, kích thước tương đương có nhiều chỗ nhất. Vì vậy xe 16 chỗ cải tạo còn 9 chỗ vẫn cần ít nhất hạng D1, không phải hạng B."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể lấy bằng D1 chỉ để thuê xe 16 chỗ không?"
+        },
+        {
+          "type": "p",
+          "text": "Không thể nhanh được. Độ tuổi tối thiểu là [24 với hạng D1, so với 18 của hạng B](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59). [Điều 60](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-60) quy định D1 là hạng nâng lên: bạn cần có bằng hạng thấp hơn còn hiệu lực, đủ thời gian lái xe an toàn ở hạng đó, trình độ trung học cơ sở và học thêm khóa đào tạo."
+        },
+        {
+          "type": "h3",
+          "text": "Bằng B1, B2 hoặc D cũ còn dùng được không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, đến hết ngày ghi trên bằng. [Quy định chuyển tiếp](https://xaydungchinhsach.chinhphu.vn/hieu-luc-su-dung-cua-giay-phep-lai-xe-duoc-cap-truoc-1-1-2025-neu-chua-doi-cap-lai-theo-luat-ttatgt-duong-bo-119240813160704423.htm) cho phép bằng ô tô B1 và B2 cấp trước năm 2025 lái xe chở tối đa 8 khách, còn bằng D cũ lái xe chở từ 9 đến 29 khách. Bằng chỉ dành cho số tự động thì chỉ lái được xe số tự động, nên hãy kiểm tra hộp số trước khi đặt xe."
+        }
+      ]
+    },
+    {
+      "id": "how-much-luggage-fits",
+      "title": "Mỗi hạng xe chở được bao nhiêu hành lý?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Về chỗ để vali, sedan thường hơn xe 7 chỗ ngồi kín người. Hàng ghế thứ ba của xe 7 chỗ chiếm gần hết cốp, nên hãy xác định bạn thực sự dùng bao nhiêu ghế."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tối đa 4 người có vali:** cốp Vios rộng gần gấp đôi cốp i10, 506 lít so với 260.",
+            "**5 người:** xe 7 chỗ gập hàng ghế thứ ba là rộng nhất. Khi đó Mitsubishi Xpander có 495 lít, theo [Mitsubishi Motors Malaysia](https://www.mitsubishi-motors.com.my/model/xpander).",
+            "**6 hoặc 7 người:** chỉ nên mang vali xách tay, không mang vali lớn. CarExpert ghi 259 lít ở Ford Everest và 200 ở Toyota Fortuner khi dựng cả ba hàng ghế.",
+            "**8 người trở lên có vali:** bạn cần xe 16 chỗ, và không ngồi kín xe."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với xe 16 chỗ, các nhà xe nói khác nhau. Travelcar, trong trang cập nhật ngày 12 tháng 12 năm 2026, cho biết xe chở vừa 8 đến 14 người, mỗi người một vali. [Viet Map Travel](https://vietmaptravel.vn/thue-xe-16-cho-phu-quoc.html) ở Phú Quốc giới thiệu gói xe 16 chỗ giới hạn 8 khách với 8 vali 22 inch. Hãy tính theo con số thấp hơn, trừ khi chủ xe xác nhận bằng văn bản số vali của bạn."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Hãy xin một tấm ảnh",
+          "text": "Trước khi đặt cọc, hãy xin ảnh cốp xe đang mở với đủ số ghế bạn cần được dựng lên. Dung tích cốp khác nhau theo đời xe và phiên bản, và một số con số công bố là khi đã gập ghế."
+        }
+      ]
+    },
+    {
+      "id": "foreign-licence",
+      "title": "Người có bằng lái nước ngoài cần gì để thuê xe tự lái?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần bằng lái được khoản 6 [Điều 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) chấp nhận, và bằng phải phù hợp với hạng xe. Vì vậy bằng chỉ lái được ô tô con không dùng được cho xe 16 chỗ. Khoản này chấp nhận:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bằng lái Việt Nam.",
+            "Giấy phép lái xe quốc tế do một nước thành viên Công ước 1968 về Giao thông đường bộ cấp, kèm bằng lái gốc còn hiệu lực của nước bạn.",
+            "Bằng lái của quốc gia hoặc vùng lãnh thổ có điều ước hay thỏa thuận với Việt Nam về công nhận bằng lái của nhau.",
+            "Bằng lái nước ngoài của quốc gia được công nhận theo điều ước quốc tế mà Việt Nam tham gia."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hàn Quốc là một ví dụ về thỏa thuận như vậy. Thỏa thuận có hiệu lực từ 23 tháng 7 năm 2023, áp dụng cho giấy phép lái xe quốc tế xuất trình cùng bằng lái quốc gia tương ứng, trong tối đa một năm kể từ khi đến, theo [cổng thông tin tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/ke-hoach-thuc-hien-hiep-dinh-cong-nhan-giay-phep-lai-xe-giua-viet-nam-va-han-quoc) vào tháng 2 năm 2024."
+        },
+        {
+          "type": "p",
+          "text": "[Hồ sơ điều ước của Liên Hợp Quốc](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en), tra cứu ngày 26 tháng 12 năm 2026, ghi Việt Nam và Vương quốc Anh là thành viên. Danh sách không có Hoa Kỳ, Canada, Úc, New Zealand, Nhật Bản hay Ấn Độ, nên giấy phép do các nước này cấp không đáp ứng quy định về Công ước 1968. Nếu bạn dựa vào một điều ước hoặc thỏa thuận khác, hãy hỏi cảnh sát giao thông xem văn bản đó có áp dụng cho bằng lái và hạng xe của bạn không. [Hướng dẫn về giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi nói về các nước khác và cách đổi bằng lái nước ngoài sang bằng Việt Nam."
+        },
+        {
+          "type": "h3",
+          "text": "Dùng sai bằng lái bị phạt bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Với người lái ô tô, Điều 18 của [Nghị định 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), tra cứu vào tháng 12 năm 2026, quy định các mức phạt sau:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Không có bằng lái hoặc bằng lái sai hạng: {{vnd:18000000-20000000}}.",
+            "Có giấy phép theo Công ước 1968 nhưng không có bằng lái gốc tương ứng: {{vnd:8000000-10000000}}."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Việc cửa hàng giao chìa khóa không làm cho bằng lái của bạn hợp lệ. Nếu bằng của bạn không đủ điều kiện, hãy thuê xe có tài xế, khi đó tài xế là người cần có đúng bằng lái thay cho bạn."
+        }
+      ]
+    },
+    {
+      "id": "self-drive-prices",
+      "title": "Thuê ô tô ở Việt Nam giá bao nhiêu theo từng hạng xe?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở TP. Hồ Chí Minh, hatchback nhỏ nhất có giá từ khoảng {{vnd:700000}} một ngày, còn các xe 7 chỗ phổ biến khoảng {{vnd:1000000}}. Đây là giá quảng cáo và sẽ tăng vào dịp cuối tuần, ngày lễ và Tết."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê tự lái mỗi ngày ở TP. Hồ Chí Minh. Cột giá đầu: bảng của [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43), tháng 12 năm 2026. Cột sau: xe trên [trang thuê xe của eno.vn](/car-rental-ho-chi-minh-city) và [trang eno.vn của Quê Hương Group](/quehuong), 26 tháng 12 năm 2026.",
+          "headers": [
+            "Hạng xe",
+            "Muaban.net",
+            "Tin đăng trên eno.vn"
+          ],
+          "rows": [
+            [
+              "Hatchback nhỏ",
+              "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)",
+              "Không có trong số xe đã xem"
+            ],
+            [
+              "Sedan",
+              "{{vnd:800000}} (Toyota Vios)",
+              "{{vnd:700000-1300000}}, không tính xe sang; giá cao nhất là của Mazda 6 đời 2022"
+            ],
+            [
+              "SUV hoặc MPV 7 chỗ",
+              "{{vnd:1000000}} (Xpander, Innova)",
+              "{{vnd:800000-1200000}} với phần lớn xe; {{vnd:1400000}} (Kia Sedona); {{vnd:1800000}} (Kia Carnival 8 chỗ)"
+            ],
+            [
+              "Xe 16 chỗ",
+              "Không ghi giá theo ngày",
+              "{{vnd:1800000}} (Ford Transit)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Xe rẻ nhất chưa chắc là lựa chọn tiết kiệm nhất. Nếu hatchback không chở hết hành lý, thuê sedan có thể chỉ đắt hơn chút ít. Với xe 16 chỗ, hãy so sánh trước với giá [thuê có tài xế](/huong-dan/thue-xe-16-cho-co-tai-xe), vì ít người có bằng D1."
+        }
+      ]
+    },
+    {
+      "id": "car-rental-ho-chi-minh-city",
+      "title": "Tìm thuê ô tô ở TP. Hồ Chí Minh ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy bắt đầu từ trang [thuê ô tô ở TP. Hồ Chí Minh](/car-rental-ho-chi-minh-city) của eno.vn, nơi mỗi tin đăng đều ghi mẫu xe, số chỗ và giá theo ngày. [Quê Hương Group](/quehuong), đối tác chính thức của eno.vn, có sedan, xe 7 chỗ, Kia Carnival 8 chỗ và Ford Transit 16 chỗ cho thuê tự lái."
+        },
+        {
+          "type": "p",
+          "text": "Trang của eno.vn phù hợp với người muốn so sánh xe trong riêng thành phố này. Nếu bạn muốn dùng ứng dụng để thuê xe tự lái và xe có tài xế, [Mioto](https://www.mioto.vn) có xe từ 4 đến 7 chỗ, nên không phù hợp với nhóm cần xe 16 chỗ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đếm số người và số vali",
+              "text": "Dùng bảng đầu tiên để chọn hạng xe, và chỉ tính số ghế còn lại sau khi gập một hàng để chở hành lý."
+            },
+            {
+              "title": "Đối chiếu bằng lái",
+              "text": "Gửi cho chủ xe ảnh bằng lái, và ảnh giấy phép lái xe quốc tế nếu có. Hãy đề nghị họ xác nhận là chấp nhận giấy tờ đó cho chiếc xe bạn thuê."
+            },
+            {
+              "title": "Yêu cầu ghi điều khoản bằng văn bản",
+              "text": "Hỏi về tiền cọc, giới hạn số km mỗi ngày, mức khấu trừ bảo hiểm và phí giao xe. Mỗi chủ xe có quy định khác nhau."
+            },
+            {
+              "title": "Kiểm tra xe khi nhận",
+              "text": "Đối chiếu số chỗ và biển số với giấy đăng ký xe, rồi quay video thân vỏ xe trước khi lái đi."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Về rắc rối hợp đồng và yêu cầu bồi thường hư hỏng, hãy đọc [những lỗi cần tránh khi thuê ô tô](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những nội dung không có trong hướng dẫn này",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Xe máy:** dùng các hạng bằng lái khác. Xem [hướng dẫn về bằng lái xe máy](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners).",
+            "**Giá ở Hà Nội:** xem [thuê xe tự lái ở Hà Nội](/huong-dan/thue-xe-tu-lai-ha-noi).",
+            "**Công ty bảo hiểm có chi trả hay không:** chỉ công ty bảo hiểm của bạn mới xác nhận được, theo đúng bằng lái và xe của bạn."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tôi có cần thuê ô tô ở Việt Nam không?",
+      "a": "Không. Trong TP. Hồ Chí Minh, các ứng dụng gọi xe như Grab đáp ứng hầu hết nhu cầu đi lại mà không cần bằng lái hay chỗ đỗ xe. Thuê ô tô hợp lý hơn với gia đình hoặc nhóm ra khỏi thành phố có mang hành lý. Nếu bằng lái của bạn không có giá trị ở Việt Nam, hãy thuê xe có tài xế."
+    },
+    {
+      "q": "Thuê xe tự lái có nghĩa là xe tự chạy không?",
+      "a": "Không. Ở Việt Nam, thuê xe tự lái nghĩa là bạn thuê xe không kèm tài xế và tự mình lái. Vì vậy bạn cần bằng lái có giá trị ở Việt Nam cho hạng xe đó."
+    },
+    {
+      "q": "Bằng lái hạng B có lái được xe 9 chỗ ở Việt Nam không?",
+      "a": "Có, nếu 9 chỗ đã gồm ghế lái và xe không phải là mẫu lớn hơn được cải tạo để giảm số chỗ. Hạng B cho phép chở tối đa 8 khách, không kể người lái. Xe có tổng cộng 10 chỗ thì có 9 chỗ cho khách và cần bằng hạng D1."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Từ 1/1/2025, có những hạng Giấy phép lái xe nào?",
+      "publisher": "Government policy portal (Xây dựng chính sách, chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-119240812165630751.htm"
+    },
+    {
+      "title": "Hiệu lực của giấy phép lái xe được cấp trước 1/1/2025",
+      "publisher": "Government policy portal (Xây dựng chính sách, chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/hieu-luc-su-dung-cua-giay-phep-lai-xe-duoc-cap-truoc-1-1-2025-neu-chua-doi-cap-lai-theo-luat-ttatgt-duong-bo-119240813160704423.htm"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP, full text",
+      "publisher": "Government policy portal (Xây dựng chính sách, chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Convention on Road Traffic, Vienna, 8 November 1968: status",
+      "publisher": "United Nations Treaty Collection",
+      "url": "https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en"
+    },
+    {
+      "title": "Kế hoạch thực hiện Hiệp định công nhận giấy phép lái xe giữa Việt Nam và Hàn Quốc",
+      "publisher": "Ha Tinh province portal (hatinh.gov.vn)",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/ke-hoach-thuc-hien-hiep-dinh-cong-nhan-giay-phep-lai-xe-giua-viet-nam-va-han-quoc"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 57",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 59",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 60",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-60"
+    },
+    {
+      "title": "Law 118/2025/QH15 amending 10 laws on security and order",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/an-ninh-trat-tu/luat-so-118-2025-qh15-sua-doi-bo-sung-10-luat-ve-an-ninh-trat-tu-2025-422147-d1.html"
+    },
+    {
+      "title": "Xpander specifications",
+      "publisher": "Mitsubishi Motors Malaysia",
+      "url": "https://www.mitsubishi-motors.com.my/model/xpander"
+    },
+    {
+      "title": "The large SUVs with the most boot space in Australia",
+      "publisher": "CarExpert",
+      "url": "https://www.carexpert.com.au/car-news/the-large-suvs-with-the-most-boot-space-in-australia"
+    },
+    {
+      "title": "Toyota Vios E 1.5 MT 2024 specifications",
+      "publisher": "Bonbanh",
+      "url": "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-toyota-vios-e-1.5-mt-2024-15705"
+    },
+    {
+      "title": "Hyundai i10 2025 and Kia Morning 2019 compared",
+      "publisher": "Bonbanh",
+      "url": "https://bonbanh.com/so-sanh-xe-hyundai-i10-nam-2025-va-kia-morning-nam-2019"
+    },
+    {
+      "title": "Hình ảnh bên trong xe 16 chỗ: Ford Transit, Solati",
+      "publisher": "Travelcar",
+      "url": "https://travelcar.vn/blog/hinh-anh-ben-trong-xe-16-cho-10931.html"
+    },
+    {
+      "title": "Thuê xe 16 chỗ Phú Quốc",
+      "publisher": "Viet Map Travel",
+      "url": "https://vietmaptravel.vn/thue-xe-16-cho-phu-quoc.html"
+    },
+    {
+      "title": "Ford Transit as a passenger transport van",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/ford-transit-kien-tao-nen-tang-vung-chac-cho-dich-vu-van-tai-hanh-khach-188261128110511436.chn"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City: listings and price table",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43"
+    },
+    {
+      "title": "Mioto: self-drive and chauffeured car rental app, 4 to 7 seats",
+      "publisher": "Mioto",
+      "url": "https://www.mioto.vn"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "is-ho-chi-minh-city-safe",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "7b7cd163aa374bddbfe198c3e0cbc1519fb40e8df77b932d2b71f5cd162c5475",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hatchback, sedan, xe gia đình và xe chở khách xếp hàng trên con phố Việt Nam cách điệu, phía trên là biểu tượng vô lăng.",
+      "caption": "Các hạng xe cho thuê tự lái ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "04e456aabad57aefa8625e2eae3031b8c296f03983e984a7a649a388522e48dd",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-much-luggage-fits",
+        "alt": "Khoang hành lý mở của hatchback, sedan và xe gia đình, bên trong có vali và túi du lịch cạnh hàng ghế sau dựng thẳng.",
+        "caption": "Khoang hành lý của các hạng xe cho thuê, hình minh họa ý tưởng."
+      }
+    ]
+  }
+}

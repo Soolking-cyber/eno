@@ -1,0 +1,469 @@
+{
+  "slug": "landlord-rental-income-tax-vietnam-2026",
+  "title": "Rental income tax in Vietnam (2026): rates and deadlines",
+  "description": "When a landlord in Vietnam pays tax on rent in 2026, how much with worked examples, which form to file by 31 January, and what to give a tenant who wants an invoice.",
+  "h1": "Tax on renting out a home in Vietnam in 2026: when a landlord pays, how much, and how to declare it",
+  "eyebrow": "Landlord tax",
+  "intro": "In 2026, an individual landlord in Vietnam pays 5% VAT on all rent plus 5% personal income tax on the part above a yearly threshold, and nothing at or below it, under Decrees 68/2026 and 141/2026. Landlords below the threshold must still report their rent. The next deadline is 31 January 2027, a Sunday, which the rules move to Monday 1 February. This is general information, not tax advice.",
+  "keyPoints": [
+    "**The threshold is {{vnd:1000000000}} of rent a year**, added up across all your properties, according to the [Government's policy portal](https://xaydungchinhsach.chinhphu.vn/huong-dan-trien-khai-nghi-dinh-so-141-2026-nd-cp-ve-chinh-sach-thue-doi-voi-ho-kinh-doanh-doanh-nghiep-119260502203430701.htm), as of May 2026. It applies from 1 January 2026.",
+    "**Above it, VAT is 5% of all the rent**, while personal income tax is 5% of only the part over the threshold.",
+    "**Crossing the line by a little is expensive.** By our calculation, rent of {{vnd:1010000000}} a year brings a bill of {{vnd:51000000}}, while {{vnd:1000000000}} brings none.",
+    "**No tax does not mean no form.** A landlord under the threshold still reports the year's rent on Form 01/BĐS.",
+    "**Landlords do not have to issue e-invoices for rent** since 1 July 2026, whatever their income. A company tenant relies on the lease and proof of payment instead."
+  ],
+  "sections": [
+    {
+      "id": "do-you-pay-tax-on-rent-in-vietnam",
+      "title": "Do you pay tax on rent in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You pay if you are an individual landlord and your rent for the calendar year is more than {{vnd:1000000000}}. At or below that figure you owe neither value added tax (VAT) nor personal income tax on the rent."
+        },
+        {
+          "type": "p",
+          "text": "Rental income tax in Vietnam is these two taxes, declared together on one form and collected by the tax office for the area where the property is. Two decrees set the 2026 rules:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Decree 68/2026/ND-CP**, dated 5 March 2026, sets out who files, where and when. Read the [official gazette text in Vietnamese](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf) or an [English version](https://english.luatvietnam.vn/decreeno68-2026-nd-cpdatedmarch052026ofthegovernmentprovidingtaxpoliciesandtaxadministrationforbusinesshouseholdsandbusinessind-427630-doc1.html).",
+            "**Decree 141/2026/ND-CP**, dated 29 April 2026, raised the threshold from {{vnd:500000000}} to {{vnd:1000000000}}, with effect from 1 January 2026. See the [Government's page on the decree](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm) or an [English version](https://english.luatvietnam.vn/decree-no-141-2026-nd-cp-dated-april-29-2026-of-the-government-amending-and-supplementing-a-number-of-articles-of-decree-no-68-2026-nd-cp-providing-433387-doc1.html)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Check the date of anything you read",
+          "text": "Pages written before 29 April 2026, including official ones, still give {{vnd:500000000}}. Older pages give {{vnd:100000000}}. Neither is the 2026 threshold."
+        },
+        {
+          "type": "h3",
+          "text": "Is the threshold per home or per landlord?"
+        },
+        {
+          "type": "p",
+          "text": "It is per landlord. Rent from all your properties is added together for 1 January to 31 December, not for the term of each lease, according to [Pháp luật Việt Nam newspaper](https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html), as of December 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Does the tenant pay tax when renting in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "No, the tax is the landlord's. A tenant who is a private individual cannot file it for you. A company or other organisation can file and pay in your name, but only if the lease says so."
+        }
+      ]
+    },
+    {
+      "id": "how-much-tax",
+      "title": "How much is rental income tax in Vietnam in 2026?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Above the threshold you pay 5% VAT on the whole year's rent, plus 5% personal income tax on the rent over {{vnd:1000000000}}. The [Government's policy portal](https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm) publishes both formulas, using the older threshold. [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/huong-dan-ho-kinh-doanh-khai-thue-cho-thue-bat-dong-san-565-110866-article.html) gave the income tax formula with the new one in July 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Worked examples for a full calendar year of rent, calculated by eno.vn from the 2026 rates",
+          "headers": [
+            "Rent for the year",
+            "VAT (5% of all rent)",
+            "Income tax (5% above the threshold)",
+            "Total tax"
+          ],
+          "rows": [
+            [
+              "{{vnd:240000000}} (one home at {{vnd:20000000}} a month)",
+              "None",
+              "None",
+              "None, but report it"
+            ],
+            [
+              "{{vnd:1000000000}}",
+              "None",
+              "None",
+              "None, but report it"
+            ],
+            [
+              "{{vnd:1010000000}}",
+              "{{vnd:50500000}}",
+              "{{vnd:500000}}",
+              "{{vnd:51000000}}"
+            ],
+            [
+              "{{vnd:1080000000}} (two homes at {{vnd:60000000}} and {{vnd:30000000}} a month)",
+              "{{vnd:54000000}}",
+              "{{vnd:4000000}}",
+              "{{vnd:58000000}}"
+            ],
+            [
+              "{{vnd:1200000000}} (one home at {{vnd:100000000}} a month)",
+              "{{vnd:60000000}}",
+              "{{vnd:10000000}}",
+              "{{vnd:70000000}}"
+            ],
+            [
+              "{{vnd:1500000000}}",
+              "{{vnd:75000000}}",
+              "{{vnd:25000000}}",
+              "{{vnd:100000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What happens just above the threshold?"
+        },
+        {
+          "type": "p",
+          "text": "You can end up with less than if you had charged a little less. VAT applies to every đồng of rent once you cross the line, so a landlord with about {{vnd:1055000000}} keeps slightly under {{vnd:1000000000}} after tax. If your total will land in that narrow band, work it out before you agree a rent increase or a new lease."
+        },
+        {
+          "type": "h3",
+          "text": "Will one apartment take you over the threshold?"
+        },
+        {
+          "type": "p",
+          "text": "Usually not. The threshold equals about {{vnd:83300000}} a month over 12 months. On 26 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for an apartment with three or more bedrooms at {{vnd:64500000}} a month in District 1 and {{vnd:56700000}} in District 2. Two such homes together would cross the line."
+        },
+        {
+          "type": "p",
+          "text": "Those are asking rents, not signed ones. To compare your own home with others on offer, look at the homes listed by [Saigon Cribs](/saigoncribs), an official eno.vn partner with homes to rent in Ho Chi Minh City."
+        }
+      ]
+    },
+    {
+      "id": "who-files-and-when",
+      "title": "Who files the rental tax return, and when?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The landlord files, once or twice a year, and any tax is due by the same date as the return. For 2026 rent, the remaining deadline is 31 January 2027."
+        },
+        {
+          "type": "table",
+          "caption": "Filing dates for 2026 rent under Decree 68/2026/ND-CP",
+          "headers": [
+            "Who files",
+            "Deadline",
+            "Form"
+          ],
+          "rows": [
+            [
+              "Landlord, once a year",
+              "31 January 2027",
+              "01/BĐS"
+            ],
+            [
+              "Landlord, twice a year",
+              "31 July 2026, then 31 January 2027",
+              "01/BĐS"
+            ],
+            [
+              "Organisation renting from you, if the lease says it files",
+              "Set by the rent payment periods in the lease",
+              "01/TCKT with schedule 02/BK-KTBĐS"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "31 January 2027 is a Sunday. Under Article 3(7) of Decree 252/2026/ND-CP, a tax deadline that falls on a day off moves to the next working day, according to the [Vietnam Lawyers Journal](https://lsvn.vn/xac-dinh-ngay-het-thoi-han-nop-ho-so-khai-thue-va-thoi-han-nop-thue-a177576.html), as of November 2026. That makes it Monday 1 February 2027. Filing earlier leaves time to fix a login or a rejected form."
+        },
+        {
+          "type": "h3",
+          "text": "Do you still file if you owe nothing?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. A landlord at or below the threshold must still notify the tax office of the year's rent, and of the bank account or e-wallet that receives it, according to [Nhân Dân newspaper](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html), as of June 2026. The account notice is needed only once, if the tax office does not already have the details."
+        }
+      ]
+    },
+    {
+      "id": "how-to-declare",
+      "title": "How do you declare rental income in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You file Form 01/BĐS electronically, through the eTax Mobile app or the tax authority's online service at dichvucong.gdt.gov.vn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Add up the year's rent",
+              "text": "Total the rent from every home you let between 1 January and 31 December 2026. Keep the leases and bank records that support the figure."
+            },
+            {
+              "title": "Choose the tax office",
+              "text": "File with the tax office for the area where the home is. If you let homes in several places, file one combined return with one of those offices, but show and pay the tax for each location separately."
+            },
+            {
+              "title": "Fill in Form 01/BĐS",
+              "text": "Tick the box that fits: a notice of rent of {{vnd:1000000000}} or less, or a return for rent above it. Enter your tax code, the account that receives the rent and the total."
+            },
+            {
+              "title": "Attach the property schedule",
+              "text": "If you let two or more homes, add schedule 01/BK-BĐS, which lists each one."
+            },
+            {
+              "title": "Submit and pay",
+              "text": "Send the form and pay any tax by the filing deadline. Save the confirmation."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Older people, people with disabilities, those on social assistance and people in especially difficult areas may file on paper if they cannot do it online. They can do so in person or by post at the commune-level public service centre."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Two forms, one common mix-up",
+          "text": "Some articles tell landlords under the threshold to use Form 01/TKN-CNKD, the annual notice for household businesses, which also has a rental section. The [Ministry of Finance's consolidated circular of 5 August 2026](https://luatvietnam.vn/thue/van-ban-hop-nhat-24-2026-vbhn-tt-btc-2026-ve-ho-so-thu-tuc-quan-ly-thue-cho-ho-kinh-doanh-443065-d5.html) names Form 01/BĐS for individuals who let property and file themselves, and that form has its own box for rent under the threshold. If you also run another business, ask your tax office which one it wants."
+        }
+      ]
+    },
+    {
+      "id": "foreign-tenant-invoice",
+      "title": "What if a foreign tenant needs an invoice for the rent?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You do not have to issue one. Since 1 July 2026, individuals with income from letting property are on the list of those not required to use e-invoices, under Article 7 of [Decree 254/2026/ND-CP](https://english.luatvietnam.vn/decree-no-254-2026-nd-cp-dated-june-30-2026-of-the-government-detailing-a-number-of-articles-of-and-providing-measures-for-organization-and-guidanc-439381-doc1.html). The tenant's nationality does not change your tax rate or your threshold."
+        },
+        {
+          "type": "p",
+          "text": "The question usually comes up because the tenant's employer pays or refunds the rent. What helps depends on who signs the lease:"
+        },
+        {
+          "type": "table",
+          "caption": "What to give a tenant who asks for an invoice",
+          "headers": [
+            "Tenant",
+            "What to provide",
+            "What to agree in the lease"
+          ],
+          "rows": [
+            [
+              "Private individual paying their own rent",
+              "Signed lease and proof of each payment",
+              "Nothing extra. You file the tax yourself"
+            ],
+            [
+              "Private individual refunded by an employer",
+              "The same papers. The tenant should ask the employer what it accepts",
+              "Who bears any cost if you agree to register for e-invoices"
+            ],
+            [
+              "Company renting in its own name",
+              "Lease and rent payment records",
+              "Whether the company files and pays your tax, and whether the rent includes tax"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A company can count rent paid to an individual as an expense with the lease and payment records, without an invoice, according to [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/doanh-nghiep-thue-nha-cua-ca-nhan-khong-co-hoa-don-co-duoc-tinh-chi-phi-duoc-tru-565-112617-article.html), citing Circular 20/2026/TT-BTC. Payments of {{vnd:5000000}} or more must not be in cash. The Tax Department confirmed the no-invoice position in Official Letter 4782/CT-CS of 13 July 2026, according to [FACO Vietnam](https://facovietnam.com/cong-van-4782-ct-cs-huong-dan-chi-phi-duoc-tru-doanh-nghiep-thue-tai-san-ca-nhan/)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Why an accountant may still insist",
+          "text": "Advice published before July 2026 said landlords above {{vnd:1000000000}} a year had to issue e-invoices. If a company asks for one on that basis, point it to Article 7 of Decree 254/2026/ND-CP and Official Letter 4782/CT-CS."
+        },
+        {
+          "type": "h3",
+          "text": "Can you issue an e-invoice if you want to?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, by choice. People who are not required to use e-invoices may register to use them, according to the Tax Department's [Official Letter 4831/CT-CS](https://luatvietnam.vn/thue/cong-van-4831-ct-cs-2026-cua-cuc-thue-ve-noi-dung-moi-tai-nghi-dinh-254-2026-nd-cp-va-thong-tu-91-2026-tt-btc-440460-d6.html) of 15 July 2026. Ask your tax office what registration involves before you promise invoices in a lease."
+        },
+        {
+          "type": "h3",
+          "text": "What should the lease say if a company pays your tax?"
+        },
+        {
+          "type": "p",
+          "text": "It must say that the company files and pays on your behalf, and state how much of your {{vnd:1000000000}} allowance is used on that lease. The allowance is one total for the year, so do not give the full amount to two tenants. Also write down whether the rent is before or after tax."
+        },
+        {
+          "type": "p",
+          "text": "For the lease, the deposit and registering a foreign tenant's stay, see our guide to [renting your apartment to foreigners](/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "foreign-owners",
+      "title": "What are the rules for foreigners who rent out a home in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Foreign owners follow the same rental tax rules as Vietnamese owners, whether or not they are tax resident, according to [Vietnam Briefing](https://www.vietnam-briefing.com/news/vietnam-rental-property-tax-foreign-owners.html/), as of September 2026. It says the flat 20% rate for non-residents applies to salary and service income, not rent."
+        },
+        {
+          "type": "p",
+          "text": "There is one point to check. The income tax article of Decree 68/2026/ND-CP is written for resident individuals and does not mention non-resident landlords. If you spend less than 183 days a year in Vietnam, get your position confirmed in writing by the tax office where the home is."
+        },
+        {
+          "type": "p",
+          "text": "If you live abroad, someone in Vietnam can act for you under a power of attorney. Our guide to [managing an apartment from abroad](/guides/manage-apartment-from-abroad-vietnam) covers the practical side."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Short stays.** The rental formula excludes accommodation businesses such as nightly lets. Ask your tax office how it classes yours.",
+            "**Homes owned by a company.** Companies follow corporate income tax rules, so ask the company's accountant.",
+            "**Fines for filing late.** We could not confirm the current amounts for landlords from an up-to-date official page. Your tax office can tell you.",
+            "**Your own case.** This is general information, not tax advice. The tax office where the property is, or a licensed tax adviser, has the final word."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do you have to pay property taxes in Vietnam?",
+      "a": "Yes, there is a separate yearly tax on non-agricultural land, and apartment owners pay it too. It is not part of rental income tax. After the first year it is due by 31 October each year; in 2026 that moved to 2 November because 31 October was a Saturday, according to the Hanoi Tax Department as reported by VOV. The eTax Mobile app shows what you owe."
+    },
+    {
+      "q": "I paid rental tax early in 2026 under the old threshold. Can I get it back?",
+      "a": "You may be able to. Decree 141/2026 says that individuals whose yearly revenue is at or below the new threshold, and who already paid VAT and income tax for 2026, have those payments handled under Article 12 of Decree 68/2026. That article allows overpaid tax to be refunded or offset against other tax. Apply to the tax office where you filed the return."
+    },
+    {
+      "q": "Do landlords need to do a year-end personal income tax finalisation for rent?",
+      "a": "No. Year-end personal income tax finalisation is not required for house rental, according to Pháp luật Việt Nam newspaper in December 2026. The rental return or revenue notice due by 31 January is still required. Salary and other income follow their own rules."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Decree 68/2026/ND-CP, Official Gazette No. 152 of 19 March 2026 (Vietnamese)",
+      "publisher": "Government of Vietnam, Official Gazette",
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf"
+    },
+    {
+      "title": "Full text of Decree 141/2026/ND-CP raising the revenue threshold (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm"
+    },
+    {
+      "title": "Guidance on implementing Decree 141/2026/ND-CP (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-trien-khai-nghi-dinh-so-141-2026-nd-cp-ve-chinh-sach-thue-doi-voi-ho-kinh-doanh-doanh-nghiep-119260502203430701.htm"
+    },
+    {
+      "title": "New tax policy for households and individuals letting real estate (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm"
+    },
+    {
+      "title": "Declaring and paying VAT and personal income tax for individuals letting real estate (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/khai-thue-nop-thue-gia-tri-gia-tang-thue-thu-nhap-ca-nhan-voi-ca-nhan-cho-thue-bat-dong-san-119260316111037642.htm"
+    },
+    {
+      "title": "Decree 68/2026/ND-CP (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decreeno68-2026-nd-cpdatedmarch052026ofthegovernmentprovidingtaxpoliciesandtaxadministrationforbusinesshouseholdsandbusinessind-427630-doc1.html"
+    },
+    {
+      "title": "Decree 141/2026/ND-CP (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decree-no-141-2026-nd-cp-dated-april-29-2026-of-the-government-amending-and-supplementing-a-number-of-articles-of-decree-no-68-2026-nd-cp-providing-433387-doc1.html"
+    },
+    {
+      "title": "Decree 254/2026/ND-CP on e-invoices and e-documents (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decree-no-254-2026-nd-cp-dated-june-30-2026-of-the-government-detailing-a-number-of-articles-of-and-providing-measures-for-organization-and-guidanc-439381-doc1.html"
+    },
+    {
+      "title": "Consolidated text 24/2026/VBHN-TT-BTC on tax dossiers for household and individual businesses (Vietnamese)",
+      "publisher": "Ministry of Finance, via LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/van-ban-hop-nhat-24-2026-vbhn-tt-btc-2026-ve-ho-so-thu-tuc-quan-ly-thue-cho-ho-kinh-doanh-443065-d5.html"
+    },
+    {
+      "title": "Official Letter 4831/CT-CS on Decree 254/2026/ND-CP (Vietnamese)",
+      "publisher": "Tax Department, via LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/cong-van-4831-ct-cs-2026-cua-cuc-thue-ve-noi-dung-moi-tai-nghi-dinh-254-2026-nd-cp-va-thong-tu-91-2026-tt-btc-440460-d6.html"
+    },
+    {
+      "title": "How to declare tax on letting real estate (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thue-phi-le-phi/huong-dan-ho-kinh-doanh-khai-thue-cho-thue-bat-dong-san-565-110866-article.html"
+    },
+    {
+      "title": "Can a company deduct rent paid to an individual without an invoice? (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thue-phi-le-phi/doanh-nghiep-thue-nha-cua-ca-nhan-khong-co-hoa-don-co-duoc-tinh-chi-phi-duoc-tru-565-112617-article.html"
+    },
+    {
+      "title": "Official Letter 4782/CT-CS on expenses when renting from individuals (Vietnamese)",
+      "publisher": "FACO Vietnam",
+      "url": "https://facovietnam.com/cong-van-4782-ct-cs-huong-dan-chi-phi-duoc-tru-doanh-nghiep-thue-tai-san-ca-nhan/"
+    },
+    {
+      "title": "Rental revenue under the threshold must still be declared (Vietnamese)",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html"
+    },
+    {
+      "title": "Letting real estate under the threshold: notify before 31 January 2027 (Vietnamese)",
+      "publisher": "Pháp luật Việt Nam",
+      "url": "https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html"
+    },
+    {
+      "title": "When tax filing and payment deadlines end (Vietnamese)",
+      "publisher": "Vietnam Lawyers Journal",
+      "url": "https://lsvn.vn/xac-dinh-ngay-het-thoi-han-nop-ho-so-khai-thue-va-thoi-han-nop-thue-a177576.html"
+    },
+    {
+      "title": "Vietnam rental property tax for foreign owners",
+      "publisher": "Vietnam Briefing",
+      "url": "https://www.vietnam-briefing.com/news/vietnam-rental-property-tax-foreign-owners.html/"
+    },
+    {
+      "title": "Apartment owners and the non-agricultural land use tax deadline (Vietnamese)",
+      "publisher": "VOV",
+      "url": "https://vov.vn/kinh-te/chu-can-ho-chung-cu-can-nop-thue-su-dung-dat-phi-nong-nghiep-truoc-ngay-211-post1341578.vov"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index, 26 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    }
+  ],
+  "related": [
+    "personal-income-tax-for-teachers-in-vietnam",
+    "banking-and-sending-money-home-from-vietnam"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "64e16f43ca27f76767e2cb6a475ac2d9d7908ccf93270768df54f80edd48345c",
+      "w": 1672,
+      "h": 941,
+      "alt": "A stylized Vietnamese home stands beside a large key, coins, blank papers and a calendar in muted green and cream.",
+      "caption": "Rental income tax in Vietnam: rates, reporting and deadlines."
+    },
+    "figures": [
+      {
+        "id": "424bdceaaabe9d2389c9475cee18571e607a7592605677c8938659c9b8429769",
+        "w": 1448,
+        "h": 1086,
+        "after": "who-files-and-when",
+        "alt": "An arrow connects two marked calendar cells beside a small house, a key, blank papers and a green folder.",
+        "caption": "The next filing deadline moves from Sunday to Monday, 1 February 2027."
+      }
+    ]
+  }
+}

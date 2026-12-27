@@ -1,0 +1,572 @@
+{
+  "slug": "transfer-motorbike-ownership-vietnam",
+  "title": "Transfer motorbike ownership in Vietnam: steps, fees (2026)",
+  "description": "Who files what, where to go and what it costs to put a used motorbike in your name in Vietnam, including a bike whose first owner cannot be found.",
+  "h1": "How to transfer ownership of a used motorbike in Vietnam",
+  "eyebrow": "Used motorbikes",
+  "intro": "To transfer motorbike ownership in Vietnam, the seller cancels the old registration with the police within 30 days of the sale paper, then the buyer pays a 1% registration tax and registers the bike where they live. The Ministry of Public Security sets the procedure and the police issue the new card and plate. If the first owner cannot be found, a slower route with a 30-day public notice exists. Until 28 February 2027 some Vietnamese citizens pay no registration tax.",
+  "keyPoints": [
+    "**Two steps, two people.** The seller has the old registration and plate cancelled, then the buyer registers. The buyer cannot finish until the seller's step is done.",
+    "**The plate does not come with the bike.** The seller hands it back, and the number is held for them for 5 years, under the [police registration circular](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm).",
+    "**A transfer is charged at the renewal rate.** The new card and plate cost {{vnd:70000}}, not the first-registration fee of up to {{vnd:2800000}}, according to [Circular 155/2025](https://english.luatvietnam.vn/circular-no-155-2025-tt-btc-dated-december-31-2025-of-the-ministry-of-finance-prescribing-the-rates-collection-remittance-exemption-of-fees-for-r-422914-doc1.html), as of December 2026.",
+    "**The tax waiver depends on the seller too.** It runs from 15 August 2026 to 28 February 2027, and the seller's own documents must be in the national ID app, according to [Circular 117/2026](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm).",
+    "**No first owner is not a dead end.** The police post a notice, check stolen-vehicle records and wait 30 days, according to the [Ministry of Public Security](https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F), as of April 2026."
+  ],
+  "sections": [
+    {
+      "id": "steps-for-buyer-and-seller",
+      "title": "What are the steps for the buyer and the seller?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The seller goes first and the buyer second. The seller's step is called revocation (thu hồi): the police cancel the old registration card and plate and issue a certificate, which the buyer needs for their own file."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Both: check the bike against the card",
+              "text": "Compare the plate, frame number and engine number with the registration card, and the name on the card with the seller's ID. If the names differ, go to the section on a missing first owner before you pay."
+            },
+            {
+              "title": "Both: sign and date a sale paper",
+              "text": "Put in both names and ID numbers, the plate, frame and engine numbers, the price and the date. The seller's 30 days start on this date."
+            },
+            {
+              "title": "Seller: cancel the registration",
+              "text": "File the revocation form online or at the registration office, and hand in the card and plate. The office issues two copies of the revocation certificate. Give the buyer one."
+            },
+            {
+              "title": "Buyer: declare and pay the registration tax",
+              "text": "Declare the registration tax (lệ phí trước bạ) to the tax office and keep the proof of payment. If you hope to use the current waiver, file electronically."
+            },
+            {
+              "title": "Buyer: register the bike",
+              "text": "Fill in the registration form, take the bike to your registration office for inspection, hand in the file, pay the fee and collect the plate. The card can be collected or posted."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The order and the papers come from Articles 16 and 17 of Circular 79/2024, as set out in the [government's answer on transfers](https://xaydungchinhsach.chinhphu.vn/quy-dinh-ho-so-thu-tuc-sang-ten-xe-119250731075739831.htm)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The gap between the two steps",
+          "text": "Once the seller's step is finished, the old plate has been handed in. The seller can ask for a temporary registration certificate in the same visit, without a separate file. Agree this before the sale if the bike must be ridden to another office."
+        },
+        {
+          "type": "p",
+          "text": "Still at the buying or selling stage? See [buying a used motorbike in Vietnam](/guides/buy-used-motorbike-vietnam), [selling a used motorbike in Ho Chi Minh City](/guides/sell-used-motorbike-ho-chi-minh-city) and the [used motorbikes and other vehicles listed on eno.vn](/c/vehicles)."
+        }
+      ]
+    },
+    {
+      "id": "papers",
+      "title": "What papers do you need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The seller needs five things and the buyer needs five. The buyer's list includes the certificate from the seller's step."
+        },
+        {
+          "type": "table",
+          "caption": "Papers for each step, from Article 16 of Circular 79/2024 and its 2026 amendments",
+          "headers": [
+            "Seller: cancel the old registration",
+            "Buyer: register in the new name"
+          ],
+          "rows": [
+            [
+              "Revocation form",
+              "Registration form"
+            ],
+            [
+              "Owner's ID papers",
+              "New owner's ID papers"
+            ],
+            [
+              "Two rubbings of the engine and frame numbers (not needed when the certificate is issued electronically)",
+              "Proof of registration tax"
+            ],
+            [
+              "Copy of the sale, gift or inheritance paper",
+              "The sale, gift or inheritance paper"
+            ],
+            [
+              "Registration card and plate, or the reason for the loss written on the form",
+              "Revocation certificate from the seller's step"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The 2026 changes are summarised by [LuatVietnam](https://luatvietnam.vn/giao-thong/ho-so-sang-ten-xe-may-khong-chinh-chu-nam-2026-moi-nhat-863-109803-article.html)."
+        },
+        {
+          "type": "h3",
+          "text": "Does the sale paper have to be notarised?"
+        },
+        {
+          "type": "p",
+          "text": "The [consolidated circular](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) asks for a transfer document and does not say that an ordinary private sale paper must be notarised. Local offices may still ask for a notarised contract or certified signatures. Check with the office that will take the file before both of you sign, because bringing a seller back later is the hard part."
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "title": "How much does it cost to transfer a motorbike?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For most used bikes the official cost is a tax of 1% of the bike's official value plus {{vnd:70000}} for the new card and plate. The tax is worked out from the province's price table, not from the price you agreed."
+        },
+        {
+          "type": "table",
+          "caption": "Official charges on a used motorbike transfer, read on 26 December 2026",
+          "headers": [
+            "Charge",
+            "Amount",
+            "Source and date"
+          ],
+          "rows": [
+            [
+              "Registration tax, second registration onwards",
+              "1% of the taxable value",
+              "[Decree 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), in force since 1 July 2025"
+            ],
+            [
+              "New card with plate on a transfer",
+              "{{vnd:70000}}",
+              "[Circular 155/2025](https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-dang-ky-xe-bien-so-xe-tu-1-1-2026-119260109175159984.htm), in force since 1 January 2026"
+            ],
+            [
+              "New card without a plate",
+              "{{vnd:35000}}",
+              "[Circular 155/2025](https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-dang-ky-xe-bien-so-xe-tu-1-1-2026-119260109175159984.htm), in force since 1 January 2026"
+            ],
+            [
+              "Temporary card and plate, paper",
+              "{{vnd:35000}}",
+              "[Government News](https://baochinhphu.vn/le-phi-dang-ky-xe-bien-so-xe-moi-nhat-102260109145346217.htm), January 2026"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "The fee many pages get wrong",
+          "text": "Some guides quote {{vnd:700000-2800000}} for a plate in Hanoi or Ho Chi Minh City. That is the rate for a bike registered in Vietnam for the first time. Article 4 of [Circular 155/2025](https://english.luatvietnam.vn/circular-no-155-2025-tt-btc-dated-december-31-2025-of-the-ministry-of-finance-prescribing-the-rates-collection-remittance-exemption-of-fees-for-r-422914-doc1.html) puts transfers and moves under renewal. If you are asked for the higher fee, ask which line of the tariff applies."
+        },
+        {
+          "type": "h3",
+          "text": "How is the 1% tax worked out?"
+        },
+        {
+          "type": "p",
+          "text": "Take the new price of the model in the province's table, multiply it by the share of value left for the bike's age, then take 1%. Age runs from the year of manufacture to the year you declare."
+        },
+        {
+          "type": "table",
+          "caption": "Worked example for a model listed new at {{vnd:40000000}}; value shares from [Circular 13/2022](https://luatvietnam.vn/thue/thong-tu-13-2022-tt-btc-217539-d1.html), tax calculated by us",
+          "headers": [
+            "Age of the bike",
+            "Value left",
+            "Tax at 1%"
+          ],
+          "rows": [
+            [
+              "Up to 1 year",
+              "90%",
+              "{{vnd:360000}}"
+            ],
+            [
+              "Over 1 to 3 years",
+              "70%",
+              "{{vnd:280000}}"
+            ],
+            [
+              "Over 3 to 6 years",
+              "50%",
+              "{{vnd:200000}}"
+            ],
+            [
+              "Over 6 to 10 years",
+              "30%",
+              "{{vnd:120000}}"
+            ],
+            [
+              "Over 10 years",
+              "20%",
+              "{{vnd:80000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Who pays no registration tax until 28 February 2027?"
+        },
+        {
+          "type": "p",
+          "text": "Vietnamese citizens with a level-2 electronic ID account can have the whole tax waived on a used motorbike, under [Resolution 66.22/2026](https://luatvietnam.vn/chinh-sach/nghi-quyet-6622-2026-nq-cp-cua-chinh-phu-ve-phat-trien-cong-dan-so-hieu-luc-tu-15-08-2026-440213-d1.html). It works once in the period and is capped at 5 times the state base salary. The tax must be declared electronically."
+        },
+        {
+          "type": "p",
+          "text": "The seller must have linked a tax code, the vehicle registration and five items in the VNeID app: birth certificate, bank or e-wallet account, social security account, phone number and electronic health book. [Circular 117/2026](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm) places that duty on the seller, while the resolution also expects the person claiming to have the five items linked. Ask to see the seller's app before you count on the waiver."
+        },
+        {
+          "type": "p",
+          "text": "The same circular waives the renewal fees for cards and plates over the same dates, again only for Vietnamese citizens with a level-2 account who meet the resolution's conditions. The resolution ties this to online filing and linked documents, so ask the registration office whether your file qualifies. The normal fees return on 1 March 2027."
+        }
+      ]
+    },
+    {
+      "id": "where-to-go",
+      "title": "Where do you go, in the same province or another one?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each side uses the registration office for the place where they live. A sale between provinces has the same two steps, only at two offices."
+        },
+        {
+          "type": "table",
+          "caption": "Where each person files, from Articles 3, 4, 15 and 32 of the [consolidated circular](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm)",
+          "headers": [
+            "Situation",
+            "Cancel the old registration",
+            "Register the new owner"
+          ],
+          "rows": [
+            [
+              "Same province",
+              "Seller, at the office where the seller lives",
+              "Buyer, at the office where the buyer lives"
+            ],
+            [
+              "Another province",
+              "Seller, in the seller's province or online",
+              "Buyer, in the buyer's own province, with the bike"
+            ],
+            [
+              "First owner missing",
+              "Current user, at the office that holds the bike's file",
+              "Current user, at the office where they live"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vietnamese buyers can choose the provincial Traffic Police Division (Phòng Cảnh sát giao thông) or the ward or commune police (Công an cấp xã). Since 1 July 2025 Ho Chi Minh City has included the former Binh Duong and Ba Ria-Vung Tau, so a sale between those areas now stays within one city."
+        },
+        {
+          "type": "h3",
+          "text": "Do you keep the old plate number?"
+        },
+        {
+          "type": "p",
+          "text": "No, unless the plate was won at auction and sold with the bike. The buyer gets a new number, or their own earlier number if they have one held from a previous vehicle. Old 3-digit and 4-digit plates are replaced on transfer."
+        },
+        {
+          "type": "h3",
+          "text": "How long does it take?"
+        },
+        {
+          "type": "p",
+          "text": "Revocation takes up to 8 working hours when done fully online, or up to 2 working days in person or partly online. The new card takes up to 2 working days from a complete file, according to [Circular 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html), issued in May 2026. The clock starts when the file is complete and any fee is paid."
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "title": "Can you transfer a motorbike online?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Partly. The seller can cancel the registration online, but the buyer still has to take the bike in for inspection."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Seller:** file the revocation form on the public service portal. If the certificate is issued electronically, no number rubbings are needed.",
+            "**Sale paper:** since 8 June 2026, transfer data on the public service portal counts the same as a paper contract, provided the owner's marital status is up to date in the national population database, according to [VOH](https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html).",
+            "**Buyer:** declare the tax electronically, then book or attend the inspection."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ho Chi Minh City has also piloted a version in which the seller, any co-owner and the buyer confirm the sale in VNeID, with no notarised contract. All of them needed a level-2 account and a permanent address in the city, and a married seller needed their spouse to confirm, according to [VietNamNet](https://vietnamnet.vn/csgt-tphcm-thi-diem-mua-ban-xe-tren-vneid-khong-can-cong-chung-2400422.html), as of May 2025. We could not confirm its current scope from an official page, so ask your registration office."
+        }
+      ]
+    },
+    {
+      "id": "no-first-owner",
+      "title": "How do you transfer a bike without the first owner?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can do it yourself as the current user, under Article 32 of Circular 79/2024. Go first to the office that holds the bike's file, not the one near your home."
+        },
+        {
+          "type": "table",
+          "caption": "The two routes when the registered owner is not there, according to the [Government portal](https://xaydungchinhsach.chinhphu.vn/muc-phat-truong-hop-thay-doi-chu-xe-may-xe-o-to-nhung-chua-sang-ten-chinh-chu-119260413151756431.htm), as of April 2026",
+          "headers": [
+            "What you hold",
+            "What the police do",
+            "Waiting time"
+          ],
+          "rows": [
+            [
+              "Transfer papers from the registered owner and from the last seller",
+              "Record the violation, process the fine, cancel the registration",
+              "2 working days from a complete file"
+            ],
+            [
+              "A handwritten receipt, a broken chain of papers or none",
+              "Notify the owner, post a public notice, check stolen-vehicle and registration records",
+              "30 days with no dispute, then the fine and the certificate"
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gather what you have",
+              "text": "Bring the bike, the registration card, any sale papers and your ID. Write down who you bought it from and when."
+            },
+            {
+              "title": "File for revocation",
+              "text": "If the papers are incomplete, the office gives you an appointment slip that lets you use the bike for 30 days."
+            },
+            {
+              "title": "Wait for the notice period",
+              "text": "If nobody disputes the bike in 30 days, the fine is processed and you receive the revocation certificate."
+            },
+            {
+              "title": "Register in your name",
+              "text": "Pay the registration tax, then file at the office where you live, as any buyer would."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The ministry gave this answer to a man who bought a bike in 2021 with [only a handwritten receipt](https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F) and could not reach the owner. The violation is recorded against the registered owner, with the current user signing as witness. The answer does not say who pays when that owner cannot be found, so ask the office first."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Before you buy a bike like this",
+          "text": "This route ends if someone disputes the bike or it appears in stolen-vehicle records. If the card is missing too, the form allows you to explain the loss, but the police decide. Pay only after the registration has been cancelled, or do not buy."
+        },
+        {
+          "type": "p",
+          "text": "If the owner has died, an inheritance document counts as the transfer paper. Ask the heirs for it instead of using the missing-owner route."
+        }
+      ]
+    },
+    {
+      "id": "deadline-and-fine",
+      "title": "What is the deadline, and what is the fine?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The seller has 30 days from the date on the sale paper to cancel the registration. The circular writes that deadline for the seller, and the buyer can only register afterwards, so aim to finish both steps inside the same 30 days."
+        },
+        {
+          "type": "table",
+          "caption": "Fines for motorbikes under Decree 168/2024, for individuals; organisations pay double",
+          "headers": [
+            "What was not done",
+            "Fine",
+            "Source and date"
+          ],
+          "rows": [
+            [
+              "Registration not changed after a new owner took over",
+              "{{vnd:800000-1000000}}",
+              "[Government portal](https://xaydungchinhsach.chinhphu.vn/muc-phat-truong-hop-thay-doi-chu-xe-may-xe-o-to-nhung-chua-sang-ten-chinh-chu-119260413151756431.htm), April 2026"
+            ],
+            [
+              "Seller did not cancel the card and plate",
+              "{{vnd:4000000-6000000}}",
+              "[Công Lý newspaper](https://congly.vn/ban-xe-khong-thu-hoi-dang-ky-bien-so-muc-phat-cao-nhat-12-trieu-dong-547841.html), November 2026"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The seller's risk is the larger one. Until the registration is cancelled, the person named on the card is still responsible as the owner, including when police trace a violation or an accident."
+        },
+        {
+          "type": "p",
+          "text": "Sellers can report a sold bike in the VNeTraffic app, but the [Traffic Police Department](https://canhsatgiaothong.bocongan.gov.vn/tintuc/huong-dan-khai-bao-xe-da-ban-nhung-chua-sang-ten-tren-ung-dung-vnetraffic) says this only gives information. It does not replace cancelling the registration."
+        }
+      ]
+    },
+    {
+      "id": "foreigners",
+      "title": "What does a foreigner need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A foreigner living and working in Vietnam can register a motorbike in their own name, with the same two steps. The fees can differ for now: until 28 February 2027 the card and plate fee is waived only for Vietnamese citizens with a level-2 electronic ID account who also meet the conditions of Resolution 66.22/2026, according to [Circular 117/2026](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm), read on 26 December 2026. A foreigner pays the normal fee, which returns for everyone on 1 March 2027. The other differences are the ID papers, the office and the tax waiver."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**ID papers:** bring your passport and the papers the police ask for. The circular has a separate rule for foreigners and not everyone meets it, so show the office your papers before you pay a seller.",
+            "**Office:** plan on the provincial Traffic Police Division. The [circular](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) gives ward and commune police the bikes of domestic owners only.",
+            "**Tax:** budget for the 1%. The waiver is written for Vietnamese citizens.",
+            "**Selling:** if the card is in your name, finish the cancellation before you leave Vietnam. The 30 days and the fine apply to you as the registered owner."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Owning the bike does not give you the right to ride it. Check [motorbike licences for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) first. If your papers do not allow registration, [renting a motorbike](/guides/renting-a-motorbike-in-vietnam) avoids the transfer altogether."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**The taxable price of your model.** Each province issues its own table, so ask the tax office where you will register.",
+            "**Notary and certification charges.** We did not confirm a current figure. Ask the notary office or ward People's Committee.",
+            "**Bikes with no Vietnamese registration, seized bikes and auction plates.** Different papers apply, so ask the Traffic Police Division.",
+            "**A dispute over who owns the bike.** The police route needs a bike nobody contests. Speak to a lawyer."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can someone else transfer the motorbike for me?",
+      "a": "Yes. Under the police registration circular, a representative can file for you with their own ID and a written authorisation that has been notarised or certified. The Ho Chi Minh City online pilot was stricter: each party had to confirm the sale personally in their own VNeID account."
+    },
+    {
+      "q": "I sold my motorbike years ago and the buyer never changed the name. What can I do?",
+      "a": "Contact the registration office and file to cancel the registration, with whatever sale papers you still have. You can also report the bike as sold in the VNeTraffic app, but the Traffic Police Department says that is information only. You stay the registered owner until the cancellation is done, and a fine for the late filing is possible."
+    },
+    {
+      "q": "Does the buyer have to take the motorbike back to the province where it was registered?",
+      "a": "Not in a normal sale. The seller cancels the registration on their side and gives the buyer the certificate, and the buyer takes the bike to the office where they live. If the first owner is missing, the current user must deal with the office that holds the bike's file first."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consolidated circular on issuing and revoking vehicle registration certificates and plates (41/VBHN-BCA)",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm"
+    },
+    {
+      "title": "Answer on a used motorbike bought in 2021 with a handwritten paper",
+      "publisher": "Ministry of Public Security",
+      "url": "https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F"
+    },
+    {
+      "title": "Fines when a motorbike or car changes owner without a transfer",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/muc-phat-truong-hop-thay-doi-chu-xe-may-xe-o-to-nhung-chua-sang-ten-chinh-chu-119260413151756431.htm"
+    },
+    {
+      "title": "Rules on the file and procedure for transferring a vehicle",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-ho-so-thu-tuc-sang-ten-xe-119250731075739831.htm"
+    },
+    {
+      "title": "Full text of Circular 117/2026/TT-BTC on fee waivers and reductions",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm"
+    },
+    {
+      "title": "Decree 175/2025/ND-CP amending the rules on registration tax",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm"
+    },
+    {
+      "title": "Vehicle registration and plate fees from 1 January 2026",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-dang-ky-xe-bien-so-xe-tu-1-1-2026-119260109175159984.htm"
+    },
+    {
+      "title": "Latest vehicle registration and plate fees",
+      "publisher": "Government News (Báo Chính phủ)",
+      "url": "https://baochinhphu.vn/le-phi-dang-ky-xe-bien-so-xe-moi-nhat-102260109145346217.htm"
+    },
+    {
+      "title": "How to report a sold vehicle not yet transferred in the VNeTraffic app",
+      "publisher": "Traffic Police Department",
+      "url": "https://canhsatgiaothong.bocongan.gov.vn/tintuc/huong-dan-khai-bao-xe-da-ban-nhung-chua-sang-ten-tren-ung-dung-vnetraffic"
+    },
+    {
+      "title": "Circular 155/2025/TT-BTC on vehicle registration and plate fees (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/circular-no-155-2025-tt-btc-dated-december-31-2025-of-the-ministry-of-finance-prescribing-the-rates-collection-remittance-exemption-of-fees-for-r-422914-doc1.html"
+    },
+    {
+      "title": "Resolution 66.22/2026/NQ-CP on developing digital citizens",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-6622-2026-nq-cp-cua-chinh-phu-ve-phat-trien-cong-dan-so-hieu-luc-tu-15-08-2026-440213-d1.html"
+    },
+    {
+      "title": "Circular 62/2026/TT-BCA on simplifying administrative procedures",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html"
+    },
+    {
+      "title": "Circular 13/2022/TT-BTC on registration tax",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/thong-tu-13-2022-tt-btc-217539-d1.html"
+    },
+    {
+      "title": "File for transferring a motorbike not in your name, 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/ho-so-sang-ten-xe-may-khong-chinh-chu-nam-2026-moi-nhat-863-109803-article.html"
+    },
+    {
+      "title": "From 8 June 2026: changes to the vehicle transfer file",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html"
+    },
+    {
+      "title": "Selling a vehicle without cancelling the registration and plate: the fines",
+      "publisher": "Công Lý newspaper",
+      "url": "https://congly.vn/ban-xe-khong-thu-hoi-dang-ky-bien-so-muc-phat-cao-nhat-12-trieu-dong-547841.html"
+    },
+    {
+      "title": "Ho Chi Minh City traffic police pilot vehicle sales on VNeID",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/csgt-tphcm-thi-diem-mua-ban-xe-tren-vneid-khong-can-cong-chung-2400422.html"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "139e456b317d5f664b62cd6bd06c447ef7bdf78645843e6d462a6239640d7323",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two faceless people hold blank papers beside a motorbike, with curved arrows and a public service counter behind them.",
+      "caption": "Transferring motorbike ownership in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "728ab26ef63c50c26b9cdb39d6e953e388546f546f7ef5f95550235ee4461638",
+        "w": 1448,
+        "h": 1086,
+        "after": "steps-for-buyer-and-seller",
+        "alt": "Three linked scenes show a seller returning blank cards, a buyer with coins, and registration beside a motorbike.",
+        "caption": "Seller withdrawal, buyer tax payment, and registration."
+      }
+    ]
+  }
+}

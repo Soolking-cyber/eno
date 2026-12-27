@@ -1,0 +1,516 @@
+{
+  "slug": "dang-ky-tam-tru-cho-nguoi-thue-nha",
+  "title": "Đăng ký tạm trú cho người thuê nhà ở Việt Nam",
+  "description": "Cách đăng ký tạm trú cho người thuê nhà trên VNeID hoặc cổng quốc gia: giấy tờ, chủ nhà đồng ý, lệ phí sau ngày 31 tháng 12 năm 2026, gia hạn và mức phạt.",
+  "h1": "Cách đăng ký tạm trú khi bạn thuê nhà ở Việt Nam",
+  "eyebrow": "Thuê nhà và giấy tờ",
+  "intro": "Công dân Việt Nam thuê nhà ngoài xã, phường nơi đăng ký hộ khẩu từ 30 ngày trở lên phải đăng ký tạm trú, trực tuyến hoặc tại công an cấp xã. Theo Law on Residence, công an có 3 ngày làm việc để giải quyết. Bạn cần tờ khai và giấy tờ chứng minh chỗ ở hợp pháp, thường là hợp đồng thuê nhà, không bắt buộc công chứng. Mỗi lần đăng ký có thời hạn tối đa 2 năm và được gia hạn. Nghĩa vụ đăng ký thuộc về người thuê, nhưng chủ nhà cũng có phần việc của mình.",
+  "keyPoints": [
+    "**Người thuê là người đăng ký.** Nghĩa vụ này áp dụng khi bạn sống ngoài xã, phường nơi đăng ký hộ khẩu từ 30 ngày trở lên, theo [Điều 27 của Law on Residence](https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html).",
+    "**Chỉ cần hợp đồng thông thường có chữ ký.** Giấy tờ thuê nhà dùng để đăng ký tạm trú không cần công chứng hay chứng thực, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm), tính đến tháng 10 năm 2026, trong bài hướng dẫn dẫn Nghị định 58/2026.",
+    "**Chính sách miễn lệ phí thay đổi vào cuối tháng 12.** Mức miễn chung khi nộp hồ sơ trên VNeID áp dụng đến ngày 31 tháng 12 năm 2026, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm). Một chính sách miễn hẹp hơn áp dụng đến ngày 28 tháng 2 năm 2027.",
+    "**Gia hạn trong 15 ngày cuối** của thời hạn đã đăng ký, theo [Điều 28](https://luatvietnam.vn/linh-vuc-khac/huong-dan-dang-ky-tam-tru-online-cho-nguoi-thue-tro-tren-vneid-883-113527-article.html).",
+    "**Không đăng ký** có thể bị phạt cảnh cáo hoặc phạt tiền {{vnd:500000-1000000}} theo Nghị định 282/2025, có hiệu lực từ ngày 15 tháng 12 năm 2025, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/muc-phat-hanh-vi-khong-thuc-hien-dung-quy-dinh-cua-phap-luat-ve-dang-ky-tam-tru-119251104164040733.htm)."
+  ],
+  "sections": [
+    {
+      "id": "who-must-register",
+      "title": "Ai phải đăng ký, người thuê hay chủ nhà?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người thuê. Đăng ký tạm trú là ghi nhận nơi bạn đang sống khi đó không phải địa chỉ hộ khẩu của bạn. Công an cấp xã nơi bạn thuê nhà giải quyết thủ tục này."
+        },
+        {
+          "type": "p",
+          "text": "Nghĩa vụ này áp dụng nếu bạn sống tại chỗ ở hợp pháp ngoài địa bàn cấp xã nơi đăng ký hộ khẩu, để làm việc, học tập hoặc vì mục đích khác, từ 30 ngày trở lên, theo [Điều 27 của Law on Residence](https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html)."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu tôi chuyển sang nhà thuê khác thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn đăng ký lại tại địa chỉ mới. [Thông tư 116/2026](https://kinhdoanhso.vn/chinh-sach-phap-luat/luu-y-truong-hop-chuyen-cho-o-phai-dang-ky-tam-tru-moi-tu-1.7.2026.html), có hiệu lực từ ngày 1 tháng 7 năm 2026, quy định công dân chuyển khỏi địa chỉ tạm trú đã đăng ký phải đăng ký địa chỉ mới."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu tôi ở ký túc xá hoặc nhà ở công nhân thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể đăng ký thông qua tổ chức quản lý nơi đó. Tổ chức này gửi công an danh sách người ở, tờ khai của từng người và văn bản đề nghị, cũng theo thông tư trên."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Người thuê nhà của bạn là người nước ngoài?",
+          "text": "Bài hướng dẫn này dành cho công dân Việt Nam. Địa chỉ của người thuê nước ngoài được khai báo theo quy định khác. Xem [ai khai báo địa chỉ của người thuê nước ngoài](/renting-an-apartment-vietnam-foreigner) và [hướng dẫn chủ nhà cho người nước ngoài thuê](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "papers-needed",
+      "title": "Đăng ký tạm trú cần những giấy tờ gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần hai thứ: tờ khai thay đổi thông tin nơi ở (mẫu CT01) và giấy tờ chứng minh chỗ ở hợp pháp. Với người thuê, giấy tờ chứng minh thường là hợp đồng thuê nhà hoặc văn bản thỏa thuận khác của người cho thuê."
+        },
+        {
+          "type": "table",
+          "caption": "Giấy tờ của người thuê theo Law on Residence, Nghị định 58/2026, Thông tư 116/2026, từ các trang đã dẫn, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Giấy tờ",
+            "Ai cung cấp",
+            "Điều cần biết"
+          ],
+          "rows": [
+            [
+              "Tờ khai, mẫu CT01",
+              "Người thuê",
+              "Với người chưa thành niên, [luật](https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html) yêu cầu có sự đồng ý của cha, mẹ hoặc người giám hộ"
+            ],
+            [
+              "Hợp đồng thuê nhà, hoặc văn bản thỏa thuận cho thuê, cho mượn, cho ở nhờ",
+              "Chủ nhà và người thuê",
+              "[Không cần công chứng hay chứng thực](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm)"
+            ],
+            [
+              "Ý kiến đồng ý của chủ nhà, nếu được yêu cầu",
+              "Chủ nhà",
+              "Có thể xác nhận trên VNeID, trên mẫu CT01 hoặc bằng văn bản riêng"
+            ],
+            [
+              "Giấy tờ sở hữu nhà",
+              "Chủ nhà, chỉ khi cần",
+              "Công an [không được yêu cầu bạn nộp giấy tờ](https://ltvlaw.com/tin-tuc/mau-ct01) mà họ đã tra cứu được trong cơ sở dữ liệu về nơi ở hoặc trên VNeID"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Hợp đồng có cần công chứng không?"
+        },
+        {
+          "type": "p",
+          "text": "Không, nếu chỉ để đăng ký tạm trú. Sự nhầm lẫn bắt nguồn từ thủ tục đăng ký hộ khẩu, khi [Điều 5 Nghị định 154/2024](https://danviet.vn/dang-ky-tam-tru-theo-quy-dinh-moi-nhat-nhung-giay-to-nao-khong-can-cong-chung-chung-thuc-d1446611.html) yêu cầu hợp đồng thuê được công chứng hoặc chứng thực. Chính điều này miễn yêu cầu đó cho đăng ký tạm trú."
+        },
+        {
+          "type": "h3",
+          "text": "Hợp đồng nên có những nội dung gì?"
+        },
+        {
+          "type": "p",
+          "text": "Nội dung hợp đồng nên khớp với thông tin bạn nhập vào tờ khai. Trước khi ký, chúng tôi gợi ý bạn kiểm tra các điểm sau:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "họ tên đầy đủ và số định danh cá nhân của chủ nhà",
+            "địa chỉ đầy đủ với tên xã, phường hiện tại, kể cả số phòng hoặc số căn hộ",
+            "ngày bắt đầu và ngày kết thúc",
+            "tên của tất cả những người sẽ ở đó",
+            "một dòng ghi rõ ai nộp hồ sơ đăng ký và chủ nhà sẽ xác nhận"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể bắt đầu từ [mẫu hợp đồng thuê phòng trọ, thuê nhà](/huong-dan/hop-dong-thue-phong-tro) của chúng tôi. Nếu chưa rõ mỗi bên có nghĩa vụ gì với bên kia, hãy đọc [hợp đồng thuê là gì](/huong-dan/hop-dong-thue-la-gi-ben-cho-thue-ben-thue)."
+        }
+      ]
+    },
+    {
+      "id": "register-on-vneid",
+      "title": "Đăng ký tạm trú trên VNeID như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đăng nhập bằng tài khoản định danh mức 2, mở thủ tục đăng ký tạm trú, nhập địa chỉ, đính kèm giấy tờ rồi gửi. Các bước dưới đây theo [hướng dẫn của LuatVietnam cho người thuê trọ](https://luatvietnam.vn/linh-vuc-khac/huong-dan-dang-ky-tam-tru-online-cho-nguoi-thue-tro-tren-vneid-883-113527-article.html), ngày 11 tháng 10 năm 2026. Tên các nút có thể thay đổi khi ứng dụng được cập nhật."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Mở thủ tục",
+              "text": "Vào **Thủ tục hành chính**, rồi chọn **Đăng ký tạm trú**. Xác nhận bằng mật mã, khuôn mặt hoặc vân tay. Nhập sai mật mã năm lần sẽ bị khóa đến ngày hôm sau."
+            },
+            {
+              "title": "Chọn người đăng ký",
+              "text": "Chọn **Bản thân** nếu đăng ký cho mình hoặc **Khai hộ** nếu nộp thay người khác."
+            },
+            {
+              "title": "Nhập địa chỉ và hình thức xác nhận đồng ý",
+              "text": "Chọn loại đăng ký và cách chủ nhà xác nhận đồng ý. Điền địa chỉ thuê và các thông tin được yêu cầu, rồi bấm **Kiểm tra**."
+            },
+            {
+              "title": "Thêm người ở cùng",
+              "text": "Ứng dụng cho thêm tối đa 7 người. Người chưa thành niên cần có thông tin của cha, mẹ hoặc người giám hộ. Bỏ qua bước này nếu bạn ở một mình."
+            },
+            {
+              "title": "Đính kèm giấy tờ",
+              "text": "Tải lên ảnh chụp rõ nét của hợp đồng. Nếu chọn xác nhận đồng ý bằng giấy, bạn cũng phải tải lên mẫu CT01 đã ký."
+            },
+            {
+              "title": "Kiểm tra và gửi",
+              "text": "Xem lại hồ sơ, đánh dấu vào ô cam đoan thông tin là đúng sự thật, rồi bấm **Gửi hồ sơ**."
+            },
+            {
+              "title": "Nộp lệ phí nếu được yêu cầu, rồi theo dõi hồ sơ",
+              "text": "Theo dõi hồ sơ tại **Lịch sử yêu cầu**. Thông báo thành công chỉ có nghĩa là yêu cầu đã được gửi. Kết quả giải quyết sẽ có sau, trên VNeID."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng nhầm với thông báo khách ở ngắn ngày",
+          "text": "Thông báo khách ngủ qua đêm là một thủ tục khác. Thủ tục đó áp dụng cho trường hợp ở lại [dưới 30 ngày](https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html), theo Điều 2 của Law on Residence. Nó không thay thế việc đăng ký tạm trú khi bạn thuê dài hơn."
+        }
+      ]
+    },
+    {
+      "id": "national-portal-or-in-person",
+      "title": "Đăng ký trên cổng quốc gia hoặc trực tiếp như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cổng dịch vụ công quốc gia (dichvucong.gov.vn) nhận cùng loại giấy tờ, và vẫn công an cấp xã đó giải quyết. Hãy dùng cổng này nếu bạn thích làm trên máy tính. Thứ tự dưới đây theo [Công an tỉnh Tây Ninh](https://congan.tayninh.gov.vn/vi/thu-tuc-hanh-chinh/chi-tiet-151), đọc ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đăng nhập",
+              "text": "Đăng nhập dichvucong.gov.vn bằng tài khoản VNeID hoặc tài khoản dịch vụ công của bạn."
+            },
+            {
+              "title": "Tìm thủ tục",
+              "text": "Chọn đăng ký tạm trú, rồi chọn nộp hồ sơ."
+            },
+            {
+              "title": "Điền tờ khai",
+              "text": "Nhập thông tin của bạn, đính kèm hợp đồng và chọn cách nhận kết quả: trên cổng, qua email hoặc trực tiếp."
+            },
+            {
+              "title": "Nộp lệ phí và gửi hồ sơ",
+              "text": "Nộp lệ phí nếu có hiển thị, kiểm tra thông tin rồi gửi hồ sơ."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tôi vẫn có thể nộp trực tiếp không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, tại trụ sở công an xã, phường nơi có nhà thuê. Hãy mang theo bản gốc hợp đồng. Theo [Thông tư 116/2026](https://ltvlaw.com/tin-tuc/mau-ct01), bạn phải xuất trình bản gốc khi công an không tra cứu được thông tin bằng phương thức điện tử."
+        }
+      ]
+    },
+    {
+      "id": "landlord-duties",
+      "title": "Chủ nhà phải cung cấp và xác nhận những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà cung cấp văn bản thỏa thuận, xác nhận đồng ý khi hồ sơ yêu cầu, và báo công an khi người thuê chuyển đi. Nghĩa vụ cuối cùng được quy định tại [Thông tư 116/2026](https://kinhdoanhso.vn/chinh-sach-phap-luat/luu-y-truong-hop-chuyen-cho-o-phai-dang-ky-tam-tru-moi-tu-1.7.2026.html) và rất dễ bị quên."
+        },
+        {
+          "type": "table",
+          "caption": "Việc của mỗi bên khi công dân Việt Nam thuê nhà: nghĩa vụ pháp lý nêu trên và gợi ý thực tế của chúng tôi khi ký và gia hạn",
+          "headers": [
+            "Thời điểm",
+            "Người thuê",
+            "Chủ nhà"
+          ],
+          "rows": [
+            [
+              "Trước khi ký",
+              "Kiểm tra tên, địa chỉ và ngày tháng",
+              "Đưa hợp đồng đã ký cùng họ tên đầy đủ và số định danh của mình"
+            ],
+            [
+              "Nộp hồ sơ",
+              "Nộp tờ khai và hợp đồng",
+              "Xác nhận trên VNeID, ký mẫu CT01 hoặc viết văn bản đồng ý riêng, nếu được yêu cầu"
+            ],
+            [
+              "Trong thời gian thuê",
+              "Gia hạn trước khi hết thời hạn",
+              "Đưa hợp đồng mới hoặc phụ lục gia hạn nếu hợp đồng cũ sắp hết"
+            ],
+            [
+              "Chuyển đi",
+              "Đăng ký tại địa chỉ mới",
+              "Báo công an để xóa đăng ký cũ"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Chủ nhà có bắt buộc phải ký mẫu CT01 không?"
+        },
+        {
+          "type": "p",
+          "text": "Không nhất thiết. Chủ nhà cũng có thể xác nhận đồng ý trên VNeID hoặc bằng văn bản riêng, không cần công chứng, theo [phần chú thích của mẫu](https://www.thegioididong.com/hoi-dap/tai-mau-dang-ky-tam-tru-ct01-ct02-chuan-quy-dinh-1606817). Nếu xác nhận trên VNeID, bạn nhập họ tên đầy đủ và số định danh của chủ sở hữu. Nếu nhà có nhiều chủ sở hữu, phần chú thích thường yêu cầu tất cả cùng đồng ý, trừ khi họ đã cử người đại diện."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu chủ nhà không chịu hỗ trợ thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy mang hợp đồng đã ký đến công an phường và hỏi họ có nhận hồ sơ khi không có văn bản đồng ý riêng hay không. Luật yêu cầu giấy tờ chứng minh chỗ ở hợp pháp, và văn bản thỏa thuận thuê nhà được tính là giấy tờ đó. Chúng tôi không tìm thấy quy định nào được công bố cho trường hợp chủ nhà từ chối, nên hãy hỏi cơ quan công an. Tốt hơn hết, hãy thống nhất việc này trước khi trả [tiền đặt cọc thuê nhà](/rental-deposit-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "time-and-fees",
+      "title": "Mất bao lâu và tốn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Công an có 3 ngày làm việc kể từ khi nhận hồ sơ đầy đủ, hợp lệ, theo [Điều 28 của Law on Residence](https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html). Lệ phí tùy vào cách nộp và thời điểm nộp."
+        },
+        {
+          "type": "p",
+          "text": "Mẫu phiếu bạn nhận lại cho biết kết quả, theo [Công an tỉnh Tây Ninh](https://congan.tayninh.gov.vn/vi/thu-tuc-hanh-chinh/chi-tiet-151). CT08 là hồ sơ được chấp nhận, CT05 là còn thiếu nội dung, còn CT06 là bị từ chối, có nêu lý do bằng văn bản."
+        },
+        {
+          "type": "table",
+          "caption": "Lệ phí cho một lần đăng ký của cá nhân hoặc hộ gia đình, theo các nguồn đã dẫn, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Cách nộp",
+            "Lệ phí",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Trực tiếp",
+              "{{vnd:15000}}",
+              "[VTV, tháng 4 năm 2026](https://vtv.vn/dang-ky-tam-tru-2026-quy-trinh-ho-so-va-le-phi-can-biet-100260415153707759.htm)"
+            ],
+            [
+              "Trực tuyến, mức thông thường",
+              "{{vnd:7000}}",
+              "[VTV, tháng 4 năm 2026](https://vtv.vn/dang-ky-tam-tru-2026-quy-trinh-ho-so-va-le-phi-can-biet-100260415153707759.htm)"
+            ],
+            [
+              "Trên VNeID, từ ngày 1 tháng 4 đến ngày 31 tháng 12 năm 2026",
+              "Không thu lệ phí",
+              "[Cổng thông tin chính sách của Chính phủ, tháng 10 năm 2026](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm)"
+            ],
+            [
+              "Trực tuyến, từ ngày 15 tháng 8 năm 2026 đến ngày 28 tháng 2 năm 2027, có định danh mức 2 và đã liên kết năm mục",
+              "Không thu lệ phí",
+              "[Tỉnh Hà Tĩnh, về Nghị quyết 66.22/2026](https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Điểm mấu chốt là năm mục này.** Để được miễn theo chính sách thứ hai, VNeID của bạn phải có giấy khai sinh, tài khoản ngân hàng hoặc ví điện tử, tài khoản an sinh xã hội, số điện thoại di động và sổ sức khỏe điện tử, theo [tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so). Chỉ có tài khoản mức 2 là chưa đủ."
+        },
+        {
+          "type": "p",
+          "text": "Hướng dẫn tháng 10 năm 2026 của LuatVietnam nêu mức lệ phí trực tuyến thông thường và chỉ nhắc đến chính sách miễn kèm năm mục, nên hãy kiểm tra số tiền trên màn hình trước khi nộp. Chúng tôi không tìm thấy thông tin nào về việc kéo dài chính sách miễn chung trên VNeID sau ngày 31 tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "validity-and-renewal",
+      "title": "Đăng ký có thời hạn bao lâu và gia hạn thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Một lần đăng ký có thời hạn tối đa 2 năm và bạn được gia hạn nhiều lần, theo [Điều 27](https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html). Bạn phải nộp hồ sơ trong vòng 15 ngày trước khi hết thời hạn đã đăng ký, theo [Điều 28](https://luatvietnam.vn/linh-vuc-khac/huong-dan-dang-ky-tam-tru-online-cho-nguoi-thue-tro-tren-vneid-883-113527-article.html)."
+        },
+        {
+          "type": "p",
+          "text": "Ví dụ, nếu thời hạn đăng ký của bạn kết thúc ngày 30 tháng 6 năm 2027, hãy dự kiến nộp hồ sơ từ giữa tháng 6. Giấy tờ và thủ tục giống như lần đầu: tờ khai và giấy tờ chứng minh chỗ ở hợp pháp. Nếu hợp đồng thuê cũng sắp hết, hãy ký hợp đồng mới trước."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Hợp đồng thuê và đăng ký tạm trú là hai việc riêng",
+          "text": "Ký hợp đồng mới không làm đăng ký tạm trú được gia hạn theo. Hãy ghi cả hai ngày hết hạn vào lịch, kèm lời nhắc 15 ngày trước khi đăng ký hết hạn."
+        },
+        {
+          "type": "p",
+          "text": "Chúng tôi không tìm thấy trang chính thức nào cho xem màn hình gia hạn trên VNeID. Nếu ứng dụng không hiện mục gia hạn, hãy hỏi công an phường nên chọn mục nào."
+        }
+      ]
+    },
+    {
+      "id": "fines",
+      "title": "Không đăng ký tạm trú bị phạt bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mức phạt là cảnh cáo hoặc phạt tiền {{vnd:500000-1000000}} đối với cá nhân. Mức này được quy định tại Điều 10 Nghị định 282/2025, có hiệu lực từ ngày 15 tháng 12 năm 2025. Mức phạt nặng hơn áp dụng với giấy tờ giả và việc đăng ký cho người khác để trục lợi."
+        },
+        {
+          "type": "table",
+          "caption": "Mức phạt cá nhân theo Điều 10 Nghị định 282/2025, do Cổng Pháp luật Quốc gia đăng, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Hành vi",
+            "Mức phạt"
+          ],
+          "rows": [
+            [
+              "Vi phạm quy định về đăng ký, xóa đăng ký hoặc khai báo nơi ở",
+              "Cảnh cáo hoặc {{vnd:500000-1000000}}"
+            ],
+            [
+              "Chuyển đến chỗ ở hợp pháp mới và đủ điều kiện đăng ký nhưng không cập nhật đăng ký",
+              "{{vnd:2000000-4000000}}"
+            ],
+            [
+              "Cho người khác đăng ký tại nhà mình để trục lợi",
+              "{{vnd:4000000-8000000}}"
+            ],
+            [
+              "Cung cấp thông tin, giấy tờ sai sự thật để được đăng ký",
+              "{{vnd:8000000-12000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tổ chức bị phạt gấp đôi mức của cá nhân, theo [Cổng Pháp luật Quốc gia](https://phapluat.gov.vn/legal-documents/185254). Dòng thứ hai đáng chú ý nếu bạn hay chuyển nhà: đăng ký cũ không có giá trị cho địa chỉ mới. Trường hợp cụ thể thuộc dòng nào là do cơ quan chức năng quyết định."
+        }
+      ]
+    },
+    {
+      "id": "renting-in-hanoi",
+      "title": "Thuê nhà Hà Nội: đăng ký tạm trú có gì khác không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không. Nếu bạn đang tìm thuê nhà Hà Nội, quy định về tạm trú vẫn áp dụng thống nhất trên cả nước, giống như ở TP. Hồ Chí Minh hay Đà Nẵng. Bạn nộp hồ sơ cho công an xã, phường nơi có nhà thuê."
+        },
+        {
+          "type": "p",
+          "text": "Địa chỉ là chỗ dễ nhầm. Từ ngày 1 tháng 7 năm 2025 không còn cấp quận, huyện, và địa chỉ chính thức dùng tên phường mới, trong khi mọi người vẫn quen gọi tên quận cũ như Cầu Giấy hay Đống Đa. Hãy hỏi chủ nhà tên phường hiện tại trước khi điền tờ khai."
+        },
+        {
+          "type": "p",
+          "text": "Về khu vực và giá thuê, xem hướng dẫn [thuê căn hộ ở Hà Nội](/huong-dan/thue-can-ho-o-ha-noi) của chúng tôi. [Alpha Housing](/alphahousing), đối tác chính thức của eno.vn, đăng căn hộ và nhà cho thuê, chủ yếu ở Hà Nội. Với bất kỳ chủ nhà hay môi giới nào, trước khi trả tiền hãy hỏi ai sẽ xác nhận đăng ký tạm trú cho bạn."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Người thuê nước ngoài.** Địa chỉ của họ được khai báo theo quy định khác: xem [người nước ngoài thuê căn hộ](/renting-an-apartment-vietnam-foreigner).",
+            "**Đăng ký hộ khẩu tại nhà thuê.** Thủ tục này có điều kiện chặt hơn, và các quy định về đăng ký nơi ở đã được sửa đổi trong năm 2026. Hãy hỏi công an phường.",
+            "**Cho thuê lại.** Nếu người cho bạn thuê không phải chủ sở hữu, hãy hỏi công an phường cần giấy tờ gì từ chủ sở hữu trước khi bạn ký.",
+            "**Nhà đang tranh chấp hoặc giấy tờ không rõ ràng.** Các nguồn chúng tôi đã đọc không giải đáp những trường hợp này. Hãy hỏi công an phường hoặc luật sư."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tôi thuê nhà trong cùng phường nơi đăng ký hộ khẩu thì có cần đăng ký tạm trú không?",
+      "a": "Đăng ký tạm trú dành cho người sống ngoài xã, phường nơi đăng ký hộ khẩu, theo Điều 27 của Law on Residence. Nếu bạn thuê nhà trong cùng phường, công an sẽ cập nhật nơi ở hiện tại của bạn trong cơ sở dữ liệu về nơi ở, theo Thông tư 116/2026. Hãy báo cho công an phường biết nơi bạn đang sống."
+    },
+    {
+      "q": "Chủ nhà có thể đăng ký tạm trú cho người thuê nhà không?",
+      "a": "VNeID có mục nộp hồ sơ thay người khác, theo hướng dẫn tháng 10 năm 2026 của LuatVietnam. Nghĩa vụ đăng ký vẫn thuộc về người thuê, nên hãy xin chủ nhà bằng chứng hồ sơ đã được chấp nhận, rồi tự kiểm tra thông tin nơi ở của mình trên VNeID."
+    },
+    {
+      "q": "Đăng ký tạm trú có cần giấy chứng nhận sở hữu nhà của chủ nhà không?",
+      "a": "Thông thường, hợp đồng thuê nhà là giấy tờ chứng minh bạn nộp. Theo Thông tư 116/2026, công an không được yêu cầu bạn nộp giấy tờ mà họ đã tra cứu được trong cơ sở dữ liệu về nơi ở hoặc trên VNeID. Nếu không tra cứu được thông tin bằng phương thức điện tử, họ có thể yêu cầu xem bản gốc, nên hãy nhờ chủ nhà sẵn sàng hỗ trợ."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Guide to registering temporary residence with the commune-level police (October 2026)",
+      "publisher": "Government's policy portal (chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm"
+    },
+    {
+      "title": "Decree 282/2025/ND-CP on administrative penalties for security and public order (full text)",
+      "publisher": "National Law Portal",
+      "url": "https://phapluat.gov.vn/legal-documents/185254"
+    },
+    {
+      "title": "Fines for breaking the rules on temporary residence registration",
+      "publisher": "Government's policy portal (chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/muc-phat-hanh-vi-khong-thuc-hien-dung-quy-dinh-cua-phap-luat-ve-dang-ky-tam-tru-119251104164040733.htm"
+    },
+    {
+      "title": "Law No. 68/2020/QH14 on Residence (English text)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html"
+    },
+    {
+      "title": "Fees and charges waived or reduced for digital citizens",
+      "publisher": "Ha Tinh province",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so"
+    },
+    {
+      "title": "Procedure: temporary residence registration",
+      "publisher": "Tay Ninh provincial police",
+      "url": "https://congan.tayninh.gov.vn/vi/thu-tuc-hanh-chinh/chi-tiet-151"
+    },
+    {
+      "title": "Registering temporary residence online on VNeID for room renters",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/huong-dan-dang-ky-tam-tru-online-cho-nguoi-thue-tro-tren-vneid-883-113527-article.html"
+    },
+    {
+      "title": "When a change of home requires a new temporary residence registration from 1 July 2026 (Circular 116/2026)",
+      "publisher": "Kinh Doanh Số",
+      "url": "https://kinhdoanhso.vn/chinh-sach-phap-luat/luu-y-truong-hop-chuyen-cho-o-phai-dang-ky-tam-tru-moi-tu-1.7.2026.html"
+    },
+    {
+      "title": "Form CT01 under Circular 116/2026 and how to fill it in",
+      "publisher": "LTV Law",
+      "url": "https://ltvlaw.com/tin-tuc/mau-ct01"
+    },
+    {
+      "title": "Temporary residence registration: which papers need no notarisation or certification (Decree 154/2024)",
+      "publisher": "Dân Việt",
+      "url": "https://danviet.vn/dang-ky-tam-tru-theo-quy-dinh-moi-nhat-nhung-giay-to-nao-khong-can-cong-chung-chung-thuc-d1446611.html"
+    },
+    {
+      "title": "Temporary residence registration 2026: process, file and fees",
+      "publisher": "VTV",
+      "url": "https://vtv.vn/dang-ky-tam-tru-2026-quy-trinh-ho-so-va-le-phi-can-biet-100260415153707759.htm"
+    },
+    {
+      "title": "Forms CT01 and CT02 for temporary residence, with the notes on the form",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/hoi-dap/tai-mau-dang-ky-tam-tru-ct01-ct02-chuan-quy-dinh-1606817"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "ba9487ced516dd28f58e227f0fcd750232a57214124cf3c927c584bf66a1f382",
+      "w": 1672,
+      "h": 941,
+      "alt": "Người thuê nhà nhận chìa khóa bên cạnh một ngôi nhà, một tờ giấy trắng nối khung cảnh này với quầy dịch vụ công.",
+      "caption": "Đăng ký tạm trú cho người thuê nhà tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "a9b35f6765ba7356a6d7ad56c61ef806d557ab29a59006354065d05561487892",
+        "w": 1448,
+        "h": 1086,
+        "after": "papers-needed",
+        "alt": "Một bàn tay cầm một trong hai tờ giấy trắng, bên cạnh là ngôi nhà nhỏ tượng trưng và chiếc chìa khóa trên nền màu kem.",
+        "caption": "Tờ khai và giấy tờ chứng minh chỗ ở hợp pháp, thường là hợp đồng thuê nhà."
+      }
+    ]
+  }
+}

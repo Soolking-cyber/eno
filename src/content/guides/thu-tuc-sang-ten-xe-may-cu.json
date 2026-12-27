@@ -1,0 +1,572 @@
+{
+  "slug": "thu-tuc-sang-ten-xe-may-cu",
+  "title": "Sang tên xe máy ở Việt Nam: thủ tục, lệ phí (2026)",
+  "description": "Ai nộp giấy tờ gì, nộp ở đâu và tốn bao nhiêu để sang tên xe máy cũ ở Việt Nam, kể cả khi không tìm được chủ xe đầu tiên.",
+  "h1": "Cách sang tên xe máy cũ ở Việt Nam",
+  "eyebrow": "Xe máy cũ",
+  "intro": "Để sang tên xe máy ở Việt Nam, người bán làm thủ tục thu hồi đăng ký cũ với công an trong 30 ngày kể từ ngày ghi trên giấy bán xe, rồi người mua nộp lệ phí trước bạ 1% và đăng ký xe tại nơi mình sinh sống. Bộ Công an quy định thủ tục, còn công an cấp giấy đăng ký và biển số mới. Nếu không tìm được chủ xe đầu tiên, vẫn có cách làm chậm hơn, kèm 30 ngày niêm yết công khai. Đến hết ngày 28 tháng 2 năm 2027, một số công dân Việt Nam không phải nộp lệ phí trước bạ.",
+  "keyPoints": [
+    "**Hai bước, hai người.** Người bán làm thủ tục thu hồi đăng ký và biển số cũ, sau đó người mua đăng ký xe. Người mua không thể hoàn tất khi người bán chưa làm xong bước của mình.",
+    "**Biển số không đi theo xe.** Người bán nộp lại biển, và số biển được giữ cho họ trong 5 năm, theo [thông tư về đăng ký xe của Bộ Công an](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm).",
+    "**Sang tên được tính theo mức cấp đổi.** Giấy đăng ký và biển số mới tốn {{vnd:70000}}, không phải mức đăng ký lần đầu lên tới {{vnd:2800000}}, theo [Thông tư 155/2025](https://english.luatvietnam.vn/circular-no-155-2025-tt-btc-dated-december-31-2025-of-the-ministry-of-finance-prescribing-the-rates-collection-remittance-exemption-of-fees-for-r-422914-doc1.html), tính đến tháng 12 năm 2026.",
+    "**Việc miễn lệ phí trước bạ còn phụ thuộc vào người bán.** Chính sách áp dụng từ ngày 15 tháng 8 năm 2026 đến ngày 28 tháng 2 năm 2027, và giấy tờ của chính người bán phải có trong ứng dụng định danh quốc gia, theo [Thông tư 117/2026](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm).",
+    "**Không tìm được chủ đầu tiên vẫn có cách.** Công an niêm yết thông báo, tra cứu dữ liệu xe mất cắp và chờ 30 ngày, theo [Bộ Công an](https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F), tính đến tháng 4 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "steps-for-buyer-and-seller",
+      "title": "Người mua và người bán cần làm những bước nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người bán làm trước, người mua làm sau. Bước của người bán gọi là thu hồi: công an hủy giấy đăng ký và biển số cũ rồi cấp giấy chứng nhận thu hồi, thứ người mua cần có trong hồ sơ của mình."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Cả hai: đối chiếu xe với giấy đăng ký",
+              "text": "So biển số, số khung và số máy với giấy đăng ký xe, và so tên trên giấy với giấy tờ tùy thân của người bán. Nếu tên không khớp, hãy đọc phần không tìm được chủ xe đầu tiên trước khi trả tiền."
+            },
+            {
+              "title": "Cả hai: ký và ghi ngày trên giấy bán xe",
+              "text": "Ghi họ tên và số giấy tờ tùy thân của hai bên, biển số, số khung, số máy, giá bán và ngày bán. Thời hạn 30 ngày của người bán tính từ ngày này."
+            },
+            {
+              "title": "Người bán: làm thủ tục thu hồi đăng ký",
+              "text": "Nộp giấy khai thu hồi qua mạng hoặc tại cơ quan đăng ký xe, đồng thời nộp lại giấy đăng ký và biển số. Cơ quan này cấp hai bản giấy chứng nhận thu hồi. Hãy đưa cho người mua một bản."
+            },
+            {
+              "title": "Người mua: khai và nộp lệ phí trước bạ",
+              "text": "Khai lệ phí trước bạ với cơ quan thuế và giữ chứng từ nộp tiền. Nếu muốn được miễn theo chính sách hiện hành, hãy nộp hồ sơ điện tử."
+            },
+            {
+              "title": "Người mua: đăng ký xe",
+              "text": "Điền giấy khai đăng ký xe, mang xe đến cơ quan đăng ký của mình để kiểm tra, nộp hồ sơ, đóng lệ phí và nhận biển số. Giấy đăng ký có thể nhận trực tiếp hoặc qua bưu điện."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trình tự và giấy tờ căn cứ Điều 16 và Điều 17 của Thông tư 79/2024, như nêu trong [giải đáp của Chính phủ về sang tên xe](https://xaydungchinhsach.chinhphu.vn/quy-dinh-ho-so-thu-tuc-sang-ten-xe-119250731075739831.htm)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Khoảng trống giữa hai bước",
+          "text": "Khi người bán làm xong bước của mình, biển số cũ đã được nộp lại. Người bán có thể xin giấy đăng ký xe tạm thời ngay trong lần đó mà không cần hồ sơ riêng. Hãy thỏa thuận việc này trước khi mua bán nếu phải chạy xe đến một cơ quan khác."
+        },
+        {
+          "type": "p",
+          "text": "Bạn vẫn đang tìm mua hoặc rao bán? Xem [mua xe máy cũ ở Việt Nam](/huong-dan/mua-xe-may-cu-o-dau), [bán xe máy cũ ở TP. Hồ Chí Minh](/huong-dan/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai) và [xe máy cũ cùng các loại xe khác đang đăng trên eno.vn](/c/vehicles)."
+        }
+      ]
+    },
+    {
+      "id": "papers",
+      "title": "Cần những giấy tờ gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người bán cần năm loại giấy tờ, người mua cũng cần năm loại. Danh sách của người mua có cả giấy chứng nhận từ bước của người bán."
+        },
+        {
+          "type": "table",
+          "caption": "Giấy tờ cho từng bước, theo Điều 16 của Thông tư 79/2024 và các sửa đổi năm 2026",
+          "headers": [
+            "Người bán: thu hồi đăng ký cũ",
+            "Người mua: đăng ký theo tên mới"
+          ],
+          "rows": [
+            [
+              "Giấy khai thu hồi",
+              "Giấy khai đăng ký xe"
+            ],
+            [
+              "Giấy tờ tùy thân của chủ xe",
+              "Giấy tờ tùy thân của chủ xe mới"
+            ],
+            [
+              "Hai bản chà số máy, số khung (không cần nếu giấy chứng nhận được cấp điện tử)",
+              "Chứng từ nộp lệ phí trước bạ"
+            ],
+            [
+              "Bản sao giấy tờ mua bán, tặng cho hoặc thừa kế",
+              "Giấy tờ mua bán, tặng cho hoặc thừa kế"
+            ],
+            [
+              "Giấy đăng ký và biển số xe, hoặc lý do bị mất ghi trong giấy khai",
+              "Giấy chứng nhận thu hồi từ bước của người bán"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các thay đổi năm 2026 được [LuatVietnam](https://luatvietnam.vn/giao-thong/ho-so-sang-ten-xe-may-khong-chinh-chu-nam-2026-moi-nhat-863-109803-article.html) tóm tắt."
+        },
+        {
+          "type": "h3",
+          "text": "Giấy bán xe có phải công chứng không?"
+        },
+        {
+          "type": "p",
+          "text": "[Thông tư hợp nhất](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) yêu cầu có giấy tờ chuyển quyền sở hữu và không nói rằng giấy bán xe thông thường giữa cá nhân với nhau phải công chứng. Cơ quan địa phương vẫn có thể yêu cầu hợp đồng công chứng hoặc chữ ký có chứng thực. Hãy hỏi nơi sẽ nhận hồ sơ trước khi hai bên ký, vì tìm lại người bán về sau mới là việc khó."
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "title": "Sang tên xe máy tốn bao nhiêu tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với đa số xe cũ, chi phí chính thức gồm lệ phí trước bạ 1% trên giá trị tính theo quy định của xe, cộng {{vnd:70000}} cho giấy đăng ký và biển số mới. Lệ phí trước bạ tính theo bảng giá của tỉnh, không theo giá hai bên thỏa thuận."
+        },
+        {
+          "type": "table",
+          "caption": "Các khoản thu chính thức khi sang tên xe máy cũ, tra cứu ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Khoản thu",
+            "Mức thu",
+            "Nguồn và thời điểm"
+          ],
+          "rows": [
+            [
+              "Lệ phí trước bạ, từ lần đăng ký thứ hai trở đi",
+              "1% giá tính lệ phí",
+              "[Nghị định 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), hiệu lực từ ngày 1 tháng 7 năm 2025"
+            ],
+            [
+              "Giấy đăng ký mới kèm biển số khi sang tên",
+              "{{vnd:70000}}",
+              "[Thông tư 155/2025](https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-dang-ky-xe-bien-so-xe-tu-1-1-2026-119260109175159984.htm), hiệu lực từ ngày 1 tháng 1 năm 2026"
+            ],
+            [
+              "Giấy đăng ký mới không kèm biển số",
+              "{{vnd:35000}}",
+              "[Thông tư 155/2025](https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-dang-ky-xe-bien-so-xe-tu-1-1-2026-119260109175159984.htm), hiệu lực từ ngày 1 tháng 1 năm 2026"
+            ],
+            [
+              "Giấy đăng ký và biển số tạm thời, bản giấy",
+              "{{vnd:35000}}",
+              "[Báo Điện tử Chính phủ](https://baochinhphu.vn/le-phi-dang-ky-xe-bien-so-xe-moi-nhat-102260109145346217.htm), tháng 1 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Mức lệ phí nhiều trang viết sai",
+          "text": "Một số bài hướng dẫn nêu mức {{vnd:700000-2800000}} cho biển số ở Hà Nội hoặc TP. Hồ Chí Minh. Đó là mức dành cho xe đăng ký lần đầu tại Việt Nam. Điều 4 của [Thông tư 155/2025](https://english.luatvietnam.vn/circular-no-155-2025-tt-btc-dated-december-31-2025-of-the-ministry-of-finance-prescribing-the-rates-collection-remittance-exemption-of-fees-for-r-422914-doc1.html) xếp việc sang tên, di chuyển xe vào nhóm cấp đổi. Nếu bị yêu cầu nộp mức cao hơn, hãy hỏi họ áp dụng dòng nào trong biểu mức thu."
+        },
+        {
+          "type": "h3",
+          "text": "Lệ phí trước bạ 1% được tính thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Lấy giá xe mới của mẫu xe đó trong bảng giá của tỉnh, nhân với tỷ lệ giá trị còn lại theo tuổi xe, rồi lấy 1%. Tuổi xe tính từ năm sản xuất đến năm bạn kê khai."
+        },
+        {
+          "type": "table",
+          "caption": "Ví dụ với mẫu xe có giá mới trong bảng là {{vnd:40000000}}; tỷ lệ giá trị theo [Thông tư 13/2022](https://luatvietnam.vn/thue/thong-tu-13-2022-tt-btc-217539-d1.html), lệ phí do chúng tôi tính",
+          "headers": [
+            "Tuổi xe",
+            "Giá trị còn lại",
+            "Lệ phí mức 1%"
+          ],
+          "rows": [
+            [
+              "Đến 1 năm",
+              "90%",
+              "{{vnd:360000}}"
+            ],
+            [
+              "Trên 1 đến 3 năm",
+              "70%",
+              "{{vnd:280000}}"
+            ],
+            [
+              "Trên 3 đến 6 năm",
+              "50%",
+              "{{vnd:200000}}"
+            ],
+            [
+              "Trên 6 đến 10 năm",
+              "30%",
+              "{{vnd:120000}}"
+            ],
+            [
+              "Trên 10 năm",
+              "20%",
+              "{{vnd:80000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ai không phải nộp lệ phí trước bạ đến hết ngày 28 tháng 2 năm 2027?"
+        },
+        {
+          "type": "p",
+          "text": "Công dân Việt Nam có tài khoản định danh điện tử mức 2 có thể được miễn toàn bộ lệ phí trước bạ khi mua xe máy cũ, theo [Nghị quyết 66.22/2026](https://luatvietnam.vn/chinh-sach/nghi-quyet-6622-2026-nq-cp-cua-chinh-phu-ve-phat-trien-cong-dan-so-hieu-luc-tu-15-08-2026-440213-d1.html). Mỗi người chỉ được miễn một lần trong thời gian áp dụng, tối đa bằng 5 lần mức lương cơ sở. Lệ phí phải được khai điện tử."
+        },
+        {
+          "type": "p",
+          "text": "Người bán phải liên kết mã số thuế, đăng ký xe và năm mục sau trong ứng dụng VNeID: giấy khai sinh, tài khoản ngân hàng hoặc ví điện tử, tài khoản an sinh xã hội, số điện thoại và sổ sức khỏe điện tử. [Thông tư 117/2026](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm) đặt nghĩa vụ này cho người bán, còn nghị quyết cũng yêu cầu người đề nghị miễn phải liên kết đủ năm mục đó. Hãy xem ứng dụng của người bán trước khi tính đến khoản miễn này."
+        },
+        {
+          "type": "p",
+          "text": "Cũng thông tư này miễn lệ phí cấp đổi giấy đăng ký và biển số trong cùng khoảng thời gian, và cũng chỉ dành cho công dân Việt Nam có tài khoản mức 2 đáp ứng các điều kiện của nghị quyết. Nghị quyết gắn việc miễn với nộp hồ sơ qua mạng và giấy tờ đã liên kết, nên hãy hỏi cơ quan đăng ký xe xem hồ sơ của bạn có đủ điều kiện không. Mức thu bình thường áp dụng trở lại từ ngày 1 tháng 3 năm 2027."
+        }
+      ]
+    },
+    {
+      "id": "where-to-go",
+      "title": "Nộp hồ sơ ở đâu, khi cùng tỉnh hoặc khác tỉnh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mỗi bên làm thủ tục tại cơ quan đăng ký xe ở nơi mình sinh sống. Mua bán khác tỉnh cũng gồm hai bước như vậy, chỉ là ở hai cơ quan."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi mỗi người nộp hồ sơ, theo các Điều 3, 4, 15 và 32 của [thông tư hợp nhất](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm)",
+          "headers": [
+            "Trường hợp",
+            "Thu hồi đăng ký cũ",
+            "Đăng ký cho chủ mới"
+          ],
+          "rows": [
+            [
+              "Cùng tỉnh",
+              "Người bán, tại cơ quan nơi người bán sinh sống",
+              "Người mua, tại cơ quan nơi người mua sinh sống"
+            ],
+            [
+              "Khác tỉnh",
+              "Người bán, tại tỉnh của người bán hoặc qua mạng",
+              "Người mua, tại tỉnh của người mua, có mang xe theo"
+            ],
+            [
+              "Không tìm được chủ đầu tiên",
+              "Người đang sử dụng xe, tại cơ quan quản lý hồ sơ xe",
+              "Người đang sử dụng xe, tại cơ quan nơi mình sinh sống"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Người mua là người Việt Nam có thể chọn Phòng Cảnh sát giao thông của tỉnh hoặc Công an cấp xã. Từ ngày 1 tháng 7 năm 2025, TP. Hồ Chí Minh bao gồm cả Bình Dương và Bà Rịa-Vũng Tàu cũ, nên mua bán giữa các khu vực này giờ vẫn nằm trong cùng một thành phố."
+        },
+        {
+          "type": "h3",
+          "text": "Có được giữ số biển cũ không?"
+        },
+        {
+          "type": "p",
+          "text": "Không, trừ khi đó là biển số trúng đấu giá và được bán kèm xe. Người mua nhận số mới, hoặc dùng lại số cũ của chính mình nếu còn số được giữ từ xe trước. Biển 3 số và 4 số đời cũ sẽ được thay khi sang tên."
+        },
+        {
+          "type": "h3",
+          "text": "Mất bao lâu?"
+        },
+        {
+          "type": "p",
+          "text": "Việc thu hồi mất tối đa 8 giờ làm việc nếu làm hoàn toàn qua mạng, hoặc tối đa 2 ngày làm việc nếu làm trực tiếp hoặc một phần qua mạng. Giấy đăng ký mới mất tối đa 2 ngày làm việc kể từ khi hồ sơ đầy đủ, theo [Thông tư 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html), ban hành tháng 5 năm 2026. Thời gian bắt đầu tính khi hồ sơ đã đủ và các khoản lệ phí, nếu có, đã nộp."
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "title": "Có thể sang tên xe máy qua mạng không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Được một phần. Người bán có thể làm thủ tục thu hồi đăng ký qua mạng, nhưng người mua vẫn phải mang xe đến kiểm tra."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Người bán:** nộp giấy khai thu hồi trên cổng dịch vụ công. Nếu giấy chứng nhận được cấp điện tử thì không cần bản chà số.",
+            "**Giấy bán xe:** từ ngày 8 tháng 6 năm 2026, dữ liệu chuyển quyền sở hữu trên cổng dịch vụ công có giá trị như hợp đồng giấy, với điều kiện tình trạng hôn nhân của chủ xe đã được cập nhật trong cơ sở dữ liệu quốc gia về dân cư, theo [VOH](https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html).",
+            "**Người mua:** khai lệ phí trước bạ điện tử, sau đó đặt hẹn hoặc đến kiểm tra xe."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "TP. Hồ Chí Minh cũng đã thí điểm cách làm trong đó người bán, đồng sở hữu (nếu có) và người mua xác nhận việc mua bán trên VNeID, không cần hợp đồng công chứng. Tất cả đều phải có tài khoản mức 2 và hộ khẩu tại thành phố, còn người bán đã kết hôn thì cần vợ hoặc chồng xác nhận, theo [VietNamNet](https://vietnamnet.vn/csgt-tphcm-thi-diem-mua-ban-xe-tren-vneid-khong-can-cong-chung-2400422.html), tính đến tháng 5 năm 2025. Chúng tôi chưa xác nhận được phạm vi áp dụng hiện nay từ một trang chính thức, nên hãy hỏi cơ quan đăng ký xe của bạn."
+        }
+      ]
+    },
+    {
+      "id": "no-first-owner",
+      "title": "Sang tên xe khi không có chủ đầu tiên thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể tự làm với tư cách người đang sử dụng xe, theo Điều 32 của Thông tư 79/2024. Trước hết hãy đến cơ quan quản lý hồ sơ của xe, không phải cơ quan gần nhà bạn."
+        },
+        {
+          "type": "table",
+          "caption": "Hai cách xử lý khi không có mặt chủ xe đứng tên, theo [Cổng thông tin Chính phủ](https://xaydungchinhsach.chinhphu.vn/muc-phat-truong-hop-thay-doi-chu-xe-may-xe-o-to-nhung-chua-sang-ten-chinh-chu-119260413151756431.htm), tính đến tháng 4 năm 2026",
+          "headers": [
+            "Giấy tờ bạn có",
+            "Công an làm gì",
+            "Thời gian chờ"
+          ],
+          "rows": [
+            [
+              "Giấy tờ chuyển quyền sở hữu của chủ xe đứng tên và của người bán cuối cùng",
+              "Lập biên bản vi phạm, xử phạt, thu hồi đăng ký",
+              "2 ngày làm việc kể từ khi hồ sơ đầy đủ"
+            ],
+            [
+              "Giấy viết tay, chuỗi giấy tờ bị đứt đoạn hoặc không có giấy tờ",
+              "Thông báo cho chủ xe, niêm yết công khai, tra cứu dữ liệu xe mất cắp và dữ liệu đăng ký",
+              "30 ngày không có tranh chấp, sau đó xử phạt và cấp giấy chứng nhận"
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gom đủ những gì bạn có",
+              "text": "Mang theo xe, giấy đăng ký xe, mọi giấy tờ mua bán và giấy tờ tùy thân. Ghi lại bạn mua xe của ai và khi nào."
+            },
+            {
+              "title": "Nộp hồ sơ thu hồi",
+              "text": "Nếu giấy tờ chưa đủ, cơ quan đăng ký cấp giấy hẹn cho phép bạn sử dụng xe trong 30 ngày."
+            },
+            {
+              "title": "Chờ hết thời gian niêm yết",
+              "text": "Nếu không ai tranh chấp chiếc xe trong 30 ngày, việc xử phạt được tiến hành và bạn nhận giấy chứng nhận thu hồi."
+            },
+            {
+              "title": "Đăng ký xe theo tên bạn",
+              "text": "Nộp lệ phí trước bạ, rồi nộp hồ sơ tại cơ quan nơi bạn sinh sống như mọi người mua khác."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bộ Công an đã trả lời như vậy cho một người đàn ông mua xe năm 2021 [chỉ có giấy viết tay](https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F) và không liên lạc được với chủ xe. Biên bản vi phạm được lập đối với chủ xe đứng tên, người đang sử dụng xe ký với tư cách người chứng kiến. Câu trả lời không nói ai nộp phạt khi không tìm được chủ xe đó, nên hãy hỏi cơ quan đăng ký trước."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Trước khi mua một chiếc xe như vậy",
+          "text": "Cách này dừng lại nếu có người tranh chấp chiếc xe hoặc xe nằm trong dữ liệu xe mất cắp. Nếu mất cả giấy đăng ký, giấy khai cho phép bạn giải trình lý do, nhưng quyết định là ở công an. Chỉ trả tiền sau khi đăng ký cũ đã được thu hồi, nếu không thì đừng mua."
+        },
+        {
+          "type": "p",
+          "text": "Nếu chủ xe đã mất, văn bản thừa kế được tính là giấy tờ chuyển quyền sở hữu. Hãy xin giấy này từ những người thừa kế thay vì làm theo cách không tìm được chủ xe."
+        }
+      ]
+    },
+    {
+      "id": "deadline-and-fine",
+      "title": "Thời hạn là bao lâu và mức phạt thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người bán có 30 ngày kể từ ngày ghi trên giấy bán xe để làm thủ tục thu hồi đăng ký. Thông tư đặt thời hạn đó cho người bán, còn người mua chỉ đăng ký được sau đó, nên hãy cố gắng xong cả hai bước trong cùng 30 ngày ấy."
+        },
+        {
+          "type": "table",
+          "caption": "Mức phạt với xe máy theo Nghị định 168/2024, áp dụng cho cá nhân; tổ chức bị phạt gấp đôi",
+          "headers": [
+            "Việc không thực hiện",
+            "Mức phạt",
+            "Nguồn và thời điểm"
+          ],
+          "rows": [
+            [
+              "Không đổi đăng ký sau khi xe đã có chủ mới",
+              "{{vnd:800000-1000000}}",
+              "[Cổng thông tin Chính phủ](https://xaydungchinhsach.chinhphu.vn/muc-phat-truong-hop-thay-doi-chu-xe-may-xe-o-to-nhung-chua-sang-ten-chinh-chu-119260413151756431.htm), tháng 4 năm 2026"
+            ],
+            [
+              "Người bán không làm thủ tục thu hồi giấy đăng ký và biển số",
+              "{{vnd:4000000-6000000}}",
+              "[Báo Công Lý](https://congly.vn/ban-xe-khong-thu-hoi-dang-ky-bien-so-muc-phat-cao-nhat-12-trieu-dong-547841.html), tháng 11 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Rủi ro của người bán lớn hơn. Khi đăng ký chưa được thu hồi, người đứng tên trên giấy vẫn chịu trách nhiệm như chủ xe, kể cả khi công an truy tìm xe vi phạm hoặc gây tai nạn."
+        },
+        {
+          "type": "p",
+          "text": "Người bán có thể khai báo xe đã bán trên ứng dụng VNeTraffic, nhưng [Cục Cảnh sát giao thông](https://canhsatgiaothong.bocongan.gov.vn/tintuc/huong-dan-khai-bao-xe-da-ban-nhung-chua-sang-ten-tren-ung-dung-vnetraffic) cho biết việc này chỉ nhằm cung cấp thông tin. Nó không thay thế thủ tục thu hồi đăng ký."
+        }
+      ]
+    },
+    {
+      "id": "foreigners",
+      "title": "Người nước ngoài cần những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người nước ngoài sống và làm việc tại Việt Nam có thể đăng ký xe máy đứng tên mình, cũng với hai bước như trên. Hiện mức lệ phí có thể khác: đến hết ngày 28 tháng 2 năm 2027, lệ phí cấp giấy đăng ký và biển số chỉ được miễn cho công dân Việt Nam có tài khoản định danh điện tử mức 2 và đáp ứng các điều kiện của Nghị quyết 66.22/2026, theo [Thông tư 117/2026](https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm), tra cứu ngày 26 tháng 12 năm 2026. Người nước ngoài nộp mức bình thường, mức này áp dụng trở lại cho mọi người từ ngày 1 tháng 3 năm 2027. Những điểm khác còn lại là giấy tờ tùy thân, nơi nộp hồ sơ và việc miễn lệ phí trước bạ."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giấy tờ tùy thân:** mang hộ chiếu và những giấy tờ công an yêu cầu. Thông tư có quy định riêng cho người nước ngoài và không phải ai cũng đáp ứng, nên hãy đưa giấy tờ cho cơ quan đăng ký xem trước khi trả tiền cho người bán.",
+            "**Nơi nộp hồ sơ:** hãy dự tính đến Phòng Cảnh sát giao thông của tỉnh. [Thông tư](https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm) chỉ giao cho công an cấp xã đăng ký xe của chủ xe trong nước.",
+            "**Lệ phí trước bạ:** hãy dự trù khoản 1%. Chính sách miễn dành cho công dân Việt Nam.",
+            "**Khi bán xe:** nếu giấy đăng ký đứng tên bạn, hãy làm xong thủ tục thu hồi trước khi rời Việt Nam. Thời hạn 30 ngày và mức phạt áp dụng với bạn vì bạn là chủ xe đứng tên."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sở hữu xe không có nghĩa là bạn được phép lái xe. Hãy xem [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) trước. Nếu giấy tờ của bạn không đủ để đăng ký xe, [thuê xe máy](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam) giúp bạn khỏi phải sang tên."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá tính lệ phí của mẫu xe bạn mua.** Mỗi tỉnh ban hành bảng giá riêng, nên hãy hỏi cơ quan thuế nơi bạn sẽ đăng ký xe.",
+            "**Phí công chứng và chứng thực.** Chúng tôi chưa xác nhận được mức hiện hành. Hãy hỏi văn phòng công chứng hoặc Ủy ban nhân dân phường.",
+            "**Xe chưa có đăng ký Việt Nam, xe bị tịch thu và biển số đấu giá.** Các trường hợp này cần giấy tờ khác, nên hãy hỏi Phòng Cảnh sát giao thông.",
+            "**Tranh chấp về quyền sở hữu xe.** Thủ tục tại công an chỉ dùng được khi không ai tranh chấp chiếc xe. Hãy hỏi luật sư."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Người khác có thể sang tên xe máy thay tôi không?",
+      "a": "Có. Theo thông tư về đăng ký xe của Bộ Công an, người đại diện có thể nộp hồ sơ thay bạn, kèm giấy tờ tùy thân của họ và văn bản ủy quyền đã công chứng hoặc chứng thực. Chương trình thí điểm qua mạng của TP. Hồ Chí Minh chặt hơn: mỗi bên phải tự xác nhận việc mua bán trên tài khoản VNeID của mình."
+    },
+    {
+      "q": "Tôi bán xe máy nhiều năm trước mà người mua chưa sang tên. Tôi có thể làm gì?",
+      "a": "Hãy liên hệ cơ quan đăng ký xe và nộp hồ sơ thu hồi đăng ký, kèm những giấy tờ mua bán bạn còn giữ. Bạn cũng có thể khai báo xe đã bán trên ứng dụng VNeTraffic, nhưng Cục Cảnh sát giao thông cho biết việc đó chỉ nhằm cung cấp thông tin. Bạn vẫn là chủ xe đứng tên cho đến khi thu hồi xong, và có thể bị phạt vì nộp hồ sơ muộn."
+    },
+    {
+      "q": "Người mua có phải mang xe về tỉnh nơi xe đã đăng ký không?",
+      "a": "Không, nếu là mua bán thông thường. Người bán làm thủ tục thu hồi đăng ký ở phía mình và đưa giấy chứng nhận cho người mua, còn người mua mang xe đến cơ quan nơi mình sinh sống. Nếu không tìm được chủ đầu tiên, người đang sử dụng xe phải làm việc trước với cơ quan quản lý hồ sơ của xe."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consolidated circular on issuing and revoking vehicle registration certificates and plates (41/VBHN-BCA)",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-thong-tu-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-119251114070809667.htm"
+    },
+    {
+      "title": "Answer on a used motorbike bought in 2021 with a handwritten paper",
+      "publisher": "Ministry of Public Security",
+      "url": "https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/54288b43-75a4-406f-9dad-49853f421746?page=%2F"
+    },
+    {
+      "title": "Fines when a motorbike or car changes owner without a transfer",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/muc-phat-truong-hop-thay-doi-chu-xe-may-xe-o-to-nhung-chua-sang-ten-chinh-chu-119260413151756431.htm"
+    },
+    {
+      "title": "Rules on the file and procedure for transferring a vehicle",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-ho-so-thu-tuc-sang-ten-xe-119250731075739831.htm"
+    },
+    {
+      "title": "Full text of Circular 117/2026/TT-BTC on fee waivers and reductions",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-thong-tu-117-2026-tt-btc-quy-dinh-mien-giam-mot-so-khoan-phi-le-phi-de-trien-khai-nghi-quyet-ve-phat-trien-cong-dan-so-119260828175124756.htm"
+    },
+    {
+      "title": "Decree 175/2025/ND-CP amending the rules on registration tax",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm"
+    },
+    {
+      "title": "Vehicle registration and plate fees from 1 January 2026",
+      "publisher": "Government portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-dang-ky-xe-bien-so-xe-tu-1-1-2026-119260109175159984.htm"
+    },
+    {
+      "title": "Latest vehicle registration and plate fees",
+      "publisher": "Government News (Báo Chính phủ)",
+      "url": "https://baochinhphu.vn/le-phi-dang-ky-xe-bien-so-xe-moi-nhat-102260109145346217.htm"
+    },
+    {
+      "title": "How to report a sold vehicle not yet transferred in the VNeTraffic app",
+      "publisher": "Traffic Police Department",
+      "url": "https://canhsatgiaothong.bocongan.gov.vn/tintuc/huong-dan-khai-bao-xe-da-ban-nhung-chua-sang-ten-tren-ung-dung-vnetraffic"
+    },
+    {
+      "title": "Circular 155/2025/TT-BTC on vehicle registration and plate fees (English)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/circular-no-155-2025-tt-btc-dated-december-31-2025-of-the-ministry-of-finance-prescribing-the-rates-collection-remittance-exemption-of-fees-for-r-422914-doc1.html"
+    },
+    {
+      "title": "Resolution 66.22/2026/NQ-CP on developing digital citizens",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-6622-2026-nq-cp-cua-chinh-phu-ve-phat-trien-cong-dan-so-hieu-luc-tu-15-08-2026-440213-d1.html"
+    },
+    {
+      "title": "Circular 62/2026/TT-BCA on simplifying administrative procedures",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html"
+    },
+    {
+      "title": "Circular 13/2022/TT-BTC on registration tax",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thue/thong-tu-13-2022-tt-btc-217539-d1.html"
+    },
+    {
+      "title": "File for transferring a motorbike not in your name, 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/ho-so-sang-ten-xe-may-khong-chinh-chu-nam-2026-moi-nhat-863-109803-article.html"
+    },
+    {
+      "title": "From 8 June 2026: changes to the vehicle transfer file",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html"
+    },
+    {
+      "title": "Selling a vehicle without cancelling the registration and plate: the fines",
+      "publisher": "Công Lý newspaper",
+      "url": "https://congly.vn/ban-xe-khong-thu-hoi-dang-ky-bien-so-muc-phat-cao-nhat-12-trieu-dong-547841.html"
+    },
+    {
+      "title": "Ho Chi Minh City traffic police pilot vehicle sales on VNeID",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/csgt-tphcm-thi-diem-mua-ban-xe-tren-vneid-khong-can-cong-chung-2400422.html"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "139e456b317d5f664b62cd6bd06c447ef7bdf78645843e6d462a6239640d7323",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai người không vẽ rõ mặt cầm giấy trắng bên một chiếc xe máy, phía sau là các mũi tên cong và quầy dịch vụ công.",
+      "caption": "Sang tên xe máy ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "728ab26ef63c50c26b9cdb39d6e953e388546f546f7ef5f95550235ee4461638",
+        "w": 1448,
+        "h": 1086,
+        "after": "steps-for-buyer-and-seller",
+        "alt": "Ba cảnh nối tiếp nhau: người bán nộp lại các thẻ trắng, người mua cầm tiền xu và việc đăng ký bên một chiếc xe máy.",
+        "caption": "Người bán làm thủ tục thu hồi, người mua nộp lệ phí trước bạ, rồi đăng ký xe."
+      }
+    ]
+  }
+}

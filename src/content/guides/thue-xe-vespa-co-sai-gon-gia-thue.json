@@ -1,0 +1,452 @@
+{
+  "slug": "thue-xe-vespa-co-sai-gon-gia-thue",
+  "title": "Saigon Scooter Centre: giá thuê, điều kiện, giờ mở cửa (2026)",
+  "description": "Giá thuê mỗi ngày xe Honda Air Blade, Scomadi hay Vespa cổ tại Saigon Scooter Centre, giá gồm những gì, cần bằng lái hạng nào và khi nào văn phòng đóng cửa.",
+  "h1": "Saigon Scooter Centre: thuê xe tay ga và Vespa tại TP. Hồ Chí Minh, giá và điều kiện",
+  "eyebrow": "Thuê xe tay ga",
+  "intro": "Saigon Scooter Centre, thành lập năm 1997, cho thuê ba loại xe theo ngày tại TP. Hồ Chí Minh: Honda Air Blade tay ga, Scomadi TT125i tay ga và Vespa cổ số tay. Thuê xe nào cũng cần đặt cọc và có bằng lái xe máy. Trang web của cửa hàng cho biết văn phòng chính đóng cửa từ 28 tháng 12 năm 2026 đến 6 tháng 1 năm 2027, nên hãy hỏi trước nếu bạn định nhận xe trong thời gian này.",
+  "keyPoints": [
+    "Honda Air Blade có giá {{vnd:260000}} một ngày, Scomadi TT125i {{vnd:1160000}} và Vespa cổ {{vnd:1930000}}, theo [gian hàng của Saigon Scooter Centre trên eno.vn](/saigonscootercentre), xem ngày 25 tháng 12 năm 2026.",
+    "Xe nào cũng phải đặt cọc, nhưng cả tin đăng trên eno.vn lẫn [trang cho thuê xe của cửa hàng](https://saigonscootercentre.com/ssc-rentals/) đều không ghi số tiền. Hãy hỏi và yêu cầu trả lời bằng văn bản.",
+    "Vespa cổ dùng hộp số tay 4 cấp và khởi động bằng cần đạp. Chiếc PX150E thuộc phân khối 150 cc nên cần bằng lái hạng A, không phải A1.",
+    "Văn phòng chính đóng cửa từ 28 tháng 12 năm 2026 đến hết 6 tháng 1 năm 2027, theo [Saigon Scooter Centre](https://saigonscootercentre.com/contact/), tính đến tháng 12 năm 2026.",
+    "Cửa hàng không công bố giá thuê tuần hay tháng. Nếu cần xe trong thành phố từ một tháng trở lên, hãy so sánh với nơi có niêm yết giá tháng."
+  ],
+  "sections": [
+    {
+      "id": "what-is-saigon-scooter-centre",
+      "title": "Saigon Scooter Centre là cửa hàng gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Saigon Scooter Centre là xưởng xe scooter cổ, cửa hàng cho thuê xe và đơn vị tổ chức tour tại TP. Hồ Chí Minh. Patrick Joynt, người gốc Anh, lập ra cửa hàng năm 1997, theo [phần giới thiệu của chính cửa hàng](https://saigonscootercentre.com/about-us/). Đây cũng là đối tác chính thức của eno.vn."
+        },
+        {
+          "type": "p",
+          "text": "Cho thuê xe chỉ là một mảng kinh doanh. [Trang web của cửa hàng](https://saigonscootercentre.com/) còn giới thiệu:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Phục chế xe scooter cũ và gia công theo yêu cầu.",
+            "Chuyển đổi xe scooter cổ sang chạy điện.",
+            "Bán xe scooter, cùng danh mục phụ tùng Vespa và Lambretta.",
+            "Các chuyến đi theo đoàn có người dẫn khắp Việt Nam bằng xe scooter cổ.",
+            "Một quán cà phê, được trang web cho biết là đang chuyển địa điểm vào tháng 12 năm 2026. Đừng lên kế hoạch ghé quán khi chưa hỏi trước."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rental-prices",
+      "title": "Giá thuê xe tại Saigon Scooter Centre là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá thuê ngày từ {{vnd:260000}} cho Honda Air Blade đến {{vnd:1930000}} cho Vespa cổ, theo [gian hàng của Saigon Scooter Centre trên eno.vn](/saigonscootercentre), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê mỗi ngày của Saigon Scooter Centre, theo [gian hàng trên eno.vn](/saigonscootercentre), xem ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Giá một ngày",
+            "Cách vận hành",
+            "Phù hợp với"
+          ],
+          "rows": [
+            [
+              "Honda Air Blade 110cc",
+              "{{vnd:260000}}",
+              "Tay ga",
+              "Đi lại hằng ngày trong thành phố"
+            ],
+            [
+              "Scomadi TT125i",
+              "{{vnd:1160000}}",
+              "Tay ga, kiểu dáng hoài cổ",
+              "Người thích dáng cổ điển mà không phải sang số"
+            ],
+            [
+              "Vespa cổ (PX150E và các xe tương tự)",
+              "{{vnd:1930000}}",
+              "Số tay 4 cấp, khởi động bằng cần đạp",
+              "Người đã quen chạy scooter số tay"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao giá được báo có thể khác?"
+        },
+        {
+          "type": "p",
+          "text": "Cửa hàng định giá bằng đô la Mỹ nên các mức giá tiền đồng chỉ là gần đúng. Tin đăng quy đổi theo tỷ giá ngày 22 tháng 11 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Giá gốc của cửa hàng là US$10 một ngày cho Air Blade, US$45 cho Scomadi và US$75 cho Vespa cổ, theo [trang cho thuê xe](https://saigonscootercentre.com/ssc-rentals/), tính đến tháng 12 năm 2026. Hãy hỏi bạn sẽ trả bằng loại tiền nào và theo tỷ giá bao nhiêu."
+        },
+        {
+          "type": "h3",
+          "text": "Có giá thuê theo tuần hoặc theo tháng không?"
+        },
+        {
+          "type": "p",
+          "text": "Cửa hàng không công bố. Tính theo giá ngày, thuê Air Blade bảy ngày hết {{vnd:1820000}} và 30 ngày hết {{vnd:7800000}}. Hãy xin báo giá cho đúng những ngày bạn cần trước khi chấp nhận con số đó."
+        }
+      ]
+    },
+    {
+      "id": "rental-terms",
+      "title": "Giá thuê gồm những gì, và tiền cọc ra sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá thuê gồm xe, mũ bảo hiểm, bảo hiểm cơ bản và hỗ trợ, nhưng bạn phải đặt cọc thêm. Các điều kiện này lấy từ [trang cho thuê xe của cửa hàng](https://saigonscootercentre.com/ssc-rentals/), xem ngày 25 tháng 12 năm 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Mũ bảo hiểm** cho người lái và một người ngồi sau.",
+            "**Baga sau** kèm dây ràng để chở túi.",
+            "**Giấy tờ:** bản sao công chứng giấy tờ sở hữu xe.",
+            "**Bảo hiểm:** bảo hiểm bắt buộc đối với bên thứ ba. Đây là mức bảo hiểm cơ bản, và cửa hàng khuyên bạn mang theo giấy tờ bảo hiểm du lịch của mình.",
+            "**Kiểm tra tại xưởng** trước khi bạn nhận xe, kèm phần hướng dẫn ngắn.",
+            "**Hỗ trợ trên đường:** tư vấn cung đường, hỗ trợ qua điện thoại và giúp đỡ khi xe trục trặc."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Làm rõ những điều này trước khi trả tiền",
+          "text": "Trang cho thuê xe không nêu số tiền cọc, ai chịu chi phí khi xe hư hỏng hoặc mất cắp, hay quy định hủy thuê. [Trang điều khoản và điều kiện](https://saigonscootercentre.com/terms-and-conditions/) trên cùng website nói về các tour có người dẫn, trong đó có khoản cọc tour không hoàn lại. Đừng mặc định trang đó áp dụng cho việc thuê xe của bạn: hãy yêu cầu điều khoản thuê xe bằng văn bản."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể trả xe ở thành phố khác không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu thỏa thuận trước. Cửa hàng nhận cho thuê một chiều, trả xe ngoài TP. Hồ Chí Minh, tùy điểm đến, cung đường và thời gian thuê. Có thể phát sinh phí lấy xe hoặc vận chuyển, nên hãy hỏi khoản này cùng lúc với giá thuê ngày."
+        }
+      ]
+    },
+    {
+      "id": "licence",
+      "title": "Cần bằng lái nào để thuê xe ở đây?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần bằng lái xe máy đúng hạng với chiếc xe. Với bằng lái nước ngoài, cửa hàng còn yêu cầu giấy phép lái xe quốc tế (IDP) có hạng xe máy, thuộc loại được công nhận tại Việt Nam. Chỉ có bằng lái ô tô là không đủ. Bạn có thể gửi giấy tờ cho cửa hàng trước khi đặt xe để kiểm tra xem có phù hợp không."
+        },
+        {
+          "type": "p",
+          "text": "Dung tích động cơ quyết định hạng bằng. Hạng A1 dành cho xe máy hai bánh đến 125 cc, còn hạng A dành cho xe trên mức đó, theo [Điều 57 Luật 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57)."
+        },
+        {
+          "type": "table",
+          "caption": "Hạng bằng lái cho từng xe thuê và mức phạt khi không có bằng lái hợp lệ theo [Nghị định 168/2024/ND-CP, Điều 18](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm)",
+          "headers": [
+            "Xe",
+            "Động cơ",
+            "Hạng",
+            "Mức phạt khi không có bằng lái hợp lệ"
+          ],
+          "rows": [
+            [
+              "Honda Air Blade",
+              "110 cc",
+              "A1",
+              "{{vnd:2000000-4000000}}"
+            ],
+            [
+              "Scomadi TT125i",
+              "[124,6 cc](https://saigonscootercentre.com/scomadi/)",
+              "A1",
+              "{{vnd:2000000-4000000}}"
+            ],
+            [
+              "Vespa PX150E",
+              "[Khoảng 150 cc](https://www.ultimatespecs.com/motorcycles-specs/vespa/vespa-px-150-2011)",
+              "A",
+              "{{vnd:6000000-8000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cửa hàng còn có các mẫu Vespa cổ khác, nên hãy hỏi dung tích động cơ của chiếc được giới thiệu cho bạn."
+        },
+        {
+          "type": "h3",
+          "text": "IDP của nước tôi có giá trị tại Việt Nam không?"
+        },
+        {
+          "type": "p",
+          "text": "Điều đó tùy vào công ước giao thông đường bộ mà nước bạn tham gia. Việt Nam là thành viên Công ước Viên 1968, và Anh, Pháp, Đức cũng vậy. Hoa Kỳ, Canada, Úc, New Zealand, Nhật Bản, Ấn Độ và Ireland không có trong [danh sách thành viên của Liên Hợp Quốc](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Hãy mang theo cả giấy phép quốc tế lẫn bằng lái gốc: Điều 18 cũng phạt người có giấy phép quốc tế nhưng không có bằng lái. Cửa hàng lưu ý công ty bảo hiểm có thể từ chối bồi thường nếu bạn không đủ điều kiện lái xe theo luật. Xem thêm hướng dẫn về [giấy phép lái xe quốc tế tại Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) và [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "where-and-hours",
+      "title": "Cửa hàng ở đâu tại TP. Hồ Chí Minh (TP.HCM) và mở cửa khi nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cửa hàng ở số 89 Trịnh Khắc Lập, Thạnh Mỹ Lợi, thuộc Quận 2 cũ, phía đông TP. Hồ Chí Minh. Cửa hàng mở từ thứ Hai đến thứ Bảy, 8:00 đến 12:00 và 13:30 đến 17:30, nghỉ Chủ nhật, theo [trang liên hệ của Saigon Scooter Centre](https://saigonscootercentre.com/contact/), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đóng cửa từ 28 tháng 12 năm 2026 đến 6 tháng 1 năm 2027",
+          "text": "[Trang liên hệ](https://saigonscootercentre.com/contact/) cho biết văn phòng chính đóng cửa trong thời gian này, tính cả ngày đầu và ngày cuối. Trang không nói có thể nhận xe thuê hay không, nên hãy hẹn giờ nhận xe trước khi đến."
+        },
+        {
+          "type": "p",
+          "text": "Địa chỉ có thể hiện khác nhau trên bản đồ và giấy tờ. Thạnh Mỹ Lợi đã được sáp nhập vào phường Cát Lái mới theo [Nghị quyết 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html), và các phường mới hoạt động từ 1 tháng 7 năm 2025. Cửa hàng vẫn ghi Quận 2 (tức Quận 2 cũ) và Thủ Đức."
+        },
+        {
+          "type": "p",
+          "text": "Bạn mới đến thành phố? Hãy xem [đặc điểm từng quận ở TP. Hồ Chí Minh](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) và [cách đi lại khi không có xe riêng](/teach-in-vietnam/getting-around-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book",
+      "title": "Liên hệ và đặt xe tại Saigon Scooter Centre thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nhắn tin cho [gian hàng của Saigon Scooter Centre trên eno.vn](/saigonscootercentre), ghi rõ ngày thuê và loại xe bạn muốn, hoặc liên hệ trực tiếp với cửa hàng. [Trang liên hệ](https://saigonscootercentre.com/contact/) ghi số +84 903 013 690 để gọi điện và nhắn WhatsApp, còn [trang cho thuê xe](https://saigonscootercentre.com/ssc-rentals/) có mẫu đặt xe."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gửi đủ thông tin trong một lần",
+              "text": "Cho biết ngày thuê, loại xe, kinh nghiệm lái xe của bạn và bạn có trả xe tại TP. Hồ Chí Minh hay không."
+            },
+            {
+              "title": "Nhờ kiểm tra bằng lái",
+              "text": "Gửi bằng lái gốc và IDP, rồi hỏi xem chúng có phù hợp với dung tích động cơ đó không."
+            },
+            {
+              "title": "Yêu cầu ghi toàn bộ chi phí bằng văn bản",
+              "text": "Hỏi tổng số tiền, tiền cọc, cách thức và thời điểm hoàn cọc, phí lấy xe nếu có, và khoản bạn phải trả nếu xe hư hỏng hoặc mất cắp."
+            },
+            {
+              "title": "Kiểm tra xe trước khi trả tiền",
+              "text": "Kiểm tra phanh, đèn và lốp, chụp lại các vết trầy xước có sẵn, và đối chiếu giấy tờ với số khung. Với Vespa cổ, hãy tập đạp nổ máy và sang số trước khi rời cửa hàng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Đây có phải cửa hàng thuê xe hợp với bạn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn Saigon Scooter Centre nếu bạn muốn thuê Vespa cổ hoặc Scomadi, hoặc muốn nơi cho thuê có xưởng xe đi kèm. Nếu bạn chỉ cần một chiếc xe bình thường trong một tháng, hãy ưu tiên tìm đến một cửa hàng khác có công bố sẵn giá thuê theo tháng."
+        },
+        {
+          "type": "table",
+          "caption": "Ba cửa hàng thuê xe máy tại TP. Hồ Chí Minh, đều là đối tác chính thức của eno.vn. Giá theo trang của từng cửa hàng trên eno.vn và [trang thuê xe máy của eno.vn](/motorbike-rental-ho-chi-minh-city), xem ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Cửa hàng",
+            "Giá công bố",
+            "Phù hợp với",
+            "Điều cần biết"
+          ],
+          "rows": [
+            [
+              "[Saigon Scooter Centre](/saigonscootercentre), Quận 2 cũ",
+              "{{vnd:260000-1930000}} một ngày",
+              "Vespa cổ và Scomadi",
+              "Không công bố giá tuần hay tháng"
+            ],
+            [
+              "[The Extra Mile](/theextramile), Quận 2 cũ",
+              "Từ {{vnd:280000}} một ngày hoặc {{vnd:2800000}} một tháng",
+              "Thuê theo tháng trong thành phố",
+              "[Thuê trong thành phố tối thiểu 2 ngày và người lái phải đủ 21 tuổi](https://theextramile.co/faqs/)"
+            ],
+            [
+              "[Dung Motorbikes](/dungmotorbikes), Quận 4",
+              "{{vnd:160000-730000}} một ngày",
+              "Xe thuê ngày giá rẻ, gần Quận 1",
+              "Tin đăng chúng tôi xem không ghi số tiền cọc"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Air Blade là mẫu dễ so sánh trực tiếp nhất. Dung Motorbikes niêm yết Air Blade 110 với giá {{vnd:230000}} một ngày, hoặc {{vnd:4680000}} một tháng theo giá dành cho khách du lịch, tính đến 25 tháng 12 năm 2026. Hãy kiểm tra đời xe, tình trạng và tiền cọc của từng xe trước khi chọn theo giá."
+        },
+        {
+          "type": "p",
+          "text": "Hướng dẫn về [giá thuê và tiền cọc của The Extra Mile](/huong-dan/thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc) và [thuê xe máy tại TP.HCM](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem) nói kỹ hơn về các lựa chọn khác."
+        }
+      ]
+    },
+    {
+      "id": "tours",
+      "title": "Saigon Scooter Centre có tổ chức tour Vespa không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nhưng đó là các chuyến đi theo đoàn kéo dài hai tuần, không phải tour thành phố vài giờ. Mỗi đoàn có tối đa 12 người lái, và xe tiêu chuẩn là Vespa hoặc Lambretta cổ số tay, theo [trang tour của cửa hàng](https://saigonscootercentre.com/vietnam-by-classic-scooter/), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Hầu hết các chuyến năm 2027 đã kín chỗ vào ngày 25 tháng 12 năm 2026. Chuyến từ 7 đến 21 tháng 8 năm 2027, qua Tây Nguyên và dọc bờ biển phía nam, vẫn hiển thị còn 8 trên 12 chỗ với giá US$3.250 mỗi người lái. Các chuyến năm 2027 và 2028 cần đặt cọc US$1.500. Giá gồm xe, xăng, phòng khách sạn ở ghép, bữa sáng và bữa trưa, cùng xe tải nhỏ hỗ trợ có thợ máy đi theo. Vé máy bay quốc tế, bữa tối và thiệt hại do tai nạn phải trả thêm."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Số tiền cọc và quy định khi xe hư hỏng hoặc mất cắp: cửa hàng không công bố các điều này cho xe thuê, nên hãy hỏi trực tiếp.",
+            "Giá phục chế, phụ tùng và xuất khẩu xe: tùy từng công việc, nên hãy hỏi xưởng.",
+            "Mua xe để sử dụng lâu dài: xem [mua xe máy cũ tại Việt Nam](/huong-dan/mua-xe-may-cu-o-dau).",
+            "Thuê xe tay ga tại Hà Nội: xem [thuê xe máy tại Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Saigon Scooter Centre có giao xe thuê tận nơi không?",
+      "a": "Trang cho thuê xe của Saigon Scooter Centre không nhắc đến dịch vụ giao xe, tính đến tháng 12 năm 2026. Hãy dự tính đến nhận xe ở Quận 2 cũ, hoặc hỏi cửa hàng có thể mang xe đến cho bạn không và chi phí bao nhiêu."
+    },
+    {
+      "q": "Giá thuê xe tại Saigon Scooter Centre có gồm xăng không?",
+      "a": "Saigon Scooter Centre không liệt kê xăng trong các khoản đã gồm khi thuê xe theo ngày, tính đến tháng 12 năm 2026. Hãy hỏi mức xăng trong bình khi nhận và khi trả xe. Các tour theo đoàn có người dẫn thì đã gồm xăng."
+    },
+    {
+      "q": "Người mới lái có thuê được Vespa cổ tại Saigon Scooter Centre không?",
+      "a": "Không. Saigon Scooter Centre yêu cầu người thuê phải có kinh nghiệm lái xe. Vespa cổ còn dùng hộp số tay 4 cấp và khởi động bằng cần đạp. Người đã có kinh nghiệm nhưng không muốn sang số có thể hỏi thuê Honda Air Blade hoặc Scomadi TT125i, cả hai đều là xe tay ga."
+    },
+    {
+      "q": "Hồ Chí Minh, TP.HCM và Sài Gòn có phải là một nơi không?",
+      "a": "Đúng vậy. TP.HCM là cách viết tắt của TP. Hồ Chí Minh, còn Sài Gòn là tên cũ mà nhiều người và doanh nghiệp vẫn dùng. Từ 1 tháng 7 năm 2025, thành phố có 168 phường, xã và đặc khu thay cho các quận, huyện, nhưng mọi người vẫn quen gọi Quận 1 hay Quận 2."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scooter Rentals",
+      "publisher": "Saigon Scooter Centre",
+      "url": "https://saigonscootercentre.com/ssc-rentals/"
+    },
+    {
+      "title": "Contact",
+      "publisher": "Saigon Scooter Centre",
+      "url": "https://saigonscootercentre.com/contact/"
+    },
+    {
+      "title": "About Us",
+      "publisher": "Saigon Scooter Centre",
+      "url": "https://saigonscootercentre.com/about-us/"
+    },
+    {
+      "title": "Saigon Scooter Centre home page",
+      "publisher": "Saigon Scooter Centre",
+      "url": "https://saigonscootercentre.com/"
+    },
+    {
+      "title": "Vietnam By Classic Scooter",
+      "publisher": "Saigon Scooter Centre",
+      "url": "https://saigonscootercentre.com/vietnam-by-classic-scooter/"
+    },
+    {
+      "title": "Terms and Conditions",
+      "publisher": "Saigon Scooter Centre",
+      "url": "https://saigonscootercentre.com/terms-and-conditions/"
+    },
+    {
+      "title": "Scomadi TT 125i",
+      "publisher": "Saigon Scooter Centre",
+      "url": "https://saigonscootercentre.com/scomadi/"
+    },
+    {
+      "title": "Law 36/2024/QH15 on Road Traffic Order and Safety, Article 57",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP, full text",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Convention on Road Traffic, Vienna, 8 November 1968: status",
+      "publisher": "United Nations Treaty Collection",
+      "url": "https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on commune-level units of Ho Chi Minh City",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    },
+    {
+      "title": "Motorbike Rentals in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "FAQs",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/faqs/"
+    },
+    {
+      "title": "Vespa PX 150 Specs",
+      "publisher": "Ultimate Specs",
+      "url": "https://www.ultimatespecs.com/motorcycles-specs/vespa/vespa-px-150-2011"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-25",
+  "images": {
+    "hero": {
+      "id": "1e696b3501bd062b76c82d545c415d91ea64a4f6271e8e601e295a1ea51157c7",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba chiếc xe tay ga cách điệu trước đường chân trời TP. Hồ Chí Minh rợp bóng cây, với tông xanh lá trầm, kem và màu đất nung.",
+      "caption": "Hình minh họa ý tưởng về dịch vụ thuê xe tay ga tại TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "6359b5b62f69ab348d824b9b92d2a80030cae7260fb35d50353e9e4193860d36",
+        "w": 1448,
+        "h": 1086,
+        "after": "rental-terms",
+        "alt": "Một bàn tay đặt đồng xu trơn vào khay, bên cạnh là chiếc chìa khóa cỡ lớn và hình bóng xe tay ga đơn giản.",
+        "caption": "Mọi lượt thuê xe đều phải đặt cọc."
+      },
+      {
+        "id": "e4a8ba18fa6dfb98adde758d07b134671b39f0149a04ff8192ef2fd237e3fe54",
+        "w": 1448,
+        "h": 1086,
+        "after": "where-and-hours",
+        "alt": "Tờ lịch và chiếc đồng hồ trừu tượng lơ lửng phía trên chiếc xe tay ga đỗ cạnh cánh cửa đóng kín và một chậu cây.",
+        "caption": "Hãy kiểm tra giờ làm việc và thông báo nghỉ lễ trước khi hẹn nhận xe."
+      }
+    ]
+  }
+}
