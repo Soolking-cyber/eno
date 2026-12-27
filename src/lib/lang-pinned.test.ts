@@ -3,8 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  FOLDER_FAMILIES, folderOf, hasFolderTwin, INDEXED_FOLDERS, LIVE_FOLDERS, FIXED_LANG, VI_PILOT, VI_PILOT_MARKETPLACE, VI_RETIRED_FAMILIES, VI_TWIN_FAMILIES, VI_ROW_FAMILIES, servesVi, viPilotFor, VI_PREFIX_PATHS, VI_RETIRED_PATHS, hasViTwin, hrefHere, langAlternates, localizedHref, pinnedPair, pinnedRoute, stripViPrefix, viTwinPath, type ViPilot } from './lang-pinned'
+import { pathInLanguage, pickerHref, FOLDER_FAMILIES, folderOf, hasFolderTwin, INDEXED_FOLDERS, LIVE_FOLDERS, FIXED_LANG, VI_PILOT, VI_PILOT_MARKETPLACE, VI_RETIRED_FAMILIES, VI_TWIN_FAMILIES, VI_ROW_FAMILIES, servesVi, viPilotFor, VI_PREFIX_PATHS, VI_RETIRED_PATHS, hasViTwin, hrefHere, langAlternates, localizedHref, pinnedPair, pinnedRoute, stripViPrefix, viTwinPath, type ViPilot } from './lang-pinned'
 import { LANG_VARIANTS } from './lang-variant'
 import { EXPAT_GUIDES, MARKETPLACE_GUIDES } from './expat-guides'
 import { PHONE_GUIDES } from './phone-guides'
@@ -349,7 +348,7 @@ describe('the phase-1 families', () => {
     expect(pinnedRoute('/thanh-ly-do-gia-dung-cu-tphcm', MARKET)).toEqual({ variant: 'vi', internalPath: '/thanh-ly-do-gia-dung-cu-tphcm' })
   })
 
-  it('⛔ a listing: its `/vi…` renders, but the path alone never offers it — not hasViTwin, no link, no picker, no folder (listing-langs.ts decides per row)', () => {
+  it('⛔ a listing: its `/vi…` renders, but the path alone never offers it — not hasViTwin, no link, no folder; the pick of a reader goes there (listing-langs.ts decides per row)', () => {
     expect(pinnedRoute('/vi/listings/cmx1', MARKET)).toEqual({ variant: 'vi', internalPath: '/listings/cmx1' })
     expect(servesVi('/listings/cmx1', MARKET)).toBe(true)
     expect(hasViTwin('/listings/cmx1', MARKET)).toBe(false)
@@ -362,6 +361,9 @@ describe('the phase-1 families', () => {
     expect(pinnedPair('/ko/listings/cmx1', MARKET)).toBe('/listings/cmx1')
     expect(stripViPrefix('/ko/listings/cmx1', MARKET)).toBe('/listings/cmx1')
     expect(localizedHref('/listings/cmx1', 'ko', MARKET)).toBe('/listings/cmx1')
+    expect(pathInLanguage('/listings/cmx1', 'vi', MARKET)).toBe('/vi/listings/cmx1')
+    expect(pathInLanguage('/vi/listings/cmx1', 'ko', MARKET)).toBe('/ko/listings/cmx1')
+    for (const from of ['/listings/cmx1', '/vi/listings/cmx1', '/ko/listings/cmx1', '/en/listings/cmx1']) expect(pickerHref(from, 'ko', MARKET), from).toBe('/listings/cmx1') // crawlable
     for (const p of ['/ko/listings/cmx1/edit', '/vi/listings', '/vi/listings/cmx1/edit', '/vi/listings/CMX']) expect(pinnedRoute(p, MARKET), p).toBeNull()
   })
 

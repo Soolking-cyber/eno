@@ -31,7 +31,8 @@ import { useServerInsertedHTML } from 'next/dist/shared/lib/server-inserted-html
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { readUiDictSlot, type UiDict } from '@/lib/i18n/ui-dict-slot'
 import { LANG_COOKIE, variantOfLanguage } from '@/lib/lang-variant'
-import { hasViTwin, liveFolderOf, pathInLanguage, pilotOnHost, pinnedPair, pinnedVariant, viTwinPath } from '@/lib/lang-pinned'
+import { liveFolderOf, pilotOnHost, pinnedPair, pinnedVariant } from '@/lib/lang-pinned'
+import { pageInLanguage } from '@/lib/page-in-language'
 import { endJourney, followJourney, journeyAt, journeyLanguage } from '@/lib/lang-journey'
 import { SIGNED_IN_ACCOUNT_EVENT, signedInAccount } from '@/lib/signed-in-account'
 
@@ -629,9 +630,10 @@ function LanguageProviderInner({
      * folder copy goes to that copy, so the address names the language as a `/vi` twin's does (D2). The query rides along.
      * ⚠️ ONLY WHERE THE HOST HAS THE PILOT (a shop's host has no folders: the proxy sends them to the apex).
      */
+    const here = typeof window === 'undefined' ? '' : window.location.pathname
+    // This page's address in the language (page-in-language.ts); `here` where it has none, or the host has no such addresses.
+    const to = typeof window !== 'undefined' && pilotOnHost(window.location.hostname, process.env.NEXT_PUBLIC_APP_URL) ? pageInLanguage(newLang) : here
     if (typeof window !== 'undefined' && pilotOnHost(window.location.hostname, process.env.NEXT_PUBLIC_APP_URL)) {
-      const here = window.location.pathname
-      const to = pathInLanguage(here, newLang)
       if (folderPage || (to !== here && liveFolderOf(newLang))) {
         if (to !== here) { window.location.assign(to + window.location.search); return }
         setLangState(newLang)
@@ -665,7 +667,7 @@ function LanguageProviderInner({
      * there.
      */
     if (typeof window !== 'undefined' && pinnedHere(serverVariant) && pilotOnHost(window.location.hostname, process.env.NEXT_PUBLIC_APP_URL)) {
-      const pair = variantOfLanguage(newLang) !== serverVariant ? pinnedPair(window.location.pathname) : null
+      const pair = variantOfLanguage(newLang) !== serverVariant ? (to !== here ? to : pinnedPair(here)) : null
       if (pair) { window.location.assign(pair + window.location.search); return }
       if (cookieHeld) { window.location.reload(); return }
       if (variantOfLanguage(newLang) === serverVariant) setLangState(newLang)
@@ -673,7 +675,7 @@ function LanguageProviderInner({
     }
     /**
      * ⛔ A VIETNAMESE CHOICE ON A PLAIN PAGE THAT HAS A `/vi` TWIN GOES TO THE TWIN (owner's D2, 2026-11-19 — the
-     * phase-1 families in lang-pinned.ts: categories, category×district, help, schools). The plain URL negotiates,
+     * phase-1 families in lang-pinned.ts: categories, category×district, help, schools; listings since 2026-12-28). The plain URL negotiates,
      * so a reload would also come back Vietnamese, but at an address that does not say so; the twin's address
      * names the language, and what the reader shares from there stays Vietnamese. The choice is already stored
      * (storage and cookie, above), so the plain links they follow next negotiate to Vietnamese too. The way back —
@@ -681,9 +683,8 @@ function LanguageProviderInner({
      * path). The query rides along, as to a guide's pair. ⚠️ ONLY WHERE THE HOST HAS THE PILOT (`pilotOnHost`): on a
      * shop's host a `/vi…` 308s to the apex and out of the shop, so there the choice takes the path below.
      */
-    if (typeof window !== 'undefined' && variantOfLanguage(newLang) === 'vi' && hasViTwin(window.location.pathname)
-      && pilotOnHost(window.location.hostname, process.env.NEXT_PUBLIC_APP_URL)) {
-      window.location.assign(viTwinPath(window.location.pathname) + window.location.search)
+    if (variantOfLanguage(newLang) === 'vi' && to !== here) {
+      window.location.assign(to + window.location.search)
       return
     }
     // State first, so the choice shows immediately; the reload then replaces server-rendered text

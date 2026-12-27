@@ -19,6 +19,8 @@ vi.mock('@/lib/lang-pinned', async (importOriginal) => {
     pinnedVariant: (p: string) => real.pinnedVariant(p, lists()),
     pinnedPair: (p: string) => real.pinnedPair(p, lists()),
     hasViTwin: (p: string) => real.hasViTwin(p, lists()),
+    liveFolderOf: (l: string) => real.liveFolderOf(l, lists()),
+    pathInLanguage: (p: string, l: string) => real.pathInLanguage(p, l, lists()),
   }
 })
 const { LanguageProvider, useLanguage } = await import('@/context/language-context')
@@ -175,13 +177,13 @@ describe('LanguageProvider on the phase-1 /vi families (D2)', () => {
     expect(assign).toHaveBeenLastCalledWith('/vi/schools/awards/2026')
   })
 
-  it('English or a machine-translated language on /vi/c/rentals/binh-thanh → the plain URL', () => {
+  it('English on /vi/c/rentals/binh-thanh → the plain URL; Korean → its folder', () => {
     at('/vi/c/rentals/binh-thanh', '?x=1')
     render(<LanguageProvider initialLang="vi" initialViDict={{}}><Probe /></LanguageProvider>)
     act(() => setLangRef!('en'))
     expect(assign).toHaveBeenLastCalledWith('/c/rentals/binh-thanh?x=1')
     act(() => setLangRef!('ko'))
-    expect(assign).toHaveBeenLastCalledWith('/c/rentals/binh-thanh?x=1')
+    expect(assign).toHaveBeenLastCalledWith('/ko/c/rentals/binh-thanh?x=1')
     expect(reload).not.toHaveBeenCalled()
   })
 
@@ -231,5 +233,60 @@ describe('LanguageProvider with the lists off (the merged state)', () => {
     render(<LanguageProvider initialLang="en"><Probe /></LanguageProvider>)
     expect(reload).toHaveBeenCalledTimes(1)
     expect(assign).not.toHaveBeenCalled()
+  })
+})
+
+describe('a pick goes to the address of this page in that language (owner, 2026-12-28)', () => {
+  const ORIGIN = 'https://eno.vn'
+  const head = (set: Record<string, string>) => {
+    for (const [hreflang, path] of Object.entries(set)) {
+      const link = document.createElement('link')
+      link.rel = 'alternate'; link.setAttribute('hreflang', hreflang); link.href = ORIGIN + path
+      document.head.append(link)
+    }
+  }
+  afterEach(() => { for (const l of document.head.querySelectorAll('link[rel="alternate"]')) l.remove() })
+  const pick = (from: string, page: Language, to: Language, search = '') => {
+    at(from, search)
+    render(<LanguageProvider initialLang={page} initialViDict={{}}><Probe /></LanguageProvider>)
+    act(() => setLangRef!(to))
+    expect(store.lang).toBe(to)
+    return assign.mock.calls.at(-1)?.[0]
+  }
+
+  it.each([
+    ['/listings/cmx1', 'en', 'vi', '/vi/listings/cmx1'],
+    ['/listings/cmx1', 'en', 'ko', '/ko/listings/cmx1'],
+    ['/listings/cmx1', 'en', 'zh-Hans', '/zh-hans/listings/cmx1'],
+    ['/listings/cmx1', 'vi', 'ko', '/ko/listings/cmx1'],
+    ['/vi/listings/cmx1', 'vi', 'ko', '/ko/listings/cmx1'],
+    ['/vi/listings/cmx1', 'vi', 'en', '/listings/cmx1'],
+    ['/ko/listings/cmx1', 'ko', 'vi', '/vi/listings/cmx1'],
+    ['/ko/listings/cmx1', 'ko', 'en', '/listings/cmx1'],
+    ['/ko/listings/cmx1', 'ko', 'ar', '/ar/listings/cmx1'],
+  ] as const)('a listing: %s (%s) to %s', (from, page, to, want) => {
+    expect(pick(from, page, to, '?a=1')).toBe(`${want}?a=1`)
+  })
+
+  const GUIDE = { vi: '/huong-dan/mau', en: '/guides/colors', ko: '/ko/guides/colors', tl: '/fil/guides/colors', 'x-default': '/guides/colors' }
+  it.each([
+    ['/guides/colors', 'en', 'vi', '/huong-dan/mau'],
+    ['/ko/guides/colors', 'ko', 'vi', '/huong-dan/mau'],
+    ['/huong-dan/mau', 'vi', 'en', '/guides/colors'],
+    ['/huong-dan/mau', 'vi', 'ko', '/ko/guides/colors'],
+    ['/huong-dan/mau', 'vi', 'fil', '/fil/guides/colors'],
+  ] as const)("a guide goes where its head says: %s (%s) to %s", (from, page, to, want) => {
+    head(GUIDE)
+    expect(pick(from, page, to)).toBe(want)
+  })
+
+  it("⛔ a head that does not name this page is the previous page's, and is not followed", () => {
+    head(GUIDE)
+    expect(pick('/listings/cmx1', 'en', 'vi')).toBe('/vi/listings/cmx1')
+  })
+
+  it('a page with no address in the language stays where it is', () => {
+    expect(pick('/sellers/x', 'en', 'vi')).toBeUndefined()
+    expect(reload).toHaveBeenCalledTimes(1)
   })
 })

@@ -109,7 +109,7 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(pathInLanguage('/vi/c/rentals', 'ko', ON)).toBe('/ko/c/rentals')
     expect(pathInLanguage('/c/rentals', 'ko', ON)).toBe('/ko/c/rentals')
     expect(pathInLanguage('/ko', 'en', ON)).toBe('/')
-    expect(pathInLanguage('/listings/abc', 'ko', ON)).toBe('/listings/abc')
+    expect(pathInLanguage('/listings/abc', 'ko', ON)).toBe('/ko/listings/abc') // a reader's pick (2026-12-28); its crawlable link stays plain (below)
     expect(pinnedPair('/ko/c/rentals', ON)).toBe('/c/rentals')
     expect(stripViPrefix('/ko/c/rentals', ON)).toBe('/c/rentals')
   })

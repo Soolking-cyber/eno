@@ -166,7 +166,7 @@ export const VI_TWIN_FAMILIES: readonly RegExp[] = [
 /**
  * ⛔ FAMILIES WHOSE COPIES ARE DECIDED PER ROW (owner 2026-12-27, phase 2: listing pages, "per row, if ever" above; the same day, every
  * language). `/vi/listings/<id>` and `/ko/listings/<id>` render that listing in the language for everyone. THE PATH CANNOT SAY whether the
- * row has words in it, so `hasViTwin` and `hasFolderTwin` stay FALSE here: no link and no picker names one from the path. Only
+ * row has words in it, so `hasViTwin` and `hasFolderTwin` stay FALSE here: no link names one from the path (a reader's pick does: pathInLanguage). Only
  * src/lib/listing-langs.ts, which reads the row, offers one to search (the page's head and the sitemaps). A row without the words still
  * renders there, canonical to its plain URL, so a listing that loses a translation leaves no dead address.
  * ⛔ Exactly one segment: `/listings/<id>/edit` has none.
@@ -580,15 +580,16 @@ export function localizedHref(href: string, variant: string, lists: ViPilot = VI
 /**
  * The public URL of the page at `pathname` (a plain path, a `/vi` twin or a live folder page) in `lang`: the `/vi` twin, the
  * live folder copy, or the plain path (English, and a language without a folder, which the plain URL serves through its
- * cookie). Query and hash are the caller's. Used by the language picker on a folder page (language-context.tsx).
+ * cookie). Query and hash are the caller's. Used by the language picker (page-in-language.ts). A listing is included (VI_ROW_FAMILIES):
+ * every language's address of one renders for a reader; whether search is offered it is the page's own canonical.
  */
 export function pathInLanguage(pathname: string, lang: string, lists: ViPilot = VI_PILOT): string {
   const folder = folderPrefixed(pathname, lists)
   const vi = viPrefixed(pathname)
   const plain = folder ? folder.plain : vi !== null && servesVi(vi, lists) ? vi : pathname
-  if (lang === 'vi') return hasViTwin(plain, lists) ? viTwin(plain) : plain
+  if (lang === 'vi') return servesVi(plain, lists) ? viTwin(plain) : plain
   const target = liveFolderOf(lang, lists)
-  if (target && hasFolderTwin(plain, target, lists)) return folderPath(target, plain)
+  if (target && servesFolder(plain, target, lists)) return folderPath(target, plain)
   return plain
 }
 
@@ -598,10 +599,14 @@ export function pathInLanguage(pathname: string, lang: string, lists: ViPilot = 
  * with a Vietnamese cookie) where the browser sees `/x`, so that segment goes first: `/en` and `/vi` are never a public page of
  * their own (a public `/en/…` 404s; `/vi` alone is the home page's twin, whose plain path is `/`), and a public `/vi` twin strips to
  * the same plain path pathInLanguage would find. A folder page (`/ko/x`) is pathInLanguage's own. Same answer on both sides.
+ * ⛔ A LISTING LINKS ITS PLAIN PAGE FOR EVERY LANGUAGE: crawlers follow these, and the path cannot say which languages it has words in
+ * (VI_ROW_FAMILIES); its hreflang and the sitemap name those. The reader's tap is setLang, which goes to the language's address.
  */
 export function pickerHref(pathname: string, lang: string, lists: ViPilot = VI_PILOT): string {
   const variant = /^\/(?:en|vi)(?=\/|$)/.exec(pathname)
-  return pathInLanguage(variant ? pathname.slice(variant[0].length) || '/' : pathname, lang, lists)
+  const page = variant ? pathname.slice(variant[0].length) || '/' : pathname
+  const plain = pathInLanguage(page, 'en', lists)
+  return matches(plain, lists.rowFamilies) ? plain : pathInLanguage(page, lang, lists)
 }
 
 /**
