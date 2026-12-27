@@ -277,6 +277,14 @@ describe('get_listing_details', { timeout: 20_000 }, () => {
     expect(l.images).toEqual(['https://img/1.jpg'])
     expect(l.url).toMatch(/\/listings\/l1$/)
   })
+
+  it('a GoPlus apartment opens on its tenant note, and what the note is read from stays private', async () => {
+    h.detail = { ...ROW, affiliateUrl: null, subcategorySlug: 'apartment-rental', externalId: `goplus:${'a'.repeat(24)}`, seller: { officialPartner: true } }
+    const l = (await call('get_listing_details', { id: 'l1' })).body.result.structuredContent.listing
+    expect(l.description.startsWith('Vietnamese tenants only. This apartment is not available to foreigners.')).toBe(true)
+    expect(l).not.toHaveProperty('externalId')
+    expect(l).not.toHaveProperty('seller')
+  })
 })
 
 describe('get_listing_details — commission listings', { timeout: 20_000 }, () => {

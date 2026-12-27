@@ -96,7 +96,7 @@ import { GoplusRoomLink } from '@/components/marketplace/goplus-room-link'
 import { isEnoRunPartner } from '@/lib/eno-run-partners'
 import { partnerBuyUrl } from '@/lib/partner-buy'
 import { ShopBuyBox } from '@/components/marketplace/shop-buy-button'
-import { goplusRoomPageUrl, goplusTitleNamesAptType, isGoplusTemplateDescription } from '@/lib/goplus-listing'
+import { goplusRoomPageUrl, goplusTenantNoteApplies, goplusTitleNamesAptType, isGoplusTemplateDescription } from '@/lib/goplus-listing'
 import { blvckIntroSentences } from '@/lib/blvck-listing'
 import { factSeparators, headingNamesEmployer, periodRestatedByUnit, roleOnlyHeading } from '@/lib/pdp-repeat-rows'
 import { hostOf, importProvenance } from '@/lib/import-provenance'
@@ -940,6 +940,9 @@ export default async function ListingPage({ params }: Props) {
     : []
   const showDescription = !isJob && descNorm !== '' && descNorm !== normText(listing.title) && descNorm !== normText(listing.titleVi ?? '')
     && !(goplusRoom && isGoplusTemplateDescription({ description: listing.description, title: listing.title, ...(lang === 'vi' ? { descriptionVi: listing.descriptionVi ?? '', titleVi: listing.titleVi } : {}) }))
+  // "Vietnamese tenants only" on every GoPlus apartment (owner, 2026-12-27): it opens the Description section, which stands for it
+  // alone where the room's own text is the template hidden above.
+  const tenantNote = goplusTenantNoteApplies(rawListing)
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   const canonicalUrl = `${hostUrl}/listings/${listing.id}`
 
@@ -2409,8 +2412,8 @@ export default async function ListingPage({ params }: Props) {
             {/* A linked job below md: its Details are tags under the head, so this holds only the repeat Apply (painted after the
                 counsel panel, where its DOM is: `max-md:order-10`) or nothing (`max-md:hidden`). */}
             {/* On the rental sheet, hidden whole below md when the only thing in it is the Details a phone does not draw. */}
-            {(showDescription || showDetails || amenities.length > 0) && (
-            <div className={cn('order-8 flex flex-col gap-8', goodsSheet && GOODS_SECTION, (order8PhoneEmpty || (detailsPhoneHidden && !showDescription && amenities.length === 0 && !(repeatCta && affiliateUrl))) && 'max-md:hidden', isJob && (repeatCta ? 'max-md:order-10' : 'max-md:hidden'))}>
+            {(showDescription || tenantNote || showDetails || amenities.length > 0) && (
+            <div className={cn('order-8 flex flex-col gap-8', goodsSheet && GOODS_SECTION, (order8PhoneEmpty || (detailsPhoneHidden && !showDescription && !tenantNote && amenities.length === 0 && !(repeatCta && affiliateUrl))) && 'max-md:hidden', isJob && (repeatCta ? 'max-md:order-10' : 'max-md:hidden'))}>
               {/* Section headers on this page share ONE treatment, PDP_SECTION_TITLE (section-title.ts; owner, 2026-12-19, q41.1):
                   17px below md, under the page's title, and the shelves' 24px from md — with more space above (section gap) than
                   below. The shelves under <main> ('More like this') keep SECTION_TITLE, the page's section role. */}
@@ -2431,11 +2434,17 @@ export default async function ListingPage({ params }: Props) {
                   headings (GOODS_SECTION / GOODS_SECTION_TITLE); the seller band keeps its one hairline. */}
               {/* On the rental sheet Details comes first in this wrapper (`detailsSection`): it leads the DOM and the phone's paint. */}
               {rentalSheet && detailsSection}
-              {showDescription && (
+              {(showDescription || tenantNote) && (
               <div className={cn('space-y-2', goodsSheet ? GOODS_DESC_SECTION : sectionLine(rentalSheet), rentalSheet && `${SHEET_HEAD_GAP} md:-order-1`)}>
                 <h2 className={PDP_SECTION_TITLE}><Tr text="Description" /></h2>
                 {/* max-w-prose caps the reading measure at ~65ch — the col-7 body otherwise runs wide. The sheet reads it 16/24. */}
-                <ListingDescription text={listing.description} vi={listing.descriptionVi} i18n={i18n[listing.description]} fresh={fresh} dropLead={blvckIntros} goods={goodsSheet} className={`max-w-prose space-y-3 text-base leading-relaxed text-body ${rentalSheet ? 'max-md:leading-6 ' : ''}${repeatedFacts}`} />
+                {tenantNote && (
+                  <p className="flex max-w-prose items-start gap-2 text-sm font-medium text-foreground">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden />
+                    <span>{tr('Vietnamese tenants only. This apartment is not available to foreigners.', 'Chỉ dành cho khách thuê Việt Nam. Căn hộ này không cho người nước ngoài thuê.')}</span>
+                  </p>
+                )}
+                {showDescription && <ListingDescription text={listing.description} vi={listing.descriptionVi} i18n={i18n[listing.description]} fresh={fresh} dropLead={blvckIntros} goods={goodsSheet} className={`max-w-prose space-y-3 text-base leading-relaxed text-body ${rentalSheet ? 'max-md:leading-6 ' : ''}${repeatedFacts}`} />}
               </div>
               )}
 

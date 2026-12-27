@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import {
   GOPLUS_AMENITY_VALUES, GOPLUS_MAX_AGE_DAYS, goplusAge, GOPLUS_EMAIL, amenityOptions, goplusPublishGate, GOPLUS_EXPIRY_GUARD_FLOOR, GOPLUS_MIN_PHOTOS, GOPLUS_PRICE_UNIT, GOPLUS_VIDEO_MAX_BYTES,
@@ -9,6 +11,7 @@ import {
   stageGoplusRoom, type GoplusProject, type GoplusRoom, goplusElectricityGuess, GOPLUS_ELECTRICITY_TYPICAL,
   GOPLUS_ELECTRICITY_GUESS_MAX_OFF, GOPLUS_COMMERCIAL_SUBCAT, goplusRoomPageUrl,
   GOPLUS_FORMER_PROVINCES, GOPLUS_HCMC_CODE, goplusCity, goplusProvince, isGoplusTemplateDescription, goplusTitleNamesAptType,
+  GOPLUS_TENANT_NOTE_EN, GOPLUS_TENANT_NOTE_VI, goplusTenantNoteApplies, withGoplusTenantNote,
 } from './goplus-listing'
 import { VN_PROVINCES } from './vn-areas'
 import { matchesProvinceRow } from './province-match'
@@ -982,5 +985,27 @@ describe('goplusTitleNamesAptType', () => {
     expect(goplusTitleNamesAptType('duplex', 'Studio · Nha Be Commune, Nha Be District')).toBe(false)
     expect(goplusTitleNamesAptType('studio', null)).toBe(false)
     expect(goplusTitleNamesAptType(undefined, 'Studio · Nha Be Commune, Nha Be District')).toBe(false)
+  })
+})
+
+describe('the tenant note on every GoPlus apartment (owner, 2026-12-27)', () => {
+  const room = { externalId: `goplus:${'a'.repeat(24)}`, subcategorySlug: 'apartment-rental', seller: { officialPartner: true } }
+  it('applies to a GoPlus apartment only: not a shopfront, another partner or a copied id', () => {
+    expect(goplusTenantNoteApplies(room)).toBe(true)
+    expect(goplusTenantNoteApplies({ ...room, subcategorySlug: 'office-rental' })).toBe(false)
+    expect(goplusTenantNoteApplies({ ...room, externalId: 'premier:1' })).toBe(false)
+    expect(goplusTenantNoteApplies({ ...room, externalId: null })).toBe(false)
+    expect(goplusTenantNoteApplies({ ...room, seller: { officialPartner: false } })).toBe(false)
+  })
+  it('opens the text, in its language, and leaves every other listing as written', () => {
+    expect(withGoplusTenantNote(room, 'Studio.', 'en')).toBe(`${GOPLUS_TENANT_NOTE_EN}\n\nStudio.`)
+    expect(withGoplusTenantNote(room, 'Studio.', 'vi')).toBe(`${GOPLUS_TENANT_NOTE_VI}\n\nStudio.`)
+    expect(withGoplusTenantNote(room, '', 'en')).toBe(GOPLUS_TENANT_NOTE_EN)
+    expect(withGoplusTenantNote({ ...room, externalId: null }, 'Studio.', 'en')).toBe('Studio.')
+  })
+  it('the page prints the same words, also when the room\'s template description is hidden', () => {
+    const page = readFileSync(join(process.cwd(), 'src/app/[lang]/listings/[id]/(pdp)/page.tsx'), 'utf8')
+    expect(page).toContain(['', GOPLUS_TENANT_NOTE_EN, ', ', GOPLUS_TENANT_NOTE_VI, ''].join("'"))
+    expect(page).toContain('{(showDescription || tenantNote) && (')
   })
 })

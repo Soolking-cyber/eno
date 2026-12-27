@@ -842,6 +842,25 @@ export function isGoplusTemplateDescription(row: { description: string; title: s
   return vi.length === 2 && vi[1] === GOPLUS_OUTRO_VI && !!row.titleVi && goplusSentenceOfTitle(vi[0], row.titleVi, 'vi')
 }
 
+/** The tenant note on every GoPlus apartment (owner, 2026-12-27), as the page prints it: its <Tr> pair is pinned to these by test. */
+export const GOPLUS_TENANT_NOTE_EN = 'Vietnamese tenants only. This apartment is not available to foreigners.'
+export const GOPLUS_TENANT_NOTE_VI = 'Chỉ dành cho khách thuê Việt Nam. Căn hộ này không cho người nước ngoài thuê.'
+
+/** Does this row carry the tenant note? A GoPlus apartment of the official partner's shop; its shopfronts (office-rental) do not. */
+export function goplusTenantNoteApplies(row: { externalId: string | null; subcategorySlug: string | null; seller: { officialPartner: boolean } }): boolean {
+  return row.seller?.officialPartner === true && row.subcategorySlug === GOPLUS_SUBCAT && goplusRoomPageUrl(row.externalId) !== null
+}
+
+/**
+ * The note put before a description, for readers that show the text itself: the apps (GET /api/listings/[id]) and AI agents (MCP).
+ * Said when read, never stored: the import is off and the rooms are being phased out, so no row is rewritten.
+ */
+export function withGoplusTenantNote(row: Parameters<typeof goplusTenantNoteApplies>[0], text: string, lang: 'en' | 'vi'): string {
+  if (!goplusTenantNoteApplies(row)) return text
+  const note = lang === 'vi' ? GOPLUS_TENANT_NOTE_VI : GOPLUS_TENANT_NOTE_EN
+  return text ? `${note}\n\n${text}` : note
+}
+
 /**
  * One staged room (and its building) → the row as it would be stored, or the single reason it is not published.
  * `now` clamps the source date and judges `availableDate` (published only while it is still ahead).

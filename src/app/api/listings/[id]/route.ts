@@ -14,6 +14,7 @@ import { LISTING_CHANGED_COPY } from '@/lib/licence-check-copy'
 import { isJobTextBlockCode } from '@/lib/publish-guard'
 import { JOB_TEXT_REFUSAL } from '@/lib/job-listing'
 import { isListingGuardCode, LISTING_GUARD_REFUSAL } from '@/lib/listing-guard-copy'
+import { withGoplusTenantNote } from '@/lib/goplus-listing'
 import { serializeListing } from '@/lib/serialize'
 import { nativeFormClient } from '@/lib/apply-by'
 import { getPriceBand } from '@/lib/price-stat'
@@ -111,7 +112,11 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   // A native build that renders `basis` can take it; until then it is withheld, not relabelled.
   // ⛔ `apiReviewsPayload`: a review of a seller-confirmed rental / lesson / service goes out with `verified: false` — the
   // native PDP prints "Verified buyer" for `verified` and cannot read `basis` (spec v3 A1; src/lib/service-deal.ts).
-  const res = NextResponse.json({ listing: serializeListing(listing), priceBand: priceBand?.basis === 'model' ? priceBand : null, reviews: apiReviewsPayload(reviews), sameSellerListings: moreFromSeller })
+  // A GoPlus apartment opens on its tenant note (owner, 2026-12-27): the app prints this text, as the page prints the note.
+  const shown = serializeListing(listing)
+  shown.description = withGoplusTenantNote(listing, shown.description, 'en')
+  if (shown.descriptionVi) shown.descriptionVi = withGoplusTenantNote(listing, shown.descriptionVi, 'vi')
+  const res = NextResponse.json({ listing: shown, priceBand: priceBand?.basis === 'model' ? priceBand : null, reviews: apiReviewsPayload(reviews), sameSellerListings: moreFromSeller })
   res.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120')
   return res
 }

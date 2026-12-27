@@ -5122,6 +5122,7 @@ export const UI_STRINGS: string[] = [
   "Vietnamese law requires sellers to verify their identity before publishing. It takes about two minutes.",
   "Vietnamese law requires sellers to verify their identity before publishing. Sign in or create an account, then verify — it takes about two minutes.",
   "Vietnamese price converter",
+  "Vietnamese tenants only. This apartment is not available to foreigners.",
   "Vietnamobile",
   "Vietnam’s classifieds for expats and locals: apartments and rooms to rent, jobs, teachers and everyday services, cars and motorbikes, furniture, electronics and second-hand goods. Browsing and posting are free, and listings and chat are translated into your language.",
   "Vietnam’s classifieds for expats and locals: apartments and rooms to rent, jobs, teachers and everyday services, cars and motorbikes, furniture, electronics and second-hand goods. Listings and chat are translated into your language.",

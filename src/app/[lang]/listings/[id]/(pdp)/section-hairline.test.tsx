@@ -178,7 +178,7 @@ describe('batch 79: one hairline over each listing-page section, below md only',
     // (A linked job below md: the slot-8 column holds only a repeat Apply, painted after the counsel panel — `max-md:order-10` —
     // or nothing; the panel is the safety block. Owner-approved 2026-11-14, cook r06 jobs.)
     // (On the rental sheet the wrapper is hidden whole below md when all it holds is the Details a phone does not draw, build 7.)
-    expect(PAGE).toContain("<div className={cn('order-8 flex flex-col gap-8', goodsSheet && GOODS_SECTION, (order8PhoneEmpty || (detailsPhoneHidden && !showDescription && amenities.length === 0 && !(repeatCta && affiliateUrl))) && 'max-md:hidden', isJob && (repeatCta ? 'max-md:order-10' : 'max-md:hidden'))}>")
+    expect(PAGE).toContain("<div className={cn('order-8 flex flex-col gap-8', goodsSheet && GOODS_SECTION, (order8PhoneEmpty || (detailsPhoneHidden && !showDescription && !tenantNote && amenities.length === 0 && !(repeatCta && affiliateUrl))) && 'max-md:hidden', isJob && (repeatCta ? 'max-md:order-10' : 'max-md:hidden'))}>")
     expect(PAGE).toContain(`<div data-safety-block="" className={cn('order-9 md:order-7', goodsSheet && (sellerInfoShown ? COUNSEL_WELL_JOINED : COUNSEL_WELL_ALONE), isJob && JOB_COUNSEL)}>`)
   })
 

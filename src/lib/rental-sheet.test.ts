@@ -142,7 +142,7 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
 
   it('slot 8: on the sheet Details comes first, Description and Amenities go back before it from md (`md:-order-1`)', () => {
     // (The wrapper's linked-job arm, `isJob && …`, is pinned in (pdp)/job-phone-order.contract.test.ts.)
-    const open = "<div className={cn('order-8 flex flex-col gap-8', goodsSheet && GOODS_SECTION, (order8PhoneEmpty || (detailsPhoneHidden && !showDescription && amenities.length === 0 && !(repeatCta && affiliateUrl))) && 'max-md:hidden', isJob && (repeatCta ? 'max-md:order-10' : 'max-md:hidden'))}>"
+    const open = "<div className={cn('order-8 flex flex-col gap-8', goodsSheet && GOODS_SECTION, (order8PhoneEmpty || (detailsPhoneHidden && !showDescription && !tenantNote && amenities.length === 0 && !(repeatCta && affiliateUrl))) && 'max-md:hidden', isJob && (repeatCta ? 'max-md:order-10' : 'max-md:hidden'))}>"
     expect(PAGE).toContain(open)
     const wrap = PAGE.slice(PAGE.indexOf(open), PAGE.indexOf('{/* 8a — A GoPlus room'))
     const first = wrap.indexOf('{rentalSheet && detailsSection}')
