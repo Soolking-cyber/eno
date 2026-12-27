@@ -1,0 +1,919 @@
+{
+  "slug": "xiaomi-cu",
+  "title": "Giá Xiaomi cũ tại Việt Nam theo từng đời (tháng 12 năm 2026)",
+  "description": "Giá Xiaomi cũ 13, 14, 15, 17, Redmi Note và Pad tại Việt Nam ngày 26 tháng 12 năm 2026, kèm cách kiểm tra bản Trung Quốc hay Global, khóa tài khoản và pin.",
+  "h1": "Giá Xiaomi cũ tại Việt Nam theo từng đời máy và những điều cần kiểm tra trước khi trả tiền",
+  "eyebrow": "Điện thoại cũ",
+  "intro": "Xiaomi cũ tại Việt Nam có giá khoảng một nửa máy mới: ngày 26 tháng 12 năm 2026, Thế Giới Di Động niêm yết Xiaomi 13, 14, 15 và 17 cũ thấp hơn giá mới từ 44% đến 58%. Cùng một mẫu, nơi khác có thể rẻ hơn nhiều, và một lý do là có những máy được sản xuất cho thị trường Trung Quốc. Hãy xác định bạn đang xem phiên bản nào trước, rồi kiểm tra tài khoản Xiaomi, bootloader, pin và màn hình.",
+  "keyPoints": [
+    "Xiaomi 15 cũ thường được rao {{vnd:7920000-9680000}} trên [Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-sdmd15) và có giá từ {{vnd:11790000}} tại [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi), đều xem ngày 26 tháng 12 năm 2026.",
+    "Hãy xem giá máy mới trước khi mua máy cũ. [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi) niêm yết Xiaomi 17T Pro mới, chính hãng, bảo hành 18 tháng ở mức {{vnd:16790000}} vào ngày 26 tháng 12 năm 2026.",
+    "Điện thoại Xiaomi tại Việt Nam được bảo hành 18 tháng tính từ ngày người đầu tiên mua máy, riêng pin chỉ 6 tháng, theo [Xiaomi Việt Nam](https://www.mi.com/vn/support/warranty/?v=miphone), xem vào tháng 12 năm 2026.",
+    "Máy đang bật Tìm thiết bị sẽ bị khóa sau khi khôi phục cài đặt gốc và chỉ mở được bằng mật khẩu của tài khoản đã liên kết, theo [Xiaomi](https://trust.mi.com/docs/miui-security-white-paper-global/2/5). Hãy yêu cầu người bán đăng xuất ngay trước mặt bạn.",
+    "Xiaomi 13 hết nhận bản cập nhật bảo mật vào tháng 3 năm 2028, còn Xiaomi 15 vào tháng 3 năm 2031, theo [Trendblog](https://trendblog.net/xiaomi-redmi-poco-realme-tecno-security-update-end-dates/), tính đến ngày 8 tháng 12 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "used-xiaomi-13-14-15-17-prices",
+      "title": "Xiaomi 13, 14, 15 hoặc 17 cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xiaomi 13 trên Chợ Tốt vào khoảng {{vnd:4500000-5500000}}, còn Xiaomi 17 Ultra tại chuỗi cửa hàng có thể lên đến {{vnd:25580000}}. Mọi mức giá dưới đây được xem ngày 26 tháng 12 năm 2026. Đây là giá rao bán, không phải giá giao dịch thực tế."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao bán các mẫu Xiaomi cao cấp cũ, xem ngày 26 tháng 12 năm 2026. Nguồn: [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi), [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi) và [Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-sdmd15). Dấu gạch: không có giá đáng tin cậy.",
+          "headers": [
+            "Mẫu máy",
+            "Thế Giới Di Động, từ",
+            "HungMobile, như mới",
+            "Chợ Tốt, khoảng giá thường gặp"
+          ],
+          "rows": [
+            [
+              "Xiaomi 13",
+              "{{vnd:9440000}}",
+              "–",
+              "{{vnd:4500000-5500000}}"
+            ],
+            [
+              "Xiaomi 13 Pro",
+              "–",
+              "–",
+              "{{vnd:4950000-6050000}}"
+            ],
+            [
+              "Xiaomi 13 Ultra",
+              "–",
+              "{{vnd:8790000}}",
+              "–"
+            ],
+            [
+              "Xiaomi 14",
+              "{{vnd:10500000}}",
+              "–",
+              "{{vnd:6030000-7370000}}"
+            ],
+            [
+              "Xiaomi 14 Pro",
+              "–",
+              "–",
+              "{{vnd:6660000-8140000}}"
+            ],
+            [
+              "Xiaomi 14 Ultra",
+              "–",
+              "–",
+              "{{vnd:9000000-11000000}}"
+            ],
+            [
+              "Xiaomi 15",
+              "{{vnd:11790000}}",
+              "{{vnd:8390000}}",
+              "{{vnd:7920000-9680000}}"
+            ],
+            [
+              "Xiaomi 15 Pro",
+              "–",
+              "{{vnd:9990000}}",
+              "{{vnd:8810000-10770000}}"
+            ],
+            [
+              "Xiaomi 15 Ultra",
+              "–",
+              "–",
+              "{{vnd:11960000-14620000}}"
+            ],
+            [
+              "Xiaomi 17",
+              "{{vnd:15000000}}",
+              "{{vnd:12890000}}",
+              "–"
+            ],
+            [
+              "Xiaomi 17 Pro",
+              "–",
+              "{{vnd:14990000}}",
+              "–"
+            ],
+            [
+              "Xiaomi 17 Pro Max",
+              "–",
+              "{{vnd:17990000}}",
+              "{{vnd:15750000-19250000}}"
+            ],
+            [
+              "Xiaomi 17 Ultra",
+              "{{vnd:25580000}}",
+              "{{vnd:19590000}}",
+              "–"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chợ Tốt có trang riêng cho từng mẫu, trong đó khoảng giá còn được chia theo dung lượng: [13 Pro](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-13-pro-sdmd15ml2431), [14](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-14-sdmd15ml2547), [14 Pro](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-14-pro-sdmd15ml2548), [14 Ultra](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-14-ultra-sdmd15ml2580), [15 Pro](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-15-pro-sdmd15ml2713) và [17 Pro Max](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-17-pro-max-sdmd15ml4842). Dung lượng ảnh hưởng đến giá: khoảng giá 17 Pro Max ở trên là của bản 512GB, còn bản 256GB là {{vnd:10790000-13190000}}."
+        },
+        {
+          "type": "p",
+          "text": "Có trang bán hàng ghi một giá trong khung sản phẩm nhưng lại ghi giá khác ở phần nội dung bên dưới. [Giá 13 Ultra](https://hungmobile.vn/dien-thoai/xiaomi-14-ultra-5g-gia-re-cu.html) của HungMobile lấy từ trang 14 Ultra, nơi chính chiếc 14 Ultra đang hết hàng và có hai mức giá khác nhau. Hãy hỏi giá của đúng chiếc máy đó trước khi đến cửa hàng."
+        },
+        {
+          "type": "h3",
+          "text": "Các bản T giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Xiaomi 15T cũ có giá từ {{vnd:6980000}} tại Thế Giới Di Động vào ngày 26 tháng 12 năm 2026, nên dòng T là cách ít tốn kém hơn để có một chiếc Xiaomi đời gần đây. Cùng ngày, mẫu 13T Pro cũ hơn thường được rao {{vnd:5540000-6770000}} trên [Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-13t-pro-sdmd15ml4353)."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao bán Xiaomi dòng T cũ, xem ngày 26 tháng 12 năm 2026. Nguồn: [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi) và [ClickBuy](https://clickbuy.com.vn/xiaomi-cu).",
+          "headers": [
+            "Mẫu máy",
+            "Thế Giới Di Động, từ",
+            "ClickBuy, 512GB"
+          ],
+          "rows": [
+            [
+              "Xiaomi 14T",
+              "–",
+              "{{vnd:7990000}}"
+            ],
+            [
+              "Xiaomi 14T Pro",
+              "–",
+              "{{vnd:9290000}}"
+            ],
+            [
+              "Xiaomi 15T",
+              "{{vnd:6980000}}",
+              "{{vnd:7490000}}"
+            ],
+            [
+              "Xiaomi 15T Pro",
+              "–",
+              "{{vnd:11490000}}"
+            ],
+            [
+              "Xiaomi 17T",
+              "{{vnd:10590000}}",
+              "{{vnd:12490000}}"
+            ],
+            [
+              "Xiaomi 17T Pro",
+              "{{vnd:13550000}}",
+              "{{vnd:14990000}}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-asking-prices-on-eno",
+      "title": "Xiaomi cũ trên eno.vn được rao giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 26 tháng 12 năm 2026, Xiaomi 15 trên eno.vn được rao {{vnd:12990000-16240000}} và Redmi Note 17 được rao {{vnd:4090000-5590000}}. Chúng tôi đã đọc các tin đăng Xiaomi trên trang trong ngày đó và nhóm theo mẫu máy, dung lượng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao bán Xiaomi và Redmi trên eno.vn, xem ngày 26 tháng 12 năm 2026. Cột cuối là số tin đăng làm cơ sở cho mỗi khoảng giá.",
+          "headers": [
+            "Mẫu máy và bộ nhớ",
+            "Giá rao bán",
+            "Số tin đã đọc"
+          ],
+          "rows": [
+            [
+              "Xiaomi 14T, 12GB/512GB",
+              "{{vnd:9990000}}",
+              "1"
+            ],
+            [
+              "Xiaomi 14T Pro, 12GB/512GB",
+              "{{vnd:12140000-13140000}}",
+              "4"
+            ],
+            [
+              "Xiaomi 14 Ultra, 16GB/512GB",
+              "{{vnd:17890000}}",
+              "1"
+            ],
+            [
+              "Xiaomi 15, 12GB/256GB",
+              "{{vnd:12990000-16240000}}",
+              "12"
+            ],
+            [
+              "Xiaomi 15T Pro, 12GB/256GB",
+              "{{vnd:10490000-11490000}}",
+              "2"
+            ],
+            [
+              "Xiaomi 15T Pro, 12GB/512GB",
+              "{{vnd:14990000-15940000}}",
+              "5"
+            ],
+            [
+              "Xiaomi 17T, 12GB/512GB",
+              "{{vnd:14990000-15090000}}",
+              "2"
+            ],
+            [
+              "Xiaomi 17T Pro, 12GB/512GB",
+              "{{vnd:17490000-18990000}}",
+              "3"
+            ],
+            [
+              "Xiaomi 17 Pro Max, 12GB/512GB, trầy xước và cấn móp",
+              "{{vnd:15990000}}",
+              "1"
+            ],
+            [
+              "Redmi Note 14, 8GB/128GB",
+              "{{vnd:4290000-4890000}}",
+              "9"
+            ],
+            [
+              "Redmi Note 14 5G, 8GB/256GB",
+              "{{vnd:3790000-5205000}}",
+              "5"
+            ],
+            [
+              "Redmi Note 14 Pro+ 5G, 8GB/256GB",
+              "{{vnd:6555000-7290000}}",
+              "7"
+            ],
+            [
+              "Redmi Note 15 5G, 6GB/128GB",
+              "{{vnd:4990000-5690000}}",
+              "21"
+            ],
+            [
+              "Redmi Note 15 Pro, 256GB",
+              "{{vnd:6200000-8190000}}",
+              "43"
+            ],
+            [
+              "Redmi Note 15 Pro 5G, 12GB/256GB",
+              "{{vnd:7490000-8990000}}",
+              "8"
+            ],
+            [
+              "Redmi Note 17, 4GB/128GB",
+              "{{vnd:4090000-5590000}}",
+              "101"
+            ],
+            [
+              "Redmi Note 17 5G, 6GB/128GB",
+              "{{vnd:5790000-6790000}}",
+              "13"
+            ],
+            [
+              "Redmi Note 17 Pro 5G, 6GB/256GB",
+              "{{vnd:8090000-8490000}}",
+              "7"
+            ],
+            [
+              "Redmi Note 17 Pro Max 5G, 8GB/512GB",
+              "{{vnd:12390000-13490000}}",
+              "7"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hôm đó chúng tôi không thấy Xiaomi 13, Xiaomi 14 bản thường, Xiaomi 15 Ultra hay Xiaomi 17 bản thường trên trang, nên với các mẫu này hãy dùng bảng đầu tiên."
+        },
+        {
+          "type": "h3",
+          "text": "Tất cả những máy này đều là máy cũ?"
+        },
+        {
+          "type": "p",
+          "text": "Không rõ ràng. Nhiều tiêu đề không ghi tình trạng máy, nên hãy hỏi máy đã qua sử dụng, đã mở hộp hay còn nguyên seal trước khi so sánh giá. Mức giá thấp nhất của Xiaomi 15, {{vnd:12990000}}, là của một máy được mô tả là trầy xước."
+        },
+        {
+          "type": "p",
+          "text": "Tiêu đề ghi **Đã kích hoạt** hoặc **Đã bắt đầu bảo hành** nghĩa là thời hạn bảo hành đang được tính. Hãy hỏi ngày hết hạn và xác nhận máy vẫn còn hàng."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Nhãn Quảng cáo nghĩa là gì",
+          "text": "Tin có nhãn Quảng cáo đến từ các cửa hàng và đối tác liên kết. eno.vn có thể nhận hoa hồng từ những tin này; người mua không phải trả khoản đó và giá bán không thay đổi."
+        }
+      ]
+    },
+    {
+      "id": "used-redmi-note-prices",
+      "title": "Redmi Note đời cũ đã qua sử dụng giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Redmi Note đời cũ, từ 11 đến 13 Pro, thường được rao {{vnd:1350000-4180000}} trên Chợ Tốt vào ngày 26 tháng 12 năm 2026. Ở tầm giá này, thời điểm ngừng cập nhật bảo mật quan trọng không kém tình trạng máy."
+        },
+        {
+          "type": "table",
+          "caption": "Redmi Note đời cũ: giá rao xem ngày 26 tháng 12 năm 2026; hạn cập nhật bảo mật theo [Trendblog](https://trendblog.net/xiaomi-redmi-poco-realme-tecno-security-update-end-dates/), 8 tháng 12 năm 2026.",
+          "headers": [
+            "Mẫu máy",
+            "Giá máy cũ",
+            "Nơi bán",
+            "Hết cập nhật bảo mật"
+          ],
+          "rows": [
+            [
+              "Redmi Note 11",
+              "{{vnd:1350000-1650000}}",
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-sdmd15)",
+              "Đã hết từ tháng 1 năm 2025"
+            ],
+            [
+              "Redmi Note 12",
+              "{{vnd:1530000-1870000}}",
+              "Chợ Tốt",
+              "Tháng 3 năm 2027"
+            ],
+            [
+              "Redmi Note 12 Pro, 256GB",
+              "{{vnd:2990000}}",
+              "[ClickBuy](https://clickbuy.com.vn/xiaomi-cu)",
+              "Đã hết từ tháng 4 năm 2026"
+            ],
+            [
+              "Redmi Note 13",
+              "{{vnd:2250000-2750000}}",
+              "Chợ Tốt",
+              "Tháng 1 năm 2028"
+            ],
+            [
+              "Redmi Note 13 Pro",
+              "{{vnd:3420000-4180000}}",
+              "Chợ Tốt",
+              "Tháng 1 năm 2028"
+            ],
+            [
+              "Redmi Note 14 Pro",
+              "Từ {{vnd:3960000}}",
+              "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi)",
+              "Tháng 1 năm 2029"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các bản 5G và Pro+ có thời hạn riêng, nên hãy tra đúng tên máy. Nếu ngân sách của bạn ở tầm này, bài hướng dẫn về [điện thoại giá rẻ tại Việt Nam](/guides/cheap-phones-in-vietnam) có các máy mới với giá tương đương."
+        }
+      ]
+    },
+    {
+      "id": "used-xiaomi-pad-prices",
+      "title": "Xiaomi Pad hoặc Redmi Pad cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xiaomi Pad 7 cũ bản 8GB/128GB, tình trạng tốt, có giá {{vnd:6390000}} tại [CellphoneS](https://cellphones.com.vn/hang-cu/may-tinh-bang/xiaomi.html), xem ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao máy tính bảng Xiaomi cũ, xem ngày 26 tháng 12 năm 2026. Nguồn: CellphoneS và tin trên eno.vn. Một số máy ở CellphoneS đang chờ hàng.",
+          "headers": [
+            "Máy tính bảng",
+            "Giá",
+            "Nơi bán và tình trạng"
+          ],
+          "rows": [
+            [
+              "Xiaomi Pad 6, 6GB/128GB",
+              "{{vnd:4490000}}",
+              "CellphoneS, trầy xước"
+            ],
+            [
+              "Xiaomi Pad 7, 8GB/128GB",
+              "{{vnd:6390000}}",
+              "CellphoneS, tốt"
+            ],
+            [
+              "Xiaomi Pad 7, 8GB/256GB",
+              "{{vnd:7290000}}",
+              "CellphoneS, đã kích hoạt"
+            ],
+            [
+              "Xiaomi Pad 7 Pro, 8GB/256GB",
+              "{{vnd:7890000-8490000}}",
+              "CellphoneS, từ trầy xước đến tốt"
+            ],
+            [
+              "Xiaomi Pad 8, 8GB/128GB",
+              "{{vnd:7890000-8690000}}",
+              "CellphoneS, từ tốt đến đã kích hoạt"
+            ],
+            [
+              "Xiaomi Pad 8 Pro, 8GB/128GB",
+              "{{vnd:9690000}}",
+              "CellphoneS, trầy xước"
+            ],
+            [
+              "Xiaomi Pad 8 Pro, 8GB/128GB",
+              "{{vnd:13690000}}",
+              "eno.vn, tiêu đề không ghi tình trạng"
+            ],
+            [
+              "Xiaomi Pad Mini, 8GB/256GB",
+              "{{vnd:8290000}}",
+              "eno.vn, trầy xước và cấn móp"
+            ],
+            [
+              "Redmi Pad 2, 4GB/128GB",
+              "{{vnd:3390000}}",
+              "CellphoneS, tốt"
+            ],
+            [
+              "Redmi Pad 2, 4GB/256GB",
+              "{{vnd:4890000-5790000}}",
+              "eno.vn, tiêu đề không ghi tình trạng"
+            ],
+            [
+              "Redmi Pad 2 9.7, 4GB/64GB",
+              "{{vnd:3890000-4590000}}",
+              "eno.vn, bản Wi-Fi và bản 4G"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra máy là bản Wi-Fi hay bản 4G, vì tên gọi gần như giống nhau. Cũng nên xem đời máy: Pad 6 đã hết cập nhật bảo mật vào tháng 7 năm 2026, còn Pad 7 và Pad 7 Pro được cập nhật đến tháng 3 năm 2028, theo [Trendblog](https://trendblog.net/xiaomi-redmi-poco-realme-tecno-security-update-end-dates/), tính đến ngày 8 tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "global-or-china-version",
+      "title": "Bản Global hay bản Trung Quốc: khác gì khi dùng tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phiên bản ảnh hưởng đến giá, bảo hành, ngôn ngữ và việc ứng dụng Google, ứng dụng ngân hàng có chạy được hay không. ROM là phần mềm hệ thống của điện thoại. Máy dành cho thị trường Trung Quốc (hàng nội địa) có thể còn ROM Trung Quốc gốc hoặc đã được cài ROM Global về sau."
+        },
+        {
+          "type": "p",
+          "text": "Đây là một lý do khiến giá thấp. [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi-14-xiaomi-14-pro) khuyên chọn hàng nội địa Trung Quốc với dòng Xiaomi 14 và bán 14, 14 Ultra kèm ROM Global. Cửa hàng này cho biết máy chính hãng Việt Nam cao hơn {{vnd:5000000-10000000}}, nhưng nội dung đó viết từ lúc 14 Ultra ra mắt, nên chỉ xem mức chênh này là tham khảo."
+        },
+        {
+          "type": "table",
+          "caption": "Ý nghĩa của phiên bản với người mua tại Việt Nam. Nguồn: Xiaomi, Google và HungMobile, xem ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Vấn đề",
+            "Máy chính hãng Việt Nam",
+            "Máy nội địa Trung Quốc"
+          ],
+          "rows": [
+            [
+              "Bảo hành",
+              "[18 tháng từ Xiaomi](https://www.mi.com/vn/support/warranty/?v=miphone), tính từ lần mua đầu tiên và chỉ có giá trị tại Việt Nam",
+              "Hỏi cửa hàng điều kiện bảo hành riêng bằng văn bản; đừng trông vào Xiaomi Việt Nam"
+            ],
+            [
+              "Ứng dụng Google",
+              "Thường chạy được nếu máy có chứng nhận",
+              "Tùy mẫu máy và phần mềm, nên hãy thử trực tiếp"
+            ],
+            [
+              "Cập nhật",
+              "Nhận qua phần cài đặt của máy",
+              "Máy không có chứng nhận [có thể không nhận được bản cập nhật hệ thống và ứng dụng](https://support.google.com/android/answer/7165974?hl=en)"
+            ],
+            [
+              "Ứng dụng ngân hàng",
+              "Thường chạy được nếu máy có chứng nhận",
+              "[Có thể hoạt động không bình thường](https://www.mi.com/global/support/faq/details/KA-652562/) nếu không có chứng nhận"
+            ],
+            [
+              "Tiếng Việt",
+              "Có",
+              "Không phải lúc nào cũng có: HungMobile cho biết [15 Pro](https://hungmobile.vn/dien-thoai/xiaomi-15-pro-5g-cu.html) của họ giữ ROM Trung Quốc và dùng tiếng Anh"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Làm sao biết máy là phiên bản nào?"
+        },
+        {
+          "type": "p",
+          "text": "Mở Cài đặt, vào Giới thiệu điện thoại và xem số model. Mã kết thúc bằng G là máy Global, kết thúc bằng C là máy Trung Quốc, theo [Dr.Fone](https://drfone.wondershare.com/android-xiaomi/how-to-identify-if-xiaomi-phone-is-global-version.html). Sau đó xem phiên bản hệ thống trên cùng màn hình. Máy có mã C mà hiện hệ thống Global là máy đã bị thay phần mềm."
+        },
+        {
+          "type": "p",
+          "text": "Chính Xiaomi khuyên [mua phiên bản dành cho nước sở tại](https://www.mi.com/global/support/faq/details/KA-523727/). Hãng cảnh báo rằng việc sử dụng sai cách, chẳng hạn tự flash ROM, có thể làm mất bảo hành hoặc khiến máy không dùng được nữa."
+        }
+      ]
+    },
+    {
+      "id": "how-long-updates-last",
+      "title": "Xiaomi cũ còn được cập nhật bảo mật bao lâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xiaomi 13 còn hơn 1 năm cập nhật bảo mật một chút, còn Xiaomi 17 còn hơn 5 năm một chút. Các ngày dưới đây lấy từ [Trendblog](https://trendblog.net/xiaomi-redmi-poco-realme-tecno-security-update-end-dates/), tính đến ngày 8 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Ngày hết cập nhật bảo mật theo mẫu máy. Nguồn: Trendblog, 8 tháng 12 năm 2026.",
+          "headers": [
+            "Dòng máy",
+            "Bản thường",
+            "Ultra",
+            "Bản T"
+          ],
+          "rows": [
+            [
+              "Xiaomi 13",
+              "8 tháng 3 năm 2028 (cả 13 Pro)",
+              "12 tháng 6 năm 2028",
+              "4 tháng 10 năm 2028"
+            ],
+            [
+              "Xiaomi 14",
+              "25 tháng 2 năm 2029",
+              "15 tháng 3 năm 2029",
+              "26 tháng 9 năm 2029"
+            ],
+            [
+              "Xiaomi 15",
+              "1 tháng 3 năm 2031",
+              "1 tháng 3 năm 2031",
+              "24 tháng 9 năm 2031"
+            ],
+            [
+              "Xiaomi 17",
+              "28 tháng 2 năm 2032",
+              "28 tháng 2 năm 2032",
+              "28 tháng 5 năm 2032"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Từ đời 14 lên đời 15, bạn được thêm 2 năm. Chúng tôi chưa có ngày được xác nhận cho 14 Pro, 15 Pro, 17 Pro hay 17 Pro Max, nên đừng mặc định là giống nhau. Các ngày này áp dụng cho bản vá bảo mật, không phải phiên bản Android mới."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check",
+      "title": "Cần kiểm tra gì trên máy Xiaomi cũ trước khi trả tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra khóa tài khoản trước tiên, vì nó có thể khiến bạn cầm về một chiếc máy không mở được. Làm tất cả các bước này khi gặp trực tiếp, máy cầm trên tay và dùng SIM của chính bạn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gỡ tài khoản Xiaomi",
+              "text": "Yêu cầu người bán tắt Tìm thiết bị và đăng xuất tài khoản Xiaomi (tài khoản Mi). Sau đó để họ khôi phục cài đặt gốc, còn bạn tự thiết lập máy từ đầu đến cuối. Nếu máy đòi mật khẩu của người khác, đừng mua. Xiaomi yêu cầu [bằng chứng mua hàng](https://trust.mi.com/docs/miui-security-white-paper-global/2/5) rồi mới hỗ trợ."
+            },
+            {
+              "title": "Kiểm tra bootloader",
+              "text": "Khởi động lại máy và quan sát màn hình đầu tiên: máy đã mở khóa sẽ hiện chữ unlocked. Bạn cũng có thể xem trong [Tùy chọn nhà phát triển, mục trạng thái mở khóa thiết bị](https://www.mi.com/global/support/faq/details/KA-07238/). Xiaomi cho biết việc mở khóa làm mất bảo hành chính hãng."
+            },
+            {
+              "title": "Kiểm tra chứng nhận của Google",
+              "text": "Mở Play Store, chạm vào biểu tượng hồ sơ, chọn Cài đặt rồi chọn [Giới thiệu](https://support.google.com/android/answer/7165974?hl=en). Mục này phải ghi thiết bị đã được chứng nhận. Bootloader đã mở khóa hoặc phần mềm bị chỉnh sửa có thể khiến máy không đạt bước kiểm tra này."
+            },
+            {
+              "title": "Thử pin",
+              "text": "Tìm chỉ số sức khỏe pin trong phần cài đặt pin; không phải mẫu máy hay phiên bản nào cũng có. Phát video ở độ sáng tối đa trong 15 phút và để ý xem pin có tụt đột ngột hoặc máy có nóng lên không."
+            },
+            {
+              "title": "Thử màn hình",
+              "text": "Mở một ảnh trắng trơn rồi một ảnh đen ở độ sáng tối đa. Tìm vết sọc, bóng hình bị lưu và vùng màu không đều. Kéo một biểu tượng khắp màn hình để phát hiện điểm liệt cảm ứng."
+            },
+            {
+              "title": "Đối chiếu giấy tờ và gọi thử",
+              "text": "Bấm *#06# rồi so IMEI, tức số nhận dạng của máy, với hộp và hóa đơn. Sau đó gọi cho ai đó bằng SIM của bạn và mở ứng dụng ngân hàng."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Sửa chữa có thể làm mất bảo hành",
+          "text": "Xiaomi Việt Nam không bảo hành hư hỏng do rơi, vào nước, linh kiện không chính hãng và sửa chữa không được ủy quyền, theo [trang bảo hành](https://www.mi.com/vn/support/warranty/?v=miphone) của hãng. Hãy hỏi màn hình hoặc pin đã từng thay chưa và ai thay."
+        },
+        {
+          "type": "p",
+          "text": "Nếu máy chính hãng bị lỗi, hãy đến trung tâm bảo hành Xiaomi trước. Nếu bạn còn đang phân vân giữa các hãng, [HAGA Smartech](/hagasmartech), đối tác chính thức của eno.vn, sửa chữa iPhone, máy Samsung và MacBook."
+        }
+      ]
+    },
+    {
+      "id": "used-or-new",
+      "title": "Nên mua Xiaomi cũ hay mới?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mua cũ nếu bạn muốn một mẫu cao cấp mà không muốn trả đủ giá mới, và mua mới nếu cần trọn thời hạn bảo hành chính hãng. Tại một chuỗi cửa hàng, mức tiết kiệm là 44% đến 58% với các mẫu chính vào ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Giá máy cũ và mới do [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi) hiển thị, xem ngày 26 tháng 12 năm 2026.",
+          "headers": [
+            "Mẫu máy",
+            "Máy cũ, từ",
+            "Giá mới hiển thị",
+            "Tiết kiệm"
+          ],
+          "rows": [
+            [
+              "Xiaomi 13",
+              "{{vnd:9440000}}",
+              "{{vnd:22580000}}",
+              "58%"
+            ],
+            [
+              "Xiaomi 14, 12GB/256GB",
+              "{{vnd:10500000}}",
+              "{{vnd:24050000}}",
+              "56%"
+            ],
+            [
+              "Xiaomi 15, 12GB/256GB",
+              "{{vnd:11790000}}",
+              "{{vnd:24540000}}",
+              "52%"
+            ],
+            [
+              "Xiaomi 17, 12GB/256GB",
+              "{{vnd:15000000}}",
+              "{{vnd:26990000}}",
+              "44%"
+            ],
+            [
+              "Xiaomi 17T Pro, 12GB",
+              "{{vnd:13550000}}",
+              "{{vnd:23990000}}",
+              "44%"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Mức tiết kiệm quảng cáo có thật không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ đúng khi không nơi nào bán máy mới rẻ hơn. [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi) niêm yết 17T Pro mới, chính hãng ở mức {{vnd:16790000}} và 17T mới, chính hãng ở mức {{vnd:12990000}} vào ngày 26 tháng 12 năm 2026; riêng 17T Pro thấp hơn hẳn giá mới trong bảng. Máy cũ rao cao hơn mức đó thì không đáng mua."
+        },
+        {
+          "type": "p",
+          "text": "Mức tiết kiệm 52% của Xiaomi 15 cũng không đứng vững. Ngày 26 tháng 12 năm 2026, HungMobile niêm yết [Xiaomi 15 mới, đủ hộp](https://hungmobile.vn/dien-thoai/xiaomi-15-cu-gia-re.html), cài sẵn tiếng Việt, ở mức {{vnd:11590000}}, thấp hơn mức {{vnd:11790000}} mà Thế Giới Di Động rao cho máy cũ. Chiếc máy mới rẻ hơn này không được ghi là hàng bảo hành chính hãng, nên đừng trông vào bảo hành của Xiaomi Việt Nam. Hãy hỏi HungMobile về dung lượng và điều kiện bảo hành bằng văn bản."
+        },
+        {
+          "type": "p",
+          "text": "Cũng cửa hàng này rao {{vnd:16790000}} cho [Xiaomi 17 nguyên seal](https://hungmobile.vn/dien-thoai/xiaomi-17-xiaomi-17-pro-xiaomi-17-pro-max). Hãy hỏi đó là máy chính hãng hay máy nội địa Trung Quốc trước khi so với máy cũ."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Mua Xiaomi cũ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chọn chuỗi cửa hàng nếu cần chính sách đổi trả, cửa hàng xách tay nếu tìm các mẫu như 15 Pro, và trang rao vặt nếu muốn giao dịch với người bán cá nhân. Xiaomi 15 cho thấy cùng một mẫu được định giá ra sao ở từng nơi."
+        },
+        {
+          "type": "table",
+          "caption": "Bốn nơi để tìm, kèm giá Xiaomi 15 ở mỗi nơi, xem ngày 26 tháng 12 năm 2026. Dòng eno.vn là trang của chính chúng tôi.",
+          "headers": [
+            "Nơi mua",
+            "Xiaomi 15",
+            "Phù hợp với",
+            "Bảo hành và đổi trả",
+            "Điểm hạn chế"
+          ],
+          "rows": [
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi)",
+              "Từ {{vnd:11790000}}",
+              "Người mua muốn có chính sách của chuỗi cửa hàng",
+              "Bảo hành còn lại của hãng hoặc bảo hành cửa hàng; trả máy trong tháng đầu với phí 10%",
+              "Không có 14 Pro, 15 Pro hay 17 Pro trong các mẫu chúng tôi đã xem"
+            ],
+            [
+              "[HungMobile](https://hungmobile.vn/dien-thoai/xiaomi-15-cu-gia-re.html)",
+              "{{vnd:8390000}}",
+              "Các mẫu nhập khẩu",
+              "Cửa hàng bảo hành 15 tháng cho phần cứng cơ bản; đổi máy trong 15 ngày nếu lỗi do nhà sản xuất",
+              "Không có hộp hay phụ kiện; giá trên trang không thống nhất"
+            ],
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-sdmd15)",
+              "{{vnd:7920000-9680000}}",
+              "Gặp trực tiếp người bán cá nhân",
+              "Tùy người bán",
+              "Tình trạng và phiên bản không đồng nhất, nên bạn phải tự kiểm tra mọi thứ"
+            ],
+            [
+              "[eno.vn](/c/electronics) (trang của chúng tôi)",
+              "{{vnd:12990000-16240000}}",
+              "Đọc tin đăng và trò chuyện bằng tiếng Anh",
+              "Do cửa hàng hoặc người bán quy định",
+              "Nhiều tiêu đề không ghi tình trạng máy; với tin liên kết, bạn mua trên trang của cửa hàng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bài hướng dẫn [nơi mua đồ điện tử cũ tại Việt Nam](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin) so sánh thêm nhiều cửa hàng. Trước khi chuyển tiền cọc cho người bán cá nhân, hãy đọc [cách kiểm tra người bán](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá Xiaomi 13T bản thường đã qua sử dụng: chúng tôi không tìm được mức giá hiện tại có thể xác nhận. Hãy hỏi giá hai cửa hàng cho cùng một mức dung lượng.",
+            "Chi phí thay pin và màn hình theo từng mẫu. Hãy hỏi trung tâm bảo hành Xiaomi.",
+            "Điện thoại POCO và các máy Redmi K, Turbo chỉ bán tại Trung Quốc; những máy này cũng cần kiểm tra phiên bản như trên.",
+            "iPhone cũ: xem [giá iPhone cũ theo từng mẫu](/huong-dan/iphone-cu)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Nên mua Xiaomi 14 cũ hay Xiaomi 15 cũ?",
+      "a": "Xiaomi 15 đáng mua hơn nếu bạn định dùng máy trên hai năm. Máy được cập nhật bảo mật đến ngày 1 tháng 3 năm 2031, so với ngày 25 tháng 2 năm 2029 của Xiaomi 14, theo Trendblog, tính đến ngày 8 tháng 12 năm 2026. Hãy chọn Xiaomi 14 nếu bạn dự tính đổi máy trước năm 2029 và coi trọng khoản chênh lệch giá hơn."
+    },
+    {
+      "q": "Tôi có thể tự cài ROM Global cho máy Xiaomi Trung Quốc không?",
+      "a": "Việc này có rủi ro, và Xiaomi khuyên nên mua phiên bản dành cho nước sở tại. Xiaomi cho biết mở khóa bootloader làm mất bảo hành chính hãng và có thể xóa dữ liệu của bạn. Máy đã thay phần mềm cũng có thể không đạt bước kiểm tra chứng nhận của Google, khiến ứng dụng ngân hàng và thanh toán ngừng hoạt động."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Warranty policy for Mi phones in Vietnam",
+      "publisher": "Xiaomi Vietnam",
+      "url": "https://www.mi.com/vn/support/warranty/?v=miphone"
+    },
+    {
+      "title": "MIUI Security White Paper: Device Control",
+      "publisher": "Xiaomi Trust Center",
+      "url": "https://trust.mi.com/docs/miui-security-white-paper-global/2/5"
+    },
+    {
+      "title": "Boot Loader Lock Use Introduction FAQ",
+      "publisher": "Xiaomi",
+      "url": "https://www.mi.com/global/support/faq/details/KA-07238/"
+    },
+    {
+      "title": "Support FAQ on Play Protect certification",
+      "publisher": "Xiaomi",
+      "url": "https://www.mi.com/global/support/faq/details/KA-652562/"
+    },
+    {
+      "title": "Support FAQ on flashing and modifying the system",
+      "publisher": "Xiaomi",
+      "url": "https://www.mi.com/global/support/faq/details/KA-523727/"
+    },
+    {
+      "title": "Check & fix Play Protect certification status",
+      "publisher": "Google",
+      "url": "https://support.google.com/android/answer/7165974?hl=en"
+    },
+    {
+      "title": "Used Xiaomi phones",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi"
+    },
+    {
+      "title": "Used Xiaomi tablets",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/may-tinh-bang/xiaomi.html"
+    },
+    {
+      "title": "Used Xiaomi phones",
+      "publisher": "ClickBuy",
+      "url": "https://clickbuy.com.vn/xiaomi-cu"
+    },
+    {
+      "title": "Used Xiaomi phones: price ranges by model",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-sdmd15"
+    },
+    {
+      "title": "Used Xiaomi 13 Pro",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-13-pro-sdmd15ml2431"
+    },
+    {
+      "title": "Used Xiaomi 13T Pro",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-13t-pro-sdmd15ml4353"
+    },
+    {
+      "title": "Used Xiaomi 14",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-14-sdmd15ml2547"
+    },
+    {
+      "title": "Used Xiaomi 14 Pro",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-14-pro-sdmd15ml2548"
+    },
+    {
+      "title": "Used Xiaomi 14 Ultra",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-14-ultra-sdmd15ml2580"
+    },
+    {
+      "title": "Used Xiaomi 15 Pro",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-15-pro-sdmd15ml2713"
+    },
+    {
+      "title": "Used Xiaomi 17 Pro Max",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-xiaomi-17-pro-max-sdmd15ml4842"
+    },
+    {
+      "title": "Xiaomi phones, used and new",
+      "publisher": "HungMobile",
+      "url": "https://hungmobile.vn/dien-thoai/xiaomi"
+    },
+    {
+      "title": "Xiaomi 14 series",
+      "publisher": "HungMobile",
+      "url": "https://hungmobile.vn/dien-thoai/xiaomi-14-xiaomi-14-pro"
+    },
+    {
+      "title": "Used Xiaomi 14 Ultra, with prices for other used models",
+      "publisher": "HungMobile",
+      "url": "https://hungmobile.vn/dien-thoai/xiaomi-14-ultra-5g-gia-re-cu.html"
+    },
+    {
+      "title": "Used Xiaomi 15",
+      "publisher": "HungMobile",
+      "url": "https://hungmobile.vn/dien-thoai/xiaomi-15-cu-gia-re.html"
+    },
+    {
+      "title": "Used Xiaomi 15 Pro",
+      "publisher": "HungMobile",
+      "url": "https://hungmobile.vn/dien-thoai/xiaomi-15-pro-5g-cu.html"
+    },
+    {
+      "title": "Xiaomi 17 series",
+      "publisher": "HungMobile",
+      "url": "https://hungmobile.vn/dien-thoai/xiaomi-17-xiaomi-17-pro-xiaomi-17-pro-max"
+    },
+    {
+      "title": "When Do Security Updates End? Xiaomi, Redmi and POCO dates by model",
+      "publisher": "Trendblog",
+      "url": "https://trendblog.net/xiaomi-redmi-poco-realme-tecno-security-update-end-dates/"
+    },
+    {
+      "title": "How to identify if a Xiaomi phone is the global version",
+      "publisher": "Wondershare Dr.Fone",
+      "url": "https://drfone.wondershare.com/android-xiaomi/how-to-identify-if-xiaomi-phone-is-global-version.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "5375797e00691d72567fe5509e2d40aaf65c4dca654f501d1604d7d9e79559e0",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa ba chiếc điện thoại đứng cạnh các thẻ giá để trống, những chồng tiền xu và một chiếc kính lúp.",
+      "caption": "So sánh giá Xiaomi cũ và kiểm tra máy tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "375ca01ad1256d62754886aa3743742b61e810d43f42f4f9969b6647cf68222b",
+        "w": 1448,
+        "h": 1086,
+        "after": "global-or-china-version",
+        "alt": "Hình minh họa hai chiếc điện thoại cạnh quả địa cầu và chiếc hộp, ở giữa là biểu tượng ăng-ten, bánh răng và tấm khiên.",
+        "caption": "Xác định bản Global hay bản Trung Quốc trước khi so sánh giá."
+      },
+      {
+        "id": "c1bb50b5ae13a07e2fc6055dd5bc3e143bbdf5c6b9087cac5992a41781700354",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check",
+        "alt": "Hình minh họa điện thoại và kính lúp, xung quanh là các biểu tượng tài khoản, ổ khóa, pin và màn hình.",
+        "caption": "Kiểm tra tài khoản Xiaomi, bootloader, pin và màn hình trước khi trả tiền."
+      }
+    ]
+  }
+}

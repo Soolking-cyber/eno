@@ -1,0 +1,506 @@
+{
+  "slug": "esim-du-lich-viet-nam-hay-sim-noi-dia",
+  "title": "eSIM du lịch Việt Nam tốt nhất: eSIM hay SIM nội địa?",
+  "description": "eSIM du lịch hay SIM nội địa ở Việt Nam: giá tháng 12/2026 của Nomad, Airalo, Holafly so với Viettel, MobiFone, kèm nhà mạng, giới hạn data và xác thực.",
+  "h1": "eSIM Việt Nam hay SIM nội địa: loại nào hợp với chuyến đi của bạn?",
+  "eyebrow": "Điện thoại và data",
+  "intro": "eSIM tốt nhất cho chuyến đi Việt Nam ngắn ngày là một gói data du lịch nhỏ (3 GB dùng 30 ngày giá US$6, theo Nomad, tháng 12/2026); nếu ở từ một tháng trở lên, thuê bao nội địa tốt hơn. Thuê bao nội địa cho nhiều data hơn hẳn và có số Việt Nam, nhưng bạn phải đăng ký bằng hộ chiếu và xác thực khuôn mặt. Viettel và MobiFone cũng bán thuê bao nội địa dạng eSIM, nên bạn không cần thẻ nhựa mới có giá nội địa.",
+  "keyPoints": [
+    "**Đi ngắn ngày, dùng ít:** eSIM du lịch là lựa chọn đơn giản hơn. [Nomad](https://www.nomadesim.com/vietnam-esim) niêm yết gói 3 GB dùng 30 ngày giá US$6 vào ngày 25 tháng 12 năm 2026.",
+    "**Ở một tháng hoặc dùng nhiều:** thuê bao nội địa là lựa chọn tốt hơn. [Hướng dẫn của Viettel](https://shop.viettel.vn/tin-tuc/chi-tiet/viettel-esim-for-vietnam-daily-5gb-for-30-days-guide/16287392/), đề ngày 20 tháng 11 năm 2025, ghi gói 5 GB mỗi ngày trong 30 ngày giá {{vnd:150000}}, chưa gồm tiền SIM.",
+    "**Điểm trừ của eSIM du lịch:** Airalo, Holafly và Nomad đều ghi mạng sử dụng là VinaPhone hoặc công ty mẹ VNPT, trong khi Viettel có điểm phủ sóng cao nhất.",
+    "**Điểm trừ của thuê bao nội địa:** nếu bạn chuyển SIM sang điện thoại khác, chiều gọi đi và nhắn tin đi sẽ bị tạm dừng trong vòng 2 giờ cho đến khi bạn xác thực lại khuôn mặt, theo [Thông tư 08/2026/TT-BKHCN](https://luatvietnam.vn/dan-su/thong-tu-08-2026-tt-bkhcn-huong-dan-xac-thuc-thong-tin-thue-bao-di-dong-mat-dat-430575-d1.html).",
+    "**Không giới hạn hiếm khi là tốc độ cao cả ngày:** gói không giới hạn 5 ngày của Airalo giảm tốc độ sau khi dùng [3 GB trong ngày](https://www.airalo.com/vietnam-esim/xin-chao-in-5days-unlimited?currency=USD)."
+  ],
+  "sections": [
+    {
+      "id": "which-is-better-in-vietnam",
+      "title": "Ở Việt Nam nên dùng eSIM hay SIM nội địa?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eSIM du lịch tốt hơn nếu bạn muốn có data ngay khi hạ cánh và không cần số Việt Nam. Thuê bao nội địa tốt hơn nếu bạn ở nhiều tuần, dùng nhiều data hoặc cần gọi điện trong nước."
+        },
+        {
+          "type": "p",
+          "text": "eSIM là SIM tích hợp sẵn trong điện thoại, được cài bằng mã QR hoặc ứng dụng thay vì dùng thẻ nhựa. Có hai loại đang bán để dùng ở Việt Nam. **eSIM du lịch** do các bên bán quốc tế như Airalo, Holafly, Nomad hoặc Saily cung cấp. **eSIM nội địa** do nhà mạng Việt Nam như Viettel hoặc MobiFone cung cấp, và hoạt động giống SIM thẻ của nhà mạng đó."
+        },
+        {
+          "type": "table",
+          "caption": "eSIM du lịch và thuê bao nội địa khác nhau ra sao, theo trang của bên bán và nhà mạng được dẫn trong bài",
+          "headers": [
+            "Tiêu chí",
+            "eSIM du lịch",
+            "SIM hoặc eSIM nội địa"
+          ],
+          "rows": [
+            [
+              "Cài đặt",
+              "Cài trước khi bay, kết nối khi đến nơi",
+              "Xác thực hộ chiếu và khuôn mặt với nhà mạng"
+            ],
+            [
+              "Số Việt Nam",
+              "Không có với Holafly hoặc Airalo",
+              "Có, nhưng một số gói không kèm phút gọi"
+            ],
+            [
+              "Data cho một tháng",
+              "Thường từ 3 đến 50 GB, hoặc không giới hạn nhưng có điều kiện",
+              "Khoảng 150 GB với Viettel, 250 GB với MobiFone"
+            ],
+            [
+              "Mạng",
+              "Thường là VinaPhone",
+              "Nhà mạng bạn chọn"
+            ],
+            [
+              "Hợp nhất với",
+              "Chuyến đi ngắn, dùng ít, đến nơi muộn",
+              "Ở dài ngày, dùng nhiều, vùng xa"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Điện thoại không hỗ trợ eSIM thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Khi đó hãy mua SIM thẻ nội địa. Apple cho biết eSIM cần [iPhone XS, XS Max, XR trở lên](https://support.apple.com/en-us/118227), và máy không được khóa mạng. [Hướng dẫn eSIM Việt Nam](/esim-vietnam-guide) nói rõ các điện thoại tương thích và cách cài đặt."
+        }
+      ]
+    },
+    {
+      "id": "best-esim-vietnam-prices",
+      "title": "eSIM nào tốt nhất cho khách du lịch Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với đa số người dùng ít, gói data cố định đáng tiền hơn gói không giới hạn. Trong số các trang bán hàng mở được khi viết bài này, Nomad có dải gói nhỏ rõ ràng nhất."
+        },
+        {
+          "type": "table",
+          "caption": "Giá Nomad, Holafly, Airalo không giới hạn: trang bên bán, 25/12/2026. Airalo data cố định, Saily: trang theo dõi giá, 13/10/2026.",
+          "headers": [
+            "Bên bán",
+            "Data cố định",
+            "Không giới hạn, 7 ngày",
+            "Hợp nhất với",
+            "Điểm thiếu"
+          ],
+          "rows": [
+            [
+              "[Nomad](https://www.nomadesim.com/vietnam-esim)",
+              "3 GB US$6, 10 GB US$13, 20 GB US$19 (30 ngày)",
+              "US$20",
+              "Dùng ít trong vài tuần",
+              "Không thấy niêm yết gói không giới hạn 30 ngày; trang không nói có kèm số điện thoại hay không"
+            ],
+            [
+              "[Airalo](https://www.airalo.com/vietnam-esim?currency=USD)",
+              "5 GB US$11, 20 GB US$29 (30 ngày), theo [trang theo dõi giá](https://www.vietnamtourism.com/en/esim/airalo)",
+              "US$22",
+              "Người đã quen dùng ứng dụng này",
+              "Không có số Việt Nam"
+            ],
+            [
+              "[Holafly](https://esim.holafly.com/esim-vietnam/)",
+              "Không niêm yết",
+              "US$27.50",
+              "Dùng nhiều trên một điện thoại",
+              "Không có số; phát Wi-Fi giới hạn 1 GB cho mỗi ngày đã mua"
+            ],
+            [
+              "[Saily](https://www.vietnamtourism.com/en/esim/saily)",
+              "5 GB US$10.99, 20 GB US$28.99 (30 ngày)",
+              "Chưa xác nhận được",
+              "Gói nhỏ có thời hạn kích hoạt dài (180 ngày)",
+              "Không có số; không nêu mạng sử dụng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trang theo dõi giá này là một website tư nhân tên Vietnam Tourism, có ghi rằng họ có thể nhận hoa hồng từ một số liên kết. Hãy xem lại giá lúc thanh toán, vì các bên bán này thường xuyên đổi gói và giảm giá."
+        },
+        {
+          "type": "h3",
+          "text": "eSIM Việt Nam không giới hạn có thật sự không giới hạn?"
+        },
+        {
+          "type": "p",
+          "text": "Không, nếu xét ở tốc độ cao. Gói 5 ngày của Airalo chạy [tốc độ tối đa đến 3 GB mỗi ngày](https://www.airalo.com/vietnam-esim/xin-chao-in-5days-unlimited?currency=USD), sau đó chậm lại cho đến khi được đặt lại sau chu kỳ 24 giờ. Theo [eSIMDB](https://esimdb.com/vietnam/airalo), tính đến tháng 12 năm 2026, tốc độ sau khi giảm là 1 Mbps."
+        },
+        {
+          "type": "p",
+          "text": "[Holafly](https://esim.holafly.com/esim-vietnam/) cho biết nhà mạng có thể giảm tốc độ trong một số ít trường hợp, mỗi lần không quá một ngày. Nếu bạn định làm việc trên laptop, hạn mức phát Wi-Fi quan trọng hơn: gói 7 ngày có 7 GB để chia sẻ."
+        }
+      ]
+    },
+    {
+      "id": "local-sim-card-prices",
+      "title": "SIM hoặc eSIM nội địa giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gói nội địa 30 ngày với vài GB mỗi ngày có giá {{vnd:150000-240000}} trên trang của chính các nhà mạng. Giá của Viettel chưa gồm tiền SIM, nên hãy hỏi tổng số tiền trước khi trả."
+        },
+        {
+          "type": "table",
+          "caption": "Gói du lịch nội địa. Viettel 30 ngày: nhà mạng, 20/11/2025; 7 và 15 ngày: ViettelData.vn, 23/5/2026. MobiFone: nhà mạng, 18/3/2026.",
+          "headers": [
+            "Gói",
+            "Giá",
+            "Data",
+            "Gọi trong Việt Nam",
+            "Thời hạn"
+          ],
+          "rows": [
+            [
+              "[Viettel 5G60T](https://www.vietteldata.vn/tin-tuc/viettel-esim-vietnam-tourist-plans-guide)",
+              "{{vnd:60000}}",
+              "5 GB mỗi ngày",
+              "Không niêm yết",
+              "7 ngày"
+            ],
+            [
+              "[Viettel 5G80T](https://www.vietteldata.vn/tin-tuc/viettel-esim-vietnam-tourist-plans-guide)",
+              "{{vnd:80000}}",
+              "5 GB mỗi ngày",
+              "Không niêm yết",
+              "15 ngày"
+            ],
+            [
+              "[Viettel 5G150T](https://shop.viettel.vn/tin-tuc/chi-tiet/viettel-esim-for-vietnam-daily-5gb-for-30-days-guide/16287392/)",
+              "{{vnd:150000}}",
+              "5 GB mỗi ngày",
+              "Không niêm yết",
+              "30 ngày"
+            ],
+            [
+              "[Viettel 5G180H](https://shop.viettel.vn/tin-tuc/chi-tiet/viettel-esim-for-vietnam-daily-5gb-for-30-days-guide/16287392/)",
+              "{{vnd:180000}}",
+              "5 GB mỗi ngày",
+              "30 phút gọi Viettel, 15 phút gọi mạng khác",
+              "30 ngày"
+            ],
+            [
+              "[MobiFone HVN7](https://www.mobifone.vn/tin-tuc/chi-tiet/ket-noi-de-dang-thanh-thoi-kham-pha-cung-hi-vietnam-19481)",
+              "{{vnd:120000}}",
+              "50 GB",
+              "70 phút",
+              "7 ngày"
+            ],
+            [
+              "[MobiFone HVN30](https://www.mobifone.vn/tin-tuc/chi-tiet/ket-noi-de-dang-thanh-thoi-kham-pha-cung-hi-vietnam-19481)",
+              "{{vnd:240000}}",
+              "250 GB",
+              "200 phút",
+              "30 ngày"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chênh lệch so với eSIM du lịch rất lớn. Theo giá đô la trên một [trang theo dõi gói cước](https://www.vietnamtourism.com/en/esim/viettel) xem ngày 13 tháng 10 năm 2026, gói 30 ngày của Viettel với 5 GB mỗi ngày, chưa gồm tiền SIM, rẻ hơn một chút so với gói 3 GB hiện nay của Nomad."
+        },
+        {
+          "type": "p",
+          "text": "MobiFone còn có eSIM chào mừng trong ứng dụng Hi Vietnam, gồm 8 GB và 10 phút gọi trong 24 giờ, không tính phí. Các gói dài hơn được thanh toán trong ứng dụng bằng thẻ ngân hàng quốc tế. VinaPhone bán SIM du lịch [từ 7 đến 30 ngày](https://digishop.vnpt.vn/tin-tuc-km/doi-song/mua-sim-cho-nguoi-nuoc-ngoai), nhưng trang tháng 10 năm 2026 của hãng không ghi giá."
+        },
+        {
+          "type": "h3",
+          "text": "Mua SIM ở sân bay hay trong thành phố rẻ hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Trong thành phố thường rẻ hơn. Theo [Vietnam Tourism](https://www.vietnamtourism.com/en/wifi-and-internet-in-vietnam-sim-cards-esims-and-staying-connected), tính đến tháng 8 năm 2026, SIM du lịch 30 ngày có giá {{vnd:250000-300000}} ở sân bay và {{vnd:150000-200000}} tại cửa hàng của nhà mạng trong thành phố."
+        },
+        {
+          "type": "p",
+          "text": "Viettel cho biết có quầy tại sảnh đến quốc tế ở Nội Bài, Tân Sơn Nhất, Đà Nẵng, Cam Ranh và Phú Quốc. Hãy hỏi gói theo mã, chẳng hạn 5G150T, để so giá được báo với bảng ở trên."
+        }
+      ]
+    },
+    {
+      "id": "coverage-outside-cities",
+      "title": "Mạng nào phủ sóng tốt nhất ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Viettel phủ sóng rộng nhất, điều này quan trọng nhất ở vùng núi. Báo cáo tháng 8 năm 2026 của Opensignal chấm điểm phủ sóng 8.4 trên 10 cho Viettel, 5.5 cho VinaPhone và 4.3 cho MobiFone, theo trích dẫn của [The Only Vietnam Guide](https://www.theonlyvietnamguide.com/vietnam-travel-information/vietnam-sim-card-and-esim/)."
+        },
+        {
+          "type": "p",
+          "text": "Đây là lúc việc chọn eSIM trở nên quan trọng. [Airalo](https://www.airalo.com/vietnam-esim?currency=USD) ghi VNPT, công ty mẹ của VinaPhone. [Holafly](https://esim.holafly.com/esim-vietnam/) chỉ ghi VinaPhone. [Nomad](https://www.nomadesim.com/vietnam-esim) nêu tên VinaPhone và cho biết eSIM của họ thường dùng được nhiều hơn một mạng. Vì vậy, ba thương hiệu khác nhau vẫn có thể đưa bạn vào cùng một sóng."
+        },
+        {
+          "type": "p",
+          "text": "VinaPhone không phải là mạng kém. Ookla đã vinh danh đây là mạng 5G tốt nhất Việt Nam và Đông Nam Á, theo [Viet Nam News](https://vietnamnews.vn/economy/1766680/vinaphone-named-southeast-asia-s-best-5g-network-at-mwc-2026.html) đưa tin vào tháng 3 năm 2026. Với chuyến đi quanh các thành phố lớn, nhà mạng không phải là lý do đủ mạnh để loại eSIM du lịch."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Bạn sắp đi Hà Giang hoặc Sa Pa?",
+          "text": "Hãy chọn thuê bao Viettel và tải sẵn bản đồ ngoại tuyến. Một đợt rà soát năm 2026 vẫn ghi nhận 273 thôn, bản chưa có sóng ổn định, theo [VietnamPlus](https://www.vietnamplus.vn/xoa-lom-song-de-nguoi-dan-tiep-can-tien-ich-xa-hoi-so-post1136543.vnp) đưa tin vào tháng 9 năm 2026. Trong 13 tỉnh, thành được đưa vào diện hỗ trợ bằng vệ tinh có Tuyên Quang, nay bao gồm Hà Giang, và Lào Cai, nơi có Sa Pa. Xem cung đường trong [hướng dẫn đi Hà Giang Loop](/huong-dan/kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai)."
+        }
+      ]
+    },
+    {
+      "id": "registering-a-local-sim",
+      "title": "Người nước ngoài cần gì để đăng ký SIM ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần hộ chiếu gốc và bước xác thực khuôn mặt trực tiếp. [Thông tư 08/2026/TT-BKHCN](https://luatvietnam.vn/dan-su/thong-tu-08-2026-tt-bkhcn-huong-dan-xac-thuc-thong-tin-thue-bao-di-dong-mat-dat-430575-d1.html) của Bộ Khoa học và Công nghệ áp dụng từ ngày 15 tháng 4 năm 2026, quy định ảnh khuôn mặt là một trong bốn thông tin nhà mạng phải xác thực."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra điện thoại",
+              "text": "Đảm bảo máy không bị khóa mạng. Nếu dùng eSIM nội địa, kiểm tra thêm máy có hỗ trợ eSIM không."
+            },
+            {
+              "title": "Mang theo hộ chiếu gốc",
+              "text": "[Viettel](https://shop.viettel.vn/tin-tuc/chi-tiet/viettel-esim-for-vietnam-daily-5gb-for-30-days-guide/16287392/) không chấp nhận bản sao kỹ thuật số."
+            },
+            {
+              "title": "Hoàn tất bước xác thực danh tính",
+              "text": "Viettel yêu cầu ảnh chụp trực tiếp hộ chiếu và ảnh selfie chụp tại chỗ. [Ứng dụng của MobiFone](https://www.mobifone.vn/tin-tuc/chi-tiet/ket-noi-de-dang-thanh-thoi-kham-pha-cung-hi-vietnam-19481) yêu cầu ảnh hộ chiếu, xác thực danh tính điện tử và một cuộc gọi video."
+            },
+            {
+              "title": "Ký hợp đồng và cài đặt",
+              "text": "Bạn ký hợp đồng điện tử, rồi cài eSIM hoặc lắp SIM. Hãy thử data và gọi thử một cuộc trước khi rời quầy."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mỗi hộ chiếu được đăng ký tối đa ba số với mỗi nhà mạng, từ số thứ tư cần hợp đồng riêng, theo [VNPT](https://digishop.vnpt.vn/tin-tuc-km/doi-song/mua-sim-cho-nguoi-nuoc-ngoai), tính đến tháng 10 năm 2026. VNPT cũng khuyến cáo không mua SIM đã kích hoạt sẵn bán trên mạng, vì nhà mạng có thể khóa."
+        },
+        {
+          "type": "h3",
+          "text": "Chuyển SIM Việt Nam sang điện thoại khác thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Chiều gọi đi và nhắn tin đi bị tạm dừng trong vòng 2 giờ cho đến khi bạn xác thực lại khuôn mặt. Quy định này áp dụng từ ngày 15 tháng 6 năm 2026. Sau 30 ngày không xác thực, chiều đến cũng bị dừng, và hợp đồng chấm dứt sau đó 5 ngày, theo [Bao Phap Luat](https://doanhnhan.baophapluat.vn/tu-15-6-doi-dien-thoai-phai-xac-thuc-lai-khuon-mat-706df4c3-99690d8c.html)."
+        },
+        {
+          "type": "p",
+          "text": "Vì vậy, hãy đăng ký thuê bao trên chiếc điện thoại bạn sẽ dùng lâu dài. Nếu định [mua điện thoại ở Việt Nam](/huong-dan/mua-dien-thoai-o-dau-uy-tin), hãy mua máy trước."
+        }
+      ]
+    },
+    {
+      "id": "which-to-choose",
+      "title": "Nên chọn loại nào cho chuyến đi của bạn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo thời gian ở, nhu cầu có số điện thoại và nơi bạn sẽ đến. Thương hiệu không quan trọng bằng ba yếu tố đó."
+        },
+        {
+          "type": "table",
+          "caption": "Gợi ý của chúng tôi theo từng kiểu chuyến đi, dựa trên giá và quy định ở trên",
+          "headers": [
+            "Chuyến đi của bạn",
+            "Nên chọn",
+            "Lý do"
+          ],
+          "rows": [
+            [
+              "Tối đa một tuần, ở thành phố, dùng bản đồ và nhắn tin",
+              "eSIM du lịch, 1 đến 3 GB",
+              "Không phải ra quầy, không phải đăng ký thuê bao nội địa"
+            ],
+            [
+              "Hai tuần, xem video hoặc phát Wi-Fi nhiều",
+              "Gói nội địa của Viettel hoặc MobiFone",
+              "Nhiều data hơn, không bị giảm tốc độ sau 3 GB mỗi ngày như Airalo"
+            ],
+            [
+              "Hà Giang, Sa Pa hoặc vùng núi khác",
+              "Thuê bao Viettel",
+              "Điểm phủ sóng cao nhất"
+            ],
+            [
+              "Từ một tháng trở lên, hoặc chuyển đến sống",
+              "Gói nội địa có phút gọi",
+              "Có số Việt Nam và chi phí mỗi GB thấp nhất"
+            ],
+            [
+              "Hạ cánh lúc đêm muộn",
+              "eSIM du lịch gói nhỏ, sau đó mua thuê bao nội địa trong thành phố",
+              "Có data khi đến nơi mà không phải trả giá sân bay"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Phương án cuối hợp với nhiều người ở dài ngày. Các dòng iPhone gần đây có thể [bật hai eSIM cùng lúc](https://support.apple.com/en-us/118227), nên gói du lịch có thể lo những ngày đầu trong khi bạn đăng ký thuê bao nội địa. [Danh sách việc cần làm trong những tuần đầu ở TP. Hồ Chí Minh](/teach-in-vietnam/your-first-weeks-in-ho-chi-minh-city) cho biết bạn cần thu xếp thêm những gì."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Tránh hóa đơn chuyển vùng",
+          "text": "Đặt eSIM du lịch làm đường truyền data và tắt chuyển vùng dữ liệu trên số ở nước bạn. Vẫn bật chuyển vùng cho eSIM du lịch: cả Holafly và Nomad đều nói đây là yêu cầu bắt buộc."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Cài eSIM và xử lý lỗi:** xem [hướng dẫn eSIM Việt Nam](/esim-vietnam-guide).",
+            "**So sánh Simify với Airalo:** trang Việt Nam của Simify không mở được khi chúng tôi kiểm tra, nên chúng tôi không so sánh hai bên. Hãy đối chiếu mạng, giới hạn data mỗi ngày và quy định phát Wi-Fi của họ với bảng ở trên.",
+            "**Một ứng dụng cụ thể có chấp nhận số ở nước bạn hay không:** điều này tùy từng ứng dụng. Hãy hỏi bộ phận hỗ trợ của ứng dụng trước khi đi, hoặc chọn thuê bao nội địa.",
+            "**Gói dùng chung cho Việt Nam và Campuchia:** chúng tôi chỉ so sánh các gói Việt Nam. Gói khu vực có giá và mạng riêng, do từng bên bán niêm yết."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Có nên dùng eSIM khi đi Việt Nam không?",
+      "a": "Có, nếu điện thoại của bạn hỗ trợ eSIM và chuyến đi ngắn ngày. eSIM du lịch có thể cài trước khi bay và cho bạn data ngay khi đến nơi. Loại này kém đáng tiền hơn nếu bạn ở một tháng hoặc dùng nhiều data, vì với cùng số tiền, gói của các nhà mạng Việt Nam có nhiều data hơn hẳn. Viettel và MobiFone cũng bán các gói đó dưới dạng eSIM."
+    },
+    {
+      "q": "eSIM Airalo dùng ở Việt Nam có tốt không?",
+      "a": "Airalo hợp với chuyến đi ngắn quanh các thành phố lớn. Các gói Việt Nam của Airalo dùng mạng VNPT (VinaPhone) và không kèm số điện thoại Việt Nam. Gói không giới hạn 7 ngày có giá US$22 trên trang của Airalo vào ngày 25 tháng 12 năm 2026. Với vùng núi xa, thuê bao Viettel là lựa chọn chắc chắn hơn vì Viettel có điểm phủ sóng cao nhất."
+    },
+    {
+      "q": "Tôi có giữ được số ở nước mình khi dùng eSIM Việt Nam không?",
+      "a": "Có, nếu điện thoại hỗ trợ hai thuê bao. Apple cho biết bạn có thể giữ số ở nước mình hoạt động và chỉ dùng eSIM du lịch cho data, còn iMessage và FaceTime vẫn gắn với số cũ. Nhà mạng ở nước bạn vẫn có thể tính phí chuyển vùng trên số đó, nên hãy xem giá gọi và nhắn tin trước khi đi."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Viettel eSIM for Vietnam: daily 5GB for 30 days guide",
+      "publisher": "Viettel",
+      "url": "https://shop.viettel.vn/tin-tuc/chi-tiet/viettel-esim-for-vietnam-daily-5gb-for-30-days-guide/16287392/"
+    },
+    {
+      "title": "Hi Vietnam app: eSIM plans for visitors",
+      "publisher": "MobiFone",
+      "url": "https://www.mobifone.vn/tin-tuc/chi-tiet/ket-noi-de-dang-thanh-thoi-kham-pha-cung-hi-vietnam-19481"
+    },
+    {
+      "title": "Circular 08/2026/TT-BKHCN on verifying mobile subscriber information",
+      "publisher": "Ministry of Science and Technology, via LuatVietnam",
+      "url": "https://luatvietnam.vn/dan-su/thong-tu-08-2026-tt-bkhcn-huong-dan-xac-thuc-thong-tin-thue-bao-di-dong-mat-dat-430575-d1.html"
+    },
+    {
+      "title": "Buying a SIM for foreigners",
+      "publisher": "VNPT",
+      "url": "https://digishop.vnpt.vn/tin-tuc-km/doi-song/mua-sim-cho-nguoi-nuoc-ngoai"
+    },
+    {
+      "title": "Vietnam eSIM plans",
+      "publisher": "Nomad",
+      "url": "https://www.nomadesim.com/vietnam-esim"
+    },
+    {
+      "title": "Vietnam eSIM plans",
+      "publisher": "Airalo",
+      "url": "https://www.airalo.com/vietnam-esim?currency=USD"
+    },
+    {
+      "title": "Vietnam unlimited eSIM, 5 days",
+      "publisher": "Airalo",
+      "url": "https://www.airalo.com/vietnam-esim/xin-chao-in-5days-unlimited?currency=USD"
+    },
+    {
+      "title": "eSIM Vietnam",
+      "publisher": "Holafly",
+      "url": "https://esim.holafly.com/esim-vietnam/"
+    },
+    {
+      "title": "Use eSIM while travelling abroad with your iPhone",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/118227"
+    },
+    {
+      "title": "Changing phones requires a new face check from 15 June",
+      "publisher": "Bao Phap Luat",
+      "url": "https://doanhnhan.baophapluat.vn/tu-15-6-doi-dien-thoai-phai-xac-thuc-lai-khuon-mat-706df4c3-99690d8c.html"
+    },
+    {
+      "title": "Closing signal gaps in Vietnam's villages",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/xoa-lom-song-de-nguoi-dan-tiep-can-tien-ich-xa-hoi-so-post1136543.vnp"
+    },
+    {
+      "title": "VinaPhone named Southeast Asia's best 5G network at MWC 2026",
+      "publisher": "Viet Nam News",
+      "url": "https://vietnamnews.vn/economy/1766680/vinaphone-named-southeast-asia-s-best-5g-network-at-mwc-2026.html"
+    },
+    {
+      "title": "Viettel eSIM tourist plans guide",
+      "publisher": "ViettelData.vn",
+      "url": "https://www.vietteldata.vn/tin-tuc/viettel-esim-vietnam-tourist-plans-guide"
+    },
+    {
+      "title": "Airalo Vietnam eSIM plans",
+      "publisher": "eSIMDB",
+      "url": "https://esimdb.com/vietnam/airalo"
+    },
+    {
+      "title": "Vietnam tourist SIM card or eSIM in 2026",
+      "publisher": "The Only Vietnam Guide",
+      "url": "https://www.theonlyvietnamguide.com/vietnam-travel-information/vietnam-sim-card-and-esim/"
+    },
+    {
+      "title": "Wi-Fi and internet in Vietnam: SIM cards, eSIMs and staying connected",
+      "publisher": "Vietnam Tourism (private site)",
+      "url": "https://www.vietnamtourism.com/en/wifi-and-internet-in-vietnam-sim-cards-esims-and-staying-connected"
+    },
+    {
+      "title": "Viettel eSIM for Vietnam review 2026",
+      "publisher": "Vietnam Tourism (private site)",
+      "url": "https://www.vietnamtourism.com/en/esim/viettel"
+    },
+    {
+      "title": "Airalo eSIM for Vietnam review 2026",
+      "publisher": "Vietnam Tourism (private site)",
+      "url": "https://www.vietnamtourism.com/en/esim/airalo"
+    },
+    {
+      "title": "Saily eSIM for Vietnam review 2026",
+      "publisher": "Vietnam Tourism (private site)",
+      "url": "https://www.vietnamtourism.com/en/esim/saily"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city",
+    "banking-and-sending-money-home-from-vietnam",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-25",
+  "images": {
+    "hero": {
+      "id": "458c1edc6cf957f27bdbc8d36d800c59e6cdabbcfbd90c36f1aa64c5f55f665c",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại, con chip, thẻ SIM và vali được vẽ cách điệu trên nền tranh minh họa phong cảnh sông núi Việt Nam.",
+      "caption": "Chọn eSIM du lịch hay thuê bao di động trong nước khi ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "83740bd137c1778de8dec9541c82e43aa364fdcf337bd274368e167a18de9065",
+        "w": 1448,
+        "h": 1086,
+        "after": "registering-a-local-sim",
+        "alt": "Hình hộ chiếu trừu tượng và biểu tượng xác thực khuôn mặt nối với một chiếc điện thoại có biểu tượng con chip.",
+        "caption": "Đăng ký thuê bao trong nước cần có hộ chiếu và bước xác thực khuôn mặt."
+      }
+    ]
+  }
+}

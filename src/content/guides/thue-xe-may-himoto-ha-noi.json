@@ -46,7 +46,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Xe xăng có giá từ {{vnd:130000}} đến {{vnd:230000}} mỗi ngày khi thuê 1–4 ngày, và từ {{vnd:60000}} đến {{vnd:160000}} mỗi ngày khi thuê 26–30 ngày. Đời xe ảnh hưởng đến giá không kém gì mẫu xe. Các mức giá này lấy từ tin đăng của HIMOTO trên eno.vn, xem ngày 25 tháng 12 năm 2026, và khớp với [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/) cùng ngày."
+          "text": "Xe máy xăng đăng trên eno.vn có giá từ {{vnd:130000}} đến {{vnd:230000}} một ngày khi thuê 1–4 ngày, và từ {{vnd:60000}} đến {{vnd:160000}} một ngày khi thuê 26–30 ngày. Đời xe ảnh hưởng đến giá không kém gì mẫu xe. Các mức giá này lấy từ tin đăng của HIMOTO trên eno.vn, xem ngày 25 tháng 12 năm 2026, và khớp với [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/) cùng ngày."
         },
         {
           "type": "table",
@@ -156,17 +156,21 @@
           "text": "Bản thể thao đắt hơn {{vnd:20000}} mỗi ngày. Bảng giá của HIMOTO còn cộng thêm {{vnd:10000}} mỗi ngày với xe số và xe tay ga xăng phổ thông từ thứ Sáu đến Chủ nhật và vào ngày lễ. HIMOTO ghi rõ mọi mức giá chỉ để tham khảo, và nhân viên sẽ xác nhận con số chính xác."
         },
         {
+          "type": "p",
+          "text": "Honda SH có giá {{vnd:300000-350000}} một ngày, hoặc khoảng {{vnd:6000000}} một tháng, theo [trang Honda SH của HIMOTO](https://himoto.com.vn/thue-xe-sh-ha-noi/), tính đến tháng 12 năm 2026. Chỉ có tiền cọc là được báo riêng theo từng xe."
+        },
+        {
           "type": "h3",
           "text": "Vì sao thuê năm ngày có thể rẻ hơn bốn ngày?"
         },
         {
           "type": "p",
-          "text": "Mức giá thấp hơn áp dụng cho cả kỳ thuê, không chỉ cho những ngày thêm. Với Wave đời 2017–2022, bốn ngày giá {{vnd:130000}} hết {{vnd:520000}}, còn năm ngày giá {{vnd:100000}} hết {{vnd:500000}}. Tương tự, 25 ngày hết {{vnd:1750000}} còn 26 ngày hết {{vnd:1560000}}. Các phép tính này chưa gồm phụ thu cuối tuần."
+          "text": "Mức giá thấp hơn áp dụng cho toàn bộ thời gian thuê, không chỉ cho những ngày thêm. Với xe Wave đời 2017–2022, bốn ngày với giá {{vnd:130000}} là {{vnd:520000}}, còn năm ngày với giá {{vnd:100000}} là {{vnd:500000}}. Tương tự, 25 ngày là {{vnd:1750000}} còn 26 ngày là {{vnd:1560000}}. Các phép tính này chưa gồm phụ phí cuối tuần."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Đừng đặt thuê dài rồi trả xe sớm",
+          "title": "Đừng đặt dài ngày rồi trả xe sớm",
           "text": "Điều khoản của HIMOTO nêu rằng trả xe sớm có thể khiến bạn mất một phần tiền cọc, theo quy định trong hợp đồng. Nếu ngày thuê có thể thay đổi, hãy hỏi giá thuê và tiền cọc sẽ được tính lại thế nào trước khi ký."
         }
       ]
@@ -177,7 +181,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Tin đăng của HIMOTO trên eno.vn ghi giá VinFast Evo 200 Lite, Evo Grand và Feliz 2025 từ {{vnd:200000}} mỗi ngày khi thuê 1–4 ngày. Website riêng của HIMOTO ghi giá thấp hơn trong cùng ngày, vì vậy hãy hỏi giá nào áp dụng cho chiếc xe bạn thuê."
+          "text": "Tin đăng của HIMOTO trên eno.vn để giá VinFast Evo 200 Lite, Evo Grand và Feliz 2025 từ {{vnd:200000}} một ngày khi thuê 1–4 ngày. Trang web riêng của HIMOTO lại ghi mức thấp hơn trong cùng ngày, vì vậy hãy hỏi giá nào áp dụng cho xe của bạn. Bảng giá của họ tính theo đời xe: {{vnd:170000}} một ngày khi thuê 1–4 ngày với xe đời 2023–2025 và {{vnd:220000}} với xe đời 2026, theo [HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/), tính đến tháng 12 năm 2026."
         },
         {
           "type": "table",
@@ -341,17 +345,21 @@
         },
         {
           "type": "p",
-          "text": "Giấy phép lái xe quốc tế chỉ có giá trị nếu do nước tham gia Công ước Vienna cấp, có hạng phù hợp với loại xe và được mang kèm bằng lái quốc gia còn hiệu lực, theo [Điều 57 Luật 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). Bằng chỉ lái ô tô không dùng được cho xe máy."
+          "text": "Bằng lái cũ vẫn giữ phạm vi rộng hơn. Nếu bằng A1 của bạn được cấp trước ngày 1 tháng 1 năm 2025 và bạn chưa đổi bằng, bạn vẫn được lái xe máy từ 50 cc đến dưới 175 cc, theo Điều 89 Luật Trật tự, an toàn giao thông đường bộ, theo [Luật sư Việt Nam](https://lsvn.vn/co-phai-doi-bang-lai-xe-a1-cu-cap-truoc-01-01-2025-sang-loai-moi-khong-1723591442-a146177.html)."
         },
         {
           "type": "p",
-          "text": "Giấy phép cấp theo công ước 1949, chẳng hạn của Mỹ, Canada và Úc, không dùng được ở Việt Nam, theo [Việt Nam News](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html), tính đến tháng 5 năm 2026. Các cách để có bằng hợp lệ được trình bày đầy đủ trong hướng dẫn về [bằng lái xe máy ở Việt Nam cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+          "text": "Giấy phép lái xe quốc tế chỉ có giá trị nếu do một nước tham gia Công ước Vienna cấp, đúng hạng xe bạn lái và được mang theo cùng bằng lái quốc gia còn hiệu lực, theo [Điều 57 Luật 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). Bằng chỉ dành cho ô tô không dùng được cho xe máy."
+        },
+        {
+          "type": "p",
+          "text": "Giấy phép cấp theo công ước 1949, chẳng hạn của Mỹ, Canada và Úc, không dùng được tại Việt Nam, theo [Việt Nam News](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html), tính đến tháng 5 năm 2026. Các cách để có bằng hợp lệ được trình bày đầy đủ trong bài hướng dẫn của chúng tôi về [bằng lái xe máy tại Việt Nam cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
         },
         {
           "type": "callout",
           "tone": "tip",
           "title": "Hai điều cần hỏi tại cửa hàng",
-          "text": "Hãy hỏi dung tích xi-lanh ghi trên giấy tờ xe, vì xe trên 125 cc cần bằng hạng A. Cũng nên xin xem giấy chứng nhận bảo hiểm trách nhiệm dân sự: lái xe không có bảo hiểm này là phạm luật, và trang chính sách của HIMOTO không nhắc đến bảo hiểm."
+          "text": "Hãy hỏi dung tích xi-lanh ghi trên giấy tờ xe, vì xe trên 125 cc cần bằng hạng A, trừ khi bạn có bằng A1 cũ như nêu trên và xe dưới 175 cc. Hãy yêu cầu xem cả giấy chứng nhận bảo hiểm trách nhiệm dân sự đối với bên thứ ba: lái xe không có bảo hiểm này là trái luật, và trang chính sách của HIMOTO không nhắc đến bảo hiểm."
         }
       ]
     },
@@ -477,7 +485,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "HIMOTO phù hợp nếu bạn đi trong Hà Nội bằng xe Honda nhỏ hoặc xe máy điện. Hãy tìm nơi khác nếu bạn muốn xe phân khối lớn để đi đường dài, hoặc muốn trả xe ở thành phố khác. HIMOTO là đối tác chính thức của eno.vn, nên hãy cân nhắc dòng của công ty này trong bảng như với các công ty còn lại."
+          "text": "HIMOTO phù hợp nếu bạn đi lại trong Hà Nội bằng xe Honda nhỏ hoặc xe máy điện. Hãy tìm nơi khác nếu bạn muốn thuê xe phân khối lớn để đi đường dài, hoặc muốn trả xe ở thành phố khác. HIMOTO là đối tác chính thức của eno.vn, nên hãy lưu ý điều đó khi so sánh."
         },
         {
           "type": "table",
@@ -526,8 +534,8 @@
         {
           "type": "ul",
           "items": [
-            "**Mức phạt khi lái xe không có bằng hợp lệ:** hôm nay chúng tôi không mở được văn bản nghị định chính thức nên không đưa ra con số. Hãy xem nghị định hiện hành hoặc hỏi cảnh sát giao thông.",
-            "**Giá thuê Honda SH:** HIMOTO báo giá theo từng xe, vì vậy hãy hỏi cửa hàng.",
+            "**Mức phạt khi lái xe không có bằng lái hợp lệ:** chúng tôi không mở được văn bản nghị định chính thức nên không nêu số tiền. Hãy xem nghị định hiện hành hoặc hỏi cảnh sát giao thông.",
+            "**Tiền cọc Honda SH:** HIMOTO báo riêng theo từng xe, vì vậy hãy hỏi cửa hàng.",
             "**Thuê xe ở TP. Hồ Chí Minh:** HIMOTO chỉ có cửa hàng ở Hà Nội. Xem [thuê xe máy ở TP. Hồ Chí Minh](/motorbike-rental-ho-chi-minh-city).",
             "**Các sản phẩm khác mang tên Himoto:** tên này cũng xuất hiện trên những hàng hóa và ứng dụng không liên quan. Hướng dẫn này chỉ nói về công ty cho thuê xe ở Hà Nội."
           ]
@@ -554,6 +562,11 @@
       "title": "HIMOTO motorbike rental price list",
       "publisher": "HIMOTO",
       "url": "https://himoto.com.vn/bang-gia-thue-xe-may/"
+    },
+    {
+      "title": "HIMOTO Honda SH rental in Hanoi",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thue-xe-sh-ha-noi/"
     },
     {
       "title": "HIMOTO rental policy",
@@ -586,6 +599,11 @@
       "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
     },
     {
+      "title": "Must an A1 licence issued before 1 January 2025 be exchanged? (Article 89)",
+      "publisher": "Luật sư Việt Nam",
+      "url": "https://lsvn.vn/co-phai-doi-bang-lai-xe-a1-cu-cap-truoc-01-01-2025-sang-loai-moi-khong-1723591442-a146177.html"
+    },
+    {
       "title": "Vietnam travel advice: safety and security",
       "publisher": "UK government (GOV.UK)",
       "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
@@ -615,7 +633,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-26",
   "images": {
     "hero": {
       "id": "d6ca48f005678e46089156d6c7feabf5e34d96e4a68c4d55a85047aba04e3976",

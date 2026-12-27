@@ -1,0 +1,584 @@
+{
+  "slug": "tim-viec-lam-tphcm-cho-nguoi-nuoc-ngoai",
+  "title": "Cách tìm việc làm tại TP. Hồ Chí Minh cho người nước ngoài",
+  "description": "Người nước ngoài được làm hợp pháp việc gì tại TP. Hồ Chí Minh theo quy định tháng 12 năm 2026, lương bao nhiêu, tìm ở đâu và cần chốt gì trước khi ký hợp đồng.",
+  "h1": "Cách tìm việc làm tại TP. Hồ Chí Minh cho người nước ngoài",
+  "eyebrow": "Việc làm",
+  "intro": "Để tìm việc tại TP. Hồ Chí Minh, người nước ngoài nên ứng tuyển vào nơi chịu nộp hồ sơ xin giấy phép lao động cho mình, và sẵn sàng chứng minh bằng cấp cùng 2 năm kinh nghiệm phù hợp. Nếu không có bằng, bạn cần 3 năm kinh nghiệm với diện lao động kỹ thuật hoặc 5 năm với diện chuyên gia. Các điều kiện này nằm trong Nghị định 393/2026, có hiệu lực từ ngày 5 tháng 12 năm 2026. Hãy bắt đầu từ nước ngoài: trang việc làm, công ty tuyển dụng và trang tuyển dụng của doanh nghiệp.",
+  "keyPoints": [
+    "**Quy định đã thay đổi từ ngày 5 tháng 12 năm 2026.** [Nghị định 393/2026](https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html) thay thế Nghị định 219/2025, nên nhiều bài hướng dẫn tìm việc vẫn nêu điều kiện cũ.",
+    "**Bằng cấp không còn là cách duy nhất để được coi là chuyên gia.** Có ít nhất 5 năm kinh nghiệm phù hợp nay cũng đủ điều kiện, kèm xác nhận bằng văn bản của nơi làm việc ở nước ngoài, theo [Legal 500](https://www.legal500.com/intelligence/vietnam/employment-and-hr/decree-393-2026-and-the-new-work-permit-rules).",
+    "**Người nộp hồ sơ là nhà tuyển dụng, không phải bạn.** Muốn tuyển bạn theo hợp đồng lao động, trước hết họ phải đăng tin tuyển người lao động Việt Nam cho vị trí đó trong ít nhất 5 ngày làm việc, theo [mẫu đơn đề nghị cấp giấy phép](https://lawplayer.com/vn/act/vn-congbao-470855).",
+    "**Phần lớn tin tuyển dụng không nhắm đến bạn.** Luật chỉ cho tuyển người nước ngoài làm nhà quản lý, giám đốc điều hành, chuyên gia và lao động kỹ thuật, ở những vị trí mà lao động Việt Nam chưa đáp ứng được.",
+    "**Đừng bắt đầu làm việc trước khi có giấy phép.** Người lao động bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất, theo [Nghị định 283/2026](https://lawplayer.com/vn/act/vn-congbao-470103)."
+  ],
+  "sections": [
+    {
+      "id": "are-foreigners-allowed-to-work-in-vietnam",
+      "title": "Người nước ngoài có được phép làm việc tại Việt Nam không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, từ đủ 18 tuổi, nếu có giấy phép lao động hoặc thuộc diện được miễn theo luật. Giấy phép lao động là giấy tờ gắn với một nhà tuyển dụng và một công việc. Tại TP. Hồ Chí Minh, giấy phép do Sở Nội vụ cấp, hoặc do ban quản lý các khu công nghiệp và Khu Công nghệ cao cấp cho doanh nghiệp nằm trong khu, [theo Dan Tri](https://dantri.com.vn/lao-dong-viec-lam/tphcm-tao-moi-dieu-kien-thuan-loi-de-thu-hut-chuyen-gia-nuoc-ngoai-20261210005338970.htm), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "[Bộ luật Lao động](https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11) chỉ cho phép tuyển người nước ngoài vào bốn nhóm. Hãy xác định nhóm mà bạn chứng minh được trước khi ứng tuyển bất cứ đâu."
+        },
+        {
+          "type": "table",
+          "caption": "Bốn nhóm giấy phép và điều kiện chính, theo Điều 4 [Nghị định 393/2026](https://lawplayer.com/vn/act/vn-congbao-470855), hiệu lực từ ngày 5 tháng 12 năm 2026",
+          "headers": [
+            "Nhóm",
+            "Điều bạn phải chứng minh",
+            "Người ứng tuyển điển hình"
+          ],
+          "rows": [
+            [
+              "Chuyên gia",
+              "Có bằng cấp và ít nhất 2 năm kinh nghiệm phù hợp, hoặc có ít nhất 5 năm kinh nghiệm phù hợp",
+              "Kỹ sư, chuyên viên phân tích, chuyên viên marketing, nhà thiết kế"
+            ],
+            [
+              "Lao động kỹ thuật",
+              "Được đào tạo ít nhất 1 năm và có 2 năm kinh nghiệm phù hợp, hoặc có ít nhất 3 năm kinh nghiệm phù hợp",
+              "Kỹ thuật viên, đầu bếp, thợ lành nghề"
+            ],
+            [
+              "Giám đốc điều hành",
+              "Bạn đứng đầu chi nhánh hoặc văn phòng, hoặc điều hành một lĩnh vực của doanh nghiệp và có ít nhất 2 năm kinh nghiệm phù hợp",
+              "Giám đốc quốc gia, trưởng bộ phận"
+            ],
+            [
+              "Nhà quản lý",
+              "Bạn là người quản lý doanh nghiệp theo định nghĩa của luật doanh nghiệp, hoặc là cấp trưởng, cấp phó của một tổ chức",
+              "Giám đốc có tên trong giấy tờ của công ty"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các ví dụ ở cột cuối là của chúng tôi, không phải của nghị định. Diện chuyên gia còn có những hướng khác, trong đó có một hướng cho người giảng dạy, nghiên cứu tại cơ sở giáo dục và một hướng cho người có bằng thuộc các công nghệ chiến lược trong danh mục."
+        },
+        {
+          "type": "h3",
+          "text": "Ai không cần giấy phép lao động?"
+        },
+        {
+          "type": "p",
+          "text": "Nghị định liệt kê 18 trường hợp được miễn. Bộ luật Lao động cũng miễn cho người nước ngoài kết hôn với công dân Việt Nam và sinh sống tại Việt Nam. Được miễn vẫn có thể phải thông báo hoặc xin xác nhận, nên hãy hỏi nhà tuyển dụng họ sẽ nộp giấy tờ gì."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Diện miễn 90 ngày không phải là thời gian thử việc",
+          "text": "Công việc ngắn hạn được miễn giấy phép tối đa 90 ngày một năm, tính gộp ở mọi nhà tuyển dụng. Nếu được tuyển và trả lương tại Việt Nam, bạn cần giấy phép theo diện hợp đồng lao động, theo [Tuoi Tre News](https://jen.jiji.com/partners/tuoitre/2026112814533m/) đưa tin về một hội nghị của thành phố vào tháng 11 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "how-hard-is-it-to-find-a-job-in-vietnam",
+      "title": "Tìm việc ở Việt Nam có khó không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khó nếu bạn tìm việc văn phòng phổ thông hoặc việc cho người mới vào nghề, và khả thi hơn nếu bạn có kinh nghiệm mà trong nước đang thiếu. Thành phố có rất nhiều vị trí trống, nhưng ít tin được viết cho người nước ngoài."
+        },
+        {
+          "type": "p",
+          "text": "Các nhà tuyển dụng tại thành phố cần tuyển 266.122 vị trí trong 10 tháng đầu năm 2026, theo [Dai Bieu Nhan Dan](https://daibieunhandan.vn/tp-ho-chi-minh-tang-ket-noi-viec-lam-dap-ung-nhu-cau-tuyen-dung-cuoi-nam-10444524.html) dẫn số liệu của các cơ quan thành phố vào tháng 11 năm 2026. Cũng theo bài báo này, các vị trí có tay nghề trong logistics, bán hàng và xây dựng được trả khoảng {{vnd:12000000-20000000}} một tháng. Đó là mức lương trong nước mà bạn phải cạnh tranh."
+        },
+        {
+          "type": "p",
+          "text": "Ba quy định sau thu hẹp cơ hội thêm nữa:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ưu tiên ứng viên trong nước.** Trong mẫu đơn, nhà tuyển dụng phải khai rằng đã đăng tin tuyển vị trí này và không tuyển được lao động Việt Nam.",
+            "**Tin tuyển dụng ràng buộc nhà tuyển dụng.** Trình độ và kinh nghiệm của bạn không được thấp hơn mức họ yêu cầu ở ứng viên Việt Nam, [SGGP đưa tin](https://en.sggp.org.vn/hcmc-tightens-oversight-expands-work-permit-exemptions-for-foreign-workers-post131301.html) vào tháng 11 năm 2026.",
+            "**Bạn không thể bị cho thuê lại.** Nhà tuyển dụng không được cho công ty khác thuê lại lao động nước ngoài, nên hãy hỏi rõ bạn sẽ thực sự làm việc cho ai."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tình trạng thiếu nhân lực có lợi cho bạn. Ngành kỹ thuật và logistics đang thiếu người có trình độ, theo [Vietnam Briefing](https://www.vietnam-briefing.com/news/vietnam-labor-market-in-2026-hiring-hotspots-and-talent-shifts.html), tính đến tháng 3 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "what-jobs-can-you-do-in-vietnam",
+      "title": "Bạn có thể làm việc gì ở Việt Nam và lương bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dạy học là hướng dễ thấy nhất, tiếp đến là công nghệ, kỹ thuật, quản lý và các vị trí bán hàng cần ngoại ngữ. Lương phụ thuộc vào cấp bậc nhiều hơn là vào việc bạn là người nước ngoài."
+        },
+        {
+          "type": "table",
+          "caption": "Lương công bố theo vị trí: số liệu chung cả nước, không phải mức mời người nước ngoài; dòng giáo viên lấy từ tin tuyển dụng",
+          "headers": [
+            "Vị trí",
+            "Mức lương",
+            "Nguồn và thời điểm"
+          ],
+          "rows": [
+            [
+              "Giáo viên tiếng Anh, trung tâm ngoại ngữ",
+              "{{vnd:390000-600000}} một giờ",
+              "Tin tuyển dụng từ tháng 7 đến tháng 10 năm 2026, trong [bài về lương giáo viên](/teach-in-vietnam/english-teacher-salary-in-vietnam) của chúng tôi"
+            ],
+            [
+              "Chuyên viên IT, từ 3 năm kinh nghiệm",
+              "{{vnd:25200000}} một tháng",
+              "Khảo sát của TopCV, qua [VnExpress](https://e.vnexpress.net/news/tech/vietnam-innovation/it-salary-survey-finds-experienced-workers-gain-managers-lose-5159327.html), tháng 12 năm 2026"
+            ],
+            [
+              "Lập trình viên back-end, trên 8 năm kinh nghiệm",
+              "{{vnd:54900000}} một tháng (trung vị)",
+              "Khảo sát 2025 của ITviec, qua [BigO Coding](https://bigocoding.com/bai-viet/muc-luong-lap-trinh-vien-2026-tai-viet-nam/), tháng 12 năm 2026"
+            ],
+            [
+              "Trưởng nhóm bán hàng, nhân sự, kế toán hoặc thiết kế",
+              "{{vnd:27000000-33000000}} một tháng (các mức trung vị)",
+              "Khảo sát của TopCV, qua [VnExpress](https://e.vnexpress.net/news/tech/vietnam-innovation/it-salary-survey-finds-experienced-workers-gain-managers-lose-5159327.html), tháng 12 năm 2026"
+            ],
+            [
+              "Chuyên gia dữ liệu, AI hoặc học máy",
+              "{{vnd:100000000-145000000}} một tháng",
+              "Navigos Group, qua [VnExpress](https://e.vnexpress.net/news/news/management-roles-in-vietnam-command-monthly-salaries-exceeding-19-000-5011058.html), tháng 2 năm 2026"
+            ],
+            [
+              "Giám đốc tài chính, công ty lớn",
+              "{{vnd:130000000-350000000}} một tháng",
+              "Navigos Group, qua [VnExpress](https://e.vnexpress.net/news/news/management-roles-in-vietnam-command-monthly-salaries-exceeding-19-000-5011058.html), tháng 2 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các con số này đến từ nhiều khảo sát khác nhau, nên đừng so sánh quá sát dòng này với dòng kia. Hãy hỏi mức lương được mời là gross hay net, vì thuế và bảo hiểm sẽ bị trừ từ lương gross."
+        },
+        {
+          "type": "h3",
+          "text": "Biết thêm ngoại ngữ khác có lợi không?"
+        },
+        {
+          "type": "p",
+          "text": "Tiếng Trung thì có. Công việc yêu cầu tiếng Trung trả cao hơn 10 đến 40% trong sản xuất, kỹ thuật và một số ngành khác, theo [VnExpress](https://e.vnexpress.net/news/news/influx-of-chinese-companies-creates-40-salary-premium-for-language-skills-5014153.html) dẫn nền tảng tuyển dụng JobOKO vào tháng 2 năm 2026. Nhu cầu này tập trung ở miền Bắc."
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn dạy học, hãy bắt đầu với bài [tìm việc giảng dạy tại Việt Nam](/teach-in-vietnam/finding-a-teaching-job-in-vietnam), nói về trường học, trung tâm và mùa tuyển dụng."
+        }
+      ]
+    },
+    {
+      "id": "where-to-look-for-jobs",
+      "title": "Nên tìm việc ở đâu tại TP. Hồ Chí Minh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy dùng trang việc làm tổng hợp nếu tìm vị trí trong doanh nghiệp, công ty tuyển dụng chuyên biệt nếu bạn ở cấp trung hoặc cấp cao, và trang việc làm giảng dạy nếu bạn dạy học. Nơi nào cũng có điểm thiếu, nên hãy dùng ít nhất hai kênh."
+        },
+        {
+          "type": "table",
+          "caption": "Kiểm tra ngày 26 tháng 12 năm 2026. LinkedIn, ITviec và trang Robert Walters không mở được nên các dòng đó dựa vào trang dẫn link",
+          "headers": [
+            "Kênh",
+            "Phù hợp nhất với",
+            "Chi phí cho người tìm việc",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[VietnamWorks](https://www.vietnamworks.com/jobs-in-ho-chi-minh-city-l29-en)",
+              "Việc làm doanh nghiệp ở mọi lĩnh vực",
+              "Trang không ghi khoản phí nào",
+              "Chúng tôi không thấy bộ lọc cho người nước ngoài; nhiều tên vị trí bằng tiếng Việt"
+            ],
+            [
+              "LinkedIn",
+              "Để nhà tuyển dụng chủ động liên hệ, theo [hướng dẫn của Expat.com](https://www.expat.com/en/guide/asia/vietnam/9081-work-in-ho-chi-minh.html)",
+              "Chưa kiểm tra",
+              "Chúng tôi không xác nhận được bao nhiêu tin nhận người nước ngoài"
+            ],
+            [
+              "ITviec",
+              "Vị trí công nghệ; trang này còn thực hiện [khảo sát lương IT hằng năm](https://bigocoding.com/bai-viet/muc-luong-lap-trinh-vien-2026-tai-viet-nam/)",
+              "Chưa kiểm tra",
+              "Chỉ có ngành công nghệ"
+            ],
+            [
+              "[Robert Walters Vietnam](https://www.vietnamworks.com/jobs-at-robert-walters-vietnam-co-ltd-e2251413-en)",
+              "Vị trí chính thức từ cấp trung đến cấp cao về tài chính, kỹ thuật, pháp lý, nhân sự, công nghệ và bán hàng",
+              "Trang không ghi khoản phí nào",
+              "Không dành cho người ít kinh nghiệm; hôm đó trang của họ trên VietnamWorks không có việc nào đang tuyển"
+            ],
+            [
+              "[Expat.com](https://www.expat.com/en/jobs/asia/vietnam/ho-chi-minh-city/)",
+              "Tin viết cho người nước ngoài",
+              "Trang không ghi khoản phí nào",
+              "Mục tuyển dụng chỉ có năm tin: hai tin dạy học, hai tin bán hàng qua điện thoại hoặc phụ trách khách hàng, và một tin dọn dẹp đọc giống tin của người tìm việc"
+            ],
+            [
+              "[Vietnam Teaching Jobs](https://vietnamteachingjobs.com/)",
+              "Việc giảng dạy trên khắp Việt Nam",
+              "Trang ghi rõ đăng ký không mất phí",
+              "Chỉ có việc giảng dạy; trang còn quảng bá dịch vụ hỗ trợ của chính mình"
+            ],
+            [
+              "[eno.vn](/jobs-vietnam-expats) (trang của chúng tôi)",
+              "Việc giảng dạy, dẫn link từ trang việc làm và trường học hoặc do nhà tuyển dụng đăng",
+              "Không thu phí; việc dẫn link không cần tài khoản eno.vn",
+              "Nhà tuyển dụng chưa được xác minh, và eno.vn không xử lý hồ sơ ứng tuyển"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn không dạy học, hãy chọn VietnamWorks, LinkedIn hoặc công ty tuyển dụng thay vì trang việc làm của chúng tôi. Nếu bạn làm công nghệ, hãy thêm ITviec."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Tìm theo kỹ năng, đừng tìm theo \"người nước ngoài\"",
+          "text": "Ngày 26 tháng 12 năm 2026, chúng tôi tìm từ \"nước ngoài\" trên VietnamWorks tại TP. Hồ Chí Minh. [Trang kết quả](https://www.vietnamworks.com/nuoc-ngoai+tai-ho-chi-minh-v29-vn) hiện năm việc làm, và không tên việc hay phần tóm tắt nào nói là nhận người nước ngoài. Hãy tìm tên vị trí của bạn bằng tiếng Anh, rồi hỏi nhà tuyển dụng về giấy phép."
+        }
+      ]
+    },
+    {
+      "id": "steps-to-get-hired",
+      "title": "Từ lúc ứng tuyển đến ngày đi làm đầu tiên diễn ra thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy làm rõ chuyện giấy phép ngay ở buổi phỏng vấn đầu tiên, rồi chuẩn bị giấy tờ trong lúc nhà tuyển dụng đăng tin. Khi hồ sơ đã sẵn sàng, hãy chừa ít nhất 3 tuần trước ngày bắt đầu làm việc."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn nhóm giấy phép của bạn",
+              "text": "Chọn dòng trong bảng đầu tiên mà bạn chứng minh được bằng giấy tờ. Chỉnh chức danh và thời gian trong CV cho khớp với giấy tờ đó."
+            },
+            {
+              "title": "Hỏi sớm về giấy phép",
+              "text": "Hãy hỏi: \"Công ty đã từng bảo lãnh nhân viên nước ngoài chưa, sẽ nộp hồ sơ cho tôi theo nhóm nào và ai trả chi phí?\" Nếu câu trả lời mơ hồ, bạn nên tìm tiếp chỗ khác."
+            },
+            {
+              "title": "Xin xác nhận kinh nghiệm bằng văn bản",
+              "text": "Hãy xin các nơi làm việc cũ ở nước ngoài thư xác nhận vị trí và số năm làm việc. Giấy phép lao động Việt Nam được cấp trước đây cũng có thể chứng minh kinh nghiệm."
+            },
+            {
+              "title": "Làm trước các giấy tờ mất nhiều thời gian",
+              "text": "Bạn cần phiếu lý lịch tư pháp cấp không quá 6 tháng và giấy khám sức khỏe cấp không quá 12 tháng. Giấy khám của cơ sở y tế ở nước ngoài nay cũng được chấp nhận. Xem bài [phiếu lý lịch tư pháp](/teach-in-vietnam/criminal-record-check-for-a-vietnam-work-permit) và [hợp pháp hóa bằng cấp](/teach-in-vietnam/getting-your-degree-authenticated-for-vietnam)."
+            },
+            {
+              "title": "Để nhà tuyển dụng đăng tin và nộp hồ sơ",
+              "text": "Thông báo tuyển dụng phải được đăng ít nhất 5 ngày làm việc trước khi nộp hồ sơ. Sau đó, nhà tuyển dụng nộp hồ sơ trong khoảng từ 60 ngày đến 10 ngày làm việc trước ngày bạn bắt đầu."
+            },
+            {
+              "title": "Chờ kết quả, rồi ký và bắt đầu làm việc",
+              "text": "Cơ quan cấp phép có 10 ngày làm việc kể từ khi nhận đủ hồ sơ. Hãy ký hợp đồng lao động bằng văn bản trước ngày làm việc đầu tiên. Nhà tuyển dụng lo phần giấy tờ còn lại của bạn sau khi có giấy phép lao động, nên hãy hỏi rõ gồm những gì và chi phí bao nhiêu."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Con số 3 tuần là do chúng tôi tự cộng: 5 ngày làm việc đăng thông báo và 10 ngày làm việc trước ngày bắt đầu. Các thời hạn nằm trong [Nghị định 393/2026](https://lawplayer.com/vn/act/vn-congbao-470855), và cơ quan cấp phép có quyền quyết định cuối cùng về hồ sơ được chấp nhận."
+        },
+        {
+          "type": "h3",
+          "text": "Có thể đến tận nơi tìm việc trước không?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể gặp nhà tuyển dụng và công ty tuyển dụng tại thành phố, nhưng không được bắt đầu công việc khi giấy phép còn đang chờ. Điều này bao gồm cả ca làm thử hoặc buổi dạy thử có trả tiền. Nếu muốn đến gặp trực tiếp, hãy giữ đủ tiền tiết kiệm để rời đi khi chưa có lời mời làm việc."
+        }
+      ]
+    },
+    {
+      "id": "where-the-jobs-are-in-hcmc",
+      "title": "Việc làm tập trung ở đâu tại TP. Hồ Chí Minh (HCMC)?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quy hoạch của thành phố đặt tài chính và thương mại ở khu trung tâm cũ, công nghệ ở phía đông quanh Thủ Đức, và sản xuất ở tỉnh Bình Dương cũ. Trong tin tuyển dụng, HCMC, Hồ Chí Minh và Sài Gòn đều chỉ cùng một thành phố, nhưng nay thành phố đã rộng hơn nhiều."
+        },
+        {
+          "type": "p",
+          "text": "Ngày 1 tháng 7 năm 2025, thành phố sáp nhập với Bình Dương và Bà Rịa - Vũng Tàu. Nay thành phố rộng 6.772 km² và có khoảng 14 triệu dân, theo [VnExpress](https://e.vnexpress.net/news/news/redrawing-ho-chi-minh-citys-megacity-5148151.html) năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Việc làm chính theo khu vực, theo quy hoạch thành phố do [VnExpress](https://e.vnexpress.net/news/news/redrawing-ho-chi-minh-citys-megacity-5148151.html) đưa tin năm 2026",
+          "headers": [
+            "Khu vực",
+            "Việc làm chính"
+          ],
+          "rows": [
+            [
+              "Sài Gòn, Chợ Lớn và Thủ Thiêm",
+              "Tài chính, thương mại, du lịch, hành chính nhà nước"
+            ],
+            [
+              "Thủ Đức đến Dĩ An và Thuận An",
+              "Công nghệ cao, AI, bán dẫn, nghiên cứu"
+            ],
+            [
+              "Thủ Dầu Một, Bến Cát và Bàu Bàng",
+              "Sản xuất và logistics"
+            ],
+            [
+              "Phú Mỹ, Bà Rịa và Cần Giờ",
+              "Cảng biển, thương mại và năng lượng"
+            ],
+            [
+              "Vũng Tàu, Long Hải và Hồ Tràm",
+              "Nghỉ dưỡng, dịch vụ hàng hải và chăm sóc sức khỏe"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Kiểm tra nơi làm việc, đừng chỉ xem tên thành phố",
+          "text": "Một công việc \"tại TP. Hồ Chí Minh\" nay có thể nằm ở Vũng Tàu hoặc Bàu Bàng. Hãy hỏi địa chỉ cụ thể trước khi nhận lời, rồi so sánh [các quận của thành phố](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau). Tin tuyển dụng vẫn dùng tên quận cũ, dù địa chỉ chính thức đã dùng tên phường từ tháng 7 năm 2025."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-you-accept",
+      "title": "Cần kiểm tra gì trước khi nhận việc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra để công việc trong hợp đồng đúng là công việc trong giấy phép, và đừng bao giờ trả tiền để được nhận việc. Một số đòi hỏi thường gặp là hành vi vi phạm có mức phạt cụ thể."
+        },
+        {
+          "type": "table",
+          "caption": "Mức phạt theo [Nghị định 283/2026](https://lawplayer.com/vn/act/vn-congbao-470103), từ ngày 10 tháng 9 năm 2026. Mức cho chủ là cá nhân; tổ chức thường gấp đôi",
+          "headers": [
+            "Hành vi",
+            "Ai bị phạt",
+            "Mức phạt"
+          ],
+          "rows": [
+            [
+              "Thu tiền của người ứng tuyển",
+              "Nhà tuyển dụng, đồng thời phải hoàn tiền cho bạn",
+              "{{vnd:1000000-3000000}}"
+            ],
+            [
+              "Giữ bản gốc giấy tờ tùy thân, bằng cấp hoặc chứng chỉ của bạn",
+              "Nhà tuyển dụng, đồng thời phải trả lại giấy tờ",
+              "{{vnd:20000000-25000000}}"
+            ],
+            [
+              "Buộc bạn đặt cọc bằng tiền hoặc tài sản",
+              "Nhà tuyển dụng, đồng thời phải trả lại kèm tiền lãi",
+              "{{vnd:20000000-25000000}}"
+            ],
+            [
+              "Sử dụng lao động nước ngoài không có giấy phép còn hiệu lực",
+              "Nhà tuyển dụng",
+              "{{vnd:30000000-75000000}}, tùy số lao động"
+            ],
+            [
+              "Làm việc không có giấy phép còn hiệu lực",
+              "Bạn, và có thể bị trục xuất",
+              "{{vnd:15000000-25000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trước khi ký, hãy yêu cầu ghi rõ bằng văn bản:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tên pháp lý của nhà tuyển dụng, chức danh của bạn và nơi làm việc, khớp với hồ sơ xin giấy phép.",
+            "Lương gross hằng tháng, ngày trả lương, và ai trả chi phí giấy phép, dịch thuật và khám sức khỏe.",
+            "Ngày kết thúc hợp đồng không muộn hơn ngày hết hạn giấy phép. Giấy phép có thời hạn tối đa 2 năm và được gia hạn một lần, tối đa thêm 2 năm.",
+            "Lương và ngày bắt đầu của bạn sẽ ra sao nếu giấy phép bị từ chối hoặc cấp trễ."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với lời mời dạy học, xem bài [lừa đảo việc làm giảng dạy tại Việt Nam](/teach-in-vietnam/teaching-job-scams-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài viết này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Cách cán bộ áp dụng nghị định mới trên thực tế.** Nghị định mới có hiệu lực vài tuần. Hãy nhờ nhà tuyển dụng xác nhận trường hợp của bạn với cơ quan sẽ cấp giấy phép.",
+            "**Chi tiết quy định về giảng dạy.** Xem [hướng dẫn giấy phép lao động cho giáo viên tiếng Anh](/teach-in-vietnam/vietnam-work-permit-for-english-teachers), và đối chiếu những gì bài đó lấy từ Nghị định 219/2025 với quy định tháng 12 năm 2026.",
+            "**Mở công ty hoặc làm việc từ xa cho nhà tuyển dụng ở nước ngoài.** Cả hai đều đặt ra vấn đề về thuế và giấy phép cần hỏi luật sư hoặc chuyên viên tư vấn thuế.",
+            "**Quy định của nước bạn về việc đi làm ở nước ngoài.** Hãy hỏi cơ quan lao động hoặc đại sứ quán nước bạn."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Người Philippines làm việc tại Việt Nam cần những gì?",
+      "a": "Người Philippines cần giấy phép lao động Việt Nam như mọi người nước ngoài khác, do nhà tuyển dụng nộp hồ sơ. Điều kiện chính của diện chuyên gia trong Nghị định 393/2026 là có bằng cấp và 2 năm kinh nghiệm phù hợp, hoặc 5 năm kinh nghiệm phù hợp, và không nhắc đến quốc tịch. Philippines cũng có thể có thủ tục riêng cho người được nhà tuyển dụng nước ngoài tuyển trực tiếp. Chúng tôi không mở được trang chính thức vào ngày 26 tháng 12 năm 2026, nên hãy hỏi Department of Migrant Workers trước khi nghỉ việc hoặc đặt vé."
+    },
+    {
+      "q": "Tôi có thể đổi việc ở Việt Nam mà vẫn dùng giấy phép lao động cũ không?",
+      "a": "Không. Chuyển sang nhà tuyển dụng khác thì cần giấy phép lao động mới, kể cả khi làm cùng công việc trong cùng lĩnh vực. Nghị định 393/2026 yêu cầu nhà tuyển dụng hiện tại xác nhận bạn đang làm việc tại đó, kèm bản sao giấy phép hiện có nếu cán bộ không tra cứu được. Hãy xin xác nhận này trước khi nghỉ việc trong bất hòa."
+    },
+    {
+      "q": "Giấy phép lao động cấp theo quy định cũ còn hiệu lực không?",
+      "a": "Còn. Giấy phép lao động cấp theo Nghị định 219/2025 vẫn có hiệu lực cho đến khi hết hạn. Hồ sơ nộp trước ngày 5 tháng 12 năm 2026 cũng được giải quyết theo quy định cũ. Việc gia hạn và cấp lại nay theo Nghị định 393/2026."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Decree No. 393/2026/ND-CP providing for foreign workers working in Vietnam (English text)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decree-no-393-2026-nd-cp-dated-october-20-2026-of-the-government-providing-for-foreign-workers-working-in-vietnam-452099-doc1.html"
+    },
+    {
+      "title": "Decree 393/2026/ND-CP, full Vietnamese text with application forms",
+      "publisher": "Government of Vietnam, via LawPlayer",
+      "url": "https://lawplayer.com/vn/act/vn-congbao-470855"
+    },
+    {
+      "title": "Decree 283/2026/ND-CP on penalties in labour and social insurance, full Vietnamese text",
+      "publisher": "Government of Vietnam, via LawPlayer",
+      "url": "https://lawplayer.com/vn/act/vn-congbao-470103"
+    },
+    {
+      "title": "Labour Code 2019, Chapter 11: Articles 151 to 154 on foreign workers",
+      "publisher": "National Assembly of Vietnam, via HeThongPhapLuat",
+      "url": "https://hethongphapluat.com/bo-luat-lao-dong-2019/chuong-11"
+    },
+    {
+      "title": "Decree 393/2026 and the new work permit rules",
+      "publisher": "Legal 500",
+      "url": "https://www.legal500.com/intelligence/vietnam/employment-and-hr/decree-393-2026-and-the-new-work-permit-rules"
+    },
+    {
+      "title": "HCMC tightens oversight, expands work permit exemptions for foreign workers",
+      "publisher": "SGGP News",
+      "url": "https://en.sggp.org.vn/hcmc-tightens-oversight-expands-work-permit-exemptions-for-foreign-workers-post131301.html"
+    },
+    {
+      "title": "Vietnam to expand work permit exemptions for foreign workers, tighten employer oversight",
+      "publisher": "Tuoi Tre News, via Jiji Press",
+      "url": "https://jen.jiji.com/partners/tuoitre/2026112814533m/"
+    },
+    {
+      "title": "Ho Chi Minh City eases conditions to attract foreign experts (in Vietnamese)",
+      "publisher": "Dan Tri",
+      "url": "https://dantri.com.vn/lao-dong-viec-lam/tphcm-tao-moi-dieu-kien-thuan-loi-de-thu-hut-chuyen-gia-nuoc-ngoai-20261210005338970.htm"
+    },
+    {
+      "title": "Ho Chi Minh City: meeting year-end recruitment demand (in Vietnamese)",
+      "publisher": "Dai Bieu Nhan Dan",
+      "url": "https://daibieunhandan.vn/tp-ho-chi-minh-tang-ket-noi-viec-lam-dap-ung-nhu-cau-tuyen-dung-cuoi-nam-10444524.html"
+    },
+    {
+      "title": "Vietnam labor market in 2026: hiring hotspots and talent shifts",
+      "publisher": "Vietnam Briefing",
+      "url": "https://www.vietnam-briefing.com/news/vietnam-labor-market-in-2026-hiring-hotspots-and-talent-shifts.html"
+    },
+    {
+      "title": "IT salary survey finds experienced workers gain, managers lose",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/tech/vietnam-innovation/it-salary-survey-finds-experienced-workers-gain-managers-lose-5159327.html"
+    },
+    {
+      "title": "Management roles in Vietnam command monthly salaries exceeding $19,000",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/news/management-roles-in-vietnam-command-monthly-salaries-exceeding-19-000-5011058.html"
+    },
+    {
+      "title": "Developer salaries in Vietnam 2026: the ITviec pay table (in Vietnamese)",
+      "publisher": "BigO Coding",
+      "url": "https://bigocoding.com/bai-viet/muc-luong-lap-trinh-vien-2026-tai-viet-nam/"
+    },
+    {
+      "title": "Influx of Chinese companies creates 40% salary premium for language skills",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/news/influx-of-chinese-companies-creates-40-salary-premium-for-language-skills-5014153.html"
+    },
+    {
+      "title": "Redrawing Ho Chi Minh City's megacity",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/news/redrawing-ho-chi-minh-citys-megacity-5148151.html"
+    },
+    {
+      "title": "Jobs in Ho Chi Minh City",
+      "publisher": "VietnamWorks",
+      "url": "https://www.vietnamworks.com/jobs-in-ho-chi-minh-city-l29-en"
+    },
+    {
+      "title": "Search results for \"nuoc ngoai\" (foreign) in Ho Chi Minh City",
+      "publisher": "VietnamWorks",
+      "url": "https://www.vietnamworks.com/nuoc-ngoai+tai-ho-chi-minh-v29-vn"
+    },
+    {
+      "title": "Robert Walters Vietnam company page",
+      "publisher": "VietnamWorks",
+      "url": "https://www.vietnamworks.com/jobs-at-robert-walters-vietnam-co-ltd-e2251413-en"
+    },
+    {
+      "title": "Job offers in Ho Chi Minh City",
+      "publisher": "Expat.com",
+      "url": "https://www.expat.com/en/jobs/asia/vietnam/ho-chi-minh-city/"
+    },
+    {
+      "title": "Work in Ho Chi Minh City",
+      "publisher": "Expat.com",
+      "url": "https://www.expat.com/en/guide/asia/vietnam/9081-work-in-ho-chi-minh.html"
+    },
+    {
+      "title": "Vietnam Teaching Jobs",
+      "publisher": "Vietnam Teaching Jobs",
+      "url": "https://vietnamteachingjobs.com/"
+    },
+    {
+      "title": "Teaching jobs in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/jobs-vietnam-expats"
+    }
+  ],
+  "related": [
+    "finding-a-teaching-job-in-vietnam",
+    "vietnam-work-permit-for-english-teachers",
+    "criminal-record-check-for-a-vietnam-work-permit",
+    "getting-your-degree-authenticated-for-vietnam",
+    "teaching-job-scams-in-vietnam",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "dba34b2cc72843740718985208a2b3bb299f8d5936eb123777ab0bf598a4ea0f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một người tìm việc cầm hồ sơ năng lực bước tới một văn phòng thân thiện giữa hàng cây nhiệt đới và đường chân trời TP. Hồ Chí Minh.",
+      "caption": "Tìm việc làm tại TP. Hồ Chí Minh dành cho người nước ngoài."
+    },
+    "figures": [
+      {
+        "id": "6294ef7a00475013e30369fcb423ee2be0a651faf6474d8bbc90cc7899c9cfbc",
+        "w": 1448,
+        "h": 1086,
+        "after": "where-to-look-for-jobs",
+        "alt": "Những lối đi nối một người tìm việc đang ngồi với các tin tuyển dụng cách điệu, buổi gặp nhà tuyển dụng và lối vào một công ty.",
+        "caption": "Khám phá các trang việc làm, nhà tuyển dụng và trang tuyển dụng của công ty."
+      }
+    ]
+  }
+}

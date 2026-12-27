@@ -1,0 +1,583 @@
+{
+  "slug": "thue-xe-tu-lai-carbi-go-vap-tphcm-gia-tien-coc",
+  "title": "Thuê xe Carbi TP. Hồ Chí Minh: giá, tiền cọc và giấy tờ",
+  "description": "Thuê xe tự lái Carbi tại TP. Hồ Chí Minh: giá theo ngày của cả 13 xe, điều khoản tiền cọc còn bỏ ngỏ, loại bằng lái cần có và cách đặt xe.",
+  "h1": "Thuê xe tự lái Carbi tại TP. Hồ Chí Minh: giá, tiền cọc và giấy tờ",
+  "eyebrow": "Thuê ô tô",
+  "intro": "Carbi cho thuê xe tự lái theo ngày tại Gò Vấp, TP. Hồ Chí Minh, với 13 xe từ 4 đến 7 chỗ trên gian hàng eno.vn tính đến tháng 12 năm 2026. Tiền cọc được ghi là thấp nhưng không công bố số tiền, nên hãy thỏa thuận trước bằng văn bản. Bạn cần bằng lái ô tô Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang kèm bằng lái gốc. Các tin đăng chỉ cho thuê xe tự lái và không nêu giới hạn km, bảo hiểm hay nhiên liệu.",
+  "keyPoints": [
+    "**Giá:** tính đến tháng 12 năm 2026, [gian hàng eno.vn của Carbi](/carbi) niêm yết giá theo ngày từ {{vnd:800000}} cho Honda City đến {{vnd:2500000}} cho Mercedes-Benz C250.",
+    "**Thuê dài ngày hơn:** [website riêng của Carbi](https://chothuexecarbihcm.com/thue-xe-tu-lai-tphcm-car-bi-hcm-xe-4-cho-7-cho-doi-moi-gia-tot) có một bảng giá không ghi ngày, xem ngày 26 tháng 12 năm 2026, với giá thuê 3 ngày và giá tuần tính ra rẻ hơn mỗi ngày. Hãy hỏi mức giá này trước khi chốt giá theo ngày.",
+    "**Tiền cọc:** tin đăng ghi \"cọc thấp\", số tiền thỏa thuận với cửa hàng. Bạn có thể trả bằng chuyển khoản, ví điện tử hoặc tiền mặt.",
+    "**Giao xe:** miễn phí tận nơi trong khu vực Gò Vấp. Tin đăng không nêu phí giao đến các quận khác.",
+    "**Bằng lái:** lái ô tô mà không có bằng lái hợp lệ bị phạt {{vnd:18000000-20000000}}, theo [Nghị định 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), xem vào tháng 12 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "what-is-carbi",
+      "title": "Carbi là đơn vị nào và cho thuê những xe gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Carbi là công ty cho thuê ô tô tại Gò Vấp, TP. Hồ Chí Minh, và là đối tác chính thức của eno.vn. Tên đăng ký kinh doanh là Công ty TNHH TMDV Du lịch Vận tải Carbi, theo [website của công ty](https://chothuexecarbihcm.com/gioi-thieu)."
+        },
+        {
+          "type": "p",
+          "text": "Cả 13 xe trong [gian hàng của Carbi trên eno.vn](/carbi) đều là xe tự lái cho thuê theo ngày, từ sedan cỡ nhỏ đến xe gia đình 7 chỗ. Website công ty còn quảng cáo cho thuê xe tháng và xe cưới, nên hãy hỏi trực tiếp về các dịch vụ này."
+        },
+        {
+          "type": "p",
+          "text": "Tên này dễ bị nhầm với tên khác. Carvi, cũng xuất hiện trong cùng kết quả Google, là một ứng dụng thuê xe ở El Salvador, không phải công ty này."
+        }
+      ]
+    },
+    {
+      "id": "carbi-prices",
+      "title": "Thuê xe Carbi giá bao nhiêu một ngày?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe 4 chỗ của Carbi có giá {{vnd:800000-2500000}} một ngày, còn xe 7 chỗ là {{vnd:1200000-1800000}} một ngày, theo [các tin đăng trên eno.vn](/carbi), tính đến tháng 12 năm 2026. Chiếc Mercedes là mức cao nhất của nhóm 4 chỗ: mọi xe 4 chỗ còn lại đều từ {{vnd:1300000}} trở xuống."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê xe tự lái theo ngày của Carbi, theo tin đăng trên eno.vn, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Số chỗ",
+            "Giá một ngày"
+          ],
+          "rows": [
+            [
+              "Honda City",
+              "4",
+              "{{vnd:800000}}"
+            ],
+            [
+              "Mazda 3",
+              "4",
+              "{{vnd:900000}}"
+            ],
+            [
+              "Kia Cerato 2.0",
+              "4",
+              "{{vnd:900000}}"
+            ],
+            [
+              "Hyundai Elantra 2023",
+              "4",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "VinFast Lux A 2.0",
+              "4",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Hyundai Kona",
+              "4",
+              "{{vnd:1100000}}"
+            ],
+            [
+              "Mazda 6 Premium",
+              "4",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Mercedes-Benz C250",
+              "4",
+              "{{vnd:2500000}}"
+            ],
+            [
+              "Kia Sorento",
+              "7",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "Mazda CX-8",
+              "Tiêu đề tin không ghi: cần hỏi",
+              "{{vnd:1400000}}"
+            ],
+            [
+              "Kia Sorento (mẫu mới)",
+              "7",
+              "{{vnd:1500000}}"
+            ],
+            [
+              "Kia Sedona",
+              "7",
+              "{{vnd:1600000}}"
+            ],
+            [
+              "Kia Carnival",
+              "7",
+              "{{vnd:1800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng không ghi giá riêng cho cuối tuần, ngày lễ hay Tết. Điều đó không có nghĩa là giá giữ nguyên vào những ngày này, nên hãy hỏi tổng tiền cho đúng những ngày bạn thuê."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê ba ngày hoặc một tuần có rẻ hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể có, nhưng bạn cần xin báo giá. [Website riêng của Carbi](https://chothuexecarbihcm.com/thue-xe-tu-lai-tphcm-car-bi-hcm-xe-4-cho-7-cho-doi-moi-gia-tot) có một bảng giá \"từ\", xem ngày 26 tháng 12 năm 2026. Bảng này không ghi ngày và lưu ý giá thay đổi theo từng thời điểm."
+        },
+        {
+          "type": "table",
+          "caption": "Giá \"từ\" trên website của Carbi (không ghi ngày) so với giá ngày thấp nhất trên eno.vn nhân với số ngày",
+          "headers": [
+            "Gói thuê",
+            "Giá \"từ\" trên website",
+            "Giá ngày thấp nhất trên eno.vn × số ngày"
+          ],
+          "rows": [
+            [
+              "4 chỗ, 24 giờ",
+              "{{vnd:600000}}",
+              "{{vnd:800000}}"
+            ],
+            [
+              "4 chỗ, 3 ngày",
+              "{{vnd:1700000}}",
+              "{{vnd:2400000}}"
+            ],
+            [
+              "4 chỗ, 1 tuần",
+              "{{vnd:4000000}}",
+              "{{vnd:5600000}}"
+            ],
+            [
+              "7 chỗ, 24 giờ",
+              "{{vnd:900000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "7 chỗ, 3 ngày",
+              "{{vnd:2500000}}",
+              "{{vnd:3600000}}"
+            ],
+            [
+              "7 chỗ, 1 tuần",
+              "{{vnd:5500000}}",
+              "{{vnd:8400000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy xem cột giá website là lý do để hỏi, không phải mức giá bạn chắc chắn được hưởng. Bảng không cho biết từng con số áp dụng cho xe nào. Cũng trang này quảng cáo giảm 10% khi đặt trước 3 ngày, số suất có hạn, nên hãy hỏi xem ưu đãi còn áp dụng không."
+        }
+      ]
+    },
+    {
+      "id": "carbi-deposit-and-terms",
+      "title": "Carbi yêu cầu đặt cọc bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Carbi yêu cầu \"cọc thấp\", số tiền thỏa thuận với cửa hàng, theo [các tin đăng trên eno.vn](/carbi), tính đến tháng 12 năm 2026. Cả tin đăng lẫn những trang chúng tôi đã đọc trên website của họ đều không nêu con số cụ thể."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể trả bằng chuyển khoản, ví điện tử hoặc tiền mặt. Tin đăng cũng cảnh báo tuyệt đối không trả tiền cọc qua đường link."
+        },
+        {
+          "type": "table",
+          "caption": "Những gì tin đăng eno.vn của Carbi nêu rõ và còn bỏ ngỏ, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Điều khoản",
+            "Tin đăng ghi gì",
+            "Cần hỏi gì"
+          ],
+          "rows": [
+            [
+              "Tiền cọc",
+              "Thấp, số tiền thỏa thuận với cửa hàng",
+              "Bao nhiêu, và khi nào được hoàn lại?"
+            ],
+            [
+              "Giao xe",
+              "Miễn phí trong Gò Vấp, hoặc nhận xe tại văn phòng",
+              "Phí giao đến địa chỉ của tôi hoặc sân bay là bao nhiêu?"
+            ],
+            [
+              "Giới hạn km",
+              "Không nêu",
+              "Mỗi ngày được bao nhiêu km, và mỗi km vượt tính bao nhiêu?"
+            ],
+            [
+              "Bảo hiểm",
+              "Không nêu",
+              "Bảo hiểm chi trả những gì, và tôi phải trả bao nhiêu nếu xảy ra tai nạn?"
+            ],
+            [
+              "Nhiên liệu và phí cầu đường",
+              "Không nêu",
+              "Trả xe với mức nhiên liệu nào, và phí cầu đường thanh toán ra sao?"
+            ],
+            [
+              "Trả xe trễ",
+              "Không nêu",
+              "Phụ thu mỗi giờ là bao nhiêu?"
+            ],
+            [
+              "Phạt nguội",
+              "Không nêu",
+              "Cửa hàng được giữ lại tiền để xử lý phạt nguội trong bao lâu?"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Lấy câu trả lời ngay trong khung chat",
+          "text": "Hãy hỏi cả bảy câu trong một tin nhắn trước khi trả tiền. Các câu trả lời bằng chữ là bằng chứng của bạn nếu hóa đơn thay đổi khi trả xe."
+        }
+      ]
+    },
+    {
+      "id": "documents-and-licence",
+      "title": "Người nước ngoài có thuê được ô tô ở Việt Nam không, và Carbi cần giấy tờ gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Được, nếu bằng lái của bạn có giá trị tại Việt Nam. Nghĩa là bạn có bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước Vienna 1968 mang kèm bằng lái gốc, như [tin đăng của Carbi](/carbi) nêu."
+        },
+        {
+          "type": "p",
+          "text": "Về giấy tờ, tin đăng yêu cầu căn cước và bằng lái hạng B2, \"hoặc xe máy kèm giấy đăng ký xe\". Cách ghi này không rõ ràng. Xe máy có thể dùng làm tài sản thế chấp, nhưng không thể thay cho bằng lái ô tô, nên hãy hỏi Carbi cần bạn đưa những gì."
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng không nói người nước ngoài xuất trình gì thay cho căn cước Việt Nam. Hãy hỏi xem hộ chiếu có đủ không, và Carbi chỉ xem bản gốc hay giữ lại."
+        },
+        {
+          "type": "h3",
+          "text": "Bằng lái hạng B có giống hạng B2 không?"
+        },
+        {
+          "type": "p",
+          "text": "Với ô tô thông thường thì có. Hạng B hiện nay áp dụng cho ô tô chở tối đa 8 người không kể tài xế, theo [Điều 57 của luật giao thông đường bộ năm 2024](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). Bằng B2 cũ vẫn có giá trị đến ngày hết hạn in trên bằng, theo [Điều 89](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-89)."
+        },
+        {
+          "type": "h3",
+          "text": "Giấy phép lái xe quốc tế nào được công nhận?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ những giấy phép cấp theo Công ước 1968 bởi quốc gia đã tham gia công ước này. [Dữ liệu điều ước của Liên Hợp Quốc](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en), xem ngày 26 tháng 12 năm 2026, cho thấy tình trạng của một số quốc tịch phổ biến:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Đã tham gia:** Việt Nam, Vương quốc Anh, Pháp và Đức.",
+            "**Đã ký nhưng chưa phê chuẩn:** Hàn Quốc.",
+            "**Không có trong danh sách:** Hoa Kỳ, Canada, Úc, New Zealand, Nhật Bản, Ấn Độ và Ireland."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Người lái xe từ Anh nên xin loại giấy phép 1968, đúng loại mà [GOV.UK](https://www.gov.uk/driving-abroad/international-driving-permit) ghi cho Việt Nam. Bài hướng dẫn về [giấy phép lái xe quốc tế ở Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi đề cập thêm nhiều nước khác."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Mang theo cả hai giấy tờ",
+          "text": "Người lái ô tô có giấy phép 1968 nhưng không mang bằng lái gốc tương ứng bị phạt {{vnd:8000000-10000000}}. Không có bằng lái hợp lệ bị phạt {{vnd:18000000-20000000}}. Cả hai mức đều nằm trong Điều 18 của [Nghị định 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), xem vào tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book-carbi",
+      "title": "Liên hệ Carbi và đặt xe như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nhắn tin cho Carbi qua khung chat trong [gian hàng eno.vn](/carbi), nơi niêm yết xe và giá theo ngày. Bạn cũng có thể gọi các số điện thoại trên [trang liên hệ của Carbi](https://chothuexecarbihcm.com/lien-he), trong đó có 0906 985 986 và 0909 490 950."
+        },
+        {
+          "type": "p",
+          "text": "Trang này ghi hai địa chỉ trên cùng một con đường, 26 Đường 21 và 20/A1 Đường 21, thuộc phường Thông Tây Hội. Đây là Phường 8 cũ của quận Gò Vấp. Nếu tự đến nhận xe, hãy hỏi trước cần đến địa chỉ nào."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gửi ngày thuê và mẫu xe",
+              "text": "Cho biết giờ nhận và trả xe, mẫu xe và địa chỉ giao. Hỏi xem xe còn trống không và tổng tiền là bao nhiêu."
+            },
+            {
+              "title": "Cho xem bằng lái trước",
+              "text": "Gửi thông tin loại bằng lái hoặc giấy phép bạn có và quốc gia cấp. Yêu cầu câu trả lời đồng ý rõ ràng trước khi chuyển bất kỳ khoản tiền nào."
+            },
+            {
+              "title": "Thỏa thuận tiền cọc bằng văn bản",
+              "text": "Ghi rõ số tiền, cách thanh toán, ngày hoàn cọc và những khoản có thể bị trừ. Theo [hướng dẫn đặt xe](https://chothuexecarbihcm.com/huong-dan) của Carbi, bước đặt cọc diễn ra sau khi yêu cầu đặt xe được chấp nhận."
+            },
+            {
+              "title": "Kiểm tra xe và giấy tờ xe",
+              "text": "Đối chiếu giấy đăng ký xe với số khung, như tin đăng khuyên. Quay video thân xe, bánh xe, đồng hồ nhiên liệu và đồng hồ km, rồi ký biên bản bàn giao."
+            },
+            {
+              "title": "Trả xe và hoàn tất biên bản",
+              "text": "Đi quanh xe kiểm tra cùng nhân viên, ký biên bản trả xe và lấy lại giấy tờ bạn đã để lại. Xác nhận khi nào tiền cọc được hoàn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car-rental-in-ho-chi-minh-city-compared",
+      "title": "Thuê ô tô ở TP. Hồ Chí Minh: Carbi so với nơi khác ra sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Carbi hợp với bạn nếu bạn muốn một trong 13 xe của họ, có bằng lái hợp lệ và ở trong hoặc gần Gò Vấp. Hãy chọn nơi khác nếu bạn muốn điều khoản cọc và km được công bố rõ, hoặc cần tài xế."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách thuê ô tô ở TP. Hồ Chí Minh, theo trang hoặc tin đăng của từng bên cung cấp, tháng 12 năm 2026",
+          "headers": [
+            "Lựa chọn",
+            "Giá một ngày",
+            "Tiền cọc hoặc thế chấp",
+            "Phù hợp nhất với",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Carbi](/carbi), Gò Vấp",
+              "{{vnd:800000-2500000}}",
+              "Thấp, không công bố số tiền",
+              "Người cần giao xe miễn phí trong Gò Vấp",
+              "Không công bố điều khoản km hay bảo hiểm"
+            ],
+            [
+              "[KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to), Bình Chánh",
+              "{{vnd:600000-2000000}}",
+              "Xe máy kèm giấy tờ, hoặc {{vnd:20000000}} tiền mặt",
+              "Người muốn điều khoản công khai, gồm sẵn 400 km một ngày",
+              "Cọc tiền mặt cao hơn nếu bạn không có xe máy"
+            ],
+            [
+              "[Quê Hương](/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien)",
+              "{{vnd:700000-1800000}}",
+              "Không công bố",
+              "Người cần xe bán tải hoặc Ford Transit 16 chỗ",
+              "Không công bố điều khoản cọc hay km"
+            ],
+            [
+              "[Xe Mioto qua MoMo](https://momo.vn/thue-xe-tu-lai)",
+              "Hiển thị theo từng xe trong ứng dụng",
+              "Xe máy hoặc tài sản trị giá khoảng {{vnd:15000000}}",
+              "Người muốn đặt xe của chủ xe tư nhân qua ứng dụng",
+              "Yêu cầu giấy tờ hộ khẩu Việt Nam"
+            ],
+            [
+              "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), có tài xế",
+              "{{vnd:1500000-2500000}} cho xe 4 đến 7 chỗ, chưa gồm 8% VAT",
+              "Không đề cập",
+              "Người không có bằng lái hợp lệ",
+              "Giới hạn 10 giờ và 100 km một ngày"
+            ],
+            [
+              "[Trang thuê ô tô của eno.vn](/car-rental-ho-chi-minh-city) (của chính chúng tôi)",
+              "Trung vị {{vnd:1000000}} vào ngày 1 tháng 12 năm 2026",
+              "Do từng cửa hàng hoặc chủ xe quy định",
+              "Người muốn xem xe của nhiều cửa hàng cùng lúc",
+              "Điều khoản khác nhau, nên bạn phải hỏi từng cửa hàng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cùng một mẫu xe có thể đắt hoặc rẻ hơn tùy cửa hàng. Dưới đây là những xe mà cả Carbi và ít nhất một trong hai cửa hàng còn lại đều đăng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá ngày của cùng mẫu xe tại ba gian hàng eno.vn, xem ngày 26 tháng 12 năm 2026. Đời xe và phiên bản khác nhau",
+          "headers": [
+            "Mẫu xe",
+            "Carbi",
+            "KarPlus",
+            "Quê Hương"
+          ],
+          "rows": [
+            [
+              "Mazda 3",
+              "{{vnd:900000}}",
+              "Không đăng",
+              "{{vnd:900000}}"
+            ],
+            [
+              "Kia Cerato",
+              "{{vnd:900000}}",
+              "{{vnd:800000}}",
+              "{{vnd:900000}}"
+            ],
+            [
+              "Hyundai Elantra",
+              "{{vnd:1000000}}",
+              "{{vnd:900000}}",
+              "Không đăng"
+            ],
+            [
+              "VinFast Lux A",
+              "{{vnd:1000000}}",
+              "Không đăng",
+              "{{vnd:900000}}"
+            ],
+            [
+              "Mazda 6",
+              "{{vnd:1300000}}",
+              "{{vnd:900000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Kia Sedona",
+              "{{vnd:1600000}}",
+              "Không đăng",
+              "{{vnd:1400000}}"
+            ],
+            [
+              "Kia Carnival",
+              "{{vnd:1800000}}",
+              "{{vnd:2000000}}",
+              "{{vnd:1800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu đi gia đình hoặc nhóm, hãy so sánh thêm các mẫu xe trong bài hướng dẫn [thuê xe 7 chỗ tại TP. Hồ Chí Minh](/huong-dan/thue-xe-7-cho-tphcm). Nếu bằng lái của bạn không được công nhận ở đây, hãy xem [giá thuê xe có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Thuê xe tháng của Carbi:** website có mục thuê tháng nhưng không nói rõ giá áp dụng cho khoảng thời gian nào. Hãy yêu cầu Carbi báo giá bằng văn bản.",
+            "**Trách nhiệm khi xảy ra tai nạn:** không trang nào của Carbi mà chúng tôi đã đọc giải thích điều này. Hãy đọc kỹ hợp đồng và xem [những lỗi cần tránh khi thuê ô tô](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap).",
+            "**Thuê xe tự lái ngoài TP. Hồ Chí Minh:** với thủ đô, hãy xem [thuê xe tự lái ở Hà Nội](/huong-dan/thue-xe-tu-lai-ha-noi).",
+            "**Giá thuê nhà:** nếu bạn tìm \"giá thuê ở TP. Hồ Chí Minh bao nhiêu\" để thuê căn hộ, [eno.vn Rent Index](/hcmc-rent-index) ghi nhận giá chào thuê trung vị của căn một phòng ngủ là {{vnd:9500000}} một tháng vào ngày 26 tháng 12 năm 2026. Xem [giá thuê trung bình theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Carbi có cho thuê xe kèm tài xế không?",
+      "a": "Các tin đăng eno.vn của Carbi, xem ngày 26 tháng 12 năm 2026, chỉ cho thuê xe tự lái và không có giá kèm tài xế. Nếu cần tài xế, hãy hỏi Carbi qua chat, hoặc chọn công ty có công bố giá thuê kèm tài xế."
+    },
+    {
+      "q": "Carbi có mở cửa 24 giờ không?",
+      "a": "Website của Carbi quảng cáo hỗ trợ khách hàng 24 giờ mỗi ngày, nhưng trang liên hệ không ghi giờ mở cửa văn phòng. Hãy hẹn giờ trước khi đến nhận hoặc trả xe, nhất là vào đêm khuya."
+    },
+    {
+      "q": "Xe của Carbi là số tự động hay số sàn?",
+      "a": "Những tin đăng của Carbi trên eno.vn có ghi loại hộp số đều ghi số tự động. Nếu bằng lái của bạn chỉ cho phép lái xe số tự động, hãy xác nhận qua chat hộp số của đúng chiếc xe đó trước khi trả tiền."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Carbi: self-drive car rental prices for 4-seat and 7-seat cars",
+      "publisher": "Carbi",
+      "url": "https://chothuexecarbihcm.com/thue-xe-tu-lai-tphcm-car-bi-hcm-xe-4-cho-7-cho-doi-moi-gia-tot"
+    },
+    {
+      "title": "Carbi: contact page",
+      "publisher": "Carbi",
+      "url": "https://chothuexecarbihcm.com/lien-he"
+    },
+    {
+      "title": "Carbi: booking and handover guide",
+      "publisher": "Carbi",
+      "url": "https://chothuexecarbihcm.com/huong-dan"
+    },
+    {
+      "title": "Carbi: about the company",
+      "publisher": "Carbi",
+      "url": "https://chothuexecarbihcm.com/gioi-thieu"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP on road traffic penalties, full text",
+      "publisher": "Government of Vietnam (xaydungchinhsach.chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Convention on Road Traffic, Vienna, 8 November 1968: status",
+      "publisher": "United Nations Treaty Collection",
+      "url": "https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 57",
+      "publisher": "Hệ thống pháp luật Việt Nam",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 89",
+      "publisher": "Hệ thống pháp luật Việt Nam",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-89"
+    },
+    {
+      "title": "International driving permit",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/driving-abroad/international-driving-permit"
+    },
+    {
+      "title": "Self-drive car rental on MoMo",
+      "publisher": "MoMo",
+      "url": "https://momo.vn/thue-xe-tu-lai"
+    },
+    {
+      "title": "Ho Chi Minh City private car rental with driver",
+      "publisher": "Saigon Car",
+      "url": "https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "6ae567bd30f935d91c1e3fad07da5428b1ebfa3e5d20c9321fb9874977432b9d",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa ba chiếc ô tô kích cỡ khác nhau đỗ cạnh các tòa nhà trong thành phố nhiệt đới, phía trước là một chiếc chìa khóa xe.",
+      "caption": "Thuê xe tự lái tại TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "6d95c69af1a9df4297ffcc3ed8e09cdf6aaf001408ab2a9732afb045143cf384",
+        "w": 1448,
+        "h": 1086,
+        "after": "carbi-deposit-and-terms",
+        "alt": "Hình minh họa một cái bắt tay phía trên chiếc ô tô nhỏ, bên dưới là các đồng xu trơn và một chiếc chìa khóa xe.",
+        "caption": "Thỏa thuận số tiền đặt cọc bằng văn bản trước khi đặt chỗ."
+      }
+    ]
+  }
+}

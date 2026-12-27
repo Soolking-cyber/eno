@@ -71,7 +71,7 @@
               "Sapo Pro",
               "{{vnd:249000}} a month ([Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), December 2026)",
               "One stock list across 5 marketplace shops and 5 social pages",
-              "AI points are included for 3 months only, then cost extra"
+              "AI use is limited by points: 100 a month, each to be used within 3 months; more can be bought"
             ],
             [
               "eno for business (our own service)",
@@ -147,7 +147,7 @@
         },
         {
           "type": "p",
-          "text": "**Cost:** Meta's agent is free to get started. Zalo's chatbot needs at least the Growth plan. Sapo includes an AI chatbot, but its 100 points a month last three months, according to [Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), as of December 2026."
+          "text": "**Cost:** Meta's agent is free to get started. Zalo's chatbot needs at least the Growth plan. Sapo includes an AI chatbot with 100 AI points a month, each to be used within 3 months, and more can be bought, according to [Sapo](https://www.sapo.vn/bang-gia-sapo-go.html), as of December 2026."
         },
         {
           "type": "p",
@@ -510,7 +510,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2026-12-26",
   "images": {
     "hero": {
       "id": "74069ce2d42b1bc8536aa78f106ecb365f02787aad8acd3a0dba47cdff02df75",

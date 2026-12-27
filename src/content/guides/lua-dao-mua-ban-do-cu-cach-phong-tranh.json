@@ -1,0 +1,442 @@
+{
+  "slug": "lua-dao-mua-ban-do-cu-cach-phong-tranh",
+  "title": "Lừa đảo mua bán đồ cũ ở Việt Nam: cách phòng tránh",
+  "description": "Chiêu lừa đặt cọc, biên lai giả và trung gian ở Việt Nam diễn ra thế nào, sàn nào bảo vệ khoản thanh toán, và cần làm gì trong vài giờ đầu sau khi lỡ chuyển tiền.",
+  "h1": "Lừa đảo khi mua bán đồ cũ ở Việt Nam và cách phòng tránh",
+  "eyebrow": "Mua đồ cũ",
+  "intro": "Để tránh bị lừa khi mua bán đồ cũ ở Việt Nam, đừng đặt cọc trước khi xem hàng và hãy cảnh giác với mức giá chỉ bằng một nửa hay một phần ba giá mới, chiêu mà Công an Hưng Yên nêu hồi tháng 7/2026. Nếu ứng dụng ngân hàng cảnh báo về người nhận, hãy dừng lại. Theo Ngân hàng Nhà nước Việt Nam, tính đến ngày 20/12/2026, khách hàng đã tạm dừng hoặc hủy chuyển tiền khoảng 3,6 triệu lượt sau những cảnh báo như vậy.",
+  "keyPoints": [
+    "**Khoản đặt cọc chính là cái bẫy.** Công an mô tả những người bán nhận cọc hoặc nhận đủ tiền rồi chặn liên lạc và xóa bài đăng, theo [Công an Hưng Yên, tháng 7/2026](https://cafef.vn/thong-bao-quan-trong-toi-nguoi-hay-mua-hang-online-188260710213836326.chn).",
+    "**Cho Tot không còn giữ tiền hộ bạn.** [Quy chế hoạt động](https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot) của sàn, xem ngày 26/12/2026, ghi rõ cả tính năng đặt cọc lẫn thanh toán đảm bảo đều đã ngừng.",
+    "**Người bán cũng là mục tiêu.** Ảnh chụp màn hình chuyển khoản không chứng minh được gì: chỉ giao hàng khi tiền đã hiện trong tài khoản của chính bạn.",
+    "**Với xe cộ, chủ xe thật và xe thật vẫn chưa đủ.** Hãy kiểm tra xem tài khoản bạn chuyển tiền vào có đúng là của chủ xe đứng tên trên đăng ký không.",
+    "**Gọi ngân hàng trước, rồi đến công an.** Ai đó về sau đề nghị lấy lại tiền giúp bạn để thu phí thì nhiều khả năng đang lừa bạn lần hai."
+  ],
+  "sections": [
+    {
+      "id": "common-second-hand-scams",
+      "title": "Những chiêu lừa đảo đồ cũ thường gặp ở Việt Nam là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thường gặp nhất là tin đăng nhận cọc rồi biến mất, tráo hàng, biên lai chuyển khoản giả, đường link độc hại, giao dịch qua trung gian và cuộc gọi giao hàng giả. Mỗi chiêu đều có một bước kiểm tra để chặn."
+        },
+        {
+          "type": "table",
+          "caption": "Sáu chiêu lừa và cách chặn từng chiêu, theo cảnh báo của công an và báo chí, xem ngày 26/12/2026",
+          "headers": [
+            "Chiêu lừa",
+            "Dấu hiệu bạn thấy",
+            "Cách chặn"
+          ],
+          "rows": [
+            [
+              "Nhận cọc rồi biến mất",
+              "Bài đăng thanh lý với giá bằng một nửa hay một phần ba giá mới, rồi yêu cầu đặt cọc hoặc trả đủ tiền trước khi giao hàng ([Công an Hưng Yên](https://cafef.vn/thong-bao-quan-trong-toi-nguoi-hay-mua-hang-online-188260710213836326.chn))",
+              "Xem hàng trước khi chuyển bất kỳ khoản tiền nào"
+            ],
+            [
+              "Tráo hàng",
+              "Kiện hàng chứa đồ giả, hàng nhái kém chất lượng hoặc mẫu khác ([Công an Hưng Yên](https://cafef.vn/thong-bao-quan-trong-toi-nguoi-hay-mua-hang-online-188260710213836326.chn))",
+              "Gặp trực tiếp, hoặc mở kiện hàng trước khi trả tiền"
+            ],
+            [
+              "Biên lai giả",
+              "Người mua đưa xem lệnh chuyển khoản \"thành công\" nhưng tiền không bao giờ về ([Tạp chí Công Thương](https://tapchicongthuong.vn/nhan-dien-lua-dao-gia-mao-bien-lai-chuyen-tien-thanh-cong-116612.htm))",
+              "Kiểm tra số dư trong ứng dụng ngân hàng của chính bạn"
+            ],
+            [
+              "Đường link hoặc mã QR",
+              "Đường link \"xác nhận đơn hàng\", mã QR giảm phí vận chuyển, hoặc yêu cầu cung cấp mã OTP ([CafeF, tháng 5/2026](https://cafef.vn/coi-chung-mat-tien-khi-mua-hang-tu-cac-hoi-nhom-thanh-ly-do-cu-tren-facebook-188260514062305055.chn))",
+              "Không mở gì và không chia sẻ mã nào"
+            ],
+            [
+              "Trung gian",
+              "Có người sao chép tin rao thật rồi thu tiền của người mua ([Công an Đà Nẵng](https://sggp.org.vn/tranh-sap-bay-khi-mua-ban-o-to-tren-mang-post870771.html))",
+              "Chỉ trả tiền cho chủ sở hữu đứng tên trên giấy tờ"
+            ],
+            [
+              "Cuộc gọi giao hàng giả",
+              "\"Shipper\" nói rằng tiền đã chuyển nhầm vào một tài khoản giao hàng và bạn phải trả tiền để hủy ([Công an Cần Thơ](https://cafef.vn/cong-an-dua-ra-thong-bao-nguoi-dan-can-luu-y-ve-thu-doan-lien-quan-den-ship-hang-188260804071949383.chn))",
+              "Cúp máy và gọi số chính thức của đơn vị vận chuyển"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Giá bằng một nửa giá mới có phải lúc nào cũng là lừa đảo?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Một món đồ cũ được bán đàng hoàng vẫn có thể chỉ bằng nửa giá mới, nên hãy so tin rao với các tin bán đồ cũ khác cùng mẫu, đừng chỉ so với giá cửa hàng. Với điện thoại, hãy bắt đầu từ [giá iPhone cũ theo từng mẫu](/huong-dan/iphone-cu). Giá thấp hơn hẳn các món cũ khác, kèm theo yêu cầu đặt cọc, là dấu hiệu nên bỏ qua."
+        },
+        {
+          "type": "h3",
+          "text": "Tài khoản Facebook lâu năm có chứng minh người bán là thật không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Tài khoản mới, không có tương tác thật là dấu hiệu đáng ngờ, nhưng kẻ lừa đảo cũng chiếm đoạt những tài khoản thật, có uy tín rồi đăng bài thanh lý giả từ đó, [CafeF đưa tin từ Hà Tĩnh vào tháng 5/2026](https://cafef.vn/coi-chung-mat-tien-khi-mua-hang-tu-cac-hoi-nhom-thanh-ly-do-cu-tren-facebook-188260514062305055.chn). Nếu tài khoản của bạn bè bỗng rao bán cả nhà đồ đạc, hãy gọi điện cho người đó."
+        }
+      ]
+    },
+    {
+      "id": "buy-without-losing-a-deposit",
+      "title": "Làm sao mua đồ cũ mà không mất tiền cọc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy yêu cầu người bán chứng minh họ có món đồ, kiểm tra hàng, rồi trả tiền khi nhận. Người bán thật gần như không mất gì khi đồng ý làm theo thứ tự này."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xin ảnh mới chụp hoặc gọi video trực tiếp",
+              "text": "Kẻ lừa đảo lấy ảnh trên mạng. Hãy yêu cầu thứ mà ảnh sao chép không thể có, chẳng hạn tờ giấy ghi ngày hôm nay đặt cạnh số sê-ri."
+            },
+            {
+              "title": "Kiểm tra người bán",
+              "text": "Xem tài khoản lập từ bao giờ, các giao dịch trước đây và đánh giá. Các bước đầy đủ có trong bài [cách kiểm tra người bán trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+            },
+            {
+              "title": "Đề nghị đến lấy hàng thay vì đặt cọc",
+              "text": "Hãy nói rằng bạn có thể đến ngay hôm nay và trả tiền tại chỗ. Nếu câu trả lời vẫn là \"cọc trước\", hãy bỏ qua."
+            },
+            {
+              "title": "Gặp mặt và dùng thử",
+              "text": "Chọn nơi đông người vào ban ngày. [Mẹo mua hàng an toàn](https://trogiup.chotot.com/nguoi-mua/meo-mua-hang-an-toan/) của Cho Tot khuyên nên đi cùng ít nhất một người khác, tốt nhất là người am hiểu sản phẩm. Hãy bật máy lên thử, và yêu cầu người bán đăng xuất mọi tài khoản trên điện thoại hoặc laptop ngay trước mặt bạn."
+            },
+            {
+              "title": "Nếu buộc phải gửi hàng, hãy trả tiền khi nhận",
+              "text": "Thỏa thuận bằng văn bản rằng bạn được mở kiện hàng trước khi trả tiền. Thanh toán khi nhận hàng chỉ bảo vệ bạn nếu bạn được kiểm tra trước."
+            },
+            {
+              "title": "Đọc tên người nhận trước khi xác nhận",
+              "text": "Tên phải khớp với người bạn đang giao dịch. Nếu ngân hàng cảnh báo về tài khoản đó, [lời khuyên của Ngân hàng Nhà nước](https://anninhthudo.vn/ngan-hon-63-nghin-ty-dong-co-nguy-co-bi-lua-dao-ngan-hang-nha-nuoc-dua-loat-canh-bao-den-nguoi-dan-post671238.antd) là dừng giao dịch ngay lập tức."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Cảnh báo của ngân hàng rất đáng đọc",
+          "text": "Hệ thống cảnh báo chung của Ngân hàng Nhà nước về các tài khoản đáng ngờ có tên là SIMO. Tính đến ngày 20/12/2026, khách hàng đã nhận cảnh báo từ hệ thống này hơn 8,9 triệu lượt, và đã tạm dừng hoặc hủy chuyển tiền khoảng 3,6 triệu lượt, [theo Ngân hàng Nhà nước, Dan Tri đưa tin](https://dantri.com.vn/kinh-doanh/nhnn-siet-xac-minh-tai-khoan-khach-nghi-gian-lan-lua-dao-phai-den-quay-20261223150435491.htm). Không có cảnh báo không có nghĩa là tài khoản an toàn."
+        }
+      ]
+    },
+    {
+      "id": "scams-aimed-at-sellers",
+      "title": "Những chiêu lừa nào nhắm vào người bán đồ cũ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chiêu chính là thanh toán giả: người mua đưa xem biên lai chuyển khoản, lấy hàng rồi đi, còn tiền không hề về. Hãy đợi đến khi tiền vào tài khoản của bạn, dù người mua hay người giao hàng có vẻ vội đến đâu."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Biên lai chỉnh sửa.** Phần mềm có thể tạo ra biên lai ngân hàng trông như thật. [Tạp chí Công Thương](https://tapchicongthuong.vn/nhan-dien-lua-dao-gia-mao-bien-lai-chuyen-tien-thanh-cong-116612.htm) khuyên nên giữ hàng cho đến khi tiền đã vào tài khoản của bạn.",
+            "**Đòi hoàn tiền.** Người mua chưa hề trả tiền vẫn có thể đòi bạn trả lại tiền. [Trang an toàn Marketplace của Meta](https://www.meta.com/safety/scam-prevention/marketplace-safety/) khuyên hãy kiểm tra tài khoản của chính bạn, kể cả khi được cho xem ảnh chụp màn hình.",
+            "**Đường link để \"nhận\" tiền.** Để nhận chuyển khoản, bạn chỉ cần đưa số tài khoản và tên. Bạn không bao giờ phải nhập mật khẩu hay mã OTP.",
+            "**Người mua nhờ bạn nói dối.** Nếu họ muốn bạn nói với người đến xem hàng một mức giá hoặc tên chủ sở hữu khác, có thể bạn đang bị kéo vào một vụ lừa đảo trung gian."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn phải dọn nhà trước một thời hạn, hãy bắt đầu sớm để người mua hay hối thúc khó gây sức ép với bạn. [Kế hoạch bán đồ trong bốn tuần](/huong-dan/thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may) nêu rõ thứ tự các việc."
+        }
+      ]
+    },
+    {
+      "id": "middleman-vehicle-scam",
+      "title": "Chiêu lừa trung gian khi mua bán ô tô, xe máy diễn ra thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kẻ lừa đảo đứng giữa người bán thật và người mua thật, kể cho mỗi bên một câu chuyện khác nhau, rồi bảo người mua chuyển tiền vào tài khoản thứ ba. Hai bên ngay thẳng có thể gặp nhau ngay cạnh chiếc xe thật mà vẫn bị lừa."
+        },
+        {
+          "type": "p",
+          "text": "Trong một vụ [được Sai Gon Giai Phong đưa tin vào tháng 9/2026](https://sggp.org.vn/tranh-sap-bay-khi-mua-ban-o-to-tren-mang-post870771.html), một chủ xe rao bán chiếc Mazda CX-30 với giá {{vnd:630000000}}. Kẻ lừa đảo sao chép tin rao và chào bán xe cho một người mua ở Hà Nội với giá {{vnd:530000000}}. Chủ xe đã được dặn phải nói rằng xe là của người khác. Người mua chuyển {{vnd:300000000}} vào tài khoản do kẻ lừa đảo chỉ định."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Hỏi người đứng cạnh xe về giá bán và tên chủ xe. Lời dặn **không bàn về giá** tại chỗ là dấu hiệu cảnh báo rõ ràng.",
+            "Đối chiếu căn cước của chủ xe với bản gốc đăng ký xe, và số khung, số máy với chiếc xe.",
+            "Chỉ trả tiền cho chủ xe đứng tên đăng ký, hoặc người có giấy ủy quyền được chính chủ xe xác nhận với bạn.",
+            "Ghi giá bán, tiền cọc, thời hạn và cách xử lý nếu một bên rút lui vào giấy có chữ ký."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cũng hãy cảnh giác với các khoản cọc giữ xe lớn. [Công an phường Nam Đồ Sơn, Hải Phòng](https://cafef.vn/cong-an-phat-canh-bao-khan-nguoi-dan-mua-o-to-xe-may-can-dac-biet-chu-y-188261114144840366.chn) cho biết vào tháng 11/2026 rằng kẻ lừa đảo bán xe thường đòi 20% đến 50% giá trị, rồi thêm phí vận chuyển, giấy tờ hoặc hải quan. Một số còn làm giả giấy tờ xe và căn cước, nên ảnh chụp giấy tờ không phải là bằng chứng. Về giấy tờ, xem bài [mua xe máy cũ](/huong-dan/mua-xe-may-cu-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "marketplace-payment-protection",
+      "title": "Sàn mua bán nào ở Việt Nam bảo vệ khoản thanh toán của bạn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trong bốn sàn được so sánh ở đây, chỉ Shopee công bố chính sách đảm bảo cho người mua kèm thời hạn hoàn tiền mà chúng tôi xác nhận được là áp dụng cho Việt Nam. Với ba sàn còn lại, hãy coi đó là giao dịch cá nhân và trả tiền khi nhận hàng."
+        },
+        {
+          "type": "table",
+          "caption": "Bảo vệ thanh toán trên bốn sàn, theo trang của chính từng sàn, xem ngày 26/12/2026",
+          "headers": [
+            "Sàn",
+            "Phù hợp nhất với",
+            "Nếu hàng không đúng",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "Shopee",
+              "Hàng được gửi đến bạn và thanh toán ngay trên sàn",
+              "Bạn có thể yêu cầu trả hàng hoặc hoàn tiền trong vòng 15 ngày kể từ khi nhận hàng, theo [trung tâm trợ giúp của Shopee](https://help.shopee.vn/portal/4/article/79314-%5BMua-s%E1%BA%AFm-an-to%C3%A0n%5D-Shopee-%C4%90%E1%BA%A3m-B%E1%BA%A3o-l%C3%A0-g%C3%AC?previousPage=other+articles)",
+              "Kiểm tra hàng trực tiếp trước khi đặt mua"
+            ],
+            [
+              "Cho Tot",
+              "Giao dịch đồ cũ gần nhà, gặp trực tiếp người bán",
+              "Bạn có thể khiếu nại với bộ phận chăm sóc khách hàng, nơi có thể cảnh cáo hoặc khóa tài khoản người bán, theo [quy chế hoạt động](https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot)",
+              "Giữ tiền hộ: tính năng này được ghi là đã ngừng"
+            ],
+            [
+              "Facebook Marketplace",
+              "Giao dịch gần nhà, gặp trực tiếp người bán",
+              "Bạn có thể báo cáo người bán. [Trang Purchase Protection](https://www.facebook.com/help/228307904608701) mà chúng tôi mở, hiển thị bằng tiếng Việt, cho biết chính sách này chưa áp dụng tại khu vực của chúng tôi",
+              "Purchase Protection, theo nội dung trang đó"
+            ],
+            [
+              "eno.vn (trang của chúng tôi)",
+              "Tin rao vặt cho người nước ngoài và người địa phương ở Việt Nam",
+              "Bạn có thể báo cáo tin đăng để đội ngũ của trang mở hồ sơ xử lý, như [trang an toàn](/safety) giải thích",
+              "Xử lý thanh toán: bạn trả tiền trực tiếp cho người bán, nên eno.vn không thể hoàn tiền hay đảo ngược giao dịch chuyển khoản"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu không thể gặp người bán, hãy chọn sàn có quy trình hoàn tiền và thanh toán ngay trên sàn. Nếu muốn thử sofa, xe hay điện thoại trước khi trả tiền, trang rao vặt hợp với bạn hơn, miễn là hai bên thật sự gặp nhau."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đường link \"thanh toán đảm bảo\" nay là dấu hiệu cảnh báo",
+          "text": "Vì Cho Tot ghi rằng tính năng này đã ngừng, hãy nghi ngờ bất kỳ ai gửi cho bạn đường link để thanh toán qua đó. Hãy mở ứng dụng của chính sàn và tìm tùy chọn đó ở đấy."
+        }
+      ]
+    },
+    {
+      "id": "deal-with-a-marketplace-scam",
+      "title": "Phải làm gì khi đã trả tiền rồi mới biết bị lừa?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gọi ngay cho ngân hàng, lưu lại bằng chứng, rồi trình báo cơ quan công an gần nhất. Ngân hàng Nhà nước khuyên [đừng đợi đến khi chắc chắn](https://anninhthudo.vn/ngan-hon-63-nghin-ty-dong-co-nguy-co-bi-lua-dao-ngan-hang-nha-nuoc-dua-loat-canh-bao-den-nguoi-dan-post671238.antd), vì càng chậm thì càng khó chặn dòng tiền."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gọi đường dây nóng chính thức của ngân hàng",
+              "text": "Yêu cầu ngân hàng tra soát giao dịch và tìm cách phong tỏa số tiền. Nếu bạn đã tiết lộ mật khẩu hay mã, hoặc đã mở đường link, hãy yêu cầu khóa cả tài khoản và dịch vụ ngân hàng trực tuyến."
+            },
+            {
+              "title": "Lưu lại mọi thứ trước khi bị chặn",
+              "text": "Chụp màn hình tin rao, đường link trang cá nhân, đoạn chat, số điện thoại, tài khoản nhận tiền và biên lai chuyển khoản."
+            },
+            {
+              "title": "Trình báo công an",
+              "text": "Mang bằng chứng đến trụ sở công an gần nhất, đi cùng người nói được tiếng Việt nếu cần. Tháng 4/2025, Cục Cảnh sát hình sự thuộc Bộ Công an [công bố số 0692.345.860](https://tuoitre.vn/plo/bo-cong-an-cong-bo-so-dien-thoai-tiep-nhan-thong-tin-lua-dao-post846100.html) để tiếp nhận tin báo lừa đảo."
+            },
+            {
+              "title": "Báo cáo tài khoản với sàn",
+              "text": "Hãy làm việc này sau khi đã lưu bằng chứng, vì tin đăng có thể biến mất."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Mất số tiền nhỏ có đáng trình báo không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, dù một khoản nhỏ có thể tự nó chưa đủ để khởi tố vụ án hình sự. Bộ luật Hình sự mới, có hiệu lực từ ngày 1/3/2027, nâng ngưỡng thông thường của tội lừa đảo từ {{vnd:2000000}} lên {{vnd:5000000}}, [theo Công an Hưng Yên](https://congan.hungyen.gov.vn/bo-luat-hinh-su-nam-2026-nhung-diem-moi-nguoi-dan-can-biet-c243634.html)."
+        },
+        {
+          "type": "p",
+          "text": "Cũng trang này cho biết một số quy định có lợi cho người phạm tội đã được áp dụng từ ngày 3/12/2026, nên hãy hỏi công an sẽ áp dụng ngưỡng nào. Trong một số trường hợp, vụ việc nhỏ hơn vẫn có thể bị truy cứu hình sự, hoặc bị xử phạt hành chính và buộc trả lại tài sản."
+        },
+        {
+          "type": "p",
+          "text": "Nhiều nạn nhân chọn im lặng. Trong khảo sát năm 2025 của Hiệp hội An ninh mạng quốc gia với 60.300 người dùng, chỉ 32,12% nạn nhân cho biết đã báo cơ quan chức năng, [Thanh Nien đưa tin vào tháng 1/2026](https://thanhnien.vn/lan-dau-sau-nhieu-nam-so-nan-nhan-lua-dao-truc-tuyen-tai-viet-nam-giam-185260107144851366.htm)."
+        },
+        {
+          "type": "h3",
+          "text": "Dịch vụ thu hồi tiền có lấy lại được tiền không?"
+        },
+        {
+          "type": "p",
+          "text": "Đừng trả tiền cho dịch vụ nào tự liên hệ với bạn. [Công an Đà Nẵng cảnh báo vào tháng 8/2026](https://cafef.vn/canh-giac-voi-lua-dao-lan-hai-sau-khi-mat-tien-188260831155826124.chn) rằng có những kẻ giả danh luật sư, công an hoặc chuyên gia an ninh mạng tiếp cận nạn nhân lừa đảo để đòi phí trả trước hoặc thông tin ngân hàng."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài viết này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Tin cho thuê nhà và tiền cọc căn hộ.** Xem bài [tin cho thuê giả và lừa đảo tiền cọc](/huong-dan/lua-dao-thue-nha-dat-coc-cach-phong-tranh).",
+            "**Kiểm tra từng loại sản phẩm.** Điện thoại, laptop và xe cũ đều cần cách kiểm tra riêng; bài [mua đồ điện tử cũ ở đâu](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin) là điểm khởi đầu.",
+            "**Vụ việc của bạn có thành công hay không.** Hãy hỏi công an, hoặc luật sư đã đọc bằng chứng của bạn."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ở Việt Nam có chợ bán hàng giả không?",
+      "a": "Chợ là thật, nhưng một số quầy bán hàng giả. Tháng 5/2026, Viet Nam News đưa tin các đợt kiểm tra tại chợ Bến Thành và Saigon Square ở TP. Hồ Chí Minh đã ghi nhận 71 vi phạm và tịch thu 1.574 sản phẩm giả mạo nhãn hiệu. Hãy coi món \"hàng hiệu cũ\" không có chứng từ mua hàng là chưa được xác thực, dù bán ở đâu."
+    },
+    {
+      "q": "5 chiêu lừa đảo phổ biến nhất hiện nay ở Việt Nam là gì?",
+      "a": "Khảo sát năm 2025 của Hiệp hội An ninh mạng quốc gia, được Thanh Nien đưa tin vào tháng 1/2026, xếp các chiêu lừa đảo trực tuyến sau là phổ biến nhất: giả danh công an hoặc cơ quan chức năng khác, trúng thưởng giả, mời đầu tư lợi nhuận cao, rồi đến giả shipper và lừa tình qua mạng. Trong danh sách này, cuộc gọi giao hàng giả là chiêu mà người mua sắm trực tuyến dễ gặp nhất."
+    },
+    {
+      "q": "Đưa số tài khoản ngân hàng cho người mua ở Việt Nam có an toàn không?",
+      "a": "Số tài khoản và tên chủ tài khoản là những gì người mua cần để chuyển khoản. Tuyệt đối không chia sẻ mật khẩu, mã PIN, mã OTP hay thông tin thẻ, và đừng mở đường link nào tự nhận là để giải ngân khoản thanh toán. Hãy kiểm tra tiền đã về hay chưa trong ứng dụng ngân hàng của chính bạn."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Quy chế hoạt động website cung cấp dịch vụ thương mại điện tử Chợ Tốt",
+      "publisher": "Cho Tot",
+      "url": "https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot"
+    },
+    {
+      "title": "Bộ luật Hình sự năm 2026: Những điểm mới người dân cần biết",
+      "publisher": "Hung Yen Provincial Police",
+      "url": "https://congan.hungyen.gov.vn/bo-luat-hinh-su-nam-2026-nhung-diem-moi-nguoi-dan-can-biet-c243634.html"
+    },
+    {
+      "title": "Mẹo mua hàng an toàn",
+      "publisher": "Cho Tot",
+      "url": "https://trogiup.chotot.com/nguoi-mua/meo-mua-hang-an-toan/"
+    },
+    {
+      "title": "[Mua sắm an toàn] Shopee Đảm Bảo là gì?",
+      "publisher": "Shopee Vietnam",
+      "url": "https://help.shopee.vn/portal/4/article/79314-%5BMua-s%E1%BA%AFm-an-to%C3%A0n%5D-Shopee-%C4%90%E1%BA%A3m-B%E1%BA%A3o-l%C3%A0-g%C3%AC?previousPage=other+articles"
+    },
+    {
+      "title": "Marketplace safety",
+      "publisher": "Meta",
+      "url": "https://www.meta.com/safety/scam-prevention/marketplace-safety/"
+    },
+    {
+      "title": "Purchase Protection",
+      "publisher": "Facebook Help Centre",
+      "url": "https://www.facebook.com/help/228307904608701"
+    },
+    {
+      "title": "NHNN siết xác minh tài khoản, khách nghi gian lận, lừa đảo phải đến quầy",
+      "publisher": "Dan Tri",
+      "url": "https://dantri.com.vn/kinh-doanh/nhnn-siet-xac-minh-tai-khoan-khach-nghi-gian-lan-lua-dao-phai-den-quay-20261223150435491.htm"
+    },
+    {
+      "title": "Ngăn hơn 6,3 nghìn tỷ đồng có nguy cơ bị lừa đảo, Ngân hàng Nhà nước đưa loạt cảnh báo đến người dân",
+      "publisher": "An Ninh Thu Do",
+      "url": "https://anninhthudo.vn/ngan-hon-63-nghin-ty-dong-co-nguy-co-bi-lua-dao-ngan-hang-nha-nuoc-dua-loat-canh-bao-den-nguoi-dan-post671238.antd"
+    },
+    {
+      "title": "Thông báo quan trọng tới người hay mua hàng online",
+      "publisher": "CafeF, citing Hung Yen Provincial Police",
+      "url": "https://cafef.vn/thong-bao-quan-trong-toi-nguoi-hay-mua-hang-online-188260710213836326.chn"
+    },
+    {
+      "title": "Coi chừng mất tiền khi mua hàng từ các hội nhóm thanh lý đồ cũ trên Facebook",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/coi-chung-mat-tien-khi-mua-hang-tu-cac-hoi-nhom-thanh-ly-do-cu-tren-facebook-188260514062305055.chn"
+    },
+    {
+      "title": "Tránh sập bẫy khi mua bán ô tô trên mạng",
+      "publisher": "Sai Gon Giai Phong",
+      "url": "https://sggp.org.vn/tranh-sap-bay-khi-mua-ban-o-to-tren-mang-post870771.html"
+    },
+    {
+      "title": "Công an phát cảnh báo khẩn: Người dân mua ô tô, xe máy cần đặc biệt chú ý",
+      "publisher": "CafeF, citing Nam Do Son ward police, Hai Phong",
+      "url": "https://cafef.vn/cong-an-phat-canh-bao-khan-nguoi-dan-mua-o-to-xe-may-can-dac-biet-chu-y-188261114144840366.chn"
+    },
+    {
+      "title": "Nhận diện lừa đảo giả mạo biên lai chuyển tiền thành công",
+      "publisher": "Industry and Trade Magazine",
+      "url": "https://tapchicongthuong.vn/nhan-dien-lua-dao-gia-mao-bien-lai-chuyen-tien-thanh-cong-116612.htm"
+    },
+    {
+      "title": "Công an đưa ra thông báo, người dân cần lưu ý về thủ đoạn liên quan đến ship hàng",
+      "publisher": "CafeF, citing Can Tho City Police",
+      "url": "https://cafef.vn/cong-an-dua-ra-thong-bao-nguoi-dan-can-luu-y-ve-thu-doan-lien-quan-den-ship-hang-188260804071949383.chn"
+    },
+    {
+      "title": "Cảnh giác với “lừa đảo lần hai” sau khi mất tiền",
+      "publisher": "CafeF, citing Da Nang City Police",
+      "url": "https://cafef.vn/canh-giac-voi-lua-dao-lan-hai-sau-khi-mat-tien-188260831155826124.chn"
+    },
+    {
+      "title": "Bộ Công an công bố số điện thoại tiếp nhận thông tin lừa đảo",
+      "publisher": "Tuoi Tre (PLO)",
+      "url": "https://tuoitre.vn/plo/bo-cong-an-cong-bo-so-dien-thoai-tiep-nhan-thong-tin-lua-dao-post846100.html"
+    },
+    {
+      "title": "Lần đầu sau nhiều năm, số nạn nhân lừa đảo trực tuyến tại Việt Nam giảm",
+      "publisher": "Thanh Nien",
+      "url": "https://thanhnien.vn/lan-dau-sau-nhieu-nam-so-nan-nhan-lua-dao-truc-tuyen-tai-viet-nam-giam-185260107144851366.htm"
+    },
+    {
+      "title": "HCM City intensifies campaign against fake goods at major shopping areas",
+      "publisher": "Viet Nam News",
+      "url": "https://vietnamnews.vn/society/1782118/hcm-city-intensifies-campaign-against-fake-goods-at-major-shopping-areas.html"
+    },
+    {
+      "title": "Safety",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
+    }
+  ],
+  "related": [
+    "is-ho-chi-minh-city-safe",
+    "teaching-job-scams-in-vietnam",
+    "banking-and-sending-money-home-from-vietnam",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "abb28959ac86d33ffb8e731a7c85ee078d1aa32c7921bd9f04b4dac6a607ec1d",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai người kiểm tra một chiếc ghế và xe đạp, bên cạnh là điện thoại có hình tấm khiên và một bàn tay giơ lên chặn đồng xu.",
+      "caption": "Kiểm tra đồ cũ trước khi đặt cọc."
+    },
+    "figures": [
+      {
+        "id": "f18bca11761d435e551d1fb87f8b31e2035e59ad74c68f8c13759e9cb00477a2",
+        "w": 1448,
+        "h": 1086,
+        "after": "middleman-vehicle-scam",
+        "alt": "Người mua đứng cạnh xe máy chuyển một đồng xu về phía người trung gian, trong khi chủ xe cầm điện thoại và chìa khóa.",
+        "caption": "Người trung gian chiếm khoản thanh toán trong giao dịch mua bán xe cũ."
+      }
+    ]
+  }
+}

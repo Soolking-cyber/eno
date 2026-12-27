@@ -1,0 +1,583 @@
+{
+  "slug": "sell-second-hand-goods-vietnam",
+  "title": "Selling used goods in Vietnam: what dealers pay (2026)",
+  "description": "What second-hand dealers in Ho Chi Minh City and Hanoi say they pay for furniture, appliances, wood and restaurant equipment, and how to get a better offer.",
+  "h1": "Selling used goods in Vietnam: what dealers pay and how to get a better price",
+  "eyebrow": "Second-hand selling",
+  "intro": "To clear used goods in Vietnam, send photos to two or three dealers who collect, or sell good pieces yourself online; Ho Chi Minh City dealer Kho Thanh Lý HD puts resale value at 20–40% of the new price. That figure was on its site in December 2026. Dealers are quicker and take mixed loads. A private buyer can pay more, but you handle the photos, messages and collection.",
+  "keyPoints": [
+    "Search for \"thu mua\" (buying in) when you want to sell. Many \"thanh lý\" (clearance) pages are shops selling to you.",
+    "Dealer price lists are wide and are not offers. One Ho Chi Minh City dealer lists used wardrobes at {{vnd:500000-5000000}}, according to [Kho Thanh Lý HD](https://www.khothanhly.net/thu-mua-do-cu-gia-cao-tai-tphcm/), read in December 2026.",
+    "Get two or three quotes, and price good items separately from broken ones so the weak pieces do not pull down the whole lot.",
+    "Ask for one final figure that includes dismantling, carrying and transport. Some dealers include these, while others price them by access.",
+    "Dumping waste on a pavement or road can bring a fine of {{vnd:1000000-2000000}} since 14 November 2026, according to the [Government's policy portal](https://xaydungchinhsach.chinhphu.vn/muc-phat-hanh-vi-vut-rac-do-nuoc-thai-tren-via-he-long-duong-de-roi-vat-lieu-ra-duong-tu-thang-11-2026-11926112613114758.htm)."
+  ],
+  "sections": [
+    {
+      "id": "where-to-sell-used-goods",
+      "title": "Where can you sell used goods in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You have two main routes: a dealer who buys the lot and collects it, or a listing where you find the buyer yourself. Clearing used goods (thanh lý đồ cũ) is a private trade, so no public body sets the prices."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to sell used goods, from each service's own pages, read in December 2026",
+          "headers": [
+            "Route",
+            "Cost to you",
+            "Works well for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "Second-hand dealer",
+              "Often no separate charge, but the cost of the work can lower the offer",
+              "Whole homes, offices, restaurants and tight deadlines",
+              "The dealer needs a resale margin, so expect less than from a private buyer"
+            ],
+            [
+              "[Chợ Tốt](https://trogiup.chotot.com/nguoi-ban/quy-dinh-dang-tin-doi-voi-cac-chuyen-muc-co-thu-phi/)",
+              "For individuals, the first 2 ads per 180 days cost nothing for tables and chairs, and for fridges, air conditioners and washing machines. Extra ads cost {{vnd:11000}} each, or {{vnd:7000}} for a washing machine, excluding VAT",
+              "Single items for local buyers who read Vietnamese",
+              "You answer messages and arrange viewings yourself"
+            ],
+            [
+              "[Facebook Marketplace](https://www.facebook.com/help/1713241952104830)",
+              "The help page we read states no fee",
+              "Local sales, or sales with shipping",
+              "You have to judge each buyer yourself"
+            ],
+            [
+              "[eno.vn](/) (our own site)",
+              "Posting is currently free",
+              "Reaching both expats and locals, with listings and chat translated",
+              "No payment or courier booking in the chat: you arrange both with the buyer"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Choose a dealer if you must empty the place this week. Choose Chợ Tốt or Facebook if you are comfortable selling in Vietnamese. If you want to write in English, you can [post the item on eno.vn](/post). Our [comparison of places to sell used items](/guides/where-to-sell-used-items-vietnam) covers more sites."
+        }
+      ]
+    },
+    {
+      "id": "used-goods-prices-ho-chi-minh-city",
+      "title": "How much do dealers pay in Ho Chi Minh City (HCMC)?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Published buying prices for ordinary furniture mostly run from a few hundred thousand to several million đồng an item. Condition, material and brand decide where yours falls."
+        },
+        {
+          "type": "table",
+          "caption": "Reference prices for used furniture in Ho Chi Minh City. Buying prices: [Kho Thanh Lý HD](https://www.khothanhly.net/thu-mua-do-cu-gia-cao-tai-tphcm/) and [Phong Hải](https://thanhlyphonghai.com/thu-mua-do-cu/). Selling prices: [Thanh Lý Đồ Cũ Giá Tốt](https://thanhlydocugiatot.com.vn/thanh-ly-hang-cu-gia-tot-tphcm/). All read in December 2026",
+          "headers": [
+            "Item",
+            "Kho Thanh Lý HD buys at",
+            "Phong Hải buys at",
+            "Another dealer sells at"
+          ],
+          "rows": [
+            [
+              "Wardrobe",
+              "{{vnd:500000-5000000}}",
+              "{{vnd:1500000-15000000}}",
+              "{{vnd:1000000-10000000}}"
+            ],
+            [
+              "Bed",
+              "{{vnd:400000-6000000}}",
+              "{{vnd:1000000-15000000}}",
+              "{{vnd:1500000-8000000}}"
+            ],
+            [
+              "Sofa",
+              "{{vnd:500000-7000000}}",
+              "{{vnd:650000-3050000}}",
+              "{{vnd:3000000-15000000}}"
+            ],
+            [
+              "Dining table",
+              "{{vnd:800000-4000000}}",
+              "{{vnd:650000-4050000}}",
+              "Not listed for homes"
+            ],
+            [
+              "Café table and chairs",
+              "{{vnd:200000-2500000}}",
+              "{{vnd:105000-1050000}}",
+              "{{vnd:300000-2500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are advertised ranges, not recorded sales, and the pages do not clearly date them. The useful comparison is the first column against the last: a dealer has to collect, clean, store and resell your sofa from that gap."
+        },
+        {
+          "type": "h3",
+          "text": "What is an old washing machine worth?"
+        },
+        {
+          "type": "p",
+          "text": "A working top-loader is listed at {{vnd:600000-2500000}} and a front-loader at {{vnd:1200000-3500000}} across two tables published by [Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/thu-mua-may-giat-cu/) in May 2026. A machine that no longer runs still has a price, at {{vnd:200000-1000000}} in one of those tables."
+        },
+        {
+          "type": "h3",
+          "text": "Which areas does Ho Chi Minh City cover now?"
+        },
+        {
+          "type": "p",
+          "text": "Ho Chi Minh City now includes the former Binh Duong and Ba Ria-Vung Tau provinces, and has had no district level since July 2025. It has 168 wards, communes and special zones, according to [Báo Pháp Luật Việt Nam](https://baophapluat.vn/tp-ho-chi-minh-giu-nguyen-168-phuong-xa-dac-khu-trong-giai-doan-hien-nay.html), as of September 2026. Dealers still advertise by old names such as Tan Phu, Thu Duc or District 7, so give both your ward and your old district."
+        },
+        {
+          "type": "p",
+          "text": "Two dealers with a published address are Phong Hải, at 11A Bùi Cẩm Hổ in Tan Phu, and Thanh Lý Tốt, at 80 Đường Số 5 in the Linh Xuân area of Thu Duc. We have not tested either service. For smaller items, see our guide to [second-hand markets in District 1 and Binh Thanh](/guides/second-hand-markets-in-district-1-and-binh-thanh)."
+        }
+      ]
+    },
+    {
+      "id": "used-wooden-furniture-prices",
+      "title": "What is old wooden furniture worth in Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The type of wood matters more than the size. Ordinary sets are listed from under one million đồng, while platform beds and rare hardwoods are listed far higher."
+        },
+        {
+          "type": "table",
+          "caption": "Buying prices for used wooden furniture, from [Thanh Lý Tốt](https://thanhlytot.vn/bang-gia-thu-mua-do-go-cu-gia-cao-tai-tphcm), page dated May 2025",
+          "headers": [
+            "Item",
+            "Reference price"
+          ],
+          "rows": [
+            [
+              "Ordinary living-room set",
+              "{{vnd:500000-5000000}}"
+            ],
+            [
+              "High-grade solid wood set",
+              "{{vnd:5000000-50000000}}"
+            ],
+            [
+              "Wooden wardrobe",
+              "{{vnd:700000-5000000}}"
+            ],
+            [
+              "Wooden bed",
+              "{{vnd:800000-6000000}}"
+            ],
+            [
+              "Wooden dining set",
+              "{{vnd:700000-8000000}}"
+            ],
+            [
+              "Traditional platform bed",
+              "{{vnd:3000000-100000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Another buyer, [Tùng Thuận Phong](https://docutungthuanphong.com/thu-mua-do-go-cu), lists cabinets and beds at {{vnd:5000000-50000000}} on a page marked as updated in 2026. The gap shows why you should name the wood when asking. Photograph the grain, the joints, the underside and any termite damage or cracks."
+        },
+        {
+          "type": "h3",
+          "text": "Is damaged wooden furniture worth selling?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, but expect little. Around 20 workshops in alley 124 on Phạm Thế Hiển Street, District 8, bought badly damaged tables, chairs and cabinets for {{vnd:50000-100000}} each, according to [VnExpress](https://vnexpress.net/xom-do-go-cu-ven-kenh-sai-gon-3998940.html), as of October 2019. Afzelia wood (gõ đỏ) sets of a table and four chairs sold there for {{vnd:6000000-10000000}}. If you own a rare hardwood piece, have it identified before you accept a price for the whole room."
+        }
+      ]
+    },
+    {
+      "id": "restaurant-equipment-clearance",
+      "title": "How do you sell used restaurant equipment?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sell it while it is still connected and working, and ask for a price per group as well as a price for the lot. Cooking and cooling equipment usually holds more value than tables and chairs."
+        },
+        {
+          "type": "table",
+          "caption": "Buying prices for used restaurant goods in Ho Chi Minh City, from [Thanh Lý Tốt](https://www.thanhlytot.vn/thu-mua-do-nha-hang-cu), read in December 2026",
+          "headers": [
+            "Item",
+            "Reference price",
+            "What lowers it"
+          ],
+          "rows": [
+            [
+              "Wooden tables and chairs, per set",
+              "{{vnd:150000-1500000}}",
+              "Damp, mould, loose joints"
+            ],
+            [
+              "Stainless steel tables and chairs, per set",
+              "{{vnd:100000-800000}}",
+              "Heavy dents, rust"
+            ],
+            [
+              "Stoves and ovens, each",
+              "{{vnd:1000000-10000000}}",
+              "Burnt burners, missing parts"
+            ],
+            [
+              "Freezers, chillers and cold prep tables, each",
+              "{{vnd:1000000-8000000}}",
+              "Gas leaks, dead compressor"
+            ],
+            [
+              "Bars, steel counters and hoods, each",
+              "{{vnd:800000-10000000}}",
+              "Welded in place, bent out of shape"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The same company puts kitchen equipment at 45–70% of the new price and restaurant furniture at 30–50%, according to [Thanh Lý Tốt](https://thanhlytot.vn/thu-mua-do-cu-nha-hang-gia-cao-tai-tphcm), as of April 2026. That is a buyer's advertising, and it is higher than the 20–40% Kho Thanh Lý HD gives for used goods in general. Treat it as a figure to negotiate from."
+        },
+        {
+          "type": "p",
+          "text": "Before the visit, list each item with its year and condition, and photograph the specification labels. Do not sign on the first visit: an offer valid only that day is a warning sign, according to [Báo Hà Tĩnh](https://baohatinh.vn/thanh-ly-nha-hang-lam-gi-de-khong-bi-ep-gia-post319060.html), as of October 2026. That article also promotes a used-goods buyer, but the advice works against any of them."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Check what belongs to the landlord",
+          "text": "Hoods, counters, air conditioners and wiring may be part of the premises. Compare your lease and handover list with the dealer's list before anything is unscrewed."
+        }
+      ]
+    },
+    {
+      "id": "selling-used-goods-hanoi",
+      "title": "Who buys used goods in Hanoi, and at what price?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hanoi has its own dealers who collect, and their published ranges differ widely for the same appliance. Call at least one with a Hanoi address."
+        },
+        {
+          "type": "table",
+          "caption": "Buying prices for used appliances in Hanoi, from [Anh Vũ](https://thumuadocuhanoi.com.vn/thu-mua-do-gia-dung-cu/), [muadocuhanoi.com](https://muadocuhanoi.com/thu-mua-noi-that-gia-dinh/) and [docuducduong.com](https://docuducduong.com/thu-mua-do-gia-dung-ha-noi/), read in December 2026",
+          "headers": [
+            "Item",
+            "Anh Vũ",
+            "muadocuhanoi.com",
+            "docuducduong.com"
+          ],
+          "rows": [
+            [
+              "Air conditioner",
+              "{{vnd:800000-8000000}}",
+              "{{vnd:1000000-3500000}}",
+              "{{vnd:1000000-8000000}}"
+            ],
+            [
+              "Fridge",
+              "{{vnd:500000-12000000}}",
+              "{{vnd:800000-2500000}}",
+              "{{vnd:500000-5000000}}"
+            ],
+            [
+              "Washing machine",
+              "{{vnd:600000-10000000}}",
+              "{{vnd:700000-2000000}}",
+              "{{vnd:800000-6000000}}"
+            ],
+            [
+              "Television",
+              "{{vnd:500000-15000000}}",
+              "{{vnd:1000000-3000000}}",
+              "{{vnd:200000-4000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Anh Vũ** gives its address as 120 Phùng Khoang, Nam Tu Liem, and says surveys and dismantling cost nothing extra.",
+            "**muadocuhanoi.com** gives 125 Đại La, Hai Ba Trung, and also prices furniture: solid wood wardrobes at {{vnd:500000-2000000}} and engineered-wood ones at {{vnd:200000-800000}}.",
+            "**docuducduong.com** has a Hanoi page dated October 2026, but the only address in its footer is in Ho Chi Minh City. It says carrying and transport costs depend on access. Ask who will actually come."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For restaurant goods, [Toplist's Hanoi list](https://toplist.vn/top-list/dia-chi-mua-ban-thanh-ly-do-cu-uy-tin-nhat-ha-noi-40395.htm) names Chợ Đồ Cũ Hồ Tây at 612 Lạc Long Quân, Tay Ho, and Chợ Đồ Cũ Huy Hoàng at 68 Yên Hà, Dong Anh. The list is undated, so call before you travel. If you are buying instead, see our guide to [used furniture in Hanoi](/guides/used-furniture-hanoi)."
+        }
+      ]
+    },
+    {
+      "id": "get-a-higher-price",
+      "title": "How do you get a high price for used goods?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sell the few good pieces privately first, then let dealers compete for the rest. \"High price\" in a dealer's advert means little until you have a final figure in writing."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Split the load into three groups",
+              "text": "Separate pieces worth selling one by one, ordinary working items, and broken items. Do not let a dealer price all three as one lot without seeing a figure for each."
+            },
+            {
+              "title": "Take proof, not just photos",
+              "text": "Photograph the whole item, its label and every fault. Film the fridge, washing machine or air conditioner running, because you cannot show that once it is unplugged."
+            },
+            {
+              "title": "List the good pieces first",
+              "text": "Put them online with the size, age, floor and lift access. Set a date after which they go to a dealer."
+            },
+            {
+              "title": "Send the same message to two or three dealers",
+              "text": "Give the item list, ward, floor, lift, alley width and moving date. Identical details make the quotes comparable."
+            },
+            {
+              "title": "Fix the final figure in a message",
+              "text": "Ask: \"Is this what I receive after dismantling, carrying and transport?\" Also agree who pays if a lift or wall is damaged."
+            },
+            {
+              "title": "Get paid before the truck leaves",
+              "text": "Check the money in your own banking app, not on the buyer's screenshot. Do not pay a deposit to have goods collected."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Access can change the offer. Thanh Lý Tốt says basements, shopping centres and narrow alleys affect its price. In a tower block, book the goods lift before you confirm the time. If you are leaving the country, our [four-week selling plan](/guides/selling-up-before-leaving-vietnam) sets the order."
+        },
+        {
+          "type": "h3",
+          "text": "Do you pay tax when you sell your own things?"
+        },
+        {
+          "type": "p",
+          "text": "Not for reselling your own used belongings, even valuable ones, the Ho Chi Minh City tax department told [Tuổi Trẻ](https://tuoitre.vn/hang-tren-cho-tot-shopee-lazada-vao-tam-ngam-thue-vay-ban-hang-nha-khong-xai-thi-sao-20210509212423144.htm) in May 2021. People who regularly buy to resell are treated differently. Tax rules have changed since then, so ask your local tax office if you sell often or are closing a business."
+        }
+      ]
+    },
+    {
+      "id": "buying-clearance-goods",
+      "title": "What should you check when buying clearance goods?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "See the item working, and get the test period and delivery cost in writing before you pay. Shop terms vary more than their adverts suggest."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Test period:** [Thanh Lý Hàng Cũ](https://thanhlyhangcu.net.vn) gives 7 days to test electrical goods and one month's warranty on air conditioners, excluding installation and materials, according to its site in December 2026.",
+            "**Warranty:** [Đồ Cũ Hoài Lương](https://docuhoailuong.com) advertises up to 30 days, according to its site in December 2026.",
+            "**Delivery:** the same two shops include delivery only above an order value, {{vnd:7000000}} at the first and {{vnd:3000000}} at the second."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Be wary of prices at a half or a third of new, pressure to pay a deposit, and links or QR codes that claim to show the product. Hung Yen police warned about all three in July 2026, according to [Thanh Niên](https://thanhnien.vn/mua-do-cu-hang-thanh-ly-online-coi-chung-bi-lua-185260712142300027.htm). Our guide to [checking a seller before you pay](/guides/check-seller-before-paying-vietnam) goes further, and you can browse [used furniture and appliances on eno.vn](/c/furniture-appliances)."
+        }
+      ]
+    },
+    {
+      "id": "items-nobody-will-buy",
+      "title": "What can you do with items nobody will buy?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask the dealer to take them with the rest of the load, or pay a waste collector. Do not leave them outside."
+        },
+        {
+          "type": "p",
+          "text": "Kho Thanh Lý HD says it will clear unsold leftovers on request, but it does not buy crockery, glassware or broken items. Settle this before the price, while the dealer still wants your good pieces."
+        },
+        {
+          "type": "p",
+          "text": "In Ho Chi Minh City, households must dismantle bulky waste to reduce its size, or pay the collector to do it. The collection fee is agreed between you and the collector, according to [Pháp Luật TP.HCM](https://tuoitre.vn/plo/gia-thu-gom-rac-thai-cong-kenh-o-tphcm-duoc-tinh-bao-nhieu-post798150.html), as of June 2024. Your building management or ward office can tell you who collects locally."
+        },
+        {
+          "type": "p",
+          "text": "Dumping waste in the wrong place in an apartment complex or public area brings a fine of {{vnd:500000-1000000}} under Decree 412/2026/ND-CP, according to the [Government's policy portal](https://xaydungchinhsach.chinhphu.vn/muc-phat-hanh-vi-vut-rac-do-nuoc-thai-tren-via-he-long-duong-de-roi-vat-lieu-ra-duong-tu-thang-11-2026-11926112613114758.htm), as of November 2026. For dumping waste on a pavement or road it is {{vnd:1000000-2000000}}."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Motorbikes:** ownership papers change the process. See [selling a used motorbike in Ho Chi Minh City](/guides/sell-used-motorbike-ho-chi-minh-city).",
+            "**Phones by model:** see [used iPhone prices in Vietnam](/guides/used-iphone-prices-vietnam-by-model).",
+            "**Actual sale prices:** we found no independent record of what dealers finally pay. Every range here is the dealer's own published figure.",
+            "**Company assets:** invoices and accounting for a business clearance are a question for your accountant."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does \"thanh lý đồ cũ\" mean in English?",
+      "a": "It means clearing or selling off used goods. Private sellers use it for moving-out sales, and shops use it for the second-hand stock they sell. To find a business that will buy from you, search for \"thu mua đồ cũ\", which means buying in used goods."
+    },
+    {
+      "q": "Will a second-hand dealer collect just one item?",
+      "a": "Some will. Kho Thanh Lý HD in Ho Chi Minh City said on its site in December 2026 that it collects any quantity, including a single item. For one low-value piece, a dealer may offer little because the trip costs the same, so try a local listing first."
+    },
+    {
+      "q": "Do dealers buy broken fridges, air conditioners and washing machines?",
+      "a": "Some do, for parts or recycling. Anh Vũ in Hanoi says it may accept damaged appliances depending on their condition, and Hoàng Hà Mobile publishes a separate price range for washing machines that no longer run. Say that the item is broken when you ask, so the offer does not change at your door."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fines for littering and dumping waste on pavements and roads from November 2026 (Decree 412/2026/ND-CP)",
+      "publisher": "Government policy portal (xaydungchinhsach.chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/muc-phat-hanh-vi-vut-rac-do-nuoc-thai-tren-via-he-long-duong-de-roi-vat-lieu-ra-duong-tu-thang-11-2026-11926112613114758.htm"
+    },
+    {
+      "title": "Rules for posting in paid categories",
+      "publisher": "Chợ Tốt help centre",
+      "url": "https://trogiup.chotot.com/nguoi-ban/quy-dinh-dang-tin-doi-voi-cac-chuyen-muc-co-thu-phi/"
+    },
+    {
+      "title": "Buying used goods in Ho Chi Minh City",
+      "publisher": "Kho Thanh Lý HD",
+      "url": "https://www.khothanhly.net/thu-mua-do-cu-gia-cao-tai-tphcm/"
+    },
+    {
+      "title": "Buying used goods: price list",
+      "publisher": "Phong Hải",
+      "url": "https://thanhlyphonghai.com/thu-mua-do-cu/"
+    },
+    {
+      "title": "Used goods for sale in Ho Chi Minh City: reference prices",
+      "publisher": "Thanh Lý Đồ Cũ Giá Tốt",
+      "url": "https://thanhlydocugiatot.com.vn/thanh-ly-hang-cu-gia-tot-tphcm/"
+    },
+    {
+      "title": "Price list for buying used wooden furniture",
+      "publisher": "Thanh Lý Tốt",
+      "url": "https://thanhlytot.vn/bang-gia-thu-mua-do-go-cu-gia-cao-tai-tphcm"
+    },
+    {
+      "title": "Buying used restaurant goods in Ho Chi Minh City: item prices",
+      "publisher": "Thanh Lý Tốt",
+      "url": "https://www.thanhlytot.vn/thu-mua-do-nha-hang-cu"
+    },
+    {
+      "title": "Buying goods from closed restaurants: share of new price",
+      "publisher": "Thanh Lý Tốt",
+      "url": "https://thanhlytot.vn/thu-mua-do-cu-nha-hang-gia-cao-tai-tphcm"
+    },
+    {
+      "title": "Buying used wooden furniture in Ho Chi Minh City",
+      "publisher": "Tùng Thuận Phong",
+      "url": "https://docutungthuanphong.com/thu-mua-do-go-cu"
+    },
+    {
+      "title": "Buying used washing machines: reference prices",
+      "publisher": "Hoàng Hà Mobile",
+      "url": "https://hoanghamobile.com/tin-tuc/thu-mua-may-giat-cu/"
+    },
+    {
+      "title": "Buying used household appliances in Hanoi",
+      "publisher": "Anh Vũ",
+      "url": "https://thumuadocuhanoi.com.vn/thu-mua-do-gia-dung-cu/"
+    },
+    {
+      "title": "Buying used home furniture in Hanoi",
+      "publisher": "muadocuhanoi.com",
+      "url": "https://muadocuhanoi.com/thu-mua-noi-that-gia-dinh/"
+    },
+    {
+      "title": "Buying household goods in Hanoi",
+      "publisher": "docuducduong.com",
+      "url": "https://docuducduong.com/thu-mua-do-gia-dung-ha-noi/"
+    },
+    {
+      "title": "Used-goods shops in Hanoi",
+      "publisher": "Toplist",
+      "url": "https://toplist.vn/top-list/dia-chi-mua-ban-thanh-ly-do-cu-uy-tin-nhat-ha-noi-40395.htm"
+    },
+    {
+      "title": "Restaurant clearance: how to avoid being pushed down on price",
+      "publisher": "Báo Hà Tĩnh",
+      "url": "https://baohatinh.vn/thanh-ly-nha-hang-lam-gi-de-khong-bi-ep-gia-post319060.html"
+    },
+    {
+      "title": "The old wooden furniture quarter by a Saigon canal",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/xom-do-go-cu-ven-kenh-sai-gon-3998940.html"
+    },
+    {
+      "title": "Tax on goods sold through online platforms, and selling unused household items",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/hang-tren-cho-tot-shopee-lazada-vao-tam-ngam-thue-vay-ban-hang-nha-khong-xai-thi-sao-20210509212423144.htm"
+    },
+    {
+      "title": "How the collection fee for bulky waste is set in Ho Chi Minh City",
+      "publisher": "Pháp Luật TP.HCM",
+      "url": "https://tuoitre.vn/plo/gia-thu-gom-rac-thai-cong-kenh-o-tphcm-duoc-tinh-bao-nhieu-post798150.html"
+    },
+    {
+      "title": "Buying used and clearance goods online: beware of scams",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/mua-do-cu-hang-thanh-ly-online-coi-chung-bi-lua-185260712142300027.htm"
+    },
+    {
+      "title": "Ho Chi Minh City keeps its 168 wards, communes and special zones",
+      "publisher": "Báo Pháp Luật Việt Nam",
+      "url": "https://baophapluat.vn/tp-ho-chi-minh-giu-nguyen-168-phuong-xa-dac-khu-trong-giai-doan-hien-nay.html"
+    },
+    {
+      "title": "Facebook Marketplace help",
+      "publisher": "Facebook",
+      "url": "https://www.facebook.com/help/1713241952104830"
+    },
+    {
+      "title": "Used and clearance goods: shop terms",
+      "publisher": "Thanh Lý Hàng Cũ",
+      "url": "https://thanhlyhangcu.net.vn"
+    },
+    {
+      "title": "Used goods in Ho Chi Minh City: shop terms",
+      "publisher": "Đồ Cũ Hoài Lương",
+      "url": "https://docuhoailuong.com"
+    }
+  ],
+  "related": [
+    "leaving-vietnam-checklist-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "b7af64b41a183fbc6a990eb614c60bdc1b732ee1f48fb0768d12f4ef39b0c3c6",
+      "w": 1672,
+      "h": 941,
+      "alt": "A seller, buyer and collector gather around used furniture, a refrigerator, a fan and boxed kitchenware.",
+      "caption": "Selling used household goods to dealers or private buyers in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "250bcdc73d75b92fa723aef64cf710c1d872231f3c4a5c56838775f51cb5e84d",
+        "w": 1448,
+        "h": 1086,
+        "after": "buying-clearance-goods",
+        "alt": "Two people inspect a wooden chair and cabinet, with enlarged details of a cracked joint and a door hinge.",
+        "caption": "Checking the condition of used goods before buying."
+      }
+    ]
+  }
+}

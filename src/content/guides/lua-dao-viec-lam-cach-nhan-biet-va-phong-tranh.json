@@ -1,0 +1,449 @@
+{
+  "slug": "lua-dao-viec-lam-cach-nhan-biet-va-phong-tranh",
+  "title": "Lừa đảo việc làm ở Việt Nam và cách phòng tránh (2026)",
+  "description": "Các chiêu lừa đảo việc làm công an cảnh báo năm 2026, điều nhà tuyển dụng được phép yêu cầu, cách kiểm tra công ty và việc cần làm nếu đã lỡ trả tiền.",
+  "h1": "Lừa đảo việc làm ở Việt Nam: cách nhận biết, kiểm tra nhà tuyển dụng và xử lý nhanh",
+  "eyebrow": "Tìm việc an toàn",
+  "intro": "Để tránh lừa đảo việc làm ở Việt Nam, đừng bao giờ trả tiền để được nhận việc: Bộ luật Lao động cấm thu phí tuyển dụng, và 69% trong 403 người tìm việc được Reeracoen khảo sát đầu năm 2025 từng gặp lời mời lừa đảo. Người sử dụng lao động cũng không được giữ bản gốc hộ chiếu, bằng cấp hay nhận tiền đặt cọc. Hãy kiểm tra công ty qua dữ liệu chính thức và qua đầu mối liên hệ do bạn tự tìm. Nếu đã lỡ trả tiền, hãy báo ngân hàng trước, rồi báo công an.",
+  "keyPoints": [
+    "**Bạn không phải trả tiền để được tuyển.** Điều 11 [Bộ luật Lao động](https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html) quy định người lao động không phải trả chi phí tuyển dụng.",
+    "**Bản gốc giấy tờ do bạn giữ.** Người sử dụng lao động giữ bản gốc giấy tờ tùy thân, bằng cấp hoặc chứng chỉ của bạn bị phạt {{vnd:20000000-25000000}}, theo [Tạp chí Luật sư Việt Nam (LSVN)](https://lsvn.vn/muc-phat-doi-voi-hanh-vi-vi-pham-quy-dinh-ve-giao-ket-hop-dong-lao-dong-a176245.html), tính đến tháng 7 năm 2026.",
+    "**Nhận được tiền lúc đầu không chứng minh điều gì.** Chiêu lừa làm nhiệm vụ cho bạn rút những khoản nhỏ trước, rồi đòi nạp khoản lớn, theo [Bộ Công an](https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614), tính đến tháng 9 năm 2026.",
+    "**Đừng bao giờ cho thuê tài khoản ngân hàng như một công việc.** Mức phạt đối với cá nhân bắt đầu từ {{vnd:100000000}}, theo [Người Quan Sát](https://nguoiquansat.vn/tu-9-2-2026-cho-muon-tai-khoan-ngan-hang-co-the-bi-phat-den-200-trieu-dong-265348.html), căn cứ nghị định có hiệu lực từ ngày 9 tháng 2 năm 2026.",
+    "**Sau lần đầu, hãy đề phòng bị lừa lần hai.** Những kẻ nhận lấy lại tiền có thu phí đang nhắm vào người từng bị lừa, theo [Công an Đà Nẵng, CafeF đưa tin](https://cafef.vn/canh-giac-voi-lua-dao-lan-hai-sau-khi-mat-tien-188260831155826124.chn), tính đến tháng 8 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "common-job-scams-in-vietnam",
+      "title": "Các chiêu lừa đảo việc làm phổ biến ở Việt Nam là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn các vụ lừa đảo việc làm ở Việt Nam là lừa nộp tiền trước: kẻ giả danh nhà tuyển dụng mời làm việc nhẹ nhàng, rồi tìm cớ để bạn chuyển tiền. Số còn lại nhắm vào tài khoản ngân hàng, giấy tờ tùy thân hoặc sức lao động của bạn ở nước ngoài."
+        },
+        {
+          "type": "table",
+          "caption": "Các chiêu lừa đảo việc làm được ghi nhận ở Việt Nam năm 2026 và thời điểm cần dừng lại",
+          "headers": [
+            "Chiêu lừa",
+            "Cách thức",
+            "Dừng lại khi",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Làm nhiệm vụ online hoặc làm “cộng tác viên”",
+              "Quảng cáo hứa trả {{vnd:500000-2000000}} một ngày. Ban đầu bạn nhận được những khoản nhỏ, sau đó là các “nhiệm vụ” lớn hơn mà bạn phải bỏ tiền ra.",
+              "Bạn phải nạp tiền mới được kiếm tiền hoặc rút tiền",
+              "[Viet Nam News, The Star đăng lại](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/21/year-end-hiring-boom-in-hanoi-comes-with-scam-warning), tháng 12 năm 2026"
+            ],
+            [
+              "Đơn hàng từ thiện giả",
+              "Bạn mua hàng giá rẻ để “giúp” trẻ em hoặc người già. Sau đó bạn phải hoàn thành 5 đơn hàng mới được hoàn tiền.",
+              "Công việc bắt đầu bằng việc mua hàng",
+              "[Công an Đà Nẵng, qua Soha](https://soha.vn/cong-an-canh-bao-thu-doan-kiem-tien-bat-thuong-nham-vao-nguoi-lao-dong-dip-cuoi-nam-muon-nhan-lai-tien-phai-hoan-thanh-5-don-hang-19826112517243077.htm), tháng 11 năm 2026"
+            ],
+            [
+              "Gia công tại nhà",
+              "Xâu hạt, dán phong bì hoặc việc tương tự, kèm yêu cầu đặt cọc để “giữ” nguyên liệu.",
+              "Bạn bị yêu cầu đặt cọc",
+              "[Công an xã Vĩnh Lộc, qua SGGP](https://www.sggp.org.vn/chieu-tro-lua-dao-tuyen-cong-tac-vien-gia-cong-tai-nha-post865573.html), tháng 8 năm 2026"
+            ],
+            [
+              "Giả danh nhà tuyển dụng của công ty lớn",
+              "Có người tự nhận tuyển dụng cho một công ty có tiếng và thu tiền hồ sơ, đào tạo hoặc thiết bị.",
+              "Xuất hiện bất kỳ khoản phí nào trước khi bạn bắt đầu làm",
+              "[Viet Nam News, The Star đăng lại](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/21/year-end-hiring-boom-in-hanoi-comes-with-scam-warning), tháng 12 năm 2026"
+            ],
+            [
+              "“Việc nhẹ lương cao” ở nước ngoài",
+              "Không cần tay nghề và không có hợp đồng chính thức. Công việc có thể hóa ra là lao động cưỡng bức.",
+              "Không có công ty được cấp phép nào tham gia",
+              "[Bộ Ngoại giao, qua VTV](https://english.vtv.vn/news/vietnam-warns-citizens-against-suspicious-online-job-offers-abroad-20260515081340404.htm), tháng 5 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Lừa đảo việc làm ở Việt Nam phổ biến đến mức nào?"
+        },
+        {
+          "type": "p",
+          "text": "Khi tìm hiểu, chúng tôi không thấy số liệu chính thức nào thống kê riêng lừa đảo việc làm. Trong một khảo sát với 403 người tìm việc, 69% từng gặp lời mời lừa đảo và 78% giảm niềm tin vào các kênh tuyển dụng, theo [Reeracoen Vietnam, DigiconAsia đưa tin](https://digiconasia.net/?p=49399), tính đến quý đầu năm 2025. Reeracoen là công ty tuyển dụng, nên hãy xem đây là kết quả khảo sát chứ không phải số liệu tội phạm."
+        },
+        {
+          "type": "p",
+          "text": "Với lừa đảo trực tuyến nói chung, công an ghi nhận 959 vụ trong sáu tháng đầu năm 2026, giảm 56% so với cùng kỳ năm trước, theo [lực lượng công an phòng, chống tội phạm mạng, VnExpress đưa tin](https://vnexpress.net/lua-dao-truc-tuyen-tai-viet-nam-co-dau-hieu-giam-ro-ret-5112146.html), tính đến tháng 8 năm 2026. Thiệt hại ước tính giảm chậm hơn, khoảng 38%, nên thiệt hại trung bình mỗi vụ được ghi nhận lại tăng lên."
+        }
+      ]
+    },
+    {
+      "id": "how-to-tell-if-a-job-is-scamming-you",
+      "title": "Làm sao biết một công việc có phải lừa đảo?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy so sánh những gì nhà tuyển dụng yêu cầu với những gì pháp luật cho phép. Nếu bị đòi phí, tiền đặt cọc hoặc bản gốc giấy tờ, bạn nên dừng lại, kể cả khi công ty có thật."
+        },
+        {
+          "type": "table",
+          "caption": "Nhà tuyển dụng ở Việt Nam được yêu cầu gì, mức phạt cá nhân vi phạm: Nghị định 283/2026, hiệu lực từ ngày 10 tháng 9 năm 2026",
+          "headers": [
+            "Yêu cầu",
+            "Quy định",
+            "Mức phạt"
+          ],
+          "rows": [
+            [
+              "Phí nộp hồ sơ hoặc phí để được nhận việc",
+              "Không được phép: Điều 11 [Bộ luật Lao động](https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html)",
+              "{{vnd:1000000-3000000}}, đồng thời phải hoàn tiền cho bạn, theo [tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/nhung-diem-moi-ve-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi)"
+            ],
+            [
+              "Bản gốc hộ chiếu, giấy tờ tùy thân hoặc bằng cấp của bạn",
+              "Không được phép: Điều 17 của cùng bộ luật",
+              "{{vnd:20000000-25000000}}, theo [LSVN](https://lsvn.vn/muc-phat-doi-voi-hanh-vi-vi-pham-quy-dinh-ve-giao-ket-hop-dong-lao-dong-a176245.html)"
+            ],
+            [
+              "Đặt cọc bằng tiền hoặc tài sản để bảo đảm hợp đồng",
+              "Không được phép: Điều 17",
+              "{{vnd:20000000-25000000}}, theo [LSVN](https://lsvn.vn/muc-phat-doi-voi-hanh-vi-vi-pham-quy-dinh-ve-giao-ket-hop-dong-lao-dong-a176245.html)"
+            ],
+            [
+              "Hứa hẹn sai sự thật hoặc quảng cáo gây hiểu lầm để lừa người lao động",
+              "Không được phép",
+              "{{vnd:50000000-75000000}} nếu chưa đến mức xử lý hình sự, theo [tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/nhung-diem-moi-ve-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mức phạt đối với tổ chức gấp đôi các mức trên, theo [Tuoi Tre News](https://news.tuoitre.vn/foreign-workers-in-vietnam-what-to-know-as-new-penalty-rules-take-effect-september-10-103260824152235374.htm), tính đến tháng 8 năm 2026. **Điểm cần lưu ý:** mức phạt cho hành vi thu tiền người xin việc khá thấp, nên đừng trông chờ nó răn đe được ai. Các mức phạt này cũng áp dụng cho người sử dụng lao động. Nếu người sử dụng lao động không tồn tại, bạn đang đối mặt với một vụ lừa đảo cần trình báo công an."
+        },
+        {
+          "type": "h3",
+          "text": "Thử việc không lương có phải là lừa đảo?"
+        },
+        {
+          "type": "p",
+          "text": "Đó có thể là một doanh nghiệp có thật nhưng làm sai quy định. Lương thử việc phải bằng ít nhất 85% mức lương của công việc đó, theo Điều 26 [Bộ luật Lao động](https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html). Mỗi công việc chỉ được thử việc một lần. Thời gian tối đa là 180 ngày với người quản lý doanh nghiệp, 60 ngày với công việc cần trình độ cao đẳng trở lên, 30 ngày với công việc cần trình độ trung cấp và công việc kỹ thuật, và 6 ngày làm việc với công việc khác."
+        },
+        {
+          "type": "h3",
+          "text": "Gửi bản sao hộ chiếu có an toàn không?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy đợi đến khi bạn đã kiểm tra công ty và trao đổi với họ qua đầu mối liên hệ do bạn tự tìm. Lệnh cấm tại Điều 17 áp dụng cho bản gốc, nên việc yêu cầu bản sao tự nó không trái luật. Mật khẩu và mã OTP ngân hàng thì khác: không công việc nào cần đến chúng."
+        }
+      ]
+    },
+    {
+      "id": "how-to-check-an-employer-in-vietnam",
+      "title": "Làm sao kiểm tra một nhà tuyển dụng ở Việt Nam có thật?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra hai điều riêng biệt: công ty có tồn tại, và người đang nhắn tin cho bạn có làm việc ở đó. Kẻ lừa đảo thường mượn tên công ty có thật, nên chỉ kiểm tra điều thứ nhất là chưa đủ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Hỏi tên pháp lý và mã số thuế",
+              "text": "Hãy hỏi tên đầy đủ bằng tiếng Việt của công ty, mã số thuế và địa chỉ nơi bạn sẽ làm việc. Nếu người tuyển dụng không chịu nói tên công ty, bạn đã có câu trả lời."
+            },
+            {
+              "title": "Tra cứu công ty",
+              "text": "Dùng mục Tìm doanh nghiệp trên [Cổng thông tin quốc gia về đăng ký doanh nghiệp](https://dangkykinhdoanh.gov.vn). Sau đó tra mã số thuế trên [trang tra cứu của Cục Thuế](https://tracuunnt.gdt.gov.vn/tcnnt/mstdn.jsp). So sánh tên và địa chỉ với tin tuyển dụng."
+            },
+            {
+              "title": "Tự liên hệ với công ty",
+              "text": "Tìm số điện thoại hoặc trang tuyển dụng của công ty mà không dùng bất kỳ đường link nào do người tuyển dụng gửi. Hỏi xem vị trí đó có đang tuyển không và người tuyển dụng có làm việc ở đó không."
+            },
+            {
+              "title": "Xem tận nơi làm việc",
+              "text": "Hãy đến xem trước khi nhận việc, hoặc đề nghị gọi video từ nơi làm việc nếu bạn chưa ở Việt Nam. Kiểm tra xem địa chỉ phỏng vấn có khớp với thông tin của chính công ty không."
+            },
+            {
+              "title": "Yêu cầu ghi các điều khoản bằng văn bản",
+              "text": "Điều 16 Bộ luật Lao động buộc người sử dụng lao động cung cấp thông tin trung thực về công việc, nơi làm việc, điều kiện làm việc, tiền lương và bảo hiểm. Hãy yêu cầu ghi đủ những nội dung này trong hợp đồng trước khi bạn nghỉ việc cũ, lên đường hoặc giao giấy tờ."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Có trang việc làm vẫn phải tự kiểm tra",
+          "text": "Trang của chúng tôi cũng vậy. [Việc làm trên eno.vn](/jobs-vietnam-expats) được dẫn link từ các trang việc làm và trang tuyển dụng của chính nhà tuyển dụng, hoặc do nhà tuyển dụng trực tiếp đăng. eno.vn chưa xác minh các nhà tuyển dụng đó. Với tin được dẫn link, nút Ứng tuyển sẽ mở tin gốc để bạn thấy tin đến từ đâu."
+        }
+      ]
+    },
+    {
+      "id": "job-scams-aimed-at-foreigners-in-vietnam",
+      "title": "Người nước ngoài cần lưu ý gì khi tìm việc ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy cảnh giác với bất kỳ ai bán giấy phép lao động cho bạn, hoặc bảo bạn cứ đi làm khi chưa có giấy phép. Theo luật, người sử dụng lao động chịu trách nhiệm nộp hồ sơ xin giấy phép lao động, theo [LuatVietnam](https://luatvietnam.vn/legal-news/six-key-changes-under-decree-no-393-2026-nd-cp-on-foreign-workers-in-vietnam-4729-116173-article.html), nên một giấy phép được chào mời mà không có người sử dụng lao động thật đứng sau là điều vô lý."
+        },
+        {
+          "type": "p",
+          "text": "Quy định vừa thay đổi trong tháng này. Nghị định 393/2026 thay thế Nghị định 219/2025 từ ngày 5 tháng 12 năm 2026, theo [Công an Lâm Đồng](https://congan.lamdong.gov.vn/nhung-diem-moi-cua-nghi-dinh-so-3932026ndcp-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-N11629.aspx). Người tuyển dụng viện dẫn nghị định cũ có thể chỉ là chưa cập nhật, nhưng hãy hỏi họ nộp hồ sơ theo quy định nào."
+        },
+        {
+          "type": "h3",
+          "text": "Làm việc không có giấy phép lao động thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Cả bạn và người sử dụng lao động đều có thể bị phạt. Người lao động nước ngoài không có giấy phép lao động cũng không có giấy xác nhận miễn giấy phép bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất, theo [Tuoi Tre News](https://news.tuoitre.vn/foreign-workers-in-vietnam-what-to-know-as-new-penalty-rules-take-effect-september-10-103260824152235374.htm), tính đến tháng 8 năm 2026. Người sử dụng lao động là cá nhân có từ 1 đến 10 lao động như vậy bị phạt {{vnd:30000000-45000000}}."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Hỏi rõ ai nộp hồ sơ, ai trả từng khoản chi phí và nếu bị từ chối thì sao. Yêu cầu trả lời bằng văn bản.",
+            "Từ chối chuyển “tiền cọc giấy phép” vào tài khoản ngân hàng cá nhân.",
+            "Đừng bao giờ đồng ý dùng giấy xác nhận kinh nghiệm bị sửa hoặc bịa đặt. Giấy tờ giả trong hồ sơ có mức xử phạt riêng.",
+            "Với công việc đứng lớp, hãy đọc các bài hướng dẫn của chúng tôi về [lừa đảo việc làm giảng dạy](/teach-in-vietnam/teaching-job-scams-in-vietnam) và [hợp đồng giảng dạy](/teach-in-vietnam/english-teaching-contracts-in-vietnam)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "job-offers-abroad-from-vietnam",
+      "title": "Làm sao kiểm tra lời mời đi làm ở nước ngoài đưa ra tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu bạn là lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng, chỉ làm việc với công ty được cấp phép và không trả khoản nào trước khi ký hợp đồng. Đây là trường hợp phổ biến duy nhất mà việc thu phí có thể hợp pháp, và kẻ lừa đảo lợi dụng điều đó."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thời điểm:** công ty được cấp phép chỉ được thu tiền dịch vụ sau khi hợp đồng cung ứng lao động được chấp thuận và hợp đồng của chính bạn đã ký, theo Điều 23 [Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng](https://english.luatvietnam.vn/law-no-69-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-vietnamese-guest-workers-195185-doc1.html).",
+            "**Mức trần:** cũng điều này giới hạn tiền dịch vụ ở khoảng một tháng lương theo hợp đồng cho mỗi 12 tháng làm việc, và tổng cộng ba tháng lương với hợp đồng từ 36 tháng trở lên. Thuyền viên có mức trần khác.",
+            "**Môi giới:** Điều 7 cấm thu tiền môi giới của người lao động.",
+            "**Nơi nộp tiền:** nộp tại trụ sở chính của công ty và lấy biên lai. Kẻ mạo danh dùng tên công ty gần giống hệt và tài khoản cá nhân mang tên giám đốc của công ty thật, theo [cơ quan quản lý lao động ngoài nước, Doanh nghiệp và Hội nhập đưa tin](https://doanhnghiephoinhap.vn/canh-bao-gia-mao-ten-tai-khoan-cua-doanh-nghiep-xkld-de-chiem-doat-tien-87845.html), tính đến tháng 11 năm 2024."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cục Quản lý lao động ngoài nước công bố danh sách các công ty được cấp phép. Ngày 26 tháng 12 năm 2026, chúng tôi không mở được trang web của cục. Nếu bạn cũng không mở được, hãy nhờ cơ quan lao động cấp tỉnh nơi bạn sống xác nhận giấy phép trước khi trả tiền."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Nếu có người đang bị mắc kẹt ở nước ngoài",
+          "text": "Đường dây bảo hộ công dân Việt Nam của Bộ Ngoại giao là +84 981 84 84 84, theo [báo Thanh tra](https://thanhtra.com.vn/doi-ngoai-97D2D2A31/nguoi-dan-canh-giac-tranh-sa-vao-cac-bay-lua-dao-ra-nguoc-ngoai-lam-viec-nhe-luong-cao-508595b9a.html), tính đến tháng 4 năm 2025. Người thân ở Việt Nam cũng nên trình báo với đồn công an gần nhất. Công dân nước khác nên liên hệ đại sứ quán của nước mình."
+        }
+      ]
+    },
+    {
+      "id": "what-to-do-if-you-paid-a-job-scammer",
+      "title": "Cần làm gì nếu đã trả tiền cho kẻ lừa đảo việc làm?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngừng chuyển tiền và liên hệ ngân hàng ngay, rồi mang bằng chứng đến trình báo tại đồn công an gần nhất. Các bước dưới đây dựa theo lời khuyên của [Công an Đà Nẵng, CafeF đưa tin](https://cafef.vn/canh-giac-voi-lua-dao-lan-hai-sau-khi-mat-tien-188260831155826124.chn), tính đến tháng 8 năm 2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Không chuyển thêm đồng nào",
+              "text": "Bỏ qua mọi yêu cầu trả tiền để “xác minh”, “mở khóa” hay “hoàn tiền”. Trả thêm để lấy lại khoản trước chính là cách thiệt hại lớn dần."
+            },
+            {
+              "title": "Liên hệ ngân hàng",
+              "text": "Dùng số điện thoại in trên thẻ hoặc trong ứng dụng của chính ngân hàng. Yêu cầu khóa tài khoản, khóa thẻ và rà soát các giao dịch chuyển tiền."
+            },
+            {
+              "title": "Bảo vệ điện thoại và các tài khoản",
+              "text": "Nếu bạn đã cài ứng dụng hoặc mở đường link họ gửi, hãy ngắt kết nối internet trên điện thoại. Đổi mật khẩu từ một thiết bị khác, bật xác thực hai yếu tố và gỡ ứng dụng đó."
+            },
+            {
+              "title": "Lưu nguyên vẹn bằng chứng",
+              "text": "Giữ lại tin tuyển dụng, đoạn chat, số điện thoại, link trang cá nhân, tên và số tài khoản nhận tiền, cùng mọi biên lai chuyển khoản. Chụp màn hình trước khi kẻ lừa đảo xóa đoạn chat."
+            },
+            {
+              "title": "Trình báo công an",
+              "text": "Đến đồn công an gần nhất và mang theo bằng chứng. Nếu bạn không nói được tiếng Việt, hãy đi cùng người biết tiếng Việt."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Bạn có thể gặp rắc rối vì một công việc lừa đảo không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu “công việc” đó là nhận tiền rồi chuyển đi. Cho thuê hoặc cho mượn dưới 10 tài khoản thanh toán bị phạt {{vnd:100000000-150000000}} đối với cá nhân, theo [Người Quan Sát](https://nguoiquansat.vn/tu-9-2-2026-cho-muon-tai-khoan-ngan-hang-co-the-bi-phat-den-200-trieu-dong-265348.html), căn cứ Nghị định 340/2025. Mức này áp dụng khi hành vi chưa cấu thành tội phạm. Nếu bạn đã làm việc này, hãy ngừng dùng tài khoản, báo ngân hàng và trao đổi với luật sư trước khi khai báo."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những điều bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Người sử dụng lao động có thật nợ lương.** Đó là tranh chấp lao động, không phải lừa đảo. Hãy hỏi cơ quan lao động nơi bạn làm việc hoặc luật sư.",
+            "**Bạn có đủ điều kiện được cấp giấy phép lao động hay không.** Nghị định 393/2026 còn mới, nên hãy hỏi người sử dụng lao động sẽ nộp hồ sơ theo diện nào và xác nhận lại với cơ quan địa phương.",
+            "**Khả năng lấy lại tiền.** Không nguồn nào chúng tôi đọc đưa ra tỷ lệ thu hồi, nên đừng tin bất kỳ ai hứa hẹn một tỷ lệ như vậy.",
+            "**Lừa đảo ngoài lĩnh vực việc làm.** Xem các bài hướng dẫn của chúng tôi về [tin cho thuê nhà giả](/huong-dan/lua-dao-thue-nha-dat-coc-cach-phong-tranh) và [kiểm tra người bán trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Một trong những sai lầm lớn nhất khi tìm việc ở Việt Nam là gì?",
+      "a": "Trả tiền khi chưa kiểm tra nhà tuyển dụng và chưa thấy hợp đồng. Với việc làm ở Việt Nam, Điều 11 Bộ luật Lao động quy định người lao động không phải trả chi phí tuyển dụng, nên chỉ cần bị đòi phí hồ sơ, phí đào tạo hoặc tiền đặt cọc là đủ lý do để bạn từ chối."
+    },
+    {
+      "q": "Lời mời làm việc trên Facebook, Zalo hay Telegram ở Việt Nam có phải luôn là lừa đảo?",
+      "a": "Không, nhưng đây là những ứng dụng kẻ lừa đảo dùng để tìm nạn nhân. Một bài của Viet Nam News tháng 12 năm 2026 nêu tên Facebook, TikTok, Zalo và Telegram. Hãy chỉ xem lời mời ở đó là thông tin ban đầu: tìm thông tin liên hệ của chính công ty, xác nhận trực tiếp với họ về vị trí tuyển dụng, và không cài bất kỳ ứng dụng nào người tuyển dụng gửi."
+    },
+    {
+      "q": "Công ty tuyển dụng ở Việt Nam có được thu tiền của người tìm việc không?",
+      "a": "Không, nếu là tuyển vào một công việc ở Việt Nam: Điều 11 Bộ luật Lao động quy định người lao động không phải trả chi phí tuyển dụng, áp dụng cho cả tuyển qua dịch vụ việc làm lẫn tuyển trực tiếp. Công ty được cấp phép đưa lao động Việt Nam đi làm việc ở nước ngoài tuân theo một luật riêng, cho phép thu tiền dịch vụ có mức trần sau khi ký hợp đồng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Labor Code, Law No. 45/2019/QH14 (English text)",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html"
+    },
+    {
+      "title": "Warning on 25 online scam scenarios in 2026 (in Vietnamese)",
+      "publisher": "Ministry of Public Security",
+      "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+    },
+    {
+      "title": "New points on administrative penalties in labour and social insurance (in Vietnamese)",
+      "publisher": "Hà Tĩnh Province",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/nhung-diem-moi-ve-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi"
+    },
+    {
+      "title": "National Business Registration Portal",
+      "publisher": "Ministry of Finance",
+      "url": "https://dangkykinhdoanh.gov.vn"
+    },
+    {
+      "title": "Taxpayer information lookup",
+      "publisher": "Tax Department, Ministry of Finance",
+      "url": "https://tracuunnt.gdt.gov.vn/tcnnt/mstdn.jsp"
+    },
+    {
+      "title": "New points of Decree 393/2026/ND-CP on foreign workers in Vietnam (in Vietnamese)",
+      "publisher": "Lâm Đồng Provincial Police",
+      "url": "https://congan.lamdong.gov.vn/nhung-diem-moi-cua-nghi-dinh-so-3932026ndcp-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-N11629.aspx"
+    },
+    {
+      "title": "Law on Vietnamese Guest Workers 2020, No. 69/2020/QH14",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/law-no-69-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-vietnamese-guest-workers-195185-doc1.html"
+    },
+    {
+      "title": "Six key changes under Decree No. 393/2026/ND-CP on foreign workers in Vietnam",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/legal-news/six-key-changes-under-decree-no-393-2026-nd-cp-on-foreign-workers-in-vietnam-4729-116173-article.html"
+    },
+    {
+      "title": "Penalties for breaches of labour contract rules (in Vietnamese)",
+      "publisher": "Vietnam Lawyer Magazine (LSVN)",
+      "url": "https://lsvn.vn/muc-phat-doi-voi-hanh-vi-vi-pham-quy-dinh-ve-giao-ket-hop-dong-lao-dong-a176245.html"
+    },
+    {
+      "title": "Foreign workers in Vietnam: what to know as new penalty rules take effect September 10",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/foreign-workers-in-vietnam-what-to-know-as-new-penalty-rules-take-effect-september-10-103260824152235374.htm"
+    },
+    {
+      "title": "Vietnam warns citizens against suspicious online job offers abroad",
+      "publisher": "VTV",
+      "url": "https://english.vtv.vn/news/vietnam-warns-citizens-against-suspicious-online-job-offers-abroad-20260515081340404.htm"
+    },
+    {
+      "title": "Year-end hiring boom in Hanoi comes with scam warning",
+      "publisher": "Viet Nam News, carried by The Star",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/21/year-end-hiring-boom-in-hanoi-comes-with-scam-warning"
+    },
+    {
+      "title": "Police warn of year-end money-making scam aimed at workers (in Vietnamese)",
+      "publisher": "Soha",
+      "url": "https://soha.vn/cong-an-canh-bao-thu-doan-kiem-tien-bat-thuong-nham-vao-nguoi-lao-dong-dip-cuoi-nam-muon-nhan-lai-tien-phai-hoan-thanh-5-don-hang-19826112517243077.htm"
+    },
+    {
+      "title": "Scams recruiting people for piecework at home (in Vietnamese)",
+      "publisher": "Sài Gòn Giải Phóng (SGGP)",
+      "url": "https://www.sggp.org.vn/chieu-tro-lua-dao-tuyen-cong-tac-vien-gia-cong-tai-nha-post865573.html"
+    },
+    {
+      "title": "Beware of a second scam after losing money (in Vietnamese)",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/canh-giac-voi-lua-dao-lan-hai-sau-khi-mat-tien-188260831155826124.chn"
+    },
+    {
+      "title": "Online fraud in Vietnam shows clear signs of falling (in Vietnamese)",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/lua-dao-truc-tuyen-tai-viet-nam-co-dau-hieu-giam-ro-ret-5112146.html"
+    },
+    {
+      "title": "Reeracoen Vietnam survey on job scams",
+      "publisher": "DigiconAsia",
+      "url": "https://digiconasia.net/?p=49399"
+    },
+    {
+      "title": "Fines for lending bank accounts from 9 February 2026 (in Vietnamese)",
+      "publisher": "Người Quan Sát",
+      "url": "https://nguoiquansat.vn/tu-9-2-2026-cho-muon-tai-khoan-ngan-hang-co-the-bi-phat-den-200-trieu-dong-265348.html"
+    },
+    {
+      "title": "Warning on impostors using the names and accounts of overseas labour companies (in Vietnamese)",
+      "publisher": "Doanh nghiệp và Hội nhập",
+      "url": "https://doanhnghiephoinhap.vn/canh-bao-gia-mao-ten-tai-khoan-cua-doanh-nghiep-xkld-de-chiem-doat-tien-87845.html"
+    },
+    {
+      "title": "Beware of “easy job, high pay” traps abroad (in Vietnamese)",
+      "publisher": "Thanh tra newspaper",
+      "url": "https://thanhtra.com.vn/doi-ngoai-97D2D2A31/nguoi-dan-canh-giac-tranh-sa-vao-cac-bay-lua-dao-ra-nguoc-ngoai-lam-viec-nhe-luong-cao-508595b9a.html"
+    },
+    {
+      "title": "Jobs in Vietnam for expats",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/jobs-vietnam-expats"
+    }
+  ],
+  "related": [
+    "teaching-job-scams-in-vietnam",
+    "finding-a-teaching-job-in-vietnam",
+    "english-teaching-contracts-in-vietnam",
+    "vietnam-work-permit-for-english-teachers",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "8e6d1024676649ebf0a17ea2c96a01d9cf24b1dd83e195332e3ab042b6c95d6e",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một người tìm việc xem xét thư mời làm việc để trống bên cạnh chiếc khiên, trong khi một bóng người mờ ám với tay về phía những đồng xu và cuốn giấy tờ tùy thân.",
+      "caption": "Nhận biết lừa đảo việc làm, bảo vệ tiền bạc và giấy tờ gốc của bạn."
+    },
+    "figures": [
+      {
+        "id": "60be43bbddd2117532d0db5ca2d060e04b90b401214ebe11e2f16901aa6c93ef",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-check-an-employer-in-vietnam",
+        "alt": "Một người tìm việc soi một văn phòng qua kính lúp, có các mũi tên nối tập hồ sơ với chiếc điện thoại.",
+        "caption": "Kiểm tra hồ sơ chính thức và liên hệ qua thông tin bạn tự tìm được."
+      }
+    ]
+  }
+}

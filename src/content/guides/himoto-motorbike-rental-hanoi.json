@@ -46,7 +46,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Petrol bikes run from {{vnd:130000}} to {{vnd:230000}} a day for 1–4 days, and from {{vnd:60000}} to {{vnd:160000}} a day for 26–30 days. The model year matters as much as the model. These prices come from HIMOTO's eno.vn listings, read on 25 December 2026, and match [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/) on the same day."
+          "text": "Petrol bikes listed on eno.vn run from {{vnd:130000}} to {{vnd:230000}} a day for 1–4 days, and from {{vnd:60000}} to {{vnd:160000}} a day for 26–30 days. The model year matters as much as the model. These prices come from HIMOTO's eno.vn listings, read on 25 December 2026, and match [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/) on the same day."
         },
         {
           "type": "table",
@@ -156,6 +156,10 @@
           "text": "Sport versions cost {{vnd:20000}} a day more. HIMOTO's price list also adds {{vnd:10000}} a day on manual bikes and ordinary petrol scooters from Friday to Sunday and on public holidays. HIMOTO calls all its prices indicative, and staff confirm the exact figure."
         },
         {
+          "type": "p",
+          "text": "The Honda SH costs {{vnd:300000-350000}} a day, or about {{vnd:6000000}} a month, according to [HIMOTO's Honda SH page](https://himoto.com.vn/thue-xe-sh-ha-noi/), as of December 2026. Only its deposit is quoted bike by bike."
+        },
+        {
           "type": "h3",
           "text": "Why can five days cost less than four?"
         },
@@ -177,7 +181,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "HIMOTO's eno.vn listings price the VinFast Evo 200 Lite, Evo Grand and Feliz 2025 from {{vnd:200000}} a day for 1–4 days. HIMOTO's own website showed lower figures on the same day, so ask which price applies to your bike."
+          "text": "HIMOTO's eno.vn listings price the VinFast Evo 200 Lite, Evo Grand and Feliz 2025 from {{vnd:200000}} a day for 1–4 days. HIMOTO's own website showed lower figures on the same day, so ask which price applies to your bike. Its price list goes by model year: {{vnd:170000}} a day for 1–4 days on 2023–2025 models and {{vnd:220000}} on 2026 models, according to [HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/), as of December 2026."
         },
         {
           "type": "table",
@@ -341,6 +345,10 @@
         },
         {
           "type": "p",
+          "text": "Older licences keep their wider limit. If your A1 was issued before 1 January 2025 and you have not exchanged it, you may still ride motorcycles from 50 cc to under 175 cc, under Article 89 of the Law on Road Traffic Order and Safety, according to [Luật sư Việt Nam](https://lsvn.vn/co-phai-doi-bang-lai-xe-a1-cu-cap-truoc-01-01-2025-sang-loai-moi-khong-1723591442-a146177.html)."
+        },
+        {
+          "type": "p",
           "text": "An international driving permit counts only if it comes from a Vienna Convention country, covers that class of vehicle and is carried with your valid national licence, under [Article 57 of Law 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). A car-only licence does not cover a motorbike."
         },
         {
@@ -351,7 +359,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "Two things to ask for at the shop",
-          "text": "Ask for the engine size on the bike's papers, since anything over 125 cc needs class A. Ask to see the third-party insurance certificate too: driving without that cover is illegal, and HIMOTO's policy page does not mention insurance."
+          "text": "Ask for the engine size on the bike's papers, since anything over 125 cc needs class A, unless you hold an older A1 as described above and the bike is under 175 cc. Ask to see the third-party insurance certificate too: driving without that cover is illegal, and HIMOTO's policy page does not mention insurance."
         }
       ]
     },
@@ -477,7 +485,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "HIMOTO suits riding within Hanoi on a small Honda or an electric scooter. Look elsewhere if you want a large touring bike, or want to finish in another city. HIMOTO is an official eno.vn partner, so weigh its row the way you would the others."
+          "text": "HIMOTO suits riding within Hanoi on a small Honda or an electric scooter. Look elsewhere if you want a large touring bike, or want to finish in another city. HIMOTO is an official eno.vn partner, so keep that in mind when you compare."
         },
         {
           "type": "table",
@@ -526,8 +534,8 @@
         {
           "type": "ul",
           "items": [
-            "**Fines for riding without a valid licence:** we could not open the official decree text today, so we give no amounts. Check the current decree or ask the traffic police.",
-            "**Honda SH prices:** HIMOTO quotes these bike by bike, so ask the shop.",
+            "**Fines for riding without a valid licence:** we could not open the official decree text, so we give no amounts. Check the current decree or ask the traffic police.",
+            "**Honda SH deposits:** HIMOTO quotes these bike by bike, so ask the shop.",
             "**Rentals in Ho Chi Minh City:** HIMOTO lists shops only in Hanoi. See [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city).",
             "**Other products called Himoto:** the name also appears on unrelated goods and apps. This guide is only about the Hanoi rental company."
           ]
@@ -554,6 +562,11 @@
       "title": "HIMOTO motorbike rental price list",
       "publisher": "HIMOTO",
       "url": "https://himoto.com.vn/bang-gia-thue-xe-may/"
+    },
+    {
+      "title": "HIMOTO Honda SH rental in Hanoi",
+      "publisher": "HIMOTO",
+      "url": "https://himoto.com.vn/thue-xe-sh-ha-noi/"
     },
     {
       "title": "HIMOTO rental policy",
@@ -586,6 +599,11 @@
       "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
     },
     {
+      "title": "Must an A1 licence issued before 1 January 2025 be exchanged? (Article 89)",
+      "publisher": "Luật sư Việt Nam",
+      "url": "https://lsvn.vn/co-phai-doi-bang-lai-xe-a1-cu-cap-truoc-01-01-2025-sang-loai-moi-khong-1723591442-a146177.html"
+    },
+    {
       "title": "Vietnam travel advice: safety and security",
       "publisher": "UK government (GOV.UK)",
       "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
@@ -615,7 +633,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-26",
   "images": {
     "hero": {
       "id": "d6ca48f005678e46089156d6c7feabf5e34d96e4a68c4d55a85047aba04e3976",

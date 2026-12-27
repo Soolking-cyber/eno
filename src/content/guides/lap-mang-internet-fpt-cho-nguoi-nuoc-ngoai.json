@@ -1,0 +1,447 @@
+{
+  "slug": "lap-mang-internet-fpt-cho-nguoi-nuoc-ngoai",
+  "title": "Internet FPT cho người nước ngoài: gói, giá, đăng ký (2026)",
+  "description": "Giá internet và truyền hình FPT tại TP. Hồ Chí Minh, Hà Nội và Đà Nẵng, giấy tờ người nước ngoài cần có và những điều cần chốt trước khi ký.",
+  "h1": "Internet và truyền hình FPT cho người nước ngoài tại Việt Nam: gói cước, giá và cách đăng ký",
+  "eyebrow": "Internet tại nhà",
+  "intro": "Người nước ngoài có thể đăng ký internet FPT tại nhà bằng hộ chiếu và giấy xác nhận đăng ký tạm trú, theo trang web của FPT Telecom vào tháng 12/2026. Gói gia đình có tốc độ từ 300 Mbps, thời gian lắp đặt từ 24 đến 72 giờ. Giá tùy theo địa chỉ, và mỗi tòa chung cư có thể có mức giá riêng. Trước khi trả tiền, hãy chốt ba điều bằng văn bản: giá cho tòa nhà của bạn, tiền đặt cọc nếu có và chi phí khi chấm dứt sớm.",
+  "keyPoints": [
+    "**Giấy tờ:** FPT yêu cầu khách nước ngoài có hộ chiếu và giấy xác nhận đăng ký tạm trú; người thuê nhà có thể cần thêm hợp đồng thuê hoặc xác nhận của chủ nhà, theo [FPT Telecom](https://fpt.vn/internet), tháng 12/2026.",
+    "**Giá:** [tin đăng của FPT Telecom trên eno.vn](/fpttelecom) niêm yết gói chỉ có internet từ {{vnd:255000}} đến {{vnd:345000}} mỗi tháng cho nhà riêng ở nội thành, tính đến tháng 11/2026, cộng {{vnd:300000}} phí lắp đặt trả một lần.",
+    "**Nâng cấp đáng tiền nhất:** theo các tin đăng đó, tốc độ tải xuống 1 Gbps (SKY) chỉ đắt hơn 300 Mbps (GIGA) {{vnd:10000}} mỗi tháng.",
+    "**Truyền hình:** thêm FPT Play vào gói SKY tốn thêm {{vnd:4000}} mỗi tháng. Đầu thu truyền hình tính riêng {{vnd:550000}}.",
+    "**Điểm cần lưu ý:** tin đăng có gói 6 tháng và 12 tháng nhưng không nói chấm dứt sớm thì mất bao nhiêu. Hãy hỏi trước khi ký."
+  ],
+  "sections": [
+    {
+      "id": "can-foreigners-get-fpt-internet",
+      "title": "Người nước ngoài có đăng ký internet FPT được không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Được. FPT Telecom, nhà cung cấp internet Việt Nam vận hành dịch vụ và ký hợp đồng với bạn, chấp nhận hộ chiếu thay cho thẻ căn cước Việt Nam. [Hướng dẫn thủ tục bằng tiếng Anh](https://fpt.vn/en/personal/support/information-support/procedure-guides) của công ty nêu rõ điều này với người đứng tên hợp đồng là người nước ngoài."
+        },
+        {
+          "type": "p",
+          "text": "Theo [FPT Telecom](https://fpt.vn/internet), tính đến tháng 12/2026, bạn cần chuẩn bị:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Hộ chiếu của bạn.",
+            "Giấy xác nhận đăng ký tạm trú còn hiệu lực. Thông thường chủ nhà lo việc này: xem [thuê căn hộ dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner). Hãy hỏi FPT chấp nhận loại giấy nào.",
+            "Nếu bạn thuê nhà, có thể cần hợp đồng thuê hoặc xác nhận của chủ nhà. FPT cho biết điều này tùy khu vực."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có phải đặt cọc không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể, nên hãy yêu cầu trả lời bằng văn bản. Trang gói cước hiện tại của FPT không nhắc đến khoản đặt cọc nào cho người nước ngoài. Một trang không ghi ngày của [FPT Telecom TPHCM](https://fpttphcm.vn/ho-tro-khach-hang/thu-tuc-dang-ky-dich-vu/393.html), chân trang ghi năm 2021, nêu mức {{vnd:660000}}, hoàn lại khi thanh lý hợp đồng. Hãy xem con số đó là lý do để hỏi, không phải quy định hiện hành."
+        },
+        {
+          "type": "h3",
+          "text": "Chủ nhà đứng tên hợp đồng được không?"
+        },
+        {
+          "type": "p",
+          "text": "Được, và cách này có thể đơn giản hơn nếu bạn chưa đủ giấy tờ. Điểm bất lợi là khi có thay đổi, FPT sẽ làm việc với người đứng tên hợp đồng. [Hướng dẫn thủ tục](https://fpt.vn/en/personal/support/information-support/procedure-guides) của FPT cho biết có thể chuyển nhượng hợp đồng cho chủ mới mà không mất phí, nên nếu căn hộ đã có sẵn đường truyền thì bạn có thể cân nhắc nhận lại."
+        }
+      ]
+    },
+    {
+      "id": "fpt-internet-prices",
+      "title": "Internet và truyền hình FPT giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gói chỉ có internet giá từ {{vnd:255000}} đến {{vnd:345000}} mỗi tháng, gói internet kèm truyền hình từ {{vnd:269000}}. Đây là giá nội thành cho nhà riêng và nhà phố trên [tin đăng của FPT Telecom tại eno.vn](/fpttelecom), tính đến tháng 11/2026. Giá giống nhau ở TP. Hồ Chí Minh, Hà Nội và Đà Nẵng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá nội thành hằng tháng cho nhà riêng, theo tin đăng của FPT Telecom trên eno.vn, tháng 11/2026",
+          "headers": [
+            "Bạn nhận được",
+            "GIGA",
+            "SKY",
+            "META"
+          ],
+          "rows": [
+            [
+              "Tải xuống / tải lên",
+              "300 / 300 Mbps",
+              "1 Gbps / 300 Mbps",
+              "1 Gbps / 1 Gbps"
+            ],
+            [
+              "Chỉ internet",
+              "{{vnd:255000}}",
+              "{{vnd:265000}}",
+              "{{vnd:345000}}"
+            ],
+            [
+              "Internet và một camera",
+              "{{vnd:255000}}",
+              "{{vnd:265000}}",
+              "{{vnd:345000}}"
+            ],
+            [
+              "Internet và truyền hình FPT Play",
+              "Không niêm yết",
+              "{{vnd:269000}}",
+              "{{vnd:369000}}"
+            ],
+            [
+              "Internet, camera và truyền hình",
+              "Không niêm yết",
+              "{{vnd:304000}}",
+              "{{vnd:404000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng còn nêu các khoản trả một lần sau:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Lắp đặt: {{vnd:300000}}, trả khi lắp lần đầu.",
+            "Đầu thu truyền hình: {{vnd:550000}}, chỉ khi bạn chọn gói có đầu thu. Gói xem qua ứng dụng có giá hằng tháng như nhau mà không cần đầu thu.",
+            "Camera thêm: {{vnd:400000}} mỗi chiếc, tính từ sau chiếc đầu tiên vốn đã có trong gói camera."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tổng chi phí năm đầu là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Với 12 tháng cộng phí lắp đặt, chúng tôi tính theo giá niêm yết được {{vnd:3360000}} cho GIGA, {{vnd:3480000}} cho SKY và {{vnd:4440000}} cho META. SKY kèm truyền hình xem qua ứng dụng là {{vnd:3528000}}. Các con số này chưa tính khuyến mãi và tiền đặt cọc nếu có."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao trang web của FPT lại hiện giá thấp hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Nhiều khả năng là do khu vực. [FPT Telecom](https://fpt.vn/internet) ghi GIGA và SKY ở mức {{vnd:195000}} mỗi tháng trong bảng giá tháng 11/2026, và cho biết giá thực tế thay đổi theo địa chỉ lắp đặt. Tin đăng trên eno.vn ghi giá nội thành. Dù đặt qua kênh nào, hãy hỏi giá cho đúng địa chỉ của bạn."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giá cho chung cư có thể cao hoặc thấp hơn",
+          "text": "Giá niêm yết áp dụng cho nhà riêng và nhà phố. Tin đăng cho biết giá chung cư có thể khác nhau theo tòa nhà, và khu vực ngoại thành cũng có thể khác. Hãy gửi tên tòa nhà và nhận báo giá trước khi so sánh các gói."
+        },
+        {
+          "type": "h3",
+          "text": "Hiện có khuyến mãi không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, với các gói mới kết hợp internet với truyền hình, camera hoặc cả hai. FPT Telecom cho chọn giảm 30% trong 3 tháng đầu hoặc nhận điểm thưởng, từ ngày 1 tháng 12 năm 2026 đến ngày 31 tháng 1 năm 2027, theo [Tiền Phong](https://tienphong.vn/fpt-telecom-mung-tuoi-30-uu-dai-khach-hang-tang-30-va-30000-diem-post1899962.tpo), tháng 12/2026. Tin đăng trên eno.vn không nhắc đến ưu đãi này, nên hãy hỏi xem đơn của bạn có được áp dụng không."
+        }
+      ]
+    },
+    {
+      "id": "which-plan-to-choose",
+      "title": "Nên chọn gói FPT nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với giá niêm yết, SKY hợp với đa số gia đình vì chỉ đắt hơn GIGA {{vnd:10000}} mỗi tháng. Chỉ nên trả tiền cho META nếu bạn tải lên nhiều."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**GIGA:** đủ cho một hoặc hai người. FPT gợi ý khoảng 10 đến 15 thiết bị.",
+            "**SKY:** hợp hơn với nhà ở ghép hoặc gia đình. FPT gợi ý khoảng 15 đến 25 thiết bị. Tốc độ tải lên bằng GIGA.",
+            "**META:** dành cho nhu cầu tải lên dung lượng lớn như tệp video hoặc bản sao lưu. Gói này đắt hơn SKY {{vnd:80000}} mỗi tháng, và phần được thêm là tốc độ tải lên."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Số thiết bị nêu trên lấy từ [FPT Telecom](https://fpt.vn/internet), tháng 11/2026. Nếu ở nhà phố nhiều tầng, hãy hỏi gói có kèm bao nhiêu bộ phát Wi-Fi: gói nhanh hơn không tự giúp sóng xuyên qua sàn bê tông."
+        },
+        {
+          "type": "h3",
+          "text": "Không biết tiếng Việt thì FPT Play có đáng dùng không?"
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn mê bóng đá thì đây là lựa chọn dễ dàng. Gói V.VIP có gần 120 kênh và phát Premier League, theo [FPT Telecom](https://fpt.vn/internet), tháng 11/2026. FPT Play giữ bản quyền giải đấu này tại Việt Nam đến hết mùa giải 2030–31, theo [Việt Nam News](https://vietnamnews.vn/sports/1731434/fpt-play-announces-broadcast-rights-for-english-premier-league-2026-31.html), tháng 12/2025."
+        },
+        {
+          "type": "p",
+          "text": "Chúng tôi chưa xác nhận được gói có những kênh tiếng Anh nào, hay các trận đấu có bình luận tiếng Anh không. Nếu đó là yếu tố quyết định với bạn, hãy hỏi danh sách kênh hiện tại."
+        }
+      ]
+    },
+    {
+      "id": "fpt-viettel-or-vnpt",
+      "title": "FPT so với Viettel và VNPT thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá của ba nhà mạng lớn khá sát nhau, nên đường truyền có sẵn trong tòa nhà có thể quan trọng hơn thương hiệu. Trong bảng này, Viettel có giá khởi điểm thấp nhất, còn gói 1 Gbps của FPT chỉ đắt hơn gói cơ bản của hãng một chút."
+        },
+        {
+          "type": "table",
+          "caption": "Các gói nội thành Hà Nội và TP. Hồ Chí Minh, giá theo tháng, chưa tính khuyến mãi",
+          "headers": [
+            "Nhà mạng và gói",
+            "Tốc độ",
+            "Giá mỗi tháng",
+            "Phù hợp nhất với",
+            "Điểm hạn chế"
+          ],
+          "rows": [
+            [
+              "FPT GIGA ([tin đăng trên eno.vn](/fpttelecom), tháng 11/2026)",
+              "300 Mbps",
+              "{{vnd:255000}}",
+              "Nhà nhỏ, có thể muốn thêm camera",
+              "Không niêm yết gói kèm truyền hình"
+            ],
+            [
+              "FPT SKY ([tin đăng trên eno.vn](/fpttelecom), tháng 11/2026)",
+              "Tải xuống 1 Gbps, tải lên 300 Mbps",
+              "{{vnd:265000}}",
+              "Gia đình và người ở ghép; thêm truyền hình với chi phí nhỏ",
+              "Tải lên không nhanh hơn GIGA"
+            ],
+            [
+              "Viettel NETVT01_H ([Viettel Store](https://viettelstore.vn/tin-tuc/tong-chi-phi-lap-dat-wifi-viettel), tháng 11/2026)",
+              "300 Mbps",
+              "{{vnd:235000}}",
+              "Người muốn cước hằng tháng thấp",
+              "Tốc độ thấp hơn NETVT2_H"
+            ],
+            [
+              "Viettel NETVT2_H ([Viettel Store](https://viettelstore.vn/tin-tuc/tong-chi-phi-lap-dat-wifi-viettel), tháng 11/2026)",
+              "500 Mbps đến 1 Gbps",
+              "{{vnd:265000}}",
+              "Người muốn tốc độ cao hơn từ Viettel",
+              "Tốc độ thực tế tùy đường truyền và thiết bị"
+            ],
+            [
+              "VNPT Home CCCO1 ([Tiền Phong](https://tienphong.vn/vnpt-dua-wi-fi-7-den-nhieu-phan-khuc-khach-hang-post1903822.tpo), tháng 12/2026)",
+              "300 Mbps đến 1 Gbps",
+              "{{vnd:290000}}",
+              "Người cần Wi-Fi 7 kèm camera",
+              "Đắt hơn các gói cơ bản trong bảng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Viettel cũng thu {{vnd:300000}} khi lắp mới, theo [Viettel Store](https://viettelstore.vn/tin-tuc/tong-chi-phi-lap-dat-wifi-viettel), tháng 11/2026. Hãy chọn Viettel hoặc VNPT nếu tòa nhà đã có sẵn đường truyền của họ, hoặc nếu họ báo giá thấp hơn cho địa chỉ của bạn."
+        }
+      ]
+    },
+    {
+      "id": "how-to-sign-up",
+      "title": "Đăng ký internet FPT như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lấy báo giá cho địa chỉ của bạn, thống nhất điều khoản bằng văn bản rồi hẹn kỹ thuật viên. Thời gian lắp đặt từ 24 đến 72 giờ tùy khu vực, theo [FPT Telecom](https://fpt.vn/internet), tháng 12/2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Hỏi chủ nhà hoặc ban quản lý tòa nhà",
+              "text": "Tìm hiểu tòa nhà có những nhà mạng nào, đã có đường truyền đang hoạt động chưa và ai đứng tên. Xin phép trước nếu cần khoan tường."
+            },
+            {
+              "title": "Hỏi giá cho địa chỉ của bạn",
+              "text": "Cung cấp địa chỉ đầy đủ, tên tòa nhà nếu là chung cư và gói bạn muốn."
+            },
+            {
+              "title": "Chốt điều khoản bằng văn bản",
+              "text": "Xác nhận giá hằng tháng, phí lắp đặt, số tháng trả trước, tiền đặt cọc nếu có và chi phí khi chấm dứt sớm."
+            },
+            {
+              "title": "Gửi giấy tờ và ký hợp đồng",
+              "text": "FPT cho biết bạn có thể ký điện tử hoặc ký bản giấy tại địa chỉ lắp đặt. Kiểm tra tên trên hợp đồng có khớp với hộ chiếu không."
+            },
+            {
+              "title": "Kiểm tra trước khi kỹ thuật viên ra về",
+              "text": "Thử Wi-Fi ở những phòng bạn dùng nhiều nhất, và cả truyền hình nếu có đặt. Giữ lại số hợp đồng."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có thể đặt ở đâu?"
+        },
+        {
+          "type": "table",
+          "caption": "Các kênh đăng ký internet FPT tại nhà; hợp đồng được ký với FPT",
+          "headers": [
+            "Kênh",
+            "Giá hiển thị",
+            "Phù hợp nhất để",
+            "Điểm hạn chế"
+          ],
+          "rows": [
+            [
+              "[Trang web của FPT](https://fpt.vn/internet)",
+              "Từ {{vnd:195000}} mỗi tháng trong bảng giá tháng 11/2026; thay đổi theo địa chỉ",
+              "Xem đầy đủ các gói, gồm cả gói chơi game và Wi-Fi 7",
+              "Trang gói cước chúng tôi đọc là bản tiếng Việt"
+            ],
+            [
+              "[Gọi điện cho FPT](https://fpt.vn/en/personal/support/information-support/faqs): 1800 6000 để đăng ký mới, 1900 6600 để được hỗ trợ",
+              "Báo giá qua điện thoại",
+              "Nhận câu trả lời nhanh về địa chỉ của bạn",
+              "FPT không nói rõ nhân viên có nói tiếng Anh không"
+            ],
+            [
+              "[FPT Telecom trên eno.vn](/fpttelecom), sàn của chính eno.vn",
+              "Từ {{vnd:255000}} mỗi tháng, nội thành, tháng 11/2026",
+              "Đọc thông tin gói bằng tiếng Anh và hỏi qua chat",
+              "Tin đăng chỉ có ba gói tại ba thành phố; chung cư cần báo giá riêng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "FPT Telecom là đối tác chính thức của eno.vn. Nếu thích nhắn tin hơn gọi điện, hãy mở [gian hàng trên eno.vn](/fpttelecom), chọn thành phố và gói, rồi gửi địa chỉ qua chat. Tin đăng cho biết eno lo giấy tờ và hẹn lắp đặt. Hãy thống nhất giá qua chat trước, và không bao giờ chuyển tiền đặt cọc qua đường link."
+        }
+      ]
+    },
+    {
+      "id": "moving-pausing-leaving",
+      "title": "Nếu bạn chuyển nhà, đi xa hoặc rời Việt Nam thì sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể chuyển địa điểm hoặc tạm ngưng đường truyền, nhưng chấm dứt sớm mới là điều cần kiểm tra trước khi ký. Hai quy định đầu tiên lấy từ [hướng dẫn thủ tục](https://fpt.vn/en/personal/support/information-support/procedure-guides) của FPT, đọc vào tháng 12/2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chuyển nhà:** bạn có thể chuyển đường truyền đến địa chỉ mới trong cùng tỉnh hoặc thành phố. Phí tùy chi nhánh và thời gian bạn đã là khách hàng. Hãy thêm việc này vào [danh sách việc cần làm khi chuyển nhà](/huong-dan/chuyen-nha-tphcm-checklist-chi-phi-xe-tai).",
+            "**Đi xa dài ngày:** bạn có thể tạm ngưng dịch vụ từ 1 đến 6 tháng. Phí nếu có được ghi trong phụ lục hợp đồng.",
+            "**Chấm dứt sớm:** chúng tôi không tìm thấy trang hiện hành nào của FPT nêu mức phí. [ACC Group](https://accgroup.vn/thanh-ly-hop-dong-mang-fpt), một bên thứ ba có trang không ghi ngày, có vẻ từ năm 2024, nêu mức bồi thường tối đa {{vnd:1100000}} nếu chấm dứt trước 24 tháng, và cho biết phải trả lại modem và đầu thu truyền hình không bị hư hỏng."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Nếu hợp đồng thuê nhà của bạn ngắn hạn",
+          "text": "Hãy hỏi gói 6 tháng, và hỏi bằng văn bản câu này: \"Nếu tôi chấm dứt vào tháng thứ 7, tôi phải trả bao nhiêu và trả lại thiết bị nào?\" Nếu người thuê tiếp theo muốn dùng đường truyền, chuyển nhượng hợp đồng có thể giúp bạn không phải thanh lý."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài viết này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá cho một tòa chung cư hoặc khu vực ngoại thành cụ thể. Chỉ báo giá cho địa chỉ của bạn mới trả lời được.",
+            "Các gói doanh nghiệp, chơi game và Wi-Fi 7 của FPT, có trên [trang web của FPT](https://fpt.vn/internet).",
+            "Dữ liệu di động trong lúc chờ lắp đặt: xem [hướng dẫn về eSIM](/esim-vietnam-guide)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Đăng nhập để quản lý tài khoản internet FPT bằng cách nào?",
+      "a": "Khách hàng FPT Telecom có thể dùng ứng dụng Hi FPT, cũng có chức năng thanh toán cước. Trang trợ giúp tiếng Anh của FPT còn nêu cách thanh toán trực tuyến tại fpt.vn/member. Nếu không đăng nhập được, hãy gọi tổng đài hỗ trợ của FPT 1900 6600, hoạt động 24 giờ mỗi ngày."
+    },
+    {
+      "q": "Quên đóng cước FPT thì sao?",
+      "a": "FPT Telecom có thể khóa dịch vụ. Trang trợ giúp của hãng cho biết khi đó bạn có thể gia hạn truy cập tối đa ba lần tại giahan.fpt.vn, mỗi lần 24 giờ. Lần đầu không mất phí, lần thứ hai và thứ ba tính một khoản phí nhỏ."
+    },
+    {
+      "q": "Nếu đã trả tiền mà FPT không lắp được tại địa chỉ của tôi thì sao?",
+      "a": "Trang trợ giúp của FPT Telecom cho biết bạn được hoàn lại toàn bộ số tiền đã trả nếu việc lắp đặt không thành công. Hãy giữ biên lai và số hợp đồng, rồi gọi 1900 6600."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FPT internet plans, prices and sign-up",
+      "publisher": "FPT Telecom",
+      "url": "https://fpt.vn/internet"
+    },
+    {
+      "title": "Procedure guides",
+      "publisher": "FPT Telecom",
+      "url": "https://fpt.vn/en/personal/support/information-support/procedure-guides"
+    },
+    {
+      "title": "Frequently asked questions",
+      "publisher": "FPT Telecom",
+      "url": "https://fpt.vn/en/personal/support/information-support/faqs"
+    },
+    {
+      "title": "Procedure guides: payment methods",
+      "publisher": "FPT Telecom",
+      "url": "https://fpt.vn/en/personal/support/information-support/procedure-guides?tab=3"
+    },
+    {
+      "title": "Service registration procedure",
+      "publisher": "FPT Telecom TPHCM",
+      "url": "https://fpttphcm.vn/ho-tro-khach-hang/thu-tuc-dang-ky-dich-vu/393.html"
+    },
+    {
+      "title": "FPT Telecom 30th anniversary offer: 30% off or 30,000 points",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/fpt-telecom-mung-tuoi-30-uu-dai-khach-hang-tang-30-va-30000-diem-post1899962.tpo"
+    },
+    {
+      "title": "Total cost of installing Viettel Wi-Fi",
+      "publisher": "Viettel Store",
+      "url": "https://viettelstore.vn/tin-tuc/tong-chi-phi-lap-dat-wifi-viettel"
+    },
+    {
+      "title": "VNPT brings Wi-Fi 7 to more customer groups",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/vnpt-dua-wi-fi-7-den-nhieu-phan-khuc-khach-hang-post1903822.tpo"
+    },
+    {
+      "title": "FPT Play announces broadcast rights for English Premier League 2026-31",
+      "publisher": "Việt Nam News",
+      "url": "https://vietnamnews.vn/sports/1731434/fpt-play-announces-broadcast-rights-for-english-premier-league-2026-31.html"
+    },
+    {
+      "title": "Is there a penalty for ending an FPT contract early?",
+      "publisher": "ACC Group",
+      "url": "https://accgroup.vn/thanh-ly-hop-dong-mang-fpt"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "585ac4b24e8fba4561a4902a91106902ac2ef8ab644bdad3866cd3bba003b118",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một cư dân được vẽ không rõ mặt dùng máy tính xách tay bên cạnh bộ phát Wi-Fi và giấy tờ để trống trong căn hộ yên tĩnh.",
+      "caption": "Internet tại nhà cho người nước ngoài sống ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "f631830763d3d0a12840f134a44548a469b7140078633c0711efb8c019b780ab",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-sign-up",
+        "alt": "Cuốn sổ mở, tấm thẻ in hình ngôi nhà, đôi tay cầm giấy tờ để trống, tiền xu và bộ phát Wi-Fi minh họa việc đăng ký internet.",
+        "caption": "Chuẩn bị giấy tờ, xác nhận chi phí và hẹn lắp đặt internet."
+      }
+    ]
+  }
+}
