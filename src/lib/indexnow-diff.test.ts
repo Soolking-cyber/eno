@@ -3,7 +3,7 @@ import {
   BATCH_MAX, GUARD_MAX_REMOVALS, asSnapshot, batches, diffSnapshots, guardTrip, guardedRemovals, isEligibleUrl, isFrozen,
   nextHold, parseSitemapIndex, parseUrlset, planRun, shouldRebaseline, type Hold, type RunPlan, type Snapshot,
 } from './indexnow-diff'
-import { INDEXED_FOLDERS, LIVE_FOLDERS, folderPath } from './lang-pinned'
+import { LIVE_FOLDERS, folderPath } from './lang-pinned'
 
 const U = (p: string) => `https://eno.vn${p}`
 const H = 60 * 60 * 1000
@@ -109,22 +109,27 @@ describe('the diff', () => {
   })
 })
 
-describe('the guard and the copies only Bing may index', () => {
-  const folders = LIVE_FOLDERS.filter((l) => !INDEXED_FOLDERS.includes(l))
-  const copies = (p: string) => folders.map((l) => U(folderPath(l, p)))
+describe('the guard and a page\'s other languages', () => {
+  const all = (p: string) => [U(p), U(`/vi${p}`), ...LIVE_FOLDERS.map((l) => U(folderPath(l, p)))]
 
-  it('a page leaving with all its copies counts as one more URL, so a few pages a day never trip it', () => {
-    expect(folders.length).toBeGreaterThan(10)
-    const removed = ['/schools/a', '/schools/b', '/schools/c', '/schools/d'].flatMap((p) => [U(p), ...copies(p)])
+  it('a page leaving in all its languages counts once — a school, a sold listing — so a few pages a day never trip it', () => {
+    const removed = ['/schools/a', '/schools/b', '/listings/cmx1', '/listings/cmx2'].flatMap(all)
     expect(removed.length).toBeGreaterThan(GUARD_MAX_REMOVALS)
-    expect(guardedRemovals(removed)).toBe(8)
+    expect(guardedRemovals(removed)).toBe(4)
     expect(guardTrip({ removed, prevCount: 10_000, currCount: 10_000 - removed.length })).toBeNull()
   })
 
-  it('⛔ a whole folder lost still trips it, and an indexed folder\'s copies count one by one as before', () => {
-    const lost = Array.from({ length: 60 }, (_, i) => U(folderPath(folders[0], `/c/x${i}`)))
+  it('a listing that keeps its own page is not counted for the languages an edit took', () => {
+    const removed = Array.from({ length: 60 }, (_, i) => U(`/ko/listings/x${i}`))
+    const next = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [U(`/listings/x${i}`), '']))
+    expect(guardedRemovals(removed, next)).toBe(0)
+    expect(guardedRemovals(removed)).toBe(60)
+    expect(guardedRemovals([U('/ko/c/a')], { [U('/c/a')]: '' })).toBe(1)
+  })
+
+  it('⛔ a whole folder lost still trips it', () => {
+    const lost = Array.from({ length: 60 }, (_, i) => U(folderPath(LIVE_FOLDERS[0], `/c/x${i}`)))
     expect(guardTrip({ removed: lost, prevCount: 10_000, currCount: 9_940 })).toMatch(/removed 60 URLs \(more/)
-    expect(guardedRemovals(INDEXED_FOLDERS.map((l) => U(folderPath(l, '/about'))))).toBe(INDEXED_FOLDERS.length)
   })
 })
 

@@ -1,4 +1,5 @@
 import { buildPagesSitemap } from '@/app/sitemaps/pages.xml/build'
+import { bingListingEntries } from './build'
 import { folderIndexed, folderOf, folderPath, folderPrefixed, hasFolderTwin, liveFolderOf, pinnedVariant, type FolderLang, type ViPilot } from '@/lib/lang-pinned'
 import { siteOrigin, sitemapViLists, urlsetXml } from '@/lib/sitemap'
 
@@ -89,5 +90,6 @@ export function bingFolderEntries(entries: readonly string[], origin: string = s
 
 export async function buildBingFolderSitemap(): Promise<string> {
   const { entries } = await buildPagesSitemap({ rentIndex: 'require' })
-  return urlsetXml(bingFolderEntries(entries), BING_FOLDERS_FILE)
+  // A listing's copies too (2026-12-27), read per row. The IndexNow cron does not ping these: about 17,000 of them, and Bing reads this file.
+  return urlsetXml([...bingFolderEntries(entries), ...await bingListingEntries()], BING_FOLDERS_FILE)
 }

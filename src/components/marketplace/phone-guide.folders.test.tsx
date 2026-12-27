@@ -194,7 +194,7 @@ describe('as committed: a folder copy is live exactly where its translation is c
 
 describe('live, from a fixture translation (nothing committed): complete renders in the folder, incomplete keeps the redirect', () => {
   /**
-   * Turkish: four guides complete — a live folder Google may NOT index (lang-pinned.ts INDEXED_FOLDERS), so they render, noindex. French:
+   * Turkish: four guides complete. French:
    * the VAT guide complete, in a folder Google may index. Japanese: the VAT guide with every string but its title — incomplete.
    */
   const TR_DONE = ['vat-refund-phone-vietnam', 'best-place-to-buy-iphone-vietnam', 'buying-a-used-iphone-vietnam', 'budget-5g-phones-vietnam']
@@ -244,23 +244,22 @@ describe('live, from a fixture translation (nothing committed): complete renders
     expect(m.lp.pinnedRoute('/tr/hoan-thue-vat-mua-dien-thoai')).toBeNull()
   })
 
-  it('one reciprocal hreflang set — the English page, its Vietnamese pair and the indexed copy, x-default English; the incomplete language and the noindex one not named', async () => {
+  it('one reciprocal hreflang set — the English page, its Vietnamese pair and each complete copy, x-default English; the incomplete language not named', async () => {
     expect(m.lp.INDEXED_FOLDERS).toContain('fr')
-    expect(m.lp.INDEXED_FOLDERS).not.toContain('tr')
-    const set = { en: '/vat-refund-phone-vietnam', 'vi-VN': '/hoan-thue-vat-mua-dien-thoai', fr: '/fr/vat-refund-phone-vietnam', 'x-default': '/vat-refund-phone-vietnam' }
+    expect(m.lp.INDEXED_FOLDERS).toContain('tr') // every folder since 2026-12-27
+    const set = { en: '/vat-refund-phone-vietnam', 'vi-VN': '/hoan-thue-vat-mua-dien-thoai', fr: '/fr/vat-refund-phone-vietnam', tr: '/tr/vat-refund-phone-vietnam', 'x-default': '/vat-refund-phone-vietnam' }
     const en = await metaOf(m, 'vat-refund-phone-vietnam', 'en')
     const vi = m.pages['hoan-thue-vat-mua-dien-thoai'].metadata!
     const fr = await metaOf(m, 'vat-refund-phone-vietnam', 'fr')
     const tr = await metaOf(m, 'vat-refund-phone-vietnam', 'tr')
-    for (const [name, head] of [['en', en], ['vi', vi], ['fr', fr]] as const) {
+    for (const [name, head] of [['en', en], ['vi', vi], ['fr', fr], ['tr', tr]] as const) {
       expect(head.alternates?.languages, name).toEqual(set)
-      expect(Object.keys(head.alternates?.languages ?? {}), name).toEqual(['en', 'vi-VN', 'fr', 'x-default'])
+      expect(Object.keys(head.alternates?.languages ?? {}), name).toEqual(['en', 'vi-VN', 'fr', 'tr', 'x-default'])
     }
     expect([en.alternates?.canonical, vi.alternates?.canonical, fr.alternates?.canonical]).toEqual(['/vat-refund-phone-vietnam', '/hoan-thue-vat-mua-dien-thoai', '/fr/vat-refund-phone-vietnam'])
     expect(fr.robots).toBeUndefined() // an indexed copy's head sets no robots, as the English page's (the layout's preview directive applies)
-    // The Turkish copy renders (complete), but Turkish is no folder Google may index: noindex, follow, its own URL as canonical, no hreflang.
-    expect(tr.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
-    expect(tr.alternates).toEqual({ canonical: '/tr/vat-refund-phone-vietnam' })
+    expect(tr.robots).toBeUndefined()
+    expect(tr.alternates?.canonical).toBe('/tr/vat-refund-phone-vietnam')
     // The copy's head is in its language, and so is its share card, at its own URL.
     expect(String(tr.title)).toMatch(/^tr:VAT refund on a phone in Vietnam/)
     expect(String(tr.description)).toMatch(/^tr:How the Vietnamese airport VAT refund works/)
@@ -332,9 +331,9 @@ describe('live, from a fixture translation (nothing committed): complete renders
     expect(await html(m, 'vat-refund-phone-vietnam', 'tr')).toContain('href="/chinh-hang-vs-xach-tay-vietnam"')
   })
 
-  it('the sitemap submits the complete copy in an indexed folder only (not the Turkish one, noindex); links follow completeness alone', () => {
-    expect(m.sitemap.articleFolderEntries('https://eno.vn', '/vat-refund-phone-vietnam')).toEqual(['  <url><loc>https://eno.vn/fr/vat-refund-phone-vietnam</loc></url>\n'])
-    expect(m.sitemap.articleFolderEntries('https://eno.vn', '/best-place-to-buy-iphone-vietnam')).toEqual([])
+  it('the sitemap submits each complete copy; links follow completeness too', () => {
+    expect(m.sitemap.articleFolderEntries('https://eno.vn', '/vat-refund-phone-vietnam')).toEqual(['  <url><loc>https://eno.vn/fr/vat-refund-phone-vietnam</loc></url>\n', '  <url><loc>https://eno.vn/tr/vat-refund-phone-vietnam</loc></url>\n'])
+    expect(m.sitemap.articleFolderEntries('https://eno.vn', '/best-place-to-buy-iphone-vietnam')).toEqual(['  <url><loc>https://eno.vn/tr/best-place-to-buy-iphone-vietnam</loc></url>\n'])
     expect(m.sitemap.articleFolderEntries('https://eno.vn', '/samsung-galaxy-buying-guide-vietnam')).toEqual([])
     expect(m.sitemap.articleFolderEntries('https://eno.vn', '/hoan-thue-vat-mua-dien-thoai')).toEqual([])
     expect(m.lp.localizedHref('/vat-refund-phone-vietnam', 'tr')).toBe('/tr/vat-refund-phone-vietnam')

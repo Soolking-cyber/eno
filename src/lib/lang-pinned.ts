@@ -163,6 +163,20 @@ export const VI_TWIN_FAMILIES: readonly RegExp[] = [
   /^\/how-we-make-guides$/,
 ]
 
+/**
+ * ⛔ FAMILIES WHOSE COPIES ARE DECIDED PER ROW (owner 2026-12-27, phase 2: listing pages, "per row, if ever" above; the same day, every
+ * language). `/vi/listings/<id>` and `/ko/listings/<id>` render that listing in the language for everyone. THE PATH CANNOT SAY whether the
+ * row has words in it, so `hasViTwin` and `hasFolderTwin` stay FALSE here: no link and no picker names one from the path. Only
+ * src/lib/listing-langs.ts, which reads the row, offers one to search (the page's head and the sitemaps). A row without the words still
+ * renders there, canonical to its plain URL, so a listing that loses a translation leaves no dead address.
+ * ⛔ Exactly one segment: `/listings/<id>/edit` has none.
+ * ⛔ WITHDRAWING IT IS NOT A PATTERN MOVE: VI_RETIRED_FAMILIES redirects `/vi` only, and the folders' listing URLs would 404. Take the folders
+ * off INDEXED_FOLDERS (noindex, the pages stay), or make `servesListingLangs` false: every copy is then canonical to its plain page.
+ * ⚠️ THE EDGE: `/listings/*` never reaches the Worker (a sold listing must not be served from its cache), so the eno.vn zone needs the
+ * same no-script route for `/vi/listings/*` and every folder's `/<folder>/listings/*` BEFORE this ships — else the Worker gets them, and caches them.
+ */
+export const VI_ROW_FAMILIES: readonly RegExp[] = [new RegExp(`^/listings/${SEG}$`)]
+
 /** Families that were live and are withdrawn (rollback V-R): their `/vi…` answers a 308 to the plain path. */
 export const VI_RETIRED_FAMILIES: readonly RegExp[] = []
 
@@ -199,8 +213,9 @@ export const LIVE_FOLDERS: readonly FolderLang[] = ['ru', 'ko', 'fr', 'zh-Hans',
  * sampled had never been crawled.
  * German, Spanish and Korean since 2026-12-25 (owner "yes", ahead of the rule below): 28 days to 23 December, clicks without the one
  * worldwide phone-colours guide: ru 45, ko 20, de 17, ar 16, fr 15, es 13 | ja 8, tr 8 | every other folder 7 or fewer.
- * ⛔ THE RULE: add the next ones by clicks (ja, tr…) only once the languages here are crawled and mostly indexed — re-checked
- * in Search Console 2–4 weeks after each release. Append at the end; never reorder (folder-indexing.test.ts holds the order).
+ * ⛔ EVERY LANGUAGE SINCE 2026-12-27 (owner: "open up all sitemaps to google for index", "in all languages"), which ends the step-by-step
+ * rule of 2026-12-21. The switch stays: taking a code off this list keeps its pages, out of Google. Append at the end; never reorder
+ * (folder-indexing.test.ts holds the order).
  * A LIVE FOLDER NOT HERE STILL RENDERS, for everyone, at the same URL, with its links, so its readers keep their translated pages:
  * every page of it is `noindex, follow` FOR GOOGLEBOT (lang-alternates.ts folderIndexing, FOLDER_GOOGLE_NOINDEX — ⛔ never a robots.txt
  * block: Google must crawl a page to read its noindex), no sitemap Google reads lists it, and no hreflang anywhere names it (alternateSet,
@@ -209,7 +224,10 @@ export const LIVE_FOLDERS: readonly FolderLang[] = ['ru', 'ko', 'fr', 'zh-Hans',
  * English and Vietnamese — the plain URLs and every `/vi…` twin — are not folders: nothing here touches them.
  * ⚠️ A SUBSET OF LIVE_FOLDERS: a code here that is not live indexes nothing (folderIndexed).
  */
-export const INDEXED_FOLDERS: readonly FolderLang[] = ['ru', 'ar', 'fr', 'de', 'es', 'ko']
+export const INDEXED_FOLDERS: readonly FolderLang[] = [
+  'ru', 'ar', 'fr', 'de', 'es', 'ko',
+  'ja', 'tr', 'hi', 'zh-Hant', 'zh-Hans', 'pl', 'th', 'id', 'ms', 'km', 'lo', 'fil', 'ta', 'my', 'he',
+]
 
 /**
  * ⛔ TWIN FAMILIES THAT GET NO FOLDER: a family goes here while its text has no translation to render. Empty since 2026-12-02 (the
@@ -262,6 +280,8 @@ export type ViPilot = {
   readonly retired: readonly string[]
   readonly families?: readonly RegExp[]
   readonly retiredFamilies?: readonly RegExp[]
+  /** The families whose twin is decided per row (VI_ROW_FAMILIES); absent or empty = none. */
+  readonly rowFamilies?: readonly RegExp[]
   /** The live language folders (LIVE_FOLDERS); absent or empty = none. */
   readonly folders?: readonly FolderLang[]
   /** Of those, the ones Google may index (INDEXED_FOLDERS); absent or empty = none. */
@@ -283,17 +303,18 @@ export function viPilotFor(
   folders: readonly FolderLang[] = [],
   folderMissing: Readonly<Record<string, readonly string[]>> = {},
   indexedFolders: readonly FolderLang[] = [],
+  rowFamilies: readonly RegExp[] = [],
 ): ViPilot {
   return isServices
-    ? { live: [], retired: [], families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [] }
-    : { live, retired, families, retiredFamilies, folders, folderMissing, indexedFolders }
+    ? { live: [], retired: [], families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [], rowFamilies: [] }
+    : { live, retired, families, retiredFamilies, folders, folderMissing, indexedFolders, rowFamilies }
 }
 /**
  * The marketplace's lists whatever edition this build is. ⚠️ FOR TESTS: vitest runs as the services edition
  * (vitest.config.ts), where `VI_PILOT` is empty — pass this to see what eno.vn does.
  */
-export const VI_PILOT_MARKETPLACE: ViPilot = viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING, INDEXED_FOLDERS)
-export const VI_PILOT: ViPilot = viPilotFor(IS_SERVICES, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING, INDEXED_FOLDERS)
+export const VI_PILOT_MARKETPLACE: ViPilot = viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING, INDEXED_FOLDERS, VI_ROW_FAMILIES)
+export const VI_PILOT: ViPilot = viPilotFor(IS_SERVICES, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING, INDEXED_FOLDERS, VI_ROW_FAMILIES)
 
 const matches = (path: string, patterns: readonly RegExp[] | undefined) => !!patterns?.some((re) => re.test(path))
 
@@ -305,6 +326,16 @@ const matches = (path: string, patterns: readonly RegExp[] | undefined) => !!pat
  */
 export function hasViTwin(pathname: string, lists: ViPilot = VI_PILOT): boolean {
   return lists.live.includes(pathname) || matches(pathname, lists.families)
+}
+
+/** Does `/vi` + this plain path render: a twin (hasViTwin), or a page whose twin is decided per row (VI_ROW_FAMILIES). */
+export function servesVi(pathname: string, lists: ViPilot = VI_PILOT): boolean {
+  return hasViTwin(pathname, lists) || matches(pathname, lists.rowFamilies)
+}
+
+/** Does this folder render the plain path: a copy (hasFolderTwin), or a page whose copies are decided per row (VI_ROW_FAMILIES). */
+export function servesFolder(pathname: string, lang: FolderLang, lists: ViPilot = VI_PILOT): boolean {
+  return hasFolderTwin(pathname, lang, lists) || (!!lists.folders?.includes(lang) && matches(pathname, lists.rowFamilies))
 }
 
 /** A plain path of a family that folders cover, whatever any one language has translated. */
@@ -457,13 +488,13 @@ export function pinnedRoute(pathname: string, lists: ViPilot = VI_PILOT): Pinned
   // exactly as before the folder existed (a non-twin `/vi…` 404s the same way).
   const folder = folderPrefixed(pathname, lists)
   if (folder) {
-    if (hasFolderTwin(folder.plain, folder.lang, lists)) return { variant: folderOf(folder.lang), internalPath: folder.plain }
+    if (servesFolder(folder.plain, folder.lang, lists)) return { variant: folderOf(folder.lang), internalPath: folder.plain }
     // Not translated (any more): English, for now. Never a 404 on a URL that may be indexed, never a permanent redirect.
     return inFolderFamily(folder.plain, lists) ? { redirect: folder.plain, temporary: true } : null
   }
   const plain = viPrefixed(pathname)
   if (plain !== null) {
-    if (hasViTwin(plain, lists)) return { variant: 'vi', internalPath: plain }
+    if (servesVi(plain, lists)) return { variant: 'vi', internalPath: plain }
     if (isRetiredTwin(plain, lists)) return { redirect: plain }
     return null
   }
@@ -495,9 +526,9 @@ export function pinnedVariant(pathname: string, lists: ViPilot = VI_PILOT): Rend
 export function pinnedPair(pathname: string, lists: ViPilot = VI_PILOT): string | null {
   // A folder page's other language is its plain path (language-context.tsx sends a pick to the exact URL: pathInLanguage).
   const folder = folderPrefixed(pathname, lists)
-  if (folder) return hasFolderTwin(folder.plain, folder.lang, lists) ? folder.plain : null
+  if (folder) return servesFolder(folder.plain, folder.lang, lists) ? folder.plain : null
   const plain = viPrefixed(pathname)
-  if (plain !== null) return hasViTwin(plain, lists) ? plain : null
+  if (plain !== null) return servesVi(plain, lists) ? plain : null
   if (lists.live.includes(pathname)) return viTwin(pathname)
   if (!pinnedVariant(pathname, lists)) return null
   // A model price page's twin is the same slug at the other language's address; the hub's is the other hub.
@@ -518,9 +549,9 @@ export function stripViPrefix<T extends string | null | undefined>(pathname: T, 
   if (!pathname) return pathname
   // A live folder's page compares as its plain path too.
   const folder = folderPrefixed(pathname, lists)
-  if (folder && hasFolderTwin(folder.plain, folder.lang, lists)) return folder.plain
+  if (folder && servesFolder(folder.plain, folder.lang, lists)) return folder.plain
   const plain = viPrefixed(pathname)
-  return plain !== null && hasViTwin(plain, lists) ? plain : pathname
+  return plain !== null && servesVi(plain, lists) ? plain : pathname
 }
 
 /**
@@ -554,7 +585,7 @@ export function localizedHref(href: string, variant: string, lists: ViPilot = VI
 export function pathInLanguage(pathname: string, lang: string, lists: ViPilot = VI_PILOT): string {
   const folder = folderPrefixed(pathname, lists)
   const vi = viPrefixed(pathname)
-  const plain = folder ? folder.plain : vi !== null && hasViTwin(vi, lists) ? vi : pathname
+  const plain = folder ? folder.plain : vi !== null && servesVi(vi, lists) ? vi : pathname
   if (lang === 'vi') return hasViTwin(plain, lists) ? viTwin(plain) : plain
   const target = liveFolderOf(lang, lists)
   if (target && hasFolderTwin(plain, target, lists)) return folderPath(target, plain)
@@ -613,7 +644,7 @@ export function hereVariant(variant: string): string {
 export function hrefHere(href: string, lists: ViPilot = VI_PILOT): string {
   const cut = href.search(/[?#]/)
   const plain = viPrefixed(cut === -1 ? href : href.slice(0, cut))
-  if (plain === null || hasViTwin(plain, lists)) return href
+  if (plain === null || servesVi(plain, lists)) return href
   return plain + (cut === -1 ? '' : href.slice(cut))
 }
 

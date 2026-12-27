@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  FOLDER_FAMILIES, folderOf, hasFolderTwin, INDEXED_FOLDERS, LIVE_FOLDERS, FIXED_LANG, VI_PILOT, VI_PILOT_MARKETPLACE, VI_RETIRED_FAMILIES, VI_TWIN_FAMILIES, viPilotFor, VI_PREFIX_PATHS, VI_RETIRED_PATHS, hasViTwin, hrefHere, langAlternates, localizedHref, pinnedPair, pinnedRoute, stripViPrefix, viTwinPath, type ViPilot } from './lang-pinned'
+  FOLDER_FAMILIES, folderOf, hasFolderTwin, INDEXED_FOLDERS, LIVE_FOLDERS, FIXED_LANG, VI_PILOT, VI_PILOT_MARKETPLACE, VI_RETIRED_FAMILIES, VI_TWIN_FAMILIES, VI_ROW_FAMILIES, servesVi, viPilotFor, VI_PREFIX_PATHS, VI_RETIRED_PATHS, hasViTwin, hrefHere, langAlternates, localizedHref, pinnedPair, pinnedRoute, stripViPrefix, viTwinPath, type ViPilot } from './lang-pinned'
 import { LANG_VARIANTS } from './lang-variant'
 import { EXPAT_GUIDES, MARKETPLACE_GUIDES } from './expat-guides'
 import { PHONE_GUIDES } from './phone-guides'
@@ -132,13 +132,13 @@ describe('the pilot lists', () => {
     expect(VI_RETIRED_PATHS).toEqual([])
     // vitest runs as the SERVICES edition (vitest.config.ts), where the pilot is always off; the
     // marketplace build takes the lists as they are
-    expect(VI_PILOT).toEqual({ ...OFF, families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [] })
-    expect(viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS)).toEqual({ ...ON, families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [] })
+    expect(VI_PILOT).toEqual({ ...OFF, families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [], rowFamilies: [] })
+    expect(viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS)).toEqual({ ...ON, families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [], rowFamilies: [] })
   })
 
   it('⛔ eno.forum never pilots, whatever the lists hold; the marketplace takes them as they are (review)', () => {
-    expect(viPilotFor(true, ON.live, ['/x'], VI_TWIN_FAMILIES, [/^\/x$/])).toEqual({ ...OFF, families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [] })
-    expect(viPilotFor(false, ON.live, ['/x'])).toEqual({ live: ON.live, retired: ['/x'], families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [] })
+    expect(viPilotFor(true, ON.live, ['/x'], VI_TWIN_FAMILIES, [/^\/x$/])).toEqual({ ...OFF, families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [], rowFamilies: [] })
+    expect(viPilotFor(false, ON.live, ['/x'])).toEqual({ live: ON.live, retired: ['/x'], families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [], rowFamilies: [] })
   })
 
   it('no path is in both lists, and every live or retired path is a real page route', () => {
@@ -281,7 +281,7 @@ const NOT_TWINNED = [
 describe('the phase-1 families', () => {
   it('ship on the marketplace with nothing retired; the services edition (vitest) has none', () => {
     expect(VI_RETIRED_FAMILIES).toEqual([])
-    expect(MARKET).toEqual({ live: VI_PREFIX_PATHS, retired: VI_RETIRED_PATHS, families: VI_TWIN_FAMILIES, retiredFamilies: [], folders: LIVE_FOLDERS, folderMissing: FOLDER_MISSING, indexedFolders: INDEXED_FOLDERS })
+    expect(MARKET).toEqual({ live: VI_PREFIX_PATHS, retired: VI_RETIRED_PATHS, families: VI_TWIN_FAMILIES, retiredFamilies: [], folders: LIVE_FOLDERS, folderMissing: FOLDER_MISSING, indexedFolders: INDEXED_FOLDERS, rowFamilies: VI_ROW_FAMILIES })
     for (const p of TWINNED) expect(hasViTwin(p), p).toBe(false) // VI_PILOT here is the services edition's
   })
 
@@ -345,8 +345,24 @@ describe('the phase-1 families', () => {
     expect(pinnedRoute('/', MARKET)).toEqual({ variant: 'en', internalPath: '/' })
     expect(pinnedRoute('/c/furniture-appliances', MARKET)).toEqual({ variant: 'en', internalPath: '/c/furniture-appliances' })
     expect(pinnedRoute('/vi', MARKET)).toEqual({ variant: 'vi', internalPath: '/' })
-    for (const p of NOT_TWINNED.filter((x) => x.startsWith('/') && x !== '/vi' && !x.includes('?'))) expect(pinnedRoute(`/vi${p}`, MARKET), `/vi${p}`).toBeNull()
+    for (const p of NOT_TWINNED.filter((x) => !servesVi(x, MARKET) && x.startsWith('/') && x !== '/vi' && !x.includes('?'))) expect(pinnedRoute(`/vi${p}`, MARKET), `/vi${p}`).toBeNull()
     expect(pinnedRoute('/thanh-ly-do-gia-dung-cu-tphcm', MARKET)).toEqual({ variant: 'vi', internalPath: '/thanh-ly-do-gia-dung-cu-tphcm' })
+  })
+
+  it('⛔ a listing: its `/vi…` renders, but the path alone never offers it — not hasViTwin, no link, no picker, no folder (listing-langs.ts decides per row)', () => {
+    expect(pinnedRoute('/vi/listings/cmx1', MARKET)).toEqual({ variant: 'vi', internalPath: '/listings/cmx1' })
+    expect(servesVi('/listings/cmx1', MARKET)).toBe(true)
+    expect(hasViTwin('/listings/cmx1', MARKET)).toBe(false)
+    expect(pinnedRoute('/listings/cmx1', MARKET)).toBeNull()
+    expect(localizedHref('/listings/cmx1?a=1', 'vi', MARKET)).toBe('/listings/cmx1?a=1')
+    expect(pinnedPair('/vi/listings/cmx1', MARKET)).toBe('/listings/cmx1')
+    expect(stripViPrefix('/vi/listings/cmx1', MARKET)).toBe('/listings/cmx1')
+    for (const l of LIVE_FOLDERS) expect(hasFolderTwin('/listings/cmx1', l, MARKET), l).toBe(false)
+    expect(pinnedRoute('/zh-hans/listings/cmx1', MARKET)).toEqual({ variant: 'zh-hans', internalPath: '/listings/cmx1' })
+    expect(pinnedPair('/ko/listings/cmx1', MARKET)).toBe('/listings/cmx1')
+    expect(stripViPrefix('/ko/listings/cmx1', MARKET)).toBe('/listings/cmx1')
+    expect(localizedHref('/listings/cmx1', 'ko', MARKET)).toBe('/listings/cmx1')
+    for (const p of ['/ko/listings/cmx1/edit', '/vi/listings', '/vi/listings/cmx1/edit', '/vi/listings/CMX']) expect(pinnedRoute(p, MARKET), p).toBeNull()
   })
 
   it('retired families (rollback V-R): `/vi…` 308s to the plain path, never a 404; the plain path still negotiates', () => {

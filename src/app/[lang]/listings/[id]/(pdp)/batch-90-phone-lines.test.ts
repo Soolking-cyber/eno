@@ -74,6 +74,6 @@ describe('batch 90 — a Blvck bike\'s description does not print eno\'s intro s
   })
   it('the metadata and JSON-LD still read the full stored description', () => {
     expect(PAGE).toMatch(/plainSnippet\(listing\.description/)
-    expect(PAGE).toContain('description: displayDesc,')
+    expect(PAGE).toMatch(/description: own \? own\.description : displayDesc,/)
   })
 })

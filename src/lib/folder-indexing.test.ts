@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import {
-  FOLDER_LANGS, INDEXED_FOLDERS, LIVE_FOLDERS, VI_PILOT_MARKETPLACE, alternateSet, folderIndexed, folderOf, folderPath, hasFolderTwin,
+  FOLDER_LANGS, INDEXED_FOLDERS as ALL_INDEXED, LIVE_FOLDERS, VI_PILOT_MARKETPLACE, alternateSet, folderIndexed, folderOf, folderPath, hasFolderTwin,
   hasIndexedFolderTwin, hreflangOf, indexedFolderTwins, localizedHref, pinnedRoute, viPilotFor, type FolderLang, type ViPilot,
 } from './lang-pinned'
 import { FOLDER_GOOGLE_NOINDEX, folderIndexing, langAlternatesFor } from './lang-alternates'
@@ -19,7 +19,9 @@ import { BING_FOLDERS_FILE, bingFolderEntries, folderSitemapEntries, folderSitem
  * (owner 2026-12-21, evening). Run on the marketplace's lists with every translation complete, so each folder has every copy and
  * only INDEXED_FOLDERS decides.
  */
-const MARKET: ViPilot = { ...VI_PILOT_MARKETPLACE, folderMissing: {} }
+/** The switch part-way, as it was before every folder was opened (owner 2026-12-27): what keeps a folder out of Google must still work. */
+const INDEXED_FOLDERS: readonly FolderLang[] = ['ru', 'ar', 'fr', 'de', 'es', 'ko']
+const MARKET: ViPilot = { ...VI_PILOT_MARKETPLACE, folderMissing: {}, indexedFolders: INDEXED_FOLDERS }
 const O = 'https://eno.vn'
 const NOT_INDEXED = LIVE_FOLDERS.filter((l) => !INDEXED_FOLDERS.includes(l))
 /** The head a folder Google may not index gets: Googlebot's noindex, the sitewide preview, nothing for any other engine. */
@@ -29,12 +31,13 @@ const TWIN_PATHS = ['/', '/c/rentals', '/c/rentals/district-1', '/c/furniture-ap
   '/schools/awards/2026', '/hcmc-rent-index', '/rent-affordability-calculator', '/tools', '/tools/vnd-usd-converter', '/robusta-coffee-price-vietnam']
 
 describe('INDEXED_FOLDERS', () => {
-  it('is Russian, Arabic, French, then German, Spanish, Korean, in the order they were let in, every one live', () => {
-    expect(INDEXED_FOLDERS).toEqual(['ru', 'ar', 'fr', 'de', 'es', 'ko'])
+  it('is every live folder (owner 2026-12-27), in the order they were let in', () => {
+    expect(ALL_INDEXED.slice(0, 6)).toEqual(INDEXED_FOLDERS)
+    expect([...ALL_INDEXED].sort()).toEqual([...LIVE_FOLDERS].sort())
     for (const l of INDEXED_FOLDERS) expect(LIVE_FOLDERS, l).toContain(l)
     expect(INDEXED_FOLDERS as readonly string[]).not.toContain('en')
     expect(INDEXED_FOLDERS as readonly string[]).not.toContain('vi')
-    expect(VI_PILOT_MARKETPLACE.indexedFolders).toEqual(INDEXED_FOLDERS)
+    expect(VI_PILOT_MARKETPLACE.indexedFolders).toEqual(ALL_INDEXED)
     // The forum has no folders, so none indexed.
     expect(viPilotFor(true, ['/'], [], [], [], ['ru'], {}, ['ru']).indexedFolders).toEqual([])
   })

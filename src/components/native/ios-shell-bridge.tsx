@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
+import { stripViPrefix } from '@/lib/lang-pinned'
 
 /**
  * ⛔ THE iOS 1.2 SHELL'S NATIVE CHROME READS THE WEB, NEVER REPLACES IT (owner, 2026-11-23: "make ios app more native" — native
@@ -256,7 +257,7 @@ export function IosShellBridge() {
   // iOS 1.3 (`spotlight`): a listing page that has rendered tells the shell what it is — its page's own title, description
   // and share image (the og: tags the page already publishes) — so iPhone search finds the listings this reader opened.
   useEffect(() => {
-    if (!shell()?.spotlight || !/^\/listings\/[^/]+$/.test(pathname)) return
+    if (!shell()?.spotlight || !/^\/listings\/[^/]+$/.test(stripViPrefix(pathname))) return
     const at = window.setTimeout(() => {
       const meta = (p: string) => document.querySelector<HTMLMetaElement>(`meta[property="${p}"]`)?.content ?? ''
       const title = meta('og:title')

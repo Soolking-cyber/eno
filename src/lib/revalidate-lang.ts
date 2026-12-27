@@ -3,6 +3,7 @@ import { LANG_VARIANTS } from './lang-variant'
 import { VI_PILOT, folderOf, hasFolderTwin } from './lang-pinned'
 import { BROWSE_HOME_TAG } from './browse-route'
 import { pagedTag } from './category-pages'
+import { listingFoldersTag } from './listing-folders-tag'
 
 /**
  * ⛔ PURGE A PUBLIC PATH IN EVERY LANGUAGE — `revalidatePath('/listings/x')` NO LONGER PURGES ANYTHING.
@@ -32,6 +33,10 @@ export function revalidatePublicPath(path: string, type?: 'page' | 'layout'): vo
   // once — like a path purge — and no other category's: /c/teachers is purged on every teacher save (teachers/revalidate.ts).
   // The hourly copy of the home's rows behind a filtered link ((home)/page.tsx): it exists only with that switch on (browse-route.ts).
   if (path === '/' && process.env.ENO_BROWSE_SSR === '1') revalidateTag(BROWSE_HOME_TAG, { expire: 0 })
+  // ⛔ A LISTING'S LANGUAGE-FOLDER COPIES (`/ko/listings/x`), all at once: their paths are not named above — hasFolderTwin cannot say from
+  // the path whether they exist — and each render carries the listing's own tag (listing-langs-server.ts tagListingFolderRender).
+  const listing = VI_PILOT.folders?.length ? /^\/listings\/([^/[\]]+)$/.exec(path)?.[1] : undefined
+  if (listing) revalidateTag(listingFoldersTag(listing), { expire: 0 })
   const slug = pagedCategoryOf(path)
   if (slug) revalidateTag(pagedTag(slug), { expire: 0 })
 }

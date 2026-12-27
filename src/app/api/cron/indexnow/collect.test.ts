@@ -30,7 +30,7 @@ vi.mock('@/app/sitemaps/pages.xml/build', () => ({
   },
 }))
 
-import { INDEXED_FOLDERS, LIVE_FOLDERS, VI_PILOT_MARKETPLACE, folderPath } from '@/lib/lang-pinned'
+import { LIVE_FOLDERS, VI_PILOT_MARKETPLACE, folderPath, type ViPilot } from '@/lib/lang-pinned'
 import { siteOrigin } from '@/lib/sitemap'
 import { collectSitemaps } from './collect'
 
@@ -76,12 +76,15 @@ describe('collectSitemaps', () => {
 
 describe('the copies only Bing may index', () => {
   const O = siteOrigin()
+  // The switch part-way: every folder is open to Google since 2026-12-27, and one taken off the list must still reach Bing.
+  const INDEXED_FOLDERS: ViPilot['indexedFolders'] & object = ['ru', 'ar', 'fr']
+  const PART: ViPilot = { ...VI_PILOT_MARKETPLACE, indexedFolders: INDEXED_FOLDERS }
   const bingOnly = LIVE_FOLDERS.filter((l) => !INDEXED_FOLDERS.includes(l))
   const entry = (p: string, m: string) => `  <url><loc>${O}${p}</loc><lastmod>${m}</lastmod></url>\n`
 
   it('are collected beside the index, with their page\'s lastmod; an indexed folder adds none', async () => {
     h.pages = { xml: set([`${O}/c/rentals`, '2026-12-01']), frozen: [], entries: [entry('/c/rentals', '2026-12-01')] }
-    const { urls, children } = await collectSitemaps(VI_PILOT_MARKETPLACE)
+    const { urls, children } = await collectSitemaps(PART)
     for (const l of bingOnly) expect(urls.get(`${O}${folderPath(l, '/c/rentals')}`)).toBe('2026-12-01')
     for (const l of INDEXED_FOLDERS) expect(urls.has(`${O}${folderPath(l, '/c/rentals')}`)).toBe(false)
     expect(children.at(-1)).toEqual({ path: '/sitemaps/bing-folders.xml', locs: bingOnly.length })
@@ -89,6 +92,6 @@ describe('the copies only Bing may index', () => {
 
   it('⛔ no copy at all while such folders are live is a source failure', async () => {
     h.pages = { xml: set([`${O}/c/rentals`]), frozen: [], entries: [] }
-    await expect(collectSitemaps(VI_PILOT_MARKETPLACE)).rejects.toThrow(/bing-folders.xml lists no URL/)
+    await expect(collectSitemaps(PART)).rejects.toThrow(/bing-folders.xml lists no URL/)
   })
 })

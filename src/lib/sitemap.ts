@@ -2,7 +2,7 @@ import { Prisma } from '@/generated/prisma/client'
 import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { IS_SERVICES } from '@/lib/edition'
-import { VI_PILOT_MARKETPLACE, alternateSet, folderPath, indexedFolderTwins, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
+import { INDEXED_FOLDERS, VI_PILOT_MARKETPLACE, alternateSet, folderPath, indexedFolderTwins, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
 import { teacherSitemapScope } from '@/lib/teachers/search-index'
 import { MIN_IMPORT_DESCRIPTION_CHARS } from '@/lib/thin-import'
 import { KEPT_IMPORTS_SQL } from '@/lib/duplicate-import'
@@ -11,7 +11,7 @@ import { KEPT_IMPORTS_SQL } from '@/lib/duplicate-import'
  * THE SITEMAP IS PAGED INTO CHILDREN, and every child is capped.
  *
  *   /sitemap.xml                 ONE FLAT <urlset> (pages.xml's URLs, then listings-0.xml's) while there are
- *                                ≤ 45,000 submitted listings and ≤ 50,000 URLs in all; past that, the
+ *                                ≤ LISTINGS_PER_SITEMAP submitted listings and ≤ 50,000 URLs in all; past that, the
  *                                <sitemapindex>: the pages child + one child per LISTINGS_PER_SITEMAP.
  *                                Flat since 2026-11-18: crawlers that read /sitemap.xml's locs as pages took
  *                                the children for untitled pages (src/app/sitemap.xml/build.ts).
@@ -34,11 +34,14 @@ import { KEPT_IMPORTS_SQL } from '@/lib/duplicate-import'
  * it stops the set being truncated.
  */
 
-/** Sitemap protocol: ≤ 50,000 URLs per file. Listing children keep the old headroom. */
-export const LISTINGS_PER_SITEMAP = 45_000
 export const MAX_URLS_PER_SITEMAP = 50_000
 /**
- * A sanity bound on `listings-<k>.xml`, not a policy: 200 × 45,000 = 9M submitted listings. Each
+ * Sitemap protocol: ≤ 50,000 URLs per file, and a listing is one URL per language Google may index (listing-langs.ts, 2026-12-27): English,
+ * Vietnamese and INDEXED_FOLDERS. So at most 50,000 over that many listings — 2,173 with all 21 folders, and it follows the list.
+ */
+export const LISTINGS_PER_SITEMAP = Math.floor(MAX_URLS_PER_SITEMAP / (2 + INDEXED_FOLDERS.length))
+/**
+ * A sanity bound on `listings-<k>.xml`, not a policy: 200 × 2,173 = 434,600 submitted listings. Each
  * child is an ISR cache entry, so an unbounded `k` would let any crawler mint cache entries (and
  * database OFFSET scans) by asking for `listings-999999.xml`.
  */
@@ -170,8 +173,8 @@ export function sitemapViLists(): ViPilot {
  *
  * ⛔ CALL IT ONLY FOR A PAGE THIS SITEMAP ALREADY SUBMITS (critic #3, 2026-11-19): every block in pages.xml submits a
  * page exactly when it answers `index`, and the `/vi` twin renders from the same data with the same robots rule, so the
- * pair is only ever written for indexable pages. It never sees a listing, a storefront or a guide — none matches a
- * family, and their blocks do not call it. The home page does not call it either: `/vi` stays out of the sitemap
+ * pair is only ever written for indexable pages. It never sees a storefront or a guide — none matches a
+ * family, and their blocks do not call it; a listing's pair is decided per row (listing-langs.ts). The home page does not call it either: `/vi` stays out of the sitemap
  * (pilot decision V-c, kept by the owner's 2026-11-19 scoping), though its head pairs it.
  *
  * `origin` has no trailing slash; `lastmod` is the rendered `<lastmod>…</lastmod>` or ''. No escaping is needed on the

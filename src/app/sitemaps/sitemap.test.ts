@@ -78,6 +78,7 @@ const h = vi.hoisted(() => ({
   failModelPages: false,
   /** The marketplace's lists with language folders, for the tests that ask for them (null = no folder live, as every other test). */
   folderLists: null as null | import('@/lib/lang-pinned').ViPilot,
+  listingLangs: {} as Record<string, string[]>,
 }))
 const CATEGORY_SLUGS: Record<string, string> = vi.hoisted(() => ({
   'cat-rentals': 'rentals', 'cat-fashion': 'fashion-beauty', 'cat-books': 'books-stationery', 'cat-hobbies': 'hobbies-sports', 'cat-pets': 'pets', 'cat-services': 'services', 'cat-empty': 'jobs',
@@ -336,6 +337,9 @@ import { GET as viGET } from '@/app/sitemaps/vi.xml/route'
 import { viSitemapEntries } from '@/app/sitemaps/vi.xml/build'
 import { buildPagesSitemap, RENT_FROZEN_PATHS, RentIndexUnavailable } from '@/app/sitemaps/pages.xml/build'
 import { collectSitemaps } from '@/app/api/cron/indexnow/collect'
+vi.mock('@/lib/listing-langs-server', () => ({
+  listingFolderLangs: async (rows: { id: string }[], langs: string[]) => new Map(rows.map((r) => [r.id, (h.listingLangs[r.id] ?? []).filter((l) => langs.includes(l))])),
+}))
 import { LISTINGS_PER_SITEMAP, langUrlEntries, listingSitemapCount, parseListingSitemapFile, sitemapViLists } from '@/lib/sitemap'
 import { FIXED_LANG, VI_PILOT_MARKETPLACE, hasViTwin, pinnedVariant } from '@/lib/lang-pinned'
 import { MIN_INDEXABLE_LISTINGS } from '@/lib/index-floor'
@@ -399,6 +403,7 @@ beforeEach(() => {
   h.modelPages = []
   h.failModelPages = false
   h.folderLists = null
+  h.listingLangs = {}
 })
 afterEach(() => { vi.unstubAllEnvs() })
 
@@ -424,8 +429,8 @@ describe('/sitemap.xml: one flat urlset while small, the index once large (2026-
     expect(locs(xml)).toEqual(locs(await (await pagesGET()).text()))
   })
 
-  it('is a <sitemapindex> naming the pages child and one listing child per 45,000 once past 45,000', async () => {
-    h.rows = Array.from({ length: 2 * LISTINGS_PER_SITEMAP + 1 }, (_, i) => row({ id: `own-${String(i).padStart(6, '0')}` }))
+  it('is a <sitemapindex> naming the pages child and one per LISTINGS_PER_SITEMAP, once past what one flat file can hold', async () => {
+    h.rows = Array.from({ length: 3 * LISTINGS_PER_SITEMAP + 1 }, (_, i) => row({ id: `own-${String(i).padStart(6, '0')}` }))
     const xml = await (await indexGET()).text()
     expect(xml).toMatch(/^<\?xml[^>]*\?>\s*<sitemapindex /)
     expect(locs(xml)).toEqual([
@@ -433,6 +438,7 @@ describe('/sitemap.xml: one flat urlset while small, the index once large (2026-
       `${HOST}/sitemaps/listings-0.xml`,
       `${HOST}/sitemaps/listings-1.xml`,
       `${HOST}/sitemaps/listings-2.xml`,
+      `${HOST}/sitemaps/listings-3.xml`,
     ])
   }, 60_000)
 
@@ -449,7 +455,7 @@ describe('the listing children', () => {
    * ⛔ THE REGRESSION: the old file emitted at most 45,000 listing URLs, so the 45,001st listing was
    * in no sitemap at all. Every submitted listing must now be in exactly one child.
    */
-  it('cover EVERY submitted listing exactly once, each child ≤ 45,000 URLs', async () => {
+  it('cover EVERY submitted listing exactly once, each child ≤ LISTINGS_PER_SITEMAP listings', async () => {
     const n = LISTINGS_PER_SITEMAP + 7
     h.rows = Array.from({ length: n }, (_, i) => row({ id: `own-${String(i).padStart(6, '0')}`, updatedAt: new Date(Date.UTC(2026, 0, 1) + i * 1000) }))
     const seen: string[] = []
@@ -1532,12 +1538,13 @@ describe('teacher profiles in the sitemaps (the search verdict)', () => {
   it('the index counts with the SAME predicate: a profile under the floor fills no child', async () => {
     const own = Array.from({ length: LISTINGS_PER_SITEMAP }, (_, i) => row({ id: `own-${String(i).padStart(6, '0')}` }))
     h.rows = [...own, teacherRow('t-thin', profile({ bio: 'Hi.' }))]
-    // 45,000 counted: still one child's worth, so /sitemap.xml stays flat, and the thin profile is not in it
+    // One child's worth counted, and the thin profile is in no file
+    expect((await sitemapIndexChildren()).locs).not.toContain(`${HOST}/sitemaps/listings-1.xml`)
     const flat = await (await indexGET()).text()
     expect(flat).toMatch(/<urlset /)
     expect(flat).not.toContain('/listings/t-thin')
     h.rows = [...own, teacherRow('t-words', profile())]
-    expect(locs(await (await indexGET()).text())).toContain(`${HOST}/sitemaps/listings-1.xml`)
+    expect((await sitemapIndexChildren()).locs).toContain(`${HOST}/sitemaps/listings-1.xml`)
   }, 60_000)
 
   it('a teacher-only storefront is never submitted: it repeats its profile, which is (A18, 2026-12-15)', async () => {
@@ -1648,6 +1655,18 @@ describe('the /vi twins in the sitemaps (phase 1, 2026-11-19)', () => {
     expect(flat.filter((e) => isVi(e.loc)).map((e) => e.loc)).toEqual(all.filter((e) => isVi(e.loc)).map((e) => e.loc))
     for (const e of flat.filter((x) => path(x.loc).startsWith('/listings/'))) expect(e.links).toEqual({})
     expect(flat.some((e) => path(e.loc).startsWith('/listings/'))).toBe(true)
+  })
+
+  it('a listing is one address per language it has words in, by the page head\'s rule; its hreflang is on the page, not here (2026-12-27)', async () => {
+    const words = { titleVi: 'iPhone 13 cũ', description: 'Used iPhone 13.', descriptionVi: 'Máy đã qua sử dụng, được kiểm tra kỹ trước khi giao. '.repeat(6) }
+    h.rows = [row({ id: 'own-a' }), { ...row({ id: 'own-b' }), ...words }, { ...row({ id: 'own-c' }), ...words, descriptionVi: 'Máy cũ.' }]
+    h.listingLangs = { 'own-b': ['ko'], 'own-c': ['ja', 'ru'] }
+    h.folderLists = (await vi.importActual<typeof import('@/lib/lang-pinned')>('@/lib/lang-pinned')).VI_PILOT_MARKETPLACE
+    const got = entries(await (await child('listings-0.xml')).text())
+    expect(got.map((e) => e.loc)).toEqual(['/listings/own-a', '/listings/own-b', '/vi/listings/own-b', '/ko/listings/own-b', '/listings/own-c', '/ru/listings/own-c', '/ja/listings/own-c'].map((p) => `${HOST}${p}`))
+    for (const e of got) expect(e.links).toEqual({})
+    h.services = true
+    expect(locs(await (await child('listings-0.xml')).text())).toEqual([`${HOST}/listings/own-a`, `${HOST}/listings/own-b`, `${HOST}/listings/own-c`])
   })
 
   it('⛔ eno.forum pairs nothing: no /vi loc and no xhtml:link, in any of its sitemaps', async () => {
@@ -1798,8 +1817,8 @@ describe('the English phone guides\' folder copies in pages.xml', () => {
     const on = await (await pagesGET()).text()
     expect(lp.VI_PILOT_MARKETPLACE.folders).toEqual(lp.LIVE_FOLDERS)
     expect(on).toContain(`<loc>${HOST}/ru/guides</loc>`) // the folders are on: the library's hub has its copies…
-    // …in the folders Google may index only (owner 2026-12-21, lang-pinned.ts INDEXED_FOLDERS): a live Turkish copy is noindex.
-    expect(on).not.toContain(`${HOST}/tr/`)
+    // …in the folders Google may index only (lang-pinned.ts INDEXED_FOLDERS): every one since 2026-12-27.
+    expect(on).toContain(`${HOST}/tr/`)
     for (const f of lp.LIVE_FOLDERS) expect(on.includes(`<loc>${HOST}/${lp.folderOf(f)}</loc>`), f).toBe(lp.INDEXED_FOLDERS.includes(f))
     const inFolder = (l: string) => /\/[a-z-]+\/[a-z0-9-]+<\/loc>/.test(l.replace(HOST, ''))
     expect(phoneLines(off)).toHaveLength(PHONE_GUIDE_PATHS.length)
@@ -1817,13 +1836,11 @@ describe('the English phone guides\' folder copies in pages.xml', () => {
   it('a complete translation submits its copy right after the English page, dated as it; an incomplete one, a noindex folder\'s, and a Vietnamese pair, nothing', async () => {
     const lp = await real()
     // Injected, whatever is committed: every phone guide missing in every folder, but the Russian and the Turkish VAT guide. Russian is
-    // a folder Google may index; Turkish is live but not (lang-pinned.ts INDEXED_FOLDERS), so its complete copy is noindex and unlisted.
+    // a folder Google may index; Turkish is live but not in this list, so its complete copy is noindex and unlisted.
     const missing = lp.VI_PILOT_MARKETPLACE.folderMissing ?? {}
     const dark = PHONE_GUIDE_PATHS.map((p) => `/${p}`)
     const lists = Object.fromEntries(lp.LIVE_FOLDERS.map((f) => [f, [...(missing[f] ?? []), ...dark].filter((p) => (f !== 'ru' && f !== 'tr') || p !== '/vat-refund-phone-vietnam')]))
-    h.folderLists = { ...lp.VI_PILOT_MARKETPLACE, folderMissing: lists }
-    expect(lp.INDEXED_FOLDERS).toContain('ru')
-    expect(lp.INDEXED_FOLDERS).not.toContain('tr')
+    h.folderLists = { ...lp.VI_PILOT_MARKETPLACE, folderMissing: lists, indexedFolders: ['ru'] }
     const xml = await (await pagesGET()).text()
     const d = guideDates('vat-refund-phone-vietnam')
     const lm = `<lastmod>${d.updated ?? d.published}</lastmod>`

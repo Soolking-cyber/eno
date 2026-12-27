@@ -212,15 +212,15 @@ describe('a page in the general guide library', () => {
     const folders = folderLanguages('/guides/rent-a-bike')
     const expected = { en: '/guides/rent-a-bike', vi: '/huong-dan/thue-xe', ...folders, ...(Object.keys(folders).length ? { 'x-default': '/guides/rent-a-bike' } : {}) }
     expect(m.alternates).toEqual({ canonical: '/huong-dan/thue-xe', languages: expected, types: { 'text/markdown': '/huong-dan/thue-xe.md' } })
-    // Only the folders Google may index (lang-pinned.ts INDEXED_FOLDERS, owner 2026-12-21): Russian named, Turkish (live, noindex) never.
+    // The folders Google may index (lang-pinned.ts INDEXED_FOLDERS): every one since 2026-12-27.
     expect(Object.keys(folders)).toContain('ru')
-    expect(Object.keys(folders)).not.toContain('tr')
+    expect(Object.keys(folders)).toContain('tr')
   })
 
-  it('a folder copy in a folder Google may not index is noindex, follow, at its own canonical, with no hreflang; an indexed one is as before', async () => {
+  it('a folder copy is indexed as the English guide is, at its own canonical, with the same hreflang set', async () => {
     const tr = await libraryGuideMetadata('rent-a-bike', 'en', 'tr')
-    expect(tr.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
-    expect(tr.alternates).toEqual({ canonical: '/tr/guides/rent-a-bike' })
+    expect(tr.robots).toEqual({ 'max-image-preview': 'large' })
+    expect(tr.alternates?.canonical).toBe('/tr/guides/rent-a-bike')
     expect(tr.title).toBeTruthy()
     const fr = await libraryGuideMetadata('rent-a-bike', 'en', 'fr')
     expect(fr.robots).toEqual({ 'max-image-preview': 'large' }) // TEACH_ROBOTS, exactly as an English guide
@@ -229,8 +229,8 @@ describe('a page in the general guide library', () => {
     expect(Object.keys(fr.alternates?.languages ?? {})).toContain('fr')
     // The hub alike.
     const hubTr = await libraryHubMetadata('en', 'tr')
-    expect(hubTr.robots).toEqual({ 'max-image-preview': 'large', googleBot: { index: false, follow: true } })
-    expect(hubTr.alternates).toEqual({ canonical: '/tr/guides' })
+    expect(hubTr.robots).toEqual({ 'max-image-preview': 'large' })
+    expect(hubTr.alternates?.canonical).toBe('/tr/guides')
     const hubRu = await libraryHubMetadata('en', 'ru')
     expect(hubRu.robots).toEqual({ 'max-image-preview': 'large' })
     expect(hubRu.alternates?.languages).toEqual({ en: '/guides', ...folderLanguages('/guides'), 'x-default': '/guides' })

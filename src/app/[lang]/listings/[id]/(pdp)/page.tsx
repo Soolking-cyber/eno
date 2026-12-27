@@ -1,5 +1,5 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
-import { localizedHref } from '@/lib/lang-pinned'
+import { VI_PILOT, folderPath, liveFolderOf, localizedHref, viTwinPath } from '@/lib/lang-pinned'
 import { SITE_ROBOTS } from '@/lib/site-robots'
 import { listingEndsAt } from '@/lib/listing-end'
 import { PdpBackButton } from '@/components/marketplace/pdp-back-button'
@@ -24,11 +24,15 @@ import { EVisaSellerNote } from '@/components/marketplace/evisa-seller-note'
 import { NOT_GOVERNMENT } from '@/lib/visa-provider'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { getListing } from './get-listing'
-import { Fragment, type ElementType, type ReactNode } from 'react'
+import { cache, Fragment, type ElementType, type ReactNode } from 'react'
 import { db } from '@/lib/db'
 import { formatMoneyFull, dropPercent, rateCompactAbove, formatInteger } from '@/lib/vnd'
 import { serializeListing, safeParse } from '@/lib/serialize'
 import { notFound } from 'next/navigation'
+import { logError } from '@/lib/log'
+import { hasListingViTwin, listingAlternates, servesListingLangs } from '@/lib/listing-langs'
+import { listingFolderLangs, listingFolderTexts, readableFolders, readAgainWithinADay } from '@/lib/listing-langs-server'
+import { folderIndexing, isNoindex } from '@/lib/lang-alternates'
 import type { Metadata } from 'next'
 import { SHARE_CARD, SHARE_CARD_ALT } from '@/lib/site-identity'
 import Link from 'next/link'
@@ -219,6 +223,42 @@ async function areaRentOf(row: AreaRentRow): Promise<AreaRentData | null> {
   return areaRentFor(row, lookup.index)
 }
 
+/**
+ * A live listing (never a teacher's) that is noindex, follow: imported vehicle hire, a linked job, a thin import, a repeated import —
+ * the reasons are beside `robots` in generateMetadata. ONE decision for the head's robots and hreflang and the body's structured data
+ * (a page kept out of search has no Vietnamese address to name); cache()d, so a render reads the duplicates once.
+ */
+const keptOutOfSearch = cache(async (listing: NonNullable<Awaited<ReturnType<typeof getListing>>>): Promise<boolean> =>
+  isVehicleHireReference({ affiliateUrl: listing.affiliateUrl, subcategorySlug: listing.subcategorySlug, categorySlug: listing.category.slug })
+  || isLinkedJobReference({ affiliateUrl: listing.affiliateUrl, listingType: listing.listingType })
+  || isThinImport(listing)
+  || await isDuplicateImport(listing))
+
+/**
+ * THE LANGUAGES OF ONE LISTING PAGE (src/lib/listing-langs.ts), once per render for the head and the body: the alternate set (null for a
+ * page kept out of search, a teacher's, a sold one or one language) and `own`, this render's address and words when `lang` is one the
+ * listing is written or saved in — null when the page falls back to the plain URL.
+ */
+const listingLangs = cache(async (listing: NonNullable<Awaited<ReturnType<typeof getListing>>>, lang: string | undefined, hostUrl: string) => {
+  const none = { languages: null, own: null, incomplete: false }
+  if (!servesListingLangs(listing.id) || listing.listingType === TEACHER_LISTING_TYPE || !listing.verified || listing.status !== 'active' || await keptOutOfSearch(listing)) return none
+  // A failed read is no reason to fail the page: it is the listing at its plain address, read again within a day (`incomplete`).
+  const folders = await listingFolderLangs([listing], VI_PILOT.folders ?? []).then((m) => m.get(listing.id) ?? [], (e) => { logError(e, { op: 'pdp.listingLangs' }); return null })
+  if (!folders) return { ...none, incomplete: true }
+  // A language still to come (the nightly translation): every render of this listing is read again within a day, so its languages name each other.
+  const incomplete = readableFolders(listing, VI_PILOT.folders ?? []).some((l) => !folders.includes(l))
+  const languages = listingAlternates(listing.id, listing, folders, hostUrl)
+  const path = `/listings/${listing.id}`
+  if (lang === 'vi') return { languages, incomplete, own: hasListingViTwin(listing) ? { url: `${hostUrl}${viTwinPath(path)}`, title: null, description: listing.descriptionVi ?? '' } : null }
+  const folder = liveFolderOf(lang ?? 'en')
+  if (!folder || !folders.includes(folder)) return { languages, incomplete, own: null }
+  const texts = await listingFolderTexts(listing, [listing.title, listing.description], folder).catch((e) => { logError(e, { op: 'pdp.listingTexts' }); return null })
+  if (!texts) return { ...none, incomplete: true }
+  const title = texts[listing.title]?.[folder]
+  const description = texts[listing.description]?.[folder]
+  return { languages, incomplete, own: title && description ? { url: `${hostUrl}${folderPath(folder, path)}`, title, description } : null }
+})
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, lang } = await params
   const listing = await getListing(id)
@@ -271,9 +311,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // A failed read is no reason to fail the page's metadata: the <title> then falls back to the source, as before.
     ? (await cachedTranslations([listing.title], { langs: [vi ? 'vi' : 'en'] }).catch(() => ({} as Record<string, Record<string, string>>)))[listing.title]
     : undefined
-  const titleFor = vi ? viTitle(listing.title, listing.titleVi, titleI18n) : titleI18n?.en || listing.title
+  const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
+  const { languages, own } = await listingLangs(listing, lang, hostUrl)
+  const folder = liveFolderOf(lang ?? 'en')
+  const titleFor = own?.title ?? (vi ? viTitle(listing.title, listing.titleVi, titleI18n) : titleI18n?.en || listing.title)
   if (listing.status === 'sold') {
-    return { title: `${titleFor} — ${vi ? 'Đã bán' : 'Sold'} | ${SITE_NAME}`, robots: { index: false, follow: true } }
+    return folderIndexing(lang ?? 'en', { title: `${titleFor} — ${vi ? 'Đã bán' : 'Sold'} | ${SITE_NAME}`, robots: { index: false, follow: true } })
   }
 
   // The listing's SOURCE title (as posted) for the description and share text; the titles take
@@ -283,7 +326,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // self-heal in serialize.ts): a single bad row must not 500 the top SEO page.
   const parsedImages = safeParse<unknown>(listing.images, [])
   const images: string[] = Array.isArray(parsedImages) ? parsedImages.filter((u): u is string => typeof u === 'string') : []
-  const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
 
   // Bake the price into the social title/description so it shows in every link
   // unfurl (Facebook/Zalo/Telegram scrape OG tags, not our share text). Skip when
@@ -318,7 +360,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // composed fallback ("TITLE — PRICE, CATEGORY in LOCATION on eno.vn") so an
   // empty body never ships a junk description like "21,000,000 VND · ".
   // Flattened: a rich body's headings and bullets must not reach the meta tag as literal ** and - (plainSnippet).
-  const bodyDesc = plainSnippet(listing.description)
+  // A render at an address of its own language describes the listing in it (listingLangs): that address is offered to searches in the
+  // language, and its result must not read English.
+  const bodyDesc = own ? plainSnippet(own.description) : plainSnippet(listing.description)
   const facts = [priceLabel, listing.category.name].filter(Boolean).join(', ')
   // SITE_NAME, not "eno.vn": this page renders on eno.forum too (CS-3 claim 8).
   const fallbackDesc = `${displayTitle}${facts ? ` — ${facts}` : ''}${listing.location ? ` in ${listing.location}` : ''} on ${SITE_NAME}`
@@ -327,10 +371,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // site line, until it says enough (src/lib/meta-description.ts). A long body is only cut at a word.
   // In the page's language: the variant's price grouping (titlePrice) and category name — a Vietnamese description never
   // reads "12,000,000 đ, Furniture". ⛔ "Free" only while POSTING_IS_FREE (site-identity.ts) says so.
-  const place = [vi ? listing.category.nameVi || listing.category.name : listing.category.name, listing.location].filter(Boolean).join(', ')
+  // A folder's page (`/ko/…`) has neither: both lines are written in English and Vietnamese only.
+  const place = folder ? '' : [vi ? listing.category.nameVi || listing.category.name : listing.category.name, listing.location].filter(Boolean).join(', ')
   // ~40 characters, so a ~100-character body still reaches Bing's 120 under the 155 cap (Seobility, 2026-11-23): the old 60-character
   // line was skipped whole there and the description stayed short. It keeps the site's name, which a long <title> drops (titleWithPrice).
-  const siteLine = !POSTING_IS_FREE ? '' : vi ? `Rao vặt miễn phí tại Việt Nam trên ${SITE_NAME}.` : `Free classifieds in Vietnam on ${SITE_NAME}.`
+  const siteLine = !POSTING_IS_FREE || folder ? '' : vi ? `Rao vặt miễn phí tại Việt Nam trên ${SITE_NAME}.` : `Free classifieds in Vietnam on ${SITE_NAME}.`
   // ⛔ A PRICED LISTING'S DESCRIPTION LEADS WITH ITS PRICE, as its share card's does (Seobility crawl 7, 2026-11-25: 209 duplicate
   // descriptions — an importer's units in one building share the same long text, so a body that filled the description alone
   // made them one description). Price first, then the seller's words, then place and site line while there is room; within the
@@ -349,7 +394,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // ⛔ THE ENGLISH SHARE CARD KEEPS THE SOURCE TITLE (2026-11-26): a link-preview scraper (Facebook, Zalo) sends no Accept-Language
   // and gets the English variant, so an English machine translation here would be the preview a Vietnamese seller's own friends
   // see. Only the <title> follows the English H1 (above); the Vietnamese variant's card follows its H1 as before (V2b).
-  const shareTitle = vi ? titleFor : listing.title
+  const shareTitle = vi || own ? titleFor : listing.title
   const ogTitle = titlePrice ? `${shareTitle} — ${titlePrice}` : shareTitle
   // The card's price matches its title's (review: dots in og:title, commas in og:description on vi). The
   // composed fallback sentence is English, so it keeps the English price with it.
@@ -379,7 +424,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const teacherHead = isTeacher ? teacherLine() : null
   const teacherTitle = teacherHead ? firstThatFits([`${teacherHead} | ${SITE_NAME}`, teacherHead, teacherLine({ place: false }), teacherLine({ place: false, subjects: 1 })]) : null
   // A live import an older one of the same seller repeats (src/lib/duplicate-import.ts) — one read, imports only.
-  const duplicateImport = listing.status === 'active' && !isTeacher && await isDuplicateImport(listing)
+  const keptOut = listing.status === 'active' && !isTeacher && await keptOutOfSearch(listing)
   // The words of the <title>: without a seller's Markdown marks, and a home's said shorter where the price needs the room.
   const whole = plainHead(titleFor)
   const { head, dropped } = listing.category.slug === 'rentals' ? homeHead(whole, titlePrice) : { head: whole, dropped: false }
@@ -387,42 +432,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // A cut title that another live item of this shop shares keeps the words that tell them apart (listing-head.ts) — read only for a cut one.
   const twins = !teacherTitle && (dropped || isCut(plainTitle, head))
     ? (await sameHeadTitles(listing, titleFor, vi)).map(plainHead).filter((t) => !dropped || homeHead(t, titlePrice).head === head) : []
-  return {
+  // Only publicly-live listings (verified + active) are indexable; sold/hidden/held are not.
+  // ⛔ An imported vehicle-hire reference is live but noindex — src/lib/rental-places.ts says why — and so, since
+  // 2026-10-20, is a LINKED job (job-listing.ts isLinkedJobReference; until then it was indexed with `unavailable_after`
+  // set to its apply-by date, which a page that is not indexed no longer needs). listing-robots.test.ts beside this file.
+  // ⛔ A teacher profile: its search verdict (above).
+  // ⛔ A THIN IMPORT (an import under 200 characters, src/lib/thin-import.ts) is live but noindex, follow since 2026-11-22:
+  // the sitemap already left it out; the district and category pages that list it stay indexed.
+  // ⛔ A REPEATED IMPORT (an older live listing of the same seller has its title at its price, or its description —
+  // src/lib/duplicate-import.ts) is noindex, follow since 2026-11-24, and out of the sitemap with it; the oldest copy stays.
+  // A teacher profile is judged by its own search verdict above (its own quality floor), never by this length rule.
+  // ⚠️ A change here reaches every page with the deploy that ships it: the ISR cache is keyed by BUILD_ID
+  // (cache-handler.cjs), so each page's first request after a deploy renders anew, and the deploy's own `eno-html` tag
+  // purge (infra/vn-node/eno-deploy.sh) drops the edge copy — nothing to purge by hand, unless it ran --skip-purge.
+  // ⛔ SITE_ROBOTS, NEVER `undefined`, for an indexed listing: a page's `robots` key set to undefined REPLACES the root
+  // layout's SITE_ROBOTS with nothing (measured on eno.vn after 461b3ce5: a live listing carried no robots meta at all), so
+  // the large image preview has to be named here.
+  const robots: Metadata['robots'] = listing.verified && listing.status === 'active'
+    ? (teacherSearch ? (teacherRobots(teacherSearch) ?? SITE_ROBOTS)
+      : keptOut ? { index: false, follow: true }
+        : withListingEnd(SITE_ROBOTS, listing))
+    : { index: false, follow: true }
+  // ⛔ ITS ADDRESSES IN OTHER LANGUAGES (owner, 2026-12-27; src/lib/listing-langs.ts): an indexed listing names every language it has words
+  // in that Google may index, and a render in one of them is canonical to its own address. Every other page keeps the plain canonical.
+  const alternates = isNoindex(robots) ? null : languages
+  const canonical = own?.url ?? `${hostUrl}/listings/${id}`
+  return folderIndexing(lang ?? 'en', {
     // An official partner's listing names its shop where the site name went (titleWithPrice says why); a person's name never.
     title: twins.length ? titleApart(head === whole ? whole : homeShort(whole), titlePrice, SITE_NAME, head === whole ? twins : twins.map(homeShort)) : plainTitle,
     description: desc,
-    // Only publicly-live listings (verified + active) are indexable; sold/hidden/held are not.
-    // ⛔ An imported vehicle-hire reference is live but noindex — src/lib/rental-places.ts says why — and so, since
-    // 2026-10-20, is a LINKED job (job-listing.ts isLinkedJobReference; until then it was indexed with `unavailable_after`
-    // set to its apply-by date, which a page that is not indexed no longer needs). listing-robots.test.ts beside this file.
-    // ⛔ A teacher profile: its search verdict (above).
-    // ⛔ A THIN IMPORT (an import under 200 characters, src/lib/thin-import.ts) is live but noindex, follow since 2026-11-22:
-    // the sitemap already left it out; the district and category pages that list it stay indexed.
-    // ⛔ A REPEATED IMPORT (an older live listing of the same seller has its title at its price, or its description —
-    // src/lib/duplicate-import.ts) is noindex, follow since 2026-11-24, and out of the sitemap with it; the oldest copy stays.
-    // A teacher profile is judged by its own search verdict above (its own quality floor), never by this length rule.
-    // ⚠️ A change here reaches every page with the deploy that ships it: the ISR cache is keyed by BUILD_ID
-    // (cache-handler.cjs), so each page's first request after a deploy renders anew, and the deploy's own `eno-html` tag
-    // purge (infra/vn-node/eno-deploy.sh) drops the edge copy — nothing to purge by hand, unless it ran --skip-purge.
-    // ⛔ SITE_ROBOTS, NEVER `undefined`, for an indexed listing: a page's `robots` key set to undefined REPLACES the root
-    // layout's SITE_ROBOTS with nothing (measured on eno.vn after 461b3ce5: a live listing carried no robots meta at all), so
-    // the large image preview has to be named here.
-    robots: listing.verified && listing.status === 'active'
-      ? (teacherSearch ? (teacherRobots(teacherSearch) ?? SITE_ROBOTS)
-        : isVehicleHireReference({ affiliateUrl: listing.affiliateUrl, subcategorySlug: listing.subcategorySlug, categorySlug: listing.category.slug })
-          || isLinkedJobReference({ affiliateUrl: listing.affiliateUrl, listingType: listing.listingType })
-          || isThinImport(listing)
-          || duplicateImport
-          ? { index: false, follow: true }
-          : withListingEnd(SITE_ROBOTS, listing))
-      : { index: false, follow: true },
-    alternates: {
-      canonical: `${hostUrl}/listings/${id}`,
-    },
+    robots,
+    alternates: { canonical, ...(alternates ? { languages: alternates } : {}) },
     openGraph: {
       title: ogTitle,
       description: ogDesc,
-      url: `${hostUrl}/listings/${id}`,
+      url: canonical,
       // SITE_NAME, not a literal: this file already uses it for every <title> above, and the
       // hardcoded value made eno.forum's listing shares announce eno.vn as the publishing site.
       siteName: SITE_NAME,
@@ -441,7 +485,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: ogDesc,
       images: [images[0] ?? SHARE_CARD.url],
     },
-  }
+  })
 }
 
 export default async function ListingPage({ params }: Props) {
@@ -671,9 +715,15 @@ export default async function ListingPage({ params }: Props) {
   // and the seller's 90d conversation count — the honest denominator behind the
   // responsiveness bucket (Seller.responseRate defaults to 100 and lies without it).
   const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000
-  const [i18n, brand, ownerEnforcement, reviewsPreview, moreFromSeller, convoCount90, priceBand, partnerListingCount, modelSlug, areaRent, brandCategory] = await Promise.all([
+  // A language folder's page (`/ko/…`) embeds its own language too, so the listing's words are in the HTML a crawler reads.
+  const folder = liveFolderOf(lang ?? 'en')
+  const { own, incomplete } = await listingLangs(rawListing, lang, process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn')
+  if (incomplete) await readAgainWithinADay()
+  const [pageI18n, folderI18n, brand, ownerEnforcement, reviewsPreview, moreFromSeller, convoCount90, priceBand, partnerListingCount, modelSlug, areaRent, brandCategory] = await Promise.all([
     // English and Vietnamese only (PAGE_EMBED_LANGS, owner 2026-11-25): a machine-translated reader's text comes from the client path.
     cachedTranslations([listing.title, listing.description, listing.location], { langs: PAGE_EMBED_LANGS }),
+    // Without them the body prints the listing's own words; listingLangs above already asked for a render within a day.
+    folder ? listingFolderTexts(rawListing, [listing.title, listing.description], folder).catch(() => ({} as Record<string, Record<string, string>>)) : Promise.resolve({} as Record<string, Record<string, string>>),
     listing.brandSlug
       ? db.brand.findUnique({ where: { slug: listing.brandSlug }, select: { name: true, iconSlug: true, logoPath: true } })
       : Promise.resolve(null),
@@ -703,6 +753,7 @@ export default async function ListingPage({ params }: Props) {
     // The brand link's category (brand-category.ts): a failed read is the bare ?brand= link, as before.
     listing.brandSlug ? dominantCategory(listing.brandSlug).catch(() => null) : Promise.resolve(null),
   ])
+  const i18n: typeof pageI18n = folder ? Object.fromEntries([...new Set([...Object.keys(pageI18n), ...Object.keys(folderI18n)])].map((t) => [t, { ...pageI18n[t], ...folderI18n[t] }])) : pageI18n
   /**
    * ⛔ THE TITLE THIS PAGE SHOWS, IN ITS LANGUAGE — the full title as the H1 and the md+ crumb leaf print it (LocalizedTitle's
    * server text): the Vietnamese variant's (viTitle), and on the English page the English translation of a title written in
@@ -714,6 +765,8 @@ export default async function ListingPage({ params }: Props) {
    */
   const shownTitle = listing.listingType === TEACHER_LISTING_TYPE
     ? displayTitle
+    : folder && i18n[listing.title]?.[folder]
+    ? i18n[listing.title][folder]
     : lang === 'vi'
       ? viTitle(listing.title, listing.titleVi, i18n[listing.title])
       : titleShownTranslatedInEnglish(listing.title, listing.titleVi)
@@ -944,7 +997,10 @@ export default async function ListingPage({ params }: Props) {
   // alone where the room's own text is the template hidden above.
   const tenantNote = goplusTenantNoteApplies(rawListing)
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
+  // The address people share: the plain one, which opens in each reader's own language.
   const canonicalUrl = `${hostUrl}/listings/${listing.id}`
+  // The structured data names, and describes, the page as its head does: a render in a language the listing has is at that language's address.
+  const ldUrl = own?.url ?? canonicalUrl
 
   // Structured data for Google rich results. Indexable listings only (verified +
   // active); sold/hidden never get rich-snippeted.
@@ -975,9 +1031,9 @@ export default async function ListingPage({ params }: Props) {
   const itemLd = indexable
     ? listingJsonLd({
         id: listing.id,
-        url: canonicalUrl,
+        url: ldUrl,
         title: entityTitle,
-        description: displayDesc,
+        description: own ? own.description : displayDesc,
         images: listing.images,
         price: listing.price,
         currency: currencyCode(listing.currency),
@@ -1040,7 +1096,7 @@ export default async function ListingPage({ params }: Props) {
     // The leaf the md+ trail shows, in the page's language (`shownTitle`): it was the raw title, a Vietnamese all-caps line on
     // an English page whose H1 and crumb show the English (Google audit 2026-12-21).
     title: shownTitle,
-    canonicalUrl,
+    canonicalUrl: ldUrl,
   })
 
   const ldJson = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c')

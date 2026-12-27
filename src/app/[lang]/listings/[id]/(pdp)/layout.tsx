@@ -1,3 +1,5 @@
+import { liveFolderOf } from '@/lib/lang-pinned'
+import { tagListingFolderRender } from '@/lib/listing-langs-server'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { IS_SERVICES } from '@/lib/edition'
 import { teacherSurfaceUrl } from '@/lib/teachers/surface'
@@ -68,9 +70,11 @@ export default async function ListingLayout({
   params,
 }: {
   children: React.ReactNode
-  params: Promise<{ id: string }>
+  params: Promise<{ id: string; lang?: string }>
 }) {
-  const { id } = await params
+  const { id, lang } = await params
+  // Before the 404: a purge must reach a folder's cached 404 too, or a listing shown again stays gone there (listing-langs-server.ts).
+  if (liveFolderOf(lang ?? 'en')) await tagListingFolderRender(id)
   if (!(await isListingViewable(id))) notFound()
   /**
    * ⛔ ON eno.forum A TEACHER'S PROFILE IS eno.vn's PAGE — a 308 to the same path there, decided HERE, before anything of

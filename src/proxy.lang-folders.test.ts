@@ -52,7 +52,9 @@ describe('language folders in the proxy', () => {
 
   it('on: a path without a folder copy, a folder not live, or another spelling is not a folder page', async () => {
     pilot.lists = ON
-    expect((await run('/ko/listings/abc', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/listings/abc')
+    expect((await run('/ko/listings/abc/edit', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/listings/abc/edit')
+    // A listing's own page is one, in every folder (2026-12-27); which languages it has words in is the page's to say.
+    expect((await run('/ko/listings/abc', { cookie: 'lang=en' })).rewrite).toBe('/ko/listings/abc')
     expect((await run('/ko/terms', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/terms')
     expect((await run('/ja/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/ja/c/rentals')
     expect((await run('/zh-Hans/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/zh-Hans/c/rentals')

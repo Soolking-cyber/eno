@@ -1,4 +1,4 @@
-import { VI_PILOT_MARKETPLACE, folderIndexed, folderPrefixed, type ViPilot } from '@/lib/lang-pinned'
+import { stripViPrefix, VI_PILOT_MARKETPLACE, folderPrefixed, type ViPilot } from '@/lib/lang-pinned'
 
 /**
  * INDEXNOW'S PURE LOGIC: what changed between two sitemap snapshots, and what one cron run should do
@@ -150,28 +150,27 @@ export function diffSnapshots(prev: Record<string, string>, curr: Map<string, st
 }
 
 /**
- * What the guard counts: each removed URL, except that a page's copies in the folders only Bing may index count ONCE between
- * them. One page has 18 such copies, so three pages leaving in a day (a school whose last job expired) would otherwise trip a
- * guard meant for a lost sitemap. Losing a whole folder still trips it: its copies are of hundreds of different pages.
+ * What the guard counts: PAGES, not addresses — a page's own URL, its `/vi` one and its copies in the language folders count ONCE between
+ * them. One page has up to 23 (every folder is open to Google since 2026-12-27, listings included), so three sold phones in a day would
+ * otherwise trip a guard meant for a lost sitemap. Losing a whole folder still trips it: its copies are of hundreds of different pages.
+ * `next`: a LISTING whose own page stays is not counted for a language it lost — an edited text drops its translations until the night
+ * writes new ones, and a shop's reworded import would read as a lost sitemap.
  */
-export function guardedRemovals(removed: readonly string[], lists: ViPilot = VI_PILOT_MARKETPLACE): number {
-  let n = 0
-  const copied = new Set<string>()
-  for (const loc of removed) {
-    const copy = folderPrefixed(new URL(loc).pathname, lists)
-    if (copy && !folderIndexed(copy.lang, lists)) copied.add(copy.plain)
-    else n++
-  }
-  return n + copied.size
+export function guardedRemovals(removed: readonly string[], next: Readonly<Record<string, string>> = {}, lists: ViPilot = VI_PILOT_MARKETPLACE): number {
+  const pages = removed.map((loc) => {
+    const url = new URL(loc)
+    return { origin: url.origin, plain: stripViPrefix(folderPrefixed(url.pathname, lists)?.plain ?? url.pathname, lists) }
+  })
+  return new Set(pages.filter((p) => !(p.plain.startsWith('/listings/') && `${p.origin}${p.plain}` in next)).map((p) => p.plain)).size
 }
 
 /** Why the guard trips, or null when it does not. */
-export function guardTrip(d: Pick<Diff, 'removed' | 'prevCount' | 'currCount'>): string | null {
-  const counted = guardedRemovals(d.removed)
+export function guardTrip(d: Pick<Diff, 'removed' | 'prevCount' | 'currCount'> & Partial<Pick<Diff, 'next'>>): string | null {
+  const counted = guardedRemovals(d.removed, d.next)
   if (counted > GUARD_MAX_REMOVALS) {
     return counted === d.removed.length
       ? `removed ${counted} URLs (more than ${GUARD_MAX_REMOVALS})`
-      : `removed ${d.removed.length} URLs, ${counted} with a page's Bing-only copies as one (more than ${GUARD_MAX_REMOVALS})`
+      : `removed ${d.removed.length} URLs, ${counted} with a page's languages as one (more than ${GUARD_MAX_REMOVALS})`
   }
   if (d.prevCount > 0 && d.currCount < d.prevCount * (1 - GUARD_MAX_DROP)) {
     return `URL count fell from ${d.prevCount} to ${d.currCount} (more than ${GUARD_MAX_DROP * 100}%)`

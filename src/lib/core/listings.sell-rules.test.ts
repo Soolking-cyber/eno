@@ -77,7 +77,7 @@ function casMatches(row: Row, where: Row): boolean {
 // LICENCE check never does, so the guard (tested in listing-guard.test.ts) is out of the count here.
 vi.mock('@/lib/listing-guard', () => ({ assertListingGuard: async () => {} }))
 vi.mock('next/server', () => ({ after: (fn: () => unknown) => { h.afters.push(fn) } }))
-vi.mock('next/cache', () => ({ revalidatePath: () => {} }))
+vi.mock('next/cache', () => ({ revalidatePath: () => {}, revalidateTag: () => {} }))
 vi.mock('@/lib/db', () => ({
   db: {
     listing: {

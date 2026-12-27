@@ -32,6 +32,9 @@ export async function sitemapIndexChildren(): Promise<{ submitted: number; locs:
   return { submitted, locs }
 }
 
+/** How many listing children are read to see whether everything fits in one flat file. */
+const FLAT_CHILDREN = 3
+
 /**
  * /sitemap.xml: ONE FLAT <urlset> WHILE THE SITE IS SMALL, THE SITEMAP INDEX ONCE IT IS NOT (2026-11-18).
  *
@@ -45,8 +48,8 @@ export async function sitemapIndexChildren(): Promise<{ submitted: number; locs:
  * the SAME builders the children serve (whole-table GROUP BYs, listings paged by id) — nothing goes
  * back to the old `take: 45000` windows. The children stay served, and robots.txt still names pages.xml.
  *
- * WHEN IT TURNS BACK INTO AN INDEX: more than one listing child's worth of submitted listings
- * (45,000), or pages + listings past the protocol's 50,000 URLs per file. At 2026-11-18 it was
+ * WHEN IT TURNS BACK INTO AN INDEX: more than FLAT_CHILDREN listing children's worth of submitted
+ * listings, or pages + listings past the protocol's 50,000 URLs per file. At 2026-11-18 it was
  * 422 pages + 9,858 listings ≈ 1.2 MB, against the 50 MB cap.
  *
  * ⚠️ `pages.xml`'s rule comes with it: its builder runs in `'require'` mode, so an unknown rent snapshot
@@ -63,12 +66,13 @@ export async function sitemapIndexChildren(): Promise<{ submitted: number; locs:
  */
 export async function buildRootSitemap(): Promise<{ form: 'urlset' | 'index'; xml: string }> {
   const { submitted, locs } = await sitemapIndexChildren()
-  if (submitted <= LISTINGS_PER_SITEMAP) {
-    const [pages, listings] = await Promise.all([
+  // A listing is up to one URL per language (2026-12-27), so more than one child can still fit in one flat file: MAX_URLS_PER_SITEMAP decides.
+  if (submitted <= FLAT_CHILDREN * LISTINGS_PER_SITEMAP) {
+    const [pages, ...slices] = await Promise.all([
       buildPagesSitemap({ rentIndex: 'require' }),
-      submitted > 0 ? listingSitemapEntries(0) : Promise.resolve([]),
+      ...Array.from({ length: listingSitemapCount(submitted) }, (_, k) => listingSitemapEntries(k)),
     ])
-    const entries = [...pages.entries, ...listings]
+    const entries = [...pages.entries, ...slices.flat()]
     if (entries.length <= MAX_URLS_PER_SITEMAP) return { form: 'urlset', xml: urlsetXml(entries, 'sitemap.xml') }
   }
   return { form: 'index', xml: sitemapIndexXml(locs) }

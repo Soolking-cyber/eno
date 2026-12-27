@@ -63,7 +63,7 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(pinnedRoute('/ko/c/rentals', ON)).toEqual({ variant: 'ko', internalPath: '/c/rentals' })
     expect(pinnedRoute('/zh-hans/c/rentals/district-1', ON)).toEqual({ variant: 'zh-hans', internalPath: '/c/rentals/district-1' })
     expect(pinnedRoute('/zh-hans/help', ON)).toEqual({ variant: 'zh-hans', internalPath: '/help' })
-    for (const p of ['/ko/', '/KO/c/rentals', '/zh-Hans/c/rentals', '/ja/c/rentals', '/ko/listings/abc', '/kopi', '/ko/vi/c/rentals']) {
+    for (const p of ['/ko/', '/KO/c/rentals', '/zh-Hans/c/rentals', '/ja/c/rentals', '/ko/listings/abc/edit', '/kopi', '/ko/vi/c/rentals']) {
       expect(pinnedRoute(p, ON), p).toBeNull()
     }
     expect(pinnedVariant('/ko/c/rentals', ON)).toBe('ko')

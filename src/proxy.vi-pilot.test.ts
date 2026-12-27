@@ -79,11 +79,18 @@ describe('lists on (V5, locally only)', () => {
     for (const [p, to] of [['/en', '/'], ['/en/c/furniture-appliances', '/c/furniture-appliances'], ['/en/c/rentals', '/c/rentals']]) {
       expect(await run(p, { headers: { cookie: 'lang=en' } }), p).toMatchObject({ status: 308, rewrite: null, location: `https://eno.vn${to}` })
     }
-    for (const p of ['/vi/vi', '/vi/en', '/vi/vi/c/furniture-appliances', '/vi/c', '/vi/c/rentals/binh-thanh/x', '/vi/dashboard', '/vi/dashboard/help', '/vi/schools/suggest', '/vi/schools/jane-doe-123/review', '/vi/help/x/y', '/vi/listings/abc', '/vi/listings/abc/edit', '/vi/sellers/x', '/vi/post', '/vi/account', '/vi/about']) {
+    for (const p of ['/vi/vi', '/vi/en', '/vi/vi/c/furniture-appliances', '/vi/c', '/vi/c/rentals/binh-thanh/x', '/vi/dashboard', '/vi/dashboard/help', '/vi/schools/suggest', '/vi/schools/jane-doe-123/review', '/vi/help/x/y', '/vi/listings', '/vi/listings/abc/edit', '/vi/sellers/x', '/vi/post', '/vi/account', '/vi/about']) {
       expect((await run(p, { headers: { cookie: 'lang=en' } })).rewrite, p).toBe('/en/~/not-found')
     }
     // …and a path that merely starts with the letters is an ordinary page
     expect((await run('/vietnam-evisa', { headers: { cookie: 'lang=vi' } })).rewrite).toBe('/vi/vietnam-evisa')
+  })
+
+  it('a listing\'s /vi address is Vietnamese for everyone, its plain one still negotiates (2026-12-27); a shop host sends it to the apex', async () => {
+    pilot.lists = ON
+    expect((await run('/vi/listings/abc', { headers: { cookie: 'lang=en' } })).rewrite).toBe('/vi/listings/abc')
+    expect((await run('/listings/abc', { headers: { cookie: 'lang=en' } })).rewrite).toBe('/en/listings/abc')
+    expect(await run('/vi/listings/abc?x=1', { host: 'apple.eno.vn' })).toMatchObject({ status: 308, location: 'https://eno.vn/vi/listings/abc?x=1' })
   })
 
   it('POST requests are pinned too, and the write guard still runs first', async () => {
@@ -121,7 +128,7 @@ describe('lists on (V5, locally only)', () => {
     pilot.lists = ON
     // Not a twin: like every page path but `/` on a shop host, it goes to the apex (sweep, 2026-10-22; 301 since 2026-11-19)
     // — which answers it with the 404 every unpinned `/vi…` is there.
-    for (const p of ['/vi/vi', '/vi/listings/abc', '/vi/dashboard', '/vi/schools/suggest']) {
+    for (const p of ['/vi/vi', '/vi/listings/abc/edit', '/vi/dashboard', '/vi/schools/suggest']) {
       const r = await run(p, { host: 'apple.eno.vn', headers: { cookie: 'lang=en' } })
       expect(r.status, p).toBe(301)
       expect(r.location, p).toBe(`https://eno.vn${p}`)
@@ -185,7 +192,7 @@ describe('eno.forum', () => {
     const { viPilotFor } = await import('@/lib/lang-pinned')
     const { IS_SERVICES } = await import('@/lib/edition')
     expect(IS_SERVICES).toBe(true)
-    expect(viPilotFor(IS_SERVICES, ['/', '/c/furniture-appliances'], ['/x'], VI_TWIN_FAMILIES)).toEqual({ live: [], retired: [], families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [] })
+    expect(viPilotFor(IS_SERVICES, ['/', '/c/furniture-appliances'], ['/x'], VI_TWIN_FAMILIES)).toEqual({ live: [], retired: [], families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [], rowFamilies: [] })
     pilot.lists = viPilotFor(IS_SERVICES, ['/', '/c/furniture-appliances'], ['/x'], VI_TWIN_FAMILIES)
     expect((await run('/vi', { host: 'www.eno.forum', app: 'https://www.eno.forum', headers: { cookie: 'lang=en' } })).rewrite).toBe('/en/~/not-found')
     expect((await run('/vi/c/rentals', { host: 'www.eno.forum', app: 'https://www.eno.forum', headers: { cookie: 'lang=en' } })).rewrite).toBe('/en/~/not-found')
