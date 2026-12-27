@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { ENO_RUN_SELLER_IDS } from './eno-run-sellers'
 
 /**
  * site-facts is what /about and /llms.txt say about the shelf, so the tests are about two things:
  * the WORDS each share is allowed to become (shareOf's boundaries), and that every listing read is
- * edition-scoped and the result memoized — the per-request /md/home path would otherwise run seven
+ * edition-scoped and the result memoized — the per-request /md/home path would otherwise run eight
  * full-table aggregates per agent request.
  */
 const h = vi.hoisted(() => ({
@@ -36,6 +37,8 @@ vi.mock('@/lib/db', () => {
           if (w.includes('Ho Chi Minh')) return [{ categoryId: 'c-rent', _count: { _all: 25 } }, { categoryId: 'c-elec', _count: { _all: 60 } }]
           if (w.includes('Ha Noi')) return [{ categoryId: 'c-jobs', _count: { _all: 6 } }]
           if (w.includes('Da Nang')) return []
+          // The home feed's rule (in-app-listing.ts): no link AND not a "Buy at <shop>" storefront.
+          if (w.includes(ENO_RUN_SELLER_IDS[0])) return [{ categoryId: 'c-rent', _count: { _all: 5 } }, { categoryId: 'c-gone', _count: { _all: 3 } }]
           if (w.includes('affiliateUrl')) return [
             { categoryId: 'c-rent', _count: { _all: 20 } },
             { categoryId: 'c-elec', _count: { _all: 64 } },
@@ -93,6 +96,7 @@ describe('assembleFacts', () => {
         { categoryId: 'zzz', _count: { _all: 7 } },
       ],
       linked: [{ categoryId: 'a', _count: { _all: 4 } }, { categoryId: 'zzz', _count: { _all: 7 } }],
+      homeFeed: [],
       motorbikes: 0,
       byCity: { hcmc: [{ categoryId: 'a', _count: { _all: 5 } }], hanoi: [], daNang: [] },
     })
@@ -112,6 +116,7 @@ describe('linked never exceeds live — shareOf would otherwise say "every listi
       categories: [{ id: 'a', slug: 'rentals' }],
       live: [{ categoryId: 'a', _count: { _all: 10 } }],
       linked: [{ categoryId: 'a', _count: { _all: 11 } }, { categoryId: 'orphan', _count: { _all: 50 } }],
+      homeFeed: [],
       motorbikes: 0,
       byCity: { hcmc: [], hanoi: [], daNang: [] },
     })
@@ -121,6 +126,7 @@ describe('linked never exceeds live — shareOf would otherwise say "every listi
       categories: [{ id: 'a', slug: 'rentals' }],
       live: [{ categoryId: 'a', _count: { _all: 10 } }],
       linked: [{ categoryId: 'a', _count: { _all: 6 } }, { categoryId: 'orphan', _count: { _all: 50 } }],
+      homeFeed: [],
       motorbikes: 0,
       byCity: { hcmc: [], hanoi: [], daNang: [] },
     })
@@ -135,6 +141,7 @@ describe('a city never exceeds its category — shareOf would otherwise say "eve
       categories: [{ id: 'a', slug: 'rentals' }, { id: 'b', slug: 'jobs' }],
       live: [{ categoryId: 'a', _count: { _all: 10 } }, { categoryId: 'b', _count: { _all: 5 } }],
       linked: [],
+      homeFeed: [],
       motorbikes: 0,
       // an import landed between the waves: 12 HCMC rentals against 10 counted live, 5 HCMC jobs of 5
       byCity: { hcmc: [{ categoryId: 'a', _count: { _all: 12 } }, { categoryId: 'b', _count: { _all: 5 } }], hanoi: [], daNang: [] },
@@ -145,6 +152,7 @@ describe('a city never exceeds its category — shareOf would otherwise say "eve
       categories: [{ id: 'a', slug: 'rentals' }, { id: 'b', slug: 'jobs' }],
       live: [{ categoryId: 'a', _count: { _all: 10 } }, { categoryId: 'b', _count: { _all: 5 } }],
       linked: [],
+      homeFeed: [],
       motorbikes: 0,
       // 12 HCMC rentals must not stand in for the 5 jobs that are elsewhere
       byCity: { hcmc: [{ categoryId: 'a', _count: { _all: 12 } }], hanoi: [{ categoryId: 'b', _count: { _all: 5 } }], daNang: [] },
@@ -162,6 +170,8 @@ describe('loadSiteFacts', () => {
     expect(f!.byCategory).toEqual({ rentals: 25, electronics: 64, jobs: 10 })
     expect(f!.live).toBe(99)
     expect(f!.linked).toBe(84) // 20 + 64; the orphan c-gone is dropped, as it is from live
+    // The home feed's count is its own read, not live − linked (15): the shop storefronts carry no affiliateUrl.
+    expect(f!.homeFeed).toBe(5)
     expect(f!.motorbikes).toBe(0)
     expect(inCity(f!, 'hcmc', 'rentals')).toBe(25)
     expect(inCity(f!, 'hanoi')).toBe(6)

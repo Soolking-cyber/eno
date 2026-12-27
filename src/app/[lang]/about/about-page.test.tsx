@@ -54,6 +54,7 @@ vi.mock('@/lib/site-facts', async (importOriginal) => ({
 const MEASURED: SiteFacts = {
   live: 103_966,
   linked: 101_000,
+  homeFeed: 2_500,
   motorbikes: 0,
   byCategory: {
     electronics: 63_932, rentals: 25_502, 'furniture-appliances': 6_308, sports: 5_591, 'fashion-beauty': 1_184,

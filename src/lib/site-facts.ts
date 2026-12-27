@@ -1,6 +1,7 @@
 import 'server-only'
 import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
+import { inAppOnly } from '@/lib/in-app-listing'
 import { provinceWhere } from '@/lib/province-match'
 
 /**
@@ -39,6 +40,12 @@ export type SiteFacts = {
   live: number
   /** …of which open on a partner's site rather than in chat here. */
   linked: number
+  /**
+   * Live listings in the home page's default feed: the feed's OWN predicate (in-app-listing.ts), never `live − linked`. That
+   * subtraction said the home count was 76 lower on 2026-12-27 while it was 3,131 lower: the "Buy at <shop>" storefronts had left
+   * the home feed on 2026-12-24 with no `affiliateUrl` to count. A rule added to that predicate now moves this number too.
+   */
+  homeFeed: number
   /** Live listings per category slug; a category with none is absent, never 0. */
   byCategory: Record<string, number>
   /** Live motorbikes (vehicles › motorbike) — the claim /llms.txt used to make with no stock behind it. */
@@ -77,6 +84,7 @@ export function assembleFacts(input: {
   categories: { id: string; slug: string }[]
   live: Grouped
   linked: Grouped
+  homeFeed: Grouped
   motorbikes: number
   byCity: Record<CityKey, Grouped>
 }): SiteFacts {
@@ -91,6 +99,7 @@ export function assembleFacts(input: {
     // it a subset; the min() covers the two reads landing either side of an import (agy + opus,
     // 2026-09-27).
     linked: Math.min(sum(bySlug(input.linked, slugOf)), live),
+    homeFeed: Math.min(sum(bySlug(input.homeFeed, slugOf)), live),
     byCategory,
     motorbikes: input.motorbikes,
     // ⚠️ AND EVERY CITY COUNT IS BOUNDED BY ITS CATEGORY'S. The city scans run in the second wave, so
@@ -144,21 +153,21 @@ async function readFacts(): Promise<SiteFacts> {
   // seller lookups are not request-cached, so that is one desk round trip per query, in a row.
   const [liveWhere, linkedWhere, motorbikeWhere, hcmcWhere, hanoiWhere, daNangWhere] = await Promise.all([
     scopedListingWhere(LIVE),
-    // `gt: ''` = has a link, the same test the home feed applies (in-app-listing.ts IN_APP_ONLY counts '' as no link), so
-    // /llms.txt's "the home page's count is live − linked" is exact.
+    // `gt: ''` = has a link: '' counts as none, as the listing card reads it (serialize.ts isPartnerBooking).
     scopedListingWhere({ ...LIVE, affiliateUrl: { gt: '' } }),
     scopedListingWhere({ ...LIVE, category: { slug: 'vehicles' }, subcategorySlug: 'motorbike' }),
     scopedListingWhere({ ...LIVE, ...provinceWhere(CITY_PROVINCES.hcmc) }),
     scopedListingWhere({ ...LIVE, ...provinceWhere(CITY_PROVINCES.hanoi) }),
     scopedListingWhere({ ...LIVE, ...provinceWhere(CITY_PROVINCES.daNang) }),
   ])
-  // Two waves, not one Promise.all of seven: node-postgres runs a pool of 10 (src/lib/db.ts), and
+  // Two waves, not one Promise.all of eight: node-postgres runs a pool of 10 (src/lib/db.ts), and
   // these are full scans — firing all of them at once would queue the feed behind an about page.
   // The per-city `contains` scans are the heavy half and go second.
-  const [categories, live, linked, motorbikes] = await Promise.all([
+  const [categories, live, linked, homeFeed, motorbikes] = await Promise.all([
     db.category.findMany({ select: { id: true, slug: true } }),
     db.listing.groupBy({ by: ['categoryId'], where: liveWhere, _count: { _all: true } }),
     db.listing.groupBy({ by: ['categoryId'], where: linkedWhere, _count: { _all: true } }),
+    db.listing.groupBy({ by: ['categoryId'], where: inAppOnly(liveWhere), _count: { _all: true } }),
     db.listing.count({ where: motorbikeWhere }),
   ])
   const [hcmc, hanoi, daNang] = await Promise.all([
@@ -166,7 +175,7 @@ async function readFacts(): Promise<SiteFacts> {
     db.listing.groupBy({ by: ['categoryId'], where: hanoiWhere, _count: { _all: true } }),
     db.listing.groupBy({ by: ['categoryId'], where: daNangWhere, _count: { _all: true } }),
   ])
-  return assembleFacts({ categories, live, linked, motorbikes, byCity: { hcmc, hanoi, daNang } })
+  return assembleFacts({ categories, live, linked, homeFeed, motorbikes, byCity: { hcmc, hanoi, daNang } })
 }
 
 /**

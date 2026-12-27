@@ -217,6 +217,12 @@ const SUMMARY_NOUN: Record<(typeof SUMMARY_ORDER)[number], string> = {
 }
 
 const fmt = (n: number) => n.toLocaleString('en-US')
+
+/** Why the home page prints a smaller number than this file, with that number counted by the feed's own rule. '' when they agree. */
+function homeFeedSentence(f: SiteFacts): string {
+  if (f.homeFeed >= f.live) return ''
+  return `The home page's default feed shows only listings dealt on ${SITE_NAME}: it leaves out linked listings and the shops whose items are bought on the shop's own site, so the count it shows is ${fmt(f.homeFeed)}, not ${fmt(f.live)}. `
+}
 /** Floored, so a share just under 100% can never print as "100%". */
 const pct = (part: number, whole: number) => `${Math.floor((part / whole) * 1000) / 10}%`
 /** "a", "a or b", "a, b or c". */
@@ -292,7 +298,7 @@ function marketplaceAbout(f: SiteFacts | null): string {
     const elsewhere = CITY_KEYS.filter((k) => k !== 'hcmc')
       .map((k) => `${CITY_NAMES[k]} ${fmt(inCity(f, k))} (rentals: ${fmt(inCity(f, k, 'rentals'))})`)
     lines.push(`- Where: ${fmt(hcmc)} of ${fmt(f.live)} live listings (${pct(hcmc, f.live)}) are in Ho Chi Minh City${rentalsPart}. Elsewhere: ${elsewhere.join('; ')}.`)
-    lines.push(`- Linked listings: ${fmt(f.linked)} of ${fmt(f.live)} live listings are linked from source sites (other listing sites, job boards and shops' online catalogues). Each has a page here that says where it is listed and links to the original posting. The home page's default feed leaves them out (it shows only listings dealt on ${SITE_NAME}), so the count it shows is ${fmt(f.linked)} lower. Listings posted directly on ${SITE_NAME} carry the seller's public trust score (an official partner shows a partner badge instead) and are answered in in-app chat.`)
+    lines.push(`- Linked listings: ${fmt(f.linked)} of ${fmt(f.live)} live listings are linked from source sites (other listing sites, job boards and shops' online catalogues). Each has a page here that says where it is listed and links to the original posting. ${homeFeedSentence(f)}Listings posted directly on ${SITE_NAME} carry the seller's public trust score (an official partner shows a partner badge instead) and are answered in in-app chat.`)
   }
   lines.push(`- Languages: the interface is available in ${joinWith(LANGUAGE_NAMES_EN, 'and')}.`)
   lines.push(

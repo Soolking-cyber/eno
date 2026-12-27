@@ -86,6 +86,7 @@ const cats = (m: Record<string, number>) => m
 const MEASURED: SiteFacts = {
   live: 103_966,
   linked: 101_000,
+  homeFeed: 2_500,
   motorbikes: 0,
   byCategory: cats({
     electronics: 63_932, rentals: 25_502, 'furniture-appliances': 6_308, sports: 5_591, 'fashion-beauty': 1_184,
@@ -289,8 +290,8 @@ describe('/llms.txt on the marketplace', () => {
     it('says linked listings link to their source instead of implying in-app chat for all', async () => {
       const body = await bodyOf()
       expect(body).toContain('101,000 of 103,966 live listings are linked from source sites')
-      // The home feed's count is the live count minus these (in-app-listing.ts IN_APP_ONLY): said, so the two never look like a contradiction.
-      expect(body).toContain("The home page's default feed leaves them out (it shows only listings dealt on eno.vn), so the count it shows is 101,000 lower.")
+      // The home feed's own count (in-app-listing.ts), never live − linked: the "Buy at <shop>" rows are left out too (2026-12-27).
+      expect(body).toContain("The home page's default feed shows only listings dealt on eno.vn: it leaves out linked listings and the shops whose items are bought on the shop's own site, so the count it shows is 2,500, not 103,966.")
       // "Partner" means a signed agreement since 2026-10-01; no linked source is called one (review P2).
       expect(body).not.toMatch(/partner sites?\b/i)
       expect(body).toContain('links to the original posting')
