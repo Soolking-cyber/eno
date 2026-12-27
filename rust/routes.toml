@@ -75,7 +75,7 @@ probe_has = 'x-boundary-source: cache'
 [[group]]
 name = "fx"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/fx"]
 probe = "/api/fx"
@@ -85,7 +85,7 @@ probe_has = '"rates":\{"'
 [[group]]
 name = "geocode-suggest"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/geocode/suggest"]
 probe = "/api/geocode/suggest?q=nguyen%20hue"
