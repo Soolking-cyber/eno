@@ -93,6 +93,8 @@ jobs:
       - if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
       - run: bunx prisma generate
+      # Not in git and not in the cache of node_modules; the promo slides name their icons from it.
+      - run: bun scripts/gen-icons.mjs
       - run: bun scripts/contract/export.ts --check
       # Outside src/, so `bun run test` does not find it.
       - run: bun test ./scripts/contract/contract.test.ts
