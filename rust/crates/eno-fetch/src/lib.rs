@@ -3,6 +3,7 @@
 
 mod address;
 mod call;
+mod names;
 
 use std::{error::Error as _, io, net::SocketAddr, time::Duration};
 
@@ -250,8 +251,13 @@ struct PublicOnly;
 impl Resolve for PublicOnly {
     fn resolve(&self, name: Name) -> Resolving {
         Box::pin(async move {
-            let found = tokio::net::lookup_host((name.as_str(), 0)).await?;
-            let public: Vec<SocketAddr> = found.filter(|at| is_public(at.ip())).collect();
+            let found = names::NAMES
+                .find(name.as_str(), |name| async move {
+                    Ok(tokio::net::lookup_host((name, 0)).await?.collect())
+                })
+                .await?;
+            let public: Vec<SocketAddr> =
+                found.into_iter().filter(|at| is_public(at.ip())).collect();
             if public.is_empty() {
                 return Err(io::Error::other("no public address").into());
             }
