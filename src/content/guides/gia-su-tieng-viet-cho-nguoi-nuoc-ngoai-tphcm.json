@@ -1,0 +1,537 @@
+{
+  "slug": "gia-su-tieng-viet-cho-nguoi-nuoc-ngoai-tphcm",
+  "title": "Website tìm gia sư tiếng Việt riêng tại TP. Hồ Chí Minh",
+  "description": "Chi phí học gia sư tiếng Việt tại TP. Hồ Chí Minh năm 2026: so sánh nền tảng trực tuyến, trường dạy một kèm một và khóa đại học, kèm điều khoản hoàn tiền.",
+  "h1": "Website tìm gia sư tiếng Việt riêng tại TP. Hồ Chí Minh: học phí, trường và nền tảng",
+  "eyebrow": "Học tiếng Việt",
+  "intro": "Bạn có thể tìm gia sư tiếng Việt riêng tại TP. Hồ Chí Minh qua các nền tảng như Preply và italki, hoặc tại các trường như LTL và SVFF, trong đó SVFF niêm yết buổi học thử trực tiếp giá US$15 vào tháng 12 năm 2026. Nền tảng hợp với học trực tuyến, trường hợp với học trực tiếp, còn lớp nhóm ở đại học rẻ hơn tính theo giờ. Hãy hỏi về giọng trước khi trả tiền: nhiều trường không nêu rõ. eno.vn xuất bản bài này và là một trong các trang được giới thiệu.",
+  "keyPoints": [
+    "**Học một kèm một tại trường:** [SVFF](https://svff.online/tuition) thu US$10 đến US$19 cho buổi học 60 phút, tùy gói, cộng US$3.50 phí đi lại nếu học trực tiếp. [LTL](https://ltl-school.com/part-time-vietnamese) có giá từ {{vnd:410000}} một giờ và [L'Atelier An Phu](https://www.latelier-anphu.com/en/vietnamese-lessons-saigon/) thu {{vnd:760000}} một giờ, theo thông tin xem ngày 26 tháng 12 năm 2026.",
+    "**Khóa học nhóm ở đại học:** [Đại học Tôn Đức Thắng](https://vietnamesestudies.tdtu.edu.vn/index.php/en/news/2026/vietnamese-language-course-k2623) thu {{vnd:7000000}} cho phần lớn các lớp sơ cấp 80 tiết trong đợt khai giảng tháng 12 năm 2026.",
+    "**Giọng:** trong các trường được so sánh ở đây, [SVFF](https://svff.online/) nói rõ là dạy tiếng Việt giọng miền Nam. Với các trường khác, hãy hỏi bằng văn bản.",
+    "**Điều kiện hoàn tiền rất hẹp:** [các gói học của SVFF](https://svff.online/refund-policy) nhìn chung không được hoàn tiền, còn Đại học Tôn Đức Thắng không hoàn học phí khi lớp đã mở. Hãy học thử trước.",
+    "**eno.vn hiện nay:** chuyên mục giáo viên của trang dành cho giáo viên tiếng Anh. Chúng tôi không thấy gia sư tiếng Việt nào trong các hồ sơ đã đọc ngày 25 tháng 12 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "tutor-school-or-platform",
+      "title": "Nên chọn gia sư riêng, trường ngôn ngữ hay nền tảng trực tuyến?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn học một kèm một nếu bạn cần sớm nói được hoặc có giờ giấc thất thường, lớp đại học nếu muốn giáo trình cố định với giá mỗi giờ thấp hơn, và nền tảng trực tuyến nếu muốn nhanh chóng thử nhiều giáo viên."
+        },
+        {
+          "type": "table",
+          "caption": "Ba cách học, với giá do các đơn vị công bố, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Cách học",
+            "Mức giá công bố thường gặp",
+            "Phù hợp với ai",
+            "Điểm cần lưu ý"
+          ],
+          "rows": [
+            [
+              "Một kèm một tại trường",
+              "US$10 đến US$19 một buổi tại [SVFF](https://svff.online/tuition), cộng US$3.50 mỗi buổi nếu học trực tiếp. {{vnd:410000-760000}} một giờ tại [LTL](https://ltl-school.com/part-time-vietnamese) và [L'Atelier An Phu](https://www.latelier-anphu.com/en/vietnamese-lessons-saigon/)",
+              "Người lớn bận rộn muốn có giáo viên dạy trực tiếp",
+              "Mức giá thấp nhất có thể đòi hỏi mua gói lớn: ở SVFF là 200 buổi"
+            ],
+            [
+              "Nền tảng trực tuyến",
+              "Khoảng US$5 đến US$30 cho 50 phút trong số gia sư hiển thị trên [trang TP. Hồ Chí Minh của Preply](https://preply.com/en/Ho-Chi-Minh-City/vietnamese-tutors). Mức trung bình tại thành phố mà trang này nêu là {{vnd:516796}} một giờ với người bản ngữ và {{vnd:612403}} với người không phải bản ngữ",
+              "Người hay di chuyển hoặc muốn so sánh giáo viên",
+              "Học trực tuyến, và mỗi gia sư tự chọn phương pháp"
+            ],
+            [
+              "Lớp nhóm ở đại học",
+              "{{vnd:87500-97500}} một tiết tại [Đại học Tôn Đức Thắng](https://vietnamesestudies.tdtu.edu.vn/index.php/en/news/2026/vietnamese-language-course-k2623) (chúng tôi lấy học phí chia cho 80)",
+              "Người rảnh các ngày trong tuần và muốn học cả đọc, viết",
+              "Ngày học cố định, năm buổi mỗi tuần, ít thời gian nói cho từng người"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chênh lệch khá lớn. Khoản {{vnd:7000000}} trả cho 80 tiết trong lớp nhóm đại học chỉ mua được khoảng 17 giờ học một kèm một theo giá khởi điểm của LTL, hoặc khoảng 9 giờ tại L'Atelier An Phu. Một tiết học cũng ngắn hơn một giờ đồng hồ: lớp buổi tối của Tôn Đức Thắng gói hai tiết trong 95 phút, tính cả giờ nghỉ."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể kết hợp: học lớp nhóm để nắm ngữ pháp, rồi thêm một giờ học riêng mỗi tuần để luyện phát âm và những tình huống trò chuyện bạn thực sự gặp."
+        }
+      ]
+    },
+    {
+      "id": "websites-for-private-lessons",
+      "title": "Các website học tiếng Việt riêng: mỗi nơi giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá học một kèm một được công bố bắt đầu từ vài đô la Mỹ khi học trực tuyến. Mức cao nhất chúng tôi thấy là US$38 một giờ, do một gia sư ở TP. Hồ Chí Minh trên [Apprentus](https://www.apprentus.com/en-us/vietnamese-lessons/hochiminhcity-hochiminh-vietnam) đưa ra, dạy trực tuyến hoặc trực tiếp. Theo tỷ giá dùng trên [trang học phí của SVFF](https://svff.online/tuition), mức đó tương đương khoảng {{vnd:985000}}, cao hơn mức {{vnd:760000}} một giờ tại L'Atelier An Phu. Bảng dưới đây ghi lại thông tin từng trang hiển thị ngày 26 tháng 12 năm 2026, theo loại tiền trang đó sử dụng."
+        },
+        {
+          "type": "table",
+          "caption": "Website học tiếng Việt riêng, theo trang của từng đơn vị, ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Website",
+            "Giá công bố",
+            "Học ở đâu",
+            "Phù hợp với ai",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Preply](https://preply.com/en/Ho-Chi-Minh-City/vietnamese-tutors)",
+              "Trung bình {{vnd:516796}} một giờ với người bản ngữ; nhiều gia sư trên trang lấy giá thấp hơn",
+              "Trực tuyến",
+              "Người muốn thử nhiều gia sư",
+              "Buổi học trực tiếp, kể cả trên trang TP. Hồ Chí Minh"
+            ],
+            [
+              "[italki](https://www.italki.com/en/teachers/vietnamese)",
+              "Học thử US$5 đến US$12 trong số 20 giáo viên hiển thị",
+              "Trực tuyến",
+              "Người chọn theo giọng: một số hồ sơ ghi giọng miền Nam",
+              "Giá buổi học đầy đủ trên trang danh sách; phải mở từng hồ sơ"
+            ],
+            [
+              "[AmazingTalker](https://en.amazingtalker.com/tutors/vietnamese?city=ho_chi_minh_city)",
+              "US$2 đến US$25 cho 50 phút; học thử US$1 đến US$10",
+              "Trực tuyến, qua Zoom",
+              "Người muốn thử lần đầu với chi phí thấp",
+              "Buổi học trực tiếp; nếu không hài lòng, trang cho đổi giáo viên hoặc nhận điểm tín dụng trên trang"
+            ],
+            [
+              "[Apprentus](https://www.apprentus.com/en-us/vietnamese-lessons/hochiminhcity-hochiminh-vietnam)",
+              "US$15 đến US$38 cho 60 phút trong số sáu gia sư thuộc mục TP. Hồ Chí Minh (một hồ sơ ghi Nha Trang)",
+              "Trực tuyến hoặc trực tiếp, tùy gia sư",
+              "Người tìm gia sư tự do",
+              "Điều khoản thanh toán và hủy buổi trên trang danh sách"
+            ],
+            [
+              "[SVFF](https://svff.online/tuition)",
+              "US$10 đến US$19 cho 60 phút, tùy gói; học trực tiếp cộng US$3.50 mỗi buổi",
+              "Trực tuyến hoặc trực tiếp tại TP. Hồ Chí Minh",
+              "Người học giọng miền Nam",
+              "Hoàn tiền mặt trong hầu hết trường hợp"
+            ],
+            [
+              "[LTL](https://ltl-school.com/part-time-vietnamese)",
+              "Từ {{vnd:410000}} một giờ, đã gồm sách",
+              "9 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây (Bình Thạnh)",
+              "Người cần giờ học linh hoạt: 8 giờ sáng đến 9 giờ tối, bảy ngày mỗi tuần",
+              "Trang không nêu giọng được dạy và có học thử hay không"
+            ],
+            [
+              "[L'Atelier An Phu](https://www.latelier-anphu.com/en/vietnamese-lessons-saigon/)",
+              "{{vnd:760000}} một giờ học riêng; {{vnd:380000}} một giờ học nhóm nhỏ",
+              "33/19 Quốc Hương, Quận 2",
+              "Người sống quanh Thảo Điền và An Phú",
+              "Không nhắc đến học thử"
+            ],
+            [
+              "[VLS](https://vlstudies.com/)",
+              "Không công bố; cần hỏi báo giá",
+              "Văn phòng tại Quận 1, Thảo Điền và Phú Mỹ Hưng, hoặc trực tuyến",
+              "Người muốn xin [buổi học thử không mất phí](https://vlstudies.com/free-trial-lesson/) gần nhà",
+              "Giá, sĩ số lớp và giọng được dạy trên các trang của trường"
+            ],
+            [
+              "[eno.vn](/c/teachers) (trang của chúng tôi)",
+              "Không thấy lớp tiếng Việt nên không có giá",
+              "Không áp dụng",
+              "Người tìm giáo viên tiếng Anh",
+              "Gia sư tiếng Việt trong các hồ sơ chúng tôi đã đọc"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao cùng một gia sư lại có hai mức giá khác nhau?"
+        },
+        {
+          "type": "p",
+          "text": "Thường là do đơn vị tính khác nhau. Preply và AmazingTalker tính giá theo 50 phút, còn SVFF và Apprentus tính theo 60 phút. Mức thấp nhất của SVFF cũng đòi hỏi mua gói 200 buổi: gói năm buổi có giá US$19 mỗi buổi, chưa gồm phí đi lại. Hãy quy mọi báo giá về 60 phút, rồi cộng thêm phí đi lại và sách."
+        },
+        {
+          "type": "h3",
+          "text": "Hiện eno.vn có những gia sư nào?"
+        },
+        {
+          "type": "p",
+          "text": "eno.vn là sàn rao vặt, và [chuyên mục giáo viên của trang](/c/teachers) được giới thiệu là nơi tìm giáo viên tiếng Anh. Không hồ sơ nào chúng tôi đọc ngày 25 tháng 12 năm 2026 nhận dạy tiếng Việt, dù chúng tôi không mở hết tất cả. Nếu cần gia sư tiếng Việt ngay, hãy dùng lựa chọn khác trong bảng. Theo [trang Giới thiệu](/about), trang web có 23 ngôn ngữ, còn các tin đăng trước ngày 2 tháng 12 năm 2026 có 11 ngôn ngữ."
+        }
+      ]
+    },
+    {
+      "id": "schools-and-university-courses",
+      "title": "Học tiếng Việt ở trường đại học nào tại TP. Hồ Chí Minh (HCMC)?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hai trường đại học trong thành phố công bố khóa tiếng Việt cho người nước ngoài kèm học phí: Trường Đại học Khoa học Xã hội và Nhân văn (VNU-HCM) gần trung tâm, và Đại học Tôn Đức Thắng ở phía nam. Cả hai đều mở khóa học nhóm; các trang chúng tôi đọc của hai trường đều không quảng bá lớp một kèm một."
+        },
+        {
+          "type": "table",
+          "caption": "Khóa tiếng Việt cho người nước ngoài, theo trang của các trường đại học, ngày 25 và 26 tháng 12 năm 2026",
+          "headers": [
+            "Khóa học",
+            "Học phí",
+            "Thời lượng",
+            "Thông tin lớp"
+          ],
+          "rows": [
+            [
+              "[Vietnamese Language Center](https://vlc.hcmussh.edu.vn/), Khoa học Xã hội và Nhân văn: khóa thường",
+              "{{vnd:7200000-8400000}}",
+              "[Hai tiết mỗi ngày trong hai tháng](https://vlc.hcmussh.edu.vn/index.php/vietnamese-language-course-for-foreigners/)",
+              "3 đến 14 học viên, thứ Hai đến thứ Sáu"
+            ],
+            [
+              "Cùng trung tâm: khóa cấp tốc",
+              "{{vnd:7200000}}",
+              "[Một tháng](https://vlc.hcmussh.edu.vn/index.php/intensive-vietnamese-language-course-for-foreigners/)",
+              "3 đến 14 học viên, bốn tiết mỗi ngày"
+            ],
+            [
+              "Cùng trung tâm: khóa buổi tối",
+              "{{vnd:3600000}}",
+              "[40 giờ](https://vlc.hcmussh.edu.vn/index.php/evening-vietnamese-courses-tailored-for-busy-professionals/)",
+              "3 đến 14 học viên"
+            ],
+            [
+              "[Đại học Tôn Đức Thắng](https://vietnamesestudies.tdtu.edu.vn/index.php/en/news/2026/vietnamese-language-course-k2623): sơ cấp",
+              "{{vnd:7000000}}; {{vnd:7700000}} với lớp buổi tối",
+              "80 tiết",
+              "Năm buổi mỗi tuần; chưa gồm sách"
+            ],
+            [
+              "Đại học Tôn Đức Thắng: trung cấp",
+              "{{vnd:7800000}}",
+              "80 tiết",
+              "Năm buổi mỗi tuần; chưa gồm sách"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vietnamese Language Center nằm tại 10–12 Đinh Tiên Hoàng, theo trang web của trung tâm là phường Sài Gòn, trước đây là phường Bến Nghé, Quận 1. [Trang khóa cấp tốc](https://vlc.hcmussh.edu.vn/index.php/intensive-vietnamese-language-course-for-foreigners/) liệt kê các khóa ngắn hạn 80 tiết như một lựa chọn riêng, nhưng không ghi học phí ở đó. Trung tâm cũng có [lớp thiết kế riêng cho cá nhân và công ty](https://vlc.hcmussh.edu.vn/index.php/flexible-scheduling/), không công bố giá, nên hãy hỏi tại đây nếu bạn muốn học riêng với giảng viên đại học."
+        },
+        {
+          "type": "p",
+          "text": "Trung tâm của Tôn Đức Thắng nằm tại 19 Nguyễn Hữu Thọ, phường Tân Hưng, thuận tiện nếu bạn ở phía Quận 7. Học phí nêu trên áp dụng cho đợt khai giảng ngày 7 tháng 12 năm 2026. Hãy hỏi cả hai trung tâm về ngày khai giảng tiếp theo, vì chúng tôi không thấy ngày nào của năm 2027 trên các trang đã đọc."
+        },
+        {
+          "type": "p",
+          "text": "Để biết thêm về việc hòa nhập bên cạnh chuyện học, hãy đọc [học tiếng Việt và tìm những người bạn hợp với mình ở Sài Gòn](/teach-in-vietnam/learning-vietnamese-and-finding-your-people-in-saigon)."
+        }
+      ]
+    },
+    {
+      "id": "southern-or-northern-vietnamese",
+      "title": "Ở TP. Hồ Chí Minh nên học tiếng Việt giọng Nam hay giọng Bắc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy học giọng miền Nam nếu bạn sống ở TP. Hồ Chí Minh, vì đó là giọng bạn sẽ nghe hằng ngày. Giọng miền Bắc hợp lý hơn nếu bạn sắp chuyển ra Hà Nội hoặc gia đình bạn nói giọng này."
+        },
+        {
+          "type": "table",
+          "caption": "Khác biệt chính người mới học sẽ nghe thấy, theo [SVFF](https://svff.online/) và [bài về ngữ âm tiếng Việt trên Wikipedia](https://en.wikipedia.org/wiki/Vietnamese_phonology)",
+          "headers": [
+            "Đặc điểm",
+            "Sài Gòn (miền Nam)",
+            "Hà Nội (miền Bắc)"
+          ],
+          "rows": [
+            [
+              "Số thanh điệu nghe được",
+              "Năm: thanh hỏi và thanh ngã nhập làm một",
+              "Sáu"
+            ],
+            [
+              "Chữ d và gi",
+              "Giống \"y\" trong tiếng Anh",
+              "Giống \"z\" trong tiếng Anh"
+            ],
+            [
+              "Chữ v",
+              "Thường giống \"y\" khi nói hằng ngày, là \"v\" khi nói cẩn thận",
+              "\"v\""
+            ],
+            [
+              "Phụ âm cuối",
+              "Một số âm cuối n và t chuyển gần thành ng và c",
+              "Phân biệt rõ"
+            ],
+            [
+              "Từ chỉ người cha",
+              "ba",
+              "bố"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Địa chỉ của gia sư không cho biết họ nói giọng nào. Trên [italki](https://www.italki.com/en/teachers/vietnamese), một giáo viên sống ở TP. Hồ Chí Minh dạy cả hai giọng, nên hãy đọc hồ sơ và nghe video. Sau đó hỏi xem sách và bản ghi âm đi kèm dùng giọng nào, vì có thể không giống giọng của giáo viên."
+        }
+      ]
+    },
+    {
+      "id": "how-to-judge-a-tutor",
+      "title": "Đánh giá gia sư tiếng Việt trong buổi học thử như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy dùng buổi học thử để kiểm tra ba điều: gia sư có sửa thanh điệu cho bạn không, có kế hoạch và tài liệu không, và đã từng dạy người nước ngoài mới bắt đầu chưa. Là người bản ngữ không chứng minh được điều nào trong số đó."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gửi mục tiêu trước",
+              "text": "Viết một câu, chẳng hạn \"Tôi muốn gọi món và nói chuyện với chủ nhà sau ba tháng\". Gia sư có chuẩn bị sẽ xây dựng buổi học thử xoay quanh mục tiêu đó."
+            },
+            {
+              "title": "Hỏi về học viên nước ngoài",
+              "text": "Hỏi họ đã dạy bao nhiêu người lớn mới bắt đầu và những học viên đó thấy khó nhất ở đâu. Câu trả lời hữu ích sẽ nhắc đến thanh điệu, nguyên âm hoặc cách xưng hô."
+            },
+            {
+              "title": "Thử cách sửa lỗi",
+              "text": "Lặp lại một từ với thanh điệu sai. Gia sư nên dừng bạn lại, chỉ ra chỗ khác biệt và yêu cầu bạn nói lại."
+            },
+            {
+              "title": "Xem tài liệu",
+              "text": "Đề nghị xem sách hoặc slide cho bài 1 đến 10, và hỏi có kèm bản ghi âm theo giọng bạn chọn không."
+            },
+            {
+              "title": "Xem ai nói nhiều hơn",
+              "text": "Trong một giờ học một kèm một, bạn nên được nói trong phần lớn thời gian. Nếu gia sư giảng bằng tiếng Anh suốt buổi, hãy thử người khác."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Buổi học thử giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Dao động từ không mất phí đến khoảng US$18.50. [SVFF](https://svff.online/tuition) có buổi học thử trực tuyến 30 phút không mất phí, còn buổi học thử trực tiếp 60 phút có giá US$15 cộng US$3.50 phí đi lại. VLS cũng quảng bá buổi học thử không mất phí nhưng không nói rõ kéo dài bao lâu."
+        }
+      ]
+    },
+    {
+      "id": "paying-safely",
+      "title": "Trả tiền cho gia sư riêng thế nào cho an toàn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy trả từng buổi một cho đến khi bạn yên tâm, rồi mới mua gói nhỏ. Khoản mất thường gặp là gói học chưa dùng hết, và theo các điều khoản hoàn tiền đã công bố thì bạn nhận lại rất ít."
+        },
+        {
+          "type": "table",
+          "caption": "Tiền của bạn sẽ ra sao nếu học không hợp, theo điều khoản từng đơn vị, ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Đơn vị",
+            "Quy định"
+          ],
+          "rows": [
+            [
+              "[Preply](https://help.preply.com/en/articles/4182743-how-to-request-a-free-tutor-replacement-after-your-trial)",
+              "Tối đa hai buổi học thử thay thế không mất phí cho mỗi tài khoản, và chỉ trước khi bạn đăng ký gói với gia sư đó"
+            ],
+            [
+              "[SVFF](https://svff.online/refund-policy)",
+              "Gói học không hết hạn nhưng nhìn chung không được hoàn tiền; buổi chưa dùng có thể chuyển cho bạn bè hoặc người thân nếu trường đồng ý"
+            ],
+            [
+              "[Đại học Tôn Đức Thắng](https://vietnamesestudies.tdtu.edu.vn/index.php/en/news/2026/vietnamese-language-course-k2623)",
+              "Hoàn toàn bộ học phí nếu lớp không mở; không hoàn tiền hay thay đổi khi lớp đã mở"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Với gia sư tự do,** hãy thống nhất qua tin nhắn về giá, số phút mỗi buổi, phí đi lại, thời hạn báo hủy và cách xử lý các buổi đã trả trước.",
+            "**Trên nền tảng,** hãy thanh toán và nhắn tin ngay tại đó. Quy định đổi gia sư chỉ áp dụng cho buổi học đặt qua nền tảng, không áp dụng cho chuyển khoản riêng.",
+            "**Với trường,** hãy xin biên nhận ghi số giờ học, ngày hết hạn và quy định hoàn tiền.",
+            "**Với bất kỳ ai,** không bao giờ chia sẻ mật khẩu ngân hàng hoặc mã dùng một lần. Nếu chuyển khoản gặp sự cố, hãy gọi ngay cho ngân hàng."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Tin rao vặt không có bảo vệ thanh toán",
+          "text": "Nếu tìm gia sư qua tin rao vặt, bạn trả tiền trực tiếp cho người đó. [Trang an toàn của eno.vn](/safety) nêu rõ trang không nhận thanh toán và không giữ tiền, nên không thể hoàn lại khoản đã chuyển. Xem [cách kiểm tra một người trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá của Tutoroo.** Trang này có gia sư tiếng Việt trong thành phố, nhưng chúng tôi không mở được các trang của họ, nên bạn hãy tự kiểm tra giá tại đó.",
+            "**Gia sư chỉ quảng cáo trên Facebook.** Chúng tôi không kiểm tra từng cá nhân; hãy áp dụng các bước học thử ở trên.",
+            "**Bạn cần chứng chỉ nào.** Nếu trường đại học hoặc nhà tuyển dụng yêu cầu trình độ tiếng Việt, trước hết hãy hỏi họ tên chính xác của kỳ thi.",
+            "**Học ở Hà Nội hoặc Đà Nẵng.** Các trường và mức giá học trực tiếp trong bài là của TP. Hồ Chí Minh."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "HCMC có phải là TP. Hồ Chí Minh và Sài Gòn không?",
+      "a": "Có. HCMC là tên viết tắt tiếng Anh của TP. Hồ Chí Minh, và nhiều người vẫn gọi là Sài Gòn khi nói chuyện hằng ngày. Khi tìm gia sư, hãy thử cả ba tên, vì các trường và gia sư dùng lẫn lộn. \"Tiếng Việt Sài Gòn\" thường có nghĩa là giọng miền Nam."
+    },
+    {
+      "q": "Gia sư tiếng Việt có đến dạy tại nhà ở TP. Hồ Chí Minh không?",
+      "a": "Đôi khi có. SVFF dạy trực tiếp tại TP. Hồ Chí Minh và cộng phí đi lại US$3.50 mỗi buổi, tính đến tháng 12 năm 2026. Mẫu đăng ký học thử của VLS có lựa chọn học ngoài cơ sở. Trước tiên hãy cho biết phường của bạn hoặc một địa điểm dễ nhận biết gần đó, rồi hỏi gia sư có dạy ở khu vực ấy không và phụ phí bao nhiêu."
+    },
+    {
+      "q": "Có lớp tiếng Việt cho trẻ em ở TP. Hồ Chí Minh không?",
+      "a": "Có. VLS có khóa Vietnamese for Kids và có văn phòng tại Quận 1, Thảo Điền và Phú Mỹ Hưng. Trường không công bố giá, nên hãy hỏi học phí, độ tuổi và lớp học riêng hay học chung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vietnamese language course K2623",
+      "publisher": "Ton Duc Thang University, Center for Vietnamese Studies and Language",
+      "url": "https://vietnamesestudies.tdtu.edu.vn/index.php/en/news/2026/vietnamese-language-course-k2623"
+    },
+    {
+      "title": "Vietnamese Language Center for Foreigners: courses and fees",
+      "publisher": "University of Social Sciences and Humanities, VNU-HCM",
+      "url": "https://vlc.hcmussh.edu.vn/"
+    },
+    {
+      "title": "Vietnamese language course for foreigners",
+      "publisher": "University of Social Sciences and Humanities, VNU-HCM",
+      "url": "https://vlc.hcmussh.edu.vn/index.php/vietnamese-language-course-for-foreigners/"
+    },
+    {
+      "title": "Intensive Vietnamese language course for foreigners",
+      "publisher": "University of Social Sciences and Humanities, VNU-HCM",
+      "url": "https://vlc.hcmussh.edu.vn/index.php/intensive-vietnamese-language-course-for-foreigners/"
+    },
+    {
+      "title": "Evening Vietnamese courses for busy professionals",
+      "publisher": "University of Social Sciences and Humanities, VNU-HCM",
+      "url": "https://vlc.hcmussh.edu.vn/index.php/evening-vietnamese-courses-tailored-for-busy-professionals/"
+    },
+    {
+      "title": "Flexible scheduling",
+      "publisher": "University of Social Sciences and Humanities, VNU-HCM",
+      "url": "https://vlc.hcmussh.edu.vn/index.php/flexible-scheduling/"
+    },
+    {
+      "title": "Part-time Vietnamese",
+      "publisher": "LTL Language School",
+      "url": "https://ltl-school.com/part-time-vietnamese"
+    },
+    {
+      "title": "Vietnamese lesson prices",
+      "publisher": "SVFF",
+      "url": "https://svff.online/tuition"
+    },
+    {
+      "title": "Refund policy",
+      "publisher": "SVFF",
+      "url": "https://svff.online/refund-policy"
+    },
+    {
+      "title": "The online school for Southern (Saigon) Vietnamese",
+      "publisher": "SVFF",
+      "url": "https://svff.online/"
+    },
+    {
+      "title": "Vietnamese course in Saigon",
+      "publisher": "L'Atelier An Phu",
+      "url": "https://www.latelier-anphu.com/en/vietnamese-lessons-saigon/"
+    },
+    {
+      "title": "Vietnamese Language Studies: courses and offices",
+      "publisher": "VLS",
+      "url": "https://vlstudies.com/"
+    },
+    {
+      "title": "Free trial lesson",
+      "publisher": "VLS",
+      "url": "https://vlstudies.com/free-trial-lesson/"
+    },
+    {
+      "title": "Vietnamese tutors in Ho Chi Minh City",
+      "publisher": "Preply",
+      "url": "https://preply.com/en/Ho-Chi-Minh-City/vietnamese-tutors"
+    },
+    {
+      "title": "How to request a free tutor replacement after your trial",
+      "publisher": "Preply Help Center",
+      "url": "https://help.preply.com/en/articles/4182743-how-to-request-a-free-tutor-replacement-after-your-trial"
+    },
+    {
+      "title": "Online Vietnamese tutors and teachers",
+      "publisher": "italki",
+      "url": "https://www.italki.com/en/teachers/vietnamese"
+    },
+    {
+      "title": "Vietnamese tutors, Ho Chi Minh City",
+      "publisher": "AmazingTalker",
+      "url": "https://en.amazingtalker.com/tutors/vietnamese?city=ho_chi_minh_city"
+    },
+    {
+      "title": "Vietnamese lessons in Ho Chi Minh City",
+      "publisher": "Apprentus",
+      "url": "https://www.apprentus.com/en-us/vietnamese-lessons/hochiminhcity-hochiminh-vietnam"
+    },
+    {
+      "title": "Vietnamese phonology",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vietnamese_phonology"
+    },
+    {
+      "title": "Find English teachers in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/teachers"
+    },
+    {
+      "title": "About eno.vn",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/about"
+    },
+    {
+      "title": "Safety",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
+    }
+  ],
+  "related": [
+    "learning-vietnamese-and-finding-your-people-in-saigon",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "dd4f6e88ffd9cd811b75d5356a73dc56a481bc9cbd2042e7c08a1d45a71c8f24",
+      "w": 1672,
+      "h": 941,
+      "alt": "Gia sư và học viên ngồi chung bàn bên cạnh hình minh họa gia sư trực tuyến, phía sau là đường chân trời thành phố cách điệu.",
+      "caption": "Tìm gia sư tiếng Việt tại TP. Hồ Chí Minh, học trực tuyến hoặc trực tiếp."
+    },
+    "figures": [
+      {
+        "id": "4ea5a21bc66d1043d92031cf43de1ba8d812038304b5343c79abf0d49cff1ca7",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-judge-a-tutor",
+        "alt": "Gia sư và học viên trò chuyện bên cuốn sách và những tấm thẻ để trống, phía trên là bong bóng thoại trống và biểu tượng lắng nghe.",
+        "caption": "Buổi học thử là dịp để đánh giá khả năng giao tiếp và mức độ phù hợp của cách dạy."
+      }
+    ]
+  }
+}

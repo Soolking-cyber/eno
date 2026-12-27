@@ -1,0 +1,510 @@
+{
+  "slug": "mini-apartments-for-rent-in-tan-binh-ho-chi-minh-city",
+  "title": "Mini apartments for rent in Tan Binh: rents and fees (2026)",
+  "description": "What a mini apartment in Tan Binh costs by size and ward, the monthly total once electricity, water and service fees are added, and what to check before you pay.",
+  "h1": "Mini apartments for rent in Tan Binh: what they cost each month and what to check",
+  "eyebrow": "Renting in Tan Binh",
+  "intro": "A mini apartment in Tan Binh is a self-contained studio or one-bedroom of about 20 to 40 m² in a small building, according to listings read on 26 December 2026. The advertised rent is not the whole bill: electricity, water and a service fee are often charged on top. The sections below give asking rents by type and ward, four worked monthly totals, and the electricity rule that many listings appear to ignore.",
+  "keyPoints": [
+    "On 26 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent in Tan Binh at {{vnd:5000000}} a month for a studio and {{vnd:6800000}} for a one-bedroom.",
+    "In four Tan Binh listings read on 26 December 2026, extras added about {{vnd:600000-1000000}} a month for one person using 150 kWh of electricity.",
+    "All four listings charged {{vnd:4000}} per kWh for electricity. A landlord may not collect more than the power company's bill, according to [a government summary of Circular 60/2025/TT-BCT](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html).",
+    "An apartment in a standard block costs more: two-bedrooms run {{vnd:9000000-15000000}} a month, according to [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh), as of December 2026.",
+    "Look at the ground floor before the room: a clear way out to the street, and motorbikes separated from the stairs."
+  ],
+  "sections": [
+    {
+      "id": "mini-apartment-rent-in-tan-binh",
+      "title": "How much is a mini apartment in Tan Binh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most studios in Tan Binh are advertised at {{vnd:4000000-6500000}} a month, and most one-bedrooms at {{vnd:5500000-8200000}}. Those are the middle halves of asking rents in the [eno.vn Rent Index](/hcmc-rent-index) on 26 December 2026. They are asking rents, not signed ones."
+        },
+        {
+          "type": "table",
+          "caption": "Median asking rent a month on 26 December 2026, eno.vn Rent Index: Tan Binh and nearby areas",
+          "headers": [
+            "Area",
+            "Studio",
+            "One-bedroom"
+          ],
+          "rows": [
+            [
+              "**Tan Binh**",
+              "{{vnd:5000000}}",
+              "{{vnd:6800000}}"
+            ],
+            [
+              "Go Vap",
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}"
+            ],
+            [
+              "Tan Phu",
+              "{{vnd:4500000}}",
+              "Too few listings for a median"
+            ],
+            [
+              "Phu Nhuan",
+              "{{vnd:5800000}}",
+              "{{vnd:7500000}}"
+            ],
+            [
+              "District 10",
+              "{{vnd:6100000}}",
+              "{{vnd:8700000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Another site's advertisements point the same way. The mini-apartment page on [Homedy](https://homedy.com/cho-thue-can-ho-mini-quan-tan-binh-tp-ho-chi-minh), read on 26 December 2026, described budget homes from {{vnd:2900000}} a month, mid-range from {{vnd:5000000}} and high-end from {{vnd:7500000}}."
+        },
+        {
+          "type": "p",
+          "text": "For larger homes and rents per square metre, see [Tan Binh apartment rents by size](/guides/tan-binh-apartment-rents-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "what-you-pay-each-month",
+      "title": "What will you really pay each month?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Add about {{vnd:600000-1000000}} to the rent if you live alone and use a modest amount of electricity. The table works this out for four Tan Binh homes among [eno.vn's homes for rent](/c/rentals), using the fees written in each listing."
+        },
+        {
+          "type": "table",
+          "caption": "Our estimate for one person using 150 kWh a month, from four listings read on eno.vn on 26 December 2026. All four charge {{vnd:4000}} per kWh.",
+          "headers": [
+            "Home",
+            "Asking rent",
+            "Fees besides electricity",
+            "Estimated month"
+          ],
+          "rows": [
+            [
+              "Duplex, 20 m², Tan Son ward",
+              "{{vnd:3900000}}",
+              "Water {{vnd:100000}} a person, service {{vnd:200000}}; parking not stated",
+              "{{vnd:4800000}}"
+            ],
+            [
+              "One-bedroom, 30 m², Tan Son ward",
+              "{{vnd:5900000}}",
+              "Water {{vnd:100000}} a person, service {{vnd:200000}}; parking not stated",
+              "{{vnd:6800000}}"
+            ],
+            [
+              "Serviced studio, 27 m², Hong Ha Street",
+              "{{vnd:9500000}}",
+              "None: water, management, motorbike parking and cleaning three times a week are included",
+              "{{vnd:10100000}}"
+            ],
+            [
+              "Studio, 40 m², Tan Hoa ward",
+              "{{vnd:9500000}}",
+              "Water {{vnd:100000}} a person, service {{vnd:200000}}, parking {{vnd:100000}} a vehicle",
+              "{{vnd:10500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The last two rows have the same rent but different bills. The larger studio costs {{vnd:400000}} more a month, while the smaller one includes cleaning. Compare monthly totals, not headline rents."
+        },
+        {
+          "type": "h3",
+          "text": "How much is the deposit?"
+        },
+        {
+          "type": "p",
+          "text": "The three listings that charge a separate service fee asked for one month's rent. The serviced studio asked for one to two months and a minimum stay of six months. Our guide to [rental deposits in Vietnam](/rental-deposit-vietnam) covers how to get the money back."
+        }
+      ]
+    },
+    {
+      "id": "electricity-price-rule",
+      "title": "Can the landlord charge a flat electricity price?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Not if it adds up to more than the power company's bill. When the tenant has no electricity contract of their own, the total the landlord collects cannot exceed that month's bill, according to [a government summary of Circular 60/2025/TT-BCT](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html)."
+        },
+        {
+          "type": "p",
+          "text": "Household electricity costs from {{vnd:1901}} per kWh for the first 100 kWh to {{vnd:3844}} above 700 kWh, before VAT. That is according to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), for prices in force since 1 November 2026."
+        },
+        {
+          "type": "p",
+          "text": "If the lease is under 12 months and the landlord does not declare everyone living there, [the whole meter is billed at the second tier](https://lsvn.vn/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-a166812.html), now {{vnd:2289}} before VAT. At that price, 150 kWh costs about {{vnd:343000}}. At {{vnd:4000}} per kWh it costs {{vnd:600000}}."
+        },
+        {
+          "type": "p",
+          "text": "Overcharging a tenant can bring a fine of {{vnd:20000000-30000000}} under Decree 133/2026/NĐ-CP, in force since 25 May 2026, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "What to ask for",
+          "text": "Ask to see last month's electricity bill for the building. Lift, lighting and camera costs belong in a separate service fee, not in the price per kWh, according to [Tuoi Tre](https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/). Expect some landlords to offer the legal price with a higher service fee, so compare the total again."
+        },
+        {
+          "type": "p",
+          "text": "With a lease of 12 months or more and residence registered at the address, a tenant can sign directly with the power company, the same Tuoi Tre report says. The full tiers are in our guide to [electricity prices for renters](/guides/electricity-tiers-rented-home-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "which-part-of-tan-binh",
+      "title": "Which part of Tan Binh should you search in?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Search by both the old and the new ward name. Tan Binh stopped being an official district on 1 July 2025, but advertisements still use the name and the old ward numbers. The table matches them, using [Resolution 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html)."
+        },
+        {
+          "type": "table",
+          "caption": "New wards, the old wards they replaced, and sample asking rents a month read on 26 December 2026 on Homedy and eno.vn",
+          "headers": [
+            "New ward",
+            "Old wards",
+            "Sample home",
+            "Asking rent"
+          ],
+          "rows": [
+            [
+              "Tan Son Hoa",
+              "1, 2, 3",
+              "35 m² with separate bedroom, Bach Dang Street (Homedy)",
+              "{{vnd:6500000}}"
+            ],
+            [
+              "Tan Son Nhat",
+              "4, 5, 7",
+              "20 m² studio (eno.vn)",
+              "{{vnd:3600000}}"
+            ],
+            [
+              "Tan Hoa",
+              "6, 8, 9",
+              "35 m² one-bedroom, Au Co Street, basic furniture (Homedy)",
+              "{{vnd:6000000}}"
+            ],
+            [
+              "Bay Hien",
+              "10, 11, 12",
+              "35 m² with large balcony, Au Co Street (Homedy)",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Tan Binh",
+              "13, 14 and part of 15",
+              "40 m² studio (eno.vn)",
+              "{{vnd:6500000}}"
+            ],
+            [
+              "Tan Son",
+              "The rest of 15",
+              "30 m² one-bedroom (eno.vn)",
+              "{{vnd:5900000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are single advertisements, not ward averages. The new Tan Binh ward covers only part of the old district, so a search limited to that ward misses most of the area."
+        },
+        {
+          "type": "p",
+          "text": "For the airport, search Bach Dang, Lam Son and Hong Ha streets. Visit at the hour you would normally sleep or work from home, and listen with the windows closed."
+        }
+      ]
+    },
+    {
+      "id": "mini-apartment-or-apartment-block",
+      "title": "Mini apartment or a standard apartment in Tan Binh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose a mini apartment for a lower rent and a small furnished space. Choose a standard apartment block (chung cư) if you need two real bedrooms. The difference is in the building, not only the size."
+        },
+        {
+          "type": "table",
+          "caption": "Asking rents a month in Tan Binh, according to Muaban.net, as of December 2026",
+          "headers": [
+            "Type of home",
+            "Typical size",
+            "Asking rent"
+          ],
+          "rows": [
+            [
+              "Studio or one-bedroom",
+              "25–45 m²",
+              "{{vnd:5000000-9000000}}"
+            ],
+            [
+              "Serviced apartment or officetel",
+              "30–60 m²",
+              "{{vnd:6000000-12000000}}"
+            ],
+            [
+              "Two-bedroom",
+              "50–70 m²",
+              "{{vnd:9000000-15000000}}"
+            ],
+            [
+              "Three-bedroom",
+              "75–110 m²",
+              "{{vnd:13000000-25000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Prices also vary widely between blocks. On [the same Muaban.net page](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh), a 70 m² two-bedroom at Ruby Garden was advertised at {{vnd:9000000}}. A 65 m² one at Cong Hoa Garden was {{vnd:13000000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Is a mini apartment the same as a serviced apartment?"
+        },
+        {
+          "type": "p",
+          "text": "Not always, although rental sites often put them in one category. A serviced apartment should include services such as cleaning in the rent. Ask which ones and how often, and see [what a serviced apartment includes](/guides/serviced-apartment)."
+        },
+        {
+          "type": "h3",
+          "text": "What does \"duplex\" mean in these listings?"
+        },
+        {
+          "type": "p",
+          "text": "At 20 to 25 m², it usually means one room with a raised sleeping loft, not two full floors. Ask for the ceiling height above and below the loft, and whether the stated area counts it."
+        }
+      ]
+    },
+    {
+      "id": "is-the-building-safe-and-legal",
+      "title": "How do you check that the building is safe and legal?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask for the building's fire-safety papers and walk the escape route yourself. The Housing Law 2023 does not use the name \"mini apartment block\" (chung cư mini). It refers to a multi-storey house with many apartments built by an individual."
+        },
+        {
+          "type": "p",
+          "text": "A house with fewer than 20 rental apartments must meet construction rules, fire-safety rules and the city's road-access rule, according to [Vietnam Lawyers Journal](https://lsvn.vn/quy-dinh-moi-ve-ban-cho-thue-mua-cho-thue-chung-cu-mini-theo-luat-nha-o-2023-1724857370-a146653.html) on Article 57. In Ho Chi Minh City the fire-engine road must be at least 3.5 m wide, according to [CafeLand](https://cafeland.vn/tin-tuc/muon-xay-dung-chung-cu-mini-o-tphcm-duong-giao-thong-phai-rong-toi-thieu-bao-nhieu-131277.html), as of November 2024. If the building stands in a narrower alley, ask when it was built and what the fire police approved."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Start on the ground floor",
+              "text": "The exit should lead straight outside with nothing blocking it. Motorbike parking should be separated from the stairs by a fire wall."
+            },
+            {
+              "title": "Look for equipment",
+              "text": "Check for smoke detectors by the parking area and extinguishers you can reach. These are among the requirements for older rental premises reported by [VTC News](https://vtcnews.vn/chay-nha-tro-o-tp-hcm-lam-2-nguoi-chet-lo-nhieu-lo-hong-an-toan-pccc-ar1013375.html) in April 2026."
+            },
+            {
+              "title": "Find a second way out",
+              "text": "Open the window or balcony door. If fixed bars cover it, ask how you would leave when the stairs are full of smoke."
+            },
+            {
+              "title": "Ask about the automatic fire-reporting device",
+              "text": "The national deadline is 1 January 2027, and the city's own target was 15 October 2026, according to the same VTC News report. Ask whether this building needs one and has it."
+            },
+            {
+              "title": "Match the owner to the lease",
+              "text": "Compare the name on the ownership certificate with the person signing. If they are subletting, ask for the owner's written permission."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not pay to hold a room you have not seen",
+          "text": "Visit first, then pay against a signed document that names the room, the amount and when it is returned. See [how fake listings and deposit scams work](/guides/how-to-avoid-fake-rental-listings-and-deposit-scams-in-vietnam)."
+        },
+        {
+          "type": "p",
+          "text": "Agree before signing who will complete your temporary residence registration with the ward police. The [guide to renting as a foreigner](/renting-an-apartment-vietnam-foreigner) explains that step."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-one",
+      "title": "Where can you find a mini apartment in Tan Binh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Use more than one site, because the same area looks different on each. These are the three we could open and read on 26 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Rental pages for Tan Binh, as read on 26 December 2026. The eno.vn row is our own site.",
+          "headers": [
+            "Site",
+            "Prices shown",
+            "Best for",
+            "What to know"
+          ],
+          "rows": [
+            [
+              "[Homedy](https://homedy.com/cho-thue-can-ho-mini-quan-tan-binh-tp-ho-chi-minh)",
+              "Mini apartments from {{vnd:2900000}} a month",
+              "A page only for mini apartments, with ward and street filters",
+              "Most advertisements showed no posting date"
+            ],
+            [
+              "[Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh)",
+              "Studios and one-bedrooms at {{vnd:5000000-9000000}}",
+              "Standard blocks, listed by building name",
+              "The page mixes small serviced homes with standard apartments"
+            ],
+            [
+              "[eno.vn](/c/rentals) (our site)",
+              "Median studio {{vnd:5000000}} on 26 December 2026",
+              "Comparing a rent with the area's median and messaging in chat",
+              "Prices are asking rents, and some listings open on their original site"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhatot.com and Batdongsan.com.vn also have Tan Binh mini-apartment pages. We could not open them for this check, so we give no figures for them. Pick Homedy if you want one particular street, or Muaban.net if you already know the block you want."
+        },
+        {
+          "type": "p",
+          "text": "On [eno.vn's homes for rent](/c/rentals), choose Tan Binh and then a price band. In your first message, ask for the monthly total for your number of people and vehicles, and whether the room is still available."
+        },
+        {
+          "type": "p",
+          "text": "[JHouse](/jhouse), an official eno.vn partner, lists apartments and houses to rent in Ho Chi Minh City. The homes we saw first on its storefront were in Districts 1 and 2, so tell it that you want Tan Binh."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Buying a mini apartment.** Ownership papers for individual units are a separate legal question. Ask a property lawyer before paying anything.",
+            "**Whether a particular building has passed its fire inspection.** We found no public list to check. Ask the owner for the papers, then the ward authorities.",
+            "**Stays of one to three months.** Terms and prices differ: see [short-term apartment rental in Ho Chi Minh City](/guides/short-term-apartment-rental-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I report a landlord who overcharges for electricity in Tan Binh?",
+      "a": "Report it to the People's Committee of your ward or to EVNHCMC, the city's power company, according to Bao Phap Luat in May 2026. The ward chairman can impose the fine, and the landlord must refund the excess to the tenant. Keep your lease, the landlord's monthly bills and photos of your meter readings."
+    },
+    {
+      "q": "Do mini apartments in Tan Binh come furnished?",
+      "a": "Many do, but the word covers very different things. On Homedy on 26 December 2026, some Tan Binh homes were advertised as fully furnished and others with basic furniture only. Ask for a list of what stays in the room, including the bed, fridge and washing machine, and have it attached to the lease."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Household electricity tariff under Decision 2892/QĐ-BCT",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Circular 60/2025/TT-BCT: electricity prices for tenants",
+      "publisher": "Song Ray Commune Portal, Dong Nai Province",
+      "url": "https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html"
+    },
+    {
+      "title": "How tenants' household electricity is calculated from 2 December 2025",
+      "publisher": "Vietnam Lawyers Journal",
+      "url": "https://lsvn.vn/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-a166812.html"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on commune-level units in Ho Chi Minh City",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "HCMC Rent Index, snapshot of 26 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    },
+    {
+      "title": "Fines for landlords who overcharge tenants for electricity from 25 May 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
+    },
+    {
+      "title": "Ho Chi Minh City tightens control of electricity prices in rented rooms",
+      "publisher": "Tuoi Tre",
+      "url": "https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/"
+    },
+    {
+      "title": "Ways to get the correct electricity price for rented rooms in Ho Chi Minh City",
+      "publisher": "Bao Phap Luat",
+      "url": "https://baophapluat.vn/tp-hcm-nhieu-kenh-lien-he-de-duoc-cap-dien-nha-tro-dung-gia.html"
+    },
+    {
+      "title": "New rules on selling and renting out mini apartments under the Housing Law 2023",
+      "publisher": "Vietnam Lawyers Journal",
+      "url": "https://lsvn.vn/quy-dinh-moi-ve-ban-cho-thue-mua-cho-thue-chung-cu-mini-theo-luat-nha-o-2023-1724857370-a146653.html"
+    },
+    {
+      "title": "Minimum road width for building mini apartment blocks in Ho Chi Minh City",
+      "publisher": "CafeLand",
+      "url": "https://cafeland.vn/tin-tuc/muon-xay-dung-chung-cu-mini-o-tphcm-duong-giao-thong-phai-rong-toi-thieu-bao-nhieu-131277.html"
+    },
+    {
+      "title": "Fatal rooming-house fire in Ho Chi Minh City exposes fire-safety gaps",
+      "publisher": "VTC News",
+      "url": "https://vtcnews.vn/chay-nha-tro-o-tp-hcm-lam-2-nguoi-chet-lo-nhieu-lo-hong-an-toan-pccc-ar1013375.html"
+    },
+    {
+      "title": "Mini apartments for rent in Tan Binh",
+      "publisher": "Homedy",
+      "url": "https://homedy.com/cho-thue-can-ho-mini-quan-tan-binh-tp-ho-chi-minh"
+    },
+    {
+      "title": "Apartments for rent in Tan Binh, December 2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "03988c79a0f807bb90845b1a8a0e5f3ffe8317fe2988b440a3f8259271de5f19",
+      "w": 1672,
+      "h": 941,
+      "alt": "A cutaway mini apartment shows a bed, kitchenette and bathroom above symbols for rent, electricity and water.",
+      "caption": "Mini apartments in Tan Binh: living space, rent and extra charges."
+    },
+    "figures": [
+      {
+        "id": "a11bdeadd43b72cdd04b4b208fae4a32449c871f75b62261e974fa31315248d1",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-you-pay-each-month",
+        "alt": "Tokens beneath house, lightning, water and gear symbols flow into one bowl to illustrate the monthly total.",
+        "caption": "Monthly costs combine rent, electricity, water and service fees."
+      }
+    ]
+  }
+}

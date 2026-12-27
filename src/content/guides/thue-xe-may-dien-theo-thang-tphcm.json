@@ -1,0 +1,459 @@
+{
+  "slug": "thue-xe-may-dien-theo-thang-tphcm",
+  "title": "Thuê xe máy điện theo tháng ở TP.HCM: nên đến đâu (2026)",
+  "description": "Thuê xe máy điện theo tháng ở TP. Hồ Chí Minh: giá tháng, tiền cọc, yêu cầu bằng lái của từng cửa hàng và lý do Motogo chưa phải là lựa chọn tại đây.",
+  "h1": "Thuê xe máy điện theo tháng ở TP. Hồ Chí Minh: nên đến đâu?",
+  "eyebrow": "Đi lại ở Sài Gòn",
+  "intro": "Muốn thuê xe máy điện theo tháng ở TP. Hồ Chí Minh, hãy đến Izigo (ba chi nhánh), Ho Chi Minh Scooter Rental ở Quận 3 hoặc The Extra Mile; vào ngày 26 tháng 12 năm 2026, Motogo không ghi chi nhánh nào tại thành phố. Thông tin về Motogo lấy từ chính website của họ, nơi chỉ có cửa hàng ở Hà Nội và Hà Giang. Trước khi chọn theo giá, hãy kiểm tra mẫu xe: có xe máy điện cần bằng lái xe mô tô, có xe thì không.",
+  "keyPoints": [
+    "**Giá tháng thấp nhất chúng tôi thấy cho một mẫu xe cụ thể:** {{vnd:1800000}} cho VinFast Evo 200 Lite, theo [trang tiếng Anh của Izigo](https://izigo.vn/en/electric-scooter-rental-ho-chi-minh/), tháng 12 năm 2026.",
+    "**Tiền cọc được công bố:** {{vnd:1000000}} với gói tháng tại [Ho Chi Minh Scooter Rental](https://www.hcmscooterrental.com/scooters), tháng 12 năm 2026. Hai trang của Izigo ghi khác nhau: [trang tiếng Anh](https://izigo.vn/en/electric-scooter-rental-ho-chi-minh/) nói không cần cọc, chỉ cần ảnh chụp hộ chiếu, còn [trang tiếng Việt](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/) yêu cầu {{vnd:2000000}}; cả hai được xem ngày 26 tháng 12 năm 2026.",
+    "**Motogo chưa phải là lựa chọn tại đây:** [website của họ](https://motogo.vn/) ghi TP. Hồ Chí Minh chưa có điểm cho thuê khi chúng tôi xem ngày 26 tháng 12 năm 2026.",
+    "**Ranh giới về bằng lái là 50 km/h và 4 kW:** xe máy điện vượt một trong hai mức này được pháp luật coi là xe mô tô, theo [Luật 36/2024](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html).",
+    "**Thuê theo tháng nhanh có lợi:** theo giá niêm yết, giá tháng rẻ hơn giá ngày từ khoảng ngày thứ 10 tại Izigo và sau ngày thứ 16 tại Ho Chi Minh Scooter Rental."
+  ],
+  "sections": [
+    {
+      "id": "where-to-rent-by-the-month",
+      "title": "Thuê xe máy điện theo tháng ở đâu tại TP. Hồ Chí Minh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy bắt đầu với Izigo nếu cần hệ thống nhiều chi nhánh, Ho Chi Minh Scooter Rental nếu muốn cọc ít ở Quận 3, hoặc The Extra Mile nếu muốn được giao xe và có xe thay thế khi xe hỏng. Phần lớn xe dưới đây do hãng xe Việt Nam VinFast sản xuất và được các cửa hàng độc lập cho thuê."
+        },
+        {
+          "type": "table",
+          "caption": "Xe máy điện thuê theo tháng ở TP. Hồ Chí Minh, theo trang của từng bên cho thuê, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Lựa chọn",
+            "Địa điểm",
+            "Giá tháng",
+            "Phù hợp nhất với",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/)",
+              "346 Cộng Hòa (Tân Bình), 628 Điện Biên Phủ (Bình Thạnh), 38 Đường số 13 (Quận 7)",
+              "Evo Max Lite hoặc Evo Max {{vnd:1950000}}; Feliz II {{vnd:2250000}}",
+              "Nhiều điểm nhận xe; kèm mũ bảo hiểm, áo mưa và bộ sạc",
+              "Trang tiếng Anh và tiếng Việt ghi tiền cọc khác nhau; không có điều khoản về hư hỏng trên trang"
+            ],
+            [
+              "[Ho Chi Minh Scooter Rental](https://www.hcmscooterrental.com/scooters)",
+              "118/34 Trần Quang Diệu, Quận 3",
+              "{{vnd:2400000}}; thêm một pin phụ cộng {{vnd:500000}}",
+              "Xe không cần bằng lái, cọc thấp và không giữ hộ chiếu",
+              "Chỉ có một địa chỉ; gói tháng không nêu tên mẫu xe"
+            ],
+            [
+              "[The Extra Mile](https://theextramile.co/collection/e-bikes/)",
+              "Saigon Mystery Villas, Quận 2",
+              "VinFast Klara S {{vnd:3000000}}; Dat Bike Quantum S3 {{vnd:3500000}}",
+              "Người ở lâu hơn: cửa hàng lo bảo dưỡng, có xe thay thế khi thuê đi trong thành phố",
+              "Chỉ có hai mẫu xe điện; cọc cao hơn; người lái phải từ 21 tuổi trở lên"
+            ],
+            [
+              "[Jan's Motorbike](https://janmotorbike.com/vinfast-evo-lite-neo-for-rent/)",
+              "Số 5, Đường số 5, Quận 2",
+              "Evo Lite Neo niêm yết {{vnd:2500000}}, không ghi thời hạn thuê",
+              "Người sống ở Quận 2 và Thảo Điền; giao xe tại đó không mất phí",
+              "Không công bố số tiền cọc; cần xác nhận đây là giá tháng"
+            ],
+            [
+              "[VietRide](https://vietride.vn/motorbikes/)",
+              "40 Nguyễn Bá Huân, An Khánh (Quận 2)",
+              "Yadea VoltGuard {{vnd:2700000}}",
+              "Người muốn xe không phải của VinFast, khi còn xe",
+              "Mẫu xe điện duy nhất đang được ghi là hết xe"
+            ],
+            [
+              "[Motogo](https://motogo.vn/)",
+              "Không có chi nhánh tại thành phố; cửa hàng ở Hà Nội và Hà Giang",
+              "Không có giá cho TP. Hồ Chí Minh",
+              "Thuê xe ở Hà Nội hoặc Hà Giang",
+              "Chưa có điểm cho thuê ở TP. Hồ Chí Minh"
+            ],
+            [
+              "[eno.vn](/motorbike-rental-ho-chi-minh-city) (trang này)",
+              "Tin đăng trực tuyến của cửa hàng và chủ xe",
+              "Klara S {{vnd:3000000}}; Quantum S3 {{vnd:3500000}}",
+              "Nhắn tin trực tiếp với cửa hàng hoặc chủ xe",
+              "Không phải cửa hàng cho thuê: mỗi cửa hàng tự quy định tiền cọc, giấy tờ và việc giao xe"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hai mẫu xe máy điện chúng tôi thấy trên eno.vn đều do [The Extra Mile](/theextramile), đối tác chính thức của eno.vn, đăng với giá tháng giống trên website của họ. Đến thẳng cửa hàng, bạn cũng thuê được đúng những xe đó."
+        },
+        {
+          "type": "h3",
+          "text": "Có thể thuê xe của Motogo ở TP. Hồ Chí Minh không?"
+        },
+        {
+          "type": "p",
+          "text": "Không thể thuê tại cửa hàng Motogo, tính đến ngày 26 tháng 12 năm 2026. Motogo có đăng [bài tổng hợp giá thuê xe máy điện](https://motogo.vn/gia-thue-xe-may-dien/) ngày 8 tháng 9 năm 2026, trong đó các mẫu cơ bản có giá {{vnd:1200000-1800000}} một tháng và các mẫu tầm trung {{vnd:1800000-2500000}}. Hãy coi đó là khoảng giá chung của thị trường, không phải ưu đãi mà bạn có thể đến nhận xe tại đây."
+        }
+      ]
+    },
+    {
+      "id": "who-should-pick-which",
+      "title": "Nên chọn cửa hàng cho thuê nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo bằng lái trước, rồi đến nơi bạn sống, sau cùng là số tiền bạn chấp nhận để đọng trong khoản cọc."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Bạn không có bằng lái xe mô tô:** hỏi Izigo về Evo Max Lite hoặc Evo 200 Lite, hoặc chọn gói tháng của Ho Chi Minh Scooter Rental. Các lựa chọn này đều được quảng cáo là không cần bằng lái.",
+            "**Bạn sống ở Tân Bình, Bình Thạnh hoặc Quận 7:** Izigo có chi nhánh ở cả ba nơi.",
+            "**Bạn sống ở Quận 1 hoặc Quận 3:** Ho Chi Minh Scooter Rental là địa chỉ gần nhất trong số này. Izigo cũng cho biết có giao xe đến cả hai quận.",
+            "**Bạn sống ở Quận 2 hoặc Thảo Điền:** so sánh The Extra Mile và Jan's Motorbike.",
+            "**Bạn có bằng lái xe mô tô hợp lệ và hay đi xa hơn:** hãy xem Dat Bike Quantum S3. [The Extra Mile](https://theextramile.co/motorbikes/dat-bike-quantum-s3-2024/) ghi quãng đường khoảng 200 km mỗi lần sạc và tốc độ tối đa đến 90 km/h.",
+            "**Bạn dưới 21 tuổi:** [độ tuổi tối thiểu](https://theextramile.co/faqs/) mà The Extra Mile công bố khiến bạn không thuê được ở đây."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu vướng ở chỗ không có nơi sạc, xe xăng 50cc có thể hợp với bạn hơn. [Dung Motorbikes](/dungmotorbikes), đối tác chính thức của eno.vn ở Quận 4, cho thuê xe từ 50 đến 300 cc. Gian hàng của họ không có mẫu xe điện nào vào ngày 26 tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-rent",
+      "title": "Giá thuê ở TP. Hồ Chí Minh là bao nhiêu, với xe máy điện và với nhà ở?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Những xe máy điện có giá tháng ghi rõ ràng được cho thuê {{vnd:1800000-3500000}} một tháng, theo trang của các cửa hàng trong tháng 12 năm 2026. Tiền cọc có thể khiến số tiền phải trả ngày đầu tăng gấp đôi."
+        },
+        {
+          "type": "table",
+          "caption": "Tiền cần có ngày đầu: tháng đầu cộng tiền cọc, chúng tôi tính từ số liệu của từng cửa hàng, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Xe và cửa hàng",
+            "Tháng đầu",
+            "Tiền cọc",
+            "Tổng ngày đầu"
+          ],
+          "rows": [
+            [
+              "Evo Max Lite, [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/)",
+              "{{vnd:1950000}}",
+              "{{vnd:2000000}}",
+              "{{vnd:3950000}}"
+            ],
+            [
+              "Gói tháng, [Ho Chi Minh Scooter Rental](https://www.hcmscooterrental.com/scooters)",
+              "{{vnd:2400000}}",
+              "{{vnd:1000000}}",
+              "{{vnd:3400000}}"
+            ],
+            [
+              "Klara S, [The Extra Mile](https://theextramile.co/motorbikes/vinfast-klara-s-v1-2021-2023/)",
+              "{{vnd:3000000}}",
+              "{{vnd:4000000}}",
+              "{{vnd:7000000}}"
+            ],
+            [
+              "Quantum S3, [The Extra Mile](https://theextramile.co/motorbikes/dat-bike-quantum-s3-2024/)",
+              "{{vnd:3500000}}",
+              "{{vnd:4000000}}",
+              "{{vnd:7500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Hai trang của Izigo không khớp nhau",
+          "text": "[Trang tiếng Anh](https://izigo.vn/en/electric-scooter-rental-ho-chi-minh/) của Izigo nói không cần cọc, còn [trang tiếng Việt](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/) yêu cầu {{vnd:2000000}}. Hãy xin xác nhận bằng văn bản số tiền cọc cho đúng chiếc xe bạn thuê trước khi đến chi nhánh."
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào thuê theo tháng rẻ hơn thuê theo ngày?"
+        },
+        {
+          "type": "p",
+          "text": "Từ khoảng ngày thứ 10 tại Izigo, nơi Evo Max có giá {{vnd:200000}} một ngày hoặc {{vnd:1950000}} một tháng. Tại Ho Chi Minh Scooter Rental, giá {{vnd:150000}} một ngày sẽ bằng giá tháng vào ngày thứ 16. Nếu bạn cần xe trong hai hoặc ba tuần, hãy hỏi cả hai mức giá."
+        },
+        {
+          "type": "h3",
+          "text": "Giá thuê căn hộ ở TP.HCM là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 26 tháng 12 năm 2026, [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ghi giá thuê chào trung vị là {{vnd:4500000}} một tháng cho căn studio, {{vnd:9500000}} cho căn một phòng ngủ và {{vnd:22000000}} cho căn hai phòng ngủ. Đây là giá chào, không phải giá trong hợp đồng đã ký. Trang này lưu ý rằng số liệu căn studio và căn một phòng ngủ tại thời điểm đó chủ yếu phản ánh tin đăng của một đối tác. Để biết giá ở khu vực của bạn, xem [giá thuê nhà theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+        }
+      ]
+    },
+    {
+      "id": "licence-for-electric-scooter",
+      "title": "Đi xe máy điện ở Việt Nam có cần bằng lái không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không, nếu về mặt pháp lý đó là xe gắn máy: tốc độ thiết kế không quá 50 km/h và động cơ điện không quá 4 kW. Người lái phải từ 16 tuổi trở lên. Vượt một trong hai mức này, xe được coi là xe mô tô và cần bằng lái hạng A1 với động cơ đến 11 kW, độ tuổi tối thiểu là 18, theo [Luật 36/2024](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html)."
+        },
+        {
+          "type": "table",
+          "caption": "Yêu cầu bằng lái với các xe mà những cửa hàng này cho thuê, xem ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Cửa hàng nói gì",
+            "Cần kiểm tra gì"
+          ],
+          "rows": [
+            [
+              "Evo Max Lite (Izigo)",
+              "[Không cần bằng lái](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/)",
+              "Bạn được giao đúng bản Lite, không phải Evo Max"
+            ],
+            [
+              "Evo Max và Feliz II (Izigo)",
+              "[Cần bằng lái](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/)",
+              "Bằng lái của bạn có giá trị tại Việt Nam"
+            ],
+            [
+              "Evo Lite, Feliz Lite, Evo Grand Lite (Ho Chi Minh Scooter Rental)",
+              "[Không cần bằng lái](https://www.hcmscooterrental.com/scooters)",
+              "Gói tháng cho bạn mẫu xe nào"
+            ],
+            [
+              "Klara S, 2021–2023 (The Extra Mile)",
+              "[Không cần bằng lái](https://theextramile.co/motorbikes/vinfast-klara-s-v1-2021-2023/)",
+              "Đời xe và tốc độ thiết kế của chính chiếc xe đó"
+            ],
+            [
+              "Quantum S3 (The Extra Mile)",
+              "[Bằng A1, hoặc giấy phép lái xe quốc tế 1968 có hạng A1](https://theextramile.co/motorbikes/dat-bike-quantum-s3-2024/)",
+              "Bạn mang theo cả giấy phép quốc tế và bằng lái của nước mình"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Cùng một tên xe có thể thuộc hai nhóm bằng lái khác nhau",
+          "text": "Klara S đời 2022 nâng tốc độ tối đa từ 48 km/h lên 78 km/h, theo [VietNamNet](https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html) vào tháng 5 năm 2022. Nhãn \"không cần bằng lái\" của cửa hàng có thể đúng với bản cũ nhưng sai với bản mới. Hãy yêu cầu xác nhận bằng văn bản tốc độ thiết kế của chiếc xe bạn thuê."
+        },
+        {
+          "type": "h3",
+          "text": "Người nước ngoài có thuê được xe máy ở Việt Nam không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Izigo yêu cầu ảnh chụp hộ chiếu, còn The Extra Mile cần ảnh này để đặt xe. Với xe thuộc nhóm mô tô, pháp luật chấp nhận bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế do nước tham gia Công ước Viên 1968 cấp, mang kèm bằng lái quốc gia tương ứng. Các bài hướng dẫn của chúng tôi giải thích về [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) và [bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam)."
+        },
+        {
+          "type": "p",
+          "text": "Lái xe mô tô đến 11 kW mà không có bằng lái hợp lệ bị phạt {{vnd:2000000-4000000}} theo [Nghị định 168/2024](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm). Chúng tôi đọc nghị định theo bản công bố ban đầu, nên với các thay đổi về sau, cảnh sát giao thông là nơi trả lời chính xác nhất."
+        }
+      ]
+    },
+    {
+      "id": "charging-for-a-month",
+      "title": "Sạc xe ở đâu trong suốt một tháng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy giải quyết việc này trước khi trả tiền, vì bạn sẽ phải sạc nhiều lần trong một tháng. Hỏi tòa nhà nơi bạn ở xem có được sạc xe hoặc pin tháo rời tại đó không, và hỏi cửa hàng xem pin có tháo ra được không."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tại nhà:** Izigo có kèm bộ sạc, Jan's Motorbike kèm bộ sạc khi thuê theo tuần và theo tháng. The Extra Mile mô tả pin của Klara S là loại tháo rời được.",
+            "**Tại trạm công cộng:** V-Green, mạng lưới sạc cho xe VinFast, niêm yết {{vnd:3858}} mỗi kWh đã gồm VAT cho xe máy điện trên [trang câu hỏi thường gặp](https://vgreen.net/vi/cau-hoi-thuong-gap), xem tháng 12 năm 2026. V-Green cho biết xe của hãng khác không dùng được trạm của họ, tức là loại trừ Dat Bike và Yadea.",
+            "**Bằng cách đổi pin:** Izigo cho biết xe của họ có thể đổi pin tại trạm VinFast trong vài phút. Trang của họ không ghi phí, nên hãy hỏi dùng tài khoản của ai và ai trả tiền."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Quãng đường công bố khác nhau tùy mẫu xe. Ho Chi Minh Scooter Rental ghi tối đa 80 km cho Evo Lite và tối đa 120 km cho gói tháng có thêm pin phụ. Đây là mức tối đa, nên hãy tính ít hơn khi đi trong phố đông."
+        }
+      ]
+    },
+    {
+      "id": "how-to-book",
+      "title": "Làm sao thuê xe theo tháng mà không mất tiền cọc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yêu cầu cửa hàng ghi mẫu xe, giá và điều khoản đặt cọc trong cùng một tin nhắn, rồi ghi lại tình trạng xe trước khi chạy đi."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Nhắn cùng một yêu cầu cho hai cửa hàng",
+              "text": "Cho biết ngày bắt đầu thuê, quận bạn ở và bạn có bằng lái hay không. Hỏi chính xác mẫu xe, tốc độ thiết kế, giá tháng và tiền cọc."
+            },
+            {
+              "title": "Hỏi cách xử lý khi xe hỏng hoặc bị ngã",
+              "text": "The Extra Mile [cho biết](https://theextramile.co/faqs/) sẽ đổi xe khác nếu xe bị lỗi khi thuê đi trong thành phố. Nếu bạn không mua gói miễn trừ hư hỏng tùy chọn, họ trừ chi phí sửa chữa vào tiền cọc. Các trang của Izigo mà chúng tôi đọc không nêu điều khoản về hư hỏng, nên hãy hỏi."
+            },
+            {
+              "title": "Đặt cọc bằng tiền, không phải bằng hộ chiếu",
+              "text": "The Extra Mile không nhận hộ chiếu làm vật đặt cọc, còn Ho Chi Minh Scooter Rental quảng cáo là không giữ hộ chiếu. Một tấm ảnh chụp là đủ."
+            },
+            {
+              "title": "Kiểm tra giấy tờ xe",
+              "text": "Pháp luật yêu cầu người lái mang theo đăng ký xe và chứng nhận bảo hiểm trách nhiệm dân sự bắt buộc. Hãy hỏi cửa hàng cung cấp hai giấy tờ này như thế nào."
+            },
+            {
+              "title": "Quay video lúc nhận xe",
+              "text": "Ghi lại mọi vết xước, mức pin, bộ sạc và mũ bảo hiểm. Yêu cầu ghi ngày hoàn cọc vào hợp đồng."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Tiền giữ xe có thể không được hoàn lại",
+          "text": "The Extra Mile yêu cầu một khoản đặt trước tương đương US$100 để xác nhận một xe. Khoản này được trừ vào tiền thuê nhưng không được hoàn lại nếu bạn hủy trước khi nhận xe, theo [trang câu hỏi thường gặp](https://theextramile.co/faqs/) của họ, xem tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Bài này không đề cập đến những gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Xe điện hỗ trợ di chuyển cho người khuyết tật hoặc người lớn tuổi.** Các cửa hàng ở đây cho thuê xe chạy trên đường phố. Hãy hỏi nơi cung cấp thiết bị y tế.",
+            "**Xe máy xăng thuê theo tháng.** Xem [thuê xe máy ở TP. Hồ Chí Minh](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem).",
+            "**Ô tô điện.** Xem [thuê xe máy điện và ô tô VinFast](/huong-dan/thue-xe-dien-vinfast-tphcm).",
+            "**Thuê xe ở Hà Nội, nơi Motogo có cửa hàng.** Xem [thuê xe máy ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thuê xe máy điện theo tháng ở TP. Hồ Chí Minh có được giao xe tận nơi không?",
+      "a": "Có, ở một số cửa hàng. Izigo cho biết có giao đến các khu vực như Quận 1, Quận 3, Bình Thạnh, Thủ Đức và Tân Bình, nhưng trang của họ không ghi phí. The Extra Mile giao xe không tính phí đến các quận trung tâm trong danh sách của họ khi thuê từ ba ngày trở lên, thứ Hai đến thứ Bảy từ 9:30 đến 17:00; Chủ nhật khách đến cửa hàng. Jan's Motorbike giao xe không tính phí trong Quận 2. Tất cả thông tin này lấy từ trang của các cửa hàng, xem ngày 26 tháng 12 năm 2026."
+    },
+    {
+      "q": "Có thể đi xa khỏi TP. Hồ Chí Minh bằng xe máy điện thuê không?",
+      "a": "Tốt hơn là chỉ nên tính đi trong thành phố. The Extra Mile ghi cả hai mẫu xe máy điện của họ không dùng cho chuyến đi đường dài, còn Jan's Motorbike nói Evo Lite Neo chỉ để đi trong thành phố. Với cửa hàng khác, hãy xin phép bằng văn bản trước khi rời thành phố."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rental of electric scooters in Ho Chi Minh City (Vietnamese page)",
+      "publisher": "Izigo",
+      "url": "https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/"
+    },
+    {
+      "title": "Electric Scooter Rental Ho Chi Minh",
+      "publisher": "Izigo",
+      "url": "https://izigo.vn/en/electric-scooter-rental-ho-chi-minh/"
+    },
+    {
+      "title": "Our scooters",
+      "publisher": "Ho Chi Minh Scooter Rental",
+      "url": "https://www.hcmscooterrental.com/scooters"
+    },
+    {
+      "title": "E-bikes",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/collection/e-bikes/"
+    },
+    {
+      "title": "FAQs",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/faqs/"
+    },
+    {
+      "title": "VinFast Klara S V1 (2021-2023)",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/motorbikes/vinfast-klara-s-v1-2021-2023/"
+    },
+    {
+      "title": "Dat Bike Quantum S3 (2024)",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/motorbikes/dat-bike-quantum-s3-2024/"
+    },
+    {
+      "title": "Motogo home page: rental locations",
+      "publisher": "Motogo",
+      "url": "https://motogo.vn/"
+    },
+    {
+      "title": "Electric scooter rental prices (Vietnamese page, 8 September 2026)",
+      "publisher": "Motogo",
+      "url": "https://motogo.vn/gia-thue-xe-may-dien/"
+    },
+    {
+      "title": "VinFast Evo Lite Neo for Rent",
+      "publisher": "Jan's Motorbike",
+      "url": "https://janmotorbike.com/vinfast-evo-lite-neo-for-rent/"
+    },
+    {
+      "title": "Motorbikes for rent",
+      "publisher": "VietRide",
+      "url": "https://vietride.vn/motorbikes/"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety, 36/2024/QH15 (full text)",
+      "publisher": "Nghe An Public Administration Service Centre",
+      "url": "https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP on road traffic penalties (full text)",
+      "publisher": "Government of Vietnam",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Frequently asked questions: charging prices",
+      "publisher": "V-Green",
+      "url": "https://vgreen.net/vi/cau-hoi-thuong-gap"
+    },
+    {
+      "title": "VinFast Klara S 2022: range and top speed",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html"
+    },
+    {
+      "title": "Motorbike rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "7a1f576cdcf09f3abe62708ef94e83bdb047fb77cfe98ab530ebe1b9cc7b3e8f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Xe máy điện đứng cạnh một cuốn lịch và chiếc chìa khóa cỡ lớn, phía sau là đường chân trời nhiều cây xanh của TP. Hồ Chí Minh.",
+      "caption": "Thuê xe máy điện theo tháng ở TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "46f13227a739886a15443ad6b97ecbb6a65863d219eea0b7b85352a955336ef1",
+        "w": 1448,
+        "h": 1086,
+        "after": "charging-for-a-month",
+        "alt": "Xe máy điện nối với ổ cắm trên tường bằng dây sạc trong khoảng sân có mái che, bên cạnh một chậu cây.",
+        "caption": "Tính trước chỗ sạc khi thuê xe theo tháng."
+      }
+    ]
+  }
+}

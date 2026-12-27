@@ -1,0 +1,487 @@
+{
+  "slug": "di-vung-tau-mien-tay-trong-ngay-tu-tphcm",
+  "title": "Từ TP. Hồ Chí Minh đi Vũng Tàu và miền Tây trong ngày",
+  "description": "Đi Vũng Tàu hoặc miền Tây trong một ngày: giá vé tàu, xe buýt và ô tô kiểm tra tháng 12 năm 2026, số giờ thực sự ở nơi đến và giờ chuyến tàu cuối rời bến.",
+  "h1": "Đi Vũng Tàu và miền Tây trong ngày từ TP. Hồ Chí Minh: thời gian, giá vé và nên chọn nơi nào",
+  "eyebrow": "Đi chơi trong ngày",
+  "intro": "Đi Vũng Tàu bằng xe khách hoặc xe limousine mất 2 đến 4 tiếng mỗi chiều (VietnamTourism.com, tháng 12 năm 2026), còn đến Mỹ Tho ở miền Tây mất khoảng hai tiếng (VnExpress, tháng 10 năm 2026), nên mỗi ngày chỉ chọn một nơi. Vũng Tàu là ngày đi biển, leo núi và dễ tự đi. Miền Tây là ngày đi thuyền trên sông rạch, tour ghép thường không đắt hơn tự đi. Tàu cao tốc Vũng Tàu cũng mất khoảng hai tiếng, nhưng chuyến về cuối cùng thường rời bến lúc 15:00.",
+  "keyPoints": [
+    "**Mỗi ngày một nơi.** Vũng Tàu nằm ở phía đông nam thành phố, còn Mỹ Tho ở phía tây nam, và mỗi nơi mất khoảng hai tiếng trở lên cho một chiều.",
+    "**Đi tàu cao tốc thì thời gian chơi ngắn.** Đi chuyến 09:00 và về chuyến 15:00, bạn có khoảng ba tiếng rưỡi ở Vũng Tàu trước giờ làm thủ tục lên tàu. Về bằng xe khách thì không còn giới hạn này.",
+    "Vé tàu cao tốc là {{vnd:350000}} mỗi người lớn mỗi chiều, theo [GreenlinesDP](https://greenlines-dp.com/chinh-thuc-mo-ban-ve-tau-cao-toc-dip-tet-duong-lich-va-tet-nguyen-dan-2027/), trong thông báo dịp Tết Dương lịch và Tết Nguyên đán 2027.",
+    "Xe buýt 172 là cách đi Vũng Tàu rẻ nhất mà chúng tôi đã kiểm tra, tối đa {{vnd:110000}} mỗi chiều, theo [VnExpress](https://vnexpress.net/buyt-tu-trung-tam-tp-hcm-di-vung-tau-khong-duoc-mien-ve-5088456.html), thời điểm tháng 6 năm 2026.",
+    "Mỹ Tho và Bến Tre hợp để đi trong ngày. Chợ nổi Cái Răng ở Cần Thơ thì không: chợ đẹp nhất từ 05:00 đến 07:00, nên hãy ngủ lại đó từ đêm hôm trước."
+  ],
+  "sections": [
+    {
+      "id": "vung-tau-or-mekong-delta",
+      "title": "Vũng Tàu hay miền Tây: nên chọn nơi nào để đi trong ngày?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chọn Vũng Tàu nếu bạn thích gió biển, leo núi và một ngày thong thả theo ý mình. Chọn Mỹ Tho và Bến Tre nếu thích cồn trên sông, xuồng chèo và vườn trái cây, và nên biết trước rằng ngày đi sẽ theo khuôn hơn."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh hai chuyến đi trong ngày, theo các đơn vị và trang được dẫn trong bài, xem ngày 25 và 26 tháng 12 năm 2026",
+          "headers": [
+            "Câu hỏi",
+            "Vũng Tàu",
+            "Mỹ Tho và Bến Tre"
+          ],
+          "rows": [
+            [
+              "Thời gian mỗi chiều",
+              "2 đến 4 tiếng bằng xe khách hoặc xe limousine, khoảng 2 tiếng bằng tàu cao tốc",
+              "Khoảng 2 tiếng bằng xe khách đến Mỹ Tho"
+            ],
+            [
+              "Giá khứ hồi thấp nhất đã kiểm tra",
+              "{{vnd:220000}} bằng xe buýt 172",
+              "{{vnd:200000}} bằng xe khách, chưa tính tiền thuyền"
+            ],
+            [
+              "Có cần đi tour không?",
+              "Không. Các điểm tham quan đều nằm trong một thành phố biển",
+              "Không bắt buộc, nhưng tour lo sẵn thuyền và bữa trưa"
+            ],
+            [
+              "Hợp nhất với",
+              "Tắm biển, ngắm cảnh, hải sản, đi không cần lên kế hoạch",
+              "Kênh rạch, vườn trái cây, đờn ca, lần đầu biết miền Tây"
+            ],
+            [
+              "Điểm trừ",
+              "Chuyến tàu về cuối cùng rời bến sớm",
+              "Các điểm dừng quen thuộc được dựng để đón khách du lịch"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có đáng đi Vũng Tàu không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu bạn muốn ra biển mà không phải đi máy bay. Chuyến đi kém đáng hơn nếu bạn chỉ kịp chuyến tàu buổi trưa: tàu 12:00 đến nơi vào khoảng 14:00, mà chuyến về cuối cùng thường rời bến lúc 15:00."
+        },
+        {
+          "type": "h3",
+          "text": "Có đáng đi miền Tây trong ngày không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu bạn muốn biết qua các cồn trên sông. Tuy vậy, đó chỉ là nếm thử. [Chương trình của TheSinhTourist](https://m.thesinhtourist.vn/tour/mk/tg-sgmt-01/mekong-delta-1-day-my-tho-ben-tre) rời thành phố lúc 08:30 và bắt đầu quay về lúc 15:00, nên trừ hai tiếng đi đường, bạn có khoảng bốn tiếng rưỡi ở đó."
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn kênh rạch yên tĩnh hoặc một phiên chợ thật sự lúc rạng sáng, hãy ngủ lại qua đêm."
+        }
+      ]
+    },
+    {
+      "id": "is-vung-tau-in-ho-chi-minh-city",
+      "title": "Vũng Tàu nay có thuộc TP. Hồ Chí Minh (HCMC) không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Vũng Tàu thuộc tỉnh Bà Rịa-Vũng Tàu cho đến ngày 1 tháng 7 năm 2025 và nay là một phường của TP. Hồ Chí Minh, theo [cẩm nang Hello Vietnam của thành phố](https://hello.hochiminhcity.gov.vn/vi/discover/bai-truoc-va-cong-vien-bai-truoc). Nơi này vẫn cách trung tâm khoảng 100 km, nên hãy coi đây là một chuyến đi xa thành phố."
+        },
+        {
+          "type": "p",
+          "text": "HCMC là tên viết tắt tiếng Anh của TP. Hồ Chí Minh, và nhiều người vẫn gọi là Sài Gòn. Tên các quận cũ như Quận 1 cũng vẫn được dùng hằng ngày. [Cẩm nang về các quận của thành phố](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) của chúng tôi giải thích các tên này."
+        },
+        {
+          "type": "p",
+          "text": "Tên gọi ở miền Tây cũng thay đổi. [VnExpress](https://vnexpress.net/cam-nang-du-lich-con-thoi-son-5103568.html) ghi cồn Thới Sơn, trước đây thuộc thành phố Mỹ Tho, nay ở tỉnh Đồng Tháp. Cồn Phụng gần đó được ghi thuộc Vĩnh Long. Bản đồ và trang tour cũ có thể vẫn ghi tỉnh Tiền Giang và Bến Tre."
+        }
+      ]
+    },
+    {
+      "id": "how-to-get-to-vung-tau",
+      "title": "Từ TP. Hồ Chí Minh đi Vũng Tàu bằng gì và hết bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đi xe khách hoặc xe limousine nếu muốn chơi trọn ngày, tàu cao tốc nếu thích đi đường sông, và ô tô có tài xế nếu nhóm có bốn người. Mọi giá dưới đây là giá một chiều, trừ khi trong ô ghi khác."
+        },
+        {
+          "type": "table",
+          "caption": "TP. Hồ Chí Minh đi Vũng Tàu, giá vé và thời gian xem ngày 25 và 26 tháng 12 năm 2026",
+          "headers": [
+            "Phương tiện",
+            "Thời gian mỗi chiều",
+            "Giá vé",
+            "Nơi khởi hành",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Tàu cao tốc GreenlinesDP",
+              "Khoảng 2 tiếng",
+              "{{vnd:350000}} người lớn, {{vnd:300000}} trẻ em hoặc người cao tuổi",
+              "Bến Bạch Đằng, Quận 1. Hỏi lại vị trí cầu tàu khi đặt vé",
+              "[GreenlinesDP](https://greenlines-dp.com/chinh-thuc-mo-ban-ve-tau-cao-toc-dip-tet-duong-lich-va-tet-nguyen-dan-2027/), thông báo dịp Tết Dương lịch và Tết Nguyên đán 2027"
+            ],
+            [
+              "Xe buýt 172 (xe điện, 40 chỗ)",
+              "2.5 đến 3 tiếng",
+              "{{vnd:30000-110000}} tùy quãng đường",
+              "Bến xe buýt Sài Gòn, ở trung tâm",
+              "[VnExpress](https://vnexpress.net/buyt-tu-trung-tam-tp-hcm-di-vung-tau-khong-duoc-mien-ve-5088456.html), tháng 6 năm 2026"
+            ],
+            [
+              "Xe ghế ngồi FUTA",
+              "3 đến 4 tiếng",
+              "Các nguồn không khớp nhau: từ {{vnd:260000}} (VietnamTourism.com) hoặc {{vnd:140000-185000}} (VinWonders)",
+              "Hỏi điểm đón khi đặt vé",
+              "Thời gian và giá cao hơn: [VietnamTourism.com](https://www.vietnamtourism.com/vi/transport/ho-chi-minh-city-vung-tau), ngày 3 tháng 12 năm 2026. Giá thấp hơn: [VinWonders](https://vinwonders.com/vi/wonderpedia/news/xe-di-vung-tau/), ngày 3 tháng 8 năm 2025"
+            ],
+            [
+              "Xe VIE Limousine",
+              "2 đến 3 tiếng",
+              "Từ {{vnd:350000}}",
+              "Hỏi điểm đón khi đặt vé",
+              "[VietnamTourism.com](https://www.vietnamtourism.com/vi/transport/ho-chi-minh-city-vung-tau), ngày 3 tháng 12 năm 2026"
+            ],
+            [
+              "Ô tô 4 chỗ có tài xế",
+              "Khoảng 1.5 đến 2.5 tiếng",
+              "{{vnd:1500000}} cả xe, đi về trong ngày",
+              "Đón tận nơi",
+              "Giá: [Xe Liên Tỉnh 247](https://xelientinh247.vn/thue-xe-4-cho-co-tai-xe-tp-hcm/), tháng 12 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chúng tôi không tìm thấy giá vé đi Vũng Tàu trên các trang của chính FUTA đã xem ngày 26 tháng 12 năm 2026. Khoảng giá của VinWonders là giá tham khảo cho tuyến Vũng Tàu của hãng, không riêng xe ghế ngồi. Hãy hỏi lại FUTA trước khi trả tiền."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bốn người đi chung, thuê ô tô như trên tính ra {{vnd:375000}} mỗi người cho cả đi lẫn về. Mức này rẻ hơn hai lượt vé tàu cao tốc, tổng cộng {{vnd:700000}} mỗi người. Giá báo đã gồm tài xế, xăng và phí cầu đường cho ngày thường, không phải ngày lễ. Xem [thuê ô tô có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm) để biết cần kiểm tra gì trước khi đặt."
+        },
+        {
+          "type": "h3",
+          "text": "Tàu cao tốc Vũng Tàu chạy lúc mấy giờ?"
+        },
+        {
+          "type": "p",
+          "text": "Các chuyến thường ngày rời bến Bạch Đằng lúc 09:00 và 12:00, chiều về rời bến Hồ Mây ở Vũng Tàu lúc 12:00 và 15:00. Đây là thông tin của [Sao Mai Fly, một đại lý vé](https://vetau.saomaifly.com/greenlines/), xem trong tháng 12 năm 2026. Cuối tuần và ngày lễ có thể có thêm chuyến."
+        },
+        {
+          "type": "p",
+          "text": "**Hỏi lại vị trí cầu tàu khi đặt vé.** [Trang của GreenlinesDP](https://greenlines-dp.com/) có nêu một thông báo dời bến tàu khách, nhưng trang chúng tôi xem ngày 26 tháng 12 năm 2026 chỉ hiện tiêu đề, không có địa chỉ. [Sao Mai Fly](https://vetau.saomaifly.com/greenlines/) vẫn ghi 10B Tôn Đức Thắng, Quận 1."
+        },
+        {
+          "type": "p",
+          "text": "Đại lý yêu cầu bạn đến sớm 30 phút, mang theo bản gốc hộ chiếu hoặc căn cước, và cho biết cổng đóng 10 phút trước giờ tàu chạy. Tàu không chở xe máy."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Một số trang ghi tàu cao tốc đã ngừng chạy",
+          "text": "[Trang về Bãi Trước](https://hello.hochiminhcity.gov.vn/vi/discover/bai-truoc-va-cong-vien-bai-truoc) của chính thành phố vẫn ghi tàu cao tốc tạm ngừng từ tháng 5 năm 2025. Hãng tàu [GreenlinesDP](https://greenlines-dp.com/chinh-thuc-mo-ban-ve-tau-cao-toc-dip-tet-duong-lich-va-tet-nguyen-dan-2027/) thì đang bán vé dịp Tết Dương lịch và Tết Nguyên đán 2027. Hãy hỏi lại hãng về ngày bạn đi trước khi ra bến."
+        },
+        {
+          "type": "h3",
+          "text": "Từ Quận 7 hoặc phía tây thành phố nên đi đường nào?"
+        },
+        {
+          "type": "p",
+          "text": "Từ Quận 7, Nhà Bè, Bình Chánh hoặc Chợ Lớn, hãy đi cao tốc Bến Lức-Long Thành, đã thông xe toàn tuyến ngày 1 tháng 10 năm 2026. [Dân Trí](https://dantri.com.vn/thoi-su/di-vung-tau-qua-cao-toc-ben-luc-long-thanh-huong-di-chuyen-nao-toi-uu-20261007115431370.htm) khuyên dùng tuyến này cho các khu vực đó. Báo không khuyên đi từ trung tâm và phía đông, vì trước tiên bạn phải qua những cây cầu hay kẹt xe."
+        }
+      ]
+    },
+    {
+      "id": "one-day-in-vung-tau",
+      "title": "Một ngày ở Vũng Tàu chơi được những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Một ngày đủ cho tượng Chúa, một dinh thự cổ và một bãi biển. Hãy leo núi trước, vì trời nóng và vì giờ đóng cửa."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Leo lên tượng Chúa Kitô",
+              "text": "Nơi này mở cửa từ 07:00 đến 17:00 và không thu vé vào cửa, theo [Sun Paradise Land](https://sunparadiseland.com/SunParadiseLandVungTau/tin-tuc/tuong-chua-kito-vung-tau-co-gi-dac-biet-28860), thời điểm tháng 6 năm 2026. Bạn sẽ leo 811 bậc lên núi, rồi 133 bậc bên trong tượng. Hãy mặc đồ che vai và đầu gối, nếu không bạn có thể không được vào trong."
+            },
+            {
+              "title": "Tham quan Bạch Dinh",
+              "text": "Dinh thự kiểu Pháp này được xây từ năm 1898 đến 1902. Nơi đây mở cửa 07:00 đến 11:30 và 13:30 đến 17:00, vé vào cửa khoảng {{vnd:15000}}, theo [cẩm nang Hello Vietnam của thành phố](https://hello.hochiminhcity.gov.vn/vi/discover/bach-dinh), thời điểm tháng 11 năm 2026."
+            },
+            {
+              "title": "Tắm biển ở Bãi Sau",
+              "text": "Cẩm nang của thành phố khuyên tắm biển ở Bãi Sau. Bãi Trước hợp hơn để đi dạo và ngắm hoàng hôn."
+            },
+            {
+              "title": "Chỉ ở lại ngắm hoàng hôn nếu về bằng đường bộ",
+              "text": "Cẩm nang của thành phố gợi ý đến Bãi Trước vào khoảng 17:00. Lúc đó chuyến tàu cao tốc cuối cùng thường đã chạy, nên hãy đặt xe khách hoặc xe limousine để về."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Nếu bạn đi chuyến tàu 09:00",
+          "text": "Bạn cập bến vào khoảng 11:00, ngay trước khi Bạch Dinh đóng cửa nghỉ trưa. Hãy đến tượng Chúa hoặc ra biển trước, rồi thăm Bạch Dinh sau 13:30 nếu bạn không về chuyến 15:00."
+        }
+      ]
+    },
+    {
+      "id": "mekong-delta-day-trip",
+      "title": "Đi miền Tây trong ngày thế nào và hết bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đến Mỹ Tho, đi thuyền máy sang cồn Thới Sơn, rồi ngồi xuồng chèo dọc con rạch. Bạn có thể đặt tour từ thành phố, hoặc đi xe khách rồi ghép tour thuyền ở Mỹ Tho."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách đi miền Tây trong ngày, giá xem ngày 25 tháng 12 năm 2026",
+          "headers": [
+            "Lựa chọn",
+            "Giá",
+            "Bao gồm",
+            "Còn thiếu"
+          ],
+          "rows": [
+            [
+              "Tour xe từ thành phố, [TheSinhTourist](https://m.thesinhtourist.vn/tour/mk/tg-sgmt-01/mekong-delta-1-day-my-tho-ben-tre)",
+              "{{vnd:499000}} mỗi người lớn (trang không ghi ngày: hãy hỏi lại)",
+              "Xe du lịch, hướng dẫn viên nói tiếng Anh, thuyền, bữa trưa, chùa Vĩnh Tràng. 08:30 đến khoảng 17:00",
+              "Không tự đổi được điểm dừng"
+            ],
+            [
+              "Tour thuyền từ Mỹ Tho, [Saigontourist](https://saigontourist.net/services/tour-1-ngay-ve-mien-dat-cu-lao-kham-pha-con-thoi-son-con-phung-3132)",
+              "Từ {{vnd:470000}}, theo lịch tháng 12 năm 2026",
+              "Thuyền, bữa trưa, vé tham quan, cồn Thới Sơn và cồn Phụng",
+              "Xe từ TP. Hồ Chí Minh"
+            ],
+            [
+              "Xe khách cộng tour ghép tại chỗ, [VnExpress](https://vnexpress.net/cam-nang-du-lich-con-thoi-son-5103568.html)",
+              "Xe khách {{vnd:100000-150000}} mỗi chiều, tour {{vnd:150000-450000}}, tháng 10 năm 2026",
+              "Tự chọn giờ và chọn thuyền",
+              "Hướng dẫn viên trên đường đi. Bữa trưa có thể tính thêm"
+            ],
+            [
+              "Ô tô 4 chỗ có tài xế đến Mỹ Tho, [Xe Liên Tỉnh 247](https://xelientinh247.vn/thue-xe-4-cho-co-tai-xe-tp-hcm/)",
+              "{{vnd:1300000}} cả xe, đi về trong ngày, tháng 12 năm 2026",
+              "Đưa đón tận nơi, theo giờ của bạn",
+              "Thuyền, bữa trưa và vé tham quan"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Tự đi không phải lúc nào cũng rẻ hơn.** Xe khách và tour tại chỗ cộng lại là {{vnd:350000-750000}} mỗi người, còn tour xe từ thành phố nằm trong khoảng đó mà đã có bữa trưa. Hãy tự đi vì muốn tự do, đừng vì muốn tiết kiệm."
+        },
+        {
+          "type": "h3",
+          "text": "Đến Mỹ Tho thế nào nếu không đi tour?"
+        },
+        {
+          "type": "p",
+          "text": "Đi xe khách từ Bến xe Miền Tây ở TP. Hồ Chí Minh, mất khoảng hai tiếng đến Mỹ Tho. Sau đó ra bến tàu du lịch Mỹ Tho. [VnExpress](https://vnexpress.net/cam-nang-du-lich-con-thoi-son-5103568.html) nêu tên Phuong Trang, Thao Chau và Duy Quy trong số các nhà xe."
+        },
+        {
+          "type": "p",
+          "text": "Trước khi lên thuyền, hãy hỏi giá đã gồm xuồng chèo, trái cây và lượt thuyền về chưa. Đoạn đi xuồng chèo khá ngắn, chỉ 10 đến 15 phút. Trái cây ngon nhất từ tháng 7 đến tháng 10."
+        },
+        {
+          "type": "h3",
+          "text": "Đi trong ngày có xem được chợ nổi không?"
+        },
+        {
+          "type": "p",
+          "text": "Khó mà thoải mái. Chợ Cái Răng ở Cần Thơ đẹp nhất từ 05:00 đến 07:00, và ghe bắt đầu rời đi sau khoảng 07:30, theo [Bình Minh Tourist](https://dulichbinhminh.com/cho-noi-mien-tay), thời điểm tháng 11 năm 2026. Cũng đơn vị này cho biết chợ Cái Bè nay còn ít ghe bán sỉ hơn trước rất nhiều. Đừng đặt tour chỉ để xem chợ Cái Bè."
+        }
+      ]
+    },
+    {
+      "id": "cu-chi-and-mekong-in-one-day",
+      "title": "Có thể đi địa đạo Củ Chi và miền Tây trong một ngày không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nhưng đó là một ngày dài và chỉ còn khoảng hai tiếng rưỡi trên sông. [Tour của Saigon Adventure](https://saigonadventure.com/cu-chi-tunnel-and-mekong-delta-1-day) được ghi là 11 đến 12 tiếng, dù tính theo giờ đón và giờ về thì dài hơn, đến khoảng 13 tiếng, xem ngày 26 tháng 12 năm 2026. Xe đón bạn từ 07:15 đến 07:45, đến địa đạo lúc 10:00 và bắt đầu đi thuyền lúc 14:00. Tour ghép về đến nơi trong khoảng 19:30 đến 20:30."
+        },
+        {
+          "type": "p",
+          "text": "Cách này hợp với người chỉ có một ngày rảnh ở thành phố. Nếu có hai ngày, hãy tách ra: địa đạo chỉ cần nửa ngày, như [cẩm nang địa đạo Củ Chi](/huong-dan/dia-dao-cu-chi-gia-ve-cach-di) của chúng tôi giải thích."
+        }
+      ]
+    },
+    {
+      "id": "what-to-book-before-you-go",
+      "title": "Nên đặt trước những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đặt trước vé tàu cao tốc hoặc ghế xe limousine nếu đi Vũng Tàu, và đặt tour nếu đi miền Tây. Xe buýt 172 thu tiền theo quãng đường, nên là phương án dự phòng dễ dàng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chuyến về.** Khi mua vé đi, hãy hỏi giờ chuyến cuối cùng của đúng ngày đó. Các nguồn ghi giờ chuyến 172 cuối cùng không khớp nhau.",
+            "**Ngày lễ.** Giá và số chỗ thay đổi vào dịp Tết Dương lịch và Tết Nguyên đán. Hãy xem trước [các ngày nghỉ lễ năm 2027](/huong-dan/ngay-nghi-le-viet-nam-2027-tet).",
+            "**Dữ liệu di động.** Bạn sẽ cần để dùng vé, bản đồ và gọi xe công nghệ. Xem [cẩm nang eSIM](/esim-vietnam-guide).",
+            "**Vé tour và vé tham quan.** So sánh giá của chính đơn vị tổ chức với giá của bên bán lại. eno.vn, nơi đăng cẩm nang này, cũng có [mục vé và du lịch](/c/tickets-travel). Với tàu cao tốc, hãy mua từ chính GreenlinesDP."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều cẩm nang này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Chuyến đi qua đêm đến Cần Thơ hoặc sâu hơn vào miền Tây.** Hãy hỏi công ty tour giá hai ngày có gồm chợ nổi lúc rạng sáng.",
+            "**Tự chạy xe máy đến đó.** Trước hết phải xem quy định về bằng lái: xem [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners).",
+            "**Tình hình biển vào ngày bạn đi.** Hãy tuân theo cờ báo và nhân viên cứu hộ ở Bãi Sau.",
+            "**Giờ chạy cập nhật tức thời.** Tàu và xe thay đổi theo ngày, nên thông tin của đơn vị vận hành là quyết định."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Có thể đi cả Vũng Tàu và miền Tây trong một ngày không?",
+      "a": "Không hợp lý. Vũng Tàu nằm ở phía đông nam TP. Hồ Chí Minh, còn Mỹ Tho ở phía tây nam, và mỗi nơi mất khoảng hai tiếng trở lên cho một chiều. Bạn sẽ mất gần cả ngày trên đường. Hãy dành hai ngày riêng, hoặc chọn một nơi."
+    },
+    {
+      "q": "Sông Mekong có cá sấu không?",
+      "a": "Cá sấu nước mặn từng sống ở Đồng bằng sông Cửu Long nhưng nay chắc chắn đã tuyệt chủng ở Việt Nam, theo các nhà nghiên cứu viết trên Down To Earth vào tháng 2 năm 2022. Kết luận này chỉ nói về loài cá sấu nước mặn. Khi đi trong ngày, bạn có thể thấy cá sấu nuôi: tour thuyền Mỹ Tho của Saigontourist có ghé một trại cá sấu ở cồn Phụng."
+    },
+    {
+      "q": "Nếu tàu cao tốc Vũng Tàu bị hủy vì thời tiết xấu thì sao?",
+      "a": "Đại lý vé Sao Mai Fly cho biết hành khách được hoàn tiền toàn bộ hoặc chuyển sang chuyến kế tiếp nếu tàu không chạy do thời tiết hoặc lệnh cấm của cảng. Hãy đọc điều khoản trên vé của bạn, và giữ xe khách hoặc xe limousine làm phương án dự phòng để về."
+    }
+  ],
+  "sources": [
+    {
+      "title": "New Year and Tet 2027 high-speed ferry ticket sales",
+      "publisher": "GreenlinesDP",
+      "url": "https://greenlines-dp.com/chinh-thuc-mo-ban-ve-tau-cao-toc-dip-tet-duong-lich-va-tet-nguyen-dan-2027/"
+    },
+    {
+      "title": "GreenlinesDP high-speed ferry: routes and journey times",
+      "publisher": "GreenlinesDP",
+      "url": "https://greenlines-dp.com/"
+    },
+    {
+      "title": "Bạch Dinh",
+      "publisher": "Hello Vietnam, Ho Chi Minh City",
+      "url": "https://hello.hochiminhcity.gov.vn/vi/discover/bach-dinh"
+    },
+    {
+      "title": "Bãi Trước và Công viên Bãi Trước",
+      "publisher": "Hello Vietnam, Ho Chi Minh City",
+      "url": "https://hello.hochiminhcity.gov.vn/vi/discover/bai-truoc-va-cong-vien-bai-truoc"
+    },
+    {
+      "title": "Buýt từ trung tâm TP HCM đi Vũng Tàu không được miễn vé",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/buyt-tu-trung-tam-tp-hcm-di-vung-tau-khong-duoc-mien-ve-5088456.html"
+    },
+    {
+      "title": "Cẩm nang du lịch cồn Thới Sơn",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cam-nang-du-lich-con-thoi-son-5103568.html"
+    },
+    {
+      "title": "Đi Vũng Tàu qua cao tốc Bến Lức - Long Thành: Hướng di chuyển nào tối ưu?",
+      "publisher": "Dân Trí",
+      "url": "https://dantri.com.vn/thoi-su/di-vung-tau-qua-cao-toc-ben-luc-long-thanh-huong-di-chuyen-nao-toi-uu-20261007115431370.htm"
+    },
+    {
+      "title": "Ho Chi Minh City to Vung Tau transport and fares",
+      "publisher": "VietnamTourism.com",
+      "url": "https://www.vietnamtourism.com/vi/transport/ho-chi-minh-city-vung-tau"
+    },
+    {
+      "title": "Bus companies from Saigon to Vung Tau: reference fares",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/xe-di-vung-tau/"
+    },
+    {
+      "title": "Greenlines DP Sài Gòn - Vũng Tàu: fares and timetable",
+      "publisher": "Sao Mai Fly",
+      "url": "https://vetau.saomaifly.com/greenlines/"
+    },
+    {
+      "title": "Mekong Delta 1 Day (My Tho - Ben Tre)",
+      "publisher": "TheSinhTourist",
+      "url": "https://m.thesinhtourist.vn/tour/mk/tg-sgmt-01/mekong-delta-1-day-my-tho-ben-tre"
+    },
+    {
+      "title": "Tour 1 Ngày Về Miền Đất Cù Lao - Khám Phá Cồn Thới Sơn – Cồn Phụng",
+      "publisher": "Saigontourist",
+      "url": "https://saigontourist.net/services/tour-1-ngay-ve-mien-dat-cu-lao-kham-pha-con-thoi-son-con-phung-3132"
+    },
+    {
+      "title": "Thuê xe 4 chỗ có tài xế tại Sài Gòn: bảng giá 2026",
+      "publisher": "Xe Liên Tỉnh 247",
+      "url": "https://xelientinh247.vn/thue-xe-4-cho-co-tai-xe-tp-hcm/"
+    },
+    {
+      "title": "Tượng Chúa Kitô Vũng Tàu",
+      "publisher": "Sun Paradise Land",
+      "url": "https://sunparadiseland.com/SunParadiseLandVungTau/tin-tuc/tuong-chua-kito-vung-tau-co-gi-dac-biet-28860"
+    },
+    {
+      "title": "Cu Chi Tunnels & Mekong Delta 1-Day Tour",
+      "publisher": "Saigon Adventure",
+      "url": "https://saigonadventure.com/cu-chi-tunnel-and-mekong-delta-1-day"
+    },
+    {
+      "title": "Chợ Nổi Miền Tây: Giờ Họp Chợ, Bảng Giá Thuê Tàu 2026",
+      "publisher": "Bình Minh Tourist",
+      "url": "https://dulichbinhminh.com/cho-noi-mien-tay"
+    },
+    {
+      "title": "How the saltwater crocodile once lorded over Vietnam's waterways and then died out",
+      "publisher": "Down To Earth",
+      "url": "https://www.downtoearth.org.in/wildlife-biodiversity/how-the-saltwater-crocodile-once-lorded-over-vietnam-s-waterways-and-then-died-out-81614"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "is-ho-chi-minh-city-safe",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "1951deb7a40d0bc6c612773026c009ecb95057b70c7d171eb30655e767058503",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa phẳng ghép bãi biển và đồi núi xanh ven biển với con rạch rợp bóng dừa và một chiếc thuyền gỗ.",
+      "caption": "Biển và núi Vũng Tàu, hoặc thuyền và kênh rạch miền Tây."
+    },
+    "figures": [
+      {
+        "id": "2710bed114e857d8575b0bfcc1906750ebd224567e0f734ab86309dbd1ab7f67",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-get-to-vung-tau",
+        "alt": "Hình minh họa phẳng vẽ một chiếc xe khách trên con đường ven biển uốn cong và một tàu khách bên cầu tàu.",
+        "caption": "Xe khách và tàu cao tốc cho chuyến đi Vũng Tàu trong ngày."
+      },
+      {
+        "id": "62bc1634504310d22079a8231990f43a4bd7dd7706fadf34cd07e1f045ecfd10",
+        "w": 1448,
+        "h": 1086,
+        "after": "mekong-delta-day-trip",
+        "alt": "Hình minh họa phẳng vẽ một chiếc xuồng gỗ dưới hàng dừa cong mình và một chiếc thuyền có mái che trên khúc sông rộng phía xa.",
+        "caption": "Khám phá miền Tây bằng thuyền và dọc theo các con rạch."
+      }
+    ]
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "slug": "used-car-tyres-ha-dong-hanoi",
+  "title": "Used car tyres in Ha Dong: prices, shops and checks (2026)",
+  "description": "Used car tyre prices in Ha Dong, Hanoi, set beside new tyres of the same size, plus which shops list them, how to check one and the inspection rules.",
+  "h1": "Used car tyres in Ha Dong, Hanoi: what they cost, who sells them and when new is the better buy",
+  "eyebrow": "Car tyres in Hanoi",
+  "intro": "You can buy used car tyres in Ha Dong at Lốp Ô Tô Hà Đông on Văn Khê street, whose website listed them graded 90% to 99%, most with a 10,000 km warranty, on 26 December 2026. A second shop, Cảnh Thủy on Phùng Hưng street, also lists used tyres but mostly asks you to call for a price. In some sizes a new budget-brand tyre costs about the same, so compare before you pay.",
+  "keyPoints": [
+    "**Price:** [Lốp Ô Tô Hà Đông](https://lopotohadong.com.vn/lop-da-qua-su-dung-d8.html) listed used tyres at {{vnd:650000-3000000}} each on 26 December 2026, depending on size and brand.",
+    "**The catch:** its used Kumho 235/55R19 graded 95% was {{vnd:2050000}}, only {{vnd:200000}} less than a new Kumho in that size at [G7Auto](https://g7auto.vn/kumho), whose page was updated on 24 December 2026.",
+    "**Age is missing:** the shop's used tyre page shows no year of manufacture. Read the four digits on the sidewall before you agree a price.",
+    "**Size matters by law:** driving on tyres of the wrong size or below the technical standard is fined {{vnd:1000000-2000000}} under [Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm).",
+    "**Buy front tyres as a pair:** the vehicle inspection standard lists different tread patterns on the two steering wheels as a defect."
+  ],
+  "sections": [
+    {
+      "id": "used-tyre-prices",
+      "title": "How much do used car tyres cost in Ha Dong?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Expect about {{vnd:650000}} for a small-car tyre and {{vnd:1950000-3000000}} for a common large SUV size. These are asking prices per tyre from [Lốp Ô Tô Hà Đông's used tyre page](https://lopotohadong.com.vn/lop-da-qua-su-dung-d8.html), read on 26 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Used tyres listed by Lốp Ô Tô Hà Đông, price per tyre, read 26 December 2026",
+          "headers": [
+            "Size",
+            "Brand",
+            "Shop's grade",
+            "Price"
+          ],
+          "rows": [
+            [
+              "175/65R14",
+              "Kumho",
+              "98%",
+              "{{vnd:650000}}"
+            ],
+            [
+              "215/60R16",
+              "Maxxis",
+              "98%",
+              "{{vnd:1350000}}"
+            ],
+            [
+              "245/70R16",
+              "Yokohama",
+              "95%",
+              "{{vnd:1450000}}"
+            ],
+            [
+              "265/65R17",
+              "Maxxis MT",
+              "98%",
+              "{{vnd:2500000}}"
+            ],
+            [
+              "255/55R18",
+              "Michelin",
+              "99%",
+              "{{vnd:2650000}}"
+            ],
+            [
+              "265/60R18",
+              "Bridgestone",
+              "90%",
+              "{{vnd:1950000}}"
+            ],
+            [
+              "265/60R18",
+              "Bridgestone",
+              "99%",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "235/55R19",
+              "Kumho",
+              "95%",
+              "{{vnd:2050000}}"
+            ],
+            [
+              "225/55R19",
+              "Toyo",
+              "95%",
+              "{{vnd:2250000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The page does not explain the percentage, which appears to mean remaining tread. It also does not say whether fitting is included. Ask for the tread depth in millimetres and one price that covers fitting and balancing."
+        },
+        {
+          "type": "h3",
+          "text": "What is the difference between used and clearance tyres?"
+        },
+        {
+          "type": "p",
+          "text": "The shop keeps them in separate lists. Used tyres (lốp đã qua sử dụng, often advertised as \"lốp lướt\") carry a percentage grade. [Clearance tyres (lốp thanh lý)](https://lopotohadong.com.vn/lop-thanh-ly-d9.html) do not, and the page does not say why they are being cleared or when they were made. Ask whether a clearance tyre has ever been fitted, and check its date code."
+        }
+      ]
+    },
+    {
+      "id": "used-or-new",
+      "title": "Is a used tyre cheaper than a new one?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Often, but not always. The saving is large when a used premium tyre replaces the same brand new, and can vanish when you compare it with a new budget brand."
+        },
+        {
+          "type": "table",
+          "caption": "Asking prices per tyre: Lốp Ô Tô Hà Đông (read 26 December 2026) and new tyres at G7Auto (updated 24 December 2026, fitting and balancing extra)",
+          "headers": [
+            "Size",
+            "Used or clearance in Ha Dong",
+            "New tyre",
+            "Difference"
+          ],
+          "rows": [
+            [
+              "265/60R18",
+              "Used Bridgestone 90%: {{vnd:1950000}}",
+              "[Bridgestone Dueler H/T 684](https://g7auto.vn/lop-o-to): {{vnd:3860000}}",
+              "Used is about half the price"
+            ],
+            [
+              "235/55R19",
+              "Used Kumho 95%: {{vnd:2050000}}",
+              "[Kumho Crugen HP71](https://g7auto.vn/kumho): {{vnd:2250000}}",
+              "Used saves {{vnd:200000}}"
+            ],
+            [
+              "225/55R19",
+              "Used Toyo 95%: {{vnd:2250000}}",
+              "[Kumho Crugen HP71](https://g7auto.vn/kumho): {{vnd:2200000}}",
+              "New costs {{vnd:50000}} less, in another brand"
+            ],
+            [
+              "225/45R17",
+              "Clearance Toyo: {{vnd:1450000}}",
+              "[Kumho Ecowing ES31](https://g7auto.vn/lop-o-to): {{vnd:1530000}}",
+              "Clearance saves {{vnd:80000}}, in another brand"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Ha Dong listings do not name the exact tyre model, so treat these as price checks, not like-for-like matches."
+        },
+        {
+          "type": "p",
+          "text": "New prices vary between shops too. [Minh Phát](https://congtyminhphat.vn/portfolio/bang-gia-lop-o-to-kumho/) lists the Kumho Crugen HP71 in 235/55R19 at {{vnd:3000000}} in its December 2026 table, including VAT. Its free fitting is tied to buying four or more tyres; for two or three, it discounts the fitting package to {{vnd:200000}}."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "A simple test",
+          "text": "Get a fitted price for a new budget tyre in your size first. If the used one saves you only {{vnd:200000}} or so, you are giving up a known age and history for very little."
+        }
+      ]
+    },
+    {
+      "id": "shops",
+      "title": "Where can I buy used car tyres in Ha Dong?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Two shops in the area list used tyres on their own websites. Dân Chủ and VIMPA are nearby choices for tyre services, but the pages we read do not offer used tyres."
+        },
+        {
+          "type": "table",
+          "caption": "Tyre shops in and around Ha Dong, from their own websites, read 26 December 2026",
+          "headers": [
+            "Shop and address",
+            "Used tyres?",
+            "Prices online?",
+            "Good for",
+            "What is missing"
+          ],
+          "rows": [
+            [
+              "[Lốp Ô Tô Hà Đông](https://lopotohadong.com.vn), 51 TT20 and 84 TT20 Văn Khê, Văn Phú urban area",
+              "Yes, and clearance",
+              "Yes",
+              "Comparing sizes and prices before you go",
+              "Tyre age, fitting cost, opening hours"
+            ],
+            [
+              "[Cảnh Thủy](https://lopotocanhthuy.net/), 7 Phùng Hưng, beside Military Hospital 103",
+              "Yes, some graded 85–98%",
+              "Mostly \"contact us\"",
+              "A second quote; it also advertises 24-hour roadside help",
+              "Warranty terms, opening hours"
+            ],
+            [
+              "[Dân Chủ](https://lopotodanchu.com.vn/), 140 Trần Phú and Lot C27 Geleximco, Lê Trọng Tấn",
+              "Not mentioned",
+              "No",
+              "New tyres and servicing, open 7:00–18:00 daily",
+              "Prices"
+            ],
+            [
+              "[VIMPA](https://vmpcar.vn/dich-vu-thay-lop-o-to-chuyen-nghiep-uy-tin-gia-tot-tai-ha-noi/), Xala petrol station and L11–L15 Dương Nội",
+              "Not mentioned",
+              "No fitted tyre price on its service page",
+              "New tyres and wheel alignment, 8:00–17:30",
+              "Hours for each branch"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "An address to skip",
+          "text": "A [Hanoi used tyre list](https://accecar.com/lop-xe-o-to-cu/) updated in March 2025 sends readers to Dân Chủ at 1047 Quang Trung. [Dân Chủ's own site](https://lopotodanchu.com.vn/) now says that branch is temporarily closed."
+        },
+        {
+          "type": "p",
+          "text": "Many other sellers advertise only on Facebook. Before sending a deposit to one, ask for a photo of the date code and [check the seller](/guides/check-seller-before-paying-vietnam). Official addresses changed when districts were abolished in July 2025, so search the street name or urban area if a map does not find \"Ha Dong District\"."
+        }
+      ]
+    },
+    {
+      "id": "how-to-check",
+      "title": "How do I check a used tyre before I buy it?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check size, age, tread and damage in that order, with the tyre off the rim. Some damage and repairs show only on the inside."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Match the size",
+              "text": "Compare the full code, such as 225/55R19, with your current tyre and your vehicle inspection certificate. The [Da Nang inspection centre](https://dangkiemdanang.com.vn/Xemtin.aspx?baivietId=123) says the tyre size must match that certificate."
+            },
+            {
+              "title": "Read the date",
+              "text": "Find \"DOT\" on the sidewall. The last four digits are the week and year, so 3425 means week 34 of 2025. [Continental](https://www.continental-tires.com/au/en/b2c/tire-knowledge/replacing-tires) advises replacing any tyre over ten years old, spares included, even if it looks sound."
+            },
+            {
+              "title": "Measure the tread",
+              "text": "Use a depth gauge at several points across the tyre. Continental says to replace below 1.6 mm. [Accecar's Hanoi guide](https://accecar.com/lop-xe-o-to-cu/) puts new tread at about 8 mm and suggests replacing under 3 mm, so a 3 mm tyre has little life left."
+            },
+            {
+              "title": "Look inside and out",
+              "text": "Refuse any lump, bulge or visible cord. The [UK government's advice on part-worn tyres](https://movingon.blog.gov.uk/2022/12/07/buying-part-worn-tyres-what-operators-need-to-know/) says to check both the inside and the outside for these."
+            },
+            {
+              "title": "Ask about repairs",
+              "text": "Ask to see any patch or plug from the inside. Walk away if the seller will not take the tyre off the rim."
+            },
+            {
+              "title": "Get the warranty written down",
+              "text": "Have the shop write the size, date code, price and warranty on the receipt."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What does a 10,000 km warranty cover?"
+        },
+        {
+          "type": "p",
+          "text": "Lốp Ô Tô Hà Đông says on its [promotion page](https://lopotohadong.com.vn/khuyen-mai-giam-50-xa-toan-bo-kho-bid13.html) that all its products carry a 10,000 km warranty valid nationwide. The one-for-one exchange (\"1 đổi 1\") on that page is part of a clearance promotion, and the page does not say it covers used tyres. That page does not list exclusions. Ask whether the exchange applies to your tyre and whether punctures, sidewall bulges and uneven wear count, and note your odometer reading on the receipt."
+        }
+      ]
+    },
+    {
+      "id": "inspection-and-fines",
+      "title": "Will used tyres pass vehicle inspection in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A tyre in the right size, with sound sidewalls and tread above the wear marker, meets the main tyre checks. The standard, [QCVN 122:2024/BGTVT](https://luatvietnam.vn/cong-nghiep/quy-chuan-qcvn-1222024-bgtvt-xe-o-to-ro-mooc-so-mi-ro-mooc-xe-cho-hang-cho-nguoi-bon-banh-trong-kiem-dinh-an-toan-ky-thuat-va-bvmt-385640-d3.html), judges condition and lists these tyre defects:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The wrong number of tyres, or a size the manufacturer does not specify.",
+            "Tread worn down to the manufacturer's wear indicator.",
+            "Cracks, breaks or bulges that expose the cord layer.",
+            "Different tread patterns on the left and right steering wheels, or retreaded tyres (lốp đắp) on them."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The last point catches people who buy a single used tyre. If you need one front tyre, match the pattern on the other side or buy two."
+        },
+        {
+          "type": "p",
+          "text": "Light cracking that does not expose the cords may be classed as a minor defect, which still passes the tyre check, according to [an inspection centre representative quoted by KGO](https://kgo.life/tin-tuc/o-to-bi-nut-lop-co-duoc-dang-kiem-1738047638). Your own inspection centre has the final word."
+        },
+        {
+          "type": "h3",
+          "text": "Can the police fine me for the wrong tyres?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. Article 13 of [Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm) sets a fine of {{vnd:1000000-2000000}} for driving with missing tyres, tyres of the wrong size or tyres below the technical standard. That clause carries no licence points, but you must put the fault right. The [summary of Decree 238/2026/ND-CP](https://luatvietnam.vn/vi-pham-hanh-chinh/nghi-dinh-238-2026-nd-cp-sua-doi-nghi-dinh-168-2024-ve-xu-phat-vi-pham-giao-thong-438987-d1.html), in force since 15 August 2026, does not list the tyre clause among its changes."
+        }
+      ]
+    },
+    {
+      "id": "sell-old-tyres",
+      "title": "Can I sell or trade in my old tyres?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, but expect little for worn ones. Lốp Ô Tô Hà Đông says it buys, sells and exchanges tyres, without publishing trade-in values. [Xe Hơi AZ](https://xehoiaz.com/tu-khoa/lop-o-to-cu-ha-dong/) in Dương Nội shows {{vnd:40000-100000}} for discarded tyres, on an undated listing that does not say whether it is the buying or the selling price."
+        },
+        {
+          "type": "p",
+          "text": "Agree the trade-in before the old tyres come off, and have it shown as a separate line on the bill."
+        }
+      ]
+    },
+    {
+      "id": "tyres-and-the-car",
+      "title": "What if the whole car needs replacing, or I need one meanwhile?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Price a full set before spending heavily on an old car. Four used 265/60R18 Bridgestone tyres graded 90% come to {{vnd:7800000}} at the Ha Dong price above, before any fitting charge."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Buying another car:** use the same date-code and tread checks at the viewing, and read [used car prices, checks and transfer](/guides/used-cars-for-sale-vietnam). In Ho Chi Minh City, [Ô Tô Lướt Sài Gòn](/otoluotsaigon), an official eno.vn partner, lists used cars.",
+            "**Needing a car in Hanoi:** see [self-drive rental in Hanoi](/guides/self-drive-car-rental-hanoi) for prices and licence rules.",
+            "**Travelling south:** eno.vn's [cars and drivers in Ho Chi Minh City](/car-rental-ho-chi-minh-city) are for trips there, not for Ha Dong."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Truck and construction tyres.** Lốp Ô Tô Hà Đông lists some, but the checks and loads differ, so ask the shop.",
+            "**Motorbike tyres.** For a second-hand bike, see [buying a used motorbike](/guides/buy-used-motorbike-vietnam).",
+            "**Quality rankings.** We read the shops' websites and did not visit them or test their tyres.",
+            "**Changing to a different tyre size.** Ask your inspection centre before you buy."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Should I replace one used tyre or two?",
+      "a": "Replace two if the tyre is on the front and you cannot match the tread pattern on the other side. Vietnam's inspection standard QCVN 122:2024/BGTVT lists different tread patterns on the two steering wheels as a defect."
+    },
+    {
+      "q": "Is a used tyre with 90% tread always a good buy?",
+      "a": "No. A percentage grade says nothing about age or hidden damage. Continental advises replacing tyres more than ten years old even when they look sound, so check the four-digit date code and the inside of the tyre as well."
+    },
+    {
+      "q": "Do used tyre prices in Ha Dong include fitting?",
+      "a": "The Lốp Ô Tô Hà Đông website did not say when read on 26 December 2026. Ask for one total covering the tyre, fitting, a new valve and balancing, then compare it with a fitted price for a new tyre."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Decree 168/2024/ND-CP on penalties for road traffic violations (full text, Vietnamese)",
+      "publisher": "Government of Vietnam, Policy and Law portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "QCVN 122:2024/BGTVT, national standard for vehicle inspection",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/cong-nghiep/quy-chuan-qcvn-1222024-bgtvt-xe-o-to-ro-mooc-so-mi-ro-mooc-xe-cho-hang-cho-nguoi-bon-banh-trong-kiem-dinh-an-toan-ky-thuat-va-bvmt-385640-d3.html"
+    },
+    {
+      "title": "Decree 238/2026/ND-CP amending Decree 168/2024",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/vi-pham-hanh-chinh/nghi-dinh-238-2026-nd-cp-sua-doi-nghi-dinh-168-2024-ve-xu-phat-vi-pham-giao-thong-438987-d1.html"
+    },
+    {
+      "title": "Used tyres: sizes and prices",
+      "publisher": "Lốp Ô Tô Hà Đông",
+      "url": "https://lopotohadong.com.vn/lop-da-qua-su-dung-d8.html"
+    },
+    {
+      "title": "Clearance tyres: sizes and prices",
+      "publisher": "Lốp Ô Tô Hà Đông",
+      "url": "https://lopotohadong.com.vn/lop-thanh-ly-d9.html"
+    },
+    {
+      "title": "Home page: addresses and tyre listings",
+      "publisher": "Lốp Ô Tô Hà Đông",
+      "url": "https://lopotohadong.com.vn"
+    },
+    {
+      "title": "Stock clearance promotion and warranty",
+      "publisher": "Lốp Ô Tô Hà Đông",
+      "url": "https://lopotohadong.com.vn/khuyen-mai-giam-50-xa-toan-bo-kho-bid13.html"
+    },
+    {
+      "title": "Home page: address, used tyres and services",
+      "publisher": "Lốp ô tô Cảnh Thủy",
+      "url": "https://lopotocanhthuy.net/"
+    },
+    {
+      "title": "Home page: branches and opening hours",
+      "publisher": "Lốp ô tô Dân Chủ",
+      "url": "https://lopotodanchu.com.vn/"
+    },
+    {
+      "title": "Tyre replacement service in Hanoi",
+      "publisher": "VIMPA",
+      "url": "https://vmpcar.vn/dich-vu-thay-lop-o-to-chuyen-nghiep-uy-tin-gia-tot-tai-ha-noi/"
+    },
+    {
+      "title": "Car tyre price list, December 2026",
+      "publisher": "G7Auto",
+      "url": "https://g7auto.vn/lop-o-to"
+    },
+    {
+      "title": "Kumho tyre price list",
+      "publisher": "G7Auto",
+      "url": "https://g7auto.vn/kumho"
+    },
+    {
+      "title": "Kumho tyre price list, December 2026",
+      "publisher": "Minh Phát",
+      "url": "https://congtyminhphat.vn/portfolio/bang-gia-lop-o-to-kumho/"
+    },
+    {
+      "title": "Tyre damage and age: when to replace tyres",
+      "publisher": "Continental Tyres",
+      "url": "https://www.continental-tires.com/au/en/b2c/tire-knowledge/replacing-tires"
+    },
+    {
+      "title": "Buying part-worn tyres: what operators need to know",
+      "publisher": "UK Government, Moving On blog",
+      "url": "https://movingon.blog.gov.uk/2022/12/07/buying-part-worn-tyres-what-operators-need-to-know/"
+    },
+    {
+      "title": "Vehicle inspection guide",
+      "publisher": "Da Nang vehicle inspection centre",
+      "url": "https://dangkiemdanang.com.vn/Xemtin.aspx?baivietId=123"
+    },
+    {
+      "title": "Can a car with cracked tyres pass inspection?",
+      "publisher": "KGO",
+      "url": "https://kgo.life/tin-tuc/o-to-bi-nut-lop-co-duoc-dang-kiem-1738047638"
+    },
+    {
+      "title": "Used car tyre shops in Hanoi",
+      "publisher": "Accecar",
+      "url": "https://accecar.com/lop-xe-o-to-cu/"
+    },
+    {
+      "title": "Used car tyres in Ha Dong: listing",
+      "publisher": "Xe Hơi AZ",
+      "url": "https://xehoiaz.com/tu-khoa/lop-o-to-cu-ha-dong/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "a6cf4de39c4a4a53eec725a8c28acb70767c78f43fe80fb0e90de77938a36aa6",
+      "w": 1672,
+      "h": 941,
+      "alt": "A buyer and mechanic examine a tyre beside a small car and stacks of tyres in a stylized street workshop.",
+      "caption": "Buying used car tyres in Ha Dong."
+    },
+    "figures": [
+      {
+        "id": "766e9bafb701ac7834ea1f57b67c8cc9ac7ab41a7204fe8d513c1e1825a92cbf",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-check",
+        "alt": "A stylized tyre appears beside a magnifying glass and enlarged details of tread wear and sidewall cracks.",
+        "caption": "Inspecting tread and sidewalls before buying a used tyre."
+      }
+    ]
+  }
+}

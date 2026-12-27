@@ -1,0 +1,653 @@
+{
+  "slug": "used-samsung-prices-vietnam-by-model",
+  "title": "Used Samsung prices in Vietnam by model (December 2026)",
+  "description": "Used Samsung prices in Vietnam read on 26 December 2026: S22 to S26 Ultra, S Plus, A series, Z Fold and Z Flip, with the lock, Knox and warranty checks.",
+  "h1": "Used Samsung Galaxy prices in Vietnam by model, and what to check before you pay",
+  "eyebrow": "Used phone prices",
+  "intro": "A used Samsung Galaxy in good condition costs about 17 to 23% less than the same phone new at CellphoneS in Vietnam, on prices read on 26 December 2026 for three recent flagships. Older models cost far less, but most are past Samsung's 12-month warranty. The tables below give asking prices for the S, A, Z Fold and Z Flip lines, followed by the checks that matter: IMEI, account locks, Knox, screen, battery and 4G calling.",
+  "keyPoints": [
+    "On eno.vn on 26 December 2026, used 256GB phones were listed at {{vnd:24490000-26990000}} for the Galaxy S26 Ultra and {{vnd:17490000-20090000}} for the S25 Ultra.",
+    "Cosmetic grade moves the price: [CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s24-series.html) took {{vnd:1000000}} off a 256GB S24 Ultra for each step down in condition, as of December 2026.",
+    "Samsung Vietnam's phone warranty lasts [12 months from first activation](https://www.samsung.com/vn/support/warranty/). Buying the phone used does not restart it.",
+    "A tripped Knox warranty bit [cannot be reversed](https://docs.samsungknox.com/admin/knox-admin-portal/kbas/kba-360039680233/) without replacing the main circuit board.",
+    "Vietnam's carriers switched off 2G on 15 September 2026, [according to Thanh Niên](https://thanhnien.vn/viet-nam-chinh-thuc-tat-song-2g-tu-hom-nay-185260915103823883.htm). Test a real call on your own SIM before buying an old Galaxy."
+  ],
+  "sections": [
+    {
+      "id": "used-samsung-galaxy-s-prices",
+      "title": "How much does a used Samsung Galaxy S cost in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A used Galaxy S Ultra (samsung cũ) in good condition ran from {{vnd:11990000}} for a 256GB S22 Ultra to {{vnd:24490000}} for a 256GB S26 Ultra at CellphoneS, read on 26 December 2026. The standard and Plus models of the same year cost much less."
+        },
+        {
+          "type": "p",
+          "text": "The table sets asking prices on eno.vn, a classifieds marketplace, beside one large chain. Where eno.vn shows a single price, it comes from one listing, so treat it as an example and not as a market rate."
+        },
+        {
+          "type": "table",
+          "caption": "Used Galaxy S asking prices, read on 26 December 2026. CellphoneS figures are for its \"good\" grade unless stated, from its [Galaxy S](https://cellphones.com.vn/hang-cu/samsung/galaxy-s.html), [S22](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s22-series.html), [S23](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s23-series.html) and [S24](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s24-series.html) pages.",
+          "headers": [
+            "Model",
+            "Storage",
+            "Used on eno.vn",
+            "CellphoneS, good condition"
+          ],
+          "rows": [
+            [
+              "Galaxy S26 Ultra",
+              "256GB",
+              "{{vnd:24490000-26990000}}",
+              "{{vnd:24490000}}"
+            ],
+            [
+              "Galaxy S26 Ultra",
+              "512GB",
+              "{{vnd:26790000-29990000}}",
+              "{{vnd:27790000}}"
+            ],
+            [
+              "Galaxy S25 Ultra",
+              "256GB",
+              "{{vnd:17490000-20090000}}",
+              "{{vnd:19890000}}"
+            ],
+            [
+              "Galaxy S24 Ultra",
+              "256GB",
+              "{{vnd:15190000}} (scratches and dents)",
+              "{{vnd:17590000}}"
+            ],
+            [
+              "Galaxy S24 Ultra",
+              "512GB",
+              "{{vnd:18890000}}",
+              "{{vnd:19090000}}"
+            ],
+            [
+              "Galaxy S23 Ultra",
+              "256GB",
+              "Not checked",
+              "{{vnd:13490000}} (scratched)"
+            ],
+            [
+              "Galaxy S23 Ultra",
+              "512GB",
+              "None found",
+              "{{vnd:15990000}}"
+            ],
+            [
+              "Galaxy S22 Ultra",
+              "256GB",
+              "{{vnd:8090000}} (scratches and dents)",
+              "{{vnd:11990000}}"
+            ],
+            [
+              "Galaxy S25 Plus",
+              "256GB",
+              "{{vnd:16840000}}",
+              "{{vnd:15690000}}"
+            ],
+            [
+              "Galaxy S24 Plus",
+              "256GB",
+              "Not checked",
+              "{{vnd:12990000}}"
+            ],
+            [
+              "Galaxy S23 Plus",
+              "256GB",
+              "Not checked",
+              "{{vnd:11490000}}"
+            ],
+            [
+              "Galaxy S24",
+              "256GB",
+              "Not checked",
+              "{{vnd:10990000}}"
+            ],
+            [
+              "Galaxy S23",
+              "128GB",
+              "Not checked",
+              "{{vnd:9490000}}"
+            ],
+            [
+              "Galaxy S22",
+              "128GB",
+              "Not checked",
+              "{{vnd:6990000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Why is the same model cheaper in one listing than another?"
+        },
+        {
+          "type": "p",
+          "text": "Condition explains most of it. On 26 December 2026 CellphoneS asked {{vnd:17590000}} for a good 256GB S24 Ultra, {{vnd:16590000}} for a scratched one and {{vnd:15590000}} for a dented one. The lowest S25 Ultra price on eno.vn was also for a phone with scratches and dents."
+        },
+        {
+          "type": "p",
+          "text": "Listing age matters too. Several shop listings on eno.vn were one to four months old when we read them, so open the shop's own page and confirm today's price before you travel."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "A price far below the rest needs a reason",
+          "text": "One 512GB S22 Ultra was listed on eno.vn at {{vnd:4000000}}, less than half the {{vnd:8990000}} asked for a scratched and dented one. A gap like that may mean a fault, a lock or a bait price. See the phone in person and run every check below before paying."
+        }
+      ]
+    },
+    {
+      "id": "used-samsung-galaxy-a-prices",
+      "title": "How much does a used Samsung Galaxy A cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most used Galaxy A phones we read cost between {{vnd:2000000}} and {{vnd:11000000}} on 26 December 2026. The newest upper-mid model, the A57 5G, sits at the top."
+        },
+        {
+          "type": "table",
+          "caption": "Used Galaxy A asking prices, read on 26 December 2026. Chain figures are from [CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-a.html), good condition unless stated.",
+          "headers": [
+            "Model",
+            "Storage",
+            "Used on eno.vn",
+            "CellphoneS"
+          ],
+          "rows": [
+            [
+              "Galaxy A57 5G",
+              "128GB",
+              "{{vnd:9290000-11090000}}",
+              "{{vnd:8290000}}"
+            ],
+            [
+              "Galaxy A56 5G",
+              "128GB",
+              "None found",
+              "{{vnd:6990000}}"
+            ],
+            [
+              "Galaxy A36 5G",
+              "128GB",
+              "Not checked",
+              "{{vnd:5490000}}"
+            ],
+            [
+              "Galaxy A35 5G",
+              "128GB",
+              "Not checked",
+              "{{vnd:4990000}}"
+            ],
+            [
+              "Galaxy A27 5G",
+              "128GB",
+              "{{vnd:6750000}}",
+              "Not listed"
+            ],
+            [
+              "Galaxy A17 5G",
+              "128GB",
+              "{{vnd:5140000-5490000}}",
+              "Not listed"
+            ],
+            [
+              "Galaxy A08",
+              "64GB",
+              "{{vnd:3880000}}",
+              "{{vnd:3890000}} (activated)"
+            ],
+            [
+              "Galaxy A06",
+              "64GB",
+              "Not checked",
+              "{{vnd:2090000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The saving on a cheap A phone can be too small to justify the risk. On eno.vn a new A57 5G was listed at {{vnd:11490000}}, only {{vnd:400000}} above the dearest used one. Compare the new price first, then see our guide to [cheap phones in Vietnam](/guides/cheap-phones-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "used-samsung-z-fold-and-z-flip-prices",
+      "title": "How much does a used Samsung Z Fold or Z Flip cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A good used 256GB Z Fold6 was {{vnd:18990000}} and a Z Fold7 {{vnd:23800000}} at CellphoneS on 26 December 2026. A Z Flip7 was {{vnd:14490000}}."
+        },
+        {
+          "type": "table",
+          "caption": "Used foldable asking prices, read on 26 December 2026. Chain figures are from [CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-z.html), good condition. It marked some older models as coming back in stock, so call before you travel.",
+          "headers": [
+            "Model",
+            "Storage",
+            "Used on eno.vn",
+            "CellphoneS, good condition"
+          ],
+          "rows": [
+            [
+              "Galaxy Z Fold8",
+              "256GB",
+              "None found used",
+              "{{vnd:32490000}}"
+            ],
+            [
+              "[Galaxy Z Fold7](/guides/used-samsung-z-fold-7-price-in-vietnam)",
+              "256GB",
+              "{{vnd:21800000-34990000}}",
+              "{{vnd:23800000}}"
+            ],
+            [
+              "Galaxy Z Fold6",
+              "256GB",
+              "{{vnd:20490000-22990000}}",
+              "{{vnd:18990000}}"
+            ],
+            [
+              "Galaxy Z Fold5",
+              "256GB",
+              "Not checked",
+              "{{vnd:13990000}}"
+            ],
+            [
+              "Galaxy Z Fold4",
+              "256GB",
+              "Not checked",
+              "{{vnd:9990000}}"
+            ],
+            [
+              "Galaxy Z Flip7",
+              "256GB",
+              "{{vnd:13490000-21190000}}",
+              "{{vnd:14490000}}"
+            ],
+            [
+              "Galaxy Z Flip5",
+              "256GB",
+              "Not checked",
+              "{{vnd:7990000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Z Fold7 range on eno.vn is wide because the lowest price is for a scratched and dented phone. The highest listings say only \"used\", so ask those sellers for the exact condition and the warranty end date."
+        },
+        {
+          "type": "p",
+          "text": "The inner screen is the catch. [Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh/thay-man-hinh-dien-thoai-samsung), a repair chain, listed a Z Fold6 inner screen at {{vnd:15000000}} when read on 26 December 2026. That is about four-fifths of the price of the used phone."
+        },
+        {
+          "type": "p",
+          "text": "Open and close the phone several times, then look along the crease on a white page and a black page. Ask in writing whether the shop's warranty covers the inner screen. Our [used Z Fold7 guide](/guides/used-samsung-z-fold-7-price-in-vietnam) goes further on that model."
+        }
+      ]
+    },
+    {
+      "id": "used-or-new-samsung",
+      "title": "Is it better to buy a used Samsung or a new one?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Buy used when the saving is large enough to cover a likely repair. For recent flagships at CellphoneS, that saving was 17 to 23% on 26 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "New and used 256GB prices at CellphoneS, read on 26 December 2026: [new phones](https://cellphones.com.vn/mobile/samsung.html), [used S](https://cellphones.com.vn/hang-cu/samsung/galaxy-s.html) and [used Z](https://cellphones.com.vn/hang-cu/samsung/galaxy-z.html).",
+          "headers": [
+            "Model",
+            "New",
+            "Used, good condition",
+            "Saving"
+          ],
+          "rows": [
+            [
+              "Galaxy S26 Ultra",
+              "{{vnd:31990000}}",
+              "{{vnd:24490000}}",
+              "{{vnd:7500000}} (23%)"
+            ],
+            [
+              "Galaxy S25 Ultra",
+              "{{vnd:25490000}}",
+              "{{vnd:19890000}}",
+              "{{vnd:5600000}} (22%)"
+            ],
+            [
+              "Galaxy Z Fold8",
+              "{{vnd:38990000}}",
+              "{{vnd:32490000}}",
+              "{{vnd:6500000}} (17%)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Work out the saving from today's selling price. The crossed-out launch price beside a used phone makes the discount look bigger than it is."
+        },
+        {
+          "type": "h3",
+          "text": "Which older models still get security updates?"
+        },
+        {
+          "type": "p",
+          "text": "[Samsung's security update list](https://security.samsungmobile.com/workScope.smsb), read on 26 December 2026, puts these phones on two schedules:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Monthly:** the S23, S24, S25 and S26 families, Z Fold5 and Z Flip5 onwards, and the A54 to A57 5G as enterprise models.",
+            "**Quarterly:** the S22 family, Z Fold4, Z Flip4 and many A models, including the A17, A26, A35 and A36."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you plan to keep the phone for years, an S23 or S24 is a safer choice than an S22. In the table above, a 128GB S23 costs {{vnd:2500000}} more than a 128GB S22. If you decide on a new phone instead, see [where to buy a phone in Vietnam](/guides/buy-phone-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy-a-used-samsung",
+      "title": "Where can you buy a used Samsung phone in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Large chains suit buyers who want a stated warranty and a return route. Marketplaces suit buyers who can inspect a phone themselves."
+        },
+        {
+          "type": "table",
+          "caption": "Four places to buy, using the used Galaxy S25 Ultra as the example. Read on 26 December 2026.",
+          "headers": [
+            "Seller",
+            "Used S25 Ultra",
+            "Best for",
+            "What to watch"
+          ],
+          "rows": [
+            [
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/samsung.html)",
+              "{{vnd:17290000-19890000}}",
+              "Clear condition grades and a 6-month warranty",
+              "Exchange in the first 30 days is for manufacturer hardware faults"
+            ],
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-samsung)",
+              "From {{vnd:19060000}}",
+              "Returns during the first month",
+              "A 10% return fee; remaining warranty differs by phone"
+            ],
+            [
+              "[Clickbuy](https://clickbuy.com.vn/samsung-cu)",
+              "{{vnd:19490000}}",
+              "A wide spread of S and A models",
+              "The 9-month cover is a warranty upgrade, which may cost extra, so ask the price first; the promotion is a free Samsung 25W charger with that upgrade"
+            ],
+            [
+              "[eno.vn](/c/electronics) (our own site)",
+              "{{vnd:17490000-20090000}}",
+              "Comparing shop and individual listings, and messaging sellers",
+              "Sellers set prices and eno.vn does not check them; cover depends on the seller"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you want a counter to return to when something fails, choose a chain. If you buy from an individual, first [check the seller](/guides/check-seller-before-paying-vietnam). There is a wider comparison in [where to buy used electronics](/guides/where-to-buy-used-electronics-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "samsung-vietnam-warranty-imei",
+      "title": "How do you check the IMEI and warranty with Samsung Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Enter the IMEI on [Samsung Vietnam's warranty page](https://www.samsung.com/vn/support/mobile-devices/warranty-check/). It shows the activation date and the expiry date."
+        },
+        {
+          "type": "p",
+          "text": "Dial *#06# to display the IMEI. It should match the box, the receipt and the listing."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Length:** [Samsung Vietnam](https://www.samsung.com/vn/support/warranty/) covers the phone and its original battery for 12 months from first activation.",
+            "**Imports:** for phones made from 2023 onwards, Samsung limits warranty service to the country of first sale. Ask whether a phone is the Vietnamese version (chính hãng) or a hand-carried import (xách tay).",
+            "**Exclusions:** drops, liquid damage and repairs by unauthorised shops are not covered.",
+            "**Proof:** Samsung may ask for a valid proof of purchase, so ask for the original invoice."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-to-check-on-a-used-samsung",
+      "title": "What should you check before buying a used Samsung?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the locks first, because a locked phone is worthless to you however good it looks. Then check Knox, the screen, the battery and calls, all before any money moves."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Clear the Google and Samsung accounts",
+              "text": "Watch the seller remove both accounts in Settings, then reset the phone. Samsung says Google's [reset protection](https://www.samsung.com/nz/support/mobile-devices/what-is-google-frp/) turns on automatically with a Google account and turns off if the account is removed before the reset."
+            },
+            {
+              "title": "Set the phone up yourself",
+              "text": "Connect to Wi-Fi and go through setup to the home screen. If it asks for the previous owner's Google or Samsung account, do not pay."
+            },
+            {
+              "title": "Check Knox",
+              "text": "Knox is Samsung's built-in security system. Open Secure Folder and ask whether the phone has ever run unofficial software. Samsung says a [tripped warranty bit](https://docs.samsungknox.com/admin/knox-admin-portal/kbas/kba-360039680233/) blocks Knox services and cannot be reversed."
+            },
+            {
+              "title": "Look for screen burn-in",
+              "text": "Show a plain white, grey and red image at full brightness. Look for ghost outlines of the keyboard, status bar and navigation buttons, and for lines or tinted patches."
+            },
+            {
+              "title": "Run the battery check",
+              "text": "In Samsung Members, open Support, start Phone Diagnostics and tap Battery status. [Samsung's result](https://www.samsung.com/vn/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/) is Normal, Weak or Poor. Allow for a new battery if it is not Normal."
+            },
+            {
+              "title": "Test it with your own SIM",
+              "text": "Make a call, use mobile data, then try the cameras, speakers, fingerprint reader, charging port and S Pen if there is one."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Is AMOLED burn-in worth a discount?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, because the lasting fix is a new screen. [Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh/thay-man-hinh-dien-thoai-samsung) listed S23 Ultra screens at {{vnd:4600000-6900000}} by grade, read on 26 December 2026. These are the shop's GENA-brand parts, so ask Samsung for its own price."
+        },
+        {
+          "type": "p",
+          "text": "[Samsung in Korea](https://www.samsung.com/sec/amoled) says burn-in is more likely when a fixed image stays on screen, and offers help for one year after purchase. That is Korean policy, so do not assume it applies in Vietnam."
+        },
+        {
+          "type": "p",
+          "text": "For a fault found after purchase, [HAGA Smartech](/hagasmartech), an official eno.vn partner, repairs iPhones, Samsung phones and MacBooks. Ask for a quote before you agree to any work."
+        }
+      ]
+    },
+    {
+      "id": "old-samsung-2g-shutdown",
+      "title": "Do old Samsung phones still work after the 2G shutdown?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A 2G-only Samsung no longer works on Vietnam's mainland networks, and an early 4G model may use data but fail to make calls. Carriers switched off 2G nationwide on 15 September 2026, except on the Trường Sa and Hoàng Sa islands and the DK offshore stations, [according to Thanh Niên](https://thanhnien.vn/viet-nam-chinh-thuc-tat-song-2g-tu-hom-nay-185260915103823883.htm)."
+        },
+        {
+          "type": "p",
+          "text": "What matters is VoLTE, which carries voice calls over 4G. The same report says Viettel now runs only 4G and 5G, so its calls depend on VoLTE. VinaPhone and MobiFone still run 3G, which can carry ordinary calls."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "The test that settles it",
+          "text": "Put your own SIM in the phone, call another number and have it call you back. Do this with the carrier you will actually use. An old import that calls on VinaPhone may still fail on Viettel."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Final sale prices.** Every figure here is an asking price, and what buyers finally pay is not published.",
+            "**Samsung's own repair prices.** We found no current Samsung Vietnam price list for screens or batteries. Ask a Samsung service centre with the IMEI in hand.",
+            "**VoLTE support for each old model.** It can vary by version and carrier, so test the phone or ask your carrier.",
+            "**Used iPhones.** See [used iPhone prices by model](/guides/used-iphone-prices-vietnam-by-model)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does an \"activated\" Samsung phone mean in Vietnam?",
+      "a": "An activated Samsung (đã kích hoạt) has been switched on and registered, so its 12-month Samsung warranty is already running. CellphoneS describes these phones as nearly flawless and still under warranty. Check the expiry date by IMEI on Samsung Vietnam's warranty page, because the time left varies from phone to phone."
+    },
+    {
+      "q": "How do I contact Samsung Vietnam about a used phone?",
+      "a": "Samsung Vietnam lists the hotline 1800-588-889, open 9:00 to 18:00 from Monday to Friday, and a Zalo chat, as read on 26 December 2026. Have the IMEI ready. Ask when the phone was activated, when the warranty ends and whether that unit can be serviced in Vietnam."
+    },
+    {
+      "q": "Can a repair shop remove a previous owner's account lock?",
+      "a": "Do not buy a phone on that promise. The dependable fix is for the previous owner to sign in and remove their own account. If the seller cannot do that in front of you, you cannot tell whether the phone is really theirs to sell."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Warranty policy",
+      "publisher": "Samsung Vietnam",
+      "url": "https://www.samsung.com/vn/support/warranty/"
+    },
+    {
+      "title": "Warranty check by IMEI or serial number",
+      "publisher": "Samsung Vietnam",
+      "url": "https://www.samsung.com/vn/support/mobile-devices/warranty-check/"
+    },
+    {
+      "title": "How to check the battery status on your Samsung Galaxy phone",
+      "publisher": "Samsung Vietnam",
+      "url": "https://www.samsung.com/vn/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/"
+    },
+    {
+      "title": "Samsung Mobile Security: scope of security updates",
+      "publisher": "Samsung Mobile Security",
+      "url": "https://security.samsungmobile.com/workScope.smsb"
+    },
+    {
+      "title": "My Knox cloud services solutions don't start",
+      "publisher": "Samsung Knox Documentation",
+      "url": "https://docs.samsungknox.com/admin/knox-admin-portal/kbas/kba-360039680233/"
+    },
+    {
+      "title": "What is Google FRP?",
+      "publisher": "Samsung New Zealand",
+      "url": "https://www.samsung.com/nz/support/mobile-devices/what-is-google-frp/"
+    },
+    {
+      "title": "AMOLED display guidance",
+      "publisher": "Samsung Korea",
+      "url": "https://www.samsung.com/sec/amoled"
+    },
+    {
+      "title": "Vietnam officially switches off 2G from today (15 September 2026)",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/viet-nam-chinh-thuc-tat-song-2g-tu-hom-nay-185260915103823883.htm"
+    },
+    {
+      "title": "Used Samsung phones",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S22 series",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s22-series.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S23 series",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s23-series.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S24 series",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s24-series.html"
+    },
+    {
+      "title": "Used Samsung Galaxy A",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-a.html"
+    },
+    {
+      "title": "Used Samsung Galaxy Z",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-z.html"
+    },
+    {
+      "title": "New Samsung phones",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/mobile/samsung.html"
+    },
+    {
+      "title": "Used Samsung phones",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/may-doi-tra/dtdd-samsung"
+    },
+    {
+      "title": "Used Samsung phones",
+      "publisher": "Clickbuy",
+      "url": "https://clickbuy.com.vn/samsung-cu"
+    },
+    {
+      "title": "Samsung phone screen replacement",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/thay-man-hinh/thay-man-hinh-dien-thoai-samsung"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "f6d41486484307e68fed82354f244f140dd33652cf37ae12cd66fb34db17e2dc",
+      "w": 1672,
+      "h": 941,
+      "alt": "Flat illustrations of slab and folding phones sit beneath a market canopy beside a balance scale and blank coins.",
+      "caption": "Comparing used Samsung phone prices across model families in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "68c7a1a21ef0b169be733a3390a01f79511ad2bc40eeb89fec062a15b3345acd",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check-on-a-used-samsung",
+        "alt": "A hand holds a phone under a magnifying glass, surrounded by battery, open padlock, shield and calling icons.",
+        "caption": "Screen, battery, account locks, security and calling checks before purchase."
+      }
+    ]
+  }
+}

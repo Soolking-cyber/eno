@@ -1,0 +1,510 @@
+{
+  "slug": "can-ho-mini-tan-binh",
+  "title": "Căn hộ mini Tân Bình cho thuê: giá và các khoản phí (2026)",
+  "description": "Giá thuê căn hộ mini Tân Bình theo diện tích và phường, tổng chi phí mỗi tháng gồm điện, nước, phí dịch vụ và những điều cần kiểm tra trước khi trả tiền.",
+  "h1": "Căn hộ mini cho thuê ở Tân Bình: chi phí mỗi tháng và những điều cần kiểm tra",
+  "eyebrow": "Thuê nhà ở Tân Bình",
+  "intro": "Căn hộ mini ở Tân Bình là căn studio hoặc một phòng ngủ khép kín, rộng khoảng 20 đến 40 m², nằm trong tòa nhà nhỏ, theo các tin đăng được xem ngày 26 tháng 12 năm 2026. Giá thuê trên tin chưa phải toàn bộ chi phí: điện, nước và phí dịch vụ thường tính thêm. Các phần dưới đây nêu giá chào thuê theo loại căn và phường, bốn ví dụ tính tổng tiền mỗi tháng và quy định về giá điện mà nhiều tin đăng dường như bỏ qua.",
+  "keyPoints": [
+    "Ngày 26 tháng 12 năm 2026, [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá chào thuê trung vị ở Tân Bình là {{vnd:5000000}} mỗi tháng với căn studio và {{vnd:6800000}} với căn một phòng ngủ.",
+    "Trong bốn tin đăng ở Tân Bình được xem ngày 26 tháng 12 năm 2026, các khoản phụ thu cộng thêm khoảng {{vnd:600000-1000000}} mỗi tháng cho một người dùng 150 kWh điện.",
+    "Cả bốn tin đều tính tiền điện {{vnd:4000}} mỗi kWh. Chủ nhà không được thu quá số tiền trên hóa đơn của công ty điện lực, theo [bản tóm tắt Thông tư 60/2025/TT-BCT của cơ quan nhà nước](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html).",
+    "Căn hộ trong chung cư tiêu chuẩn có giá cao hơn: căn hai phòng ngủ ở mức {{vnd:9000000-15000000}} mỗi tháng, theo [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh), tính đến tháng 12 năm 2026.",
+    "Hãy xem tầng trệt trước khi xem phòng: lối ra đường phải thông thoáng và chỗ để xe máy phải tách khỏi cầu thang."
+  ],
+  "sections": [
+    {
+      "id": "mini-apartment-rent-in-tan-binh",
+      "title": "Giá thuê căn hộ mini ở Tân Bình là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn căn studio ở Tân Bình được rao {{vnd:4000000-6500000}} mỗi tháng, còn phần lớn căn một phòng ngủ là {{vnd:5500000-8200000}}. Đó là khoảng giá của một nửa số tin nằm ở giữa trong [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ngày 26 tháng 12 năm 2026. Đây là giá chào thuê, không phải giá đã ký hợp đồng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê trung vị mỗi tháng, ngày 26 tháng 12 năm 2026, Chỉ số giá thuê eno.vn: Tân Bình và khu vực lân cận",
+          "headers": [
+            "Khu vực",
+            "Studio",
+            "Một phòng ngủ"
+          ],
+          "rows": [
+            [
+              "**Tân Bình**",
+              "{{vnd:5000000}}",
+              "{{vnd:6800000}}"
+            ],
+            [
+              "Gò Vấp",
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}"
+            ],
+            [
+              "Tân Phú",
+              "{{vnd:4500000}}",
+              "Quá ít tin đăng để tính trung vị"
+            ],
+            [
+              "Phú Nhuận",
+              "{{vnd:5800000}}",
+              "{{vnd:7500000}}"
+            ],
+            [
+              "Quận 10",
+              "{{vnd:6100000}}",
+              "{{vnd:8700000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin rao trên một trang khác cũng cho thấy mức giá tương tự. Trang căn hộ mini của [Homedy](https://homedy.com/cho-thue-can-ho-mini-quan-tan-binh-tp-ho-chi-minh), xem ngày 26 tháng 12 năm 2026, nêu căn giá rẻ từ {{vnd:2900000}} mỗi tháng, căn tầm trung từ {{vnd:5000000}} và căn cao cấp từ {{vnd:7500000}}."
+        },
+        {
+          "type": "p",
+          "text": "Với căn lớn hơn và giá thuê theo mét vuông, xem [giá thuê căn hộ Tân Bình theo diện tích](/huong-dan/gia-thue-can-ho-tan-binh-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "what-you-pay-each-month",
+      "title": "Thực tế mỗi tháng bạn phải trả bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy cộng thêm khoảng {{vnd:600000-1000000}} vào giá thuê nếu bạn ở một mình và dùng điện vừa phải. Bảng dưới đây tính cụ thể cho bốn căn ở Tân Bình trong mục [nhà cho thuê trên eno.vn](/c/rentals), dựa trên các khoản phí ghi trong từng tin."
+        },
+        {
+          "type": "table",
+          "caption": "Ước tính của chúng tôi cho một người dùng 150 kWh mỗi tháng, từ bốn tin đăng xem trên eno.vn ngày 26 tháng 12 năm 2026. Cả bốn đều tính {{vnd:4000}} mỗi kWh.",
+          "headers": [
+            "Căn",
+            "Giá chào thuê",
+            "Các khoản phí ngoài tiền điện",
+            "Ước tính mỗi tháng"
+          ],
+          "rows": [
+            [
+              "Duplex, 20 m², phường Tân Sơn",
+              "{{vnd:3900000}}",
+              "Nước {{vnd:100000}} mỗi người, dịch vụ {{vnd:200000}}; không nêu phí gửi xe",
+              "{{vnd:4800000}}"
+            ],
+            [
+              "Một phòng ngủ, 30 m², phường Tân Sơn",
+              "{{vnd:5900000}}",
+              "Nước {{vnd:100000}} mỗi người, dịch vụ {{vnd:200000}}; không nêu phí gửi xe",
+              "{{vnd:6800000}}"
+            ],
+            [
+              "Studio dịch vụ, 27 m², đường Hồng Hà",
+              "{{vnd:9500000}}",
+              "Không có: đã gồm nước, quản lý, gửi xe máy và dọn phòng ba lần mỗi tuần",
+              "{{vnd:10100000}}"
+            ],
+            [
+              "Studio, 40 m², phường Tân Hòa",
+              "{{vnd:9500000}}",
+              "Nước {{vnd:100000}} mỗi người, dịch vụ {{vnd:200000}}, gửi xe {{vnd:100000}} mỗi xe",
+              "{{vnd:10500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hai dòng cuối có cùng giá thuê nhưng tổng tiền khác nhau. Căn studio lớn hơn tốn thêm {{vnd:400000}} mỗi tháng, còn căn nhỏ hơn đã gồm dọn phòng. Hãy so sánh tổng tiền mỗi tháng, đừng chỉ so giá thuê trên tin."
+        },
+        {
+          "type": "h3",
+          "text": "Tiền cọc là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Ba tin tính phí dịch vụ riêng yêu cầu cọc một tháng tiền thuê. Căn studio dịch vụ yêu cầu cọc một đến hai tháng và thuê tối thiểu sáu tháng. Hướng dẫn về [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam) nêu cách lấy lại khoản tiền này."
+        }
+      ]
+    },
+    {
+      "id": "electricity-price-rule",
+      "title": "Chủ nhà có được thu tiền điện theo một mức giá cố định không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không, nếu tổng số tiền thu vượt quá hóa đơn của công ty điện lực. Khi người thuê không có hợp đồng mua điện riêng, tổng số tiền chủ nhà thu không được vượt quá hóa đơn của tháng đó, theo [bản tóm tắt Thông tư 60/2025/TT-BCT của cơ quan nhà nước](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html)."
+        },
+        {
+          "type": "p",
+          "text": "Giá điện sinh hoạt từ {{vnd:1901}} mỗi kWh cho 100 kWh đầu tiên đến {{vnd:3844}} cho phần trên 700 kWh, chưa gồm VAT. Đây là mức giá theo [Tổng công ty Điện lực miền Nam thuộc EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), áp dụng từ ngày 1 tháng 11 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai đủ số người ở, [toàn bộ công tơ được tính theo giá bậc hai](https://lsvn.vn/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-a166812.html), hiện là {{vnd:2289}} chưa gồm VAT. Với giá đó, 150 kWh tốn khoảng {{vnd:343000}}. Với giá {{vnd:4000}} mỗi kWh, số tiền là {{vnd:600000}}."
+        },
+        {
+          "type": "p",
+          "text": "Thu tiền điện của người thuê cao hơn quy định có thể bị phạt {{vnd:20000000-30000000}} theo Nghị định 133/2026/NĐ-CP, có hiệu lực từ ngày 25 tháng 5 năm 2026, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Nên hỏi những gì",
+          "text": "Hãy đề nghị xem hóa đơn tiền điện tháng trước của tòa nhà. Chi phí thang máy, chiếu sáng và camera phải nằm trong phí dịch vụ riêng, không được cộng vào giá mỗi kWh, theo [Tuoi Tre](https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/). Một số chủ nhà có thể đưa ra giá điện đúng luật nhưng tăng phí dịch vụ, vì vậy hãy so sánh lại tổng tiền."
+        },
+        {
+          "type": "p",
+          "text": "Khi có hợp đồng thuê từ 12 tháng trở lên và đã đăng ký tạm trú tại địa chỉ đó, người thuê có thể ký trực tiếp với công ty điện lực, cũng theo bài báo trên của Tuoi Tre. Các bậc giá đầy đủ có trong hướng dẫn về [giá điện cho người thuê nhà](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue)."
+        }
+      ]
+    },
+    {
+      "id": "which-part-of-tan-binh",
+      "title": "Nên tìm ở khu vực nào của Tân Bình?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy tìm theo cả tên phường cũ và mới. Tân Bình không còn là quận chính thức từ ngày 1 tháng 7 năm 2025, nhưng tin rao vẫn dùng tên này và số phường cũ. Bảng dưới đây đối chiếu các phường, theo [Nghị quyết 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html)."
+        },
+        {
+          "type": "table",
+          "caption": "Phường mới, các phường cũ được thay thế và ví dụ giá chào thuê mỗi tháng, xem ngày 26 tháng 12 năm 2026 trên Homedy và eno.vn",
+          "headers": [
+            "Phường mới",
+            "Phường cũ",
+            "Căn ví dụ",
+            "Giá chào thuê"
+          ],
+          "rows": [
+            [
+              "Tân Sơn Hòa",
+              "1, 2, 3",
+              "35 m², phòng ngủ riêng, đường Bạch Đằng (Homedy)",
+              "{{vnd:6500000}}"
+            ],
+            [
+              "Tân Sơn Nhất",
+              "4, 5, 7",
+              "Studio 20 m² (eno.vn)",
+              "{{vnd:3600000}}"
+            ],
+            [
+              "Tân Hòa",
+              "6, 8, 9",
+              "Một phòng ngủ 35 m², đường Âu Cơ, nội thất cơ bản (Homedy)",
+              "{{vnd:6000000}}"
+            ],
+            [
+              "Bảy Hiền",
+              "10, 11, 12",
+              "35 m², ban công lớn, đường Âu Cơ (Homedy)",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Tân Bình",
+              "13, 14 và một phần 15",
+              "Studio 40 m² (eno.vn)",
+              "{{vnd:6500000}}"
+            ],
+            [
+              "Tân Sơn",
+              "Phần còn lại của 15",
+              "Một phòng ngủ 30 m² (eno.vn)",
+              "{{vnd:5900000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đây là từng tin rao riêng lẻ, không phải mức trung bình của phường. Phường Tân Bình mới chỉ gồm một phần của quận cũ, nên nếu chỉ tìm trong phường này, bạn sẽ bỏ sót phần lớn khu vực."
+        },
+        {
+          "type": "p",
+          "text": "Nếu cần ở gần sân bay, hãy tìm trên các đường Bạch Đằng, Lam Sơn và Hồng Hà. Đến xem vào giờ bạn thường ngủ hoặc làm việc tại nhà, đóng cửa sổ lại và nghe thử tiếng ồn."
+        }
+      ]
+    },
+    {
+      "id": "mini-apartment-or-apartment-block",
+      "title": "Nên thuê căn hộ mini hay căn hộ chung cư tiêu chuẩn ở Tân Bình?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chọn căn hộ mini nếu bạn muốn giá thuê thấp hơn và một không gian nhỏ có sẵn nội thất. Chọn chung cư tiêu chuẩn nếu bạn cần hai phòng ngủ thực sự. Khác biệt nằm ở tòa nhà, không chỉ ở diện tích."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê mỗi tháng ở Tân Bình, theo Muaban.net, tính đến tháng 12 năm 2026",
+          "headers": [
+            "Loại căn",
+            "Diện tích thường gặp",
+            "Giá chào thuê"
+          ],
+          "rows": [
+            [
+              "Studio hoặc một phòng ngủ",
+              "25–45 m²",
+              "{{vnd:5000000-9000000}}"
+            ],
+            [
+              "Căn hộ dịch vụ hoặc officetel",
+              "30–60 m²",
+              "{{vnd:6000000-12000000}}"
+            ],
+            [
+              "Hai phòng ngủ",
+              "50–70 m²",
+              "{{vnd:9000000-15000000}}"
+            ],
+            [
+              "Ba phòng ngủ",
+              "75–110 m²",
+              "{{vnd:13000000-25000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giá cũng chênh lệch nhiều giữa các chung cư. Trên [cùng trang Muaban.net đó](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh), một căn hai phòng ngủ 70 m² ở Ruby Garden được rao {{vnd:9000000}}. Một căn 65 m² ở Cộng Hòa Garden có giá {{vnd:13000000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Căn hộ mini có giống căn hộ dịch vụ không?"
+        },
+        {
+          "type": "p",
+          "text": "Không phải lúc nào cũng giống, dù các trang cho thuê thường xếp chung một mục. Với căn hộ dịch vụ, giá thuê thường sẽ gồm các dịch vụ như dọn phòng. Hãy hỏi rõ gồm những dịch vụ nào, bao lâu một lần, và xem [căn hộ dịch vụ gồm những gì](/huong-dan/can-ho-dich-vu-tphcm-la-gi-gia-thue)."
+        },
+        {
+          "type": "h3",
+          "text": "\"Duplex\" trong các tin đăng này nghĩa là gì?"
+        },
+        {
+          "type": "p",
+          "text": "Với diện tích 20 đến 25 m², từ này thường chỉ một phòng có gác lửng để ngủ, không phải hai tầng hoàn chỉnh. Hãy hỏi chiều cao trần phía trên và phía dưới gác, và diện tích ghi trong tin có tính cả gác hay không."
+        }
+      ]
+    },
+    {
+      "id": "is-the-building-safe-and-legal",
+      "title": "Làm sao kiểm tra tòa nhà có an toàn và đúng luật?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy yêu cầu xem giấy tờ phòng cháy chữa cháy của tòa nhà và tự đi thử lối thoát nạn. Luật Nhà ở 2023 không dùng tên gọi \"chung cư mini\". Luật nói đến nhà ở nhiều tầng có nhiều căn hộ do cá nhân xây dựng."
+        },
+        {
+          "type": "p",
+          "text": "Nhà có dưới 20 căn hộ cho thuê phải đáp ứng quy định về xây dựng, về phòng cháy chữa cháy và quy định của thành phố về đường giao thông, theo bài của [Vietnam Lawyers Journal](https://lsvn.vn/quy-dinh-moi-ve-ban-cho-thue-mua-cho-thue-chung-cu-mini-theo-luat-nha-o-2023-1724857370-a146653.html) về Điều 57. Tại TP. Hồ Chí Minh, đường cho xe chữa cháy phải rộng ít nhất 3,5 m, theo [CafeLand](https://cafeland.vn/tin-tuc/muon-xay-dung-chung-cu-mini-o-tphcm-duong-giao-thong-phai-rong-toi-thieu-bao-nhieu-131277.html), tính đến tháng 11 năm 2024. Nếu tòa nhà nằm trong hẻm hẹp hơn, hãy hỏi nhà xây khi nào và cảnh sát phòng cháy chữa cháy đã phê duyệt những gì."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Bắt đầu từ tầng trệt",
+              "text": "Lối thoát phải dẫn thẳng ra ngoài và không có vật cản. Chỗ để xe máy phải được ngăn với cầu thang bằng tường chống cháy."
+            },
+            {
+              "title": "Tìm các thiết bị an toàn",
+              "text": "Kiểm tra xem có đầu báo khói gần chỗ để xe và bình chữa cháy trong tầm với hay không. Đây là một số yêu cầu đối với nhà cho thuê cũ mà [VTC News](https://vtcnews.vn/chay-nha-tro-o-tp-hcm-lam-2-nguoi-chet-lo-nhieu-lo-hong-an-toan-pccc-ar1013375.html) đưa tin vào tháng 4 năm 2026."
+            },
+            {
+              "title": "Tìm lối thoát thứ hai",
+              "text": "Mở thử cửa sổ hoặc cửa ban công. Nếu có song sắt cố định, hãy hỏi bạn sẽ thoát ra bằng cách nào khi cầu thang đầy khói."
+            },
+            {
+              "title": "Hỏi về thiết bị báo cháy tự động truyền tin",
+              "text": "Thời hạn chung cả nước là ngày 1 tháng 1 năm 2027, còn mục tiêu riêng của thành phố là ngày 15 tháng 10 năm 2026, cũng theo bài của VTC News. Hãy hỏi tòa nhà này có thuộc diện phải lắp không và đã lắp chưa."
+            },
+            {
+              "title": "Đối chiếu chủ sở hữu với hợp đồng thuê",
+              "text": "So sánh tên trên giấy chứng nhận quyền sở hữu với người ký hợp đồng. Nếu họ cho thuê lại, hãy yêu cầu văn bản đồng ý của chủ sở hữu."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng trả tiền giữ chỗ khi chưa xem phòng",
+          "text": "Hãy đến xem trước, rồi chỉ trả tiền khi có giấy tờ đã ký ghi rõ phòng nào, số tiền bao nhiêu và khi nào được hoàn lại. Xem [cách hoạt động của tin giả và chiêu lừa tiền cọc](/huong-dan/lua-dao-thue-nha-dat-coc-cach-phong-tranh)."
+        },
+        {
+          "type": "p",
+          "text": "Trước khi ký, hãy thống nhất ai sẽ làm thủ tục đăng ký tạm trú cho bạn với công an phường. [Hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) giải thích bước này."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-one",
+      "title": "Tìm căn hộ mini ở Tân Bình ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy dùng nhiều trang, vì cùng một khu vực nhưng mỗi trang cho thấy một bức tranh khác nhau. Dưới đây là ba trang chúng tôi mở và đọc được ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Các trang cho thuê ở Tân Bình, xem ngày 26 tháng 12 năm 2026. Dòng eno.vn là trang của chúng tôi.",
+          "headers": [
+            "Trang",
+            "Giá hiển thị",
+            "Phù hợp nhất để",
+            "Điều cần biết"
+          ],
+          "rows": [
+            [
+              "[Homedy](https://homedy.com/cho-thue-can-ho-mini-quan-tan-binh-tp-ho-chi-minh)",
+              "Căn hộ mini từ {{vnd:2900000}} mỗi tháng",
+              "Tìm trên trang chỉ dành cho căn hộ mini, có bộ lọc theo phường và đường",
+              "Phần lớn tin rao không hiện ngày đăng"
+            ],
+            [
+              "[Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh)",
+              "Studio và một phòng ngủ giá {{vnd:5000000-9000000}}",
+              "Tìm chung cư tiêu chuẩn, liệt kê theo tên tòa nhà",
+              "Trang này xếp lẫn căn dịch vụ nhỏ với căn hộ tiêu chuẩn"
+            ],
+            [
+              "[eno.vn](/c/rentals) (trang của chúng tôi)",
+              "Giá trung vị căn studio {{vnd:5000000}} ngày 26 tháng 12 năm 2026",
+              "So sánh giá thuê với mức trung vị của khu vực và nhắn tin qua khung chat",
+              "Giá là giá chào thuê và một số tin mở ra ở trang gốc"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhatot.com và Batdongsan.com.vn cũng có trang căn hộ mini Tân Bình. Chúng tôi không mở được hai trang này trong lần kiểm tra, nên không đưa ra số liệu. Hãy chọn Homedy nếu bạn muốn tìm trên một con đường cụ thể, hoặc Muaban.net nếu bạn đã biết mình muốn chung cư nào."
+        },
+        {
+          "type": "p",
+          "text": "Trong mục [nhà cho thuê trên eno.vn](/c/rentals), hãy chọn Tân Bình rồi chọn khoảng giá. Ngay trong tin nhắn đầu tiên, hãy hỏi tổng tiền mỗi tháng theo số người và số xe của bạn, và phòng còn trống hay không."
+        },
+        {
+          "type": "p",
+          "text": "[JHouse](/jhouse), đối tác chính thức của eno.vn, đăng căn hộ và nhà cho thuê tại TP. Hồ Chí Minh. Những căn chúng tôi thấy đầu tiên trên gian hàng này nằm ở Quận 1 và Quận 2, nên hãy nói rõ bạn muốn tìm ở Tân Bình."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những nội dung hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Mua căn hộ mini.** Giấy tờ sở hữu cho từng căn là một vấn đề pháp lý riêng. Hãy hỏi luật sư bất động sản trước khi trả bất kỳ khoản nào.",
+            "**Một tòa nhà cụ thể đã đạt kiểm tra phòng cháy chữa cháy hay chưa.** Chúng tôi không tìm thấy danh sách công khai nào để tra cứu. Hãy hỏi chủ nhà về giấy tờ, sau đó hỏi chính quyền phường.",
+            "**Thuê từ một đến ba tháng.** Điều khoản và giá sẽ khác: xem [thuê căn hộ ngắn hạn ở TP. Hồ Chí Minh](/huong-dan/thue-can-ho-ngan-han-sai-gon-1-3-thang)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Chủ nhà ở Tân Bình thu tiền điện quá mức thì phản ánh ở đâu?",
+      "a": "Hãy phản ánh với Ủy ban nhân dân phường nơi bạn ở hoặc với EVNHCMC, công ty điện lực của thành phố, theo Bao Phap Luat vào tháng 5 năm 2026. Chủ tịch phường có thể ra quyết định phạt và chủ nhà phải hoàn lại phần thu thừa cho người thuê. Hãy giữ hợp đồng thuê, các phiếu tính tiền hằng tháng của chủ nhà và ảnh chụp chỉ số công tơ của bạn."
+    },
+    {
+      "q": "Căn hộ mini ở Tân Bình có sẵn nội thất không?",
+      "a": "Nhiều căn có, nhưng cụm từ này được hiểu rất khác nhau. Trên Homedy ngày 26 tháng 12 năm 2026, một số căn ở Tân Bình được rao là đầy đủ nội thất, số khác chỉ có nội thất cơ bản. Hãy yêu cầu danh sách những món để lại trong phòng, gồm cả giường, tủ lạnh và máy giặt, rồi đính kèm vào hợp đồng thuê."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Household electricity tariff under Decision 2892/QĐ-BCT",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Circular 60/2025/TT-BCT: electricity prices for tenants",
+      "publisher": "Song Ray Commune Portal, Dong Nai Province",
+      "url": "https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html"
+    },
+    {
+      "title": "How tenants' household electricity is calculated from 2 December 2025",
+      "publisher": "Vietnam Lawyers Journal",
+      "url": "https://lsvn.vn/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-a166812.html"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on commune-level units in Ho Chi Minh City",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "HCMC Rent Index, snapshot of 26 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    },
+    {
+      "title": "Fines for landlords who overcharge tenants for electricity from 25 May 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
+    },
+    {
+      "title": "Ho Chi Minh City tightens control of electricity prices in rented rooms",
+      "publisher": "Tuoi Tre",
+      "url": "https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/"
+    },
+    {
+      "title": "Ways to get the correct electricity price for rented rooms in Ho Chi Minh City",
+      "publisher": "Bao Phap Luat",
+      "url": "https://baophapluat.vn/tp-hcm-nhieu-kenh-lien-he-de-duoc-cap-dien-nha-tro-dung-gia.html"
+    },
+    {
+      "title": "New rules on selling and renting out mini apartments under the Housing Law 2023",
+      "publisher": "Vietnam Lawyers Journal",
+      "url": "https://lsvn.vn/quy-dinh-moi-ve-ban-cho-thue-mua-cho-thue-chung-cu-mini-theo-luat-nha-o-2023-1724857370-a146653.html"
+    },
+    {
+      "title": "Minimum road width for building mini apartment blocks in Ho Chi Minh City",
+      "publisher": "CafeLand",
+      "url": "https://cafeland.vn/tin-tuc/muon-xay-dung-chung-cu-mini-o-tphcm-duong-giao-thong-phai-rong-toi-thieu-bao-nhieu-131277.html"
+    },
+    {
+      "title": "Fatal rooming-house fire in Ho Chi Minh City exposes fire-safety gaps",
+      "publisher": "VTC News",
+      "url": "https://vtcnews.vn/chay-nha-tro-o-tp-hcm-lam-2-nguoi-chet-lo-nhieu-lo-hong-an-toan-pccc-ar1013375.html"
+    },
+    {
+      "title": "Mini apartments for rent in Tan Binh",
+      "publisher": "Homedy",
+      "url": "https://homedy.com/cho-thue-can-ho-mini-quan-tan-binh-tp-ho-chi-minh"
+    },
+    {
+      "title": "Apartments for rent in Tan Binh, December 2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "03988c79a0f807bb90845b1a8a0e5f3ffe8317fe2988b440a3f8259271de5f19",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình cắt lớp một căn hộ mini có giường, bếp nhỏ và phòng tắm, phía dưới là biểu tượng tiền thuê, điện và nước.",
+      "caption": "Căn hộ mini ở Tân Bình: không gian sống, giá thuê và các khoản phụ thu."
+    },
+    "figures": [
+      {
+        "id": "a11bdeadd43b72cdd04b4b208fae4a32449c871f75b62261e974fa31315248d1",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-you-pay-each-month",
+        "alt": "Các đồng xu dưới biểu tượng ngôi nhà, tia sét, giọt nước và bánh răng cùng chảy vào một chiếc bát, minh họa tổng tiền mỗi tháng.",
+        "caption": "Chi phí mỗi tháng gồm tiền thuê, điện, nước và phí dịch vụ."
+      }
+    ]
+  }
+}

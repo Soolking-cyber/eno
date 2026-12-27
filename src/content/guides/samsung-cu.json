@@ -1,0 +1,653 @@
+{
+  "slug": "samsung-cu",
+  "title": "Giá Samsung cũ tại Việt Nam theo từng mẫu (tháng 12/2026)",
+  "description": "Giá Samsung cũ tại Việt Nam ngày 26/12/2026: S22 đến S26 Ultra, S Plus, dòng A, Z Fold và Z Flip, kèm cách kiểm tra khóa máy, Knox và bảo hành.",
+  "h1": "Giá Samsung Galaxy cũ tại Việt Nam theo từng mẫu và những điều cần kiểm tra trước khi trả tiền",
+  "eyebrow": "Giá điện thoại cũ",
+  "intro": "Một chiếc Samsung Galaxy cũ còn tốt tại Việt Nam rẻ hơn khoảng 17 đến 23% so với máy mới cùng mẫu ở CellphoneS, theo giá xem ngày 26/12/2026 của ba mẫu cao cấp gần đây. Các mẫu đời cũ rẻ hơn nhiều, nhưng phần lớn đã hết 12 tháng bảo hành của Samsung. Các bảng dưới đây ghi giá rao của dòng S, A, Z Fold và Z Flip, tiếp theo là những mục cần kiểm tra: IMEI, khóa tài khoản, Knox, màn hình, pin và gọi qua 4G.",
+  "keyPoints": [
+    "Trên eno.vn ngày 26/12/2026, máy cũ bản 256GB được rao {{vnd:24490000-26990000}} với Galaxy S26 Ultra và {{vnd:17490000-20090000}} với S25 Ultra.",
+    "Hình thức máy ảnh hưởng đến giá: [CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s24-series.html) giảm {{vnd:1000000}} cho mỗi bậc tình trạng thấp hơn của S24 Ultra 256GB, tính đến tháng 12/2026.",
+    "Bảo hành điện thoại của Samsung Vietnam kéo dài [12 tháng kể từ lần kích hoạt đầu tiên](https://www.samsung.com/vn/support/warranty/). Mua lại máy cũ không làm thời hạn này tính lại từ đầu.",
+    "Bit bảo hành Knox đã bị kích hoạt thì [không thể khôi phục](https://docs.samsungknox.com/admin/knox-admin-portal/kbas/kba-360039680233/) nếu không thay bo mạch chính.",
+    "Các nhà mạng Việt Nam đã tắt sóng 2G vào ngày 15/9/2026, [theo Thanh Niên](https://thanhnien.vn/viet-nam-chinh-thuc-tat-song-2g-tu-hom-nay-185260915103823883.htm). Hãy gọi thử thật bằng SIM của bạn trước khi mua một chiếc Galaxy đời cũ."
+  ],
+  "sections": [
+    {
+      "id": "used-samsung-galaxy-s-prices",
+      "title": "Samsung Galaxy S cũ giá bao nhiêu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Galaxy S Ultra cũ (samsung cũ) còn tốt có giá từ {{vnd:11990000}} cho S22 Ultra 256GB đến {{vnd:24490000}} cho S26 Ultra 256GB tại CellphoneS, xem ngày 26/12/2026. Bản tiêu chuẩn và bản Plus cùng năm rẻ hơn nhiều."
+        },
+        {
+          "type": "p",
+          "text": "Bảng dưới đặt giá rao trên eno.vn, một trang rao vặt, cạnh giá của một chuỗi cửa hàng lớn. Chỗ nào eno.vn chỉ có một mức giá thì giá đó lấy từ một tin rao duy nhất, nên hãy xem là ví dụ chứ không phải giá thị trường."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao Galaxy S cũ, xem ngày 26/12/2026. Giá CellphoneS là máy loại \"tốt\" trừ khi ghi khác, từ trang [Galaxy S](https://cellphones.com.vn/hang-cu/samsung/galaxy-s.html), [S22](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s22-series.html), [S23](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s23-series.html) và [S24](https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s24-series.html).",
+          "headers": [
+            "Mẫu máy",
+            "Bộ nhớ",
+            "Máy cũ trên eno.vn",
+            "CellphoneS, tình trạng tốt"
+          ],
+          "rows": [
+            [
+              "Galaxy S26 Ultra",
+              "256GB",
+              "{{vnd:24490000-26990000}}",
+              "{{vnd:24490000}}"
+            ],
+            [
+              "Galaxy S26 Ultra",
+              "512GB",
+              "{{vnd:26790000-29990000}}",
+              "{{vnd:27790000}}"
+            ],
+            [
+              "Galaxy S25 Ultra",
+              "256GB",
+              "{{vnd:17490000-20090000}}",
+              "{{vnd:19890000}}"
+            ],
+            [
+              "Galaxy S24 Ultra",
+              "256GB",
+              "{{vnd:15190000}} (trầy xước, cấn móp)",
+              "{{vnd:17590000}}"
+            ],
+            [
+              "Galaxy S24 Ultra",
+              "512GB",
+              "{{vnd:18890000}}",
+              "{{vnd:19090000}}"
+            ],
+            [
+              "Galaxy S23 Ultra",
+              "256GB",
+              "Chưa kiểm tra",
+              "{{vnd:13490000}} (trầy xước)"
+            ],
+            [
+              "Galaxy S23 Ultra",
+              "512GB",
+              "Không tìm thấy",
+              "{{vnd:15990000}}"
+            ],
+            [
+              "Galaxy S22 Ultra",
+              "256GB",
+              "{{vnd:8090000}} (trầy xước, cấn móp)",
+              "{{vnd:11990000}}"
+            ],
+            [
+              "Galaxy S25 Plus",
+              "256GB",
+              "{{vnd:16840000}}",
+              "{{vnd:15690000}}"
+            ],
+            [
+              "Galaxy S24 Plus",
+              "256GB",
+              "Chưa kiểm tra",
+              "{{vnd:12990000}}"
+            ],
+            [
+              "Galaxy S23 Plus",
+              "256GB",
+              "Chưa kiểm tra",
+              "{{vnd:11490000}}"
+            ],
+            [
+              "Galaxy S24",
+              "256GB",
+              "Chưa kiểm tra",
+              "{{vnd:10990000}}"
+            ],
+            [
+              "Galaxy S23",
+              "128GB",
+              "Chưa kiểm tra",
+              "{{vnd:9490000}}"
+            ],
+            [
+              "Galaxy S22",
+              "128GB",
+              "Chưa kiểm tra",
+              "{{vnd:6990000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao cùng một mẫu mà tin này rẻ hơn tin kia?"
+        },
+        {
+          "type": "p",
+          "text": "Phần lớn là do tình trạng máy. Ngày 26/12/2026, CellphoneS bán S24 Ultra 256GB loại tốt giá {{vnd:17590000}}, máy trầy xước {{vnd:16590000}} và máy cấn móp {{vnd:15590000}}. Mức giá S25 Ultra thấp nhất trên eno.vn cũng là của một máy trầy xước, cấn móp."
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng đã lâu hay mới cũng quan trọng. Một số tin của cửa hàng trên eno.vn đã đăng từ một đến bốn tháng khi chúng tôi xem, nên hãy mở trang riêng của cửa hàng và hỏi lại giá hôm nay trước khi đến."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giá thấp hơn hẳn mặt bằng thì phải có lý do",
+          "text": "Một chiếc S22 Ultra 512GB được rao trên eno.vn giá {{vnd:4000000}}, chưa bằng một nửa mức {{vnd:8990000}} của một máy trầy xước, cấn móp. Chênh lệch như vậy có thể do máy lỗi, máy bị khóa hoặc giá câu khách. Hãy xem máy trực tiếp và làm đủ các bước kiểm tra bên dưới trước khi trả tiền."
+        }
+      ]
+    },
+    {
+      "id": "used-samsung-galaxy-a-prices",
+      "title": "Samsung Galaxy A cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn máy Galaxy A cũ chúng tôi xem có giá từ {{vnd:2000000}} đến {{vnd:11000000}} vào ngày 26/12/2026. Cao nhất là A57 5G, mẫu cận cao cấp mới nhất."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao Galaxy A cũ, xem ngày 26/12/2026. Giá chuỗi lấy từ [CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-a.html), máy tốt trừ khi ghi khác.",
+          "headers": [
+            "Mẫu máy",
+            "Bộ nhớ",
+            "Máy cũ trên eno.vn",
+            "CellphoneS"
+          ],
+          "rows": [
+            [
+              "Galaxy A57 5G",
+              "128GB",
+              "{{vnd:9290000-11090000}}",
+              "{{vnd:8290000}}"
+            ],
+            [
+              "Galaxy A56 5G",
+              "128GB",
+              "Không tìm thấy",
+              "{{vnd:6990000}}"
+            ],
+            [
+              "Galaxy A36 5G",
+              "128GB",
+              "Chưa kiểm tra",
+              "{{vnd:5490000}}"
+            ],
+            [
+              "Galaxy A35 5G",
+              "128GB",
+              "Chưa kiểm tra",
+              "{{vnd:4990000}}"
+            ],
+            [
+              "Galaxy A27 5G",
+              "128GB",
+              "{{vnd:6750000}}",
+              "Không có tin"
+            ],
+            [
+              "Galaxy A17 5G",
+              "128GB",
+              "{{vnd:5140000-5490000}}",
+              "Không có tin"
+            ],
+            [
+              "Galaxy A08",
+              "64GB",
+              "{{vnd:3880000}}",
+              "{{vnd:3890000}} (đã kích hoạt)"
+            ],
+            [
+              "Galaxy A06",
+              "64GB",
+              "Chưa kiểm tra",
+              "{{vnd:2090000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với máy dòng A giá rẻ, khoản tiết kiệm có thể quá nhỏ so với rủi ro. Trên eno.vn, một chiếc A57 5G mới được rao {{vnd:11490000}}, chỉ cao hơn {{vnd:400000}} so với chiếc cũ đắt nhất. Hãy so với giá máy mới trước, rồi xem bài hướng dẫn về [điện thoại giá rẻ tại Việt Nam](/guides/cheap-phones-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "used-samsung-z-fold-and-z-flip-prices",
+      "title": "Samsung Z Fold hoặc Z Flip cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tại CellphoneS ngày 26/12/2026, Z Fold6 256GB cũ còn tốt có giá {{vnd:18990000}} và Z Fold7 là {{vnd:23800000}}. Z Flip7 có giá {{vnd:14490000}}."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao máy gập cũ, xem ngày 26/12/2026. Giá chuỗi: [CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-z.html), máy tốt. Vài mẫu cũ ghi sắp có hàng lại, nên gọi trước khi đến.",
+          "headers": [
+            "Mẫu máy",
+            "Bộ nhớ",
+            "Máy cũ trên eno.vn",
+            "CellphoneS, tình trạng tốt"
+          ],
+          "rows": [
+            [
+              "Galaxy Z Fold8",
+              "256GB",
+              "Không tìm thấy máy cũ",
+              "{{vnd:32490000}}"
+            ],
+            [
+              "[Galaxy Z Fold7](/huong-dan/samsung-z-fold-7-cu)",
+              "256GB",
+              "{{vnd:21800000-34990000}}",
+              "{{vnd:23800000}}"
+            ],
+            [
+              "Galaxy Z Fold6",
+              "256GB",
+              "{{vnd:20490000-22990000}}",
+              "{{vnd:18990000}}"
+            ],
+            [
+              "Galaxy Z Fold5",
+              "256GB",
+              "Chưa kiểm tra",
+              "{{vnd:13990000}}"
+            ],
+            [
+              "Galaxy Z Fold4",
+              "256GB",
+              "Chưa kiểm tra",
+              "{{vnd:9990000}}"
+            ],
+            [
+              "Galaxy Z Flip7",
+              "256GB",
+              "{{vnd:13490000-21190000}}",
+              "{{vnd:14490000}}"
+            ],
+            [
+              "Galaxy Z Flip5",
+              "256GB",
+              "Chưa kiểm tra",
+              "{{vnd:7990000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Khoảng giá Z Fold7 trên eno.vn rộng vì mức thấp nhất là của một máy trầy xước, cấn móp. Các tin giá cao nhất chỉ ghi \"cũ\", nên hãy hỏi người bán tình trạng chính xác và ngày hết bảo hành."
+        },
+        {
+          "type": "p",
+          "text": "Điểm đáng ngại là màn hình trong. [Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh/thay-man-hinh-dien-thoai-samsung), một chuỗi sửa chữa, báo giá màn hình trong của Z Fold6 là {{vnd:15000000}} khi xem ngày 26/12/2026. Mức đó bằng khoảng bốn phần năm giá chiếc máy cũ."
+        },
+        {
+          "type": "p",
+          "text": "Hãy mở và gập máy vài lần, rồi nhìn dọc theo nếp gấp trên nền trắng và nền đen. Hỏi bằng văn bản xem bảo hành của cửa hàng có bao gồm màn hình trong không. [Hướng dẫn mua Z Fold7 cũ](/huong-dan/samsung-z-fold-7-cu) của chúng tôi nói kỹ hơn về mẫu này."
+        }
+      ]
+    },
+    {
+      "id": "used-or-new-samsung",
+      "title": "Nên mua Samsung cũ hay máy mới?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy mua máy cũ khi khoản tiết kiệm đủ bù cho một lần sửa chữa có thể xảy ra. Với các mẫu cao cấp gần đây tại CellphoneS, mức tiết kiệm là 17 đến 23% vào ngày 26/12/2026."
+        },
+        {
+          "type": "table",
+          "caption": "Giá máy mới và cũ bản 256GB tại CellphoneS, xem ngày 26/12/2026: [máy mới](https://cellphones.com.vn/mobile/samsung.html), [dòng S cũ](https://cellphones.com.vn/hang-cu/samsung/galaxy-s.html) và [dòng Z cũ](https://cellphones.com.vn/hang-cu/samsung/galaxy-z.html).",
+          "headers": [
+            "Mẫu máy",
+            "Máy mới",
+            "Máy cũ, tình trạng tốt",
+            "Tiết kiệm"
+          ],
+          "rows": [
+            [
+              "Galaxy S26 Ultra",
+              "{{vnd:31990000}}",
+              "{{vnd:24490000}}",
+              "{{vnd:7500000}} (23%)"
+            ],
+            [
+              "Galaxy S25 Ultra",
+              "{{vnd:25490000}}",
+              "{{vnd:19890000}}",
+              "{{vnd:5600000}} (22%)"
+            ],
+            [
+              "Galaxy Z Fold8",
+              "{{vnd:38990000}}",
+              "{{vnd:32490000}}",
+              "{{vnd:6500000}} (17%)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy tính khoản tiết kiệm theo giá máy mới đang bán hôm nay. Giá ra mắt bị gạch ngang cạnh máy cũ khiến mức giảm trông lớn hơn thực tế."
+        },
+        {
+          "type": "h3",
+          "text": "Những mẫu đời cũ nào vẫn được cập nhật bảo mật?"
+        },
+        {
+          "type": "p",
+          "text": "[Danh sách cập nhật bảo mật của Samsung](https://security.samsungmobile.com/workScope.smsb), xem ngày 26/12/2026, xếp các máy sau vào hai nhóm theo tần suất:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Hằng tháng:** các dòng S23, S24, S25 và S26, Z Fold5 và Z Flip5 trở về sau, cùng A54 đến A57 5G thuộc nhóm máy cho doanh nghiệp.",
+            "**Hằng quý:** dòng S22, Z Fold4, Z Flip4 và nhiều mẫu A, gồm A17, A26, A35 và A36."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu định dùng máy nhiều năm, S23 hoặc S24 là lựa chọn an toàn hơn S22. Trong bảng ở trên, S23 128GB đắt hơn S22 128GB {{vnd:2500000}}. Nếu bạn quyết định mua máy mới, hãy xem [nơi mua điện thoại tại Việt Nam](/huong-dan/mua-dien-thoai-o-dau-uy-tin)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy-a-used-samsung",
+      "title": "Mua điện thoại Samsung cũ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chuỗi cửa hàng lớn hợp với người muốn có bảo hành ghi rõ và chỗ để đổi trả. Chợ trực tuyến hợp với người tự kiểm tra máy được."
+        },
+        {
+          "type": "table",
+          "caption": "Bốn nơi mua, lấy Galaxy S25 Ultra cũ làm ví dụ. Xem ngày 26/12/2026.",
+          "headers": [
+            "Nơi bán",
+            "S25 Ultra cũ",
+            "Phù hợp nhất khi cần",
+            "Điều cần lưu ý"
+          ],
+          "rows": [
+            [
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/samsung.html)",
+              "{{vnd:17290000-19890000}}",
+              "Phân loại tình trạng rõ ràng và bảo hành 6 tháng",
+              "Đổi máy trong 30 ngày đầu chỉ áp dụng cho lỗi phần cứng do nhà sản xuất"
+            ],
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-samsung)",
+              "Từ {{vnd:19060000}}",
+              "Trả máy trong tháng đầu tiên",
+              "Phí trả máy 10%; thời hạn bảo hành còn lại khác nhau tùy máy"
+            ],
+            [
+              "[Clickbuy](https://clickbuy.com.vn/samsung-cu)",
+              "{{vnd:19490000}}",
+              "Nhiều mẫu S và A để chọn",
+              "Bảo hành 9 tháng là gói nâng cấp, có thể tính thêm tiền, nên hỏi giá trước; khuyến mãi là tặng củ sạc Samsung 25W khi mua gói đó"
+            ],
+            [
+              "[eno.vn](/c/electronics) (trang của chúng tôi)",
+              "{{vnd:17490000-20090000}}",
+              "So sánh tin của cửa hàng và cá nhân, nhắn tin cho người bán",
+              "Người bán tự đặt giá và eno.vn không kiểm tra giá; bảo hành tùy người bán"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn có quầy để quay lại khi máy hỏng, hãy chọn chuỗi cửa hàng. Nếu mua của cá nhân, trước hết hãy [kiểm tra người bán](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien). Bài [nơi mua đồ điện tử cũ](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin) có phần so sánh rộng hơn."
+        }
+      ]
+    },
+    {
+      "id": "samsung-vietnam-warranty-imei",
+      "title": "Kiểm tra IMEI và bảo hành với Samsung Vietnam thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nhập IMEI trên [trang bảo hành của Samsung Vietnam](https://www.samsung.com/vn/support/mobile-devices/warranty-check/). Trang sẽ hiện ngày kích hoạt và ngày hết hạn."
+        },
+        {
+          "type": "p",
+          "text": "Bấm *#06# để hiện IMEI. Số này phải khớp với hộp, hóa đơn và tin rao."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thời hạn:** [Samsung Vietnam](https://www.samsung.com/vn/support/warranty/) bảo hành điện thoại và pin gốc đi kèm trong 12 tháng kể từ lần kích hoạt đầu tiên.",
+            "**Hàng từ nước ngoài:** với máy sản xuất từ 2023 trở đi, Samsung chỉ bảo hành tại quốc gia bán ra đầu tiên. Hãy hỏi máy là hàng chính hãng Việt Nam hay hàng xách tay.",
+            "**Không bảo hành:** máy bị rơi, vào chất lỏng hoặc đã sửa ở cửa hàng không được ủy quyền.",
+            "**Chứng từ:** Samsung có thể yêu cầu chứng từ mua hàng hợp lệ, nên hãy xin hóa đơn gốc."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-to-check-on-a-used-samsung",
+      "title": "Cần kiểm tra gì trước khi mua Samsung cũ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra khóa máy trước, vì máy bị khóa thì đẹp đến mấy cũng vô dụng với bạn. Sau đó kiểm tra Knox, màn hình, pin và cuộc gọi, tất cả đều trước khi giao tiền."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Gỡ tài khoản Google và Samsung",
+              "text": "Xem tận mắt người bán gỡ cả hai tài khoản trong Cài đặt, rồi khôi phục cài đặt gốc. Samsung cho biết [tính năng bảo vệ khi khôi phục cài đặt gốc](https://www.samsung.com/nz/support/mobile-devices/what-is-google-frp/) của Google tự bật khi máy có tài khoản Google và tắt nếu tài khoản được gỡ trước khi khôi phục."
+            },
+            {
+              "title": "Tự thiết lập máy",
+              "text": "Kết nối Wi-Fi và thiết lập cho đến khi vào màn hình chính. Nếu máy đòi tài khoản Google hoặc Samsung của chủ cũ, đừng trả tiền."
+            },
+            {
+              "title": "Kiểm tra Knox",
+              "text": "Knox là hệ thống bảo mật tích hợp của Samsung. Hãy mở Secure Folder và hỏi xem máy đã từng chạy phần mềm không chính thức chưa. Samsung cho biết [bit bảo hành đã bị kích hoạt](https://docs.samsungknox.com/admin/knox-admin-portal/kbas/kba-360039680233/) sẽ chặn các dịch vụ Knox và không thể khôi phục."
+            },
+            {
+              "title": "Tìm vết ám màn hình",
+              "text": "Mở lần lượt ảnh nền trắng, xám và đỏ trơn ở độ sáng tối đa. Tìm bóng mờ của bàn phím, thanh trạng thái và các nút điều hướng, cùng các vết sọc hoặc mảng ám màu."
+            },
+            {
+              "title": "Chạy kiểm tra pin",
+              "text": "Trong Samsung Members, mở Hỗ trợ, chạy Chẩn đoán điện thoại và chạm vào Trạng thái pin. [Kết quả của Samsung](https://www.samsung.com/vn/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/) là Bình thường, Yếu hoặc Kém. Nếu không phải Bình thường, hãy tính thêm tiền thay pin."
+            },
+            {
+              "title": "Thử máy bằng SIM của bạn",
+              "text": "Gọi một cuộc, dùng dữ liệu di động, rồi thử camera, loa, cảm biến vân tay, cổng sạc và S Pen nếu có."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Màn hình AMOLED bị ám có đáng để đòi giảm giá không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, vì cách khắc phục lâu dài là thay màn hình mới. [Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh/thay-man-hinh-dien-thoai-samsung) báo giá màn hình S23 Ultra {{vnd:4600000-6900000}} tùy loại, xem ngày 26/12/2026. Đây là linh kiện hiệu GENA của cửa hàng, nên hãy hỏi Samsung giá của hãng."
+        },
+        {
+          "type": "p",
+          "text": "[Samsung tại Hàn Quốc](https://www.samsung.com/sec/amoled) cho biết hiện tượng ám màn hình dễ xảy ra hơn khi một hình ảnh đứng yên lâu trên màn hình, và có hỗ trợ trong một năm sau khi mua. Đó là chính sách ở Hàn Quốc, nên đừng mặc định rằng nó áp dụng tại Việt Nam."
+        },
+        {
+          "type": "p",
+          "text": "Nếu phát hiện lỗi sau khi mua, [HAGA Smartech](/hagasmartech), đối tác chính thức của eno.vn, nhận sửa iPhone, điện thoại Samsung và MacBook. Hãy hỏi báo giá trước khi đồng ý sửa."
+        }
+      ]
+    },
+    {
+      "id": "old-samsung-2g-shutdown",
+      "title": "Điện thoại Samsung đời cũ còn dùng được sau khi tắt sóng 2G không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Máy Samsung chỉ có 2G không còn dùng được trên các mạng ở đất liền Việt Nam, còn máy 4G đời đầu có thể vào mạng nhưng không gọi được. Các nhà mạng đã tắt sóng 2G trên toàn quốc vào ngày 15/9/2026, trừ quần đảo Trường Sa, Hoàng Sa và các nhà giàn DK, [theo Thanh Niên](https://thanhnien.vn/viet-nam-chinh-thuc-tat-song-2g-tu-hom-nay-185260915103823883.htm)."
+        },
+        {
+          "type": "p",
+          "text": "Điều quan trọng là VoLTE, công nghệ gọi thoại qua 4G. Cũng theo bài báo này, Viettel nay chỉ còn 4G và 5G nên cuộc gọi phụ thuộc vào VoLTE. VinaPhone và MobiFone vẫn duy trì 3G, có thể dùng cho cuộc gọi thông thường."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Phép thử cho câu trả lời chắc chắn",
+          "text": "Lắp SIM của bạn vào máy, gọi đến một số khác rồi nhờ số đó gọi lại. Hãy thử với đúng nhà mạng bạn sẽ dùng. Một máy xách tay đời cũ gọi được trên VinaPhone vẫn có thể không gọi được trên Viettel."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những điều bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá chốt cuối cùng.** Mọi con số ở đây đều là giá rao, còn số tiền người mua thực trả không được công bố.",
+            "**Giá sửa chữa của chính Samsung.** Chúng tôi không tìm thấy bảng giá màn hình hay pin hiện hành của Samsung Vietnam. Hãy chuẩn bị sẵn IMEI và hỏi trung tâm bảo hành Samsung.",
+            "**Khả năng hỗ trợ VoLTE của từng mẫu cũ.** Điều này có thể khác nhau tùy phiên bản và nhà mạng, nên hãy thử máy hoặc hỏi nhà mạng của bạn.",
+            "**iPhone cũ.** Xem [giá iPhone cũ theo từng mẫu](/huong-dan/iphone-cu)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Điện thoại Samsung \"đã kích hoạt\" ở Việt Nam nghĩa là gì?",
+      "a": "Samsung đã kích hoạt là máy đã được bật lên và ghi nhận trên hệ thống, nên 12 tháng bảo hành của Samsung đã bắt đầu tính. CellphoneS mô tả các máy này gần như không tì vết và vẫn còn bảo hành. Hãy tra ngày hết hạn bằng IMEI trên trang bảo hành của Samsung Vietnam, vì thời gian còn lại khác nhau ở từng máy."
+    },
+    {
+      "q": "Liên hệ Samsung Vietnam về một chiếc máy cũ bằng cách nào?",
+      "a": "Samsung Vietnam công bố đường dây nóng 1800-588-889, hoạt động từ 9:00 đến 18:00, thứ Hai đến thứ Sáu, và kênh chat Zalo, theo thông tin xem ngày 26/12/2026. Hãy chuẩn bị sẵn IMEI. Hỏi máy được kích hoạt khi nào, bảo hành hết hạn khi nào và máy đó có được bảo hành, sửa chữa tại Việt Nam không."
+    },
+    {
+      "q": "Tiệm sửa chữa có gỡ được khóa tài khoản của chủ cũ không?",
+      "a": "Đừng mua máy dựa trên lời hứa đó. Cách chắc chắn là chủ cũ tự đăng nhập và gỡ tài khoản của họ. Nếu người bán không làm được việc này trước mặt bạn, bạn không thể biết họ có thật sự có quyền bán chiếc máy đó không."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Warranty policy",
+      "publisher": "Samsung Vietnam",
+      "url": "https://www.samsung.com/vn/support/warranty/"
+    },
+    {
+      "title": "Warranty check by IMEI or serial number",
+      "publisher": "Samsung Vietnam",
+      "url": "https://www.samsung.com/vn/support/mobile-devices/warranty-check/"
+    },
+    {
+      "title": "How to check the battery status on your Samsung Galaxy phone",
+      "publisher": "Samsung Vietnam",
+      "url": "https://www.samsung.com/vn/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/"
+    },
+    {
+      "title": "Samsung Mobile Security: scope of security updates",
+      "publisher": "Samsung Mobile Security",
+      "url": "https://security.samsungmobile.com/workScope.smsb"
+    },
+    {
+      "title": "My Knox cloud services solutions don't start",
+      "publisher": "Samsung Knox Documentation",
+      "url": "https://docs.samsungknox.com/admin/knox-admin-portal/kbas/kba-360039680233/"
+    },
+    {
+      "title": "What is Google FRP?",
+      "publisher": "Samsung New Zealand",
+      "url": "https://www.samsung.com/nz/support/mobile-devices/what-is-google-frp/"
+    },
+    {
+      "title": "AMOLED display guidance",
+      "publisher": "Samsung Korea",
+      "url": "https://www.samsung.com/sec/amoled"
+    },
+    {
+      "title": "Vietnam officially switches off 2G from today (15 September 2026)",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/viet-nam-chinh-thuc-tat-song-2g-tu-hom-nay-185260915103823883.htm"
+    },
+    {
+      "title": "Used Samsung phones",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S22 series",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s22-series.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S23 series",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s23-series.html"
+    },
+    {
+      "title": "Used Samsung Galaxy S24 series",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-s/s24-series.html"
+    },
+    {
+      "title": "Used Samsung Galaxy A",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-a.html"
+    },
+    {
+      "title": "Used Samsung Galaxy Z",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-z.html"
+    },
+    {
+      "title": "New Samsung phones",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/mobile/samsung.html"
+    },
+    {
+      "title": "Used Samsung phones",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/may-doi-tra/dtdd-samsung"
+    },
+    {
+      "title": "Used Samsung phones",
+      "publisher": "Clickbuy",
+      "url": "https://clickbuy.com.vn/samsung-cu"
+    },
+    {
+      "title": "Samsung phone screen replacement",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/thay-man-hinh/thay-man-hinh-dien-thoai-samsung"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "f6d41486484307e68fed82354f244f140dd33652cf37ae12cd66fb34db17e2dc",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa phẳng: điện thoại dạng thanh và điện thoại gập dưới mái che gian hàng, cạnh một chiếc cân và những đồng xu trơn.",
+      "caption": "So sánh giá điện thoại Samsung cũ giữa các dòng máy tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "68c7a1a21ef0b169be733a3390a01f79511ad2bc40eeb89fec062a15b3345acd",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check-on-a-used-samsung",
+        "alt": "Bàn tay cầm điện thoại dưới kính lúp, xung quanh là biểu tượng pin, ổ khóa mở, tấm khiên và cuộc gọi.",
+        "caption": "Kiểm tra màn hình, pin, khóa tài khoản, bảo mật và cuộc gọi trước khi mua."
+      }
+    ]
+  }
+}

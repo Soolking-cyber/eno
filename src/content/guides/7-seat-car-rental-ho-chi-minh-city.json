@@ -4,7 +4,7 @@
   "description": "7-seat car rental prices in Ho Chi Minh City, read 22 December 2026: self-drive or with a driver, deposits, licence, airport pickup and day trips.",
   "h1": "Renting a 7-seat car in Ho Chi Minh City: self-drive or with a driver",
   "eyebrow": "Car rental",
-  "intro": "A 7-seat car in Ho Chi Minh City is rented by the day: on eno.vn, listings that offer both choices allow 400 km a day self-drive, or add a driver for 10 hours, as of 22 December 2026. Self-drive needs a class B licence and a deposit. With a driver you need no licence and usually no deposit, though an operator may ask for one at Tết. Fuel, tolls, extra hours and the driver's room are priced differently by each operator. For an airport run alone, book a one-way transfer rather than a full day.",
+  "intro": "A 7-seat car in Ho Chi Minh City is rented by the day: on eno.vn, listings that offer both choices allow 400 km a day self-drive, or add a driver for 10 hours, as of 22 December 2026. Self-drive needs a class B licence and a deposit. With a driver you need no licence. Saigon Car asks for no deposit, except 20% for Tết trips on 1–11 February 2027. Fuel, tolls, extra hours and the driver's room are priced differently by each operator. For an airport run alone, book a one-way transfer rather than a full day.",
   "keyPoints": [
     "Self-drive 7-seat cars were listed at {{vnd:800000-2200000}} a day on [eno.vn](/car-rental-ho-chi-minh-city) on 22 December 2026, from a Suzuki XL7 to a Kia Carnival.",
     "Where those listings offer a driver, it adds {{vnd:500000}} for 10 hours. They do not say who pays for fuel and tolls, so ask before comparing with an all-in quote.",
@@ -184,6 +184,10 @@
           "text": "If you want one all-in figure for a trip with nights away, look for a quote that includes the driver's room, as Saigon Car's does. If you want to choose the exact model and year, individual car listings suit you better."
         },
         {
+          "type": "p",
+          "text": "Deposit terms are each operator's own. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) asks for no deposit, except 20% for Tết trips from 1 to 11 February 2027, as of 26 December 2026."
+        },
+        {
           "type": "h3",
           "text": "What do overtime and waiting cost?"
         },
@@ -287,7 +291,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Check which airport is on your ticket",
-          "text": "Long Thành airport was due to begin commercial flights on 24 December 2026, according to [SGGP](https://en.sggp.org.vn/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post130656.html). It is a different airport, in Đồng Nai, so a Tân Sơn Nhất transfer price will not apply."
+          "text": "Tân Sơn Nhất remains the airport to plan for now. The airport operator, ACV, has proposed starting commercial flights at Long Thành airport in October 2027 instead of 24 December 2026, and the Ministry of Construction called that suitable, according to [Dân Trí](https://dantri.com.vn/kinh-doanh/san-bay-long-thanh-lui-ngay-khai-thac-cham-mot-nhip-de-tranh-rui-ro-20261219100613306.htm), as of 19 December 2026. The report gave no final government decision. Long Thành is a different airport, in Đồng Nai, so a Tân Sơn Nhất transfer price will not apply."
         }
       ]
     },
@@ -467,7 +471,7 @@
     },
     {
       "q": "Does a 7-seat car with a driver cost more at Tết?",
-      "a": "Usually, and you should get a separate quote. Thuê Xe Khách says its listed prices do not apply on public holidays, at Tết or in peak season. Saigon Car, which normally takes no deposit from international travellers, asks for 20% on trips from 1 to 11 February 2027."
+      "a": "Usually, and you should get a separate quote. Thuê Xe Khách says its listed prices do not apply on public holidays, at Tết or in peak season. Saigon Car asks for no deposit, except 20% for Tết trips from 1 to 11 February 2027, as of 26 December 2026."
     },
     {
       "q": "Do I need to show a licence to hire a 7-seat car with a driver?",
@@ -536,9 +540,9 @@
       "url": "https://vnpayapp.vn/blog/san-bay-tan-son-nhat"
     },
     {
-      "title": "Long Thanh Airport set to begin commercial operations on December 24",
-      "publisher": "SGGP News",
-      "url": "https://en.sggp.org.vn/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post130656.html"
+      "title": "Sân bay Long Thành lùi ngày khai thác: Chậm một nhịp để tránh rủi ro?",
+      "publisher": "Dân Trí",
+      "url": "https://dantri.com.vn/kinh-doanh/san-bay-long-thanh-lui-ngay-khai-thac-cham-mot-nhip-de-tranh-rui-ro-20261219100613306.htm"
     },
     {
       "title": "Quy định tài xế lái xe liên tục 4 giờ phải nghỉ: những đối tượng nào buộc phải áp dụng",
@@ -557,7 +561,7 @@
     "moving-to-vietnam-with-family-as-a-teacher",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2026-12-26",
   "images": {
     "hero": {
       "id": "0632ccb50431dfeb2685b999a97337f07ecec4e46ad5a3657d340e1b88f6e666",

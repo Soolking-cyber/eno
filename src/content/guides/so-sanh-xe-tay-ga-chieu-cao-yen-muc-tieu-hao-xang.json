@@ -1,0 +1,553 @@
+{
+  "slug": "so-sanh-xe-tay-ga-chieu-cao-yen-muc-tieu-hao-xang",
+  "title": "Xe tay ga ở Việt Nam: động cơ, mức xăng, chiều cao yên",
+  "description": "11 mẫu xe tay ga và xe máy bán ở Việt Nam trong một bảng: động cơ, mức tiêu thụ hoặc quãng đường, chiều cao yên, trọng lượng, hạng bằng, kèm trang hãng từng mẫu.",
+  "h1": "Các mẫu xe tay ga thuê hoặc mua được ở Việt Nam: so sánh động cơ, mức tiêu thụ xăng và chiều cao yên",
+  "eyebrow": "Thông số xe tay ga",
+  "intro": "Theo Honda và Yamaha, các mẫu xe tay ga chạy xăng chính ở Việt Nam có động cơ 109,5 đến 156,9 cc, tiêu thụ 1,7 đến 2,2 lít mỗi 100 km và yên cao 760 đến 790 mm. Đây là số liệu của chính hãng, tra cứu vào tháng 12 năm 2026. Bảng dưới đây thêm hai mẫu xe số phổ biến và hai mẫu xe máy điện VinFast, kèm trọng lượng và hạng bằng lái. Xe trên 125 cc cần bằng hạng A. Các xe còn lại trong bảng cần bằng A1, kể cả hai mẫu xe điện.",
+  "keyPoints": [
+    "**Yên thấp nhất:** Honda Lead với 760 mm, tiếp theo là Vision với 761 mm. Bản Vision Sport cao hơn, ở mức 785 mm, theo [Honda Vietnam](https://www.honda.com.vn/xe-may/so-sanh?sp=%5B%22vision%22%5D&version=66&category=2), tra cứu vào tháng 12 năm 2026.",
+    "**Tiết kiệm xăng nhất:** Wave Alpha với 1,72 lít mỗi 100 km theo [Honda Vietnam](https://www.honda.com.vn/xe-may/san-pham/wave-alpha-110?category=1), và Grande với 1.73 theo [Yamaha Vietnam](https://yamaha-motor.com.vn/xe/grande-phien-ban-tieu-chuan-mau-moi-nhat-2025-bjjd/), cả hai tra cứu vào tháng 12 năm 2026.",
+    "**Ranh giới hạng bằng là 125 cc.** Air Blade có bản 125 (hạng A1) và bản 160 (hạng A), hai bản có chiều cao yên như nhau. Hãy kiểm tra dung tích động cơ, đừng chỉ nhìn tên xe.",
+    "**Xe máy điện cũng có thể cần bằng lái.** Evo Grand và Feliz II có động cơ dưới 4 kW nhưng chạy được tới 70 km/h, vượt giới hạn 50 km/h của xe gắn máy.",
+    "**Muốn đi được 262 km bằng xe điện phải có hai pin.** Evo Grand được công bố đi được 134 km với một pin, theo [VTC News](https://vtcnews.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-262km-lan-sac-ar956069.html), tính đến tháng 7 năm 2025."
+  ],
+  "sections": [
+    {
+      "id": "scooter-models-in-vietnam-compared",
+      "title": "Có thể thuê hoặc mua những mẫu xe tay ga nào ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "11 mẫu xe này bao quát phần lớn những gì người mới đi xe sẽ được giới thiệu, từ xe máy điện nặng 92 kg đến xe côn tay 155 cc. Số liệu là của chính hãng, tra cứu ngày 25 tháng 12 năm 2026. Tên mỗi mẫu xe dẫn đến trang được dùng cho dòng đó."
+        },
+        {
+          "type": "table",
+          "caption": "Số liệu Honda, Yamaha, VinFast, đọc 25 tháng 12 năm 2026; tầm chạy điện theo báo chí dẫn trong ô. Hạng bằng theo Luật 36/2024/QH15.",
+          "headers": [
+            "Mẫu xe và đời xe",
+            "Động cơ",
+            "Mức tiêu thụ xăng hoặc quãng đường",
+            "Chiều cao yên và trọng lượng",
+            "Bằng lái"
+          ],
+          "rows": [
+            [
+              "[Honda Wave Alpha 110](https://www.honda.com.vn/xe-may/san-pham/wave-alpha-110?category=1) (đời mới nhất trên trang: 2024)",
+              "109,2 cc, 4 số",
+              "1,72 lít/100 km",
+              "770 mm, 96 kg",
+              "A1"
+            ],
+            [
+              "[Honda Vision](https://www.honda.com.vn/xe-may/so-sanh?sp=%5B%22vision%22%5D&version=66&category=2) (2026)",
+              "109,5 cc, số tự động",
+              "1,82 lít/100 km",
+              "761 mm, 93–94 kg; bản Sport 785 mm, 97 kg",
+              "A1"
+            ],
+            [
+              "[Honda Lead ABS](https://www.honda.com.vn/xe-may/san-pham/lead-abs?category=2) (2026)",
+              "124,8 cc, số tự động",
+              "2,1 lít/100 km",
+              "760 mm, 114 kg",
+              "A1"
+            ],
+            [
+              "[Honda Air Blade 125 và 160](https://www.honda.com.vn/xe-may/so-sanh?sp=%5B%22air-blade-160125%22%5D&category=2) (2026)",
+              "124,8 cc hoặc 156,9 cc, số tự động",
+              "125: 2,12 lít/100 km; 160: 2.23",
+              "775 mm; 125: 110–111 kg; 160: 113 kg",
+              "125: A1; 160: **A**"
+            ],
+            [
+              "[Honda SH Mode 125](https://www.honda.com.vn/xe-may/so-sanh?sp=%5B%22sh-mode-125%22%5D&version=12&category=2) (đời mới nhất trên trang: 2027)",
+              "124,8 cc, số tự động",
+              "2,16 lít/100 km",
+              "765 mm, 115–116 kg",
+              "A1"
+            ],
+            [
+              "[Yamaha Janus bản Đặc biệt](https://yamaha-motor.com.vn/xe/janus-phien-ban-dac-biet-mau-moi-2025-bj7x-2/) (2025)",
+              "124,9 cc, số tự động",
+              "1,98 lít/100 km",
+              "770 mm, 99 kg",
+              "A1"
+            ],
+            [
+              "[Yamaha Grande bản Tiêu chuẩn](https://yamaha-motor.com.vn/xe/grande-phien-ban-tieu-chuan-mau-moi-nhat-2025-bjjd/) (2025)",
+              "124,9 cc, số tự động",
+              "1,73 lít/100 km",
+              "Không công bố chiều cao yên; 100 kg",
+              "A1"
+            ],
+            [
+              "[Yamaha NVX 155 bản Tiêu chuẩn](https://yamaha-motor.com.vn/xe/nvx-155-phien-ban-tieu-chuan-2025-d121/) (2025)",
+              "155,1 cc, số tự động",
+              "2,21 lít/100 km",
+              "790 mm, 127 kg",
+              "**A**"
+            ],
+            [
+              "[Yamaha Exciter 155 bản Tiêu chuẩn](https://yamaha-motor.com.vn/xe/exciter-155-vva-phien-ban-tieu-chuan-mau-moi-b5vj/) (2025)",
+              "155,1 cc, 6 số, côn tay",
+              "2,07 lít/100 km",
+              "795 mm, 119 kg",
+              "**A**"
+            ],
+            [
+              "[VinFast Evo Grand](https://static-cms-prod.vinfastauto.com/statics/owner-manual/e-scooter/ESPCNE2BOL004-01-EVO_GRAND_ESPC_BOL_OWNER_MANUAL.pdf) (ra mắt 2025)",
+              "Động cơ điện, công suất tối đa 2,25 kW",
+              "[134 km với một pin, 262 km với hai pin](https://vtcnews.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-262km-lan-sac-ar956069.html)",
+              "770 mm, 92 kg; 110 kg với hai pin",
+              "A1"
+            ],
+            [
+              "[VinFast Feliz II](https://static-cms-prod.vinfastauto.com/statics/owner-manual/e-scooter/ESPCNEFBOL002-02-FELIZ_MAX_VN_ESPC_BOL_OWNER_MANUAL.pdf) (2026)",
+              "Động cơ điện, công suất tối đa 3 kW",
+              "[82 km với một pin, 156 km với hai pin](https://baohatinh.vn/tv/vinfast-feliz-ii-2026-xe-may-dien-gia-tu-249-trieu-dong-di-chuyen-156-km-32213.html)",
+              "780 mm; chưa xác nhận được trọng lượng",
+              "A1"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Đời xe và trọng lượng được đọc như thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Honda không ghi đời xe bên cạnh thông số kỹ thuật, nên năm nêu ở đây là năm mới nhất trên dòng thời gian của từng mẫu. Tiêu đề sản phẩm của Yamaha ghi 2025, dù tiêu đề của một số trang lại ghi năm khác."
+        },
+        {
+          "type": "p",
+          "text": "Số liệu của Honda là trọng lượng bản thân xe. Yamaha công bố trọng lượng ướt cho Grande và Exciter, nhưng không nói rõ là loại nào với Janus và NVX. Vì vậy, chênh lệch 1 hoặc 2 kg giữa các hãng không có nhiều ý nghĩa."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Hai điểm còn thiếu trong số liệu của hãng",
+          "text": "Trang Grande hiện tại của Yamaha không ghi chiều cao yên. [Bài giới thiệu năm 2014](https://yamaha-motor.com.vn/tin-tuc/yamaha-motor-vn-chinh-thuc-gioi-thieu-grande-dong-xe-ga-dang-cap-cho-phu-nu-viet-nam/) của hãng nêu 790 mm cho chiếc Grande đầu tiên, nên hãy ngồi thử xe hiện tại trước khi tin vào con số đó. Chúng tôi không mở trực tiếp được các trang sản phẩm của VinFast. Số liệu của hãng ở đây được đọc qua phần trích trong kết quả tìm kiếm từ sách hướng dẫn và trang sản phẩm, và được báo chí xác nhận. Chúng tôi chưa xác nhận được trọng lượng của Feliz II nên bảng để trống mục này: hãy hỏi đại lý."
+        }
+      ]
+    },
+    {
+      "id": "seat-height-for-shorter-and-taller-riders",
+      "title": "Xe tay ga nào có yên thấp nhất?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Honda Lead có chiều cao yên công bố thấp nhất, 760 mm, thấp hơn Vision tiêu chuẩn một milimét. Tuy nhiên, với 114 kg, Lead nặng hơn khoảng 20 kg, và bạn sẽ cảm nhận rõ khi dắt hoặc đỗ xe."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thấp và nhẹ:** Vision bản Tiêu chuẩn, Cao cấp hoặc Đặc biệt (761 mm, 93–94 kg). Bản Sport cho tư thế ngồi khác, với yên cao 785 mm.",
+            "**Thấp nhưng nặng hơn:** Lead (760 mm, 114 kg) và SH Mode (765 mm, 115–116 kg).",
+            "**Cao vừa, nhẹ:** Wave Alpha, Janus và Evo Grand, đều cao 770 mm và nặng dưới 100 kg, với Evo Grand là khi lắp một pin.",
+            "**Cao nhất:** NVX (790 mm) và Exciter (795 mm)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chiều cao yên chưa nói lên tất cả. Yên hoặc sàn để chân rộng khiến hai chân phải dang ra, nên hai xe có cùng con số vẫn có thể cho cảm giác khác nhau khi dừng đèn đỏ. Trước khi trả tiền, hãy ngồi thử đúng phiên bản đó và chống cả hai chân xuống đất."
+        }
+      ]
+    },
+    {
+      "id": "fuel-use-and-range",
+      "title": "Mỗi xe đi được bao xa với một bình xăng hoặc một lần sạc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo số liệu của hãng, bốn mẫu Honda chạy xăng dưới đây đi được khoảng 200 đến 285 km với một bình xăng. Hai mẫu xe điện đi được 82 đến 134 km với một pin. Chúng tôi tính quãng đường của xe xăng bằng cách chia dung tích bình xăng cho mức tiêu thụ mà Honda công bố."
+        },
+        {
+          "type": "table",
+          "caption": "Chúng tôi tính từ dung tích bình và mức tiêu thụ của Honda Vietnam, đọc 25 tháng 12 năm 2026. Hãy xem đây là mức tối đa.",
+          "headers": [
+            "Mẫu xe",
+            "Bình xăng",
+            "Mức tiêu thụ công bố",
+            "Quãng đường tính được"
+          ],
+          "rows": [
+            [
+              "[Lead ABS](https://www.honda.com.vn/xe-may/san-pham/lead-abs?category=2)",
+              "6,0 lít",
+              "2,1 lít/100 km",
+              "Khoảng 285 km"
+            ],
+            [
+              "[SH Mode 125](https://www.honda.com.vn/xe-may/san-pham/sh-mode-125?category=2)",
+              "5,6 lít",
+              "2,16 lít/100 km",
+              "Khoảng 259 km"
+            ],
+            [
+              "[Wave Alpha 110](https://www.honda.com.vn/xe-may/san-pham/wave-alpha-110?category=1)",
+              "3,7 lít",
+              "1,72 lít/100 km",
+              "Khoảng 215 km"
+            ],
+            [
+              "[Air Blade 160](https://www.honda.com.vn/xe-may/san-pham/air-blade-160125?category=2)",
+              "4,4 lít",
+              "2,23 lít/100 km",
+              "Khoảng 197 km"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Con số 156 km của Feliz II được đo với hai pin ở tốc độ đều 30 km/h, theo [Báo Hà Tĩnh](https://baohatinh.vn/tv/vinfast-feliz-ii-2026-xe-may-dien-gia-tu-249-trieu-dong-di-chuyen-156-km-32213.html), tính đến tháng 3 năm 2026. Cũng theo bài này, sạc đầy bằng bộ sạc tiêu chuẩn tại nhà mất khoảng 4 giờ 30 phút. Khi chạy theo tốc độ giao thông thực tế hoặc chở thêm người, xe sẽ đi được ít hơn; hãy hỏi cửa hàng cho thuê xem xe kèm mấy pin."
+        }
+      ]
+    },
+    {
+      "id": "licence-class-for-each-scooter",
+      "title": "Cần bằng lái hạng nào, và xe máy điện ở Việt Nam có cần bằng không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần bằng hạng A1 cho xe hai bánh đến 125 cc hoặc 11 kW, và hạng A nếu vượt một trong hai mức đó, theo [cổng thông tin tỉnh Nghệ An](https://hcc.nghean.gov.vn/tin-tong-hop/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-1530.html) về Luật 36/2024/QH15, có hiệu lực từ 1 tháng 1 năm 2025. Độ tuổi tối thiểu cho cả hai hạng là 18, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/quy-dinh-ve-do-tuoi-duoc-cap-giay-phep-lai-xe-tung-hang-tu-01-01-2025-186-99699-article.html), dẫn Điều 59."
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào xe máy điện không cần bằng lái?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ khi xe được xếp vào loại xe gắn máy. Tốc độ thiết kế phải không quá 50 km/h và động cơ điện không quá 4 kW, hoặc động cơ xăng không quá 50 cc, theo [định nghĩa pháp lý do Thu Vien Nha Dat trích dẫn](https://thuviennhadat.vn/phap-luat/phan-biet-xe-mo-to-xe-may-va-xe-gan-may-2025-641816.html). Người lái xe gắn máy phải từ 16 tuổi trở lên."
+        },
+        {
+          "type": "p",
+          "text": "Hai giới hạn này phải được đáp ứng cùng lúc, và nhiều người dễ chỉ kiểm tra công suất động cơ. Evo Grand và Feliz II có công suất dưới 4 kW nhưng chạy được tới 70 km/h, nên chúng tôi xếp vào nhóm xe mô tô hạng A1. Evo Grand Lite bị giới hạn ở 48 km/h và không cần bằng lái, theo [Báo Hà Tĩnh](https://baohatinh.vn/tv/vinfast-evo-grand-lite-xe-may-dien-khong-can-bang-lai-gia-tu-167-trieu-dong-44313.html), tính đến tháng 6 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu bằng A1 của bạn được cấp trước năm 2025 thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Bằng cũ cho phép lái nhiều loại xe hơn bằng mới. Bằng A1 cấp trước 1 tháng 1 năm 2025 được đổi sang hạng A, giới hạn ở xe dưới 175 cc hoặc 14 kW, theo [cổng thông tin tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/giay-phep-lai-xe-cap-truoc-112025-thi-duoc-cap-doi-lai-nhu-the-nao). Mức này bao gồm mọi mẫu xe trong bảng."
+        },
+        {
+          "type": "p",
+          "text": "Bằng lái nước ngoài hoặc giấy phép lái xe quốc tế là chuyện khác, và câu trả lời tùy vào nước cấp. Xem hướng dẫn của chúng tôi về [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "scooter-prices-in-vietnam",
+      "title": "Xe tay ga ở Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khi mua mới, các mẫu xe xăng ở đây có giá niêm yết từ {{vnd:17957455}} cho Wave Alpha đến {{vnd:66361091}} cho bản SH Mode cao nhất. Đây là giá bán lẻ đề xuất của hãng, tra cứu vào tháng 12 năm 2026. Đại lý tự định giá bán, nên hãy hỏi giá lăn bánh trọn gói, gồm cả đăng ký và biển số."
+        },
+        {
+          "type": "table",
+          "caption": "Giá xe mới theo phiên bản. Honda, Yamaha: giá đề xuất, đọc 25 tháng 12 năm 2026. VinFast: theo báo chí, vào thời điểm ghi trong bảng.",
+          "headers": [
+            "Mẫu xe",
+            "Giá xe mới",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Wave Alpha, gồm cả bản Cổ điển",
+              "{{vnd:17957455-19037455}}",
+              "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
+            ],
+            [
+              "Vision",
+              "{{vnd:31506545-36808363}}",
+              "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
+            ],
+            [
+              "Lead ABS",
+              "{{vnd:39753818-45841091}}",
+              "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
+            ],
+            [
+              "Air Blade 125, gồm cả các bản Marvel",
+              "{{vnd:42404727-48099273}}",
+              "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
+            ],
+            [
+              "Air Blade 160",
+              "{{vnd:57090000-58790000}}",
+              "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
+            ],
+            [
+              "SH Mode 125",
+              "{{vnd:59684727-66361091}}",
+              "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
+            ],
+            [
+              "Janus bản Đặc biệt",
+              "{{vnd:33382000}}",
+              "[Yamaha Vietnam](https://yamaha-motor.com.vn/xe/janus-phien-ban-dac-biet-mau-moi-2025-bj7x-2/)"
+            ],
+            [
+              "Grande bản Tiêu chuẩn",
+              "{{vnd:46637000}}",
+              "[Yamaha Vietnam](https://yamaha-motor.com.vn/xe/grande-phien-ban-tieu-chuan-mau-moi-nhat-2025-bjjd/)"
+            ],
+            [
+              "NVX 155 bản Tiêu chuẩn",
+              "{{vnd:56500000}}",
+              "[Yamaha Vietnam](https://yamaha-motor.com.vn/xe/nvx-155-phien-ban-tieu-chuan-2025-d121/)"
+            ],
+            [
+              "Exciter 155 bản Tiêu chuẩn",
+              "{{vnd:48200000}}",
+              "[Yamaha Vietnam](https://yamaha-motor.com.vn/xe/exciter-155-vva-phien-ban-tieu-chuan-mau-moi-b5vj/)"
+            ],
+            [
+              "Evo Grand, một pin",
+              "{{vnd:21000000}} khi ra mắt",
+              "[VTC News](https://vtcnews.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-262km-lan-sac-ar956069.html), tháng 7 năm 2025"
+            ],
+            [
+              "Feliz II",
+              "{{vnd:24900000}} không kèm pin, {{vnd:30500000}} kèm một pin",
+              "[Báo Hà Tĩnh](https://baohatinh.vn/tv/vinfast-feliz-ii-2026-xe-may-dien-gia-tu-249-trieu-dong-di-chuyen-156-km-32213.html), tháng 3 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với xe máy điện, hãy kiểm tra giá được báo đã gồm pin hay chưa. Về giá xe cũ và giấy tờ sở hữu, xem [mua xe máy cũ ở Việt Nam](/huong-dan/mua-xe-may-cu-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "which-scooter-to-rent-or-buy",
+      "title": "Nên chọn xe tay ga nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu đi trong thành phố với bằng A1, hãy cân nhắc Vision trước: yên gần như thấp nhất, phần lớn các bản nặng dưới 95 kg và không phải sang số. Hãy chọn xe khác nếu một trong các trường hợp sau hợp với bạn hơn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Xe xăng có giá mua và mức tiêu thụ thấp nhất:** Wave Alpha, nếu bạn không ngại sang số.",
+            "**Ít phải đổ xăng nhất:** Lead, với bình xăng 6 lít.",
+            "**Xe tay ga 125 cc nhẹ:** Janus nặng 99 kg hoặc Grande nặng 100 kg.",
+            "**Mạnh hơn, khi có bằng hạng A:** Air Blade 160 hoặc NVX. Exciter là xe số côn tay, nên không hợp với người mới tập lái.",
+            "**Sạc tại nhà và đi quãng ngắn hằng ngày:** Evo Grand hoặc Feliz II. Trước hết hãy hỏi tòa nhà nơi bạn ở xem có được sạc xe tại đó không."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có thể thuê các mẫu xe này ở đâu?"
+        },
+        {
+          "type": "p",
+          "text": "Ở TP. Hồ Chí Minh, hãy so sánh các xe đang đăng trên [trang thuê xe máy](/motorbike-rental-ho-chi-minh-city) của eno.vn. Xe cho thuê có thể là phiên bản cũ hơn, nên hãy hỏi đời xe và dung tích động cơ: bảng này mô tả các mẫu hiện hành, không phải chiếc xe đã dùng năm năm."
+        },
+        {
+          "type": "p",
+          "text": "Ở Hà Nội, [HIMOTO](/himoto), đối tác chính thức của eno.vn, cho thuê xe máy và xe đạp điện. Thuê trước giúp bạn chạy thử cả xe xăng lẫn xe điện rồi mới mua. Về tiền cọc và giấy tờ, đọc [thuê xe máy ở Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn động cơ đúng với bằng lái",
+              "text": "Hãy đọc dung tích hoặc công suất động cơ trên giấy đăng ký xe, đừng nhìn tem xe. Một chiếc Air Blade có thể là bản 125 hoặc 160."
+            },
+            {
+              "title": "Ngồi thử đúng phiên bản đó",
+              "text": "Đặt cả hai chân xuống đất và đẩy xe ra khỏi chân chống. Yên Vision Sport cao hơn các bản Vision khác 24 mm."
+            },
+            {
+              "title": "Xác nhận số lượng pin",
+              "text": "Với xe điện, hãy hỏi xe kèm mấy pin, rồi so quãng đường bạn đi mỗi ngày với quãng đường xe chạy được bằng một pin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Thử mức tiêu thụ xăng thực tế.** Các con số về xăng là của chính hãng. Tình hình giao thông, tải trọng và áp suất lốp sẽ làm chúng thay đổi.",
+            "**Các phiên bản cũ của từng mẫu.** Trọng lượng và chiều cao yên có thể thay đổi giữa các thế hệ. Hãy xem sách hướng dẫn sử dụng của đúng đời xe bạn được giới thiệu.",
+            "**Bằng lái nước ngoài của bạn có hợp lệ hay không.** Xem [giấy phép lái xe quốc tế ở Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam).",
+            "**Giá thuê theo ngày và theo tháng.** Xem [thuê xe máy ở TP. Hồ Chí Minh](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "3 hãng xe tay ga hàng đầu ở Việt Nam là những hãng nào?",
+      "a": "Honda, VinFast và Yamaha. Bài của Zing News ngày 30 tháng 5 năm 2026, dẫn Motorcycles Data, xếp VinFast thứ hai trên thị trường xe hai bánh Việt Nam năm 2025, trước Yamaha. Cũng bài này xếp Honda đứng đầu với 84,7% doanh số trong một năm tính đến tháng 3 năm 2026, nhưng chỉ trong số liệu của hiệp hội các nhà sản xuất VAMM. VinFast không phải thành viên VAMM và doanh số của hãng không nằm trong số liệu đó, theo VietnamPlus, tính đến tháng 10 năm 2026. Vì vậy, 84,7% không phải là thị phần của Honda trên toàn thị trường."
+    },
+    {
+      "q": "Honda Wave Alpha có phải là xe tay ga không?",
+      "a": "Nói chính xác thì không. Honda Wave Alpha là xe máy cỡ nhỏ có hộp số 4 cấp, còn xe tay ga như Honda Vision dùng số tự động. Nếu không muốn sang số, hãy hỏi cửa hàng cho thuê một chiếc xe tay ga."
+    },
+    {
+      "q": "Bằng A1 mới có lái được Air Blade 160 hoặc NVX 155 không?",
+      "a": "Không. Bằng hạng A1 cấp từ 1 tháng 1 năm 2025 chỉ cho phép lái xe đến 125 cc, còn Air Blade 160 (156,9 cc) và NVX (155,1 cc) vượt mức đó nên cần bằng hạng A. Air Blade 125 nằm trong phạm vi hạng A1."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wave Alpha 110: specifications",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/san-pham/wave-alpha-110?category=1"
+    },
+    {
+      "title": "Vision: comparison of versions",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/so-sanh?sp=%5B%22vision%22%5D&version=66&category=2"
+    },
+    {
+      "title": "LEAD ABS: specifications",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/san-pham/lead-abs?category=2"
+    },
+    {
+      "title": "Air Blade 160/125: comparison of versions",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/so-sanh?sp=%5B%22air-blade-160125%22%5D&category=2"
+    },
+    {
+      "title": "Air Blade 160/125: specifications",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/san-pham/air-blade-160125?category=2"
+    },
+    {
+      "title": "Sh mode 125: comparison of versions",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/so-sanh?sp=%5B%22sh-mode-125%22%5D&version=12&category=2"
+    },
+    {
+      "title": "Sh mode 125: specifications",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/san-pham/sh-mode-125?category=2"
+    },
+    {
+      "title": "Motorcycle price list",
+      "publisher": "Honda Vietnam",
+      "url": "https://www.honda.com.vn/xe-may/bang-gia"
+    },
+    {
+      "title": "Janus Special 2025",
+      "publisher": "Yamaha Motor Vietnam",
+      "url": "https://yamaha-motor.com.vn/xe/janus-phien-ban-dac-biet-mau-moi-2025-bj7x-2/"
+    },
+    {
+      "title": "Grande Standard 2025",
+      "publisher": "Yamaha Motor Vietnam",
+      "url": "https://yamaha-motor.com.vn/xe/grande-phien-ban-tieu-chuan-mau-moi-nhat-2025-bjjd/"
+    },
+    {
+      "title": "NVX 155 Standard 2025",
+      "publisher": "Yamaha Motor Vietnam",
+      "url": "https://yamaha-motor.com.vn/xe/nvx-155-phien-ban-tieu-chuan-2025-d121/"
+    },
+    {
+      "title": "Exciter 155 VVA Standard 2025",
+      "publisher": "Yamaha Motor Vietnam",
+      "url": "https://yamaha-motor.com.vn/xe/exciter-155-vva-phien-ban-tieu-chuan-mau-moi-b5vj/"
+    },
+    {
+      "title": "Yamaha Motor Vietnam introduces the Grande (2014)",
+      "publisher": "Yamaha Motor Vietnam",
+      "url": "https://yamaha-motor.com.vn/tin-tuc/yamaha-motor-vn-chinh-thuc-gioi-thieu-grande-dong-xe-ga-dang-cap-cho-phu-nu-viet-nam/"
+    },
+    {
+      "title": "Evo Grand owner's manual",
+      "publisher": "VinFast",
+      "url": "https://static-cms-prod.vinfastauto.com/statics/owner-manual/e-scooter/ESPCNE2BOL004-01-EVO_GRAND_ESPC_BOL_OWNER_MANUAL.pdf"
+    },
+    {
+      "title": "Feliz II owner's manual",
+      "publisher": "VinFast",
+      "url": "https://static-cms-prod.vinfastauto.com/statics/owner-manual/e-scooter/ESPCNEFBOL002-02-FELIZ_MAX_VN_ESPC_BOL_OWNER_MANUAL.pdf"
+    },
+    {
+      "title": "Driving licence classes from 1 January 2025",
+      "publisher": "Nghe An provincial portal",
+      "url": "https://hcc.nghean.gov.vn/tin-tong-hop/tu-1-1-2025-co-nhung-hang-giay-phep-lai-xe-nao-1530.html"
+    },
+    {
+      "title": "How licences issued before 1 January 2025 are exchanged",
+      "publisher": "Ha Tinh provincial portal",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/giay-phep-lai-xe-cap-truoc-112025-thi-duoc-cap-doi-lai-nhu-the-nao"
+    },
+    {
+      "title": "Minimum age for each driving licence class from 1 January 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/quy-dinh-ve-do-tuoi-duoc-cap-giay-phep-lai-xe-tung-hang-tu-01-01-2025-186-99699-article.html"
+    },
+    {
+      "title": "Telling motorcycles and mopeds apart (2025)",
+      "publisher": "Thu Vien Nha Dat",
+      "url": "https://thuviennhadat.vn/phap-luat/phan-biet-xe-mo-to-xe-may-va-xe-gan-may-2025-641816.html"
+    },
+    {
+      "title": "VinFast launches the Evo Grand with two removable batteries",
+      "publisher": "VTC News",
+      "url": "https://vtcnews.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-262km-lan-sac-ar956069.html"
+    },
+    {
+      "title": "VinFast Feliz II 2026: price and range",
+      "publisher": "Ha Tinh Newspaper",
+      "url": "https://baohatinh.vn/tv/vinfast-feliz-ii-2026-xe-may-dien-gia-tu-249-trieu-dong-di-chuyen-156-km-32213.html"
+    },
+    {
+      "title": "VinFast Evo Grand Lite: electric scooter that needs no licence",
+      "publisher": "Ha Tinh Newspaper",
+      "url": "https://baohatinh.vn/tv/vinfast-evo-grand-lite-xe-may-dien-khong-can-bang-lai-gia-tu-167-trieu-dong-44313.html"
+    },
+    {
+      "title": "Honda and VinFast face off in Vietnam's motorbike market",
+      "publisher": "Zing News",
+      "url": "https://tech.zingnews.vn/honda-vinfast-doi-dau-tren-thi-truong-xe-may-viet-post1655241.html"
+    },
+    {
+      "title": "Vietnam's motorbike sales pass 2 million, petrol models still growing",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/doanh-so-xe-may-viet-nam-vuot-2-trieu-chiec-xe-xang-van-tang-truong-post1141075.vnp"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "6c02c908e8c8d8b6fd089fcb536e9697da12d83c88aba8296d27b26de84f54d0",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa ba chiếc xe tay ga đỗ bên một con phố Việt Nam rợp bóng cây, có nhà thấp tầng và hồ nước.",
+      "caption": "Chọn xe tay ga ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "9d8139e0d62f48835fa8a55b28c8f6aa7d9abaca1c43771c8cc5a944dde6b55e",
+        "w": 1448,
+        "h": 1086,
+        "after": "seat-height-for-shorter-and-taller-riders",
+        "alt": "Hai chiếc xe tay ga có chiều cao yên khác nhau đứng cạnh nhau, mũi tên chỉ khoảng cách từ mặt đất đến yên.",
+        "caption": "Hình minh họa so sánh chiều cao yên xe tay ga."
+      }
+    ]
+  }
+}

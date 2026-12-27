@@ -1,0 +1,436 @@
+{
+  "slug": "khai-bao-tam-tru-cho-nguoi-nuoc-ngoai",
+  "title": "Khai báo tạm trú cho người nước ngoài tại Việt Nam",
+  "description": "Chủ nhà phải khai báo tạm trú cho người nước ngoài online ngay khi khách đến. Các bước, hạn 12 giờ nộp giấy, mức phạt theo số người và việc cần làm khi họ trở lại.",
+  "h1": "Cách khai báo tạm trú cho người nước ngoài thuê nhà tại Việt Nam: thời hạn, mẫu khai online và mức phạt",
+  "eyebrow": "Cho người nước ngoài thuê nhà",
+  "intro": "Chủ nhà phải khai báo tạm trú online cho khách thuê nước ngoài ngay khi khách đến; bản giấy phải đến công an trong vòng 12 giờ, hoặc 24 giờ ở vùng sâu, vùng xa, theo Thông tư 87/2026. Thông tư này do Bộ Công an ban hành và áp dụng từ ngày 24 tháng 7 năm 2026. Thủ tục không thu phí, và chỉ cần một khách thuê không được khai báo là đủ để bị phạt.",
+  "keyPoints": [
+    "**Người cho ở khai, không phải khách thuê.** Người khai báo là chủ sở hữu, người đại diện theo pháp luật của chủ sở hữu hoặc người được họ ủy quyền, theo thông tư của Bộ Công an, được [Soha](https://soha.vn/cong-an-phat-thong-bao-dac-biet-toi-tat-ca-nguoi-dan-co-nha-can-ho-cho-thue-cho-muon-19826102416313828.htm) dẫn lại, tính đến tháng 10 năm 2026.",
+    "**Hạn 12 giờ là dành cho bản giấy.** Khai online thì phải làm ngay khi khách đến. Hạn 12 giờ, hoặc 24 giờ ở vùng sâu, vùng xa, áp dụng cho việc nộp mẫu NA17, theo [Công an An Giang](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa), tra cứu vào tháng 12 năm 2026.",
+    "**Mức phạt khởi điểm là {{vnd:3000000-5000000}}** nếu không khai báo từ một đến ba người, và gấp đôi đối với tổ chức, theo Công an Hưng Yên, được [CafeF](https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn) dẫn lại, tính đến tháng 12 năm 2026.",
+    "**Tài khoản không hoạt động sẽ bị khóa.** Sau 12 tháng không có khai báo nào, tài khoản bị tạm khóa; chủ nhà chỉ có một khách thuê dài hạn rất dễ gặp trường hợp này, theo [Cổng Pháp luật quốc gia](https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam), tính đến tháng 6 năm 2026.",
+    "**Khai báo lại sau chuyến đi nước ngoài.** [Công an An Giang](https://congan.angiang.gov.vn/chap-hanh-cac-quy-dinh-ve-dang-ky-khai-bao-tam-tru-doi-voi-nguoi-nuoc-ngoai-tai-dia-ban-co-so) cho biết vào tháng 1 năm 2026 rằng người rời Việt Nam rồi quay lại phải được khai báo mới, kể cả khi lần khai báo trước vẫn còn thời hạn."
+  ],
+  "sections": [
+    {
+      "id": "who-must-declare",
+      "title": "Ai phải khai báo tạm trú cho khách thuê nước ngoài?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà, hoặc người được chủ nhà ủy quyền. Khai báo tạm trú là việc báo cho công an địa phương biết người nước ngoài nào đang ở tại một địa chỉ và ở trong bao lâu. Bộ Công an vận hành hệ thống online, còn Công an cấp xã, bao gồm cả công an phường, là nơi tiếp nhận khai báo."
+        },
+        {
+          "type": "p",
+          "text": "Nghĩa vụ này áp dụng cho cả nhà và căn hộ cho thuê lẫn khách sạn, dù khách chỉ ở một đêm, theo Bộ Công an, được [Soha](https://soha.vn/cong-an-phat-thong-bao-dac-biet-toi-tat-ca-nguoi-dan-co-nha-can-ho-cho-thue-cho-muon-19826102416313828.htm) dẫn lại, tính đến tháng 10 năm 2026. Căn cứ pháp lý là Điều 33 của Luật số 47/2014/QH13 về người nước ngoài tại Việt Nam, đã được sửa đổi, được [Công an An Giang](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa) nêu cho thủ tục này, và [Thông tư 87/2026/TT-BCA](https://congbao.chinhphu.vn/van-ban/thong-tu-so-87-2026-tt-bca-469804.htm), ban hành ngày 9 tháng 6 năm 2026 và có hiệu lực từ ngày 24 tháng 7 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu căn hộ do môi giới hoặc đơn vị quản lý vận hành thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy ghi rõ bằng văn bản ai là người khai báo. Cũng bài viết trên Soha khuyên nên ghi điều này trong hợp đồng thuê, hợp đồng quản lý hoặc giấy ủy quyền riêng, và cho biết việc dùng bên trung gian hay nền tảng đặt phòng không làm nơi cho ở hết nghĩa vụ khai báo. Nếu bạn cho thuê qua công ty môi giới, chẳng hạn [Premier Realty](/premierrealty), đối tác chính thức của eno.vn với các căn hộ có nội thất tại Sunwah Pearl ở TP. Hồ Chí Minh, hãy thống nhất việc này trước khi ký hợp đồng thuê. Chủ nhà sống ở nước ngoài có thể đọc hướng dẫn của chúng tôi về [quản lý căn hộ cho thuê khi ở nước ngoài](/huong-dan/quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai)."
+        },
+        {
+          "type": "h3",
+          "text": "Khách thuê có thể tự khai báo không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể, nhưng cần thận trọng. Một bài [hỏi đáp của Công an TP. Hồ Chí Minh](https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin+hoat+dong/giai+dap+thac+mac+lien+quan+den+viec+khai+bao+tam+tru+qua+mang+cho+nguoi+nuoc+ngoai) trước đây, viết theo thông tư cũ, cho phép người nước ngoài thuê dài hạn tự khai báo nếu chủ nhà hoặc người quản lý không sống tại đó. Thông tư hiện hành nêu chủ sở hữu, người đại diện theo pháp luật hoặc người được ủy quyền. Nếu khách thuê sẽ tự khai, hãy lập giấy ủy quyền cho họ và hỏi công an phường để xác nhận nơi này chấp nhận."
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "title": "Thời hạn là khi nào: ngay lập tức, 12 giờ hay 24 giờ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tùy cách bạn khai: ngay lập tức nếu khai online, trong vòng 12 giờ nếu nộp bản giấy, hoặc 24 giờ ở vùng sâu, vùng xa. Nhiều trang vẫn chỉ nêu hạn 12 giờ, trong khi hạn này nay áp dụng cho bản giấy."
+        },
+        {
+          "type": "table",
+          "caption": "Thời hạn theo Thông tư 87/2026/TT-BCA, theo [Công an An Giang](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa), tra cứu ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Cách khai báo",
+            "Thời hạn",
+            "Kết quả nhận được"
+          ],
+          "rows": [
+            [
+              "Online, trên cổng của Bộ Công an",
+              "Ngay khi người nước ngoài đến",
+              "Thông báo online về việc đã tiếp nhận khai báo"
+            ],
+            [
+              "Mẫu giấy NA17, phần lớn khu vực",
+              "Gửi trước một bản sao, sau đó nộp mẫu trong vòng 12 giờ kể từ khi khách đến",
+              "Mẫu khai có xác nhận của Công an cấp xã"
+            ],
+            [
+              "Mẫu giấy NA17, vùng sâu, vùng xa",
+              "Gửi trước một bản sao, sau đó nộp mẫu trong vòng 24 giờ kể từ khi khách đến",
+              "Mẫu khai có xác nhận của Công an cấp xã"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Công an tiếp nhận khai báo 24 giờ mỗi ngày, 7 ngày mỗi tuần và không thu phí, theo cùng trang của Công an An Giang. Vì vậy, khách đến lúc tối muộn không phải là lý do để chờ đến sáng."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Mở tài khoản trước ngày khách dọn vào",
+          "text": "Thời hạn khai online bắt đầu ngay khi khách thuê bước vào nhà, mà tài khoản mới còn cần ứng dụng xác thực. Hãy đăng ký và đăng nhập thử trước khi giao chìa khóa."
+        }
+      ]
+    },
+    {
+      "id": "declare-online",
+      "title": "Khai báo tạm trú cho người nước ngoài online như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dùng cổng của Bộ Công an, [tbltkbtt.bocongan.gov.vn](https://tbltkbtt.bocongan.gov.vn/): đăng ký cơ sở, đăng nhập bằng mã từ ứng dụng xác thực, rồi nhập thông tin khách thuê. Các bước về tài khoản dưới đây dựa theo [hướng dẫn của Bộ Công an](https://tbltkbtt.bocongan.gov.vn/HD%C4%90N_KBTT_CSLT.pdf) trên cổng, kiểm tra ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Bắt đầu đăng ký",
+              "text": "Mở cổng và chọn Đăng ký. Đánh dấu vào ô xác nhận bạn đã đọc quy định, rồi chọn Tiếp tục."
+            },
+            {
+              "title": "Nhập thông tin cơ sở và người khai báo",
+              "text": "Điền các mục bắt buộc trong mẫu đăng ký, rồi chọn Xác nhận. Hãy dùng địa chỉ email và số điện thoại mà bạn thường kiểm tra, vì thông báo khóa tài khoản sẽ được gửi đến đó."
+            },
+            {
+              "title": "Đăng nhập và liên kết ứng dụng xác thực",
+              "text": "Chọn Đăng nhập, rồi nhập tên đăng nhập, mật khẩu và mã trong hình. Cài ứng dụng xác thực, quét mã QR trên màn hình và nhập mã mà ứng dụng hiển thị. Mỗi lần đăng nhập sau đó đều cần một mã mới."
+            },
+            {
+              "title": "Kiểm tra hộ chiếu bản gốc",
+              "text": "Đối chiếu thông tin của khách thuê với hộ chiếu bản gốc và các giấy tờ mà công an yêu cầu. Đừng khai dựa vào ảnh chụp gửi qua điện thoại."
+            },
+            {
+              "title": "Nhập thông tin khách thuê",
+              "text": "Điền các mục được liệt kê bên dưới. Khai báo mọi người nước ngoài sẽ ở tại đó, kể cả vợ, chồng, bạn đời và con của khách."
+            },
+            {
+              "title": "Gửi khai báo và lưu bằng chứng",
+              "text": "Kiểm tra chính tả, số hộ chiếu và ngày tháng rồi gửi. Lưu thông báo đã tiếp nhận khai báo và gửi cho khách thuê một bản."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Mẫu khai yêu cầu những thông tin gì?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Họ tên đầy đủ, giới tính, ngày sinh và quốc tịch",
+            "Số hộ chiếu, hoặc số của giấy tờ đi lại quốc tế khác còn giá trị",
+            "Ngày hết thời hạn khách thuê được phép ở Việt Nam, theo các giấy tờ mà công an yêu cầu",
+            "Thời gian khách thuê dự kiến ở tại địa chỉ của bạn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Danh sách này lấy từ thông tư, theo nội dung được [Cổng Pháp luật quốc gia](https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam) trình bày vào tháng 6 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Chủ nhà thường khai sai những ngày nào?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày đến là ngày khách thuê đến chỗ ở của bạn, không phải ngày họ vào Việt Nam. Ngày dự kiến rời đi không được muộn hơn ngày hết thời hạn khách được phép ở Việt Nam, kể cả khi hợp đồng thuê dài hơn. Công an TP. Hồ Chí Minh đã nêu cả hai lưu ý này, theo [Thanh Niên](https://thanhnien.vn/cong-an-tphcm-neu-5-luu-y-trong-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-185261127084551254.htm) ngày 27 tháng 11 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu cổng gặp sự cố hoặc tài khoản bị khóa thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy nộp mẫu giấy NA17 cho Công an cấp xã trong thời hạn nêu trên. Tài khoản bị khóa sau 12 tháng không có khai báo, hoặc khi thông tin tài khoản bị phát hiện không chính xác. Ở trường hợp đầu, bạn gửi yêu cầu trên hệ thống và tài khoản được mở lại ngay; ở trường hợp sau, tài khoản được mở lại khi bạn đã sửa thông tin, theo [Cổng Pháp luật quốc gia](https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam), tính đến tháng 6 năm 2026. Nếu bạn chỉ có một khách thuê dài hạn, hãy kiểm tra việc đăng nhập trước khi đón khách tiếp theo."
+        }
+      ]
+    },
+    {
+      "id": "fines",
+      "title": "Không khai báo khách thuê nước ngoài bị phạt bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà là cá nhân bị phạt {{vnd:3000000-5000000}} nếu không khai báo từ một đến ba người, và mức phạt tăng theo số người. Các mức này nằm trong Điều 21 của Nghị định 282/2025/NĐ-CP, có hiệu lực từ ngày 15 tháng 12 năm 2025, theo [Công an Khánh Hòa](https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den)."
+        },
+        {
+          "type": "table",
+          "caption": "Mức phạt khi không khai báo, theo Công an Hưng Yên, được [CafeF](https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn) dẫn lại, tính đến tháng 12 năm 2026. Cột tổ chức áp dụng quy tắc nêu trong cùng bài viết: tổ chức bị phạt gấp đôi",
+          "headers": [
+            "Số người nước ngoài không được khai báo",
+            "Cá nhân",
+            "Tổ chức"
+          ],
+          "rows": [
+            [
+              "1 đến 3",
+              "{{vnd:3000000-5000000}}",
+              "{{vnd:6000000-10000000}}"
+            ],
+            [
+              "4 đến 8",
+              "{{vnd:10000000-15000000}}",
+              "{{vnd:20000000-30000000}}"
+            ],
+            [
+              "9 trở lên",
+              "{{vnd:15000000-20000000}}",
+              "{{vnd:30000000-40000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thông tin sai sự thật:** mở tài khoản online bằng thông tin sai bị phạt {{vnd:3000000-5000000}}, bằng khung thấp nhất.",
+            "**Ở trái phép:** cho người đang ở Việt Nam trái phép ở nhờ hoặc thuê, hay không trình báo khi có dấu hiệu, khiến cá nhân bị phạt {{vnd:20000000-25000000}}, theo cùng bài viết của CafeF.",
+            "**Khách thuê cũng có thể bị phạt:** người nước ngoài không xuất trình cho người cho ở các giấy tờ cần để khai báo bị phạt {{vnd:3000000-5000000}}, theo [Công an Khánh Hòa](https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhà riêng không phải là ngoại lệ. Vào tháng 11 năm 2026, công an tại Hưng Yên đã phạt một phụ nữ {{vnd:4000000}} vì không khai báo cho chính con trai mình, một công dân Đức ở cùng bà từ ngày 10 đến ngày 13 tháng 11, theo [báo Gia Lai](https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html)."
+        }
+      ]
+    },
+    {
+      "id": "long-stay-tenants",
+      "title": "Nếu khách thuê đã sống lâu dài ở Việt Nam thì có gì khác không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không: người đã sống lâu dài ở Việt Nam khi chuyển vào chỗ ở của bạn vẫn phải được khai báo. Các trang chính thức mà chúng tôi đọc chỉ nêu một thủ tục chung cho người nước ngoài ở tại một địa chỉ, không miễn trừ cho người đã sống ở đây nhiều năm."
+        },
+        {
+          "type": "p",
+          "text": "Điểm khác là ngày hết hạn bạn nhập, lấy từ giấy tờ của chính khách thuê. Khai báo tại địa chỉ trước không được chuyển sang địa chỉ của bạn. Cũng phải khai báo lại khi thông tin hộ chiếu thay đổi, theo Công an Hưng Yên, được [CafeF](https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn) dẫn lại, vì vậy hãy đề nghị khách thuê báo cho bạn khi họ đổi hộ chiếu."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đổi ngày trên cổng không kéo dài thời hạn được ở của bất kỳ ai",
+          "text": "Dời ngày rời đi trên cổng không ảnh hưởng đến thời gian khách thuê được phép ở Việt Nam, Công an TP. Hồ Chí Minh lưu ý. Hãy kiểm tra ngày hết thời hạn được phép ở trước, rồi mới cập nhật thông tin."
+        }
+      ]
+    },
+    {
+      "id": "leaving-and-returning",
+      "title": "Có phải khai báo lại khi khách thuê rời đi rồi quay lại không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nếu khách thuê đã rời Việt Nam rồi vào lại: hãy khai báo mới ngay khi họ trở về chỗ ở của bạn. [Công an An Giang](https://congan.angiang.gov.vn/chap-hanh-cac-quy-dinh-ve-dang-ky-khai-bao-tam-tru-doi-voi-nguoi-nuoc-ngoai-tai-dia-ban-co-so) đã nêu điều này ngày 23 tháng 1 năm 2026, kể cả khi lần khai báo trước chưa hết hạn. Hướng dẫn đó có trước thông tư hiện hành, vì vậy hãy hỏi công an phường xem họ có xử lý khác không."
+        },
+        {
+          "type": "table",
+          "caption": "Việc cần làm khi thời gian ở của khách thuê thay đổi, dựa trên hướng dẫn của công an, tra cứu ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Tình huống",
+            "Việc chủ nhà cần làm"
+          ],
+          "rows": [
+            [
+              "Khách thuê ra nước ngoài rồi quay lại",
+              "Khai báo mới khi họ trở về chỗ ở"
+            ],
+            [
+              "Khách thuê dọn đi sớm",
+              "Cập nhật ngay ngày rời đi trên cổng"
+            ],
+            [
+              "Khách thuê ở lâu hơn dự kiến",
+              "Kiểm tra ngày hết thời hạn họ được phép ở, rồi cập nhật ngày rời đi"
+            ],
+            [
+              "Khách thuê chuyển đến địa chỉ khác",
+              "Cập nhật ngay thông tin của bạn; người cho ở mới khai báo cho họ tại địa chỉ đó"
+            ],
+            [
+              "Khách thuê ngủ vài đêm ở nơi khác trong Việt Nam",
+              "Nơi họ ở khai báo cho họ; hãy hỏi công an phường xem thông tin của bạn có cần thay đổi không"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy thêm một dòng vào hợp đồng thuê, đề nghị khách nhắn cho bạn trước khi rời Việt Nam và vào ngày họ trở lại. Nếu không, bạn có thể không biết mình phải khai báo mới. Bạn có thể bắt đầu từ [mẫu hợp đồng thuê phòng, thuê nhà](/huong-dan/hop-dong-thue-phong-tro) của chúng tôi."
+        }
+      ]
+    },
+    {
+      "id": "what-tenant-hands-over",
+      "title": "Khách thuê cần đưa gì cho chủ nhà?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khách thuê nên xuất trình hộ chiếu bản gốc và các giấy tờ mà công an yêu cầu, đồng thời cho biết ngày đến và ngày đi. Ảnh chụp hoặc bản photocopy không thay thế được bản gốc khi nhận chỗ ở, theo Công an TP. Hồ Chí Minh, được [Thanh Niên](https://thanhnien.vn/cong-an-tphcm-neu-5-luu-y-trong-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-185261127084551254.htm) dẫn lại ngày 27 tháng 11 năm 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Hộ chiếu bản gốc đã dùng trong lần vào Việt Nam gần nhất, để chủ nhà kiểm tra rồi trả lại",
+            "Các giấy tờ khác mà công an yêu cầu, cũng là bản gốc",
+            "Giấy tờ tương tự của mọi người nước ngoài sẽ sống tại đó, kể cả trẻ em",
+            "Ngày dọn vào thực tế và ngày dự kiến rời đi",
+            "Số điện thoại, cùng cam kết báo lại khi đi nước ngoài và khi có hộ chiếu mới"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đổi lại, khách thuê nên xin một bản xác nhận khai báo. Nếu bạn là khách thuê, hướng dẫn của chúng tôi về [thuê căn hộ tại Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) trình bày việc xem nhà, hợp đồng thuê và các hóa đơn. Nếu bạn là chủ nhà, hãy xem hướng dẫn [cho người nước ngoài thuê nhà tại TP. Hồ Chí Minh](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm) để biết các phần còn lại của việc cho thuê."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những điều hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Người nước ngoài cần giấy tờ nào để sống ở Việt Nam.** Hãy hỏi công an phường xem họ cần những giấy tờ nào kèm theo hộ chiếu.",
+            "**Từng màn hình của mẫu khai khách thuê.** Hướng dẫn do Bộ Công an công bố trình bày phần đăng ký và đăng nhập. Nếu có mục nào chưa rõ, hãy hỏi Công an cấp xã nơi có nhà cho thuê.",
+            "**Nhiều nhà cho thuê trên một tài khoản.** Các trang chúng tôi đọc không làm rõ điều này, vì vậy hãy hỏi công an phường trước khi đăng ký địa chỉ thứ hai.",
+            "**Khách thuê người Việt.** Họ theo một thủ tục thông báo chỗ ở riêng, dù cũng dùng cùng cổng này."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tôi có phải khai báo cho bạn bè hoặc người thân nước ngoài ở cùng tôi không?",
+      "a": "Có. Người nước ngoài ở lại qua đêm phải được khai báo dù chỉ một đêm, theo Bộ Công an, tính đến tháng 10 năm 2026. Người trong gia đình không được miễn: vào tháng 11 năm 2026, công an tại Hưng Yên đã phạt một người mẹ không khai báo cho con trai, một công dân Đức, ở lại bốn ngày."
+    },
+    {
+      "q": "Nếu khách thuê có cả quốc tịch Việt Nam và quốc tịch nước ngoài thì sao?",
+      "a": "Hộ chiếu dùng trong lần vào Việt Nam gần nhất là căn cứ quyết định. Người vào bằng hộ chiếu nước ngoài được khai báo như người nước ngoài, còn người vào bằng hộ chiếu Việt Nam theo quy định dành cho công dân. Công an TP. Hồ Chí Minh đưa ra hướng dẫn này ngày 3 tháng 12 năm 2026, theo Thanh Niên. Chỉ riêng tên Việt Nam hoặc thẻ căn cước thì chưa đủ để xác định."
+    },
+    {
+      "q": "Người nước ngoài có mua được SIM ở Việt Nam không?",
+      "a": "Có. Khách thuê nước ngoài đăng ký SIM hoặc eSIM Việt Nam bằng hộ chiếu bản gốc của chính mình, thường là trực tiếp tại cửa hàng chính thức của nhà mạng, theo hướng dẫn về SIM của eno.vn, tra cứu vào tháng 12 năm 2026. Từ ngày 15 tháng 4 năm 2026, việc đăng ký còn có bước xác thực khuôn mặt."
+    },
+    {
+      "q": "Người nước ngoài có thuê được xe tự lái ở Việt Nam không?",
+      "a": "Có, nếu có giấy phép lái xe hợp lệ. Theo trang thuê ô tô của eno.vn, cập nhật vào tháng 12 năm 2026, người nước ngoài cần giấy phép lái xe Việt Nam hoặc giấy phép lái xe quốc tế cấp theo Công ước Vienna 1968, mang kèm giấy phép lái xe của nước mình. Giấy phép quốc tế do Mỹ, Canada, Úc, Nhật Bản và Ấn Độ cấp không được chấp nhận."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tư số 87/2026/TT-BCA",
+      "publisher": "Official Gazette of Vietnam",
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-87-2026-tt-bca-469804.htm"
+    },
+    {
+      "title": "Temporary residence declaration portal for foreigners",
+      "publisher": "Ministry of Public Security",
+      "url": "https://tbltkbtt.bocongan.gov.vn/"
+    },
+    {
+      "title": "Hướng dẫn đăng ký, đăng nhập hệ thống KBTT",
+      "publisher": "Ministry of Public Security",
+      "url": "https://tbltkbtt.bocongan.gov.vn/HD%C4%90N_KBTT_CSLT.pdf"
+    },
+    {
+      "title": "Khai báo tạm trú cho người nước ngoài tại Việt Nam (thực hiện tại Công an cấp xã)",
+      "publisher": "An Giang Provincial Police",
+      "url": "https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa"
+    },
+    {
+      "title": "Quy định mới về khai báo tạm trú của người nước ngoài tại Việt Nam",
+      "publisher": "National Law Portal",
+      "url": "https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam"
+    },
+    {
+      "title": "Một số điểm mới của Nghị định số 282/2025/NĐ-CP",
+      "publisher": "Khánh Hòa Provincial Police",
+      "url": "https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den"
+    },
+    {
+      "title": "Chấp hành các quy định về đăng ký, khai báo tạm trú đối với người nước ngoài tại địa bàn cơ sở",
+      "publisher": "An Giang Provincial Police",
+      "url": "https://congan.angiang.gov.vn/chap-hanh-cac-quy-dinh-ve-dang-ky-khai-bao-tam-tru-doi-voi-nguoi-nuoc-ngoai-tai-dia-ban-co-so"
+    },
+    {
+      "title": "Giải đáp thắc mắc liên quan đến việc khai báo tạm trú qua mạng cho người nước ngoài",
+      "publisher": "Ho Chi Minh City Police",
+      "url": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin+hoat+dong/giai+dap+thac+mac+lien+quan+den+viec+khai+bao+tam+tru+qua+mang+cho+nguoi+nuoc+ngoai"
+    },
+    {
+      "title": "Công an phát thông báo đặc biệt tới tất cả người dân có nhà, căn hộ cho thuê, cho mượn",
+      "publisher": "Soha",
+      "url": "https://soha.vn/cong-an-phat-thong-bao-dac-biet-toi-tat-ca-nguoi-dan-co-nha-can-ho-cho-thue-cho-muon-19826102416313828.htm"
+    },
+    {
+      "title": "Tất cả người dân có nhà ở, căn hộ cho thuê, nhà nghỉ, khách sạn chú ý thông báo quan trọng từ công an",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn"
+    },
+    {
+      "title": "Công an TP.HCM nêu 5 lưu ý trong khai báo tạm trú cho người nước ngoài",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/cong-an-tphcm-neu-5-luu-y-trong-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-185261127084551254.htm"
+    },
+    {
+      "title": "Người có 2 quốc tịch lưu ý gì khi khai báo tạm trú tại Việt Nam?",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/nguoi-co-2-quoc-tich-luu-y-gi-khi-khai-bao-tam-tru-tai-viet-nam-1852612031622012.htm"
+    },
+    {
+      "title": "Người thân từ nước ngoài về ở, chủ nhà có phải khai báo tạm trú?",
+      "publisher": "Gia Lai newspaper",
+      "url": "https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html"
+    },
+    {
+      "title": "eSIM and SIM guide for Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/esim-vietnam-guide"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "979dfb29e4a0de9baddcc55800fda652444fc7afc38ac64aff4f8b164f4b65ab",
+      "w": 1672,
+      "h": 941,
+      "alt": "Chủ nhà cầm máy tính xách tay ở cửa căn hộ, chào đón một người thuê nước ngoài mang theo vali.",
+      "caption": "Khai báo tạm trú cho người nước ngoài thuê nhà tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "134ca0dd658315585aebfe847802d33297a565257d37a4c8fdb28b1d492d60da",
+        "w": 1448,
+        "h": 1086,
+        "after": "declare-online",
+        "alt": "Chủ nhà dùng máy tính xách tay, có biểu tượng ngôi nhà và người nối với biểu tượng tòa nhà cơ quan nhà nước và dấu tích.",
+        "caption": "Chủ nhà nộp khai báo tạm trú cho người thuê qua mạng."
+      }
+    ]
+  }
+}

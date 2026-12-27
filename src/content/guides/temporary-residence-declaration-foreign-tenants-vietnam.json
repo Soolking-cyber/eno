@@ -1,0 +1,436 @@
+{
+  "slug": "temporary-residence-declaration-foreign-tenants-vietnam",
+  "title": "Declaring temporary residence for a foreigner in Vietnam",
+  "description": "Landlords must declare a foreign tenant online on arrival. The portal steps, the 12-hour paper deadline, fines by number of people, and what to do on return.",
+  "h1": "How to declare a foreign tenant's temporary residence in Vietnam: deadline, online form and fines",
+  "eyebrow": "Renting to foreigners",
+  "intro": "The landlord must declare a foreign tenant's temporary residence online as soon as the tenant arrives; a paper form must reach the police within 12 hours, or 24 in remote areas, under Circular 87/2026. The Ministry of Public Security issued that circular, and it has applied since 24 July 2026. There is no fee, and one undeclared tenant is enough for a fine.",
+  "keyPoints": [
+    "**The host files, not the tenant.** The declarant is the owner, the owner's legal representative or a person they authorise, according to the Ministry of Public Security's circular, as reported by [Soha](https://soha.vn/cong-an-phat-thong-bao-dac-biet-toi-tat-ca-nguoi-dan-co-nha-can-ho-cho-thue-cho-muon-19826102416313828.htm), as of October 2026.",
+    "**The 12 hours are for paper.** An online declaration is due immediately on arrival. The 12-hour limit, or 24 hours in remote areas, applies to handing in form NA17, according to [An Giang police](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa), read in December 2026.",
+    "**The fine starts at {{vnd:3000000-5000000}}** for one to three undeclared people, and doubles for an organisation, according to Hưng Yên police, as reported by [CafeF](https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn), as of December 2026.",
+    "**A quiet account gets locked.** After 12 months with no declaration the account is suspended, which can catch a landlord with one long-term tenant, according to the [National Law Portal](https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam), as of June 2026.",
+    "**Declare again after a trip abroad.** [An Giang police](https://congan.angiang.gov.vn/chap-hanh-cac-quy-dinh-ve-dang-ky-khai-bao-tam-tru-doi-voi-nguoi-nuoc-ngoai-tai-dia-ban-co-so) said in January 2026 that leaving Vietnam and coming back calls for a new declaration, even if the earlier one still has time left."
+  ],
+  "sections": [
+    {
+      "id": "who-must-declare",
+      "title": "Who must declare a foreign tenant's temporary residence?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The landlord must, or someone the landlord authorises. A temporary residence declaration (khai báo tạm trú) tells the local police which foreigner is staying at an address and for how long. The Ministry of Public Security runs the online system, and the commune-level police (Công an cấp xã), which includes ward police, receive the declaration."
+        },
+        {
+          "type": "p",
+          "text": "The duty covers rented houses and apartments as well as hotels, even for a single night, according to the Ministry of Public Security, as reported by [Soha](https://soha.vn/cong-an-phat-thong-bao-dac-biet-toi-tat-ca-nguoi-dan-co-nha-can-ho-cho-thue-cho-muon-19826102416313828.htm), as of October 2026. The legal basis is Article 33 of the Law on Entry, Exit, Transit and Residence of Foreigners in Vietnam (Law 47/2014/QH13), as amended, which [An Giang police](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa) list for this procedure, and [Circular 87/2026/TT-BCA](https://congbao.chinhphu.vn/van-ban/thong-tu-so-87-2026-tt-bca-469804.htm), issued on 9 June 2026 and in force since 24 July 2026."
+        },
+        {
+          "type": "h3",
+          "text": "What if an agent or manager runs the apartment?"
+        },
+        {
+          "type": "p",
+          "text": "Name the person who will file, in writing. The same Soha report advises putting it in the lease, the management contract or a separate authorisation, and says that using an intermediary or a booking platform does not move the duty away from the accommodation. If you let through an agency, such as [Premier Realty](/premierrealty), an official eno.vn partner with furnished apartments at Sunwah Pearl in Ho Chi Minh City, settle this before the lease is signed. Owners who live overseas can read our guide to [managing an apartment from abroad](/guides/manage-apartment-from-abroad-vietnam)."
+        },
+        {
+          "type": "h3",
+          "text": "Can the tenant declare themselves?"
+        },
+        {
+          "type": "p",
+          "text": "Only with care. An older [Ho Chi Minh City police Q&A](https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin+hoat+dong/giai+dap+thac+mac+lien+quan+den+viec+khai+bao+tam+tru+qua+mang+cho+nguoi+nuoc+ngoai), written under the previous circular, lets a foreigner on a long lease declare themselves if the owner or manager does not live there. The current circular lists the owner, the legal representative or an authorised person. If your tenant will file, give them written authorisation and ask the ward police to confirm they accept it."
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "title": "What is the deadline: immediately, 12 hours or 24 hours?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It depends on how you file: immediately online, or within 12 hours on paper, or 24 in remote areas. Many pages still quote only the 12 hours, which now applies to the paper form."
+        },
+        {
+          "type": "table",
+          "caption": "Deadlines under Circular 87/2026/TT-BCA, according to [An Giang police](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa), read on 26 December 2026",
+          "headers": [
+            "How you file",
+            "Deadline",
+            "What you get back"
+          ],
+          "rows": [
+            [
+              "Online, on the ministry's portal",
+              "Immediately when the foreigner arrives",
+              "An online notice that the declaration was received"
+            ],
+            [
+              "Paper form NA17, most areas",
+              "Send a copy first, then deliver the form within 12 hours of arrival",
+              "The form, confirmed by the commune-level police"
+            ],
+            [
+              "Paper form NA17, remote areas",
+              "Send a copy first, then deliver the form within 24 hours of arrival",
+              "The form, confirmed by the commune-level police"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The police receive declarations 24 hours a day, 7 days a week, and charge no fee, according to the same An Giang police page. A late-evening arrival is therefore no reason to wait until morning."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Open the account before move-in day",
+          "text": "The online deadline starts when the tenant walks in, and a new account also needs an authenticator app. Register and test your login before you hand over the keys."
+        }
+      ]
+    },
+    {
+      "id": "declare-online",
+      "title": "How do I declare temporary residence for a foreigner online?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Use the ministry's portal, [tbltkbtt.bocongan.gov.vn](https://tbltkbtt.bocongan.gov.vn/): register the property, log in with a code from an authenticator app, then enter the tenant. The account steps below follow the [Ministry of Public Security's instructions](https://tbltkbtt.bocongan.gov.vn/HD%C4%90N_KBTT_CSLT.pdf) on the portal, checked on 26 December 2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Start the registration",
+              "text": "Open the portal and choose Register (Đăng ký). Tick the box confirming you have read the rules, then choose Continue (Tiếp tục)."
+            },
+            {
+              "title": "Enter the property and the declarant",
+              "text": "Fill in the required fields on the registration form, then choose Confirm (Xác nhận). Use an email address and phone number you check, because a notice that the account is locked goes there."
+            },
+            {
+              "title": "Log in and link an authenticator app",
+              "text": "Choose Log in (Đăng nhập), then enter your username, password and the picture code. Install an authenticator app, scan the QR code on the screen and type in the code the app shows. Every later login asks for a fresh code."
+            },
+            {
+              "title": "Check the original passport",
+              "text": "Compare the tenant's details with the original passport and the papers the police ask for. Do not work from a photo sent by phone."
+            },
+            {
+              "title": "Enter the tenant",
+              "text": "Complete the fields listed below. Declare every foreigner who will stay, including a partner and children."
+            },
+            {
+              "title": "Submit and keep the proof",
+              "text": "Check the spelling, passport number and dates, then submit. Save the notice that the declaration was received and send the tenant a copy."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What information does the form ask for?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Full name, sex, date of birth and nationality",
+            "Passport number, or the number of another valid international travel document",
+            "The end date of the tenant's permitted stay, from the papers the police ask for",
+            "How long the tenant expects to stay at your address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "That list comes from the circular, as set out by the [National Law Portal](https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam) in June 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Which dates do landlords get wrong?"
+        },
+        {
+          "type": "p",
+          "text": "The arrival date is the day the tenant reaches your property, not the day they entered Vietnam. The expected departure date cannot be later than the end of the tenant's permitted stay, even if the lease runs longer. Ho Chi Minh City police gave both warnings, as reported by [Thanh Niên](https://thanhnien.vn/cong-an-tphcm-neu-5-luu-y-trong-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-185261127084551254.htm) on 27 November 2026."
+        },
+        {
+          "type": "h3",
+          "text": "What if the portal is down or my account is locked?"
+        },
+        {
+          "type": "p",
+          "text": "File paper form NA17 with the commune-level police within the deadline above. An account is locked after 12 months without a declaration, or when its information is found to be inaccurate. In the first case, you send a request in the system and access is restored immediately; in the second, once you have corrected the information, according to the [National Law Portal](https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam), as of June 2026. With one tenant on a long lease, check your login before the next arrival."
+        }
+      ]
+    },
+    {
+      "id": "fines",
+      "title": "What is the fine for not declaring a foreign tenant?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An individual landlord faces {{vnd:3000000-5000000}} for one to three undeclared people, and more as the number rises. The amounts are in Article 21 of Decree 282/2025/NĐ-CP, in force since 15 December 2025, according to [Khánh Hòa police](https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den)."
+        },
+        {
+          "type": "table",
+          "caption": "Fines for failing to declare, according to Hưng Yên police, as reported by [CafeF](https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn), as of December 2026. The organisation column applies the rule, in the same report, that organisations pay double",
+          "headers": [
+            "Foreigners not declared",
+            "Individual",
+            "Organisation"
+          ],
+          "rows": [
+            [
+              "1 to 3",
+              "{{vnd:3000000-5000000}}",
+              "{{vnd:6000000-10000000}}"
+            ],
+            [
+              "4 to 8",
+              "{{vnd:10000000-15000000}}",
+              "{{vnd:20000000-30000000}}"
+            ],
+            [
+              "9 or more",
+              "{{vnd:15000000-20000000}}",
+              "{{vnd:30000000-40000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**False details:** opening an online account with false information carries the same {{vnd:3000000-5000000}} fine as the lowest band.",
+            "**Unlawful stay:** hosting someone who is in Vietnam unlawfully, or not reporting the signs of it, costs an individual {{vnd:20000000-25000000}}, according to the same CafeF report.",
+            "**The tenant can be fined too:** a foreigner who does not show the host the documents needed for the declaration faces {{vnd:3000000-5000000}}, according to [Khánh Hòa police](https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Private homes are not overlooked. In November 2026, police in Hưng Yên fined a woman {{vnd:4000000}} for not declaring her own son, a German national who stayed with her from 10 to 13 November, according to [Gia Lai newspaper](https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html)."
+        }
+      ]
+    },
+    {
+      "id": "long-stay-tenants",
+      "title": "Does it change anything if the tenant already lives in Vietnam long term?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No: a long-term resident who moves into your property still has to be declared. The official pages we read describe one procedure for foreigners staying at an address, with no exemption for people who have lived here for years."
+        },
+        {
+          "type": "p",
+          "text": "What differs is the end date you enter, which comes from the tenant's own papers. A declaration at a previous address does not carry over to yours. The declaration must also be made again when passport information changes, according to Hưng Yên police, as reported by [CafeF](https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn), so ask tenants to tell you when they renew a passport."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Changing the date does not extend anyone's stay",
+          "text": "Moving the departure date in the portal has no effect on how long the tenant may remain in Vietnam, Ho Chi Minh City police warn. Check the permitted end date first, and only then update the record."
+        }
+      ]
+    },
+    {
+      "id": "leaving-and-returning",
+      "title": "Do I declare again when the tenant leaves and comes back?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, if the tenant left Vietnam and re-entered: file a new declaration as soon as they return to your property. [An Giang police](https://congan.angiang.gov.vn/chap-hanh-cac-quy-dinh-ve-dang-ky-khai-bao-tam-tru-doi-voi-nguoi-nuoc-ngoai-tai-dia-ban-co-so) said so on 23 January 2026, even where the earlier declaration has not run out. That guidance predates the current circular, so ask your ward police if they handle it differently."
+        },
+        {
+          "type": "table",
+          "caption": "What to do when a tenant's stay changes, based on police guidance read on 26 December 2026",
+          "headers": [
+            "What happened",
+            "What the landlord does"
+          ],
+          "rows": [
+            [
+              "The tenant went abroad and came back",
+              "File a new declaration on their return to the property"
+            ],
+            [
+              "The tenant moved out early",
+              "Update the departure date in the portal at once"
+            ],
+            [
+              "The tenant is staying longer",
+              "Check their permitted end date, then update the departure date"
+            ],
+            [
+              "The tenant moved to another address",
+              "Update your record at once; the new host declares them there"
+            ],
+            [
+              "The tenant spent nights elsewhere in Vietnam",
+              "The place where they stayed declares them; ask your ward police if your record needs a change"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Put one line in the lease asking the tenant to message you before leaving Vietnam and on the day they return. Without it, you may not know that a new declaration is due. Our [room and house rental contract template](/guides/room-rental-contract-vietnam-template) is a starting point."
+        }
+      ]
+    },
+    {
+      "id": "what-tenant-hands-over",
+      "title": "What should the tenant give the landlord?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The tenant should show the original passport and the papers the police ask for, and give the dates of the stay. A photo or photocopy does not replace the original at check-in, according to Ho Chi Minh City police, as reported by [Thanh Niên](https://thanhnien.vn/cong-an-tphcm-neu-5-luu-y-trong-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-185261127084551254.htm) on 27 November 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The original passport used for the latest entry to Vietnam, for the landlord to check and hand back",
+            "The other papers the police ask for, also as originals",
+            "The same documents for every foreigner who will live there, children included",
+            "The actual move-in date and the expected departure date",
+            "A phone number, and a promise to report trips abroad and a new passport"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In return, the tenant should ask for a copy of the confirmation. If you are the tenant, our guide to [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner) covers viewings, the lease and bills. If you are the landlord, see our guide to [renting to foreigners in Ho Chi Minh City](/guides/renting-to-foreigners-ho-chi-minh-city) for the rest of the letting."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Which papers a foreigner needs to live in Vietnam.** Ask the ward police which documents they want to see with the passport.",
+            "**Every screen of the tenant form.** The ministry's published instructions cover registration and login. If a field is unclear, ask the commune-level police where the property is.",
+            "**Several properties on one account.** The pages we read do not settle this, so ask the ward police before you register a second address.",
+            "**Vietnamese tenants.** They follow a separate notice of stay, although it uses the same portal."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I have to declare a foreign friend or relative who stays with me?",
+      "a": "Yes. A foreigner who stays overnight must be declared even for a single night, according to the Ministry of Public Security, as of October 2026. Family is not exempt: in November 2026, police in Hưng Yên fined a mother who had not declared her son, a German national, for a stay of four days."
+    },
+    {
+      "q": "What if my tenant has both Vietnamese and foreign nationality?",
+      "a": "The passport used for the latest entry to Vietnam decides. Someone who entered on a foreign passport is declared as a foreigner, and someone who entered on a Vietnamese passport follows the rules for citizens. Ho Chi Minh City police gave this guidance on 3 December 2026, as reported by Thanh Niên. A Vietnamese name or ID card alone does not settle it."
+    },
+    {
+      "q": "Can foreigners buy a SIM card in Vietnam?",
+      "a": "Yes. A foreign tenant registers a Vietnamese SIM or eSIM with their own original passport, usually in person at an operator's official store, according to eno.vn's SIM guide, read in December 2026. Since 15 April 2026, the registration also includes a face check."
+    },
+    {
+      "q": "Can foreigners rent a self-drive car in Vietnam?",
+      "a": "Yes, with a valid licence. According to eno.vn's car rental page, updated in December 2026, a foreigner needs either a Vietnamese licence or an international permit issued under the 1968 Vienna Convention, carried with the home licence. Permits from the US, Canada, Australia, Japan and India do not count."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tư số 87/2026/TT-BCA",
+      "publisher": "Official Gazette of Vietnam",
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-87-2026-tt-bca-469804.htm"
+    },
+    {
+      "title": "Temporary residence declaration portal for foreigners",
+      "publisher": "Ministry of Public Security",
+      "url": "https://tbltkbtt.bocongan.gov.vn/"
+    },
+    {
+      "title": "Hướng dẫn đăng ký, đăng nhập hệ thống KBTT",
+      "publisher": "Ministry of Public Security",
+      "url": "https://tbltkbtt.bocongan.gov.vn/HD%C4%90N_KBTT_CSLT.pdf"
+    },
+    {
+      "title": "Khai báo tạm trú cho người nước ngoài tại Việt Nam (thực hiện tại Công an cấp xã)",
+      "publisher": "An Giang Provincial Police",
+      "url": "https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa"
+    },
+    {
+      "title": "Quy định mới về khai báo tạm trú của người nước ngoài tại Việt Nam",
+      "publisher": "National Law Portal",
+      "url": "https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam"
+    },
+    {
+      "title": "Một số điểm mới của Nghị định số 282/2025/NĐ-CP",
+      "publisher": "Khánh Hòa Provincial Police",
+      "url": "https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den"
+    },
+    {
+      "title": "Chấp hành các quy định về đăng ký, khai báo tạm trú đối với người nước ngoài tại địa bàn cơ sở",
+      "publisher": "An Giang Provincial Police",
+      "url": "https://congan.angiang.gov.vn/chap-hanh-cac-quy-dinh-ve-dang-ky-khai-bao-tam-tru-doi-voi-nguoi-nuoc-ngoai-tai-dia-ban-co-so"
+    },
+    {
+      "title": "Giải đáp thắc mắc liên quan đến việc khai báo tạm trú qua mạng cho người nước ngoài",
+      "publisher": "Ho Chi Minh City Police",
+      "url": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin+hoat+dong/giai+dap+thac+mac+lien+quan+den+viec+khai+bao+tam+tru+qua+mang+cho+nguoi+nuoc+ngoai"
+    },
+    {
+      "title": "Công an phát thông báo đặc biệt tới tất cả người dân có nhà, căn hộ cho thuê, cho mượn",
+      "publisher": "Soha",
+      "url": "https://soha.vn/cong-an-phat-thong-bao-dac-biet-toi-tat-ca-nguoi-dan-co-nha-can-ho-cho-thue-cho-muon-19826102416313828.htm"
+    },
+    {
+      "title": "Tất cả người dân có nhà ở, căn hộ cho thuê, nhà nghỉ, khách sạn chú ý thông báo quan trọng từ công an",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/tat-ca-nguoi-dan-co-nha-o-can-ho-cho-thue-nha-nghi-khach-san-chu-y-thong-bao-quan-trong-tu-cong-an-18826121407403494.chn"
+    },
+    {
+      "title": "Công an TP.HCM nêu 5 lưu ý trong khai báo tạm trú cho người nước ngoài",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/cong-an-tphcm-neu-5-luu-y-trong-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-185261127084551254.htm"
+    },
+    {
+      "title": "Người có 2 quốc tịch lưu ý gì khi khai báo tạm trú tại Việt Nam?",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/nguoi-co-2-quoc-tich-luu-y-gi-khi-khai-bao-tam-tru-tai-viet-nam-1852612031622012.htm"
+    },
+    {
+      "title": "Người thân từ nước ngoài về ở, chủ nhà có phải khai báo tạm trú?",
+      "publisher": "Gia Lai newspaper",
+      "url": "https://baogialai.com.vn/nguoi-than-tu-nuoc-ngoai-ve-o-chu-nha-co-phai-khai-bao-tam-tru-post605432.html"
+    },
+    {
+      "title": "eSIM and SIM guide for Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/esim-vietnam-guide"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "979dfb29e4a0de9baddcc55800fda652444fc7afc38ac64aff4f8b164f4b65ab",
+      "w": 1672,
+      "h": 941,
+      "alt": "A landlord holds a laptop at an apartment doorway while welcoming a foreign tenant with a suitcase.",
+      "caption": "Declaring temporary residence for a foreign tenant in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "134ca0dd658315585aebfe847802d33297a565257d37a4c8fdb28b1d492d60da",
+        "w": 1448,
+        "h": 1086,
+        "after": "declare-online",
+        "alt": "A landlord uses a laptop with house and person icons connected to a civic building symbol and a checkmark.",
+        "caption": "The landlord submits the tenant's temporary residence declaration online."
+      }
+    ]
+  }
+}

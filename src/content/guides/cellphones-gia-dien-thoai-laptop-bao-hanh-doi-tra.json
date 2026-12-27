@@ -1,0 +1,640 @@
+{
+  "slug": "cellphones-gia-dien-thoai-laptop-bao-hanh-doi-tra",
+  "title": "CellphoneS Việt Nam: điện thoại, laptop, giá và bảo hành",
+  "description": "CellphoneS bán gì tại Việt Nam, giá iPhone 18 Pro Max và MacBook Air M5, chính sách đổi máy 30 ngày, phí trả hàng, giờ mở cửa và cách mua.",
+  "h1": "CellphoneS tại Việt Nam: giá điện thoại và laptop, bảo hành, đổi trả và cửa hàng",
+  "eyebrow": "Điện thoại và laptop",
+  "intro": "CellphoneS là chuỗi bán lẻ điện tử của Việt Nam có 184 cửa hàng, theo trang cửa hàng của chuỗi vào tháng 12 năm 2026, bán điện thoại, laptop, máy tính bảng, thiết bị âm thanh và điện tử gia đình. Điện thoại và laptop mới bị lỗi phần cứng do nhà sản xuất được đổi trong 30 ngày. Nếu đổi ý trong thời gian này, bạn mất 20% giá máy. Các cửa hàng ở TP. Hồ Chí Minh, Hà Nội và Đà Nẵng ghi giờ mở cửa từ 8:00 đến 22:00 mỗi ngày.",
+  "keyPoints": [
+    "iPhone 18 Pro Max 256GB màu đen có giá {{vnd:41290000}}. Màu bạc được ghi hai mức: {{vnd:41290000}} trong phần nội dung trang và {{vnd:41490000}} ở ô chọn màu; hai màu còn lại giá {{vnd:41490000}}, theo [CellphoneS](https://cellphones.com.vn/iphone-18-pro-max.html), tính đến ngày 26 tháng 12 năm 2026.",
+    "Giá MacBook Air M5 thấp nhất chúng tôi thấy là {{vnd:34290000}}, cho bản 13 inch 16GB, 512GB kèm sạc 70W, theo [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), tính đến ngày 26 tháng 12 năm 2026.",
+    "Trả lại điện thoại hoặc laptop trong 30 ngày đầu mất 20% giá hiện tại của máy, hoặc 20% số tiền bạn đã trả nếu số đó thấp hơn, theo [chính sách bảo hành của CellphoneS](https://cellphones.com.vn/chinh-sach-bao-hanh), đọc vào tháng 12 năm 2026.",
+    "Hãy kiểm tra vết xước, bụi và điểm chết trên thiết bị Apple trước khi rời quầy. Lỗi ngoại hình báo sau đó không được đổi trong 30 ngày, theo [chính sách khui hộp Apple của CellphoneS](https://cellphones.com.vn/chinh-sach-khui-hop-apple).",
+    "Với đơn hàng trên {{vnd:30000000}}, bạn phải chuyển khoản toàn bộ giá trị, hoặc ít nhất là phần vượt mức đó, theo [chính sách giao hàng của CellphoneS](https://cellphones.com.vn/chinh-sach-giao-hang), đọc vào tháng 12 năm 2026."
+  ],
+  "sections": [
+    {
+      "id": "what-is-cellphones",
+      "title": "CellphoneS là gì và bán những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "CellphoneS là chuỗi cửa hàng điện tử có website bán hàng, do công ty Diệu Phúc vận hành. Dù tên gọi như vậy, chuỗi này bán nhiều thứ hơn điện thoại: laptop, máy tính bảng, đồng hồ, tai nghe, màn hình, tivi và đồ gia dụng cũng có trong các chính sách của họ."
+        },
+        {
+          "type": "p",
+          "text": "Chuỗi bán cả máy cũ lẫn máy mới, và hai loại có chế độ bảo hành khác nhau. Chuỗi có 184 cửa hàng cùng 26 cửa hàng dịch vụ Điện Thoại Vui, theo [CellphoneS](https://cellphones.com.vn/dia-chi-cua-hang), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "CellphoneS cũng có một trang trên eno.vn, được gắn nhãn \"Cửa hàng liên kết\". [Gian hàng của CellphoneS trên eno.vn](/sellers/cmt78nvif0000gpq48kvzmxjw) hiển thị các sản phẩm với giá bằng đồng. eno.vn không phải là bên bán: bạn trả tiền cho CellphoneS trên website của họ."
+        },
+        {
+          "type": "p",
+          "text": "Phần trang gian hàng mà chúng tôi đọc được ngày 26 tháng 12 năm 2026 có tai nghe chụp tai và tai nghe nhét tai, từ {{vnd:790000}} cho Sony WH-CH520 đến {{vnd:7770000}} cho tai nghe Bose QuietComfort Ultra. Ở đó không có điện thoại hay MacBook, nên giá điện thoại và MacBook dưới đây lấy từ website của chính CellphoneS."
+        }
+      ]
+    },
+    {
+      "id": "cellphones-prices",
+      "title": "Điện thoại ở CellphoneS giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Các mẫu điện thoại mới chúng tôi kiểm tra có giá từ {{vnd:7290000}} cho Samsung Galaxy A17 5G đến {{vnd:77690000}} cho iPhone 18 Pro Max 2TB. Đây là giá trên trang sản phẩm của CellphoneS, đọc ngày 26 tháng 12 năm 2026. CellphoneS tự đặt giá và có thể thay đổi."
+        },
+        {
+          "type": "table",
+          "caption": "Điện thoại mới trên trang sản phẩm CellphoneS, giá thấp nhất ở ô chọn màu, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Điện thoại",
+            "Dung lượng",
+            "Giá niêm yết"
+          ],
+          "rows": [
+            [
+              "[Samsung Galaxy A17 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-a17-5g.html)",
+              "128GB",
+              "{{vnd:7290000}}"
+            ],
+            [
+              "[Samsung Galaxy S26 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26.html)",
+              "256GB",
+              "{{vnd:22490000}}"
+            ],
+            [
+              "[Samsung Galaxy S26 Plus 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-plus.html)",
+              "256GB",
+              "{{vnd:23590000}} (chỉ màu xanh; các màu khác không hiện giá)"
+            ],
+            [
+              "[Samsung Galaxy S26 Ultra 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-ultra.html)",
+              "256GB",
+              "{{vnd:32490000}} (nội dung trang ghi {{vnd:31490000}})"
+            ],
+            [
+              "[Samsung Galaxy Z Fold8 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8.html)",
+              "256GB",
+              "{{vnd:38990000}}"
+            ],
+            [
+              "[iPhone 18 Pro](https://cellphones.com.vn/iphone-18-pro.html)",
+              "256GB",
+              "{{vnd:38690000}}"
+            ],
+            [
+              "[iPhone 18 Pro Max](https://cellphones.com.vn/iphone-18-pro-max.html)",
+              "256GB",
+              "{{vnd:41290000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trước khi thanh toán, hãy xác nhận với CellphoneS về bảo hành, màu sắc và tình trạng còn hàng. Nếu ngân sách thấp hơn, bạn có thể so sánh các lựa chọn trong bài [điện thoại giá rẻ ở Việt Nam](/guides/cheap-phones-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "iphone-18-pro-max-cellphones-vietnam",
+      "title": "iPhone 18 Pro Max tại CellphoneS Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá khởi điểm là {{vnd:41290000}} cho bản 256GB. Ở dung lượng này, bảng giá của ba chuỗi dưới đây chênh nhau không quá {{vnd:200000}}. Ở bản 1TB, mức chênh lớn hơn nhiều."
+        },
+        {
+          "type": "p",
+          "text": "Có một điểm cần lưu ý ở FPT Shop. Đầu trang ghi {{vnd:39990000}} cho bản 256GB màu đỏ rượu vang, còn mục thu cũ đổi mới ghi đúng con số đó là giá khi đổi máy cũ. Hãy hỏi FPT Shop giá nào áp dụng khi bạn không đổi máy cũ."
+        },
+        {
+          "type": "table",
+          "caption": "Giá iPhone 18 Pro Max trên trang của từng bên bán, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Bên bán",
+            "256GB",
+            "512GB",
+            "1TB",
+            "2TB"
+          ],
+          "rows": [
+            [
+              "[CellphoneS](https://cellphones.com.vn/iphone-18-pro-max.html)",
+              "{{vnd:41290000-41490000}}",
+              "{{vnd:47990000}}",
+              "{{vnd:58190000-58790000}}",
+              "{{vnd:77690000-78290000}}"
+            ],
+            [
+              "[FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-pro-max)",
+              "{{vnd:41490000}} trong bảng giá; {{vnd:39990000}} ở đầu trang",
+              "{{vnd:47990000}}",
+              "{{vnd:58790000}}",
+              "{{vnd:77990000}}"
+            ],
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-18-pro-max)",
+              "{{vnd:41490000}}",
+              "{{vnd:47990000}}",
+              "{{vnd:60490000}}",
+              "{{vnd:77990000}}"
+            ],
+            [
+              "[Apple Việt Nam](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro)",
+              "{{vnd:41999000}}",
+              "{{vnd:48499000}}",
+              "{{vnd:61499000}}",
+              "{{vnd:80999000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao màu sắc làm giá thay đổi?"
+        },
+        {
+          "type": "p",
+          "text": "CellphoneS đặt giá riêng cho một số màu. Màu đen có giá thấp hơn ở các bản 256GB, 1TB và 2TB. Ở bản 512GB, cả bốn màu đồng giá."
+        },
+        {
+          "type": "p",
+          "text": "Giá bản 256GB màu bạc không thống nhất trên [trang CellphoneS](https://cellphones.com.vn/iphone-18-pro-max.html). Ngày 26 tháng 12 năm 2026, một dòng trong phần nội dung ghi {{vnd:41290000}}, còn ô chọn màu hiện {{vnd:41490000}}. Hãy xác nhận giá màu bạc trước khi đặt hàng."
+        },
+        {
+          "type": "h3",
+          "text": "Trong hộp có gì?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn nhận được cáp USB-C nhưng không có củ sạc. Máy được bảo hành 12 tháng tại trung tâm bảo hành ủy quyền của Apple, theo [CellphoneS](https://cellphones.com.vn/iphone-18-pro-max.html), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Cùng trang đó đưa ra hai mức giới hạn khác nhau cho trợ giá thu cũ và cho trả góp 0%. Hãy hỏi rõ con số áp dụng cho máy của bạn trước khi tính đến các ưu đãi này. Về giá ở các nước khác, xem [giá iPhone ở Việt Nam và nước ngoài](/huong-dan/mua-iphone-o-viet-nam-co-re-hon-khong)."
+        }
+      ]
+    },
+    {
+      "id": "cellphones-macbook-air-m5",
+      "title": "MacBook Air M5 tại CellphoneS: bản nào giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bản 13 inch có giá từ {{vnd:34290000}} và bản 15 inch từ {{vnd:40390000}}, theo [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), tính đến ngày 26 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Một số mẫu MacBook Air M5 mới tại [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Mẫu máy",
+            "RAM và ổ cứng",
+            "Giá",
+            "Giá gạch ngang"
+          ],
+          "rows": [
+            [
+              "13 inch, GPU 8 nhân, sạc 70W",
+              "16GB, 512GB",
+              "{{vnd:34290000}}",
+              "{{vnd:36590000}}"
+            ],
+            [
+              "13 inch, GPU 10 nhân, sạc 70W",
+              "24GB, 512GB",
+              "{{vnd:39990000}}",
+              "{{vnd:41490000}}"
+            ],
+            [
+              "13 inch, GPU 10 nhân, sạc 70W",
+              "16GB, 1TB",
+              "{{vnd:40890000}}",
+              "{{vnd:44250000}}"
+            ],
+            [
+              "15 inch, GPU 10 nhân",
+              "16GB, 512GB",
+              "{{vnd:40390000}}",
+              "{{vnd:41990000}}"
+            ],
+            [
+              "15 inch, GPU 10 nhân",
+              "24GB, 1TB",
+              "{{vnd:51990000}}",
+              "{{vnd:55750000}}"
+            ],
+            [
+              "15 inch, GPU 10 nhân, sạc 70W",
+              "32GB, 1TB",
+              "{{vnd:58990000}}",
+              "{{vnd:61250000}}"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "So sánh các bản theo củ sạc",
+          "text": "Cùng một mẫu 13 inch 16GB, 512GB xuất hiện hai lần. Ngày 26 tháng 12 năm 2026, bản có ghi sạc 70W trong tên giá {{vnd:34290000}}, còn bản không ghi giá {{vnd:34890000}}. Hãy mở cả hai trang trước khi đặt hàng."
+        },
+        {
+          "type": "p",
+          "text": "Giá dành cho sinh viên thấp hơn {{vnd:500000}} ở hầu hết các mẫu. Hãy hỏi loại giấy tờ sinh viên nào được chấp nhận và ưu đãi này có dùng chung với trả góp không: [CellphoneS](https://cellphones.com.vn/tra-gop) cho biết bạn chỉ được dùng ưu đãi sinh viên hoặc ưu đãi S-Finance, không dùng cả hai."
+        }
+      ]
+    },
+    {
+      "id": "warranty-and-returns",
+      "title": "Chính sách bảo hành và đổi trả của CellphoneS gồm những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Điện thoại hoặc laptop mới bị lỗi phần cứng do nhà sản xuất được đổi một đổi một trong 30 ngày. Nếu trả máy chỉ vì không hợp nhu cầu, bạn mất một tỷ lệ phần trăm giá máy. Các con số dưới đây lấy từ [chính sách bảo hành của CellphoneS](https://cellphones.com.vn/chinh-sach-bao-hanh), đọc vào tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Thời hạn đổi và phí trả hàng theo [chính sách CellphoneS](https://cellphones.com.vn/chinh-sach-bao-hanh), đọc vào tháng 12 năm 2026",
+          "headers": [
+            "Sản phẩm",
+            "Đổi khi lỗi phần cứng",
+            "Phí trả hàng"
+          ],
+          "rows": [
+            [
+              "Điện thoại, máy tính bảng, MacBook, Apple Watch",
+              "30 ngày",
+              "20% trong 30 ngày đầu, sau đó thỏa thuận"
+            ],
+            [
+              "Laptop khác",
+              "30 ngày",
+              "20% trong 30 ngày đầu, sau đó thỏa thuận"
+            ],
+            [
+              "Máy cũ",
+              "30 ngày",
+              "15% trong 30 ngày đầu, sau đó thỏa thuận"
+            ],
+            [
+              "Màn hình",
+              "15 ngày",
+              "20% trong 15 ngày đầu, sau đó thỏa thuận"
+            ],
+            [
+              "Loa và tai nghe cao cấp",
+              "15 ngày",
+              "40% trong 30 ngày đầu, 50% từ ngày 31 đến 60"
+            ],
+            [
+              "Tivi",
+              "30 ngày",
+              "Không nhận trả"
+            ],
+            [
+              "Đồ gia dụng",
+              "15 ngày",
+              "Không nhận trả"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Máy trả lại phải còn như mới, đủ hộp, phụ kiện và quà tặng. Hãy đăng xuất iCloud, Google và các tài khoản tương tự trước. Chính sách chỉ coi điểm chết là lỗi khi có từ 3 điểm trên điện thoại, hoặc một điểm lớn hơn 1 mm, và từ 5 điểm trên laptop hoặc màn hình."
+        },
+        {
+          "type": "h3",
+          "text": "Điện thoại hoặc laptop cũ được bảo hành bao lâu?"
+        },
+        {
+          "type": "p",
+          "text": "Thời hạn là 6 hoặc 12 tháng, tùy phân loại máy. Máy bán dưới dạng đã kích hoạt được bảo hành 12 tháng. Máy cũ xếp loại đẹp hoặc trầy xước được bảo hành 6 tháng tại CellphoneS, theo [chính sách hàng cũ](https://cellphones.com.vn/chinh-sach-bao-hanh-hang-cu) của chuỗi, đọc vào tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Bảo hành có bao gồm rơi vỡ và vào nước không?"
+        },
+        {
+          "type": "p",
+          "text": "Không, việc đổi máy chỉ áp dụng cho lỗi của nhà sản xuất. CellphoneS bán riêng gói bảo hành rơi vỡ và vào chất lỏng 12 tháng cho điện thoại và máy tính bảng, với phí dịch vụ 10% cho mỗi lần sửa, theo [trang bảo hành mở rộng](https://cellphones.com.vn/bieu-phi-bao-hanh-mo-rong). Trang này không ghi giá gói cho điện thoại hay laptop, nên hãy hỏi tại quầy."
+        }
+      ]
+    },
+    {
+      "id": "compare-return-terms",
+      "title": "CellphoneS, FPT Shop hay Thế Giới Di Động: điều khoản bên nào hợp với bạn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cả ba đều đổi điện thoại mới bị lỗi trong tháng đầu mà không thu phí. Điểm khác nhau là bạn mất bao nhiêu nếu đổi ý, và quyền lợi sau tháng đầu ra sao."
+        },
+        {
+          "type": "table",
+          "caption": "Điều khoản cho điện thoại và laptop mới, theo chính sách của từng bên bán, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Bên bán",
+            "Đổi ý trong tháng đầu",
+            "Sau tháng đầu",
+            "Phù hợp với"
+          ],
+          "rows": [
+            [
+              "[CellphoneS](https://cellphones.com.vn/chinh-sach-bao-hanh)",
+              "Phí 20%",
+              "Phí trả hàng theo thỏa thuận, không công bố",
+              "Người muốn có cả máy mới và máy cũ trong cùng một chuỗi"
+            ],
+            [
+              "[FPT Shop](https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham)",
+              "Phí 30%",
+              "Thêm 5 điểm phần trăm cho mỗi tháng tiếp theo, tối đa 365 ngày",
+              "Người muốn mức phí về sau được ấn định bằng văn bản"
+            ],
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/chinh-sach-bao-hanh-san-pham)",
+              "Phí 20%",
+              "Thêm 10% mỗi tháng đến tháng 12; máy lỗi vẫn được đổi với mức phí tăng dần",
+              "Người muốn có điều khoản đổi máy trong trọn một năm"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy chọn bên bán khác nếu bạn cần mức phí trả hàng được công bố sau ngày 30, vì CellphoneS áp dụng thỏa thuận. Để biết thêm cửa hàng, xem [mua điện thoại ở đâu tại Việt Nam](/huong-dan/mua-dien-thoai-o-dau-uy-tin)."
+        }
+      ]
+    },
+    {
+      "id": "where-in-vietnam",
+      "title": "CellphoneS ở đâu tại Việt Nam và liên hệ thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TP. Hồ Chí Minh có 49 cửa hàng trong danh sách, Hà Nội có 19 và Đà Nẵng có 2, theo các trang thành phố của CellphoneS, tính đến tháng 12 năm 2026. Giờ mở cửa được ghi là 8:00 đến 22:00 mỗi ngày."
+        },
+        {
+          "type": "table",
+          "caption": "Một số cửa hàng trên các trang thành phố của CellphoneS, đọc ngày 26 tháng 12 năm 2026",
+          "headers": [
+            "Khu vực",
+            "Địa chỉ"
+          ],
+          "rows": [
+            [
+              "[TP. Hồ Chí Minh](https://cellphones.com.vn/dia-chi-cua-hang/ho-chi-minh), Quận 1",
+              "157-159 Nguyễn Thị Minh Khai; 134 Nguyễn Thái Học"
+            ],
+            [
+              "TP. Hồ Chí Minh, Quận 2",
+              "139 Trần Não; 190 Nguyễn Thị Định"
+            ],
+            [
+              "TP. Hồ Chí Minh, Quận 7",
+              "435 Nguyễn Thị Thập; 571 Huỳnh Tấn Phát"
+            ],
+            [
+              "TP. Hồ Chí Minh, Bình Thạnh",
+              "377-379 Điện Biên Phủ; 536 Xô Viết Nghệ Tĩnh"
+            ],
+            [
+              "[Hà Nội](https://cellphones.com.vn/dia-chi-cua-hang/ha-noi), Hoàn Kiếm",
+              "21A Hàng Bài"
+            ],
+            [
+              "Hà Nội, Tây Hồ",
+              "124-126-128 Lạc Long Quân"
+            ],
+            [
+              "[Đà Nẵng](https://cellphones.com.vn/dia-chi-cua-hang/da-nang)",
+              "369 Nguyễn Văn Linh; 912 Tôn Đức Thắng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đây là tên quận cũ mà CellphoneS vẫn dùng. Địa chỉ chính thức đã dùng tên phường mới từ tháng 7 năm 2025, nên hãy tìm trên bản đồ theo tên đường và số nhà."
+        },
+        {
+          "type": "p",
+          "text": "Nếu mua laptop, hãy tìm cửa hàng được ghi là trung tâm laptop và nhà thông minh. Trong bảng, đó là 435 Nguyễn Thị Thập, 571 Huỳnh Tấn Phát và 377-379 Điện Biên Phủ."
+        },
+        {
+          "type": "p",
+          "text": "Tổng đài mua hàng và bảo hành là 1800.2097, nhánh 1, từ 7:30 đến 22:00. Hỗ trợ kỹ thuật là nhánh 2, còn khiếu nại gọi 1800.2063, theo [CellphoneS](https://cellphones.com.vn/dia-chi-cua-hang), tính đến tháng 12 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "how-to-buy",
+      "title": "Mua hàng ở CellphoneS thế nào để không gặp bất ngờ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước tiên hãy xác nhận đúng phiên bản và tình trạng còn hàng, rồi kiểm tra máy trước khi bạn ra về hoặc trước khi nhân viên giao hàng rời đi. Các quy định thanh toán và giao hàng dưới đây lấy từ [chính sách giao hàng của CellphoneS](https://cellphones.com.vn/chinh-sach-giao-hang), đọc vào tháng 12 năm 2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn đúng phiên bản",
+              "text": "Đối chiếu dung lượng, màu sắc và củ sạc. Bạn có thể xem [gian hàng của CellphoneS trên eno.vn](/sellers/cmt78nvif0000gpq48kvzmxjw) và nhắn tin tại đó để hỏi còn hàng không. Liên kết mua mở trang của chính CellphoneS, và eno.vn có thể nhận hoa hồng mà bạn không phải trả."
+            },
+            {
+              "title": "Chọn nhận tại cửa hàng hay giao tận nơi",
+              "text": "Ở trung tâm TP. Hồ Chí Minh và Hà Nội, giao hàng mất 1 đến 2 giờ nếu có cửa hàng còn hàng trong phạm vi 10 km. Khu vực không có cửa hàng mất 2 đến 5 ngày. Đơn từ {{vnd:300000}} không tính phí giao; dưới mức đó, người không phải thành viên trả {{vnd:15000}}. Hàng cồng kềnh có thể tốn thêm phí."
+            },
+            {
+              "title": "Chuẩn bị thanh toán và giấy tờ",
+              "text": "Với đơn từ {{vnd:10000000}}, CellphoneS có thể kiểm tra thẻ thanh toán và căn cước công dân Việt Nam (CCCD) của chủ thẻ trước khi giao hàng. Chính sách không nói chủ thẻ là người nước ngoài phải xuất trình gì. Hãy gọi 1800.2097 trước, hoặc hỏi về việc thanh toán tại cửa hàng."
+            },
+            {
+              "title": "Thanh toán, mở hộp và kiểm tra",
+              "text": "Thiết bị Apple phải được thanh toán đủ trước khi mở hộp, và được mở, kích hoạt tại cửa hàng hoặc trước mặt nhân viên giao hàng. Hãy kiểm tra thân máy, màn hình và camera trước khi kích hoạt. Máy có lỗi ngoại hình sẽ được đổi ngay lúc đó."
+            },
+            {
+              "title": "Giữ lại chứng từ",
+              "text": "Giữ hóa đơn, hộp và mọi phụ kiện. Bạn cần có đầy đủ khi trả hàng."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Người nước ngoài có mua trả góp được không?"
+        },
+        {
+          "type": "p",
+          "text": "Các điều khoản công bố chưa trả lời rõ. Trả góp qua công ty tài chính yêu cầu CCCD, còn [trang trả góp của CellphoneS](https://cellphones.com.vn/tra-gop) không nói gì về hộ chiếu hay quốc tịch, tính đến tháng 12 năm 2026. Trả góp qua thẻ áp dụng với hơn 25 ngân hàng, nên hãy hỏi ngân hàng phát hành xem thẻ của bạn có đủ điều kiện không và phí chuyển đổi là bao nhiêu."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Tình trạng còn hàng tại một cửa hàng.** Thông tin này thay đổi hằng ngày, nên hãy gọi 1800.2097 trước khi đi.",
+            "**Giá điện thoại cũ.** Xem [giá iPhone cũ theo từng mẫu](/huong-dan/iphone-cu) để nắm thị trường chung.",
+            "**Giá laptop Windows.** Hôm nay chúng tôi chỉ kiểm tra MacBook. Để chọn kích thước, xem [laptop 14 inch hay 15,6 inch](/huong-dan/nen-mua-laptop-14-inch-hay-15-6-inch).",
+            "**Bảo hành ở nước khác.** Hãy hỏi nhà sản xuất về đúng mẫu máy của bạn trước khi mua."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "CellphoneS và eno.vn có phải là một không?",
+      "a": "Không. CellphoneS là chuỗi bán lẻ điện tử của Việt Nam, có cửa hàng và website riêng. eno.vn là sàn rao vặt hiển thị sản phẩm của CellphoneS với nhãn \"Cửa hàng liên kết\". Bạn trả tiền cho CellphoneS, và CellphoneS lo việc giao hàng, bảo hành và đổi trả."
+    },
+    {
+      "q": "Mua CellphoneS online có thời hạn đổi ngắn hơn mua tại cửa hàng không?",
+      "a": "Chính sách bảo hành của CellphoneS quy định thời hạn theo sản phẩm, không theo nơi mua: 30 ngày với lỗi phần cứng ở điện thoại hoặc laptop mới. Một ngoại lệ là miếng dán màn hình, không được bảo hành với đơn giao tận nhà, theo chính sách hàng cũ của chuỗi, đọc vào tháng 12 năm 2026."
+    },
+    {
+      "q": "Tôi có thể trả lại tai nghe cho CellphoneS không?",
+      "a": "Có, với tai nghe cao cấp, nhưng khá tốn kém. CellphoneS trừ 40% giá gốc trong 30 ngày đầu và 50% từ ngày 31 đến ngày 60, sau đó không nhận trả, theo chính sách của chuỗi, đọc vào tháng 12 năm 2026. AirPods được áp dụng khác, với mức phí 20% trong 30 ngày đầu."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Warranty and return policy (Chính sách bảo hành)",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/chinh-sach-bao-hanh"
+    },
+    {
+      "title": "iPhone 18 Pro Max product page",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/iphone-18-pro-max.html"
+    },
+    {
+      "title": "MacBook Air M5 range and prices",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/laptop/mac/macbook-air/m5.html"
+    },
+    {
+      "title": "iPhone 18 Pro product page",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/iphone-18-pro.html"
+    },
+    {
+      "title": "Samsung Galaxy A17 5G product page",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-a17-5g.html"
+    },
+    {
+      "title": "Samsung Galaxy S26 product page",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26.html"
+    },
+    {
+      "title": "Samsung Galaxy S26 Plus product page",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-plus.html"
+    },
+    {
+      "title": "Samsung Galaxy S26 Ultra product page",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-ultra.html"
+    },
+    {
+      "title": "Samsung Galaxy Z Fold8 product page",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8.html"
+    },
+    {
+      "title": "Delivery policy (Chính sách giao hàng)",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/chinh-sach-giao-hang"
+    },
+    {
+      "title": "Apple unboxing policy (Chính sách khui hộp Apple)",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/chinh-sach-khui-hop-apple"
+    },
+    {
+      "title": "Used-goods warranty policy (Chính sách bảo hành hàng cũ)",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/chinh-sach-bao-hanh-hang-cu"
+    },
+    {
+      "title": "Extended warranty (Bảo hành mở rộng)",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/bieu-phi-bao-hanh-mo-rong"
+    },
+    {
+      "title": "Instalment purchases (Trả góp)",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/tra-gop"
+    },
+    {
+      "title": "Store system and hotlines (Địa chỉ cửa hàng)",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dia-chi-cua-hang"
+    },
+    {
+      "title": "Stores in Ho Chi Minh City",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dia-chi-cua-hang/ho-chi-minh"
+    },
+    {
+      "title": "Stores in Hanoi",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dia-chi-cua-hang/ha-noi"
+    },
+    {
+      "title": "Stores in Da Nang",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/dia-chi-cua-hang/da-nang"
+    },
+    {
+      "title": "Buy iPhone 18 Pro",
+      "publisher": "Apple Vietnam",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro"
+    },
+    {
+      "title": "iPhone 18 Pro Max product page",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-18-pro-max"
+    },
+    {
+      "title": "Exchange and return policy (Chính sách đổi trả)",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham"
+    },
+    {
+      "title": "iPhone 18 Pro Max product page",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd/iphone-18-pro-max"
+    },
+    {
+      "title": "Product warranty and return policy",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/chinh-sach-bao-hanh-san-pham"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "banking-and-sending-money-home-from-vietnam"
+  ],
+  "lastChecked": "2026-12-26",
+  "images": {
+    "hero": {
+      "id": "23dac3ddf91a0757f0f17cbe94cf3a703cb8c89cb629b015a45f8b56cde14ce5",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa phẳng gồm điện thoại, laptop, tai nghe và một món đồ gia dụng dưới mái hiên cửa hàng cách điệu.",
+      "caption": "Các mặt hàng điện tử và những điều cần cân nhắc khi mua tại CellphoneS."
+    },
+    "figures": [
+      {
+        "id": "064c65258ac66e0ccc9b440611c9ad3a8eaec0552d82b8c81fba8ad8eccb2ce9",
+        "w": 1448,
+        "h": 1086,
+        "after": "warranty-and-returns",
+        "alt": "Hình minh họa ý tưởng: một bên là điện thoại, tấm khiên và cờ lê; bên kia là điện thoại khác, chiếc hộp, mũi tên trả hàng và đồng xu.",
+        "caption": "Lỗi phần cứng và việc đổi ý có điều kiện đổi trả khác nhau."
+      }
+    ]
+  }
+}
