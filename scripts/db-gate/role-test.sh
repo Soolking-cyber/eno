@@ -114,15 +114,18 @@ role --check
 known < "$TYPED" || fail 'a change of rights changed the password'
 
 # The undo: nothing by halves, not under a running service, everything it gave, and nobody else's.
+# The login itself and one policy for each command of the list.
+all=$((1 + $(grep -cE '^(select|insert|update|delete) = ' "$REPO/scripts/db-gate/grants.toml")))
+[ "$(holds)" = "$all" ] || fail "not one policy for each command: $(holds) instead of $all"
 role --undo --print | grep -q '^DROP ROLE "eno_rust";$' || fail 'undo --print'
-[ "$(holds)" = 4 ] || fail "undo --print changed something: $(holds)"
+[ "$(holds)" = "$all" ] || fail "undo --print changed something: $(holds)"
 psql "$(gate_url "$DB" eno_rust)" -Xqc 'select pg_sleep(20)' >/dev/null 2>&1 & sleeper=$!
 for _ in $(seq 50); do [ "$(psql_quick postgres -Atc "select count(*) from pg_stat_activity where usename = 'eno_rust'")" = 1 ] && break; sleep 0.1; done
 says 'open connection' role --undo
 psql_quick postgres -Atc "select pg_terminate_backend(pid) from pg_stat_activity where usename = 'eno_rust'" >/dev/null; wait "$sleeper" || true
 psql_quick "$DB" -c 'create table auth.gate_x (a int)' -c 'create policy x on auth.gate_x to eno_rust'
 says 'policy x on table auth.gate_x' role --undo
-[ "$(holds)" = 4 ] || fail "a refused undo changed something: $(holds)"
+[ "$(holds)" = "$all" ] || fail "a refused undo changed something: $(holds)"
 psql_quick "$DB" -c 'drop table auth.gate_x'
 role --undo
 [ "$(holds)" = 0 ] || fail 'the undo left something'

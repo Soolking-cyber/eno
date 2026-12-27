@@ -91,6 +91,7 @@ class H(socketserver.StreamRequestHandler):
         # The two apps in trouble, one kind at a time: a status, or silence (after the headers with `late`).
         trouble = open(log + "." + name + ".trouble").read() if os.path.exists(log + "." + name + ".trouble") else ""
         if trouble == "silent" or (trouble == "silent reads" and method in ("GET", "HEAD")): time.sleep(60); return
+        if trouble == "slow": time.sleep(2.5)
         api = path.startswith("/api")
         status = "200 OK"
         if headers.get("origin", "https://eno.vn") != "https://eno.vn" or (api and headers.get("x-eno-edge") != "''' + SECRET + r'''"): status = "403 Forbidden"
@@ -218,6 +219,7 @@ class Route(unittest.TestCase):
         # Longer than a held visitor of these tests; the test of a silent server makes it shorter.
         cls.location = local((HERE / "eno-rs-location.conf").read_text())
         assert cls.location.count("proxy_read_timeout 15s;") == 1
+        assert cls.location.count("proxy_read_timeout 240s;") == 2   # writes, and the bridge
         cls.write_location("60s")
         site = (NGINX_DIR / "eno.conf").read_text()
         # The two lines of README.md are in it, in the server eno.vn alone.
@@ -228,6 +230,7 @@ class Route(unittest.TestCase):
         cls.with_include = local(site)
         (cls.dir / "sites/eno.conf").write_text(cls.with_include)
         (cls.dir / "conf.d/eno-header-buffers.conf").write_text((NGINX_DIR / "eno-header-buffers.conf").read_text())
+        (cls.dir / "conf.d/eno-times.conf").write_text((NGINX_DIR / "eno-times.conf").read_text())
         temp = "".join(f"  {k}_temp_path {cls.dir}/tmp/{k};\n" for k in ("client_body", "proxy", "fastcgi", "uwsgi", "scgi"))
         (cls.dir / "nginx.conf").write_text(
             f"pid {cls.dir}/nginx.pid;\nerror_log {cls.dir}/logs/error.log;\nworker_processes 2;\nevents {{}}\nhttp {{\n{temp}  access_log off;\n"
@@ -237,8 +240,10 @@ class Route(unittest.TestCase):
         cls.map.write_text(cls.off_map)
 
     @classmethod
-    def write_location(cls, limit):
-        (cls.dir / "snippets/eno-rs-location.conf").write_text(cls.location.replace("read_timeout 15s", f"read_timeout {limit}"))
+    def write_location(cls, limit, writes="240s"):
+        reads, write, rest = cls.location.partition("location @eno_rs_write {")
+        text = reads.replace("read_timeout 15s", f"read_timeout {limit}") + write + rest.replace("read_timeout 240s", f"read_timeout {writes}", 1)
+        (cls.dir / "snippets/eno-rs-location.conf").write_text(text)
 
     @classmethod
     def start(cls, name, port):
@@ -1071,8 +1076,8 @@ class Route(unittest.TestCase):
             self.start("next", 43001)
         self.settles("next", "GET", "/api/demo")
 
-    def with_limit(self, limit):
-        self.write_location(limit)
+    def with_limit(self, limit, writes="240s"):
+        self.write_location(limit, writes)
         self.addCleanup(self.write_location, "60s")
         self.load(self.map.read_text())
 
@@ -1082,7 +1087,7 @@ class Route(unittest.TestCase):
     def test_rust_silent_a_read_goes_to_next_and_a_write_ends(self):
         for group in ("demo", "demo-write"):
             self.switch("on", group)
-        self.with_limit("1s")
+        self.with_limit("1s", "1s")
         self.trouble("rust-a", "silent")
         for method in ("GET", "HEAD"):
             started = time.monotonic()
@@ -1103,6 +1108,18 @@ class Route(unittest.TestCase):
         time.sleep(2.5)
         self.assertTrue(visit.is_alive())
         self.assertEqual((NGINX_DIR / "eno.conf").read_text().count("proxy_read_timeout 240s;"), 4)
+
+    def test_a_write_may_take_longer_than_a_read(self):
+        for group in ("demo", "demo-write"):
+            self.switch("on", group)
+        self.with_limit("1s")
+        self.trouble("rust-a", "slow")
+        self.log.write_text("")
+        for method in ("POST", "DELETE"):
+            got = self.ask(method, "/api/demo", body=b"x")
+            self.assertEqual((got[0], dict(got[1])["x-stub"]), (200, "rust-a"))
+        self.assertEqual([(r[0], r[1]) for r in self.requests()], [("rust-a", "POST"), ("rust-a", "DELETE")])
+        self.assertEqual(self.who("GET", "/api/demo"), "next")
 
     def test_a_write_that_rust_does_not_take_is_logged_as_rust_s(self):
         self.switch("on", "demo")
@@ -1134,7 +1151,8 @@ class Route(unittest.TestCase):
             text = (HERE.parent / file).read_text()
             body = text[text.index(f"location {name} {{"):]
             return [line.split("#")[0].strip() for line in body[:re.search(r"(?m)^ *\}$", body).start()].splitlines()[1:] if line.split("#")[0].strip()]
-        self.assertEqual(directives("rs/eno-rs-location.conf", "@eno_rs_bridge"), [*directives("nginx/eno.conf", "@eno_vn_bridge"), "access_log /var/log/nginx/eno-vn.access.log eno_rs;"])
+        self.assertEqual(directives("rs/eno-rs-location.conf", "@eno_rs_bridge"), [*directives("nginx/eno.conf", "@eno_vn_bridge"), "access_log /var/log/nginx/eno-vn.access.log eno_rs;",
+            "access_log /var/log/nginx/eno-times.log eno_times if=$eno_timed;"])
 
     def watch_reads(self, log):
         spec = importlib.util.spec_from_file_location("watch", HERE.parent / "deploy-gate/eno-deploy-watch.py")
@@ -1175,7 +1193,7 @@ class Route(unittest.TestCase):
         self.with_limit("1s")
         log = self.dir / "logs/eno-vn.access.log"
         log.write_text("")
-        self.ask("GET", "/api/demo?mine")
+        self.ask("GET", "/api/demo?q=typed&lat=10.5&page=2", Referer="https://eno.vn/a?q=typed")
         self.ask("GET", "/api/other", **{"User-Agent": '" eno-rs=rust'})
         self.trouble("rust-a", "500")
         self.ask("GET", "/api/demo")
@@ -1184,6 +1202,11 @@ class Route(unittest.TestCase):
         self.until(lambda: len(log.read_text().splitlines()) == 4)
         lines = log.read_text().splitlines()
         self.assertEqual([re.sub(r'.*"(?: eno-rs=)?', "", line) for line in lines], ["rust", "", "rust", "stand-in"])
+        # What somebody typed or where the pin stood is kept no more than by the format of eno.conf.
+        self.assertNotIn("typed", log.read_text())
+        self.assertIn('"GET /api/demo?-&page=2 HTTP/1.1" 200', lines[0])
+        eno, rust = (re.search(rf"(?m)^log_format {name} '(.*)';$", (HERE.parent / file).read_text())[1] for name, file in (("eno", "nginx/eno.conf"), ("eno_rs", "rs/eno-rs-map.off.conf")))
+        self.assertEqual(rust, eno + " eno-rs=$eno_rs_by")
         # And the watch after a deploy understands it.
         seen = self.watch_reads(log)
         self.assertEqual((len(seen["all"]), len(seen["bad"]), len(seen["rust"]["all"]), len(seen["rust"]["bad"])), (2, 0, 3, 2))

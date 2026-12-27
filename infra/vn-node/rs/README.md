@@ -20,9 +20,9 @@
 Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names. Outside `/api/`,
 `/.well-known/` and `/feeds/` a group may name only the single files that `eno-route-map.py` lists (`FILES`).
 
-**When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next, a write ends as an error and is never sent
-twice. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
-Next would only ask that service again. Next's own addresses keep their 240 seconds. ⚠️ A route that may work for longer than 15 seconds
+**When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next. A write is never sent twice: it ends as an error at
+once when Rust is down, and after 240 seconds of silence, as at Next, because its work may go on and be paid for. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
+Next would only ask that service again. Next's own addresses keep their 240 seconds. ⚠️ A GET that may work for longer than 15 seconds
 without sending anything must not move before `eno-rs-location.conf` allows for it, and the limit counts for Next too while it stands in.
 `/api/geo/boundaries` and `/api/geo/ward-areas` can wait about 30 seconds for a database that hangs. nginx goes to Next before that, which is
 fine: they ask no outside service.
@@ -75,9 +75,8 @@ What a group needs in `/opt/eno/secrets/eno-rs.env` besides the two lines below;
 `MT_LOCAL_URL`, `MT_CHAT_URL`. The two `MT_` addresses must answer from the Rust container's network too.
 The route writes the table `"Translation"`: the login needs the rights of `grants.toml` (`role.mjs --apply`) before the group is on;
 `on` does not check them.
-⛔ **Before the first `on` of `translate`:** `eno-rs-location.conf` gives Rust 15 seconds, and a translation can work longer (a model
-call may take that long, the translator more). Raise the limit for writes there (Next's location has 240 s) and have a person install
-the snippet, or visitors get a gateway timeout for work that is already paid. Then compare its answers with Next's, a few paid
+⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
+`@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid
 texts: a provider setting that is missing answers the source text with 200 and no other sign.
 
 The document groups answer for `https://eno.vn` and the default store address. If the build of Next was given another
@@ -121,7 +120,7 @@ Then:
 
 1. Deploy a Rust release (`eno-rs-deploy.sh --expect=<commit>`). It says that nginx has no route map yet.
 2. ⚠️ `sites-enabled/eno.conf` is a link: work on the file it names. `cp -p "$(readlink -f /etc/nginx/sites-enabled/eno.conf)" /root/eno.conf.before-rs`, then
-   `install -m 644 eno-rs-map.off.conf /etc/nginx/conf.d/eno-rs-map.conf` and `install -m 644 eno-rs-route.conf eno-rs-location.conf /etc/nginx/snippets/`.
+   `install -m 644 ../nginx/eno-times.conf /etc/nginx/conf.d/`, `install -m 644 eno-rs-map.off.conf /etc/nginx/conf.d/eno-rs-map.conf` and `install -m 644 eno-rs-route.conf eno-rs-location.conf /etc/nginx/snippets/`.
 3. In the server `eno.vn www.eno.vn`: before `location / {` the line `include /etc/nginx/snippets/eno-rs-location.conf;`, and as the last line
    inside `location / {` the line `include /etc/nginx/snippets/eno-rs-route.conf;`. Not in `*.eno.vn`: only the host eno.vn is mapped.
 4. `nginx -t`, then `systemctl reload nginx`. Compare the headers of a page and of `/api/geo` with those from before.
