@@ -518,6 +518,14 @@ class Route(unittest.TestCase):
                 self.switch(*step)
                 self.assertEqual(self.purges()[-1], ["eno.vn/.well-known/demo", "eno.vn/api/demo", "eno.vn/api/old"])
 
+    def test_a_part_of_a_name_is_purged_with_its_folder(self):
+        (self.dir / "routes.toml").write_text(ROUTES.replace('"/api/demo/{id}/x"', '"/sitemaps/listings-{k}.xml"'))
+        made = subprocess.run([sys.executable, str(self.dir / "rs/eno-route-map.py"), "map", "--port", "43003", "--on", "demo"], capture_output=True, text=True,
+                              env={**os.environ, "ENO_ROUTES": str(self.dir / "routes.toml")})
+        self.load(made.stdout)
+        self.switch("off", "demo")
+        self.assertEqual(self.purges()[-1], ["eno.vn/.well-known/demo", "eno.vn/api/demo", "eno.vn/sitemaps"])
+
     def test_more_addresses_than_one_purge_takes(self):
         paths = ", ".join(f'"/api/x/a{i}"' for i in range(31))
         (self.dir / "routes.toml").write_text(ROUTES.replace('"/api/demo/{id}/x"', paths))
@@ -1500,6 +1508,27 @@ class Routes(unittest.TestCase):
         self.assertIn("/api/geocode/search", self.tool("list", routes=beside).stderr)
         self.assertEqual(self.tool("list", routes=beside.replace('"/api/geocode/{what}"', NEXT_GEOCODE)).returncode, 0)
         self.assertIn("no such group", self.tool("map", "--on", "nope").stderr)
+
+    def test_a_pattern_may_be_a_part_of_a_name(self):
+        good = ROUTES.split("\n\n")[0]
+        part = good.replace('"/api/demo/{id}/x"', '"/sitemaps/listings-{k}.xml"')
+        made = self.tool("map", "--on", "demo", routes=part)
+        self.assertEqual(made.returncode, 0, made.stderr)
+        [line] = [line for line in made.stdout.splitlines() if line.startswith('  "~^') and "eno_rs_read" in line]
+        taken = re.compile(line.split('"')[1][1:].replace("\\\\", "\\"))
+        for name, rust in (("listings-0.xml", True), ("listings-199.xml", True), ("listings-0.xml?x=1", True), ("pages.xml", False), ("vi.xml", False), ("ko.xml", False),
+                           ("bing-folders.xml", False), ("listings-.xml", False), ("listings-0.xml/x", False), ("listings-a/b.xml", False), ("listings-0xxml", False)):
+            with self.subTest(name):
+                self.assertEqual(bool(taken.match(f"eno.vn GET /sitemaps/{name}")), rust)
+        for paths, code in (('"/sitemaps/listings-{k}.xml", "/sitemaps/pages.xml"', 0), ('"/sitemaps/listings-{}.xml"', 1), ('"/sitemaps/listings-{a}{b}.xml"', 1),
+                            ('"/sitemaps/-{k}.xml"', 1), ('"/sitemaps/{k}.xml"', 1)):
+            with self.subTest(paths):
+                self.assertEqual(self.tool("list", routes=good.replace('"/api/demo/{id}/x"', paths)).returncode, code)
+        for path, code in (("/sitemaps/pages.xml", 0), ("/sitemaps/list-{k}.xml", 0), ("/sitemaps/listings-{k}.txt", 0), ("/sitemaps/listings-3.xml", 1),
+                           ("/sitemaps/listings-1-{k}.xml", 1)):
+            with self.subTest(path):
+                other = f'\n\n[[group]]\nname = "other"\nowner = "test"\non = false\nmethods = ["GET"]\npaths = ["{path}"]\nprobe = "{path.replace("{k}", "0")}"\n'
+                self.assertEqual(self.tool("list", routes=part + other).returncode, code)
 
     def test_which_group_may_be_on(self):
         off = ROUTES.split("\n\n")[0].replace("on = true", "on = false")

@@ -998,6 +998,7 @@ dependencies = [
  "eno-core",
  "eno-db",
  "eno-fetch",
+ "eno-geo",
  "eno-guard",
  "eno-oauth",
  "eno-photos",
@@ -1216,6 +1217,7 @@ version = "0.0.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
+ "eno-ai",
  "eno-base",
  "eno-bridge",
  "eno-core",
@@ -1292,6 +1294,7 @@ dependencies = [
  "eno-pages",
  "eno-partner",
  "eno-photos",
+ "eno-schools",
  "eno-session",
  "js-compat",
  "serde",

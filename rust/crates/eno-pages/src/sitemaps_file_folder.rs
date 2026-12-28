@@ -12,7 +12,7 @@ use eno_listings::sitemap::{site_origin, urlset_xml};
 use indexmap::IndexMap;
 use url::Url;
 
-use crate::sitemaps_file_build::SitemapError;
+use crate::sitemaps_file_build::{SitemapError, bing_listing_entries};
 use crate::sitemaps_pages_xml_build::{PagesSitemapDeps, RentIndexMode, build_pages_sitemap};
 
 pub const BING_FOLDERS_FILE: &str = "bing-folders.xml";
@@ -154,7 +154,9 @@ pub async fn build_bing_folder_sitemap(
         .await
         .map_err(SitemapError::Pages)?;
     let origin = site_origin(&deps.cx.config);
-    let kept = bing_folder_entries(&pages.entries, &origin, lists).map_err(SitemapError::Origin)?;
+    let mut kept =
+        bing_folder_entries(&pages.entries, &origin, lists).map_err(SitemapError::Origin)?;
+    kept.extend(bing_listing_entries(&deps.cx.db, deps.scope, &origin, lists).await?);
     Ok(urlset_xml(&kept, BING_FOLDERS_FILE))
 }
 

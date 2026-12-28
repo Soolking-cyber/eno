@@ -26,6 +26,7 @@ eno-metrics = { path = "../eno-metrics" }
 eno-pages = { path = "../eno-pages" }
 eno-partner = { path = "../eno-partner" }
 eno-photos = { path = "../eno-photos" }
+eno-schools = { path = "../eno-schools" }
 eno-session = { path = "../eno-session" }
 js-compat = { path = "../js-compat" }
 serde = { version = "1.0.230", features = ["derive"] }

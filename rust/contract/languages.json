@@ -52,5 +52,6 @@
   {"source":"^\\/robusta-coffee-price-vietnam$","flags":""},
   {"source":"^\\/how-we-make-guides$","flags":""}
  ],
+ "viRowFamilies": [{"source":"^\\/listings\\/[a-z0-9]+(?:-[a-z0-9]+)*$","flags":""}],
  "viRetiredFamilies": []
 }

@@ -167,7 +167,7 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-listings/src/listing_tombstone_retention.rs': { count: 4, seal: '83502b118c1e', why: 'three conditions and a SET list, constants, beside literals' },
   'rust/crates/eno-listings/src/rental_district_floor.rs': { count: 3, seal: '36cedd86676d', why: "two column names and joints that are `&'static str`" },
   'rust/crates/eno-listings/src/routes/cron_listing_photos.rs': { count: 5, seal: '77f77d69da35', why: 'the column is `updatedAt` or `createdAt`, two literals right above; the rest are pushes on lists' },
-  'rust/crates/eno-listings/src/routes/search_suggest.rs': { count: 2, seal: '2bc953f55e90', why: 'pushes on lists' },
+  'rust/crates/eno-listings/src/routes/search_suggest.rs': { count: 3, seal: '383e7aa4ec3d', why: 'column names of the constant WALKED and of the enum Column; the rest are pushes on lists' },
   'rust/crates/eno-listings/src/search_suggest_suggest_entities.rs': { count: 1, seal: 'f735d9f49216', why: 'a push on a list' },
   'rust/crates/eno-listings/src/seller.rs': { count: 1, seal: '3b02abd17883', why: "column names that are `&'static str`" },
   'rust/crates/eno-listings/src/trending.rs': { count: 3, seal: 'd1194f78a87b', why: 'two columns by an enum, and literal joints' },

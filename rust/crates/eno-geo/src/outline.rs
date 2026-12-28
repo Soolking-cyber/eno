@@ -199,8 +199,8 @@ pub(crate) fn count_points(outline: &Value) -> usize {
 /// `{lat, lng, radiusM}`
 #[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 pub struct Area {
-    lat: f64,
-    lng: f64,
+    pub(crate) lat: f64,
+    pub(crate) lng: f64,
     #[serde(rename = "radiusM")]
     radius: f64,
 }

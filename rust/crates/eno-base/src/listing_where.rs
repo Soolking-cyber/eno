@@ -43,6 +43,8 @@ pub enum Column {
     Lng,
     BuildingKey,
     SearchText,
+    /// The same column, as an expression that has no index.
+    SearchTextOfRow,
     BrandSlug,
     Model,
     MarketPosition,
@@ -162,7 +164,7 @@ impl Column {
             Self::Lat => "lat",
             Self::Lng => "lng",
             Self::BuildingKey => "buildingKey",
-            Self::SearchText => "searchText",
+            Self::SearchText | Self::SearchTextOfRow => "searchText",
             Self::BrandSlug => "brandSlug",
             Self::Model => "model",
             Self::MarketPosition => "marketPosition",
@@ -282,6 +284,9 @@ impl Test {
             _ => {}
         }
         push_column(sql, alias, column.as_str());
+        if column == Column::SearchTextOfRow {
+            sql.push(" || ''");
+        }
         let (operator, value) = match self {
             Self::Null => {
                 sql.push(" IS NULL");
