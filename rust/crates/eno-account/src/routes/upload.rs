@@ -18,11 +18,8 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
     response::{IntoResponse, Response},
 };
-use eno_core::{
-    cx::{Cx, Error},
-    supabase_admin::LISTINGS_BUCKET,
-};
-use eno_db::{BoxFuture, DbTime};
+use eno_core::cx::{Cx, Error};
+use eno_db::{BoxFuture, sqlx};
 use eno_guard::{ClientIp, Json, Limit, RateLimiter, error_text, exports, read_bytes};
 use eno_photos::ONE_REQUEST;
 use eno_trust::{
@@ -37,7 +34,6 @@ use eno_trust::{
         IMG_MAX_BYTES, Pixels, PreparedListingImage, PutOptions, img_allowed,
         prepare_listing_image, put_listing_image, sniff_image_type, store_listing_image,
     },
-    storage_tombstones::{TombstoneReason, TombstoneRef, write_tombstones},
 };
 use futures_util::{StreamExt, stream};
 use memchr::{memchr, memmem};
@@ -293,21 +289,10 @@ impl Batch {
         if names.is_empty() {
             return;
         }
-        let file = |path| TombstoneRef {
-            bucket: LISTINGS_BUCKET.to_owned(),
-            path,
-        };
-        let files: Vec<_> = names.into_iter().map(file).collect();
-        let (cx, count) = (self.cx.clone(), files.len());
-        let written: Result<f64, Error> = self
-            .cx
-            .db
-            .transaction(move |tx| {
-                Box::pin(async move {
-                    let reason = TombstoneReason::ListingImageRehostPending;
-                    write_tombstones(&cx, tx, &files, &reason, DbTime::now(), &json!({})).await
-                })
-            })
+        let count = names.len();
+        let written = sqlx::query("SELECT public.note_untold_photos($1)")
+            .bind(names)
+            .execute(&self.cx.db)
             .await;
         if let Err(error) = written {
             tracing::error!(op = "upload.clearUp", count, %error, "photos nobody was told of stay");
