@@ -13,7 +13,9 @@ cleanRun(fileURLToPath(import.meta.url))
 
 const { state } = await import('./lib/stubs')
 // First: it loads mt-job-words.ts with its own reader, which must happen before anything else imports that file.
-const mtWordsData = await (await import('./lib/mt-words')).mtWords()
+// Throws when a line it edits is worded another way: without --strict a note as long as no address that is on reads it (see READS).
+let mtWordsError: unknown
+const mtWordsData = await (await import('./lib/mt-words')).mtWords().catch((e: unknown) => { mtWordsError = e; return null })
 const { allLimitSites, edgeExemptions, parse } = await import('./lib/source')
 const { guardCases } = await import('./lib/guard-cases')
 const { matcherRegexes, withRegex } = await import('./lib/next-rules')
@@ -309,8 +311,31 @@ const dir = process.argv.find((a) => a.startsWith('--dir='))?.slice(6) ?? OUT //
 let stale = 0
 /** What a guide or tool carry changes, and what a script writes anew from the site's data. */
 const CONTENT = new Set(['content-lists.json', 'guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'page-pictures.json', 'tools-registry.json', 'tools-content.json', 'model-lineage.json', 'school-logos.json', 'ui-strings.json'])
+/** Files that every address needs, and by group of rust/routes.toml those that its routes read. A group that is on must stand here. */
+const EVERY = ['errors.json', 'fixed-answers.json', 'guard-cases.json', 'guard.json', 'http.json', 'languages.json', 'rate-limits.json', 'sources.json']
+const GEO = ['geo-cases.json', 'geo.json']
+const READS: Record<string, string[]> = {
+  'canary': [], 'health': [], 'fx': [], 'translate': ['i18n.json'],
+  'geo': GEO, 'geo-boundaries': GEO, 'geo-boundary': GEO, 'geo-ward-areas': GEO, 'geocode-search': GEO, 'geocode-suggest': GEO, 'reverse-geocode': GEO,
+  'ads': ['documents.json'], 'schemamap': ['documents.json'], 'openapi': ['openapi.json', 'documents.json'], 'app-link': ['app-page.json'],
+  'auth-md': ['auth-md.json'], 'pricing-md': ['pricing-md.json'], 'promo-slides': ['promo-slides.json'], 'robots': ['robots-txt.json'],
+}
+const routesFile = process.argv.find((a) => a.startsWith('--routes='))?.slice(9) ?? `${ROOT}/rust/routes.toml`
+const groupsOn = readFileSync(routesFile, 'utf8').split(/^\[\[group\]\]/m).slice(1).filter((g) => !/^on = false\s*(?:#.*)?$/m.test(g)).map((g) => /^name = "([^"]+)"/m.exec(g)?.[1] ?? '(no name)')
+/** A difference in any other file is only a note: work on the site is not held up by code that nobody can reach yet. */
+const SERVED = new Set([...EVERY, ...groupsOn.flatMap((g) => READS[g] ?? [])])
+for (const name of [...EVERY, ...Object.values(READS).flat()]) if (!Object.hasOwn(files, name)) throw new Error(`READS names ${name}, which this script does not write`)
+for (const g of check ? groupsOn.filter((g) => !Object.hasOwn(READS, g)) : []) {
+  stale++
+  console.error(`✗ rust/routes.toml: the group ${g} is on, but READS in scripts/contract/export.ts does not say which files its routes read`)
+}
 let otherSource = false
 for (const [name, value] of Object.entries(files)) {
+  if (value === null) {
+    if (!check || strict || SERVED.has(name)) throw mtWordsError
+    console.log(`· ${name}: ${mtWordsError instanceof Error ? mtWordsError.message : mtWordsError}; no address of the Rust service reads it yet`)
+    continue
+  }
   const text = `${layout(value)}\n`
   if (JSON.stringify(JSON.parse(text)) !== JSON.stringify(value)) throw new Error(`${name}: the layout changed the data`)
   // Every mail shows the company's own address, and so does the interface: that one address, in those two files.
@@ -321,6 +346,7 @@ for (const [name, value] of Object.entries(files)) {
   const had = existsSync(path) ? readFileSync(path, 'utf8') : ''
   if (had === text) continue
   if (!strict && CONTENT.has(name) && had) { console.log(`· ${name}: new content since the last export; not a rule`); continue }
+  if (!strict && !SERVED.has(name) && had) { console.log(`· ${name}: differs from the code; no address of the Rust service reads it yet`); continue }
   // The list of guides with a page of their own grows with a carry; the rest of the file is a rule.
   const rules = (s: string) => JSON.stringify({ ...JSON.parse(s), guidesSection: '' })
   if (!strict && name === 'llms-txt.json' && had && rules(had) === rules(text)) { console.log(`· ${name}: new guides since the last export; not a rule`); continue }

@@ -47,6 +47,23 @@ describe('the committed contract', () => {
     return script('export.ts', '--check', `--dir=${tmp}`, ...args)
   }
 
+  it('a file that no address of the Rust service reads yet is a note, and an error with --strict', () => {
+    const change = ['vn-banks.json', '[', '["changed",'] as const
+    const r = checkWith(...change)
+    expect(r.stdout).toContain('vn-banks.json: differs from the code')
+    expect(r.status, r.stderr).toBe(0)
+    const strict = checkWith(...change, '--strict')
+    expect(strict.stderr).toContain('vn-banks.json differs from the code')
+    expect(strict.status).toBe(1)
+  }, 60_000)
+  it('a group that is on must say which files its routes read', () => {
+    const routes = join(tmp, 'routes-new.toml')
+    writeFileSync(routes, `${readFileSync(`${ROOT}/rust/routes.toml`, 'utf8')}\n[[group]]\nname = "a-new-group"\non = true\n`)
+    const r = script('export.ts', '--check', `--routes=${routes}`)
+    expect(r.stderr).toContain('the group a-new-group is on')
+    expect(r.status).toBe(1)
+  }, 60_000)
+
   it.each([
     ['guard.json', '"access-control-max-age": "86400"', '"access-control-max-age": "3600"'],
     ['http.json', '"value":"www.eno.vn"', '"value":"ww.eno.vn"'],

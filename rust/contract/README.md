@@ -2,6 +2,10 @@
 
 What a server answering for eno.vn must do, taken from the TypeScript app. Both servers are tested against these files.
 
+⛔ Before a group of `rust/routes.toml` is switched on: `bun scripts/contract/export.ts --check --strict` must pass, and the files its routes
+read go into `READS` in `scripts/contract/export.ts` (the check refuses a group that is on without them). Until then a difference is only a note; in the files
+a guide or tool carry changes (`CONTENT` there) it always is.
+
 | File | Holds | Made by |
 |---|---|---|
 | `http.json` | security and other headers per path pattern (the last matching rule wins), redirects, rewrites, the Markdown `Accept` pattern; with each rule the expression Next compiles it to (`regex`, `params`) | export |

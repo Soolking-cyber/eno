@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // `export.ts --check` for ci.yml, which the deploy gate reads: a warning while Next answers everything, an error once rust/routes.toml
 // has a group with `on = true`. rust.yml runs export.ts itself and is always strict.
-//   --routes=<file>   another routes.toml, for the test; every other argument goes to export.ts
+//   --routes=<file>   another routes.toml, for the test; every argument goes to export.ts, too
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -22,7 +22,7 @@ export const annotation = (kind: 'warning' | 'error', text: string): string =>
 if (import.meta.main) {
   const args = process.argv.slice(2)
   const routes = args.find((a) => a.startsWith('--routes='))?.slice(9) ?? `${ROOT}/rust/routes.toml`
-  const r = spawnSync(process.execPath, [fileURLToPath(new URL('./export.ts', import.meta.url)), '--check', ...args.filter((a) => !a.startsWith('--routes='))], { cwd: ROOT, encoding: 'utf8' })
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('./export.ts', import.meta.url)), '--check', ...args], { cwd: ROOT, encoding: 'utf8' })
   process.stdout.write(r.stdout)
   process.stderr.write(r.stderr)
   if (r.status !== 0) {
