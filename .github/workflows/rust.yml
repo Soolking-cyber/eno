@@ -146,7 +146,7 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/deny.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/$name/cargo-deny" --locked check
-          "$RUNNER_TEMP/$name/cargo-deny" --manifest-path photo-helper/Cargo.toml --locked check --config deny.toml
+          "$RUNNER_TEMP/$name/cargo-deny" --manifest-path photo-helper/Cargo.toml --locked check
 
   test:
     needs: changes

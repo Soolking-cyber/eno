@@ -432,7 +432,7 @@ fn the_rules_of_the_typescript() {
 
 /// The bytes, the hash and the size in the name of every picture that `photo-helper/compare/record.mjs` recorded from sharp. Runs in the `photo`
 /// job of rust.yml.
-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[tokio::test]
 async fn a_photo_is_stored_as_typescript_stores_it() {
     #[derive(serde::Deserialize)]
     struct Case {
