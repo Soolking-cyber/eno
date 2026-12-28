@@ -22,6 +22,7 @@ use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{DbConfig, RoleCheck};
 use eno_fetch::{Fetch, storage::Storage};
+use eno_photos::PhotoError;
 use eno_trust::visa_image_normalization::{Jpeg, Pixels, Probe, Target};
 use js_compat::base64;
 use regress::Regex;
@@ -56,9 +57,9 @@ static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(())
 struct Words;
 
 impl Pixels for Words {
-    async fn probe(&self, upload: &[u8]) -> Result<Probe, String> {
+    async fn probe(&self, upload: &[u8]) -> Result<Probe, PhotoError> {
         let (width, height) = match upload {
-            b"decode" => return Err("no picture".to_owned()),
+            b"decode" => return Err(PhotoError::Refused("no picture".to_owned())),
             b"edges" => (None, Some(1200)),
             b"small" => (Some(600), Some(800)),
             _ => (Some(900), Some(1200)),
@@ -70,9 +71,9 @@ impl Pixels for Words {
         })
     }
 
-    async fn first_jpeg(&self, upload: &[u8], _: Target, _: u8) -> Result<Jpeg, String> {
+    async fn first_jpeg(&self, upload: &[u8], _: Target, _: u8) -> Result<Jpeg, PhotoError> {
         let bytes = match upload {
-            b"pixels" => return Err("library text".to_owned()),
+            b"pixels" => return Err(PhotoError::Refused("library text".to_owned())),
             b"large" => vec![0; 3_000_000],
             _ => b"made".to_vec(),
         };
@@ -83,7 +84,7 @@ impl Pixels for Words {
         })
     }
 
-    async fn again(&self, jpeg: &[u8], within: Option<u32>, _: u8) -> Result<Jpeg, String> {
+    async fn again(&self, jpeg: &[u8], within: Option<u32>, _: u8) -> Result<Jpeg, PhotoError> {
         let height = within.unwrap_or(1200);
         Ok(Jpeg {
             bytes: jpeg.to_vec(),

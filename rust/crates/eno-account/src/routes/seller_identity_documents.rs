@@ -37,7 +37,7 @@ const LIMIT: Limit = Limit {
 /// With the hour every tombstone waits this makes a day, so that nobody loses a photo while they still fill in the form.
 const GRACE_MS: i64 = 23 * 3_600_000;
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`.
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     let door = Arc::new(Door::new(PATH));
     let pixels = Arc::new(pixels);
@@ -75,13 +75,18 @@ async fn take(
     let stored = db
         .run_to_end(async move { store(&cx, &*pixels, me, kind, &photo).await })
         .await?;
+    told(stored)
+}
+
+fn told(stored: Result<Option<StoredKycImage>, KycImageError>) -> Result<Response, Refusal> {
     match stored {
         // The path and never a link: the bucket is private.
         Ok(Some(photo)) => Ok(unkept(
             StatusCode::CREATED,
             json!({ "path": photo.path, "width": photo.width, "height": photo.height, "sha256": photo.sha256 }),
         )),
-        Ok(None) => {
+        // The storage, or the photo process: try again.
+        Ok(None) | Err(KycImageError::Unavailable(_)) => {
             let refused = StatusCode::SERVICE_UNAVAILABLE;
             Err(ApiError::new(code!("internal_error"), refused).into())
         }
@@ -123,4 +128,24 @@ fn retake(error: &KycImageError) -> ApiError {
         _ => code!("invalid_body"),
     };
     ApiError::new(code, StatusCode::UNPROCESSABLE_ENTITY)
+}
+
+#[cfg(test)]
+mod tests {
+    use axum::response::IntoResponse;
+
+    use super::*;
+
+    /// Whoever sent a good photo is not told to take another.
+    #[test]
+    fn without_the_photo_process_the_answer_is_try_again() {
+        let status = |error| match told(Err(error)) {
+            Err(Refusal::Code(error)) => Some(error.into_response().status()),
+            Ok(_) | Err(Refusal::Fault(_)) => None,
+        };
+        let gone = KycImageError::Unavailable("no free place".to_owned());
+        assert_eq!(status(gone), Some(StatusCode::SERVICE_UNAVAILABLE));
+        let bad = KycImageError::Refused("image_decode_failed");
+        assert_eq!(status(bad), Some(StatusCode::UNPROCESSABLE_ENTITY));
+    }
 }

@@ -14,6 +14,7 @@ use eno_core::cx::Config;
 use eno_db::sqlx::{self, AssertSqlSafe, Connection, PgConnection};
 use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::{Fetch, HangUp};
+use eno_photos::PhotoError;
 
 use super::*;
 
@@ -32,7 +33,7 @@ fn cases() -> impl Iterator<Item = Value> {
 struct NoPhoto;
 
 impl Pixels for NoPhoto {
-    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         panic!("no photo is asked for")
     }
 }

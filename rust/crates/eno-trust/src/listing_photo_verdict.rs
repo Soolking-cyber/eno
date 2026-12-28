@@ -13,6 +13,7 @@ use eno_ai::claude_first::{Ai, AiEnv};
 use eno_ai::gemini::GeminiClients;
 use eno_core::cx::{Cx, Error};
 use eno_db::{BoxFuture, Db, DbError, DbTime, sqlx};
+use eno_photos::{PhotoError, Photos};
 use js_compat::date;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -128,35 +129,45 @@ pub struct PhotoClearance {
 /// The two things a new read needs from outside.
 pub trait PhotoTools: Send + Sync {
     fn ai(&self) -> Option<Ai>;
-    /// `photoForCheck`: turned upright, at most 768 pixels a side, on white, as a JPEG of quality 82. An error is the library's text.
-    fn for_check<'a>(&'a self, photo: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, String>>;
+    /// `photoForCheck`: turned upright, at most 768 pixels a side, on white, as a JPEG of quality 82. After either
+    /// error nothing is known about the photo and its listing stays as it is.
+    fn for_check<'a>(&'a self, photo: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, PhotoError>>;
 }
 
-/// Whether [`Live::for_check`] prepares a photo. ⚠️ Not before the photo process (package P1): until then no model is offered either, because an
-/// account would pay for a read that cannot be made. A photo nobody has read stays unknown and waits.
-const PHOTO_PROCESS: bool = false;
-
-/// The clients of the settings.
-struct Live(Option<Ai>);
+/// The clients of the settings and the photo process. ⚠️ Without that process no model is offered either: an account would pay for a read
+/// that cannot be made. A photo nobody has read then stays unknown and waits.
+struct Live(Option<(Ai, Photos)>);
 
 impl PhotoTools for Live {
     fn ai(&self) -> Option<Ai> {
-        self.0.clone()
+        self.0.as_ref().map(|(ai, _)| ai.clone())
     }
-    fn for_check<'a>(&'a self, _: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, String>> {
-        Box::pin(async { Err("the photo process is not there yet".to_owned()) })
+    fn for_check<'a>(&'a self, photo: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, PhotoError>> {
+        Box::pin(async move {
+            let (_, photos) = self
+                .0
+                .as_ref()
+                .ok_or_else(|| PhotoError::Unavailable("not installed".to_owned()))?;
+            Ok(photos.for_check(photo).await?.bytes)
+        })
     }
 }
 
-pub(crate) fn tools_of(clients: &GeminiClients) -> Arc<dyn PhotoTools> {
-    let ai = PHOTO_PROCESS.then(|| clients.get_gemini().cloned());
-    Arc::new(Live(ai.flatten()))
+/// `photos`: the photo process of the site, or none.
+pub(crate) fn tools_of(clients: &GeminiClients, photos: Option<Photos>) -> Arc<dyn PhotoTools> {
+    Arc::new(Live(clients.get_gemini().cloned().zip(photos)))
 }
 
-fn live(ctx: &Cx) -> Arc<dyn PhotoTools> {
+/// Only an upload has somebody waiting for it.
+fn live(ctx: &Cx, lane: PhotoCheckLane) -> Arc<dyn PhotoTools> {
     /// One set for the life of the process, as in the TypeScript.
     static CLIENTS: OnceLock<GeminiClients> = OnceLock::new();
-    tools_of(CLIENTS.get_or_init(|| GeminiClients::new(AiEnv::new(ctx.config.clone()))))
+    let clients = CLIENTS.get_or_init(|| GeminiClients::new(AiEnv::new(ctx.config.clone())));
+    let photos = Photos::installed().map(|photos| match lane {
+        PhotoCheckLane::Upload => photos,
+        _ => photos.for_timers(),
+    });
+    tools_of(clients, photos)
 }
 
 #[must_use]
@@ -436,7 +447,8 @@ async fn verdict_now(
                 lane: o.lane,
                 spent: AtomicBool::new(false),
             };
-            let jpeg = tools.for_check(&bytes).await.map_err(Error::Other)?;
+            let jpeg = tools.for_check(&bytes).await;
+            let jpeg = jpeg.map_err(|error| Error::Other(error.to_string()))?;
             let fresh = new_reads(&ai, &jpeg, &reads, o.confirm, rules, &charge).await;
             spent = charge.spent.into_inner();
             let at = date::to_iso_string(DbTime::now().millis() as f64).unwrap_or_default();
@@ -507,7 +519,7 @@ async fn account_pays(db: &Db, account: Option<&str>) -> bool {
 
 /// Never fails: what cannot be found out is [`Verdict::Unavailable`], and nobody's listing is held for that.
 pub async fn listing_photo_verdict(ctx: &Cx, src: Source, o: VerdictOptions) -> Verdict {
-    verdict_with(ctx, live(ctx), src, o).await
+    verdict_with(ctx, live(ctx, o.lane), src, o).await
 }
 
 /// How long the work may go on after a deadline: a download, two reads and their backups.

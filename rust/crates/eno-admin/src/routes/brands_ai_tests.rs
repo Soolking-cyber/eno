@@ -118,8 +118,11 @@ async fn a_refusal_is_the_one_of_typescript() {
 }
 
 #[tokio::test]
-#[ignore = "waits for the drawings of eno_base::brand_icons::icon_path_for_slug"]
 async fn a_suggestion_is_the_one_of_typescript() {
+    if !eno_base::brand_icons::has_drawings() {
+        eprintln!("built without the package simple-icons: nothing was tested");
+        return;
+    }
     let compared = replay(true).await;
     assert!(compared > 20, "{compared}");
 }

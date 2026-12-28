@@ -316,7 +316,7 @@ fn listed(text: &str) -> Value {
 }
 
 #[tokio::test]
-#[ignore = "needs a throwaway database; waits for the drawings of eno_base::brand_icons::icon_path_for_slug"]
+#[ignore = "needs a throwaway database"]
 async fn the_rows_are_those_of_typescript() {
     let url = std::env::var("AREA_ADMIN_BRANDS_1_DB").unwrap();
     assert!(

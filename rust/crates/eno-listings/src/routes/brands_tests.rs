@@ -135,7 +135,7 @@ async fn models_answer_as_typescript() {
 }
 
 #[tokio::test]
-#[ignore = "needs a throwaway database; waits for the drawings of eno_base::brand_icons::icon_path_for_slug"]
+#[ignore = "needs a throwaway database"]
 async fn brands_answer_as_typescript() {
     let _one = ONE_AT_A_TIME.lock().await;
     let (db, mut admin) = empty_database().await;

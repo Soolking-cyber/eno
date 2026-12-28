@@ -21,6 +21,7 @@ use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::{Fetch, storage::Storage};
+use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Pixels, Region};
 use js_compat::base64;
 use regress::Regex;
@@ -40,25 +41,33 @@ const P: &str = "00000000-0000-4000-8000-000000000001";
 struct Fake;
 
 impl Grey for Fake {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("not asked".to_owned()))
     }
 }
 
 impl Pixels for Fake {
-    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, String> {
-        Err("not asked".to_owned())
+    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, PhotoError> {
+        Err(PhotoError::Refused("not asked".to_owned()))
     }
-    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("not asked".to_owned()))
     }
-    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("not asked".to_owned()))
     }
-    async fn small_webp(&self, photo: &[u8], edge: u32, quality: u8) -> Result<Vec<u8>, String> {
+    async fn small_webp(
+        &self,
+        photo: &[u8],
+        edge: u32,
+        quality: u8,
+    ) -> Result<Vec<u8>, PhotoError> {
         assert_eq!((edge, quality), (2000, 85));
+        if photo == b"GONE" {
+            return Err(PhotoError::Unavailable("no free place".to_owned()));
+        }
         if photo == b"BROKEN" {
-            return Err("broken".to_owned());
+            return Err(PhotoError::Refused("broken".to_owned()));
         }
         Ok([b"W:", photo].concat())
     }
@@ -582,6 +591,33 @@ async fn a_long_body() {
         let (got, _, answer) = send(&cx, request).await;
         assert_eq!((got, &*answer), (status, text), "{r} {size}");
     }
+}
+
+/// The photo process fails at the second picture: our error, and the first is on the list of files to delete, since nobody learns its name.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_picture_without_the_photo_process() {
+    let (url, mut owner) = database().await;
+    let world = Shared::default();
+    let cx = cx(&url, &server(world.clone()), true);
+    run(&mut owner, BASE.to_owned()).await;
+    let step: Step =
+        serde_json::from_value(json!({ "r": "evidence", "ct": "multipart/form-data; boundary=B" }))
+            .unwrap();
+    let part = |bytes: &str| {
+        format!(
+            "--B\r\ncontent-disposition: form-data; name=\"files\"; filename=\"1\"\r\ncontent-type: image/png\r\n\r\n{bytes}\r\n"
+        )
+    };
+    let body = part("good") + &part("GONE") + "--B--\r\n";
+    let (status, _, text) = send(&cx, step.request(Some(P), Some(&body))).await;
+    assert_eq!((status, &*text), (500, r#"{"error":"internal_error"}"#));
+    let count = |table: &str| AssertSqlSafe(format!(r#"SELECT count(*) FROM "{table}""#));
+    let stones: i64 = sqlx::query_scalar(count("StorageTombstone"))
+        .fetch_one(&mut owner)
+        .await
+        .unwrap();
+    assert_eq!((stones, world.lock().unwrap().uploads), (1, 1));
 }
 
 /// The visitor leaves while the statement waits for a lock; it is kept all the same, and the other side is told.

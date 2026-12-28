@@ -19,6 +19,7 @@ eno-fetch = { path = "../eno-fetch" }
 eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }
 eno-oauth = { path = "../eno-oauth" }
+eno-photos = { path = "../eno-photos" }
 eno-rules = { path = "../eno-rules" }
 eno-send = { path = "../eno-send" }
 eno-session = { path = "../eno-session" }

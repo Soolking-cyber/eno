@@ -651,40 +651,47 @@ struct AdImage {
     height: f64,
 }
 
+/// The error is why the picture is refused, or `None` when it could not be measured at all.
 async fn fetch_ad_image(
     fetch: &Fetch,
     pixels: &impl import_photo_check::Pixels,
     url: &str,
-) -> Result<AdImage, ReviewReasonCode> {
+) -> Result<AdImage, Option<ReviewReasonCode>> {
     use ReviewReasonCode as Code;
     let accept = "image/jpeg,image/png,image/webp";
     let reply = ask(fetch, url, accept, AD_IMAGE_MAX_BYTES)
         .await
-        .map_err(|_| Code::ImageUnreachable)?;
+        .map_err(|_| Some(Code::ImageUnreachable))?;
     // The two good answers that have no body.
     if !reply.ok() || matches!(reply.status(), 204 | 205) {
-        return Err(Code::ImageUnreachable);
+        return Err(Some(Code::ImageUnreachable));
     }
     let bytes = read_capped(reply, AD_IMAGE_MAX_BYTES)
         .await
-        .map_err(|_| Code::ImageUnreachable)?
-        .ok_or(Code::ImageTooLarge)?;
+        .map_err(|_| Some(Code::ImageUnreachable))?
+        .ok_or(Some(Code::ImageTooLarge))?;
     // ⛔ Before any decoder sees a byte.
     if sniff_image_type(&bytes).is_none() {
-        return Err(Code::ImageType);
+        return Err(Some(Code::ImageType));
     }
-    let size = measure_image(pixels, &bytes, HOST_EDGE).await;
+    let size = measure_image(pixels, &bytes, HOST_EDGE)
+        .await
+        .map_err(|error| {
+            let why = json!({ "op": "measure", "error": error.to_string() });
+            log_info("ad_review_unavailable", fields_of(why));
+            None
+        })?;
     let size = size.and_then(|size| Some((size.width?, size.height?)));
     let (width, height) = size
         .filter(|(w, h)| *w > 0.0 && *h > 0.0)
-        .ok_or(Code::ImageType)?;
+        .ok_or(Some(Code::ImageType))?;
     let aspect = width / height;
     if width * height > AD_IMAGE_MAX_PIXELS {
-        Err(Code::ImageTooLarge)
+        Err(Some(Code::ImageTooLarge))
     } else if width.min(height) < f64::from(AD_IMAGE_MIN_EDGE) {
-        Err(Code::ImageTooSmall)
+        Err(Some(Code::ImageTooSmall))
     } else if aspect < AD_IMAGE_ASPECT.0 || aspect > AD_IMAGE_ASPECT.1 {
-        Err(Code::ImageAspect)
+        Err(Some(Code::ImageAspect))
     } else {
         Ok(AdImage {
             bytes,
@@ -1175,7 +1182,8 @@ where
         }
         let image = match fetch_ad_image(&self.cx.fetch, &self.pixels, &f.image_url).await {
             Ok(image) => image,
-            Err(code) => return Ok(ReviewOutcome::refused(&[code])),
+            Err(Some(code)) => return Ok(ReviewOutcome::refused(&[code])),
+            Err(None) => return Ok(ReviewOutcome::unavailable()),
         };
         let landing = match fetch_landing(&self.cx.fetch, &f.click_url).await {
             Ok(landing) => landing,

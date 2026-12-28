@@ -4,6 +4,10 @@
 !Cargo.lock
 !rust-toolchain.toml
 !crates
+!photo-helper/Cargo.toml
+!photo-helper/Cargo.lock
+!photo-helper/build.rs
+!photo-helper/src
 # Compiled into eno-guard.
 !contract/*.json
 crates/*/tests

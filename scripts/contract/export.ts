@@ -401,12 +401,12 @@ const READS: Record<string, string[]> = {
   'home-cards': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
   'recommendations': ['feed.json', 'i18n.json', 'small-lists.json', 'taxonomy.json'],
   'search-suggest': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
-  // What a signed-in person reads.
-  'notifications': [], 'conversations': [], 'conversations-unread': [], 'me': [], 'saved-listings': [],
-  'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   'sitemap-listings': ['i18n.json'],
   'listings-map': ['district-words.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'rever-buildings.json', 'school-logos.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   'brand-models': ['small-lists.json'],
+  // What a signed-in person reads.
+  'notifications': [], 'conversations': [], 'conversations-unread': [], 'me': [], 'saved-listings': [],
+  'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   // Partners and AI agents.
   'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [], 'partner-analytics': [],
   'partner-listings': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
