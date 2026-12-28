@@ -221,7 +221,10 @@ async fn build(
         Child::Folder(folder) => {
             build_folder_sitemap(&children.reads(&cx)?.deps(), folder, lists).await
         }
-        Child::Listings(k) => Ok(urlset_xml(&listing_sitemap_entries(&cx, k).await?, &file)),
+        Child::Listings(k) => Ok(urlset_xml(
+            &listing_sitemap_entries(&cx, k, lists).await?,
+            &file,
+        )),
     }
 }
 

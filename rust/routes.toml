@@ -369,6 +369,38 @@ paths = ["/api/auth/providers"]
 probe = "/api/auth/providers"
 probe_has = '"facebook":true'
 
+# --- Public reads, group 2 ---
+# The sitemaps that /sitemap.xml names. Each file is made at its first question, which can take some seconds, and is then kept: a day later
+# the next question starts a new one behind the answer. The probe reads everything the folders' files are cut from; when the first `on` finds
+# it too slow, the file is there for the second.
+[[group]]
+name = "sitemaps"
+owner = "group-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/sitemaps/pages.xml", "/sitemaps/vi.xml", "/sitemaps/{file}"]
+probe = "/sitemaps/pages.xml"
+probe_has = "<loc>https://eno[.]vn/c/"
+
+# The places of the browse map.
+[[group]]
+name = "listings-map"
+owner = "group-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/listings/map"]
+probe = "/api/listings/map"
+probe_has = '"points":\[\{"at":'
+
+[[group]]
+name = "brand-models"
+owner = "group-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/brands/{slug}/models"]
+probe = "/api/brands/apple/models"
+probe_has = '"models":\[\{"model":'
+
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no
 # GET. They are in the container only with ENO_RS_COUNT_BEACONS=true and the settings of crates/eno-server/src/counters.rs, so `on` refuses

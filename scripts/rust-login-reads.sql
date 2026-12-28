@@ -29,5 +29,20 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
    WHERE l."listingType" = 'teacher' AND l.verified AND l.status = 'active' ORDER BY l.id
 $$;
 
-REVOKE ALL ON FUNCTION public.desk_seller_ids(text[]), public.teacher_shop_ids(), public.live_teacher_search_facts()
+-- How many public reviews each school has and when the newest was let through (eno-schools: queries.rs, `Switches::SITE`), for the sitemap.
+-- Which reviews are public depends on their authors' accounts; the answer names none.
+CREATE OR REPLACE FUNCTION public.school_review_facts() RETURNS TABLE ("schoolId" text, reviews bigint, newest timestamp)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+  SELECT r."schoolId", count(*), max(r."moderatedAt")
+    FROM public."SchoolReview" r JOIN public."Profile" p ON p.id = r."profileId" JOIN public."School" s ON s.id = r."schoolId"
+   WHERE r.status = 'published' AND s.status = 'active'
+     AND p."createdAt" <= (now() AT TIME ZONE 'UTC')
+     AND coalesce(p."accountType", 'individual') <> 'business' AND p."enforcementState" = 'good_standing' AND p."trustTier" <> 'restricted'
+     AND (s."sellerId" IS NULL OR NOT EXISTS (SELECT 1 FROM public."Seller" se WHERE se.id = s."sellerId" AND se."ownerId" = p.id))
+     AND EXISTS (SELECT 1 FROM public."TeacherProfile" tp WHERE tp."profileId" = p.id)
+     AND NOT EXISTS (SELECT 1 FROM public."SchoolEmployment" x WHERE x."profileId" = p.id AND x."schoolId" = s.id AND x.status = 'rejected')
+   GROUP BY r."schoolId" ORDER BY r."schoolId"
+$$;
+
+REVOKE ALL ON FUNCTION public.desk_seller_ids(text[]), public.teacher_shop_ids(), public.live_teacher_search_facts(), public.school_review_facts()
   FROM PUBLIC, anon, authenticated, service_role;

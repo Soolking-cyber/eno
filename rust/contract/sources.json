@@ -1178,6 +1178,99 @@
   "rust": "rust/crates/eno-auth/src/routes/providers.rs",
   "files": {"src/app/api/auth/providers/route.ts":"95a619da32a0688d","src/lib/auth/facebook.ts":"94e8c4d811d879ae","src/lib/facebook-signin.ts":"64c250a77a30f7fa"}
  },
+ "/sitemaps/pages.xml": {
+  "rust": "rust/crates/eno-pages/src/sitemaps_pages_xml_build.rs",
+  "files": {
+   "src/app/sitemaps/pages.xml/build.ts": "d1e718f05727bef6",
+   "src/app/sitemaps/pages.xml/route.ts": "45d2d61a9d5dce2f",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/import-sellers.ts": "03e842cdc64e293b",
+   "src/lib/lang-pinned.ts": "134816e48b41265e",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/queries.ts": "b28c676bc20fc1b3",
+   "src/lib/sitemap.ts": "16ba1705184d02f1"
+  }
+ },
+ "/sitemaps/vi.xml": {
+  "rust": "rust/crates/eno-pages/src/sitemaps_vi_xml_build.rs",
+  "files": {
+   "src/app/sitemaps/pages.xml/build.ts": "d1e718f05727bef6",
+   "src/app/sitemaps/vi.xml/build.ts": "2f35b40f4dc83d7b",
+   "src/app/sitemaps/vi.xml/route.ts": "797e565a1a1a4fbb",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/import-sellers.ts": "03e842cdc64e293b",
+   "src/lib/lang-pinned.ts": "134816e48b41265e",
+   "src/lib/sitemap.ts": "16ba1705184d02f1"
+  }
+ },
+ "/sitemaps/{file}": {
+  "rust": "rust/crates/eno-pages/src/sitemaps_file_build.rs",
+  "files": {
+   "src/app/sitemaps/[file]/build.ts": "124d44c9f8902135",
+   "src/app/sitemaps/[file]/folder.ts": "a51f7cfaa4364a2c",
+   "src/app/sitemaps/[file]/route.ts": "10eda5ad6f9f9f77",
+   "src/app/sitemaps/pages.xml/build.ts": "d1e718f05727bef6",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/import-sellers.ts": "03e842cdc64e293b",
+   "src/lib/lang-pinned.ts": "134816e48b41265e",
+   "src/lib/listing-langs-server.ts": "1a7b07a5ced14b96",
+   "src/lib/listing-langs.ts": "e9807735313f9cde",
+   "src/lib/sitemap.ts": "16ba1705184d02f1"
+  }
+ },
+ "/api/listings/map": {
+  "rust": "rust/crates/eno-schools/src/routes/listings_map.rs",
+  "files": {
+   "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
+   "src/app/api/listings/map/route.ts": "9f31fa9962a07367",
+   "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
+   "src/lib/district-canonical.ts": "1df8585b2859f160",
+   "src/lib/district-query.ts": "09c67d9aeaf41982",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/geo-radius.ts": "cfc207f3003e18d3",
+   "src/lib/geo.ts": "75f53602c233ae8d",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
+   "src/lib/import-sellers.ts": "03e842cdc64e293b",
+   "src/lib/in-app-listing.ts": "1e38b3d49d9d8102",
+   "src/lib/job-pay-label.ts": "a868dd3363d8dc56",
+   "src/lib/linked-seller.ts": "d7e75a69710b359e",
+   "src/lib/listing-map-glyph.ts": "785cfa6347b05ecc",
+   "src/lib/map-area.ts": "b804dca2d68b40e2",
+   "src/lib/map-points.ts": "70bdde91635b2c52",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/rental-facts.ts": "804d95c9c8817860",
+   "src/lib/schools/job-logos.ts": "add080ddeb0a57ce",
+   "src/lib/schools/job-match.ts": "d6b5c71df1a8c22f",
+   "src/lib/schools/logic.ts": "d443669f21575239",
+   "src/lib/search-match.ts": "e0c4c047b910648c",
+   "src/lib/search-synonyms.ts": "688ada52efe1bdb6",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/stale.ts": "f030b7814034affd",
+   "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b",
+   "src/lib/translate.ts": "f3b9962fb727620b",
+   "src/lib/ward-areas.ts": "0b283fbe3127af12"
+  }
+ },
+ "/api/brands/{slug}/models": {
+  "rust": "rust/crates/eno-listings/src/routes/brands_slug_models.rs",
+  "files": {
+   "src/app/api/brands/[slug]/models/route.ts": "3fa64782182852dd",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6"
+  }
+ },
  "/api/csp-report": {
   "rust": "rust/crates/eno-metrics/src/routes/csp_report.rs",
   "files": {

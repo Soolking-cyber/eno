@@ -61,6 +61,7 @@ use serde::Serialize;
 
 use crate::feed_window;
 use crate::job_pay_first::{JobsHeadError, PaidJobs, PaidJobsError};
+use crate::map_area::{MapAreas, map_area_width};
 use crate::model_pages::{MODEL_LINEAGE, model_spellings};
 use crate::serialize::{BadImages, serialize_listing_card};
 use memo::Memo;
@@ -508,6 +509,7 @@ struct Inner {
     gates: ReviewGates,
     categories: CategoryIds,
     paid_jobs: PaidJobs,
+    map_areas: MapAreas,
     counts: Memo<i64>,
     exists: Memo<bool>,
     aisles: Memo<Arc<[(String, i64)]>>,
@@ -536,6 +538,7 @@ impl Feeds {
                 db: cx.db.clone(),
                 edition,
             },
+            map_areas: MapAreas::new(cx.db.clone()),
             counts: Memo::default(),
             exists: Memo::default(),
             aisles: Memo::default(),
@@ -546,6 +549,12 @@ impl Feeds {
     #[must_use]
     pub fn listings(&self) -> &ListingDb {
         &self.0.listings
+    }
+
+    /// Where the listings stand on the browse map.
+    #[must_use]
+    pub fn map_areas(&self) -> &MapAreas {
+        &self.0.map_areas
     }
 
     #[must_use]
@@ -684,7 +693,15 @@ impl Feeds {
         }
 
         if let Some(radius) = parse_radius_params(p) {
-            push(Tag::Scope, radius_where(&radius));
+            let area = match map_area_width(p) {
+                Some(wide) => {
+                    let db = &me.listings.db;
+                    let areas = &me.map_areas;
+                    areas.filter(db, edition, memo, &radius, wide).await?
+                }
+                None => radius_where(&radius),
+            };
+            push(Tag::Scope, area);
         }
         if let Some(building) = given(p.get("building").map(trim)) {
             push(Tag::Scope, equals(Column::BuildingKey, building));

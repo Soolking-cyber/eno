@@ -582,6 +582,32 @@ impl<'a> SchoolReads<'a> {
             .collect())
     }
 
+    /// The school, its public reviews and the time of the newest. As the site runs the rules, a function of the database says it
+    /// (`scripts/rust-login-reads.sql`), because the login may not read the accounts behind the reviews.
+    async fn review_facts(
+        &self,
+        school_ids: &[String],
+    ) -> Result<Vec<(String, i64, Option<DbTime>)>, Error> {
+        if self.switches == Switches::SITE {
+            return sqlx::query_as(
+                r#"SELECT "schoolId", reviews, newest FROM school_review_facts()"#,
+            )
+            .fetch_all(self.db)
+            .await
+            .map_err(db_error);
+        }
+        let mut facts: IndexMap<String, (i64, Option<DbTime>)> = IndexMap::new();
+        for review in self.visible_reviews(school_ids).await? {
+            let entry = facts.entry(review.school_id).or_default();
+            entry.0 += 1;
+            entry.1 = entry.1.max(review.moderated_at);
+        }
+        let facts = facts.into_iter();
+        Ok(facts
+            .map(|(id, (count, newest))| (id, count, newest))
+            .collect())
+    }
+
     async fn published_review_counts(
         &self,
         school_ids: &[String],
@@ -1028,13 +1054,11 @@ impl<'a> SchoolReads<'a> {
             .map(|s| (s.0.as_str(), s.2.as_deref()))
             .collect();
         let (reviews, jobs) =
-            tokio::try_join!(self.visible_reviews(&ids), self.jobs_by_school(&linked))?;
-        let mut reviewed: HashMap<String, (i64, Option<DbTime>)> = HashMap::new();
-        for review in reviews {
-            let entry = reviewed.entry(review.school_id).or_default();
-            entry.0 += 1;
-            entry.1 = entry.1.max(review.moderated_at);
-        }
+            tokio::try_join!(self.review_facts(&ids), self.jobs_by_school(&linked))?;
+        let reviewed: HashMap<String, (i64, Option<DbTime>)> = reviews
+            .into_iter()
+            .map(|(school, count, newest)| (school, (count, newest)))
+            .collect();
         Ok(schools
             .into_iter()
             .filter_map(|(id, slug, _)| {

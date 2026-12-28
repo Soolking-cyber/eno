@@ -137,6 +137,7 @@ async function languages() {
     viPrefixPaths: pinned.VI_PREFIX_PATHS,
     viRetiredPaths: pinned.VI_RETIRED_PATHS,
     viTwinFamilies: pinned.VI_TWIN_FAMILIES.map(re),
+    viRowFamilies: pinned.VI_ROW_FAMILIES.map(re),
     viRetiredFamilies: pinned.VI_RETIRED_FAMILIES.map(re),
   }
 }
@@ -301,6 +302,7 @@ const files: Record<string, unknown> = {
   'electronics-specs.json': await electronicsSpecs(),
   'mcp-skills.json': await mcpSkills(),
   ...await tables(),
+  'rever-buildings.json': (await import('../../src/generated/rever-buildings')).REVER_BUILDINGS,
   'mt-words.json': mtWordsData,
   'sources.json': sources(),
 }
@@ -344,6 +346,10 @@ const READS: Record<string, string[]> = {
   'home-cards': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
   'recommendations': ['feed.json', 'i18n.json', 'small-lists.json', 'taxonomy.json'],
   'search-suggest': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
+  'sitemaps': ['content-lists.json', 'district-words.json', 'geo.json', 'guides.json', 'guides-edition.json', 'help-topics.json', 'http.json', 'i18n.json', 'landing-targets.json', 'languages.json', 'listings-districts.json',
+    'marketplace-guides.json', 'model-lineage.json', 'page-pictures.json', 'partner-stores.json', 'phone-guides.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teach-guides.json', 'teacher-places.json', 'tools-content.json', 'tools-registry.json'],
+  'listings-map': ['district-words.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'rever-buildings.json', 'school-logos.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
+  'brand-models': ['small-lists.json'],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],

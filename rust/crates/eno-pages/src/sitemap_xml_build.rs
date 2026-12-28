@@ -7,6 +7,7 @@ use crate::sitemaps_file_build::{SitemapError, listing_sitemap_entries};
 use crate::sitemaps_pages_xml_build::{
     PagesSitemapDeps, PagesSitemapError, RentIndexMode, build_pages_sitemap,
 };
+use eno_base::lang_pinned::VI_PILOT;
 use eno_core::cx::Cx;
 use eno_core::edition_scope::{EditionScope, ScopeError};
 use eno_db::{
@@ -101,7 +102,7 @@ pub async fn build_root_sitemap(
         let mut entries = Vec::new();
         for k in 0..listing_sitemap_count(submitted) {
             let k = u32::try_from(k).unwrap_or(u32::MAX);
-            let slice = listing_sitemap_entries(deps.cx, k).await;
+            let slice = listing_sitemap_entries(deps.cx, k, &VI_PILOT).await;
             entries.extend(slice.map_err(RootSitemapError::Listings)?);
         }
         Ok(entries)

@@ -394,6 +394,14 @@ async fn reads_answer_as_typescript() {
     }
 }
 
+/// `school_review_facts()` of `scripts/rust-login-reads.sql` is written for these.
+#[test]
+fn the_function_of_the_database_knows_the_switches_of_the_site() {
+    let site = Switches::SITE;
+    assert_eq!(site.eligible_account_age_days, 0);
+    assert!(!site.require_phone && !site.reviews_need_proof);
+}
+
 /// The most statements of `work` that ran at the same moment, each table a view that takes its time.
 async fn most_at_once(watch: &mut PgConnection, work: impl Future<Output = ()>) -> i64 {
     let mut most = 0;

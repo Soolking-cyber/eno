@@ -7,6 +7,7 @@ pub mod id_complaint;
 pub mod id_proof;
 pub mod id_review;
 pub mod id_vote;
+pub mod listings_map;
 pub mod reviews_id_report;
 pub mod reviews_id_vote;
 pub mod state;

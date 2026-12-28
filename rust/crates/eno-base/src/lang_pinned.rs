@@ -60,6 +60,8 @@ pub struct ViPilot {
     /// Families with a `/vi` twin whose plain path follows the visitor's language.
     pub families: Vec<Regex>,
     pub retired_families: Vec<Regex>,
+    /// Families where each row says which languages its page has.
+    pub row_families: Vec<Regex>,
     /// The live language folders.
     pub folders: Vec<FolderLang>,
     /// Of those, the ones offered to search.
@@ -93,6 +95,7 @@ struct Rules {
     vi_retired_paths: Vec<String>,
     vi_twin_families: Vec<Pattern>,
     vi_retired_families: Vec<Pattern>,
+    vi_row_families: Vec<Pattern>,
 }
 
 #[derive(Deserialize)]
@@ -142,6 +145,7 @@ fn read_contract() -> Result<Contract, String> {
             retired: rules.vi_retired_paths,
             families: compile(&rules.vi_twin_families)?,
             retired_families: compile(&rules.vi_retired_families)?,
+            row_families: compile(&rules.vi_row_families)?,
             folders: rules
                 .folders
                 .into_keys()
@@ -222,6 +226,22 @@ pub fn vi_twin_path(pathname: &str) -> String {
 /// Whether this plain path has a `/vi` twin. The head, the sitemap and the links all ask this one.
 pub fn has_vi_twin(path: &str, lists: &ViPilot) -> bool {
     listed(path, &lists.live) || matches_one(path, &lists.families)
+}
+
+/// Whether each row of this plain path's family has its own languages.
+pub fn in_row_family(path: &str, lists: &ViPilot) -> bool {
+    matches_one(path, &lists.row_families)
+}
+
+/// Whether `/vi` renders this plain path: a twin, or a page whose rows have their own languages.
+fn serves_vi(path: &str, lists: &ViPilot) -> bool {
+    has_vi_twin(path, lists) || in_row_family(path, lists)
+}
+
+/// Whether this folder renders the plain path: a copy, or a page whose rows have their own languages.
+fn serves_folder(path: &str, lang: FolderLang, lists: &ViPilot) -> bool {
+    has_folder_twin(path, lang, lists)
+        || (lists.folders.contains(&lang) && in_row_family(path, lists))
 }
 
 /// A plain path that folders cover, whatever a language has translated.
@@ -370,7 +390,7 @@ pub fn pinned_route<'a>(path: &'a str, lists: &ViPilot) -> Option<PinnedRoute<'a
         })
     };
     if let Some((lang, plain)) = folder_prefixed(path, lists) {
-        if has_folder_twin(plain, lang, lists) {
+        if serves_folder(plain, lang, lists) {
             return render(RenderLang::Folder(lang), plain);
         }
         // Not translated, or not any more: English for now. The address may be indexed, so no 404 and nothing for good.
@@ -380,7 +400,7 @@ pub fn pinned_route<'a>(path: &'a str, lists: &ViPilot) -> Option<PinnedRoute<'a
         });
     }
     if let Some(plain) = vi_prefixed(path) {
-        if has_vi_twin(plain, lists) {
+        if serves_vi(plain, lists) {
             return render(RenderLang::Variant(LangVariant::Vi), plain);
         }
         let retired = listed(plain, &lists.retired) || matches_one(plain, &lists.retired_families);
@@ -413,10 +433,10 @@ pub fn pinned_variant(pathname: &str, lists: &ViPilot) -> Option<RenderLang> {
 /// The public path of a pinned page in its other language, if it has one.
 pub fn pinned_pair(pathname: &str, lists: &ViPilot) -> Option<String> {
     if let Some((lang, plain)) = folder_prefixed(pathname, lists) {
-        return has_folder_twin(plain, lang, lists).then(|| plain.to_owned());
+        return serves_folder(plain, lang, lists).then(|| plain.to_owned());
     }
     if let Some(plain) = vi_prefixed(pathname) {
-        return has_vi_twin(plain, lists).then(|| plain.to_owned());
+        return serves_vi(plain, lists).then(|| plain.to_owned());
     }
     if listed(pathname, &lists.live) {
         return Some(vi_twin_path(pathname));
@@ -434,12 +454,12 @@ pub fn pinned_pair(pathname: &str, lists: &ViPilot) -> Option<String> {
 /// The plain path of a `/vi` twin or a folder copy that exists; anything else as it is.
 pub fn strip_vi_prefix<'a>(path: &'a str, lists: &ViPilot) -> &'a str {
     if let Some((lang, plain)) = folder_prefixed(path, lists)
-        && has_folder_twin(plain, lang, lists)
+        && serves_folder(plain, lang, lists)
     {
         return plain;
     }
     vi_prefixed(path)
-        .filter(|plain| has_vi_twin(plain, lists))
+        .filter(|plain| serves_vi(plain, lists))
         .unwrap_or(path)
 }
 
