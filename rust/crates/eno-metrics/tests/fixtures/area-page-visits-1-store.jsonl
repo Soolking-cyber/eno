@@ -1,0 +1,87 @@
+{"ua":{"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1":"safari|ios","Mozilla/5.0 (Windows NT 10.0) Chrome/130.0 Safari/537.36":"chrome|windows","Mozilla/5.0 (Windows NT 10.0) Chrome/131.0 Safari/537.36":"chrome|windows","":"other|other"}}
+{"reset":1}
+{"rec":["/a","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/a","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000060000],"got":false}
+{"rec":["/b","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000060000],"got":true}
+{"rec":["/a","2","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000060000],"got":true}
+{"rec":["/a","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790001799999],"got":false}
+{"rec":["/a","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790001800000],"got":true}
+{"rec":["/a","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790001860000],"got":false}
+{"rec":["/a","1","Mozilla/5.0 (Windows NT 10.0) Chrome/130.0 Safari/537.36",1790000000000],"got":true}
+{"rec":["/a","1","Mozilla/5.0 (Windows NT 10.0) Chrome/131.0 Safari/537.36",1790000000000],"got":false}
+{"rec":["/a","1","",1790000000000],"got":true}
+{"rec":["ucp:/","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["ucp:/#mail","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/Z","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"flush":1790002400000,"got":5,"logs":[],"rows":[["/Z",1,0,0],["/a",5,0,0],["/b",1,0,0],["ucp:/",1,0,0],["ucp:/#mail",1,0,0]]}
+{"flush":1790002400000,"got":0,"logs":[],"rows":[["/Z",1,0,0],["/a",5,0,0],["/b",1,0,0],["ucp:/",1,0,0],["ucp:/#mail",1,0,0]]}
+{"sql":"insert into page_visits values ('/y400', 5, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 400, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 400)"}
+{"sql":"insert into page_visits values ('/y401', 5, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 401, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 401)"}
+{"sql":"insert into page_visits values ('/y390', 7, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 390, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 390)"}
+{"sql":"insert into page_visits values ('/a-old', 3, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9)"}
+{"rec":["/c","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790007200000],"got":true}
+{"flush":1790007200000,"got":1,"logs":[],"rows":[["/Z",1,0,0],["/a",5,0,0],["/a-old",3,9,9],["/b",1,0,0],["/c",1,0,0],["/y390",7,390,390],["/y400",5,400,400],["/y401",5,401,401],["ucp:/",1,0,0],["ucp:/#mail",1,0,0]]}
+{"rec":["/y390","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790090000000],"got":true}
+{"rec":["/a-old","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790090000000],"got":true}
+{"flush":1790088800000,"got":2,"logs":[],"rows":[["/Z",1,0,0],["/a",5,0,0],["/a-old",4,9,0],["/b",1,0,0],["/c",1,0,0],["/y390",8,390,0],["/y400",5,400,400],["/y401",5,401,401],["ucp:/",1,0,0],["ucp:/#mail",1,0,0]]}
+{"rec":["/d","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790093600000],"got":true}
+{"flush":1790093600000,"got":1,"logs":[],"rows":[["/Z",1,0,0],["/a",5,0,0],["/a-old",4,9,0],["/b",1,0,0],["/c",1,0,0],["/d",1,0,0],["/y390",8,390,0],["/y400",5,400,400],["ucp:/",1,0,0],["ucp:/#mail",1,0,0]]}
+{"reset":1}
+{"sql":"insert into page_visits values ('/old-once', 1, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9)"}
+{"sql":"insert into page_visits values ('/old-twice', 2, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9)"}
+{"sql":"insert into page_visits values ('/today', 1, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 0, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 0)"}
+{"sql":"insert into page_visits values ('/forgotten', 9, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 401, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 401)"}
+{"sql":"update pg_class set reltuples = 200000 where oid = 'public.page_visits'::regclass"}
+{"rec":["/today","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/new","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/new2","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"flush":1790000000000,"got":1,"logs":["page-visits.full"],"rows":[["/today",2,0,0]]}
+{"sql":"insert into page_visits values ('/old-again', 1, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 9)"}
+{"rec":["/new3","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790021600000],"got":true}
+{"flush":1790021600000,"got":0,"logs":[],"rows":[["/old-again",1,9,9],["/today",2,0,0]]}
+{"rec":["/new4","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790021600001],"got":true}
+{"flush":1790021600001,"got":0,"logs":[],"rows":[["/today",2,0,0]]}
+{"sql":"update pg_class set reltuples = 99999 where oid = 'public.page_visits'::regclass"}
+{"rec":["/new5","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790025200000],"got":true}
+{"flush":1790025200000,"got":1,"logs":[],"rows":[["/new5",1,0,0],["/today",2,0,0]]}
+{"sql":"update pg_class set reltuples = 100000 where oid = 'public.page_visits'::regclass"}
+{"rec":["/new6","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790025200000],"got":true}
+{"flush":1790025200000,"got":0,"logs":[],"rows":[["/new5",1,0,0],["/today",2,0,0]]}
+{"reset":1}
+{"sql":"create or replace function pv_no() returns trigger language plpgsql as $$ begin raise exception 'connection lost'; end $$"}
+{"sql":"create trigger pv_no before insert on page_visits for each row execute function pv_no()"}
+{"rec":["/a","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/a","2","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/b","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"flush":1790000000000,"got":0,"logs":["page-visits.flush"],"rows":[]}
+{"rec":["/a","3","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/a","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":false}
+{"sql":"drop trigger pv_no on page_visits"}
+{"flush":1790000060000,"got":2,"logs":[],"rows":[["/a",3,0,0],["/b",1,0,0]]}
+{"rec":["/e","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000060000],"got":true}
+{"sql":"alter table page_visits rename to page_visits_away"}
+{"flush":1790000120000,"got":0,"logs":[],"rows":null}
+{"sql":"alter table page_visits_away rename to page_visits"}
+{"flush":1790000180000,"got":0,"logs":[],"rows":[["/a",3,0,0],["/b",1,0,0]]}
+{"reset":1}
+{"sql":"insert into page_visits values ('/y401', 1, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 401, (now() at time zone 'Asia/Ho_Chi_Minh')::date - 401)"}
+{"sql":"create trigger pv_no before delete on page_visits for each row execute function pv_no()"}
+{"sql":"update pg_class set reltuples = 200000 where oid = 'public.page_visits'::regclass"}
+{"rec":["/y401","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/new","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"flush":1790000000000,"got":1,"logs":["page-visits.full"],"rows":[["/y401",2,401,0]]}
+{"sql":"drop trigger pv_no on page_visits"}
+{"reset":1}
+{"many":[2005,false,"/p",1790000000000],"got":2000}
+{"rec":["/p1","2","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"rec":["/p2004","2","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":false}
+{"flush":1790000000000,"got":2000,"logs":[],"rows":[2000,2001]}
+{"rec":["/p2004","2","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":true}
+{"flush":1790000000000,"got":1,"logs":[],"rows":[2001,2002]}
+{"reset":1}
+{"many":[50001,true,"/one",1790000000000],"got":50000}
+{"rec":["/two","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790000000000],"got":false}
+{"rec":["/two","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790001799999],"got":false}
+{"rec":["/two","1","Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1",1790001800000],"got":true}
+{"flush":1790001800000,"got":2,"logs":[],"rows":[["/one",50000,0,0],["/two",1,0,0]]}
+{"sql":"truncate page_visits"}

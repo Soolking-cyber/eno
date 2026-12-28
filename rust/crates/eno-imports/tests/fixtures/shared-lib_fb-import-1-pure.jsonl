@@ -1,0 +1,271 @@
+{"f":"categories","out":["vehicles","rentals","property","moving-sale","furniture-appliances","electronics","fashion-beauty","sports","baby-kids","books-stationery","hobbies-sports","pets","services","community-events","tickets-travel","food-drink"]}
+{"f":"shelf","a":{},"out":null}
+{"f":"shelf","a":{"category":"nope"},"out":null}
+{"f":"shelf","a":{"category":"jobs"},"out":null}
+{"f":"shelf","a":{"category":"teachers"},"out":null}
+{"f":"shelf","a":{"category":["pets"]},"out":{"categorySlug":"pets","subcategorySlug":null,"listingType":"sell"}}
+{"f":"shelf","a":{"category":null},"out":null}
+{"f":"shelf","a":{"category":5},"out":null}
+{"f":"shelf","a":"x","out":null}
+{"f":"shelf","a":5,"out":null}
+{"f":"shelf","a":[],"out":null}
+{"f":"shelf","a":{"category":"vehicles"},"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"shelf","a":{"category":"services","subcategory":"visa-legal"},"out":null}
+{"f":"shelf","a":{"category":"services","subcategory":"legal-permits"},"out":null}
+{"f":"shelf","a":{"category":"services","subcategory":"nope","listingType":"rent"},"out":{"categorySlug":"services","subcategorySlug":null,"listingType":"service"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"vehicle-other","listingType":5},"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"sell"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"motorbike","listingType":"rent"},"out":{"categorySlug":"vehicles","subcategorySlug":"motorbike","listingType":"sell"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"visa-runs"},"out":{"categorySlug":"tickets-travel","subcategorySlug":null,"listingType":"sell"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"motorbike","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"motorbike","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"bicycle","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"bicycle","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"car","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"car","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"ebike-scooter","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"ebike-scooter","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"parts-gear","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"parts-gear","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"vehicles","subcategory":"vehicle-other","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":null,"listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":null,"listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"apartment-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"apartment-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"house-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"house-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"room-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"room-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"hotel-short-stay","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"hotel-short-stay","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"homestay-serviced","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"homestay-serviced","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"office-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"office-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"motorbike-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"motorbike-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"car-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"car-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"bicycle-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"bicycle-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"rentals","subcategory":"ebike-rental","listingType":"wanted"},"out":{"categorySlug":"rentals","subcategorySlug":"ebike-rental","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"property","subcategory":null,"listingType":"wanted"},"out":{"categorySlug":"property","subcategorySlug":null,"listingType":"wanted"}}
+{"f":"shelf","a":{"category":"property","subcategory":"apartment","listingType":"wanted"},"out":{"categorySlug":"property","subcategorySlug":"apartment","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"property","subcategory":"house","listingType":"wanted"},"out":{"categorySlug":"property","subcategorySlug":"house","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"property","subcategory":"land","listingType":"wanted"},"out":{"categorySlug":"property","subcategorySlug":"land","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"property","subcategory":"office-retail","listingType":"wanted"},"out":{"categorySlug":"property","subcategorySlug":"office-retail","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"moving-sale","subcategory":null,"listingType":"free"},"out":{"categorySlug":"moving-sale","subcategorySlug":null,"listingType":"free"}}
+{"f":"shelf","a":{"category":"moving-sale","subcategory":"whole-home","listingType":"free"},"out":{"categorySlug":"moving-sale","subcategorySlug":"whole-home","listingType":"free"}}
+{"f":"shelf","a":{"category":"moving-sale","subcategory":"furniture","listingType":"free"},"out":{"categorySlug":"moving-sale","subcategorySlug":"furniture","listingType":"free"}}
+{"f":"shelf","a":{"category":"moving-sale","subcategory":"appliances","listingType":"free"},"out":{"categorySlug":"moving-sale","subcategorySlug":"appliances","listingType":"free"}}
+{"f":"shelf","a":{"category":"moving-sale","subcategory":"kitchen-home","listingType":"free"},"out":{"categorySlug":"moving-sale","subcategorySlug":"kitchen-home","listingType":"free"}}
+{"f":"shelf","a":{"category":"moving-sale","subcategory":"misc","listingType":"free"},"out":{"categorySlug":"moving-sale","subcategorySlug":"misc","listingType":"free"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"sofa-seating","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"sofa-seating","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"tables-desks","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"tables-desks","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"beds-mattresses","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"beds-mattresses","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"storage","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"storage","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"lighting-decor","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"lighting-decor","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"white-goods","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"white-goods","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"kitchenware","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"kitchenware","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"plants-garden","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"plants-garden","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"furniture-appliances","subcategory":"household-supplies","listingType":"wholesale"},"out":{"categorySlug":"furniture-appliances","subcategorySlug":"household-supplies","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"phones-tablets","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"phones-tablets","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"laptops-pcs","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"laptops-pcs","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"tv-monitors","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"tv-monitors","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"audio","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"audio","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"cameras","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"cameras","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"gaming","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"gaming","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"phone-cases","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"phone-cases","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"screen-protectors","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"screen-protectors","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"keyboards-mice","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"keyboards-mice","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"bags-sleeves","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"bags-sleeves","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"cables-chargers","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"cables-chargers","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"power-banks","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"power-banks","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"accessories","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"accessories","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"smartwatch","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"smartwatch","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"storage","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"storage","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"networking","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"networking","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"printers","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"printers","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"pc-components","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"pc-components","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"electronics","subcategory":"security-cameras","listingType":"wholesale"},"out":{"categorySlug":"electronics","subcategorySlug":"security-cameras","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"fashion-beauty","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"fashion-beauty","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"fashion-beauty","subcategory":"womens","listingType":"wholesale"},"out":{"categorySlug":"fashion-beauty","subcategorySlug":"womens","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"fashion-beauty","subcategory":"mens","listingType":"wholesale"},"out":{"categorySlug":"fashion-beauty","subcategorySlug":"mens","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"fashion-beauty","subcategory":"shoes","listingType":"wholesale"},"out":{"categorySlug":"fashion-beauty","subcategorySlug":"shoes","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"fashion-beauty","subcategory":"bags","listingType":"wholesale"},"out":{"categorySlug":"fashion-beauty","subcategorySlug":"bags","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"fashion-beauty","subcategory":"watches-jewelry","listingType":"wholesale"},"out":{"categorySlug":"fashion-beauty","subcategorySlug":"watches-jewelry","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"fashion-beauty","subcategory":"beauty","listingType":"wholesale"},"out":{"categorySlug":"fashion-beauty","subcategorySlug":"beauty","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"sportswear","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"sportswear","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"sports-shoes","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"sports-shoes","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"swimming","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"swimming","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"gym-yoga","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"gym-yoga","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"racket-ball","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"racket-ball","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"outdoor-cycling","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"outdoor-cycling","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"sports-accessories","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"sports-accessories","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"sports","subcategory":"sports-nutrition","listingType":"wholesale"},"out":{"categorySlug":"sports","subcategorySlug":"sports-nutrition","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"baby-kids","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"baby-kids","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"baby-kids","subcategory":"strollers-seats","listingType":"wholesale"},"out":{"categorySlug":"baby-kids","subcategorySlug":"strollers-seats","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"baby-kids","subcategory":"baby-gear","listingType":"wholesale"},"out":{"categorySlug":"baby-kids","subcategorySlug":"baby-gear","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"baby-kids","subcategory":"toys","listingType":"wholesale"},"out":{"categorySlug":"baby-kids","subcategorySlug":"toys","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"baby-kids","subcategory":"kids-clothing","listingType":"wholesale"},"out":{"categorySlug":"baby-kids","subcategorySlug":"kids-clothing","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"baby-kids","subcategory":"kids-shoes","listingType":"wholesale"},"out":{"categorySlug":"baby-kids","subcategorySlug":"kids-shoes","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"baby-kids","subcategory":"maternity","listingType":"wholesale"},"out":{"categorySlug":"baby-kids","subcategorySlug":"maternity","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"literature","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"literature","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"self-help-business","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"self-help-business","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"childrens-books","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"childrens-books","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"textbooks-exam","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"textbooks-exam","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"languages-dictionaries","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"languages-dictionaries","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"comics-manga","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"comics-manga","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"books-other","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"books-other","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"books-stationery","subcategory":"stationery-office","listingType":"wholesale"},"out":{"categorySlug":"books-stationery","subcategorySlug":"stationery-office","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"hobbies-sports","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"hobbies-sports","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"hobbies-sports","subcategory":"fitness","listingType":"wholesale"},"out":{"categorySlug":"hobbies-sports","subcategorySlug":"fitness","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"hobbies-sports","subcategory":"instruments","listingType":"wholesale"},"out":{"categorySlug":"hobbies-sports","subcategorySlug":"instruments","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"hobbies-sports","subcategory":"board-games","listingType":"wholesale"},"out":{"categorySlug":"hobbies-sports","subcategorySlug":"board-games","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"hobbies-sports","subcategory":"camping-outdoor","listingType":"wholesale"},"out":{"categorySlug":"hobbies-sports","subcategorySlug":"camping-outdoor","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"hobbies-sports","subcategory":"art-crafts","listingType":"wholesale"},"out":{"categorySlug":"hobbies-sports","subcategorySlug":"art-crafts","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"pets","subcategory":null,"listingType":"wanted"},"out":{"categorySlug":"pets","subcategorySlug":null,"listingType":"wanted"}}
+{"f":"shelf","a":{"category":"pets","subcategory":"dogs","listingType":"wanted"},"out":{"categorySlug":"pets","subcategorySlug":"dogs","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"pets","subcategory":"cats","listingType":"wanted"},"out":{"categorySlug":"pets","subcategorySlug":"cats","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"pets","subcategory":"adoption","listingType":"wanted"},"out":{"categorySlug":"pets","subcategorySlug":"adoption","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"pets","subcategory":"supplies","listingType":"wanted"},"out":{"categorySlug":"pets","subcategorySlug":"supplies","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"pets","subcategory":"other-pets","listingType":"wanted"},"out":{"categorySlug":"pets","subcategorySlug":"other-pets","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"jobs","subcategory":null,"listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"teaching","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"hospitality","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"sales-cs","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"it-design","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"marketing-media","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"office-admin","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"healthcare","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"trades-labor","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"remote-freelance","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"internship","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"jobs","subcategory":"job-other","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"teachers","subcategory":null,"listingType":"teacher"},"out":null}
+{"f":"shelf","a":{"category":"teachers","subcategory":"english","listingType":"teacher"},"out":null}
+{"f":"shelf","a":{"category":"teachers","subcategory":"exam-prep","listingType":"teacher"},"out":null}
+{"f":"shelf","a":{"category":"teachers","subcategory":"subjects","listingType":"teacher"},"out":null}
+{"f":"shelf","a":{"category":"teachers","subcategory":"other-languages","listingType":"teacher"},"out":null}
+{"f":"shelf","a":{"category":"services","subcategory":null,"listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":null,"listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"visa-legal","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"services","subcategory":"legal-permits","listingType":"wanted"},"out":null}
+{"f":"shelf","a":{"category":"services","subcategory":"language-lessons","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"language-lessons","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"coworking","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"coworking","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"airport-transfer","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"airport-transfer","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"cleaning","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"cleaning","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"moving-delivery","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"moving-delivery","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"repair","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"repair","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"beauty-wellness","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"beauty-wellness","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"fitness-pt","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"fitness-pt","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"photography","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"photography","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"childcare","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"childcare","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"pet-services","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"pet-services","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"esim","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"esim","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"internet-tv","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"internet-tv","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"services","subcategory":"service-other","listingType":"wanted"},"out":{"categorySlug":"services","subcategorySlug":"service-other","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"community-events","subcategory":null,"listingType":"free"},"out":{"categorySlug":"community-events","subcategorySlug":null,"listingType":"free"}}
+{"f":"shelf","a":{"category":"community-events","subcategory":"events-meetups","listingType":"free"},"out":{"categorySlug":"community-events","subcategorySlug":"events-meetups","listingType":"free"}}
+{"f":"shelf","a":{"category":"community-events","subcategory":"language-exchange","listingType":"free"},"out":{"categorySlug":"community-events","subcategorySlug":"language-exchange","listingType":"free"}}
+{"f":"shelf","a":{"category":"community-events","subcategory":"classes-workshops","listingType":"free"},"out":{"categorySlug":"community-events","subcategorySlug":"classes-workshops","listingType":"free"}}
+{"f":"shelf","a":{"category":"community-events","subcategory":"sports-clubs","listingType":"free"},"out":{"categorySlug":"community-events","subcategorySlug":"sports-clubs","listingType":"free"}}
+{"f":"shelf","a":{"category":"community-events","subcategory":"lost-found","listingType":"free"},"out":{"categorySlug":"community-events","subcategorySlug":"lost-found","listingType":"free"}}
+{"f":"shelf","a":{"category":"community-events","subcategory":"volunteers","listingType":"free"},"out":{"categorySlug":"community-events","subcategorySlug":"volunteers","listingType":"free"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":null,"listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":null,"listingType":"wanted"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"event-tickets","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"event-tickets","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"tours","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"tours","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"transport","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"transport","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"visa-runs","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":null,"listingType":"wanted"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"vouchers","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"vouchers","listingType":"wanted"}}
+{"f":"shelf","a":{"category":"food-drink","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"food-drink","subcategorySlug":null,"listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"food-drink","subcategory":"home-baking","listingType":"wholesale"},"out":{"categorySlug":"food-drink","subcategorySlug":"home-baking","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"food-drink","subcategory":"groceries","listingType":"wholesale"},"out":{"categorySlug":"food-drink","subcategorySlug":"groceries","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"food-drink","subcategory":"meal-prep","listingType":"wholesale"},"out":{"categorySlug":"food-drink","subcategorySlug":"meal-prep","listingType":"wholesale"}}
+{"f":"shelf","a":{"category":"food-drink","subcategory":"coffee-tea","listingType":"wholesale"},"out":{"categorySlug":"food-drink","subcategorySlug":"coffee-tea","listingType":"wholesale"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},null],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},0],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},"x"],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},[]],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{}],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{"transport":true,"category":"electronics"}],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{"transport":false}],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{"transport":"false","category":"electronics"}],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{"transport":false,"category":"vehicles","subcategory":"car"}],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{"transport":false,"category":"furniture-appliances","subcategory":"white-goods"}],"out":{"categorySlug":"furniture-appliances","subcategorySlug":"white-goods","listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{"transport":false,"category":"electronics","subcategory":7}],"out":{"categorySlug":"electronics","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"},{"transport":false,"category":"services","subcategory":"visa-legal"}],"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},null],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},0],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},"x"],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},[]],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{}],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{"transport":true,"category":"electronics"}],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{"transport":false}],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{"transport":"false","category":"electronics"}],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{"transport":false,"category":"vehicles","subcategory":"car"}],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{"transport":false,"category":"furniture-appliances","subcategory":"white-goods"}],"out":{"categorySlug":"furniture-appliances","subcategorySlug":"white-goods","listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{"transport":false,"category":"electronics","subcategory":7}],"out":{"categorySlug":"electronics","subcategorySlug":null,"listingType":"sell"}}
+{"f":"check","a":[{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"},{"transport":false,"category":"services","subcategory":"visa-legal"}],"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"rent"}}
+{"f":"needs","a":["vehicles",null],"out":true}
+{"f":"needs","a":["vehicles","vehicle-other"],"out":true}
+{"f":"needs","a":["vehicles","car"],"out":false}
+{"f":"needs","a":["pets",null],"out":false}
+{"f":"problem","a":["",""],"out":"title_short"}
+{"f":"problem","a":["","fine"],"out":"title_short"}
+{"f":"problem","a":["","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["ab",""],"out":"title_short"}
+{"f":"problem","a":["ab","fine"],"out":"title_short"}
+{"f":"problem","a":["ab","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["ab","cocaine"],"out":"banned_words"}
+{"f":"problem","a":[" ab ",""],"out":"title_short"}
+{"f":"problem","a":[" ab ","fine"],"out":"title_short"}
+{"f":"problem","a":[" ab ","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":[" ab ","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["😀",""],"out":"title_short"}
+{"f":"problem","a":["😀","fine"],"out":"title_short"}
+{"f":"problem","a":["😀","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["😀","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["😀a",""],"out":null}
+{"f":"problem","a":["😀a","fine"],"out":null}
+{"f":"problem","a":["😀a","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["😀a","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["abc",""],"out":null}
+{"f":"problem","a":["abc","fine"],"out":null}
+{"f":"problem","a":["abc","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["abc","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["Call 0901234567",""],"out":"contact_in_text"}
+{"f":"problem","a":["Call 0901234567","fine"],"out":"contact_in_text"}
+{"f":"problem","a":["Call 0901234567","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["Call 0901234567","cocaine"],"out":"contact_in_text"}
+{"f":"problem","a":["zalo me",""],"out":null}
+{"f":"problem","a":["zalo me","fine"],"out":null}
+{"f":"problem","a":["zalo me","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["zalo me","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["fine chair",""],"out":null}
+{"f":"problem","a":["fine chair","fine"],"out":null}
+{"f":"problem","a":["fine chair","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["fine chair","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["cocaine for sale",""],"out":"banned_words"}
+{"f":"problem","a":["cocaine for sale","fine"],"out":"banned_words"}
+{"f":"problem","a":["cocaine for sale","phone 090 123 4567"],"out":"banned_words"}
+{"f":"problem","a":["cocaine for sale","cocaine"],"out":"banned_words"}
+{"f":"problem","a":["a@b.com",""],"out":"contact_in_text"}
+{"f":"problem","a":["a@b.com","fine"],"out":"contact_in_text"}
+{"f":"problem","a":["a@b.com","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["a@b.com","cocaine"],"out":"contact_in_text"}
+{"f":"problem","a":["https://x.com",""],"out":"contact_in_text"}
+{"f":"problem","a":["https://x.com","fine"],"out":"contact_in_text"}
+{"f":"problem","a":["https://x.com","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["https://x.com","cocaine"],"out":"contact_in_text"}
+{"f":"problem","a":["﻿ab",""],"out":"title_short"}
+{"f":"problem","a":["﻿ab","fine"],"out":"title_short"}
+{"f":"problem","a":["﻿ab","phone 090 123 4567"],"out":"contact_in_text"}
+{"f":"problem","a":["﻿ab","cocaine"],"out":"banned_words"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"transport":{"type":"BOOLEAN"},"category":{"type":"STRING","enum":["vehicles","rentals","property","moving-sale","furniture-appliances","electronics","fashion-beauty","sports","baby-kids","books-stationery","hobbies-sports","pets","services","community-events","tickets-travel","food-drink"]},"subcategory":{"type":"STRING"}},"required":["transport","category","subcategory"]},"out":"{\"type\":\"object\",\"properties\":{\"transport\":{\"type\":\"boolean\"},\"category\":{\"type\":\"string\",\"enum\":[\"vehicles\",\"rentals\",\"property\",\"moving-sale\",\"furniture-appliances\",\"electronics\",\"fashion-beauty\",\"sports\",\"baby-kids\",\"books-stationery\",\"hobbies-sports\",\"pets\",\"services\",\"community-events\",\"tickets-travel\",\"food-drink\"]},\"subcategory\":{\"type\":\"string\"}},\"required\":[\"transport\",\"category\",\"subcategory\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"a":{"type":"NUMBER","nullable":true},"b":{"type":"ARRAY","items":{"type":"STRING","enum":["x"]}},"c":{"type":"BOOLEAN","nullable":false}},"required":["a"]},"out":"{\"type\":\"object\",\"properties\":{\"a\":{\"type\":[\"number\",\"null\"]},\"b\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"x\"]}},\"c\":{\"type\":\"boolean\"}},\"required\":[\"a\",\"b\",\"c\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"color":{"type":"STRING","enum":["black","white","grey","red","blue","green","neutral","other","unknown"]},"year":{"type":"NUMBER","nullable":true},"mileageKm":{"type":"NUMBER","nullable":true}},"required":["color","year","mileageKm"]},"out":"{\"type\":\"object\",\"properties\":{\"color\":{\"type\":\"string\",\"enum\":[\"black\",\"white\",\"grey\",\"red\",\"blue\",\"green\",\"neutral\",\"other\",\"unknown\"]},\"year\":{\"type\":[\"number\",\"null\"]},\"mileageKm\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"color\",\"year\",\"mileageKm\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"bikeType":{"type":"STRING","enum":["scooter","semi-auto","clutch","unknown"]},"origin":{"type":"STRING","enum":["domestic","imported","unknown"]},"color":{"type":"STRING","enum":["black","white","grey","red","blue","green","neutral","other","unknown"]},"year":{"type":"NUMBER","nullable":true},"mileageKm":{"type":"NUMBER","nullable":true},"engineCc":{"type":"NUMBER","nullable":true}},"required":["bikeType","origin","color","year","mileageKm","engineCc"]},"out":"{\"type\":\"object\",\"properties\":{\"bikeType\":{\"type\":\"string\",\"enum\":[\"scooter\",\"semi-auto\",\"clutch\",\"unknown\"]},\"origin\":{\"type\":\"string\",\"enum\":[\"domestic\",\"imported\",\"unknown\"]},\"color\":{\"type\":\"string\",\"enum\":[\"black\",\"white\",\"grey\",\"red\",\"blue\",\"green\",\"neutral\",\"other\",\"unknown\"]},\"year\":{\"type\":[\"number\",\"null\"]},\"mileageKm\":{\"type\":[\"number\",\"null\"]},\"engineCc\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"bikeType\",\"origin\",\"color\",\"year\",\"mileageKm\",\"engineCc\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"transmission":{"type":"STRING","enum":["automatic","manual","unknown"]},"fuel":{"type":"STRING","enum":["petrol","diesel","hybrid","electric","unknown"]},"origin":{"type":"STRING","enum":["domestic","imported","unknown"]},"bodyType":{"type":"STRING","enum":["sedan","suv-crossover","hatchback","pickup","minivan-mpv","van","coupe","convertible","wagon","unknown"]},"color":{"type":"STRING","enum":["black","white","grey","red","blue","green","neutral","other","unknown"]},"year":{"type":"NUMBER","nullable":true},"mileageKm":{"type":"NUMBER","nullable":true},"engineL":{"type":"NUMBER","nullable":true}},"required":["transmission","fuel","origin","bodyType","color","year","mileageKm","engineL"]},"out":"{\"type\":\"object\",\"properties\":{\"transmission\":{\"type\":\"string\",\"enum\":[\"automatic\",\"manual\",\"unknown\"]},\"fuel\":{\"type\":\"string\",\"enum\":[\"petrol\",\"diesel\",\"hybrid\",\"electric\",\"unknown\"]},\"origin\":{\"type\":\"string\",\"enum\":[\"domestic\",\"imported\",\"unknown\"]},\"bodyType\":{\"type\":\"string\",\"enum\":[\"sedan\",\"suv-crossover\",\"hatchback\",\"pickup\",\"minivan-mpv\",\"van\",\"coupe\",\"convertible\",\"wagon\",\"unknown\"]},\"color\":{\"type\":\"string\",\"enum\":[\"black\",\"white\",\"grey\",\"red\",\"blue\",\"green\",\"neutral\",\"other\",\"unknown\"]},\"year\":{\"type\":[\"number\",\"null\"]},\"mileageKm\":{\"type\":[\"number\",\"null\"]},\"engineL\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"transmission\",\"fuel\",\"origin\",\"bodyType\",\"color\",\"year\",\"mileageKm\",\"engineL\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"rentalPeriod":{"type":"STRING","enum":["hourly","daily","weekly","monthly","long-term","unknown"]}},"required":["rentalPeriod"]},"out":"{\"type\":\"object\",\"properties\":{\"rentalPeriod\":{\"type\":\"string\",\"enum\":[\"hourly\",\"daily\",\"weekly\",\"monthly\",\"long-term\",\"unknown\"]}},\"required\":[\"rentalPeriod\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"rentalPeriod":{"type":"STRING","enum":["hourly","daily","weekly","monthly","long-term","unknown"]},"furnishing":{"type":"STRING","enum":["premium","fully","partly","unknown"]},"aptType":{"type":"STRING","enum":["studio","duplex","penthouse","serviced","officetel","unknown"]},"amenities":{"type":"ARRAY","items":{"type":"STRING","enum":["no-landlord","car-alley","free-hours","pets","private-wc","aircon","window","balcony","kitchen","fridge","private-washer","washer","water-heater","bed","wardrobe","mezzanine","drying-yard","wifi","elevator","fingerprint-lock","security","parking","ev-parking","pool","gym"]}},"bedrooms":{"type":"STRING","enum":["0","1","2","3","4","5","6","unknown"]},"bathrooms":{"type":"STRING","enum":["1","2","3","4","5","6","unknown"]},"areaM2":{"type":"NUMBER","nullable":true}},"required":["rentalPeriod","furnishing","aptType","amenities","bedrooms","bathrooms","areaM2"]},"out":"{\"type\":\"object\",\"properties\":{\"rentalPeriod\":{\"type\":\"string\",\"enum\":[\"hourly\",\"daily\",\"weekly\",\"monthly\",\"long-term\",\"unknown\"]},\"furnishing\":{\"type\":\"string\",\"enum\":[\"premium\",\"fully\",\"partly\",\"unknown\"]},\"aptType\":{\"type\":\"string\",\"enum\":[\"studio\",\"duplex\",\"penthouse\",\"serviced\",\"officetel\",\"unknown\"]},\"amenities\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"no-landlord\",\"car-alley\",\"free-hours\",\"pets\",\"private-wc\",\"aircon\",\"window\",\"balcony\",\"kitchen\",\"fridge\",\"private-washer\",\"washer\",\"water-heater\",\"bed\",\"wardrobe\",\"mezzanine\",\"drying-yard\",\"wifi\",\"elevator\",\"fingerprint-lock\",\"security\",\"parking\",\"ev-parking\",\"pool\",\"gym\"]}},\"bedrooms\":{\"type\":\"string\",\"enum\":[\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"unknown\"]},\"bathrooms\":{\"type\":\"string\",\"enum\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"unknown\"]},\"areaM2\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"rentalPeriod\",\"furnishing\",\"aptType\",\"amenities\",\"bedrooms\",\"bathrooms\",\"areaM2\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"rentalPeriod":{"type":"STRING","enum":["hourly","daily","weekly","monthly","long-term","unknown"]},"furnishing":{"type":"STRING","enum":["premium","fully","partly","unknown"]},"bedrooms":{"type":"STRING","enum":["0","1","2","3","4","5","6","unknown"]},"bathrooms":{"type":"STRING","enum":["1","2","3","4","5","6","unknown"]},"areaM2":{"type":"NUMBER","nullable":true}},"required":["rentalPeriod","furnishing","bedrooms","bathrooms","areaM2"]},"out":"{\"type\":\"object\",\"properties\":{\"rentalPeriod\":{\"type\":\"string\",\"enum\":[\"hourly\",\"daily\",\"weekly\",\"monthly\",\"long-term\",\"unknown\"]},\"furnishing\":{\"type\":\"string\",\"enum\":[\"premium\",\"fully\",\"partly\",\"unknown\"]},\"bedrooms\":{\"type\":\"string\",\"enum\":[\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"unknown\"]},\"bathrooms\":{\"type\":\"string\",\"enum\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"unknown\"]},\"areaM2\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"rentalPeriod\",\"furnishing\",\"bedrooms\",\"bathrooms\",\"areaM2\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"rentalPeriod":{"type":"STRING","enum":["hourly","daily","weekly","monthly","long-term","unknown"]},"guests":{"type":"STRING","enum":["1-2","3-4","5plus","unknown"]}},"required":["rentalPeriod","guests"]},"out":"{\"type\":\"object\",\"properties\":{\"rentalPeriod\":{\"type\":\"string\",\"enum\":[\"hourly\",\"daily\",\"weekly\",\"monthly\",\"long-term\",\"unknown\"]},\"guests\":{\"type\":\"string\",\"enum\":[\"1-2\",\"3-4\",\"5plus\",\"unknown\"]}},\"required\":[\"rentalPeriod\",\"guests\"],\"additionalProperties\":false}"}
+{"f":"strict","a":{"type":"OBJECT","properties":{"rentalPeriod":{"type":"STRING","enum":["hourly","daily","weekly","monthly","long-term","unknown"]},"furnishing":{"type":"STRING","enum":["premium","fully","partly","unknown"]},"guests":{"type":"STRING","enum":["1-2","3-4","5plus","unknown"]}},"required":["rentalPeriod","furnishing","guests"]},"out":"{\"type\":\"object\",\"properties\":{\"rentalPeriod\":{\"type\":\"string\",\"enum\":[\"hourly\",\"daily\",\"weekly\",\"monthly\",\"long-term\",\"unknown\"]},\"furnishing\":{\"type\":\"string\",\"enum\":[\"premium\",\"fully\",\"partly\",\"unknown\"]},\"guests\":{\"type\":\"string\",\"enum\":[\"1-2\",\"3-4\",\"5plus\",\"unknown\"]}},\"required\":[\"rentalPeriod\",\"furnishing\",\"guests\"],\"additionalProperties\":false}"}
+{"f":"output","a":null,"out":null}
+{"f":"output","a":{},"out":null}
+{"f":"output","a":{"status":"incomplete","output":[]},"out":null}
+{"f":"output","a":{"status":"completed"},"out":null}
+{"f":"output","a":{"status":"completed","output":[]},"out":null}
+{"f":"output","a":{"status":"completed","output":[{"type":"reasoning","content":[{"type":"output_text","text":"no"}]},{"type":"message","content":[{"type":"output_text","text":"yes"}]}]},"out":"yes"}
+{"f":"output","a":{"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":""},{"type":"refusal","text":"refused"}]},{"type":"message"},{"type":"message","content":[{"type":"output_text","text":"later"}]}]},"out":"later"}
+{"f":"output","a":{"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":""}]}]},"out":null}
