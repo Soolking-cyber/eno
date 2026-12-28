@@ -117,12 +117,20 @@ fn without_trading(s: &str) -> String {
     out
 }
 
+/// Every rule asks for "for rent", "for lease" or "cho thuê"; few titles have it. (`s` and `ê` are left out: they have other forms.)
+fn may_offer(t: &str) -> bool {
+    let t = t.to_ascii_lowercase();
+    ["for rent", "for lea", "cho thu"]
+        .iter()
+        .any(|words| t.contains(words))
+}
+
 /// Which home a title offers for rent, or `None` when it does not plainly offer one.
 #[must_use]
 pub fn home_for_rent(titles: &[Option<&str>]) -> Option<HomeRentalShelf> {
     titles.iter().flatten().find_map(|raw| {
         let t = one_space(&nfc(raw));
-        if t.is_empty() || test(&NOT_A_HOME, &t) || test(&FOR_SALE, &without_trading(&t)) {
+        if !may_offer(&t) || test(&NOT_A_HOME, &t) || test(&FOR_SALE, &without_trading(&t)) {
             return None;
         }
         RULES

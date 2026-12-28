@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use std::sync::LazyLock;
 
 use axum::body::Body;
-use axum::http::header::{AUTHORIZATION, CACHE_CONTROL, CONTENT_TYPE, VARY, WWW_AUTHENTICATE};
+use axum::http::header::{AUTHORIZATION, CACHE_CONTROL, VARY, WWW_AUTHENTICATE};
 use axum::http::{HeaderMap, HeaderName, HeaderValue, StatusCode, Uri};
 use axum::response::{IntoResponse, Response};
 use eno_base::edition::Edition;
@@ -288,13 +288,83 @@ fn size_label(size: &str) -> Option<&'static str> {
     })
 }
 
+struct Rule {
+    pattern: Regex,
+    reason: &'static str,
+    /// No [`phrases`]: the pattern is tried on every title.
+    always: bool,
+}
+
+/// The banned list. Trying each pattern at every letter of every title took longer than the rest of a feed, so most are tried only on a
+/// title that has one of their phrases.
+struct Rules {
+    list: Vec<Rule>,
+    /// By the first word of a phrase: the place of its rule, and the phrase.
+    phrases: HashMap<&'static str, Vec<(usize, &'static str)>>,
+}
+
 /// `None` if one of them does not compile: then nothing is let into a feed. A test says they do.
-static EXCLUDE: LazyLock<Option<Vec<(Regex, &'static str)>>> = LazyLock::new(|| {
-    let rules = EXPORTED.exclude.iter();
-    let rules = rules.map(|(source, reason)| Some((Regex::new(source).ok()?, reason.as_str())));
-    let rules: Option<Vec<_>> = rules.collect();
-    rules.filter(|rules| !rules.is_empty())
+static EXCLUDE: LazyLock<Option<Rules>> = LazyLock::new(|| {
+    let mut rules = Rules {
+        list: Vec::new(),
+        phrases: HashMap::new(),
+    };
+    for (at, (source, reason)) in EXPORTED.exclude.iter().enumerate() {
+        let known = phrases(source);
+        rules.list.push(Rule {
+            pattern: Regex::new(source).ok()?,
+            reason,
+            always: known.is_none(),
+        });
+        for phrase in known.into_iter().flatten() {
+            let word = phrase.split(' ').next().unwrap_or(phrase);
+            rules.phrases.entry(word).or_default().push((at, phrase));
+        }
+    }
+    Some(rules).filter(|rules| !rules.list.is_empty())
 });
+
+/// The phrases of the two common kinds of pattern: `\bone\b|(?<!not )\btwo\b` and `^(?=.*\b(?:one|two)\b)` with more behind it. `None`
+/// for any other, which is then tried on every title.
+fn phrases(source: &'static str) -> Option<Vec<&'static str>> {
+    let whole = |phrase: &'static str| {
+        let plain = |b: u8| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b' ';
+        let phrase = Some(phrase).filter(|phrase| phrase.bytes().all(plain));
+        phrase.filter(|phrase| !phrase.is_empty() && phrase.trim() == *phrase)
+    };
+    if let Some(rest) = source.strip_prefix(r"^(?=.*\b(?:") {
+        return rest.split_once(r")\b)")?.0.split('|').map(whole).collect();
+    }
+    let alone = |part: &'static str| {
+        // What may not stand before the phrase.
+        let part = part.rsplit_once("(?<!").map_or(Some(part), |(_, rest)| {
+            rest.split_once(')').map(|(_, phrase)| phrase)
+        })?;
+        whole(part.strip_prefix(r"\b")?.strip_suffix(r"\b")?)
+    };
+    source.split('|').map(alone).collect()
+}
+
+impl Rules {
+    /// The places of the rules of which the title has a phrase, as whole words.
+    fn possible(&self, title: &str) -> Vec<usize> {
+        // `\w` of a pattern without the flag u.
+        let is_word = |c: char| c.is_ascii_alphanumeric() || c == '_';
+        let mut found = Vec::new();
+        let mut rest = title;
+        for piece in title.split_inclusive(|c| !is_word(c)) {
+            let word = piece.trim_end_matches(|c| !is_word(c));
+            for (rule, phrase) in self.phrases.get(word).into_iter().flatten() {
+                let after = rest.strip_prefix(phrase);
+                if after.is_some_and(|after| !after.starts_with(is_word)) {
+                    found.push(*rule);
+                }
+            }
+            rest = rest.get(piece.len()..).unwrap_or_default();
+        }
+        found
+    }
+}
 
 fn plain_title(title: &str) -> String {
     let title: String = nfd(title)
@@ -321,8 +391,12 @@ pub fn feed_excluded(title: &str) -> Option<&'static str> {
         return Some("unchecked");
     };
     let title = plain_title(title);
-    let rule = rules.iter().find(|(rule, _)| rule.find(&title).is_some());
-    rule.map(|(_, reason)| *reason)
+    let possible = rules.possible(&title);
+    let mut rules = rules.list.iter().enumerate();
+    let rule = rules.find(|(at, rule)| {
+        (rule.always || possible.contains(at)) && rule.pattern.find(&title).is_some()
+    });
+    rule.map(|(_, rule)| rule.reason)
 }
 
 /// The same for all titles of a listing. A home for rent among the goods stays out too.
@@ -381,8 +455,8 @@ pub fn feed_auth_error(
             r#"Basic realm="eno-feeds", charset="UTF-8""#,
         ),
         (CACHE_CONTROL, "no-store"),
+        // No Content-Type: Bun gives none to a text answer that names none.
         (VARY, "Authorization"),
-        (CONTENT_TYPE, "text/plain;charset=UTF-8"),
     ];
     Some(
         (
@@ -475,11 +549,44 @@ mod tests {
         assert_eq!(reasons.len(), 7, "{reasons:?}");
     }
 
+    /// A title that holds a phrase of the list is judged as if every pattern had been tried.
+    #[test]
+    fn the_phrases_leave_no_title_out() {
+        let rules = EXCLUDE.as_ref().unwrap();
+        let always = rules.list.iter().filter(|rule| rule.always).count();
+        // `^(?=.*\bthermometer\b)…` and `^vang\b…`.
+        assert_eq!(always, 2, "patterns that are tried on every title");
+        let ends = ["", " ", "x", "x ", "é", "é ", "0 ", "10 ml ", " 750ml", "."];
+        for phrase in rules.phrases.values().flatten().map(|(_, phrase)| phrase) {
+            for before in ends {
+                for after in ends {
+                    let title = format!("{before}{phrase}{after} {phrase}{before}");
+                    let plain = plain_title(&title);
+                    let mut all = rules.list.iter();
+                    let all = all.find(|rule| rule.pattern.find(&plain).is_some());
+                    assert_eq!(
+                        feed_excluded(&title),
+                        all.map(|rule| rule.reason),
+                        "{title}"
+                    );
+                }
+            }
+        }
+    }
+
     #[test]
     fn small_ones() {
         assert_eq!(feed_categories(Edition::Marketplace).len(), 11);
         assert_eq!(feed_categories(Edition::Services).last(), Some(&"services"));
         assert_eq!(feed_stock("sold"), FeedStock::OutOfStock);
-        assert!(feed_auth_error(&Uri::from_static("/x"), &HeaderMap::new(), None).is_none());
+        let (uri, headers) = (Uri::from_static("/x"), HeaderMap::new());
+        assert!(feed_auth_error(&uri, &headers, None).is_none());
+        let creds = FeedCreds {
+            user: "u".to_owned(),
+            password: "p".to_owned(),
+        };
+        let refusal = feed_auth_error(&uri, &headers, Some(&creds)).unwrap();
+        // With one the server would also name Accept-Encoding in Vary.
+        assert!(!refusal.headers().contains_key("content-type"));
     }
 }

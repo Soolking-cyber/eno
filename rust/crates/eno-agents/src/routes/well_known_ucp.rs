@@ -1,6 +1,6 @@
 //! `src/app/api/well-known/ucp/route.ts`; unit `area:well-known#1`, note `area-well-known-1.md`.
 //!
-//! The profile of the shop for UCP clients. `application/json` without a charset: Next made the answer while it was built, under Node.
+//! The profile of the shop for UCP clients.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use axum::{
@@ -20,7 +20,6 @@ async fn get() -> Response {
 
 pub(super) fn answer(profile: Value) -> Response {
     let headers = [
-        (header::CONTENT_TYPE, "application/json"),
         (header::CACHE_CONTROL, "public, max-age=300"),
         (header::ACCESS_CONTROL_ALLOW_ORIGIN, "*"),
     ];

@@ -71,7 +71,7 @@ fn row(
     let cells = [
         escape_csv(&l.id),
         escape_csv(&utf16_truncate(&title, 150)),
-        escape_csv(&utf16_truncate(&base_description(l), 400)),
+        escape_csv(&base_description(l, 400)),
         stock.to_owned(),
         condition_of(l.condition.as_deref()).to_owned(),
         escape_csv(&price_of(l)),

@@ -1,13 +1,19 @@
 //! `src/lib/feed-csv.ts`; unit `area:feeds#1`, note `area-feeds-1.md`. A cell of the two Meta catalogues.
 #![warn(clippy::all, clippy::todo)]
 
+use std::borrow::Cow;
+
 use js_compat::text::is_space;
 
 /// Line ends become spaces, the ends are trimmed, a formula is disarmed with `'`, and a cell with `"`, `,` or `;` is quoted.
 #[must_use]
 pub fn escape_csv(val: &str) -> String {
     // `\r\n` first: it is one space, not two.
-    let flat = val.replace("\r\n", " ").replace(['\r', '\n'], " ");
+    let flat = if val.contains(['\r', '\n']) {
+        val.replace("\r\n", " ").replace(['\r', '\n'], " ").into()
+    } else {
+        Cow::Borrowed(val)
+    };
     let trimmed = flat.trim_matches(is_space);
     let mut clean = String::with_capacity(trimmed.len() + 1);
     if trimmed.starts_with(['=', '+', '-', '@']) {

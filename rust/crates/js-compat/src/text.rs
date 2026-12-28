@@ -41,7 +41,18 @@ pub fn utf16_slice(s: &str, start: isize, end: Option<isize>) -> String {
 /// `s.slice(0, max)`.
 #[must_use]
 pub fn utf16_truncate(s: &str, max: usize) -> String {
-    utf16_slice(s, 0, Some(isize::try_from(max).unwrap_or(isize::MAX)))
+    let mut units = 0;
+    // Not through `utf16_slice`, which reads a long text twice to its end.
+    for (at, c) in s.char_indices() {
+        if units == max {
+            return s[..at].to_owned();
+        }
+        units += c.len_utf16();
+        if units > max {
+            return format!("{}{}", &s[..at], char::REPLACEMENT_CHARACTER);
+        }
+    }
+    s.to_owned()
 }
 
 /// `\s` in a regular expression, and what `trim()` removes: U+FEFF is white space here and U+0085 is not, the reverse of Rust.

@@ -11,9 +11,9 @@ use axum::{
     http::{HeaderMap, HeaderValue, StatusCode, Uri, header},
     response::{IntoResponse, Response},
 };
-use eno_base::{edition::Edition, strip_md::plain_snippet};
+use eno_base::{edition::Edition, strip_md::plain_snippet_within};
 use eno_core::cx::Cx;
-use eno_guard::only_get;
+use eno_guard::{JSON_CONTENT_TYPE, only_get};
 use eno_listings::{
     product_feed::{
         AttrSource, FeedCreds, FeedStock, feed_apparel, feed_auth_error, feed_cache_headers,
@@ -86,7 +86,7 @@ pub(crate) fn failed(feed: &'static str, error: &FeedError) -> Response {
     tracing::error!(%error, "Failed to generate {feed}:");
     (
         StatusCode::INTERNAL_SERVER_ERROR,
-        [(header::CONTENT_TYPE, "application/json")],
+        [(header::CONTENT_TYPE, JSON_CONTENT_TYPE)],
         r#"{"error":"Internal Server Error"}"#,
     )
         .into_response()
@@ -146,14 +146,14 @@ pub(crate) fn base_title(l: &SerializedFeedListing) -> &str {
         .unwrap_or(&l.title)
 }
 
-/// `descriptionVi || description`, the same language as the title.
-pub(crate) fn base_description(l: &SerializedFeedListing) -> String {
+/// `max` UTF-16 units of `descriptionVi || description`, the same language as the title.
+pub(crate) fn base_description(l: &SerializedFeedListing, max: usize) -> String {
     let text = l
         .description_vi
         .as_deref()
         .filter(|t| !t.is_empty())
         .unwrap_or(&l.description);
-    plain_snippet(text)
+    utf16_truncate(&plain_snippet_within(text, max), max)
 }
 
 /// "new" exactly, or anything with "mới" in it; "refurb"; else used.
@@ -219,8 +219,7 @@ fn item(
     xml.push_str("    <item>\n");
     element(xml, "id", &escape_xml(&l.id));
     element(xml, "title", &escape_xml(&utf16_truncate(&title, 150)));
-    let description = utf16_truncate(&base_description(l), 500);
-    element(xml, "description", &escape_xml(&description));
+    element(xml, "description", &escape_xml(&base_description(l, 500)));
     let link = format!(
         "{host}/listings/{}?utm_source=google&utm_medium=shopping",
         l.id

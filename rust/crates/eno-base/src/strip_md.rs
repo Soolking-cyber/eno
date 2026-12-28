@@ -5,7 +5,9 @@
 
 #![warn(unused, clippy::all, clippy::todo)]
 
-use js_compat::text::{is_space, trim, trim_start};
+use std::borrow::Cow;
+
+use js_compat::text::{is_space, trim, trim_start, utf16_len};
 
 const BLANK: [char; 2] = [' ', '\t'];
 
@@ -13,31 +15,63 @@ const BLANK: [char; 2] = [' ', '\t'];
 /// words: "10*20*30cm" is a size.
 #[must_use]
 pub fn strip_markdown(s: &str) -> String {
-    let s = unix_lines(s);
-    let s = each_line_start(&s, "- ", |rest| rest.strip_prefix('*'));
-    let s = each_line_start(&s, "- ", |rest| rest.strip_prefix(['•', '‣', '▪', '–']));
-    let s = each_line_start(&s, "", |rest| {
-        let after = rest.trim_start_matches('#');
-        (1..=6)
-            .contains(&(rest.len() - after.len()))
-            .then_some(after)
-    });
-    let s = unwrap(&s, "***", '*');
-    let s = unwrap(&s, "**", '*');
-    let s = unwrap(&s, "__", '_');
-    let s = emphasis(&s);
-    let s = fences(&s);
-    let s = unwrap(&s, "`", '`');
-    let s = links(&s);
-    let s = line_ends(&s);
-    trim(&blank_lines(&s)).to_owned()
+    let mut s = unix_lines(s);
+    // Every step writes the text anew and few texts have many kinds of marks, so a step runs only on a text with its mark.
+    let has = |s: &str, mark: u8| s.as_bytes().contains(&mark);
+    if has(&s, b'*') {
+        s = each_line_start(&s, "- ", |rest| rest.strip_prefix('*')).into();
+    }
+    // The first byte of each of these; other signs have it too.
+    if has(&s, 0xe2) {
+        s = each_line_start(&s, "- ", |rest| rest.strip_prefix(['•', '‣', '▪', '–'])).into();
+    }
+    if has(&s, b'#') {
+        s = each_line_start(&s, "", |rest| {
+            let after = rest.trim_start_matches('#');
+            (1..=6)
+                .contains(&(rest.len() - after.len()))
+                .then_some(after)
+        })
+        .into();
+    }
+    if has(&s, b'*') {
+        s = unwrap(&unwrap(&s, "***", '*'), "**", '*').into();
+    }
+    if has(&s, b'_') {
+        s = unwrap(&s, "__", '_').into();
+    }
+    if has(&s, b'*') {
+        s = emphasis(&s).into();
+    }
+    if has(&s, b'`') {
+        s = unwrap(&fences(&s), "`", '`').into();
+    }
+    if has(&s, b'[') {
+        s = links(&s).into();
+    }
+    // A line end begins with one of these bytes. Blanks at the end of the text go with `trim`.
+    let mut pairs = s.as_bytes().windows(2);
+    if pairs.any(|pair| matches!(pair, [b' ' | b'\t', b'\n' | b'\r' | 0xe2])) {
+        s = line_ends(&s).into();
+    }
+    if s.contains("\n\n\n") {
+        s = blank_lines(&s).into();
+    }
+    trim(&s).to_owned()
 }
 
 /// A rich description as one line of prose, for places that print it as it is. A heading becomes "Heading:", a bullet or a line a
 /// sentence.
 #[must_use]
 pub fn plain_snippet(s: &str) -> String {
+    plain_snippet_within(s, usize::MAX)
+}
+
+/// [`plain_snippet`] for a caller that keeps `max` UTF-16 units of it: lines after these are not read. What it gives may be longer.
+#[must_use]
+pub fn plain_snippet_within(s: &str, max: usize) -> String {
     let mut out = String::new();
+    let mut units = 0;
     for line in unix_lines(s).split('\n') {
         let line = match heading(line) {
             Some(words) => strip_markdown(&format!("{words}:")),
@@ -51,22 +85,32 @@ pub fn plain_snippet(s: &str) -> String {
         if line.is_empty() {
             continue;
         }
-        if !out.is_empty() {
+        let start = out.len();
+        if start > 0 {
             let ended = out.ends_with([':', '.', '!', '?', ';', ',', ')', ']']);
             out.push_str(if ended { " " } else { ". " });
         }
-        out.push_str(line);
+        for (at, word) in line.split(is_space).filter(|w| !w.is_empty()).enumerate() {
+            if at > 0 {
+                out.push(' ');
+            }
+            out.push_str(word);
+        }
+        units += utf16_len(&out[start..]);
+        if units >= max {
+            break;
+        }
     }
-    let words: Vec<&str> = out
-        .split(is_space)
-        .filter(|word| !word.is_empty())
-        .collect();
-    words.join(" ")
+    out
 }
 
 /// `\r\n?` to `\n`
-fn unix_lines(s: &str) -> String {
-    s.replace("\r\n", "\n").replace('\r', "\n")
+fn unix_lines(s: &str) -> Cow<'_, str> {
+    if s.contains('\r') {
+        s.replace("\r\n", "\n").replace('\r', "\n").into()
+    } else {
+        s.into()
+    }
 }
 
 /// Where `^` and `$` of a pattern with the flag m stand.
@@ -264,7 +308,18 @@ mod tests {
                 serde_json::from_str(line).unwrap();
             let got = match &*name {
                 "strip" => strip_markdown(&text),
-                "snippet" => plain_snippet(&text),
+                "snippet" => {
+                    let whole = plain_snippet(&text);
+                    for max in [1, 40, 400] {
+                        let part = plain_snippet_within(&text, max);
+                        assert!(whole.starts_with(&part), "{max} of {text:?}");
+                        assert!(
+                            part == whole || utf16_len(&part) >= max,
+                            "{max} of {text:?}"
+                        );
+                    }
+                    whole
+                }
                 _ => unreachable!("{name}"),
             };
             if got != expected {

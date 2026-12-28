@@ -130,12 +130,7 @@ async fn assert_is(response: Response, row: &Value, bodies: &[String]) {
         .filter(|(name, _)| *name != header::CONTENT_LENGTH)
         .map(|(name, value)| (name.as_str().to_owned(), value.to_str().unwrap().to_owned()))
         .collect();
-    let mut expected = row["headers"].clone();
-    if row["path"] == "/api/well-known/ucp" {
-        // Recorded with Bun; Next builds this one with Node.
-        expected["content-type"] = json!("application/json");
-    }
-    assert_eq!(json!(headers), expected, "{about}");
+    assert_eq!(json!(headers), row["headers"], "{about}");
     let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
     let body = String::from_utf8(body.to_vec()).unwrap();
     let expected = usize::try_from(row["body"].as_u64().unwrap()).unwrap();

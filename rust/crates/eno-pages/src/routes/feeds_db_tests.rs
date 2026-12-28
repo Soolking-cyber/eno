@@ -13,6 +13,7 @@ use eno_bridge::Bridge;
 use eno_core::cx::{Config, Cx};
 use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::Fetch;
+use eno_guard::JSON_CONTENT_TYPE;
 use flate2::read::GzDecoder;
 use serde_json::Value;
 use sqlx::{Connection, PgConnection};
@@ -157,7 +158,7 @@ async fn the_answers_of_typescript() {
                 "{kind} {name}"
             );
             if answer.status() == 500 {
-                assert_eq!(answer.headers()["content-type"], "application/json");
+                assert_eq!(answer.headers()["content-type"], JSON_CONTENT_TYPE);
                 assert_eq!(text(answer).await, r#"{"error":"Internal Server Error"}"#);
             }
         }

@@ -9,7 +9,7 @@ use eno_base::{
     district_canonical::{label, unaccent},
     image_mark_url::overlay_mark_from_url,
     listing_image::is_listing_image_url,
-    strip_md::{plain_snippet, strip_markdown},
+    strip_md::{plain_snippet_within, strip_markdown},
     vnd::{MoneyLocale, format_money_full},
 };
 use eno_imports::vehicle_rental_listing::redact_contact;
@@ -263,13 +263,15 @@ fn rental_title(l: &RentalRow, price: f64) -> String {
 
 /// The rent, the stored title, the description. Contacts are taken out after the markdown, which could split a number.
 fn rental_description(l: &RentalRow, price: f64) -> String {
-    let body = plain_snippet(&redact_contact(&strip_markdown(&l.description)));
     let named = redact_contact(&strip_markdown(&l.title));
     let named: Vec<&str> = named
         .split(is_space)
         .filter(|word| !word.is_empty())
         .collect();
     let named = named.join(" ");
+    // As much as the cut below keeps, and the title, which it is compared with.
+    let body = redact_contact(&strip_markdown(&l.description));
+    let body = plain_snippet_within(&body, DESCRIPTION_MAX + units(&named));
     let lead = if named.is_empty() || body.starts_with(&named) {
         String::new()
     } else if named.ends_with(['.', '!', '?']) {
