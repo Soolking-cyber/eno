@@ -220,7 +220,7 @@ async fn listings(db: &Db, shop: &str, page: &Page) -> Result<(Vec<Value>, Optio
 }
 
 /// Whole listings; `wanted` begins the condition.
-pub(super) fn select(wanted: &str) -> QueryBuilder<Postgres> {
+pub(super) fn select(wanted: &'static str) -> QueryBuilder<Postgres> {
     QueryBuilder::new(format!(
         "SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE {wanted}"
     ))
