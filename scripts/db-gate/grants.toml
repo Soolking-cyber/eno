@@ -59,6 +59,31 @@ functions = [
   "threads_begun_with(text, timestamp without time zone)",
   "standing_of(uuid[])",
   "identity_decisions_of(uuid[])",
+  # What a signed-in person writes where the login has no right on the table (scripts/rust-login-own-writes.sql): the log of consents. It may add a
+  # person's own choice to the chain and nothing else, and read how the switch of the price alerts stands.
+  "own_price_alerts(text)",
+  "audit_chain_head()",
+  "audit_append_choice(timestamp without time zone, text, text, text, text, jsonb, text, text)",
+  # The language and the name a notice to another person is written with, whether one of two people has blocked the other, whether a person
+  # has one of the addresses asked about, and what a new message does to the two inboxes.
+  "language_of(uuid)",
+  "called_in_a_notice(uuid)",
+  "blocked_between(uuid, uuid)",
+  "has_one_of_the_addresses(uuid, text[])",
+  "touch_thread(text, timestamp without time zone, text, integer, integer, uuid)",
+  # The first 140 letters of the newest message of a thread, for somebody who has written in it.
+  "newest_shown(uuid, text)",
+  # "Is typing": the function looks itself whether the person is in the thread (scripts/messaging-realtime.mjs).
+  "broadcast_typing(text, uuid)",
+  # A report: whether this person may, what they have reported before, what they report; and the appeal of who was reported.
+  "own_reporting(uuid)",
+  "own_reports_about(uuid, text, text, uuid, text, text[])",
+  "own_reports_about_words(uuid, text, text[])",
+  "open_reports_on(text)",
+  "reportable_review(text)",
+  "reportable_help_text(text, boolean)",
+  "report_to_appeal(text)",
+  "appeal_report(text, uuid, text, text, timestamp without time zone, timestamp without time zone)",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -180,5 +205,53 @@ insert = ["session_id", "kind", "district", "band"]
 
 # Whether the caller has a chat about this listing (/api/track/outcome). No text of a chat.
 [tables.Conversation]
-select = ["id", "listingId", "sellerId", "buyerProfileId"]
+select = ["id", "listingId", "sellerId", "buyerProfileId",
+  # Group 5. The other side of a chat, for who may write in it; and the time that says that no newer message took the line in the inbox.
+  "sellerProfileId", "lastMessageAt"]
+# DELETE /api/conversations/{id} hides it from one side. DELETE …/messages/{mid} gives the inbox the line before.
+update = ["buyerDeletedAt", "sellerDeletedAt", "buyerUnread", "sellerUnread", "lastMessageText"]
 # --- end of the counters ---
+
+# --- What a signed-in person writes (group 5) ---
+# Each statement names the person of the session. No text of a notice, and no feedback, can be read.
+
+# POST /api/saved-listings: hearts set and taken back. Read: which of the ids are there, and how many, for the limit of 5,000.
+[tables.SavedListing]
+select = ["profileId", "listingId"]
+insert = ["profileId", "listingId", "createdAt"]
+delete = true
+
+# POST /api/notifications/read sets `read`. DELETE /api/notifications and /api/notifications/{id} take a notice away, but none of the two kinds that
+# say a person was already asked; `type` is read for that.
+[tables.Notification]
+# Added: the bell of an answered offer and of a report.
+select = ["id", "recipientId", "type", "read"]
+insert = ["id", "recipientId", "type", "title", "body", "actorName", "conversationId", "listingId", "url", "read", "createdAt"]
+update = ["read"]
+delete = true
+
+# POST /api/feedback: only added. Reading it and closing it stay with Next.
+[tables.Feedback]
+insert = ["id", "kind", "message", "email", "profileId", "url", "userAgent", "status", "createdAt"]
+
+# POST /api/conversations/{id}/offer answers an open offer and writes a line about it. DELETE …/messages/{mid} takes a message back: the row
+# stays. A text cannot be changed, and be read only through newest_shown().
+[tables.Message]
+select = ["id", "conversationId", "senderProfileId", "kind", "offerAmount", "offerStatus", "deletedAt"]
+insert = ["id", "conversationId", "senderProfileId", "body", "kind", "offerAmount", "offerStatus", "metaJson", "replyToId", "createdAt"]
+update = ["offerStatus", "deletedAt"]
+
+# What others have set on a message goes with it.
+[tables.MessageReaction]
+select = ["messageId"]
+delete = true
+
+# POST /api/report. Reading goes through the functions above; `preScreen` is only its place in the queue.
+[tables.Report]
+select = ["id"]
+insert = ["id", "listingId", "conversationId", "reporterProfileId", "targetProfileId", "targetSellerId", "reason", "detail", "severity", "status", "evidenceUntil", "createdAt"]
+update = ["preScreen"]
+
+# The first row of a report about a review or a help text says which.
+[tables.DisputeMessage]
+insert = ["id", "reportId", "senderRole", "body", "createdAt"]
