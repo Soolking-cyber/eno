@@ -11,7 +11,7 @@ use eno_db::Db;
 use eno_fetch::{Bounds, Call, Failure, Fetch, HangUp, Redirects};
 
 pub use purge::{Pattern, Purge};
-pub use session::{SessionReply, Who};
+pub use session::{SESSION_WAIT, SessionReply, Who};
 
 /// One call. Next answers a full batch in well under a second.
 const CALL: Bounds = Bounds::new(Duration::from_secs(5), 64 * 1024);

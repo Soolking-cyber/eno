@@ -537,7 +537,7 @@ pub async fn get_enforcement(
     profile: Uuid,
 ) -> Result<(EnforcementState, Option<DbTime>), DbError> {
     let row: Option<(Option<String>, Option<DbTime>)> = sqlx::query_as(
-        r#"SELECT "enforcementState", "enforcementUntil" FROM public.own_account($1)"#,
+        r#"SELECT "enforcementState", "enforcementUntil" FROM public.trust_basis_of($1)"#,
     )
     .bind(profile)
     .fetch_optional(db)

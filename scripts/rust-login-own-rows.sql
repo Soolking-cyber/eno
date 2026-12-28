@@ -5,14 +5,35 @@
 --
 -- Idempotent as long as no answer changes its columns. Prisma does not know them. They only read.
 
--- The own account (eno-session: admin.rs; eno-trust: trust.rs, enforcement.rs).
-CREATE OR REPLACE FUNCTION public.own_account(who uuid)
+-- Fails here, and not at the first visitor, where the owner of these functions may not read the sessions.
+SELECT id, user_id FROM auth.sessions LIMIT 0;
+
+-- What these names were before 29 Dec 2026: a function with other arguments does not replace them, and one with other columns is refused.
+DROP FUNCTION IF EXISTS public.own_account(uuid), public.own_inbox(uuid, text[], text[], text, text[]),
+  public.own_unread_messages(uuid, text[], text[], text[], text, boolean);
+DO $$ BEGIN
+  IF pg_get_function_result(to_regprocedure('public.own_teacher_draft(uuid)')) LIKE '%gen uuid%' THEN
+    DROP FUNCTION public.own_teacher_draft(uuid);
+  END IF;
+END $$;
+
+-- The own account with its address and number (eno-session: admin.rs), for a session of that person which the auth
+-- server still has. The service has the id of a session from the visitor's token alone; no right of its login shows one.
+CREATE OR REPLACE FUNCTION public.own_account(who uuid, session uuid)
 RETURNS TABLE (id uuid, email text, "displayName" text, "avatarUrl" text, "avatarColor" text, phone text, "accountType" text, "businessName" text,
-  "trustScore" integer, "trustTier" text, "availabilitySkips" integer, "lastSeenAt" timestamp(3), "createdAt" timestamp(3), "enforcementState" text,
-  "enforcementUntil" timestamp(3))
+  "trustScore" integer, "trustTier" text, "availabilitySkips" integer, "lastSeenAt" timestamp(3))
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT p.id, p.email, p."displayName", p."avatarUrl", p."avatarColor", p.phone, p."accountType", p."businessName", p."trustScore", p."trustTier",
-         p."availabilitySkips", p."lastSeenAt", p."createdAt", p."enforcementState", p."enforcementUntil"
+         p."availabilitySkips", p."lastSeenAt"
+    FROM public."Profile" p WHERE p.id = who AND EXISTS (SELECT 1 FROM auth.sessions s WHERE s.id = session AND s.user_id = who)
+$$;
+
+-- What the trust score and the standing of an account start from (eno-trust: trust.rs, enforcement.rs). Of the number only whether there is one.
+CREATE OR REPLACE FUNCTION public.trust_basis_of(who uuid)
+RETURNS TABLE ("createdAt" timestamp(3), "hasPhone" boolean, "trustScore" integer, "trustTier" text, "enforcementState" text,
+  "enforcementUntil" timestamp(3))
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+  SELECT p."createdAt", coalesce(p.phone, '') <> '', p."trustScore", p."trustTier", p."enforcementState", p."enforcementUntil"
     FROM public."Profile" p WHERE p.id = who
 $$;
 
@@ -45,7 +66,7 @@ $$;
 -- The inbox (eno-chat: conversations.rs): the newest 100 threads of this person on either side, without those of the shops `never`, and of
 -- `only_shops` alone where that is a list; `desk`: an operator also gets the threads of this desk in which something was written. Of the
 -- messages only the line the inbox shows. An address comes back only where the buyer has no name, and is masked by the caller.
-CREATE OR REPLACE FUNCTION public.own_inbox(who uuid, never text[], only_shops text[], desk text, hidden text[])
+CREATE OR REPLACE FUNCTION public.own_inbox(who uuid, never text[], only_shops text[], operator boolean, hidden text[])
 RETURNS TABLE (id text, last_message_at timestamp(3), last_message_text text, buyer uuid, buyer_unread integer, seller_unread integer,
   buyer_deleted_at timestamp(3), seller_deleted_at timestamp(3), listing_id text, listing_title text, images text, shop_name text, shop_color text,
   shop_picture text, owner_picture text, owner_type text, buyer_name text, buyer_email text, buyer_color text, buyer_picture text, sender uuid,
@@ -58,7 +79,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
     FROM (SELECT t.* FROM public."Conversation" t
            WHERE (((t."buyerProfileId" = who OR t."sellerProfileId" = who)
                     AND t."sellerId" <> ALL (never) AND (only_shops IS NULL OR t."sellerId" = ANY (only_shops)))
-                  OR (t."sellerId" = desk AND EXISTS (SELECT 1 FROM public."Message" e WHERE e."conversationId" = t.id)))
+                  OR (operator AND t."sellerId" = 'eno-support-desk' AND EXISTS (SELECT 1 FROM public."Message" e WHERE e."conversationId" = t.id)))
              AND t.id <> ALL (hidden)
            ORDER BY t."lastMessageAt" DESC, t.id DESC LIMIT 100) c
     JOIN public."Seller" s ON s.id = c."sellerId"
@@ -71,19 +92,20 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 $$;
 
 -- How many messages wait (eno-trust: unread.rs), without the shops `never`, of `only_shops` alone where that is a list, and without the threads
--- `hidden`. What waits at the `desk` counts for its operators alone, and then for whoever of them asks.
-CREATE OR REPLACE FUNCTION public.own_unread_messages(who uuid, never text[], only_shops text[], hidden text[], desk text, operator boolean)
+-- `hidden`. What waits at the support desk counts for its operators alone, and then for whoever of them asks.
+CREATE OR REPLACE FUNCTION public.own_unread_messages(who uuid, never text[], only_shops text[], hidden text[], operator boolean)
 RETURNS bigint
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT coalesce(sum(CASE WHEN c."buyerProfileId" = who AND c.shown AND c.for_buyer THEN c."buyerUnread" ELSE 0 END
-                    + CASE WHEN c.for_seller AND ((c."sellerProfileId" = who AND c."sellerId" <> desk AND c.shown) OR (operator AND c."sellerId" = desk))
+                    + CASE WHEN c.for_seller AND ((c."sellerProfileId" = who AND c."sellerId" <> 'eno-support-desk' AND c.shown)
+                                            OR (operator AND c."sellerId" = 'eno-support-desk'))
                            THEN c."sellerUnread" ELSE 0 END), 0)::bigint
     FROM (SELECT t.*, t.id <> ALL (hidden) AND (never IS NULL OR t."sellerId" <> ALL (never))
                       AND (only_shops IS NULL OR t."sellerId" = ANY (only_shops)) AS shown,
                  t."buyerDeletedAt" IS NULL OR t."lastMessageAt" > t."buyerDeletedAt" AS for_buyer,
                  t."sellerDeletedAt" IS NULL OR t."lastMessageAt" > t."sellerDeletedAt" AS for_seller
             FROM public."Conversation" t
-           WHERE t."buyerProfileId" = who OR t."sellerProfileId" = who OR (operator AND t."sellerId" = desk)) c
+           WHERE t."buyerProfileId" = who OR t."sellerProfileId" = who OR (operator AND t."sellerId" = 'eno-support-desk')) c
 $$;
 
 -- Whom this person has blocked, and the own threads with these people (eno-trust: user_blocks.rs).
@@ -108,11 +130,37 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
    ORDER BY v."createdAt" DESC, v."listingId" LIMIT most
 $$;
 
--- The unfinished teacher profile (eno-teachers: draft.rs). The dashboard makes "step 2 of 5" of it and sends nothing else.
-CREATE OR REPLACE FUNCTION public.own_teacher_draft(who uuid)
-RETURNS TABLE (data text, step text, rev integer, gen uuid, "updatedAt" timestamp(3))
+-- A text or a list of texts with x for every letter and 0 for every digit: the form's rules ask how long it is and whether it has a letter.
+CREATE OR REPLACE FUNCTION public.draft_veil(said jsonb) RETURNS jsonb
+LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
+  SELECT CASE jsonb_typeof(said)
+    WHEN 'string' THEN to_jsonb(regexp_replace(regexp_replace((said #>> '{}') COLLATE "und-x-icu", '[[:alpha:]]', 'x', 'g'), '[[:digit:]]', '0', 'g'))
+    WHEN 'array' THEN (SELECT coalesce(jsonb_agg(CASE WHEN jsonb_typeof(e) = 'string' THEN to_jsonb('x' || n) ELSE e END ORDER BY n), '[]')
+                         FROM jsonb_array_elements(said) WITH ORDINALITY AS l(e, n) WHERE e #>> '{}' ~ '[^[:space:]]')
+    ELSE said END
+$$;
+
+-- Where the unfinished teacher profile stands (eno-teachers: draft.rs). The rules of the form make "step 2 of 5" of it, so it holds the answers
+-- they look at and no other. The person's own words are veiled: name, headline, jobs, languages. No text about the person, school or birth year.
+CREATE OR REPLACE FUNCTION public.own_teacher_draft(who uuid) RETURNS TABLE (step text, answers text)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
-  SELECT d.data::text, d.step, d.rev, d.gen, d."updatedAt" FROM public."TeacherDraft" d WHERE d."profileId" = who
+  SELECT d.step, (SELECT coalesce(jsonb_object_agg(a.key, CASE
+      WHEN a.key IN ('fullName', 'headline', 'teachLanguages') THEN public.draft_veil(a.value)
+      WHEN a.key = 'nationality' THEN CASE WHEN a.value #>> '{}' ~ '^[A-Z]{2}$' THEN '"XX"'::jsonb END
+      WHEN a.key = 'experience' AND jsonb_typeof(a.value) = 'array' THEN
+        (SELECT coalesce(jsonb_agg(CASE WHEN jsonb_typeof(e) = 'object' THEN jsonb_build_object('role', public.draft_veil(e -> 'role'),
+                  'employer', public.draft_veil(e -> 'employer'), 'from', e -> 'from', 'to', e -> 'to') ELSE e END ORDER BY n), '[]')
+           FROM jsonb_array_elements(a.value) WITH ORDINALITY AS l(e, n))
+      WHEN a.key = 'certificates' AND jsonb_typeof(a.value) = 'array' THEN
+        (SELECT coalesce(jsonb_agg(CASE WHEN jsonb_typeof(e) = 'object' THEN e - 'provider' ELSE e END ORDER BY n), '[]')
+           FROM jsonb_array_elements(a.value) WITH ORDINALITY AS l(e, n))
+      ELSE a.value END), '{}')
+      FROM jsonb_each(CASE WHEN jsonb_typeof(d.data::jsonb) = 'object' THEN d.data::jsonb ELSE '{}' END) a
+     WHERE a.key IN ('livesIn', 'currentCity', 'currentProvince', 'jobTypes', 'relocate', 'teachAreas', 'teachAreasConfirmed', 'expectedSalaryM',
+       'subjects', 'teachLanguages', 'ageGroups', 'experienceBand', 'experience', 'degreeLevel', 'degreeYear', 'certificates', 'fullName',
+       'headline', 'nationality', 'englishLevel', 'preferredCities', 'openToOnline', 'coverOpen', 'coverAreas', 'yearsExperience', 'nativeSpeaker')
+    )::text
+    FROM public."TeacherDraft" d WHERE d."profileId" = who
 $$;
 
 -- Whether there is a teacher profile (eno-account: dashboard.rs).
@@ -221,11 +269,12 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT p.id FROM public."Profile" p WHERE p.id = ANY (people) AND lower(p.email) = ANY (addresses)
 $$;
 
-REVOKE ALL ON FUNCTION public.own_account(uuid), public.own_shop(uuid), public.own_notices(uuid, text[]), public.own_unread_notices(uuid, text[]),
-  public.own_inbox(uuid, text[], text[], text, text[]), public.own_saved_listings(uuid, text[], text[], text[], bigint), public.own_teacher_draft(uuid),
+REVOKE ALL ON FUNCTION public.own_account(uuid, uuid), public.trust_basis_of(uuid), public.draft_veil(jsonb), public.own_shop(uuid),
+  public.own_notices(uuid, text[]), public.own_unread_notices(uuid, text[]),
+  public.own_inbox(uuid, text[], text[], boolean, text[]), public.own_saved_listings(uuid, text[], text[], text[], bigint), public.own_teacher_draft(uuid),
   public.has_visa_application(uuid), public.own_standing_action(uuid, text[]), public.reports_to_answer(uuid), public.trust_ledger_of(uuid),
   public.charged_reports_of(uuid), public.accepted_offers_of(text, timestamp), public.identity_decisions_of(uuid[]),
-  public.people_with_address(uuid[], text[]), public.own_unread_messages(uuid, text[], text[], text[], text, boolean), public.people_blocked_by(uuid),
+  public.people_with_address(uuid[], text[]), public.own_unread_messages(uuid, text[], text[], text[], boolean), public.people_blocked_by(uuid),
   public.own_threads_with(uuid, uuid[]), public.has_teacher_profile(uuid), public.sales_of(text, timestamp), public.reviews_of_sales(text),
   public.threads_begun_with(text, timestamp), public.standing_of(uuid[])
   FROM PUBLIC, anon, authenticated, service_role;

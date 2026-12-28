@@ -295,3 +295,132 @@ async fn old_districts_in_the_table_as_the_typescript_has_them() {
         assert_eq!(json!(got), case[3], "{case}");
     }
 }
+
+/// The function of the database holds back most of a draft and veils the words. The step made of what is left is the one the whole draft has.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_step_needs_no_more_than_the_function_gives() {
+    let recorded = recorded();
+    let mut t = tables().await;
+    t.fill(&recorded["empty"], &recorded["readSeed"]).await;
+    let person = uid(recorded["read"][0][0].as_i64().unwrap());
+    let year = DbTime::now().as_utc().year();
+    let full = json!({
+        "livesIn": "city", "currentCity": "ho-chi-minh-city", "currentDistrictKey": "d7", "currentProvince": "", "jobTypes": ["fulltime"],
+        "relocate": "no", "teachAreas": ["d7"], "teachAreasConfirmed": true, "expectedSalaryM": 40, "subjects": ["general-english"],
+        "ageGroups": ["kids"], "experienceBand": "5-10-years", "fullName": "Jane Doe", "nationality": "GB", "englishLevel": "native",
+        "headline": "CELTA-certified English teacher", "experience": [], "certificates": [], "degreeLevel": "bachelor", "degreeYear": 2015,
+        "degreeMajor": "History", "bio": "Born in Leeds", "languages": ["English"], "teachLanguages": [], "phone": "+84901234567",
+    });
+    let job = |role: &str, employer: &str, from: &str, to: &str| json!([{ "role": role, "employer": employer, "city": "Huế", "from": from, "to": to }]);
+    let mut changes: Vec<Vec<(&str, Value)>> = vec![
+        vec![],
+        vec![("bio", json!(5)), ("languages", Value::Null)],
+        vec![(
+            "experience",
+            job("Giáo viên", "Trường Ánh", "2020-01", "2021-02"),
+        )],
+        vec![("experience", job("Giáo viên", " ", "2020-01", ""))],
+        vec![("experience", job("", "Trường", "", ""))],
+        vec![("experience", job("a", "b", "2021-02", "2020-01"))],
+        vec![("experience", json!([5]))],
+        vec![("experience", json!("x"))],
+        vec![(
+            "certificates",
+            json!([{ "type": "celta", "hours": 120, "provider": "Cambridge", "year": 2016 }]),
+        )],
+        vec![("certificates", json!([{ "type": "celta", "year": 1800 }]))],
+        vec![(
+            "certificates",
+            json!([{ "type": "celta" }, { "type": "celta" }]),
+        )],
+        vec![("certificates", json!([{ "provider": "Cambridge" }]))],
+        vec![
+            ("subjects", json!(["other-language"])),
+            ("teachLanguages", json!([" "])),
+        ],
+        vec![
+            ("subjects", json!(["other-language"])),
+            ("teachLanguages", json!(["Tiếng Việt", 3])),
+        ],
+        vec![
+            ("livesIn", json!("abroad")),
+            ("relocate", json!("online-only")),
+            ("jobTypes", json!([])),
+            ("teachAreas", json!(["online"])),
+        ],
+        vec![
+            ("livesIn", json!("elsewhere")),
+            ("currentProvince", json!("52")),
+            ("teachAreas", json!(["p-52"])),
+        ],
+        vec![("relocate", json!("some"))],
+        vec![
+            ("relocate", json!("some")),
+            ("teachAreas", json!(["d7", "da-nang"])),
+        ],
+        vec![
+            ("degreeLevel", json!("no-degree")),
+            ("degreeYear", json!(1)),
+        ],
+    ];
+    for name in [
+        "J",
+        "Jo**",
+        "12",
+        "1 a",
+        "Đỗ",
+        "李明",
+        "  A  ",
+        "😀😀",
+        "Ðàm Ánh",
+        "",
+    ] {
+        changes.push(vec![("fullName", json!(name))]);
+    }
+    changes.push(vec![("fullName", json!(["Jane"]))]);
+    for headline in [
+        "too short",
+        "just ten !",
+        "Cô giáo Việt",
+        "  a   b   c  d ",
+        "",
+        "Giáo viên",
+    ] {
+        changes.push(vec![("headline", json!(headline))]);
+    }
+    for nationality in ["gb", "VN", "British", ""] {
+        changes.push(vec![("nationality", json!(nationality))]);
+    }
+    for key in full.as_object().unwrap().keys() {
+        changes.push(vec![(key, Value::Null)]);
+    }
+    let (mut steps, mut done) = (std::collections::HashSet::new(), 0);
+    for change in changes {
+        let mut data = full.clone();
+        for (key, value) in change {
+            data[key] = value;
+        }
+        // The body of the form before the redesign.
+        let mut old = data.clone();
+        old.as_object_mut().unwrap().remove("teachAreas");
+        old["preferredCities"] = json!(["ho-chi-minh-city", "online"]);
+        old["yearsExperience"] = json!(3);
+        old["nativeSpeaker"] = json!(true);
+        for data in [data, old] {
+            for step in ["plans", "teaching", "finish"] {
+                t.run(&format!(
+                    r#"UPDATE "TeacherDraft" SET data = $json${data}$json$, step = '{step}' WHERE "profileId" = '{person}'"#
+                ))
+                .await;
+                let whole = draft_data_of(&stored(&data.to_string()));
+                let whole = draft_resume_step(&whole, step_or_first(Some(step)), year).1;
+                let got = teacher_draft_progress(&t.db, person).await;
+                assert_eq!(got, Some(whole), "{step} {data}");
+                steps.insert(whole.index);
+                done += 1;
+            }
+        }
+    }
+    assert!(done > 200 && steps.len() >= 4, "{done} {steps:?}");
+}

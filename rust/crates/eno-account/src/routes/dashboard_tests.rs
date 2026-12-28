@@ -77,12 +77,17 @@ fn cx(database: &str, auth: Option<&str>, next: &str) -> Cx {
     }
 }
 
+const SESSION: &str = "00000000-0000-4000-9000-000000000001";
+
 /// Made here, so that no file holds text in the shape of a token.
 fn token(claims: &Value) -> String {
     if let Value::String(text) = claims {
         return text.clone();
     }
-    let mut all = Map::from_iter([("exp".to_owned(), 4_102_444_800_u64.into())]);
+    let mut all = Map::from_iter([
+        ("exp".to_owned(), 4_102_444_800_u64.into()),
+        ("session_id".to_owned(), SESSION.into()),
+    ]);
     all.extend(claims.as_object().unwrap().clone());
     let [head, claims] =
         [object!({ "alg": "HS256", "typ": "JWT" }), all.into()].map(|part: Value| {
@@ -278,8 +283,11 @@ impl Bench {
     ) -> Vec<(String, String)> {
         let empty = TABLES.map(|table| format!(r#"DELETE FROM "{table}""#));
         let empty = empty.join("; ");
-        self.run(format!("SET session_replication_role = replica; {empty}"))
-            .await;
+        self.run(format!(
+            "SET session_replication_role = replica; {empty};
+             INSERT INTO auth.sessions (id, user_id) VALUES ('{SESSION}', '{P}') ON CONFLICT DO NOTHING"
+        ))
+        .await;
         let mut times = Vec::new();
         for (table, row) in rows {
             let mut row = row.clone();

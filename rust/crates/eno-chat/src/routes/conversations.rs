@@ -29,7 +29,6 @@ use eno_base::{
     ios_hide_visa::{IOS_APP_UNAVAILABLE, ios_hide_visa_for},
     review_seat_accounts::is_review_seat_email,
     storefront_avatar::storefront_avatar_url,
-    support_thread::SUPPORT_SELLER_ID,
     taxonomy::{VISA_SUBCATEGORY_SLUG, offerless_type, takes_offers},
     teachers_constants::TEACHER_LISTING_TYPE,
     utils::mask_email_handle,
@@ -1315,7 +1314,7 @@ impl Conversations {
         .bind(me)
         .bind(never)
         .bind(only)
-        .bind(operator.then_some(SUPPORT_SELLER_ID))
+        .bind(operator)
         .bind(blocked)
         .fetch_all(&cx.db)
         .await?;

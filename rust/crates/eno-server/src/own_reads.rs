@@ -1,7 +1,8 @@
 //! What a signed-in person reads about themselves: the bell, the inbox and its number, the account, the dashboard, the saved listings.
 //!
 //! They only read. What the same addresses write stays with Next, and so does a session: who asks is said by `eno_session::admin::Caller`,
-//! once for each request. Nothing in memory here is about a person, and every answer names itself private.
+//! once for each request. Of a person nothing stays in memory but that the
+//! session was still on, for half a minute, and every answer names itself private.
 //!
 //! Without one of [`NEEDED`] none is mounted, and then `eno-route.sh on` refuses their groups.
 
