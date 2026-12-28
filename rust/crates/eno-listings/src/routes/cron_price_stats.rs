@@ -55,6 +55,7 @@ const UPSERT_MODEL_BANDS: &str = concat!(
 /// The bands that were not refreshed for 36 hours.
 const PRUNE: &str = r#"DELETE FROM "PriceStat" WHERE "updatedAt" < now() - interval '36 hours'"#;
 
+// updatedAt: kept by both statements, as in the TypeScript: a badge is no edit of the listing.
 const CLEAR_POSITIONS: &str = r#"UPDATE "Listing" SET "marketPosition" = NULL
     WHERE status = 'active' AND "marketPosition" IS NOT NULL"#;
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { asRust, CONSTANT_SQL, lint, testFiles, tokens, updatedAtTables } from './sql-lint.mjs'
+import { asRust, CONSTANT_SQL, lint, isFixture, testFiles, tokens, updatedAtTables } from './sql-lint.mjs'
 
 const TABLES = new Set(['Listing'])
 const rules = (src) => lint(src, TABLES).map((f) => f.rule)
@@ -119,4 +119,10 @@ test('refuses what would meet the next request on the same connection', () => {
 test('reads the tables from the Prisma schema', () => {
   const tables = updatedAtTables(readFileSync(new URL('../../prisma/schema.prisma', import.meta.url), 'utf8'))
   assert.ok(tables.has('Listing') && tables.has('Seller') === false && tables.size > 25)
+})
+
+test('the rows of a recording are a test, a function that a test creates is read', () => {
+  const sources = { '/r/crates/a/tests/fixtures/rows.sql': '', '/r/crates/a/tests/sql/function.sql': '', '/r/crates/a/src/query.sql': '' }
+  assert.deepEqual(Object.keys(sources).filter(isFixture), ['/r/crates/a/tests/fixtures/rows.sql'])
+  assert.deepEqual([...testFiles({ '/r/crates/a/tests/fixtures/rows.sql': '' })], ['/r/crates/a/tests/fixtures/rows.sql'])
 })

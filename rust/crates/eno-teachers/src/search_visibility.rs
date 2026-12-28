@@ -22,6 +22,7 @@ pub async fn set_teacher_search_hidden(
     let own = cx.clone();
     cx.db
         .run_to_end(async move {
+            // updatedAt: kept, as in the TypeScript.
             let changed: Option<Option<String>> = sqlx::query_scalar(
                 r#"UPDATE "TeacherProfile" SET "hideFromSearch" = $2
                     WHERE "profileId" = $1 AND "hideFromSearch" IS DISTINCT FROM $2 RETURNING "listingId""#,

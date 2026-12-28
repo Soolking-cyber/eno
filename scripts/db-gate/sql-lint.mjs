@@ -99,6 +99,9 @@ function modFiles(file, name, path) {
   return [join(own, `${name}.rs`), join(own, name, 'mod.rs')]
 }
 
+/** Rows that a test puts into its throwaway database. SQL elsewhere under `tests/`, such as a function a test creates, is still read. */
+export const isFixture = (file) => /\/crates\/[^/]+\/tests\/fixtures\/.*\.sql$/.test(file)
+
 /** The files built for tests only: named under `#[cfg(test)]`, those they name in turn, and a crate's `tests/`, that of rust/db-tests too. */
 export function testFiles(sources) {
   const found = new Set(Object.keys(sources).filter((file) => /\/(?:crates\/[^/]+|db-tests)\/tests\//.test(file)))
@@ -143,16 +146,24 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-base/src/listing_condition.rs': { count: 2, seal: '5cafbc207943', why: "the column `condition` behind the caller's own alias" },
   'rust/crates/eno-base/src/listing_where.rs': { count: 9, seal: '93fd99b49480', why: "names of the enums Column and OrderColumn, operators, and an alias that is `&'static str`; the rest are pushes of bound values" },
   'rust/crates/eno-base/src/teach_guides_registry.rs': { count: 3, seal: '118c2a2a6da3', why: 'no SQL: texts of rust/contract kept for the life of the process' },
+  'rust/crates/eno-browse/src/routes/sellers_id.rs': { count: 1, seal: '830071d8fb67', why: 'a push on a list' },
+  'rust/crates/eno-browse/src/routes/sellers_id_reviews.rs': { count: 3, seal: '3774c2ae7978', why: 'the constants SALE_FACTS_COLUMNS and STAR_REVIEWS_SQL beside literals' },
+  'rust/crates/eno-chat/src/routes/conversations_id.rs': { count: 1, seal: '2cfa80e27b10', why: 'the constant SALE_FACTS_COLUMNS beside literals' },
+  'rust/crates/eno-concierge/src/routes/ai_concierge.rs': { count: 2, seal: '8136e25d40b2', why: 'two column names, literals of the callers in that file, and three literal orders' },
   'rust/crates/eno-imports/src/affiliate_night.rs': { count: 3, seal: '3774c2ae7978', why: 'the column is `id` or `name`; the conditions are constants' },
   'rust/crates/eno-imports/src/haga_sync.rs': { count: 7, seal: '0d931a9c48ed', why: 'one column out of three literals; the rest are pushes on lists' },
   'rust/crates/eno-imports/src/secondhand_showcase_run.rs': { count: 5, seal: '770914782f63', why: 'statuses and conditions of that file, and the licence rule without parameters of eno-trust' },
+  'rust/crates/eno-listings/src/category_place.rs': { count: 2, seal: 'f2af7e72ae97', why: "a column name that is `&'static str`" },
+  'rust/crates/eno-listings/src/dead_stock.rs': { count: 1, seal: '2cfa80e27b10', why: 'conditions put together once from constants of that file, and the literal statements around them' },
   'rust/crates/eno-listings/src/facet_counts.rs': { count: 15, seal: '9f0bd3456527', why: "column names that are `&'static str`; the rest are pushes on lists" },
   'rust/crates/eno-listings/src/feed_query/listing_db.rs': { count: 1, seal: '6522932fb8fc', why: 'columns and tables: constants of the callers in that file' },
   'rust/crates/eno-listings/src/id_get_listing.rs': { count: 1, seal: 'd2ac61e88e07', why: 'the SELECT of the two callers in that file, of constants' },
   'rust/crates/eno-listings/src/in_app_listing.rs': { count: 3, seal: 'f3786e2b130b', why: "an alias that is `&'static str`" },
   'rust/crates/eno-listings/src/iphone_18_vietnam_lowest_prices.rs': { count: 1, seal: '9ec8272097e7', why: 'the condition of the shops eno runs, for a fixed alias' },
   'rust/crates/eno-listings/src/listing_analytics.rs': { count: 1, seal: '96bff6c3c888', why: 'a push on a list' },
+  'rust/crates/eno-listings/src/listing_tombstone_retention.rs': { count: 4, seal: '83502b118c1e', why: 'three conditions and a SET list, constants, beside literals' },
   'rust/crates/eno-listings/src/rental_district_floor.rs': { count: 3, seal: '36cedd86676d', why: "two column names and joints that are `&'static str`" },
+  'rust/crates/eno-listings/src/seller.rs': { count: 1, seal: '3b02abd17883', why: "column names that are `&'static str`" },
   'rust/crates/eno-listings/src/trending.rs': { count: 3, seal: 'd1194f78a87b', why: 'two columns by an enum, and literal joints' },
   'rust/crates/eno-listings/src/vehicle_hubs.rs': { count: 1, seal: '5fc2418d6bb2', why: 'columns and tables: constants of the callers in that file' },
   'rust/crates/eno-messages/src/partner_inbox.rs': { count: 2, seal: '8b5bef8c08a9', why: 'the condition of the shops eno runs, and a constant condition' },
@@ -336,7 +347,7 @@ if (import.meta.main) {
   const files = listed.length ? listed : execFileSync('git', ['ls-files', '-co', '--exclude-standard', '--', 'rust/*.rs', 'rust/*.sql'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).map((f) => join(ROOT, f))
   const tables = updatedAtTables(readFileSync(join(ROOT, 'prisma/schema.prisma'), 'utf8'))
   const sources = Object.fromEntries(files.map((f) => [f, readFileSync(f, 'utf8')]))
-  const tests = testFiles(Object.fromEntries(Object.entries(sources).filter(([f]) => f.endsWith('.rs'))))
+  const tests = testFiles(Object.fromEntries(Object.entries(sources).filter(([f]) => f.endsWith('.rs') || isFixture(f))))
   const fields = builderFields(Object.values(sources))
   let bad = 0
   for (const file of files) {
