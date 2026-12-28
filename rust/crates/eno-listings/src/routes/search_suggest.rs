@@ -4,7 +4,7 @@
 //! and the brand chips are optional: each may hold the answer by [`ENTITY_GRACE`] after the listings are in, and no longer.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
@@ -44,7 +44,8 @@ use tokio::time::timeout;
 use crate::feed_diversity::{Diversifiable, ModelScope, RailOptions, RailRow, diversify_rail};
 use crate::feed_query::{Feeds, words_where};
 use crate::keyword_rank::{
-    RANK_COLUMNS, RANK_FROM, RankRow, RankSource, Rankable, rank_candidates, relevance_order,
+    Pools, RANK_COLUMNS, RANK_FROM, RANK_ORDER, RankRow, RankSource, Rankable, rank_candidates,
+    relevance_order,
 };
 use crate::live_brands::LiveBrands;
 use crate::ranked_page::PageSource;
@@ -184,8 +185,8 @@ async fn get(
 
 // ---- the listings ----
 
-#[derive(Clone)]
-struct SuggestRow {
+#[derive(Clone, Debug)]
+pub struct SuggestRow {
     rank: RankRow,
     price: f64,
     currency: String,
@@ -274,7 +275,168 @@ impl RailRow for SuggestRow {
 }
 
 /// The candidate read over the listings, with the wider row.
-struct Candidates(Db);
+///
+/// Postgres does not tell a login under row security how common a word is (`LIKE` is not leakproof, so its planner leaves the statistics
+/// aside) and always plans for a rare one: it collects every match before it sorts them. For a word that thousands of rows have,
+/// [`push_walk`] reads the rows in their order instead, and stops when it has enough.
+#[derive(Clone, Debug)]
+pub struct Candidates(pub Db);
+
+/// What a row has beside [`RANK_COLUMNS`].
+const MORE_COLUMNS: &str = r#", l.price, l.currency, l."priceUnit", l.location, l.images, l."listingType", l."affiliateUrl""#;
+/// The same, `RANK_COLUMNS`' own and what joins, limits and orders, as columns of `"Listing"`.
+const WALKED: [&str; 20] = [
+    "id",
+    "sellerId",
+    "title",
+    "titleVi",
+    "model",
+    "brandSlug",
+    "subcategorySlug",
+    "sellerTrustScore",
+    "postedAt",
+    "rankScore",
+    "categoryId",
+    "price",
+    "currency",
+    "priceUnit",
+    "location",
+    "images",
+    "listingType",
+    "affiliateUrl",
+    "verified",
+    "status",
+];
+
+/// How many rows are looked at to learn how common a word is. All a rare word loses, and most unfinished ones are rare.
+const SAMPLE: usize = 150;
+/// They stand behind so many others: the head of the list is often one shop's goods and says little about the rest.
+const BEHIND: usize = 1_000;
+/// With so many matches in the sample, walking until 40 are found is cheaper than collecting all.
+const COMMON: i64 = 8;
+/// How far to walk for a common word: it can be common in the texts and rare in the titles.
+const FAR: usize = 3_000;
+
+fn columns_of(filter: &ListingWhere, out: &mut BTreeSet<&'static str>) {
+    match filter {
+        ListingWhere::And(parts) | ListingWhere::Or(parts) => {
+            parts.iter().for_each(|part| columns_of(part, out));
+        }
+        ListingWhere::Not(inner) => columns_of(inner, out),
+        ListingWhere::Is(column, _) => {
+            out.insert(column.as_str());
+        }
+        ListingWhere::CategorySlug(_) => {
+            out.insert(Column::CategoryId.as_str());
+        }
+    }
+}
+
+/// The first `take` matches of `filter` by [`RANK_ORDER`] among the first `within` live rows of that order. `filter` must ask for live rows
+/// itself ([`live_with`]): `take` rows are then the first of all matches, fewer say nothing about the rest.
+///
+/// The inner LIMIT is what keeps the filter out of the choice of the index.
+pub fn push_walk(
+    q: &mut QueryBuilder<Postgres>,
+    filter: &ListingWhere,
+    take: usize,
+    within: usize,
+) {
+    let mut columns = BTreeSet::from(WALKED);
+    columns_of(filter, &mut columns);
+    q.push("SELECT ").push(RANK_COLUMNS).push(MORE_COLUMNS);
+    push_rows(q, &columns);
+    push_order(q, "l", &RANK_ORDER);
+    push_limit(q, within);
+    q.push(r#") l JOIN "Category" c ON c.id = l."categoryId" WHERE "#);
+    filter.push_sql(q, "l");
+    push_order(q, "l", &RANK_ORDER);
+    push_limit(q, take);
+}
+
+/// How many of the [`SAMPLE`] rows `filter` holds for.
+pub fn push_sample(q: &mut QueryBuilder<Postgres>, filter: &ListingWhere) {
+    let mut columns = BTreeSet::from(["id"]);
+    columns_of(filter, &mut columns);
+    q.push("SELECT count(*)");
+    push_rows(q, &columns);
+    // Without the id, which would have all of these rows sorted once more: which of two equal ones is counted matters to nobody.
+    q.push(r#" ORDER BY l."rankScore" DESC"#);
+    push_limit(q, SAMPLE);
+    q.push(" OFFSET ");
+    q.push_bind(i64::try_from(BEHIND).unwrap_or(i64::MAX));
+    q.push(") l WHERE ");
+    filter.push_sql(q, "l");
+}
+
+/// ` FROM (`: these columns of the live rows, not yet in an order.
+fn push_rows(q: &mut QueryBuilder<Postgres>, columns: &BTreeSet<&'static str>) {
+    for (at, column) in columns.iter().copied().enumerate() {
+        q.push(if at == 0 {
+            " FROM (SELECT l.\""
+        } else {
+            ", l.\""
+        });
+        q.push(column).push("\"");
+    }
+    q.push(r#" FROM "Listing" l WHERE l.verified AND l.status = 'active'"#);
+}
+
+fn push_limit(q: &mut QueryBuilder<Postgres>, rows: usize) {
+    q.push(" LIMIT ");
+    q.push_bind(i64::try_from(rows).unwrap_or(i64::MAX));
+}
+
+impl Candidates {
+    async fn fetch(&self, mut q: QueryBuilder<Postgres>) -> Result<Vec<SuggestRow>, String> {
+        q.build_query_as()
+            .fetch_all(&self.0)
+            .await
+            .map_err(|error| DbError::from(error).to_string())
+    }
+
+    async fn walk(
+        &self,
+        filter: &ListingWhere,
+        take: usize,
+        within: usize,
+    ) -> Result<Vec<SuggestRow>, String> {
+        let mut q = QueryBuilder::new("");
+        push_walk(&mut q, filter, take, within);
+        self.fetch(q).await
+    }
+
+    /// Whether `filter`, which may be about any row, holds for a good part of the live ones.
+    ///
+    /// # Errors
+    /// The database's.
+    pub async fn is_common(&self, filter: &ListingWhere) -> Result<bool, String> {
+        let mut q = QueryBuilder::new("");
+        push_sample(&mut q, filter);
+        let found: i64 = q
+            .build_query_scalar()
+            .fetch_one(&self.0)
+            .await
+            .map_err(|error| DbError::from(error).to_string())?;
+        Ok(found >= COMMON)
+    }
+
+    /// The first `take` matches of all.
+    async fn first(
+        &self,
+        filter: ListingWhere,
+        take: usize,
+        common: bool,
+    ) -> Result<Vec<SuggestRow>, String> {
+        if common {
+            let rows = self.walk(&filter, take, FAR).await?;
+            if rows.len() >= take {
+                return Ok(rows);
+            }
+        }
+        self.rank_rows(filter, &RANK_ORDER, take).await
+    }
+}
 
 /// The typeahead pages nothing: these two are the ranker's other users'.
 const NO_PAGES: &str = "the typeahead reads no pages";
@@ -310,17 +472,34 @@ impl RankSource for Candidates {
     ) -> BoxFuture<'a, Result<Vec<SuggestRow>, String>> {
         Box::pin(async move {
             let mut q = QueryBuilder::<Postgres>::new("SELECT ");
-            q.push(RANK_COLUMNS);
-            q.push(r#", l.price, l.currency, l."priceUnit", l.location, l.images, l."listingType", l."affiliateUrl" FROM "#);
-            q.push(RANK_FROM).push(" WHERE ");
+            q.push(RANK_COLUMNS).push(MORE_COLUMNS);
+            q.push(" FROM ").push(RANK_FROM).push(" WHERE ");
             filter.push_sql(&mut q, "l");
             push_order(&mut q, "l", order);
-            q.push(" LIMIT ");
-            q.push_bind(i64::try_from(take).unwrap_or(i64::MAX));
-            q.build_query_as()
-                .fetch_all(&self.0)
-                .await
-                .map_err(|error| DbError::from(error).to_string())
+            push_limit(&mut q, take);
+            self.fetch(q).await
+        })
+    }
+
+    fn rank_pools<'a>(
+        &'a self,
+        scoped: &'a ListingWhere,
+        strong: Option<ListingWhere>,
+        take_a: usize,
+        take_b: usize,
+    ) -> Pools<'a, SuggestRow, String> {
+        Box::pin(async move {
+            let both = strong.map(|strong| ListingWhere::And(vec![scoped.clone(), strong]));
+            // Every row of pool B has the words of pool A, so one sample does for both.
+            let common = self.is_common(scoped).await?;
+            let pool_b = async {
+                match both {
+                    Some(both) => self.first(both, take_b, common).await,
+                    None => Ok(Vec::new()),
+                }
+            };
+            let (a, b) = join(self.first(scoped.clone(), take_a, common), pool_b).await;
+            Ok((a?, b?))
         })
     }
 }
@@ -490,9 +669,10 @@ struct Category {
     name_vi: String,
 }
 
+/// By name, as every other list of categories.
 async fn categories(db: &Db) -> Result<Vec<Category>, DbError> {
     Ok(
-        sqlx::query_as(r#"SELECT id, slug, name, "nameVi" FROM "Category" ORDER BY id"#)
+        sqlx::query_as(r#"SELECT id, slug, name, "nameVi" FROM "Category" ORDER BY name, id"#)
             .fetch_all(db)
             .await?,
     )

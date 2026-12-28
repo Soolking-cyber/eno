@@ -32,6 +32,7 @@ pub use outline::Area;
 pub use places::{is_known_province, province_of, ward_of};
 pub use store::{Backend, Unavailable};
 pub use stored::Stored;
+pub use ward_areas::WardCentres;
 
 use crate::{names::Patterns, tables::Tables};
 

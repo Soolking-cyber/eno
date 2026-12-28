@@ -160,6 +160,11 @@ describe('suggest — brands, product lines and the scoped row', () => {
     { id: 'c-home', slug: 'furniture-appliances', name: 'Home', nameVi: 'Nhà cửa' },
   ]
 
+  it('asks for the categories by name, so the four chips do not depend on how the database keeps the rows', async () => {
+    await suggest('ho')
+    expect(categories.mock.calls.map(([a]) => a.orderBy)).toEqual([{ name: 'asc' }])
+  })
+
   it('"iph": the brand group asks for a PREFIX (no Qui Phúc), and the iPhone line comes back counted across ALL its categories', async () => {
     categories.mockImplementation(async () => CATS)
     brandFindUnique.mockImplementation(async (a: any) => (a.where.slug === 'apple' ? { name: 'Apple', status: 'active' } : null))

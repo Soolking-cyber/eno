@@ -184,7 +184,8 @@ export const GET = route({ auth: 'public' }, async ({ req }) => {
     // so accent-free input ("can ho") matches "Căn hộ", consistent with the
     // accent-insensitive listing search (and one fewer DB round-trip per keystroke).
     // `id` too: the line and scope rows are grouped by categoryId and name the category by slug.
-    db.category.findMany({ select: { id: true, slug: true, name: true, nameVi: true } }),
+    // By name, as every other list of categories (/api/categories, the chips of /c/<category>): at most four are shown.
+    db.category.findMany({ orderBy: { name: 'asc' }, select: { id: true, slug: true, name: true, nameVi: true } }),
   ])
   const [lines, groups, brands] = await Promise.all([
     settledWithin(linesP, ENTITY_GRACE_MS, []),

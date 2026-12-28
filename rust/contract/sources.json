@@ -1153,7 +1153,7 @@
    "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
    "src/app/api/listings/keyword-rank.ts": "f934cec007d8422c",
    "src/app/api/search/suggest/aisle-db.ts": "bc5057e0bf1c6589",
-   "src/app/api/search/suggest/route.ts": "aeab95173b15017f",
+   "src/app/api/search/suggest/route.ts": "f469f57bbd0e0504",
    "src/app/api/search/suggest/suggest-entities.ts": "6ef1c284c623f54c",
    "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
    "src/lib/brand-normalize.ts": "e60108e27eb90bd3",
@@ -1177,6 +1177,73 @@
  "/api/auth/providers": {
   "rust": "rust/crates/eno-auth/src/routes/providers.rs",
   "files": {"src/app/api/auth/providers/route.ts":"95a619da32a0688d","src/lib/auth/facebook.ts":"94e8c4d811d879ae","src/lib/facebook-signin.ts":"64c250a77a30f7fa"}
+ },
+ "/sitemaps/listings-{k}.xml": {
+  "rust": "rust/crates/eno-pages/src/sitemaps_file_build.rs",
+  "files": {
+   "src/app/sitemaps/[file]/build.ts": "124d44c9f8902135",
+   "src/app/sitemaps/[file]/route.ts": "10eda5ad6f9f9f77",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
+   "src/lib/duplicate-import.ts": "c0125aa3295f388c",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
+   "src/lib/lang-pinned.ts": "134816e48b41265e",
+   "src/lib/listing-langs-server.ts": "1a7b07a5ced14b96",
+   "src/lib/listing-langs.ts": "e9807735313f9cde",
+   "src/lib/sitemap.ts": "16ba1705184d02f1",
+   "src/lib/teachers/search-floor.ts": "5f33d7fe25740eca",
+   "src/lib/teachers/search-index.ts": "6271958dcab9e84e",
+   "src/lib/thin-import.ts": "bf10ef927dc18e48",
+   "src/lib/translate.ts": "f3b9962fb727620b"
+  }
+ },
+ "/api/listings/map": {
+  "rust": "rust/crates/eno-schools/src/routes/listings_map.rs",
+  "files": {
+   "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
+   "src/app/api/listings/map/route.ts": "9f31fa9962a07367",
+   "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
+   "src/lib/district-canonical.ts": "1df8585b2859f160",
+   "src/lib/district-query.ts": "09c67d9aeaf41982",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/geo-radius.ts": "cfc207f3003e18d3",
+   "src/lib/geo.ts": "75f53602c233ae8d",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
+   "src/lib/import-sellers.ts": "03e842cdc64e293b",
+   "src/lib/in-app-listing.ts": "1e38b3d49d9d8102",
+   "src/lib/job-pay-label.ts": "a868dd3363d8dc56",
+   "src/lib/linked-seller.ts": "d7e75a69710b359e",
+   "src/lib/listing-map-glyph.ts": "785cfa6347b05ecc",
+   "src/lib/map-area.ts": "b804dca2d68b40e2",
+   "src/lib/map-points.ts": "70bdde91635b2c52",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/rental-facts.ts": "804d95c9c8817860",
+   "src/lib/schools/job-logos.ts": "add080ddeb0a57ce",
+   "src/lib/schools/job-match.ts": "d6b5c71df1a8c22f",
+   "src/lib/schools/logic.ts": "d443669f21575239",
+   "src/lib/search-match.ts": "e0c4c047b910648c",
+   "src/lib/search-synonyms.ts": "688ada52efe1bdb6",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/stale.ts": "f030b7814034affd",
+   "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b",
+   "src/lib/translate.ts": "f3b9962fb727620b",
+   "src/lib/ward-areas.ts": "0b283fbe3127af12"
+  }
+ },
+ "/api/brands/{slug}/models": {
+  "rust": "rust/crates/eno-listings/src/routes/brands_slug_models.rs",
+  "files": {
+   "src/app/api/brands/[slug]/models/route.ts": "3fa64782182852dd",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6"
+  }
  },
  "/api/csp-report": {
   "rust": "rust/crates/eno-metrics/src/routes/csp_report.rs",
