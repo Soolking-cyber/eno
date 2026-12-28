@@ -346,7 +346,7 @@ mkdir -p "$RUN_DIR"
 exec 8>"$RUN_DIR/$JOB.lock"
 flock -n 8 || { echo "$JOB: another call of it is still waiting for its answer"; exit 1; }
 # The mark of a call that got no whole answer: that server may still be at work, so every other one waits an hour. The two containers of the
-# Rust service are two servers here. Only the call that made a mark takes it away.
+# Rust service are two servers here. A call that ends well leaves the mark as it found it; one that does not begins the hour anew.
 MARKED=; [ -z "$(find "$OPEN" -mmin -60 2>/dev/null)" ] || MARKED=$(cat "$OPEN")
 if [ -n "$MARKED" ] && [ "$MARKED" != "$WHO" ]; then
   echo "$JOB: another server ($MARKED) began it within the hour and did not say how it ended"; exit 1
@@ -366,11 +366,14 @@ rc=0
 # eno-edge-nightly-purge.sh already does. A here-string, not a pipe: no writer process, so `pipefail` can never turn a
 # SIGPIPE into the run's exit code. `\` and `"` are escaped for curl's config quoting.
 S_ESC=${S//\\/\\\\}; S_ESC=${S_ESC//\"/\\\"}
-[ -n "$MARKED" ] || echo "$WHO" > "$OPEN"
+[ -z "$MARKED" ] || cp -p "$OPEN" "$OPEN.before"
+echo "$WHO" > "$OPEN.new"; mv -f "$OPEN.new" "$OPEN"
 code=$(curl -s --config - -o /tmp/eno-cron-$JOB.out -w '%{http_code}' --max-time "$MAXT" \
         -H "Host: $HOST" "http://127.0.0.1:$PORT/api/cron/$JOB" <<<"header = \"Authorization: Bearer ${S_ESC}\"") || rc=$?
 # 7: nobody took the call, so nothing began.
-case $MARKED$rc in 0|7) rm -f "${RUN_DIR:?}/${JOB:?}.open";; esac
+case $rc in 0|7)
+  if [ -n "$MARKED" ]; then mv -f "$OPEN.before" "$OPEN"; else rm -f "${RUN_DIR:?}/${JOB:?}.open"; fi;;
+esac
 echo "$JOB -> ${code:-000} (curl $rc) $(head -c 200 /tmp/eno-cron-$JOB.out 2>/dev/null)"
 # A job whose answer is its journal (secondhand-showcase: every write with its prior state, what a rollback replays) sets
 # ENO_CRON_KEEP_DIR in its unit, and every run's answer is kept there for 180 days — /tmp is overwritten by the next run.

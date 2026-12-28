@@ -52,8 +52,10 @@ check "no live container: nothing is asked" 'touch "$W/rs/timers/video-gc"; : > 
 
 fresh; mkdir "$W/rs/timers"; touch "$W/rs/timers/video-gc" "$W/hang-3013"
 check "a run without an answer fails" '! cron'
+check "a second one begins the hour anew" 'touch -t "$(python3 -c "import time; print(time.strftime(\"%Y%m%d%H%M\", time.localtime(time.time() - 3000)))")" "$W/run/video-gc.open"; ! cron && [ -n "$(find "$W/run/video-gc.open" -mmin -5)" ]'
 check "a second try that finds nobody does not free the other server" 'rm "$W/hang-3013"; touch "$W/gone-3013"; ! cron; rm "$W/gone-3013"; cron; [ -e "$W/run/video-gc.open" ]'
 check "nor does it free the other container" 'sed -i.old "s/active b/active a/" "$W/rs/state"; : > "$W/calls"; ! cron && [ ! -s "$W/calls" ]'
+check "nor do good runs make the wait longer" 'touch -t "$(python3 -c "import time; print(time.strftime(\"%Y%m%d%H%M\", time.localtime(time.time() - 3000)))")" "$W/run/video-gc.open"; sed -i.old "s/active a/active b/" "$W/rs/state"; cron && [ -e "$W/run/video-gc.open" ] && [ -z "$(find "$W/run/video-gc.open" -mmin -40)" ]'
 check "and the other server waits" 'target off video-gc; : > "$W/calls"; ! cron && [ ! -s "$W/calls" ]'
 check "for an hour" 'touch -t 202001010000 "$W/run/video-gc.open"; cron && [ "$(last)" = "3001 video-gc" ]'
 if [ ! -e "$T/bin/flock" ]; then
@@ -75,6 +77,8 @@ fresh; words 5 | tee "$W/would" > "$W/did"; words 1 > "$W/left"
 check "most of them do" 'target compare warm-translations'
 fresh; echo 404 > "$W/code-3013"
 check "a job Rust does not have: nothing runs" '! target compare video-gc && ! grep -q "^3001" "$W/calls"'
+fresh; rm "$W/rs/state"
+check "without a record of the live container it says so" '! target compare video-gc && grep -q "names no live container" "$W/said"'
 fresh; echo 500 > "$W/code-3001"
 check "a run that fails in Next is no comparison" '! target compare video-gc && [ ! -e "$W/rs/timers-compared/video-gc" ]'
 check "a name that is a path is refused" '! target off ../state && [ -e "$W/rs/state" ]'

@@ -25,7 +25,7 @@ port(){
 }
 
 # The release a comparison holds for: slot, commit and digest of the live container.
-release(){ awk '$1 == "active" { print $2, $3, $4 }' "$RS/state" 2>/dev/null; }
+release(){ awk '$1 == "active" { print $2, $3, $4 }' "$RS/state" 2>/dev/null || true; }
 
 # What Rust would do now. The secret goes in on stdin, as in eno-cron.sh.
 rehearse(){   # $1 = file for the answer
