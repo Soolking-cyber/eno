@@ -30,6 +30,7 @@ import { POSTING_IS_FREE } from '@/lib/site-identity'
 import { TEACH_HUB_PATH } from '@/lib/teach-guides/hub-path'
 import { teacherSurfaceHref } from '@/lib/teachers/host'
 import { useSiteHref } from '@/components/marketplace/site-href'
+import { filterLinkRel } from '@/lib/filter-link-rel'
 import { appPageRel } from '@/lib/noindex-app-links'
 
 /** The two app stores, in the order every "Get the app" surface lists them (src/lib/app-store-links.ts holds the URLs). */
@@ -769,7 +770,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
                             its target's language (`hrefLang`) stays where it points. */}
                         <a
                           href={siteHref(link.hrefLang ? link.href : localizedHref(link.href, lang))}
-                          rel={link.rel ?? appPageRel(link.href)}
+                          rel={link.rel ?? appPageRel(link.href) ?? filterLinkRel(link.href)}
                           hrefLang={link.hrefLang}
                           onClick={link.forumPath
                             ? (e) => {
