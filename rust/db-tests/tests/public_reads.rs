@@ -1,11 +1,14 @@
-//! Launch wave L1 on real tables, with the service's own login and exactly the rights of `scripts/db-gate/grants.toml`: every address
+//! The public reads on real tables, with the service's own login and exactly the rights of `scripts/db-gate/grants.toml`: every address
 //! answers with the public row, and none with a row that is a draft or belongs to one of eno's desks.
 //!
 //! `test.sh` sets the edition and the desk's address in the environment, where the routes read them.
 
 mod common;
 
-use std::io::Read;
+use std::{
+    io::Read,
+    sync::atomic::{AtomicU16, Ordering},
+};
 
 use axum::{
     Router,
@@ -34,10 +37,12 @@ fn listing(
     let unit = if kind == "rent" { "VND/month" } else { "VND" };
     format!(
         r#"INSERT INTO "Listing" (id, title, description, price, "priceUnit", currency, condition, location, city, district, images, "categoryId",
-             "subcategorySlug", "listingType", "sellerId", verified, status, "brandSlug", "areaM2", "updatedAt", "postedAt")
+             "subcategorySlug", "listingType", "sellerId", verified, status, "brandSlug", "areaM2", "updatedAt", "postedAt",
+             "searchText", "rankScore", views)
            VALUES ('l1-{id}', '{mark} {id}', '{mark} {words}', 5000000, '{unit}', '₫', 'used', 'x', 'Hồ Chí Minh', 'Quận 1',
              '["https://db.example.test/storage/v1/object/public/listings/l1/{id}.webp"]', (SELECT id FROM "Category" WHERE slug = '{category}'),
-             '{sub}', '{kind}', '{seller}', {verified}, 'active', 'l1-brand', 50, now(), now() + interval '1 day')"#
+             '{sub}', '{kind}', '{seller}', {verified}, 'active', 'l1-brand', 50, now(), now() + interval '1 day',
+             lower('{mark} {id}'), 1000000, 1000000)"#
     )
 }
 
@@ -58,6 +63,7 @@ async fn seed() {
              ('00000000-0000-4000-8000-0000000000a1', 'desk@l1.example.test', 'l1-1', now()),
              ('00000000-0000-4000-8000-0000000000a2', 'teacher@l1.example.test', 'l1-2', now()),
              ('00000000-0000-4000-8000-0000000000a3', 'member@l1.example.test', 'l1-3', now())"#,
+        r#"UPDATE "Profile" SET "accountType" = 'business' WHERE email LIKE '%@l1.example.test'"#,
         r#"INSERT INTO "Seller" (id, name, "ownerId") VALUES
              ('l1-desk', 'Desk', '00000000-0000-4000-8000-0000000000a1'), ('l1-tutor', 'Tutor', '00000000-0000-4000-8000-0000000000a2'),
              ('l1-member', 'Member', '00000000-0000-4000-8000-0000000000a3')"#,
@@ -71,6 +77,9 @@ async fn seed() {
     let flat = ("rentals", "apartment-rental", "rent");
     run.extend([
         listing("open", OPEN, "l1-member", phone, true),
+        listing("open-2", OPEN, "l1-member", phone, true),
+        listing("open-3", OPEN, "l1-member", phone, true),
+        listing("open-4", OPEN, "l1-member", phone, true),
         listing("open-flat", OPEN, "l1-member", flat, true),
         listing("desk", HIDDEN[0], "l1-desk", phone, true),
         listing("desk-flat", HIDDEN[0], "l1-desk", flat, true),
@@ -89,6 +98,7 @@ fn server() -> Router {
     let env = |name: &str| match name {
         "EDGE_SECRET" => Some("edge".to_owned()),
         "NEXT_PUBLIC_APP_REVIEW_GATES" => Some(String::new()),
+        "NEXT_PUBLIC_APP_URL" => Some("https://eno.vn".to_owned()),
         "NEXT_PUBLIC_SUPABASE_URL" => Some("https://db.example.test".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         // The catalogues for Google and Meta ask for these.
@@ -102,11 +112,18 @@ fn server() -> Router {
     eno_server::app(guard, eno_server::pilot(env).expect("pilot"), Some(db)).expect("app")
 }
 
+/// Another address for each question: some of the routes count a visitor's.
+fn visitor() -> String {
+    static ASKED: AtomicU16 = AtomicU16::new(0);
+    let [high, low] = ASKED.fetch_add(1, Ordering::Relaxed).to_be_bytes();
+    format!("2001:db8:{high:x}:{low:x}::1")
+}
+
 async fn ask(app: &Router, target: &str, password: bool) -> (u16, String) {
     let mut request = Request::get(target)
         .header("host", "eno.vn")
         .header("x-eno-edge", "edge")
-        .header("cf-connecting-ip", "203.0.113.9");
+        .header("cf-connecting-ip", visitor());
     if password {
         // reader:l1-pass
         request = request.header(header::AUTHORIZATION, "Basic cmVhZGVyOmwxLXBhc3M=");
@@ -202,6 +219,93 @@ async fn every_address_answers_with_the_rights_of_the_file() {
 
     let (status, band) = ask(&app, "/api/price-guidance?category=electronics&subcategory=phones-tablets&brand=Ellbrand&model=phone&condition=used", false).await;
     assert_eq!((status, band.contains(r#""n":12"#)), (200, true), "{band}");
+
+    shelves(&app).await;
+    each_right_is_needed(&app).await;
+}
+
+/// The rails of the home page and the typeahead, with every way a listing can be asked for.
+const SHELVES: [&str; 6] = [
+    "/api/category-rails?lang=ko",
+    "/api/home/cards?rail=businesses&ids=l1-open,l1-desk,l1-draft,l1-tutor",
+    "/api/recommendations?cats=electronics&brands=l1-brand&terms=openrow,deskrow,draftrow,tutorshoprow",
+    "/api/search/suggest?q=openrow",
+    "/api/search/suggest?q=ellbrand",
+    "/api/search/suggest?q=electron",
+];
+
+async fn shelves(app: &Router) {
+    for target in SHELVES {
+        let (status, body) = ask(app, target, false).await;
+        assert_eq!(status, 200, "{target}: {body}");
+        assert_eq!(
+            body.contains(OPEN),
+            !target.ends_with("=ellbrand") && !target.ends_with("=electron"),
+            "{target}: {body}"
+        );
+        for mark in HIDDEN {
+            assert!(!body.contains(mark), "{target} shows {mark}");
+        }
+        assert!(
+            !body.contains(NAME_OF_NOBODY_ELSE) && !body.contains("@l1.example.test"),
+            "{target}"
+        );
+    }
+    let (_, brand) = ask(app, SHELVES[4], false).await;
+    assert!(brand.contains(r#""slug":"l1-brand""#), "{brand}");
+    let (_, aisle) = ask(app, SHELVES[5], false).await;
+    assert!(aisle.contains(r#""slug":"electronics""#), "{aisle}");
+    for mark in HIDDEN {
+        let (status, body) = ask(app, &format!("/api/search/suggest?q={mark}"), false).await;
+        assert_eq!((status, body.contains("l1-")), (200, false), "{body}");
+    }
+
+    // These two say nothing about a listing.
+    for target in ["/api/v1/status", "/api/v1"] {
+        let (status, body) = ask(app, target, false).await;
+        assert_eq!(
+            (status, body.contains(r#""status":"ok""#)),
+            (200, true),
+            "{body}"
+        );
+    }
+}
+
+/// Without any one of the columns that only the shelves read, an answer is another one: none was granted for nothing.
+async fn each_right_is_needed(app: &Router) {
+    let mut owner = common::owner().await;
+    let answers = async || {
+        let mut all = Vec::new();
+        for target in SHELVES {
+            all.push(ask(app, target, false).await);
+        }
+        all
+    };
+    let whole = answers().await;
+    assert_eq!(whole, answers().await, "the answers do not hold still");
+    for (table, columns) in [
+        (
+            "Listing",
+            "negotiable previousPrice priceDropAt urgentUntil affiliateDiscountCode affiliateDiscountPercent lat lng video buildingKey marketPosition availabilityConfirmedAt engineL featured views savedCount contactCount sellerTrustScore rankScore searchText",
+        ),
+        ("Category", "nameVi icon color"),
+        (
+            "Seller",
+            "avatarColor avatarUrl rating reviewCount verifiedSeller affiliateDiscountCode affiliateDiscountPercent trustTier trustScore responseRate responseTime memberSince",
+        ),
+        ("Brand", "id status"),
+    ] {
+        for column in columns.split(' ') {
+            let right = format!(r#"SELECT ("{column}") ON "{table}""#);
+            let taken = format!("REVOKE {right} FROM eno_rust");
+            owner.execute(AssertSqlSafe(taken)).await.expect("revoke");
+            let without = answers().await;
+            let back = format!("GRANT {right} TO eno_rust");
+            owner.execute(AssertSqlSafe(back)).await.expect("grant");
+            assert_ne!(whole, without, "{table}.{column} is not needed");
+        }
+    }
+    assert_eq!(whole, answers().await, "the rights did not come back");
 }
 
 /// How many listings the site has, as the document writes a number.

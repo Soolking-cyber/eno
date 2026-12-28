@@ -280,6 +280,36 @@ async fn half_a_bridge_stops_only_what_would_use_it() {
     }
 }
 
+/// Next refuses every listing when the list of desks is there and empty. A missing key of the auth server does not stop the others.
+#[tokio::test]
+async fn without_its_setting_a_public_read_is_not_mounted() {
+    let gone = StatusCode::NOT_FOUND;
+    let there = StatusCode::METHOD_NOT_ALLOWED;
+    for (missing, listings, providers) in [
+        ("HIDDEN_DESK_OWNER_EMAILS", gone, there),
+        ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", there, gone),
+        ("", there, there),
+    ] {
+        let env = |name: &str| match name {
+            "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+            name if name == missing => Some(String::new()),
+            _ => counters_env(name),
+        };
+        let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+        for (path, status) in [
+            ("/api/category-rails", listings),
+            ("/api/home/cards", listings),
+            ("/api/recommendations", listings),
+            ("/api/search/suggest", listings),
+            ("/api/auth/providers", providers),
+            ("/api/v1/status", there),
+        ] {
+            let answer = ask(app.clone(), "PROBE", path).await;
+            assert_eq!(answer.status(), status, "{path} without {missing}");
+        }
+    }
+}
+
 #[test]
 fn the_fake_services_can_only_be_on_this_machine() {
     for base in [
@@ -315,6 +345,16 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
     let app = everything();
     for path in ported() {
         if WRITES.contains(&path) {
+            continue;
+        }
+        // The root of the partner API gives every other method a 404 of its own.
+        if path == "/api/v1" {
+            let probe = ask(app.clone(), "PROBE", path).await;
+            let allow = "DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT";
+            assert_eq!(probe.status(), StatusCode::METHOD_NOT_ALLOWED);
+            assert_eq!(probe.headers()["allow"], allow);
+            let post = ask(app.clone(), "POST", path).await;
+            assert_eq!(post.status(), StatusCode::NOT_FOUND);
             continue;
         }
         let options = ask(app.clone(), "OPTIONS", path).await;

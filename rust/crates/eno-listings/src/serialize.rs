@@ -36,17 +36,31 @@ use crate::rental_facts::{CardFactsInput, card_home_facts};
 /// How long a price drop shows, as `DROP.BADGE_MS` of `price-drop.ts`.
 const DROP_BADGE_MS: i64 = 3 * 24 * 60 * 60 * 1000;
 
-/// What [`CardRow`] reads, from [`LISTING_FROM`]. For every list of cards.
-pub const CARD_COLUMNS: &str = r#"l."sellerId", l.id, l.title, l."titleVi", l.price, l."priceUnit", l.currency, l.negotiable,
+macro_rules! card_columns {
+    ($mark:literal) => {
+        concat!(
+            r#"l."sellerId", l.id, l.title, l."titleVi", l.price, l."priceUnit", l.currency, l.negotiable,
  l."previousPrice", l."priceDropAt", l."urgentUntil", l.location, l.district, l.city, l.lat, l.lng, l.images, l.video, l."buildingKey",
  l."subcategorySlug", l."brandSlug", l.model, l.condition, l."marketPosition", l.verified, l."postedAt", l."savedCount", l."contactCount",
- l."createdAt", l."affiliateUrl", l."listingType", l.attributes, l."identityMarkNotice", l."facetTokens", l."areaM2",
+ l."createdAt", l."affiliateUrl", l."listingType", l.attributes, "#,
+            $mark,
+            r#", l."facetTokens", l."areaM2",
  c.id AS "category.id", c.name AS "category.name", c."nameVi" AS "category.nameVi", c.slug AS "category.slug", c.icon AS "category.icon",
  c.color AS "category.color", s."trustScore" AS "seller.trustScore", s."officialPartner" AS "seller.officialPartner",
- s."ownerId"::text AS "seller.ownerId", p."accountType" AS "owner.accountType""#;
+ s."ownerId"::text AS "seller.ownerId", p."accountType" AS "owner.accountType""#
+        )
+    };
+}
+/// What [`CardRow`] reads, from [`LISTING_FROM`]. For every list of cards.
+pub const CARD_COLUMNS: &str = card_columns!(r#"l."identityMarkNotice""#);
+/// For a shelf of the home page, where no teacher stands, whose mark of a checked identity this column is.
+pub const SHELF_COLUMNS: &str = card_columns!(r#"NULL::text AS "identityMarkNotice""#);
 
-/// What [`ListingRow`] reads, from [`LISTING_FROM`].
-pub const LISTING_COLUMNS: &str = r#"l.id, l.title, l."titleVi", l.description, l."descriptionVi", l.price, l."priceUnit", l.currency, l.negotiable,
+/// `$photo` is where the photo of the shop's owner comes from.
+macro_rules! listing_columns {
+    ($photo:literal) => {
+        concat!(
+            r#"l.id, l.title, l."titleVi", l.description, l."descriptionVi", l.price, l."priceUnit", l.currency, l.negotiable,
  l."previousPrice", l."affiliateUrl", l."affiliateDiscountCode", l."affiliateDiscountPercent", l."priceDropAt", l."urgentUntil", l.location,
  l.district, l.city, l.lat, l.lng, l.condition, l.images, l.video, l."categoryId", l."subcategorySlug", l."listingType", l."brandSlug",
  l.model, l."sellerId", l.verified, l.status, l."availabilityConfirmedAt", l."postedAt", l."createdAt", l.views, l."savedCount",
@@ -58,7 +72,16 @@ pub const LISTING_COLUMNS: &str = r#"l.id, l.title, l."titleVi", l.description, 
  s."affiliateDiscountCode" AS "seller.affiliateDiscountCode", s."affiliateDiscountPercent" AS "seller.affiliateDiscountPercent",
  s."trustTier" AS "seller.trustTier", s."trustScore" AS "seller.trustScore", s."responseRate" AS "seller.responseRate",
  s."responseTime" AS "seller.responseTime", s."memberSince" AS "seller.memberSince", s."ownerId"::text AS "seller.ownerId",
- p.id IS NOT NULL AS "owner.present", p."accountType" AS "owner.accountType", p."avatarUrl" AS "owner.avatarUrl""#;
+ p.id IS NOT NULL AS "owner.present", p."accountType" AS "owner.accountType", "#,
+            $photo,
+            r#" AS "owner.avatarUrl""#
+        )
+    };
+}
+/// What [`ListingRow`] reads, from [`LISTING_FROM`].
+pub const LISTING_COLUMNS: &str = listing_columns!(r#"p."avatarUrl""#);
+/// For a rail of the home page, which does not ask for the owner's photo: a person's shop without a picture shows none there.
+pub const RAIL_COLUMNS: &str = listing_columns!("NULL::text");
 
 pub const LISTING_FROM: &str = r#""Listing" l JOIN "Category" c ON c.id = l."categoryId" JOIN "Seller" s ON s.id = l."sellerId"
  LEFT JOIN "Profile" p ON p.id = s."ownerId""#;

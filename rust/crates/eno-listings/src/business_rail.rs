@@ -18,7 +18,7 @@ use crate::{
     c_category_category_data::push_scope,
     in_app_listing::push_in_app_only,
     rail_listing::{RailListing, rail_listing},
-    serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, serialize_listing},
+    serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, serialize_listing},
 };
 
 /// A storefront of the rail: a business account, or trust of 110 and more. `s` is the seller, `p` its owner.
@@ -59,7 +59,7 @@ async fn top(
 ) -> Result<Vec<SerializedListing>, Error> {
     let scope = scope.scoped_listing(memo, false).await.map_err(other)?;
     let mut q = QueryBuilder::new(format!(
-        r#"SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} JOIN (
+        r#"SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} JOIN (
              SELECT f."trustScore", f."reviewCount", f.id AS "sellerId", best.id FROM (
                SELECT s.id, s."trustScore", s."reviewCount" FROM "Seller" s LEFT JOIN "Profile" p ON p.id = s."ownerId"
                WHERE {FEATURED} AND EXISTS (SELECT 1 FROM "Listing" l WHERE l."sellerId" = s.id AND "#
@@ -79,15 +79,9 @@ async fn top(
         .fetch_all(db)
         .await
         .map_err(DbError::from)?;
-    rows.into_iter().map(|row| card(row, now)).collect()
-}
-
-/// ⚠️ The rail does not read the owner's photo, so a shop without a picture of its own has none here, unlike on its page.
-fn card(mut row: ListingRow, now: DbTime) -> Result<SerializedListing, Error> {
-    if let Some(owner) = &mut row.owner {
-        owner.avatar_url = None;
-    }
-    serialize_listing(&row, now).map_err(other)
+    rows.into_iter()
+        .map(|row| serialize_listing(&row, now).map_err(other))
+        .collect()
 }
 
 async fn by_id(
@@ -102,7 +96,7 @@ async fn by_id(
     }
     let scope = scope.scoped_listing(memo, false).await.map_err(other)?;
     let mut q = QueryBuilder::new(format!(
-        "SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE {FEATURED} AND l.id = ANY("
+        "SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE {FEATURED} AND l.id = ANY("
     ));
     q.push_bind(ids);
     q.push(") AND ");
@@ -115,7 +109,7 @@ async fn by_id(
     let rows: HashMap<&str, &ListingRow> = rows.iter().map(|row| (row.id.as_str(), row)).collect();
     ids.iter()
         .filter_map(|id| rows.get(id.as_str()))
-        .map(|row| card((*row).clone(), now))
+        .map(|row| serialize_listing(row, now).map_err(other))
         .collect()
 }
 

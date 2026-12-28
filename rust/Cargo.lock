@@ -1250,6 +1250,7 @@ dependencies = [
  "eno-account",
  "eno-agents",
  "eno-ai",
+ "eno-auth",
  "eno-base",
  "eno-bridge",
  "eno-core",

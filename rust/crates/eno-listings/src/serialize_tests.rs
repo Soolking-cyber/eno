@@ -493,3 +493,27 @@ async fn reads_the_rows_prisma_reads() {
         .unwrap();
     assert!(rental == rows.rental.iter().map(rental_row).collect::<Vec<_>>());
 }
+
+/// The home page's lists read every column of the others but one, which its login has no right on.
+#[test]
+fn a_rail_leaves_out_the_owners_photo_and_a_shelf_the_teachers_mark() {
+    for (whole, less, column, name) in [
+        (
+            LISTING_COLUMNS,
+            RAIL_COLUMNS,
+            r#"p."avatarUrl""#,
+            r#" AS "owner.avatarUrl""#,
+        ),
+        (
+            CARD_COLUMNS,
+            SHELF_COLUMNS,
+            r#"l."identityMarkNotice""#,
+            r#" AS "identityMarkNotice""#,
+        ),
+    ] {
+        assert!(whole.contains(column) && !less.contains(column));
+        assert!(less.contains(&format!("NULL::text{name}")));
+        let same = whole.replacen(column, "NULL::text", 1);
+        assert_eq!(same.replace(name, ""), less.replace(name, ""));
+    }
+}

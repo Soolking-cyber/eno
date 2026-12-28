@@ -19,7 +19,7 @@ use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::{EditionScope, ListingScope, RequestMemo};
 use eno_db::sqlx::{Postgres, QueryBuilder};
 use eno_db::{DbError, Window};
-use eno_guard::{ApiError, ClientIp, bare_500, only_get};
+use eno_guard::{ApiError, ClientIp, JSON_CONTENT_TYPE, bare_500, only_get};
 use indexmap::IndexMap;
 use js_compat::{
     json,
@@ -61,7 +61,7 @@ pub(crate) async fn listing_scope(
 pub(crate) fn answer<T: Serialize>(body: &T, cache: Option<&'static str>) -> Response {
     match json::stringify(body) {
         Ok(body) => {
-            let mut response = ([(header::CONTENT_TYPE, "application/json")], body).into_response();
+            let mut response = ([(header::CONTENT_TYPE, JSON_CONTENT_TYPE)], body).into_response();
             if let Some(cache) = cache {
                 response.headers_mut().insert(
                     header::CACHE_CONTROL,

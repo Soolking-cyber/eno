@@ -33,7 +33,10 @@ async fn a_database_that_fails_gives_two_empty_rows_and_a_post_is_a_204() {
     );
     let response = get(State(cx.clone())).await;
     assert_eq!(response.headers()["cache-control"], CACHE);
-    assert_eq!(response.headers()["content-type"], "application/json");
+    assert_eq!(
+        response.headers()["content-type"],
+        "application/json;charset=utf-8"
+    );
     let body = axum::body::to_bytes(response.into_body(), 1024)
         .await
         .unwrap();
