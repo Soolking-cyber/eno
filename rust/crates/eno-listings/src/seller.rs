@@ -295,8 +295,9 @@ where
     if let Some(number) = body.get("idNumber") {
         let mut digits = to_text(Some(number));
         digits.retain(|c| c.is_ascii_digit());
-        // 9, 10 and 12 digits are in use.
-        if !digits.is_empty() && !(9..=13).contains(&digits.len()) {
+        // 9, 10 and 12 digits are in use. Only `null` and an empty text clear it.
+        let clears = number.is_null() || number == "";
+        if !clears && !(9..=13).contains(&digits.len()) {
             return refuse(Code::BadIdNumber);
         }
         data.put_text("idNumber", digits);

@@ -58,13 +58,23 @@ async fn edit(cx: Cx, me: Uuid, request: Request) -> Result<Response, Refusal> {
     let seller = own_shop(&cx.db, me).await?;
     // Any JSON will do, and what is no object changes nothing. A bare `null` is refused.
     let body = read_json_within(request, MAX_JSON).await;
-    let Some(body) = body.ok().filter(|body| !body.is_null()) else {
+    let Some(mut body) = body.ok().filter(|body| !body.is_null()) else {
         return Ok(unlisted_error(StatusCode::BAD_REQUEST, "Invalid body"));
     };
+    leave_out_a_blank_number(&mut body);
     let db = cx.db.clone();
     let done = db
         .run_to_end(async move { update_seller_core(&cx, &seller, &me.to_string(), &body).await });
     Ok(saved(&done.await?)?)
+}
+
+/// An editor of before sends a blank `idNumber` with every save: here only `null` clears it.
+fn leave_out_a_blank_number(body: &mut Value) {
+    if let Some(sent) = body.as_object_mut()
+        && sent.get("idNumber").is_some_and(|number| number == "")
+    {
+        sent.shift_remove("idNumber");
+    }
 }
 
 /// The answer to what [`update_seller_core`] says: `{ ok: true }` or `{ ok: false, code, error }`, as in TypeScript.

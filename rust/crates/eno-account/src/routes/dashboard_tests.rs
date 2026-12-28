@@ -139,7 +139,7 @@ async fn a_401_only_where_nobody_is_signed_in() {
             let (status, head, body) = ask(&cx, Method::GET, query, bearer, None).await;
             assert_eq!((status, body.as_str()), (expected, NOTHING), "{bearer:?}");
             assert_eq!(head[header::CONTENT_TYPE], eno_guard::JSON_CONTENT_TYPE);
-            assert!(!head.contains_key(header::CACHE_CONTROL));
+            assert_eq!(head[header::CACHE_CONTROL], "private, no-store");
         }
     }
 }
@@ -381,7 +381,11 @@ async fn the_answers_of_typescript() {
         }
         let kind = head.get(header::CONTENT_TYPE);
         let kind = kind.map(|kind| kind.to_str().unwrap().to_owned());
-        assert!(!head.contains_key(header::CACHE_CONTROL), "{name}");
+        // The recording checked the same as it was made.
+        let cache = head.get(header::CACHE_CONTROL);
+        let cache = cache.map(|cache| cache.to_str().unwrap());
+        let expected = (status != 500).then_some("private, no-store");
+        assert_eq!(cache, expected, "{name}");
         let forgotten: Vec<String> = head
             .get_all(header::SET_COOKIE)
             .iter()

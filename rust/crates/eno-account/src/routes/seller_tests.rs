@@ -576,3 +576,20 @@ async fn a_visitor_who_leaves_has_still_sent_the_paper() {
     assert_eq!(papers, [1]);
     run(&mut admin, &head.empty).await;
 }
+
+#[test]
+fn a_blank_number_is_left_out_and_null_clears() {
+    for (mut sent, kept) in [
+        (
+            json!({ "idNumber": "", "bio": "b", "name": "n" }),
+            json!({ "bio": "b", "name": "n" }),
+        ),
+        (json!({ "idNumber": null }), json!({ "idNumber": null })),
+        (json!({ "idNumber": " " }), json!({ "idNumber": " " })),
+        (json!([""]), json!([""])),
+        (json!("idNumber"), json!("idNumber")),
+    ] {
+        leave_out_a_blank_number(&mut sent);
+        assert_eq!(sent.to_string(), kept.to_string());
+    }
+}

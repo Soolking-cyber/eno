@@ -1,6 +1,6 @@
 //! `src/lib/core/dashboard.ts`; unit `area:dashboard#1`, note `area-dashboard-1.md`.
 //!
-//! What the owner of an account sees of it. ⛔ For the owner alone: it holds the legal name, the number of the papers and the tax code, which
+//! What the owner of an account sees of it. ⛔ For the owner alone: it holds the legal name and the tax code, which
 //! no public answer may show.
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -79,7 +79,8 @@ pub struct SellerFields {
     pub banner_url: Option<String>,
     pub legal_name: Option<String>,
     pub legal_address: Option<String>,
-    pub id_number: Option<String>,
+    /// Whether one is on file. ⛔ Never the number: the browser keeps this answer.
+    pub has_id_number: bool,
     pub tax_code: Option<String>,
     /// Worked out at each reading, so that a corrected legal name counts at once.
     pub tax_verdict: TaxVerdict,
@@ -281,7 +282,7 @@ fn seller_fields(s: SellerRow, now: DbTime) -> SellerFields {
         banner_url: s.banner_url,
         legal_name: s.legal_name,
         legal_address: s.legal_address,
-        id_number: s.id_number,
+        has_id_number: s.id_number.is_some_and(|number| !number.is_empty()),
         tax_code: s.tax_code,
         tax_verdict,
         tax_registered_name: s.tax_registered_name,

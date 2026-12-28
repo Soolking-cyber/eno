@@ -14,7 +14,7 @@ use std::{
 use axum::{
     Router,
     extract::{Request, State},
-    http::StatusCode,
+    http::{StatusCode, header::CACHE_CONTROL},
     response::{IntoResponse, Response},
 };
 use eno_base::enforcement_machine::{EnforcementState, FLAG_REASONS};
@@ -45,6 +45,11 @@ type Auth = Arc<OnceLock<Result<Option<SupabaseHttp>, String>>>;
 #[derive(Serialize)]
 struct Answer<T> {
     dashboard: Option<T>,
+}
+
+fn reply(status: StatusCode, dashboard: Option<impl Serialize>) -> Response {
+    let kept_by_nobody = [(CACHE_CONTROL, "private, no-store")];
+    (status, kept_by_nobody, Json(Answer { dashboard })).into_response()
 }
 
 #[derive(Serialize)]
@@ -196,8 +201,7 @@ async fn answer(cx: &Cx, caller: &Caller, only_summary: bool) -> Result<Response
             MissingProfile::None => StatusCode::UNAUTHORIZED,
             MissingProfile::Unavailable => StatusCode::SERVICE_UNAVAILABLE,
         };
-        let nothing = Answer::<Summary> { dashboard: None };
-        return Ok((status, Json(nothing)).into_response());
+        return Ok(reply(status, None::<Summary>));
     };
     let by_claims = caller.admin_by_claims().await;
     if only_summary {
@@ -206,10 +210,10 @@ async fn answer(cx: &Cx, caller: &Caller, only_summary: bool) -> Result<Response
             flags(cx, caller, profile.id, by_claims),
         )?;
         let dashboard = Some(Summary { summary, flags });
-        return Ok(Json(Answer { dashboard }).into_response());
+        return Ok(reply(StatusCode::OK, dashboard));
     }
     let dashboard = Some(full(cx, caller, &profile, by_claims).await?);
-    Ok(Json(Answer { dashboard }).into_response())
+    Ok(reply(StatusCode::OK, dashboard))
 }
 
 async fn full(cx: &Cx, caller: &Caller, profile: &Profile, by_claims: bool) -> Result<Full, Error> {
