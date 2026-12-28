@@ -238,13 +238,14 @@ paths = ["/hcmc-teacher-cost-pay-index.csv"]
 probe = "/hcmc-teacher-cost-pay-index.csv"
 probe_has = '^2026-10,'
 
+# The probe asks for a band that several shops hold up, so that no single one of them empties it. If it goes stale, take another such model.
 [[group]]
 name = "price-guidance"
 owner = "launch-l1"
 on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/price-guidance"]
-probe = "/api/price-guidance?category=electronics&subcategory=phones-tablets&brandSlug=apple&model=iPhone%2013&condition=used"
+probe = "/api/price-guidance?category=electronics&subcategory=phones-tablets&brandSlug=apple&model=iPhone%2016%20Pro%20Max&condition=used"
 probe_has = '"n":[1-9]'
 
 # What Google, Meta and ChatGPT fetch, by the public name and by the one it is rewritten to. Whole catalogues, built in one go: the probe
