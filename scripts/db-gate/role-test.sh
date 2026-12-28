@@ -23,8 +23,8 @@ planted() {
   echo "ok  $(sed -n 3p <<< "$out" | xargs -0 printf '%s' | cut -c1-90)   ← $1"
   psql_quick "$DB" -c "$2"
 }
-planted 'grant select on "Message" to eno_rust' 'revoke select on "Message" from eno_rust'
-planted 'grant select (body) on "Message" to public' 'revoke select (body) on "Message" from public'
+planted 'grant select on "ForumPost" to eno_rust' 'revoke select on "ForumPost" from eno_rust'
+planted 'grant select (body) on "ForumPost" to public' 'revoke select (body) on "ForumPost" from public'
 planted 'grant select (email) on "Profile" to eno_rust' 'revoke select (email) on "Profile" from eno_rust'
 planted 'grant truncate on "Listing" to eno_rust' 'revoke truncate on "Listing" from eno_rust'
 planted 'alter role eno_rust bypassrls' 'alter role eno_rust nobypassrls'
