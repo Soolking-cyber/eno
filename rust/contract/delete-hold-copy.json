@@ -1,0 +1,14 @@
+{
+ "account_suspended": {
+  "en": "Hidden, not deleted: your account is under review. You can delete it once the review is finished.",
+  "vi": "Đã ẩn, chưa xóa: tài khoản của bạn đang được xem xét. Bạn có thể xóa tin sau khi việc xem xét kết thúc."
+ },
+ "account_held": {
+  "en": "Hidden, not deleted: your account is under review. You can delete it once the review is finished.",
+  "vi": "Đã ẩn, chưa xóa: tài khoản của bạn đang được xem xét. Bạn có thể xóa tin sau khi việc xem xét kết thúc."
+ },
+ "open_report": {
+  "en": "Hidden, not deleted: a report about this listing or your shop is still open. You can delete it once the report is resolved.",
+  "vi": "Đã ẩn, chưa xóa: một báo cáo về tin này hoặc gian hàng của bạn vẫn đang được xử lý. Bạn có thể xóa tin sau khi báo cáo được giải quyết."
+ }
+}

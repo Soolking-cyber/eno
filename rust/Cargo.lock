@@ -685,6 +685,7 @@ dependencies = [
  "eno-db",
  "eno-fetch",
  "eno-guard",
+ "eno-imports",
  "eno-listings",
  "eno-messages",
  "eno-rules",
@@ -762,6 +763,7 @@ dependencies = [
  "regress",
  "serde",
  "serde_json",
+ "sha1",
  "sqlx",
  "time",
  "tokio",
@@ -1159,6 +1161,7 @@ version = "0.0.0"
 dependencies = [
  "axum",
  "eno-ads",
+ "eno-ai",
  "eno-base",
  "eno-bridge",
  "eno-core",

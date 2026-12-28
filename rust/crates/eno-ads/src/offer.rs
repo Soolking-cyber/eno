@@ -35,13 +35,19 @@ pub struct AdOffer {
     pub audience: Value,
 }
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct Transport {}
+/// Where the payment request is answered.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Transport {
+    Http,
+    Mcp,
+}
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct AdKind {}
+/// What is paid for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AdKind {
+    Listing,
+    Creative,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Family {
