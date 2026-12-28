@@ -19,21 +19,21 @@ GRANT SELECT ON storage.buckets TO eno_rust_files;
 GRANT SELECT, INSERT, DELETE ON storage.objects TO eno_rust_files;
 
 -- Whatever a policy for everybody allows, now or later: this role stays within the two buckets, and removes clips alone.
-DROP POLICY IF EXISTS eno_rust_files_only ON storage.objects;
-CREATE POLICY eno_rust_files_only ON storage.objects AS RESTRICTIVE FOR ALL TO eno_rust_files
+DROP POLICY IF EXISTS eno_files_only ON storage.objects;
+CREATE POLICY eno_files_only ON storage.objects AS RESTRICTIVE FOR ALL TO eno_rust_files
   USING (bucket_id IN ('listings', 'listing-videos')) WITH CHECK (bucket_id IN ('listings', 'listing-videos'));
-DROP POLICY IF EXISTS eno_rust_files_only_clips ON storage.objects;
-CREATE POLICY eno_rust_files_only_clips ON storage.objects AS RESTRICTIVE FOR DELETE TO eno_rust_files USING (bucket_id = 'listing-videos');
+DROP POLICY IF EXISTS eno_files_only_clips ON storage.objects;
+CREATE POLICY eno_files_only_clips ON storage.objects AS RESTRICTIVE FOR DELETE TO eno_rust_files USING (bucket_id = 'listing-videos');
 
 -- New photos and clips. No UPDATE anywhere: a file that is there is never replaced.
-DROP POLICY IF EXISTS eno_rust_files_add ON storage.objects;
-CREATE POLICY eno_rust_files_add ON storage.objects FOR INSERT TO eno_rust_files
+DROP POLICY IF EXISTS eno_files_add ON storage.objects;
+CREATE POLICY eno_files_add ON storage.objects FOR INSERT TO eno_rust_files
   WITH CHECK (bucket_id IN ('listings', 'listing-videos'));
 -- The storage server reads a row back after it wrote or removed one.
-DROP POLICY IF EXISTS eno_rust_files_see ON storage.objects;
-CREATE POLICY eno_rust_files_see ON storage.objects FOR SELECT TO eno_rust_files
+DROP POLICY IF EXISTS eno_files_see ON storage.objects;
+CREATE POLICY eno_files_see ON storage.objects FOR SELECT TO eno_rust_files
   USING (bucket_id IN ('listings', 'listing-videos'));
 -- Only a clip that turned out to be none.
-DROP POLICY IF EXISTS eno_rust_files_remove ON storage.objects;
-CREATE POLICY eno_rust_files_remove ON storage.objects FOR DELETE TO eno_rust_files
+DROP POLICY IF EXISTS eno_files_remove ON storage.objects;
+CREATE POLICY eno_files_remove ON storage.objects FOR DELETE TO eno_rust_files
   USING (bucket_id = 'listing-videos');
