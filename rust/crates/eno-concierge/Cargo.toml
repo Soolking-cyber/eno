@@ -27,13 +27,17 @@ eno-trust = { path = "../eno-trust" }
 futures-util = { version = "0.3", default-features = false }
 indexmap = { version = "2", features = ["serde"] }
 js-compat = { path = "../js-compat" }
+getrandom = "0.4.4"
+aho-corasick = "1.1.5"
 memchr = "2"
-regress = "0.12"
+regex-automata = { version = "0.4.19", default-features = false, features = ["std", "syntax", "perf", "unicode-case", "unicode-gencat", "meta", "nfa", "hybrid", "dfa-onepass"] }
+regex-syntax = "0.8.12"
+regress = { version = "0.12", features = ["utf16"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1.0.157", features = ["preserve_order", "raw_value"] }
 sqlx = { version = "0.9.1", default-features = false, features = ["macros", "postgres"] }
 time = "0.3"
-tokio = { version = "1.55.0", features = ["rt", "sync", "time"] }
+tokio = { version = "1.55.0", features = ["macros", "rt", "sync", "time"] }
 tokio-util = "0.7"
 tracing = "0.1.45"
 url = "2"
