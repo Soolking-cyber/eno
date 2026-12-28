@@ -336,7 +336,7 @@ const READS: Record<string, string[]> = {
   // Its tables are byte copies of src/content/teacher-cost-index, which sources.json watches.
   'teacher-cost-csv': [],
   'price-guidance': ['taxonomy.json'],
-  'shop-feeds': ['product-feed.json', 'taxonomy.json', 'partner-shops.json', 'i18n.json', 'district-words.json', 'listings-districts.json'],
+  'shop-feeds': ['product-feed.json', 'taxonomy.json', 'partner-shops.json', 'small-lists.json', 'i18n.json', 'district-words.json', 'listings-districts.json'],
   'well-known-oauth': [], 'well-known-mcp': [], 'well-known-apple': [], 'well-known-files': [],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],

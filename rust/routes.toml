@@ -253,7 +253,7 @@ probe_has = '"n":[1-9]'
 [[group]]
 name = "shop-feeds"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/feeds/chatgpt", "/api/feeds/chatgpt.jsonl.gz", "/api/feeds/facebook-catalog", "/feeds/facebook-catalog.csv", "/api/feeds/facebook-rentals", "/feeds/facebook-rentals.csv", "/api/feeds/google-shopping", "/feeds/google-shopping.xml"]
 probe = "/api/feeds/chatgpt"
