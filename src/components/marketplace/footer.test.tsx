@@ -329,6 +329,15 @@ describe('Footer links', () => {
     expect(en.hrefs).toContain('/?view=map')
   })
 
+  // Search Console 2026-12-28: robots.txt blocks both, and every page's footer linked them followed.
+  it('Map and Dispute resolution, closed by robots.txt, are nofollow; a real page stays followed', async () => {
+    const { container } = await renderFooter('marketplace', 'en')
+    const relOf = (href: string) => container.querySelector(`a[href="${href}"]`)?.getAttribute('rel')
+    expect(relOf('/?view=map')).toBe('nofollow')
+    expect(relOf('/disputes')).toBe('nofollow')
+    expect(relOf('/brands')).toBeNull()
+  })
+
   // GSC 2026-12-22: the Vietnamese pages Google had not met were linked in English from every Vietnamese page's footer.
   it('a Vietnamese page’s footer links the Vietnamese copies, an English one the plain pages', async () => {
     const pages = ['/help', '/c/rentals', '/schools', '/hcmc-rent-index']

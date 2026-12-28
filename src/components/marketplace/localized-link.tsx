@@ -3,7 +3,9 @@
 import Link from 'next/link'
 import type { ComponentProps } from 'react'
 import { useLanguage } from '@/context/language-context'
+import { filterLinkRel } from '@/lib/filter-link-rel'
 import { localizedHref } from '@/lib/lang-pinned'
+import { appPageRel } from '@/lib/noindex-app-links'
 
 /**
  * A `next/link` whose href follows the page's language — the `/vi` twin of a live pilot path (`/`,
@@ -17,8 +19,11 @@ import { localizedHref } from '@/lib/lang-pinned'
  * ⚠️ ON A STOREFRONT'S OWN HOST the rendered `/vi` href is the same cached HTML as eno.vn's; that host has
  * no pilot, so src/proxy.ts answers its live `/vi` twins with a 308 to the apex (the reader lands on the
  * marketplace's Vietnamese page, not a 404).
+ * ⛔ NOFOLLOW BY DEFAULT INTO A FILTERED VIEW OR A PRIVATE PAGE: robots.txt blocks `/?…` and `/vi?…` for the search engines, and a
+ * followed link to one can end up "Indexed, though blocked by robots.txt" (Search Console, 2026-12-28: 4 home filters). A caller's
+ * own `rel` wins.
  */
-export function LocalizedLink({ href, ...rest }: Omit<ComponentProps<typeof Link>, 'href'> & { href: string }) {
+export function LocalizedLink({ href, rel, ...rest }: Omit<ComponentProps<typeof Link>, 'href'> & { href: string }) {
   const { lang } = useLanguage()
-  return <Link href={localizedHref(href, lang)} {...rest} />
+  return <Link href={localizedHref(href, lang)} rel={rel ?? (href.startsWith('/') ? appPageRel(href) ?? filterLinkRel(href) : undefined)} {...rest} />
 }

@@ -309,7 +309,7 @@ export default async function ReturnsPage({ params }: { params: Promise<{ lang: 
                 after the paragraphs rather than threaded through them. */}
             {s.id === 'how' ? (
               <p className="text-base leading-relaxed text-body">
-                <a href="/disputes" className="font-semibold text-accent-foreground hover:underline">
+                <a href="/disputes" rel="nofollow" className="font-semibold text-accent-foreground hover:underline">
                   <Tr text="Open a case in the Dispute Center" />
                 </a>
               </p>

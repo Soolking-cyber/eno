@@ -13,6 +13,7 @@ import { COMPACT_LIST_GRID } from './compact-listing-row-skeleton'
 import { ListingCardSkeletons } from './listing-card-skeleton'
 import { Skeleton } from '@/components/ui/skeleton'
 import { LISTING_CARD_SIZES } from './listing-grid'
+import { filterLinkRel } from '@/lib/filter-link-rel'
 import { cn } from '@/lib/utils'
 import { afterReaderMoves, isPhoneOrTouch, queueIdleOpen } from '@/lib/after-load-idle'
 
@@ -502,7 +503,7 @@ export function Shelf({
   // A lane's See all is the arrow disc on a phone (LANE_SEE_ALL, build 8); every other rail's is the words and the chevron.
   const face = lane ? <LaneSeeAllFace label={label} /> : <>{label} {chevron}</>
   const seeAll = seeAllHref ? (
-    <Link href={seeAllHref} className={lane ? LANE_SEE_ALL : SECTION_SEE_ALL}>
+    <Link href={seeAllHref} rel={filterLinkRel(seeAllHref)} className={lane ? LANE_SEE_ALL : SECTION_SEE_ALL}>
       {face}
     </Link>
   ) : seeAllOnClick ? (

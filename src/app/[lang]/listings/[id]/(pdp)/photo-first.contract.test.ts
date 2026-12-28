@@ -65,7 +65,7 @@ describe('item 3: the photo-first hook', () => {
   })
 
   it('Back is a link to its fallback, not a script-only button: the rule that hides the header needs no script either', () => {
-    expect(BUTTON).toContain('<Link href={fallbackHref} prefetch={false} onClick={onBack} data-photo-back=""')
+    expect(BUTTON).toContain('<Link href={fallbackHref} rel={filterLinkRel(fallbackHref)} prefetch={false} onClick={onBack} data-photo-back=""')
     expect(BUTTON).not.toContain('<IconButton')
   })
 })
