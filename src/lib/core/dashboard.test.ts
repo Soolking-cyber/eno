@@ -63,6 +63,18 @@ describe('dashboardSummaryCore', () => {
     expect(summary.seller).toMatchObject({ id: 's1', handle: 'shop', officialPartner: true })
   })
 
+  it('gives both owner views a presence flag without the stored identifier', async () => {
+    for (const idNumber of [null, '000000000001']) {
+      h.seller = { ...seller, idNumber }
+      for (const read of [dashboardSummaryCore, dashboardStatsCore]) {
+        const response = await read(profile)
+        expect(response.seller).toHaveProperty('hasIdNumber', !!idNumber)
+        expect(response.seller).not.toHaveProperty('idNumber')
+        expect(JSON.stringify(response)).not.toContain('000000000001')
+      }
+    }
+  })
+
   it('no shop → seller null', async () => {
     expect((await dashboardSummaryCore(profile)).seller).toBeNull()
   })

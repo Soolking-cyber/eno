@@ -114,7 +114,9 @@ const sellerFields = (seller: Seller & { handle: { handle: string } | null }) =>
   // Legal identity (owner-scoped payload only — never in public serializers)
   legalName: seller.legalName,
   legalAddress: seller.legalAddress,
-  idNumber: seller.idNumber,
+  // The shared dashboard also feeds the rail and its device cache. The editor only
+  // needs to know whether a value is on file, never the existing digits.
+  hasIdNumber: !!seller.idNumber,
   taxCode: seller.taxCode,
   // VietQR/GDT soft-check outcome — DERIVED at read time (tax-lookup.ts), so a
   // later legalName edit re-verdicts instantly. Facts, never a gate; the editor

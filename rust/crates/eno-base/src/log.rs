@@ -17,7 +17,7 @@ const REPORTED_ERROR: &str =
     "type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent";
 
 /// A key holding one of these (ASCII case ignored) never has its value printed.
-const SECRET_KEYS: [&str; 16] = [
+const SECRET_KEYS: [&str; 21] = [
     "phone",
     "email",
     "token",
@@ -34,6 +34,11 @@ const SECRET_KEYS: [&str; 16] = [
     "jwt",
     "credential",
     "ssn",
+    "idnumber",
+    "id_number",
+    "taxcode",
+    "tax_code",
+    "cccd",
 ];
 const PASSPORT: &str = "passport";
 
@@ -340,6 +345,9 @@ mod tests {
             got,
             json!({"sellerPhone": "[redacted]", "a": [["[depth]", 1]], "b": {"c": {"d": "[depth]"}}})
         );
+        for key in ["idNumber", "id_number", "sellerTaxCode", "tax_code", "CCCD"] {
+            assert_eq!(redact(&json!({key: "1"})), json!({key: "[redacted]"}));
+        }
         assert_eq!(redact(&json!("0901234567")), json!("0901***"));
         assert_eq!(redact(&Value::Null), Value::Null);
     }

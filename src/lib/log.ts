@@ -49,7 +49,7 @@ const REPORTED_ERROR = 'type.googleapis.com/google.devtools.clouderrorreporting.
  * Keys whose VALUE is never safe to print, matched case-insensitively as a substring so
  * `sellerPhone`, `user_email` and `refreshToken` are all covered without enumerating them.
  */
-const SECRET_KEY_RE = /(phone|email|token|secret|password|passwd|authorization|cookie|apikey|api_key|salt|pepper|otp|jwt|credential|ssn|passport)/i
+const SECRET_KEY_RE = /(phone|email|token|secret|password|passwd|authorization|cookie|apikey|api_key|salt|pepper|otp|jwt|credential|ssn|passport|id_?number|tax_?code|cccd)/i
 
 /** Values that look like contact details even under an innocent key. */
 const EMAIL_RE = /[\w.+-]+@[\w-]+\.[\w.-]+/g
@@ -129,7 +129,8 @@ function normaliseError(err: unknown): { message: string; stack?: string; name?:
     }
   }
   if (typeof err === 'string') return { message: maskString(err) }
-  try { return { message: maskString(JSON.stringify(err)) } } catch { return { message: String(err) } }
+  // A thrown plain object can carry the same private keys as a context object, so it goes through the same filter.
+  try { return { message: maskString(JSON.stringify(redact(err)) ?? '[unknown error]') } } catch { return { message: '[unreadable error]' } }
 }
 
 function emit(severity: Severity, message: string, ctx?: LogContext, extra?: Record<string, unknown>): void {
@@ -156,7 +157,7 @@ function emit(severity: Severity, message: string, ctx?: LogContext, extra?: Rec
      */
     if (!IS_PROD) {
       const tail = ctx && Object.keys(ctx).length ? ` ${safeStringify(redact(ctx) as Record<string, unknown>)}` : ''
-      const line = `${severity} ${message}${tail}`
+      const line = `${severity} ${maskString(message)}${tail}`
       if (severity === 'ERROR' || severity === 'CRITICAL') console.error(line, extra?.stack_trace ?? '')
       else if (severity === 'WARNING') console.warn(line)
       else console.log(line)
@@ -167,7 +168,7 @@ function emit(severity: Severity, message: string, ctx?: LogContext, extra?: Rec
     else console.log(line)
   } catch {
     // Last resort. Never let the logger be the thing that fails.
-    try { console.error(`[log] emit failed for: ${message}`) } catch { /* nothing left to do */ }
+    try { console.error(`[log] emit failed for: ${maskString(message)}`) } catch { /* nothing left to do */ }
   }
 }
 

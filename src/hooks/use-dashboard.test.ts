@@ -65,6 +65,48 @@ async function mount(view?: 'summary') {
   return renderHook(() => (view ? useDashboard(view) : useDashboard()))
 }
 
+describe('seller identity in the dashboard', () => {
+  const old = { ...DASH, seller: { id: 's1', idNumber: '000000000001', name: 'Shop' } }
+  const summary = { tier: old.tier, profile: {}, seller: old.seller, isAdmin: false, hasVisa: false }
+
+  it.each([
+    ['one-line full', JSON.stringify({ userId: 'u1', dashboard: old })],
+    ['two-line full', JSON.stringify({ userId: 'u1', summary }) + '\n' + JSON.stringify(old)],
+    ['old full under a fresh summary', JSON.stringify({ userId: 'u1', summary: { ...summary, seller: { id: 's1', name: 'Shop', hasIdNumber: true } } }) + '\n' + JSON.stringify(old)],
+  ])('scrubs a %s copy before revalidation, even offline', async (_, value) => {
+    const key = 'eno-dashboard'
+    localStorage.setItem(key, value)
+    queue = ['network']
+    const { result } = await mount()
+    await waitFor(() => expect(result.current.error).toBe('failed'))
+    expect(result.current.dash?.seller).toMatchObject({ id: 's1', name: 'Shop', hasIdNumber: true })
+    expect(result.current.dash?.seller).not.toHaveProperty('idNumber')
+    const stored = localStorage.getItem(key)!
+    expect(stored).toContain('"listings"')
+    expect(stored).not.toContain('000000000001')
+    expect(stored).not.toContain('"idNumber"')
+  })
+
+  it('discards an unreadable legacy copy containing a full number', async () => {
+    localStorage.setItem('eno-dashboard', JSON.stringify({ userId: 'u1', summary }) + '\n{')
+    queue = ['network']
+    const { result } = await mount()
+    await waitFor(() => expect(result.current.error).toBe('failed'))
+    expect(localStorage.getItem('eno-dashboard')).toBeNull()
+  })
+
+  it('does not reintroduce full numbers from an older server response', async () => {
+    queue = [{ status: 200, body: { dashboard: old } }]
+    const { result } = await mount()
+    await waitFor(() => expect(result.current.fresh).toBe(true))
+    expect(result.current.dash?.seller).toHaveProperty('hasIdNumber', true)
+    expect(result.current.dash?.seller).not.toHaveProperty('idNumber')
+    const stored = localStorage.getItem('eno-dashboard')!
+    expect(stored).toContain('"hasIdNumber":true')
+    expect(stored).not.toContain('000000000001')
+  })
+})
+
 describe('useDashboard error', () => {
   it('401 and a refresh that FAILS → error "auth", loading ends', async () => {
     queue = [{ status: 401, body: { dashboard: null } }]
