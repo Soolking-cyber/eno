@@ -26,6 +26,10 @@ functions = [
   "desk_seller_ids(text[])",
   "teacher_shop_ids()",
   "live_teacher_search_facts()",
+  # Launch wave L2. The footer's heartbeat: one visitor of today, and the numbers back.
+  "site_touch(text, bytea, interval)",
+  # The footer's count of members (scripts/site-member-count.sql): it reads addresses, which this login may not.
+  "site_member_count()",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -83,3 +87,49 @@ select = ["slug", "name", "normalized"]
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]
 select = ["brandSlug", "model", "segment", "n", "p25", "median", "p75"]
+
+# --- The counters (launch wave L2) ---
+# They read Listing, Seller and Category too: only columns that the entries of wave L1 above have already.
+
+# /api/page-speed (and later the taps of /api/buy/{id}): totals for each day and bucket. Added to, moved between buckets, and removed after
+# 400 days. No row is about a person.
+[tables.rum_daily]
+select = ["day", "edition", "family", "dims", "bucket", "n"]
+insert = ["day", "edition", "family", "dims", "bucket", "n"]
+update = ["n"]
+delete = true
+
+# /api/page-visits: how often each public page was opened. Rows nobody opened for 400 days go, and the least opened when the table is full.
+[tables.page_visits]
+select = ["page", "n", "last_day"]
+insert = ["page", "n", "first_day", "last_day"]
+update = ["n", "last_day"]
+delete = true
+
+# /api/site-stats, for a browser that must not count itself: the total, and how many were here in the last five minutes. Counting goes
+# through site_touch() above, which writes as its owner, so nothing can be written here directly.
+[tables.site_visit_total]
+select = ["site", "visitors"]
+
+[tables.site_presence]
+select = ["site", "seen_at"]
+
+# /api/track/outcome: a browser session without a person, from its first page to an ad or a contact. A withdrawn consent deletes it, and
+# its actions and rental events with it.
+[tables.outcome_session]
+select = ["id", "started_at"]
+insert = ["id", "channel", "family", "lang", "market"]
+delete = true
+
+[tables.outcome_action]
+select = ["session_id", "conversation_id", "seller_id"]
+insert = ["session_id", "kind", "listing_id", "conversation_id", "seller_id"]
+
+# /api/track/rental-journey
+[tables.rental_journey_event]
+insert = ["session_id", "kind", "district", "band"]
+
+# Whether the caller has a chat about this listing (/api/track/outcome). No text of a chat.
+[tables.Conversation]
+select = ["id", "listingId", "sellerId", "buyerProfileId"]
+# --- end of the counters ---
