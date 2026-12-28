@@ -102,7 +102,7 @@ async fn upload(
             until: report.evidence_until.unwrap_or_else(DbTime::now),
             cx,
         };
-        let stored = batch.store(&*pixels, &files).await?;
+        let stored = eno_photos::for_one_request(batch.store(&*pixels, &files)).await?;
         Ok(Json(stored).into_response())
     })
     .await

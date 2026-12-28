@@ -204,7 +204,7 @@ async fn answer(
             return bare_500();
         }
     };
-    match renderer.png(svg, side).await {
+    match eno_photos::for_one_request(renderer.png(svg, side)).await {
         Ok(png) => (
             [
                 (header::CONTENT_TYPE, "image/png"),

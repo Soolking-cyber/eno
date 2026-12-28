@@ -16,7 +16,7 @@ pub use eno_photo_job::{Drawn, Probe};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command;
 use tokio::sync::{AcquireError, Semaphore, SemaphorePermit};
-use tokio::time::timeout;
+use tokio::time::{Instant, timeout};
 
 /// Processes at once, whoever asks. ⚠️ The container's memory is counted by it: see `rust/photo-helper/README.md`.
 const AT_ONCE: usize = 2;
@@ -31,6 +31,12 @@ const PATIENCE_OF_TIMERS: Duration = Duration::from_secs(120);
 /// For one step, from the start of the process to its end. It has 40 s of processor time; the slowest step
 /// measured, on a busy machine, took 17.
 const ONE_STEP: Duration = Duration::from_secs(60);
+/// For all steps of one request together, and their waits. The proxy in front gives up after 100 s; what is left is for the files and the
+/// database.
+pub const ONE_REQUEST: Duration = Duration::from_secs(75);
+tokio::task_local! {
+    static ENDS: Instant;
+}
 type Place = SemaphorePermit<'static>;
 /// The longest answer: a PNG of the largest stored size is a third of it.
 const MOST_OUT: u64 = 48 * 1024 * 1024;
@@ -42,6 +48,23 @@ const CHECKED: (u64, FailOn) = (40_000_000, FailOn::Error);
 const IMPORTED_FILE: (u64, FailOn) = (25_000_000, FailOn::Error);
 /// Made here a moment ago: sharp's own limit.
 const OWN: (u64, FailOn) = (0x3fff * 0x3fff, FailOn::Warning);
+
+/// Every step within `work` ends at `at`, or is not begun: [`PhotoError::Unavailable`]. ⚠️ `work` is this task alone: a task it starts needs the
+/// call again.
+pub async fn until<F: Future>(at: Instant, work: F) -> F::Output {
+    ENDS.scope(at, work).await
+}
+
+/// [`until`] for a request that begins now.
+pub async fn for_one_request<F: Future>(work: F) -> F::Output {
+    until(Instant::now() + ONE_REQUEST, work).await
+}
+
+/// `most`, or what the request has left.
+fn left_of(most: Duration) -> Duration {
+    ENDS.try_with(|at| most.min(at.saturating_duration_since(Instant::now())))
+        .unwrap_or(most)
+}
 
 /// A picture, and the size it came out in.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -344,11 +367,15 @@ impl Photos {
     }
 
     async fn run(&self, job: &Job, photo: &[u8]) -> Result<(Answer, Vec<u8>), String> {
-        let place = timeout(self.patience, self.place()).await;
+        let place = timeout(left_of(self.patience), self.place()).await;
         let _place = place
             .map_err(|_| "no free place for a photo")?
             .map_err(|error| error.to_string())?;
-        let done = timeout(ONE_STEP, self.step(job, photo)).await;
+        // `timeout` polls once even with no time left, which would start a process only to end it.
+        if left_of(ONE_STEP).is_zero() {
+            return Err("no time left for a photo".to_owned());
+        }
+        let done = timeout(left_of(ONE_STEP), self.step(job, photo)).await;
         done.map_err(|_| "a photo took too long")?
     }
 
