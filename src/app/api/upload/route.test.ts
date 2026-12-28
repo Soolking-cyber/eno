@@ -18,11 +18,12 @@ const h = vi.hoisted(() => ({
   verdictCalls: [] as Array<{ src: { sha?: string }; o: Record<string, unknown> }>,
   pointed: [] as Array<[string, string]>,
   charged: [] as string[],
+  limitKeys: [] as string[],
   exemptAsked: [] as Array<Record<string, unknown>>,
 }))
 
 vi.mock('@/lib/admin', () => ({ getCurrentProfileId: async () => h.profileId })) // a guest by default: the case appsec-05 is about
-vi.mock('@/lib/ratelimit', () => ({ rateLimit: async () => ({ success: true, remaining: 29 }) }))
+vi.mock('@/lib/ratelimit', () => ({ rateLimit: async (_: string, key: string) => { h.limitKeys.push(key); return { success: true, remaining: 29 } } }))
 vi.mock('@/lib/image-owner', () => ({ recordImageOwner: async () => {} }))
 vi.mock('@/lib/ai-guard', () => ({ chargeAccountPhotoCheck: async (id: string) => { h.charged.push(id); return true } }))
 vi.mock('@/lib/listing-photo-verdict', () => ({
@@ -86,7 +87,20 @@ beforeEach(() => {
   h.pointed = []
   h.charged = []
   h.exemptAsked = []
+  h.limitKeys = []
   vi.spyOn(console, 'warn').mockImplementation(() => {})
+})
+
+describe('POST /api/upload — the limit of a guest', () => {
+  it('counts an IPv6 visitor by the /64, and an IPv4 one by the address', async () => {
+    vi.stubEnv('EDGE_SECRET', '')
+    for (const ip of ['2001:db8:1:1::1', '2001:db8:1:1:9::2', '203.0.113.9']) {
+      const body = new FormData()
+      await POST(new NextRequest('https://eno.vn/api/upload', { method: 'POST', body, headers: { 'cf-connecting-ip': ip, 'x-real-ip': ip } }))
+    }
+    vi.unstubAllEnvs()
+    expect(h.limitKeys).toEqual(['v6:2001:db8:1:1', 'v6:2001:db8:1:1', '203.0.113.9'])
+  })
 })
 
 describe('POST /api/upload — the bytes, not the label', () => {

@@ -37,6 +37,31 @@ export function sniffImageType(head: Buffer): 'image/jpeg' | 'image/png' | 'imag
   return null
 }
 
+/** A camera writes 1 or 3 scans, libjpeg's progressive files have 10 (18 at most, with four colours), and the encoders that
+ *  try more keep about as many. */
+const JPEG_MAX_SCANS = 100
+
+/**
+ * Whether a JPEG has more scans than any real photo. The decoder goes over the whole picture once for each, so the size in
+ * the header and the bytes of the file do not say how long it takes; this reads the markers only, as libjpeg does (what
+ * stands between two is skipped, nothing counts after the end). Any other format: false.
+ */
+export function hasTooManyScans(buf: Buffer): boolean {
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) return false
+  let scans = 0
+  for (let at = buf.indexOf(0xff, 2); at !== -1; at = buf.indexOf(0xff, at)) {
+    const marker = buf[++at]
+    if (marker === 0xff) continue // any number of them may stand before a marker
+    if (marker === undefined || marker === 0xd9) return false // cut off, or the end of the picture
+    // No marker, one without a length, or one below 0xc0: libjpeg skips those two bytes alone when it looks for a restart.
+    if (marker < 0xc0 || (marker >= 0xd0 && marker <= 0xd8)) { at++; continue }
+    if (marker === 0xda && ++scans > JPEG_MAX_SCANS) return true
+    if (at + 2 >= buf.length) return false
+    at += 1 + buf.readUInt16BE(at + 1)
+  }
+  return false
+}
+
 // ── The eno.vn mark ──────────────────────────────────────────────────────────────
 // ⛔ NOTHING IS BAKED INTO AN UPLOAD ANY MORE (owner, 2026-11-10: item 6 of the decision scorecard, no eno.vn mark on
 // photos on screen). Until then every member photo got the wordmark composited into its pixels here, which is why a photo
@@ -79,11 +104,12 @@ export type PreparedListingImage = { out: Buffer; sha256: string; nameFacts: str
  * since 2026-11-10, see above; the facts ride in the stored name) → re-encode WebP. sharp throws on a corrupt file, but it
  * DECODES SVG, GIF, TIFF and AVIF (measured), so this does not reject a disguised file: a caller taking
  * bytes from the public sniffs them first (sniffImageType). limitInputPixels guards decompression bombs. Null on bad
- * input. Never throws.
+ * input, and on a JPEG with more scans than a photo has (hasTooManyScans). Never throws.
  * `watermark: false` is for NON-listing assets (avatars / shop logos) only: their name carries no mark facts, so a
  * mark can never be drawn or baked over them.
  */
 export async function prepareListingImage(buf: Buffer, opts: { watermark?: boolean } = {}): Promise<PreparedListingImage | null> {
+  if (hasTooManyScans(buf)) return null
   let out: Buffer
   // Perceptual hash for duplicate detection — computed from the normalized (pre-WebP)
   // intermediate so a re-upload of the same source hashes identically, and embedded
@@ -255,6 +281,7 @@ const EVIDENCE_WEBP_QUALITY = 85
  * Never throws; null on bad input or storage failure.
  */
 export async function storeEvidenceImage(buf: Buffer, reportId: string): Promise<string | null> {
+  if (hasTooManyScans(buf)) return null
   let out: Buffer
   try {
     const sharp = await getSharp()

@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import sharpLib from 'sharp'
-import { sniffImageType } from './media'
+import { hasTooManyScans, prepareListingImage, sniffImageType, storeEvidenceImage } from './media'
 
 const photo = (width = 48, height = 32) =>
   sharpLib({ create: { width, height, channels: 3, background: { r: 200, g: 120, b: 40 } } })
@@ -79,5 +79,38 @@ describe('sniffImageType', () => {
       const meta = await sharpLib(polyglot).metadata()
       expect([meta.format, meta.width, meta.height], fmt).toEqual([fmt, 40, 24])
     }
+  })
+})
+
+describe('hasTooManyScans', () => {
+  /** The same photo with its last scan written `n` times more. */
+  const repeated = (jpeg: Buffer, n: number) => {
+    const at = jpeg.lastIndexOf(Buffer.from([0xff, 0xda]))
+    return Buffer.concat([jpeg.subarray(0, -2), ...Array<Buffer>(n).fill(jpeg.subarray(at, -2)), jpeg.subarray(-2)])
+  }
+
+  it('lets every JPEG through that an encoder here writes, and other formats', async () => {
+    const progressive = await photo().jpeg({ progressive: true }).toBuffer()
+    for (const buf of [await photo().jpeg().toBuffer(), progressive, await photo().jpeg({ mozjpeg: true }).toBuffer(),
+      await photo().toColourspace('cmyk').jpeg({ progressive: true }).toBuffer(), await photo().png().toBuffer(), Buffer.alloc(0)]) {
+      expect(hasTooManyScans(buf)).toBe(false)
+    }
+    // What stands behind the end of the picture is not read by the decoder either.
+    expect(hasTooManyScans(Buffer.concat([progressive, repeated(progressive, 200)]))).toBe(false)
+  })
+
+  it('refuses one with hundreds, before sharp sees it', async () => {
+    const baseline = await photo().jpeg().toBuffer() // one scan
+    expect(hasTooManyScans(repeated(baseline, 99))).toBe(false)
+    expect(hasTooManyScans(repeated(baseline, 100))).toBe(true)
+    // sharp itself takes this one, so only the check refuses it.
+    const many = repeated(baseline, 300)
+    expect((await sharpLib(many).png().toBuffer({ resolveWithObject: true })).info.width).toBe(48)
+    // A reserved marker between two scans has no length to jump by.
+    const reserved = Buffer.concat([baseline.subarray(0, -2), Buffer.from([0xff, 0x02, 0xfe, 0xfe]), many.subarray(baseline.length)])
+    expect(hasTooManyScans(reserved)).toBe(true)
+    expect(await prepareListingImage(many)).toBeNull()
+    expect(await storeEvidenceImage(many, 'r1')).toBeNull()
+    expect(await prepareListingImage(await photo().jpeg({ progressive: true }).toBuffer())).not.toBeNull()
   })
 })
