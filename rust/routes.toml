@@ -352,7 +352,7 @@ probe_has = '"listings":\[\{"id":'
 [[group]]
 name = "search-suggest"
 owner = "group-1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/search/suggest"]
 probe = "/api/search/suggest?q=iphone"
