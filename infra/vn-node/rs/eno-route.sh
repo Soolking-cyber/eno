@@ -292,7 +292,7 @@ find_notes(){
 owe(){   # $@ = maps
   local map
   for map in "$@"; do
-    if knows_its_routes "$map"; then routes_of "$map" | sed -E -e 's/ .*//' -e 's/\{.*//' -e 's|/$||' -e 's/^/eno.vn/'; else echo tags; fi \
+    if knows_its_routes "$map"; then routes_of "$map" | sed -E -e 's/ .*//' -e 's|[^/]*\{.*||' -e 's|/$||' -e 's/^/eno.vn/'; else echo tags; fi \
       >> "$OWED" || return 1
   done
 }

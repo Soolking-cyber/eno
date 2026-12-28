@@ -17,7 +17,6 @@ const LISTINGS = 'rust/crates/eno-listings/src/routes'
 /** What decides which listings a public read shows, what their cards say, and in which language. */
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
-const SITEMAPS = ['edition', 'edition-scope', 'eno-run-sellers', 'import-sellers', 'lang-pinned', 'sitemap'].map((name) => `src/lib/${name}.ts`)
 const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
@@ -87,10 +86,8 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/search/suggest': { route: 'api/search/suggest', rust: `${LISTINGS}/search_suggest.rs`, only: ['src/app/api/search/suggest/aisle-db.ts', 'src/app/api/search/suggest/suggest-entities.ts', 'src/app/api/listings/feed-query.ts', 'src/app/api/listings/keyword-rank.ts',
     ...['app-review-gates', 'brand-normalize', 'client-ip', 'district-query', 'district-slug', 'edition', 'edition-scope', 'eno-run-sellers', 'feed-diversity', 'fold', 'live-brands', 'price-unit', 'retired-categories', 'search-match', 'search-synonyms', 'spell-correct', 'text-relevance'].map((name) => `src/lib/${name}.ts`)] },
   '/api/auth/providers': { route: 'api/auth/providers', rust: `${CRATES}/eno-auth/src/routes/providers.rs`, only: ['src/lib/auth/facebook.ts', 'src/lib/facebook-signin.ts'] },
-  // The site's sitemaps are built from most of its pages: `only` names what decides which addresses are in them.
-  '/sitemaps/pages.xml': { route: 'sitemaps/pages.xml', rust: `${CRATES}/eno-pages/src/sitemaps_pages_xml_build.rs`, only: ['src/app/sitemaps/pages.xml/build.ts', 'src/lib/schools/constants.ts', 'src/lib/schools/queries.ts', ...SITEMAPS] },
-  '/sitemaps/vi.xml': { route: 'sitemaps/vi.xml', rust: `${CRATES}/eno-pages/src/sitemaps_vi_xml_build.rs`, only: ['src/app/sitemaps/pages.xml/build.ts', 'src/app/sitemaps/vi.xml/build.ts', ...SITEMAPS] },
-  '/sitemaps/{file}': { route: 'sitemaps/[file]', rust: `${CRATES}/eno-pages/src/sitemaps_file_build.rs`, only: ['src/app/sitemaps/pages.xml/build.ts', 'src/app/sitemaps/[file]/build.ts', 'src/app/sitemaps/[file]/folder.ts', 'src/lib/listing-langs.ts', 'src/lib/listing-langs-server.ts', 'src/lib/detect-lang.ts', 'src/lib/i18n/langs.ts', 'src/lib/translate.ts', ...SITEMAPS] },
+  '/sitemaps/listings-{k}.xml': { route: 'sitemaps/[file]', rust: `${CRATES}/eno-pages/src/sitemaps_file_build.rs`, only: ['src/app/sitemaps/[file]/build.ts',
+    ...['detect-lang', 'duplicate-import', 'edition', 'edition-scope', 'i18n/langs', 'lang-pinned', 'listing-langs', 'listing-langs-server', 'sitemap', 'teachers/search-floor', 'teachers/search-index', 'thin-import', 'translate'].map((name) => `src/lib/${name}.ts`)] },
   '/api/listings/map': { route: 'api/listings/map', rust: `${CRATES}/eno-schools/src/routes/listings_map.rs`, only: [...CARDS, 'src/app/api/listings/feed-query.ts',
     ...['app-review-gates', 'district-canonical', 'district-query', 'geo', 'geo-radius', 'listing-map-glyph', 'map-area', 'map-points', 'schools/job-logos', 'schools/job-match', 'schools/logic', 'search-match', 'search-synonyms', 'ward-areas'].map((name) => `src/lib/${name}.ts`)] },
   '/api/brands/{slug}/models': { route: 'api/brands/[slug]/models', rust: `${LISTINGS}/brands_slug_models.rs`, only: ['src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/eno-run-sellers.ts'] },

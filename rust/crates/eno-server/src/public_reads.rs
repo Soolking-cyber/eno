@@ -15,6 +15,7 @@ use eno_core::{
 use eno_db::Db;
 use eno_fetch::Fetch;
 use eno_listings::{feed_query::Feeds, routes::brands_slug_models, site_facts::SiteFactsCache};
+use eno_pages::routes::sitemaps_file;
 use eno_schools::routes::listings_map;
 
 /// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
@@ -99,7 +100,8 @@ impl Settings {
         };
         let mut all = routes(facts).merge(status_reads());
         if desks {
-            all = all.merge(listing_reads()).merge(sitemaps());
+            all = all.merge(listing_reads());
+            all = all.merge(sitemaps_file::listing_files());
             all = all.merge(brands_slug_models::routes(scope.clone()));
             all = all.merge(listings_map::routes(Feeds::new(&cx, scope)));
         }
@@ -160,16 +162,6 @@ fn listing_reads() -> Router<Cx> {
         .merge(home_cards::routes())
         .merge(recommendations::routes())
         .merge(search_suggest::routes())
-}
-
-/// All but `/sitemap.xml`. A file is made at its first question and then once a day behind the answers.
-fn sitemaps() -> Router<Cx> {
-    use eno_pages::routes::{sitemaps_file, sitemaps_pages_xml, sitemaps_vi_xml};
-
-    Router::new()
-        .merge(sitemaps_file::routes())
-        .merge(sitemaps_pages_xml::routes())
-        .merge(sitemaps_vi_xml::routes())
 }
 
 /// The guard gives each public spelling its route here. `openai-apps-challenge` is in [`crate::documents`]; `agent-card`, `ai-catalog` and
