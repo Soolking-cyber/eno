@@ -100,7 +100,7 @@ async function folderRelated(cards: readonly RelatedLink[], self: { canonical: s
  * Whether a page's description may open with the guide's live sentence (libraryGuideMetadata): the guide's own-language page, under no
  * hand-set description. Its shelves count the lane's pick only then, so the page and its metadata share one read and a folder copy reads none.
  */
-const takesLiveLine = (slug: string, folder: FolderLang | null) => !folder && !GUIDE_SEARCH[slug]
+const takesLiveLine = (slug: string, folder: FolderLang | null) => !folder && !GUIDE_SEARCH[slug]?.description
 
 function load(slug: string, lang: Lang, now: Date) {
   if (IS_SERVICES) return null
