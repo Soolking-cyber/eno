@@ -54,6 +54,7 @@ jobs:
     outputs:
       rust: ${{ steps.diff.outputs.rust }}
       database: ${{ steps.diff.outputs.database }}
+      photo: ${{ steps.diff.outputs.photo }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,12 +64,15 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         # In doubt (a new branch, a base that cannot be fetched) everything runs.
         run: |
-          rust=true database=true
+          rust=true database=true photo=true
           if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
             grep -qE '^(rust/|infra/vn-node/(rs|nginx)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
             $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
+            # Another sharp is another libvips: the photo process has to be read against it again. And the image takes both packages by version.
+            lock=$(git diff "$BASE" HEAD -- bun.lock)
+            $rust || grep -qE '^[+-].*(sharp|simple-icons)' <<<"$lock" || photo=false
           fi
-          printf 'rust=%s\ndatabase=%s\n' "$rust" "$database" | tee -a "$GITHUB_OUTPUT"
+          printf 'rust=%s\ndatabase=%s\nphoto=%s\n' "$rust" "$database" "$photo" | tee -a "$GITHUB_OUTPUT"
 
   contract:
     runs-on: ubuntu-latest
@@ -142,6 +146,7 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/deny.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/$name/cargo-deny" --locked check
+          "$RUNNER_TEMP/$name/cargo-deny" --manifest-path photo-helper/Cargo.toml --locked check
 
   test:
     needs: changes
@@ -166,6 +171,82 @@ jobs:
             rust/target
           key: rust-test-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock') }}
       - run: cargo test --workspace --locked --no-fail-fast
+
+  # The photo process (rust/photo-helper) against sharp as the site has it: every step on every picture must give the same bytes.
+  photo:
+    needs: changes
+    if: needs.changes.outputs.photo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+      # `bun install` runs `prisma generate`, which reads them and connects to nothing.
+      DATABASE_URL: "postgresql://x@127.0.0.1:1/x"
+      DIRECT_URL: "postgresql://x@127.0.0.1:1/x"
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust/photo-helper
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The cache ci.yml fills.
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        working-directory: .
+        run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
+      - name: The image has the libvips of sharp and the logos of the site
+        run: |
+          package=../../node_modules/@img/sharp-libvips-linux-x64
+          version=$(jq -r .version "$package/package.json")
+          grep -qF "/sharp-libvips-linux-x64-$version.tgz" ../Dockerfile || { echo "rust/Dockerfile takes another version than $version" >&2; exit 1; }
+          icons=$(realpath ../../node_modules/simple-icons)
+          version=$(jq -r .version "$icons/package.json")
+          grep -qF "/simple-icons-$version.tgz" ../Dockerfile || { echo "rust/Dockerfile takes another version than $version" >&2; exit 1; }
+          echo "ENO_SIMPLE_ICONS=$icons" >> "$GITHUB_ENV"
+          echo "ENO_LIBVIPS=$(realpath "$package"/lib/libvips-cpp.so.*)" >> "$GITHUB_ENV"
+      - run: rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            rust/target
+            rust/photo-helper/target
+          key: rust-photo-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock', 'rust/photo-helper/Cargo.lock') }}
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: cp "$ENO_LIBVIPS" target/release/
+      - run: bun compare/record.mjs "$RUNNER_TEMP/photos"
+      # `photo` is in the name of each test of eno-trust that needs the process.
+      - working-directory: rust
+        env:
+          ENO_PHOTO_HELPER: ${{ github.workspace }}/rust/photo-helper/target/release/eno-photo
+          ENO_PHOTO_CASES: ${{ runner.temp }}/photos
+        run: |
+          cargo test --locked -p eno-photos -- --nocapture | tee "$RUNNER_TEMP/compared"
+          # Without its two variables that test passes and compares nothing.
+          grep -q '[1-9][0-9]* steps with the same bytes' "$RUNNER_TEMP/compared"
+          cargo test --locked -p eno-trust --lib -- photo
+      # The jobs without node_modules build with no logo; these tests need them. With the
+      # package named, a build that lacks one drawing stops.
+      - working-directory: rust
+        run: |
+          cargo test --locked -p eno-base --lib -- brand_icons
+          cargo test --locked -p eno-listings --lib -- draws_as_typescript
+          cargo test --locked -p eno-admin --lib -- a_suggestion_is_the_one_of_typescript
 
   # eno-db against a real Postgres, built from this repository alone: the structure, the login's rights, the behaviour the
   # two apps must share. No speed is measured here.
@@ -271,7 +352,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, test, contract, database, deploy-script, image]
+    needs: [check, test, contract, database, deploy-script, image, photo]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -36,3 +36,6 @@ time = "0.3"
 tokio = { version = "1.55.0", features = ["rt", "time", "macros"] }
 tracing = "0.1.45"
 uuid = { version = "1", features = ["serde"] }
+
+[dev-dependencies]
+eno-photos = { path = "../eno-photos" }

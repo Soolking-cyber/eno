@@ -66,7 +66,7 @@ const fn max_body(files: usize) -> usize {
     files * IMG_MAX_BYTES + MIB
 }
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`.
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     let door = Arc::new(Door::default());
     let pixels = Arc::new(pixels);
@@ -261,7 +261,7 @@ impl Batch {
         for (i, file) in self.form.files.iter().enumerate() {
             let photo = match file.photo() {
                 Ok(photo) => prepare_listing_image(pixels, photo, true)
-                    .await
+                    .await?
                     .ok_or("decode"),
                 Err(reason) => Err(reason),
             };

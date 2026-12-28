@@ -106,6 +106,8 @@ fn is_lower_uuid(v: &str) -> bool {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
+    use eno_photos::PhotoError;
+
     use super::*;
     use crate::kyc_image::tests::Scripted;
     use crate::visa_image_normalization::{Jpeg, Probe};
@@ -232,8 +234,8 @@ content-length: {length}
     #[tokio::test]
     async fn a_refused_picture_is_never_sent() {
         let pixels = Scripted {
-            probe: Err("no picture".to_owned()),
-            first: Err("not asked".to_owned()),
+            probe: Err(PhotoError::refused("no picture")),
+            first: Err(PhotoError::refused("not asked")),
         };
         let storage = Storage::new("https://files.example", None, "a-login").unwrap();
         let got =

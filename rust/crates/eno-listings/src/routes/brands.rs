@@ -31,9 +31,6 @@ use sqlx::{Postgres, QueryBuilder};
 const CACHE: &str = "public, max-age=60, s-maxage=300, stale-while-revalidate=900";
 
 /// `scope` is the process's one [`EditionScope`]; [`Cx`] has no place for it.
-///
-/// ⛔ Mount it only once `eno_base::brand_icons::icon_path_for_slug` has its body: without the drawings it panics for every brand with
-/// an `iconSlug` and no logo of its own.
 pub fn routes(scope: EditionScope) -> Router<Cx> {
     Router::new()
         .route("/api/brands", only_get(get))

@@ -4,7 +4,7 @@
 //! to the import scripts, which stay TypeScript. The whole frame is kept: no crop, never enlarged. The photo is stored without a mark,
 //! under `affiliate/m/`, and its name carries what the app needs to draw one over it: two inks, the size and the hash.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`Pixels`].
 
 use std::future::Future;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -13,6 +13,7 @@ use eno_base::image_hash::d_hash_of_grey;
 use eno_base::image_mark_url::{MarkInk, overlay_image_path};
 use eno_db::cuid;
 use eno_fetch::storage::{Storage, Upload};
+use eno_photos::{PhotoError, Photos};
 use eno_trust::visa_image_normalization::Probe;
 pub use eno_trust::watermark_mark::Region;
 use eno_trust::watermark_mark::{card_region, ink_for_grey, placement};
@@ -26,7 +27,7 @@ const CACHE_SECONDS: u32 = 31_536_000;
 /// The photo process. Each step gives what sharp gives for the call named beside it; an error is the text of the library.
 pub trait Pixels: Sync {
     /// `metadata()`
-    fn probe(&self, photo: &[u8]) -> impl Future<Output = Result<Probe, String>> + Send;
+    fn probe(&self, photo: &[u8]) -> impl Future<Output = Result<Probe, PhotoError>> + Send;
 
     /// `rotate().resize({ width, height, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).png()`. Damage in the
     /// photo is an error (`failOn: 'warning'`). ⚠️ The result can be smaller than asked for (1599 for 1600).
@@ -35,21 +36,56 @@ pub trait Pixels: Sync {
         photo: &[u8],
         width: u32,
         height: u32,
-    ) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
 
     /// `extract(region).greyscale().raw()`, one byte a pixel. A region that leaves the picture is an error.
     fn grey(
         &self,
         png: &[u8],
         region: Region,
-    ) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
 
     /// `greyscale().resize(9, 8, { fit: 'fill' }).raw()`, one byte a pixel, row after row.
-    fn grey_9_by_8(&self, png: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    fn grey_9_by_8(&self, png: &[u8]) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
 
     /// `webp({ quality })`
-    fn webp(&self, png: &[u8], quality: u8)
-    -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    fn webp(
+        &self,
+        png: &[u8],
+        quality: u8,
+    ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn probe(&self, photo: &[u8]) -> Result<Probe, PhotoError> {
+        let probe = self.probe(photo).await?;
+        Ok(Probe {
+            format: Some(probe.format),
+            width: Some(probe.width),
+            height: Some(probe.height),
+            pages: probe.pages,
+            orientation: probe.orientation,
+        })
+    }
+
+    async fn on_white(&self, photo: &[u8], width: u32, height: u32) -> Result<Vec<u8>, PhotoError> {
+        Ok(self.on_white(photo, width, height).await?.bytes)
+    }
+
+    async fn grey(&self, png: &[u8], region: Region) -> Result<Vec<u8>, PhotoError> {
+        let (at, size) = region
+            .whole()
+            .ok_or_else(|| PhotoError::Refused("Expected integers for a region".to_owned()))?;
+        self.grey(png, at, size).await
+    }
+
+    async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        self.grey_9_by_8(png).await
+    }
+
+    async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, PhotoError> {
+        self.webp(png, quality).await
+    }
 }
 
 pub struct ImageHost<P> {
@@ -64,7 +100,8 @@ pub struct ImageHost<P> {
 }
 
 impl<P: Pixels> ImageHost<P> {
-    /// Stores the photo and returns its address. Every failure is `None`: the listing has one photo fewer.
+    /// Stores the photo and returns its address. Every failure is `None`: the listing has one photo fewer. ⛔ Also when the photo
+    /// process is gone halfway: the ink and the hash stay in the name for good.
     pub async fn from_buffer(&self, photo: &[u8], slug: &str) -> Option<String> {
         let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?;
         let stamp = integer_to_radix(u64::try_from(now.as_millis()).ok()?, 36);
@@ -81,9 +118,9 @@ impl<P: Pixels> ImageHost<P> {
         // Everything below goes by the size asked for, also where the picture came out a pixel smaller.
         let (w, h) = (f64::from(width), f64::from(height));
         // A card shows the centred square of the photo, the gallery all of it, so the mark lands on different pixels.
-        let cover = self.ink(&png, card_region(w, h)).await;
-        let contain = self.ink(&png, placement(w, h).region).await;
-        let hash = self.pixels.grey_9_by_8(&png).await.ok();
+        let cover = self.ink(&png, card_region(w, h)).await?;
+        let contain = self.ink(&png, placement(w, h).region).await?;
+        let hash = PhotoError::or_refused(self.pixels.grey_9_by_8(&png).await).ok()?;
         let hash = hash.and_then(|grey| d_hash_of_grey(&grey));
         let webp = self.pixels.webp(&png, self.quality).await.ok()?;
         let path = overlay_image_path(slug, cover, contain, w, h, hash.as_deref(), stamp, rand);
@@ -101,15 +138,11 @@ impl<P: Pixels> ImageHost<P> {
     }
 
     /// Dark when it cannot be measured: most of these photos are shot on white, where a light mark is not seen.
-    async fn ink(&self, png: &[u8], region: Region) -> MarkInk {
-        let Ok(grey) = self.pixels.grey(png, region).await else {
-            return MarkInk::Dark;
-        };
-        if ink_for_grey(&grey) == "dark" {
-            MarkInk::Dark
-        } else {
-            MarkInk::Light
-        }
+    /// `None` when nobody tried to measure it: the ink stays in the name for good.
+    async fn ink(&self, png: &[u8], region: Region) -> Option<MarkInk> {
+        let grey = PhotoError::or_refused(self.pixels.grey(png, region).await).ok()?;
+        let light = grey.is_some_and(|grey| ink_for_grey(&grey) != "dark");
+        Some(if light { MarkInk::Light } else { MarkInk::Dark })
     }
 }
 
@@ -202,19 +235,24 @@ mod tests {
     }
 
     impl Replay<'_> {
-        fn step(&self, name: &str) -> Result<&Steps, String> {
-            let steps = self.row.steps.as_ref().ok_or("sharp refused this photo")?;
+        fn step(&self, name: &str) -> Result<&Steps, PhotoError> {
+            let steps = self.row.steps.as_ref();
+            let steps = steps.ok_or_else(|| PhotoError::refused("sharp refused this photo"))?;
+            if self.broken.strip_prefix("gone:") == Some(name) {
+                return Err(PhotoError::Unavailable("no free place".to_owned()));
+            }
             if self.broken == name {
-                return Err("broken".to_owned());
+                return Err(PhotoError::refused("broken"));
             }
             Ok(steps)
         }
     }
 
     impl Pixels for Replay<'_> {
-        async fn probe(&self, photo: &[u8]) -> Result<Probe, String> {
+        async fn probe(&self, photo: &[u8]) -> Result<Probe, PhotoError> {
             assert_eq!(photo, b"photo");
-            let header = self.row.probe.as_ref().ok_or("no picture")?;
+            let header = self.row.probe.as_ref();
+            let header = header.ok_or_else(|| PhotoError::refused("no picture"))?;
             Ok(Probe {
                 width: Some(header.width),
                 height: Some(header.height),
@@ -223,12 +261,12 @@ mod tests {
             })
         }
 
-        async fn on_white(&self, _: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
+        async fn on_white(&self, _: &[u8], width: u32, height: u32) -> Result<Vec<u8>, PhotoError> {
             assert_eq!((width, height), self.step("on_white")?.size);
             Ok(b"png".to_vec())
         }
 
-        async fn grey(&self, png: &[u8], asked: Region) -> Result<Vec<u8>, String> {
+        async fn grey(&self, png: &[u8], asked: Region) -> Result<Vec<u8>, PhotoError> {
             assert_eq!(png, b"png");
             let steps = self.step("grey")?;
             let ink = if region(steps.cover.clone()) == Some(asked) {
@@ -237,11 +275,12 @@ mod tests {
                 assert_eq!(region(steps.contain["region"].clone()), Some(asked));
                 &steps.contain_ink
             };
-            let ink = ink.as_deref().ok_or("extract_area: bad extract area")?;
+            let ink = ink.as_deref();
+            let ink = ink.ok_or_else(|| PhotoError::refused("extract_area: bad extract area"))?;
             Ok(vec![if ink == "dark" { 255 } else { 0 }])
         }
 
-        async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, String> {
+        async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, PhotoError> {
             assert_eq!(png, b"png");
             let px = self.step("grey_9_by_8")?.px.as_bytes().chunks(2);
             Ok(px
@@ -249,7 +288,7 @@ mod tests {
                 .collect())
         }
 
-        async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, String> {
+        async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, PhotoError> {
             assert_eq!((png, quality), (&b"png"[..], 82));
             self.step("webp")?;
             Ok(b"the webp".to_vec())
@@ -337,6 +376,11 @@ mod tests {
             ("grey_9_by_8", Some("-1-r-ill-900x600.webp")),
             ("on_white", None),
             ("webp", None),
+            // Without the photo process the photo is not there tonight, and never there without its hash.
+            ("gone:on_white", None),
+            ("gone:grey_9_by_8", None),
+            ("gone:grey", None),
+            ("gone:webp", None),
         ] {
             let (storage, asked) = bucket(name.map(|_| STORED));
             let host = host(row, broken, storage);

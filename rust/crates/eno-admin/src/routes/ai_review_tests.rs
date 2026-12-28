@@ -319,9 +319,12 @@ fn photo_server() -> (String, Files) {
 struct Script;
 
 impl Pixels for Script {
-    async fn shrink(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+    async fn shrink(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
         if photo.starts_with(b"bad") {
-            return Err("unsupported image".to_owned());
+            return Err(PhotoError::Refused("unsupported image".to_owned()));
+        }
+        if photo.starts_with(b"gone") {
+            return Err(PhotoError::Unavailable("no free place".to_owned()));
         }
         if photo.starts_with(b"void") {
             return Ok(Vec::new());
@@ -329,6 +332,20 @@ impl Pixels for Script {
         let start = String::from_utf8_lossy(&photo[..photo.len().min(12)]).into_owned();
         Ok(format!("small:{}:{start}", photo.len()).into_bytes())
     }
+}
+
+/// The admin's review goes on without it and counts only the photos the model saw.
+#[tokio::test]
+async fn a_photo_without_the_photo_process_is_left_out() {
+    let (base, files) = photo_server();
+    for name in ["gone", "good"] {
+        let file = json!({ "body": name });
+        files.lock().unwrap().insert(name.to_owned(), file);
+    }
+    let cx = cx_on("postgresql://nobody@127.0.0.1:1/none", &base, &[]);
+    let web = |name: &str| Picture::Web(format!("{base}/{name}"));
+    let seen = pictures(&cx, &Script, &[web("gone"), web("good")]).await;
+    assert_eq!(seen, [js_compat::base64::encode(b"small:4:good")]);
 }
 
 fn cx_on(database: &str, photos: &str, settings: &[(&str, &str)]) -> Cx {

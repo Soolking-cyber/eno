@@ -1,0 +1,18 @@
+[package]
+name = "eno-photos"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+eno-photo-job = { path = "../eno-photo-job" }
+tokio = { version = "1.55.0", features = ["io-util", "macros", "process", "sync", "time"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "test-util"] }

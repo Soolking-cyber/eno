@@ -5,7 +5,7 @@
 //! ⛔ Nothing is drawn into a photo (owner, 2026-11-10). What a drawn mark would need is measured and stands in the name:
 //! `<ms>-<random>-i<cover><contain>-<W>x<H>[-h<16 hex>].webp`. The name of an avatar or a logo has no such part, so no mark ever covers one.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`Pixels`].
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::future::Future;
@@ -19,6 +19,7 @@ use eno_core::supabase_admin::{
 };
 use eno_db::{BoxFuture, DbTime, cuid};
 use eno_fetch::storage::{Storage, Upload};
+use eno_photos::{PhotoError, Photos};
 use sha2::{Digest, Sha256};
 
 #[cfg(test)]
@@ -94,7 +95,7 @@ pub trait Pixels: Grey {
         &self,
         photo: &[u8],
         edge: u32,
-    ) -> impl Future<Output = Result<Normalized, String>> + Send;
+    ) -> impl Future<Output = Result<Normalized, PhotoError>> + Send;
 
     /// `extract(region).greyscale().raw()`. One byte a pixel, or several equal ones: the ink is the same. A region that leaves the picture is
     /// an error.
@@ -102,11 +103,14 @@ pub trait Pixels: Grey {
         &self,
         png: &[u8],
         region: Region,
-    ) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
 
     /// `webp({ quality })`
-    fn webp(&self, png: &[u8], quality: u8)
-    -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    fn webp(
+        &self,
+        png: &[u8],
+        quality: u8,
+    ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
 
     /// `rotate().resize(..as on_white..).webp({ quality })` in one go: what is transparent stays so.
     fn small_webp(
@@ -114,7 +118,45 @@ pub trait Pixels: Grey {
         photo: &[u8],
         edge: u32,
         quality: u8,
-    ) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn on_white(&self, photo: &[u8], edge: u32) -> Result<Normalized, PhotoError> {
+        let made = self.on_white(photo, edge, edge).await?;
+        Ok(Normalized {
+            png: made.bytes,
+            width: made.width,
+            height: made.height,
+        })
+    }
+
+    async fn grey(&self, png: &[u8], region: Region) -> Result<Vec<u8>, PhotoError> {
+        let (at, size) = region.whole().ok_or_else(not_whole)?;
+        self.grey(png, at, size).await
+    }
+
+    async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, PhotoError> {
+        self.webp(png, quality).await
+    }
+
+    async fn small_webp(
+        &self,
+        photo: &[u8],
+        edge: u32,
+        quality: u8,
+    ) -> Result<Vec<u8>, PhotoError> {
+        self.small_webp(photo, edge, quality).await
+    }
+}
+
+fn not_whole() -> PhotoError {
+    PhotoError::Refused("Expected integers for a region".to_owned())
+}
+
+/// The error of a caller that only knows [`Error`].
+fn fault(error: PhotoError) -> Error {
+    Error::Other(error.to_string())
 }
 
 /// A photo ready to be stored.
@@ -128,44 +170,48 @@ pub struct PreparedListingImage {
 }
 
 /// `None` for bytes that are no photo. `watermark: false` for an avatar or a logo.
+///
+/// # Errors
+/// The photo process is out of reach: nothing is known about the photo.
 pub async fn prepare_listing_image(
     pixels: &impl Pixels,
     photo: &[u8],
     watermark: bool,
-) -> Option<PreparedListingImage> {
-    let Normalized { png, width, height } = pixels.on_white(photo, MAX_EDGE).await.ok()?;
-    let hash = d_hash(pixels, &png).await;
+) -> Result<Option<PreparedListingImage>, Error> {
+    let made = PhotoError::or_refused(pixels.on_white(photo, MAX_EDGE).await).map_err(fault)?;
+    let Some(Normalized { png, width, height }) = made else {
+        return Ok(None);
+    };
+    let hash = d_hash(pixels, &png).await.map_err(fault)?;
     let mut name_facts = String::new();
     if watermark {
         let (w, h) = (f64::from(width), f64::from(height));
         // A card shows the centred square of the photo, the gallery all of it, so a mark would lie on different pixels.
-        let cover = ink(pixels, &png, card_region(w, h)).await;
-        let contain = ink(pixels, &png, placement(w, h).region).await;
+        let cover = ink(pixels, &png, card_region(w, h)).await?;
+        let contain = ink(pixels, &png, placement(w, h).region).await?;
         name_facts = format!("-i{cover}{contain}-{width}x{height}");
     }
     if let Some(hash) = hash {
         name_facts.push_str("-h");
         name_facts.push_str(&hash);
     }
-    let out = pixels.webp(&png, WEBP_QUALITY).await.ok()?;
-    Some(PreparedListingImage {
+    let out = PhotoError::or_refused(pixels.webp(&png, WEBP_QUALITY).await).map_err(fault)?;
+    Ok(out.map(|out| PreparedListingImage {
         sha256: Sha256::digest(&out)
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect(),
         out: out.into(),
         name_facts,
-    })
+    }))
 }
 
-/// `d` or `l`. Light when it cannot be measured: that must never cost anybody their upload.
-async fn ink(pixels: &impl Pixels, png: &[u8], region: Region) -> char {
-    let grey = pixels.grey(png, region).await;
-    if grey.is_ok_and(|grey| ink_for_grey(&grey) == "dark") {
-        'd'
-    } else {
-        'l'
-    }
+/// `d` or `l`. Light when it cannot be measured: that must never cost anybody their upload. ⛔ Not when nobody tried to measure it: the letter
+/// stays in the name for good.
+async fn ink(pixels: &impl Pixels, png: &[u8], region: Region) -> Result<char, Error> {
+    let grey = PhotoError::or_refused(pixels.grey(png, region).await).map_err(fault)?;
+    let dark = grey.is_some_and(|grey| ink_for_grey(&grey) == "dark");
+    Ok(if dark { 'd' } else { 'l' })
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -241,7 +287,7 @@ pub async fn put_listing_image(
 /// stands for.
 ///
 /// # Errors
-/// As [`put_listing_image`].
+/// As [`put_listing_image`] and [`prepare_listing_image`].
 pub async fn store_listing_image(
     ctx: &Cx,
     pixels: &impl Pixels,
@@ -249,7 +295,7 @@ pub async fn store_listing_image(
     watermark: bool,
     options: PutOptions<'_>,
 ) -> Result<Option<String>, Error> {
-    let Some(img) = prepare_listing_image(pixels, photo, watermark).await else {
+    let Some(img) = prepare_listing_image(pixels, photo, watermark).await? else {
         return Ok(None);
     };
     let Some(stored) = put_listing_image(ctx.storage.as_ref(), &img, options).await? else {
@@ -262,7 +308,7 @@ pub async fn store_listing_image(
 /// Stores a photo of a dispute, unmarked, and returns its path in the private bucket: whoever may see it gets a link that ends soon.
 ///
 /// # Errors
-/// As [`put_listing_image`].
+/// As [`put_listing_image`], and when the photo process is out of reach.
 pub async fn store_evidence_image(
     storage: Option<&Storage>,
     pixels: &impl Pixels,
@@ -270,7 +316,7 @@ pub async fn store_evidence_image(
     report_id: &str,
 ) -> Result<Option<String>, Error> {
     let small = pixels.small_webp(photo, EVIDENCE_MAX_EDGE, EVIDENCE_WEBP_QUALITY);
-    let Ok(out) = small.await else {
+    let Some(out) = PhotoError::or_refused(small.await).map_err(fault)? else {
         return Ok(None);
     };
     let path = format!("disputes/{report_id}/{}.webp", fresh_name());

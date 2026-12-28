@@ -10,31 +10,23 @@ use futures_util::FutureExt;
 use serde_json::Value;
 
 use super::*;
+use eno_base::brand_icons::has_drawings;
+
 use crate::routes::brands::tests::{ONE_AT_A_TIME, empty_database};
 
 const FIXTURE: &str = include_str!("../../tests/fixtures/area-brands-1-logo.jsonl");
 
-/// Every logo of a brand's own, and what no logo is made of.
 #[test]
-fn draws_own_logos_as_typescript() {
-    draws(|case| case["icon"].is_null(), 100);
-}
-
-#[test]
-#[ignore = "waits for the drawings of eno_base::brand_icons::icon_path_for_slug"]
 fn draws_as_typescript() {
-    draws(|_| true, 200);
-}
-
-fn draws(wanted: impl Fn(&Value) -> bool, at_least: usize) {
     let mut cases = 0;
     let mut wrong = Vec::new();
     for line in FIXTURE.lines() {
         let case: Value = serde_json::from_str(line).unwrap();
-        if !wanted(&case) {
+        let q = case["q"].as_str().unwrap();
+        // Drawn from the package simple-icons, which this build may lack.
+        if case["logo"].is_null() && !case["out"].is_null() && !has_drawings() {
             continue;
         }
-        let q = case["q"].as_str().unwrap();
         let got = drawing(case["icon"].as_str(), case["logo"].as_str(), Some(q));
         let got = serde_json::to_value(got).unwrap();
         if got != case["out"] {
@@ -48,7 +40,7 @@ fn draws(wanted: impl Fn(&Value) -> bool, at_least: usize) {
         wrong.len(),
         wrong.join("\n")
     );
-    assert!(cases > at_least, "{cases}");
+    assert!(cases > if has_drawings() { 200 } else { 100 }, "{cases}");
 }
 
 /// Keeps what it was asked to draw. A side of 7 fails, as sharp can.
@@ -56,10 +48,17 @@ fn draws(wanted: impl Fn(&Value) -> bool, at_least: usize) {
 struct Drawn(Mutex<Vec<(String, u32)>>);
 
 impl LogoRenderer for Drawn {
-    fn png(&self, svg: String, side: u32) -> BoxFuture<'_, Option<Vec<u8>>> {
+    fn png(&self, svg: String, side: u32) -> BoxFuture<'_, Result<Vec<u8>, PhotoError>> {
         let mut asked = self.0.lock().unwrap_or_else(PoisonError::into_inner);
         asked.push((svg, side));
-        async move { (side != 7).then(|| b"png".to_vec()) }.boxed()
+        async move {
+            match side {
+                7 => Err(PhotoError::refused("no such side")),
+                9 => Err(PhotoError::Unavailable("no free place".to_owned())),
+                _ => Ok(b"png".to_vec()),
+            }
+        }
+        .boxed()
     }
 }
 
@@ -79,6 +78,8 @@ async fn the_route_reads_any_status_and_answers_bare() {
     for (slug, query, status, cache) in [
         ("shy", "w=40&c=ff0000", 200, Some(CACHE)),
         ("shy", "w=7", 404, None),
+        // Without the photo process: an error that no app keeps, and not "this brand has no logo".
+        ("shy", "w=9", 500, None),
         ("shy", "w=-1", 404, None),
         ("SHY", "", 404, None),
         ("none", "", 404, None),
@@ -98,7 +99,7 @@ async fn the_route_reads_any_status_and_answers_bare() {
     }
     let asked = drawn.0.lock().unwrap_or_else(PoisonError::into_inner);
     let sides: Vec<u32> = asked.iter().map(|(_, side)| *side).collect();
-    assert_eq!(sides, [40, 7]);
+    assert_eq!(sides, [40, 7, 9]);
     assert!(
         asked[0]
             .0

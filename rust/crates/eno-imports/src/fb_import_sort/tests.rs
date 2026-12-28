@@ -470,7 +470,10 @@ async fn gemini_sorts_as_in_the_typescript_when_luna_fails() {
 struct Turned;
 
 impl Pixels for Turned {
-    async fn thumbnail(&self, bytes: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, bytes: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        if bytes == b"404" {
+            return Err(PhotoError::Unavailable("no free place".to_owned()));
+        }
         Ok(bytes.iter().rev().copied().collect())
     }
 }
@@ -515,6 +518,7 @@ async fn everybody() -> (String, Arc<Mutex<Vec<String>>>) {
                 }
                 "/photo" => (200, "abc".to_owned()),
                 "/moved" => (302, String::new()),
+                "/no-place" => (200, "404".to_owned()),
                 "/gone" => (404, "abc".to_owned()),
                 _ => (500, "{}".to_owned()),
             };
@@ -565,6 +569,8 @@ async fn the_brain_of_the_server() {
     assert_eq!(photo("/photo").await, Some(base64::encode(b"cba")));
     assert_eq!(photo("/moved").await, Some(base64::encode(b"cba")));
     assert_eq!(photo("/gone").await, None);
+    // The item is sorted by its words, as with a photo that does not load; a person looks at the draft.
+    assert_eq!(photo("/no-place").await, None);
     assert_eq!(first.photo("http://127.0.0.1:9/elsewhere").await, None);
     seen.lock().unwrap().clear();
 

@@ -3,12 +3,12 @@
 //! A CV as a PDF or a photo of it, told by its bytes, never by its name. ⛔ No ZIP is ever opened here: the browser reads a Word file and
 //! sends its text.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`ImportPixels`]: ⚠️ nothing in the workspace implements it
-//! yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`ImportPixels`].
 
 #![warn(unused, clippy::all, clippy::todo)]
 
 use axum::body::Bytes;
+use eno_photos::{PhotoError, Photos};
 
 use crate::cv_store::looks_like_pdf;
 pub use crate::import_limits::{IMPORT_MAX_BYTES, IMPORT_MAX_PDF_PAGES, IMPORT_MAX_TEXT_CHARS};
@@ -38,6 +38,8 @@ pub enum ImportFileError {
     TooLong,
     Locked,
     Empty,
+    /// The photo process is out of reach: a 503, as when no model answers. Nothing is wrong with the file.
+    Unavailable,
 }
 
 impl ImportFileError {
@@ -49,6 +51,7 @@ impl ImportFileError {
             Self::TooLong => "import_too_long",
             Self::Locked => "import_locked",
             Self::Empty => "import_empty",
+            Self::Unavailable => "import_model_unavailable",
         }
     }
 }
@@ -58,7 +61,13 @@ pub trait ImportPixels: Sync {
     /// `sharp(photo, { limitInputPixels: 25_000_000, failOn: 'error' }).rotate().resize({ width: 2000, height: 2000, fit: 'inside',
     /// withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 85 })`, without any metadata. An error, also for what
     /// is no image, is the text of the library.
-    fn for_import(&self, photo: Bytes) -> impl Future<Output = Result<Bytes, String>> + Send;
+    fn for_import(&self, photo: Bytes) -> impl Future<Output = Result<Bytes, PhotoError>> + Send;
+}
+
+impl ImportPixels for Photos {
+    async fn for_import(&self, photo: Bytes) -> Result<Bytes, PhotoError> {
+        Ok(self.for_import(&photo).await?.into())
+    }
 }
 
 /// # Errors
@@ -83,9 +92,10 @@ pub async fn read_import_file(
         return Err(ImportFileError::Type);
     }
     let image = pixels.for_import(raw).await;
-    image
-        .map(ImportFile::Image)
-        .map_err(|_| ImportFileError::Type)
+    image.map(ImportFile::Image).map_err(|error| match error {
+        PhotoError::Refused(_) => ImportFileError::Type,
+        PhotoError::Unavailable(_) => ImportFileError::Unavailable,
+    })
 }
 
 /// JPEG, PNG or WebP, each with at least one byte after its mark.
@@ -148,11 +158,26 @@ mod tests {
     struct Fake(bool);
 
     impl ImportPixels for Fake {
-        async fn for_import(&self, photo: Bytes) -> Result<Bytes, String> {
+        async fn for_import(&self, photo: Bytes) -> Result<Bytes, PhotoError> {
             self.0
                 .then(|| [b"jpeg of ".as_slice(), &photo].concat().into())
-                .ok_or_else(|| "broken".to_owned())
+                .ok_or_else(|| PhotoError::refused("broken"))
         }
+    }
+
+    struct Gone;
+
+    impl ImportPixels for Gone {
+        async fn for_import(&self, _: Bytes) -> Result<Bytes, PhotoError> {
+            Err(PhotoError::Unavailable("no free place".to_owned()))
+        }
+    }
+
+    #[tokio::test]
+    async fn without_the_photo_process_the_file_is_not_called_wrong() {
+        let photo = Bytes::from_static(b"\xff\xd8\xff\xe0 a photo");
+        let read = read_import_file(photo, &Gone).await;
+        assert_eq!(read, Err(ImportFileError::Unavailable));
     }
 
     #[derive(Deserialize)]

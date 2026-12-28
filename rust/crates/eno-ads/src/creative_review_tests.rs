@@ -14,6 +14,7 @@ use eno_core::cx::Config;
 use eno_db::{DbConfig, RoleCheck};
 use eno_fetch::HangUp;
 use eno_fetch::storage::Storage;
+use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
@@ -459,15 +460,19 @@ fn a_hostile_page_is_read_in_time() {
 struct Script;
 
 impl Grey for Script {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Ok(vec![0; 72])
     }
 }
 
 impl import_photo_check::Pixels for Script {
-    async fn header(&self, _: &[u8]) -> Result<Header, String> {
+    async fn header(&self, _: &[u8]) -> Result<Header, PhotoError> {
         let size = stage(|s| s.step["size"].clone());
-        let size = size.as_array().ok_or("unsupported image")?;
+        if size == "gone" {
+            return Err(PhotoError::Unavailable("no free place".to_owned()));
+        }
+        let size = size.as_array();
+        let size = size.ok_or_else(|| PhotoError::refused("unsupported image"))?;
         let edge = |i: usize| size[i].as_u64().and_then(|n| u32::try_from(n).ok());
         Ok(Header {
             width: edge(0),
@@ -475,45 +480,78 @@ impl import_photo_check::Pixels for Script {
             orientation: None,
         })
     }
-    async fn entropy(&self, _: &[u8]) -> Result<f64, String> {
+    async fn entropy(&self, _: &[u8]) -> Result<f64, PhotoError> {
         Ok(7.0)
     }
-    async fn thumbnail(&self, _: &[u8]) -> Result<Raw, String> {
+    async fn thumbnail(&self, _: &[u8]) -> Result<Raw, PhotoError> {
         Ok(Raw {
             data: vec![9; 64 * 64 * 3],
             channels: 3,
         })
     }
-    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, String> {
+    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, PhotoError> {
         Ok(b"png".to_vec())
     }
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Ok(vec![0; 72])
     }
 }
 
 impl ai_moderation::Pixels for Script {
-    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Ok(photo.to_vec())
     }
 }
 
 impl media::Pixels for Script {
-    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, String> {
+    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, PhotoError> {
         Ok(Normalized {
             png: b"png".to_vec(),
             width: 800,
             height: 800,
         })
     }
-    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, String> {
-        Err("no mark, so nothing to measure".to_owned())
+    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused(
+            "no mark, so nothing to measure".to_owned(),
+        ))
     }
-    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok(b"webp".to_vec())
     }
-    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
-        Err("not evidence".to_owned())
+    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("not evidence".to_owned()))
+    }
+}
+
+/// An ad whose picture could not be measured is not refused for its picture.
+#[tokio::test]
+async fn without_the_photo_process_no_picture_is_refused() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let at = format!("http://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let mut stream = stream.unwrap();
+            head_and_body(&mut stream);
+            send(
+                &mut stream,
+                200,
+                "content-type: image/jpeg\r\n",
+                b"\xff\xd8\xff\xe0 and more than twelve bytes",
+            );
+        }
+    });
+    let fetch = Fetch::inside(HangUp::Fails, &[&at]).unwrap();
+    for (size, refused) in [
+        (json!("gone"), None),
+        (Value::Null, Some(ReviewReasonCode::ImageType)),
+    ] {
+        stage(|s| {
+            s.at.clone_from(&at);
+            s.step = json!({ "size": size });
+        });
+        let got = fetch_ad_image(&fetch, &Script, "https://a.test/x.jpg").await;
+        assert_eq!(got.err(), Some(refused));
     }
 }
 
