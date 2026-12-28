@@ -43,5 +43,6 @@ uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
 futures-util = { version = "0.3", default-features = false }
+tokio = { version = "1.55.0", features = ["test-util"] }
 tower = { version = "0.5.3", features = ["util"] }
 sha2 = { version = "0.11.3", default-features = false }
