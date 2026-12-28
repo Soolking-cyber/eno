@@ -7,8 +7,9 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
+    collections::HashMap,
     path::Path,
-    sync::Arc,
+    sync::{Arc, Mutex, PoisonError},
     time::{Duration, Instant},
 };
 
@@ -41,7 +42,7 @@ const PATH: &str = "/api/upload/video/transcode";
 /// Strict: no request of the app costs more.
 pub(super) const LIMIT: Limit = Limit {
     bucket: "upload-video-transcode",
-    max: 30,
+    max: 60,
     window_sec: 3600,
     strict: true,
 };
@@ -57,7 +58,7 @@ const RETRY_LIVES: Duration = Duration::from_secs(15);
 /// What a claim has beyond the wall of its encode, for the way in and out.
 const MARGIN: Duration = Duration::from_secs(150);
 /// How long the storage may take for a whole clip.
-const LOAD_WAIT: Duration = Duration::from_secs(60);
+const LOAD_WAIT: Duration = Duration::from_secs(120);
 const CACHE_SECONDS: u32 = 31_536_000;
 /// The program, by the name the TypeScript's package reads. It must be executable.
 const FFMPEG: &str = "FFMPEG_BIN";
@@ -65,13 +66,16 @@ const FFMPEG: &str = "FFMPEG_BIN";
 pub fn routes() -> Router<Cx> {
     let door = Arc::new(Door::default());
     let of_get = door.clone();
+    let places = Places::new();
     let post = async move |State(cx): State<Cx>, request: Request| {
-        let own = cx.clone();
+        let (own, places) = (cx.clone(), places.clone());
         let work = async move |me, request| {
-            submit(own, me, request).await.unwrap_or_else(|error| {
-                tracing::error!(%error, "[POST /api/upload/video/transcode]");
-                error_text(StatusCode::INTERNAL_SERVER_ERROR, "transcode_failed")
-            })
+            submit(own, &places, me, request)
+                .await
+                .unwrap_or_else(|error| {
+                    tracing::error!(%error, "[POST /api/upload/video/transcode]");
+                    error_text(StatusCode::INTERNAL_SERVER_ERROR, "transcode_failed")
+                })
         };
         door.person(&cx, Some(&LIMIT), request, work).await
     };
@@ -84,6 +88,81 @@ pub fn routes() -> Router<Cx> {
         of_get.person(&cx, Some(&POLL_LIMIT), request, work).await
     };
     Router::new().route(PATH, exports().get(get).post(post).done())
+}
+
+// ── How many encodes at once ──
+
+/// An encode takes several cores that the pages are served from. `most` run at once, `of_one` of them of one account; nobody waits here,
+/// a full house tells the browser to ask again.
+struct Slots {
+    most: usize,
+    of_one: usize,
+    held: Mutex<HashMap<String, usize>>,
+}
+
+impl Slots {
+    fn new(most: usize, of_one: usize) -> Arc<Self> {
+        let held = Mutex::default();
+        Arc::new(Self { most, of_one, held })
+    }
+
+    fn held(&self) -> std::sync::MutexGuard<'_, HashMap<String, usize>> {
+        self.held.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn take(self: &Arc<Self>, who: &str) -> Option<Slot> {
+        let mut held = self.held();
+        let own = held.get(who).copied().unwrap_or(0);
+        if own >= self.of_one || held.values().sum::<usize>() >= self.most {
+            return None;
+        }
+        held.insert(who.to_owned(), own + 1);
+        Some(Slot {
+            of: self.clone(),
+            who: who.to_owned(),
+        })
+    }
+}
+
+/// Free again when it is dropped, on every way out.
+struct Slot {
+    of: Arc<Slots>,
+    who: String,
+}
+
+impl Drop for Slot {
+    fn drop(&mut self) {
+        let mut held = self.of.held();
+        if let Some(own) = held.get_mut(&self.who) {
+            *own -= 1;
+            if *own == 0 {
+                held.remove(&self.who);
+            }
+        }
+    }
+}
+
+/// Intro videos wait for each other only: one may take longer than a seller's upload keeps asking.
+#[derive(Clone)]
+struct Places {
+    listings: Arc<Slots>,
+    intros: Arc<Slots>,
+}
+
+impl Places {
+    fn new() -> Self {
+        Self {
+            listings: Slots::new(3, 2),
+            intros: Slots::new(2, 1),
+        }
+    }
+
+    fn take(&self, kind: VideoUploadKind, who: &str) -> Option<Slot> {
+        match kind {
+            VideoUploadKind::TeacherIntro => self.intros.take(who),
+            VideoUploadKind::Listing => self.listings.take(who),
+        }
+    }
 }
 
 // ── What the store keeps ──
@@ -227,7 +306,7 @@ pub(super) async fn is_owner(cx: &Cx, path: &str, me: &str) -> bool {
 
 // ── POST ──
 
-async fn submit(cx: Cx, me: String, request: Request) -> Result<Response, Error> {
+async fn submit(cx: Cx, places: &Places, me: String, request: Request) -> Result<Response, Error> {
     let body = body(request).await;
     let path = text(body.get("path"));
     let kind = body.get("kind").and_then(Value::as_str);
@@ -251,9 +330,22 @@ async fn submit(cx: Cx, me: String, request: Request) -> Result<Response, Error>
     if !is_owner(&job.cx, &job.path, &job.me).await {
         return Ok(error_text(StatusCode::FORBIDDEN, "forbidden"));
     }
+    // A job that runs or is done answers without a slot of its own: a second tap is not told that the house is full.
+    let standing = match job.cx.db.kv().get(&job_key(&job.path)).await {
+        Ok(Some(kept)) => read(kept)?,
+        Ok(None) | Err(_) => Value::Null,
+    };
+    if truthy(Some(&standing))
+        && (state(&standing) != Some("failed") || truthy(standing.get("reason")))
+    {
+        return Ok(respond(&standing));
+    }
+    let Some(slot) = places.take(job.kind, &job.me) else {
+        return Ok(try_again());
+    };
     // It goes on if the visitor leaves: a claim without its work would hold the clip for minutes.
     let db = job.cx.db.clone();
-    db.run_to_end(claim(job)).await
+    db.run_to_end(claim(job, slot)).await
 }
 
 async fn in_use(db: &Db, url: &str) -> Result<bool, DbError> {
@@ -270,8 +362,8 @@ fn try_again() -> Response {
 }
 
 /// One job for a clip at a time: a second question joins the one that runs. Its token keeps a job that has lost its claim from writing an
-/// outcome or deleting the clip.
-async fn claim(job: Job) -> Result<Response, Error> {
+/// outcome or deleting the clip. The slot is held until the encode ends.
+async fn claim(job: Job, slot: Slot) -> Result<Response, Error> {
     let now = DbTime::now().millis();
     let token = format!("{now}-{}", random(8));
     let claim = JobState::Running {
@@ -316,6 +408,7 @@ async fn claim(job: Job) -> Result<Response, Error> {
     // Every step has a limit of its own, and together they are shorter.
     let limit = lives + MARGIN;
     db.spawn_tracked("transcode", limit, async move {
+        let _slot = slot;
         match job.run(Some(&token)).await {
             // A job that is done was written before the clip went; a failure is written here.
             Ok(outcome) => {
@@ -451,5 +544,33 @@ impl Job {
             tracing::error!(%error, "[transcode] state write");
             false
         })
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn two_encodes_of_an_account_three_in_all_and_intros_apart() {
+        use VideoUploadKind::{Listing, TeacherIntro};
+        let places = Places::new();
+        let mut held: Vec<_> = ["a", "a", "b"]
+            .map(|who| places.take(Listing, who).unwrap())
+            .into();
+        for who in ["a", "b", "c"] {
+            assert!(places.take(Listing, who).is_none(), "{who}");
+        }
+        let intro = places.take(TeacherIntro, "a").unwrap();
+        assert!(places.take(TeacherIntro, "a").is_none());
+        let other = places.take(TeacherIntro, "b").unwrap();
+        assert!(places.take(TeacherIntro, "c").is_none());
+        // A place that is given back is the account's own again, and leaves nothing behind.
+        drop(held.remove(0));
+        held.push(places.take(Listing, "a").unwrap());
+        assert!(places.take(Listing, "a").is_none());
+        drop((held, intro, other));
+        assert!(places.listings.held().is_empty() && places.intros.held().is_empty());
     }
 }

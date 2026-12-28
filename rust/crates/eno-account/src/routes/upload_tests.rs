@@ -420,14 +420,22 @@ impl Step {
     }
 }
 
-async fn ask(cx: &Cx, mut request: Request) -> (u16, HeaderMap, String) {
-    let ip = ClientIp("203.0.113.9".into());
-    request.extensions_mut().insert(ip);
+async fn ask(cx: &Cx, request: Request) -> (u16, HeaderMap, String) {
+    ask_at(&service(cx), request).await
+}
+
+fn service(cx: &Cx) -> Router {
     let all = routes(Fake)
         .merge(upload_video_sign::routes())
         .merge(upload_video_complete::routes())
         .merge(upload_video_transcode::routes());
-    let answer = Handler::call(any_service(all.with_state(cx.clone())), request, ()).await;
+    all.with_state(cx.clone())
+}
+
+async fn ask_at(service: &Router, mut request: Request) -> (u16, HeaderMap, String) {
+    let ip = ClientIp("203.0.113.9".into());
+    request.extensions_mut().insert(ip);
+    let answer = Handler::call(any_service(service.clone()), request, ()).await;
     let (head, body) = answer.into_parts();
     let body = to_bytes(body, 100_000).await.unwrap();
     let body = String::from_utf8(body.to_vec()).unwrap();
@@ -757,4 +765,37 @@ async fn answers_calls_and_rows_as_typescript() {
     let asks = bench.world.lock().unwrap().asks.clone();
     let methods: Vec<_> = asks.iter().map(|ask| ask[0].as_str().unwrap()).collect();
     assert_eq!(methods, ["GET", "POST", "DELETE"]);
+
+    // Two clips of one account at once; the third is told to ask again and leaves no claim. A tap on a job that runs needs no place.
+    bench.empty(&head).await;
+    let path = |n: usize| format!("179230000000{n}-abc123.mp4");
+    let owners = (1..=3).map(|n| (format!("vown:{}", path(n)), json!(A)));
+    bench.keep(&owners.collect()).await;
+    let clip = |n| {
+        let body = "slow mp4 3000\n".to_owned();
+        let clip = Stored {
+            body,
+            ..Stored::default()
+        };
+        (path(n), clip)
+    };
+    {
+        let mut world = bench.world.lock().unwrap();
+        world.stored = (1..=3).map(clip).collect();
+        A.clone_into(&mut world.account);
+    }
+    let cx = self::cx(&bench.url, &bench.base, Some(&bench.dir.file("ffmpeg")));
+    let service = service(&cx);
+    for (n, status) in [(1, 202), (2, 202), (3, 503), (1, 202)] {
+        let body = json!({ "path": path(n) }).to_string();
+        let got = ask_at(&service, step("transcode", &body).request()).await;
+        assert_eq!(got.0, status, "clip {n}: {}", got.2);
+    }
+    let claimed = "SELECT count(*) FROM kv_store WHERE key LIKE 'xc:%'";
+    let claimed: i64 = sqlx::query_scalar(claimed)
+        .fetch_one(&mut bench.admin)
+        .await
+        .unwrap();
+    assert_eq!(claimed, 2);
+    assert!(cx.db.shutdown(Duration::from_secs(20)).await);
 }
