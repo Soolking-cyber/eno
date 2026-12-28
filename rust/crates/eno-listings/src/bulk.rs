@@ -47,6 +47,7 @@ use eno_core::review_seat_listings::owner_is_review_seat;
 use eno_core::supabase_admin::{LISTINGS_BUCKET, admin_storage};
 use eno_db::{BoxFuture, DbError, DbTime, Window, cuid, sqlx};
 use eno_fetch::{Bounds, Call, Redirects};
+use eno_photos::PhotoError;
 use eno_trust::ai_guard::PhotoCheckLane;
 use eno_trust::ai_moderation::{self, moderate_listing_by_id};
 use eno_trust::compliance_seller_publish_gate::{Decision, seller_publish_decision};
@@ -179,38 +180,40 @@ trait Outside: Sync {
 struct NoPhotoProcess;
 
 impl NoPhotoProcess {
-    fn none<T>() -> Result<T, String> {
+    fn none<T>() -> Result<T, PhotoError> {
         tracing::error!(
             op = "bulk.photo-process",
             "the photo process is not there yet"
         );
-        Err("the photo process is not there yet".to_owned())
+        Err(PhotoError::Unavailable(
+            "the photo process is not there yet".to_owned(),
+        ))
     }
 }
 
 impl Grey for NoPhotoProcess {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Self::none()
     }
 }
 
 impl media::Pixels for NoPhotoProcess {
-    async fn on_white(&self, _: &[u8], _: u32) -> Result<media::Normalized, String> {
+    async fn on_white(&self, _: &[u8], _: u32) -> Result<media::Normalized, PhotoError> {
         Self::none()
     }
-    async fn grey(&self, _: &[u8], _: media::Region) -> Result<Vec<u8>, String> {
+    async fn grey(&self, _: &[u8], _: media::Region) -> Result<Vec<u8>, PhotoError> {
         Self::none()
     }
-    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         Self::none()
     }
-    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
+    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
         Self::none()
     }
 }
 
 impl ai_moderation::Pixels for NoPhotoProcess {
-    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Self::none()
     }
 }

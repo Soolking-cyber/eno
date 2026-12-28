@@ -69,6 +69,7 @@ use eno_core::{
     urgent::{URGENT_DURATION_MS, UrgentGate, activate_urgent_gate, urgent_quota_free},
 };
 use eno_db::{BoxFuture, DbError, DbTime, cuid, float15, sqlx};
+use eno_photos::PhotoError;
 use eno_send::webhooks::{ListingEvent, dispatch_listing_event};
 use eno_trust::{
     ai_guard::PhotoCheckLane,
@@ -531,9 +532,9 @@ fn spawn_warm(cx: &Cx, texts: Vec<String>) {
 struct NoPhotos;
 
 impl Pixels for NoPhotos {
-    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         tracing::warn!("[ai-moderation] a photo was not judged: no photo library yet");
-        Err("no photo library".to_owned())
+        Err(PhotoError::Unavailable("no photo library".to_owned()))
     }
 }
 
