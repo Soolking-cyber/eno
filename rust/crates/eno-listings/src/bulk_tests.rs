@@ -1,6 +1,7 @@
 //! `oracle/bulk.ts` recorded the TypeScript on the same rows, with the same stand-ins for the fetch, the photo work, the storage and the work
 //! after the answer. The database: `CORE1_DB="$(fleetdb shared-lib_core-1)"`; its tables are emptied.
 
+use eno_photos::PhotoError;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -427,32 +428,32 @@ async fn server() -> (String, Arc<Mutex<Vec<String>>>) {
 struct AnyPhoto;
 
 impl Grey for AnyPhoto {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Ok((0..72).collect())
     }
 }
 
 impl media::Pixels for AnyPhoto {
-    async fn on_white(&self, photo: &[u8], _: u32) -> Result<media::Normalized, String> {
+    async fn on_white(&self, photo: &[u8], _: u32) -> Result<media::Normalized, PhotoError> {
         Ok(media::Normalized {
             png: photo.to_vec(),
             width: 900,
             height: 600,
         })
     }
-    async fn grey(&self, _: &[u8], _: media::Region) -> Result<Vec<u8>, String> {
+    async fn grey(&self, _: &[u8], _: media::Region) -> Result<Vec<u8>, PhotoError> {
         Ok(vec![0; 16])
     }
-    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok(png.to_vec())
     }
-    async fn small_webp(&self, photo: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
+    async fn small_webp(&self, photo: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok(photo.to_vec())
     }
 }
 
 impl ai_moderation::Pixels for AnyPhoto {
-    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Ok(photo.to_vec())
     }
 }

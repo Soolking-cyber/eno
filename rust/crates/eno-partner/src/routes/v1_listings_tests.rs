@@ -33,6 +33,7 @@ use eno_listings::{
     sync::{SyncAction, SyncRowResult},
 };
 use eno_oauth::{auth::hash_api_key, discovery_links::api_link_header};
+use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Pixels, Region};
 use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
@@ -454,26 +455,26 @@ impl Desk for Ads {
 
 /// Notes the photo it is given, and reads none.
 impl Grey for Stub {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::refused("not asked"))
     }
 }
 
 impl Pixels for Stub {
-    async fn on_white(&self, photo: &[u8], _: u32) -> Result<Normalized, String> {
+    async fn on_white(&self, photo: &[u8], _: u32) -> Result<Normalized, PhotoError> {
         // A key is stored as the SHA-256 of its text; a photo of these cases is no UTF-8, so its bytes are noted.
         let asked = vec![json!(hex(photo))];
         self.act(None, "photo", asked).await.unwrap();
-        Err("no photo".to_owned())
+        Err(PhotoError::refused("no photo"))
     }
-    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::refused("not asked"))
     }
-    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::refused("not asked"))
     }
-    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::refused("not asked"))
     }
 }
 
