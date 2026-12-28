@@ -107,6 +107,8 @@ export function sourceLine(source: 'fb' | 'linkedin' | 'intake' | 'eno', name?: 
 }
 /** Visa and permit words run together, as a link slug or a squashed name has them (opus, gate 2b: /groups/workpermitteachersvn/). */
 const VISA_SLUG = /visa|thithuc|workpermit|giayphep|laodong|tamtru|residencecard|residence|immigration|xuatnhapcanh/
+/** A word of a line that is a web address: a scheme, www., or a domain — never an e-mail. */
+const WEB_ADDRESS = /^[^@]*(?::\/\/|www\.|[a-z0-9-]\.[a-z]{2,}(?:[/?#:]|[^a-z0-9]*$))/i
 
 const MAX_LEN = 1900
 
@@ -144,7 +146,9 @@ export function composeDm(a: { firstName: string | null; items: readonly DmItem[
     if (it.link) lines.push(`   ${it.link}`)
     const block = lines.join('\n')
     // A link is checked whole too: a group slug like /groups/vietnamvisateachers/ is a visa word inside a word (opus, gates 2a + 2b).
-    const linkVisa = !!it.link && VISA_SLUG.test(fold(it.link).replace(/[^a-z0-9]+/g, ''))
+    // So is a web address in the "How to apply" line; its other words are read by isVisaWorded with the rest of the block.
+    const addresses = [it.link, ...(it.apply ?? '').split(/\s+/).filter((w) => WEB_ADDRESS.test(w))]
+    const linkVisa = addresses.some((a) => !!a && VISA_SLUG.test(fold(a).replace(/[^a-z0-9]+/g, '')))
     if (linkVisa || isVisaWorded(block) || render([...blocks, block]).length > MAX_LEN) { skipped.push(it.key); continue }
     blocks.push(block)
     included.push(it.key)

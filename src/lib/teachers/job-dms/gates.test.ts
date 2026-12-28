@@ -270,6 +270,19 @@ describe('compose — gate 2a', () => {
     expect(r.included).toEqual(['post:2'])
     expect(r.skipped).toEqual(['post:1'])
   })
+  it('a web address in the "How to apply" line is read as the link is; an e-mail and plain words are not', () => {
+    const job = (key: string, apply: string) => ({ key, title: 'Teaching job — Hanoi', asks: [], source: 'Shared with us by the eno.vn team', apply })
+    const r = composeDm({ firstName: 'Sam', kind: 'jobs', first: false, items: [
+      job('scheme', 'Apply at https://example.com/immigration-jobs/12'),
+      job('bare', 'Form: example.com/giay-phep/apply.'),
+      job('host', 'See www.tamtru-example.com'),
+      job('clean', 'Apply at https://example.com/jobs/12'),
+      job('email', 'Send your CV to hr@residence-school.example'),
+      job('words', 'Ask at the desk of Riverside Residence, District 7.'),
+    ] })
+    expect(r.skipped).toEqual(['scheme', 'bare', 'host'])
+    expect(r.included).toEqual(['clean', 'email', 'words'])
+  })
 })
 
 describe('gate 2b', () => {
