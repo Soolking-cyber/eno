@@ -8,6 +8,7 @@
 
 #![warn(unused, clippy::all, clippy::todo)]
 
+use std::collections::HashSet;
 use std::fmt;
 use std::time::Duration;
 
@@ -265,12 +266,18 @@ pub async fn set_job_dm_consent(
 ///
 /// Both writes look again at what the read saw, so somebody who switched it off meanwhile stays off, and a second run repeats nothing.
 ///
+/// `not_now`: teachers whose last word may be an opt-out, or whose answer could not be handled in this run (`process_stops`).
+///
 /// # Errors
 /// The database's. The first of the two writes may be saved then.
-pub async fn enrol_default_on(db: &Db, now: DbTime) -> Result<u64, DbError> {
-    let own = db.clone();
+pub async fn enrol_default_on(
+    db: &Db,
+    now: DbTime,
+    not_now: &HashSet<Uuid>,
+) -> Result<u64, DbError> {
+    let (own, not_now) = (db.clone(), not_now.clone());
     db.run_to_end(async move {
-        let ids: Vec<Uuid> = sqlx::query_scalar(
+        let mut ids: Vec<Uuid> = sqlx::query_scalar(
             r#"SELECT tp."profileId" FROM "TeacherProfile" tp
                  JOIN "Listing" l ON l.id = tp."listingId" AND l.status = 'active' AND l.verified
                  LEFT JOIN "TeacherJobDmConsent" c ON c."profileId" = tp."profileId"
@@ -281,6 +288,7 @@ pub async fn enrol_default_on(db: &Db, now: DbTime) -> Result<u64, DbError> {
         .bind(&HOME_HIDDEN_TEACHER_LISTING_IDS[..])
         .fetch_all(&own)
         .await?;
+        ids.retain(|id| !not_now.contains(id));
         if ids.is_empty() {
             return Ok(0);
         }

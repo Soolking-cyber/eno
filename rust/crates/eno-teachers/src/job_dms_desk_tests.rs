@@ -34,7 +34,7 @@ pub(crate) struct Case {
 pub(crate) struct Replay {
     _turn: MutexGuard<'static, ()>,
     pub(crate) cx: Cx,
-    admin: PgConnection,
+    pub(crate) admin: PgConnection,
     url: String,
     head: Value,
     steps: std::vec::IntoIter<Value>,
@@ -206,7 +206,7 @@ fn or_throws(done: Result<bool, Error>) -> Value {
 
 /// See [`Replay`].
 #[tokio::test]
-#[ignore = "needs a throwaway database, and insert_text_message (gap-lib#4)"]
+#[ignore = "needs a throwaway database"]
 async fn messages_and_answers_as_the_typescript() {
     let recorded = include_str!("../tests/fixtures/shared-lib_teachers_job-dms-1-desk.jsonl");
     let mut replay = Replay::new(recorded).await;
@@ -225,7 +225,8 @@ async fn messages_and_answers_as_the_typescript() {
                 )
             }
             "stop" => {
-                or_throws(honour_stop(db, uuid(&a[0]), uuid(&a[1]), thread(), millis(&a[3])).await)
+                let (reply_at, now) = (millis(&a[3]), millis(&a[4]));
+                or_throws(honour_stop(db, uuid(&a[0]), uuid(&a[1]), thread(), reply_at, now).await)
             }
             "resume" => json!(
                 resume_job_dms(db, uuid(&a[0]), millis(&a[1]))
@@ -242,7 +243,7 @@ async fn messages_and_answers_as_the_typescript() {
         replay.compare(&case, &got).await;
         compared += 1;
     }
-    assert_eq!(compared, 106);
+    assert_eq!(compared, 153);
 }
 
 #[test]

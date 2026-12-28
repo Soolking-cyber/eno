@@ -82,11 +82,18 @@ async fn rows_as_the_typescript() {
                     Err(refused) => json!(refused.to_string()),
                 }
             }
-            "enrol" => json!(enrol_default_on(&db, millis(&a[0])).await.unwrap()),
+            "enrol" => {
+                let not_now = a[1].as_array().unwrap().iter().map(uuid).collect();
+                json!(
+                    enrol_default_on(&db, millis(&a[0]), &not_now)
+                        .await
+                        .unwrap()
+                )
+            }
             call => panic!("{call}"),
         };
         replay.compare(&case, &got).await;
         compared += 1;
     }
-    assert_eq!(compared, 225);
+    assert_eq!(compared, 227);
 }

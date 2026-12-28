@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use eno_base::support_thread::get_or_create_listingless_thread;
 use eno_base::teachers_alert_copy::{TEACHER_JOBS_BODY, TEACHER_JOBS_TITLE, composite};
 use eno_base::teachers_job_dms_constants::{
-    JOB_DM_ON_VERSIONS, JOB_DM_RULES, JOBS_DESK_NAME, JOBS_DESK_SELLER_ID,
+    JOB_DM_DEFAULT_ON, JOB_DM_ON_VERSIONS, JOB_DM_RULES, JOBS_DESK_NAME, JOBS_DESK_SELLER_ID,
 };
 use eno_core::cx::{Config, Cx, Error};
 use eno_db::sqlx::{self, types::Json};
@@ -346,13 +346,11 @@ async fn ring(cx: &Cx, teacher: Uuid, thread: &str) -> Result<(), DbError> {
     Ok(())
 }
 
-/// What an answer of the teacher does to their switch.
+/// What an answer of the teacher does to their switch, unless they switched it on themselves after that answer. eno's default is no such
+/// switch-on: what they wrote before it still counts.
 #[derive(Clone, Copy)]
 enum Flip {
-    /// Only if they did not switch it on after that answer.
-    Pause {
-        reply_at: DbTime,
-    },
+    Pause,
     Stop,
 }
 
@@ -362,6 +360,7 @@ async fn flip(
     teacher: Uuid,
     operator: Uuid,
     conversation: &str,
+    reply_at: DbTime,
     now: DbTime,
     flip: Flip,
 ) -> Result<bool, Error> {
@@ -371,27 +370,26 @@ async fn flip(
             Box::pin(async move {
                 lock_job_dm_teacher(tx, teacher).await?;
                 let (update, line) = match flip {
-                    Flip::Pause { reply_at } => (
+                    Flip::Pause => (
                         sqlx::query(
                             r#"UPDATE "TeacherJobDmConsent" SET "pausedAt" = $2, "updatedAt" = $2
-                                WHERE "profileId" = $1 AND "optIn" AND "pausedAt" IS NULL AND "optInAt" <= $3"#,
-                        )
-                        .bind(teacher)
-                        .bind(now)
-                        .bind(reply_at),
+                                WHERE "profileId" = $1 AND "optIn" AND "pausedAt" IS NULL AND ("optInAt" <= $3 OR "noticeVersion" = $4)"#,
+                        ),
                         PAUSE_ACK,
                     ),
+                    // Who never chose gets the OFF row too: that row is what `enrol_default_on` respects.
                     Flip::Stop => (
                         sqlx::query(
-                            r#"UPDATE "TeacherJobDmConsent" SET "optIn" = false, "withdrawnAt" = $2, "updatedAt" = $2
-                                WHERE "profileId" = $1 AND "optIn""#,
-                        )
-                        .bind(teacher)
-                        .bind(now),
+                            r#"INSERT INTO "TeacherJobDmConsent" AS k ("profileId", "optIn", "withdrawnAt", "updatedAt") VALUES ($1, false, $2, $2)
+                               ON CONFLICT ("profileId") DO UPDATE SET "optIn" = false, "withdrawnAt" = $2, "updatedAt" = $2
+                                WHERE (k."optIn" AND (k."optInAt" <= $3 OR k."noticeVersion" = $4)) OR (k."optInAt" IS NULL AND k."withdrawnAt" IS NULL)"#,
+                        ),
                         STOP_ACK,
                     ),
                 };
-                let changed = update.execute(&mut **tx).await.map_err(DbError::from)?;
+                let update = update.bind(teacher).bind(now).bind(reply_at);
+                let changed = update.bind(JOB_DM_DEFAULT_ON).execute(&mut **tx).await;
+                let changed = changed.map_err(DbError::from)?;
                 if changed.rows_affected() == 0 {
                     return Err(DeskError::Held);
                 }
@@ -419,8 +417,8 @@ pub async fn pause_job_dms(
     reply_at: DbTime,
     now: DbTime,
 ) -> Result<bool, Error> {
-    let pause = Flip::Pause { reply_at };
-    let paused = flip(db, teacher, operator, conversation, now, pause).await?;
+    let pause = Flip::Pause;
+    let paused = flip(db, teacher, operator, conversation, reply_at, now, pause).await?;
     if paused {
         tracing::info!(profile_id = %teacher, "[job-dms] paused");
     }
@@ -447,7 +445,8 @@ pub async fn resume_job_dms(db: &Db, teacher: Uuid, now: DbTime) -> Result<bool,
     .await
 }
 
-/// ⛔ The teacher's STOP. Its line is the one message that goes out without the consent. `false`: it was off already.
+/// ⛔ The teacher's STOP. Its line is the one message that goes out without the consent. `false`: it was off already, or
+/// they switched it on themselves since.
 ///
 /// # Errors
 /// The next run tries again: neither the withdrawal nor its line was saved.
@@ -456,9 +455,11 @@ pub async fn honour_stop(
     teacher: Uuid,
     operator: Uuid,
     conversation: &str,
+    reply_at: DbTime,
     now: DbTime,
 ) -> Result<bool, Error> {
-    let stopped = flip(db, teacher, operator, conversation, now, Flip::Stop).await?;
+    let stop = Flip::Stop;
+    let stopped = flip(db, teacher, operator, conversation, reply_at, now, stop).await?;
     if stopped {
         tracing::info!(profile_id = %teacher, why = "stop_reply", "[job-dms] withdrawn");
     }
