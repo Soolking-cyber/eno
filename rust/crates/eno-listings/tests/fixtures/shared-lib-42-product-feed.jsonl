@@ -1,0 +1,776 @@
+{"f":"refusal","out":{"cache-control":"no-store","vary":"Authorization","www-authenticate":"Basic realm=\"eno-feeds\", charset=\"UTF-8\"","body":"Unauthorized"}}
+{"f":"lists","out":[["electronics","fashion-beauty","vehicles","furniture-appliances","baby-kids","books-stationery","sports","hobbies-sports","pets","food-drink","moving-sale"],["sell"],["VND/hour","VND/day","VND/week","VND/month"],{"Cache-Control":"private, no-store","Vary":"Authorization"},["in_stock","out_of_stock","out_of_stock","out_of_stock"]]}
+{"f":"gtin","g":"8935001820017","out":true}
+{"f":"gtin","g":"8935001820018","out":false}
+{"f":"gtin","g":"4006381333931","out":true}
+{"f":"gtin","g":"12345678","out":false}
+{"f":"gtin","g":"96385074","out":true}
+{"f":"gtin","g":"036000291452","out":true}
+{"f":"gtin","g":"10614141000415","out":true}
+{"f":"gtin","g":"00000000","out":true}
+{"f":"gtin","g":"٨٩٣٥٠٠١٨٢","out":false}
+{"f":"gtin","g":"893 5001 820017","out":false}
+{"f":"gtin","g":" 8935001820017﻿","out":false}
+{"f":"gtin","g":"893500182001","out":false}
+{"f":"gtin","g":"abc","out":false}
+{"f":"gtin","g":"8935001820017\n","out":false}
+{"f":"gtin","g":" ","out":false}
+{"f":"gtin","g":"052304189846","out":false}
+{"f":"gtin","g":"50199851529","out":false}
+{"f":"gtin","g":"18400588635","out":false}
+{"f":"gtin","g":"77940141758322","out":false}
+{"f":"gtin","g":"23891853","out":false}
+{"f":"gtin","g":"191984731512","out":false}
+{"f":"gtin","g":"64226886841156","out":false}
+{"f":"gtin","g":"47400897132","out":false}
+{"f":"gtin","g":"8913524063425","out":true}
+{"f":"gtin","g":"56234929959025","out":false}
+{"f":"gtin","g":"9978356034790","out":true}
+{"f":"gtin","g":"3664275087975","out":false}
+{"f":"gtin","g":"96705627094","out":false}
+{"f":"gtin","g":"550450112254","out":true}
+{"f":"gtin","g":"65372985675","out":false}
+{"f":"gtin","g":"121347682643","out":false}
+{"f":"gtin","g":"57628978155604","out":false}
+{"f":"gtin","g":"82396614","out":false}
+{"f":"gtin","g":"9118971278880","out":false}
+{"f":"gtin","g":"96587747245214","out":false}
+{"f":"gtin","g":"76220893","out":false}
+{"f":"gtin","g":"1182453722970","out":false}
+{"f":"gtin","g":"13398407480","out":false}
+{"f":"gtin","g":"07228608127139","out":false}
+{"f":"gtin","g":"45710569238529","out":false}
+{"f":"gtin","g":"66932750078","out":false}
+{"f":"gtin","g":"74711352200734","out":false}
+{"f":"gtin","g":"8358251524294","out":false}
+{"f":"gtin","g":"95823852539317","out":true}
+{"f":"gtin","g":"95618438862611","out":false}
+{"f":"gtin","g":"71746710","out":false}
+{"f":"gtin","g":"7833927293328","out":false}
+{"f":"gtin","g":"26300854938144","out":false}
+{"f":"gtin","g":"83935107","out":true}
+{"f":"gtin","g":"87642037","out":false}
+{"f":"gtin","g":"1055308097872","out":false}
+{"f":"gtin","g":"1566426599304","out":false}
+{"f":"gtin","g":"86537877346","out":false}
+{"f":"gtin","g":"318433359352","out":false}
+{"f":"gtin","g":"35126916864647","out":false}
+{"f":"gtin","g":"2590617169282","out":false}
+{"f":"gtin","g":"21744191379","out":false}
+{"f":"gtin","g":"38568945142","out":false}
+{"f":"gtin","g":"07706848455","out":false}
+{"f":"gtin","g":"983877543721","out":false}
+{"f":"gtin","g":"12655813145","out":false}
+{"f":"gtin","g":"7454373743548","out":false}
+{"f":"gtin","g":"65017221304","out":false}
+{"f":"gtin","g":"185379584879","out":false}
+{"f":"gtin","g":"35353513734926","out":false}
+{"f":"gtin","g":"32597972512796","out":true}
+{"f":"gtin","g":"9180825473010","out":true}
+{"f":"gtin","g":"959517086189","out":false}
+{"f":"gtin","g":"54239228170826","out":false}
+{"f":"gtin","g":"70757471","out":false}
+{"f":"gtin","g":"24119127867627","out":false}
+{"f":"gtin","g":"941289340999","out":false}
+{"f":"gtin","g":"732231615563","out":false}
+{"f":"gtin","g":"1586180739219","out":false}
+{"f":"gtin","g":"419002360928","out":true}
+{"f":"mock","images":[],"out":false}
+{"f":"mock","images":["https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["https://picsum.photos/1","https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["https://picsum.photos/1","https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":["https://picsum.photos/1","http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":["https://picsum.photos/1","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["https://picsum.photos/1",""],"out":false}
+{"f":"mock","images":["https://picsum.photos/1","https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["https://picsum.photos/1","foo://placehold/x"],"out":true}
+{"f":"mock","images":["https://picsum.photos/1","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["https://picsum.photos/1","https://picsum.photos.evil.vn"],"out":true}
+{"f":"mock","images":["https://picsum.photos/1","https://pic%73um.photos/"],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a","https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a","https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a","http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a","/picsum.photos"],"out":false}
+{"f":"mock","images":["https://x.placehold.co/a",""],"out":false}
+{"f":"mock","images":["https://x.placehold.co/a","https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a","foo://placehold/x"],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["https://x.placehold.co/a"," https://picsum.photos "],"out":true}
+{"f":"mock","images":["https://x.placehold.co/a","https://pic%73um.photos/"],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com","https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com","https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["http://LOREMFLICKR.com","/picsum.photos"],"out":false}
+{"f":"mock","images":["http://LOREMFLICKR.com",""],"out":false}
+{"f":"mock","images":["http://LOREMFLICKR.com","https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com","foo://placehold/x"],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com","https://picsum.photos.evil.vn"],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com"," https://picsum.photos "],"out":true}
+{"f":"mock","images":["http://LOREMFLICKR.com","https://pic%73um.photos/"],"out":true}
+{"f":"mock","images":["https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","https://picsum.photos/1"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","http://LOREMFLICKR.com"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","/picsum.photos"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos",""],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","https://user@placehold:99/"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","https://picsum.photos.evil.vn"],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos"," https://picsum.photos "],"out":false}
+{"f":"mock","images":["https://eno.vn/picsum.photos","https://pic%73um.photos/"],"out":false}
+{"f":"mock","images":["/picsum.photos"],"out":false}
+{"f":"mock","images":["/picsum.photos","https://x.placehold.co/a"],"out":false}
+{"f":"mock","images":["/picsum.photos","http://LOREMFLICKR.com"],"out":false}
+{"f":"mock","images":["/picsum.photos","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["/picsum.photos","/picsum.photos"],"out":false}
+{"f":"mock","images":["/picsum.photos",""],"out":false}
+{"f":"mock","images":["/picsum.photos","foo://placehold/x"],"out":false}
+{"f":"mock","images":["/picsum.photos","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["/picsum.photos","https://picsum.photos.evil.vn"],"out":false}
+{"f":"mock","images":["/picsum.photos"," https://picsum.photos "],"out":false}
+{"f":"mock","images":["/picsum.photos","https://pic%73um.photos/"],"out":false}
+{"f":"mock","images":["","https://picsum.photos/1"],"out":false}
+{"f":"mock","images":["","https://x.placehold.co/a"],"out":false}
+{"f":"mock","images":["","http://LOREMFLICKR.com"],"out":false}
+{"f":"mock","images":["","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["","/picsum.photos"],"out":false}
+{"f":"mock","images":["","https://user@placehold:99/"],"out":false}
+{"f":"mock","images":["","foo://placehold/x"],"out":false}
+{"f":"mock","images":["","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["","https://picsum.photos.evil.vn"],"out":false}
+{"f":"mock","images":[""," https://picsum.photos "],"out":false}
+{"f":"mock","images":["https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["https://user@placehold:99/","https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["https://user@placehold:99/","https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":["https://user@placehold:99/","http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":["https://user@placehold:99/","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["https://user@placehold:99/",""],"out":false}
+{"f":"mock","images":["https://user@placehold:99/","https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["https://user@placehold:99/","foo://placehold/x"],"out":true}
+{"f":"mock","images":["https://user@placehold:99/","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["https://user@placehold:99/","https://picsum.photos.evil.vn"],"out":true}
+{"f":"mock","images":["https://user@placehold:99/","https://pic%73um.photos/"],"out":true}
+{"f":"mock","images":["foo://placehold/x"],"out":true}
+{"f":"mock","images":["foo://placehold/x","https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["foo://placehold/x","https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":["foo://placehold/x","http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":["foo://placehold/x","/picsum.photos"],"out":false}
+{"f":"mock","images":["foo://placehold/x",""],"out":false}
+{"f":"mock","images":["foo://placehold/x","https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["foo://placehold/x","foo://placehold/x"],"out":true}
+{"f":"mock","images":["foo://placehold/x","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["foo://placehold/x"," https://picsum.photos "],"out":true}
+{"f":"mock","images":["foo://placehold/x","https://pic%73um.photos/"],"out":true}
+{"f":"mock","images":["data:image/png,placehold"],"out":false}
+{"f":"mock","images":["data:image/png,placehold","https://picsum.photos/1"],"out":false}
+{"f":"mock","images":["data:image/png,placehold","https://x.placehold.co/a"],"out":false}
+{"f":"mock","images":["data:image/png,placehold","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["data:image/png,placehold","/picsum.photos"],"out":false}
+{"f":"mock","images":["data:image/png,placehold",""],"out":false}
+{"f":"mock","images":["data:image/png,placehold","https://user@placehold:99/"],"out":false}
+{"f":"mock","images":["data:image/png,placehold","foo://placehold/x"],"out":false}
+{"f":"mock","images":["data:image/png,placehold","https://picsum.photos.evil.vn"],"out":false}
+{"f":"mock","images":["data:image/png,placehold"," https://picsum.photos "],"out":false}
+{"f":"mock","images":["data:image/png,placehold","https://pic%73um.photos/"],"out":false}
+{"f":"mock","images":["https://picsum.photos.evil.vn"],"out":true}
+{"f":"mock","images":["https://picsum.photos.evil.vn","https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["https://picsum.photos.evil.vn","http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":["https://picsum.photos.evil.vn","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["https://picsum.photos.evil.vn","/picsum.photos"],"out":false}
+{"f":"mock","images":["https://picsum.photos.evil.vn",""],"out":false}
+{"f":"mock","images":["https://picsum.photos.evil.vn","https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["https://picsum.photos.evil.vn","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["https://picsum.photos.evil.vn","https://picsum.photos.evil.vn"],"out":true}
+{"f":"mock","images":["https://picsum.photos.evil.vn"," https://picsum.photos "],"out":true}
+{"f":"mock","images":["https://picsum.photos.evil.vn","https://pic%73um.photos/"],"out":true}
+{"f":"mock","images":[" https://picsum.photos "],"out":true}
+{"f":"mock","images":[" https://picsum.photos ","https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":[" https://picsum.photos ","http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":[" https://picsum.photos ","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":[" https://picsum.photos ","/picsum.photos"],"out":false}
+{"f":"mock","images":[" https://picsum.photos ",""],"out":false}
+{"f":"mock","images":[" https://picsum.photos ","foo://placehold/x"],"out":true}
+{"f":"mock","images":[" https://picsum.photos ","data:image/png,placehold"],"out":false}
+{"f":"mock","images":[" https://picsum.photos ","https://picsum.photos.evil.vn"],"out":true}
+{"f":"mock","images":[" https://picsum.photos "," https://picsum.photos "],"out":true}
+{"f":"mock","images":[" https://picsum.photos ","https://pic%73um.photos/"],"out":true}
+{"f":"mock","images":["https://pic%73um.photos/","https://picsum.photos/1"],"out":true}
+{"f":"mock","images":["https://pic%73um.photos/","https://x.placehold.co/a"],"out":true}
+{"f":"mock","images":["https://pic%73um.photos/","http://LOREMFLICKR.com"],"out":true}
+{"f":"mock","images":["https://pic%73um.photos/","https://eno.vn/picsum.photos"],"out":false}
+{"f":"mock","images":["https://pic%73um.photos/","/picsum.photos"],"out":false}
+{"f":"mock","images":["https://pic%73um.photos/","https://user@placehold:99/"],"out":true}
+{"f":"mock","images":["https://pic%73um.photos/","foo://placehold/x"],"out":true}
+{"f":"mock","images":["https://pic%73um.photos/","data:image/png,placehold"],"out":false}
+{"f":"mock","images":["https://pic%73um.photos/","https://picsum.photos.evil.vn"],"out":true}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":null,"out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong","login":null,"out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong","login":"","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"Basic","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong","login":"Basic","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"Basic ","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong","login":"Basic ","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"Basic bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"basic   bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":"basic   bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"BASIC\tbWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":"BASIC\tbWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"Basic bWV0YTpwOncrMQ","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f","login":"Basic bWV0YTpwOncrMQ====","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ====","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ== x","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ== x","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":" Basic bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=wrong&key=p%3Aw%2B1","login":" Basic bWV0YTpwOncrMQ==","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMXg=","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?a=1&key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMXg=","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":"Basic eHh4eHh4eHh4eA==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?a=1&key=p%3Aw%2B1","login":"Basic eHh4eHh4eHh4eA==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":"Basic w6nDqcOpw6nDqcOpw6nDqcOpw6k=","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?a=1&key=p%3Aw%2B1","login":"Basic w6nDqcOpw6nDqcOpw6nDqcOpw6k=","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ==, Basic bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?a=1&key=p%3Aw%2B1","login":"Basic bWV0YTpwOncrMQ==, Basic bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p%3Aw%2B1","login":"Bearer bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?a=1&key=p%3Aw%2B1","login":"Bearer bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p:w+1","login":"Basic -_bWV0YTpwOncrMQ==","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?a=1&key=p%3Aw%2B1","login":"Basic -_bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?key=p:w+1","login":"Basic =bWV0YTpwOncrMQ==","out":401}
+{"f":"auth","user":"meta","pass":"p:w+1","path":"/f?a=1&key=p%3Aw%2B1","login":"Basic =bWV0YTpwOncrMQ==","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=","login":null,"out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=%ff","login":null,"out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong","login":"","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f","login":"Basic","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong&key=p%C3%9F","login":"Basic","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=p%C3%9F","login":"Basic ","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?a=1&key=p%C3%9F","login":"Basic ","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=","login":"Basic bcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=%ff","login":"Basic bcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong","login":"basic   bcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?KEY=p%C3%9F","login":"basic   bcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong&key=p%C3%9F","login":"BASIC\tbcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=p%C3%9F","login":"Basic bcOqdGE6cMOf==","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?a=1&key=p%C3%9F","login":"Basic bcOqdGE6cMOf==","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=","login":"Basic bcOqdGE6cMOf x","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=%ff","login":"Basic bcOqdGE6cMOf x","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong","login":"Basic bcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?KEY=p%C3%9F","login":"Basic bcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong&key=p%C3%9F","login":" Basic bcOqdGE6cMOf","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=p%C3%9F","login":"Basic bcOqdGE6cMOfeA==","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?a=1&key=p%C3%9F","login":"Basic bcOqdGE6cMOfeA==","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=","login":"Basic eHh4eHh4eA==","out":500}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=%ff","login":"Basic eHh4eHh4eA==","out":500}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong","login":"Basic w6nDqcOpw6nDqcOpw6k=","out":500}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?KEY=p%C3%9F","login":"Basic w6nDqcOpw6nDqcOpw6k=","out":500}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong&key=p%C3%9F","login":"Basic bep0YTpw3w==","out":500}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f","login":"Basic bcOqdGE6cMOf, Basic bcOqdGE6cMOf","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?a=1&key=p%C3%9F","login":"Basic bcOqdGE6cMOf, Basic bcOqdGE6cMOf","out":null}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=","login":"Bearer bcOqdGE6cMOf","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=%ff","login":"Bearer bcOqdGE6cMOf","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong","login":"Basic -_bcOqdGE6cMOf","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?KEY=p%C3%9F","login":"Basic -_bcOqdGE6cMOf","out":401}
+{"f":"auth","user":"mêta","pass":"pß","path":"/f?key=wrong&key=p%C3%9F","login":"Basic =bcOqdGE6cMOf","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f","login":null,"out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?a=1&key=%C3%A9%C3%A9","login":null,"out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=","login":"","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%ff","login":"","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=wrong","login":"Basic","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?KEY=%C3%A9%C3%A9","login":"Basic","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=wrong&key=%C3%A9%C3%A9","login":"Basic ","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f","login":"Basic YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?a=1&key=%C3%A9%C3%A9","login":"Basic YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%C3%A9%C3%A9","login":"basic   YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%ff","login":"basic   YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=wrong","login":"BASIC\tYTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?KEY=%C3%A9%C3%A9","login":"BASIC\tYTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=wrong&key=%C3%A9%C3%A9","login":"Basic YTrDqcOp==","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f","login":"Basic YTrDqcOp x","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?a=1&key=%C3%A9%C3%A9","login":"Basic YTrDqcOp x","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%C3%A9%C3%A9","login":"Basic YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%ff","login":"Basic YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=wrong","login":" Basic YTrDqcOp","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?KEY=%C3%A9%C3%A9","login":" Basic YTrDqcOp","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=wrong&key=%C3%A9%C3%A9","login":"Basic YTrDqcOpeA==","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f","login":"Basic eHh4eA==","out":500}
+{"f":"auth","user":"a","pass":"éé","path":"/f?a=1&key=%C3%A9%C3%A9","login":"Basic eHh4eA==","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%C3%A9%C3%A9","login":"Basic w6nDqcOpw6k=","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%ff","login":"Basic w6nDqcOpw6k=","out":500}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=","login":"Basic YTrp6Q==","out":500}
+{"f":"auth","user":"a","pass":"éé","path":"/f?KEY=%C3%A9%C3%A9","login":"Basic YTrp6Q==","out":500}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=wrong&key=%C3%A9%C3%A9","login":"Basic YTrDqcOp, Basic YTrDqcOp","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f","login":"Bearer YTrDqcOp","out":401}
+{"f":"auth","user":"a","pass":"éé","path":"/f?a=1&key=%C3%A9%C3%A9","login":"Bearer YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%C3%A9%C3%A9","login":"Basic -_YTrDqcOp","out":null}
+{"f":"auth","user":"a","pass":"éé","path":"/f?key=%ff","login":"Basic -_YTrDqcOp","out":401}
+{"f":"gpc","cat":"electronics","sub":"phones-tablets","out":"267"}
+{"f":"gpc","cat":"electronics","sub":"security-cameras","out":"362"}
+{"f":"gpc","cat":"electronics","sub":"power-banks","out":"276"}
+{"f":"gpc","cat":"electronics","sub":"mens","out":"1604"}
+{"f":"gpc","cat":"electronics","sub":"swimming","out":"211"}
+{"f":"gpc","cat":"electronics","sub":"tables-desks","out":"6392"}
+{"f":"gpc","cat":"electronics","sub":"household-supplies","out":"630"}
+{"f":"gpc","cat":"electronics","sub":"literature","out":"784"}
+{"f":"gpc","cat":"electronics","sub":"stationery-office","out":"922"}
+{"f":"gpc","cat":"electronics","sub":"instruments","out":"54"}
+{"f":"gpc","cat":"electronics","sub":"home-baking","out":"1876"}
+{"f":"gpc","cat":"electronics","sub":"","out":"222"}
+{"f":"gpc","cat":"fashion-beauty","sub":"cameras","out":"142"}
+{"f":"gpc","cat":"fashion-beauty","sub":"bags-sleeves","out":"279"}
+{"f":"gpc","cat":"fashion-beauty","sub":"accessories","out":"2082"}
+{"f":"gpc","cat":"fashion-beauty","sub":"beauty","out":"469"}
+{"f":"gpc","cat":"fashion-beauty","sub":"sports-accessories","out":"988"}
+{"f":"gpc","cat":"fashion-beauty","sub":"white-goods","out":"604"}
+{"f":"gpc","cat":"fashion-beauty","sub":"kids-clothing","out":"182"}
+{"f":"gpc","cat":"fashion-beauty","sub":"languages-dictionaries","out":"784"}
+{"f":"gpc","cat":"fashion-beauty","sub":"ebike-scooter","out":"919"}
+{"f":"gpc","cat":"fashion-beauty","sub":"dogs","out":"5"}
+{"f":"gpc","cat":"fashion-beauty","sub":"constructor","out":"166"}
+{"f":"gpc","cat":"vehicles","sub":"laptops-pcs","out":"278"}
+{"f":"gpc","cat":"vehicles","sub":"phone-cases","out":"2353"}
+{"f":"gpc","cat":"vehicles","sub":"electronics:storage","out":"2414"}
+{"f":"gpc","cat":"vehicles","sub":"bags","out":"6551"}
+{"f":"gpc","cat":"vehicles","sub":"racket-ball","out":"499713"}
+{"f":"gpc","cat":"vehicles","sub":"furniture-appliances:storage","out":"6356"}
+{"f":"gpc","cat":"vehicles","sub":"baby-gear","out":"537"}
+{"f":"gpc","cat":"vehicles","sub":"self-help-business","out":"784"}
+{"f":"gpc","cat":"vehicles","sub":"motorbike","out":"919"}
+{"f":"gpc","cat":"vehicles","sub":"board-games","out":"3793"}
+{"f":"gpc","cat":"vehicles","sub":"groceries","out":"422"}
+{"f":"gpc","cat":"vehicles","sub":null,"out":"888"}
+{"f":"gpc","cat":"furniture-appliances","sub":"pc-components","out":"285"}
+{"f":"gpc","cat":"furniture-appliances","sub":"cables-chargers","out":"505295"}
+{"f":"gpc","cat":"furniture-appliances","sub":"womens","out":"1604"}
+{"f":"gpc","cat":"furniture-appliances","sub":"sports-shoes","out":"187"}
+{"f":"gpc","cat":"furniture-appliances","sub":"sofa-seating","out":"460"}
+{"f":"gpc","cat":"furniture-appliances","sub":"plants-garden","out":"985"}
+{"f":"gpc","cat":"furniture-appliances","sub":"maternity","out":"1604"}
+{"f":"gpc","cat":"furniture-appliances","sub":"books-other","out":"784"}
+{"f":"gpc","cat":"furniture-appliances","sub":"fitness","out":"990"}
+{"f":"gpc","cat":"furniture-appliances","sub":"supplies","out":"2"}
+{"f":"gpc","cat":"furniture-appliances","sub":"hasOwnProperty","out":"536"}
+{"f":"gpc","cat":"baby-kids","sub":"tv-monitors","out":"404"}
+{"f":"gpc","cat":"baby-kids","sub":"screen-protectors","out":"5468"}
+{"f":"gpc","cat":"baby-kids","sub":"networking","out":"342"}
+{"f":"gpc","cat":"baby-kids","sub":"watches-jewelry","out":"201"}
+{"f":"gpc","cat":"baby-kids","sub":"outdoor-cycling","out":"1025"}
+{"f":"gpc","cat":"baby-kids","sub":"lighting-decor","out":"696"}
+{"f":"gpc","cat":"baby-kids","sub":"toys","out":"1239"}
+{"f":"gpc","cat":"baby-kids","sub":"textbooks-exam","out":"784"}
+{"f":"gpc","cat":"baby-kids","sub":"car","out":"916"}
+{"f":"gpc","cat":"baby-kids","sub":"art-crafts","out":"16"}
+{"f":"gpc","cat":"baby-kids","sub":"storage","out":"537"}
+{"f":"gpc","cat":"books-stationery","sub":"phones-tablets","out":"267"}
+{"f":"gpc","cat":"books-stationery","sub":"gaming","out":"1294"}
+{"f":"gpc","cat":"books-stationery","sub":"smartwatch","out":"2082"}
+{"f":"gpc","cat":"books-stationery","sub":"mens","out":"1604"}
+{"f":"gpc","cat":"books-stationery","sub":"swimming","out":"211"}
+{"f":"gpc","cat":"books-stationery","sub":"tables-desks","out":"6392"}
+{"f":"gpc","cat":"books-stationery","sub":"household-supplies","out":"630"}
+{"f":"gpc","cat":"books-stationery","sub":"literature","out":"784"}
+{"f":"gpc","cat":"books-stationery","sub":"stationery-office","out":"922"}
+{"f":"gpc","cat":"books-stationery","sub":"instruments","out":"54"}
+{"f":"gpc","cat":"books-stationery","sub":"home-baking","out":"1876"}
+{"f":"gpc","cat":"books-stationery","sub":"","out":"784"}
+{"f":"gpc","cat":"sports","sub":"cameras","out":"142"}
+{"f":"gpc","cat":"sports","sub":"bags-sleeves","out":"279"}
+{"f":"gpc","cat":"sports","sub":"accessories","out":"2082"}
+{"f":"gpc","cat":"sports","sub":"sportswear","out":"5322"}
+{"f":"gpc","cat":"sports","sub":"sports-nutrition","out":"2890"}
+{"f":"gpc","cat":"sports","sub":"white-goods","out":"604"}
+{"f":"gpc","cat":"sports","sub":"kids-clothing","out":"182"}
+{"f":"gpc","cat":"sports","sub":"languages-dictionaries","out":"784"}
+{"f":"gpc","cat":"sports","sub":"ebike-scooter","out":"919"}
+{"f":"gpc","cat":"sports","sub":"dogs","out":"5"}
+{"f":"gpc","cat":"sports","sub":"constructor","out":"499713"}
+{"f":"gpc","cat":"hobbies-sports","sub":"laptops-pcs","out":"278"}
+{"f":"gpc","cat":"hobbies-sports","sub":"phone-cases","out":"2353"}
+{"f":"gpc","cat":"hobbies-sports","sub":"electronics:storage","out":"2414"}
+{"f":"gpc","cat":"hobbies-sports","sub":"bags","out":"6551"}
+{"f":"gpc","cat":"hobbies-sports","sub":"racket-ball","out":"499713"}
+{"f":"gpc","cat":"hobbies-sports","sub":"furniture-appliances:storage","out":"6356"}
+{"f":"gpc","cat":"hobbies-sports","sub":"baby-gear","out":"537"}
+{"f":"gpc","cat":"hobbies-sports","sub":"childrens-books","out":"784"}
+{"f":"gpc","cat":"hobbies-sports","sub":"bicycle","out":"1025"}
+{"f":"gpc","cat":"hobbies-sports","sub":"board-games","out":"3793"}
+{"f":"gpc","cat":"hobbies-sports","sub":"groceries","out":"422"}
+{"f":"gpc","cat":"hobbies-sports","sub":null,"out":"988"}
+{"f":"gpc","cat":"pets","sub":"pc-components","out":"285"}
+{"f":"gpc","cat":"pets","sub":"cables-chargers","out":"505295"}
+{"f":"gpc","cat":"pets","sub":"womens","out":"1604"}
+{"f":"gpc","cat":"pets","sub":"sports-shoes","out":"187"}
+{"f":"gpc","cat":"pets","sub":"sofa-seating","out":"460"}
+{"f":"gpc","cat":"pets","sub":"plants-garden","out":"985"}
+{"f":"gpc","cat":"pets","sub":"maternity","out":"1604"}
+{"f":"gpc","cat":"pets","sub":"books-other","out":"784"}
+{"f":"gpc","cat":"pets","sub":"fitness","out":"990"}
+{"f":"gpc","cat":"pets","sub":"supplies","out":"2"}
+{"f":"gpc","cat":"pets","sub":"__proto__","out":"1"}
+{"f":"gpc","cat":"food-drink","sub":"audio","out":"223"}
+{"f":"gpc","cat":"food-drink","sub":"screen-protectors","out":"5468"}
+{"f":"gpc","cat":"food-drink","sub":"networking","out":"342"}
+{"f":"gpc","cat":"food-drink","sub":"watches-jewelry","out":"201"}
+{"f":"gpc","cat":"food-drink","sub":"outdoor-cycling","out":"1025"}
+{"f":"gpc","cat":"food-drink","sub":"lighting-decor","out":"696"}
+{"f":"gpc","cat":"food-drink","sub":"toys","out":"1239"}
+{"f":"gpc","cat":"food-drink","sub":"textbooks-exam","out":"784"}
+{"f":"gpc","cat":"food-drink","sub":"car","out":"916"}
+{"f":"gpc","cat":"food-drink","sub":"art-crafts","out":"16"}
+{"f":"gpc","cat":"food-drink","sub":"storage","out":"422"}
+{"f":"gpc","cat":"moving-sale","sub":"phones-tablets","out":"267"}
+{"f":"gpc","cat":"moving-sale","sub":"gaming","out":"1294"}
+{"f":"gpc","cat":"moving-sale","sub":"smartwatch","out":"2082"}
+{"f":"gpc","cat":"moving-sale","sub":"shoes","out":"187"}
+{"f":"gpc","cat":"moving-sale","sub":"gym-yoga","out":"990"}
+{"f":"gpc","cat":"moving-sale","sub":"tables-desks","out":"6392"}
+{"f":"gpc","cat":"moving-sale","sub":"household-supplies","out":"630"}
+{"f":"gpc","cat":"moving-sale","sub":"literature","out":"784"}
+{"f":"gpc","cat":"moving-sale","sub":"stationery-office","out":"922"}
+{"f":"gpc","cat":"moving-sale","sub":"instruments","out":"54"}
+{"f":"gpc","cat":"moving-sale","sub":"home-baking","out":"1876"}
+{"f":"gpc","cat":"moving-sale","sub":"","out":"536"}
+{"f":"gpc","cat":"services","sub":"cameras","out":"142"}
+{"f":"gpc","cat":"services","sub":"bags-sleeves","out":"279"}
+{"f":"gpc","cat":"services","sub":"accessories","out":"2082"}
+{"f":"gpc","cat":"services","sub":"sportswear","out":"5322"}
+{"f":"gpc","cat":"services","sub":"sports-nutrition","out":"2890"}
+{"f":"gpc","cat":"services","sub":"kitchenware","out":"638"}
+{"f":"gpc","cat":"services","sub":"kids-shoes","out":"187"}
+{"f":"gpc","cat":"services","sub":"comics-manga","out":"784"}
+{"f":"gpc","cat":"services","sub":"ebike-scooter","out":"919"}
+{"f":"gpc","cat":"services","sub":"dogs","out":"5"}
+{"f":"gpc","cat":"services","sub":"constructor","out":null}
+{"f":"gpc","cat":"toString","sub":"laptops-pcs","out":"278"}
+{"f":"gpc","cat":"toString","sub":"phone-cases","out":"2353"}
+{"f":"gpc","cat":"toString","sub":"electronics:storage","out":"2414"}
+{"f":"gpc","cat":"toString","sub":"bags","out":"6551"}
+{"f":"gpc","cat":"toString","sub":"racket-ball","out":"499713"}
+{"f":"gpc","cat":"toString","sub":"furniture-appliances:storage","out":"6356"}
+{"f":"gpc","cat":"toString","sub":"baby-gear","out":"537"}
+{"f":"gpc","cat":"toString","sub":"childrens-books","out":"784"}
+{"f":"gpc","cat":"toString","sub":"bicycle","out":"1025"}
+{"f":"gpc","cat":"toString","sub":"camping-outdoor","out":"1013"}
+{"f":"gpc","cat":"toString","sub":"coffee-tea","out":"413"}
+{"f":"gpc","cat":"toString","sub":null,"out":null}
+{"f":"gpc","cat":"","sub":"pc-components","out":"285"}
+{"f":"gpc","cat":"","sub":"cables-chargers","out":"505295"}
+{"f":"gpc","cat":"","sub":"womens","out":"1604"}
+{"f":"gpc","cat":"","sub":"sports-shoes","out":"187"}
+{"f":"gpc","cat":"","sub":"sofa-seating","out":"460"}
+{"f":"gpc","cat":"","sub":"plants-garden","out":"985"}
+{"f":"gpc","cat":"","sub":"maternity","out":"1604"}
+{"f":"gpc","cat":"","sub":"books-other","out":"784"}
+{"f":"gpc","cat":"","sub":"fitness","out":"990"}
+{"f":"gpc","cat":"","sub":"supplies","out":"2"}
+{"f":"gpc","cat":"","sub":"__proto__","out":null}
+{"f":"gpc","cat":"jobs","sub":"audio","out":"223"}
+{"f":"gpc","cat":"jobs","sub":"keyboards-mice","out":"1928"}
+{"f":"gpc","cat":"jobs","sub":"printers","out":"500106"}
+{"f":"gpc","cat":"jobs","sub":"watches-jewelry","out":"201"}
+{"f":"gpc","cat":"jobs","sub":"outdoor-cycling","out":"1025"}
+{"f":"gpc","cat":"jobs","sub":"lighting-decor","out":"696"}
+{"f":"gpc","cat":"jobs","sub":"toys","out":"1239"}
+{"f":"gpc","cat":"jobs","sub":"textbooks-exam","out":"784"}
+{"f":"gpc","cat":"jobs","sub":"car","out":"916"}
+{"f":"gpc","cat":"jobs","sub":"art-crafts","out":"16"}
+{"f":"apparel","sub":null,"attrs":"{\"size\":\"l\",\"color\":\"red\"}","tokens":null,"out":[{"color":"Red","size":"L","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"womens","attrs":"{\"size\":\"l\",\"color\":\"red\"}","tokens":"|size:m|","out":[{"color":"Red","size":"M","gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"maternity","attrs":"{\"size\":\"l\",\"color\":\"red\"}","tokens":"|size:m|size:m|","out":[{"color":"Red","gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"shoes","attrs":"{\"size\":\"l\",\"color\":\"red\"}","tokens":"|size:m|shoeSize:eu-41|","out":[{"color":"Red","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"constructor","attrs":"{\"size\":\"l\",\"color\":\"red\"}","tokens":"size:l","out":[{"color":"Red","size":"L","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"","attrs":"{\"size\":\"l\",\"color\":\"red\"}","tokens":"|color:red|","out":[{"color":"Red","size":"L","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":\"l\",\"color\":\"red\"}","tokens":"|Size:m|","out":[{"color":"Red","size":"L","gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"constructor","attrs":"{\"size\":\"EU-41\",\"shoeSize\":\"eu-35\",\"color\":\"ĐỎ\",\"gender\":1}","tokens":"|:m|size|","out":[{"color":"ĐỎ","size":"41","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"kids-","attrs":"{\"size\":38,\"color\":\"ĐỎ\",\"gender\":\"kids\"}","tokens":"|shoeSize:eu-41|","out":[{"color":"ĐỎ","size":"41","ageGroup":"kids"},false]}
+{"f":"apparel","sub":"Womens","attrs":"{\"size\":\"M\",\"gender\":\"men\"}","tokens":null,"out":[{"size":"M","gender":"male","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"swimming","attrs":"{\"size\":\"xs\",\"color\":\"\",\"gender\":\"WOMEN\"}","tokens":null,"out":[{"size":"XS","gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":\"free-size\",\"color\":\"Other\",\"gender\":\"men\"}","tokens":null,"out":[{"size":"One size","gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"kids-","attrs":"{\"color\":\"Other\",\"gender\":1}","tokens":null,"out":[{"ageGroup":"kids"},false]}
+{"f":"apparel","sub":null,"attrs":"{\"size\":\"M\",\"color\":\"\"}","tokens":null,"out":[{"size":"M","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"kids-clothing","attrs":"{\"size\":\"\",\"shoeSize\":\"constructor\",\"gender\":\"kids\"}","tokens":null,"out":[{"ageGroup":"kids"},true]}
+{"f":"apparel","sub":"swimming","attrs":"{\"size\":\"eu-45\",\"shoeSize\":\"M\",\"color\":\"black\",\"gender\":\"constructor\"}","tokens":"|:m|size|","out":[{"color":"Black","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"maternity","attrs":"{}","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"shoes","attrs":"{\"gender\":\"constructor\"}","tokens":null,"out":[{"ageGroup":"adult"},true]}
+{"f":"apparel","sub":"shoes","attrs":"{\"color\":5}","tokens":"|shoeSize:eu-41|","out":[{"color":"5","size":"41","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"shoes","attrs":"{\"size\":\"eu-35\",\"shoeSize\":38,\"color\":\"OTHER\"}","tokens":"|Size:m|","out":[{"size":"35","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":\"eu-45\",\"gender\":1}","tokens":"|size:|","out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":null,"attrs":"{\"color\":5}","tokens":"|size:a:b|","out":[{"color":"5","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"constructor","attrs":"{\"size\":\"ſ\",\"color\":\"Navy Blue\"}","tokens":"|size:xs|size:m|","out":[{"color":"Navy Blue","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"maternity","attrs":"{\"shoeSize\":\"eu-45\",\"color\":\"__proto__\",\"gender\":\"constructor\"}","tokens":"size:l","out":[{"color":"__proto__","size":"L","gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"","attrs":"{\"size\":\"constructor\"}","tokens":"|:m|size|","out":[{"ageGroup":"adult"},false]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":\"xs-s\",\"shoeSize\":\"constructor\",\"gender\":\"unisex\"}","tokens":"|size:m|size:m|","out":[{"gender":"unisex","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"womens","attrs":"{\"shoeSize\":\" m\",\"gender\":\"kids\"}","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"kids-clothing","attrs":"{\"size\":\"XL\",\"shoeSize\":\"eu-35\",\"gender\":\"men\"}","tokens":null,"out":[{"size":"XL","gender":"male","ageGroup":"kids"},true]}
+{"f":"apparel","sub":null,"attrs":"{\"color\":5}","tokens":"","out":[{"color":"5","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"shoes","attrs":"{\"size\":\"ſ\",\"gender\":\"\"}","tokens":"|:m|size|","out":[{"ageGroup":"adult"},true]}
+{"f":"apparel","sub":"shoes","attrs":"{\"size\":\"xs-s\",\"color\":5,\"gender\":\"constructor\"}","tokens":null,"out":[{"color":"5","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"","attrs":"{\"color\":\"ĐỎ\",\"gender\":\"\"}","tokens":null,"out":[{"color":"ĐỎ","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":\"eu-45\",\"gender\":\"unisex\"}","tokens":"|:m|size|","out":[{"gender":"unisex","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"swimming","attrs":"{\"size\":\"EU-41\",\"shoeSize\":\"xs-s\"}","tokens":"|Size:m|","out":[{"size":"41","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":\"eu-45\",\"shoeSize\":\"xs-s\",\"color\":\"other \"}","tokens":"|size:m|","out":[{"color":"other ","size":"M","gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"kids-clothing","attrs":"{\"size\":\"constructor\",\"color\":\"\",\"gender\":\"unisex\"}","tokens":null,"out":[{"gender":"unisex","ageGroup":"kids"},true]}
+{"f":"apparel","sub":"kids-","attrs":"{\"size\":38,\"gender\":\"constructor\"}","tokens":"","out":[{"ageGroup":"kids"},false]}
+{"f":"apparel","sub":"","attrs":"{\"size\":\"xxl\",\"shoeSize\":\"constructor\"}","tokens":"size:l","out":[{"size":"L","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"kids-clothing","attrs":"{\"size\":38,\"gender\":\"\"}","tokens":"|Size:m|","out":[{"ageGroup":"kids"},true]}
+{"f":"apparel","sub":null,"attrs":"{\"size\":\"EU-41\",\"color\":\"black\",\"gender\":\"kids\"}","tokens":"","out":[{"color":"Black","size":"41","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"Womens","attrs":"{\"size\":\"ſ\",\"shoeSize\":\"eu-35\"}","tokens":null,"out":[{"ageGroup":"adult"},false]}
+{"f":"apparel","sub":"maternity","attrs":"{\"size\":\"constructor\",\"gender\":\"constructor\"}","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"kids-","attrs":"{\"size\":\"xs\",\"color\":\"Navy Blue\",\"gender\":\"\"}","tokens":"|size:xs|size:m|","out":[{"color":"Navy Blue","ageGroup":"kids"},false]}
+{"f":"apparel","sub":"shoes","attrs":"{\"size\":\"free-size\",\"shoeSize\":\"xs\",\"gender\":\"kids\"}","tokens":null,"out":[{"size":"One size","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"mens","attrs":"{\"color\":\"__proto__\"}","tokens":"|size:xs-s|","out":[{"color":"__proto__","gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":38,\"color\":\"ĐỎ\",\"gender\":\"men\"}","tokens":null,"out":[{"color":"ĐỎ","gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"swimming","attrs":"{\"size\":\"eu-45\",\"gender\":1}","tokens":null,"out":[{"ageGroup":"adult"},true]}
+{"f":"apparel","sub":"kids-","attrs":"{\"color\":\"black\"}","tokens":null,"out":[{"color":"Black","ageGroup":"kids"},false]}
+{"f":"apparel","sub":"Womens","attrs":"{\"size\":38}","tokens":"|size:m|size:m|","out":[{"ageGroup":"adult"},false]}
+{"f":"apparel","sub":"Womens","attrs":"{\"size\":\"xs\",\"shoeSize\":\"xs-s\"}","tokens":null,"out":[{"size":"XS","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"kids-clothing","attrs":"{\"size\":\"\",\"color\":\"ĐỎ\",\"gender\":\"unisex\"}","tokens":"size:l","out":[{"color":"ĐỎ","size":"L","gender":"unisex","ageGroup":"kids"},true]}
+{"f":"apparel","sub":"maternity","attrs":"{\"color\":\"OTHER\",\"gender\":\"WOMEN\"}","tokens":"size:l","out":[{"size":"L","gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"swimming","attrs":"{\"size\":\"eu-45\",\"shoeSize\":\"XL\",\"color\":\"black\",\"gender\":1}","tokens":"|size:|","out":[{"color":"Black","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"womens","attrs":"{}","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"kids-","attrs":"{\"size\":38,\"color\":\"\"}","tokens":null,"out":[{"ageGroup":"kids"},false]}
+{"f":"apparel","sub":"mens","attrs":"{\"size\":\"xs-s\",\"color\":\"\",\"gender\":1}","tokens":"|size:m|shoeSize:eu-41|","out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"","attrs":"{\"size\":\"xs-s\",\"color\":\"other \",\"gender\":\"\"}","tokens":"|Size:m|","out":[{"color":"other ","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"mens","attrs":"{}","tokens":"|size:xs-s|","out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":null,"attrs":"{\"size\":\"xs-s\",\"shoeSize\":\"s\",\"color\":\"OTHER\",\"gender\":\"kids\"}","tokens":"|:m|size|","out":[{"ageGroup":"adult"},false]}
+{"f":"apparel","sub":"womens","attrs":"{\"color\":\"__proto__\"}","tokens":null,"out":[{"color":"__proto__","gender":"female","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"Womens","attrs":"{\"size\":\"\",\"color\":\"black\",\"gender\":\"kids\"}","tokens":"|size:|","out":[{"color":"Black","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"mens","attrs":"{}","tokens":"|size:|","out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"swimming","attrs":"{\"size\":\"ſ\",\"color\":\"other \"}","tokens":"|:m|size|","out":[{"color":"other ","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"mens","attrs":"{\"shoeSize\":\"eu-45\",\"gender\":\"constructor\"}","tokens":"|size:m|","out":[{"size":"M","gender":"male","ageGroup":"adult"},true]}
+{"f":"apparel","sub":"Womens","attrs":"{\"size\":38,\"gender\":\"WOMEN\"}","tokens":"|size:|","out":[{"gender":"female","ageGroup":"adult"},false]}
+{"f":"apparel","sub":"kids-","attrs":"{\"size\":\"eu-35\"}","tokens":"|:m|size|","out":[{"size":"35","ageGroup":"kids"},false]}
+{"f":"apparel","sub":null,"attrs":"{\"size\":\"\",\"shoeSize\":\"M\",\"gender\":\"constructor\"}","tokens":null,"out":[{"size":"M","ageGroup":"adult"},false]}
+{"f":"ids","attrs":null,"brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":1,\"gtin\":\"96385074\"}","brand":"apple","out":{"gtin":"96385074","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"8935001820018\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\" 8935001820017﻿\"}","brand":"","out":{"gtin":"8935001820017","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"23891853\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"550450112254\"}","brand":null,"out":{"gtin":"550450112254","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"1182453722970\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"71746710\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"35126916864647\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"185379584879\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"732231615563\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":true}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\" \"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"٨٩٣٥٠٠١٨٢\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"18400588635\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"3664275087975\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"76220893\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"95618438862611\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"86537877346\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"7454373743548\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"24119127867627\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":12345678901234567000}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"​\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"ean\":\"00000000\"}","brand":null,"out":{"gtin":"00000000","identifierExists":false}}
+{"f":"ids","attrs":"{\"ean\":\"052304189846\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"ean\":\"56234929959025\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"ean\":\"9118971278880\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"ean\":\"8358251524294\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"ean\":\"1566426599304\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"ean\":\"983877543721\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"ean\":\"54239228170826\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"ean\":1.5}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"ean\":\"BJ18A-RD\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"upc\":\"036000291452\"}","brand":null,"out":{"gtin":"036000291452","identifierExists":false}}
+{"f":"ids","attrs":"{\"upc\":\" \"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"upc\":\"47400897132\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"upc\":\"57628978155604\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"upc\":\"66932750078\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"upc\":\"87642037\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"upc\":\"07706848455\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"upc\":\"959517086189\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"upc\":8935001820017}","brand":"apple","out":{"gtin":"8935001820017","identifierExists":false}}
+{"f":"ids","attrs":"{\"upc\":[]}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"mpn\":\"12345678\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"mpn\":\"abc\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"mpn\":\"64226886841156\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"mpn\":\"121347682643\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"mpn\":\"07228608127139\"}","brand":"apple","out":{"mpn":"07228608127139","identifierExists":false}}
+{"f":"ids","attrs":"{\"mpn\":\"26300854938144\"}","brand":"apple","out":{"mpn":"26300854938144","identifierExists":false}}
+{"f":"ids","attrs":"{\"mpn\":\"21744191379\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"mpn\":\"32597972512796\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"mpn\":\"419002360928\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"mpn\":{}}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"ean\":\"٨٩٣٥٠٠١٨٢\",\"upc\":\"12345678\",\"mpn\":\"54239228170826\"}","brand":"apple","out":{"mpn":"54239228170826","identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"07228608127139\",\"mpn\":\"96705627094\"}","brand":"apple","out":{"mpn":"96705627094","identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"38568945142\",\"upc\":\"07706848455\",\"mpn\":{}}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\" 8935001820017﻿\",\"ean\":\"318433359352\",\"upc\":\"1586180739219\",\"mpn\":\"BJ18A-RD\"}","brand":null,"out":{"gtin":"8935001820017","identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"35353513734926\",\"upc\":\"38568945142\",\"mpn\":\"00000000\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"052304189846\",\"barcode\":\"893500182001\",\"ean\":\"3664275087975\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"74711352200734\",\"barcode\":\"38568945142\",\"ean\":\"893500182001\",\"upc\":\"70757471\",\"mpn\":\"24119127867627\"}","brand":"apple","out":{"mpn":"24119127867627","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"56234929959025\",\"barcode\":\"56234929959025\",\"ean\":\"96705627094\",\"upc\":0,\"mpn\":\"66932750078\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"9978356034790\",\"upc\":\"8358251524294\",\"mpn\":\"45710569238529\"}","brand":"","out":{"gtin":"9978356034790","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"7833927293328\",\"ean\":\" 8935001820017﻿\",\"mpn\":\"893500182001\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"983877543721\",\"ean\":\"036000291452\",\"upc\":\"56234929959025\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":true,\"barcode\":\"​\",\"ean\":\"893 5001 820017\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"121347682643\",\"mpn\":\"95823852539317\"}","brand":"apple","out":{"mpn":"95823852539317","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"96385074\",\"upc\":\"95618438862611\"}","brand":"","out":{"gtin":"96385074","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"65017221304\",\"ean\":8935001820017}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"052304189846\",\"ean\":{},\"upc\":\"57628978155604\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"54239228170826\",\"ean\":\"8935001820017\",\"mpn\":0}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"ean\":\"95823852539317\",\"upc\":\"  A 1 \",\"mpn\":\"65017221304\"}","brand":"apple","out":{"gtin":"95823852539317","mpn":"65017221304","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"95823852539317\",\"barcode\":\"77940141758322\",\"upc\":8935001820017,\"mpn\":\"45710569238529\"}","brand":"apple","out":{"gtin":"95823852539317","mpn":"45710569238529","identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":true,\"ean\":\"66932750078\",\"mpn\":\"318433359352\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"96705627094\",\"barcode\":\"191984731512\",\"mpn\":\"82396614\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"8358251524294\",\"mpn\":\"95823852539317\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":8935001820017,\"ean\":\"  A 1 \",\"upc\":\"71746710\",\"mpn\":\"1586180739219\"}","brand":null,"out":{"gtin":"8935001820017","identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"8935001820018\",\"upc\":\"8935001820017\",\"mpn\":\"86537877346\"}","brand":"apple","out":{"mpn":"86537877346","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"12655813145\",\"barcode\":\"1182453722970\",\"ean\":\"47400897132\",\"upc\":\"21744191379\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"66932750078\",\"barcode\":\"7454373743548\",\"ean\":\"٨٩٣٥٠٠١٨٢\",\"upc\":\"45710569238529\",\"mpn\":\"893500182001\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"00000000\",\"barcode\":true,\"mpn\":\"8935001820018\"}","brand":"","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":\"35126916864647\",\"barcode\":\"  A 1 \"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"1182453722970\",\"mpn\":\"86537877346\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\"052304189846\",\"mpn\":\"82396614\"}","brand":"apple","out":{"mpn":"82396614","identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":\"47400897132\",\"ean\":{},\"mpn\":\"96385074\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":1e+21,\"ean\":\"959517086189\",\"mpn\":\"185379584879\"}","brand":"","out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"barcode\":\" \",\"mpn\":\" 8935001820017﻿\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"23891853\",\"barcode\":1.5,\"ean\":\"9118971278880\",\"upc\":\"45710569238529\",\"mpn\":\"64226886841156\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"ids","attrs":"{\"gtin\":\"65017221304\",\"barcode\":\"abc\",\"upc\":\"32597972512796\",\"mpn\":\"1182453722970\"}","brand":"apple","out":{"mpn":"1182453722970","identifierExists":false}}
+{"f":"ids","attrs":"{\"barcode\":96385074,\"mpn\":\"83935107\"}","brand":"apple","out":{"gtin":"96385074","mpn":"83935107","identifierExists":false}}
+{"f":"ids","attrs":"{\"gtin\":0,\"ean\":\"3664275087975\",\"upc\":\"70757471\"}","brand":"","out":{"identifierExists":true}}
+{"f":"title","t":["node:fs"],"out":[null,null]}
+{"f":"title","t":["Combo 4 quân lot nam tam giac Bamboo Organic mêm min thoang mat"],"out":["underwear","underwear"]}
+{"f":"title","t":["Bộ khuỷu nối ống nước PVC 90 độ phi 27"],"out":[null,null]}
+{"f":"title","t":["utf8"],"out":[null,null]}
+{"f":"title","t":["4006381333931"],"out":[null,null]}
+{"f":"title","t":["beauty"],"out":[null,null]}
+{"f":"title","t":["Modern Wine Display Cabinet 117cm x 255cm x 40cm - Factory Price, 99% New"],"out":[null,null]}
+{"f":"title","t":["Bán. Qữe thữ đuoNG / huyet-mới"],"out":["medical","medical"]}
+{"f":"title","t":["giac hoix"],"out":[null,null]}
+{"f":"title","t":["dai that lung"],"out":["medical","medical"]}
+{"f":"title","t":["nep dau goi"],"out":["medical","medical"]}
+{"f":"title","t":["accu chekx"],"out":[null,null]}
+{"f":"title","t":["Bán Thít vit mới"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["BáN / dữi Toi / Ga_mớí"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["Bán líNgeriệ-mới"],"out":["underwear","underwear"]}
+{"f":"title","t":["abv"],"out":[null,null]}
+{"f":"title","t":["cabinetsx"],"out":[null,null]}
+{"f":"title","t":["desk"],"out":[null,null]}
+{"f":"title","t":["BÁn Naphthá_mỚi"],"out":["flammable","flammable"]}
+{"f":"title","t":["hypodermic"],"out":["medical","medical"]}
+{"f":"title","t":["tick treatmentx"],"out":[null,null]}
+{"f":"title","t":["basketsx"],"out":[null,null]}
+{"f":"title","t":["guppy"],"out":[null,null]}
+{"f":"title","t":["vang sui"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["bia.budweiser"],"out":[null,null]}
+{"f":"title","t":["remy.martin"],"out":[null,null]}
+{"f":"title","t":["Hở. tRở cot. sởng Tởm. huM cotton"],"out":[null,null]}
+{"f":"title","t":["12 %"],"out":[null,null]}
+{"f":"title","t":["neP caNg. chán.tHệRmometer"],"out":["medical","medical"]}
+{"f":"title","t":["hángệRs tim. hệo"],"out":[null,null]}
+{"f":"title","t":["iPHởne 15 🍷 Xuat 375ml íPhonệ. 15"],"out":[null,null]}
+{"f":"title","t":["quan_Lot, bra, Nep. dáu. goi, iPHone_15, 6 / cans"],"out":["underwear","underwear"]}
+{"f":"title","t":["Suon Sữn"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["khop_daữ / goí 330 mL hygrometer"],"out":["medical","medical"]}
+{"f":"title","t":["VàNg vang đo íPHone_15 40%"],"out":[null,null]}
+{"f":"title","t":["chan gio-sáu, gupPY, bLood_prệSsuRệ mởnitor, iPhone 15"],"out":["medical","medical"]}
+{"f":"title","t":["HangệR, iPhoNệ 15"],"out":[null,null]}
+{"f":"title","t":["íPhone 15, abv, vang-do, frídgệ"],"out":[null,null]}
+{"f":"title","t":["đai_thát luNg"],"out":["medical","medical"]}
+{"f":"title","t":["proTein sữPpLeMent tro_luc_khop nexgaRd"],"out":["medical","medical"]}
+{"f":"title","t":["vang_dở, cHaN / gíở saữ, FởR doGs, Bin, caRtởn of"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["ởxyGen_concệNtrátoR Que_tHu đuonG huyet CoTtởn glass"],"out":["medical","medical"]}
+{"f":"title","t":["cáse ởf. 24 caN"],"out":[null,null]}
+{"f":"title","t":["flệa-ánđ / tiCK abv cLởck"],"out":["vet_medicine","vet_medicine"]}
+{"f":"title","t":["sPhyGmomanometeR.brá.hYGRoMệtệR.tRở LuC KhoP.aQuarium"],"out":["medical","medical"]}
+{"f":"title","t":["xuat canh_ga"],"out":[null,null]}
+{"f":"title","t":["bao. ve kHởp quá abv"],"out":[null,null]}
+{"f":"title","t":["Cánh / ga, lineđ, clocK"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["may-xong. muí refRigeraTor dái. dieu chính caNh-ga GlucoSe tệst. strip"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["váNg HyGrometer 375mL"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["K íPhoNe / 15 vÀng sởfá"],"out":[null,null]}
+{"f":"title","t":["canh ga GlassWare qua"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["vien-uong"],"out":["supplement","supplement"]}
+{"f":"title","t":["x.bRaZil"],"out":[null,null]}
+{"f":"title","t":["375ml pooL vÀnG İ xuaT"],"out":[null,null]}
+{"f":"title","t":["whisky, İ, Storagệ, henneSSY"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["gởLdFiSh.6 Cans.nep caNg / chan.jởhnnie_walker"],"out":["medical","medical"]}
+{"f":"title","t":["glucose_test / strip.ß"],"out":["medical","medical"]}
+{"f":"title","t":["glass mệat"],"out":[null,null]}
+{"f":"title","t":["đái. bo. Goi.ca ba. Sa"],"out":[null,null]}
+{"f":"title","t":["heariNG / aid tro-luC khop Bia_tíGệr 12 %"],"out":["medical","medical"]}
+{"f":"title","t":["40% LíNed Cotton GLáss heNneSsY"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["línện"],"out":[null,null]}
+{"f":"title","t":["375ml 🍷 Cups naphTha"],"out":["flammable","flammable"]}
+{"f":"title","t":["vang_do skiRt"],"out":[null,null]}
+{"f":"title","t":["Qua, abV, Xuat"],"out":[null,null]}
+{"f":"title","t":["đính-Hính cot song"],"out":["medical","medical"]}
+{"f":"title","t":["pinot, 330 mL, braZiL, qua, glasS"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["stoRage stethosCởPệ 🍷 do than NHiệT 6_cans"],"out":["medical","medical"]}
+{"f":"title","t":["330 Ml Qua xuat íPhone 15"],"out":[null,null]}
+{"f":"title","t":["x.boXệr. briệfs.dai chong gu.hanger"],"out":["medical","medical"]}
+{"f":"title","t":["abv Váng for. dogs"],"out":[null,null]}
+{"f":"title","t":["xuát.ß.chair.Sip_nám"],"out":["underwear","underwear"]}
+{"f":"title","t":["qua, postữre. coRrector, 🍷, ß"],"out":[null,null]}
+{"f":"title","t":["oxygen-conCenTraTor K 🍷 orgáNiseR"],"out":["medical","medical"]}
+{"f":"title","t":["vođKa iPhởne 15 brazil qua"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["stoRage polyeSTệr Lined"],"out":[null,null]}
+{"f":"title","t":["boởks.１２.750Ml"],"out":[null,null]}
+{"f":"title","t":["Vàng canh_ga"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["bia_caRlsberg.6 / cáns.Cáse. of 24 / cán.xuat.Box. for"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["CaNh-gá, 5 L, CáSệ oF 24 can, váng. đở"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["750ml Knee / braCệ do_Than_nHiet"],"out":["medical","medical"]}
+{"f":"title","t":["Físh oil 375ml skirt vaNg đo bálLantíne"],"out":["supplement","supplement"]}
+{"f":"title","t":["tHái dởc K merlởt thoaT Vi dia_dệm"],"out":["medical","medical"]}
+{"f":"title","t":["Bap bo. uc 12_% thữc_PHaM chuc / nang strởNgbởw henNệssY"],"out":["supplement","supplement"]}
+{"f":"title","t":["íPhone. 15.x.skirt.ong nghe / y tệ.Máy_do. dữong HữYệt"],"out":["medical","medical"]}
+{"f":"title","t":["caBernet lined"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["qua K 750ml"],"out":[null,null]}
+{"f":"title","t":["LiNed, 🍷, lined"],"out":[null,null]}
+{"f":"title","t":["sTorage.ß.bia coroNa.🍷.StoRage"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["blởod / pRessữre / Monitor.y te"],"out":["medical","medical"]}
+{"f":"title","t":["Storage.İ.Remy. martin.báCKpack.xuong banh_che"],"out":["medical","medical"]}
+{"f":"title","t":["dai chởNg gu.K.vang dở.SacH.brazíl"],"out":["medical","medical"]}
+{"f":"title","t":["prởsecco"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["cárTon of.ReFrigệrator.hygromeTer"],"out":[null,null]}
+{"f":"title","t":["K, iPHoNe-15, xuat, Winệ, １２"],"out":[null,null]}
+{"f":"title","t":["pool casệ-oF"],"out":[null,null]}
+{"f":"title","t":["glass feed hYgrởmeter butane"],"out":["flammable","flammable"]}
+{"f":"title","t":["đai dáu-goí.Xuat.Stởries.Vang"],"out":["medical","medical"]}
+{"f":"title","t":["hyGrởmệTệr thit. vit weátheR"],"out":[null,null]}
+{"f":"title","t":["nep_đaữ goí.K.330 ml"],"out":["medical","medical"]}
+{"f":"title","t":["book.co dinh / khop"],"out":["medical","medical"]}
+{"f":"title","t":["K, gláss, biá_cáRLsBệrg"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["líNed bra"],"out":["underwear","underwear"]}
+{"f":"title","t":["40% tRí-lieu braZíL"],"out":["medical","medical"]}
+{"f":"title","t":["xuonG. banH chệ"],"out":[null,null]}
+{"f":"title","t":["xuat.xuat.vaNg.bao Ve đáu goí"],"out":["medical","medical"]}
+{"f":"title","t":["gláss, Thoát. Ví / dia_deM, bao vệ đáu-Goí"],"out":["medical","medical"]}
+{"f":"title","t":["hangệr, stethởscoPe, áquaRium, 330_ml, maRinade"],"out":["medical","medical"]}
+{"f":"title","t":["SS, K, bbQ"],"out":[null,null]}
+{"f":"title","t":["váng_sữi vaNg Spirits"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["nhap mugS ß Nháp"],"out":[null,null]}
+{"f":"title","t":["sinoCare.beaniệ.canH ga.blood_glữcose.bRalette"],"out":["medical","medical"]}
+{"f":"title","t":["5 L Glass for cáTs bữtáne"],"out":["flammable","flammable"]}
+{"f":"title","t":["5 l CaNH ga 40%"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["reMY / maRTín SS"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["kiM-tiệm thững Bia ábV GLucose_mệter oxygen_concentRáTor"],"out":["medical","medical"]}
+{"f":"title","t":["Nệp_nGon / tay"],"out":["medical","medical"]}
+{"f":"title","t":["iPhoNệ_15 １２ xuat"],"out":[null,null]}
+{"f":"title","t":["bloởd PRessurệ / monítor ruou. VaNg 6 canS"],"out":["medical","medical"]}
+{"f":"title","t":["vàng.uC / ga.náC / đám.abV.330 mL"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["prởsecco sofa 40% sTởrage"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["canh ga iPhone 15 hYgrometeR x"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["bao-Vệ_cởt / sonG, charM, cHairs, xuat, 🍷"],"out":["medical","medical"]}
+{"f":"title","t":["bloođ-preSSữre mởnitor, áBv, rữởu, bá-Chi_heo"],"out":["medical","medical"]}
+{"f":"title","t":["K vàng braZíl 🍷"],"out":[null,null]}
+{"f":"title","t":["guPpy, bia sápporở, beanie, Goldfish"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["Mug bia. tữoi prởseccở"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["draWer, maY hut sữa, İ"],"out":["medical","medical"]}
+{"f":"title","t":["kiTcHeN.bia-ha nởi"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["nhap, 40%, Case. of_24 / can, Táble"],"out":[null,null]}
+{"f":"title","t":["inSuLin SyRíngệ.dráweR.xữaT.🍷"],"out":["medical","medical"]}
+{"f":"title","t":["Frontline / PLữS, NhaP, 330 / mL"],"out":["vet_medicine","vet_medicine"]}
+{"f":"title","t":["vang 🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷aaaaaaaaaa 750ml"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["vang 🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷aaaaaaa 750ml"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["vang 🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷aaaaaaaaaa 750ml"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["vang 🍷🍷🍷🍷🍷🍷🍷aaaaaaaaaaaaaaaaaaaaaaaaa 750ml"],"out":[null,null]}
+{"f":"title","t":["vang 🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷🍷aaaaa 750ml"],"out":[null,null]}
+{"f":"title","t":["vang 🍷🍷🍷🍷🍷aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 750ml"],"out":[null,null]}
