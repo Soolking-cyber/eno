@@ -26,6 +26,7 @@ use eno_base::types::SerializedListingCard;
 use eno_core::{cx::Cx, edition_scope::RequestMemo};
 use eno_db::{DbTime, float15, sqlx::QueryBuilder};
 use eno_guard::{Json, only_get};
+use eno_listings::common_words::suited;
 use eno_listings::feed_query::{FeedError, Feeds};
 use eno_listings::listing_map_glyph::{MapGlyph, map_glyph_for};
 use eno_listings::map_area::{Named, Place, Wards, named, no_point, outside_towers, row_place};
@@ -145,7 +146,8 @@ async fn filters(
     let found = found.await?.without(&[]);
     // The building pins count their own units; the map asks for them here when those pins could not be read.
     let outside = (p.get("towers") != Some("0")).then(outside_towers);
-    Ok(found.into_iter().chain(outside).collect())
+    let all = found.into_iter().chain(outside).collect();
+    Ok(suited(&feeds.listings().db, all).await)
 }
 
 /// `scopedListingWhere({ AND: [...filters, ...more] })`

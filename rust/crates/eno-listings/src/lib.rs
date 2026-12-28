@@ -13,6 +13,7 @@ pub mod c_category_load_category;
 pub mod categories;
 pub mod category_place;
 pub mod category_rails;
+pub mod common_words;
 pub mod content_teacher_cost_index_editions;
 pub mod dead_stock;
 pub mod dead_stock_media;

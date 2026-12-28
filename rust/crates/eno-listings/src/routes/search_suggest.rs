@@ -406,7 +406,11 @@ impl Candidates {
         self.fetch(q).await
     }
 
-    async fn is_common(&self, filter: &ListingWhere) -> Result<bool, String> {
+    /// Whether `filter`, which may be about any row, holds for a good part of the live ones.
+    ///
+    /// # Errors
+    /// The database's.
+    pub async fn is_common(&self, filter: &ListingWhere) -> Result<bool, String> {
         let mut q = QueryBuilder::new("");
         push_sample(&mut q, filter);
         let found: i64 = q
