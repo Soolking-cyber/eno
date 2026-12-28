@@ -93,11 +93,12 @@ fn cx_in(node_env: &str, database: &str, auth: Option<&str>) -> Cx {
     }
 }
 
-/// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file.
+/// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file. The session has the id of its
+/// person.
 fn bearer(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub }));
+    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub }));
     format!("Bearer {head}.{claims}.c2ln")
 }
 
@@ -241,11 +242,30 @@ fn database() -> (String, String) {
     (url, login)
 }
 
+/// The functions the login asks through.
+async fn functions(sql: &mut PgConnection) {
+    let sessions = "CREATE SCHEMA IF NOT EXISTS auth; CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, user_id uuid NOT NULL)";
+    for all in [
+        sessions,
+        include_str!("../../../../../scripts/rust-login-own-rows.sql"),
+        include_str!("../../../../../scripts/rust-login-own-writes.sql"),
+    ] {
+        sqlx::raw_sql(all).execute(&mut *sql).await.unwrap();
+    }
+}
+
+/// Everybody is signed in.
+const SESSIONS: [&str; 2] = [
+    "DELETE FROM auth.sessions",
+    r#"INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM "Profile""#,
+];
+
 /// The cases that reach `lib/price-alerts`, or those that do not.
 async fn replay(store: bool) -> usize {
     let (url, login) = database();
     let _turn = ONE_AT_A_TIME.lock().await;
     let mut sql = PgConnection::connect(&url).await.unwrap();
+    functions(&mut sql).await;
     let apps = [P, Q].map(|who| app(&cx(&login, Some(&auth_server(who)))));
     let mut steps = 0;
     for line in CASES.lines() {
@@ -257,6 +277,9 @@ async fn replay(store: bool) -> usize {
         run(&mut sql, EMPTY).await;
         run(&mut sql, WORLD).await;
         for statement in &case.sql {
+            run(&mut sql, statement).await;
+        }
+        for statement in SESSIONS {
             run(&mut sql, statement).await;
         }
         if case.away {
@@ -332,6 +355,7 @@ async fn only_a_development_server_has_no_limit() {
     let (url, login) = database();
     let _turn = ONE_AT_A_TIME.lock().await;
     let mut sql = PgConnection::connect(&url).await.unwrap();
+    functions(&mut sql).await;
     // An account that has used up its hour.
     let mut cases = CASES
         .lines()
@@ -343,6 +367,9 @@ async fn only_a_development_server_has_no_limit() {
         run(&mut sql, EMPTY).await;
         run(&mut sql, WORLD).await;
         for statement in &spent.sql {
+            run(&mut sql, statement).await;
+        }
+        for statement in SESSIONS {
             run(&mut sql, statement).await;
         }
         let app = app(&cx_in(node_env, &login, Some(&auth)));

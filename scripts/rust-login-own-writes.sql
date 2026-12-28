@@ -102,7 +102,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
      AND (listing IS NOT NULL OR (r."targetProfileId" IS NOT DISTINCT FROM person
      AND (person IS NOT NULL OR r."targetSellerId" = shop)))))
      AND (r.status = 'open' OR r.status = ANY (settled))
-   ORDER BY r.status = 'open' DESC, CASE WHEN r.status = 'open' THEN r.id END, r."createdAt" DESC, r.id DESC LIMIT 11
+   ORDER BY r.status = 'open' DESC, CASE WHEN r.status = 'open' THEN r.id END, r."createdAt" DESC, r.id DESC LIMIT 10
 $$;
 
 -- The same for a report about a review or a help text, which is named by the start of the case's first system row (eno-messages: reported_content.rs).
@@ -113,7 +113,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
    WHERE r."reporterProfileId" = who AND (r.status = 'open' OR r.status = ANY (settled))
      AND EXISTS (SELECT 1 FROM public."DisputeMessage" m WHERE m."reportId" = r.id AND m."senderRole" = 'system' AND starts_with(m.body, token))
    ORDER BY r.status = 'open' DESC, CASE WHEN r.status = 'open' THEN r."createdAt" END, CASE WHEN r.status = 'open' THEN r.id END,
-     r."createdAt" DESC, r.id DESC LIMIT 11
+     r."createdAt" DESC, r.id DESC LIMIT 10
 $$;
 
 CREATE OR REPLACE FUNCTION public.open_reports_on(listing text) RETURNS bigint
