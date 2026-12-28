@@ -497,6 +497,12 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'xe-may-dien-cu', lang: 'vi', published: '2026-12-27', reviewed: '2026-12-27', reviewedDigest: '083468c6151f0ed8', pair: 'used-electric-scooters-vietnam' },
   { slug: 'tu-lanh-cu', lang: 'vi', published: '2026-12-27', reviewed: '2026-12-27', reviewedDigest: 'a433952d7772e6a0', pair: 'used-fridge-prices-vietnam' },
   { slug: 'thanh-ly-ghe-van-phong', lang: 'vi', published: '2026-12-27', reviewed: '2026-12-27', reviewedDigest: '5cfffaa59f0a0701', pair: 'used-office-chairs-vietnam' },
+  { slug: 'vinfast-electric-scooter-prices-vietnam', lang: 'en', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: 'c18788704927e5fa', pair: 'gia-xe-may-dien-vinfast-2026' },
+  { slug: 'used-dell-core-i3-laptop', lang: 'en', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '8836e1ccbc5ac040', pair: 'laptop-dell-core-i3-cu' },
+  { slug: 'gia-xe-may-dien-vinfast-2026', lang: 'vi', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '27784b8b63a4a616', pair: 'vinfast-electric-scooter-prices-vietnam' },
+  { slug: 'laptop-dell-core-i3-cu', lang: 'vi', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '56c4c55b8e72783b', pair: 'used-dell-core-i3-laptop' },
+  { slug: 'jobs-in-vietnam-for-english-speakers', lang: 'en', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '5280aee546487c81', pair: 'viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai' },
+  { slug: 'viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '591ffbe13db89a43', pair: 'jobs-in-vietnam-for-english-speakers' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

@@ -1,0 +1,560 @@
+{
+  "slug": "gia-xe-may-dien-vinfast-2026",
+  "title": "Giá xe máy điện VinFast 2026 theo từng mẫu tại Việt Nam",
+  "description": "Giá xe máy điện VinFast theo từng mẫu từ ngày 2 tháng 12 năm 2026, kèm hoặc không kèm pin, tầm chạy, tốc độ tối đa, quy định bằng lái và chi phí thuê tháng.",
+  "h1": "Giá xe máy điện VinFast tại Việt Nam: mua kèm pin, không kèm pin hay thuê theo tháng",
+  "eyebrow": "Xe máy điện",
+  "intro": "Bảng giá xe máy điện VinFast có 20 mục, áp dụng từ ngày 2 tháng 12 năm 2026 theo Báo Quốc tế; bảy mục có thể mua không kèm pin, giúp giảm giá mua từ 16% đến 31%. Khi đó, bạn trả phí thuê pin hằng tháng. Theo các mức giá chúng tôi đã kiểm tra, mua Evo Grand mới bắt đầu lợi hơn thuê tại Hà Nội vào khoảng tháng thứ sáu, chưa tính tiền bán lại. Các mẫu giới hạn ở 50 km/h và 4 kW không cần bằng lái.",
+  "keyPoints": [
+    "Giá trải từ {{vnd:9600000}} cho Amio hoặc Amio S đến {{vnd:65900000}} cho Rasad, đã gồm pin và 8% VAT, theo [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), tính đến tháng 12 năm 2026.",
+    "Thuê pin tốn {{vnd:175000}} mỗi tháng cho một pin hoặc {{vnd:300000}} cho hai pin, theo đại lý [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien), xem ngày 26 tháng 12 năm 2026.",
+    "Với mức phí đó, mua pin mất khoảng 26 đến 33 tháng để hoàn vốn, nhưng [V-Green](https://vgreen.net/vi/san-pham-dich-vu) yêu cầu phải có hợp đồng thuê pin mới được dùng tủ đổi pin.",
+    "Evo Lite, Evo Grand Lite, Flazz, Flazz Max, ZGoo và các mẫu Amio được bán với tốc độ dưới mốc 50 km/h. Evo, Feliz II, Kyo, Viper, Kinet, Sadie và Rasad cần bằng lái.",
+    "Một số bài viết trong tháng 12 vẫn đăng mức giá cũ cao hơn. Hãy xin đại lý báo giá có ghi ngày trước khi đặt cọc."
+  ],
+  "sections": [
+    {
+      "id": "vinfast-price-in-vietnam-by-model",
+      "title": "Xe máy điện VinFast giá bao nhiêu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Một chiếc xe máy điện VinFast mới (tiếng Trung là 電動機車) có giá {{vnd:9600000-65900000}} kèm pin, theo [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), tính đến tháng 12 năm 2026. VinFast là hãng xe Việt Nam và tự đặt giá niêm yết."
+        },
+        {
+          "type": "p",
+          "text": "VinFast công bố các con số này trong [thông báo giá tháng 12 năm 2026](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026). Trang đó từ chối trình đọc của chúng tôi vào ngày 26 tháng 12 năm 2026, nên giá dưới đây lấy từ bản đăng lại bảng giá của Báo Quốc tế. Giá đã gồm 8% VAT và chưa gồm phụ kiện."
+        },
+        {
+          "type": "table",
+          "caption": "Giá niêm yết của VinFast từ ngày 2 tháng 12 năm 2026, theo Báo Quốc tế. Tầm chạy và tốc độ là số liệu hãng công bố, theo các báo được dẫn liên kết bên dưới bảng. Cột bằng lái áp dụng quy định 50 km/h và 4 kW cho các số liệu đó.",
+          "headers": [
+            "Mẫu xe",
+            "Kèm pin",
+            "Không kèm pin (bạn thuê pin)",
+            "Tầm chạy và tốc độ tối đa công bố",
+            "Cần bằng lái không?"
+          ],
+          "rows": [
+            [
+              "Amio / Amio S",
+              "{{vnd:9600000}}",
+              "Không bán",
+              "65 km; Amio 30 km/h, Amio S dưới 25 km/h",
+              "Không"
+            ],
+            [
+              "ZGoo",
+              "{{vnd:11300000}}",
+              "Không bán",
+              "70 km; 39 km/h",
+              "Không"
+            ],
+            [
+              "Flazz",
+              "{{vnd:12200000}}",
+              "Không bán",
+              "70 km, hoặc 135 km khi có pin thứ hai; 39 km/h",
+              "Không"
+            ],
+            [
+              "Amio S2",
+              "{{vnd:12500000}}",
+              "Không bán",
+              "65 km; dưới 25 km/h",
+              "Không"
+            ],
+            [
+              "Evo Grand Lite",
+              "{{vnd:14500000}}",
+              "Không bán",
+              "70 km, hoặc 198 km khi có pin thứ hai; 48 km/h",
+              "Không"
+            ],
+            [
+              "Flazz Max",
+              "{{vnd:15300000}}",
+              "{{vnd:10500000}}",
+              "87 km; 49 km/h",
+              "Không"
+            ],
+            [
+              "Evo Lite",
+              "{{vnd:17800000}}",
+              "{{vnd:13200000}}",
+              "85 km, hoặc 165 km với hai pin; 49 km/h",
+              "Không"
+            ],
+            [
+              "Evo Grand",
+              "{{vnd:19500000}}",
+              "Không bán",
+              "134 km, hoặc 262 km khi có pin thứ hai; 70 km/h",
+              "Có"
+            ],
+            [
+              "Evo",
+              "{{vnd:21100000}}",
+              "{{vnd:15800000}}",
+              "165 km với hai pin; 70 km/h",
+              "Có"
+            ],
+            [
+              "Evo Grand II",
+              "{{vnd:22900000}}",
+              "Không bán",
+              "Chưa xác nhận",
+              "Hỏi tốc độ thiết kế"
+            ],
+            [
+              "Feliz 2025",
+              "{{vnd:23000000}}",
+              "Không bán",
+              "134 km, hoặc 262 km khi có pin thứ hai; 70 km/h",
+              "Có"
+            ],
+            [
+              "Feliz 2027",
+              "{{vnd:23900000}}",
+              "Không bán",
+              "Chưa xác nhận",
+              "Hỏi tốc độ thiết kế"
+            ],
+            [
+              "Feliz II",
+              "{{vnd:24700000}}",
+              "{{vnd:19000000}}",
+              "82 km, hoặc 156 km với hai pin; 70 km/h",
+              "Có"
+            ],
+            [
+              "Evo Premia / Premia Limited",
+              "{{vnd:24900000}} / {{vnd:26900000}}",
+              "Không bán",
+              "Chưa xác nhận",
+              "Hỏi tốc độ thiết kế"
+            ],
+            [
+              "Kyo",
+              "{{vnd:30300000}}",
+              "{{vnd:25000000}}",
+              "160 km với hai pin; 64 km/h",
+              "Có"
+            ],
+            [
+              "Viper",
+              "{{vnd:34600000}}",
+              "{{vnd:29000000}}",
+              "82 km, hoặc 156 km với hai pin; 70 km/h",
+              "Có"
+            ],
+            [
+              "Kinet (hai pin)",
+              "{{vnd:43900000}}",
+              "{{vnd:34000000}}",
+              "145 km; 90 km/h",
+              "Có"
+            ],
+            [
+              "Sadie (hai pin)",
+              "{{vnd:51900000}}",
+              "Không bán",
+              "160 km; 100 km/h",
+              "Có"
+            ],
+            [
+              "Rasad (hai pin)",
+              "{{vnd:65900000}}",
+              "Không bán",
+              "160 km; 100 km/h",
+              "Có"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thông số lấy từ [Báo Nghệ An](https://baonghean.vn/9-xe-may-dien-vinfast-evo-lite-den-amio-s2-cho-hoc-sinh-cap-3-gia-va-thong-so-10346053.html) và [Báo Hà Tĩnh](https://baohatinh.vn/tv/vinfast-evo-lite-grand-lite-va-7-xe-may-dien-cho-hoc-sinh-cap-3-dang-can-nhac-48276.html) (các mẫu tốc độ thấp, tháng 7 năm 2026), [Sức khỏe & Đời sống](https://phapluat.suckhoedoisong.vn/top-7-xe-may-dien-vinfast-ho-tro-doi-pin-linh-hoat-nam-2026-voi-muc-gia-tu-125-trieu-dong-284508.html) (Evo, Feliz II, Viper, tháng 8 năm 2026), [Sài Gòn Giải Phóng](https://www.sggp.org.vn/vinfast-ra-mat-bo-doi-kinet-va-kyo-post863152.html) (Kinet và Kyo, tháng 7 năm 2026), [Báo Quốc tế](https://baoquocte.vn/vinfast-sadie-va-rasad-ra-mat-xe-may-dien-gia-tu-59-9-trieu-dong-472289.html) (Sadie và Rasad, tháng 11 năm 2026), [VietTimes](https://viettimes.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-duoc-toi-262-kmlan-sac-post187875.html) (Evo Grand và Evo Grand Lite) và [Người Quan Sát](https://nguoiquansat.vn/vinfast-ra-mat-3-mau-xe-may-dien-ho-tro-pin-thao-roi-pham-vi-di-chuyen-len-toi-262km-khi-sac-day-242539.html) (Feliz)."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao các trang khác ghi giá cao hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể họ vẫn đăng bảng giá trước ngày 2 tháng 12. [Dân trí](https://dantri.com.vn/o-to-xe-may/vinfast-cong-bo-gia-xe-may-dien-moi-giam-cao-nhat-13-trieu-dong-20261202080455571.htm) đưa tin vào tháng 12 năm 2026 rằng trước đó Amio có giá {{vnd:11600000}}, Viper kèm pin {{vnd:40600000}} và Rasad {{vnd:78900000}}."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Kiểm tra xem giá tháng 12 còn áp dụng không",
+          "text": "Dân trí cho biết đợt giảm giá gắn với chương trình khuyến mãi kết thúc ngày 19 tháng 12 năm 2026. Sau ngày đó, [Ngôi Sao](https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html) (ngày 22 tháng 12) vẫn đăng mức giá thấp hơn, và [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien) vẫn hiển thị phần lớn các mức giá này vào ngày 26 tháng 12. Chúng tôi không tìm thấy thông báo gia hạn nào của VinFast, vì vậy hãy xin báo giá có ghi ngày."
+        }
+      ]
+    },
+    {
+      "id": "with-or-without-the-battery",
+      "title": "Nên mua xe máy điện VinFast kèm pin hay không kèm pin?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy mua pin nếu bạn sẽ dùng xe khoảng ba năm và có thể sạc tại nhà. Hãy thuê pin nếu bạn muốn dùng tủ đổi pin hoặc trả ít tiền hơn lúc mua."
+        },
+        {
+          "type": "p",
+          "text": "Phí thuê là {{vnd:175000}} mỗi tháng cho một pin và {{vnd:300000}} cho hai pin, không giới hạn quãng đường, theo [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien), xem ngày 26 tháng 12 năm 2026. [Một nơi bán xe máy điện VinFast khác](https://xemaydienvinfast.vn/chinh-sach-thue-va-doi-pin-vinfast-2026) báo mức cọc pin {{vnd:500000}} vào tháng 2 năm 2026. Hãy xác nhận cả hai khoản trong hợp đồng."
+        },
+        {
+          "type": "table",
+          "caption": "Chúng tôi tự tính: lấy chênh lệch giá tháng 12 năm 2026 chia cho phí thuê pin hằng tháng. Giả định xe dùng một pin, trừ Kinet có hai pin.",
+          "headers": [
+            "Mẫu xe",
+            "Tiền trả thêm để mua pin",
+            "Phí thuê pin mỗi tháng",
+            "Số tháng để hòa vốn"
+          ],
+          "rows": [
+            [
+              "Evo Lite",
+              "{{vnd:4600000}}",
+              "{{vnd:175000}}",
+              "Khoảng 26"
+            ],
+            [
+              "Flazz Max",
+              "{{vnd:4800000}}",
+              "{{vnd:175000}}",
+              "Khoảng 27"
+            ],
+            [
+              "Evo",
+              "{{vnd:5300000}}",
+              "{{vnd:175000}}",
+              "Khoảng 30"
+            ],
+            [
+              "Kyo",
+              "{{vnd:5300000}}",
+              "{{vnd:175000}}",
+              "Khoảng 30"
+            ],
+            [
+              "Viper",
+              "{{vnd:5600000}}",
+              "{{vnd:175000}}",
+              "Khoảng 32"
+            ],
+            [
+              "Feliz II",
+              "{{vnd:5700000}}",
+              "{{vnd:175000}}",
+              "Khoảng 33"
+            ],
+            [
+              "Kinet",
+              "{{vnd:9900000}}",
+              "{{vnd:300000}}",
+              "Khoảng 33"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Pin đã mua đứt có đổi được không?"
+        },
+        {
+          "type": "p",
+          "text": "Không đổi được tại tủ: [V-Green](https://vgreen.net/vi/san-pham-dich-vu), mạng lưới sạc cho xe VinFast, yêu cầu hợp đồng thuê pin còn hiệu lực. Người đi xe cũng phải là chủ xe, điều cần lưu ý nếu bạn mượn hoặc thuê xe."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Đổi pin:** {{vnd:9000}} mỗi lần. Các mẫu MAX được hỗ trợ có 20 lần đổi mỗi tháng không mất phí đến ngày 30 tháng 6 năm 2028, theo V-Green, xem vào tháng 12 năm 2026.",
+            "**Sạc công cộng:** {{vnd:3858}} mỗi kWh đã gồm VAT, theo V-Green, xem vào tháng 12 năm 2026. Như vậy, sạc đầy một pin 1,5 kWh tốn khoảng {{vnd:5800}}, chưa tính hao hụt khi sạc."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which-models-need-a-licence",
+      "title": "Xe máy điện VinFast nào cần bằng lái?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe không cần bằng lái nếu có tốc độ thiết kế từ 50 km/h trở xuống và động cơ từ 4 kW trở xuống; người lái phải từ 16 tuổi trở lên. Đây là cách [Luật 36/2024/QH15](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html) định nghĩa xe gắn máy."
+        },
+        {
+          "type": "p",
+          "text": "Vượt một trong hai giới hạn thì xe được tính là xe mô tô. Hạng A1 áp dụng cho xe hai bánh có động cơ điện đến 11 kW, từ 18 tuổi. Ngay cả Sadie và Rasad, với công suất cực đại 7,5 kW, cũng thuộc hạng A1."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Khác một chữ là khác quy định",
+          "text": "Evo Lite bị giới hạn ở 49 km/h, còn Evo đạt 70 km/h. Evo Grand Lite và Evo Grand cũng khác nhau như vậy. Hãy kiểm tra tên mẫu và tốc độ thiết kế trên giấy tờ, đừng chỉ nhìn tem trên thân xe."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bằng lái của bạn được cấp ở nước ngoài, hãy đọc [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) và [bằng lái xe quốc tế tại Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) trước khi chọn mẫu chạy 70 km/h."
+        }
+      ]
+    },
+    {
+      "id": "rent-a-vinfast-by-the-month",
+      "title": "Thuê xe máy điện VinFast theo tháng giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Các gói thuê tháng chúng tôi kiểm tra ngày 26 tháng 12 năm 2026 có giá {{vnd:1950000-4800000}}, tùy thành phố, mẫu xe và đời xe. Thuê để sở hữu có chi phí mỗi tháng thấp hơn nhưng ràng buộc bạn vào gói từ 6 đến 24 tháng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê VinFast theo tháng, xem ngày 26 tháng 12 năm 2026. HIMOTO và The Extra Mile là đối tác chính thức của eno.vn, giá lấy từ tin đăng của họ trên eno.vn; Izigo là công ty riêng, giá lấy từ trang web của họ.",
+          "headers": [
+            "Nơi thuê",
+            "Mẫu xe",
+            "Chi phí một tháng",
+            "Tiền cọc",
+            "Phù hợp với ai và hạn chế"
+          ],
+          "rows": [
+            [
+              "[Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), TP. Hồ Chí Minh",
+              "Evo Max Lite hoặc Evo Max; Feliz II",
+              "{{vnd:1950000}}; {{vnd:2250000}}",
+              "{{vnd:2000000}}",
+              "Các mẫu đổi pin hiện hành. Trang này không nói rõ mẫu Evo nào cần bằng lái, nên hãy xác nhận đúng mẫu xe."
+            ],
+            [
+              "[The Extra Mile](/theextramile), TP. Hồ Chí Minh",
+              "Klara S V1 (2021–2023)",
+              "{{vnd:3000000}}",
+              "{{vnd:4000000}}",
+              "Giá cố định kèm 1.500 km mỗi tháng. Người lái phải từ 21 tuổi trở lên."
+            ],
+            [
+              "[HIMOTO](/himoto), Hà Nội",
+              "Evo 200 Lite, Evo Grand hoặc Feliz 2025",
+              "{{vnd:3900000}} (xe đời 2023–2025) hoặc {{vnd:4800000}} (xe đời 2026) cho 30 ngày",
+              "{{vnd:2000000}}",
+              "Có cả mẫu cần và không cần bằng lái để chọn. Đã gồm năm lần sạc mỗi tháng, với điều kiện đặt cọc pin thêm {{vnd:2000000}}."
+            ],
+            [
+              "[HIMOTO](/himoto) thuê để sở hữu, Hà Nội",
+              "Evo hoặc Feliz",
+              "{{vnd:1500000-2100000}} cho 30 ngày",
+              "Từ {{vnd:2000000}}",
+              "Người muốn giữ luôn xe. Bạn phải nộp đơn đăng ký trước, và trả xe giữa chừng sẽ mất cọc."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các con số theo tháng của HIMOTO do chúng tôi tính: giá thuê 26–30 ngày là {{vnd:130000}} hoặc {{vnd:160000}} mỗi ngày, và giá thuê để sở hữu là {{vnd:50000-70000}} mỗi ngày, đều nhân với 30. Cửa hàng sẽ xác nhận giá cuối cùng khi bạn đặt xe."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Hỏi rõ bạn sẽ nhận chiếc Klara S nào",
+          "text": "The Extra Mile cho biết họ cho thuê Klara S mà không yêu cầu bằng lái. Klara S 2022 đạt khoảng 78 km/h, so với 48 km/h của Klara đời trước, theo [VietNamNet](https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html) vào tháng 5 năm 2022. Chính sách của cửa hàng không thay đổi được luật, vì vậy hãy kiểm tra tốc độ thiết kế trên giấy đăng ký xe."
+        },
+        {
+          "type": "p",
+          "text": "Về giá thuê theo ngày, việc sạc và giấy tờ, xem [thuê xe VinFast tại TP. Hồ Chí Minh](/huong-dan/thue-xe-dien-vinfast-tphcm) hoặc [thuê xe máy tại Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi). Các xe khác có trong [tin đăng xe cộ trên eno.vn](/c/vehicles)."
+        }
+      ]
+    },
+    {
+      "id": "buy-or-rent",
+      "title": "Mua hay thuê xe máy điện VinFast rẻ hơn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thuê rẻ hơn trong tối đa khoảng chín hoặc mười tháng theo giá của Izigo tại TP. Hồ Chí Minh, nhưng chỉ tối đa khoảng năm tháng theo giá của HIMOTO tại Hà Nội; sau đó, mua thường rẻ hơn. Tại [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), tính đến tháng 12 năm 2026, mua Evo Grand mới bắt đầu lợi hơn mức thuê Feliz II {{vnd:2250000}} mỗi tháng vào tháng thứ mười, và lợi hơn mức thuê Evo Max và Evo Max Lite {{vnd:1950000}} vào tháng thứ mười một. So với giá HIMOTO {{vnd:3900000}} cho 30 ngày (xe đời 2023–2025), mua lợi hơn vào tháng thứ sáu; so với giá thuê Klara S {{vnd:3000000}} của The Extra Mile là vào tháng thứ tám, kể cả khi bạn bán lại xe không được đồng nào."
+        },
+        {
+          "type": "table",
+          "caption": "Chúng tôi tính từ các mức giá ở trên. Chi phí mua gồm lệ phí trước bạ 2% và biển số, chưa gồm bảo hiểm, tiền điện hay giá trị bán lại.",
+          "headers": [
+            "Thời gian sử dụng",
+            "Thuê Evo Grand (xe đời 2023–2025, Hà Nội)",
+            "Thuê Klara S (TP. Hồ Chí Minh)",
+            "Mua Evo Grand mới"
+          ],
+          "rows": [
+            [
+              "3 tháng",
+              "{{vnd:11700000}}",
+              "{{vnd:9000000}}",
+              "{{vnd:21290000}}"
+            ],
+            [
+              "6 tháng",
+              "{{vnd:23400000}}",
+              "{{vnd:18000000}}",
+              "{{vnd:21290000}}"
+            ],
+            [
+              "12 tháng",
+              "{{vnd:46800000}}",
+              "{{vnd:36000000}}",
+              "{{vnd:21290000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chi phí mua gồm {{vnd:19500000}} tiền xe, {{vnd:390000}} lệ phí trước bạ và {{vnd:1400000}} tiền biển số. [Dân trí](https://dantri.com.vn/o-to-xe-may/vinfast-cong-bo-gia-xe-may-dien-moi-giam-cao-nhat-13-trieu-dong-20261202080455571.htm) nêu mức phí biển số này, tính đến tháng 12 năm 2026, cho xe trị giá {{vnd:15000000-40000000}} tại Khu vực I, nơi có mức phí cao hơn. Tại Khu vực II, biển số có giá {{vnd:105000}}."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thuê** nếu bạn chỉ ở tối đa khoảng chín hoặc mười tháng theo giá của Izigo tại TP. Hồ Chí Minh, hoặc tối đa khoảng năm tháng theo giá của HIMOTO tại Hà Nội, không có chỗ sạc, hoặc muốn thử tầm chạy trên chính quãng đường đi làm của mình.",
+            "**Mua kèm pin** nếu bạn sẽ dùng xe khoảng ba năm và có ổ cắm ở nơi đỗ xe.",
+            "**Mua không kèm pin** nếu bạn sống gần tủ đổi pin và sẽ đăng ký xe đứng tên mình.",
+            "**Cân nhắc thuê để sở hữu** chỉ khi bạn chắc chắn sẽ theo hết gói."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tính cả tiền bán lại thì mua càng có lợi hơn. Trước khi trông vào khoản này, hãy đọc [người nước ngoài bán xe máy cũ](/huong-dan/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai) và [mua xe máy cũ](/huong-dan/mua-xe-may-cu-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá ngoài Việt Nam.** Giá VinFast tại Ấn Độ hoặc Philippines là bảng giá riêng.",
+            "**Các mẫu ngoài bảng giá tháng 12.** Hàng đời cũ, như Vero X hoặc Klara Neo, không có trong đợt cập nhật giá; hãy hỏi đại lý.",
+            "**Thông số đã xác nhận của Evo Grand II, Evo Premia và Feliz 2027.** Chúng tôi không kiểm chứng được, vì vậy hãy yêu cầu cung cấp tốc độ thiết kế và công suất động cơ bằng văn bản.",
+            "**Giảm giá của đại lý và gói trả góp.** Mỗi showroom một khác."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Xe máy điện VinFast ở Việt Nam có rẻ không?",
+      "a": "Còn tùy mẫu xe. Theo bảng giá áp dụng từ ngày 2 tháng 12 năm 2026 do Báo Quốc tế đăng, chiếc xe máy điện VinFast đắt nhất có giá gần gấp bảy lần chiếc rẻ nhất. Các mẫu giá thấp nhất chạy chậm: Amio đạt 30 km/h, còn Amio S chạy dưới 25 km/h."
+    },
+    {
+      "q": "Giá xe máy điện VinFast ở Hà Nội và TP. Hồ Chí Minh có giống nhau không?",
+      "a": "Các con số VinFast công bố là giá bán lẻ đề xuất, và Ngôi Sao lưu ý vào tháng 12 năm 2026 rằng đại lý có thể bán với giá khác. Phí biển số cũng phụ thuộc vào nơi bạn đăng ký xe. Hãy xin hai showroom báo giá lăn bánh đầy đủ."
+    },
+    {
+      "q": "Xe máy điện VinFast có chạy được đúng tầm chạy công bố không?",
+      "a": "Đừng trông chờ vào điều đó. Tầm chạy VinFast công bố là trong điều kiện thử nghiệm tiêu chuẩn, và một số mẫu cần thêm pin thứ hai. Hãy kiểm tra báo giá gồm một hay hai pin, và thuê thử đúng mẫu đó vài ngày nếu quãng đường đi làm của bạn dài."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law 36/2024/QH15 on road traffic order and safety (full text)",
+      "publisher": "Nghe An Province Public Administration Centre",
+      "url": "https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html"
+    },
+    {
+      "title": "V-Green products and services: charging and battery swap prices",
+      "publisher": "V-Green",
+      "url": "https://vgreen.net/vi/san-pham-dich-vu"
+    },
+    {
+      "title": "VinFast cập nhật giá bán mới cho loạt xe máy điện trong tháng 12/2026",
+      "publisher": "Báo Quốc tế",
+      "url": "https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html"
+    },
+    {
+      "title": "VinFast công bố giá xe máy điện mới, giảm cao nhất 13 triệu đồng",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/o-to-xe-may/vinfast-cong-bo-gia-xe-may-dien-moi-giam-cao-nhat-13-trieu-dong-20261202080455571.htm"
+    },
+    {
+      "title": "Bảng giá xe máy điện VinFast cuối tháng 12/2026",
+      "publisher": "Ngôi Sao",
+      "url": "https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html"
+    },
+    {
+      "title": "Bảng giá xe máy điện VinFast 2027",
+      "publisher": "VinFast Hùng Sơn (dealer)",
+      "url": "https://www.vinfasthungson.com/collections/xe-may-dien"
+    },
+    {
+      "title": "Chính sách thuê và đổi pin các dòng xe máy điện VinFast 2026",
+      "publisher": "xemaydienvinfast.vn (seller)",
+      "url": "https://xemaydienvinfast.vn/chinh-sach-thue-va-doi-pin-vinfast-2026"
+    },
+    {
+      "title": "9 xe máy điện VinFast Evo Lite đến Amio S2 cho học sinh cấp 3: giá và thông số",
+      "publisher": "Báo Nghệ An",
+      "url": "https://baonghean.vn/9-xe-may-dien-vinfast-evo-lite-den-amio-s2-cho-hoc-sinh-cap-3-gia-va-thong-so-10346053.html"
+    },
+    {
+      "title": "VinFast Evo Lite, Grand Lite và 7 xe máy điện cho học sinh cấp 3 đáng cân nhắc",
+      "publisher": "Báo Hà Tĩnh",
+      "url": "https://baohatinh.vn/tv/vinfast-evo-lite-grand-lite-va-7-xe-may-dien-cho-hoc-sinh-cap-3-dang-can-nhac-48276.html"
+    },
+    {
+      "title": "Top 7 xe máy điện VinFast hỗ trợ đổi pin linh hoạt năm 2026",
+      "publisher": "Sức khỏe & Đời sống",
+      "url": "https://phapluat.suckhoedoisong.vn/top-7-xe-may-dien-vinfast-ho-tro-doi-pin-linh-hoat-nam-2026-voi-muc-gia-tu-125-trieu-dong-284508.html"
+    },
+    {
+      "title": "VinFast ra mắt bộ đôi Kinet và Kyo",
+      "publisher": "Sài Gòn Giải Phóng",
+      "url": "https://www.sggp.org.vn/vinfast-ra-mat-bo-doi-kinet-va-kyo-post863152.html"
+    },
+    {
+      "title": "VinFast Sadie và Rasad ra mắt, xe máy điện giá từ 59,9 triệu đồng",
+      "publisher": "Báo Quốc tế",
+      "url": "https://baoquocte.vn/vinfast-sadie-va-rasad-ra-mat-xe-may-dien-gia-tu-59-9-trieu-dong-472289.html"
+    },
+    {
+      "title": "VinFast ra mắt xe máy điện Evo Grand với 2 pin có thể tháo rời",
+      "publisher": "VietTimes",
+      "url": "https://viettimes.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-duoc-toi-262-kmlan-sac-post187875.html"
+    },
+    {
+      "title": "VinFast ra mắt 3 mẫu xe máy điện hỗ trợ pin tháo rời",
+      "publisher": "Người Quan Sát",
+      "url": "https://nguoiquansat.vn/vinfast-ra-mat-3-mau-xe-may-dien-ho-tro-pin-thao-roi-pham-vi-di-chuyen-len-toi-262km-khi-sac-day-242539.html"
+    },
+    {
+      "title": "VinFast Klara S 2022: tầm cao mới của xe máy điện Việt Nam",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html"
+    },
+    {
+      "title": "Thuê xe máy điện tại Hồ Chí Minh",
+      "publisher": "Izigo",
+      "url": "https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-27",
+  "images": {
+    "hero": {
+      "id": "1c943122cb286d7d13073fff42413a8727284060bb07ccee951d6672c402e5cc",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa bốn chiếc xe máy điện trên con phố Việt Nam rợp bóng cây, bên cạnh các thẻ giá để trống và những chồng tiền xu.",
+      "caption": "So sánh giá xe máy điện VinFast tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "b6f8d24807b7d6ccf2075689b25f0a4cd77afdf66b215568030b84077503253e",
+        "w": 1448,
+        "h": 1086,
+        "after": "with-or-without-the-battery",
+        "alt": "Tranh minh họa hai chiếc xe máy điện cạnh các bộ pin, một bên là tiền xu gom thành nhóm, bên kia là những chồng tiền xu lặp lại.",
+        "caption": "Mua đứt pin ngay từ đầu hoặc trả phí thuê pin hằng tháng."
+      }
+    ]
+  }
+}
