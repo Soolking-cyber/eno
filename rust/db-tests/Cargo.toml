@@ -27,6 +27,8 @@ tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt-multi-
 
 [dev-dependencies]
 axum = "0.8.9"
+eno-base = { path = "../crates/eno-base" }
+eno-listings = { path = "../crates/eno-listings" }
 eno-server = { path = "../crates/eno-server" }
 flate2 = "1"
 tower = { version = "0.5.3", features = ["util"] }
