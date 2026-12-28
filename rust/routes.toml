@@ -377,7 +377,7 @@ probe_has = '"facebook":true'
 [[group]]
 name = "sitemap-listings"
 owner = "group-2"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/sitemaps/listings-{k}.xml"]
 probe = "/sitemaps/listings-0.xml"
@@ -387,7 +387,7 @@ probe_has = "<loc>https://eno[.]vn/listings/"
 [[group]]
 name = "listings-map"
 owner = "group-2"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/listings/map"]
 probe = "/api/listings/map"
@@ -396,7 +396,7 @@ probe_has = '"points":\[\{"at":'
 [[group]]
 name = "brand-models"
 owner = "group-2"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/brands/{slug}/models"]
 probe = "/api/brands/apple/models"
@@ -410,7 +410,7 @@ probe_has = '"models":\[\{"model":'
 [[group]]
 name = "conversations-unread"
 owner = "group-4"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/conversations/unread"]
 probe = "/api/conversations/unread"
@@ -419,7 +419,7 @@ probe_has = '^\{"unread":0\}$'
 [[group]]
 name = "me"
 owner = "group-4"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/me"]
 probe = "/api/me"
@@ -428,7 +428,7 @@ probe_has = '^\{"user":null\}$'
 [[group]]
 name = "saved-listings"
 owner = "group-4"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/saved-listings"]
 probe = "/api/saved-listings"
@@ -438,7 +438,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "notifications"
 owner = "group-4"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/notifications"]
 probe = "/api/notifications"
@@ -448,7 +448,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "dashboard"
 owner = "group-4"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/dashboard"]
 probe = "/api/dashboard?view=summary"
@@ -458,7 +458,7 @@ probe_has = '^\{"dashboard":null\}$'
 [[group]]
 name = "conversations"
 owner = "group-4"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/conversations"]
 probe = "/api/conversations"
