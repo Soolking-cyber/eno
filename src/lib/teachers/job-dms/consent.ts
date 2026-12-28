@@ -105,14 +105,15 @@ const REACH_SELECT = { status: true, listingId: true, listing: { select: { statu
  * row stamped now and JOB_DM_DEFAULT_ON: inserted where there is none, or set over the invite's row while it still holds
  * no grant and no withdrawal. Each write is one statement whose own condition re-checks "never chose", so a teacher who
  * switched OFF meanwhile (consent.ts setJobDmConsent writes an OFF row, under their lock) is never switched on: that
- * OFF row makes the insert skip and the update miss. Returns how many it switched on. Never in a dry run (run.ts).
+ * OFF row makes the insert skip and the update miss. `notNow`: teachers whose last word may be an opt-out, or could not be
+ * handled this run (run.ts processStops). Returns how many it switched on. Never in a dry run (run.ts).
  */
-export async function enrolDefaultOn(now: Date): Promise<number> {
+export async function enrolDefaultOn(now: Date, notNow: ReadonlySet<string> = new Set()): Promise<number> {
   const ids = (await db.teacherProfile.findMany({
     where: { ...defaultOnTeacherWhere(), profile: { OR: [{ teacherJobDmConsent: { is: null } }, { teacherJobDmConsent: { is: { optIn: false, optInAt: null, withdrawnAt: null } } }] } },
     select: { profileId: true },
     take: 5000,
-  })).map((r) => r.profileId)
+  })).map((r) => r.profileId).filter((id) => !notNow.has(id))
   if (!ids.length) return 0
   const on = { optIn: true, optInAt: now, noticeVersion: JOB_DM_DEFAULT_ON, updatedAt: now }
   const inserted = await db.teacherJobDmConsent.createMany({ data: ids.map((profileId) => ({ profileId, ...on })), skipDuplicates: true })

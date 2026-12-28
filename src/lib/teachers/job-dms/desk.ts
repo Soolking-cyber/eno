@@ -165,7 +165,8 @@ export async function pauseJobDms(teacherProfileId: string, operatorId: string, 
         update "TeacherJobDmConsent" set "pausedAt" = ${now}, "updatedAt" = ${now}
          where "profileId" = ${teacherProfileId}::uuid and "optIn" and "pausedAt" is null
            -- a switch-on AFTER the reply overrules it (opus, gate 3k): the reply must be newer than the grant in force
-           and "optInAt" <= ${replyAt}
+           -- (eno's default-on is no such grant: what the teacher wrote before it still counts)
+           and ("optInAt" <= ${replyAt} or "noticeVersion" = ${JOB_DM_DEFAULT_ON})
          returning 1)
       select 1 / (select count(*)::int from p) as ok`,
   ]
@@ -192,15 +193,18 @@ export async function resumeJobDms(teacherProfileId: string, now: Date): Promise
  * withdrawal and none after it), flips the switch as a compare-and-set that aborts the batch when there was nothing to
  * flip (SQLSTATE 22012 — a re-run or a parallel run sends nothing), then inserts the ack. Any failure rolls back both,
  * and the next run, still seeing the STOP and the switch ON, tries again.
+ * A teacher who never chose gets the OFF row, too (inserted, or set over the invite's row): that row is what enrolDefaultOn respects.
  * ⚠️ The ack bypasses the send guard on purpose (the consent is OFF by then); it is still one message, once per STOP.
  */
-export async function honourStop(teacherProfileId: string, operatorId: string, conversationId: string, now: Date): Promise<boolean> {
+export async function honourStop(teacherProfileId: string, operatorId: string, conversationId: string, replyAt: Date, now: Date): Promise<boolean> {
   const alongside: Prisma.PrismaPromise<unknown>[] = [
     db.$executeRaw`select set_config('lock_timeout', '3000ms', true)`,
     db.$executeRaw`select pg_advisory_xact_lock(hashtext(${jobDmLockKey(teacherProfileId)}))`,
     db.$queryRaw`with w as (
-        update "TeacherJobDmConsent" set "optIn" = false, "withdrawnAt" = ${now}, "updatedAt" = ${now}
-         where "profileId" = ${teacherProfileId}::uuid and "optIn" returning 1)
+        insert into "TeacherJobDmConsent" as k ("profileId", "optIn", "withdrawnAt", "updatedAt") values (${teacherProfileId}::uuid, false, ${now}, ${now})
+        on conflict ("profileId") do update set "optIn" = false, "withdrawnAt" = ${now}, "updatedAt" = ${now}
+         -- a teacher's own switch-on AFTER the STOP overrules it, as in pauseJobDms
+         where (k."optIn" and (k."optInAt" <= ${replyAt} or k."noticeVersion" = ${JOB_DM_DEFAULT_ON})) or (k."optInAt" is null and k."withdrawnAt" is null) returning 1)
       select 1 / (select count(*)::int from w) as ok`,
   ]
   try {

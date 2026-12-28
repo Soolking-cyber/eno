@@ -327,6 +327,11 @@ describe('enrolDefaultOn — eno switches job messages on for who never chose (o
     expect(h.rows.get('off')).toMatchObject({ optIn: false, withdrawnAt: EARLIER, optInAt: null })
     expect(h.rows.get('own')).toMatchObject({ optIn: true, optInAt: EARLIER, noticeVersion: JOB_DM_NOTICE_VERSION })
   })
+  it('a teacher whose last word may be an opt-out is left out (notNow)', async () => {
+    h.candidates = ['new', 'unsure']
+    expect(await enrolDefaultOn(NOW, new Set(['unsure']))).toBe(1)
+    expect(h.rows.has('unsure')).toBe(false)
+  })
   it('selects live default-on teachers with no row or the invite\'s row; nobody → no write', async () => {
     expect(await enrolDefaultOn(NOW)).toBe(0)
     expect(h.wheres[0]).toMatchObject({

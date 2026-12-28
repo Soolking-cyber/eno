@@ -194,7 +194,7 @@ describe('runJobDms', () => {
     enrolDefaultOn.mockResolvedValueOnce(3)
     const r = await runJobDms({ dryRun: false, now: DAY })
     expect(enrolDefaultOn).toHaveBeenCalledTimes(1)
-    expect(enrolDefaultOn).toHaveBeenCalledWith(DAY)
+    expect(enrolDefaultOn).toHaveBeenCalledWith(DAY, new Set())
     expect(r.enrolled).toBe(3)
   })
 
@@ -244,7 +244,7 @@ describe('runJobDms', () => {
     stops.rows = [{ conversationId: 'c1', teacher: 't-1', body: 'STOP' }, { conversationId: 'c1', teacher: 't-1', body: 'stop please' }, { conversationId: 'c2', teacher: 't-2', body: 'thanks!' }]
     const r = await runJobDms({ dryRun: false, now: DAY })
     expect(honourStop).toHaveBeenCalledTimes(1)
-    expect(honourStop).toHaveBeenCalledWith('t-1', 'op-1', 'c1', DAY)
+    expect(honourStop).toHaveBeenCalledWith('t-1', 'op-1', 'c1', undefined, DAY)
     expect(r.stops).toBe(1)
   })
 
@@ -261,7 +261,7 @@ describe('runJobDms', () => {
   it('a reply that may be an opt-out PAUSES that teacher (stored) — no withdrawal — until an explicit "keep sending"', async () => {
     mode.value = 'live'
     T.posts = [post('1')]
-    stops.rows = [{ conversationId: 'c1', teacher: 't-1', body: "I don't want to receive these job messages anymore, please take note, thanks" }]
+    stops.rows = [{ conversationId: 'c1', teacher: 't-1', body: "I don't want to receive these job messages anymore, please take note, thanks", on: true }]
     const r = await runJobDms({ dryRun: false, now: DAY })
     expect(honourStop).not.toHaveBeenCalled()
     expect(pauseJobDms).toHaveBeenCalledWith('t-1', 'op-1', 'c1', undefined, DAY)
@@ -281,6 +281,21 @@ describe('runJobDms', () => {
     expect(resumeJobDms).toHaveBeenCalledWith('t-1', DAY)
     expect(sendJobDm).toHaveBeenCalledTimes(1)
     expect(sendJobDm).toHaveBeenCalledWith(expect.objectContaining({ repliesReadAt: expect.any(Date) }))
+  })
+
+  it('who never chose: a STOP is honoured before the switch-on; a reply that may be an opt-out, or a STOP that failed, keeps them out of it', async () => {
+    stops.rows = [
+      { conversationId: 'c1', teacher: 't-1', body: 'STOP', on: false },
+      { conversationId: 'c2', teacher: 't-2', body: "I don't want to receive these job messages anymore, please take note, thanks", on: false },
+      { conversationId: 'c3', teacher: 't-3', body: 'STOP', on: false },
+      { conversationId: 'c4', teacher: 't-4', body: 'thanks!', on: false },
+    ]
+    honourStop.mockImplementationOnce(async () => true).mockImplementationOnce(async () => { throw new Error('lock timeout') })
+    const r = await runJobDms({ dryRun: false, now: DAY })
+    expect(r).toMatchObject({ stops: 1, failed: 1, paused: 0 })
+    expect(pauseJobDms).not.toHaveBeenCalled()
+    expect(enrolDefaultOn).toHaveBeenCalledWith(DAY, new Set(['t-2', 't-3']))
+    expect(honourStop.mock.invocationCallOrder[1]).toBeLessThan(enrolDefaultOn.mock.invocationCallOrder[0])
   })
 
   it('the latest word decides: a "Keep sending jobs" after a STOP is not a withdrawal', async () => {

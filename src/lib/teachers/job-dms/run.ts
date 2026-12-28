@@ -8,7 +8,7 @@ import { COVER_CONSENT_VERSION } from '@/lib/teachers/cover'
 import { TEACHING_JOB_WHERE, provinceToCitySlug } from '@/lib/teachers/match-io'
 import { JOB_BOARDS } from '@/lib/job-listing'
 import { NOT_A_REVIEW_SEATS_LISTING } from '@/lib/review-seat-accounts'
-import { JOBS_DESK_SELLER_ID, JOB_DMS_MODE_KEY, JOB_DM_RULES, type JobDmsMode, broadcastOf } from './constants'
+import { JOBS_DESK_SELLER_ID, JOB_DMS_MODE_KEY, JOB_DM_DEFAULT_ON, JOB_DM_RULES, type JobDmsMode, broadcastOf } from './constants'
 import { JOB_DM_ON_VERSIONS, defaultOnTeacherWhere, enrolDefaultOn } from './consent'
 import { RULES_VERSION, foldPost, readPost, titleNamesOtherSubject, type RuleFacts } from './extract'
 import { decide } from './facts'
@@ -78,28 +78,37 @@ export function isQuiet(now: Date): boolean {
 /**
  * EVERY message a teacher wrote in the desk thread since they last switched job messages ON — not only the newest: a
  * STOP followed by "did you get that?" is still a STOP (codex, gate 3a) — and none from before that switch: a STOP the
- * teacher has since overruled by switching back on must not switch them off again (opus, gate 3a). Only teachers whose
- * switch is ON are read; 60 days back at most (a run is every 30 minutes — a backlog that old is an outage, not a reply).
+ * teacher has since overruled by switching back on must not switch them off again (opus, gate 3a). 60 days
+ * back at most (a run is every 30 minutes — a backlog that old is an outage, not a reply). Who switched OFF is not read;
+ * who never chose, or was switched on by eno, is read in full, below.
  */
 export async function processStops(operatorId: string, now: Date): Promise<{ n: number; pending: Set<string>; failed: number; paused: number; lapsed: number }> {
-  const rows = await db.$queryRaw<{ conversationId: string; teacher: string; body: string; at: Date; paused: boolean }[]>`
-    select m."conversationId", c."buyerProfileId"::text as teacher, m.body, m."createdAt" as at, (k."pausedAt" is not null) as paused
+  const rows = await db.$queryRaw<{ conversationId: string; teacher: string; body: string; at: Date; paused: boolean; on: boolean }[]>`
+    select m."conversationId", c."buyerProfileId"::text as teacher, m.body, m."createdAt" as at, (k."pausedAt" is not null) as paused,
+           coalesce(k."optIn", false) as "on"
       from "Message" m
       join "Conversation" c on c.id = m."conversationId"
-      join "TeacherJobDmConsent" k on k."profileId" = c."buyerProfileId" and k."optIn"
+      left join "TeacherProfile" t on t."profileId" = c."buyerProfileId"
+      left join "TeacherJobDmConsent" k on k."profileId" = c."buyerProfileId"
      where c."sellerId" = ${JOBS_DESK_SELLER_ID} and c."listingId" is null and m."senderProfileId" = c."buyerProfileId"
-       and m."deletedAt" is null and m."createdAt" > k."optInAt" and m."createdAt" > ${new Date(now.getTime() - 60 * 86_400_000)}
+       and m."deletedAt" is null
+       and case when k."optIn"
+             then k."noticeVersion" = ${JOB_DM_DEFAULT_ON} or (m."createdAt" > k."optInAt" and m."createdAt" > ${new Date(now.getTime() - 60 * 86_400_000)})
+             else t."profileId" is not null and k."optInAt" is null and k."withdrawnAt" is null end
      order by m."createdAt" asc, m.id asc`
+  // ⛔ WHO NEVER CHOSE IS READ TOO (no row, or the invite's), and so is what a teacher wrote BEFORE eno's default-on: a STOP to the
+  // invite is an answer, and enrolDefaultOn would otherwise switch them on right after it. Their STOP writes the OFF row; words that
+  // may be an opt-out keep them out of this run's switch-on (`pending`).
   // Per teacher, their replies in order since they switched on: a STOP withdraws (honourStop); otherwise the LAST word
   // between "may be an opt-out" (mayBeOptOut) and "keep sending" (isKeepReply) decides — PAUSE (pauseJobDms, stored,
   // lifted only by an explicit keep or a switch-on) or RESUME (resumeJobDms). Other replies change nothing: a "thanks"
   // after an ambiguous opt-out does not lift its pause (codex + opus, gate 3i).
   // The LATEST of stop / pause / keep decides — a "Keep sending jobs" typed after a STOP, before the run read either,
   // is the teacher's last word (codex, gate 3l).
-  type Verdict = { last?: 'stop' | 'pause' | 'keep'; lastAt?: Date; conversationId: string; paused: boolean }
+  type Verdict = { last?: 'stop' | 'pause' | 'keep'; lastAt?: Date; conversationId: string; paused: boolean; on: boolean }
   const byTeacher = new Map<string, Verdict>()
   for (const r of rows) {
-    const v = byTeacher.get(r.teacher) ?? { conversationId: r.conversationId, paused: r.paused }
+    const v = byTeacher.get(r.teacher) ?? { conversationId: r.conversationId, paused: r.paused, on: r.on }
     const word = isStopReply(r.body) ? 'stop' : isKeepReply(r.body) ? 'keep' : mayBeOptOut(r.body) ? 'pause' : null
     if (word) { v.last = word; v.lastAt = r.at; v.conversationId = r.conversationId }
     byTeacher.set(r.teacher, v)
@@ -110,9 +119,9 @@ export async function processStops(operatorId: string, now: Date): Promise<{ n: 
     // One teacher's failure (a lock timeout, 55P03 — opus, gate 3d) never stops the others: their reply is still there,
     // so the next run retries it — counted as a failure (the route reports it), and that teacher is sent nothing now.
     try {
-      if (v.last === 'stop') { if (await honourStop(teacher, operatorId, v.conversationId, now)) n++ }
+      if (v.last === 'stop') { if (await honourStop(teacher, operatorId, v.conversationId, v.lastAt!, now)) n++ }
       // Only a change is written: a paused teacher is not paused again, nor a running one resumed, every run (codex, 3k).
-      else if (v.last === 'pause') { pending.add(teacher); if (!v.paused && await pauseJobDms(teacher, operatorId, v.conversationId, v.lastAt!, now)) paused++ }
+      else if (v.last === 'pause') { pending.add(teacher); if (v.on && !v.paused && await pauseJobDms(teacher, operatorId, v.conversationId, v.lastAt!, now)) paused++ }
       else if (v.last === 'keep' && v.paused) await resumeJobDms(teacher, now)
     } catch (e) {
       failed++
@@ -563,7 +572,7 @@ async function runOnce(opts: { dryRun: boolean }, now: Date, mode: JobDmsMode, w
 
   // Default-on (constants.ts JOB_DM_DEFAULT_ON): every live teacher who never chose is switched on first — never in a
   // dry run, which writes nothing (its teacher count is then of those already on).
-  if (write) res.enrolled = await enrolDefaultOn(now)
+  if (write) res.enrolled = await enrolDefaultOn(now, stopPending)
   const [jobs, teachers] = await Promise.all([loadJobs(now), loadTeachers()])
   res.teachers = teachers.length
   if (!jobs.length || !teachers.length) return res
