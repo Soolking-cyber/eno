@@ -104,7 +104,7 @@ fn stored(data: &str) -> Value {
 
 pub async fn read_teacher_draft(db: &Db, profile: Uuid) -> Result<Option<TeacherDraft>, DbError> {
     let row: Option<(String, String, i32, Uuid, DbTime)> = sqlx::query_as(
-        r#"SELECT "data"::text, "step", "rev", "gen", "updatedAt" FROM "TeacherDraft" WHERE "profileId" = $1"#,
+        r#"SELECT data::text, step, rev, gen, "updatedAt" FROM "TeacherDraft" WHERE "profileId" = $1"#,
     )
     .bind(profile)
     .fetch_optional(db)
@@ -353,10 +353,17 @@ pub struct Progress {
 
 /// For the dashboard, whose answer the browser keeps: never an answer of the teacher. ⛔ A failure costs this row, not the dashboard.
 pub async fn teacher_draft_progress(db: &Db, profile: Uuid) -> Option<Progress> {
-    match read_teacher_draft(db, profile).await {
-        Ok(draft) => draft.map(|draft| {
+    // Of the draft only what the rules look at, the person's words made unreadable.
+    let row: Result<Option<(String, String)>, _> =
+        sqlx::query_as("SELECT step, answers FROM public.own_teacher_draft($1)")
+            .bind(profile)
+            .fetch_optional(db)
+            .await;
+    match row.map_err(DbError::from) {
+        Ok(row) => row.map(|(step, answers)| {
             let year = DbTime::now().as_utc().year();
-            draft_resume_step(&draft.t, draft.step, year).1
+            let answers = draft_data_of(&stored(&answers));
+            draft_resume_step(&answers, step_or_first(Some(&step)), year).1
         }),
         Err(error) => {
             let context = Map::from_iter([("op".to_owned(), "teachers.draftProgress".into())]);

@@ -23,15 +23,15 @@ use eno_core::{
     edition_scope::RequestMemo,
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError, DbTime};
+use eno_db::{Db, DbError, DbTime};
 use eno_guard::{ClientIp, Json, bare_500, only_get};
 use eno_metrics::dashboard::{DashFull, DashSummary, dashboard_stats_core, dashboard_summary_core};
-use eno_session::admin::{Caller, MissingProfile, PhoneCredit, Profile, put_set_cookies};
+use eno_session::admin::{Account, Caller, MissingProfile, put_set_cookies};
 use eno_teachers::draft::{Progress, teacher_draft_progress};
 use eno_trust::{
     dispute::detail_for_reported_side,
     enforcement::get_enforcement,
-    trust::{TrustInputs, compute_trust_v2, record_phone_verified},
+    trust::{TrustInputs, compute_trust_v2},
 };
 use js_compat::{json, text::utf16_slice, url::Query};
 use serde::Serialize;
@@ -153,15 +153,6 @@ struct TrustProgress {
     has_scam_hold: bool,
 }
 
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
-    }
-}
-
 pub fn routes() -> Router<Cx> {
     let auth = Auth::default();
     let get =
@@ -181,8 +172,7 @@ async fn dashboard(cx: &Cx, auth: &Auth, request: Request) -> Response {
     };
     let visitor = request.extensions().get::<ClientIp>();
     let visitor: Option<IpAddr> = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
-    let credit = Arc::new(Credit(cx.db.clone()));
-    let caller = Caller::new(cx, http, request.headers(), visitor).with_credit(credit);
+    let caller = Caller::new(cx, http, request.headers(), visitor);
     let query = Query::parse(request.uri().query().unwrap_or_default());
     let only_summary = query.get("view") == Some("summary");
     let mut answer = answer(cx, &caller, only_summary)
@@ -196,7 +186,7 @@ async fn dashboard(cx: &Cx, auth: &Auth, request: Request) -> Response {
 }
 
 async fn answer(cx: &Cx, caller: &Caller, only_summary: bool) -> Result<Response, Error> {
-    let Some(profile) = caller.profile().await? else {
+    let Some(profile) = caller.account().await? else {
         let status = match caller.missing_profile_reason().await {
             MissingProfile::None => StatusCode::UNAUTHORIZED,
             MissingProfile::Unavailable => StatusCode::SERVICE_UNAVAILABLE,
@@ -216,7 +206,7 @@ async fn answer(cx: &Cx, caller: &Caller, only_summary: bool) -> Result<Response
     Ok(reply(StatusCode::OK, dashboard))
 }
 
-async fn full(cx: &Cx, caller: &Caller, profile: &Profile, by_claims: bool) -> Result<Full, Error> {
+async fn full(cx: &Cx, caller: &Caller, profile: &Account, by_claims: bool) -> Result<Full, Error> {
     let memo = RequestMemo::default();
     let trust = async {
         let trust = compute_trust_v2(&cx.db, profile.id).await;
@@ -229,10 +219,8 @@ async fn full(cx: &Cx, caller: &Caller, profile: &Profile, by_claims: bool) -> R
         dashboard_stats_core(cx, Some(&memo), profile, by_claims),
         trust
     )?;
-    let seller = dashboard.summary.seller.as_ref();
-    let seller = seller.map(|seller| seller.id.as_str());
     let (enforcement, flags) = tokio::try_join!(
-        async { Ok(enforcement(&cx.db, profile.id, seller).await?) },
+        async { Ok(enforcement(&cx.db, profile.id).await?) },
         flags(cx, caller, profile.id, by_claims),
     )?;
     Ok(Full {
@@ -257,13 +245,11 @@ fn progress(i: &TrustInputs) -> TrustProgress {
 
 /// `by_claims`: what the token says. The sign-in server is asked only about somebody it calls an admin.
 async fn flags(cx: &Cx, caller: &Caller, profile: Uuid, by_claims: bool) -> Result<Flags, Error> {
-    let teacher = sqlx::query_scalar::<_, String>(
-        r#"SELECT id FROM "TeacherProfile" WHERE "profileId" = $1"#,
-    )
-    .bind(profile)
-    .fetch_optional(&cx.db);
+    let teacher = sqlx::query_scalar::<_, bool>("SELECT public.has_teacher_profile($1)")
+        .bind(profile)
+        .fetch_one(&cx.db);
     let (teacher, draft) = tokio::join!(teacher, teacher_draft_progress(&cx.db, profile));
-    let has_teacher = teacher.map_err(DbError::from)?.is_some();
+    let has_teacher = teacher.map_err(DbError::from)?;
     Ok(Flags {
         is_admin: by_claims && caller.admin().await.is_some(),
         has_visa: has_visa_application(&cx.db, profile).await,
@@ -276,7 +262,7 @@ async fn flags(cx: &Cx, caller: &Caller, profile: Uuid, by_claims: bool) -> Resu
 /// a page that fails as well.
 async fn has_visa_application(db: &Db, profile: Uuid) -> bool {
     let found: Result<bool, sqlx::Error> =
-        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM visa_applications WHERE user_id = $1)")
+        sqlx::query_scalar("SELECT public.has_visa_application($1)")
             .bind(profile)
             .fetch_one(db)
             .await;
@@ -288,31 +274,25 @@ async fn has_visa_application(db: &Db, profile: Uuid) -> bool {
 }
 
 /// What the account may not do, why, and the reports that wait for the seller's word.
-async fn enforcement(db: &Db, profile: Uuid, seller: Option<&str>) -> Result<Enforcement, DbError> {
+async fn enforcement(db: &Db, profile: Uuid) -> Result<Enforcement, DbError> {
     let (state, until) = get_enforcement(db, profile).await?;
     let action = if state == EnforcementState::GoodStanding {
         None
     } else {
         // ⛔ The silent notes for the review team stay out: the seller must never read one.
         sqlx::query_as(
-            r#"SELECT id, state, reason, "adminNote" AS notice, "createdAt", "expiresAt", "appealedAt", "appealOutcome"
-               FROM "EnforcementAction" WHERE "profileId" = $1 AND status = 'active' AND reason <> ALL($2)
-               ORDER BY "createdAt" DESC, id DESC LIMIT 1"#,
+            r#"SELECT id, state, reason, notice, "createdAt", "expiresAt", "appealedAt", "appealOutcome"
+               FROM public.own_standing_action($1, $2)"#,
         )
         .bind(profile)
         .bind(FLAG_REASONS)
         .fetch_optional(db)
         .await?
     };
-    // Without a shop `$2` is NULL and equals nothing.
     let reports: Vec<ReportRow> = sqlx::query_as(
-        r#"SELECT r.id, r.reason, r.detail, r."createdAt", r."evidenceUntil", l.id AS "listingId", l.title, l.images
-           FROM "Report" r LEFT JOIN "Listing" l ON l.id = r."listingId"
-           WHERE r.status = 'open' AND r."sellerRespondedAt" IS NULL AND (r."targetProfileId" = $1 OR r."targetSellerId" = $2)
-           ORDER BY r."createdAt", r.id LIMIT 5"#,
+        r#"SELECT id, reason, detail, "createdAt", "evidenceUntil", "listingId", title, images FROM public.reports_to_answer($1)"#,
     )
     .bind(profile)
-    .bind(seller.filter(|id| !id.is_empty()))
     .fetch_all(db)
     .await?;
     Ok(Enforcement {

@@ -5,8 +5,10 @@ use uuid::Uuid;
 
 use crate::{Bridge, SECRET};
 
-/// auth-js repeats a refresh for 30 seconds while the auth server is down. Whoever gives up sooner loses the cookies of a refresh that worked.
-const CALL: Bounds = Bounds::new(Duration::from_secs(35), 64 * 1024);
+/// ⛔ Less than nginx waits for this service (`eno-rs-location.conf`: 15 s): it would show the same session to Next while the first refresh
+/// still runs. auth-js repeats a refresh for 30 seconds while the auth server is down; the cookies of one that works later are lost.
+pub const SESSION_WAIT: Duration = Duration::from_secs(11);
+const CALL: Bounds = Bounds::new(SESSION_WAIT, 64 * 1024);
 const VISITOR: &str = "x-eno-visitor-ip";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -182,6 +184,21 @@ mod tests {
         let reply = bridge.session(&cookies, "::1".parse().unwrap()).await;
         assert_eq!(reply.who, Who::Unavailable);
         assert!(reply.set_cookies.is_empty());
+    }
+
+    /// Else nginx gives up first and shows the session to Next itself, while Next still refreshes it.
+    #[test]
+    fn nginx_waits_longer_than_a_session_may_take() {
+        let nginx = include_str!("../../../../infra/vn-node/rs/eno-rs-location.conf");
+        let limits: Vec<u64> = nginx
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("proxy_read_timeout "))
+            .map(|line| line.split('s').next().unwrap().parse().unwrap())
+            .collect();
+        assert!(!limits.is_empty());
+        for limit in limits {
+            assert!(SESSION_WAIT + Duration::from_secs(3) < Duration::from_secs(limit));
+        }
     }
 
     #[test]

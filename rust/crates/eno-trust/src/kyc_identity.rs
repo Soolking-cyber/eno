@@ -254,8 +254,7 @@ pub async fn verified_profile_ids(
         return Ok(HashSet::new());
     }
     let mut rows: Vec<PersonRow> = sqlx::query_as(
-        r#"SELECT "profileId", "status", "decidedAt", "documentExpiresAt"
-           FROM "identity_verifications" WHERE "profileId" = ANY($1) ORDER BY "id""#,
+        r#"SELECT "profileId", status, "decidedAt", "documentExpiresAt" FROM public.identity_decisions_of($1)"#,
     )
     .bind(ids)
     .fetch_all(db)

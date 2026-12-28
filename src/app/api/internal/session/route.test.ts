@@ -49,6 +49,7 @@ const b64 = (v: unknown) => Buffer.from(typeof v === 'string' ? v : JSON.stringi
 // ── the auth server ──
 type Session = { id: string; active: string; parent: string | null; rotatedAt: number; ended: boolean }
 let keys: CryptoKeyPair
+let kid: string // new with every pair: auth-js remembers a key by its name
 let sessions: Session[]
 let calls: string[]
 let outage: { status: number; paths: string[]; html?: boolean } | null = null
@@ -58,7 +59,7 @@ const user = (big = false) => ({ id: PID, aud: 'authenticated', email: 'person@e
 let bigUser = false
 
 async function accessToken(sessionId: string, exp: number): Promise<string> {
-  const body = `${b64({ alg: 'ES256', kid: 'k1', typ: 'JWT' })}.${b64({ sub: PID, session_id: sessionId, exp, iat: now(), jti: crypto.randomUUID(), amr: [{ method: 'otp', timestamp: 1_797_000_000 }] })}`
+  const body = `${b64({ alg: 'ES256', kid, typ: 'JWT' })}.${b64({ sub: PID, session_id: sessionId, exp, iat: now(), jti: crypto.randomUUID(), amr: [{ method: 'otp', timestamp: 1_797_000_000 }] })}`
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, keys.privateKey, new TextEncoder().encode(body))
   const jwt = `${body}.${Buffer.from(sig).toString('base64url')}`
   issued.push(jwt)
@@ -71,7 +72,7 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 const authServer = async (input: unknown, init?: RequestInit): Promise<Response> => {
   const url = new URL(String(input))
   calls.push(url.pathname.replace('/auth/v1', ''))
-  if (url.pathname.endsWith('/jwks.json')) return json({ keys: [{ ...(await crypto.subtle.exportKey('jwk', keys.publicKey)), kid: 'k1', alg: 'ES256' }] })
+  if (url.pathname.endsWith('/jwks.json')) return json({ keys: [{ ...(await crypto.subtle.exportKey('jwk', keys.publicKey)), kid, alg: 'ES256' }] })
   if (outage?.html && outage.paths.some((p) => url.pathname.endsWith(p))) return new Response('<html>slow down</html>', { status: outage.status, headers: { 'content-type': 'text/html' } })
   if (outage?.paths.some((p) => url.pathname.endsWith(p))) return json({ code: 'unexpected_failure', message: 'not now' }, outage.status)
   if (url.pathname.endsWith('/token')) {
@@ -122,6 +123,7 @@ const refreshes = () => calls.filter((c) => c === '/token').length
 const printed: string[] = []
 beforeEach(async () => {
   keys = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])) as CryptoKeyPair
+  kid = crypto.randomUUID()
   sessions = []; calls = []; issued = []; outage = null; bigUser = false
   Object.assign(h, { jobs: [], created: [], signIns: [], dbDown: false, profiles: new Set([PID]) })
   resetSignInRecordForTests()
@@ -263,6 +265,44 @@ describe('⛔ "could not ask" is never "signed out"', () => {
     h.dbDown = false
     expect(await (await ask(applied(jar, res))).json()).toEqual({ userId: PID })
     expect(refreshes()).toBe(1)
+  })
+})
+
+describe('the native app’s token', () => {
+  const withToken = (token: string, more: Record<string, string> = {}) => ask(new Map(), { cookie: '', authorization: `Bearer ${token}`, ...more })
+  const token = async (left: number, s: Partial<Session> = {}) => {
+    const { session } = await signedIn(3600, s)
+    return { session, jwt: await accessToken(session.id, now() + left) }
+  }
+  it('no profile yet: it is created, no cookie is set, and the sign-in is written down', async () => {
+    h.profiles.clear()
+    const { session, jwt } = await token(3600)
+    const res = await withToken(jwt)
+    expect([res.status, await res.json(), res.headers.getSetCookie(), h.created, refreshes()]).toEqual([200, { userId: PID }, [], [PID], 0])
+    await flush()
+    expect(h.signIns).toEqual([[session.id, PID, new Date(1_797_000_000_000).toISOString(), '203.0.113.9']])
+    expect(await (await withToken(jwt)).json()).toEqual({ userId: PID })
+    expect(h.created).toEqual([PID])
+  })
+  it('an expired token and one of an ended session: null, and nothing is made', async () => {
+    h.profiles.clear()
+    for (const { jwt } of [await token(-60), await token(3600, { ended: true })]) {
+      const res = await withToken(jwt)
+      expect([res.status, await res.json(), res.headers.getSetCookie()]).toEqual([200, { userId: null }, []])
+    }
+    expect([h.created, h.signIns, refreshes()]).toEqual([[], [], 0])
+  })
+  it('the auth server cannot say: 503', async () => {
+    const { jwt } = await token(3600)
+    outage = { status: 500, paths: ['/user'] }
+    expect((await withToken(jwt)).status).toBe(503)
+  })
+  it('another scheme, no token, or a token beside cookies: 400, and nothing is asked', async () => {
+    const { jar } = await signedIn(3600)
+    const { jwt } = await token(3600)
+    calls = []
+    for (const res of [await withToken(jwt, { authorization: 'Basic x' }), await withToken(jwt, { authorization: 'Bearer ' }), await ask(jar, { authorization: `Bearer ${jwt}` })]) expect(res.status).toBe(400)
+    expect(calls).toEqual([])
   })
 })
 

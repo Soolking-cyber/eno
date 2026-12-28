@@ -602,6 +602,237 @@ async fn a_next_that_cannot_say_is_told_again_later() {
     }
 }
 
+/// As if this process had never asked about the session of this token.
+fn unasked(token: &str) {
+    let session = session_id(&Token::read(token).unwrap().payload).unwrap();
+    said().remove(&session);
+}
+
+fn asked_about_users(server: &Server) -> usize {
+    let asked = server.asked();
+    asked
+        .iter()
+        .filter(|asked| asked.starts_with("user"))
+        .count()
+}
+
+/// One question for all requests of a session, at once and one after the other; and 30 seconds later the next one.
+#[tokio::test]
+async fn a_yes_of_the_auth_server_stands_for_half_a_minute() {
+    let server = Server::start(&[]).await;
+    let me = Uuid::parse_str(ME).unwrap();
+    let ask = |headers: &HeaderMap| {
+        Caller::new(&server.cx, &server.http, headers, None).asking_each_time()
+    };
+    for by_cookie in [true, false] {
+        let token = new_session(&server);
+        let session = session_id(&Token::read(&token).unwrap().payload).unwrap();
+        let headers = if by_cookie {
+            cookies(&server.cookie(&token, 3600))
+        } else {
+            bearer(&token)
+        };
+        server.answers(200, json!({ "id": ME }));
+        asked_about_users(&server);
+        let start = Instant::now();
+        let mut at_once = tokio::task::JoinSet::new();
+        for _ in 0..20 {
+            let caller = ask(&headers);
+            at_once.spawn(async move { caller.profile_id().await.is_some() });
+        }
+        while let Some(on) = at_once.join_next().await {
+            assert!(on.unwrap());
+        }
+        for _ in 0..20 {
+            assert_eq!(ask(&headers).profile_id().await, Some(ME));
+        }
+        assert_eq!(asked_about_users(&server), 1);
+
+        // Counted from the question, and for this person alone.
+        let asked = said().get(&session).unwrap().asked;
+        assert!((start..=Instant::now()).contains(&asked));
+        assert!(still_on(session, me, asked + Duration::from_millis(29_999)));
+        assert!(!still_on(session, me, asked + ON_FOR));
+        assert!(!still_on(session, Uuid::from_u128(9), asked));
+
+        // It ends somewhere else: still a yes, until the half minute is over.
+        server.answers(403, json!({ "error_code": "session_not_found" }));
+        assert_eq!(ask(&headers).profile_id().await, Some(ME));
+        said().get_mut(&session).unwrap().asked = Instant::now().checked_sub(ON_FOR).unwrap();
+        assert_eq!(ask(&headers).profile_id().await, None);
+    }
+}
+
+/// The end of a session that this process hears of, from the auth server or from Next, counts for the very next request.
+#[tokio::test]
+async fn a_yes_does_not_outlive_an_end_this_process_has_heard_of() {
+    let server = Server::start(&[]).await;
+    let me = Uuid::parse_str(ME).unwrap();
+    let caller = |headers: &HeaderMap| Caller::new(&server.cx, &server.http, headers, None);
+    for by_next in [true, false] {
+        let token = new_session(&server);
+        let claims = Token::read(&token).unwrap().payload;
+        let session = session_id(&claims).unwrap();
+        let headers = bearer(&token);
+        server.answers(200, json!({ "id": ME }));
+        let on = caller(&headers).asking_each_time();
+        assert_eq!(on.profile_id().await, Some(ME));
+        assert!(still_on(session, me, Instant::now()));
+        server.answers(403, json!({ "error_code": "session_not_found" }));
+        if by_next {
+            note_over(&claims);
+        } else {
+            // Another route, which asks every time.
+            assert!(caller(&headers).user(Some(&token)).await.is_err());
+        }
+        assert!(!still_on(session, me, Instant::now()));
+        let next = caller(&headers).asking_each_time();
+        assert_eq!(next.profile_id().await, None);
+        // A yes that was asked for before the end and comes after it.
+        let ended = said().get(&session).unwrap().asked;
+        let on = Some(me);
+        for asked in [ended.checked_sub(Duration::from_millis(1)).unwrap(), ended] {
+            note_said(session, Said { asked, on });
+            assert!(!still_on(session, me, asked));
+        }
+    }
+}
+
+/// nginx gives a read 15 seconds: a refresh is not begun when it could not end in time, and is no longer waited for than that.
+#[tokio::test]
+async fn a_refresh_is_begun_only_with_time_to_end() {
+    let server = Server::start(&[]).await;
+    *server.next.lock().unwrap() = (200, json!({ "userId": ME }), Vec::new());
+    let ended = cookies(&server.cookie("old", -10));
+    for (passed, asked) in [(0, 1), (8, 1), (10, 0), (20, 0)] {
+        let caller = Caller::new(&server.cx, &server.http, &ended, None);
+        let began = Instant::now().checked_sub(Duration::from_secs(passed));
+        caller.began.set(began.unwrap()).unwrap();
+        assert_eq!(caller.profile_id().await, None);
+        let got = server.asked();
+        let got = got.iter().filter(|asked| asked.starts_with("next")).count();
+        assert_eq!(got, asked, "after {passed} s");
+    }
+    // Hung sockets: nobody answers, and the wait ends where it must.
+    let silent = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", silent.local_addr().unwrap());
+    let mut cx = server.cx.clone();
+    cx.bridge = Bridge::new(&base, &"b".repeat(64)).unwrap();
+    let caller = Caller::new(&cx, &server.http, &ended, None);
+    let began = Instant::now().checked_sub(Duration::from_secs(8)).unwrap();
+    caller.began.set(began).unwrap();
+    assert_eq!(caller.profile_id().await, None);
+    let passed = began.elapsed();
+    assert!(
+        passed >= SESSION_WAIT && passed < Duration::from_secs(13),
+        "{passed:?}"
+    );
+}
+
+/// Next was told of the session and said yes; then it ended. A route with private rows refuses it, whatever the token says.
+#[tokio::test]
+async fn a_session_that_was_ended_is_refused_where_it_is_asked_about() {
+    let server = Server::start(&[]).await;
+    *server.next.lock().unwrap() = (200, json!({ "userId": ME }), Vec::new());
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    let ask = |headers: &HeaderMap| {
+        Caller::new(&server.cx, &server.http, headers, visitor).asking_each_time()
+    };
+    let me = json!({ "id": ME, "email": "a@example.test" });
+    for by_cookie in [true, false] {
+        let token = new_session(&server);
+        let headers = if by_cookie {
+            cookies(&server.cookie(&token, 3600))
+        } else {
+            bearer(&token)
+        };
+        server.answers(200, me.clone());
+        assert_eq!(ask(&headers).profile_id().await, Some(ME));
+        assert_eq!(next_asked(&server).await.len(), 1);
+        // It cannot be asked, or asks for patience: the token counts, as in TypeScript.
+        for status in [500, 503, 429] {
+            unasked(&token);
+            server.answers(status, json!({}));
+            assert_eq!(ask(&headers).profile_id().await, Some(ME), "{status}");
+        }
+        for (status, answer) in [
+            (403, json!({ "error_code": "session_not_found" })),
+            (403, json!({ "error_code": "user_not_found" })),
+            (401, json!({})),
+            // Somebody else.
+            (200, json!({ "id": Uuid::from_u128(9) })),
+        ] {
+            unasked(&token);
+            server.answers(status, answer.clone());
+            let caller = ask(&headers);
+            assert_eq!(caller.profile_id().await, None, "{answer}");
+            assert!(!caller.admin_by_claims().await, "{answer}");
+            let ended = answer["error_code"] == "session_not_found";
+            let forgotten = caller.take_set_cookies();
+            assert_eq!(forgotten.len(), usize::from(ended && by_cookie), "{answer}");
+        }
+        // Where only a number depends on it the token is enough.
+        let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+        assert_eq!(caller.profile_id().await, Some(ME));
+        server.answers(200, me.clone());
+        assert_eq!(ask(&headers).profile_id().await, Some(ME), "nothing sticks");
+    }
+}
+
+/// `@supabase/ssr` cuts a long session into numbered cookies, and HTTP/2 may send each on a line of its own.
+#[tokio::test]
+async fn a_session_in_pieces_is_whole_or_nobodys() {
+    let server = Server::start(&[]).await;
+    let name = server.http.cookie_name();
+    let session = |id: Uuid| {
+        let mut claims = payload(3600);
+        claims["sub"] = json!(id);
+        let token = server.token(&json!({ "alg": "ES256", "kid": "k1" }), &claims);
+        let at = DbTime::now().millis() / 1000 + 3600;
+        let session = json!({ "access_token": token, "refresh_token": "r", "expires_at": at });
+        let whole = format!("base64-{}", part(&session));
+        let third = whole.len() / 3;
+        [
+            &whole[..third],
+            &whole[third..2 * third],
+            &whole[2 * third..],
+        ]
+        .map(str::to_owned)
+    };
+    let (mine, other) = (session(ME.parse().unwrap()), session(Uuid::from_u128(9)));
+    let lines = |pieces: &[(usize, &str)]| {
+        let mut headers = HeaderMap::new();
+        for (n, piece) in pieces {
+            headers.append(COOKIE, format!("{name}.{n}={piece}").parse().unwrap());
+        }
+        headers
+    };
+    let [a, b, c] = mine.each_ref().map(String::as_str);
+    for (pieces, who, why) in [
+        (vec![(0, a), (1, b), (2, c)], Some(ME), "in order"),
+        (vec![(2, c), (0, a), (1, b)], Some(ME), "in another order"),
+        (vec![(0, a), (1, b)], None, "without the last"),
+        (vec![(0, a), (2, c)], None, "without the middle"),
+        (vec![(1, b), (2, c)], None, "without the first"),
+        (
+            vec![(0, a), (1, &other[1]), (2, c)],
+            None,
+            "one is somebody else's",
+        ),
+        (
+            vec![(0, a), (1, b), (2, &other[2])],
+            None,
+            "with the end of another token",
+        ),
+    ] {
+        let caller = server.caller(&lines(&pieces));
+        assert_eq!(caller.profile_id().await, who, "{why}");
+    }
+    let joined = format!("lang=vi; {name}.0={a}; {name}.1={b}; {name}.2={c}");
+    let caller = server.caller(&cookies(&joined));
+    assert_eq!(caller.profile_id().await, Some(ME));
+}
+
 #[test]
 fn the_cookies_after_next_has_answered() {
     let set = ["b=2; Path=/", "c=; Max-Age=0", "d=4=4; Secure"].map(HeaderValue::from_static);
@@ -652,7 +883,7 @@ async fn next_makes_the_profile_of_a_new_account_by_cookie_and_by_token() {
 async fn a_profile_is_read_and_its_visit_noted_every_five_minutes() {
     let (_, mut admin) = emptied().await;
     let server = Server::start(&[]).await;
-    for (seen, noted) in [(None, true), (Some(299), false), (Some(301), true)] {
+    for (seen, noted) in [(None, true), (Some(200), false), (Some(301), true)] {
         no_people(&mut admin).await;
         let start = DbTime::now();
         let before = seen.map(|ago: i64| DbTime::from_millis(start.millis() - ago * 1000).unwrap());
@@ -688,4 +919,103 @@ async fn a_profile_is_read_and_its_visit_noted_every_five_minutes() {
             "{seen:?}"
         );
     }
+}
+
+/// The same for a route that only reads: Next is shown the session, and this login writes nothing. `scripts/rust-login-own-rows.sql` must be
+/// in the database.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_visit_of_an_account_is_noted_by_next() {
+    let (_, mut admin) = emptied().await;
+    let session = Uuid::from_u128(0x5e55);
+    sqlx::raw_sql(sqlx::AssertSqlSafe(format!(
+        "INSERT INTO auth.users (id) VALUES ('{ME}') ON CONFLICT DO NOTHING;
+         INSERT INTO auth.sessions (id, user_id) VALUES ('{session}', '{ME}') ON CONFLICT DO NOTHING"
+    )))
+    .execute(&mut admin)
+    .await
+    .unwrap();
+    let signed_in = |server: &Server| {
+        let mut claims = payload(3600);
+        claims["session_id"] = json!(session);
+        server.token(&json!({ "alg": "ES256", "kid": "k1" }), &claims)
+    };
+    let server = Server::start(&[]).await;
+    *server.next.lock().unwrap() = (200, json!({ "userId": ME }), Vec::new());
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    let confirmed =
+        json!({ "id": ME, "phone": "84901234567", "phone_confirmed_at": "2026-01-01T00:00:00Z" });
+    let known = json!({ "id": ME });
+    for (seen, score, user, left, times, why) in [
+        (None, 100, &known, 3600, 1, "never here"),
+        (Some(301), 100, &known, 3600, 1, "five minutes ago"),
+        (Some(200), 100, &known, 3600, 0, "just here"),
+        (Some(200), 60, &known, 3600, 0, "a number nobody confirmed"),
+        (
+            Some(299),
+            60,
+            &confirmed,
+            3600,
+            1,
+            "a number confirmed later",
+        ),
+        (Some(200), 70, &confirmed, 3600, 0, "credited already"),
+        (Some(301), 100, &known, 100, 0, "Next would refresh it"),
+    ] {
+        no_people(&mut admin).await;
+        VISITS.lock().unwrap().clear();
+        server.answers(200, user.clone());
+        let before =
+            seen.map(|ago: i64| DbTime::from_millis(DbTime::now().millis() - ago * 1000).unwrap());
+        sqlx::query(
+            r#"INSERT INTO "Profile" (id, email, "displayName", "trustScore", "lastSeenAt", "updatedAt", "unsubscribeToken") VALUES ($1::uuid, 'a@example.test', 'Ä', $2, $3, '2026-01-01', 'u')"#,
+        )
+        .bind(ME)
+        .bind(score)
+        .bind(before)
+        .execute(&mut admin)
+        .await
+        .unwrap();
+        for headers in [
+            cookies(&server.cookie(&signed_in(&server), left)),
+            bearer(&signed_in(&server)),
+        ] {
+            VISITS.lock().unwrap().clear();
+            let times = if headers.contains_key(AUTHORIZATION) && left < 150 {
+                1
+            } else {
+                times
+            };
+            for expected in [times, 0] {
+                let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+                let account = caller.account().await.unwrap().unwrap();
+                assert_eq!(
+                    (
+                        account.id.to_string().as_str(),
+                        account.display_name.as_deref()
+                    ),
+                    (ME, Some("Ä"))
+                );
+                assert_eq!(next_asked(&server).await.len(), expected, "{why}");
+            }
+        }
+        let same: bool = sqlx::query_scalar(r#"SELECT "updatedAt" = '2026-01-01' AND "lastSeenAt" IS NOT DISTINCT FROM $1 FROM "Profile""#)
+            .bind(before)
+            .fetch_one(&mut admin)
+            .await
+            .unwrap();
+        assert!(same, "{why}");
+    }
+    // An account Next has just made.
+    no_people(&mut admin).await;
+    *server.makes.lock().unwrap() = Some(std::env::var("ENO_SHARED_LIB_3_DB").unwrap());
+    let account = server.caller(&bearer(&signed_in(&server))).account().await;
+    assert_eq!(
+        account.unwrap().unwrap().display_name.as_deref(),
+        Some("new")
+    );
+    *server.makes.lock().unwrap() = None;
+    server.answers(403, json!({ "error_code": "session_not_found" }));
+    let account = server.caller(&bearer(&signed_in(&server))).account().await;
+    assert!(account.unwrap().is_none());
 }

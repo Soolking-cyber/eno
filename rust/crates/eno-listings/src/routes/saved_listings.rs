@@ -22,7 +22,8 @@ use eno_core::{
 };
 use eno_db::{BoxFuture, Db, DbTime};
 use eno_guard::{
-    ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, exports, read_json_within,
+    ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, exports, only_get,
+    read_json_within,
 };
 use eno_session::admin::{Caller, PhoneCredit, put_set_cookies};
 use eno_trust::trust::record_phone_verified;
@@ -58,18 +59,8 @@ fn routes_at(now: fn() -> DbTime) -> Router<Cx> {
     let own = Arc::new(Own::default());
     let scope: Arc<OnceLock<EditionScope>> = Arc::default();
     let (for_post, scope_for_post) = (own.clone(), scope.clone());
-    let get = async move |State(cx): State<Cx>, request: Request| {
-        let caller = caller(&cx, &own, &request);
-        let asked = Asked::of(&request);
-        let answer = async {
-            let caller = caller.as_ref().ok_or_else(no_sign_in)?;
-            let uid = caller.profile_id().await.filter(|id| !id.is_empty());
-            let uid = uid.ok_or(ApiError::auth_required())?;
-            list(&cx.db, scope_of(&cx, &scope)?, uid).await
-        }
-        .await;
-        finished(caller.as_ref(), &asked, answer)
-    };
+    let get =
+        async move |State(cx): State<Cx>, request: Request| read(&cx, &own, &scope, request).await;
     let post = async move |State(cx): State<Cx>, request: Request| {
         let caller = caller(&cx, &for_post, &request);
         let asked = Asked::of(&request);
@@ -83,6 +74,29 @@ fn routes_at(now: fn() -> DbTime) -> Router<Cx> {
         finished(caller.as_ref(), &asked, answer)
     };
     Router::new().route(PATH, exports().get(get).post(post).done())
+}
+
+/// Only the list: saving stays with Next.
+pub fn reads() -> Router<Cx> {
+    let (own, scope) = (Arc::new(Own::default()), Arc::new(OnceLock::new()));
+    let get =
+        async move |State(cx): State<Cx>, request: Request| read(&cx, &own, &scope, request).await;
+    Router::new().route(PATH, only_get(get))
+}
+
+async fn read(cx: &Cx, own: &Own, scope: &OnceLock<EditionScope>, request: Request) -> Response {
+    let caller = caller(cx, own, &request).map(Caller::asking_each_time);
+    let asked = Asked::of(&request);
+    // A body cannot be held over the questions below.
+    drop(request);
+    let answer = async {
+        let caller = caller.as_ref().ok_or_else(no_sign_in)?;
+        let uid = caller.profile_id().await.filter(|id| !id.is_empty());
+        let uid = uid.ok_or(ApiError::auth_required())?;
+        list(&cx.db, scope_of(cx, scope)?, uid).await
+    }
+    .await;
+    finished(caller.as_ref(), &asked, answer)
 }
 
 fn scope_of<'a>(cx: &Cx, kept: &'a OnceLock<EditionScope>) -> Result<&'a EditionScope, Failure> {

@@ -25,7 +25,7 @@ ROOTS = ("/api/", "/.well-known/", "/feeds/", "/sitemaps/")
 FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
                   "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv".split())
 SEGMENT = r"[A-Za-z0-9_~-][A-Za-z0-9._~-]*"
-KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_has"}
+KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_status", "probe_has"}
 
 
 REPO = Path(__file__).resolve().parents[3]
@@ -72,7 +72,7 @@ def check(group):
     if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name):
         raise Refused(f"a group is called {name!r}: lower-case letters, digits and - only")
     unknown = group.keys() ^ KEYS
-    if unknown - {"probe", "probe_has"}:
+    if unknown - {"probe", "probe_status", "probe_has"}:
         raise Refused(f"{name}: missing or unknown keys: {', '.join(sorted(unknown))}")
     if not isinstance(group["on"], bool) or not re.fullmatch(r"[a-z][a-z0-9-]*", str(group["owner"])):
         raise Refused(f"{name}: `on` is true or false, `owner` one word")
@@ -100,6 +100,8 @@ def check(group):
             re.compile(has)
         except re.error as error:
             raise Refused(f"{name}: `probe_has` {has!r} is no expression: {error}")
+    if "probe_status" in group and (group["probe_status"] != 401 or probe is None or has is None):
+        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, beside a probe and the words of `probe_has`; without it 200")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
 
@@ -204,7 +206,7 @@ def may(group):
 
 
 def probes(group):
-    out = [f"GET {group['probe']} 200 {group.get('probe_has', '')}".rstrip()] if "probe" in group else []
+    out = [f"GET {group['probe']} {group.get('probe_status', 200)} {group.get('probe_has', '')}".rstrip()] if "probe" in group else []
     # A write is only proved to arrive; whether the route is there, eno-route.sh asks the container. It sends the write with a foreign
     # Origin and without the edge secret, so the guard of either server refuses it before any route runs.
     for method in group["methods"]:

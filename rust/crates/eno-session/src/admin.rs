@@ -7,8 +7,8 @@
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, LazyLock, Mutex, PoisonError};
-use std::time::Duration;
+use std::sync::{Arc, LazyLock, Mutex, OnceLock, PoisonError};
+use std::time::{Duration, Instant};
 
 use aws_lc_rs::signature::{ECDSA_P256_SHA256_FIXED, UnparsedPublicKey};
 use axum::http::header::{AUTHORIZATION, COOKIE, SET_COOKIE};
@@ -18,7 +18,7 @@ use eno_base::auth_policy::phone_confirmation_trusted;
 use eno_base::facebook_signin::is_facebook_linked;
 use eno_base::phone::normalize_phone;
 use eno_base::trust_math::{BASE, V_PHONE};
-use eno_bridge::Who;
+use eno_bridge::{SESSION_WAIT, Who};
 use eno_core::cx::{Config, Cx, Error};
 use eno_core::sign_in_record::{SignInRecord, session_of};
 use eno_core::supabase_server_fetch::{AuthError, AuthUser, CookieSession, SupabaseHttp};
@@ -54,7 +54,8 @@ pub struct Profile {
     pub daily_reminder_opt_in: bool,
     pub availability_skips: i32,
     pub weekly_digest_opt_in: bool,
-    pub unsubscribe_token: String,
+    /// New accounts have none.
+    pub unsubscribe_token: Option<String>,
     pub attr_source: Option<String>,
     pub attr_medium: Option<String>,
     pub attr_campaign: Option<String>,
@@ -82,6 +83,31 @@ pub struct Profile {
 impl std::fmt::Debug for Profile {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Profile").finish_non_exhaustive()
+    }
+}
+
+/// Of the row only what an account is shown of itself. The service's login reads it through a function that takes one person.
+#[derive(Clone, PartialEq, sqlx::FromRow)]
+#[sqlx(rename_all = "camelCase")]
+pub struct Account {
+    pub id: Uuid,
+    pub email: Option<String>,
+    pub display_name: Option<String>,
+    pub avatar_url: Option<String>,
+    pub avatar_color: String,
+    pub phone: Option<String>,
+    pub account_type: Option<String>,
+    pub business_name: Option<String>,
+    pub trust_score: i32,
+    pub trust_tier: String,
+    pub availability_skips: i32,
+    pub last_seen_at: Option<DbTime>,
+}
+
+/// It names a person.
+impl std::fmt::Debug for Account {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Account").finish_non_exhaustive()
     }
 }
 
@@ -210,6 +236,9 @@ pub trait PhoneCredit: Send + Sync {
 
 const HEARTBEAT_MS: i64 = 5 * 60_000;
 const AFTER_ANSWER: Duration = Duration::from_secs(15);
+const LEAST_WAIT: Duration = Duration::from_secs(2);
+/// Once Next has set cookies the auth server is waited for no longer than this, from the same start: nginx must still pass them on.
+const ANSWER_BY: Duration = Duration::from_secs(13);
 
 /// A session with less left is shown to Next within the request: Next refreshes one with less than 90 seconds, and its cookies must reach
 /// the browser.
@@ -276,6 +305,77 @@ fn note_over(claims: &Value) {
     *last = last.max(end);
     drop(over);
     told().remove(id);
+    note_ended(claims);
+}
+
+/// How long a yes of the auth server stands for the other requests of the session, from the moment it was asked.
+const ON_FOR: Duration = Duration::from_secs(30);
+/// A request waits so long for the one that asks already, and then asks for itself.
+const ASKING: Duration = Duration::from_secs(1);
+
+/// What the auth server last said about a session, and when it was asked. A no stays too: a yes that was asked for earlier may come later.
+#[derive(Clone, Copy)]
+struct Said {
+    asked: Instant,
+    /// Whose session it is. None: it is over.
+    on: Option<Uuid>,
+}
+
+static SAID: LazyLock<Mutex<HashMap<Uuid, Said>>> = LazyLock::new(Mutex::default);
+/// Of several requests of one session at once one asks. Two sessions may share a place, which costs a moment.
+static ASKS: [tokio::sync::Mutex<()>; 64] = [const { tokio::sync::Mutex::const_new(()) }; 64];
+
+fn said() -> std::sync::MutexGuard<'static, HashMap<Uuid, Said>> {
+    SAID.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+fn still_on(session: Uuid, person: Uuid, now: Instant) -> bool {
+    said()
+        .get(&session)
+        .is_some_and(|said| said.on == Some(person) && now.duration_since(said.asked) < ON_FOR)
+}
+
+fn note_said(session: Uuid, answer: Said) {
+    let mut said = said();
+    if said.get(&session).is_some_and(|last| {
+        last.asked > answer.asked || last.asked == answer.asked && last.on.is_none()
+    }) {
+        return;
+    }
+    if said.len() >= TOLD_MAX && !said.contains_key(&session) {
+        said.retain(|_, said| answer.asked.duration_since(said.asked) < ON_FOR);
+        if said.len() >= TOLD_MAX {
+            said.clear();
+        }
+    }
+    said.insert(session, answer);
+}
+
+/// This process has heard that the session is over.
+fn note_ended(claims: &Value) {
+    if let Some(session) = session_id(claims) {
+        let asked = Instant::now();
+        note_said(session, Said { asked, on: None });
+    }
+}
+
+fn session_id(claims: &Value) -> Option<Uuid> {
+    Uuid::try_parse(claims.get("session_id")?.as_str()?).ok()
+}
+
+/// When Next may be asked to note a person's visit again: it writes one down every five minutes.
+static VISITS: LazyLock<Mutex<HashMap<Uuid, i64>>> = LazyLock::new(Mutex::default);
+
+fn may_note_visit(person: Uuid, now: i64) -> bool {
+    let mut visits = VISITS.lock().unwrap_or_else(PoisonError::into_inner);
+    if visits.get(&person).is_some_and(|again| now < *again) {
+        return false;
+    }
+    if visits.len() >= TOLD_MAX {
+        visits.retain(|_, again| now < *again);
+    }
+    visits.insert(person, now + HEARTBEAT_MS);
+    true
 }
 
 /// One for each request.
@@ -287,6 +387,9 @@ pub struct Caller {
     visitor: Option<IpAddr>,
     record: Option<Arc<SignInRecord>>,
     credit: Option<Arc<dyn PhoneCredit>>,
+    asks_each_time: bool,
+    /// When the session was first looked at.
+    began: OnceLock<Instant>,
     claims: OnceCell<Option<Claims>>,
     /// The session of the cookies, after Next has refreshed it if it had to be. None: nobody could say.
     session: OnceCell<Option<SupabaseServer>>,
@@ -326,6 +429,8 @@ impl Caller {
             visitor,
             record: None,
             credit: None,
+            asks_each_time: false,
+            began: OnceLock::new(),
             claims: OnceCell::new(),
             session: OnceCell::new(),
             renewed: OnceCell::new(),
@@ -345,6 +450,15 @@ impl Caller {
     #[must_use]
     pub fn with_credit(mut self, credit: Arc<dyn PhoneCredit>) -> Self {
         self.credit = Some(credit);
+        self
+    }
+
+    /// For answers with private rows: [`Caller::claims`] also asks the auth server whether the session is still on. Its yes stands for 30
+    /// seconds, so one that was ended is refused after that, and at once where this process has heard of the end. TypeScript waits until the
+    /// token runs out.
+    #[must_use]
+    pub const fn asking_each_time(mut self) -> Self {
+        self.asks_each_time = true;
         self
     }
 
@@ -370,6 +484,7 @@ impl Caller {
 
     /// The session of the cookies. One that has ended goes to Next first: only Next refreshes, and its new cookies then stand for the old.
     async fn cookie_session(&self) -> Option<&SupabaseServer> {
+        self.began.get_or_init(Instant::now);
         if let Some(Some(server)) = self.renewed.get() {
             return Some(server);
         }
@@ -381,6 +496,21 @@ impl Caller {
             self.refreshed().await
         });
         session.await.as_ref()
+    }
+
+    fn elapsed(&self) -> Duration {
+        self.began.get_or_init(Instant::now).elapsed()
+    }
+
+    async fn get_user(&self, server: &SupabaseServer) -> GetUser {
+        let passed = self.elapsed();
+        if self.jar().is_empty() {
+            return server.get_user(None).await;
+        }
+        let left = ANSWER_BY.saturating_sub(passed).max(LEAST_WAIT);
+        let nobody = GetUser::Nobody(AuthError::Retryable { status: 0 });
+        let user = tokio::time::timeout(left, server.get_user(None)).await;
+        user.unwrap_or(nobody)
     }
 
     async fn refreshed(&self) -> Option<SupabaseServer> {
@@ -395,7 +525,13 @@ impl Caller {
     /// What Next says about the cookies, and the cookies as they are after it.
     async fn ask_next(&self) -> Option<(Who, HeaderMap)> {
         let cookies = one_cookie_header(&self.cookies())?;
-        let reply = self.cx.bridge.session(&cookies, self.address()).await;
+        // From the first look at the session, however often it asks. A refresh that could not be waited for is not begun.
+        let left = SESSION_WAIT.saturating_sub(self.elapsed());
+        if left < LEAST_WAIT {
+            return None;
+        }
+        let ask = self.cx.bridge.session(&cookies, self.address());
+        let reply = tokio::time::timeout(left, ask).await.ok()?;
         let headers = after(&cookies, &reply.set_cookies);
         self.cookies().clone_from(&headers);
         self.jar().extend(reply.set_cookies);
@@ -407,6 +543,30 @@ impl Caller {
 
     /// `auth.getUser()` for the token of the header, or else for the cookies.
     async fn user(&self, bearer: Option<&str>) -> Result<AuthUser, AuthError> {
+        let user = self.asked_user(bearer).await;
+        if let Err(error) = &user
+            && session_refused(Some(error))
+            && let Some(token) = self.token(bearer).await
+        {
+            note_ended(&token.payload);
+        }
+        user
+    }
+
+    /// The token as it came, checked by nobody here.
+    async fn token<'a>(&'a self, bearer: Option<&'a str>) -> Option<Token<'a>> {
+        Token::read(match bearer {
+            Some(token) => token,
+            None => match self.cookie_session().await?.session() {
+                CookieSession::Fresh(session) | CookieSession::Expiring(session) => {
+                    &session.access_token
+                }
+                CookieSession::None | CookieSession::Expired(_) => return None,
+            },
+        })
+    }
+
+    async fn asked_user(&self, bearer: Option<&str>) -> Result<AuthUser, AuthError> {
         let nobody = AuthError::Retryable { status: 0 };
         // Without a session there is nothing to forget: a sign-in that has just begun keeps its verifier.
         let empty = |server: &SupabaseServer| matches!(server.session(), CookieSession::None);
@@ -414,7 +574,7 @@ impl Caller {
             Some(token) => self.server(&self.headers).get_user(Some(token)).await,
             None => match self.cookie_session().await {
                 Some(server) if empty(server) => return Err(AuthError::SessionMissing),
-                Some(server) => server.get_user(None).await,
+                Some(server) => self.get_user(server).await,
                 None => return Err(nobody),
             },
         };
@@ -424,7 +584,7 @@ impl Caller {
             // Refused in the last seconds of its life: Next refreshes it now.
             GetUser::Expired => match self.renewed.get_or_init(|| self.refreshed()).await {
                 Some(server) if empty(server) => return Err(AuthError::SessionMissing),
-                Some(server) => match server.get_user(None).await {
+                Some(server) => match self.get_user(server).await {
                     GetUser::User(user) => return Ok(*user),
                     GetUser::Nobody(error) => error,
                     GetUser::Expired => nobody,
@@ -485,7 +645,8 @@ impl Caller {
             return Ok(None);
         };
         let Some(profile) = profile_of(&self.cx.db, user.id).await? else {
-            return self.made_by_next(user.id).await;
+            self.made_by_next(user.id).await?;
+            return Ok(profile_of(&self.cx.db, user.id).await?);
         };
         if phone_confirmation_trusted(user.phone_confirmed_at.as_deref())
             && profile.trust_score < BASE + V_PHONE
@@ -516,8 +677,63 @@ impl Caller {
         Ok(Some(profile))
     }
 
+    /// `getCurrentProfile()` for a route that only reads: of the row what [`Account`] names, and nothing is written here. That the person was
+    /// here, and the credit for a phone confirmed later, are written by Next, which is shown the session after the answer.
+    pub async fn account(&self) -> Result<Option<Account>, Error> {
+        let Ok(user) = self.user(self.bearer.as_deref()).await else {
+            return Ok(None);
+        };
+        // The auth server has just said yes to this token, spaces around it or not, so what it names is the person's session.
+        let token = self.token(self.bearer.as_deref().map(str::trim)).await;
+        let session = token.and_then(|token| session_id(&token.payload));
+        let Some(account) = account_of(&self.cx.db, user.id, session).await? else {
+            self.made_by_next(user.id).await?;
+            return Ok(account_of(&self.cx.db, user.id, session).await?);
+        };
+        let now = DbTime::now().millis();
+        let seen = account.last_seen_at.map(DbTime::millis);
+        let credit = phone_confirmation_trusted(user.phone_confirmed_at.as_deref())
+            && account.trust_score < BASE + V_PHONE;
+        if credit || seen.is_none_or(|seen| now - seen > HEARTBEAT_MS) {
+            self.note_visit(account.id, now).await;
+        }
+        Ok(Some(account))
+    }
+
+    async fn note_visit(&self, person: Uuid, now: i64) {
+        // Next has looked within this request, and noted it.
+        if self.seen_by_next.load(Ordering::Relaxed) {
+            return;
+        }
+        let Some(visitor) = self.visitor else {
+            return;
+        };
+        let bridge = self.cx.bridge.clone();
+        let show: BoxFuture<'static, Who> = if self.bearer.is_some() {
+            let Some(token) = self.headers.get(AUTHORIZATION).cloned() else {
+                return;
+            };
+            Box::pin(async move { bridge.session_of_token(&token, visitor).await.who })
+        } else {
+            // Next would refresh it, and the new cookies could not reach the browser: a later request notes the visit.
+            if self.refresh_is_near(now).await {
+                return;
+            }
+            let Some(cookies) = one_cookie_header(&self.cookies()) else {
+                return;
+            };
+            Box::pin(async move { bridge.session(&cookies, visitor).await.who })
+        };
+        if may_note_visit(person, now) {
+            let db = &self.cx.db;
+            db.spawn_tracked("admin.noteVisit", AFTER_ANSWER, async move {
+                show.await;
+            });
+        }
+    }
+
     /// `ensureProfile`, which stays in Next until sign-in moves: asked about a session or the app's token, Next makes the row that is missing.
-    async fn made_by_next(&self, id: Uuid) -> Result<Option<Profile>, Error> {
+    async fn made_by_next(&self, id: Uuid) -> Result<(), Error> {
         let who = match self.headers.get(AUTHORIZATION) {
             Some(token) if self.bearer.is_some() => {
                 let reply = self.cx.bridge.session_of_token(token, self.address()).await;
@@ -526,7 +742,7 @@ impl Caller {
             _ => self.ask_next().await.map(|(who, _)| who),
         };
         match who {
-            Some(Who::SignedIn(made)) if made == id => Ok(profile_of(&self.cx.db, id).await?),
+            Some(Who::SignedIn(made)) if made == id => Ok(()),
             _ => Err(Error::Other("Next made no profile".to_owned())),
         }
     }
@@ -544,7 +760,7 @@ impl Caller {
     pub async fn claims(&self) -> Option<&Claims> {
         let claims = self.claims.get_or_init(|| async {
             let claims = Claims::new(self.verified().await?);
-            if is_over(&claims.raw) {
+            if is_over(&claims.raw) || self.asks_each_time && !self.is_on(&claims).await {
                 return None;
             }
             match &self.record {
@@ -555,6 +771,39 @@ impl Caller {
             Some(claims)
         });
         claims.await.as_ref()
+    }
+
+    /// Whether the auth server still knows the session of this token. When it cannot be asked the token counts, as in TypeScript.
+    async fn is_on(&self, claims: &Claims) -> bool {
+        let sub = claims.sub.as_deref();
+        let Some(person) = sub.and_then(|sub| Uuid::try_parse(sub).ok()) else {
+            return false;
+        };
+        let session = session_id(&claims.raw);
+        let known = || session.is_some_and(|id| still_on(id, person, Instant::now()));
+        if known() {
+            return true;
+        }
+        let place = session.and_then(|id| ASKS.get(usize::from(id.as_bytes()[15]) % ASKS.len()));
+        let _asks = match place {
+            Some(place) => tokio::time::timeout(ASKING, place.lock()).await.ok(),
+            None => None,
+        };
+        if known() {
+            return true;
+        }
+        let asked = Instant::now();
+        match self.user(self.bearer.as_deref()).await {
+            Ok(user) if user.id == person => {
+                if let Some(session) = session {
+                    let on = Some(person);
+                    note_said(session, Said { asked, on });
+                }
+                true
+            }
+            Ok(_) => false,
+            Err(error) => !session_refused(Some(&error)),
+        }
     }
 
     /// `noteSession()`, which stays in Next until sign-in moves: a session this process has not seen is shown to Next, once. After the answer
@@ -619,16 +868,7 @@ impl Caller {
     }
 
     async fn verified(&self) -> Option<Value> {
-        let token = match &self.bearer {
-            Some(token) => token,
-            None => match self.cookie_session().await?.session() {
-                CookieSession::Fresh(session) | CookieSession::Expiring(session) => {
-                    &session.access_token
-                }
-                CookieSession::None | CookieSession::Expired(_) => return None,
-            },
-        };
-        let token = Token::read(token)?;
+        let token = self.token(self.bearer.as_deref()).await?;
         if !token.lives(DbTime::now().millis()) {
             return None;
         }
@@ -642,6 +882,7 @@ impl Caller {
             None => {
                 let user = self.http.get_user(token.whole).await;
                 if user == Err(AuthError::SessionMissing) {
+                    note_ended(&token.payload);
                     self.forget_session();
                 }
                 user.is_ok().then_some(token.payload)
@@ -698,6 +939,17 @@ async fn profile_of(db: &Db, id: Uuid) -> Result<Option<Profile>, DbError> {
              FROM "Profile" WHERE id = $1"#,
     )
     .bind(id)
+    .fetch_optional(db)
+    .await?)
+}
+
+async fn account_of(db: &Db, id: Uuid, session: Option<Uuid>) -> Result<Option<Account>, DbError> {
+    Ok(sqlx::query_as(
+        r#"SELECT id, email, "displayName", "avatarUrl", "avatarColor", phone, "accountType", "businessName", "trustScore", "trustTier",
+               "availabilitySkips", "lastSeenAt" FROM public.own_account($1, $2)"#,
+    )
+    .bind(id)
+    .bind(session)
     .fetch_optional(db)
     .await?)
 }

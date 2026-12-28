@@ -175,6 +175,8 @@ pub struct SupabaseHttp(Arc<Inner>);
 
 struct Inner {
     fetch: Fetch,
+    /// For what only asks: its connections are kept.
+    asks: Fetch,
     /// `NEXT_PUBLIC_SUPABASE_URL` as it is set.
     public_url: String,
     /// `<public>/auth/v1`
@@ -229,8 +231,9 @@ impl SupabaseHttp {
         let host = base.host_str().unwrap_or_default();
         let project = host.split('.').next().unwrap_or_default();
         Ok(Self(Arc::new(Inner {
-            // Both addresses are our own settings. A connection for each call, so that a POST never meets one the server has given up.
+            // Both addresses are our own settings. A connection for each POST, so that none meets one the server has given up.
             fetch: Fetch::inside(HangUp::Fails, &[base.as_str(), gateway])?,
+            asks: Fetch::inside(HangUp::AsksAgain, &[base.as_str(), gateway])?,
             public_url: public_url.to_owned(),
             auth_url,
             // From the public address, also when the gateway is asked: another name would sign everybody out.
@@ -283,7 +286,12 @@ impl SupabaseHttp {
                 let values: Vec<_> = values.iter().map(|value| value.as_bytes()).collect();
                 call = call.secret(name.as_str(), values.join(&b", "[..]));
             }
-            inner.fetch.send(call, Bounds::new(limit, ANSWER))
+            let fetch = if method == Method::GET {
+                &inner.asks
+            } else {
+                &inner.fetch
+            };
+            fetch.send(call, Bounds::new(limit, ANSWER))
         };
         let path = internal_path(inner.internal, &inner.public_url, url, &method);
         let Some(path) = path else {
@@ -792,6 +800,12 @@ mod tests {
             let supabase = client(&public, if refused { &none } else { &gateway });
             let method = Method::from_bytes(method.as_bytes()).unwrap();
             let body = (method == Method::POST).then(|| "{}".to_owned());
+            // A question meets a kept connection that the gateway has given up, so it is put to it once more.
+            let times = match (refused, method == Method::GET) {
+                (true, _) => 0,
+                (false, true) => 2,
+                (false, false) => 1,
+            };
             let case = format!("{method} {path} {kind}");
             let url = format!("{public}{path}");
             let got = supabase.send(method, &url, HeaderMap::new(), body).await;
@@ -803,14 +817,44 @@ mod tests {
                 assert!(gateway_asked.lock().unwrap().is_empty(), "{case}");
             } else {
                 assert_eq!(got.is_ok(), worked, "{case}");
-                assert_eq!(
-                    gateway_asked.lock().unwrap().len(),
-                    usize::from(!refused),
-                    "{case}"
-                );
+                assert_eq!(gateway_asked.lock().unwrap().len(), times, "{case}");
             }
             assert_eq!(public_asked.lock().unwrap().len(), public_calls, "{case}");
         }
+    }
+
+    /// Questions one after the other share a connection; what changes something has its own.
+    #[tokio::test]
+    async fn only_questions_reuse_a_connection() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        let opened = Arc::new(AtomicU64::new(0));
+        let count = opened.clone();
+        tokio::spawn(async move {
+            while let Ok((mut stream, _)) = listener.accept().await {
+                count.fetch_add(1, Ordering::Relaxed);
+                tokio::spawn(async move {
+                    let mut got = vec![0; 65536];
+                    while stream.read(&mut got).await.is_ok_and(|size| size > 0) {
+                        let size = USER.len();
+                        let answer =
+                            format!("HTTP/1.1 200 X\r\nContent-Length: {size}\r\n\r\n{USER}");
+                        stream.write_all(answer.as_bytes()).await.unwrap();
+                    }
+                });
+            }
+        });
+        let supabase = client("http://127.0.0.1:1", &base);
+        for _ in 0..5 {
+            assert!(supabase.get_user("t").await.is_ok());
+        }
+        assert_eq!(opened.load(Ordering::Relaxed), 1);
+        for _ in 0..2 {
+            let url = "http://127.0.0.1:1/auth/v1/token?grant_type=refresh_token";
+            let post = supabase.send(Method::POST, url, HeaderMap::new(), Some("{}".into()));
+            assert!(post.await.unwrap().bytes().await.is_ok());
+        }
+        assert_eq!(opened.load(Ordering::Relaxed), 3);
     }
 
     #[tokio::test]

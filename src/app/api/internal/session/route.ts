@@ -14,6 +14,9 @@ export const dynamic = 'force-dynamic'
  * It sends the visitor's Cookie header as it came, and the visitor's address in `x-eno-visitor-ip` for the sign-in record
  * (sign-in-record.ts): this request has no edge headers to read it from.
  *
+ * For a request of the native app it sends the app's `Authorization: Bearer` header instead, and no cookie: the token is verified and a
+ * missing profile made, exactly as getCurrentProfile() does there. A token is never refreshed here, and no cookie is set.
+ *
  *  - 200 { userId }        signed in; the profile exists
  *  - 200 { userId: null }  signed out, or the session is over
  *  - 503                   the auth server could not be asked: retry, never "signed out", and no cookie is cleared
@@ -25,8 +28,14 @@ export const dynamic = 'force-dynamic'
  */
 export const POST = neverStored(route({ auth: 'internal' }, async ({ req }) => {
   const ip = req.headers.get('x-eno-visitor-ip') ?? ''
-  // The session helpers read a Bearer token before the cookies: the caller answers those requests itself.
-  if (!isIP(ip) || req.headers.has('authorization')) throw new ApiError('bad_request', 400)
+  const authorization = req.headers.get('authorization')
+  if (!isIP(ip)) throw new ApiError('bad_request', 400)
+  if (authorization !== null) {
+    // The session helpers read a Bearer token before the cookies, so the two never come together.
+    const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : ''
+    if (!token || req.headers.has('cookie')) throw new ApiError('bad_request', 400)
+    return { userId: await ofToken(token, ip) }
+  }
 
   let held: Parameters<Hold>[0][] = []
   const setHeld = async () => {
@@ -52,6 +61,21 @@ export const POST = neverStored(route({ auth: 'internal' }, async ({ req }) => {
   await noteSession(verified?.claims, ip)
   return { userId: profile.id }
 }))
+
+/** The native app's token: whose it is, null when the auth server refused it. getCurrentProfile() reads the same header. */
+async function ofToken(token: string, ip: string): Promise<string | null> {
+  const supabase = await createSupabaseServer()
+  const { data, error } = await supabase.auth.getUser(token)
+  if (!data.user) {
+    if (sessionRefused(error)) return null
+    throw new ApiError('session_unavailable', 503)
+  }
+  const profile = await getCurrentProfile()
+  if (!profile) throw new ApiError('session_unavailable', 503)
+  const { data: verified } = await supabase.auth.getClaims(token)
+  await noteSession(verified?.claims, ip)
+  return profile.id
+}
 
 type Hold = NonNullable<Parameters<typeof createSupabaseServer>[0]>
 

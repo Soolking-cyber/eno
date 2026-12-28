@@ -118,28 +118,21 @@ pub async fn profiles_blocked_by(ctx: &Cx, me: Uuid) -> Result<Vec<Uuid>, DbErro
     if !blocking_on(&ctx.config) {
         return Ok(Vec::new());
     }
-    let mut blocked: Vec<Uuid> = sqlx::query_scalar(
-        r#"SELECT "blockedProfileId" FROM "ForumUserBlock" WHERE "blockerProfileId" = $1 ORDER BY "blockedProfileId""#,
-    )
-    .bind(me)
-    .fetch_all(&ctx.db)
-    .await?;
+    let mut blocked: Vec<Uuid> = sqlx::query_scalar("SELECT public.people_blocked_by($1)")
+        .bind(me)
+        .fetch_all(&ctx.db)
+        .await?;
     if blocked.is_empty() {
         return Ok(blocked);
     }
     let mut people = blocked.clone();
     people.push(me);
-    let people: Vec<(Uuid, Option<String>)> =
-        sqlx::query_as(r#"SELECT id, email FROM "Profile" WHERE id = ANY($1)"#)
-            .bind(people)
-            .fetch_all(&ctx.db)
-            .await?;
-    let admins = AdminEmails::from_config(&ctx.config);
-    let staff: HashSet<Uuid> = people
-        .into_iter()
-        .filter(|(_, email)| admins.contains(email.as_deref()))
-        .map(|(id, _)| id)
-        .collect();
+    let staff: Vec<Uuid> = sqlx::query_scalar("SELECT public.people_with_address($1, $2)")
+        .bind(people)
+        .bind(AdminEmails::from_config(&ctx.config).0)
+        .fetch_all(&ctx.db)
+        .await?;
+    let staff: HashSet<Uuid> = staff.into_iter().collect();
     if staff.contains(&me) {
         return Ok(Vec::new());
     }
@@ -152,14 +145,11 @@ pub async fn blocked_conversation_ids(ctx: &Cx, me: Uuid) -> Result<Vec<String>,
     if blocked.is_empty() {
         return Ok(Vec::new());
     }
-    Ok(sqlx::query_scalar(
-        r#"SELECT id FROM "Conversation" WHERE ("buyerProfileId" = $1 AND "sellerProfileId" = ANY($2))
-            OR ("sellerProfileId" = $1 AND "buyerProfileId" = ANY($2)) ORDER BY id"#,
-    )
-    .bind(me)
-    .bind(blocked)
-    .fetch_all(&ctx.db)
-    .await?)
+    Ok(sqlx::query_scalar("SELECT public.own_threads_with($1, $2)")
+        .bind(me)
+        .bind(blocked)
+        .fetch_all(&ctx.db)
+        .await?)
 }
 
 pub async fn is_staff_profile(ctx: &Cx, id: Uuid) -> Result<bool, DbError> {
