@@ -20,7 +20,7 @@ NEXT = "127.0.0.1:3001"
 READS = {"GET", "HEAD"}
 METHODS = READS | {"POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
 # The guard (rust/crates/eno-guard) answers for these; everything else is a page or a file of Next's.
-ROOTS = ("/api/", "/.well-known/", "/feeds/")
+ROOTS = ("/api/", "/.well-known/", "/feeds/", "/sitemaps/")
 # And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
 FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
                   "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv".split())

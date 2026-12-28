@@ -371,7 +371,8 @@ probe_has = '"facebook":true'
 
 # --- Public reads, group 2 ---
 # The sitemaps that /sitemap.xml names. Each file is made at its first question, which can take some seconds, and is then kept: a day later
-# the next question starts a new one behind the answer. The probe reads everything the folders' files are cut from; when the first `on` finds
+# the next question starts a new one behind the answer. The probe looks for a school, because without the rights on schools
+# the file is made without their pages (`awards/…` is no school); when the first `on` finds
 # it too slow, the file is there for the second.
 [[group]]
 name = "sitemaps"
@@ -380,7 +381,7 @@ on = false
 methods = ["GET", "HEAD"]
 paths = ["/sitemaps/pages.xml", "/sitemaps/vi.xml", "/sitemaps/{file}"]
 probe = "/sitemaps/pages.xml"
-probe_has = "<loc>https://eno[.]vn/c/"
+probe_has = "<loc>https://eno[.]vn/schools/[b-z]"
 
 # The places of the browse map.
 [[group]]
