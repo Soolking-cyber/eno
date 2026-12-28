@@ -18,6 +18,7 @@ use serde_json::json;
 
 use crate::{
     auth_landing::auth_failure_path,
+    link_signature::LinkKey,
     native_auth::{AuthConfig, Visit, redirect, to_its_end},
     session_jar::{AuthServer, JarError, SessionJar, say_failed},
 };
@@ -25,12 +26,19 @@ use crate::{
 pub fn routes() -> Router<Cx> {
     let kept = Arc::<OnceLock<_>>::default();
     let get = async move |State(cx): State<Cx>, request: Request| {
-        let new = || (AuthConfig::new(&cx.config), AuthServer::new(&cx.config));
-        let (config, server) = kept.get_or_init(new).clone();
+        let new = || {
+            let config = &cx.config;
+            (
+                AuthConfig::new(config),
+                AuthServer::new(config),
+                LinkKey::new(config),
+            )
+        };
+        let (config, server, key) = kept.get_or_init(new).clone();
         let visit = Visit::new(&request);
         let db = cx.db.clone();
         to_its_end(&db, async move {
-            confirm(&cx, &config, server.ok().flatten(), &visit).await
+            confirm(&cx, &config, server.ok().flatten(), &key, &visit).await
         })
         .await
     };
@@ -41,6 +49,7 @@ async fn confirm(
     cx: &Cx,
     config: &AuthConfig,
     server: Option<AuthServer>,
+    key: &LinkKey,
     visit: &Visit,
 ) -> Response {
     let Ok(origin) = visit.origin(config) else {
@@ -55,6 +64,10 @@ async fn confirm(
     let (Some(token), Some(kind)) = (visit.get("token_hash"), kind) else {
         return failed();
     };
+    // Only a link this server signed reaches the auth server.
+    if !key.is_ours(token, kind, visit.get("sig")) {
+        return failed();
+    }
     let Some(server) = server else {
         return bare_500();
     };

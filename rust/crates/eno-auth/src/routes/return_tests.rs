@@ -32,6 +32,7 @@ use tokio::{
 
 use crate::{
     facebook_connect::{hex, pkce_challenge},
+    link_signature::tests::{TEST_KEY, key},
     native_auth::http_date,
 };
 
@@ -161,6 +162,19 @@ fn header(head: &str, name: &str) -> Option<String> {
     })
 }
 
+/// The link as our mail has it.
+pub(crate) fn signed(link: &str) -> String {
+    let url = url::Url::parse(&format!("https://eno.vn{link}")).unwrap();
+    let get = |name| url.query_pairs().find(|(key, _)| key == name);
+    let (Some((_, hash)), Some((_, kind))) = (get("token_hash"), get("type")) else {
+        return link.to_owned();
+    };
+    match key(Some(TEST_KEY.1)).sign(&hash, &kind) {
+        Some(signature) => format!("{link}&sig={signature}"),
+        None => link.to_owned(),
+    }
+}
+
 /// `database`: an address, or [`NOWHERE`] for a profile that cannot be made.
 pub(crate) async fn context(
     answers: Value,
@@ -182,6 +196,7 @@ pub(crate) async fn context(
         ("FACEBOOK_APP_ID", "f-id"),
         ("FACEBOOK_APP_SECRET", "f-word"),
         ("IDENTITY_HASH_PEPPER", "pepper"),
+        TEST_KEY,
     ]
     .map(|(name, value)| (name.to_owned(), value.to_owned()))
     .into();
@@ -275,7 +290,11 @@ pub(crate) async fn compare(
             None,
         )
         .await;
-        let uri = format!("/auth/{route}{}", text(&case["query"]).unwrap());
+        let mut uri = format!("/auth/{route}{}", text(&case["query"]).unwrap());
+        // The recording is older than the signature.
+        if route == "confirm" {
+            uri = signed(&uri);
+        }
         let mut request = Request::builder().uri(uri);
         for (name, value) in case["headers"].as_object().unwrap() {
             let mut value = text(value).unwrap();

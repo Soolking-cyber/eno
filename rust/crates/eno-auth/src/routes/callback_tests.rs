@@ -17,7 +17,7 @@ use crate::{
     handoff::nonce_hash,
     routes::{
         confirm,
-        return_tests::{Case, Events, compare, context, text},
+        return_tests::{Case, Events, compare, context, signed, text},
     },
 };
 
@@ -115,10 +115,8 @@ async fn a_head_spends_nothing() {
     let events = Events::default();
     let cx = context(json!({}), false, &json!({}), &events, None, None).await;
     let both = routes().merge(confirm::routes()).with_state(cx);
-    for uri in [
-        "/auth/callback?code=c",
-        "/auth/confirm?token_hash=h&type=email",
-    ] {
+    let link = signed("/auth/confirm?token_hash=h&type=email");
+    for uri in ["/auth/callback?code=c", &link] {
         for (method, status) in [
             (Method::HEAD, 405),
             (Method::POST, 405),
@@ -131,6 +129,29 @@ async fn a_head_spends_nothing() {
     }
     // The confirm's one question; without a verifier the callback has none.
     assert_eq!(events.lock().unwrap().len(), 1);
+}
+
+/// The answer is that of any other failure, and the auth server is not asked.
+#[tokio::test]
+async fn a_link_we_did_not_sign_is_not_asked_about() {
+    let events = Events::default();
+    let cx = context(json!({}), false, &json!({}), &events, None, None).await;
+    let ours = signed("/auth/confirm?token_hash=h&type=email");
+    let other_kind = ours.replace("type=email", "type=signup");
+    let other_hash = ours.replace("token_hash=h", "token_hash=i");
+    for (link, asked) in [
+        ("/auth/confirm?token_hash=h&type=email", 0),
+        ("/auth/confirm?token_hash=h&type=email&sig=x", 0),
+        (&other_kind, 0),
+        (&other_hash, 0),
+        (&ours, 1),
+    ] {
+        let routes = confirm::routes().with_state(cx.clone());
+        let answer = send(routes, Method::GET, link, "").await;
+        assert_eq!(answer.status().as_u16(), 307, "{link}");
+        assert_eq!(answer.headers()["location"], "https://eno.vn/?auth_error=1");
+        assert_eq!(events.lock().unwrap().len(), asked, "{link}");
+    }
 }
 
 /// Next, which makes the profile the cookies ask for.
@@ -186,7 +207,7 @@ async fn a_new_account_answers_first_and_a_hand_off_waits() {
         Some(&next),
     )
     .await;
-    let link = "/auth/confirm?token_hash=h&type=email&next=%2Fx%3Fa%3D1";
+    let link = &signed("/auth/confirm?token_hash=h&type=email&next=%2Fx%3Fa%3D1");
     let to = |answer: &Response| answer.headers()["location"].to_str().unwrap().to_owned();
     let cookies = |answer: &Response| answer.headers().get_all(SET_COOKIE).iter().count();
     for (sql, expected, set) in [

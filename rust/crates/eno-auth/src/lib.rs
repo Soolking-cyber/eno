@@ -16,6 +16,7 @@ pub mod facebook_connect;
 pub mod google_oauth;
 pub mod handoff;
 pub mod handoff_client;
+pub mod link_signature;
 pub mod native_auth;
 pub mod routes;
 pub mod session_jar;
