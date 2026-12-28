@@ -1,0 +1,6 @@
+["rail=businesses&ids=a,b,c,sold,hidden,linked,blank-link,desk-row,teacher,personal,trusted,run,own-hi,own-lo,Under_score-9",500,{"content-type":"application/json;charset=utf-8"},"b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08","{\"error\":\"internal_error\"}"]
+["rail=businesses&ids=a,b,c,sold,hidden,linked,blank-link,desk-row,teacher,personal,trusted,run,own-hi,own-lo,Under_score-9&lang=ko",500,{"content-type":"application/json;charset=utf-8"},"b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08","{\"error\":\"internal_error\"}"]
+["rail=businesses&ids=a",500,{"content-type":"application/json;charset=utf-8"},"b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08","{\"error\":\"internal_error\"}"]
+["rail=businesses&ids=",200,{"cache-control":"public, max-age=120, s-maxage=300, stale-while-revalidate=900","content-type":"application/json;charset=utf-8"},"6bffeba331b3891aa4e0b369cd5d7d22a9a827ba6213ae772ae275c754f9570e","{\"cards\":[]}"]
+["rail=x&ids=a",400,{"content-type":"application/json;charset=utf-8"},"c261090d9594c16ee0006987ef578ff37f3b2e3bf2c2e8750082113af25ba813","{\"error\":\"bad_request\"}"]
+["rail=businesses&ids=trusted,a,c,own-hi,teacher,desk-row",500,{"content-type":"application/json;charset=utf-8"},"b1fd618132befbb9c0fa6847793b9a066f5b17444df3d01fe2e43699f8c1eb08","{\"error\":\"internal_error\"}"]
