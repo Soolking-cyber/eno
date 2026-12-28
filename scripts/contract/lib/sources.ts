@@ -12,6 +12,7 @@ const CRATES = 'rust/crates'
 const FEEDS = `${CRATES}/eno-pages/src/routes/feeds`
 const PAGES = 'rust/crates/eno-pages/src/routes'
 const AGENTS = 'rust/crates/eno-agents/src/routes'
+const COUNTERS = 'rust/crates/eno-metrics/src/routes'
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -71,6 +72,15 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/feeds/facebook-rentals.csv': { route: 'api/feeds/facebook-rentals', rust: `${FEEDS}_facebook_rentals.rs` },
   '/api/feeds/google-shopping': { route: 'api/feeds/google-shopping', rust: `${FEEDS}_google_shopping.rs` },
   '/feeds/google-shopping.xml': { route: 'api/feeds/google-shopping', rust: `${FEEDS}_google_shopping.rs` },
+  // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
+  '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
+  '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },
+  '/api/page-visits': { route: 'api/page-visits', rust: `${COUNTERS}/page_visits.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/page-visits/shared.ts', 'src/lib/page-visits/store.ts', 'src/lib/rum/store.ts', 'src/lib/storefront-host.ts'] },
+  '/api/signup-prompt': { route: 'api/signup-prompt', rust: `${COUNTERS}/signup_prompt.rs` },
+  '/api/site-stats': { route: 'api/site-stats', rust: `${COUNTERS}/site_stats.rs` },
+  '/api/track/view': { route: 'api/track/view', rust: `${COUNTERS}/track_view.rs` },
+  '/api/track/outcome': { route: 'api/track/outcome', rust: `${COUNTERS}/track_outcome.rs`, only: ['src/lib/admin.ts', 'src/lib/api/body.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/outcome-capture.ts', 'src/lib/outcome-channel.ts', 'src/lib/outcome-store.ts'] },
+  '/api/track/rental-journey': { route: 'api/track/rental-journey', rust: `${COUNTERS}/track_rental_journey.rs`, only: ['src/lib/admin.ts', 'src/lib/api/body.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rental-journey-capture.ts'] },
 }
 /** Rust's own, not Next's. */
 const NEW = new Set(['/api/rs/healthz'])

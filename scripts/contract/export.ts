@@ -338,6 +338,13 @@ const READS: Record<string, string[]> = {
   'price-guidance': ['taxonomy.json'],
   'shop-feeds': ['product-feed.json', 'taxonomy.json', 'partner-shops.json', 'i18n.json', 'district-words.json', 'listings-districts.json'],
   'well-known-oauth': [], 'well-known-mcp': [], 'well-known-apple': [], 'well-known-files': [],
+  // Launch wave L2.
+  'csp-report': [], 'signup-prompt': [], 'site-stats': [],
+  'track-view': ['i18n.json', 'languages.json', 'language-names.json'],
+  'track-outcome': ['i18n.json', 'languages.json', 'language-names.json'],
+  'track-rental-journey': ['district-words.json', 'listings-districts.json'],
+  'page-speed': ['rum.json'],
+  'page-visits': ['guard.json', 'content-lists.json'],
 }
 const routesFile = process.argv.find((a) => a.startsWith('--routes='))?.slice(9) ?? `${ROOT}/rust/routes.toml`
 const groupsOn = readFileSync(routesFile, 'utf8').split(/^\[\[group\]\]/m).slice(1).filter((g) => !/^on = false\s*(?:#.*)?$/m.test(g)).map((g) => /^name = "([^"]+)"/m.exec(g)?.[1] ?? '(no name)')

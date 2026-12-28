@@ -1041,5 +1041,135 @@
    "src/lib/site-legal.ts": "e3781aac45b9a77f"
   }
  },
- "/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627": {"rust":"rust/crates/eno-agents/src/routes/well_known_muse_challenge.rs","files":{"src/app/api/well-known/muse-challenge/route.ts":"e657a8134a417ede"}}
+ "/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627": {"rust":"rust/crates/eno-agents/src/routes/well_known_muse_challenge.rs","files":{"src/app/api/well-known/muse-challenge/route.ts":"e657a8134a417ede"}},
+ "/api/csp-report": {
+  "rust": "rust/crates/eno-metrics/src/routes/csp_report.rs",
+  "files": {
+   "src/app/api/csp-report/route.ts": "7895ebafeb15e7e7",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/log.ts": "505288f84e74c750",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1"
+  }
+ },
+ "/api/signup-prompt": {
+  "rust": "rust/crates/eno-metrics/src/routes/signup_prompt.rs",
+  "files": {
+   "src/app/api/signup-prompt/route.ts": "256ca49e607e7959",
+   "src/lib/bot-ua.ts": "609eadcf10974b2c",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/log.ts": "505288f84e74c750",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1",
+   "src/lib/signup-prompt-counter.ts": "afdcd98751999175",
+   "src/lib/signup-prompt.ts": "ea097b24d2695947"
+  }
+ },
+ "/api/site-stats": {
+  "rust": "rust/crates/eno-metrics/src/routes/site_stats.rs",
+  "files": {
+   "src/app/api/site-stats/route.ts": "4e5c3882b6494d8d",
+   "src/lib/analytics-exclude.ts": "9bbc124233b90db9",
+   "src/lib/bot-ua.ts": "609eadcf10974b2c",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/electronics-specs.ts": "469b573e184b4a7c",
+   "src/lib/log.ts": "505288f84e74c750",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/rental-check/desk-ids.ts": "2d384c1b6010d3c6",
+   "src/lib/same-secret.ts": "41467b71aedc26e1",
+   "src/lib/site-stats-shared.ts": "a1edd9ff0bbcf4cb",
+   "src/lib/site-stats.ts": "a722015cd526c63b",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/taxonomy.ts": "a24fc626243f53b0",
+   "src/lib/teachers/constants.ts": "5fe37c9e5b26df13",
+   "src/lib/teachers/cover.ts": "dd8796644596e780",
+   "src/lib/teachers/district-hanoi.ts": "8fad194712d52389",
+   "src/lib/teachers/job-dms/constants.ts": "b2dbf11086b0ba2f",
+   "src/lib/teachers/places.ts": "3f73f5a8125c0f2f",
+   "src/lib/trips/dm-thread.ts": "ec02478dd6de40a6",
+   "src/lib/visa-shop.ts": "a456a1e1975a1e7b",
+   "src/lib/visa/checkpoints.ts": "1a15bbe62464bc58",
+   "src/lib/visa/eta.ts": "6cfa7f0917bb5508",
+   "src/lib/visa/schema.ts": "c1932fa283293e7f",
+   "src/lib/visa/speed.ts": "fbc8ba38ca9aedb6",
+   "src/lib/vn-areas.ts": "4fd70e68e9f9eb61"
+  }
+ },
+ "/api/track/view": {
+  "rust": "rust/crates/eno-metrics/src/routes/track_view.rs",
+  "files": {
+   "src/app/api/track/view/route.ts": "b9002e8d67258b53",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/apple-signin.ts": "45733c76b42ad545",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/in-app-browser.ts": "bbcc88b64971d2a7",
+   "src/lib/log.ts": "505288f84e74c750",
+   "src/lib/meta-capi.ts": "058696d5c200b579",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/same-secret.ts": "41467b71aedc26e1"
+  }
+ },
+ "/api/track/outcome": {
+  "rust": "rust/crates/eno-metrics/src/routes/track_outcome.rs",
+  "files": {
+   "src/app/api/track/outcome/route.ts": "350e1a2ada2e8657",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/bot-ua.ts": "609eadcf10974b2c",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/outcome-capture.ts": "8dbaa5ff31a4c5aa",
+   "src/lib/outcome-channel.ts": "933eae8012fde16c",
+   "src/lib/outcome-store.ts": "bdd0556e35990274"
+  }
+ },
+ "/api/track/rental-journey": {
+  "rust": "rust/crates/eno-metrics/src/routes/track_rental_journey.rs",
+  "files": {
+   "src/app/api/track/rental-journey/route.ts": "9b9f777cf86aa793",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/bot-ua.ts": "609eadcf10974b2c",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/rental-journey-capture.ts": "d4e93cb25ee788eb"
+  }
+ },
+ "/api/page-speed": {
+  "rust": "rust/crates/eno-metrics/src/routes/page_speed.rs",
+  "files": {
+   "src/app/api/page-speed/route.ts": "8ea17437d9eddbce",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/bot-ua.ts": "609eadcf10974b2c",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/rum/ops.ts": "e2b9e7fd8e36e905",
+   "src/lib/rum/shared.ts": "d7c88c713697ca82",
+   "src/lib/rum/store.ts": "3e5fab819e482469",
+   "src/lib/signup-prompt.ts": "ea097b24d2695947"
+  }
+ },
+ "/api/page-visits": {
+  "rust": "rust/crates/eno-metrics/src/routes/page_visits.rs",
+  "files": {
+   "src/app/api/page-visits/route.ts": "bdc652110a9370fe",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/bot-ua.ts": "609eadcf10974b2c",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/page-visits/shared.ts": "e9363fc6590ad6ff",
+   "src/lib/page-visits/store.ts": "6e2fb2758539350b",
+   "src/lib/rum/store.ts": "3e5fab819e482469",
+   "src/lib/storefront-host.ts": "63144ac26a191b22"
+  }
+ }
 }

@@ -297,3 +297,66 @@ methods = ["GET", "HEAD"]
 paths = ["/.well-known/api-catalog", "/.well-known/http-message-signatures-directory", "/.well-known/poppy.json", "/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627"]
 probe = "/.well-known/api-catalog"
 probe_has = '"linkset":'
+# --- The counters (launch wave L2) ---
+# Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no
+# GET. They are in the container only with ENO_RS_COUNT_BEACONS=true and the settings of crates/eno-server/src/counters.rs, so `on` refuses
+# without the needed ones; the log of the start names what is absent. Their totals are in the database, so a group can go back to Next at
+# any time.
+[[group]]
+name = "csp-report"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/csp-report"]
+
+[[group]]
+name = "signup-prompt"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/signup-prompt"]
+
+[[group]]
+name = "site-stats"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/site-stats"]
+
+[[group]]
+name = "track-view"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/track/view"]
+
+[[group]]
+name = "track-outcome"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/track/outcome"]
+
+[[group]]
+name = "track-rental-journey"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/track/rental-journey"]
+
+# These two add up in memory and write every 30 seconds: Next and Rust may both count, but a reader may count twice in the half hour after a
+# switch. So switch once.
+[[group]]
+name = "page-speed"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/page-speed"]
+
+[[group]]
+name = "page-visits"
+owner = "counters"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/page-visits"]
+# --- end of the counters ---

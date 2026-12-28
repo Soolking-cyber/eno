@@ -78,14 +78,14 @@ async fn record<W: Who>(
     let consent = server_consent(&headers, now_ms()).a;
     let bot = bot(&headers);
     // Read for every body, a bad one too, as TypeScript does.
-    let staff = who.admin_by_claims(&cx, &headers).await;
+    let told = who.person(&cx, &headers, &ip).await;
     let gate = Gate {
         consent,
         bot,
-        staff: staff.value,
+        staff: told.person.admin,
     };
     if let Err(error) = handle_journey_beacon(&cx.db, &body, gate, now_ms()).await {
         tracing::error!("[rental-journey-beacon] {error}");
     }
-    Ok(staff.cookies)
+    Ok(told.cookies)
 }

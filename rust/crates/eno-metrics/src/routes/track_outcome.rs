@@ -32,27 +32,27 @@ use crate::{
 /// `JSON_BODY_CAP` of `lib/api/body.ts`.
 const BODY_CAP: usize = 64 * 1024;
 
-/// An answer about the person behind a request, and the cookies to set with whatever is answered: asking may refresh or end a session.
+/// Who the token of a request names.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Person {
+    /// `getCurrentProfileId` of `lib/admin.ts`.
+    pub id: Option<Uuid>,
+    /// `isCurrentUserAdminByClaims`.
+    pub admin: bool,
+}
+
+/// The answer of [`Who`].
 #[derive(Debug, Default)]
-pub struct Told<T> {
-    pub value: T,
+pub struct Told {
+    pub person: Person,
+    /// To set on whatever is answered: asking may refresh or end a session.
     pub cookies: Vec<HeaderValue>,
 }
 
-/// `getCurrentProfileId` and `isCurrentUserAdminByClaims` of `lib/admin.ts`, whose Rust twins do not take a request yet. Both answer
-/// "nobody" and "no" where TypeScript catches an error.
+/// The two questions of `lib/admin.ts` as one, asked at most once for a request: a refresh token must not be sent twice. Nobody, and no
+/// admin, where TypeScript catches an error. `ip`: the visitor's address, or a word where nobody knows it.
 pub trait Who: Clone + Send + Sync + 'static {
-    fn profile_id(
-        &self,
-        cx: &Cx,
-        headers: &HeaderMap,
-    ) -> impl Future<Output = Told<Option<Uuid>>> + Send;
-
-    fn admin_by_claims(
-        &self,
-        cx: &Cx,
-        headers: &HeaderMap,
-    ) -> impl Future<Output = Told<bool>> + Send;
+    fn person(&self, cx: &Cx, headers: &HeaderMap, ip: &str) -> impl Future<Output = Told> + Send;
 }
 
 pub(crate) type Bot = fn(&HeaderMap) -> bool;
@@ -171,35 +171,32 @@ async fn record<W: Who>(
     let mut cookies = Vec::new();
     let op = body.get("op").and_then(Value::as_str);
     let done = if op == Some("revoke") {
-        let told = who.profile_id(&cx, &headers).await;
-        cookies.extend(told.cookies);
+        let told = who.person(&cx, &headers, &ip).await;
+        cookies = told.cookies;
         let gate = Gate {
             consent: false,
             bot: false,
             staff: false,
         };
         let nothing = |_, _| async { Ok(None) };
-        handle_beacon(&cx.db, &body, gate, nothing, now_ms(), told.value).await
+        handle_beacon(&cx.db, &body, gate, nothing, now_ms(), told.person.id).await
     } else {
         let consent = server_consent(&headers, now_ms()).a;
         let bot = bot(&headers);
-        let mut staff = false;
+        let mut person = Person::default();
         if matches!(op, Some("action" | "landing")) {
-            let told = who.admin_by_claims(&cx, &headers).await;
-            cookies.extend(told.cookies);
-            staff = told.value;
+            let told = who.person(&cx, &headers, &ip).await;
+            cookies = told.cookies;
+            person = told.person;
         }
         let gate = Gate {
             consent,
             bot,
-            staff,
+            staff: person.admin,
         };
-        let (db, asked, cookies) = (&cx.db, &who, &mut cookies);
-        let (cx, headers) = (&cx, &headers);
-        let claim = move |kind, listing_id| async move {
-            let told = asked.profile_id(cx, headers).await;
-            cookies.extend(told.cookies);
-            match told.value {
+        let db = &cx.db;
+        let claim = |kind, listing_id| async move {
+            match person.id {
                 Some(me) => owns(db, me, kind, listing_id).await,
                 None => Ok(None),
             }
