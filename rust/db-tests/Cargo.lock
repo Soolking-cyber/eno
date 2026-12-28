@@ -1233,6 +1233,7 @@ dependencies = [
  "eno-partner",
  "eno-photos",
  "eno-session",
+ "js-compat",
  "serde",
  "serde_json",
  "tokio",

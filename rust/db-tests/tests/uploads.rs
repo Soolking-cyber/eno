@@ -34,7 +34,7 @@ const PEOPLE: [(&str, &str, bool, &str); 5] = [
     ("c5", "c5@up.example.test", false, "suspended"),
 ];
 /// What the script makes of every photo: the head of a WebP of 100 by 50 pixels.
-const MADE: &[u8] = b"RIFF\x12\0\0\0WEBPVP8L\x05\0\0\0/c@\x0c\0\0";
+const MADE: &[u8] = b"RIFF\x16\0\0\0WEBPVP8L\x0a\0\0\0/c@\x0c\0\0\0\0\0\0";
 /// Draws 100 by 50 pixels of nothing, finds no ink, is slow when told, and fails when told.
 const PROGRAM: &str = r#"#!/bin/sh
 asked=$(tr -d '\000' | tr -c '[:print:]' ' ')
@@ -43,7 +43,7 @@ case "$asked" in *GONE*) exit 3;; *SLOW*) sleep 2;; *LONG*) exec sleep 20;; esac
 case "$asked" in
   *'"Raw"'*) say '{"Refused":"no"}';;
   *) say '{"Drawn":{"width":100,"height":50,"channels":3}}';
-     printf 'RIFF\022\000\000\000WEBPVP8L\005\000\000\000/c@\014\000\000';;
+     printf 'RIFF\026\000\000\000WEBPVP8L\012\000\000\000/c@\014\000\000\000\000\000\000';;
 esac
 "#;
 
