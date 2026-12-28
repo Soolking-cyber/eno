@@ -226,7 +226,7 @@ async fn listings(db: &Db, shop: &str, page: &Page) -> Result<(Vec<Value>, Optio
 
 /// Whole listings; `wanted` begins the condition.
 /// Without the photo of the shop's owner, which TypeScript does not load here.
-pub(super) fn select(wanted: &str) -> QueryBuilder<Postgres> {
+pub(super) fn select(wanted: &'static str) -> QueryBuilder<Postgres> {
     QueryBuilder::new(format!(
         "SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE {wanted}"
     ))
