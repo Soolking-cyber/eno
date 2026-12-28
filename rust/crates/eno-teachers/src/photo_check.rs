@@ -4,7 +4,7 @@
 //! and it is lenient: only what is no photograph, shows no face, or shows young children alone is refused. ⛔ Nothing about the person is
 //! asked: no identity, age, gender, origin or expression.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`Pixels`].
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -15,6 +15,7 @@ use std::time::Duration;
 use eno_ai::claude_first::{AiError, CallOpts, GenRequest, GoogleGenAI};
 use eno_base::gemini_model::{FLASH_LITE_MODEL, GEMINI_MODEL};
 use eno_base::teachers_photo_focus::HeadSpan;
+use eno_photos::Photos;
 use js_compat::{base64, json as js_json};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
@@ -106,6 +107,17 @@ pub trait Pixels: Sync {
     /// .flatten({ background: '#ffffff' }).jpeg({ quality: 82 })`, without any metadata. An error, also for what is no image, is the text
     /// of the library.
     fn for_check(&self, photo: &[u8]) -> impl Future<Output = Result<Jpeg, String>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn for_check(&self, photo: &[u8]) -> Result<Jpeg, String> {
+        let made = self.for_check(photo).await?;
+        Ok(Jpeg {
+            bytes: made.bytes,
+            width: made.width,
+            height: made.height,
+        })
+    }
 }
 
 /// Why one model gave no verdict.

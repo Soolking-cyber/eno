@@ -3,7 +3,7 @@
 //! Nightly: HAGA SMARTECH's catalogue onto `/hagasmartech`. What the night does is [`run_haga_sync`]; here is who may start
 //! it and what it is given: HAGA's site, the key-value store, the identity gate, the photo host and the page refresh.
 //!
-//! ⚠️ The photos need the photo process (package P1), which nothing implements yet, so [`routes`] asks for it.
+//! The photos need the photo process, `eno_photos::Photos`; [`routes`] asks for it.
 //!
 //! Where it differs from TypeScript: HEAD is a 405 and starts nothing (decision 4), and the pages are refreshed once,
 //! after the run, through `/api/internal/purge` (decision 10).

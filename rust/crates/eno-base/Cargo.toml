@@ -14,6 +14,7 @@ eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }
 eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }
+eno-photos = { path = "../eno-photos" }
 eno-rules = { path = "../eno-rules" }
 hkdf = "0.13"
 hmac = "0.13"

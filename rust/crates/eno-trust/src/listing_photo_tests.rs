@@ -18,6 +18,7 @@ use eno_db::sqlx::{AssertSqlSafe, Connection, PgConnection};
 use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::Fetch;
 use eno_fetch::storage::Storage;
+use eno_photos::Photos;
 use futures_util::stream::BoxStream;
 
 use super::*;
@@ -630,11 +631,11 @@ fn the_bells_have_their_texts() {
 }
 
 /// What the site itself uses, with a login for the models.
-fn tools_of_the_site() -> Arc<dyn PhotoTools> {
+fn tools_of_the_site(photos: Option<Photos>) -> Arc<dyn PhotoTools> {
     let settings = [("GEMINI_API_KEY".to_owned(), "a-key-of-the-test".to_owned())];
     let clients = GeminiClients::new(AiEnv::new(Arc::new(Config::new(settings))));
     assert!(clients.get_gemini().is_some(), "the settings give a client");
-    tools_of(&clients)
+    tools_of(&clients, photos)
 }
 
 /// A white picture of 1 x 1.
@@ -646,16 +647,19 @@ fn picture() -> Vec<u8> {
 /// A model is offered only by tools that can prepare a photo for it: otherwise each check costs the account one of its 40 an hour, for nothing.
 #[tokio::test]
 async fn no_model_without_the_photo_process() {
-    let tools = tools_of_the_site();
+    let tools = tools_of_the_site(None);
     let prepared = tools.for_check(&picture()).await;
-    assert_eq!(tools.ai().is_some(), prepared.is_ok(), "{prepared:?}");
+    assert!(tools.ai().is_none() && prepared.is_err(), "{prepared:?}");
 }
 
-/// ⚠️ This unit is complete, and its callers may go to Rust, only when this passes.
+/// Runs in the `photo` job of rust.yml, which has the program.
 #[tokio::test]
-#[ignore = "needs the photo process (package P1) in Live::for_check"]
 async fn the_site_can_read_a_new_photo() {
-    let tools = tools_of_the_site();
+    if std::env::var_os("ENO_PHOTO_HELPER").is_none() {
+        eprintln!("ENO_PHOTO_HELPER is not set: nothing was tested");
+        return;
+    }
+    let tools = tools_of_the_site(Some(Photos::installed().unwrap()));
     let jpeg = tools.for_check(&picture()).await.unwrap();
     assert!(jpeg.starts_with(&[0xff, 0xd8, 0xff]));
     assert!(tools.ai().is_some());
@@ -688,7 +692,7 @@ async fn an_account_pays_only_for_reads() {
         charge_account: Some(P1.to_owned()),
         ..VerdictOptions::new(PhotoCheckLane::ALL[0], true)
     };
-    let said = verdict_with(&cx, tools_of_the_site(), source, options).await;
+    let said = verdict_with(&cx, tools_of_the_site(None), source, options).await;
     assert_eq!(said, Verdict::Unavailable);
     let paid = left(&mut admin, "rl_window", 0).await;
     assert!(paid.is_empty(), "{paid:?}");

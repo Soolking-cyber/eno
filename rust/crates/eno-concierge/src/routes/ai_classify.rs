@@ -70,7 +70,7 @@ static TAXONOMY_TEXT: LazyLock<String> = LazyLock::new(|| {
     lines.join("\n")
 });
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`.
 /// `clients` are the process's; [`Cx`] has no place for them.
 pub fn routes(pixels: impl Pixels + Send + 'static, clients: Arc<GeminiClients>) -> Router<Cx> {
     let door = Arc::new(Door::new(clients));

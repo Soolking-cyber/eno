@@ -1,0 +1,62 @@
+# The photo process
+
+`eno-photo` opens the photos that strangers send. The service (`crates/eno-photos`) starts one for each step, writes a job and the photo to it,
+reads a picture back, and the process ends. `crates/eno-photo-job` is what the two say to each other.
+
+**Why libvips, and not decoders in Rust.** It is the library behind sharp, and the image takes the very file of sharp's npm package, so every
+step gives the same bytes as the TypeScript: stored hashes, inks and what a model sees do not move. No Rust crates cover JPEG with CMYK and
+profiles, PNG, WebP, GIF, TIFF, AVIF and SVG with that result, and their resizing is another one. What speaks against it is C code
+that reads untrusted bytes, so it never runs in the service. Our own code has no `unsafe`: the calls go through the crate `libvips`.
+
+**What holds it** (`src/sandbox.rs`, set before a byte of the photo is read): 1 GB of address space, 40 s of processor time, no core file, no
+file of any size; a seccomp list of 36 calls, so no file, connection, program or signal to another process; first to go when the container
+is out of memory. The service gives it no setting of its own, waits 60 s and runs two at once. On a Mac there is no sandbox.
+
+It needs nothing from the server: no capability, no writable folder, no variable. `ENO_PHOTO_HELPER` names another program for a test.
+
+**Memory.** The most that one step held, Linux, the library's 19 MB included:
+
+| Photo | One step |
+|---|---|
+| 12 MP JPEG | 15 to 60 MB, 95 for a document |
+| 48 MP JPEG | 31 to 185 MB |
+| 48 MP progressive JPEG 4:4:4 | up to 480 MB |
+| 48 MP PNG, 16 bits with alpha, interlaced | up to 480 MB |
+
+Two such photos at once are 1 GB, so the container needs 2 GB before a route with photos is switched on. With the 1 GB of today the kernel
+ends one of the two processes, never the service, and that photo is refused.
+
+⚠️ A step that got no place, ran out of time or was ended is an error like a bad photo to the traits of today; only the log line "the photo
+process failed" tells them apart.
+
+## Limits, as in `src/`
+
+| Method of `Photos` | Most pixels | `failOn` | Picture |
+|---|---|---|---|
+| `probe`, `entropy` | 50,000,000 | warning | |
+| `grey_9_by_8`, `thumbnail_64` | 50,000,000 | warning | stretched to 9 × 8 grey, 64 × 64 without alpha (black where nothing is), raw |
+| `on_white` | 50,000,000 | warning | turned, inside the size, never larger, on white, PNG |
+| `small_webp` | 50,000,000 | warning | turned, inside, alpha kept, WebP |
+| `small_jpeg` | 50,000,000 | warning | turned, inside 512 or 640, black where nothing is, JPEG 80 |
+| `for_check` | 40,000,000 | error | turned, inside 768, on white, JPEG 82 |
+| `for_import` | 25,000,000 | error | turned, inside 2000, on white, JPEG 85 |
+| `probe_document`, `document` | 40,000,000 | error | turned, on white, inside 2400 or framed 800 × 1200, JPEG 4:4:4 by mozjpeg |
+| `document_again`, `grey`, `webp` | sharp's own | warning | of a picture made here a moment ago |
+| `logo` | sharp's own | warning | SVG at 384 dpi, framed, PNG |
+
+Every picture is sRGB with 8 bits. Nothing the file said of itself is kept: no EXIF, place, profile or comment. Only the first frame of a film is
+read. ⚠️ The process reads whatever sharp reads, SVG and TIFF too: a route that takes photos from the public asks
+`sniff_image_type` first, as in TypeScript.
+
+The site's mark is not drawn into a photo. `grey` measures the place at the bottom right (`watermark_mark`) and the name of the file says
+which ink to use.
+
+## Building and comparing
+
+    export ENO_LIBVIPS=$(ls "$PWD"/node_modules/@img/sharp-libvips-*/lib/libvips-cpp.*)      # in the repository, after bun install
+    cd rust/photo-helper && cargo build --release && cp "$ENO_LIBVIPS" target/release/
+    bun compare/record.mjs /tmp/photos [more pictures…]                                       # what sharp makes of them
+    cd .. && ENO_PHOTO_HELPER=$PWD/photo-helper/target/release/eno-photo ENO_PHOTO_CASES=/tmp/photos cargo test -p eno-photos -- --nocapture
+
+The `photo` job of `rust.yml` does this on Linux. With an update of sharp: take the new version and checksum of
+`@img/sharp-libvips-linux-x64` into `rust/Dockerfile` (the job refuses another one), and read `src/draw.rs` beside sharp's `pipeline.cc`.

@@ -14,26 +14,12 @@ use crate::routes::brands::tests::{ONE_AT_A_TIME, empty_database};
 
 const FIXTURE: &str = include_str!("../../tests/fixtures/area-brands-1-logo.jsonl");
 
-/// Every logo of a brand's own, and what no logo is made of.
 #[test]
-fn draws_own_logos_as_typescript() {
-    draws(|case| case["icon"].is_null(), 100);
-}
-
-#[test]
-#[ignore = "waits for the drawings of eno_base::brand_icons::icon_path_for_slug"]
 fn draws_as_typescript() {
-    draws(|_| true, 200);
-}
-
-fn draws(wanted: impl Fn(&Value) -> bool, at_least: usize) {
     let mut cases = 0;
     let mut wrong = Vec::new();
     for line in FIXTURE.lines() {
         let case: Value = serde_json::from_str(line).unwrap();
-        if !wanted(&case) {
-            continue;
-        }
         let q = case["q"].as_str().unwrap();
         let got = drawing(case["icon"].as_str(), case["logo"].as_str(), Some(q));
         let got = serde_json::to_value(got).unwrap();
@@ -48,7 +34,7 @@ fn draws(wanted: impl Fn(&Value) -> bool, at_least: usize) {
         wrong.len(),
         wrong.join("\n")
     );
-    assert!(cases > at_least, "{cases}");
+    assert!(cases > 200, "{cases}");
 }
 
 /// Keeps what it was asked to draw. A side of 7 fails, as sharp can.

@@ -4,7 +4,7 @@
 //! to the import scripts, which stay TypeScript. The whole frame is kept: no crop, never enlarged. The photo is stored without a mark,
 //! under `affiliate/m/`, and its name carries what the app needs to draw one over it: two inks, the size and the hash.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`Pixels`].
 
 use std::future::Future;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -13,6 +13,7 @@ use eno_base::image_hash::d_hash_of_grey;
 use eno_base::image_mark_url::{MarkInk, overlay_image_path};
 use eno_db::cuid;
 use eno_fetch::storage::{Storage, Upload};
+use eno_photos::Photos;
 use eno_trust::visa_image_normalization::Probe;
 pub use eno_trust::watermark_mark::Region;
 use eno_trust::watermark_mark::{card_region, ink_for_grey, placement};
@@ -50,6 +51,36 @@ pub trait Pixels: Sync {
     /// `webp({ quality })`
     fn webp(&self, png: &[u8], quality: u8)
     -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn probe(&self, photo: &[u8]) -> Result<Probe, String> {
+        let probe = self.probe(photo).await?;
+        Ok(Probe {
+            format: Some(probe.format),
+            width: Some(probe.width),
+            height: Some(probe.height),
+            pages: probe.pages,
+            orientation: probe.orientation,
+        })
+    }
+
+    async fn on_white(&self, photo: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
+        Ok(self.on_white(photo, width, height).await?.bytes)
+    }
+
+    async fn grey(&self, png: &[u8], region: Region) -> Result<Vec<u8>, String> {
+        let (at, size) = region.whole().ok_or("Expected integers for a region")?;
+        self.grey(png, at, size).await
+    }
+
+    async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, String> {
+        self.grey_9_by_8(png).await
+    }
+
+    async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, String> {
+        self.webp(png, quality).await
+    }
 }
 
 pub struct ImageHost<P> {

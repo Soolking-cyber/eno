@@ -3,12 +3,12 @@
 //! A CV as a PDF or a photo of it, told by its bytes, never by its name. ⛔ No ZIP is ever opened here: the browser reads a Word file and
 //! sends its text.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`ImportPixels`]: ⚠️ nothing in the workspace implements it
-//! yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`ImportPixels`].
 
 #![warn(unused, clippy::all, clippy::todo)]
 
 use axum::body::Bytes;
+use eno_photos::Photos;
 
 use crate::cv_store::looks_like_pdf;
 pub use crate::import_limits::{IMPORT_MAX_BYTES, IMPORT_MAX_PDF_PAGES, IMPORT_MAX_TEXT_CHARS};
@@ -59,6 +59,12 @@ pub trait ImportPixels: Sync {
     /// withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 85 })`, without any metadata. An error, also for what
     /// is no image, is the text of the library.
     fn for_import(&self, photo: Bytes) -> impl Future<Output = Result<Bytes, String>> + Send;
+}
+
+impl ImportPixels for Photos {
+    async fn for_import(&self, photo: Bytes) -> Result<Bytes, String> {
+        Ok(self.for_import(&photo).await?.into())
+    }
 }
 
 /// # Errors

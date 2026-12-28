@@ -5,7 +5,7 @@
 //! ⛔ Nothing is drawn into a photo (owner, 2026-11-10). What a drawn mark would need is measured and stands in the name:
 //! `<ms>-<random>-i<cover><contain>-<W>x<H>[-h<16 hex>].webp`. The name of an avatar or a logo has no such part, so no mark ever covers one.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`Pixels`].
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::future::Future;
@@ -19,6 +19,7 @@ use eno_core::supabase_admin::{
 };
 use eno_db::{BoxFuture, DbTime, cuid};
 use eno_fetch::storage::{Storage, Upload};
+use eno_photos::Photos;
 use sha2::{Digest, Sha256};
 
 #[cfg(test)]
@@ -115,6 +116,30 @@ pub trait Pixels: Grey {
         edge: u32,
         quality: u8,
     ) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn on_white(&self, photo: &[u8], edge: u32) -> Result<Normalized, String> {
+        let made = self.on_white(photo, edge, edge).await?;
+        Ok(Normalized {
+            png: made.bytes,
+            width: made.width,
+            height: made.height,
+        })
+    }
+
+    async fn grey(&self, png: &[u8], region: Region) -> Result<Vec<u8>, String> {
+        let (at, size) = region.whole().ok_or("Expected integers for a region")?;
+        self.grey(png, at, size).await
+    }
+
+    async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, String> {
+        self.webp(png, quality).await
+    }
+
+    async fn small_webp(&self, photo: &[u8], edge: u32, quality: u8) -> Result<Vec<u8>, String> {
+        self.small_webp(photo, edge, quality).await
+    }
 }
 
 /// A photo ready to be stored.

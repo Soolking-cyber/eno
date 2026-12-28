@@ -13,6 +13,7 @@ use eno_ai::claude_first::{Ai, AiEnv};
 use eno_ai::gemini::GeminiClients;
 use eno_core::cx::{Cx, Error};
 use eno_db::{BoxFuture, Db, DbError, DbTime, sqlx};
+use eno_photos::Photos;
 use js_compat::date;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -132,31 +133,32 @@ pub trait PhotoTools: Send + Sync {
     fn for_check<'a>(&'a self, photo: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, String>>;
 }
 
-/// Whether [`Live::for_check`] prepares a photo. ⚠️ Not before the photo process (package P1): until then no model is offered either, because an
-/// account would pay for a read that cannot be made. A photo nobody has read stays unknown and waits.
-const PHOTO_PROCESS: bool = false;
-
-/// The clients of the settings.
-struct Live(Option<Ai>);
+/// The clients of the settings and the photo process. ⚠️ Without that process no model is offered either: an account would pay for a read
+/// that cannot be made. A photo nobody has read then stays unknown and waits.
+struct Live(Option<(Ai, Photos)>);
 
 impl PhotoTools for Live {
     fn ai(&self) -> Option<Ai> {
-        self.0.clone()
+        self.0.as_ref().map(|(ai, _)| ai.clone())
     }
-    fn for_check<'a>(&'a self, _: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, String>> {
-        Box::pin(async { Err("the photo process is not there yet".to_owned()) })
+    fn for_check<'a>(&'a self, photo: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, String>> {
+        Box::pin(async move {
+            let (_, photos) = self.0.as_ref().ok_or("no photo process")?;
+            Ok(photos.for_check(photo).await?.bytes)
+        })
     }
 }
 
-pub(crate) fn tools_of(clients: &GeminiClients) -> Arc<dyn PhotoTools> {
-    let ai = PHOTO_PROCESS.then(|| clients.get_gemini().cloned());
-    Arc::new(Live(ai.flatten()))
+/// `photos`: the photo process of the site, or none.
+pub(crate) fn tools_of(clients: &GeminiClients, photos: Option<Photos>) -> Arc<dyn PhotoTools> {
+    Arc::new(Live(clients.get_gemini().cloned().zip(photos)))
 }
 
 fn live(ctx: &Cx) -> Arc<dyn PhotoTools> {
     /// One set for the life of the process, as in the TypeScript.
     static CLIENTS: OnceLock<GeminiClients> = OnceLock::new();
-    tools_of(CLIENTS.get_or_init(|| GeminiClients::new(AiEnv::new(ctx.config.clone()))))
+    let clients = CLIENTS.get_or_init(|| GeminiClients::new(AiEnv::new(ctx.config.clone())));
+    tools_of(clients, Photos::installed())
 }
 
 #[must_use]

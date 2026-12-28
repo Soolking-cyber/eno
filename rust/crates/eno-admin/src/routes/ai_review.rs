@@ -25,6 +25,7 @@ use eno_db::{Db, DbError, DbTime, Window, float15};
 use eno_fetch::{Bounds, Call, Redirects};
 use eno_guard::{ApiError, ClientIp, Json, code, exports, read_json_within};
 use eno_messages::admin_reports::{RawReport, linked_conversations};
+use eno_photos::Photos;
 use eno_session::admin::Caller;
 use js_compat::intl::{Locale, format_number};
 use js_compat::{base64, json as js_json, number, text, value};
@@ -58,11 +59,17 @@ static PROMPT: LazyLock<Option<Prompt>> = LazyLock::new(|| {
         .ok()
 });
 
-/// The photo process (package P1): ⚠️ nothing in the workspace implements it yet, so [`routes`] asks for it.
+/// The photo process.
 pub trait Pixels: Send + Sync + 'static {
     /// `sharp(photo, { limitInputPixels: 50_000_000 }).rotate().resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true })
     /// .jpeg({ quality: 80 })`. An error is the text of the library.
     fn shrink(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn shrink(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+        self.small_jpeg(photo, 640).await
+    }
 }
 
 /// What the route keeps for the life of the process.

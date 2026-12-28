@@ -37,7 +37,7 @@ const LIMIT: Limit = Limit {
 /// With the hour every tombstone waits this makes a day, so that nobody loses a photo while they still fill in the form.
 const GRACE_MS: i64 = 23 * 3_600_000;
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`.
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     let door = Arc::new(Door::new(PATH));
     let pixels = Arc::new(pixels);

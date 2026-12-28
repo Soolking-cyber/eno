@@ -55,6 +55,7 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `mt-words.json` | the units, currencies, forbidden words and word lists by which that translation judges the newer listing languages | export |
 | `ad-banned.json`, `admin-macros.json` | the word lists and patterns of the advertising screen; the moderation messages a person can be sent | export |
 | `brand-icons.json` | slug and title of every logo of the npm package `simple-icons`, without its drawing; changes only when that package is updated | export |
+| `brand-icon-paths.json` | the drawing of each of those logos, in the same order (4.6 MB) | export |
 | `haga-partner.json` | the repair partner HAGA: its names, the groups its repairs are listed in, and what the first import wrote as its price lines (a frozen record) | export |
 | `partner-shops.json` | the partner shops: whose unread chats eno's team counts, the page with each one's return policy, its own website | export |
 | `price-rules.json` | the shelves that get a price band without a model and what it is keyed on; the version of the price-alert notice. Rust holds them as constants, tests compare them | export |

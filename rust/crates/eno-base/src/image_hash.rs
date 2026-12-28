@@ -1,12 +1,14 @@
 //! `src/lib/image-hash.ts`; unit `shared:lib#21`, note `shared-lib-21.md`.
 //!
 //! The dHash of a photo: shrunk to 9 by 8 grey pixels, one bit for each neighbour to the right that is darker. The pixels are the work of
-//! the photo process (package P1, libvips), behind [`Grey`]: ⚠️ nothing in the workspace implements it yet.
+//! the photo process (crate `eno-photos`), behind [`Grey`].
 
 // Done: the skeleton's exceptions of the crate end here.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::future::Future;
+
+use eno_photos::Photos;
 
 use crate::image_hash_url::{hamming_hex, hash_from_url};
 
@@ -15,6 +17,12 @@ pub trait Grey: Sync {
     /// `sharp(photo, { limitInputPixels: 50_000_000 }).greyscale().resize(9, 8, { fit: 'fill' }).raw()`, one byte a pixel, row after row.
     /// ⚠️ No turn by EXIF. The stored hashes were made by libvips, and another way of shrinking does not meet them.
     fn grey_9_by_8(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+}
+
+impl Grey for Photos {
+    async fn grey_9_by_8(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+        self.grey_9_by_8(photo).await
+    }
 }
 
 /// 16 hex digits, or `None` for a photo that cannot be read.

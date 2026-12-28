@@ -557,10 +557,11 @@ async function teacherImport() {
   return { instruction: IMPORT_INSTRUCTION, responseSchema: IMPORT_RESPONSE_SCHEMA }
 }
 
-/** The logos that the package simple-icons has, as src/lib/brand-icons.ts reads them, without the drawings (4.7 MB). It changes only with the package. */
+/** The logos that the package simple-icons has, as src/lib/brand-icons.ts reads them, and their drawings (4.6 MB) in a file of their own. Both change only with the package. */
 async function brandIcons() {
-  const icons = Object.values(await import('simple-icons') as unknown as Record<string, { slug: string; title: string; path: string }>)
-  return icons.filter((i) => i?.slug && i.path).map((i) => [i.slug, i.title])
+  const all = Object.values(await import('simple-icons') as unknown as Record<string, { slug: string; title: string; path: string }>)
+  const icons = all.filter((i) => i?.slug && i.path)
+  return { 'brand-icons.json': icons.map((i) => [i.slug, i.title]), 'brand-icon-paths.json': icons.map((i) => i.path) }
 }
 
 /** The partner shops: whose unread chats eno's team counts, where each states its returns, and its own website. */
@@ -758,7 +759,7 @@ export async function tables(): Promise<Record<string, unknown>> {
     'marketplace-guides.json': (await import('../../../src/lib/expat-guides')).MARKETPLACE_GUIDES,
     'phone-guides.json': (await import('../../../src/lib/phone-guides')).PHONE_GUIDES,
     'small-lists.json': await smallLists(),
-    'brand-icons.json': await brandIcons(),
+    ...await brandIcons(),
     'partner-shops.json': await partnerShops(),
     'price-rules.json': await priceRules(),
     'teacher-photo-check.json': await teacherPhotoCheck(),

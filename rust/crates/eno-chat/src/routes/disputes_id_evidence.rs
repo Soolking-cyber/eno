@@ -49,7 +49,7 @@ const COUNTED_FOR: Duration = Duration::from_secs(8 * 24 * 3600);
 /// The pictures of one statement, and a frame around them.
 const MAX_BODY: usize = IMAGES_MAX * IMG_MAX_BYTES + 1024 * 1024;
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`.
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     let door = Arc::new(Door::default());
     let pixels = Arc::new(pixels);

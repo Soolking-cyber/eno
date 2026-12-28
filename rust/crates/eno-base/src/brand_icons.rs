@@ -2,11 +2,10 @@
 //!
 //! The logos of the npm package `simple-icons`. A brand that has none is drawn as its first letter.
 //!
-//! ⚠️ `contract/brand-icons.json` holds the slugs and titles only. The drawings are 4.7 MB: where they are kept is not decided, so
-//! [`icon_path_for_slug`] has no body yet. Its finished form is in the job's folder, with its recording.
+//! `contract/brand-icons.json` holds the slugs and titles, `contract/brand-icon-paths.json` the drawings in the same order. Both are compiled
+//! in. The drawings are 4.6 MB of the program and no memory until one is asked for: nothing here copies them.
 
-#![warn(unused, clippy::all)]
-#![allow(clippy::todo)]
+#![warn(unused, clippy::all, clippy::todo)]
 
 use std::{borrow::Cow, collections::HashMap, sync::LazyLock};
 
@@ -29,6 +28,21 @@ static ICONS: LazyLock<Vec<(&'static str, String)>> = LazyLock::new(|| {
             Vec::new()
         },
     )
+});
+
+/// The drawing of each slug. A file without a drawing for every logo is refused as a whole: the drawings would belong to other brands.
+static DRAWINGS: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| {
+    let drawings = include_str!("../../../contract/brand-icon-paths.json");
+    let drawings: Vec<&'static str> = serde_json::from_str(drawings).unwrap_or_else(|error| {
+        tracing::error!(%error, "brand-icon-paths.json");
+        Vec::new()
+    });
+    if drawings.len() != ICONS.len() {
+        tracing::error!("brand-icon-paths.json is not of the same package as brand-icons.json");
+        return HashMap::new();
+    }
+    let slugs = ICONS.iter().map(|(slug, _)| *slug);
+    slugs.zip(drawings).collect()
 });
 
 /// By slug and by title. ⚠️ Where two logos share a key the later one wins, as in TypeScript: `c` is C++.
@@ -54,8 +68,7 @@ pub fn icon_for_brand(normalized: &str) -> Option<BrandIcon> {
 /// The path of a 24 by 24 drawing, for a stored `iconSlug`.
 #[must_use]
 pub fn icon_path_for_slug(slug: Option<&str>) -> Option<&'static str> {
-    let _slug = slug?;
-    todo!()
+    DRAWINGS.get(slug?).copied()
 }
 
 /// What a brand is drawn with: the logo an admin chose, otherwise the one of its slug.
@@ -74,20 +87,31 @@ pub fn brand_icon_path<'a>(
 mod tests {
     use super::*;
     use serde_json::json;
+    use sha2::{Digest, Sha256};
 
     #[test]
     fn answers_as_typescript() {
         let recorded = include_str!("../tests/fixtures/shared-lib-6-icons.jsonl");
+        let short = |path: Option<&str>| {
+            path.map(|path| {
+                let hash = Sha256::digest(path.as_bytes());
+                let hash = hash[..6].iter().map(|b| format!("{b:02x}"));
+                hash.collect::<String>()
+            })
+        };
         let mut n = 0;
         for line in recorded.lines() {
             let line: serde_json::Value = serde_json::from_str(line).unwrap();
-            // The cases of `path` wait for the drawings.
             if line[0] == "path" {
+                let path = brand_icon_path(line[1][0].as_str(), line[1][1].as_str());
+                assert_eq!(json!(short(path.as_deref())), line[2], "{line}");
+                n += 1;
                 continue;
             }
             let icon = icon_for_brand(line[1].as_str().unwrap());
             let icon = icon.map(|icon| [icon.slug, icon.title]);
-            assert_eq!(json!(icon), line[2][0], "{line}");
+            let path = short(icon_path_for_slug(line[1].as_str()));
+            assert_eq!(json!([icon, path]), line[2], "{line}");
             n += 1;
         }
         assert!(n >= 400, "{n}");

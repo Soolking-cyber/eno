@@ -1,10 +1,11 @@
 //! `src/lib/visa/image-normalization.ts`: an upload becomes one JPEG below the 2 MB of the official form. Identity photos go this way too.
 //!
 //! Which picture is accepted, which steps it goes through and what the report says are decided here. The pixels are the work of the photo
-//! process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! process (crate `eno-photos`), behind [`Pixels`].
 
 use std::future::Future;
 
+use eno_photos::{Photos, Picture};
 use serde::Serialize;
 
 /// Stamped into every stored report. ⚠️ Changes with the rules, not with the file.
@@ -118,6 +119,41 @@ pub trait Pixels: Sync {
         within: Option<u32>,
         quality: u8,
     ) -> impl Future<Output = Result<Jpeg, String>> + Send;
+}
+
+impl From<Picture> for Jpeg {
+    fn from(made: Picture) -> Self {
+        Self {
+            bytes: made.bytes,
+            width: made.width,
+            height: made.height,
+        }
+    }
+}
+
+impl Pixels for Photos {
+    async fn probe(&self, upload: &[u8]) -> Result<Probe, String> {
+        let probe = self.probe_document(upload).await?;
+        Ok(Probe {
+            format: Some(probe.format),
+            width: Some(probe.width),
+            height: Some(probe.height),
+            pages: probe.pages,
+            orientation: probe.orientation,
+        })
+    }
+
+    async fn first_jpeg(&self, upload: &[u8], target: Target, quality: u8) -> Result<Jpeg, String> {
+        let (size, framed) = match target {
+            Target::Fill { width, height } => ((width, height), true),
+            Target::Within(edge) => ((edge, edge), false),
+        };
+        Ok(self.document(upload, size, framed, quality).await?.into())
+    }
+
+    async fn again(&self, jpeg: &[u8], within: Option<u32>, quality: u8) -> Result<Jpeg, String> {
+        Ok(self.document_again(jpeg, within, quality).await?.into())
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -554,7 +590,7 @@ mod tests {
     /// What every implementation of [`Pixels`] has to pass. `middle` decodes a JPEG and gives its pixel in the middle.
     async fn keeps_the_colours(
         pixels: &impl Pixels,
-        middle: impl Fn(&[u8]) -> Vec<u8>,
+        middle: impl AsyncFn(&[u8]) -> Vec<u8>,
         case: &Colour,
     ) -> Result<(), String> {
         let made = normalize_visa_image(pixels, &case.upload, VisaImageKind::Supporting)
@@ -563,7 +599,7 @@ mod tests {
         if header(&made.output) != (3, false) {
             return Err("not three channels without a profile".to_owned());
         }
-        let got = middle(&made.output);
+        let got = middle(&made.output).await;
         let near = got.len() == 3 && got.iter().zip(&case.rgb).all(|(a, b)| a.abs_diff(*b) <= 4);
         near.then_some(())
             .ok_or_else(|| format!("{got:?}, sharp has {:?}", case.rgb))
@@ -600,19 +636,38 @@ mod tests {
         let cases = colours();
         assert_eq!(cases.len(), 3);
         for case in &cases {
-            let middle = |jpeg: &[u8]| {
+            let middle = async |jpeg: &[u8]| {
                 if jpeg == case.stored {
                     case.rgb.clone()
                 } else {
                     case.wrong_values.clone()
                 }
             };
-            let right = keeps_the_colours(&Always(case, &case.stored), middle, case).await;
+            let right = keeps_the_colours(&Always(case, &case.stored), &middle, case).await;
             assert_eq!(right, Ok(()), "{}", case.name);
-            let wrong = keeps_the_colours(&Always(case, &case.wrong), middle, case).await;
+            let wrong = keeps_the_colours(&Always(case, &case.wrong), &middle, case).await;
             assert!(wrong.is_err(), "{}", case.name);
-            let untouched = keeps_the_colours(&Always(case, &case.upload), middle, case).await;
+            let untouched = keeps_the_colours(&Always(case, &case.upload), &middle, case).await;
             assert!(untouched.is_err(), "{}", case.name);
+        }
+    }
+
+    /// Runs in the `photo` job of rust.yml, which has the program.
+    #[tokio::test]
+    async fn the_photo_process_keeps_the_colours() {
+        if std::env::var_os("ENO_PHOTO_HELPER").is_none() {
+            eprintln!("ENO_PHOTO_HELPER is not set: nothing was tested");
+            return;
+        }
+        let photos = Photos::installed().unwrap();
+        // Of 64 by 64 pixels, three bytes each.
+        let middle = async |jpeg: &[u8]| {
+            let small = photos.thumbnail_64(jpeg).await.unwrap();
+            small.bytes[(32 * 64 + 32) * 3..][..3].to_vec()
+        };
+        for case in &colours() {
+            let right = keeps_the_colours(&photos, &middle, case).await;
+            assert_eq!(right, Ok(()), "{}", case.name);
         }
     }
 }

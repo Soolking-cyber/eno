@@ -175,6 +175,10 @@ const UNREVIEWABLE = [
   // gen-folder-content.mjs (an incomplete page gets no folder copy). ⚠️ A hand correction to one of these files is hidden
   // from the reviewer too: say in the commit what changed, and keep the reader (article-text.ts) visible.
   ':(exclude)src/content/i18n/**/*.json',
+  // The drawings of the npm package simple-icons, one line of 4.6 MB written by scripts/contract/export.ts for the Rust service. Still
+  // HASHED, and CI writes it again from the package and fails on any difference (`export.ts --check`). Its reader (brand_icons.rs) and its
+  // writer (scripts/contract/lib/tables.ts) are reviewed normally.
+  ':(exclude)rust/contract/brand-icon-paths.json',
 ]
 
 /**

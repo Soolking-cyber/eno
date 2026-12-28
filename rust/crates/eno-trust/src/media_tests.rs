@@ -429,3 +429,48 @@ fn the_rules_of_the_typescript() {
         assert_eq!(video_ext(mime), video.as_deref(), "{mime}");
     }
 }
+
+/// The bytes, the hash and the size in the name of every picture that `photo-helper/compare/record.mjs` recorded from sharp. Runs in the `photo`
+/// job of rust.yml.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_photo_is_stored_as_typescript_stores_it() {
+    #[derive(serde::Deserialize)]
+    struct Case {
+        picture: String,
+        file: String,
+        step: String,
+        made: Option<String>,
+        size: Option<(u32, u32, u32)>,
+    }
+    let folder = std::env::var_os("ENO_PHOTO_CASES").map(std::path::PathBuf::from);
+    let (Some(photos), Some(folder)) = (eno_photos::Photos::installed(), folder) else {
+        eprintln!("no photo process or no recording: nothing was tested");
+        return;
+    };
+    let read = |file: &str| std::fs::read(folder.join(file)).unwrap();
+    let cases: Vec<Case> = serde_json::from_slice(&read("cases.json")).unwrap();
+    let made_of = |step: &str, picture: &str| {
+        let found = cases
+            .iter()
+            .find(|c| c.step == step && c.picture == picture);
+        found.and_then(|c| c.made.as_deref()).map(read)
+    };
+    let mut stored = 0;
+    for case in cases.iter().filter(|case| case.step == "on_white") {
+        let made = prepare_listing_image(&photos, &read(&case.file), true).await;
+        let own = format!("on_white of {}", case.picture);
+        let Some(webp) = made_of("webp", &own) else {
+            assert!(made.is_none(), "{} is refused by sharp", case.picture);
+            continue;
+        };
+        let made = made.unwrap_or_else(|| panic!("{} is refused here", case.picture));
+        assert!(made.out == webp, "{}: other bytes", case.picture);
+        let grey = made_of("grey_9_by_8", &own).unwrap();
+        let hash = eno_base::image_hash::d_hash_of_grey(&grey).unwrap();
+        let (width, height, _) = case.size.unwrap();
+        let end = format!("-{width}x{height}-h{hash}");
+        assert!(made.name_facts.ends_with(&end), "{} {end}", made.name_facts);
+        stored += 1;
+    }
+    assert!(stored > 40, "{stored}");
+}

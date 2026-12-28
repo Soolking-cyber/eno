@@ -19,6 +19,7 @@ use eno_core::cx::Cx;
 use eno_core::listing_surfaces::refresh_listing_surfaces;
 use eno_db::{Db, DbError, DbTime, cuid};
 use eno_fetch::{Bounds, Call, Fetch, Redirects};
+use eno_photos::Photos;
 use js_compat::{base64, json as js_json, number, text, value};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -52,11 +53,17 @@ static PROMPT: LazyLock<Option<Prompt>> = LazyLock::new(|| {
         .ok()
 });
 
-/// The photo process (package P1): ⚠️ nothing in the workspace implements it yet.
+/// The photo process.
 pub trait Pixels: Sync {
     /// `sharp(photo, { limitInputPixels: 50_000_000 }).rotate().resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true })
     /// .jpeg({ quality: 80 })`. An error is the text of the library.
     fn thumbnail(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+        self.small_jpeg(photo, 512).await
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default)]

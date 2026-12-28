@@ -3,7 +3,7 @@
 //! Is a partner's picture a real photo, or a text card, a logo, a thumbnail? The two limits for cards are measured, not reasoned
 //! (2026-09-24). A picture that cannot be measured is refused.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`Pixels`].
 //! The centre window for `--cover-by-mark` stays with the importers.
 
 // Done: the skeleton's exceptions of the crate end here.
@@ -13,6 +13,7 @@ use std::collections::HashMap;
 use std::future::Future;
 
 use eno_base::{image_hash::d_hash_of_grey, image_hash_url::hamming_hex};
+use eno_photos::Photos;
 use js_compat::number::round;
 
 /// The floor for the long edge: portals serve photos fitted into about 672 by 504, so a phone portrait is 232 wide.
@@ -205,6 +206,37 @@ pub trait Pixels: Sync {
 
     /// `greyscale().resize(9, 8, { fit: 'fill' }).raw()`, one byte a pixel, row after row.
     fn grey_9_by_8(&self, png: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn header(&self, photo: &[u8]) -> Result<Header, String> {
+        let probe = self.probe(photo).await?;
+        Ok(Header {
+            width: Some(probe.width),
+            height: Some(probe.height),
+            orientation: probe.orientation,
+        })
+    }
+
+    async fn entropy(&self, photo: &[u8]) -> Result<f64, String> {
+        self.entropy(photo).await
+    }
+
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Raw, String> {
+        let picture = self.thumbnail_64(photo).await?;
+        Ok(Raw {
+            data: picture.bytes,
+            channels: picture.channels as usize,
+        })
+    }
+
+    async fn on_white(&self, photo: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
+        Ok(self.on_white(photo, width, height).await?.bytes)
+    }
+
+    async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, String> {
+        self.grey_9_by_8(png).await
+    }
 }
 
 /// `None` for a picture that cannot be read. `host_edge` is the longest edge at which the photo will be stored, [`HOST_EDGE`].
