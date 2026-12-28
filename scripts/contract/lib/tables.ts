@@ -416,6 +416,14 @@ async function jobListing() {
   }
 }
 
+/** As the live image names them, like `teacherNames`: on another system the committed ones stay while there are as many. */
+function languageNames(names: string[]): string[] {
+  if (process.platform === 'linux') return names
+  const kept = (JSON.parse(readFileSync(`${ROOT}/rust/contract/llms-txt.json`, 'utf8')) as { languageNames: string[] }).languageNames
+  if (kept.length !== names.length) throw new Error('llms-txt.json: another number of languages, export on Linux')
+  return kept
+}
+
 /** The long texts of `/llms.txt` and its section files, with the site's address left open. */
 async function llmsTxt() {
   const stand = 'https://origin.invalid'
@@ -445,7 +453,7 @@ async function llmsTxt() {
     categoryCopy: m.CATEGORY_COPY,
     summaryOrder: m.SUMMARY_ORDER,
     summaryNoun: m.SUMMARY_NOUN,
-    languageNames: m.LANGUAGE_NAMES_EN,
+    languageNames: languageNames(m.LANGUAGE_NAMES_EN as string[]),
     everyLanguageDay: m.EVERY_LANGUAGE_DAY,
     guidesSection: open(m.MARKETPLACE_GUIDES_SECTION),
   }
