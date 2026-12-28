@@ -726,7 +726,7 @@ async fn budgets(cx: &Cx, op: &str, a: &Value) -> Value {
 
 /// `ENO_SHARED_LIB_3_DB="$(fleetdb shared-lib-3)"`: a throwaway database with the site's tables, which are emptied.
 #[tokio::test]
-#[ignore = "needs a throwaway database and write_tombstones (shared:lib/core#6)"]
+#[ignore = "needs a throwaway database"]
 async fn rows_as_typescript() {
     let url = std::env::var("ENO_SHARED_LIB_3_DB").unwrap();
     assert!(

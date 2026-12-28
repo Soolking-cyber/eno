@@ -186,3 +186,7 @@ pub async fn ai_guard_or_guest(
         Err(Box::new(signed_out()))
     }
 }
+
+#[cfg(test)]
+#[path = "ai_guard_tests.rs"]
+mod tests;

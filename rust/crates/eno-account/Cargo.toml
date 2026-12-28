@@ -28,6 +28,7 @@ eno-teachers = { path = "../eno-teachers" }
 eno-trust = { path = "../eno-trust" }
 indexmap = { version = "2", features = ["serde"] }
 js-compat = { path = "../js-compat" }
+memchr = "2"
 regress = "0.12"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1.0.157", features = ["preserve_order", "raw_value"] }

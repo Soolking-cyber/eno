@@ -18,4 +18,5 @@ pub mod handoff;
 pub mod handoff_client;
 pub mod native_auth;
 pub mod routes;
+pub mod session_jar;
 pub mod turnstile_verify;

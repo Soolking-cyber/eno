@@ -34,8 +34,11 @@ pub struct QueryFacet {
 pub struct ParsedQuery {
     /// What is left to search for.
     pub text: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub year: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub price_min: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub price_max: Option<f64>,
     /// In the order of the text.
     pub facets: Vec<QueryFacet>,
@@ -466,5 +469,21 @@ mod tests {
             n += 1;
         }
         assert!(n > 400, "{n}");
+    }
+
+    /// The answer whole, as JSON: what TypeScript leaves out is left out.
+    #[test]
+    fn as_typescript_writes_them() {
+        let kept = include_str!("../tests/fixtures/shared-lib-43-queries.jsonl");
+        let all = crate::publish_guard::tests::cases("queries", kept);
+        assert!(all.len() > 350, "{}", all.len());
+        for case in all {
+            let year = i32::try_from(case["now"].as_i64().unwrap()).unwrap();
+            let got = parse_query(case["in"].as_str().unwrap(), year);
+            // As JavaScript writes it: its numbers have no `.0`.
+            let got = js_compat::json::stringify(&serde_json::to_value(got).unwrap()).unwrap();
+            let got: serde_json::Value = serde_json::from_str(&got).unwrap();
+            assert_eq!(got, case["out"], "{}", case["in"]);
+        }
     }
 }

@@ -19,21 +19,15 @@ use eno_core::supabase_admin::{
 };
 use eno_db::{BoxFuture, DbTime, cuid};
 use eno_fetch::storage::{Storage, Upload};
-use serde::Deserialize;
-use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-// ⚠️ These are still `todo!()` in their own files (shared:lib/core#6), so the tests put stand-ins in their place.
-// When they are written, `neighbours` and the two `cfg`s go.
 #[cfg(test)]
-use tests::neighbours::{
-    card_mark_region, ink_for_grey_pixels, remember_photo_key, watermark_placement,
-};
+use tests::neighbours::remember_photo_key;
+
 #[cfg(not(test))]
-use {
-    crate::listing_photo_verdict::remember_photo_key,
-    crate::watermark_mark::{card_mark_region, ink_for_grey_pixels, watermark_placement},
-};
+use crate::listing_photo_verdict::remember_photo_key;
+pub use crate::watermark_mark::Region;
+use crate::watermark_mark::{card_region, ink_for_grey, placement};
 
 pub const IMG_ALLOWED: [&str; 3] = ["image/jpeg", "image/png", "image/webp"];
 pub const IMG_MAX_BYTES: usize = 12 * 1024 * 1024;
@@ -81,15 +75,6 @@ pub fn sniff_image_type(head: &[u8]) -> Option<ImageType> {
     } else {
         None
     }
-}
-
-/// A part of a picture, in its own whole pixels.
-#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
-pub struct Region {
-    pub left: f64,
-    pub top: f64,
-    pub width: f64,
-    pub height: f64,
 }
 
 /// A photo as a lossless PNG, and the size it came out in.
@@ -154,9 +139,8 @@ pub async fn prepare_listing_image(
     if watermark {
         let (w, h) = (f64::from(width), f64::from(height));
         // A card shows the centred square of the photo, the gallery all of it, so a mark would lie on different pixels.
-        let cover = ink(pixels, &png, region(card_mark_region(w, h))).await;
-        let contain = watermark_placement(w, h).get("region").cloned();
-        let contain = ink(pixels, &png, contain.and_then(region)).await;
+        let cover = ink(pixels, &png, card_region(w, h)).await;
+        let contain = ink(pixels, &png, placement(w, h).region).await;
         name_facts = format!("-i{cover}{contain}-{width}x{height}");
     }
     if let Some(hash) = hash {
@@ -174,17 +158,10 @@ pub async fn prepare_listing_image(
     })
 }
 
-fn region(value: Value) -> Option<Region> {
-    serde_json::from_value(value).ok()
-}
-
 /// `d` or `l`. Light when it cannot be measured: that must never cost anybody their upload.
-async fn ink(pixels: &impl Pixels, png: &[u8], region: Option<Region>) -> char {
-    let Some(region) = region else {
-        return 'l';
-    };
-    let grey = pixels.grey(png, region).await.map(Value::from);
-    if grey.is_ok_and(|grey| ink_for_grey_pixels(Some(&grey)) == "dark") {
+async fn ink(pixels: &impl Pixels, png: &[u8], region: Region) -> char {
+    let grey = pixels.grey(png, region).await;
+    if grey.is_ok_and(|grey| ink_for_grey(&grey) == "dark") {
         'd'
     } else {
         'l'

@@ -2,17 +2,14 @@
 
 use eno_core::cx::Cx;
 
-use crate::soniox::SonioxConfig;
-use eno_core::cx::Error;
-use serde_json::Value;
+use crate::soniox::{SonioxConfig, SonioxError};
 
-/// Signed from the TypeScript: the note does not name it.
+/// The words of a whole recording (PCM16, mono). Signed from the TypeScript; the body is this file's unit's to write.
 pub async fn transcribe_pcm(
     cx: &Cx,
     cfg: &SonioxConfig,
-    pcm: &Value,
-    rate: f64,
-    open: &Value,
-) -> Result<String, Error> {
+    pcm: &[u8],
+    rate: u32,
+) -> Result<String, SonioxError> {
     todo!()
 }

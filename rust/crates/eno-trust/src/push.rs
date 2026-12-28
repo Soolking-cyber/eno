@@ -4,12 +4,14 @@
 //! 8292 (who sends it), as the package `web-push` does it.
 #![warn(unused, clippy::all, clippy::todo)]
 
+use std::sync::Once;
 use std::time::Duration;
 
 use aws_lc_rs::aead::{AES_128_GCM, Aad, LessSafeKey, Nonce, UnboundKey};
 use aws_lc_rs::agreement::{ECDH_P256, PrivateKey, UnparsedPublicKey, agree};
 use aws_lc_rs::rand::{self, SystemRandom};
 use aws_lc_rs::signature::{ECDSA_P256_SHA256_FIXED_SIGNING, EcdsaKeyPair};
+use eno_base::log::{ErrorInfo, log_error};
 use eno_core::cx::{Config, Cx};
 use eno_db::{DbError, DbTime, sqlx};
 use eno_fetch::{Bounds, Call, Redirects};
@@ -17,7 +19,7 @@ use futures_util::{StreamExt, stream};
 use hkdf::Hkdf;
 use js_compat::base64;
 use serde::Serialize;
-use serde_json::json;
+use serde_json::{Map, json};
 use sha2::Sha256;
 use url::Url;
 use uuid::Uuid;
@@ -126,12 +128,16 @@ async fn payload_for(ctx: &Cx, id: Uuid, input: PushInput) -> PushPayload {
     in_language(input, locale.flatten().as_deref())
 }
 
-const NATIVE: Duration = Duration::from_secs(15);
+/// One call to Google or Apple alone may take 30 seconds.
+const NATIVE: Duration = Duration::from_secs(60);
 const SERVICE: Bounds = Bounds::new(Duration::from_secs(30), 64 * 1024);
 const AT_ONCE: usize = 4;
 
 /// To every device of the person; answers how many browsers' services took it. An address the service no longer knows is deleted. Without
-/// keys for the browsers only the apps are asked.
+/// keys for the browsers only the apps are asked, and nobody waits here for the apps' services.
+///
+/// # Errors
+/// The database. A browser that cannot be reached is none.
 pub async fn send_push_to_profile(
     ctx: &Cx,
     id: Uuid,
@@ -144,7 +150,13 @@ pub async fn send_push_to_profile(
         .spawn_tracked("push.sendNativePushToProfile", NATIVE, async move {
             let sent = send_native_push_to_profile(&cx, &id.to_string(), &native).await;
             if let Err(error) = sent {
-                tracing::error!(op = "push.sendNativePushToProfile", %error, "native push");
+                let info = ErrorInfo {
+                    name: Some("Error".to_owned()),
+                    message: error.to_string(),
+                    stack: None,
+                };
+                let op = json!("push.sendNativePushToProfile");
+                log_error(info, Map::from_iter([("op".to_owned(), op)]));
             }
         });
     let Some(sender) = Sender::from_config(&ctx.config) else {
@@ -224,8 +236,18 @@ struct Sender {
 impl Sender {
     /// None without keys, and with a pair nobody can sign with: the TypeScript stops at its start there.
     fn from_config(config: &Config) -> Option<Self> {
-        let public_key = config.get("NEXT_PUBLIC_VAPID_PUBLIC_KEY")?;
-        let secret = config.get("VAPID_PRIVATE_KEY")?;
+        static SAID: Once = Once::new();
+        let (Some(public_key), Some(secret)) = (
+            config.get("NEXT_PUBLIC_VAPID_PUBLIC_KEY"),
+            config.get("VAPID_PRIVATE_KEY"),
+        ) else {
+            if config.get("NODE_ENV") == Some("production") {
+                SAID.call_once(|| {
+                    tracing::warn!("[push] VAPID keys not set — web push disabled.");
+                });
+            }
+            return None;
+        };
         let subject = config.get("VAPID_SUBJECT");
         let sender = Self::new(
             public_key,
@@ -279,7 +301,33 @@ impl Sender {
         Some(format!("vapid t={text}.{signature}, k={}", self.public_key))
     }
 
-    /// None where `web-push` refuses to send: a broken key of the browser, or a topic no service takes.
+    /// None where `web-push` refuses to send: a topic no service takes, or an address that is none.
+    fn headers(
+        &self,
+        endpoint: &str,
+        d: &PushDelivery,
+        now_ms: i64,
+    ) -> Option<Vec<(&'static str, String)>> {
+        let topic = d.topic.as_deref().filter(|topic| !topic.is_empty());
+        if topic.is_some_and(|topic| !is_base64_url(topic) || topic.len() > 32) {
+            return None;
+        }
+        let url = Url::parse(endpoint).ok()?;
+        let urgency = d.urgency.unwrap_or(Urgency::Normal);
+        let mut headers = vec![
+            ("TTL", d.ttl_sec.unwrap_or(FOUR_WEEKS).to_string()),
+            ("Urgency", urgency.as_str().to_owned()),
+            ("Content-Encoding", "aes128gcm".to_owned()),
+        ];
+        // Google's service of before 2016 knows no signature.
+        if !endpoint.starts_with("https://android.googleapis.com/gcm/send") {
+            headers.push(("Authorization", self.authorization(&url, now_ms)?));
+        }
+        headers.extend(topic.map(|topic| ("Topic", topic.to_owned())));
+        Some(headers)
+    }
+
+    /// None also for a browser's key that nobody can write to.
     fn call(
         &self,
         endpoint: &str,
@@ -288,25 +336,15 @@ impl Sender {
         body: &str,
         d: &PushDelivery,
     ) -> Option<Call> {
-        let topic = d.topic.as_deref().filter(|topic| !topic.is_empty());
-        if topic.is_some_and(|topic| !is_base64_url(topic) || topic.len() > 32) {
-            return None;
-        }
-        let url = Url::parse(endpoint).ok()?;
-        let authorization = self.authorization(&url, DbTime::now().millis())?;
-        let mut call = Call::post(endpoint)
-            .redirects(Redirects::HandBack)
-            .header("TTL", &d.ttl_sec.unwrap_or(FOUR_WEEKS).to_string())
-            .header("Urgency", d.urgency.unwrap_or(Urgency::Normal).as_str())
-            .header("Content-Encoding", "aes128gcm")
-            .secret("Authorization", authorization);
-        if let Some(topic) = topic {
-            call = call.header("Topic", topic);
-        }
+        let headers = self.headers(endpoint, d, DbTime::now().millis())?;
         let mut salt = [0; 16];
         rand::fill(&mut salt).ok()?;
         let ours = PrivateKey::generate(&ECDH_P256).ok()?;
         let sealed = seal(body.as_bytes(), key, auth, &ours, &salt)?;
+        let call = Call::post(endpoint).redirects(Redirects::HandBack);
+        let call = headers
+            .into_iter()
+            .fold(call, |call, (name, value)| call.secret(name, value));
         Some(call.body("application/octet-stream", sealed))
     }
 }

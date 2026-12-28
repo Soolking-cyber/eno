@@ -620,8 +620,10 @@ fn after(cookies: &HeaderValue, set: &[HeaderValue]) -> HeaderMap {
 /// The cookies `auth-js` keeps a session in, whole or in numbered pieces, and the one of a sign-in that was started.
 fn session_cookies(headers: &HeaderMap, name: &str) -> Vec<String> {
     let line = one_cookie_header(headers);
-    let line = line.as_ref().and_then(|line| line.to_str().ok());
-    let names = line.unwrap_or_default().split(';');
+    // Another cookie may hold bytes that are no ASCII. The names looked for are.
+    let line = line.as_ref();
+    let line = line.map(|line| String::from_utf8_lossy(line.as_bytes()));
+    let names = line.as_deref().unwrap_or_default().split(';');
     let names = names.filter_map(|pair| pair.trim_start().split('=').next());
     let belongs = |found: &&str| {
         [name.to_owned(), format!("{name}-code-verifier")]

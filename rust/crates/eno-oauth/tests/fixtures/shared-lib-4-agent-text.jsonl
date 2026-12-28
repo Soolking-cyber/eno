@@ -1,0 +1,563 @@
+{"text":"","phone":false,"out":null}
+{"text":"hello","phone":false,"out":null}
+{"text":"Call me on 0901 234 567","phone":true,"out":"It contains a phone number."}
+{"text":"a.b@example.com","phone":false,"out":"It contains an email address."}
+{"text":"add me on Zalo","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"dm @seller_hcm","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"bit.ly/xyz","phone":false,"out":"It contains a link to another site."}
+{"text":"Chuyển khoản STK 1903 4567 8910 12 Techcombank","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"STK 190.345.678.912 Techcombank","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"35.000.000 đ hay 38,000,000","phone":false,"out":null}
+{"text":"35.000.000 - 36.000.000","phone":false,"out":null}
+{"text":"1.250.000.000 đ","phone":false,"out":null}
+{"text":"evil.ru/pay","phone":false,"out":null}
+{"text":"2024 2025 2026","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"good wifi signal","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"１９０３４５６７８９１","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"19​034567891","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"190-345-6789","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"123 456 789","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"12 345 678 9","phone":false,"out":null}
+{"text":"NGÂN HÀNG 1.250.000.000","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"ngân hàng 123456789","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"momo","phone":false,"out":null}
+{"text":"line id","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"line  id","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"online id","phone":false,"out":null}
+{"text":"ﬀ@x.vn","phone":false,"out":"It contains an email address."}
+{"text":"0.123.456.789","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"12.34.56.78.90","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"­zalo","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"whats app","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"a.info","phone":false,"out":"It contains a link to another site."}
+{"text":"a.infox","phone":false,"out":null}
+{"text":"-a.com","phone":false,"out":"It contains a link to another site."}
+{"text":"eno.vn.","phone":false,"out":null}
+{"text":"https://eno.vn./x","phone":false,"out":"It contains a link to another site."}
+{"text":"https://ENO.VN%2f","phone":false,"out":"It contains a link to another site."}
+{"text":"https://sub.www.eno.vn","phone":false,"out":null}
+{"text":"https://www.www.eno.vn","phone":false,"out":null}
+{"text":"https://eno.vn:x@192.0.2.1/pay","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn:99999","phone":false,"out":"It contains a link to another site."}
+{"text":"https://e%6eo.vn/","phone":false,"out":null}
+{"text":"https://\\eno.vn","phone":false,"out":null}
+{"text":"https:///eno.vn","phone":false,"out":null}
+{"text":"https://eno。vn/x","phone":false,"out":null}
+{"text":"https://ｅno.vn","phone":false,"out":null}
+{"text":"https://xn--eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://xn--a.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://ünï.eno.vn","phone":false,"out":null}
+{"text":"https://a_b.eno.vn","phone":false,"out":null}
+{"text":"https://a b.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://-a-.eno.vn","phone":false,"out":null}
+{"text":"https://é.com","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn​.evil.example","phone":false,"out":"It contains a link to another site."}
+{"text":"https://[::1]/eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://[::1","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn?x","phone":false,"out":null}
+{"text":"https://eno.vn#x","phone":false,"out":null}
+{"text":"https://eno.vn|x","phone":false,"out":"It contains a link to another site."}
+{"text":"https://a|b.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://a^b.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://.eno.vn","phone":false,"out":null}
+{"text":"https://a..eno.vn","phone":false,"out":null}
+{"text":"www.eno.vn","phone":false,"out":null}
+{"text":"WWW.ENO.VN","phone":false,"out":null}
+{"text":"http://http://eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"eno.vn/x@evil.example","phone":false,"out":"It contains an email address."}
+{"text":"my-eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"a.eno.vn","phone":false,"out":null}
+{"text":"a.b.eno.vn","phone":false,"out":null}
+{"text":"https://ß.eno.vn","phone":false,"out":null}
+{"text":"https://١.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn/listings/abc","phone":false,"out":null}
+{"text":"eno.vn","phone":false,"out":null}
+{"text":"www.eno.vn/x","phone":false,"out":null}
+{"text":"https://m.eno.vn","phone":false,"out":null}
+{"text":"https://eno.vn, thanks","phone":false,"out":"It contains a link to another site."}
+{"text":"https://x.example\\.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"http://evil.example/eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn@evil.example/","phone":false,"out":"It contains an email address."}
+{"text":"xeno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://","phone":false,"out":null}
+{"text":"www.","phone":false,"out":null}
+{"text":"https://eno.vn:8080/x","phone":false,"out":null}
+{"text":"HTTPS://ENO.VN/A","phone":false,"out":null}
+{"text":"see eno.vn. ok","phone":false,"out":null}
+{"text":"see https://eno.vn./x ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://ENO.VN%2f ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://sub.www.eno.vn ok","phone":false,"out":null}
+{"text":"see https://www.www.eno.vn ok","phone":false,"out":null}
+{"text":"see https://eno.vn:x@192.0.2.1/pay ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://eno.vn:99999 ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://e%6eo.vn/ ok","phone":false,"out":null}
+{"text":"see https://\\eno.vn ok","phone":false,"out":null}
+{"text":"see https:///eno.vn ok","phone":false,"out":null}
+{"text":"see https://eno。vn/x ok","phone":false,"out":null}
+{"text":"see https://ｅno.vn ok","phone":false,"out":null}
+{"text":"see https://xn--eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://xn--a.eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://ünï.eno.vn ok","phone":false,"out":null}
+{"text":"see https://a_b.eno.vn ok","phone":false,"out":null}
+{"text":"see https://a b.eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://-a-.eno.vn ok","phone":false,"out":null}
+{"text":"see https://é.com ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://eno.vn​.evil.example ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://[::1]/eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://[::1 ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://eno.vn?x ok","phone":false,"out":null}
+{"text":"see https://eno.vn#x ok","phone":false,"out":null}
+{"text":"see https://eno.vn|x ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://a|b.eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://a^b.eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://.eno.vn ok","phone":false,"out":null}
+{"text":"see https://a..eno.vn ok","phone":false,"out":null}
+{"text":"see www.eno.vn ok","phone":false,"out":null}
+{"text":"see WWW.ENO.VN ok","phone":false,"out":null}
+{"text":"see http://http://eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see eno.vn/x@evil.example ok","phone":false,"out":"It contains an email address."}
+{"text":"see my-eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see a.eno.vn ok","phone":false,"out":null}
+{"text":"see a.b.eno.vn ok","phone":false,"out":null}
+{"text":"see https://ß.eno.vn ok","phone":false,"out":null}
+{"text":"see https://١.eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://eno.vn/listings/abc ok","phone":false,"out":null}
+{"text":"see eno.vn ok","phone":false,"out":null}
+{"text":"see www.eno.vn/x ok","phone":false,"out":null}
+{"text":"see https://m.eno.vn ok","phone":false,"out":null}
+{"text":"see https://eno.vn, thanks ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://x.example\\.eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see http://evil.example/eno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https://eno.vn@evil.example/ ok","phone":false,"out":"It contains an email address."}
+{"text":"see xeno.vn ok","phone":false,"out":"It contains a link to another site."}
+{"text":"see https:// ok","phone":false,"out":null}
+{"text":"see www. ok","phone":false,"out":null}
+{"text":"see https://eno.vn:8080/x ok","phone":false,"out":null}
+{"text":"see HTTPS://ENO.VN/A ok","phone":false,"out":null}
+{"text":"vitest","phone":false,"out":null}
+{"text":"buyer@example.com","phone":false,"out":"It contains an email address."}
+{"text":"p1","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"sell","phone":false,"out":null}
+{"text":"s9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"@/lib/ratelimit","phone":false,"out":null}
+{"text":"@/lib/edition-scope","phone":false,"out":null}
+{"text":"@/lib/log","phone":false,"out":null}
+{"text":"@/lib/db","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"seller@example.com","phone":false,"out":"It contains an email address."}
+{"text":"sell","phone":false,"out":null}
+{"text":"string","phone":false,"out":null}
+{"text":"content-type","phone":false,"out":null}
+{"text":"application/json","phone":false,"out":null}
+{"text":"@/lib/api/agent-actor","phone":false,"out":null}
+{"text":"POST","phone":false,"out":null}
+{"text":"@/app/api/conversations/route","phone":false,"out":null}
+{"text":"start","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"@/app/api/conversations/[id]/route","phone":false,"out":null}
+{"text":"thread","phone":false,"out":null}
+{"text":"@/app/api/conversations/[id]/messages/route","phone":false,"out":null}
+{"text":"send","phone":false,"out":null}
+{"text":"m9","phone":false,"out":null}
+{"text":"text","phone":false,"out":null}
+{"text":"@/app/api/conversations/[id]/offer/route","phone":false,"out":null}
+{"text":"offer","phone":false,"out":null}
+{"text":"./messaging-tools","phone":false,"out":null}
+{"text":"./tool-types","phone":false,"out":null}
+{"text":"@/lib/api/oauth","phone":false,"out":null}
+{"text":"k1","phone":false,"out":null}
+{"text":"s1","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"messages:read","phone":false,"out":null}
+{"text":"messages:write","phone":false,"out":null}
+{"text":"ok","phone":false,"out":null}
+{"text":"text","phone":false,"out":null}
+{"text":"2026-11-17T00:00:00.000Z","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"listing","phone":false,"out":null}
+{"text":"Shop","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"Honda Vision","phone":false,"out":null}
+{"text":"m1","phone":false,"out":null}
+{"text":"Hello","phone":false,"out":null}
+{"text":"buyer@example.com","phone":false,"out":"It contains an email address."}
+{"text":"p1","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"sell","phone":false,"out":null}
+{"text":"s9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"agentTextProblem","phone":false,"out":null}
+{"text":"refuses phones, emails, outside links and account numbers; lets prices and eno links through","phone":false,"out":null}
+{"text":"Call me on 0901 234 567","phone":true,"out":"It contains a phone number."}
+{"text":"mail me: a.b@gmail.com","phone":false,"out":"It contains an email address."}
+{"text":"add me on Zalo","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"dm @seller_hcm","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"STK １９０３４５６７８９１２","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"STK 1903\\u200b4567\\u200b8912","phone":false,"out":null}
+{"text":"see https://other.example/pay","phone":false,"out":"It contains a link to another site."}
+{"text":"pay at bit.ly/xyz","phone":false,"out":"It contains a link to another site."}
+{"text":"Chuyển khoản STK 1903 4567 8910 12 Techcombank","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"Would you take 35.000.000 đ? It is listed at 38,000,000.","phone":false,"out":null}
+{"text":"2 bedrooms, 75 m2, floor 12","phone":false,"out":null}
+{"text":"Between 35.000.000 - 36.000.000 đ?","phone":false,"out":null}
+{"text":"STK: 1903-4567-8910","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"STK 190.345.678.912 Techcombank","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"gọi 091.234.567.8","phone":true,"out":"It contains a phone number."}
+{"text":"Giá 1.250.000.000 đ, thương lượng","phone":false,"out":null}
+{"text":"offerProblem","phone":false,"out":null}
+{"text":"wants whole VND near the asking price","phone":false,"out":null}
+{"text":"seller","phone":false,"out":null}
+{"text":"seller","phone":false,"out":null}
+{"text":"offers have their own tool (Manufact policy review 2026-12-01: a binding offer needs its own confirmation)","phone":false,"out":null}
+{"text":"contact_seller and send_message take no amount and need a message; make_offer is destructive and needs one place","phone":false,"out":null}
+{"text":"./messaging-tools","phone":false,"out":null}
+{"text":"contact_seller","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"offer_amount","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"empty","phone":false,"out":null}
+{"text":"contact_seller","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"empty","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"invalid_input","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"invalid_input","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"invalid_input","phone":false,"out":null}
+{"text":"thread","phone":false,"out":null}
+{"text":"make_offer in a conversation sends the offer with its note, and answers its message id","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"Could you do this?","phone":false,"out":null}
+{"text":"send","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"string","phone":false,"out":null}
+{"text":"the chat tools","phone":false,"out":null}
+{"text":"mark every message as an AI\\","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"Is it still available?","phone":false,"out":null}
+{"text":"send","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"k1","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"start","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"🤖 AI","phone":false,"out":null}
+{"text":"send","phone":false,"out":null}
+{"text":"🤖 AI","phone":false,"out":null}
+{"text":"read with peek, and refuse threads agents are kept out of","phone":false,"out":null}
+{"text":"get_conversation","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"thread","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"rental","phone":false,"out":null}
+{"text":"visa","phone":false,"out":null}
+{"text":"get_conversation","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"not_available_to_agents","phone":false,"out":null}
+{"text":"say takes_offers by the same rule contact_seller enforces: never on a wanted ad or a job, whatever negotiable says","phone":false,"out":null}
+{"text":"get_conversation","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"wanted","phone":false,"out":null}
+{"text":"job","phone":false,"out":null}
+{"text":"sell","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"refuse contact and payment details before anything is sent","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"Zalo me 0912345678","phone":true,"out":"It contains a phone number."}
+{"text":"contact_details","phone":false,"out":null}
+{"text":"stop after three unanswered agent messages in a row","phone":false,"out":null}
+{"text":"m1","phone":false,"out":null}
+{"text":"Hi","phone":false,"out":null}
+{"text":"m2","phone":false,"out":null}
+{"text":"m3","phone":false,"out":null}
+{"text":"m4","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":" }))).toBe(","phone":false,"out":null}
+{"text":"m2","phone":false,"out":null}
+{"text":"m3","phone":false,"out":null}
+{"text":"m5","phone":false,"out":null}
+{"text":"ok","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":" }))).toBe(","phone":false,"out":null}
+{"text":"refuse offers on a fixed-price listing before the route (no trust docked), and a teacher profile","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"not_negotiable","phone":false,"out":null}
+{"text":"sell","phone":false,"out":null}
+{"text":"s9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"not_negotiable","phone":false,"out":null}
+{"text":"teacher","phone":false,"out":null}
+{"text":"s9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"contact_seller","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"Hello","phone":false,"out":null}
+{"text":"not_available_to_agents","phone":false,"out":null}
+{"text":"thread","phone":false,"out":null}
+{"text":"make_offer on a listing the person already talks about sends ONE message, offer and note together","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"Would you take this?","phone":false,"out":null}
+{"text":"start","phone":false,"out":null}
+{"text":"send","phone":false,"out":null}
+{"text":"contact_seller into a thread the person already has with that seller keeps that thread\\","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"m2","phone":false,"out":null}
+{"text":"m3","phone":false,"out":null}
+{"text":"m4","phone":false,"out":null}
+{"text":"contact_seller","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"hello again","phone":false,"out":null}
+{"text":"waiting_for_reply","phone":false,"out":null}
+{"text":"start","phone":false,"out":null}
+{"text":"sell","phone":false,"out":null}
+{"text":"s9","phone":false,"out":null}
+{"text":"contact_seller","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"hi","phone":false,"out":null}
+{"text":"not_available_to_agents","phone":false,"out":null}
+{"text":"a store-review test account writes only to another seat, never a real person; and the per-person budgets hold","phone":false,"out":null}
+{"text":"ai-review@eno.vn","phone":false,"out":"It contains an email address."}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"hi","phone":false,"out":null}
+{"text":"test_account","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"test_account","phone":false,"out":null}
+{"text":"decline_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"m1","phone":false,"out":null}
+{"text":"test_account","phone":false,"out":null}
+{"text":"contact_seller","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"hi","phone":false,"out":null}
+{"text":"test_account","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"test_account","phone":false,"out":null}
+{"text":"thread","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"hi","phone":false,"out":null}
+{"text":"test_account","phone":false,"out":null}
+{"text":"ai-review-2@eno.vn","phone":false,"out":"It contains an email address."}
+{"text":"p1","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"p8","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"hi","phone":false,"out":null}
+{"text":"test_account","phone":false,"out":null}
+{"text":"AI-Review-2@eno.vn ","phone":false,"out":"It contains an email address."}
+{"text":"p1","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"hi","phone":false,"out":null}
+{"text":"ok","phone":false,"out":null}
+{"text":"make_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"ok","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"send_message","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"yes","phone":false,"out":null}
+{"text":"ok","phone":false,"out":null}
+{"text":"p1","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"p9","phone":false,"out":null}
+{"text":"buyer@example.com","phone":false,"out":"It contains an email address."}
+{"text":"agent-thread-new","phone":false,"out":null}
+{"text":"contact_seller","phone":false,"out":null}
+{"text":"l1","phone":false,"out":null}
+{"text":"hi","phone":false,"out":null}
+{"text":"rate_limited","phone":false,"out":null}
+{"text":"decline only: the route call says decline, and inputs are checked","phone":false,"out":null}
+{"text":"decline_offer","phone":false,"out":null}
+{"text":"cv1","phone":false,"out":null}
+{"text":"m2","phone":false,"out":null}
+{"text":"offer","phone":false,"out":null}
+{"text":"m2","phone":false,"out":null}
+{"text":"decline","phone":false,"out":null}
+{"text":"decline_offer","phone":false,"out":null}
+{"text":"../x","phone":false,"out":null}
+{"text":"m2","phone":false,"out":null}
+{"text":"invalid_input","phone":false,"out":null}
+{"text":"accept_offer","phone":false,"out":null}
+{"text":"https://١.eno.vn 1.250.000.000","phone":false,"out":"It contains a link to another site."}
+{"text":"my-eno.vnhttps://١.eno.vn ","phone":false,"out":null}
+{"text":"https://[::1]/eno.vn acbhttps://eno.vn, thanks ","phone":false,"out":"It contains a link to another site."}
+{"text":"và HTTPS://ENO.VN/A","phone":false,"out":null}
+{"text":"x.to 123 456 12 https://-a-.eno.vn http://evil.example/eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"số tài khoản www.eno.vnvà ACBhttps://m.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn|x https://eno.vn|x https://sub.www.eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://[::1x.to eno.vn/x@evil.example b.net ","phone":false,"out":"It contains an email address."}
+{"text":"xeno.vn https://ENO.VN%2f 4567 1 2 37890","phone":false,"out":"It contains a link to another site."}
+{"text":"1.250.000.000 ","phone":false,"out":null}
+{"text":"https://eno.vn:99999 ０​ bank transfer1 2 3 ","phone":false,"out":"It contains a link to another site."}
+{"text":"@ABC HTTP://HTTP://ENO.VN ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"HTTP://HTTP://ENO.VN A@B.COMIHTTPS://A^B.ENO.VN ACB ","phone":false,"out":"It contains an email address."}
+{"text":"b.net 35,000,000 ACB a.b.eno.vn xeno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://www.www.eno.vn ","phone":false,"out":null}
+{"text":"stk https://eno.vn?x 1,234,567,890 https://eno.vn?x ","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"SỐ TK HTTPS://ENO.VN|X HTTPS://ENO.VN|X","phone":false,"out":"It contains a link to another site."}
+{"text":"HTTPS://A B.ENO.VN 7890 35,000,000","phone":false,"out":"It contains a link to another site."}
+{"text":"(","phone":false,"out":null}
+{"text":"\n a.eno.vn https://[::1 ","phone":false,"out":"It contains a link to another site."}
+{"text":"số tài khoản co https://a^b.eno.vn https://eno。vn/x https://www.www.eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"ACB ) ","phone":false,"out":null}
+{"text":"@abchttps://m.eno.vn FB ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":" -  ","phone":false,"out":null}
+{"text":"123 456 hello ","phone":false,"out":null}
+{"text":"https://eno.vn:8080/x ","phone":false,"out":null}
+{"text":". https:///eno.vn ","phone":false,"out":null}
+{"text":"https://[::1 FBmy-eno.vnhttps://eno.vn@evil.example/ WWW.ENO.VN ","phone":false,"out":"It contains an email address."}
+{"text":"https://www.www.eno.vn https://.eno.vn https://eno.vn:8080/x ","phone":false,"out":null}
+{"text":"ACCOUNT NO. HTTPS://A..ENO.VN ","phone":false,"out":null}
+{"text":"https:///eno.vn acb line id 123 456 ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"ACBhttps://e%6eo.vn/ account no. https://a b.eno.vn facebooK","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"1903 ","phone":false,"out":null}
+{"text":"a@b.com a.b.eno.vnhttps://١.eno.vn ( ","phone":false,"out":"It contains an email address."}
+{"text":"1,234,567,890 ACB FBA@B.KK ENO.VN.","phone":false,"out":"It contains an email address."}
+{"text":"https:///eno.vn","phone":false,"out":null}
+{"text":"HTTPS://A^B.ENO.VN HELLO ","phone":false,"out":"It contains a link to another site."}
+{"text":"1903 HTTPS://.ENO.VN ENO.VN/X@EVIL.EXAMPLEFACEBOOK ","phone":false,"out":"It contains an email address."}
+{"text":"zaló https:///eno.vn acb www.eno.vn","phone":false,"out":null}
+{"text":"4567 xeno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"a@b.Kkxeno.vn 891 https://a|b.eno.vn","phone":false,"out":"It contains an email address."}
+{"text":"b.net 4567 ０ ","phone":false,"out":"It contains a link to another site."}
+{"text":"xeno.vn https://ünï.eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"đHTTPS://ENO.VN/Ahttps://[::1]/eno.vn ０","phone":false,"out":null}
+{"text":"xeno.vnx.to ","phone":false,"out":"It contains a link to another site."}
+{"text":"bank transfer https://ünï.eno.vn line id https://eno.vn:x@192.0.2.1/pay ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"HTTPS://ENO.VN:99999HTTPS://ENO。VN/X CO","phone":false,"out":"It contains a link to another site."}
+{"text":"line id 1.250.000.000https://www.www.eno.vn HTTPS://ENO.VN/A ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"https://e%6eo.vn/ eno.vn/x@evil.example ","phone":false,"out":"It contains an email address."}
+{"text":"@ABC HTTPS://É.COM ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"HTTPS://[::1PRICE 35,000,000","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn./x https://a b.eno.vn https://ｅno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"HTTPS://ENO.VN./XFB ","phone":false,"out":"It contains a link to another site."}
+{"text":"hello https://eno.vn:x@192.0.2.1/payhttps://xn--a.eno.vn https://a b.eno.vn","phone":false,"out":"It contains an email address."}
+{"text":"٠١٢٣٤٥٦٧٨٩ ","phone":false,"out":null}
+{"text":"eno.vn. https://eno。vn/xſignal(","phone":false,"out":null}
+{"text":"https://eno.vn:99999 hello - @abc https://-a-.eno.vn ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"https://[::1]/eno.vn line idhttps://eno.vn:x@192.0.2.1/pay www.eno.vn b.net ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn:x@192.0.2.1/pay  -  ","phone":false,"out":"It contains a link to another site."}
+{"text":"zalo https://ｅno.vn ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"- https://a..eno.vnhttps://a^b.eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"Kakao số tài khoảnhttps://xn--a.eno.vn https://a|b.eno.vnWWW.ENO.VN ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"https://ｅno.vn Số TK account no.https://eno.vn#x ","phone":false,"out":null}
+{"text":"https://a b.eno.vn zalozalo ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://","phone":false,"out":null}
+{"text":"account no. https://xn--eno.vnaccount no. ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://a_b.eno.vn 190345678 https://xn--eno.vn line id https://é.com ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"www.https://a_b.eno.vn pricehttps://eno.vn@evil.example/","phone":false,"out":"It contains an email address."}
+{"text":"FB https://ß.eno.vn ı https://eno.vn:99999","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"WWW.ENO.VN a.eno.vn facebooK @abc ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"a@b.Kk ı https://ß.eno.vn ","phone":false,"out":"It contains an email address."}
+{"text":"b.net","phone":false,"out":"It contains a link to another site."}
+{"text":"https://a|b.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://a|b.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://.eno.vn","phone":false,"out":null}
+{"text":"HTTPS://ENO.VN|X ) ZALÓ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://a|b.eno.vn my-eno.vn ACB a.eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":". ( https://a_b.eno.vn ","phone":false,"out":null}
+{"text":"eno.vn ","phone":false,"out":null}
+{"text":"HTTPS://ENO.VN%2F ENO.VN/X@EVIL.EXAMPLE ","phone":false,"out":"It contains an email address."}
+{"text":"zalo","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"a@b.com","phone":false,"out":"It contains an email address."}
+{"text":"eno.vn/x@evil.example https://eno.vn:8080/x https://eno.vn​.evil.example ","phone":false,"out":"It contains an email address."}
+{"text":"4567 số tài khoảnhttps://x.example\\.eno.vn ","phone":false,"out":null}
+{"text":"eno.vn/x@evil.example www.eno.vn/x12 và 190345678 ","phone":false,"out":"It contains an email address."}
+{"text":"www.eno.vn/x ","phone":false,"out":null}
+{"text":"a@b.com https://www.www.eno.vn ","phone":false,"out":"It contains an email address."}
+{"text":"acbSố TK www.eno.vn/x ","phone":false,"out":null}
+{"text":"https://a^b.eno.vn 891 đ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://ｅno.vn https://a^b.eno.vn line id","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"Số TK https://sub.www.eno.vn 1 2 3891 ","phone":false,"out":null}
+{"text":"(số tài khoản 35,000,000 https://eno。vn/x ","phone":false,"out":null}
+{"text":"https://ünï.eno.vn x.ſhop https://m.eno.vn","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn@evil.example/ https://eno.vn/listings/abc www.eno.vnhttps://eno.vn​.evil.example Kakao ","phone":false,"out":"It contains an email address."}
+{"text":"https://[::1]/eno.vn a@b.Kk https://ｅno.vn signal signal","phone":false,"out":"It contains an email address."}
+{"text":"1,234,567,890 ","phone":false,"out":null}
+{"text":"https://a_b.eno.vn acb ","phone":false,"out":null}
+{"text":"https://[::1 ","phone":false,"out":"It contains a link to another site."}
+{"text":"x.ſhop ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://x.example\\.eno.vn https://eno.vn./x 1 2 3 ０ zalo ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"ZALÓ HTTPS://ENO.VN:99999 HTTPS://SUB.WWW.ENO.VN 12 HTTPS://ENO.VN:8080/X ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno。vn/x ","phone":false,"out":null}
+{"text":"http://evil.example/eno.vna.b.eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"０ ) 7890 ","phone":false,"out":null}
+{"text":"HTTPS://ENO.VN, THANKS A.ENO.VN ","phone":false,"out":"It contains a link to another site."}
+{"text":"signal ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"https://-a-.eno.vn co https://eno.vn/listings/abc ","phone":false,"out":null}
+{"text":"https://m.eno.vn https://sub.www.eno.vn ſignal 1,234,567,890 https://eno.vn?x ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"zalo 1.250.000.000 ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"x.tob.net ","phone":false,"out":"It contains a link to another site."}
+{"text":"HTTPS://SS.ENO.VN","phone":false,"out":null}
+{"text":"www.eno.vn/x hello https://.eno.vn ","phone":false,"out":null}
+{"text":"zalo https://ünï.eno.vn xeno.vn- https://eno.vn./x","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"HTTPS://ENO.VN@EVIL.EXAMPLE/FB 123 456 (","phone":false,"out":"It contains an email address."}
+{"text":"đhttps://eno.vn:99999 ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://١.eno.vn https://eno。vn/x ​ 190345678","phone":false,"out":"It contains a link to another site."}
+{"text":"https://-a-.eno.vn ","phone":false,"out":null}
+{"text":"-https://ß.eno.vn https://eno.vn#x a@b.Kk٠١٢٣٤٥٦٧٨٩ ","phone":false,"out":"It contains an email address."}
+{"text":"HTTPS://X.EXAMPLE\\.ENO.VN ٠١٢٣٤٥٦٧٨٩ HTTPS://ENO.VN|X","phone":false,"out":"It contains a link to another site."}
+{"text":"35,000,000 https://eno.vn:99999 ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno。vn/x https://www.www.eno.vn ","phone":false,"out":null}
+{"text":"https://www.www.eno.vn 891facebooKhttps://sub.www.eno.vn ","phone":false,"out":null}
+{"text":"ACB https://eno.vn​.evil.example 1903acb 0901234567 ","phone":true,"out":"It contains a phone number."}
+{"text":"Số TK ","phone":false,"out":null}
+{"text":"I HTTPS://ＥNO.VN HTTPS://A_B.ENO.VN WWW. ","phone":false,"out":null}
+{"text":"https://sub.www.eno.vn","phone":false,"out":null}
+{"text":"https://eno.vn#x\n https://a b.eno.vn) ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://sub.www.eno.vnhttp://http://eno.vn12 123 456","phone":false,"out":"It contains a link to another site."}
+{"text":"https://a b.eno.vn https://-a-.eno.vn https://e%6eo.vn/ https:// 1903 ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://eno.vn|x https://eno.vn, thanksa.eno.vn x.to ","phone":false,"out":"It contains a link to another site."}
+{"text":"ZALÓ HTTPS://-A-.ENO.VN ","phone":false,"out":null}
+{"text":"https://a^b.eno.vn ı ","phone":false,"out":"It contains a link to another site."}
+{"text":"http://http://eno.vn https://eno.vn#x ","phone":false,"out":"It contains a link to another site."}
+{"text":"x.ſhop https://eno。vn/x https://www.www.eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"190345678 ","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"Kakao acbhttps://eno.vn, thanks https://.eno.vnzalo ","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"facebooK","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"https://\\eno.vn a@b.com https://ｅno.vn 121.250.000.000","phone":false,"out":"It contains an email address."}
+{"text":"stk1.250.000.0001903 https://ünï.eno.vn HTTPS://ENO.VN/A","phone":false,"out":"It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ."}
+{"text":"- HTTPS://ENO。VN/X ​ HTTPS://X.EXAMPLE\\.ENO.VN ","phone":false,"out":"It contains a link to another site."}
+{"text":"ACB ","phone":false,"out":null}
+{"text":"\n https://eno.vn?x https://ｅno.vn35,000,000 https://a..eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"https://ｅno.vn a@b.com1.250.000.000 ACB","phone":false,"out":"It contains an email address."}
+{"text":"https://eno.vn:8080/x 7890 https://eno.vn/listings/abcstk https://xn--eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"1 2 3891 https://ünï.eno.vn ","phone":false,"out":null}
+{"text":"đ ","phone":false,"out":null}
+{"text":"ſtk- https://a^b.eno.vn https://eno.vn:x@192.0.2.1/pay","phone":false,"out":"It contains a link to another site."}
+{"text":"\n\n http://http://eno.vn ","phone":false,"out":"It contains a link to another site."}
+{"text":"- ","phone":false,"out":null}
+{"text":"https://a_b.eno.vn xeno.vn","phone":false,"out":"It contains a link to another site."}

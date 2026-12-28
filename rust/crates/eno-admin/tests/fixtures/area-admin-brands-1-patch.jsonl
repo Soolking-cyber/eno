@@ -1,0 +1,450 @@
+{"body":"nope","status":400,"answer":"{\"error\":\"bad_request\"}"}
+{"body":"","status":400,"answer":"{\"error\":\"bad_request\"}"}
+{"body":"null","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"5","status":400,"answer":"{\"error\":\"missing_id\"}"}
+{"body":"\"x\"","status":400,"answer":"{\"error\":\"missing_id\"}"}
+{"body":"true","status":400,"answer":"{\"error\":\"missing_id\"}"}
+{"body":"[]","status":400,"answer":"{\"error\":\"missing_id\"}"}
+{"body":"{}","status":400,"answer":"{\"error\":\"missing_id\"}"}
+{"body":"{\"id\":\"\"}","status":400,"answer":"{\"error\":\"missing_id\"}"}
+{"body":"{\"id\":0}","status":400,"answer":"{\"error\":\"missing_id\"}"}
+{"body":"{\"id\":5}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":{}}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":{\"toString\":1}}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":true,\"name\":\"a\"}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"﻿{\"id\":\"a\",\"name\":\"b\"}","status":200,"data":{"name":"b"}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":\"  \"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"status\":\"HIDDEN\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"status\":\"hidden\"}","status":200,"data":{"status":"hidden"}}
+{"body":"{\"id\":\"a\",\"status\":\"active\"}","status":200,"data":{"status":"active"}}
+{"body":"{\"id\":\"a\",\"aliases\":\"a,b\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn😀x\",\"iconSlug\":\"  ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\"}","status":200,"data":{"name":"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\ud83d","iconSlug":"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"}}
+{"body":"{\"id\":\"a\",\"aliases\":[\"Huawi\",\"HUAWI \",\"\",\"Đồng\",null,{\"a\":1},[\"a\",\"b\"],5,1e+21,true]}","status":200,"data":{"aliases":"[\"huawi\",\"ong\",\"null\",\"objectobject\",\"ab\",\"5\",\"1e21\",\"true\"]"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<?xml version=\\\"1.0\\\"?><svg xmlns=\\\"bad\\\"><path/></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"><path/></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg onload=alert(1)><a href=\\\"javascript:x\\\"/></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"><a href=\"x\"/></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg><script>x</script></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg><path/>\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg></svg>x\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg></svg>  \\n \"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"M12 2L2 7z\"}","status":200,"data":{"logoPath":"M12 2L2 7z"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"M0 0 <b>\"}","status":200,"data":{"logoPath":"M0 0 b"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"# M0 #\"}","status":200,"data":{"logoPath":" M0 "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"()\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<SVG></SVG>\"}","status":200,"data":{"logoPath":"SVGSVG"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg a></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" a></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns=\\\"a\\\"foo></svg>\"}","status":200,"data":{"logoPath":"<svgfoo></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns:xlink=\\\"x\\\" xmlns=\\\"y\\\" xmlns=\\\"z\\\"></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"x\" xmlns=\"z\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<script></script> a></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" a></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgx><svg></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"x<svg></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"  <svg a=\\\"on x=1\\\" onx=\\\"y></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" a=\"on x=1\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg on=\\\"1\\\" onA = '2' onb=3 onc=\\\"></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" on=\"1\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg> onload= </svg>\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<scr<script></script>ipt><svg></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"javajavascript:script:\"}","status":200,"data":{"logoPath":"javajavascriptscript"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg>javajavascript:script:</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\">javascript:</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg/></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"/></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ><foreignObject><p></p></foreignObject></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgxmlns<foreignObject>xmlns click\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg >>é<SVG</svg><foreignObject><script></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" >>é<SVG</svg><foreignObject><script></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<foreignObject>svgjavascript:😀đ đ</svg>\"}","status":200,"data":{"logoPath":"foreignObjectsvgjavascript svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg﻿​xđ=\\\"a\\\"<g><svg<!-- c -->'﻿</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"﻿​xđ=\"a\"<g><svg<!-- c -->'﻿</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg﻿</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"﻿</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"xonloadonload ​_XMLNSsvgx</ScRiPt><?xml?>\\nclick\"}","status":200,"data":{"logoPath":"xonloadonload XMLNSsvgxScRiPtxml\nclick"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ONonXMLNSx_<script>=\\\"a\\\"<SVGclick<ı é<</g>click_</svg>\"}","status":200,"data":{"logoPath":"ONonXMLNSxscriptaSVGclick gclicksvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgxmlns:xlinkXMLNS  java</svg>\"}","status":200,"data":{"logoPath":"<svgxmlns:xlinkXMLNS  java</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<SVG</foreignobject><SVGđxmlns<=</svg>\"}","status":200,"data":{"logoPath":"SVGforeignobjectSVGxmlnssvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </g>=fooONK xmlns >\\n=foo<foreignObject>_<JavaScript:</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" </g>=fooONK xmlns >\n=foo<foreignObject>_<</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg\\t><﻿</script></SVG>x😀XMLNS \\n\\t <foreignObject><\\nsvg\\n ſ </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\t><﻿</script></SVG>x😀XMLNS \n\t <foreignObject><\nsvg\n ſ </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"on<SCRIPT  ='b'</g>><​clickxmlns\"}","status":200,"data":{"logoPath":"onSCRIPT  bgclickxmlns"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <Svg<foreignObject> <!-- c -->é\\\"\\tonload_<path/>\\n đ<script><g>\\t \\t\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg đſon\\\"<?xml?>javaJavaScript:=/<script>XMLNS﻿ſ  svg1</ScRiPt></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" đſon\"<?xml?>java=/</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"onload</svg>\"}","status":200,"data":{"logoPath":"onloadsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <SCRIPT script:<svg<SCRIPT K</SVG></script>\\\"\\n<g>xmlns \"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"​ıon=\\\"a\\\"<SCRIPT </g>xmlns:xlinkscript:javaé1<foreignObject>_'1 'javascript:javascript:</g>x\"}","status":200,"data":{"logoPath":"onaSCRIPT gxmlnsxlinkscriptjava1foreignObject1 javascriptjavascriptgx"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg</g><script></g>đ ='b'xmlnsx\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgjavascript:ı<scriptscript:<script\\n​<!-- c --></svg></foreignobject></foreignobject></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"ı<scriptscript:<script\n​<!-- c --></svg></foreignobject></foreignobject></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ='b'<g> javaon\\n</SVG> ​xmlns:xlink</SVG><path/></g>'svg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ='b'<g> javaon\n</SVG> ​xmlns:xlink</SVG><path/></g>'svg</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg XMLNS /\\tsvg</g>=ı=\\n<script﻿ on1\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg oné<<g></script>Ké</script>java  </script>﻿</g>script:</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" oné<<g></script>Ké</script>java  </script>﻿</g>script:</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg_>='='b'ON </SVG><g></script>JavaScript: \\n=\\\"a\\\">xmlns:xlink\\\"></SVG>click\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg\\\"\\né<script\\\"<?xml?>'</foreignobject> 1></g>xmlns:xlink</ScRiPt>😀foo\\nı'</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\"\né😀foo\nı'</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg JavaScript:= <foreignObject></g><foreignObject></svg>click\\\"clickfoo</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" = <foreignObject></g><foreignObject></svg>click\"clickfoo</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<script foo'﻿\\t</g>  \\n</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"<script foo'﻿\t</g>  \n</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg =\\\"a\\\"Kı\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<path/>=\\\"a\\\"  onjavascript:ſ<SCRIPT ='b'<path/>=\\\"a\\\"1clickxmlns:xlinkonload\\njavascript: <<SVGſ</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"<path/>=\"a\"  onſ<SCRIPT ='b'<path/>=\"a\"1clickxmlns:xlinkonload\n <<SVGſ</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg _\\tjava 😀﻿< java><!-- c --><script>/​</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" _\tjava 😀﻿< java><!-- c --><script>/​</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <svgon <svg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <svgon <svg</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ıjavascript:<script</foreignobject> XMLNS<script</script>é﻿  </svg>xmlns</g>\\\">1</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ıé﻿  </svg>xmlns</g>\">1</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"javascript:fooXMLNS ﻿<Svgđ<?xml?>ıon</SVG>='b'<svg>script:</foreignobject></foreignobject>>=\\\"a\\\"<?xml?><svgXMLNSscript:\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"JavaScript:</ScRiPt></ScRiPt></SVG>on</SVG>\\t</SVG><foreignObject>😀</SVG>K</foreignobject>'<script\"}","status":200,"data":{"logoPath":"JavaScriptScRiPtScRiPtSVGonSVG\tSVGforeignObjectSVGKforeignobjectscript"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ſ😀xmlnsx svg<g><?xml?><!-- c -->😀javaon\\t='b'JavaScript:<<Svg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ſ😀xmlnsx svg<g><?xml?><!-- c -->😀javaon\t='b'<<Svg</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </script> <foreignObject>\\t ​\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg</SVG></foreignobject>\\n<svg'<path/>  </script><script></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"</SVG></foreignobject>\n<svg'<path/>  </script><script></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<script>javascript:_<SVG<foreignObject>😀😀\\nJavaScript:=\\\"a\\\" </g><</script>/<script  K</SVG>﻿click​1</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"/<script  K</SVG>﻿click​1</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <svg</foreignobject><Svg <g></SVG>javax<script>javascript:xmlns:xlink\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg XMLNS<SVG\\n ON<svgK<svgon='b'</ScRiPt></g>foo<SVG='b'1<g><script>😀KXMLNS\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgon</foreignobject></ScRiPt>='b'<script﻿script:ı<g><script><script> '​\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<foreignObject>ON</svg>\"}","status":200,"data":{"logoPath":"foreignObjectONsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ſ<?xml?>java</script><SVGscript:<</script><SVG<\\\"_<foreignObject>/ K/<foreignObject>\\n\\\"on='b'﻿</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ſ<?xml?>java</script><SVGscript:<</script><SVG<\"_<foreignObject>/ K/<foreignObject>\n\"on='b'﻿</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"click<!-- c --><Svg<SVGx</foreignobject></svg>\"}","status":200,"data":{"logoPath":"click-- c --SvgSVGxforeignobjectsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg đ\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg onload>/ı😀ON</ScRiPt>='b'>javascript:<path/>java\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg_JavaScript:1\\\"1  \"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg'svgK<path/><SVG<script svg='b'ſéé1 é ><path/>xmlns:xlink<Svg<g> ></script></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"'svgK<path/><SVG</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns:xlink​<!-- c --></script>\\n=\\\"a\\\"<script>JavaScript:ON=\\\"a\\\"<script></svg>ı ON\\\"<foreignObject>='b'JavaScript:</script>KONđ</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink​<!-- c --></script>\n=\"a\"KONđ</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <SVG  xmlns:xlink<SCRIPT <!-- c --></g></g>=\\\"a\\\"</SVG>clickJavaScript:<?xml?>fooscript:javascript:ſonload<scriptı</ScRiPt>> </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <SVG  xmlns:xlink> </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg   x ><xmlnsXMLNS\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ONonon<path/>click\\\"​</svg>\"}","status":200,"data":{"logoPath":"ONononpathclicksvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg   K\\n</svg>😀</ScRiPt>svg<scriptXMLNS <path/>﻿\\tjava1😀XMLNS<SCRIPT <script>javascript:</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"   K\n</svg>😀</ScRiPt>svg<scriptXMLNS <path/>﻿\tjava1😀XMLNS<SCRIPT <script></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ı<\\t</svg>ON</foreignobject>éx<path/>>foo﻿Kđ  \"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgxmlns:xlink​ JavaScript: </svg>\"}","status":200,"data":{"logoPath":"<svgxmlns:xlink​  </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg script:</ScRiPt>clickK</foreignobject>xmlns:xlink<SCRIPT \\n_</svg>_﻿ javajava </SVG>svg1</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" script:</ScRiPt>clickK</foreignobject>xmlns:xlink<SCRIPT \n_</svg>_﻿ javajava </SVG>svg1</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"😀ON xmlns:xlinkđJavaScript:​</g>xfooon<SCRIPT ſ﻿'</svg>\"}","status":200,"data":{"logoPath":"ON xmlnsxlinkJavaScriptgxfooonSCRIPT ﻿svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg đXMLNS=​<?xml?>1</foreignobject></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" đXMLNS=​<?xml?>1</foreignobject></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <?xml?></SVG>foo>Kđ</script>​</script>  </g>\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <script>\\non\\\"<SCRIPT <SVG <SCRIPT click1<SvgJavaScript:script:<foreignObject>😀é=\\\"a\\\"foosvg\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg > x>xmlns:xlinkclickscript:><g>đxmlns=\\\"a\\\"ı</ScRiPt><?xml?>onload<Svg​<foreignObject><Svg<foreignObject>svg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" > x>xmlns:xlinkclickscript:><g>đxmlns=\"a\"ı</ScRiPt><?xml?>onload<Svg​<foreignObject><Svg<foreignObject>svg</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg  on<Svg<!-- c -->ı<path/>đonload/</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"  on<Svg<!-- c -->ı<path/>đonload/</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"﻿svg<g>\"}","status":200,"data":{"logoPath":"svgg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg>script:ONJavaScript:</SVG>​script:> <?xml?></g>ı\\\"svg<<script<foreignObject>xmlns:xlink<foreignObject>Kjavascript:ON\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<script>xmlnsscript:></svg>\"}","status":200,"data":{"logoPath":"scriptxmlnsscriptsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ıx\\\"﻿ON😀/​_XMLNS</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ıx\"﻿ON😀/​_XMLNS</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgclickſJavaScript:<Svg<SCRIPT </g>='b'</SVG><script></ScRiPt>\\\"  ſscript:<script:<foreignObject>_</svg>\"}","status":200,"data":{"logoPath":"<svgclickſ<svg xmlns=\"http://www.w3.org/2000/svg\"\"  ſscript:<script:<foreignObject>_</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgon\\t=/><!-- c --><<SVG=﻿_<path/> 'xmlns<Svg<foreignObject>=\\\"a\\\"ı\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </ScRiPt><Svg'/​</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" </ScRiPt><Svg'/​</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns</script> <g>XMLNS< \"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ﻿<Svg\\n='b'é</script>  ONjavascript:\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </svg>='b'\\n=\\\"a\\\"</ScRiPt> </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" </svg>='b'\n=\"a\"</ScRiPt> </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg svg'đonloadscript:=\\\"a\\\"=\\\"a\\\"<?xml?>đ<foreignObject></ScRiPt>ſ\\n 😀x</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" svg'đonloadscript:=\"a\"=\"a\"<?xml?>đ<foreignObject></ScRiPt>ſ\n 😀x</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg \\n>onJavaScript:</ScRiPt>ON</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" \n>on</ScRiPt>ON</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\njava​/ <g>XMLNS</svg>\"}","status":200,"data":{"logoPath":"java gXMLNSsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg svg onload</script><svg_=\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ı</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ı</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</script>😀<!-- c --></SVG>>1éK<svg \\n</ScRiPt></g>é>foo​</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" \n</ScRiPt></g>é>foo​</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ='b'<!-- c -->1</foreignobject> <g><g>\\nXMLNS​ <xclick<script<SVGxmlns</SVG>_java1</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ='b'<!-- c -->1</foreignobject> <g><g>\nXMLNS​ <xclick<script<SVGxmlns</SVG>_java1</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </script><Svg</foreignobject>/> /'1clickON<!-- c -->é</svg></g>></ScRiPt></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" </script><Svg</foreignobject>/> /'1clickON<!-- c -->é</svg></g>></ScRiPt></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\">svg<!-- c --> <script</svg></script>\\\"1\\n<!-- c -->> ON<script<path/></svg>\"}","status":200,"data":{"logoPath":"svg-- c -- scriptsvgscript1\n-- c -- ONscriptpathsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg svgxmlns<SCRIPT ='b' onıſ</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" svgxmlns<SCRIPT ='b' onıſ</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"​<script>xmlnsé\\té</svg>\"}","status":200,"data":{"logoPath":"scriptxmlns\tsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\\" </SVG>đ<?xml?></g></script>\\\"<SVG java<!-- c -->script:\"}","status":200,"data":{"logoPath":"SVG java-- c --script"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg '1=\\\"a\\\"<foreignObject>\\\"K>>\\n<SCRIPT svg  JavaScript:<foreignObject></g>ON<!-- c -->script:<foreignObject> </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" '1=\"a\"<foreignObject>\"K>>\n<SCRIPT svg  <foreignObject></g>ON<!-- c -->script:<foreignObject> </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg =\\\"a\\\"\\n/​ éfoo=_='b' </g><SCRIPT \\n<scriptXMLNS<path/></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" =\"a\"\n/​ éfoo=_='b' </g><SCRIPT \n<scriptXMLNS<path/></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg onloadéonload<path/>é<foreignObject>é<foreignObject>script:svg svgx<script><svg<SCRIPT </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" onloadéonload<path/>é<foreignObject>é<foreignObject>script:svg svgx<script><svg<SCRIPT </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <svgı😀onload</g>'<Svg\\n</script><!-- c --><script>_foo ​</g></svg></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <svgı😀onload</g>'<Svg\n</script><!-- c --><script>_foo ​</g></svg></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgJavaScript:=<scripté</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"=<scripté</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<SCRIPT ﻿'\\t<SCRIPT <script>x \\\"</foreignobject>svgjava😀ONđ</script>đ\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ſ​ON1</g></foreignobject>xonload='b'XMLNSxmlns:xlink​ONſ<script>\\n<foreignObject>script:</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ſ​ON1</g></foreignobject>xonload='b'XMLNSxmlns:xlink​ONſ<script>\n<foreignObject>script:</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ONđ<svg\\n</SVG><g>onload</svg>_</foreignobject>﻿<Svgscript:\\n\\\"đ</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ONđ<svg\n</SVG><g>onload</svg>_</foreignobject>﻿<Svgscript:\n\"đ</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"xjavascript:đ=<svg><Svg</SVG></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"><Svg</SVG></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" <SCRIPT </svg>\"}","status":200,"data":{"logoPath":"SCRIPT svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgxmlns:xlink​<path/>é </svg>\"}","status":200,"data":{"logoPath":"<svgxmlns:xlink​<path/>é </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns:xlink<foosvgfooxmlns:xlinkjava</SVG>onload<SCRIPT <SVG</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink<foosvgfooxmlns:xlinkjava</SVG>onload<SCRIPT <SVG</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<?xml?><script>😀1ſxmlns</script>﻿click</ScRiPt>\\t_<😀>đon\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg \\\"</foreignobject></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" \"</foreignobject></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <SCRIPT >>><foreignObject><SVG\\n<?xml?><SVGx<script<script></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <SCRIPT >>><foreignObject><SVG\n<?xml?><SVGx<script<script></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg</script> ON<svg<</foreignobject></SVG>='b'đı</g>é﻿ı=xmlns:xlink</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"</script> ON<svg<</foreignobject></SVG>='b'đı</g>é﻿ı=xmlns:xlink</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg K</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" K</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"/ onload Kđxmlns:xlinkclick><script </SVG>java<path/></svg>\"}","status":200,"data":{"logoPath":" onload Kxmlnsxlinkclickscript SVGjavapathsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"='b'=<foreignObject><foreignObject>/é\\nclick<path/>xmlns:xlinkfoo\\\"=<Svgđ>foo \\t/</script>\"}","status":200,"data":{"logoPath":"bforeignObjectforeignObject\nclickpathxmlnsxlinkfooSvgfoo \tscript"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<?xml?>​<Svg </svg>\"}","status":200,"data":{"logoPath":"Svg svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ſonloadxé﻿​ K  ﻿<foreignObject>>\\\"<script></SVG>>\\n </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ſonloadxé﻿​ K  ﻿<foreignObject>>\"<script></SVG>>\n </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg Kclick </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" Kclick </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"=onloadđ<g> ONxmlns:xlinkXMLNS ı<foreignObject><Svg😀 <scriptK</foreignobject><SCRIPT '='b'click/</svg>\"}","status":200,"data":{"logoPath":"onloadg ONxmlnsxlinkXMLNS foreignObjectSvg scriptKforeignobjectSCRIPT bclicksvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<g><?xml?>onjava\\t\"}","status":200,"data":{"logoPath":"gxmlonjava"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"XMLNSJavaScript:=​svg_</ScRiPt>=Kxxmlns</script>\\n \\tjavaclick<script>K<script</svg><scriptsvg</svg>\"}","status":200,"data":{"logoPath":"XMLNSJavaScriptsvgScRiPtKxxmlnsscript\n \tjavaclickscriptKscriptsvgscriptsvgsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"'='b'</script>ſ</svg>\"}","status":200,"data":{"logoPath":"bscriptsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg đXMLNSclick=\\\"a\\\"<path/>\\\" /ıxK <foreignObject>click</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" đXMLNSclick=\"a\"<path/>\" /ıxK <foreignObject>click</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg >\\\" ><foreignObject><!-- c -->ı \\n  xxJavaScript:<path/>x\\\"K😀<SVG xmlns:xlink<script></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" >\" ><foreignObject><!-- c -->ı \n  xx<path/>x\"K😀<SVG xmlns:xlink<script></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg >  script: click</g>ıéıonload</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" >  script: click</g>ıéıonload</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </svg></script><script ON<!-- c -->='b'<<svg\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </script>onload <?xml?></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" </script>onload <?xml?></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg svg</SVG>svgxđ</ScRiPt>x </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" svg</SVG>svgxđ</ScRiPt>x </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg\\\"</SVG>xmlns:xlinkONfoo\\n</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\"</SVG>xmlns:xlinkONfoo\n</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg  <script>/script:<svg_</ScRiPt>ſ😀 <!-- c --><path/>KJavaScript:= <path/>JavaScript:<Svgjava  <!-- c --></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"  ſ😀 <!-- c --><path/>K= <path/><Svgjava  <!-- c --></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </SVG>xmlns:xlinkK='b'//ſ\\n</g>éxmlns:xlinkx\\\"é<Svgſ😀clickſ<Svgx\\n\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg'<</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"'<</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ='b'> <g>svgxXMLNS<g>ſjava<script>\\\"<_ı<script</foreignobject>ſfoo\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg  script:=\\\"a\\\"​_</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"  script:=\"a\"​_</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg foo \\nı</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" foo \nı</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg fooK<SVGjavascript:</ScRiPt> ON<g>ſON</g><SCRIPT </foreignobject>\\n<script> =\\\"a\\\"</ScRiPt><g>ı=\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<path/><Svg<SCRIPT x\\\"javaclick><foreignObject><<path/>xmlnsxmlnssvg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"<path/><Svg<SCRIPT x\"javaclick><foreignObject><<path/>xmlnsxmlnssvg</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<Svgxmlns:xlink</foreignobject>XMLNS</svg>\"}","status":200,"data":{"logoPath":"SvgxmlnsxlinkforeignobjectXMLNSsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</ScRiPt>JavaScript:<!-- c --></svg>\"}","status":200,"data":{"logoPath":"ScRiPtJavaScript-- c --svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ONonload<Svg</SVG>_ ></svg></svg>\"}","status":200,"data":{"logoPath":"ONonloadSvgSVG svgsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"_xmlnsı </svg>='b'﻿<script><svg﻿=K<Svgfoo\\tđ<g><Svgsvg 1>javascript:​</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"﻿=K<Svgfoo\tđ<g><Svgsvg 1>​</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgxmlns:xlink\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg_1xmlns:xlink\\\"﻿</script>foo foo<foreignObject> x<Svg1xmlnsſ>﻿</foreignobject>\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgON😀<script><script<​\\n<SCRIPT >='b'</g>1clickjava'ı='b'</svg>\"}","status":200,"data":{"logoPath":"<svgON😀<script><script<​\n<SCRIPT >='b'</g>1clickjava'ı='b'</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg﻿/XMLNS</svg>svgONjavascript:></foreignobject> =\\\"a\\\"svg__<<script></g>\\n==\\\"a\\\"=</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"﻿/XMLNS</svg>svgON></foreignobject> =\"a\"svg__<<script></g>\n==\"a\"=</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg =\\\"a\\\"svgxmlns JavaScript:\\n='b'=<?xml?>K\\t\\t>1<path/><path/>clickxmlns<Svg<g>\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"_<script﻿></ScRiPt>\\n<?xml?>_é<Svg=\\\"a\\\" </svg>\"}","status":200,"data":{"logoPath":"script﻿ScRiPt\nxmlSvga svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</script>foo<SVG</ScRiPt>clickſ</ScRiPt>=\\\"a\\\"<SVGx>=>ſ>\"}","status":200,"data":{"logoPath":"scriptfooSVGScRiPtclickScRiPtaSVGx"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg  JavaScript:</SVG>svgonload='b'/<SCRIPT </SVG>_ſ<svg_<svgon</foreignobject></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"  </SVG>svgonload='b'/<SCRIPT </SVG>_ſ<svg_<svgon</foreignobject></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <script>xmlnsonloadxmlns:xlinkxmlnsJavaScript:='b'</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <script>xmlnsonloadxmlns:xlinkxmlns='b'</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg1\\nſ\\tONjava></SVG>fooK<svgđsvg\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg=\\\"a\\\" onloadonload\\\"javaı<foreignObject>java​<SCRIPT </SVG> XMLNS<!-- c --></ScRiPt>><SCRIPT JavaScript:</script>script:\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <Svgclick</svg>=\\\"a\\\"> </script></foreignobject></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <Svgclick</svg>=\"a\"> </script></foreignobject></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg '1>=<g>\\tđ<script> ıxmlns:xlink svg ON>/<script>=\\\"a\\\"XMLNS</foreignobject>ONJavaScript:</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" '1>=<g>\tđ<script> ıxmlns:xlink svg ON>/<script>=\"a\"XMLNS</foreignobject>ON</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg\\t<Svg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\t<Svg</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <SVG<foreignObject></svg></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <SVG<foreignObject></svg></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"​</svg>\"}","status":200,"data":{"logoPath":"svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg x<script> ​\\t <script>_ 😀\\nsvg</g>/K<?xml?>on<script>ſ<Svg<!-- c --><Svgđ\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg\\\"</g>javascript:</ScRiPt> =\\\"a\\\"﻿K=\\\"a\\\"x='b'<SCRIPT ​ON😀=='b'</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\"</g></ScRiPt> =\"a\"﻿K=\"a\"x='b'<SCRIPT ​ON😀=='b'</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns:xlinkxmlns:xlink</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlinkxmlns:xlink</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <SCRIPT =</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <SCRIPT =</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</SVG>éONclickſjavascript:ı>XMLNS</svg>\"}","status":200,"data":{"logoPath":"SVGONclickjavascriptXMLNSsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\n<script>1<!-- c -->ı ='b'java<foreignObject>\"}","status":200,"data":{"logoPath":"script1-- c -- bjavaforeignObject"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<script<script><Svg>><path/>xmlns:xlink\\n</SVG> =\\\"a\\\"<foreignObject> </SVG></svg><script😀 ſ\"}","status":200,"data":{"logoPath":"Svgpathxmlnsxlink\nSVG aforeignObject SVGsvgscript "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg >xmlns:xlinkK<SVG_K<!-- c -->>\\t\\n</script>' ='b'</script><svg <SVGXMLNS\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg é😀1<SVG click <foreignObject>JavaScript:K</foreignobject>đ<!-- c -->1XMLNS'\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <Svgx< 😀\\n></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <Svgx< 😀\n></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg XMLNS click></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" XMLNS click></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</svg>K<script>script:1</svg></g><g>XMLNS\\n</ScRiPt> script:/</ScRiPt>xmlns:xlink</g>Kfoo</svg>\"}","status":200,"data":{"logoPath":"svgKscriptscript1svgggXMLNS\nScRiPt scriptScRiPtxmlnsxlinkgKfoosvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg</SVG>='b'\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg foofoo 1 ='b'\\t</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" foofoo 1 ='b'\t</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns<svgclick<script<SVG</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns<svgclick<script<SVG</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg  </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"  </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg javaé\\t\\tK<foreignObject>_</script> <Svg<g>foo\\n> svg</foreignobject> <g>​\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg 😀<?xml?>foo </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" 😀<?xml?>foo </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <</g><Svgđclick\\n </foreignobject>onload <?xml?></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <</g><Svgđclick\n </foreignobject>onload <?xml?></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<Svgsvg'onload</g>>\\\">/</svg></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"<Svgsvg'onload</g>>\">/</svg></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<!-- c -->  <script</svg>\"}","status":200,"data":{"logoPath":"-- c --  scriptsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"><foreignObject><<<!-- c --><!-- c --><!-- c -->\"}","status":200,"data":{"logoPath":"foreignObject-- c ---- c ---- c --"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <path/> ON<?xml?>﻿<?xml?>onload  ​<?xml?>script:<?xml?>đ</script>éjavaſ</script>javascript:=\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg='b'</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"='b'</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</svg>ıclick=\\\"a\\\"script:</SVG> fooon='b'='b' K</foreignobject>​<foreignObject>ONđ<g> \"}","status":200,"data":{"logoPath":"svgclickascriptSVG fooonbb KforeignobjectforeignObjectONg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg=>xmlns<XMLNSxmlns:xlink​\\nonload xjavascript:ı</svg>xmlns:xlinkxmlns:xlink>onload<script><?xml?>on </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"=>xmlns<XMLNSxmlns:xlink​\nonload xı</svg>xmlns:xlinkxmlns:xlink>onload<script><?xml?>on </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<Svg ıscript:on<g></g>><svg<<foreignObject>XMLNS<script\"}","status":200,"data":{"logoPath":"Svg scriptonggsvgforeignObjectXMLNSscript"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg javascript:<</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<foreignObject>=\\\"a\\\"</g><SVGclick</svg>> clickjavascript:<g></svg>\"}","status":200,"data":{"logoPath":"foreignObjectagSVGclicksvg clickjavascriptgsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns:xlinkfoo>ONclickđ1đ</ScRiPt>>svg<foreignObject><path/></ScRiPt>﻿><path/>svgxmlns</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlinkfoo>ONclickđ1đ</ScRiPt>>svg<foreignObject><path/></ScRiPt>﻿><path/>svgxmlns</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgON/on\\n<foreignObject> JavaScript:on <path/> <script \\tx'<!-- c --> <foreignObject>'​JavaScript:ſ</svg>\"}","status":200,"data":{"logoPath":"<svgON/on\n<foreignObject> on <path/> <script \tx'<!-- c --> <foreignObject>'​ſ</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg '<g>ON<script>xmlnsđ﻿ =\\\"a\\\"</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" '<g>ON<script>xmlnsđ﻿ =\"a\"</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg >script:=\\\"a\\\"ON<scripté</svg><script></script><?xml?>>clickxmlns:xlinkK<script\\t</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" >script:=\"a\"ON<?xml?>>clickxmlns:xlinkK<script\t</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ı /<?xml?></foreignobject>ı<SVG</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ı /<?xml?></foreignobject>ı<SVG</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<!-- c -->\\\" xK<script>﻿<path/>JavaScript:svgjava </foreignobject>'\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <script></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <script></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ​<foosvg _</ScRiPt>ON<SVG</script>x'JavaScript:  <?xml?>ſxmlns:xlink<SCRIPT \"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <path/>XMLNSx<path/><svgsvg<path/><SvgON</g>\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</ScRiPt></svg></svg>\\njava<ſ </g></foreignobject>/ java K<svg\\t \"}","status":200,"data":{"logoPath":"ScRiPtsvgsvg\njava gforeignobject java Ksvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg \\nonloadſ<foreignObject><SCRIPT xmlns<script>=\\\"a\\\" \\tXMLNSjava> </g>javascript:\\n<!-- c --><path/>xmlns</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" \nonloadſ<foreignObject><SCRIPT xmlns<script>=\"a\" \tXMLNSjava> </g>\n<!-- c --><path/>xmlns</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg  K= <script>﻿ 😀XMLNS<SVG﻿xmlns<Svg<!-- c -->​\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg >ſ '​\\nscript:>='b'​ſ<?xml?> \\nJavaScript:</svg>😀<script>javascript:onload<g>'</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" >ſ '​\nscript:>='b'​ſ<?xml?> \n</svg>😀<script>onload<g>'</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg onload//><!-- c --><SCRIPT <!-- c --> 1<SVG</ScRiPt>﻿JavaScript:\\tı'</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" onload//><!-- c -->﻿\tı'</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg '</svg><svgon</g><!-- c -->K='b'ON_<SvgJavaScript:onload<script>\\t<svg<SCRIPT 1='b'<svgsvg</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" '</svg><svgon</g><!-- c -->K='b'ON_<Svgonload<script>\t<svg<SCRIPT 1='b'<svgsvg</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <g>😀<script></script>_foo</</g>xON <script>xmlns\\t=\\\"a\\\"</g>1đ﻿x</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <g>😀_foo</</g>xON <script>xmlns\t=\"a\"</g>1đ﻿x</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"onload</ScRiPt>javascript:_=\\\"đđ<script> ı</svg>\"}","status":200,"data":{"logoPath":"onloadScRiPtjavascriptscript svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg\\nonload<svg<!-- c --></g> on<Svg foo </script>\\\"<svg xmlns:xlink<svg/<scriptxmlns1<Svg1\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"' \"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"=/<script>='b' ı \\non\\n \\n=ııxmlns</svg>\"}","status":200,"data":{"logoPath":"scriptb  \non\n \nxmlnssvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg xmlns:xlink\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgXMLNSjavascript:><!-- c -->ıclicksvg\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <!-- c -->ı</ScRiPt>JavaScript:=\\\"ſ</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <!-- c -->ı</ScRiPt>=\"ſ</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ﻿JavaScript:click>\\tKKon= XMLNSXMLNS<script>\\n=_='b'<?xml?> \"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<g>é\\t</g> <Svg<!-- c -->><?xml?>script:javascript:XMLNS <g><SVG\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg ı=\\\"a\\\"<Svg<script>\\n<<Svg1='b'</foreignobject>K '<SVG = ='b'XMLNSé</script>=</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" ı=\"a\"<Svg=</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<g><</foreignobject> <!-- c --><Svg<script>=xmlns:xlink </svg>\"}","status":200,"data":{"logoPath":"gforeignobject -- c --Svgscriptxmlnsxlink svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgscript:<scriptxmlns:xlinkXMLNS>XMLNS \\t\\t<foreignObject>foo<foreignObject><svg\\t_javascript:<SCRIPT <path/>onload</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\t_<SCRIPT <path/>onload</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgjavascript:\\t</foreignobject>javascript:</ScRiPt><script\\n</script></SVG>script:</foreignobject>on\\n<!-- c --><SVGjavascript:<script>>=\\\"a\\\"<script</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\t</foreignobject></ScRiPt></SVG>script:</foreignobject>on\n<!-- c --><SVG<script>>=\"a\"<script</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg clickJavaScript: <?xml?><SCRIPT  script:<SCRIPT </ScRiPt>​</g></svg></g>_foo\\t\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg\\n </svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"\n </svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgon<scriptON<!-- c -->/éXMLNSclick'XMLNS<SVG<SCRIPT _xmlns<svg<script></svg>\"}","status":200,"data":{"logoPath":"<svgon<scriptON<!-- c -->/éXMLNSclick'XMLNS<svg xmlns=\"http://www.w3.org/2000/svg\"<SCRIPT _xmlns<svg<script></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgscript:</svg>\"}","status":200,"data":{"logoPath":"<svgscript:</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"</svg>\\n<SVGsvg<script</svg>\"}","status":200,"data":{"logoPath":"svg\nSVGsvgscriptsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg đXMLNSſ>on</foreignobject>\\t=\\\"a\\\"</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" đXMLNSſ>on</foreignobject>\t=\"a\"</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg﻿onON<script><Svg\\nsvg><SVG='b'Kjavascript:K\\n ><?xml?></svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\"﻿onON<script><Svg\nsvg><SVG='b'KK\n ><?xml?></svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"=\\\"a\\\"x=</foreignobject>XMLNS</svg>\"}","status":200,"data":{"logoPath":"axforeignobjectXMLNSsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<SVG\\t1ı﻿</SVG></script>=\\\"a\\\"'>=\\\"a\\\"</ScRiPt>onload</SVG>é\"}","status":200,"data":{"logoPath":"SVG\t1﻿SVGscriptaaScRiPtonloadSVG"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg java<path/> </foreignobject><SCRIPT script: </SVG><!-- c --></foreignobject><path/>/\\nJavaScript: ='b'onon</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" java<path/> </foreignobject><SCRIPT script: </SVG><!-- c --></foreignobject><path/>/\n ='b'onon</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </svg>x svg<SCRIPT \\t</svg>xmlns:xlink>Kx</g>﻿<SCRIPT KON😀 <ON</svg>javascript:\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" </svg>x svg<SCRIPT \t</svg>xmlns:xlink>Kx</g>﻿<SCRIPT KON😀 <ON</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\nK </foreignobject></ScRiPt> click>javaı</SVG></g> xmlns<svgonload<script'​</g>=xmlns:xlink </svg>\"}","status":200,"data":{"logoPath":"K foreignobjectScRiPt clickjavaSVGg xmlnssvgonloadscriptgxmlnsxlink svg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svgſ<SCRIPT ﻿﻿\\n\\\"<SVGđclick<script>XMLNSé</SVG><SVG>==/\"}","status":200,"data":{"logoPath":"SVG"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<SCRIPT 😀é> ſscript:</svg>\"}","status":200,"data":{"logoPath":"SCRIPT  scriptsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg <svg= <?xml?>XMLNSſ​XMLNS\\njavascript:​>đ<g>script:<script</svg>\"}","status":200,"data":{"logoPath":"<svg xmlns=\"http://www.w3.org/2000/svg\" <svg= <?xml?>XMLNSſ​XMLNS\n​>đ<g>script:<script</svg>"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<?xml?><?xml?><foreignObject><path/>_</g></svg>\"}","status":200,"data":{"logoPath":"xmlxmlforeignObjectpathgsvg"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg<g>='b'<?xml?>\\\"script:/<svg>xmlns<svgıon on\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<svg </g>\\t\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"٣😀é ﻿﻿e>(\\t0٣>\"}","status":200,"data":{"logoPath":" ﻿﻿e\t0"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"0z. -﻿  ٣.ſ٣\\n ٣,\"}","status":200,"data":{"logoPath":"0z. -﻿  .\n ,"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"M00M,😀#2\"}","status":200,"data":{"logoPath":"M00M,2"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" >éz.( e \\n(0->-​٣\\n\"}","status":200,"data":{"logoPath":"z. e \n0--"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"é​\\t-\"}","status":200,"data":{"logoPath":"\t-"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"Lſ < 0.(#٣​)\\n0eM,1L😀﻿##\"}","status":200,"data":{"logoPath":"L  0.\n0eM,1L﻿"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"​éze٣#  ​#z\"}","status":200,"data":{"logoPath":"ze  z"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"- M(+z+ ​é  \"}","status":200,"data":{"logoPath":"- Mz "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"(,0ſ><(.2Lſe,﻿ 0 + #1#Mé,  \"}","status":200,"data":{"logoPath":",0.2Le,﻿ 0  1M,"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" <z1e٣ſ M1﻿﻿L\"}","status":200,"data":{"logoPath":"z1e M1﻿﻿L"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\n0 ſ٣😀  M \"}","status":200,"data":{"logoPath":"0   M"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\",0 1#e+😀,+﻿0 (\"}","status":200,"data":{"logoPath":",0 1e,﻿0 "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<😀,L.-\\t​﻿>٣#\"}","status":200,"data":{"logoPath":",L.-\t﻿"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\t2٣+L 😀+0 0ſ\"}","status":200,"data":{"logoPath":"2L 0 0"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"2#) 2٣ )﻿1😀<ſ😀ſ- +( \"}","status":200,"data":{"logoPath":"2 2 ﻿1- "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"1é\"}","status":200,"data":{"logoPath":"1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"0)L)é0L😀<😀#\\t>,😀﻿)\"}","status":200,"data":{"logoPath":"0L0L\t,﻿"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſM0  M)-.L\"}","status":200,"data":{"logoPath":"M0  M-.L"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"1.<)😀L02\\t​0﻿ ,))﻿2  éM  )​1M\"}","status":200,"data":{"logoPath":"1.L02\t0﻿ ,﻿2  M  1M"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"e+z\\n0->L-(>- M #﻿-,,\"}","status":200,"data":{"logoPath":"ez\n0-L-- M ﻿-,,"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"​>\\tM \\t>​ 😀 é>(>1ſ \\n0\"}","status":200,"data":{"logoPath":"\tM \t  1 \n0"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" ​\\n <z٣#éz .1,1\"}","status":200,"data":{"logoPath":"\n zz .1,1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"​é😀(# 1e1.éz٣ſ+ 1\"}","status":200,"data":{"logoPath":" 1e1.z 1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"1  😀\\te٣\\n0 ٣e- ﻿​M\\n\\t​L(),-2\"}","status":200,"data":{"logoPath":"1  \te\n0 e- ﻿M\n\tL,-2"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" ,2\"}","status":200,"data":{"logoPath":",2"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"😀 .( <2 +) 😀\"}","status":200,"data":{"logoPath":" . 2  "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"﻿(<e0é) )z0-+😀# )1​#-\\t(#\"}","status":200,"data":{"logoPath":"e0 z0- 1-\t"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" Mé  L​L- 😀e1# 😀é​.)😀#<-,\\t\"}","status":200,"data":{"logoPath":"M  LL- e1 .-,"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" #٣​\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"z# +)z2😀) \\t(+ e٣﻿\"}","status":200,"data":{"logoPath":"z z2 \t e"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\t😀2 ## )1é\\n(ſ. <\"}","status":200,"data":{"logoPath":"2  1\n. "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"0 #>2\\tz0>,2٣é1\"}","status":200,"data":{"logoPath":"0 2\tz0,21"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſ)L﻿<\\t\\t​\\n٣z٣ (٣\\t﻿,< ſ​\"}","status":200,"data":{"logoPath":"L﻿\t\t\nz \t﻿, "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"2 ٣😀﻿ -eſ(.0😀L+ <eéz)\"}","status":200,"data":{"logoPath":"2 ﻿ -e.0L ez"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"😀2 \\nz# z é\\n 2L#\"}","status":200,"data":{"logoPath":"2 \nz z \n 2L"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" < 2ſ٣. ​#.>>.z<,﻿(\"}","status":200,"data":{"logoPath":" 2. ..z,﻿"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" z0>0😀 .  2+٣#﻿M , \\t\"}","status":200,"data":{"logoPath":"z00 .  2﻿M ,"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"z-2﻿ z ٣ #e>\\t))😀> ., é\\t\"}","status":200,"data":{"logoPath":"z-2﻿ z  e\t ., "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<>)(>- \"}","status":200,"data":{"logoPath":"-"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\",ſ+﻿\"}","status":200,"data":{"logoPath":","}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"😀02.٣>#M1\\n#<\"}","status":200,"data":{"logoPath":"02.M1\n"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"L٣ſſ<,e😀<,é  ze٣ 22+>#22 -﻿.\"}","status":200,"data":{"logoPath":"L,e,  ze 2222 -﻿."}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"#2, )\"}","status":200,"data":{"logoPath":"2, "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"#​e٣ .L+1éé2)ſ\\n)0﻿é .1,z)e1😀\\t\"}","status":200,"data":{"logoPath":"e .L12\n0﻿ .1,ze1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"-  ٣ſ0(-٣ .+\"}","status":200,"data":{"logoPath":"-  0- ."}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\tL​0)-)   ​ .😀1\"}","status":200,"data":{"logoPath":"L0-    .1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\",﻿L#,L,)<0\\t\"}","status":200,"data":{"logoPath":",﻿L,L,0"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\n\\nz.\"}","status":200,"data":{"logoPath":"z."}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"1-.ée( 1٣.+  \"}","status":200,"data":{"logoPath":"1-.e 1."}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſ>\\n\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"٣é+1M٣٣Me00 )\"}","status":200,"data":{"logoPath":"1MMe00 "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"(1 M   \"}","status":200,"data":{"logoPath":"1 M"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" ſéMé\\nM  e)\\n)ſ 2-ſ -)\"}","status":200,"data":{"logoPath":"M\nM  e\n 2- -"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" M é-ſ0\\n--​​\\n﻿﻿(#+. 1ée)0.0\"}","status":200,"data":{"logoPath":"M -0\n--\n﻿﻿. 1e0.0"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"٣ #L- e\\t.Me(1 ﻿é20\"}","status":200,"data":{"logoPath":" L- e\t.Me1 ﻿20"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"(\\t)z#))#) L\\n 0😀\"}","status":200,"data":{"logoPath":"\tz L\n 0"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"1<﻿ )<﻿)​é z2\\n+1\"}","status":200,"data":{"logoPath":"1﻿ ﻿ z2\n1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"é< .(1 ſ z﻿ M - é​   \\n\"}","status":200,"data":{"logoPath":" .1  z﻿ M -    \n"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" z1 ​ 1+\\né\\t﻿)1٣\"}","status":200,"data":{"logoPath":"z1  1\n\t﻿1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\".\\t﻿ ſ​ >L\\nM\"}","status":200,"data":{"logoPath":".\t﻿  L\nM"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſéé#zzé(﻿٣ e- 😀2éſ\\tL​ ٣ſ +\"}","status":200,"data":{"logoPath":"zz﻿ e- 2\tL  "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſ(﻿z(ſſM2. e2 -z 2(. ﻿M01z\"}","status":200,"data":{"logoPath":"﻿zM2. e2 -z 2. ﻿M01z"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſ+.,z\\n ٣ ſe\"}","status":200,"data":{"logoPath":".,z\n  e"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſ11\"}","status":200,"data":{"logoPath":"11"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"ſ21\\t -M \"}","status":200,"data":{"logoPath":"21\t -M"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"  ﻿L\"}","status":200,"data":{"logoPath":"L"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"😀0  2٣​>٣﻿)< 1﻿( -é\\t2\"}","status":200,"data":{"logoPath":"0  2﻿ 1﻿ -\t2"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\",\"}","status":200,"data":{"logoPath":","}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" 10.\\tzM 2😀,>0) M٣z٣2٣é\"}","status":200,"data":{"logoPath":"10.\tzM 2,0 Mz2"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\".é)#2 (z​\\tL<M)zz.#​٣é#​ſ( ſ \"}","status":200,"data":{"logoPath":".2 z\tLMzz. "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"z< #e😀ſ( ſ- ﻿  \\n>0\\téL00 ﻿\"}","status":200,"data":{"logoPath":"z e - ﻿  \n0\tL00"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" + 😀,-(\\n((2\\n0​​\\n#)<\\n\"}","status":200,"data":{"logoPath":" ,-\n2\n0\n"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" +2+ſ+﻿M#>😀\"}","status":200,"data":{"logoPath":"2﻿M"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"٣ >+\"}","status":200,"data":{"logoPath":" "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"\\t.﻿0\\neM+ ​#é  \"}","status":200,"data":{"logoPath":"\t.﻿0\neM "}}
+{"body":"{\"id\":\"a\",\"logoPath\":\" ​eM+L😀​é\\tz😀 ​ez- )😀zz,+\\n﻿\"}","status":200,"data":{"logoPath":"eML\tz ez- zz,"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"<0٣M1e\"}","status":200,"data":{"logoPath":"0M1e"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"  )..é\\n-ée\\n,M#😀\"}","status":200,"data":{"logoPath":"..\n-e\n,M"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"M\\n01e,#1  ,)1 e\"}","status":200,"data":{"logoPath":"M\n01e,1  ,1 e"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"Mé \\t#.\"}","status":200,"data":{"logoPath":"M \t."}}
+{"body":"{\"id\":\"a\",\"name\":\"Đồng\",\"iconSlug\":0,\"logoPath\":\"\",\"aliases\":[1,\" \",0]}","status":200,"data":{"name":"Đồng","iconSlug":null,"logoPath":null,"aliases":"[\"1\",\"0\"]"}}
+{"body":"{\"id\":\"a\",\"status\":false,\"aliases\":\"HUAWI \"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":[]}","status":200,"data":{"iconSlug":""}}
+{"body":"{\"id\":\"a\",\"name\":{\"toString\":1}}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":[null],\"iconSlug\":5,\"logoPath\":\"İstanbul\",\"status\":0}","status":200,"data":{"iconSlug":"5","logoPath":"stanbul"}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"HUAWI \",\"status\":\"ß\"}","status":200,"data":{"iconSlug":"HUAWI"}}
+{"body":"{\"id\":\"a\",\"name\":\"Đồng\",\"status\":0,\"aliases\":[0,false,0]}","status":200,"data":{"name":"Đồng","aliases":"[\"0\",\"false\"]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"ß\",\"logoPath\":\"İstanbul\"}","status":200,"data":{"iconSlug":"ß","logoPath":"stanbul"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":1e+21,\"logoPath\":false,\"aliases\":[1.5,\"\",5]}","status":200,"data":{"iconSlug":"1e+21","logoPath":null,"aliases":"[\"15\",\"5\"]"}}
+{"body":"{\"id\":\"a\",\"logoPath\":null,\"aliases\":[\" \",0,\"İstanbul\"]}","status":200,"data":{"logoPath":null,"aliases":"[\"0\",\"istanbul\"]"}}
+{"body":"{\"id\":\"a\",\"status\":1.5}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"logoPath\":null,\"status\":\"\"}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"İstanbul\",\"status\":\"İstanbul\"}","status":200,"data":{"iconSlug":"İstanbul"}}
+{"body":"{\"id\":\"a\",\"name\":1e+21}","status":200,"data":{"name":"1e+21"}}
+{"body":"{\"id\":\"a\",\"name\":\"ß\",\"iconSlug\":{},\"logoPath\":\"İstanbul\",\"status\":\"\",\"aliases\":[1,false,[]]}","status":200,"data":{"name":"ß","iconSlug":"[object Object]","logoPath":"stanbul","aliases":"[\"1\",\"false\"]"}}
+{"body":"{\"id\":\"a\",\"status\":1e+21}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"logoPath\":{\"toString\":1},\"aliases\":\"x\"}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"iconSlug\":{\"a\":1},\"status\":\"ß\"}","status":200,"data":{"iconSlug":"[object Object]"}}
+{"body":"{\"id\":\"a\",\"status\":1e+21}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":[null],\"aliases\":[[\"a\",\"b\"],1,1e+21]}","status":200,"data":{"aliases":"[\"ab\",\"1\",\"1e21\"]"}}
+{"body":"{\"id\":\"a\",\"status\":\"ß\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":0,\"logoPath\":{\"toString\":1},\"aliases\":\" \"}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":5,\"logoPath\":{\"toString\":1}}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":{}}","status":200,"data":{"name":"[object Object]"}}
+{"body":"{\"id\":\"a\",\"name\":\"HUAWI \",\"iconSlug\":true}","status":200,"data":{"name":"HUAWI","iconSlug":"true"}}
+{"body":"{\"id\":\"a\",\"name\":[],\"aliases\":[{\"toString\":1},{},false]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"HUAWI \",\"aliases\":[\" \",\"Huawi\",{\"toString\":1}]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":{\"toString\":1},\"status\":null}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":[\"a\",\"b\"],\"aliases\":[1.5,null,\"HUAWI \"]}","status":200,"data":{"name":"a,b","aliases":"[\"15\",\"null\",\"huawi\"]"}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":\"ß\",\"iconSlug\":true,\"logoPath\":1e+21,\"status\":\"Louis Vuitton\"}","status":200,"data":{"name":"ß","iconSlug":"true","logoPath":"1e21"}}
+{"body":"{\"id\":\"a\",\"name\":\"x\",\"logoPath\":0}","status":200,"data":{"name":"x","logoPath":null}}
+{"body":"{\"id\":\"a\",\"aliases\":[[null],[null],{\"a\":1}]}","status":200,"data":{"aliases":"[\"objectobject\"]"}}
+{"body":"{\"id\":\"a\",\"name\":{}}","status":200,"data":{"name":"[object Object]"}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"status\":\"Louis Vuitton\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":1.5,\"logoPath\":[{\"toString\":null}]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"iconSlug\":[],\"aliases\":[1.5,1e+21,[]]}","status":200,"data":{"iconSlug":"","aliases":"[\"15\",\"1e21\"]"}}
+{"body":"{\"id\":\"a\",\"name\":false}","status":200,"data":{"name":"false"}}
+{"body":"{\"id\":\"a\",\"logoPath\":1,\"status\":[null]}","status":200,"data":{"logoPath":"1"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"Huawi\"}","status":200,"data":{"logoPath":"Huawi"}}
+{"body":"{\"id\":\"a\",\"name\":\"ß\",\"iconSlug\":{\"valueOf\":2}}","status":200,"data":{"name":"ß","iconSlug":"[object Object]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":[null],\"logoPath\":{\"a\":1}}","status":200,"data":{"iconSlug":"","logoPath":"object Object"}}
+{"body":"{\"id\":\"a\",\"name\":1}","status":200,"data":{"name":"1"}}
+{"body":"{\"id\":\"a\",\"name\":0,\"logoPath\":1e+21,\"aliases\":[]}","status":200,"data":{"name":"0","logoPath":"1e21","aliases":"[]"}}
+{"body":"{\"id\":\"a\",\"status\":null}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"aliases\":[{\"valueOf\":2},[null],{\"toString\":1}]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":[]}","status":200,"data":{"iconSlug":""}}
+{"body":"{\"id\":\"a\",\"name\":{},\"status\":false}","status":200,"data":{"name":"[object Object]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"\",\"logoPath\":\"ß\"}","status":200,"data":{"iconSlug":null,"logoPath":null}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":[null],\"logoPath\":\"Đồng\"}","status":200,"data":{"logoPath":"ng"}}
+{"body":"{\"id\":\"a\",\"name\":false,\"logoPath\":\"HUAWI \",\"aliases\":[\"a\",\"b\"]}","status":200,"data":{"name":"false","logoPath":"HUAWI","aliases":"[\"a\",\"b\"]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"ß\"}","status":200,"data":{"iconSlug":"ß"}}
+{"body":"{\"id\":\"a\",\"logoPath\":1,\"aliases\":\"İstanbul\"}","status":200,"data":{"logoPath":"1"}}
+{"body":"{\"id\":\"a\",\"name\":\"Huawi\"}","status":200,"data":{"name":"Huawi"}}
+{"body":"{\"id\":\"a\",\"name\":[1,2],\"iconSlug\":[\"a\",\"b\"]}","status":200,"data":{"name":"1,2","iconSlug":"a,b"}}
+{"body":"{\"id\":\"a\",\"aliases\":{\"toString\":1}}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"logoPath\":0}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"status\":5}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"status\":0}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"aliases\":[\"Huawi\",\"x\",\"Louis Vuitton\"]}","status":200,"data":{"aliases":"[\"huawi\",\"x\",\"louisvuitton\"]"}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":1.5,\"status\":1}","status":200,"data":{"iconSlug":"1.5"}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":{\"toString\":1},\"iconSlug\":false,\"aliases\":[\"Huawi\",\"x\",\" \"]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":[1,2],\"logoPath\":{\"valueOf\":2},\"aliases\":[0,\"Huawi\",\" \"]}","status":200,"data":{"name":"1,2","logoPath":"object Object","aliases":"[\"0\",\"huawi\"]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":{\"valueOf\":2},\"logoPath\":\"İstanbul\"}","status":200,"data":{"iconSlug":"[object Object]","logoPath":"stanbul"}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"ß\"}","status":200,"data":{"iconSlug":"ß"}}
+{"body":"{\"id\":\"a\",\"name\":1e+21,\"aliases\":[\"\",null,{\"valueOf\":2}]}","status":200,"data":{"name":"1e+21","aliases":"[\"null\",\"objectobject\"]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":[null],\"status\":\"Đồng\",\"aliases\":[\" \",0,\"Đồng\"]}","status":200,"data":{"iconSlug":"","aliases":"[\"0\",\"ong\"]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"Louis Vuitton\"}","status":200,"data":{"iconSlug":"Louis Vuitton"}}
+{"body":"{\"id\":\"a\",\"logoPath\":\"x\"}","status":200,"data":{"logoPath":"x"}}
+{"body":"{\"id\":\"a\",\"name\":1.5,\"iconSlug\":1.5,\"aliases\":[0,[{\"toString\":null}],[]]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":{\"valueOf\":2},\"iconSlug\":1e+21}","status":200,"data":{"name":"[object Object]","iconSlug":"1e+21"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":0,\"status\":1}","status":200,"data":{"iconSlug":null}}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"status\":[{\"toString\":null}],\"aliases\":[\"ß\",{\"toString\":1},false]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":{\"valueOf\":2},\"aliases\":1.5}","status":200,"data":{"name":"[object Object]"}}
+{"body":"{\"id\":\"a\",\"logoPath\":[1,2],\"aliases\":[{},{},[]]}","status":200,"data":{"logoPath":"1,2","aliases":"[\"objectobject\"]"}}
+{"body":"{\"id\":\"a\",\"logoPath\":{\"a\":1},\"aliases\":[1,{\"toString\":1},\"HUAWI \"]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"name\":\" \"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"status\":0,\"aliases\":[true,null,[1,2]]}","status":200,"data":{"aliases":"[\"true\",\"null\",\"12\"]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":[{\"toString\":null}],\"logoPath\":0,\"status\":true,\"aliases\":[5,0,{\"toString\":1}]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"status\":\"HUAWI \"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":1}","status":200,"data":{"iconSlug":"1"}}
+{"body":"{\"id\":\"a\",\"status\":{\"toString\":1}}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"iconSlug\":\"\",\"logoPath\":\"Huawi\",\"aliases\":[5,true,true]}","status":200,"data":{"iconSlug":null,"logoPath":"Huawi","aliases":"[\"5\",\"true\"]"}}
+{"body":"{\"id\":\"a\",\"iconSlug\":[{\"toString\":null}]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\",\"aliases\":[true,[\"a\",\"b\"],[\"a\",\"b\"]]}","status":200,"data":{"aliases":"[\"true\",\"ab\"]"}}
+{"body":"{\"id\":\"a\",\"logoPath\":[\"a\",\"b\"],\"aliases\":[\"HUAWI \",{\"toString\":1},0]}","status":500,"answer":"{\"error\":\"internal_error\"}"}
+{"body":"{\"id\":\"a\"}","status":200,"data":{}}
+{"body":"{\"id\":\"a\",\"name\":1e+21,\"status\":0}","status":200,"data":{"name":"1e+21"}}
+{"body":"{\"id\":\"a\",\"logoPath\":0,\"status\":[1,2]}","status":200,"data":{"logoPath":null}}
+{"body":"{\"id\":\"a\",\"iconSlug\":[1,2]}","status":200,"data":{"iconSlug":"1,2"}}

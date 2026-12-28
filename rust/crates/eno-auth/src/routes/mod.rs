@@ -19,3 +19,6 @@ pub mod handoff_url;
 pub mod native_config;
 pub mod providers;
 pub mod signed_out;
+
+#[cfg(test)]
+pub(crate) mod return_tests;

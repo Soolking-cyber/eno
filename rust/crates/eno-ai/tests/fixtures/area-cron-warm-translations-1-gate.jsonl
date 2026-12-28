@@ -85,3 +85,5 @@
 {"secret":null,"header":"Basic word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
 {"secret":null,"header":"Bearer woré","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
 {"secret":null,"header":"Bearer woré","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dryRun=false","status":400,"body":"{\"error\":\"bad_request\"}"}

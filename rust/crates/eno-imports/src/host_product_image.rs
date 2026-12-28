@@ -14,30 +14,14 @@ use eno_base::image_mark_url::{MarkInk, overlay_image_path};
 use eno_db::cuid;
 use eno_fetch::storage::{Storage, Upload};
 use eno_trust::visa_image_normalization::Probe;
+pub use eno_trust::watermark_mark::Region;
+use eno_trust::watermark_mark::{card_region, ink_for_grey, placement};
 use js_compat::number::{integer_to_radix, round};
-use serde::Deserialize;
-use serde_json::Value;
-
-// ⚠️ These three are still `todo!()` in their own file (shared:lib/core#6), so the tests put the recorded answers in their
-// place. When they are written, `neighbours` and the two `cfg` lines go, and the same test runs on the real ones.
-#[cfg(not(test))]
-use eno_trust::watermark_mark::{card_mark_region, ink_for_grey_pixels, watermark_placement};
-#[cfg(test)]
-use tests::neighbours::{card_mark_region, ink_for_grey_pixels, watermark_placement};
 
 /// `limitInputPixels`: a photo with more is refused after its header.
 const MAX_PIXELS: u64 = 50_000_000;
 /// A year: a stored photo never changes under its name.
 const CACHE_SECONDS: u32 = 31_536_000;
-
-/// A part of a picture, in its own whole pixels.
-#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
-pub struct Region {
-    pub left: f64,
-    pub top: f64,
-    pub width: f64,
-    pub height: f64,
-}
 
 /// The photo process. Each step gives what sharp gives for the call named beside it; an error is the text of the library.
 pub trait Pixels: Sync {
@@ -97,9 +81,8 @@ impl<P: Pixels> ImageHost<P> {
         // Everything below goes by the size asked for, also where the picture came out a pixel smaller.
         let (w, h) = (f64::from(width), f64::from(height));
         // A card shows the centred square of the photo, the gallery all of it, so the mark lands on different pixels.
-        let cover = self.ink(&png, region(card_mark_region(w, h))).await;
-        let contain = watermark_placement(w, h).get("region").cloned();
-        let contain = self.ink(&png, contain.and_then(region)).await;
+        let cover = self.ink(&png, card_region(w, h)).await;
+        let contain = self.ink(&png, placement(w, h).region).await;
         let hash = self.pixels.grey_9_by_8(&png).await.ok();
         let hash = hash.and_then(|grey| d_hash_of_grey(&grey));
         let webp = self.pixels.webp(&png, self.quality).await.ok()?;
@@ -118,23 +101,16 @@ impl<P: Pixels> ImageHost<P> {
     }
 
     /// Dark when it cannot be measured: most of these photos are shot on white, where a light mark is not seen.
-    async fn ink(&self, png: &[u8], region: Option<Region>) -> MarkInk {
-        let Some(region) = region else {
-            return MarkInk::Dark;
-        };
+    async fn ink(&self, png: &[u8], region: Region) -> MarkInk {
         let Ok(grey) = self.pixels.grey(png, region).await else {
             return MarkInk::Dark;
         };
-        if ink_for_grey_pixels(Some(&Value::from(grey))) == "dark" {
+        if ink_for_grey(&grey) == "dark" {
             MarkInk::Dark
         } else {
             MarkInk::Light
         }
     }
-}
-
-fn region(value: Value) -> Option<Region> {
-    serde_json::from_value(value).ok()
 }
 
 /// Width and height of the stored photo. A header names them before the turn that its orientation asks for.
@@ -164,6 +140,9 @@ mod tests {
     use std::net::TcpListener;
     use std::sync::LazyLock;
     use std::thread::JoinHandle;
+
+    use serde::Deserialize;
+    use serde_json::Value;
 
     use super::*;
 
@@ -211,30 +190,8 @@ mod tests {
         .unwrap()
     });
 
-    /// The answers of the four functions that other units write.
-    pub(super) mod neighbours {
-        use super::*;
-
-        fn of_size(w: f64, h: f64) -> &'static Steps {
-            let mut steps = ROWS.iter().filter_map(|row| row.steps.as_ref());
-            steps
-                .find(|steps| (f64::from(steps.size.0), f64::from(steps.size.1)) == (w, h))
-                .unwrap()
-        }
-
-        pub fn card_mark_region(w: f64, h: f64) -> Value {
-            of_size(w, h).cover.clone()
-        }
-
-        pub fn watermark_placement(w: f64, h: f64) -> Value {
-            of_size(w, h).contain.clone()
-        }
-
-        /// [`Replay`] gives the ink as the only pixel.
-        pub fn ink_for_grey_pixels(grey: Option<&Value>) -> String {
-            let dark = grey == Some(&serde_json::json!([255]));
-            if dark { "dark" } else { "light" }.to_owned()
-        }
+    fn region(value: Value) -> Option<Region> {
+        serde_json::from_value(value).ok()
     }
 
     /// Answers each step as sharp did for one row, and only to the recorded question.

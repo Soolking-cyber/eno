@@ -275,7 +275,8 @@ fn targets() -> impl Iterator<Item = &'static str> {
 
 /// `readDryRun(url, false)`: this job has no dry run, so a request for one is refused and nothing runs.
 fn asks_for_dry_run(query: &str) -> bool {
-    js_compat::url::parse_query(query)
+    // The `?` is the one the parser drops: a second one belongs to the first name, as in `new URL(url).searchParams`.
+    js_compat::url::parse_query(&format!("?{query}"))
         .iter()
         .any(|(name, value)| {
             let name = name.to_ascii_lowercase();

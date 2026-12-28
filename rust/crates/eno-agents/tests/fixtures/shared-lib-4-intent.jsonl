@@ -1,0 +1,369 @@
+{"q":"phòng trọ quận 7 giá rẻ","parsed":["  quận 7 giá rẻ",{"text":"quận 7 giá rẻ","facets":[]}],"out":[{"category":"rentals","sort":"price-low"},"quận 7",["rentals","cheapest first"]]}
+{"q":"phòng trọ quận 7, giá dưới 6.000.000 đồng/tháng","parsed":["  quận 7, giá dưới 6.000.000 đồng",{"text":"quận 7, giá","facets":[{"kind":"priceMax","value":6000000,"source":"dưới 6.000.000 đồng","explicit":true}],"priceMax":6000000}],"out":[{"category":"rentals","price_max":6000000},"quận 7",["rentals","up to 6,000,000 đ"]]}
+{"q":"room district 7 under 6 million","parsed":["room district 7 under 6 million",{"text":"room district 7","facets":[{"kind":"priceMax","value":6000000,"source":"under 6 million","explicit":true}],"priceMax":6000000}],"out":[{"price_max":6000000},"room district 7",["up to 6,000,000 đ"]]}
+{"q":"looking for a cheap room for rent in district 7","parsed":["a cheap     in district 7",{"text":"a cheap in district 7","facets":[]}],"out":[{"type":"rent","category":"rentals","sort":"price-low"},"a in district 7",["for rent","rentals","cheapest first"]]}
+{"q":"apartment for rent with car parking district 2","parsed":["apartment   with car parking district 2",{"text":"apartment with car parking district 2","facets":[]}],"out":[{"type":"rent"},"apartment with car parking district 2",["for rent"]]}
+{"q":"thuê xe 7 chỗ có tài xế","parsed":["thuê xe 7 chỗ có tài xế",{"text":"thuê xe 7 chỗ có tài xế","facets":[]}],"out":[{},"thuê xe 7 chỗ có tài xế",[]]}
+{"q":"sim thuê bao trả sau","parsed":["sim thuê bao trả sau",{"text":"sim thuê bao trả sau","facets":[]}],"out":[{},"sim thuê bao trả sau",[]]}
+{"q":"khai thue","parsed":["khai thue",{"text":"khai thue","facets":[]}],"out":[{},"khai thue",[]]}
+{"q":"laptop max 20tr","parsed":["laptop max 20tr",{"text":"laptop max","facets":[{"kind":"priceMax","value":20000000,"source":"20tr","explicit":false}],"priceMax":20000000}],"out":[{},"laptop max 20tr",[]]}
+{"q":"iphone 8 - 10 triệu","parsed":["iphone 8 - 10 triệu",{"text":"iphone 8 -","facets":[{"kind":"priceMax","value":10000000,"source":"10 triệu","explicit":false}],"priceMax":10000000}],"out":[{},"iphone 8 - 10 triệu",[]]}
+{"q":"phòng trọ 3.000.000 - 5.000.000 đ","parsed":null,"out":[{"category":"rentals","price_min":3000000,"price_max":5000000},"",["rentals","3,000,000 đ to 5,000,000 đ"]]}
+{"q":"căn hộ từ 1.5 đến 2.250 tỷ","parsed":null,"out":[{"price_min":1500000000,"price_max":2250000000},"căn hộ",["1,500,000,000 đ to 2,250,000,000 đ"]]}
+{"q":"thuê nhà dưới 5 triệu đồng tháp","parsed":["  nhà dưới 5 triệu đồng⁠tháp",{"text":"nhà đồng⁠tháp","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5 triệu","explicit":true}],"priceMax":5000000}],"out":[{"type":"rent","price_max":5000000},"nhà đồng tháp",["for rent","up to 5,000,000 đ"]]}
+{"q":"căn hộ dưới 3 tỷ đồng phú nhuận","parsed":["căn hộ dưới 3 tỷ đồng phú nhuận",{"text":"căn hộ phú nhuận","facets":[{"kind":"priceMax","value":3000000000,"source":"dưới 3 tỷ đồng","explicit":true}],"priceMax":3000000000}],"out":[{"price_max":3000000000},"căn hộ phú nhuận",["up to 3,000,000,000 đ"]]}
+{"q":"2 cho thuê phòng","parsed":["2    ",{"text":"2","facets":[]}],"out":[{"type":"rent","category":"rentals"},"2",["for rent","rentals"]]}
+{"q":"thuê xe máy điện quận 1","parsed":["    quận 1",{"text":"quận 1","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"quận 1",["for rent","electric scooter rentals"]]}
+{"q":"bicycle rental hanoi","parsed":["    hanoi",{"text":"hanoi","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"hanoi",["for rent","bicycle rentals"]]}
+{"q":"for rent for rent rent","parsed":["     ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"Tôi cần tìm nhà","parsed":["nhà",{"text":"nhà","facets":[]}],"out":[{},"nhà",[]]}
+{"q":"xe từ 2,01 triệu đến 2,02 triệu","parsed":null,"out":[{"price_min":2009999.9999999998,"price_max":2020000},"xe",["2,010,000 đ to 2,020,000 đ"]]}
+{"q":"from 5 to 3 million","parsed":["from 5 to 3 million",{"text":"from 5 to","facets":[{"kind":"priceMax","value":3000000,"source":"3 million","explicit":false}],"priceMax":3000000}],"out":[{},"from 5 to 3 million",[]]}
+{"q":"tu 10k den 20k","parsed":["tu 10k den 20k",{"text":"tu 10k den 20k","facets":[]}],"out":[{},"tu 10k den 20k",[]]}
+{"q":"từ 100k đến 200k","parsed":null,"out":[{"price_min":100000,"price_max":200000},"",["100,000 đ to 200,000 đ"]]}
+{"q":"honda 2020 dưới 20tr","parsed":["honda 2020 dưới 20tr",{"text":"honda","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false},{"kind":"priceMax","value":20000000,"source":"dưới 20tr","explicit":true}],"year":2020,"priceMax":20000000}],"out":[{"price_max":20000000},"honda 2020",["up to 20,000,000 đ"]]}
+{"q":"price under 5 million","parsed":["price under 5 million",{"text":"price","facets":[{"kind":"priceMax","value":5000000,"source":"under 5 million","explicit":true}],"priceMax":5000000}],"out":[{"price_max":5000000},"",["up to 5,000,000 đ"]]}
+{"q":"giá dưới   5   triệu 2019","parsed":["giá dưới 5 triệu 2019",{"text":"giá","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5 triệu","explicit":true},{"kind":"year","value":2019,"source":"2019","explicit":false}],"priceMax":5000000,"year":2019}],"out":[{"price_max":5000000},"2019",["up to 5,000,000 đ"]]}
+{"q":"văn phòng cho thuê","parsed":["văn phòng  ",{"text":"văn phòng","facets":[]}],"out":[{"type":"rent"},"văn phòng",["for rent"]]}
+{"q":"cho thuê văn phòng phòng","parsed":["  văn phòng phòng",{"text":"văn phòng phòng","facets":[]}],"out":[{"type":"rent"},"văn phòng phòng",["for rent"]]}
+{"q":"rooms nha trang for rent","parsed":["rooms nha trang  ",{"text":"rooms nha trang","facets":[]}],"out":[{"type":"rent"},"rooms nha trang",["for rent"]]}
+{"q":"phòng ngủ cho thuê","parsed":["phòng ngủ  ",{"text":"phòng ngủ","facets":[]}],"out":[{"type":"rent"},"phòng ngủ",["for rent"]]}
+{"q":"","parsed":["",{"text":"","facets":[]}],"out":[{},"",[]]}
+{"q":" ","parsed":["",{"text":"","facets":[]}],"out":[{},"",[]]}
+{"q":"⁠a","parsed":["⁠a",{"text":"⁠a","facets":[]}],"out":[{},"a",[]]}
+{"q":"a ,,; ; b","parsed":["a ,,; ; b",{"text":"a ,,; ; b","facets":[]}],"out":[{},"a, b",[]]}
+{"q":"- x -","parsed":["- x -",{"text":"- x -","facets":[]}],"out":[{},"x",[]]}
+{"q":"a , b","parsed":["a , b",{"text":"a , b","facets":[]}],"out":[{},"a, b",[]]}
+{"q":"rẻ rẻ","parsed":["rẻ rẻ",{"text":"rẻ rẻ","facets":[]}],"out":[{"sort":"price-low"},"rẻ",["cheapest first"]]}
+{"q":"I'm looking for sofa","parsed":["sofa",{"text":"sofa","facets":[]}],"out":[{},"sofa",[]]}
+{"q":"ＦＯＲ rent","parsed":["ＦＯＲ  ",{"text":"ＦＯＲ","facets":[]}],"out":[{"type":"rent"},"ＦＯＲ",["for rent"]]}
+{"q":"KTX for Rent","parsed":["KTX  ",{"text":"KTX","facets":[]}],"out":[{"type":"rent"},"KTX",["for rent"]]}
+{"q":"min 5tr max 9tr","parsed":["min 5tr max 9tr",{"text":"min 5tr max","facets":[{"kind":"priceMax","value":9000000,"source":"9tr","explicit":false}],"priceMax":9000000}],"out":[{},"min 5tr max 9tr",[]]}
+{"q":"dưới 5tr trên 9tr","parsed":["dưới 5tr trên 9tr",{"text":"dưới 5tr trên 9tr","facets":[]}],"out":[{},"dưới 5tr trên 9tr",[]]}
+{"q":"under 5m rent","parsed":["under 5m  ",{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"under 5m","explicit":true}],"priceMax":5000000}],"out":[{"type":"rent","price_max":5000000},"",["for rent","up to 5,000,000 đ"]]}
+{"q":"under 6 million per month","parsed":["under 6 million",{"text":"","facets":[{"kind":"priceMax","value":6000000,"source":"under 6 million","explicit":true}],"priceMax":6000000}],"out":[{"price_max":6000000},"",["up to 6,000,000 đ"]]}
+{"q":"6 million a month","parsed":["6 million",{"text":"","facets":[{"kind":"priceMax","value":6000000,"source":"6 million","explicit":false}],"priceMax":6000000}],"out":[{},"6 million a month",[]]}
+{"q":"đồng xoài đồng nai 5tr","parsed":["đồng⁠xoài đồng⁠nai 5tr",{"text":"đồng⁠xoài đồng⁠nai","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}],"out":[{},"đồng xoài đồng nai 5tr",[]]}
+{"q":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx under 5 million","parsed":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx under 5 million",{"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","facets":[]}],"out":[{},"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx under 5 million",[]]}
+{"q":"5.000.000 to 9.000.000","parsed":null,"out":[{"price_min":5000000,"price_max":9000000},"",["5,000,000 đ to 9,000,000 đ"]]}
+{"q":"low cost flat","parsed":["low cost flat",{"text":"low cost flat","facets":[]}],"out":[{"sort":"price-low"},"flat",["cheapest first"]]}
+{"q":"phong tro 2 trieu","parsed":["  2 trieu",{"text":"","facets":[{"kind":"priceMax","value":2000000,"source":"2 trieu","explicit":false}],"priceMax":2000000}],"out":[{"category":"rentals"},"2 trieu",["rentals"]]}
+{"q":"ſtudio for rent","parsed":["ſtudio  ",{"text":"ſtudio","facets":[]}],"out":[{"type":"rent"},"ſtudio",["for rent"]]}
+{"q":"FOR RENT ĐỒNG NAI DƯỚI 5 TRIỆU","parsed":["  ĐỒNG⁠NAI DƯỚI 5 TRIỆU",{"text":"ĐỒNG⁠NAI","facets":[{"kind":"priceMax","value":5000000,"source":"DƯỚI 5 TRIỆU","explicit":true}],"priceMax":5000000}],"out":[{"type":"rent","price_max":5000000},"ĐỒNG NAI",["for rent","up to 5,000,000 đ"]]}
+{"q":"cho thuê phòng","parsed":["   ",{"text":"","facets":[]}],"out":[{"type":"rent","category":"rentals"},"",["for rent","rentals"]]}
+{"q":"phòng﻿trọ","parsed":[" ",{"text":"","facets":[]}],"out":[{"category":"rentals"},"",["rentals"]]}
+{"q":"thuênhà","parsed":["thuênhà",{"text":"thuênhà","facets":[]}],"out":[{},"thuênhà",[]]}
+{"q":"room١ for rent","parsed":["room١  ",{"text":"room١","facets":[]}],"out":[{"type":"rent"},"room١",["for rent"]]}
+{"q":"٣ phòng cho thuê","parsed":["٣    ",{"text":"٣","facets":[]}],"out":[{"type":"rent","category":"rentals"},"٣",["for rent","rentals"]]}
+{"q":"giá:dưới 5 triệu","parsed":["giá:dưới 5 triệu",{"text":"giá:dưới","facets":[{"kind":"priceMax","value":5000000,"source":"5 triệu","explicit":false}],"priceMax":5000000}],"out":[{},"giá:dưới 5 triệu",[]]}
+{"q":"5000000-9000000","parsed":["5000000-9000000",{"text":"5000000-9000000","facets":[]}],"out":[{},"5000000-9000000",[]]}
+{"q":"1.000.000–2.000.000/tháng","parsed":null,"out":[{"price_min":1000000,"price_max":2000000},"",["1,000,000 đ to 2,000,000 đ"]]}
+{"q":"từ 49k đến 50k","parsed":["từ 49k đến 50k",{"text":"từ 49k đến","facets":[{"kind":"priceMax","value":50000,"source":"50k","explicit":false}],"priceMax":50000}],"out":[{},"từ 49k đến 50k",[]]}
+{"q":"between 1 and 2 billions","parsed":null,"out":[{"price_min":1000000000,"price_max":2000000000},"",["1,000,000,000 đ to 2,000,000,000 đ"]]}
+{"q":"from 1,5 million to 2,5 million","parsed":null,"out":[{"price_min":1500000,"price_max":2500000},"",["1,500,000 đ to 2,500,000 đ"]]}
+{"q":"price 3.000.000 to 5.000.000 vnd a month","parsed":null,"out":[{"price_min":3000000,"price_max":5000000},"",["3,000,000 đ to 5,000,000 đ"]]}
+{"q":"under 6 million under 5 million","parsed":["under 6 million under 5 million",{"text":"under 5 million","facets":[{"kind":"priceMax","value":6000000,"source":"under 6 million","explicit":true}],"priceMax":6000000}],"out":[{"price_max":6000000},"under 5 million",["up to 6,000,000 đ"]]}
+{"q":"dưới 5 triệu 2024 trên 1 triệu","parsed":["dưới 5 triệu 2024 trên 1 triệu",{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5 triệu","explicit":true},{"kind":"year","value":2024,"source":"2024","explicit":false},{"kind":"priceMin","value":1000000,"source":"trên 1 triệu","explicit":true}],"priceMax":5000000,"year":2024,"priceMin":1000000}],"out":[{"price_min":1000000,"price_max":5000000},"2024",["1,000,000 đ to 5,000,000 đ"]]}
+{"q":"under   6  million","parsed":["under 6 million",{"text":"","facets":[{"kind":"priceMax","value":6000000,"source":"under 6 million","explicit":true}],"priceMax":6000000}],"out":[{"price_max":6000000},"",["up to 6,000,000 đ"]]}
+{"q":"Kia under 500 million","parsed":["Kia under 500 million",{"text":"Kia","facets":[{"kind":"priceMax","value":500000000,"source":"under 500 million","explicit":true}],"priceMax":500000000}],"out":[{"price_max":500000000},"Kia",["up to 500,000,000 đ"]]}
+{"q":"Kia cheap","parsed":["Kia cheap",{"text":"Kia cheap","facets":[]}],"out":[{"sort":"price-low"},"Kia",["cheapest first"]]}
+{"q":"ra re","parsed":["ra re",{"text":"ra re","facets":[]}],"out":[{},"ra re",[]]}
+{"q":"x⁠rent","parsed":["x⁠rent",{"text":"x⁠rent","facets":[]}],"out":[{},"x rent",[]]}
+{"q":"over 1e9","parsed":["over 1e9",{"text":"over 1e9","facets":[]}],"out":[{},"over 1e9",[]]}
+{"q":"<5tr","parsed":["<5tr",{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"< 5tr","explicit":true}],"priceMax":5000000}],"out":[{"price_max":5000000},"",["up to 5,000,000 đ"]]}
+{"q":">= 5tr","parsed":[">= 5tr",{"text":"","facets":[{"kind":"priceMin","value":5000000,"source":">= 5tr","explicit":true}],"priceMin":5000000}],"out":[{"price_min":5000000},"",["from 5,000,000 đ"]]}
+{"q":"$1 under $5 million","parsed":["$1 under $5 million",{"text":"$1 under $5 million","facets":[]}],"out":[{},"$1 under $5 million",[]]}
+{"q":"giá $& dưới 5 triệu","parsed":["giá $& dưới 5 triệu",{"text":"giá $&","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5 triệu","explicit":true}],"priceMax":5000000}],"out":[{"price_max":5000000},"giá $&",["up to 5,000,000 đ"]]}
+{"q":"under 6 millionaires","parsed":["under 6 millionaires",{"text":"under 6 millionaires","facets":[]}],"out":[{},"under 6 millionaires",[]]}
+{"q":"e-bike rent","parsed":["   ",{"text":"","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"",["for rent","electric scooter rentals"]]}
+{"q":"e bikes for lease","parsed":["e bikes  ",{"text":"e bikes","facets":[]}],"out":[{"type":"rent"},"e bikes",["for rent"]]}
+{"q":"thuê kho","parsed":["  kho",{"text":"kho","facets":[]}],"out":[{"type":"rent"},"kho",["for rent"]]}
+{"q":"muốn thuê villa","parsed":["  villa",{"text":"villa","facets":[]}],"out":[{"type":"rent"},"villa",["for rent"]]}
+{"q":"  find   me a flat","parsed":["a flat",{"text":"a flat","facets":[]}],"out":[{},"a flat",[]]}
+{"q":"Tôi muốn tìm thuê nhà","parsed":["  nhà",{"text":"nhà","facets":[]}],"out":[{"type":"rent"},"nhà",["for rent"]]}
+{"q":"i want i want","parsed":["i want",{"text":"i want","facets":[]}],"out":[{},"i want",[]]}
+{"q":"house for rent 2 cars","parsed":["house   2 cars",{"text":"house 2 cars","facets":[]}],"out":[{"type":"rent"},"house 2 cars",["for rent"]]}
+{"q":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","parsed":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",{"text":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","facets":[]}],"out":[{},"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",[]]}
+{"q":"vitest","parsed":["vitest",{"text":"vitest","facets":[]}],"out":[{},"vitest",[]]}
+{"q":"./agent-search-intent","parsed":["./agent-search-intent",{"text":"./agent-search-intent","facets":[]}],"out":[{},"/agent-search-intent",[]]}
+{"q":"readIntent — the AXIS vi-rent queries (2026-12-10) read as search_listings fields","parsed":["readIntent — the AXIS vi-  queries (2026-12-10) read as search_listings fields",{"text":"readIntent — the AXIS vi- queries (2026-12-10) read as search_listings fields","facets":[]}],"out":[{"type":"rent"},"readIntent — the AXIS vi- queries (2026-12-10) read as search_listings fields",["for rent"]]}
+{"q":"phòng trọ quận 7 dưới 6 triệu","parsed":["  quận 7 dưới 6 triệu",{"text":"quận 7","facets":[{"kind":"priceMax","value":6000000,"source":"dưới 6 triệu","explicit":true}],"priceMax":6000000}],"out":[{"category":"rentals","price_max":6000000},"quận 7",["rentals","up to 6,000,000 đ"]]}
+{"q":"quận 7","parsed":["quận 7",{"text":"quận 7","facets":[]}],"out":[{},"quận 7",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"cho thuê phòng quận 7","parsed":["    quận 7",{"text":"quận 7","facets":[]}],"out":[{"type":"rent","category":"rentals"},"quận 7",["for rent","rentals"]]}
+{"q":"quận 7","parsed":["quận 7",{"text":"quận 7","facets":[]}],"out":[{},"quận 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"phòng trọ quận 7 giá rẻ","parsed":["  quận 7 giá rẻ",{"text":"quận 7 giá rẻ","facets":[]}],"out":[{"category":"rentals","sort":"price-low"},"quận 7",["rentals","cheapest first"]]}
+{"q":"quận 7","parsed":["quận 7",{"text":"quận 7","facets":[]}],"out":[{},"quận 7",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"price-low","parsed":["price-low",{"text":"price-low","facets":[]}],"out":[{},"price-low",[]]}
+{"q":"phòng trọ quận 7, giá dưới 6.000.000 đồng/tháng","parsed":["  quận 7, giá dưới 6.000.000 đồng",{"text":"quận 7, giá","facets":[{"kind":"priceMax","value":6000000,"source":"dưới 6.000.000 đồng","explicit":true}],"priceMax":6000000}],"out":[{"category":"rentals","price_max":6000000},"quận 7",["rentals","up to 6,000,000 đ"]]}
+{"q":"quận 7","parsed":["quận 7",{"text":"quận 7","facets":[]}],"out":[{},"quận 7",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"room district 7 under 6 million","parsed":["room district 7 under 6 million",{"text":"room district 7","facets":[{"kind":"priceMax","value":6000000,"source":"under 6 million","explicit":true}],"priceMax":6000000}],"out":[{"price_max":6000000},"room district 7",["up to 6,000,000 đ"]]}
+{"q":"room district 7","parsed":["room district 7",{"text":"room district 7","facets":[]}],"out":[{},"room district 7",[]]}
+{"q":"room for rent district 7 under 6 million per month","parsed":["    district 7 under 6 million",{"text":"district 7","facets":[{"kind":"priceMax","value":6000000,"source":"under 6 million","explicit":true}],"priceMax":6000000}],"out":[{"type":"rent","category":"rentals","price_max":6000000},"district 7",["for rent","rentals","up to 6,000,000 đ"]]}
+{"q":"district 7","parsed":["district 7",{"text":"district 7","facets":[]}],"out":[{},"district 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"studio d7 under 6m","parsed":["studio d7 under 6m",{"text":"studio d7","facets":[{"kind":"priceMax","value":6000000,"source":"under 6m","explicit":true}],"priceMax":6000000}],"out":[{"price_max":6000000},"studio d7",["up to 6,000,000 đ"]]}
+{"q":"studio d7","parsed":["studio d7",{"text":"studio d7","facets":[]}],"out":[{},"studio d7",[]]}
+{"q":"%s","parsed":["%s",{"text":"%s","facets":[]}],"out":[{},"%s",[]]}
+{"q":"readIntent — prices","parsed":["readIntent — prices",{"text":"readIntent — prices","facets":[]}],"out":[{},"readIntent — prices",[]]}
+{"q":"căn hộ 2pn quận 2 từ 10 đến 15 triệu","parsed":null,"out":[{"price_min":10000000,"price_max":15000000},"căn hộ 2pn quận 2",["10,000,000 đ to 15,000,000 đ"]]}
+{"q":"căn hộ 2pn quận 2","parsed":["căn hộ 2pn quận 2",{"text":"căn hộ 2pn quận 2","facets":[]}],"out":[{},"căn hộ 2pn quận 2",[]]}
+{"q":"apartment between 5 and 8 million","parsed":null,"out":[{"price_min":5000000,"price_max":8000000},"apartment",["5,000,000 đ to 8,000,000 đ"]]}
+{"q":"apartment","parsed":["apartment",{"text":"apartment","facets":[]}],"out":[{},"apartment",[]]}
+{"q":"nhà từ 2 tỷ đến 3,5 tỷ","parsed":null,"out":[{"price_min":2000000000,"price_max":3500000000},"nhà",["2,000,000,000 đ to 3,500,000,000 đ"]]}
+{"q":"nhà","parsed":["nhà",{"text":"nhà","facets":[]}],"out":[{},"nhà",[]]}
+{"q":"laptop dưới 20tr","parsed":["laptop dưới 20tr",{"text":"laptop","facets":[{"kind":"priceMax","value":20000000,"source":"dưới 20tr","explicit":true}],"priceMax":20000000}],"out":[{"price_max":20000000},"laptop",["up to 20,000,000 đ"]]}
+{"q":"laptop","parsed":["laptop",{"text":"laptop","facets":[]}],"out":[{},"laptop",[]]}
+{"q":"laptop below 20 million vnd","parsed":["laptop below 20 million vnd",{"text":"laptop","facets":[{"kind":"priceMax","value":20000000,"source":"below 20 million vnd","explicit":true}],"priceMax":20000000}],"out":[{"price_max":20000000},"laptop",["up to 20,000,000 đ"]]}
+{"q":"laptop","parsed":["laptop",{"text":"laptop","facets":[]}],"out":[{},"laptop",[]]}
+{"q":"studio under 6 million a month","parsed":["studio under 6 million",{"text":"studio","facets":[{"kind":"priceMax","value":6000000,"source":"under 6 million","explicit":true}],"priceMax":6000000}],"out":[{"price_max":6000000},"studio",["up to 6,000,000 đ"]]}
+{"q":"studio","parsed":["studio",{"text":"studio","facets":[]}],"out":[{},"studio",[]]}
+{"q":"căn hộ từ 1.5 đến 2.250 tỷ","parsed":null,"out":[{"price_min":1500000000,"price_max":2250000000},"căn hộ",["1,500,000,000 đ to 2,250,000,000 đ"]]}
+{"q":"căn hộ","parsed":["căn hộ",{"text":"căn hộ","facets":[]}],"out":[{},"căn hộ",[]]}
+{"q":"xe trên 5 triệu dưới 8 triệu","parsed":["xe trên 5 triệu dưới 8 triệu",{"text":"xe","facets":[{"kind":"priceMin","value":5000000,"source":"trên 5 triệu","explicit":true},{"kind":"priceMax","value":8000000,"source":"dưới 8 triệu","explicit":true}],"priceMin":5000000,"priceMax":8000000}],"out":[{"price_min":5000000,"price_max":8000000},"xe",["5,000,000 đ to 8,000,000 đ"]]}
+{"q":"xe","parsed":["xe",{"text":"xe","facets":[]}],"out":[{},"xe",[]]}
+{"q":"honda vision 2024 dưới 30tr","parsed":["honda vision 2024 dưới 30tr",{"text":"honda vision","facets":[{"kind":"year","value":2024,"source":"2024","explicit":false},{"kind":"priceMax","value":30000000,"source":"dưới 30tr","explicit":true}],"year":2024,"priceMax":30000000}],"out":[{"price_max":30000000},"honda vision 2024",["up to 30,000,000 đ"]]}
+{"q":"honda vision 2024","parsed":["honda vision 2024",{"text":"honda vision","facets":[{"kind":"year","value":2024,"source":"2024","explicit":false}],"year":2024}],"out":[{},"honda vision 2024",[]]}
+{"q":"%s","parsed":["%s",{"text":"%s","facets":[]}],"out":[{},"%s",[]]}
+{"q":"a number with no money unit stays text (query-parse.ts guard 1)","parsed":["a number with no money unit stays text (query-parse.ts guard 1)",{"text":"a number with no money unit stays text (query-parse.ts guard 1)","facets":[]}],"out":[{},"a number with no money unit stays text (query-parse.ts guard 1)",[]]}
+{"q":"iphone 13","parsed":["iphone 13",{"text":"iphone 13","facets":[]}],"out":[{},"iphone 13",[]]}
+{"q":"iphone 13","parsed":["iphone 13",{"text":"iphone 13","facets":[]}],"out":[{},"iphone 13",[]]}
+{"q":"honda wave 110","parsed":["honda wave 110",{"text":"honda wave 110","facets":[]}],"out":[{},"honda wave 110",[]]}
+{"q":"honda wave 110","parsed":["honda wave 110",{"text":"honda wave 110","facets":[]}],"out":[{},"honda wave 110",[]]}
+{"q":"sh-125 2020","parsed":["sh-125 2020",{"text":"sh-125","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}],"out":[{},"sh-125 2020",[]]}
+{"q":"sh-125 2020","parsed":["sh-125 2020",{"text":"sh-125","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}],"out":[{},"sh-125 2020",[]]}
+{"q":"rtx 3060-4090","parsed":["rtx 3060-4090",{"text":"rtx 3060-4090","facets":[]}],"out":[{},"rtx 3060-4090",[]]}
+{"q":"rtx 3060-4090","parsed":["rtx 3060-4090",{"text":"rtx 3060-4090","facets":[]}],"out":[{},"rtx 3060-4090",[]]}
+{"q":"a place named đồng keeps its name when a price is read beside it","parsed":["a place named đồng keeps its name when a price is read beside it",{"text":"a place named đồng keeps its name when a price is read beside it","facets":[]}],"out":[{},"a place named đồng keeps its name when a price is read beside it",[]]}
+{"q":"nhà đồng nai dưới 2 tỷ","parsed":["nhà đồng⁠nai dưới 2 tỷ",{"text":"nhà đồng⁠nai","facets":[{"kind":"priceMax","value":2000000000,"source":"dưới 2 tỷ","explicit":true}],"priceMax":2000000000}],"out":[{"price_max":2000000000},"nhà đồng nai",["up to 2,000,000,000 đ"]]}
+{"q":"nhà đồng nai","parsed":["nhà đồng⁠nai",{"text":"nhà đồng⁠nai","facets":[]}],"out":[{},"nhà đồng nai",[]]}
+{"q":"a reversed range is not read (min above max)","parsed":["a reversed range is not read (min above max)",{"text":"a reversed range is not read (min above max)","facets":[]}],"out":[{},"a reversed range is not read (min above max)",[]]}
+{"q":"xe từ 9 đến 5 triệu","parsed":["xe từ 9 đến 5 triệu",{"text":"xe từ 9 đến","facets":[{"kind":"priceMax","value":5000000,"source":"5 triệu","explicit":false}],"priceMax":5000000}],"out":[{},"xe từ 9 đến 5 triệu",[]]}
+{"q":"readIntent — rent, rooms and cheap","parsed":["readIntent —  ,   and cheap",{"text":"readIntent — , and cheap","facets":[]}],"out":[{"type":"rent","category":"rentals","sort":"price-low"},"readIntent —, and",["for rent","rentals","cheapest first"]]}
+{"q":"\"thuế\" is tax and a bare unaccented \"thue\" is left alone","parsed":["\"thuế\" is tax and a bare unaccented \"thue\" is left alone",{"text":"\"thuế\" is tax and a bare unaccented \"thue\" is left alone","facets":[]}],"out":[{},"\"thuế\" is tax and a bare unaccented \"thue\" is left alone",[]]}
+{"q":"dịch vụ khai thuế","parsed":["dịch vụ khai thuế",{"text":"dịch vụ khai thuế","facets":[]}],"out":[{},"dịch vụ khai thuế",[]]}
+{"q":"dịch vụ khai thuế","parsed":["dịch vụ khai thuế",{"text":"dịch vụ khai thuế","facets":[]}],"out":[{},"dịch vụ khai thuế",[]]}
+{"q":"khai thue","parsed":["khai thue",{"text":"khai thue","facets":[]}],"out":[{},"khai thue",[]]}
+{"q":"khai thue","parsed":["khai thue",{"text":"khai thue","facets":[]}],"out":[{},"khai thue",[]]}
+{"q":"a room of the home is not the thing rented","parsed":["a room of the home is not the thing rented",{"text":"a room of the home is not the thing rented","facets":[]}],"out":[{},"a room of the home is not the thing rented",[]]}
+{"q":"cho thuê căn hộ 2 phòng ngủ quận 7","parsed":["  căn hộ 2 phòng ngủ quận 7",{"text":"căn hộ 2 phòng ngủ quận 7","facets":[]}],"out":[{"type":"rent"},"căn hộ 2 phòng ngủ quận 7",["for rent"]]}
+{"q":"căn hộ 2 phòng ngủ quận 7","parsed":["căn hộ 2 phòng ngủ quận 7",{"text":"căn hộ 2 phòng ngủ quận 7","facets":[]}],"out":[{},"căn hộ 2 phòng ngủ quận 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"thuê nhà 3 phòng quận 2","parsed":["  nhà 3 phòng quận 2",{"text":"nhà 3 phòng quận 2","facets":[]}],"out":[{"type":"rent"},"nhà 3 phòng quận 2",["for rent"]]}
+{"q":"nhà 3 phòng quận 2","parsed":["nhà 3 phòng quận 2",{"text":"nhà 3 phòng quận 2","facets":[]}],"out":[{},"nhà 3 phòng quận 2",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"phòng khách sofa","parsed":["phòng khách sofa",{"text":"phòng khách sofa","facets":[]}],"out":[{},"phòng khách sofa",[]]}
+{"q":"phòng khách sofa","parsed":["phòng khách sofa",{"text":"phòng khách sofa","facets":[]}],"out":[{},"phòng khách sofa",[]]}
+{"q":"\"phòng\" alone is a room to rent only beside a for-rent word","parsed":["\" \" alone is a room   only beside a for-  word",{"text":"\" \" alone is a room only beside a for- word","facets":[]}],"out":[{"type":"rent","category":"rentals"},"\" \" alone is a room only beside a for- word",["for rent","rentals"]]}
+{"q":"văn phòng phẩm","parsed":["văn phòng phẩm",{"text":"văn phòng phẩm","facets":[]}],"out":[{},"văn phòng phẩm",[]]}
+{"q":"văn phòng phẩm","parsed":["văn phòng phẩm",{"text":"văn phòng phẩm","facets":[]}],"out":[{},"văn phòng phẩm",[]]}
+{"q":"thuê văn phòng quận 1","parsed":["  văn phòng quận 1",{"text":"văn phòng quận 1","facets":[]}],"out":[{"type":"rent"},"văn phòng quận 1",["for rent"]]}
+{"q":"văn phòng quận 1","parsed":["văn phòng quận 1",{"text":"văn phòng quận 1","facets":[]}],"out":[{},"văn phòng quận 1",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"cho thue phong nha","parsed":["  phong nha",{"text":"phong nha","facets":[]}],"out":[{"type":"rent"},"phong nha",["for rent"]]}
+{"q":"phong nha","parsed":["phong nha",{"text":"phong nha","facets":[]}],"out":[{},"phong nha",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"cho thue phong quan 7","parsed":["    quan 7",{"text":"quan 7","facets":[]}],"out":[{"type":"rent","category":"rentals"},"quan 7",["for rent","rentals"]]}
+{"q":"quan 7","parsed":["quan 7",{"text":"quan 7","facets":[]}],"out":[{},"quan 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"cheap, and a bare unaccented \"re\" stays text","parsed":["cheap, and a bare unaccented \"re\" stays text",{"text":"cheap, and a bare unaccented \"re\" stays text","facets":[]}],"out":[{"sort":"price-low"},"and a bare unaccented \"re\" stays text",["cheapest first"]]}
+{"q":"iphone 15 giá rẻ","parsed":["iphone 15 giá rẻ",{"text":"iphone 15 giá rẻ","facets":[]}],"out":[{"sort":"price-low"},"iphone 15",["cheapest first"]]}
+{"q":"iphone 15","parsed":["iphone 15",{"text":"iphone 15","facets":[]}],"out":[{},"iphone 15",[]]}
+{"q":"price-low","parsed":["price-low",{"text":"price-low","facets":[]}],"out":[{},"price-low",[]]}
+{"q":"cheapest studio thao dien","parsed":["cheapest studio thao dien",{"text":"cheapest studio thao dien","facets":[]}],"out":[{"sort":"price-low"},"studio thao dien",["cheapest first"]]}
+{"q":"studio thao dien","parsed":["studio thao dien",{"text":"studio thao dien","facets":[]}],"out":[{},"studio thao dien",[]]}
+{"q":"price-low","parsed":["price-low",{"text":"price-low","facets":[]}],"out":[{},"price-low",[]]}
+{"q":"re quan 7","parsed":["re quan 7",{"text":"re quan 7","facets":[]}],"out":[{},"re quan 7",[]]}
+{"q":"re quan 7","parsed":["re quan 7",{"text":"re quan 7","facets":[]}],"out":[{},"re quan 7",[]]}
+{"q":"lead-ins at the start only; \"Cần Thơ\" is a city","parsed":["lead-ins at the start only; \"Cần Thơ\" is a city",{"text":"lead-ins at the start only; \"Cần Thơ\" is a city","facets":[]}],"out":[{},"lead-ins at the start only; \"Cần Thơ\" is a city",[]]}
+{"q":"tìm phòng trọ quận 7","parsed":["  quận 7",{"text":"quận 7","facets":[]}],"out":[{"category":"rentals"},"quận 7",["rentals"]]}
+{"q":"quận 7","parsed":["quận 7",{"text":"quận 7","facets":[]}],"out":[{},"quận 7",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"looking for a cheap room for rent in district 7","parsed":["a cheap     in district 7",{"text":"a cheap in district 7","facets":[]}],"out":[{"type":"rent","category":"rentals","sort":"price-low"},"a in district 7",["for rent","rentals","cheapest first"]]}
+{"q":"a in district 7","parsed":["a in district 7",{"text":"a in district 7","facets":[]}],"out":[{},"a in district 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"price-low","parsed":["price-low",{"text":"price-low","facets":[]}],"out":[{},"price-low",[]]}
+{"q":"cần thơ nhà trọ","parsed":["cần thơ  ",{"text":"cần thơ","facets":[]}],"out":[{"category":"rentals"},"cần thơ",["rentals"]]}
+{"q":"cần thơ","parsed":["cần thơ",{"text":"cần thơ","facets":[]}],"out":[{},"cần thơ",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"a vehicle to rent is its own rentals aisle; without a for-rent word it stays text","parsed":["a vehicle   is its own   aisle; without a for-  word it stays text",{"text":"a vehicle is its own aisle; without a for- word it stays text","facets":[]}],"out":[{"type":"rent"},"a vehicle is its own aisle; without a for- word it stays text",["for rent"]]}
+{"q":"thuê xe máy quận 1","parsed":["    quận 1",{"text":"quận 1","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"quận 1",["for rent","motorbike rentals"]]}
+{"q":"quận 1","parsed":["quận 1",{"text":"quận 1","facets":[]}],"out":[{},"quận 1",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"motorbike-rental","parsed":[" - ",{"text":"-","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"",["for rent","motorbike rentals"]]}
+{"q":"cheap motorbike rental district 1","parsed":["cheap     district 1",{"text":"cheap district 1","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental","sort":"price-low"},"district 1",["for rent","motorbike rentals","cheapest first"]]}
+{"q":"district 1","parsed":["district 1",{"text":"district 1","facets":[]}],"out":[{},"district 1",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"motorbike-rental","parsed":[" - ",{"text":"-","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"",["for rent","motorbike rentals"]]}
+{"q":"price-low","parsed":["price-low",{"text":"price-low","facets":[]}],"out":[{},"price-low",[]]}
+{"q":"cho thuê xe máy điện quận 7","parsed":["    quận 7",{"text":"quận 7","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"quận 7",["for rent","electric scooter rentals"]]}
+{"q":"quận 7","parsed":["quận 7",{"text":"quận 7","facets":[]}],"out":[{},"quận 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"ebike-rental","parsed":[" - ",{"text":"-","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"",["for rent","electric scooter rentals"]]}
+{"q":"self-drive car rental đà nẵng","parsed":["    đà nẵng",{"text":"đà nẵng","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"car-rental"},"đà nẵng",["for rent","car rentals"]]}
+{"q":"đà nẵng","parsed":["đà nẵng",{"text":"đà nẵng","facets":[]}],"out":[{},"đà nẵng",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"car-rental","parsed":[" - ",{"text":"-","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"car-rental"},"",["for rent","car rentals"]]}
+{"q":"thuê xe đạp hội an","parsed":["    hội an",{"text":"hội an","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"hội an",["for rent","bicycle rentals"]]}
+{"q":"hội an","parsed":["hội an",{"text":"hội an","facets":[]}],"out":[{},"hội an",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"bicycle-rental","parsed":[" - ",{"text":"-","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"",["for rent","bicycle rentals"]]}
+{"q":"xe máy honda dưới 15 triệu","parsed":["xe máy honda dưới 15 triệu",{"text":"xe máy honda","facets":[{"kind":"priceMax","value":15000000,"source":"dưới 15 triệu","explicit":true}],"priceMax":15000000}],"out":[{"price_max":15000000},"xe máy honda",["up to 15,000,000 đ"]]}
+{"q":"xe máy honda","parsed":["xe máy honda",{"text":"xe máy honda","facets":[]}],"out":[{},"xe máy honda",[]]}
+{"q":"bike rental district 2","parsed":["bike   district 2",{"text":"bike district 2","facets":[]}],"out":[{"type":"rent"},"bike district 2",["for rent"]]}
+{"q":"bike district 2","parsed":["bike district 2",{"text":"bike district 2","facets":[]}],"out":[{},"bike district 2",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"thuê xe máy nha trang","parsed":["    nha trang",{"text":"nha trang","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"nha trang",["for rent","motorbike rentals"]]}
+{"q":"nha trang","parsed":["nha trang",{"text":"nha trang","facets":[]}],"out":[{},"nha trang",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"motorbike-rental","parsed":[" - ",{"text":"-","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"",["for rent","motorbike rentals"]]}
+{"q":"motorbike rental phong nha","parsed":["    phong nha",{"text":"phong nha","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"phong nha",["for rent","motorbike rentals"]]}
+{"q":"phong nha","parsed":["phong nha",{"text":"phong nha","facets":[]}],"out":[{},"phong nha",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"motorbike-rental","parsed":[" - ",{"text":"-","facets":[]}],"out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"",["for rent","motorbike rentals"]]}
+{"q":"apartment for rent with car parking district 2","parsed":["apartment   with car parking district 2",{"text":"apartment with car parking district 2","facets":[]}],"out":[{"type":"rent"},"apartment with car parking district 2",["for rent"]]}
+{"q":"apartment with car parking district 2","parsed":["apartment with car parking district 2",{"text":"apartment with car parking district 2","facets":[]}],"out":[{},"apartment with car parking district 2",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"cho thuê căn hộ có chỗ đậu ô tô quận 7","parsed":["  căn hộ có chỗ đậu ô tô quận 7",{"text":"căn hộ có chỗ đậu ô tô quận 7","facets":[]}],"out":[{"type":"rent"},"căn hộ có chỗ đậu ô tô quận 7",["for rent"]]}
+{"q":"căn hộ có chỗ đậu ô tô quận 7","parsed":["căn hộ có chỗ đậu ô tô quận 7",{"text":"căn hộ có chỗ đậu ô tô quận 7","facets":[]}],"out":[{},"căn hộ có chỗ đậu ô tô quận 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"readIntent — the commit gate\\","parsed":["readIntent — the commit gate\\",{"text":"readIntent — the commit gate\\","facets":[]}],"out":[{},"readIntent — the commit gate\\",[]]}
+{"q":"s or the model","parsed":["s or the model",{"text":"s or the model","facets":[]}],"out":[{},"s or the model",[]]}
+{"q":"phòng trọ quận 2 - 6 triệu","parsed":["  quận 2 - 6 triệu",{"text":"quận 2 -","facets":[{"kind":"priceMax","value":6000000,"source":"6 triệu","explicit":false}],"priceMax":6000000}],"out":[{"category":"rentals"},"quận 2 - 6 triệu",["rentals"]]}
+{"q":"quận 2 - 6 triệu","parsed":["quận 2 - 6 triệu",{"text":"quận 2 -","facets":[{"kind":"priceMax","value":6000000,"source":"6 triệu","explicit":false}],"priceMax":6000000}],"out":[{},"quận 2 - 6 triệu",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"ipad pro 11 - 15tr","parsed":["ipad pro 11 - 15tr",{"text":"ipad pro 11 -","facets":[{"kind":"priceMax","value":15000000,"source":"15tr","explicit":false}],"priceMax":15000000}],"out":[{},"ipad pro 11 - 15tr",[]]}
+{"q":"ipad pro 11 - 15tr","parsed":["ipad pro 11 - 15tr",{"text":"ipad pro 11 -","facets":[{"kind":"priceMax","value":15000000,"source":"15tr","explicit":false}],"priceMax":15000000}],"out":[{},"ipad pro 11 - 15tr",[]]}
+{"q":"iphone 8 - 10 triệu","parsed":["iphone 8 - 10 triệu",{"text":"iphone 8 -","facets":[{"kind":"priceMax","value":10000000,"source":"10 triệu","explicit":false}],"priceMax":10000000}],"out":[{},"iphone 8 - 10 triệu",[]]}
+{"q":"iphone 8 - 10 triệu","parsed":["iphone 8 - 10 triệu",{"text":"iphone 8 -","facets":[{"kind":"priceMax","value":10000000,"source":"10 triệu","explicit":false}],"priceMax":10000000}],"out":[{},"iphone 8 - 10 triệu",[]]}
+{"q":"căn hộ từ 1.200 đến 1.500 triệu","parsed":null,"out":[{"price_min":1200000000,"price_max":1500000000},"căn hộ",["1,200,000,000 đ to 1,500,000,000 đ"]]}
+{"q":"căn hộ","parsed":["căn hộ",{"text":"căn hộ","facets":[]}],"out":[{},"căn hộ",[]]}
+{"q":"iphone 15 pro max 25 triệu","parsed":["iphone 15 pro max 25 triệu",{"text":"iphone 15 pro max","facets":[{"kind":"priceMax","value":25000000,"source":"25 triệu","explicit":false}],"priceMax":25000000}],"out":[{},"iphone 15 pro max 25 triệu",[]]}
+{"q":"iphone 15 pro max 25 triệu","parsed":["iphone 15 pro max 25 triệu",{"text":"iphone 15 pro max","facets":[{"kind":"priceMax","value":25000000,"source":"25 triệu","explicit":false}],"priceMax":25000000}],"out":[{},"iphone 15 pro max 25 triệu",[]]}
+{"q":"iphone 15 pro max dưới 25 triệu","parsed":["iphone 15 pro max dưới 25 triệu",{"text":"iphone 15 pro max","facets":[{"kind":"priceMax","value":25000000,"source":"dưới 25 triệu","explicit":true}],"priceMax":25000000}],"out":[{"price_max":25000000},"iphone 15 pro max",["up to 25,000,000 đ"]]}
+{"q":"iphone 15 pro max","parsed":["iphone 15 pro max",{"text":"iphone 15 pro max","facets":[]}],"out":[{},"iphone 15 pro max",[]]}
+{"q":"apartment within 500m of the metro","parsed":["apartment within 500m of the metro",{"text":"apartment within 500m of the metro","facets":[]}],"out":[{},"apartment within 500m of the metro",[]]}
+{"q":"apartment within 500m of the metro","parsed":["apartment within 500m of the metro",{"text":"apartment within 500m of the metro","facets":[]}],"out":[{},"apartment within 500m of the metro",[]]}
+{"q":"up to 4 people room for rent","parsed":["up to 4 people    ",{"text":"up to 4 people","facets":[]}],"out":[{"type":"rent","category":"rentals"},"up to 4 people",["for rent","rentals"]]}
+{"q":"up to 4 people","parsed":["up to 4 people",{"text":"up to 4 people","facets":[]}],"out":[{},"up to 4 people",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"at least 2 bedrooms apartment for rent","parsed":["at least 2 bedrooms apartment  ",{"text":"at least 2 bedrooms apartment","facets":[]}],"out":[{"type":"rent"},"at least 2 bedrooms apartment",["for rent"]]}
+{"q":"at least 2 bedrooms apartment","parsed":["at least 2 bedrooms apartment",{"text":"at least 2 bedrooms apartment","facets":[]}],"out":[{},"at least 2 bedrooms apartment",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"giá 3 tầng gỗ","parsed":["giá 3 tầng gỗ",{"text":"giá 3 tầng gỗ","facets":[]}],"out":[{},"giá 3 tầng gỗ",[]]}
+{"q":"giá 3 tầng gỗ","parsed":["giá 3 tầng gỗ",{"text":"giá 3 tầng gỗ","facets":[]}],"out":[{},"giá 3 tầng gỗ",[]]}
+{"q":"sim thuê bao trả sau","parsed":["sim thuê bao trả sau",{"text":"sim thuê bao trả sau","facets":[]}],"out":[{},"sim thuê bao trả sau",[]]}
+{"q":"sim thuê bao trả sau","parsed":["sim thuê bao trả sau",{"text":"sim thuê bao trả sau","facets":[]}],"out":[{},"sim thuê bao trả sau",[]]}
+{"q":"thuê thợ sửa xe máy quận 7","parsed":["thuê thợ sửa xe máy quận 7",{"text":"thuê thợ sửa xe máy quận 7","facets":[]}],"out":[{},"thuê thợ sửa xe máy quận 7",[]]}
+{"q":"thuê thợ sửa xe máy quận 7","parsed":["thuê thợ sửa xe máy quận 7",{"text":"thuê thợ sửa xe máy quận 7","facets":[]}],"out":[{},"thuê thợ sửa xe máy quận 7",[]]}
+{"q":"thuê gia sư tiếng anh","parsed":["thuê gia sư tiếng anh",{"text":"thuê gia sư tiếng anh","facets":[]}],"out":[{},"thuê gia sư tiếng anh",[]]}
+{"q":"thuê gia sư tiếng anh","parsed":["thuê gia sư tiếng anh",{"text":"thuê gia sư tiếng anh","facets":[]}],"out":[{},"thuê gia sư tiếng anh",[]]}
+{"q":"phòng trọ 3.000.000 - 5.000.000 đ","parsed":null,"out":[{"category":"rentals","price_min":3000000,"price_max":5000000},"",["rentals","3,000,000 đ to 5,000,000 đ"]]}
+{"q":", category: ","parsed":[", category:",{"text":", category:","facets":[]}],"out":[{},"category:",[]]}
+{"q":"between 500k and 1 million","parsed":null,"out":[{"price_min":500000,"price_max":1000000},"",["500,000 đ to 1,000,000 đ"]]}
+{"q":"phòng trọ dưới 3 triệu đồng nai","parsed":["  dưới 3 triệu đồng⁠nai",{"text":"đồng⁠nai","facets":[{"kind":"priceMax","value":3000000,"source":"dưới 3 triệu","explicit":true}],"priceMax":3000000}],"out":[{"category":"rentals","price_max":3000000},"đồng nai",["rentals","up to 3,000,000 đ"]]}
+{"q":"đồng nai","parsed":["đồng⁠nai",{"text":"đồng⁠nai","facets":[]}],"out":[{},"đồng nai",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"thuê nhà dưới 5 triệu đồng tháp","parsed":["  nhà dưới 5 triệu đồng⁠tháp",{"text":"nhà đồng⁠tháp","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5 triệu","explicit":true}],"priceMax":5000000}],"out":[{"type":"rent","price_max":5000000},"nhà đồng tháp",["for rent","up to 5,000,000 đ"]]}
+{"q":"nhà đồng tháp","parsed":["nhà đồng⁠tháp",{"text":"nhà đồng⁠tháp","facets":[]}],"out":[{},"nhà đồng tháp",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"đồng hồ dưới 5 triệu","parsed":["đồng hồ dưới 5 triệu",{"text":"đồng hồ","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5 triệu","explicit":true}],"priceMax":5000000}],"out":[{"price_max":5000000},"đồng hồ",["up to 5,000,000 đ"]]}
+{"q":"đồng hồ","parsed":["đồng hồ",{"text":"đồng hồ","facets":[]}],"out":[{},"đồng hồ",[]]}
+{"q":"%s","parsed":["%s",{"text":"%s","facets":[]}],"out":[{},"%s",[]]}
+{"q":"studio more than 5 million","parsed":["studio more than 5 million",{"text":"studio more than","facets":[{"kind":"priceMax","value":5000000,"source":"5 million","explicit":false}],"priceMax":5000000}],"out":[{},"studio more than 5 million",[]]}
+{"q":"studio more than 5 million","parsed":["studio more than 5 million",{"text":"studio more than","facets":[{"kind":"priceMax","value":5000000,"source":"5 million","explicit":false}],"priceMax":5000000}],"out":[{},"studio more than 5 million",[]]}
+{"q":"apartment minimum of 10 million","parsed":["apartment minimum of 10 million",{"text":"apartment minimum of","facets":[{"kind":"priceMax","value":10000000,"source":"10 million","explicit":false}],"priceMax":10000000}],"out":[{},"apartment minimum of 10 million",[]]}
+{"q":"apartment minimum of 10 million","parsed":["apartment minimum of 10 million",{"text":"apartment minimum of","facets":[{"kind":"priceMax","value":10000000,"source":"10 million","explicit":false}],"priceMax":10000000}],"out":[{},"apartment minimum of 10 million",[]]}
+{"q":"apartment no less than 10 million","parsed":["apartment no less than 10 million",{"text":"apartment no less than","facets":[{"kind":"priceMax","value":10000000,"source":"10 million","explicit":false}],"priceMax":10000000}],"out":[{},"apartment no less than 10 million",[]]}
+{"q":"apartment no less than 10 million","parsed":["apartment no less than 10 million",{"text":"apartment no less than","facets":[{"kind":"priceMax","value":10000000,"source":"10 million","explicit":false}],"priceMax":10000000}],"out":[{},"apartment no less than 10 million",[]]}
+{"q":"căn hộ tối thiểu là 10 triệu","parsed":["căn hộ tối thiểu là 10 triệu",{"text":"căn hộ tối thiểu là","facets":[{"kind":"priceMax","value":10000000,"source":"10 triệu","explicit":false}],"priceMax":10000000}],"out":[{},"căn hộ tối thiểu là 10 triệu",[]]}
+{"q":"căn hộ tối thiểu là 10 triệu","parsed":["căn hộ tối thiểu là 10 triệu",{"text":"căn hộ tối thiểu là","facets":[{"kind":"priceMax","value":10000000,"source":"10 triệu","explicit":false}],"priceMax":10000000}],"out":[{},"căn hộ tối thiểu là 10 triệu",[]]}
+{"q":"apartment approximately 6 million","parsed":["apartment approximately 6 million",{"text":"apartment approximately","facets":[{"kind":"priceMax","value":6000000,"source":"6 million","explicit":false}],"priceMax":6000000}],"out":[{},"apartment approximately 6 million",[]]}
+{"q":"apartment approximately 6 million","parsed":["apartment approximately 6 million",{"text":"apartment approximately","facets":[{"kind":"priceMax","value":6000000,"source":"6 million","explicit":false}],"priceMax":6000000}],"out":[{},"apartment approximately 6 million",[]]}
+{"q":"phòng trọ chừng 3 triệu","parsed":["  chừng 3 triệu",{"text":"chừng","facets":[{"kind":"priceMax","value":3000000,"source":"3 triệu","explicit":false}],"priceMax":3000000}],"out":[{"category":"rentals"},"chừng 3 triệu",["rentals"]]}
+{"q":"chừng 3 triệu","parsed":["chừng 3 triệu",{"text":"chừng","facets":[{"kind":"priceMax","value":3000000,"source":"3 triệu","explicit":false}],"priceMax":3000000}],"out":[{},"chừng 3 triệu",[]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"laptop giá tối đa 20 triệu","parsed":["laptop giá tối đa 20 triệu",{"text":"laptop giá tối đa","facets":[{"kind":"priceMax","value":20000000,"source":"20 triệu","explicit":false}],"priceMax":20000000}],"out":[{},"laptop giá tối đa 20 triệu",[]]}
+{"q":"laptop giá tối đa 20 triệu","parsed":["laptop giá tối đa 20 triệu",{"text":"laptop giá tối đa","facets":[{"kind":"priceMax","value":20000000,"source":"20 triệu","explicit":false}],"priceMax":20000000}],"out":[{},"laptop giá tối đa 20 triệu",[]]}
+{"q":"xe máy tối đa 15 triệu","parsed":["xe máy tối đa 15 triệu",{"text":"xe máy tối đa","facets":[{"kind":"priceMax","value":15000000,"source":"15 triệu","explicit":false}],"priceMax":15000000}],"out":[{},"xe máy tối đa 15 triệu",[]]}
+{"q":"xe máy tối đa 15 triệu","parsed":["xe máy tối đa 15 triệu",{"text":"xe máy tối đa","facets":[{"kind":"priceMax","value":15000000,"source":"15 triệu","explicit":false}],"priceMax":15000000}],"out":[{},"xe máy tối đa 15 triệu",[]]}
+{"q":"laptop max 20tr","parsed":["laptop max 20tr",{"text":"laptop max","facets":[{"kind":"priceMax","value":20000000,"source":"20tr","explicit":false}],"priceMax":20000000}],"out":[{},"laptop max 20tr",[]]}
+{"q":"laptop max 20tr","parsed":["laptop max 20tr",{"text":"laptop max","facets":[{"kind":"priceMax","value":20000000,"source":"20tr","explicit":false}],"priceMax":20000000}],"out":[{},"laptop max 20tr",[]]}
+{"q":"căn hộ dưới 3 tỷ đồng phú nhuận","parsed":["căn hộ dưới 3 tỷ đồng phú nhuận",{"text":"căn hộ phú nhuận","facets":[{"kind":"priceMax","value":3000000000,"source":"dưới 3 tỷ đồng","explicit":true}],"priceMax":3000000000}],"out":[{"price_max":3000000000},"căn hộ phú nhuận",["up to 3,000,000,000 đ"]]}
+{"q":"căn hộ phú nhuận","parsed":["căn hộ phú nhuận",{"text":"căn hộ phú nhuận","facets":[]}],"out":[{},"căn hộ phú nhuận",[]]}
+{"q":"nhà dưới 5 tỷ đồng hồ chí minh","parsed":["nhà dưới 5 tỷ đồng hồ chí minh",{"text":"nhà hồ chí minh","facets":[{"kind":"priceMax","value":5000000000,"source":"dưới 5 tỷ đồng","explicit":true}],"priceMax":5000000000}],"out":[{"price_max":5000000000},"nhà hồ chí minh",["up to 5,000,000,000 đ"]]}
+{"q":"nhà hồ chí minh","parsed":["nhà hồ chí minh",{"text":"nhà hồ chí minh","facets":[]}],"out":[{},"nhà hồ chí minh",[]]}
+{"q":"thuê xe 7 chỗ có tài xế","parsed":["thuê xe 7 chỗ có tài xế",{"text":"thuê xe 7 chỗ có tài xế","facets":[]}],"out":[{},"thuê xe 7 chỗ có tài xế",[]]}
+{"q":"thuê xe 7 chỗ có tài xế","parsed":["thuê xe 7 chỗ có tài xế",{"text":"thuê xe 7 chỗ có tài xế","facets":[]}],"out":[{},"thuê xe 7 chỗ có tài xế",[]]}
+{"q":"thuê xe tải chuyển nhà","parsed":["thuê xe tải chuyển nhà",{"text":"thuê xe tải chuyển nhà","facets":[]}],"out":[{},"thuê xe tải chuyển nhà",[]]}
+{"q":"thuê xe tải chuyển nhà","parsed":["thuê xe tải chuyển nhà",{"text":"thuê xe tải chuyển nhà","facets":[]}],"out":[{},"thuê xe tải chuyển nhà",[]]}
+{"q":"%s","parsed":["%s",{"text":"%s","facets":[]}],"out":[{},"%s",[]]}
+{"q":"an unspaced dash range is left as words, never read as a decimal","parsed":["an unspaced dash range is left as words, never read as a decimal",{"text":"an unspaced dash range is left as words, never read as a decimal","facets":[]}],"out":[{},"an unspaced dash range is left as words, never read as a decimal",[]]}
+{"q":"1.200-1.500tr","parsed":["1.200-1.500tr",{"text":"1.200-1.500tr","facets":[]}],"out":[{},"1.200-1.500tr",[]]}
+{"q":"decomposed (NFD) input reads as composed","parsed":["decomposed (NFD) input reads as composed",{"text":"decomposed (NFD) input reads as composed","facets":[]}],"out":[{},"decomposed (NFD) input reads as composed",[]]}
+{"q":"cho thuê phòng quận 7","parsed":["    quận 7",{"text":"quận 7","facets":[]}],"out":[{"type":"rent","category":"rentals"},"quận 7",["for rent","rentals"]]}
+{"q":"NFD","parsed":["NFD",{"text":"NFD","facets":[]}],"out":[{},"NFD",[]]}
+{"q":"quận 7","parsed":["quận 7",{"text":"quận 7","facets":[]}],"out":[{},"quận 7",[]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"readIntent — what it says","parsed":["readIntent — what it says",{"text":"readIntent — what it says","facets":[]}],"out":[{},"readIntent — what it says",[]]}
+{"q":"reads out every filter, and nothing for a plain query","parsed":["reads out every filter, and nothing for a plain query",{"text":"reads out every filter, and nothing for a plain query","facets":[]}],"out":[{},"reads out every filter, and nothing for a plain query",[]]}
+{"q":"phòng trọ quận 7 dưới 6 triệu giá rẻ","parsed":["  quận 7 dưới 6 triệu giá rẻ",{"text":"quận 7 giá rẻ","facets":[{"kind":"priceMax","value":6000000,"source":"dưới 6 triệu","explicit":true}],"priceMax":6000000}],"out":[{"category":"rentals","price_max":6000000,"sort":"price-low"},"quận 7",["rentals","up to 6,000,000 đ","cheapest first"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"up to 6,000,000 đ","parsed":["up to 6,000,000 đ",{"text":"up to","facets":[{"kind":"priceMax","value":6000000,"source":"6,000,000 đ","explicit":false}],"priceMax":6000000}],"out":[{},"up to 6,000,000 đ",[]]}
+{"q":"cheapest first","parsed":["cheapest first",{"text":"cheapest first","facets":[]}],"out":[{"sort":"price-low"},"first",["cheapest first"]]}
+{"q":"căn hộ từ 10 đến 15 triệu","parsed":null,"out":[{"price_min":10000000,"price_max":15000000},"căn hộ",["10,000,000 đ to 15,000,000 đ"]]}
+{"q":"10,000,000 đ to 15,000,000 đ","parsed":null,"out":[{"price_min":10000000,"price_max":15000000},"",["10,000,000 đ to 15,000,000 đ"]]}
+{"q":"iPhone 15 Pro","parsed":["iPhone 15 Pro",{"text":"iPhone 15 Pro","facets":[]}],"out":[{},"iPhone 15 Pro",[]]}
+{"q":"filtersFromParams — the fields an agent passes itself","parsed":["filtersFromParams — the fields an agent passes itself",{"text":"filtersFromParams — the fields an agent passes itself","facets":[]}],"out":[{},"filtersFromParams — the fields an agent passes itself",[]]}
+{"q":"takes search_listings\\","parsed":["takes search_listings\\",{"text":"takes search_listings\\","facets":[]}],"out":[{},"takes search_listings\\",[]]}
+{"q":"q=x&type=rent&category=rentals&price_max=6000000&sort=price-low","parsed":["q=x&type= &category= &price_max=6000000&sort=price-low",{"text":"q=x&type= &category= &price_max=6000000&sort=price-low","facets":[]}],"out":[{"type":"rent"},"q=x&type= &category= &price_max=6000000&sort=price-low",["for rent"]]}
+{"q":"rent","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rentals","parsed":[" ",{"text":"","facets":[]}],"out":[{"type":"rent"},"",["for rent"]]}
+{"q":"price-low","parsed":["price-low",{"text":"price-low","facets":[]}],"out":[{},"price-low",[]]}
+{"q":"q=x&page=2","parsed":["q=x&page=2",{"text":"q=x&page=2","facets":[]}],"out":[{},"q=x&page=2",[]]}
+{"q":"vitest","parsed":["vitest",{"text":"vitest","facets":[]}],"out":[{},"vitest",[]]}
+{"q":"./query-parse","parsed":["./query-parse",{"text":"./query-parse","facets":[]}],"out":[{},"/query-parse",[]]}
+{"q":"s upper bound is `now`","parsed":["s upper bound is `now`",{"text":"s upper bound is `now`","facets":[]}],"out":[{},"s upper bound is `now`",[]]}
+{"q":"2026-08-11T00:00:00Z","parsed":["2026-08-11T00:00:00Z",{"text":"2026-08-11T00:00:00Z","facets":[]}],"out":[{},"2026-08-11T00:00:00Z",[]]}
+{"q":"parseQuery — the wireframe example","parsed":["parseQuery — the wireframe example",{"text":"parseQuery — the wireframe example","facets":[]}],"out":[{},"parseQuery — the wireframe example",[]]}
+{"q":"lifts a year and a price ceiling out, leaving the model behind","parsed":["lifts a year and a price ceiling out, leaving the model behind",{"text":"lifts a year and a price ceiling out, leaving the model behind","facets":[]}],"out":[{},"lifts a year and a price ceiling out, leaving the model behind",[]]}
+{"q":"honda vision 2024 duoi 8 trieu","parsed":["honda vision 2024 duoi 8 trieu",{"text":"honda vision","facets":[{"kind":"year","value":2024,"source":"2024","explicit":false},{"kind":"priceMax","value":8000000,"source":"duoi 8 trieu","explicit":true}],"year":2024,"priceMax":8000000}],"out":[{"price_max":8000000},"honda vision 2024",["up to 8,000,000 đ"]]}
+{"q":"honda vision","parsed":["honda vision",{"text":"honda vision","facets":[]}],"out":[{},"honda vision",[]]}
+{"q":"reads the ACCENTED spelling identically","parsed":["reads the ACCENTED spelling identically",{"text":"reads the ACCENTED spelling identically","facets":[]}],"out":[{},"reads the ACCENTED spelling identically",[]]}
+{"q":"honda vision 2024 dưới 8 triệu","parsed":["honda vision 2024 dưới 8 triệu",{"text":"honda vision","facets":[{"kind":"year","value":2024,"source":"2024","explicit":false},{"kind":"priceMax","value":8000000,"source":"dưới 8 triệu","explicit":true}],"year":2024,"priceMax":8000000}],"out":[{"price_max":8000000},"honda vision 2024",["up to 8,000,000 đ"]]}
+{"q":"honda vision","parsed":["honda vision",{"text":"honda vision","facets":[]}],"out":[{},"honda vision",[]]}
+{"q":"keeps the residual in the ORIGINAL casing and accents — it is going back in a search box","parsed":["keeps the residual in the ORIGINAL casing and accents — it is going back in a search box",{"text":"keeps the residual in the ORIGINAL casing and accents — it is going back in a search box","facets":[]}],"out":[{},"keeps the residual in the ORIGINAL casing and accents — it is going back in a search box",[]]}
+{"q":"Honda Vision 2024 Dưới 8 Triệu","parsed":["Honda Vision 2024 Dưới 8 Triệu",{"text":"Honda Vision","facets":[{"kind":"year","value":2024,"source":"2024","explicit":false},{"kind":"priceMax","value":8000000,"source":"Dưới 8 Triệu","explicit":true}],"year":2024,"priceMax":8000000}],"out":[{"price_max":8000000},"Honda Vision 2024",["up to 8,000,000 đ"]]}
+{"q":"Honda Vision","parsed":["Honda Vision",{"text":"Honda Vision","facets":[]}],"out":[{},"Honda Vision",[]]}
+{"q":"hands the chip row everything it needs: kind, value, the exact words, and whether we guessed","parsed":["hands the chip row everything it needs: kind, value, the exact words, and whether we guessed",{"text":"hands the chip row everything it needs: kind, value, the exact words, and whether we guessed","facets":[]}],"out":[{},"hands the chip row everything it needs: kind, value, the exact words, and whether we guessed",[]]}
+{"q":"honda vision 2024 dưới 8 triệu","parsed":["honda vision 2024 dưới 8 triệu",{"text":"honda vision","facets":[{"kind":"year","value":2024,"source":"2024","explicit":false},{"kind":"priceMax","value":8000000,"source":"dưới 8 triệu","explicit":true}],"year":2024,"priceMax":8000000}],"out":[{"price_max":8000000},"honda vision 2024",["up to 8,000,000 đ"]]}
+{"q":"year","parsed":["year",{"text":"year","facets":[]}],"out":[{},"year",[]]}
+{"q":"2024","parsed":["2024",{"text":"","facets":[{"kind":"year","value":2024,"source":"2024","explicit":false}],"year":2024}],"out":[{},"2024",[]]}
+{"q":"priceMax","parsed":["priceMax",{"text":"priceMax","facets":[]}],"out":[{},"priceMax",[]]}
+{"q":"dưới 8 triệu","parsed":["dưới 8 triệu",{"text":"","facets":[{"kind":"priceMax","value":8000000,"source":"dưới 8 triệu","explicit":true}],"priceMax":8000000}],"out":[{"price_max":8000000},"",["up to 8,000,000 đ"]]}
+{"q":"parseQuery — Vietnamese money words","parsed":["parseQuery — Vietnamese money words",{"text":"parseQuery — Vietnamese money words","facets":[]}],"out":[{},"parseQuery — Vietnamese money words",[]]}
+{"q":"8tr","parsed":["8tr",{"text":"","facets":[{"kind":"priceMax","value":8000000,"source":"8tr","explicit":false}],"priceMax":8000000}],"out":[{},"8tr",[]]}
+{"q":"8 tr","parsed":["8 tr",{"text":"","facets":[{"kind":"priceMax","value":8000000,"source":"8 tr","explicit":false}],"priceMax":8000000}],"out":[{},"8 tr",[]]}
+{"q":"8 trieu","parsed":["8 trieu",{"text":"","facets":[{"kind":"priceMax","value":8000000,"source":"8 trieu","explicit":false}],"priceMax":8000000}],"out":[{},"8 trieu",[]]}
+{"q":"8 triệu","parsed":["8 triệu",{"text":"","facets":[{"kind":"priceMax","value":8000000,"source":"8 triệu","explicit":false}],"priceMax":8000000}],"out":[{},"8 triệu",[]]}
+{"q":"8triệu","parsed":["8triệu",{"text":"","facets":[{"kind":"priceMax","value":8000000,"source":"8triệu","explicit":false}],"priceMax":8000000}],"out":[{},"8triệu",[]]}
+{"q":"800k","parsed":["800k",{"text":"","facets":[{"kind":"priceMax","value":800000,"source":"800k","explicit":false}],"priceMax":800000}],"out":[{},"800k",[]]}
+{"q":"800 k","parsed":["800 k",{"text":"","facets":[{"kind":"priceMax","value":800000,"source":"800 k","explicit":false}],"priceMax":800000}],"out":[{},"800 k",[]]}
+{"q":"950k","parsed":["950k",{"text":"","facets":[{"kind":"priceMax","value":950000,"source":"950k","explicit":false}],"priceMax":950000}],"out":[{},"950k",[]]}
+{"q":"xe","parsed":["xe",{"text":"xe","facets":[]}],"out":[{},"xe",[]]}

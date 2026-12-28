@@ -182,7 +182,7 @@ async fn answer_of(ctx: &Cx, case: &Value, now: DbTime) -> String {
 /// The answer, the rows of all identities, the status on the profiles and the challenges left must be those of the TypeScript.
 /// It needs `consume_challenge` (area:seller#1), the hash and the recompute (shared:lib/compliance#2) and what they call.
 #[tokio::test]
-#[ignore = "needs a throwaway database, and consume_challenge (area:seller#1)"]
+#[ignore = "needs a throwaway database"]
 async fn answers_and_leaves_what_the_typescript_does() {
     let mut raw = PgConnection::connect(&url()).await.unwrap();
     let config = DbConfig::new(&url()).unwrap().role_check(RoleCheck::Off);

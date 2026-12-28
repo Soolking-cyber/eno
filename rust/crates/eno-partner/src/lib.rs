@@ -5,4 +5,5 @@
 pub mod agent_identity_http;
 pub mod oauth_agent_scope_text;
 pub mod routes;
+pub mod webhook_endpoints;
 pub mod webhook_owner;

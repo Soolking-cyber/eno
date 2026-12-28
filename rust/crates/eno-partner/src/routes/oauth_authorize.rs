@@ -441,6 +441,11 @@ impl Form {
         self.0.iter().find(|field| field.0 == name)?.1.as_deref()
     }
 
+    /// All fields in their order; None for a file.
+    pub(crate) fn fields(self) -> Vec<(String, Option<String>)> {
+        self.0
+    }
+
     /// `kind`: the content type. None where JavaScript throws.
     pub(crate) fn read(kind: &[u8], body: &[u8]) -> Option<Self> {
         let says = |what: &[u8]| memmem::find(&kind.to_ascii_lowercase(), what).is_some();

@@ -1,0 +1,22 @@
+{
+ "data": [
+  "DELETE FROM \"Handle\"",
+  "DELETE FROM \"Conversation\"",
+  "DELETE FROM \"Listing\"",
+  "DELETE FROM \"Seller\"",
+  "DELETE FROM \"Category\"",
+  "DELETE FROM \"Profile\"",
+  "INSERT INTO \"Profile\" (id, email, \"unsubscribeToken\", \"updatedAt\") SELECT p(n), 'u'||n||'@example.com', 'u'||n, t(0) FROM generate_series(1, 101) n",
+  "INSERT INTO \"Category\" (id, slug, name, \"nameVi\", icon, color) VALUES ('c','c','c','c','i','c')",
+  "INSERT INTO \"Seller\" (id, name) VALUES ('s','S')",
+  "INSERT INTO \"Listing\" (id, title, description, price, images, location, city, \"categoryId\", \"sellerId\", \"listingType\", \"updatedAt\") SELECT 'L'||n, 'T', 'd', 0, '[]', 'x', 'x', 'c', 's', 'teacher', t(0) FROM generate_series(0, 50) n",
+  "INSERT INTO \"TeacherProfile\" (id, \"profileId\", status, \"fullName\", headline, nationality, \"currentCity\", \"consentPublicAt\", \"updatedAt\") VALUES ('tp', p(1), 'live', 'T', 'h', 'GB', 'x', t(0), t(0))",
+  "INSERT INTO \"Conversation\" (id, \"listingId\", \"buyerProfileId\", \"sellerId\", \"sellerProfileId\", \"lastMessageAt\", \"sellerUnread\") SELECT 'c'||n, 'L'||(n/100), p(2 + n%100), 's', p(1), t(172800000 + n*1000), CASE n WHEN 0 THEN 1 ELSE 0 END FROM generate_series(0, 5003) n",
+  "INSERT INTO \"Message\" (id, \"conversationId\", \"senderProfileId\", body, \"createdAt\") SELECT 'm'||n, 'c'||n, p(2 + n%100), 'x', t(172800000 + n*1000) FROM generate_series(0, 5003) n",
+  "INSERT INTO \"Message\" (id, \"conversationId\", \"senderProfileId\", body, \"createdAt\") SELECT 'w'||n, 'c'||n, p(1), 'x', t(259200000 + n*1000) FROM unnest(ARRAY[2, 10]) n"
+ ],
+ "count": 4998,
+ "first": "c1",
+ "last": "c5000",
+ "sha256": "6017a9aa4f886e1528be0d5ffd345cd1ce49fb21ca4f490653c24e71805a8c63"
+}

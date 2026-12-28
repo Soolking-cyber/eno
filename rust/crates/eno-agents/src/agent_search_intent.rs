@@ -6,7 +6,7 @@
 use std::ops::Range;
 use std::sync::LazyLock;
 
-use eno_base::query_parse::{QueryFacetKind, parse_query};
+use eno_base::query_parse::{ParsedQuery, QueryFacetKind, parse_query};
 use eno_base::vnd::{MoneyLocale, format_money_full};
 use eno_db::DbTime;
 use js_compat::number;
@@ -238,7 +238,7 @@ struct Price {
 
 const PRICE_FLOOR: f64 = 50_000.0;
 
-fn read_price(rules: &Rules, s: &str, year: i32) -> Option<Price> {
+fn read_price(rules: &Rules, s: &str, parse: &dyn Fn(&str) -> ParsedQuery) -> Option<Price> {
     let t = hold_names(rules, s);
     let t = rules.tail.replace_all(&t, "$1");
     let words = rules.range_words.find(&t).map(|m| {
@@ -263,7 +263,7 @@ fn read_price(rules: &Rules, s: &str, year: i32) -> Option<Price> {
             max: Some(high),
         });
     }
-    let parsed = parse_query(&t, year);
+    let parsed = parse(&t);
     let is_year = |kind| kind == QueryFacetKind::Year;
     let mut bounds = parsed.facets.iter().filter(|f| !is_year(f.kind)).peekable();
     if bounds.peek().is_none()
@@ -307,10 +307,16 @@ fn say_price(min: Option<f64>, max: Option<f64>, money: &dyn Fn(f64) -> String) 
 #[must_use]
 pub fn read_intent(q: &str) -> AgentIntent {
     let year = DbTime::now().as_utc().year();
-    intent(q, year, &|n| format_money_full(n, "₫", MoneyLocale::En))
+    intent(q, &|text| parse_query(text, year), &|n| {
+        format_money_full(n, "₫", MoneyLocale::En)
+    })
 }
 
-fn intent(q: &str, year: i32, money: &dyn Fn(f64) -> String) -> AgentIntent {
+fn intent(
+    q: &str,
+    parse: &dyn Fn(&str) -> ParsedQuery,
+    money: &dyn Fn(f64) -> String,
+) -> AgentIntent {
     let mut out = AgentIntent::default();
     let mut s = one_space(&nfc(q));
     let Some(rules) = RULES.as_ref() else {
@@ -344,7 +350,7 @@ fn intent(q: &str, year: i32, money: &dyn Fn(f64) -> String) -> AgentIntent {
         filters.category = Some("rentals");
         say("rentals");
     }
-    if let Some(price) = read_price(rules, &s, year) {
+    if let Some(price) = read_price(rules, &s, parse) {
         s = price.text;
         filters.price_min = price.min;
         filters.price_max = price.max;
@@ -398,6 +404,7 @@ pub fn filters_from_params(sp: &[(String, String)]) -> Option<Vec<(&'static str,
 #[allow(clippy::unwrap_used)]
 pub(crate) mod tests {
     use super::*;
+    use eno_base::query_parse::QueryFacet;
     use js_compat::intl::{Locale, format_number};
     use serde_json::{Value, json};
 
@@ -407,7 +414,7 @@ pub(crate) mod tests {
     }
 
     pub fn cases(name: &str, kept: &str) -> Vec<Value> {
-        let full = std::env::var("SHARED_LIB_3_FULL").ok();
+        let full = std::env::var("SHARED_LIB_4_FULL").ok();
         let full = full.map(|dir| std::fs::read_to_string(format!("{dir}/{name}.jsonl")).unwrap());
         let text = full.as_deref().unwrap_or(kept);
         text.lines()
@@ -415,19 +422,52 @@ pub(crate) mod tests {
             .collect()
     }
 
-    #[test]
-    fn as_typescript_reads_them() {
-        let kept = include_str!("../tests/fixtures/shared-lib-3-intent.jsonl");
+    fn parsed(v: &Value) -> ParsedQuery {
+        let facet = |f: &Value| QueryFacet {
+            kind: match f["kind"].as_str().unwrap() {
+                "year" => QueryFacetKind::Year,
+                "priceMin" => QueryFacetKind::PriceMin,
+                _ => QueryFacetKind::PriceMax,
+            },
+            value: f["value"].as_f64().unwrap(),
+            source: f["source"].as_str().unwrap().to_owned(),
+            explicit: f["explicit"] == true,
+        };
+        ParsedQuery {
+            text: v["text"].as_str().unwrap().to_owned(),
+            year: v["year"].as_f64(),
+            price_min: v["priceMin"].as_f64(),
+            price_max: v["priceMax"].as_f64(),
+            facets: v["facets"].as_array().unwrap().iter().map(facet).collect(),
+        }
+    }
+
+    fn all_cases(parse: &dyn Fn(&Value, &str) -> ParsedQuery) {
+        let kept = include_str!("../tests/fixtures/shared-lib-4-intent.jsonl");
         let mut n = 0;
         for case in cases("intent", kept) {
             let q = case["q"].as_str().unwrap();
-            let got = intent(q, 2026, &money);
+            let got = intent(q, &|text| parse(&case["parsed"], text), &money);
             let got = json!([got.filters, got.text, got.read]);
             let plain = |v: &Value| js_compat::json::stringify(v).unwrap();
             assert_eq!(plain(&got), plain(&case["out"]), "{q:?}");
             n += 1;
         }
-        assert!(n > 300, "{n}");
+        assert!(n > 200, "{n}");
+    }
+
+    /// With the answer `parseQuery` gave in TypeScript, and only for the text TypeScript asked about.
+    #[test]
+    fn as_typescript_reads_them() {
+        all_cases(&|recorded, text| {
+            assert_eq!(recorded[0].as_str(), Some(text));
+            parsed(&recorded[1])
+        });
+    }
+
+    #[test]
+    fn as_typescript_with_the_real_parser() {
+        all_cases(&|_, text| parse_query(text, 2026));
     }
 
     #[test]

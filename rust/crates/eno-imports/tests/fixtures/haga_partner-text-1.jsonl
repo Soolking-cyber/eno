@@ -1,0 +1,461 @@
+{"f":"readOn","a":[1797450000000],"r":{"en":"17 December 2026","vi":"17/12/2026"}}
+{"f":"readOn","a":[1799107200000],"r":{"en":"5 January 2027","vi":"05/01/2027"}}
+{"f":"readOn","a":[1798736399999],"r":{"en":"31 December 2026","vi":"31/12/2026"}}
+{"f":"readOn","a":[1798736400000],"r":{"en":"1 January 2027","vi":"01/01/2027"}}
+{"f":"readOn","a":[1788955200000],"r":{"en":"9 September 2026","vi":"09/09/2026"}}
+{"f":"readOn","a":[1835406000000],"r":{"en":"29 February 2028","vi":"29/02/2028"}}
+{"f":"priceBlock","a":[1,{"en":"25 November 2026","vi":"25/11/2026"},"en"],"r":"# Price\n- 1 đ, as HAGA publishes it (read 25 November 2026)."}
+{"f":"priceBlock","a":[1,{"en":"25 November 2026","vi":"25/11/2026"},"vi"],"r":"# Giá\n- 1 đ, theo giá HAGA công bố (cập nhật 25/11/2026)."}
+{"f":"priceBlock","a":[500,{"en":"25 November 2026","vi":"25/11/2026"},"en"],"r":"# Price\n- 500 đ, as HAGA publishes it (read 25 November 2026)."}
+{"f":"priceBlock","a":[500,{"en":"25 November 2026","vi":"25/11/2026"},"vi"],"r":"# Giá\n- 500 đ, theo giá HAGA công bố (cập nhật 25/11/2026)."}
+{"f":"priceBlock","a":[1000,{"en":"25 November 2026","vi":"25/11/2026"},"en"],"r":"# Price\n- 1,000 đ, as HAGA publishes it (read 25 November 2026)."}
+{"f":"priceBlock","a":[1000,{"en":"25 November 2026","vi":"25/11/2026"},"vi"],"r":"# Giá\n- 1.000 đ, theo giá HAGA công bố (cập nhật 25/11/2026)."}
+{"f":"priceBlock","a":[800000,{"en":"25 November 2026","vi":"25/11/2026"},"en"],"r":"# Price\n- 800,000 đ, as HAGA publishes it (read 25 November 2026)."}
+{"f":"priceBlock","a":[800000,{"en":"25 November 2026","vi":"25/11/2026"},"vi"],"r":"# Giá\n- 800.000 đ, theo giá HAGA công bố (cập nhật 25/11/2026)."}
+{"f":"priceBlock","a":[1500000,{"en":"25 November 2026","vi":"25/11/2026"},"en"],"r":"# Price\n- 1,500,000 đ, as HAGA publishes it (read 25 November 2026)."}
+{"f":"priceBlock","a":[1500000,{"en":"25 November 2026","vi":"25/11/2026"},"vi"],"r":"# Giá\n- 1.500.000 đ, theo giá HAGA công bố (cập nhật 25/11/2026)."}
+{"f":"priceBlock","a":[2350000,{"en":"25 November 2026","vi":"25/11/2026"},"en"],"r":"# Price\n- 2,350,000 đ, as HAGA publishes it (read 25 November 2026)."}
+{"f":"priceBlock","a":[2350000,{"en":"25 November 2026","vi":"25/11/2026"},"vi"],"r":"# Giá\n- 2.350.000 đ, theo giá HAGA công bố (cập nhật 25/11/2026)."}
+{"f":"readLine","a":[{"en":"25 November 2026","vi":"25/11/2026"},"en"],"r":"Prices as HAGA publishes them (read 25 November 2026). HAGA checks the device first, free, and confirms the price before any work."}
+{"f":"readLine","a":[{"en":"5 January 2027","vi":"05/01/2027"},"en"],"r":"Prices as HAGA publishes them (read 5 January 2027). HAGA checks the device first, free, and confirms the price before any work."}
+{"f":"readLine","a":[{"en":"25 November 2026","vi":"25/11/2026"},"vi"],"r":"Giá theo bảng giá HAGA công bố (cập nhật 25/11/2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa."}
+{"f":"readLine","a":[{"en":"5 January 2027","vi":"05/01/2027"},"vi"],"r":"Giá theo bảng giá HAGA công bố (cập nhật 05/01/2027). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa."}
+{"f":"text","a":["","www.haga\n0925 435 688\nTại sao chọn HAGA\nC\nXem thêm: sản phẩm cũ khác\nWhatsApp us"],"r":[]}
+{"f":"text","a":[null,"D\nWhy customers love HAGA\nmessenger\nC\n# Head\nSee also: other pre-owned products\n+84 92 543 5688\nWhy choose us"],"r":["D"]}
+{"f":"text","a":["- item two\n\n# Head\nmessenger\n800.000–1.500.000 ₫\n","Facebook page\n800.000–1.500.000 ₫"],"r":["- item two","# Head","800.000–1.500.000 ₫"]}
+{"f":"text","a":["Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nhttps://x.com\n padded \n\nWhy customers love HAGA","840925435688\nFor more information please read warranty"],"r":["padded"]}
+{"f":"text","a":[null,""],"r":[]}
+{"f":"text","a":[null,null],"r":[]}
+{"f":"text","a":["Tại sao chọn HAGA\n+84 92 543 5688","\nXem thêm: sản phẩm cũ khác\nhttps://x.com\nfoo.comộ\nA\nA\nfoo.comộ"],"r":[]}
+{"f":"text","a":["www.haga\n- item one\nHotline now\nwww.haga\nTẠI SAO LẠI CHỌN HAGA\nTẠI SAO LẠI CHỌN HAGA","WhatsApp us\nSee also: other pre-owned products\nwww.haga\n800.000–1.500.000 ₫"],"r":["- item one"]}
+{"f":"text","a":["","Facebook page\nZalo\nHTTP:\n092.5435.688\nfoo.com"],"r":[]}
+{"f":"text","a":["TẠI SAO LẠI CHỌN HAGA\nXem thêm: sản phẩm cũ khác","foo.vnx\nXin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nD"],"r":[]}
+{"f":"text","a":["Hotline now\nTại sao chọn HAGA\nhttps://x.com","See also: other pre-owned products\nvì sao chọn haga"],"r":[]}
+{"f":"text","a":["mini-LED up to 1600 nits, 1.000.000:1 contrast\nD\na@b.com",""],"r":["mini-LED up to 1600 nits, 1.000.000:1 contrast","D"]}
+{"f":"text","a":["B","TẠI SAO LẠI CHỌN HAGA\n800.000–1.500.000 ₫\nC\nXem thêm: sản phẩm cũ khác"],"r":["B"]}
+{"f":"text","a":[null,""],"r":[]}
+{"f":"text","a":["Why choose us\n+84 92 543 5688\neno.vn\nXin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\n092.5435.688","RAM 16 GB\r\nFor more information please read warranty"],"r":["Why choose us","+84 92 543 5688","RAM 16 GB"]}
+{"f":"text","a":["","## Why Choose HAGA?\nC\n- item two\ni7 @ 2.8GHz\n- item two\n- For more information, please read WARRANTY RULES\n092.5435.688"],"r":[]}
+{"f":"text","a":["092.5435.688\nSee also: other pre-owned products\n padded \nFacebook page","092.5435.688\nwww.haga\nWhy choose us\nfoo.com\n10925435688"],"r":["padded","Why choose us","10925435688"]}
+{"f":"text","a":["Tại sao chọn HAGA\nmessenger","foo.com\ni7 @ 2.8GHz\nvì sao chọn haga\n092.5435.688"],"r":[]}
+{"f":"text","a":["For more information please read warranty\na@b.com\n\nZalo\n# Head\nWhy customers love HAGA","800.000–1.500.000 ₫\n- item one\neno.vn\nFor more information please read warranty\n- item two\nTại sao chọn HAGA\nhttps://x.com"],"r":["# Head"]}
+{"f":"text","a":["foo.com\n840925435688\ni7 @ 2.8GHz\n- item one\ni7 @ 2.8GHz","foo.comộ\nhttps://x.com\n10925435688\nWhatsApp us\nTại sao chọn HAGA"],"r":["i7 @ 2.8GHz","- item one","10925435688"]}
+{"f":"text","a":["10925435688\nwww.haga\nmini-LED up to 1600 nits, 1.000.000:1 contrast\n# Head\n10925435688\n  ","092.5435.688\nC\nfoo.com\nFor more information please read warranty\n# Head"],"r":["10925435688","mini-LED up to 1600 nits, 1.000.000:1 contrast","# Head","C"]}
+{"f":"text","a":[" padded \nwww.haga\nFor more information please read warranty\n10925435688\n  ",""],"r":["padded","10925435688"]}
+{"f":"text","a":[null,"# Head\nfoo.comộ"],"r":["# Head"]}
+{"f":"text","a":[null,"840925435688\nHTTP:\nZalo\nXem thêm: sản phẩm cũ khác\nvì sao chọn haga"],"r":[]}
+{"f":"text","a":["","+84 92 543 5688\nfoo.com\nWhatsApp us\nmini-LED up to 1600 nits, 1.000.000:1 contrast\nfoo.comộ\n## Why Choose HAGA?\nWhatsApp us"],"r":["+84 92 543 5688","mini-LED up to 1600 nits, 1.000.000:1 contrast"]}
+{"f":"text","a":["D\nD",""],"r":["D"]}
+{"f":"text","a":["",null],"r":[]}
+{"f":"text","a":["","Why choose us\n"],"r":["Why choose us"]}
+{"f":"text","a":["- item one\n padded \nmessenger\nWhy choose us\nmini-LED up to 1600 nits, 1.000.000:1 contrast","Why customers love HAGA\n# Head\nWhy choose us\nTẠI SAO LẠI CHỌN HAGA\n- item one\nWhy choose us\n- item one\n  "],"r":["- item one","padded","Why choose us","mini-LED up to 1600 nits, 1.000.000:1 contrast"]}
+{"f":"text","a":["Hotline now\nHTTP:","- For more information, please read WARRANTY RULES"],"r":[]}
+{"f":"text","a":["HTTP:\nSee also: other pre-owned products\n092.5435.688\nmini-LED up to 1600 nits, 1.000.000:1 contrast","Xem thêm: sản phẩm cũ khác"],"r":["mini-LED up to 1600 nits, 1.000.000:1 contrast"]}
+{"f":"text","a":["10925435688\n## Why Choose HAGA?\nWhatsApp us",""],"r":["10925435688"]}
+{"f":"text","a":["vì sao chọn haga\nfoo.comộ","A\nfoo.vnx\n  \nwww.haga\nWhy choose us\nRAM 16 GB\r"],"r":[]}
+{"f":"text","a":["foo.vnx",null],"r":["foo.vnx"]}
+{"f":"text","a":[null,null],"r":[]}
+{"f":"text","a":[null,""],"r":[]}
+{"f":"text","a":["  \nwww.haga\nhttps://x.com\n- item two","B\n  \n"],"r":["- item two","B"]}
+{"f":"text","a":["HTTP:\nx@y\nZalo\n\nwww.haga\n- item two","Tại sao chọn HAGA\nZalo\neno.vn\n- item two\nSee also: other pre-owned products"],"r":["x@y","- item two"]}
+{"f":"text","a":["- For more information, please read WARRANTY RULES\nTẠI SAO LẠI CHỌN HAGA\nmini-LED up to 1600 nits, 1.000.000:1 contrast\nTẠI SAO LẠI CHỌN HAGA",null],"r":[]}
+{"f":"text","a":["- item one\n10925435688\nhttps://x.com\nWhy customers love HAGA\nWhy choose us\n- item two","Why customers love HAGA\nHTTP:\n840925435688"],"r":["- item one","10925435688"]}
+{"f":"text","a":["Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\n- For more information, please read WARRANTY RULES\nmini-LED up to 1600 nits, 1.000.000:1 contrast\nTại sao chọn HAGA\n0925 435 688\nZalo",null],"r":["mini-LED up to 1600 nits, 1.000.000:1 contrast"]}
+{"f":"text","a":["eno.vn\n- item two","https://x.com\nZalo\n# Head\nvì sao chọn haga"],"r":["- item two","# Head"]}
+{"f":"text","a":[null,"C\na@b.com\n# Head\n- For more information, please read WARRANTY RULES"],"r":["C","# Head"]}
+{"f":"text","a":["092.5435.688\nC\nWhatsApp us\na@b.com\n- For more information, please read WARRANTY RULES",null],"r":["C"]}
+{"f":"text","a":["eno.vn\nRAM 16 GB\r\n10925435688\n0925 435 688\nfoo.com\nfoo.vnx","## Why Choose HAGA?\nB"],"r":["RAM 16 GB","10925435688","foo.vnx"]}
+{"f":"text","a":["messenger\n10925435688\ni7 @ 2.8GHz\nHTTP:\n# Head\nFacebook page",null],"r":["10925435688","i7 @ 2.8GHz","# Head"]}
+{"f":"text","a":["Xem thêm: sản phẩm cũ khác\nwww.haga",null],"r":[]}
+{"f":"text","a":[null,"Xem thêm: sản phẩm cũ khác"],"r":[]}
+{"f":"text","a":["www.haga","Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nZalo\n800.000–1.500.000 ₫\n0925 435 688\nmessenger\nfoo.comộ\nA"],"r":["800.000–1.500.000 ₫","A"]}
+{"f":"text","a":[null,"RAM 16 GB\r\n\n092.5435.688\nfoo.vnx\n"],"r":["RAM 16 GB","foo.vnx"]}
+{"f":"text","a":["eno.vn\nZalo\n## Why Choose HAGA?\nC"," padded \n- For more information, please read WARRANTY RULES\n- item one\nXin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nA\n- item two\nvì sao chọn haga\nfoo.comộ"],"r":[]}
+{"f":"text","a":["840925435688\n092.5435.688","See also: other pre-owned products\n# Head\nRAM 16 GB\r\n- For more information, please read WARRANTY RULES\n092.5435.688\n+84 92 543 5688\n## Why Choose HAGA?"],"r":["# Head","RAM 16 GB","+84 92 543 5688"]}
+{"f":"text","a":[null,""],"r":[]}
+{"f":"text","a":["B\nWhatsApp us\n10925435688\nhttps://x.com","- item two\nfoo.vnx\nFacebook page\nA\nXin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nwww.haga\nWhy customers love HAGA\nFacebook page"],"r":["B","10925435688","- item two","foo.vnx","A"]}
+{"f":"text","a":["D\n+84 92 543 5688\nWhatsApp us\ni7 @ 2.8GHz","https://x.com\n+84 92 543 5688"],"r":["D","+84 92 543 5688","i7 @ 2.8GHz"]}
+{"f":"text","a":["","- item one\nvì sao chọn haga\nWhy choose us\nC\nFacebook page\nWhy customers love HAGA\nFacebook page"],"r":["- item one"]}
+{"f":"text","a":["C","840925435688\n\nTẠI SAO LẠI CHỌN HAGA\nFacebook page\nB\nTại sao chọn HAGA"],"r":["C"]}
+{"f":"text","a":["a@b.com\nx@y\nmessenger\n800.000–1.500.000 ₫\nXem thêm: sản phẩm cũ khác\nHotline now","B\n padded \n- item two\n- For more information, please read WARRANTY RULES\nWhy customers love HAGA\n840925435688\nwww.haga\n# Head"],"r":["x@y","800.000–1.500.000 ₫","B","padded","- item two"]}
+{"f":"text","a":["Zalo\n\n\n## Why Choose HAGA?","0925 435 688\n\nWhy customers love HAGA\n840925435688"],"r":[]}
+{"f":"text","a":["","x@y\nD"],"r":["x@y","D"]}
+{"f":"text","a":[null,"Why choose us"],"r":["Why choose us"]}
+{"f":"text","a":["foo.comộ",null],"r":[]}
+{"f":"text","a":["foo.vnx\nXem thêm: sản phẩm cũ khác\n840925435688\n## Why Choose HAGA?\nTẠI SAO LẠI CHỌN HAGA","Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nwww.haga\nmini-LED up to 1600 nits, 1.000.000:1 contrast\nhttps://x.com"],"r":["foo.vnx"]}
+{"f":"text","a":[null,null],"r":[]}
+{"f":"text","a":["x@y\n800.000–1.500.000 ₫\n  ","For more information please read warranty\nA\nA"],"r":["x@y","800.000–1.500.000 ₫","A"]}
+{"f":"text","a":["i7 @ 2.8GHz\nXin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nmessenger\n- item one","WhatsApp us\nTẠI SAO LẠI CHỌN HAGA\n092.5435.688\n\nvì sao chọn haga\neno.vn\nFor more information please read warranty\neno.vn"],"r":["i7 @ 2.8GHz","- item one"]}
+{"f":"text","a":[" padded \na@b.com\nTẠI SAO LẠI CHỌN HAGA\nmessenger\nA",null],"r":["padded"]}
+{"f":"text","a":["  \nHotline now\nhttps://x.com","0925 435 688\n\n  \n+84 92 543 5688\nvì sao chọn haga\nhttps://x.com\n+84 92 543 5688"],"r":["+84 92 543 5688"]}
+{"f":"text","a":["mini-LED up to 1600 nits, 1.000.000:1 contrast\n- For more information, please read WARRANTY RULES",null],"r":["mini-LED up to 1600 nits, 1.000.000:1 contrast"]}
+{"f":"text","a":["foo.com\nwww.haga\nWhy customers love HAGA\n\nwww.haga","Why customers love HAGA\nfoo.comộ"],"r":[]}
+{"f":"text","a":["800.000–1.500.000 ₫\nwww.haga\nB\nB\neno.vn","Tại sao chọn HAGA\nHTTP:"],"r":["800.000–1.500.000 ₫","B"]}
+{"f":"text","a":["840925435688","- item one\nWhy choose us\nvì sao chọn haga\nx@y\nfoo.comộ\nTại sao chọn HAGA\nWhatsApp us\na@b.com"],"r":["- item one","Why choose us"]}
+{"f":"text","a":[null,"Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\n padded "],"r":["padded"]}
+{"f":"text","a":["For more information please read warranty\nfoo.vnx\n840925435688\nWhy choose us","mini-LED up to 1600 nits, 1.000.000:1 contrast\neno.vn\n- For more information, please read WARRANTY RULES\n10925435688\nmessenger"],"r":["foo.vnx","Why choose us","mini-LED up to 1600 nits, 1.000.000:1 contrast","10925435688"]}
+{"f":"text","a":[null,"Xem thêm: sản phẩm cũ khác\na@b.com\n800.000–1.500.000 ₫\nC\ni7 @ 2.8GHz"],"r":["800.000–1.500.000 ₫","C","i7 @ 2.8GHz"]}
+{"f":"text","a":["\n092.5435.688\n800.000–1.500.000 ₫\nHotline now\n\nmessenger","Why choose us\nWhatsApp us\n- For more information, please read WARRANTY RULES"],"r":["800.000–1.500.000 ₫","Why choose us"]}
+{"f":"text","a":[null,"  \neno.vn\nB\n padded \neno.vn\n  \nx@y\nfoo.comộ"],"r":["B","padded","x@y"]}
+{"f":"text","a":[null,"Why customers love HAGA\nRAM 16 GB\r\n padded \nWhy customers love HAGA"],"r":[]}
+{"f":"text","a":["mini-LED up to 1600 nits, 1.000.000:1 contrast\n10925435688\n0925 435 688\na@b.com\nHotline now\nx@y","x@y\nTại sao chọn HAGA\nHotline now"],"r":["mini-LED up to 1600 nits, 1.000.000:1 contrast","10925435688","x@y"]}
+{"f":"text","a":["eno.vn\nC","C\nHotline now\ni7 @ 2.8GHz"],"r":["C","i7 @ 2.8GHz"]}
+{"f":"text","a":[null,"Why customers love HAGA"],"r":[]}
+{"f":"text","a":["A","vì sao chọn haga\nSee also: other pre-owned products\nD"],"r":["A"]}
+{"f":"text","a":["","C\nmini-LED up to 1600 nits, 1.000.000:1 contrast\nRAM 16 GB\r"],"r":["C","mini-LED up to 1600 nits, 1.000.000:1 contrast","RAM 16 GB"]}
+{"f":"text","a":[null,"Xem thêm: sản phẩm cũ khác\n0925 435 688\nWhatsApp us"],"r":[]}
+{"f":"text","a":[null,"800.000–1.500.000 ₫\nXin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nB\nfoo.com"],"r":["800.000–1.500.000 ₫","B"]}
+{"f":"text","a":["800.000–1.500.000 ₫\nvì sao chọn haga\n+84 92 543 5688","- For more information, please read WARRANTY RULES\nWhy customers love HAGA\nmessenger\n- item one\nZalo\nfoo.com\n0925 435 688\nSee also: other pre-owned products"],"r":["800.000–1.500.000 ₫"]}
+{"f":"text","a":["messenger",null],"r":[]}
+{"f":"text","a":[null,"i7 @ 2.8GHz\nHTTP:\nhttps://x.com\n padded \n padded "],"r":["i7 @ 2.8GHz","padded"]}
+{"f":"text","a":[null,"HTTP:\n  \nSee also: other pre-owned products\neno.vn"],"r":[]}
+{"f":"text","a":["","800.000–1.500.000 ₫\na@b.com\nHotline now\nmessenger\n- For more information, please read WARRANTY RULES\nWhy customers love HAGA\nSee also: other pre-owned products\nx@y"],"r":["800.000–1.500.000 ₫"]}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Screen replacement\n  Warranty: 2months \r\nKhông bảo hành (kính)","en"],"r":"warranty 2 months"}
+{"f":"terms","a":["12–24-month warranty (SSD)\nThời gian: 30 phút\n30 day warranty","vi"],"r":"30 phút"}
+{"f":"terms","a":["no warrantys\nEstimated time : 45 minutes\nWarranty: 3months\nWarranty: No","en"],"r":"warranty 3 months, 45 minutes"}
+{"f":"terms","a":["30 day warranty\nThời gian hoàn thành: 2-3 ngày\n1-year warranty","en"],"r":"warranty 30 days"}
+{"f":"terms","a":["Warranty","en"],"r":null}
+{"f":"terms","a":["No warranty (screen bezel, per HAGA policy)","vi"],"r":null}
+{"f":"terms","a":["warranty:\nScreen replacement","vi"],"r":null}
+{"f":"terms","a":["Estimate time: 2-3 days\nThời gian hoàn thành: 2-3 ngày","vi"],"r":"2-3 ngày"}
+{"f":"terms","a":["Warranty : 6 Month (screen)\nWarranty : 6 Month (screen)","vi"],"r":null}
+{"f":"terms","a":["Estimated time : 45 minutes\n3 - 6 months warranty","en"],"r":"warranty 3 - 6 months, 45 minutes"}
+{"f":"terms","a":["Estimate time: 2-3 days\nWARRANTY: none\n6 month warranty","en"],"r":"no warranty, 2-3 days"}
+{"f":"terms","a":["  Warranty: 2months \r","en"],"r":"warranty 2 months"}
+{"f":"terms","a":["Warranty: 3months","vi"],"r":null}
+{"f":"terms","a":[null,"en"],"r":null}
+{"f":"terms","a":["\n1-Years Warranty (OEM battery)","vi"],"r":null}
+{"f":"terms","a":["3 - 6 months warranty\n1-year warranty\nWARRANTY: none\nkhông bảo hành","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["12–24-month warranty (SSD)\nBảo hành: không","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["1-year warranty\nWarranty: No\n","en"],"r":"warranty 1 year"}
+{"f":"terms","a":["Không bảo hành (kính)","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["Warranty : 6 Month (screen)\n1-year warranty\n2 week warranty x y","vi"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["estimate time:\nWARRANTY: none\nBảo hành: 12tháng\nWARRANTY: none","en"],"r":"no warranty"}
+{"f":"terms","a":["3 - 6 months warranty","vi"],"r":null}
+{"f":"terms","a":["estimate time:\nNo warranty (screen bezel, per HAGA policy)","en"],"r":"no warranty"}
+{"f":"terms","a":["","en"],"r":null}
+{"f":"terms","a":["","en"],"r":null}
+{"f":"terms","a":["không bảo hành\nestimate time:\nTime: 1 day\n1-year warranty","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["Thời gian: 30 phút\nBảo hành 3 tháng\nNo warranty (screen bezel, per HAGA policy)","en"],"r":"no warranty"}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Estimate time: 2-3 days\nEstimate time: 2-3 days\nWarranty: No\nBảo hành: 12tháng","vi"],"r":"bảo hành 12 tháng"}
+{"f":"terms","a":["estimate time:","en"],"r":null}
+{"f":"terms","a":["12–24-month warranty (SSD)\nWARRANTY: none\n1-Years Warranty (OEM battery)","vi"],"r":null}
+{"f":"terms","a":["Warranty 12 months\nThời gian hoàn thành: 2-3 ngày","en"],"r":"warranty 12 months"}
+{"f":"terms","a":["Không bảo hành (kính)","en"],"r":null}
+{"f":"terms","a":["Warranty: No\nKhông bảo hành (kính)\nBẢO HÀNH 6 THÁNG\nTime: 1 day","en"],"r":"no warranty"}
+{"f":"terms","a":["estimate time:\nEstimated time : 45 minutes\nkhông bảo hành\nWarranty: No","en"],"r":"no warranty, 45 minutes"}
+{"f":"terms","a":["","en"],"r":null}
+{"f":"terms","a":["12–24-month warranty (SSD)\nno warrantys\n12–24-month warranty (SSD)\nThời gian: 30 phút","vi"],"r":"30 phút"}
+{"f":"terms","a":["\nNo warranty (screen bezel, per HAGA policy)\n12–24-month warranty (SSD)\nThời gian hoàn thành: 2-3 ngày","vi"],"r":"2-3 ngày"}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["6 month warranty\n3 - 6 months warranty","en"],"r":"warranty 6 months"}
+{"f":"terms","a":["estimate time:","vi"],"r":null}
+{"f":"terms","a":["No warranty (screen bezel, per HAGA policy)","en"],"r":"no warranty"}
+{"f":"terms","a":["Warranty: No\nkhông bảo hành\n3 - 6 months warranty\nThời gian hoàn thành: 2-3 ngày","en"],"r":"no warranty"}
+{"f":"terms","a":["WARRANTY: none","vi"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Bảo hành 3 tháng\n2 week warranty x y\nkhông bảo hành","vi"],"r":"bảo hành 3 tháng"}
+{"f":"terms","a":["Screen replacement\n6 month warranty","en"],"r":"warranty 6 months"}
+{"f":"terms","a":["1-year warranty\nWarranty: 3months","vi"],"r":null}
+{"f":"terms","a":["Bảo hành 3 tháng\nNo warranty (screen bezel, per HAGA policy)","en"],"r":"no warranty"}
+{"f":"terms","a":["3 - 6 months warranty\nkhông bảo hành\n30 day warranty","en"],"r":"warranty 3 - 6 months"}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Bảo hành: không\n  Warranty: 2months \r","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["30 day warranty","en"],"r":"warranty 30 days"}
+{"f":"terms","a":["BẢO HÀNH 6 THÁNG\n1-year warranty\n1-year warranty","vi"],"r":"bảo hành 6 THÁNG"}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Không bảo hành (kính)\n1-Years Warranty (OEM battery)","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["1-Years Warranty (OEM battery)\nWarranty : 6 Month (screen)\nTime: 1 day","en"],"r":"warranty 1 year (OEM battery)"}
+{"f":"terms","a":["Warranty","en"],"r":null}
+{"f":"terms","a":["Bảo hành 3 tháng\nThời gian sửa","vi"],"r":"bảo hành 3 tháng"}
+{"f":"terms","a":["30 day warranty\n  Warranty: 2months \r\n3 - 6 months warranty","vi"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["30 day warranty\nkhông bảo hành\nEstimated time : 45 minutes","en"],"r":"warranty 30 days, 45 minutes"}
+{"f":"terms","a":["Không bảo hành (kính)\nWarranty: No","en"],"r":"no warranty"}
+{"f":"terms","a":["2 week warranty x y\nNo warranty (screen bezel, per HAGA policy)\nThời gian hoàn thành: 2-3 ngày","en"],"r":"no warranty"}
+{"f":"terms","a":["12–24-month warranty (SSD)\nEstimate time: 2-3 days","en"],"r":"warranty 12–24 months (SSD), 2-3 days"}
+{"f":"terms","a":["không bảo hành\nWarranty 12 months\nNo warranty (screen bezel, per HAGA policy)","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["Estimated time : 45 minutes\nTime: 1 day\nNo warranty (screen bezel, per HAGA policy)","vi"],"r":null}
+{"f":"terms","a":["","en"],"r":null}
+{"f":"terms","a":["Estimate time: 2-3 days\n30 day warranty\nno warrantys","vi"],"r":null}
+{"f":"terms","a":["Estimated time : 45 minutes","en"],"r":"45 minutes"}
+{"f":"terms","a":["30 day warranty\nBảo hành: không","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["  Warranty: 2months \r\nEstimate time: 2-3 days\n1-Years Warranty (OEM battery)\nScreen replacement","vi"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["","en"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Time: 1 day\nBẢO HÀNH 6 THÁNG\n12–24-month warranty (SSD)\nScreen replacement","vi"],"r":"bảo hành 6 THÁNG"}
+{"f":"terms","a":["3 - 6 months warranty","vi"],"r":null}
+{"f":"terms","a":["Time: 1 day\nkhông bảo hành\nestimate time:\n","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["BẢO HÀNH 6 THÁNG","vi"],"r":"bảo hành 6 THÁNG"}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Warranty","vi"],"r":null}
+{"f":"terms","a":["Estimate time: 2-3 days\nWarranty: 3months\nThời gian sửa\nScreen replacement","vi"],"r":null}
+{"f":"terms","a":["Warranty 12 months","en"],"r":"warranty 12 months"}
+{"f":"terms","a":["WARRANTY: none\nestimate time:\n30 day warranty\nKhông bảo hành (kính)","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["6 month warranty\n","en"],"r":"warranty 6 months"}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Estimated time : 45 minutes\nestimate time:\n12–24-month warranty (SSD)\n3 - 6 months warranty","vi"],"r":null}
+{"f":"terms","a":["Warranty 12 months\n3 - 6 months warranty\nestimate time:","en"],"r":"warranty 12 months"}
+{"f":"terms","a":["no warrantys","vi"],"r":null}
+{"f":"terms","a":["Warranty: No\nEstimate time: 2-3 days\n  Warranty: 2months \r","vi"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["no warrantys","en"],"r":null}
+{"f":"terms","a":["","en"],"r":null}
+{"f":"terms","a":["No warranty (screen bezel, per HAGA policy)\nBảo hành: không\nBảo hành: 12tháng","en"],"r":"no warranty"}
+{"f":"terms","a":["Thời gian: 30 phút\n2 week warranty x y","vi"],"r":"30 phút"}
+{"f":"terms","a":["\nWarranty: 3months","vi"],"r":null}
+{"f":"terms","a":["Warranty: 3months\n1-Years Warranty (OEM battery)","en"],"r":"warranty 3 months"}
+{"f":"terms","a":["6 month warranty\nwarranty:\nBảo hành: không","en"],"r":"warranty 6 months"}
+{"f":"terms","a":["không bảo hành\nBảo hành 3 tháng\nBẢO HÀNH 6 THÁNG","en"],"r":null}
+{"f":"terms","a":[null,"vi"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["estimate time:\n2 week warranty x y\nWARRANTY: none","vi"],"r":null}
+{"f":"terms","a":["6 month warranty\n\n2 week warranty x y\n30 day warranty","en"],"r":"warranty 6 months"}
+{"f":"terms","a":["1-Years Warranty (OEM battery)\nThời gian hoàn thành: 2-3 ngày\nScreen replacement","en"],"r":"warranty 1 year (OEM battery)"}
+{"f":"terms","a":["Estimate time: 2-3 days\nBảo hành: không\n6 month warranty","en"],"r":"warranty 6 months, 2-3 days"}
+{"f":"terms","a":["Thời gian: 30 phút","vi"],"r":"30 phút"}
+{"f":"terms","a":["WARRANTY: none\nKhông bảo hành (kính)","en"],"r":"no warranty"}
+{"f":"terms","a":["no warrantys\n30 day warranty\n1-year warranty","vi"],"r":null}
+{"f":"terms","a":["12–24-month warranty (SSD)\nkhông bảo hành\n\n12–24-month warranty (SSD)","en"],"r":"warranty 12–24 months (SSD)"}
+{"f":"terms","a":["không bảo hành\nkhông bảo hành\nNo warranty (screen bezel, per HAGA policy)\nno warrantys","en"],"r":"no warranty"}
+{"f":"terms","a":["Warranty 12 months\nwarranty:","vi"],"r":null}
+{"f":"terms","a":["không bảo hành\nno warrantys\nScreen replacement\nWarranty: 3months","en"],"r":"warranty 3 months"}
+{"f":"terms","a":["2 week warranty x y\nThời gian: 30 phút\nwarranty:\n1-year warranty","vi"],"r":"30 phút"}
+{"f":"terms","a":["Screen replacement","vi"],"r":null}
+{"f":"terms","a":["Estimate time: 2-3 days","vi"],"r":null}
+{"f":"terms","a":["Warranty: No\nWarranty: No","vi"],"r":null}
+{"f":"terms","a":["12–24-month warranty (SSD)\n3 - 6 months warranty\nBảo hành 3 tháng\nWarranty: 3months","vi"],"r":"bảo hành 3 tháng"}
+{"f":"terms","a":["Thời gian hoàn thành: 2-3 ngày\nWarranty: No\nThời gian hoàn thành: 2-3 ngày","en"],"r":"no warranty"}
+{"f":"terms","a":["6 month warranty","en"],"r":"warranty 6 months"}
+{"f":"terms","a":["không bảo hành","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["no warrantys\nkhông bảo hành\nestimate time:\nTime: 1 day","en"],"r":null}
+{"f":"terms","a":["30 day warranty","en"],"r":"warranty 30 days"}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Screen replacement\nno warrantys\nWarranty 12 months\nThời gian: 30 phút","vi"],"r":"30 phút"}
+{"f":"terms","a":["30 day warranty\nBảo hành: không\nNo warranty (screen bezel, per HAGA policy)","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["  Warranty: 2months \r\nWarranty 12 months","vi"],"r":null}
+{"f":"terms","a":["1-Years Warranty (OEM battery)\n12–24-month warranty (SSD)","en"],"r":"warranty 1 year (OEM battery)"}
+{"f":"terms","a":["\n1-year warranty\n\nKhông bảo hành (kính)","en"],"r":"warranty 1 year"}
+{"f":"terms","a":[null,"en"],"r":null}
+{"f":"terms","a":["1-Years Warranty (OEM battery)\nWarranty 12 months","vi"],"r":null}
+{"f":"terms","a":["không bảo hành\nBảo hành: không\n2 week warranty x y","vi"],"r":"không bảo hành"}
+{"f":"terms","a":["Thời gian sửa","en"],"r":null}
+{"f":"terms","a":["","vi"],"r":null}
+{"f":"terms","a":["Không bảo hành (kính)\nKhông bảo hành (kính)\nBẢO HÀNH 6 THÁNG","en"],"r":null}
+{"f":"terms","a":["No warranty (screen bezel, per HAGA policy)","en"],"r":"no warranty"}
+{"f":"terms","a":["estimate time:\n12–24-month warranty (SSD)\n30 day warranty\n2 week warranty x y","en"],"r":"warranty 12–24 months (SSD)"}
+{"f":"terms","a":["warranty:","en"],"r":"warranty :"}
+{"f":"terms","a":["không bảo hành\n6 month warranty\n6 month warranty\nBảo hành: 12tháng","vi"],"r":"không bảo hành"}
+{"f":"rank","a":["iPhone X"],"r":10}
+{"f":"rank","a":["iphone XR screen"],"r":10.1}
+{"f":"rank","a":["iPhone XS Max"],"r":10.239999999999998}
+{"f":"rank","a":["IPHONE XSMAX"],"r":null}
+{"f":"rank","a":["iPhone 11"],"r":11}
+{"f":"rank","a":["iPhone 11 Pro"],"r":11.03}
+{"f":"rank","a":["iPhone 11 ProMax"],"r":11.04}
+{"f":"rank","a":["iPhone 11 Pro  Max"],"r":11.04}
+{"f":"rank","a":["iPhone 12 earpiece"],"r":12}
+{"f":"rank","a":["iPhone 12 mini"],"r":12.01}
+{"f":"rank","a":["iPhone 13e"],"r":null}
+{"f":"rank","a":["iPhone 14 Plus"],"r":14.02}
+{"f":"rank","a":["iPhone 15 Pro Max"],"r":15.04}
+{"f":"rank","a":["ip 7 plus"],"r":7.02}
+{"f":"rank","a":["IP8"],"r":8}
+{"f":"rank","a":["ship 8"],"r":null}
+{"f":"rank","a":["iphone 123"],"r":null}
+{"f":"rank","a":["iPhone SE"],"r":null}
+{"f":"rank","a":["iphonex"],"r":10}
+{"f":"rank","a":["iPhone 16 maxx"],"r":16}
+{"f":"rank","a":["iPhone 16 e back"],"r":16.005}
+{"f":"rank","a":["Galaxy S21"],"r":null}
+{"f":"rank","a":["iphone 007"],"r":null}
+{"f":"rank","a":["đip 9"],"r":9}
+{"f":"kind","a":["Repair touch screen chipset of iPhone XS MAX"],"r":"board"}
+{"f":"kind","a":["Replace power cable of iphone X"],"r":"charging"}
+{"f":"kind","a":["Macbook Air M2 13inch OEM keyboard replacement"],"r":"parts"}
+{"f":"kind","a":["iPhone Water Damage Cleaning & Drying Service"],"r":"care"}
+{"f":"kind","a":["Install macOS"],"r":"care"}
+{"f":"kind","a":["Camera glass"],"r":"camera"}
+{"f":"kind","a":["Battery"],"r":"battery"}
+{"f":"kind","a":["IC power"],"r":"board"}
+{"f":"kind","a":["Nice screen"],"r":"screen"}
+{"f":"kind","a":["Face ID repair"],"r":"board"}
+{"f":"kind","a":["FaceID"],"r":"board"}
+{"f":"kind","a":["Wifi fix"],"r":"board"}
+{"f":"kind","a":["Wi-Fi"],"r":"board"}
+{"f":"kind","a":["Back glass"],"r":"housing"}
+{"f":"kind","a":["Frame"],"r":"housing"}
+{"f":"kind","a":["LCD"],"r":"screen"}
+{"f":"kind","a":["Bezel"],"r":"screen"}
+{"f":"kind","a":["Speaker"],"r":"parts"}
+{"f":"kind","a":["Microphone"],"r":"parts"}
+{"f":"kind","a":["Fan"],"r":"parts"}
+{"f":"kind","a":["SIM tray"],"r":"parts"}
+{"f":"kind","a":["Charging port"],"r":"charging"}
+{"f":"kind","a":["USB"],"r":"charging"}
+{"f":"kind","a":["Flex"],"r":"charging"}
+{"f":"kind","a":["Power button"],"r":"parts"}
+{"f":"kind","a":["Power"],"r":"board"}
+{"f":"kind","a":["Hard drive"],"r":"board"}
+{"f":"kind","a":["Something else"],"r":"parts"}
+{"f":"kind","a":["mainboard"],"r":"board"}
+{"f":"kind","a":["NAND"],"r":"board"}
+{"f":"kind","a":["Motherboard"],"r":"board"}
+{"f":"kind","a":["Logic Board"],"r":"board"}
+{"f":"kind","a":["Antenna network"],"r":"board"}
+{"f":"kind","a":["Simple"],"r":"parts"}
+{"f":"kind","a":["Port"],"r":"charging"}
+{"f":"kind","a":["SSD upgrade"],"r":"parts"}
+{"f":"model","a":["C-side face id"],"r":null}
+{"f":"model","a":["Screen Thinkpad 💻"],"r":null}
+{"f":"model","a":["applecare–A"],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["\t chipset — oem face id x1"],"r":"chipset —"}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["repair ic Screen —  "],"r":null}
+{"f":"model","a":["repair"],"r":null}
+{"f":"model","a":["Latitude Thinkpad A"],"r":null}
+{"f":"model","a":["Max Latitude"],"r":null}
+{"f":"model","a":["HP Screen oem applecare — repair"],"r":null}
+{"f":"model","a":["3410 ic"],"r":"3410"}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["Dell Latitude"],"r":null}
+{"f":"model","a":["oem 15   HP C-side"],"r":null}
+{"f":"model","a":["  A 3410 15 face id \t"],"r":"A 3410 15"}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["é"],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["HP 💻 port chipset"],"r":"HP 💻"}
+{"f":"model","a":["port  "],"r":null}
+{"f":"model","a":["💻 3410"],"r":null}
+{"f":"model","a":["A battery 15   HP HP"],"r":null}
+{"f":"model","a":["| oem x1"],"r":null}
+{"f":"model","a":["chipset💻applecare"],"r":null}
+{"f":"model","a":["repair replacement replacement | Thinkpad Latitude"],"r":null}
+{"f":"model","a":["Latitude"],"r":null}
+{"f":"model","a":["battery 💻 applecare HP"],"r":null}
+{"f":"model","a":["oem  C-side  |  battery"],"r":null}
+{"f":"model","a":["  |ScreeningHP"],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["\t port chipset face id Latitude"],"r":null}
+{"f":"model","a":["C-side chipset Screen C-side Thinkpad"],"r":null}
+{"f":"model","a":["applecare"],"r":null}
+{"f":"model","a":["Thinkpad HP   OEM Dell Screen"],"r":"Thinkpad HP"}
+{"f":"model","a":["Pro  applecare  3410"],"r":null}
+{"f":"model","a":["- C-side Max"],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["  Max"],"r":null}
+{"f":"model","a":["repair\t💻–Screen"],"r":null}
+{"f":"model","a":["port  battery  Max  ic"],"r":null}
+{"f":"model","a":["A Max chipset repair"],"r":"A Max chipset"}
+{"f":"model","a":["\t 3410 A — A"],"r":null}
+{"f":"model","a":["Thinkpad Dell 💻 –"],"r":null}
+{"f":"model","a":["-portProreplacement"],"r":null}
+{"f":"model","a":["OEM | 💻"],"r":null}
+{"f":"model","a":["icapplecarechipsetAppleC-sidebattery"],"r":null}
+{"f":"model","a":["Max  "],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["applecareLatitudeHP"],"r":null}
+{"f":"model","a":["repair | Thinkpad"],"r":null}
+{"f":"model","a":["Screening chipset"],"r":null}
+{"f":"model","a":["port  HP   "],"r":null}
+{"f":"model","a":["Pro Thinkpad Thinkpad OEM iPhone 15"],"r":"Pro Thinkpad Thinkpad"}
+{"f":"model","a":["oem applecare 15   ic C-side"],"r":null}
+{"f":"model","a":["x1  Screening"],"r":null}
+{"f":"model","a":["OEM"],"r":null}
+{"f":"model","a":["é 15 — oem — ic"],"r":"é 15 —"}
+{"f":"model","a":["  Thinkpad"],"r":null}
+{"f":"model","a":["ic chipset iPhone Screening"],"r":null}
+{"f":"model","a":["3410 HP iPhone — battery"],"r":"3410 HP iPhone —"}
+{"f":"model","a":["Apple - Dell"],"r":null}
+{"f":"model","a":["💻  repair  applecare  Max  repair  💻"],"r":null}
+{"f":"model","a":["Thinkpad \t"],"r":null}
+{"f":"model","a":["Dell applecare"],"r":null}
+{"f":"model","a":[" "],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["port applecare"],"r":null}
+{"f":"model","a":["OEM Max ic"],"r":null}
+{"f":"model","a":["applecare-LatitudeHP"],"r":null}
+{"f":"model","a":["–"],"r":null}
+{"f":"model","a":["|  3410  chipset"],"r":null}
+{"f":"model","a":["OEM\t Apple"],"r":null}
+{"f":"model","a":["\t Latitude replacement port port"],"r":"Latitude"}
+{"f":"model","a":["batteryface id"],"r":null}
+{"f":"model","a":["– Latitude"],"r":null}
+{"f":"model","a":["applecare face id Apple battery C-side"],"r":"applecare"}
+{"f":"model","a":["applecare x1 Screen"],"r":"applecare x1"}
+{"f":"model","a":["💻  –  —  OEM"],"r":"💻 – —"}
+{"f":"model","a":["Apple face id –  "],"r":"Apple"}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":[" Screenport3410 oem"],"r":"Screenport3410"}
+{"f":"model","a":["face id   x1 repair"],"r":null}
+{"f":"model","a":["Screen oem — 💻 Screening replacement"],"r":null}
+{"f":"model","a":["💻 Max face id é \t Thinkpad"],"r":"💻 Max"}
+{"f":"model","a":["é battery é"],"r":null}
+{"f":"model","a":["\tportOEMOEMDell–"],"r":null}
+{"f":"model","a":["applecare applecare repair — 3410"],"r":"applecare applecare"}
+{"f":"model","a":["icportScreening"],"r":null}
+{"f":"model","a":["OEM repair oem Apple"],"r":null}
+{"f":"model","a":["Latitude—applecarebattery"],"r":null}
+{"f":"model","a":["icrepairchipsetiPhone|x1"],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["—  A  é"],"r":null}
+{"f":"model","a":["Screen  applecare  3410  Apple"],"r":null}
+{"f":"model","a":["oem HP chipset face id"],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["iPhoneéoembattery—"],"r":null}
+{"f":"model","a":["Pro"],"r":null}
+{"f":"model","a":["— Screen A iPhone Pro"],"r":null}
+{"f":"model","a":["é"],"r":null}
+{"f":"model","a":["ic Pro Screen — –"],"r":null}
+{"f":"model","a":["Dell HP"],"r":null}
+{"f":"model","a":["Apple"],"r":null}
+{"f":"model","a":["Latitude battery é Apple OEM"],"r":"Latitude"}
+{"f":"model","a":["face id Max"],"r":null}
+{"f":"model","a":["ic ic"],"r":null}
+{"f":"model","a":["Pro é chipset port iPhone"],"r":"Pro é chipset"}
+{"f":"model","a":["Screening iPhone applecare  "],"r":null}
+{"f":"model","a":["Screen"],"r":null}
+{"f":"model","a":["Screening HP repair face id Thinkpad port"],"r":"Screening HP"}
+{"f":"model","a":["–C-side"],"r":null}
+{"f":"model","a":["repairThinkpadx1|Screening"],"r":null}
+{"f":"model","a":["battery C-side replacement iPhone iPhone \t"],"r":null}
+{"f":"model","a":[""],"r":null}
+{"f":"model","a":["- port 3410 battery Thinkpad oem"],"r":null}
+{"f":"device","a":[["Sửa chữa iPhone"]],"r":"iphone"}
+{"f":"device","a":[["Sửa chữa Samsung"]],"r":"samsung"}
+{"f":"device","a":[["Sửa chữa Macbook"]],"r":"macbook"}
+{"f":"device","a":[["Sửa chữa iPad"]],"r":"ipad"}
+{"f":"device","a":[["Sửa chữa","Apple Watch"]],"r":"watch"}
+{"f":"device","a":[["Sửa chữa Laptop"]],"r":"laptop"}
+{"f":"device","a":[["Sửa chữa AirPods"]],"r":null}
+{"f":"device","a":[[]],"r":null}
+{"f":"device","a":[["Macbook","iPhone"]],"r":"macbook"}
+{"f":"device","a":[null],"r":null}
+{"f":"seller","a":[null],"r":"no /hagasmartech storefront — register it first (scripts/register-partner-seller.mjs hagasmartech --apply)"}
+{"f":"seller","a":[{"id":"s","ownerId":null,"ownerEmail":null,"officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":null,"ownerEmail":null,"officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":null,"ownerEmail":"support+hagasmartech@eno.vn","officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":null,"ownerEmail":"support+hagasmartech@eno.vn","officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":null,"ownerEmail":"other","officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":null,"ownerEmail":"other","officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":"","ownerEmail":null,"officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":"","ownerEmail":null,"officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":"","ownerEmail":"support+hagasmartech@eno.vn","officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":"","ownerEmail":"support+hagasmartech@eno.vn","officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":"","ownerEmail":"other","officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":"","ownerEmail":"other","officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech has no owner account"}
+{"f":"seller","a":[{"id":"s","ownerId":"u1","ownerEmail":null,"officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech is owned by ?, not eno's support+hagasmartech@eno.vn"}
+{"f":"seller","a":[{"id":"s","ownerId":"u1","ownerEmail":null,"officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech is owned by ?, not eno's support+hagasmartech@eno.vn"}
+{"f":"seller","a":[{"id":"s","ownerId":"u1","ownerEmail":"support+hagasmartech@eno.vn","officialPartner":true,"trustScore":1.5}],"r":null}
+{"f":"seller","a":[{"id":"s","ownerId":"u1","ownerEmail":"support+hagasmartech@eno.vn","officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech is not an official partner — scripts/set-official-partner.mjs hagasmartech --apply"}
+{"f":"seller","a":[{"id":"s","ownerId":"u1","ownerEmail":"other","officialPartner":true,"trustScore":1.5}],"r":"/hagasmartech is owned by other, not eno's support+hagasmartech@eno.vn"}
+{"f":"seller","a":[{"id":"s","ownerId":"u1","ownerEmail":"other","officialPartner":false,"trustScore":1.5}],"r":"/hagasmartech is owned by other, not eno's support+hagasmartech@eno.vn"}

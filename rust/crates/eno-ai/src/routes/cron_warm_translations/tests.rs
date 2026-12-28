@@ -184,7 +184,7 @@ async fn the_checks_answer_as_typescript() {
         assert_eq!((status, body), expected, "{case}");
         cases += 1;
     }
-    assert_eq!(cases, 87);
+    assert_eq!(cases, 89);
 }
 
 #[tokio::test]

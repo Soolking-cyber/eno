@@ -27,8 +27,8 @@ fn lines(text: &str) -> impl Iterator<Item = Value> {
     text.lines().map(|line| serde_json::from_str(line).unwrap())
 }
 
-/// The three writers do what TypeScript's do, without the hash chain: a tombstone's and the refresh have no body yet (shared:lib/core#6,
-/// shared:lib#28), and the audit's lets the stop signal come at the right moment.
+/// The refresh has no body yet (shared:lib#28). The audit's writer leaves the hash chain out and lets the stop signal come at the right
+/// moment.
 pub(crate) mod stand_in {
     use std::sync::Mutex;
 
@@ -74,34 +74,6 @@ pub(crate) mod stand_in {
             db.stop_jobs();
         }
         Ok(())
-    }
-
-    pub(crate) async fn write_tombstones(
-        _: &Cx,
-        tx: &mut Tx<'_>,
-        refs: &[TombstoneRef],
-        reason: &TombstoneReason,
-        now: DbTime,
-        opts: &Value,
-    ) -> Result<f64, Error> {
-        assert_eq!(opts, &json!({}));
-        let due = DbTime::from_millis(now.millis() + 3_600_000).unwrap();
-        for r in refs {
-            sqlx::query(
-                r#"INSERT INTO "StorageTombstone" (id, bucket, path, reason, "notBefore") VALUES ($1, $2, $3, $4, $5)
-                   ON CONFLICT (bucket, path) DO UPDATE SET reason = excluded.reason, "notBefore" = excluded."notBefore", "lastError" = NULL,
-                       attempts = 0"#,
-            )
-            .bind(eno_db::cuid())
-            .bind(&r.bucket)
-            .bind(&r.path)
-            .bind(serde_json::to_value(reason).unwrap().as_str())
-            .bind(due)
-            .execute(&mut **tx)
-            .await
-            .map_err(DbError::from)?;
-        }
-        Ok(0.0)
     }
 }
 

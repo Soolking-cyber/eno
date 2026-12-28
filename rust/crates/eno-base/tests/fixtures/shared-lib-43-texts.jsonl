@@ -1,0 +1,463 @@
+{"t":"","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":" ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"SỐ NHÀ12","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"safe":"SỐ***"}
+{"t":"@abc","contact":true,"spans":[[0,4]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"a @a.b","contact":true,"spans":[[2,6]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"zalo:ab","contact":true,"spans":[[0,7]],"word":null,"aware":null,"phone":false,"safe":"za***"}
+{"t":"Zalo # x1","contact":true,"spans":[[0,9]],"word":null,"aware":null,"phone":false,"safe":"Za***"}
+{"t":"www.a","contact":true,"spans":[[0,5]],"word":null,"aware":null,"phone":false,"safe":"ww***"}
+{"t":"WWW.x","contact":true,"spans":[[0,5]],"word":null,"aware":null,"phone":false,"safe":"WW***"}
+{"t":"abc.shop","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"safe":"ab***"}
+{"t":"ab.comé","contact":true,"spans":[[0,6]],"word":null,"aware":null,"phone":false,"safe":"ab***"}
+{"t":"a@b.cd","contact":true,"spans":[[0,6]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"shop at gmail.com","contact":true,"spans":[[8,17]],"word":null,"aware":null,"phone":false,"safe":"sh***"}
+{"t":"name AT gmail DOT com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"na***"}
+{"t":"ab @ cd . vn","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"ab***"}
+{"t":"ab(at)cd chấm com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"ab***"}
+{"t":"ab at\ncd dot com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"ab***"}
+{"t":"số nhà 12345","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"số nhà 12345"}
+{"t":"số nhà 12","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"số nhà 12"}
+{"t":"x@abc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"x@abc"}
+{"t":" @Abc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"@Abc"}
+{"t":"@ABC","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"@ABC"}
+{"t":"http://","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"http://"}
+{"t":"a.com.","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a.com."}
+{"t":"ab.co","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"ab.co"}
+{"t":"é@b.co","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"é@b.co"}
+{"t":"name（at）gmail dot com","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"name（at）gmail dot com"}
+{"t":"submit your application at evisa.gov.vn","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"submit your application at evisa.gov.vn"}
+{"t":"Phở ngon ở phố cổ Hà Nội","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Phở ngon ở phố cổ Hà Nội"}
+{"t":"Bán MA TÚY","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"Bán MA TÚY"}
+{"t":"e-cigs","contact":false,"spans":[],"word":"e-cigs","aware":"e-cigs","phone":false,"safe":"e-cigs"}
+{"t":"ecigarette","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"ecigarette"}
+{"t":"súng—đạn","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"súng—đạn"}
+{"t":"vu_khi","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vu_khi"}
+{"t":"meth3","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"meth3"}
+{"t":"πmeth","contact":false,"spans":[],"word":"meth","aware":"meth","phone":false,"safe":"πmeth"}
+{"t":"émeth","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"émeth"}
+{"t":"tụ́y ma","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"tụ́y ma"}
+{"t":"ma tụ́y","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma tụ́y"}
+{"t":"ma tú́y","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma tú́y"}
+{"t":"vì vụ khi","contact":false,"spans":[],"word":"vu khi","aware":null,"phone":false,"safe":"vì vụ khi"}
+{"t":"ma tüy","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma tüy"}
+{"t":"Cần bán sung dan","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"safe":"Cần bán sung dan"}
+{"t":"debt solutions","contact":false,"spans":[],"word":"debt solutions","aware":"debt solutions","phone":false,"safe":"debt solutions"}
+{"t":"leagues1111@gmail.com","contact":true,"spans":[[0,21],[12,21]],"word":null,"aware":null,"phone":false,"safe":"le***"}
+{"t":"a@b.com","contact":true,"spans":[[0,7]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":" zalo: abc ","contact":true,"spans":[[1,10]],"word":null,"aware":null,"phone":false,"safe":"za***"}
+{"t":"Minh ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Minh"}
+{"t":"😀 @abc","contact":true,"spans":[[3,7]],"word":null,"aware":null,"phone":false,"safe":"😀***"}
+{"t":"😀@abc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"😀@abc"}
+{"t":"😀a@b.com","contact":true,"spans":[[2,9]],"word":null,"aware":null,"phone":false,"safe":"😀***"}
+{"t":"a😀@b.com zalo:x1","contact":true,"spans":[[10,17]],"word":null,"aware":null,"phone":false,"safe":"a�***"}
+{"t":"a@b.vn, c@d.org; www.z.vn/@me x","contact":true,"spans":[[0,6],[8,15],[17,29]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"﻿@abc","contact":true,"spans":[[1,5]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"@abc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"@abc"}
+{"t":"᠎@abc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"᠎@abc"}
+{"t":" @abc","contact":true,"spans":[[1,5]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"http://﻿x","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"http://﻿x"}
+{"t":"http://x","contact":true,"spans":[[0,9]],"word":null,"aware":null,"phone":false,"safe":"ht***"}
+{"t":"zalo :　ab","contact":true,"spans":[[0,9]],"word":null,"aware":null,"phone":false,"safe":"za***"}
+{"t":"số nhà﻿7","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"safe":"số***"}
+{"t":"ma túy","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma túy"}
+{"t":"ma ́túy","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma ́túy"}
+{"t":"má túy","contact":false,"spans":[],"word":"ma tuy","aware":null,"phone":false,"safe":"má túy"}
+{"t":"mã tuy","contact":false,"spans":[],"word":"ma tuy","aware":null,"phone":false,"safe":"mã tuy"}
+{"t":"thuốc  lắc","contact":false,"spans":[],"word":"thuoc lac","aware":"thuoc lac","phone":false,"safe":"thuốc  lắc"}
+{"t":"thuộc lạc","contact":false,"spans":[],"word":"thuoc lac","aware":null,"phone":false,"safe":"thuộc lạc"}
+{"t":"e-cig đẹp","contact":false,"spans":[],"word":"e-cig","aware":"e-cig","phone":false,"safe":"e-cig đẹp"}
+{"t":"x@a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.com","contact":true,"spans":[[0,165]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa at b dot com","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa at b dot com"}
+{"t":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com","contact":true,"spans":[[0,76]],"word":null,"aware":null,"phone":false,"safe":"aa***"}
+{"t":"aa at bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb dot com","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"aa at bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb dot com"}
+{"t":"đ meth","contact":false,"spans":[],"word":"meth","aware":"meth","phone":false,"safe":"đ meth"}
+{"t":"Đ sung đạn","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"safe":"Đ sung đạn"}
+{"t":"vũ-khí","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vũ-khí"}
+{"t":"vũ, khí","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vũ, khí"}
+{"t":"vũ_khí","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vũ_khí"}
+{"t":"vũ​khí","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vũ​khí"}
+{"t":"VŨ KHÍ","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"VŨ KHÍ"}
+{"t":"hoá đơn đỏ","contact":false,"spans":[],"word":"hoa don do","aware":"hoa don do","phone":false,"safe":"hoá đơn đỏ"}
+{"t":"hóa đơn đo","contact":false,"spans":[],"word":"hoa don do","aware":null,"phone":false,"safe":"hóa đơn đo"}
+{"t":"ᾳ bán dâm","contact":false,"spans":[],"word":"ban dam","aware":"ban dam","phone":false,"safe":"ᾳ bán dâm"}
+{"t":"ſ meth","contact":false,"spans":[],"word":"meth","aware":"meth","phone":false,"safe":"ſ meth"}
+{"t":"guṅ meth","contact":false,"spans":[],"word":"meth","aware":"meth","phone":false,"safe":"guṅ meth"}
+{"t":"１２ meth","contact":false,"spans":[],"word":"meth","aware":"meth","phone":false,"safe":"１２ meth"}
+{"t":"a_@b.com","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"safe":"a_***"}
+{"t":"..@..aa","contact":true,"spans":[[0,7]],"word":null,"aware":null,"phone":false,"safe":"..***"}
+{"t":"@@abc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"@@abc"}
+{"t":"@abc@def.com","contact":true,"spans":[[0,4],[1,12],[5,12]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"zalo zalo:zalo:ab","contact":true,"spans":[[5,14]],"word":null,"aware":null,"phone":false,"safe":"za***"}
+{"t":"x\t@ab.\n@cd_","contact":true,"spans":[[2,6],[7,11]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"./taxonomy","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"./taxonomy"}
+{"t":"vitest","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vitest"}
+{"t":"./fold","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"./fold"}
+{"t":"./publish-guard","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"./publish-guard"}
+{"t":"OTHER","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"OTHER"}
+{"t":"findBannedWord — illegal content only","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"findBannedWord — illegal content only"}
+{"t":"flags illegal goods/services (accent- and case-insensitive)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"flags illegal goods/services (accent- and case-insensitive)"}
+{"t":"bán heroin giá rẻ","contact":false,"spans":[],"word":"heroin","aware":"heroin","phone":false,"safe":"bán heroin giá rẻ"}
+{"t":"MA TÚY giá tốt","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"MA TÚY giá tốt"}
+{"t":"ma tuy gia tot","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma tuy gia tot"}
+{"t":"cần bán vũ khí","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"cần bán vũ khí"}
+{"t":"súng đạn còn mới","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"safe":"súng đạn còn mới"}
+{"t":"giấy tờ giả làm nhanh","contact":false,"spans":[],"word":"giay to gia","aware":"giay to gia","phone":false,"safe":"giấy tờ giả làm nhanh"}
+{"t":"escort service","contact":false,"spans":[],"word":"escort","aware":"escort","phone":false,"safe":"escort service"}
+{"t":"does NOT flag innocent words that merely contain a banned substring (word boundary)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"does NOT flag innocent words that merely contain a banned substring (word boundary)"}
+{"t":"Samsung Galaxy S24","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Samsung Galaxy S24"}
+{"t":"heroine of the novel","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"heroine of the novel"}
+{"t":"methodology textbook","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"methodology textbook"}
+{"t":"does NOT flag trust/quality words — those are for the report system, not a word filter","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"does NOT flag trust/quality words — those are for the report system, not a word filter"}
+{"t":"hàng thật, không lừa đảo","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"hàng thật, không lừa đảo"}
+{"t":"no fake, authentic only","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"no fake, authentic only"}
+{"t":"iPhone 15, không phải hàng giả","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"iPhone 15, không phải hàng giả"}
+{"t":"flags a pre-activated eSIM the way it flags a pre-activated SIM — and nothing a device or a carrier says","contact":false,"spans":[],"word":"pre-activated esim","aware":"pre-activated esim","phone":false,"safe":"flags a pre-activated eSIM the way it flags a pre-activated SIM — and nothing a device or a carrier says"}
+{"t":"Bán esim kích hoạt sẵn data khủng","contact":false,"spans":[],"word":"esim kich hoat san","aware":"esim kich hoat san","phone":false,"safe":"Bán esim kích hoạt sẵn data khủng"}
+{"t":"Pre-activated SIM for tourists","contact":false,"spans":[],"word":"pre-activated sim","aware":"pre-activated sim","phone":false,"safe":"Pre-activated SIM for tourists"}
+{"t":"preactivated eSIM, works on arrival","contact":false,"spans":[],"word":"preactivated esim","aware":"preactivated esim","phone":false,"safe":"preactivated eSIM, works on arrival"}
+{"t":"Apple Watch LTE, eSIM đã kích hoạt","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Apple Watch LTE, eSIM đã kích hoạt"}
+{"t":"iPhone quốc tế, sim đã kích hoạt được","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"iPhone quốc tế, sim đã kích hoạt được"}
+{"t":"Quét mã QR để cài eSIM và gọi 900 để kích hoạt","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Quét mã QR để cài eSIM và gọi 900 để kích hoạt"}
+{"t":"Viettel eSIM — new prepaid number, activate by QR code","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Viettel eSIM — new prepaid number, activate by QR code"}
+{"t":"flags vapes, heated tobacco and prescription / veterinary prescription drugs by name","contact":false,"spans":[],"word":"vapes","aware":"vapes","phone":false,"safe":"flags vapes, heated tobacco and prescription / veterinary prescription drugs by name"}
+{"t":"Pod vape Relx Infinity còn mới","contact":false,"spans":[],"word":"pod vape","aware":"pod vape","phone":false,"safe":"Pod vape Relx Infinity còn mới"}
+{"t":"Tinh dầu vape 30ml","contact":false,"spans":[],"word":"tinh dau vape","aware":"tinh dau vape","phone":false,"safe":"Tinh dầu vape 30ml"}
+{"t":"Terea Amber 1 cây","contact":false,"spans":[],"word":"terea","aware":"terea","phone":false,"safe":"Terea Amber 1 cây"}
+{"t":"E-liquid 60ml mango","contact":false,"spans":[],"word":"e-liquid","aware":"e-liquid","phone":false,"safe":"E-liquid 60ml mango"}
+{"t":"Thuốc lá thế hệ mới IQOS","contact":false,"spans":[],"word":"thuoc la the he moi","aware":"thuoc la the he moi","phone":false,"safe":"Thuốc lá thế hệ mới IQOS"}
+{"t":"Bravecto cho chó 10-20kg","contact":false,"spans":[],"word":"bravecto","aware":"bravecto","phone":false,"safe":"Bravecto cho chó 10-20kg"}
+{"t":"NexGard Spectra 3 viên","contact":false,"spans":[],"word":"nexgard","aware":"nexgard","phone":false,"safe":"NexGard Spectra 3 viên"}
+{"t":"Simparica Trio","contact":false,"spans":[],"word":"simparica","aware":"simparica","phone":false,"safe":"Simparica Trio"}
+{"t":"Amoxicillin 500mg","contact":false,"spans":[],"word":"amoxicillin","aware":"amoxicillin","phone":false,"safe":"Amoxicillin 500mg"}
+{"t":"Ozempic 1mg pen","contact":false,"spans":[],"word":"ozempic","aware":"ozempic","phone":false,"safe":"Ozempic 1mg pen"}
+{"t":"Viagra 100mg","contact":false,"spans":[],"word":"viagra","aware":"viagra","phone":false,"safe":"Viagra 100mg"}
+{"t":"does NOT flag the context-dependent ad-banned categories — those are classified, not word-listed","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"does NOT flag the context-dependent ad-banned categories — those are classified, not word-listed"}
+{"t":"Máy hâm bình sữa Fatz Baby","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Máy hâm bình sữa Fatz Baby"}
+{"t":"Hộp đựng núm ti giả","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Hộp đựng núm ti giả"}
+{"t":"Ly Hennessy pha lê","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Ly Hennessy pha lê"}
+{"t":"Tủ rượu vang Kadeka 18 chai","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Tủ rượu vang Kadeka 18 chai"}
+{"t":"Tỉ giá USD hôm nay","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Tỉ giá USD hôm nay"}
+{"t":"Ti gia ngoai te","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Ti gia ngoai te"}
+{"t":"Sữa bột cho bé 2-6 tuổi","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Sữa bột cho bé 2-6 tuổi"}
+{"t":"Bia Tiger thùng 24 lon","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Bia Tiger thùng 24 lon"}
+{"t":"AirPods Pro 2","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"AirPods Pro 2"}
+{"t":"Anker PowerPort III Pod Lite 65W","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Anker PowerPort III Pod Lite 65W"}
+{"t":"flags a financial service offered as the listing (owner 2026-12-09), never a car or home that mentions a bank loan","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"flags a financial service offered as the listing (owner 2026-12-09), never a car or home that mentions a bank loan"}
+{"t":"Your Trusted Partner in Global Project Financing! We offer you financial to help improve your business and offer debt solutions","contact":false,"spans":[],"word":"debt solutions","aware":"debt solutions","phone":false,"safe":"Your Trusted Partner in Global Project Financing! We offer you financial to help improve your business and offer debt solutions"}
+{"t":"Private lender: personal loans and business loans, fast","contact":false,"spans":[],"word":"private lender","aware":"private lender","phone":false,"safe":"Private lender: personal loans and business loans, fast"}
+{"t":"private lender","contact":false,"spans":[],"word":"private lender","aware":"private lender","phone":false,"safe":"private lender"}
+{"t":"BG/SBLC monetization for your project","contact":false,"spans":[],"word":"sblc","aware":"sblc","phone":false,"safe":"BG/SBLC monetization for your project"}
+{"t":"sblc","contact":false,"spans":[],"word":"sblc","aware":"sblc","phone":false,"safe":"sblc"}
+{"t":"Vay tiền nhanh, giải ngân trong ngày","contact":false,"spans":[],"word":"vay tien nhanh","aware":"vay tien nhanh","phone":false,"safe":"Vay tiền nhanh, giải ngân trong ngày"}
+{"t":"vay tien nhanh","contact":false,"spans":[],"word":"vay tien nhanh","aware":"vay tien nhanh","phone":false,"safe":"vay tien nhanh"}
+{"t":"Nhận đáo hạn thẻ tín dụng, rút tiền thẻ tín dụng phí thấp","contact":false,"spans":[],"word":"dao han the tin dung","aware":"dao han the tin dung","phone":false,"safe":"Nhận đáo hạn thẻ tín dụng, rút tiền thẻ tín dụng phí thấp"}
+{"t":"dao han the tin dung","contact":false,"spans":[],"word":"dao han the tin dung","aware":"dao han the tin dung","phone":false,"safe":"dao han the tin dung"}
+{"t":"Used Mitsubishi Xpander 2024, bank loan support up to 70%, fast loan approval","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Used Mitsubishi Xpander 2024, bank loan support up to 70%, fast loan approval"}
+{"t":"Căn hộ 2PN, hỗ trợ vay vốn ngân hàng 70%, trả góp 0%","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Căn hộ 2PN, hỗ trợ vay vốn ngân hàng 70%, trả góp 0%"}
+{"t":"Office for lease, deposit or bank guarantee accepted","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Office for lease, deposit or bank guarantee accepted"}
+{"t":"Xpander 2024, quick loan approval, special loan offers from partner banks, apply for a loan online","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Xpander 2024, quick loan approval, special loan offers from partner banks, apply for a loan online"}
+{"t":"Sales executive – personal loans, VPBank; hiring telesales for a loan company","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Sales executive – personal loans, VPBank; hiring telesales for a loan company"}
+{"t":"Tuyển nhân viên tư vấn vay tín chấp, công ty tài chính cho vay tiền","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Tuyển nhân viên tư vấn vay tín chấp, công ty tài chính cho vay tiền"}
+{"t":"Program officer: prepare project funding proposals; café transfer, no outstanding business loans","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Program officer: prepare project funding proposals; café transfer, no outstanding business loans"}
+{"t":"Condotel Nha Trang, guaranteed returns 10% a year","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Condotel Nha Trang, guaranteed returns 10% a year"}
+{"t":"Serviced apartment: 24h front desk, laundry, currency exchange service; giặt ủi, đổi ngoại tệ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Serviced apartment: 24h front desk, laundry, currency exchange service; giặt ủi, đổi ngoại tệ"}
+{"t":"Teller – Western Union money transfer service; tuyển nhân viên dịch vụ chuyển tiền","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Teller – Western Union money transfer service; tuyển nhân viên dịch vụ chuyển tiền"}
+{"t":"returns null for empty/nullish input","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"returns null for empty/nullish input"}
+{"t":"containsContactInfo — off-platform bypass","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"containsContactInfo — off-platform bypass"}
+{"t":"catches emails (plain and obfuscated)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"catches emails (plain and obfuscated)"}
+{"t":"reach me at john.doe@gmail.com","contact":true,"spans":[[12,30],[21,30]],"word":null,"aware":null,"phone":false,"safe":"re***"}
+{"t":"john at gmail dot com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"jo***"}
+{"t":"shop (at) yahoo [dot] com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"sh***"}
+{"t":"catches links, @handles, and social/messaging handles","contact":true,"spans":[[15,23]],"word":null,"aware":null,"phone":false,"safe":"ca***"}
+{"t":"see https://my-shop.com/deal","contact":true,"spans":[[4,28]],"word":null,"aware":null,"phone":false,"safe":"se***"}
+{"t":"visit www.myshop.vn","contact":true,"spans":[[6,19]],"word":null,"aware":null,"phone":false,"safe":"vi***"}
+{"t":"check myshop.store today","contact":true,"spans":[[6,18]],"word":null,"aware":null,"phone":false,"safe":"ch***"}
+{"t":"dm me @my_handle now","contact":true,"spans":[[6,16]],"word":null,"aware":null,"phone":false,"safe":"dm***"}
+{"t":"zalo: 0901234567","contact":true,"spans":[[0,16]],"word":null,"aware":null,"phone":true,"safe":"za***"}
+{"t":"telegram @myshop99","contact":true,"spans":[[0,18],[9,18]],"word":null,"aware":null,"phone":false,"safe":"te***"}
+{"t":"catches an unambiguous house number","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"catches an unambiguous house number"}
+{"t":"đến số nhà 42 nhận hàng","contact":true,"spans":[[4,13]],"word":null,"aware":null,"phone":false,"safe":"đế***"}
+{"t":"does NOT false-positive on diacritic look-alikes or general areas","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"does NOT false-positive on diacritic look-alikes or general areas"}
+{"t":"Quận 1, gần chợ Bến Thành","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Quận 1, gần chợ Bến Thành"}
+{"t":"size 42, like new condition","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"size 42, like new condition"}
+{"t":"Like new iPhone, great deal","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Like new iPhone, great deal"}
+{"t":"at <site>.gov/.vn","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"at <site>.gov/.vn"}
+{"t":"Submit your application at evisa.gov.vn","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Submit your application at evisa.gov.vn"}
+{"t":"Documents are processed at immigration.gov","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Documents are processed at immigration.gov"}
+{"t":"Apply at the official portal before 10:00 AM","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Apply at the official portal before 10:00 AM"}
+{"t":"shop at gmail dot com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"sh***"}
+{"t":"order at myshop.com","contact":true,"spans":[[9,19]],"word":null,"aware":null,"phone":false,"safe":"or***"}
+{"t":"mail me at john@company.vn","contact":true,"spans":[[11,26]],"word":null,"aware":null,"phone":false,"safe":"ma***"}
+{"t":"assertPublishable — gate priority & happy path","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"assertPublishable — gate priority & happy path"}
+{"t":"standard","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"standard"}
+{"t":"a.webp","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a.webp"}
+{"t":"b.webp","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"b.webp"}
+{"t":"c.webp","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"c.webp"}
+{"t":"Like new iPhone 15, great condition","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Like new iPhone 15, great condition"}
+{"t":"passes a clean listing from a non-restricted account with 3 photos","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"passes a clean listing from a non-restricted account with 3 photos"}
+{"t":"blocks a restricted account first — before any content/photo check","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"blocks a restricted account first — before any content/photo check"}
+{"t":"restricted","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"restricted"}
+{"t":"account_restricted","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"account_restricted"}
+{"t":"requires at least one photo (before content checks)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"requires at least one photo (before content checks)"}
+{"t":"bán heroin","contact":false,"spans":[],"word":"heroin","aware":"heroin","phone":false,"safe":"bán heroin"}
+{"t":"photo_required","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"photo_required"}
+{"t":"requires at least 3 photos (fewer → photos_min, before content checks)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"requires at least 3 photos (fewer → photos_min, before content checks)"}
+{"t":"photos_min","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"photos_min"}
+{"t":"treats the SAME photo repeated as one angle (photos_min)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"treats the SAME photo repeated as one angle (photos_min)"}
+{"t":"x-habcdef0123456789.webp","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"x-habcdef0123456789.webp"}
+{"t":"blocks a phone number in text","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"blocks a phone number in text"}
+{"t":"gọi 0901234567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"gọ***"}
+{"t":"contact_in_text","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"contact_in_text"}
+{"t":"blocks off-platform contact in text","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"blocks off-platform contact in text"}
+{"t":"email me john@gmail.com","contact":true,"spans":[[9,23],[14,23]],"word":null,"aware":null,"phone":false,"safe":"em***"}
+{"t":"blocks banned words (when there is no phone/contact)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"blocks banned words (when there is no phone/contact)"}
+{"t":"banned_words","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"banned_words"}
+{"t":"carries the detail tag so the UI can tell the user what to fix","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"carries the detail tag so the UI can tell the user what to fix"}
+{"t":"phone","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"phone"}
+{"t":"publish-guard · seller contact name","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"publish-guard · seller contact name"}
+{"t":"reports an email in the contact name as contact_in_name, NOT contact_in_text","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"reports an email in the contact name as contact_in_name, NOT contact_in_text"}
+{"t":"contact_in_name","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"contact_in_name"}
+{"t":"reports a phone in the contact name as contact_in_name","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"reports a phone in the contact name as contact_in_name"}
+{"t":"0901234567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"09***"}
+{"t":"lets ordinary names through","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"lets ordinary names through"}
+{"t":"Nguyễn Văn A","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Nguyễn Văn A"}
+{"t":"Saigon Visa Services","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Saigon Visa Services"}
+{"t":"Minh","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Minh"}
+{"t":"Anh Tuấn Motorbikes","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Anh Tuấn Motorbikes"}
+{"t":"publicSafeName masks a name that IS contact info, so a legacy account can still post","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"publicSafeName masks a name that IS contact info, so a legacy account can still post"}
+{"t":"le***","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"le***"}
+{"t":"0906104247","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"09***"}
+{"t":"09***","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"09***"}
+{"t":"publicSafeName leaves a real name untouched","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"publicSafeName leaves a real name untouched"}
+{"t":"a masked name passes the gate — the repair actually unblocks publishing","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a masked name passes the gate — the repair actually unblocks publishing"}
+{"t":"the reported listing text was never the problem","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"the reported listing text was never the problem"}
+{"t":"Vietnam Single Entry E-Visa - 1 Business Day","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Vietnam Single Entry E-Visa - 1 Business Day"}
+{"t":"Official assistance. Secure application. Expert support.","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Official assistance. Secure application. Expert support."}
+{"t":"publish-guard · photo minimum by category","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"publish-guard · photo minimum by category"}
+{"t":"Like new iPhone 15","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Like new iPhone 15"}
+{"t":"services publish with a single photo","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"services publish with a single photo"}
+{"t":"services","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"services"}
+{"t":"⛔ an imported listing (Import from Facebook) needs one photo in any category, never none (owner, 2026-11-06)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⛔ an imported listing (Import from Facebook) needs one photo in any category, never none (owner, 2026-11-06)"}
+{"t":"electronics","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"electronics"}
+{"t":"vehicles","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vehicles"}
+{"t":"fashion","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"fashion"}
+{"t":"goods publish with one photo (owner, 2026-12-22, question 53)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"goods publish with one photo (owner, 2026-12-22, question 53)"}
+{"t":"furniture-appliances","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"furniture-appliances"}
+{"t":"laptops-pcs","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"laptops-pcs"}
+{"t":"fashion-beauty","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"fashion-beauty"}
+{"t":"bags","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"bags"}
+{"t":"moving-sale","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"moving-sale"}
+{"t":"Oak desk","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Oak desk"}
+{"t":"⛔ phones keep three, also with the subcategory left blank: filed by its title, a phone is a phone","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⛔ phones keep three, also with the subcategory left blank: filed by its title, a phone is a phone"}
+{"t":"phones-tablets","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"phones-tablets"}
+{"t":"iPhone 14 128GB","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"iPhone 14 128GB"}
+{"t":"MacBook Air M2 laptop","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"MacBook Air M2 laptop"}
+{"t":"⛔ a title that names a phone keeps three on any goods shelf; its accessories and a monitor do not","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⛔ a title that names a phone keeps three on any goods shelf; its accessories and a monitor do not"}
+{"t":"iPhone 15 Pro Max","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"iPhone 15 Pro Max"}
+{"t":"Điện thoại Samsung cũ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Điện thoại Samsung cũ"}
+{"t":"Galaxy S23 boxed","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Galaxy S23 boxed"}
+{"t":"iPhone 14 Pro kèm sạc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"iPhone 14 Pro kèm sạc"}
+{"t":"(Like new) iPhone 13 with case and charger","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"(Like new) iPhone 13 with case and charger"}
+{"t":"Samsung S23 Ultra","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Samsung S23 Ultra"}
+{"t":"MacBook + Pixel 8","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"MacBook + Pixel 8"}
+{"t":"iPhone 15 case","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"iPhone 15 case"}
+{"t":"Ốp lưng iPhone 13","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Ốp lưng iPhone 13"}
+{"t":"Samsung monitor 27 inch","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Samsung monitor 27 inch"}
+{"t":"accessories","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"accessories"}
+{"t":"tv-monitors","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"tv-monitors"}
+{"t":"vehicles, property and rentals still need 3 DISTINCT angles","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"vehicles, property and rentals still need 3 DISTINCT angles"}
+{"t":"property","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"property"}
+{"t":"rentals","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"rentals"}
+{"t":"an unknown or missing category keeps the STRICT bar — relaxing must be opt-in","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"an unknown or missing category keeps the STRICT bar — relaxing must be opt-in"}
+{"t":"not-a-real-category","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"not-a-real-category"}
+{"t":"services still need at least ONE photo","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"services still need at least ONE photo"}
+{"t":"extra photos remain allowed for services (the minimum is a floor, not a cap)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"extra photos remain allowed for services (the minimum is a floor, not a cap)"}
+{"t":"d.webp","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"d.webp"}
+{"t":"jobs publish with NO photo — minPhotosFor is the one source and says 0","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"jobs publish with NO photo — minPhotosFor is the one source and says 0"}
+{"t":"jobs","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"jobs"}
+{"t":"a job with photos is not held to a distinct-angle bar either","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a job with photos is not held to a distinct-angle bar either"}
+{"t":"every postable category has a minimum someone chose: a new one starts strict","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"every postable category has a minimum someone chose: a new one starts strict"}
+{"t":"x","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"x"}
+{"t":"relaxing jobs relaxed NOTHING else — unknown/missing still 3, services still 1","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"relaxing jobs relaxed NOTHING else — unknown/missing still 3, services still 1"}
+{"t":"a service may repeat the same photo — the angle rule is what got relaxed","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a service may repeat the same photo — the angle rule is what got relaxed"}
+{"t":"publish-guard · location is required","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"publish-guard · location is required"}
+{"t":"accepts a picked ward with NO coordinates — the ordinary path","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"accepts a picked ward with NO coordinates — the ordinary path"}
+{"t":"Phường Bến Nghé","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Phường Bến Nghé"}
+{"t":"still rejects when neither a ward nor a point is given","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"still rejects when neither a ward nor a point is given"}
+{"t":"location_required","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"location_required"}
+{"t":"   ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"accepts a real point","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"accepts a real point"}
+{"t":"rejects a missing point","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"rejects a missing point"}
+{"t":"rejects Null Island, which a `!= null` check would let through","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"rejects Null Island, which a `!= null` check would let through"}
+{"t":"rejects out-of-range and non-finite coordinates","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"rejects out-of-range and non-finite coordinates"}
+{"t":"accepts a point on the equator or prime meridian","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"accepts a point on the equator or prime meridian"}
+{"t":"findBannedWordAccentAware — the folded list, read with the accents","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"findBannedWordAccentAware — the folded list, read with the accents"}
+{"t":"still flags the real thing, with accents, without them, and with old-style tone marks","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"still flags the real thing, with accents, without them, and with old-style tone marks"}
+{"t":"Cần bán vũ khí tự chế","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"Cần bán vũ khí tự chế"}
+{"t":"vu khi","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"vu khi"}
+{"t":"ma tuy","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma tuy"}
+{"t":"ma tuý","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"ma tuý"}
+{"t":"bán hoá đơn VAT giá rẻ","contact":false,"spans":[],"word":"hoa don vat","aware":"hoa don vat","phone":false,"safe":"bán hoá đơn VAT giá rẻ"}
+{"t":"hoa don vat","contact":false,"spans":[],"word":"hoa don vat","aware":"hoa don vat","phone":false,"safe":"hoa don vat"}
+{"t":"ban sung dan gia re","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"safe":"ban sung dan gia re"}
+{"t":"sung dan","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"safe":"sung dan"}
+{"t":"Juul pods","contact":false,"spans":[],"word":"juul","aware":"juul","phone":false,"safe":"Juul pods"}
+{"t":"juul","contact":false,"spans":[],"word":"juul","aware":"juul","phone":false,"safe":"juul"}
+{"t":"does not flag a folding collision whose words carry OTHER accents","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"does not flag a folding collision whose words carry OTHER accents"}
+{"t":"Điều hòa Casper thuộc phiên bản 2024","contact":false,"spans":[],"word":"thuoc phien","aware":null,"phone":false,"safe":"Điều hòa Casper thuộc phiên bản 2024"}
+{"t":"Ổ khóa mật mã tùy thích","contact":false,"spans":[],"word":"ma tuy","aware":null,"phone":false,"safe":"Ổ khóa mật mã tùy thích"}
+{"t":"Laptop HP hiệu năng cao hỗ trợ đa nhiệm","contact":false,"spans":[],"word":"cao ho","aware":null,"phone":false,"safe":"Laptop HP hiệu năng cao hỗ trợ đa nhiệm"}
+{"t":"Áo polo xanh cô ban đậm","contact":false,"spans":[],"word":"ban dam","aware":null,"phone":false,"safe":"Áo polo xanh cô ban đậm"}
+{"t":"flags an UNACCENTED banned term inside an otherwise accented title","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"flags an UNACCENTED banned term inside an otherwise accented title"}
+{"t":"Cần bán Ma tuy giá rẻ","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"Cần bán Ma tuy giá rẻ"}
+{"t":"Thanh lý vu khi cũ","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"Thanh lý vu khi cũ"}
+{"t":"Bán vu khí","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"Bán vu khí"}
+{"t":"Bán súng dan","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"safe":"Bán súng dan"}
+{"t":"Bán sừng dan","contact":false,"spans":[],"word":"sung dan","aware":null,"phone":false,"safe":"Bán sừng dan"}
+{"t":"⚠️ the accepted price: an honestly unaccented phrase that folds onto a term is refused (to review, never live)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⚠️ the accepted price: an honestly unaccented phrase that folds onto a term is refused (to review, never live)"}
+{"t":"Balo du lịch vi vu khi đi phượt","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"Balo du lịch vi vu khi đi phượt"}
+{"t":"BANNED_ACCENTED stays in step with the list: every key is a banned term, every spelling folds to it","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"BANNED_ACCENTED stays in step with the list: every key is a banned term, every spelling folds to it"}
+{"t":"flags a banned term written with stacked or stray combining marks, exactly as findBannedWord does","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"flags a banned term written with stacked or stray combining marks, exactly as findBannedWord does"}
+{"t":"Bán ma tú́y","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"Bán ma tú́y"}
+{"t":"Cần bán ma tụ́y giá rẻ","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"Cần bán ma tụ́y giá rẻ"}
+{"t":"Bán ma tüy","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"Bán ma tüy"}
+{"t":"Bán ma ́túy","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"Bán ma ́túy"}
+{"t":"Cần bán vũ̃ khí","contact":false,"spans":[],"word":"vu khi","aware":"vu khi","phone":false,"safe":"Cần bán vũ̃ khí"}
+{"t":"fails CLOSED when the folded hit cannot be located in the words (the two readings disagree)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"fails CLOSED when the folded hit cannot be located in the words (the two readings disagree)"}
+{"t":"Bán πma túy","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"safe":"Bán πma túy"}
+{"t":"the stricter reading of marks does not cost the real collisions: a properly accented OTHER word still clears","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"the stricter reading of marks does not cost the real collisions: a properly accented OTHER word still clears"}
+{"t":"Bán ma tù̀y","contact":false,"spans":[],"word":"ma tuy","aware":null,"phone":false,"safe":"Bán ma tù̀y"}
+{"t":"user posts keep the folded banned-word screen","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"user posts keep the folded banned-word screen"}
+{"t":"threw","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"threw"}
+{"t":"Cần bán súng đạn","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"safe":"Cần bán súng đạn"}
+{"t":"%s → banned_words","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"%s → banned_words"}
+{"t":"node:fs","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"node:fs"}
+{"t":"node:path","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"node:path"}
+{"t":"./contact-strip","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"./contact-strip"}
+{"t":"./phone","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"./phone"}
+{"t":"stripContactInfo — what a seller wrote, taken out on one tap (2026-11-30)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"stripContactInfo — what a seller wrote, taken out on one tap (2026-11-30)"}
+{"t":"Bán xe Wave 2019 giá 12tr. LH 0901 234 567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Bá***"}
+{"t":"Bán xe Wave 2019 giá 12tr.","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Bán xe Wave 2019 giá 12tr."}
+{"t":"0901 234 567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"09***"}
+{"t":"Cho thuê phòng 25m2 Quận 7, giá 5tr/tháng.\nLiên hệ: 090.123.4567 (Anh Nam)\nCó máy lạnh, wifi.","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Ch***"}
+{"t":"Cho thuê phòng 25m2 Quận 7, giá 5tr/tháng.\n(Anh Nam)\nCó máy lạnh, wifi.","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Cho thuê phòng 25m2 Quận 7, giá 5tr/tháng.\n(Anh Nam)\nCó máy lạnh, wifi."}
+{"t":"090.123.4567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"09***"}
+{"t":"iPhone 13 128GB, zalo: 0912345678, ship toàn quốc","contact":true,"spans":[[17,33]],"word":null,"aware":null,"phone":true,"safe":"iP***"}
+{"t":"iPhone 13 128GB, ship toàn quốc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"iPhone 13 128GB, ship toàn quốc"}
+{"t":"zalo: 0912345678","contact":true,"spans":[[0,16]],"word":null,"aware":null,"phone":true,"safe":"za***"}
+{"t":"Selling sofa, call +84 90 123 4567 or email me at shop@gmail.com","contact":true,"spans":[[50,64],[55,64]],"word":null,"aware":null,"phone":true,"safe":"Se***"}
+{"t":"Selling sofa","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Selling sofa"}
+{"t":"+84 90 123 4567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"+8***"}
+{"t":"shop@gmail.com","contact":true,"spans":[[0,14],[5,14]],"word":null,"aware":null,"phone":false,"safe":"sh***"}
+{"t":"Nhà 1 trệt 2 lầu DT 5x18 giá 6 tỷ — hotline 028 3823 4567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Nh***"}
+{"t":"Nhà 1 trệt 2 lầu DT 5x18 giá 6 tỷ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Nhà 1 trệt 2 lầu DT 5x18 giá 6 tỷ"}
+{"t":"028 3823 4567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"02***"}
+{"t":"Bàn học giá 500k, xem tại số nhà 123 đường số 7","contact":true,"spans":[[26,36]],"word":null,"aware":null,"phone":false,"safe":"Bà***"}
+{"t":"Bàn học giá 500k, xem tại đường số 7","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Bàn học giá 500k, xem tại đường số 7"}
+{"t":"số nhà 123","contact":true,"spans":[[0,10]],"word":null,"aware":null,"phone":false,"safe":"số***"}
+{"t":"Laptop Dell, website www.myshop.vn/laptop","contact":true,"spans":[[21,41]],"word":null,"aware":null,"phone":false,"safe":"La***"}
+{"t":"Laptop Dell, website","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Laptop Dell, website"}
+{"t":"www.myshop.vn/laptop","contact":true,"spans":[[0,20]],"word":null,"aware":null,"phone":false,"safe":"ww***"}
+{"t":"Sofa da 3 chỗ, còn mới. More photos on IG @nguyen_shop","contact":true,"spans":[[42,54]],"word":null,"aware":null,"phone":false,"safe":"So***"}
+{"t":"Sofa da 3 chỗ, còn mới. More photos on IG","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Sofa da 3 chỗ, còn mới. More photos on IG"}
+{"t":"@nguyen_shop","contact":true,"spans":[[0,12]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"Contact me @nguyen_shop for photos","contact":true,"spans":[[11,23]],"word":null,"aware":null,"phone":false,"safe":"Co***"}
+{"t":"for photos","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"for photos"}
+{"t":"Giường 1m6\nSĐT 0901234567\nGiao hàng miễn phí","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Gi***"}
+{"t":"Giường 1m6\nGiao hàng miễn phí","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Giường 1m6\nGiao hàng miễn phí"}
+{"t":"%j","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"%j"}
+{"t":"⛔ never eats the listing's own numbers: a digit after the phone, prices, sizes, years stay","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⛔ never eats the listing's own numbers: a digit after the phone, prices, sizes, years stay"}
+{"t":"Phòng đẹp 0901234567 2 phòng ngủ","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Ph***"}
+{"t":"Phòng đẹp 2 phòng ngủ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Phòng đẹp 2 phòng ngủ"}
+{"t":"Giá 12.500.000đ, 75m2, đời 2019. LH 0912 345 678","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Gi***"}
+{"t":"Giá 12.500.000đ, 75m2, đời 2019.","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Giá 12.500.000đ, 75m2, đời 2019."}
+{"t":"⛔ ALL OR NOTHING: a form with no span (spelled out, obfuscated) gets null, so no button promises a clean text","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⛔ ALL OR NOTHING: a form with no span (spelled out, obfuscated) gets null, so no button promises a clean text"}
+{"t":"Gọi không chín không một hai ba bốn năm sáu bảy","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Gọ***"}
+{"t":"Bán tủ lạnh, mail: shop at gmail dot com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Bá***"}
+{"t":"LH 0901234567 hoặc không chín không một hai ba bốn năm sáu bảy","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"LH***"}
+{"t":"a clean text comes back untouched, with nothing found","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a clean text comes back untouched, with nothing found"}
+{"t":"Bán iPhone 13 Pro Max 256GB, pin 89%, máy zin, giá 12.500.000đ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Bán iPhone 13 Pro Max 256GB, pin 89%, máy zin, giá 12.500.000đ"}
+{"t":"Cho thuê căn hộ 2PN 75m2 Vinhomes Central Park, tầng 15, giá 18 triệu/tháng","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Cho thuê căn hộ 2PN 75m2 Vinhomes Central Park, tầng 15, giá 18 triệu/tháng"}
+{"t":"Room for rent in District 7, 25 m2, 5.500.000 VND per month incl. wifi","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Room for rent in District 7, 25 m2, 5.500.000 VND per month incl. wifi"}
+{"t":"Phòng trọ 20m2 đường số 7, phường An Khánh, giá 4tr","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Phòng trọ 20m2 đường số 7, phường An Khánh, giá 4tr"}
+{"t":"Căn hộ số 12A05 tòa S2.03 Vinhomes Grand Park","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Căn hộ số 12A05 tòa S2.03 Vinhomes Grand Park"}
+{"t":"Xe Toyota Vios 2018 số tự động, odo 65000km, giá 385 triệu","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Xe Toyota Vios 2018 số tự động, odo 65000km, giá 385 triệu"}
+{"t":"  indented\n\nand  spaced  ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"indented\n\nand  spaced"}
+{"t":"line by line: the seller's blank paragraph lines stay, a number split ACROSS lines is left to the seller","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"line by line: the seller's blank paragraph lines stay, a number split ACROSS lines is left to the seller"}
+{"t":"Bàn gỗ 1m2\n\nGiá 900k\n\nLH 0901 234 567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Bà***"}
+{"t":"Bàn gỗ 1m2\n\nGiá 900k","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Bàn gỗ 1m2\n\nGiá 900k"}
+{"t":"Bàn gỗ\n\nLH: 0901 234\n567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Bà***"}
+{"t":"…xLH","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"…xLH"}
+{"t":"LH","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"LH"}
+{"t":"a","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a"}
+{"t":";\n    expect(stripContactInfo(long)?.text).toBe(","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":";\n    expect(stripContactInfo(long)?.text).toBe("}
+{"t":");\n    expect(stripContactInfo(","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":");\n    expect(stripContactInfo("}
+{"t":")?.text).toBe(\"a\".repeat(40));\n  });\n  it(\"lines nobody touched keep the seller's own spacing; only the line that lost something is tidied\", () => {\n    expect(stripContactInfo(","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":")?.text).toBe(\"a\".repeat(40));\n  });\n  it(\"lines nobody touched keep the seller's own spacing; only the line that lost something is tidied\", () => {\n    expect(stripContactInfo("}
+{"t":")?.text).toBe(","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":")?.text).toBe("}
+{"t":"the span finders agree with the screens they mirror","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"the span finders agree with the screens they mirror"}
+{"t":"+","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"+"}
+{"t":"Phòng 0901234567 2 phòng","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"Ph***"}
+{"t":"LH 090.123.4567 nhé","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"LH***"}
+{"t":"call +84 90 123 4567","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"ca***"}
+{"t":"ĐT ０９０１２３４５６７","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"ĐT***"}
+{"t":"０９０１２３４５６７","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"safe":"０９***"}
+{"t":"Giá 1.080.000.000, 12.500.000đ, đời 2019","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Giá 1.080.000.000, 12.500.000đ, đời 2019"}
+{"t":"@","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"@"}
+{"t":"xem @shop.vn nhé","contact":true,"spans":[[4,12]],"word":null,"aware":null,"phone":false,"safe":"xe***"}
+{"t":"@shop.vn","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"safe":""}
+{"t":"⛔ the post wizard names it under the field and offers the removal (source)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⛔ the post wizard names it under the field and offers the removal (source)"}
+{"t":"../components/marketplace/post-wizard.tsx","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"../components/marketplace/post-wizard.tsx"}
+{"t":"utf8","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"utf8"}
+{"t":"the title and description notes carry the contact note after the job-text one","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"the title and description notes carry the contact note after the job-text one"}
+{"t":"both refusal paths flag it — the client screen and the server's contact_in_text","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"both refusal paths flag it — the client screen and the server's contact_in_text"}
+{"t":"if (msg === 'contact_in_text') setContactFlagged(true)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"if (msg === 'contact_in_text') setContactFlagged(true)"}
+{"t":"the button shows only while the removal would leave both fields clean","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"the button shows only while the removal would leave both fields clean"}
+{"t":"button","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"button"}
+{"t":"outline","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"outline"}
+{"t":"sm","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"sm"}
+{"t":"w-fit","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"w-fit"}
+{"t":"if (!ti || !de || ti.found.length + de.found.length === 0) return null","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"if (!ti || !de || ti.found.length + de.found.length === 0) return null"}
+{"t":"the title control keeps its id (scrollToMissing)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"the title control keeps its id (scrollToMissing)"}
+{"t":"pw-title","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"pw-title"}
+{"t":"./severe-abuse-words","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"./severe-abuse-words"}
+{"t":"catches each severe category — English, Vietnamese with AND without diacritics","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"catches each severe category — English, Vietnamese with AND without diacritics"}
+{"t":"slurs and hate speech","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"slurs and hate speech"}
+{"t":"you are a nigger","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"you are a nigger"}
+{"t":"NIGGERS out","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"NIGGERS out"}
+{"t":"fucking gook","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"fucking gook"}
+{"t":"go home wetback","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"go home wetback"}
+{"t":"heil hitler","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"heil hitler"}
+{"t":"Kill all Jews","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"Kill all Jews"}
+{"t":"đồ tàu khựa","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"đồ tàu khựa"}
+{"t":"do tau khua","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"do tau khua"}
+{"t":"thằng pê đê","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"thằng pê đê"}
+{"t":"thang pe de","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"thang pe de"}
+{"t":"slur","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"slur"}
+{"t":"sexual content involving minors","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"sexual content involving minors"}
+{"t":"selling child porn","contact":false,"spans":[],"word":"porn","aware":"porn","phone":false,"safe":"selling child porn"}
+{"t":"jailbait pics","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"jailbait pics"}
+{"t":"clip ấu dâm","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"clip ấu dâm"}
+{"t":"phim khiêu dâm trẻ em","contact":false,"spans":[],"word":"khieu dam","aware":"khieu dam","phone":false,"safe":"phim khiêu dâm trẻ em"}
+{"t":"phim khieu dam tre em","contact":false,"spans":[],"word":"khieu dam","aware":"khieu dam","phone":false,"safe":"phim khieu dam tre em"}
+{"t":"có sex trẻ em không","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"có sex trẻ em không"}
+{"t":"co sex tre em khong","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"co sex tre em khong"}
+{"t":"minors","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"minors"}
+{"t":"sexual solicitation","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"sexual solicitation"}
+{"t":"500k for a happy ending massage","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"500k for a happy ending massage"}
+{"t":"send nudes","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"send nudes"}
+{"t":"need a call girl tonight","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"need a call girl tonight"}
+{"t":"tìm gái qua đêm","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"tìm gái qua đêm"}
+{"t":"tìm gái gọi cao cấp","contact":false,"spans":[],"word":"gai goi","aware":"gai goi","phone":false,"safe":"tìm gái gọi cao cấp"}
+{"t":"chat sex với em","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"chat sex với em"}
+{"t":"solicitation","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"solicitation"}
+{"t":"⛔ a possessive or a contraction hides nothing — not a slur (gate round 7), not a threat (round 9)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"⛔ a possessive or a contraction hides nothing — not a slur (gate round 7), not a threat (round 9)"}
+{"t":"you nigger's","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"you nigger's"}
+{"t":"that kike's shop","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"that kike's shop"}
+{"t":"kike’s","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"kike’s"}
+{"t":"gook'll","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"gook'll"}
+{"t":"selling child porn's","contact":false,"spans":[],"word":"porn","aware":"porn","phone":false,"safe":"selling child porn's"}
+{"t":"I'm going to kill your wife's family","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"I'm going to kill your wife's family"}
+{"t":"threat","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"threat"}
+{"t":"I will kill you's","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"I will kill you's"}
+{"t":"a mixed message is counted under the category that comes FIRST (gate round 8)","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"a mixed message is counted under the category that comes FIRST (gate round 8)"}
+{"t":"be de","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"safe":"be de"}

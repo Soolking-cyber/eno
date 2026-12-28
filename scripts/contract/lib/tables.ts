@@ -161,6 +161,14 @@ async function classroomTexts() {
   }
 }
 
+/** The classroom's closed lists, its limits and what its vendors cost (eno-classroom: constants.rs, costs.rs; a Rust test compares them). */
+async function classroomConstants() {
+  const constants = await import('../../../src/lib/classroom/constants')
+  const { PRICE } = await import('../../../src/lib/classroom/costs')
+  const names = ['CLASSROOM_SUBDOMAIN', 'CLASSROOM_PATH', 'LEVELS', 'SESSION_MINUTES', 'STRICTNESS', 'AVATAR_LOOKS', 'LIKENESS_REQUESTS_OPEN', 'BACKGROUND_UPLOADS_OPEN', 'OWN_VOICE_OPEN', 'VOICE_RATE', 'LIMITS', 'CHILD_ASSENT_AGE', 'SPATIUS_CHILD_AGE', 'ADULT_AGE', 'VOICE_STATUSES', 'VOICE_FAIL_REASONS'] as const
+  return { note: 'The closed lists, limits and prices of the classroom (eno-classroom: constants.rs, costs.rs).', ...Object.fromEntries(names.map((name) => [name, constants[name]])), PRICE }
+}
+
 /** Who every mail names as its sender (src/lib/emails/layout.ts). */
 async function emailSender() {
   const { SITE_NAME } = await import('../../../src/lib/edition')
@@ -579,6 +587,27 @@ async function priceRules() {
   }
 }
 
+/** The outline of the eno.vn mark and its measured box (eno-trust: watermark_mark.rs). */
+async function watermark() {
+  const m = await import('../../../src/lib/core/watermark-mark')
+  return { path: m.WORDMARK_D, width: m.MARK_W, height: m.MARK_H, x: m.MARK_X, y: m.MARK_Y }
+}
+
+/** What the model is told before it rewrites a teacher's About text, and what is added after an answer that was no good (eno-teachers: bio_ai.rs). */
+async function teacherBio() {
+  const { BIO_INSTRUCTION, bioContents } = await import('../../../src/lib/teachers/bio-ai')
+  const nothing = { facts: [], ownBio: '', grounds: {} } as unknown as Parameters<typeof bioContents>[0]
+  const ask = (retry?: Parameters<typeof bioContents>[2]) => String(bioContents(nothing, 'English', retry)[0].parts[1].text)
+  const reasons = ['ungrounded', 'thin', 'long', 'placeholder', 'empty', 'same'] as const
+  return { instruction: BIO_INSTRUCTION, retryNotes: Object.fromEntries(reasons.map((r) => [r, ask(r).slice(ask().length + 1)])) }
+}
+
+/** The words beside "Improve with AI", whose hash goes into the consent record (eno-teachers: bio_notice.rs). */
+async function teacherBioNotice() {
+  const n = await import('../../../src/lib/teachers/bio-notice')
+  return { version: n.TEACHER_BIO_NOTICE_VERSION, parts: n.BIO_NOTICE_PARTS }
+}
+
 /** What the check of a teacher's profile photo asks (eno-teachers: photo_check.rs). */
 async function teacherPhotoCheck() {
   const { PHOTO_CHECK_INSTRUCTION, PHOTO_CHECK_SCHEMA } = await import('../../../src/lib/teachers/photo-check')
@@ -642,6 +671,14 @@ async function fixedAnswers() {
   return out
 }
 
+/** HAGA's repair groups and names, and the record of the first import (eno-imports: haga_partner.rs, haga_import_baseline.rs). */
+async function hagaPartner() {
+  const { HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS } = await import('../../../src/lib/haga-partner')
+  const { HAGA_IMPORT_TABLES } = await import('../../../src/lib/haga-import-baseline')
+  const { address: _address, ...haga } = HAGA
+  return { externalPrefix: HAGA_EXTERNAL_PREFIX, haga, serviceGroups: SERVICE_GROUPS, importTables: HAGA_IMPORT_TABLES }
+}
+
 export async function tables(): Promise<Record<string, unknown>> {
   const { SPEC, SANDBOX_SPEC } = await import('../../../src/app/api/v1/openapi.json/route')
   return {
@@ -665,6 +702,7 @@ export async function tables(): Promise<Record<string, unknown>> {
     'tools-links.json': await toolLinks(),
     'calls-protocol.json': await callsProtocol(),
     'classroom-texts.json': await classroomTexts(),
+    'classroom-constants.json': await classroomConstants(),
     'email-sender.json': await emailSender(),
     'marketplace-guides.json': (await import('../../../src/lib/expat-guides')).MARKETPLACE_GUIDES,
     'phone-guides.json': (await import('../../../src/lib/phone-guides')).PHONE_GUIDES,
@@ -690,6 +728,7 @@ export async function tables(): Promise<Record<string, unknown>> {
     'teacher-names.json': await teacherNames(),
     'auth-md.json': await authDocument(),
     'page-pictures.json': await pagePictures(),
+    'watermark.json': await watermark(),
     'feed.json': await feed(),
     'geo-places.json': geoPlaces(),
     'gone-listing-ids.json': JSON.parse(readFileSync(`${ROOT}/src/data/gone-listing-ids.json`, 'utf8')),
@@ -702,10 +741,13 @@ export async function tables(): Promise<Record<string, unknown>> {
     'llms-txt.json': await llmsTxt(),
     'mt-job.json': await mtJobRules(),
     'classroom-report.json': await classroomReport(),
+    'haga-partner.json': await hagaPartner(),
     'ad-banned.json': await adBanned(),
     'admin-macros.json': await adminMacros(),
     'teacher-import-notice.json': await teacherImportNotice(),
     'teacher-import.json': await teacherImport(),
+    'teacher-bio.json': await teacherBio(),
+    'teacher-bio-notice.json': await teacherBioNotice(),
     'concierge-brief.json': await conciergeBrief(),
     'promo-slides.json': await promoSlides(),
     'app-page.json': await appPage(),

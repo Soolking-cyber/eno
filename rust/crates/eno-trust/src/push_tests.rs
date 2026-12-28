@@ -1,36 +1,46 @@
-//! `oracle/db2.ts` sent the same notices with the TypeScript. What the browser reads here is opened as RFC 8291 says, by code of the test.
+//! `oracle/push.ts` and `oracle/push-db.ts` of `shared-lib-43` recorded what web-push 4.0.0 writes and what the TypeScript sends with it. No
+//! key stands in the recordings: each is the SHA-256 of a word.
 #![allow(clippy::unwrap_used)]
 
 use std::sync::{Arc, Mutex};
 
-use aws_lc_rs::encoding::{AsBigEndian, EcPrivateKeyBin};
-use aws_lc_rs::signature::{ECDSA_P256_SHA256_FIXED, KeyPair, UnparsedPublicKey as Signer};
+use aws_lc_rs::signature::{ECDSA_P256_SHA256_FIXED, UnparsedPublicKey as Signer};
 use eno_bridge::Bridge;
 use eno_db::sqlx::{AssertSqlSafe, Connection, PgConnection};
 use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::{Fetch, HangUp};
 use serde_json::Value;
+use sha2::Digest;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
 use super::*;
 
+fn hash(word: &str) -> [u8; 32] {
+    Sha256::digest(word).into()
+}
+
+fn key(word: &str) -> PrivateKey {
+    PrivateKey::from_private_key(&ECDH_P256, &hash(word)).unwrap()
+}
+
+fn public(key: &PrivateKey) -> String {
+    base64::encode_url(key.compute_public_key().unwrap().as_ref())
+}
+
+/// The public and the secret key of the site, as the settings hold them.
+fn site() -> (String, String) {
+    (public(&key("site")), base64::encode_url(&hash("site")))
+}
+
 /// A browser that asked for notices.
 struct Browser {
     key: PrivateKey,
-    public: Vec<u8>,
-    auth: [u8; 16],
+    auth: Vec<u8>,
 }
 
 impl Browser {
-    fn new() -> Self {
-        let key = PrivateKey::generate(&ECDH_P256).unwrap();
-        let public = key.compute_public_key().unwrap().as_ref().to_vec();
-        let mut auth = [0; 16];
-        rand::fill(&mut auth).unwrap();
-        Self { key, public, auth }
-    }
-
+    /// Opens what RFC 8291 says a browser opens.
     fn open(&self, sealed: &[u8]) -> Vec<u8> {
         let (salt, rest) = sealed.split_at(16);
         assert_eq!(rest[..5], [0, 0, 16, 0, 65]);
@@ -41,7 +51,8 @@ impl Browser {
                 .unwrap();
         };
         let mut secret = [0; 32];
-        let info = [b"WebPush: info\0", &self.public[..], theirs].concat();
+        let ours = self.key.compute_public_key().unwrap();
+        let info = [b"WebPush: info\0", ours.as_ref(), theirs].concat();
         agree(
             &self.key,
             UnparsedPublicKey::new(&ECDH_P256, theirs),
@@ -72,92 +83,170 @@ impl Browser {
     }
 }
 
-/// Keys of the site: the public and the secret one, as the settings hold them.
-fn keys() -> (String, String) {
-    let key = EcdsaKeyPair::generate(&ECDSA_P256_SHA256_FIXED_SIGNING).unwrap();
-    let secret: EcPrivateKeyBin<'_> = key.private_key().as_be_bytes().unwrap();
-    (
-        base64::encode_url(key.public_key().as_ref()),
-        base64::encode_url(secret.as_ref()),
-    )
+fn recorded(kind: &str) -> Vec<Value> {
+    let full = std::env::var("SHARED_LIB_43_FULL").ok();
+    let full = full.map(|dir| std::fs::read_to_string(format!("{dir}/web-push.jsonl")).unwrap());
+    let kept = include_str!("../tests/fixtures/shared-lib-43-web-push.jsonl");
+    let lines = full.as_deref().unwrap_or(kept).lines();
+    let cases: Vec<Value> = lines
+        .map(|line| serde_json::from_str(line).unwrap())
+        .filter(|case: &Value| case["f"] == kind)
+        .collect();
+    assert!(!cases.is_empty(), "{kind}");
+    cases
 }
 
-/// `SHARED_LIB_3_SEALED`: a file for `oracle/open.ts`, which opens the text with the package behind `web-push` and checks the signature.
-#[test]
-fn only_the_browser_can_read_it() {
-    let mut out = Vec::new();
-    let (public, secret) = keys();
-    let sender = Sender::new(&public, &secret, "mailto:support@eno.vn").unwrap();
-    let url = Url::parse("https://fcm.googleapis.com:443/fcm/send/x?y").unwrap();
-    let signed = sender.authorization(&url, 1_790_000_000_999).unwrap();
-    let (token, key) = signed
-        .strip_prefix("vapid t=")
-        .unwrap()
-        .split_once(", k=")
-        .unwrap();
-    assert_eq!(key, public);
-    let (text, signature) = token.rsplit_once('.').unwrap();
-    let signature = base64::decode_lenient(signature);
-    let signer = Signer::new(&ECDSA_P256_SHA256_FIXED, base64::decode_lenient(key));
-    signer.verify(text.as_bytes(), &signature).unwrap();
-    let claims = base64::decode_lenient(text.split_once('.').unwrap().1);
-    let claims: Value = serde_json::from_slice(&claims).unwrap();
-    assert_eq!(
-        claims,
-        json!({ "aud": "https://fcm.googleapis.com", "exp": 1_790_043_200, "sub": "mailto:support@eno.vn" })
-    );
+fn number(value: &Value) -> usize {
+    usize::try_from(value.as_u64().unwrap()).unwrap()
+}
 
-    for size in [1, 15, 100, RECORD - OVERHEAD, RECORD - OVERHEAD + 1, 9000] {
-        let browser = Browser::new();
-        let text: Vec<u8> = (0..size).map(|at| (at % 251) as u8).collect();
-        let (theirs, auth) = (
-            base64::encode_url(&browser.public),
-            base64::encode_url(&browser.auth),
-        );
-        let ours = PrivateKey::generate(&ECDH_P256).unwrap();
-        let sealed = seal(&text, &theirs, &auth, &ours, &[7; 16]).unwrap();
+#[test]
+fn the_sealed_text_is_that_of_web_push() {
+    for case in recorded("seal") {
+        let i = &case["i"];
+        let text: Vec<u8> = (0..=250).cycle().take(number(&case["n"])).collect();
+        let browser = Browser {
+            key: key(&format!("theirs {i}")),
+            auth: hash(&format!("auth {i}"))[..number(&case["auth"])].to_vec(),
+        };
+        let (theirs, auth) = (public(&browser.key), base64::encode_url(&browser.auth));
+        let salt = hash(&format!("salt {i}"))[..16].try_into().unwrap();
+        let ours = key(&format!("ours {i}"));
+        let sealed = seal(&text, &theirs, &auth, &ours, &salt).unwrap();
+        assert_eq!(sealed.len(), number(&case["length"]), "{case}");
+        let sha: String = Sha256::digest(&sealed)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        assert_eq!(json!(sha), case["sha"], "{case}");
         assert_eq!(browser.open(&sealed), text);
-        let key: EcPrivateKeyBin<'_> = browser.key.as_be_bytes().unwrap();
-        out.push(json!({ "key": base64::encode_url(key.as_ref()), "public": theirs, "auth": auth, "sealed": base64::encode_url(&sealed), "text": base64::encode_url(&text) }));
-    }
-    if let Ok(file) = std::env::var("SHARED_LIB_3_SEALED") {
-        std::fs::write(
-            file,
-            json!({ "token": token, "k": key, "sealed": out }).to_string(),
-        )
-        .unwrap();
     }
 }
 
 #[test]
-fn what_web_push_refuses() {
-    let (public, secret) = keys();
-    for (public, secret, subject) in [
-        ("", secret.as_str(), "mailto:a@example.test"),
-        (public.as_str(), "x", "mailto:a@example.test"),
-        (&public, &secret, "http://example.test"),
-        (&public, &secret, "support"),
-    ] {
-        assert!(Sender::new(public, secret, subject).is_none());
+fn a_browsers_key_that_cannot_be_used() {
+    let theirs = key("theirs 0");
+    let (good, auth) = (public(&theirs), base64::encode_url(&hash("auth 0")[..16]));
+    for case in recorded("browser") {
+        let (key, auth) = match case["name"].as_str().unwrap() {
+            "ok" => (good.clone(), auth.clone()),
+            "padded" => (format!("{good}="), format!("{auth}==")),
+            "+/" => (base64::encode(&base64::decode_lenient(&good)), auth.clone()),
+            "cut" => (good[..80].to_owned(), auth.clone()),
+            "long" => (format!("{good}AAAA"), auth.clone()),
+            "short auth" => (good.clone(), auth[..20].to_owned()),
+            "no key" => (String::new(), auth.clone()),
+            "no auth" => (good.clone(), String::new()),
+            "no point" => {
+                let mut off = base64::decode_lenient(&good);
+                off[64] ^= 1;
+                (base64::encode_url(&off), auth.clone())
+            }
+            other => unreachable!("{other}"),
+        };
+        let sealed = seal(b"x", &key, &auth, &theirs, &[0; 16]);
+        assert_eq!(json!(sealed.is_some()), case["ok"], "{case}");
     }
-    let sender = Sender::new(&public, &secret, "https://eno.vn").unwrap();
-    let browser = Browser::new();
-    let (key, auth) = (
-        base64::encode_url(&browser.public),
-        base64::encode_url(&browser.auth),
-    );
-    let topic = |topic: &str| PushDelivery {
-        topic: Some(topic.to_owned()),
-        ..PushDelivery::default()
+}
+
+#[test]
+fn the_keys_of_the_site() {
+    let form = |name: &Value, text: &str| match name.as_str().unwrap() {
+        "ok" => text.to_owned(),
+        "padded" => format!("{text}="),
+        "cut" => text[..text.len() - 4].to_owned(),
+        "long" => format!("{text}AAAA"),
+        "space" => format!(" {text}"),
+        "plus" => format!("+{}", &text[1..]),
+        "empty" => String::new(),
+        other => unreachable!("{other}"),
     };
-    let call = |key: &str, auth: &str, d: &PushDelivery| {
-        sender
-            .call("https://a.example/x", key, auth, "{}", d)
-            .is_some()
+    let (public, secret) = site();
+    for case in recorded("site") {
+        let (public, secret) = (form(&case["p"], &public), form(&case["k"], &secret));
+        let sender = Sender::new(&public, &secret, case["subject"].as_str().unwrap());
+        assert_eq!(json!(sender.is_some()), case["ok"], "{case}");
+    }
+    let config = |values: &[(&str, &str)]| {
+        let values = values
+            .iter()
+            .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()));
+        Sender::from_config(&Config::new(values))
     };
-    assert!(call(&key, &auth, &topic("abc_-9")) && call(&key, &auth, &topic("")));
-    assert!(!call(&key, &auth, &topic("a b")) && !call(&key, &auth, &topic(&"a".repeat(33))));
-    assert!(!call(&key[..80], &auth, &topic("")) && !call(&key, "abc", &topic("")));
+    let both = [
+        ("NEXT_PUBLIC_VAPID_PUBLIC_KEY", public.as_str()),
+        ("VAPID_PRIVATE_KEY", secret.as_str()),
+    ];
+    assert_eq!(config(&both).unwrap().subject, "mailto:support@eno.vn");
+    assert!(config(&both[..1]).is_none() && config(&both[1..]).is_none());
+}
+
+fn urgency(value: &Value) -> Option<Urgency> {
+    let all = [
+        Urgency::VeryLow,
+        Urgency::Low,
+        Urgency::Normal,
+        Urgency::High,
+    ];
+    value
+        .as_str()
+        .map(|name| all.into_iter().find(|u| u.as_str() == name).unwrap())
+}
+
+fn seconds(value: &Value) -> Option<u32> {
+    value.as_u64().map(|s| u32::try_from(s).unwrap())
+}
+
+#[test]
+fn the_headers_of_web_push() {
+    const NOW: i64 = 1_790_000_000;
+    let (public, secret) = site();
+    let sender = Sender::new(&public, &secret, "mailto:support@eno.vn").unwrap();
+    let signer = Signer::new(&ECDSA_P256_SHA256_FIXED, base64::decode_lenient(&public));
+    for case in recorded("headers") {
+        let d = PushDelivery {
+            urgency: urgency(&case["urgency"]),
+            ttl_sec: seconds(&case["ttlSec"]),
+            topic: case["topic"].as_str().map(str::to_owned),
+            skip_badge: false,
+        };
+        let headers = sender.headers(case["endpoint"].as_str().unwrap(), &d, NOW * 1000 + 999);
+        let got = headers.map(|headers| {
+            // `Call::body` writes the type.
+            let mut got =
+                json!({ "Content-Type": "application/octet-stream", "Authorization": null });
+            for (name, value) in headers {
+                got[name] = json!(value);
+            }
+            if let Some(signed) = got["Authorization"].as_str() {
+                let (token, key) = signed
+                    .strip_prefix("vapid t=")
+                    .unwrap()
+                    .split_once(", k=")
+                    .unwrap();
+                assert_eq!(key, public);
+                let (text, signature) = token.rsplit_once('.').unwrap();
+                signer
+                    .verify(text.as_bytes(), &base64::decode_lenient(signature))
+                    .unwrap();
+                let said = text.split('.').map(|part| {
+                    let part = String::from_utf8(base64::decode_lenient(part)).unwrap();
+                    part.replace(&format!("{}", NOW + 43_200), "NOW+43200")
+                });
+                got["Authorization"] = json!(said.collect::<Vec<_>>());
+            }
+            got
+        });
+        assert_eq!(json!(got), case["out"], "{case}");
+    }
+}
+
+#[test]
+fn only_push_services_are_written_to() {
+    for case in recorded("endpoint") {
+        let got = is_allowed_push_endpoint(case["url"].as_str().unwrap());
+        assert_eq!(json!(got), case["out"], "{case}");
+    }
 }
 
 type Got = Arc<Mutex<Vec<(String, String, Vec<u8>)>>>;
@@ -212,24 +301,24 @@ fn text(value: &Value) -> Option<PushText> {
     }
 }
 
-/// `ENO_SHARED_LIB_3_DB="$(fleetdb shared-lib-3)"`: a throwaway database with the site's tables, which are emptied.
+/// `ENO_SHARED_LIB_43_DB="$(fleetdb shared-lib-43)"`: a throwaway database with the site's tables, which are emptied.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn notices_as_typescript() {
-    let url = std::env::var("ENO_SHARED_LIB_3_DB").unwrap();
+    let url = std::env::var("ENO_SHARED_LIB_43_DB").unwrap();
     assert!(
         url.contains("@127.0.0.1:5571/eno_gate_u_"),
         "not a throwaway database"
     );
-    let full = std::env::var("SHARED_LIB_3_FULL").ok();
+    let full = std::env::var("SHARED_LIB_43_FULL").ok();
     let full = full.map(|dir| std::fs::read_to_string(format!("{dir}/push.jsonl")).unwrap());
-    let kept = include_str!("../tests/fixtures/shared-lib-3-push.jsonl");
+    let kept = include_str!("../tests/fixtures/shared-lib-43-push.jsonl");
     let (base, got) = service().await;
-    let (public, secret) = keys();
+    let (public_key, secret) = site();
     let settings = [
         ("NEXT_PUBLIC_ENO_EDITION", "marketplace"),
         ("HIDDEN_DESK_OWNER_EMAILS", "desk@example.test"),
-        ("NEXT_PUBLIC_VAPID_PUBLIC_KEY", &public),
+        ("NEXT_PUBLIC_VAPID_PUBLIC_KEY", &public_key),
         ("VAPID_PRIVATE_KEY", &secret),
     ];
     let cx = Cx {
@@ -241,11 +330,11 @@ async fn notices_as_typescript() {
             settings.map(|(k, v)| (k.to_owned(), v.to_owned())),
         )),
     };
-    let browser = Browser::new();
-    let (theirs, auth) = (
-        base64::encode_url(&browser.public),
-        base64::encode_url(&browser.auth),
-    );
+    let browser = Browser {
+        key: key("theirs"),
+        auth: hash("auth")[..16].to_vec(),
+    };
+    let (theirs, auth) = (public(&browser.key), base64::encode_url(&browser.auth));
     let mut admin = PgConnection::connect(&url).await.unwrap();
     for line in full.as_deref().unwrap_or(kept).lines() {
         let case: Value = serde_json::from_str(line).unwrap();
@@ -270,9 +359,13 @@ async fn notices_as_typescript() {
                 }
                 if let Some(path) = row.get("endpoint").and_then(Value::as_str) {
                     let endpoint = format!("{base}{path}");
+                    let bad = row["p256dh"] == "bad";
                     row.extend([
                         ("endpoint".to_owned(), json!(endpoint)),
-                        ("p256dh".to_owned(), json!(theirs)),
+                        (
+                            "p256dh".to_owned(),
+                            json!(if bad { "bad" } else { &theirs }),
+                        ),
                         ("auth".to_owned(), json!(auth)),
                     ]);
                 }
@@ -301,24 +394,21 @@ async fn notices_as_typescript() {
             ring: input["ring"].as_bool(),
         };
         let delivery = PushDelivery {
-            urgency: d["urgency"].as_str().map(|u| {
-                if u == "high" {
-                    Urgency::High
-                } else {
-                    Urgency::VeryLow
-                }
-            }),
-            ttl_sec: d["ttlSec"].as_u64().map(|s| u32::try_from(s).unwrap()),
+            urgency: urgency(&d["urgency"]),
+            ttl_sec: seconds(&d["ttlSec"]),
             topic: d["topic"].as_str().map(str::to_owned),
             skip_badge: d["skipBadge"] == true,
         };
         let me = Uuid::parse_str("00000000-0000-4000-8000-000000000001").unwrap();
+        // The apps get the text without the number for the icon.
+        let told = payload_for(&cx, me, notice.clone()).await;
+        assert_eq!(json!(told), case["told"], "{input}");
         let sent = send_push_to_profile(&cx, me, notice, &delivery)
             .await
             .unwrap();
         assert_eq!(json!(sent), case["sent"], "{input} {d}");
         let left: Vec<String> =
-            sqlx::query_scalar(r#"SELECT id FROM "PushSubscription" ORDER BY id"#)
+            sqlx::query_scalar(r#"SELECT id FROM "PushSubscription" ORDER BY id COLLATE "C""#)
                 .fetch_all(&mut admin)
                 .await
                 .unwrap();

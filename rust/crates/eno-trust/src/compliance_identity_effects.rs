@@ -6,11 +6,14 @@
 use eno_base::compliance_account_state::VerificationStatus;
 use eno_core::cx::{Cx, Error};
 use eno_core::teachers_revalidate::{district_pages_of, revalidate_teacher_pages};
-use eno_db::{BoxFuture, DbError, DbTime, sqlx};
+use eno_db::{BoxFuture, Db, DbError, DbTime, sqlx};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use crate::enforcement::{SyncOpts, sync_enforcement};
+use crate::teachers_identity_mark_card::{
+    MarkCardSync, clear_orphan_marks, count_orphan_marks, sync_mark_card,
+};
 use crate::trust::{Recomputed, TrustBreakdown, recompute_trust};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -31,8 +34,19 @@ pub struct CardSync {
     pub hidden: bool,
 }
 
-/// The teachers' cards are written in `eno-teachers`, which is built on this crate: whoever starts a recompute hands that part in. The rest
-/// is given, and only a test replaces it.
+impl From<MarkCardSync> for CardSync {
+    fn from(card: MarkCardSync) -> Self {
+        Self {
+            listing_id: card.listing_id,
+            districts: card.districts,
+            changed: card.changed,
+            hidden: card.hidden,
+        }
+    }
+}
+
+/// What a recompute moves beside the status. The site hands in [`SiteEffects`]; only a test has another. That each step is a boxed future
+/// behind this trait also ends the circle of functions: enforcement → publish gate → recompute → these effects → enforcement.
 pub trait IdentitySideEffects: Send + Sync {
     /// `syncIdentityMarkCard`. None: no teacher, or one without a listing.
     fn sync_card(
@@ -51,9 +65,8 @@ pub trait IdentitySideEffects: Send + Sync {
         profile: Uuid,
     ) -> BoxFuture<'a, Result<Option<Recomputed>, Error>> {
         Box::pin(async move {
-            recompute_trust(&ctx.db, profile, false)
-                .await
-                .map_err(|error| Error::Other(format!("{error:?}")))
+            // Never uncapped: the step of an identity lands in full either way, and the rest must stay capped.
+            recompute_trust(&ctx.db, profile, false).await
         })
     }
 
@@ -69,6 +82,7 @@ pub trait IdentitySideEffects: Send + Sync {
                 persisted_score: Some(persisted),
                 ..SyncOpts::default()
             };
+            // It never fails its caller: what goes wrong in it is in its own log line, as in TypeScript.
             sync_enforcement(ctx, profile, breakdown, opts).await;
             Ok(())
         })
@@ -84,6 +98,31 @@ pub trait IdentitySideEffects: Send + Sync {
             revalidate_teacher_pages(ctx, listing, districts).await;
             Ok(())
         })
+    }
+}
+
+/// The effects as they are on the site.
+pub struct SiteEffects(pub Db);
+
+impl IdentitySideEffects for SiteEffects {
+    fn sync_card(
+        &self,
+        profile: Uuid,
+        now: DbTime,
+    ) -> BoxFuture<'_, Result<Option<CardSync>, Error>> {
+        Box::pin(async move {
+            Ok(sync_mark_card(&self.0, profile, now)
+                .await?
+                .map(CardSync::from))
+        })
+    }
+
+    fn clear_orphans(&self) -> BoxFuture<'_, Result<Vec<String>, Error>> {
+        Box::pin(async { Ok(clear_orphan_marks(&self.0).await?) })
+    }
+
+    fn count_orphans(&self) -> BoxFuture<'_, Result<u64, Error>> {
+        Box::pin(async { Ok(u64::try_from(count_orphan_marks(&self.0).await?).unwrap_or(0)) })
     }
 }
 

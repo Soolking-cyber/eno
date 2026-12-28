@@ -377,3 +377,7 @@ async fn preview(db: &Db, ids: &[Uuid], now: DbTime) -> Result<Vec<ReconcilePrev
     };
     Ok(ids.iter().map(line).collect())
 }
+
+#[cfg(test)]
+#[path = "compliance_identity_tests.rs"]
+mod tests;

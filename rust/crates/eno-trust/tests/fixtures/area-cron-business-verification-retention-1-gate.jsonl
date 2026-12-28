@@ -1,0 +1,133 @@
+{"secret":null,"header":null,"query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"BEARER cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer wrong","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer nope","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer cron-secre","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer cron-secretx","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer  cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer cron secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Basic cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer\tcron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":null,"header":"Bearer cron-secret,Bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":null,"query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"BEARER cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer wrong","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer nope","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer cron-secre","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer cron-secretx","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer  cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer cron secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Basic cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer\tcron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"","header":"Bearer cron-secret,Bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":null,"calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":"bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"BEARER cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer wrong","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer nope","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secre","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secretx","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer  cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Basic cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer\tcron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret,Bearer cron-secret","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":" s ","header":"Bearer  s","query":null,"calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"a b","header":"Bearer a b","query":null,"calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","header":"Bearer xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","query":null,"calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"x=1","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"x=1","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=1","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=1","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=0","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=false","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=false","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=NO","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=NO","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=+no+","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=+no+","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dryRun=1","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dryRun=1","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dryRun=true","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dryRun=true","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"DRYRUN=0","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"DRYRUN=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry_run=no","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry_run=no","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry-run=yes","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry-run=yes","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry__run=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry__run=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dryrunx=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dryrunx=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"xdry=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"xdry=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"Dry%5Frun=%30","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"Dry%5Frun=%30","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"d%72y=1","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"d%72y=1","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=0&dry=1","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=0&dry=1","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=1&dry=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=1&dry=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=0&dryRun=false","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=0&dryRun=false","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"a=dry","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"a=dry","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry%20=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry%20=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry+run=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry+run=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"DrY-rUn=FaLsE","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"DrY-rUn=FaLsE","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=%C2%A0no%EF%BB%BF","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=%C2%A0no%EF%BB%BF","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=n%C3%B6","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=n%C3%B6","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=nope","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=nope","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"&&dry=0&&","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"&&dry=0&&","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=0;dry=1","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=0;dry=1","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"%64%72%79","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"%64%72%79","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=%","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=%","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=no%0A","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=no%0A","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=0%C2%85","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=0%C2%85","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=%E1%9A%800","calls":1,"status":200,"type":"application/json;charset=utf-8","body":"{\"ok\":true,\"swept\":0,\"failed\":0,\"malformed\":0,\"skippedNonTerminal\":0,\"remaining\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=%E1%9A%800","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"laundry=1","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"laundry=1","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry%0A=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry%0A=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"dry=0%00","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"dry=0%00","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"?dry=0","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"?dry=0","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}
+{"secret":"cron-secret","header":"Bearer cron-secret","query":"?dryRun=false","calls":0,"status":400,"type":"application/json;charset=utf-8","body":"{\"error\":\"bad_request\"}","ops":[]}
+{"secret":"cron-secret","header":null,"query":"?dryRun=false","calls":0,"status":401,"type":"application/json;charset=utf-8","body":"{\"error\":\"forbidden\"}","ops":[]}

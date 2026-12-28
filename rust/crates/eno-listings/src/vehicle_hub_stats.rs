@@ -10,7 +10,7 @@ use indexmap::IndexMap;
 use js_compat::{
     number::{from_text, round},
     order::{Collation, LocaleOrder},
-    text::{to_lower_case, trim},
+    text::{to_lower_case, trim, utf16_len},
 };
 use regress::Regex;
 use serde::Serialize;
@@ -54,10 +54,11 @@ impl HubRow {
         self.attributes.get(name)?.as_str()
     }
 
-    /// `trustedHubRow`: a day price beside a monthly one counts only from a partner.
+    /// `trustedHubRow`: a day price beside a monthly one counts only from a partner. As in TypeScript the stored text is searched for the
+    /// name first, so a key written with a `\\u` escape stays.
     #[must_use]
-    pub fn trusted(mut self, partner: bool) -> Self {
-        if !partner {
+    pub fn trusted(mut self, partner: bool, stored: Option<&str>) -> Self {
+        if !partner && stored.is_some_and(|text| text.contains("dayPrice")) {
             self.attributes.shift_remove("dayPrice");
         }
         self
@@ -327,6 +328,8 @@ pub struct ModelRow<'a> {
 }
 
 const MODELS_MIN: usize = 3;
+/// `{1,50}` of [`MODEL_TITLE`], which counts UTF-16 units in JavaScript and characters here.
+const NAME_UNITS: usize = 50;
 
 fn model_name(title: &str) -> Option<String> {
     let title = trim(title);
@@ -334,8 +337,11 @@ fn model_name(title: &str) -> Option<String> {
         .as_ref()?
         .find(&no_odd_letters(title))?
         .group(1)?;
-    let name = ABS.as_ref()?.replace(&title[name], "");
-    Some(trim(&name).to_owned())
+    // The shortest name that fits: one that is too long in units has no shorter one.
+    let name = title.get(name).filter(|n| utf16_len(n) <= NAME_UNITS)?;
+    let end = ABS.as_ref()?.find(&no_odd_letters(name));
+    let end = end.map_or(name.len(), |abs| abs.start());
+    Some(trim(name.get(..end)?).to_owned())
 }
 
 /// The models of the partners' vehicles by name, or none when there are too few.
@@ -485,7 +491,7 @@ mod tests {
                         href: format!("/{}", r[5].as_str().unwrap()),
                         partner,
                     };
-                    (row.trusted(partner), shop, r[7] == true)
+                    (row.trusted(partner, r[2].as_str()), shop, r[7] == true)
                 })
                 .collect();
             let plain_rows: Vec<HubRow> = rows.iter().map(|(row, ..)| row.clone()).collect();

@@ -64,9 +64,7 @@ pub struct CreateInput {}
 #[derive(Clone, Debug)]
 pub struct CreateError {}
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct PublishDecision {}
+pub type PublishDecision = eno_trust::compliance_seller_publish_gate::Decision;
 
 /// Its fields belong to the unit.
 #[derive(Clone, Debug)]

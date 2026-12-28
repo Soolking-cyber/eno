@@ -1,0 +1,753 @@
+{"f":"min","c":null,"s":null,"t":null,"out":[3,true]}
+{"f":"min","c":null,"s":null,"t":"pixel x","out":[3,true]}
+{"f":"min","c":null,"s":null,"t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"ipad2","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"galaxy z٣","out":[3,true]}
+{"f":"min","c":null,"s":"phones-tablets","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":null,"s":"phones-tablets","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":null,"s":"phones-tablets","t":"ıphone","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"pixel x","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"Redmi","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"ſmartphone","out":[3,true]}
+{"f":"min","c":null,"s":"laptops-pcs","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":null,"s":"laptops-pcs","t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":null,"s":"laptops-pcs","t":"samsung a","out":[3,true]}
+{"f":"min","c":null,"s":"laptops-pcs","t":"oppo a5","out":[3,true]}
+{"f":"min","c":null,"s":"laptops-pcs","t":"galaxy z٣","out":[3,true]}
+{"f":"min","c":null,"s":"laptops-pcs","t":"piKel 7","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"samsung a","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"oppo x","out":[3,true]}
+{"f":"min","c":"","s":"","t":null,"out":[3,true]}
+{"f":"min","c":"","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"","s":"","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"","s":"","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":null,"out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"iPads","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"xiaomı 1","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"iPads","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"điện  thoại","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":"","s":"laptops-pcs","t":"","out":[3,true]}
+{"f":"min","c":"","s":"laptops-pcs","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"","s":"laptops-pcs","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"","s":"laptops-pcs","t":"pixel x","out":[3,true]}
+{"f":"min","c":"","s":"laptops-pcs","t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":"jobs","s":null,"t":null,"out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"IPHONE15","out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"iPads","out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"samsung galaxy galaxy s2","out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"oppo a5","out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"İphone","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"ĐIỆN THOẠI","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"samsung a","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"ipad2","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"Điện thoại","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"điện  thoại","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"samsung a","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"xiaomi 12","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"galaxy z٣","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"ſmartphone","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"ốp ipad","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"ipad","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"Galaxy  S23","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"xiaomi 12","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"galaxy z٣","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"piKel 7","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops-pcs","t":"ốp ipad","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops-pcs","t":"samsung a","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops-pcs","t":"ſmartphone","out":[0,false]}
+{"f":"min","c":"services","s":null,"t":"ipad2","out":[1,false]}
+{"f":"min","c":"services","s":null,"t":"ipad","out":[1,false]}
+{"f":"min","c":"services","s":null,"t":"dien thoai","out":[1,false]}
+{"f":"min","c":"services","s":null,"t":"samsung a","out":[1,false]}
+{"f":"min","c":"services","s":null,"t":"Redmi","out":[1,false]}
+{"f":"min","c":"services","s":null,"t":"galaxy z٣","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"ốp ipad","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"Điện thoại","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"samsung galaxy galaxy s2","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"xiaomi 12","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"oppo reno","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"İphone","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"ipad2","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"samsung galaxy note","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"galaxy ultra","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"iPads","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"Galaxy S21","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"pixel x","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"SMARTPHONE","out":[1,false]}
+{"f":"min","c":"services","s":"laptops-pcs","t":"IPHONE15","out":[1,false]}
+{"f":"min","c":"services","s":"laptops-pcs","t":"Điện thoại","out":[1,false]}
+{"f":"min","c":"services","s":"laptops-pcs","t":"Pixel 7","out":[1,false]}
+{"f":"min","c":"services","s":"laptops-pcs","t":"Redmi","out":[1,false]}
+{"f":"min","c":"services","s":"laptops-pcs","t":"ghế","out":[1,false]}
+{"f":"min","c":"services","s":"laptops-pcs","t":"İphone","out":[1,false]}
+{"f":"min","c":"electronics","s":null,"t":"","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"iPads","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"ipadé","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"điện  thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"oppo reno","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"galaxy z٣","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"ıphone","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"xiaomı 1","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":null,"out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ipad2","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ipad","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"dien thoai","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"samsung a","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"pixel x","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"Redmi","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"oppo x","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ghế","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"İphone","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ſmartphone","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"piKel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"iPads","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"ipadé","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"điện  thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"galaxy z٣","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"ıphone","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"xiaomı 1","out":[3,true]}
+{"f":"min","c":"electronics","s":"accessories","t":null,"out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ốp ipad","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ipad2","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ipad","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ĐIỆN THOẠI","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"dien thoai","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"Galaxy S21","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"samsung galaxy note","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"samsung a","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"pixel x","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"Redmi","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"oppo x","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ghế","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"galaxy ultra","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"İphone","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ſmartphone","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"piKel 7","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"iPads","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"ipadé","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"ıphone","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops-pcs","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":null,"out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"samsung a","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"İphone","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":null,"out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"ipad2","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"dien thoai","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"samsung a","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"ipad2","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"samsung a","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"accessories","t":"ĐIỆN THOẠI","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"accessories","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"accessories","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops-pcs","t":null,"out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops-pcs","t":"ipad2","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops-pcs","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops-pcs","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"ghế","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"İphone","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"iPads","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"ghế","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"İphone","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"ſmartphone","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"samsung a","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"rentals","s":"laptops-pcs","t":"dien thoai","out":[3,true]}
+{"f":"min","c":"rentals","s":"laptops-pcs","t":"Redmi","out":[3,true]}
+{"f":"min","c":"rentals","s":"laptops-pcs","t":"galaxy z٣","out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":"galaxy z٣","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":null,"out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"ipad2","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"điện  thoại","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"ıphone","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"piKel 7","out":[3,true]}
+{"f":"min","c":"vehicles","s":"phones-tablets","t":"iPads","out":[3,true]}
+{"f":"min","c":"vehicles","s":"phones-tablets","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"vehicles","s":"phones-tablets","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"vehicles","s":"accessories","t":"","out":[3,true]}
+{"f":"min","c":"vehicles","s":"accessories","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"vehicles","s":"accessories","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"vehicles","s":"accessories","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"vehicles","s":"accessories","t":"piKel 7","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops-pcs","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops-pcs","t":"ipad","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops-pcs","t":"pixel x","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops-pcs","t":"ghế","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops-pcs","t":"piKel 7","out":[3,true]}
+{"f":"min","c":"property","s":null,"t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"property","s":null,"t":"ipad2","out":[3,true]}
+{"f":"min","c":"property","s":null,"t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"property","s":null,"t":"samsung a","out":[3,true]}
+{"f":"min","c":"property","s":null,"t":"pixel x","out":[3,true]}
+{"f":"min","c":"property","s":null,"t":"oppo reno","out":[3,true]}
+{"f":"min","c":"property","s":"","t":null,"out":[3,true]}
+{"f":"min","c":"property","s":"","t":"ipadé","out":[3,true]}
+{"f":"min","c":"property","s":"","t":"điện  thoại","out":[3,true]}
+{"f":"min","c":"property","s":"","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"property","s":"","t":"İphone","out":[3,true]}
+{"f":"min","c":"property","s":"phones-tablets","t":"samsung a","out":[3,true]}
+{"f":"min","c":"property","s":"phones-tablets","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"property","s":"accessories","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"property","s":"accessories","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"property","s":"accessories","t":"điện  thoại","out":[3,true]}
+{"f":"min","c":"property","s":"accessories","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"property","s":"laptops-pcs","t":"ipad","out":[3,true]}
+{"f":"min","c":"property","s":"laptops-pcs","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"moving-sale","s":null,"t":null,"out":[1,true]}
+{"f":"min","c":"moving-sale","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"moving-sale","s":null,"t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"moving-sale","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"","t":"ıphone","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":null,"out":[1,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"iPads","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"oppo x","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"dien thoai","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"oppo a5","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"ıphone","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"laptops-pcs","t":"ipad","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"laptops-pcs","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"laptops-pcs","t":"Redmi","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"laptops-pcs","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"laptops-pcs","t":"piKel 7","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":null,"t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":null,"t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":null,"t":"oppo x","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":null,"t":"ıphone","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":"","t":"iPads","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"","t":"Redmi","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"phones-tablets","t":"ipadé","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"phones-tablets","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"phones-tablets","t":"Redmi","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"accessories","t":"Galaxy S21","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":"accessories","t":"samsung a","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":"accessories","t":"xiaomi 12","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":"accessories","t":"İphone","out":[1,true]}
+{"f":"min","c":"furniture-appliances","s":"laptops-pcs","t":"ipad","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"laptops-pcs","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"laptops-pcs","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"laptops-pcs","t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":"furniture-appliances","s":"laptops-pcs","t":"İphone","out":[1,true]}
+{"f":"min","c":"sports","s":null,"t":"","out":[1,true]}
+{"f":"min","c":"sports","s":null,"t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"sports","s":"","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"sports","s":"","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"sports","s":"","t":"İphone","out":[1,true]}
+{"f":"min","c":"sports","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"sports","s":"phones-tablets","t":"pixel x","out":[1,true]}
+{"f":"min","c":"sports","s":"phones-tablets","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"sports","s":"phones-tablets","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"sports","s":"accessories","t":"iPads","out":[1,true]}
+{"f":"min","c":"sports","s":"accessories","t":"samsung galaxy note","out":[1,true]}
+{"f":"min","c":"sports","s":"accessories","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"sports","s":"laptops-pcs","t":"ipad2","out":[3,true]}
+{"f":"min","c":"sports","s":"laptops-pcs","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"sports","s":"laptops-pcs","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"baby-kids","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"baby-kids","s":null,"t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"baby-kids","s":null,"t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"baby-kids","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"baby-kids","s":null,"t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"baby-kids","s":null,"t":"ſmartphone","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"","t":"","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"baby-kids","s":"","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"","t":"İphone","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"phones-tablets","t":"iPads","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"phones-tablets","t":"samsung a","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"phones-tablets","t":"pixel x","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"phones-tablets","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"accessories","t":"Điện thoại","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"accessories","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"accessories","t":"samsung a","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"accessories","t":"Redmi","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"accessories","t":"ghế","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"accessories","t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"laptops-pcs","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"baby-kids","s":"laptops-pcs","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"baby-kids","s":"laptops-pcs","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"baby-kids","s":"laptops-pcs","t":"ghế","out":[1,true]}
+{"f":"min","c":"baby-kids","s":"laptops-pcs","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"books-stationery","s":null,"t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"books-stationery","s":null,"t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"books-stationery","s":null,"t":"ıphone","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"","t":"","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"","t":"ipad","out":[3,true]}
+{"f":"min","c":"books-stationery","s":"","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"books-stationery","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"books-stationery","s":"","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"phones-tablets","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"books-stationery","s":"phones-tablets","t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":"books-stationery","s":"accessories","t":"ipad2","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"accessories","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"accessories","t":"Pixel 7","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"accessories","t":"oppo x","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"accessories","t":"ſmartphone","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"laptops-pcs","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"books-stationery","s":"laptops-pcs","t":"oppo x","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":null,"t":"oppo x","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":null,"t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":null,"t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"","t":"ipad2","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"","t":"dien thoai","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"phones-tablets","t":null,"out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"phones-tablets","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"phones-tablets","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"phones-tablets","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"phones-tablets","t":"ıphone","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"accessories","t":"ốp ipad","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"accessories","t":"ĐIỆN THOẠI","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"accessories","t":"oppo a5","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"accessories","t":"İphone","out":[1,true]}
+{"f":"min","c":"hobbies-sports","s":"laptops-pcs","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"laptops-pcs","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"laptops-pcs","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"hobbies-sports","s":"laptops-pcs","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"oppo x","out":[1,true]}
+{"f":"min","c":"pets","s":null,"t":"ſmartphone","out":[1,true]}
+{"f":"min","c":"pets","s":"","t":"","out":[1,true]}
+{"f":"min","c":"pets","s":"","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"pets","s":"","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"pets","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"pets","s":"","t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"","out":[1,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"iPads","out":[1,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"ipadé","out":[3,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"iPads","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"Pixel 7","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"pets","s":"laptops-pcs","t":"ipad","out":[3,true]}
+{"f":"min","c":"pets","s":"laptops-pcs","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"pets","s":"laptops-pcs","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"pets","s":"laptops-pcs","t":"oppo x","out":[1,true]}
+{"f":"min","c":"community-events","s":null,"t":"ipadé","out":[3,true]}
+{"f":"min","c":"community-events","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"community-events","s":null,"t":"samsung a","out":[1,true]}
+{"f":"min","c":"community-events","s":"","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"community-events","s":"","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"community-events","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"community-events","s":"","t":"galaxy ultra","out":[3,true]}
+{"f":"min","c":"community-events","s":"","t":"ſmartphone","out":[1,true]}
+{"f":"min","c":"community-events","s":"phones-tablets","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"community-events","s":"phones-tablets","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"community-events","s":"phones-tablets","t":"điện  thoại","out":[1,true]}
+{"f":"min","c":"community-events","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"community-events","s":"accessories","t":"iPads","out":[1,true]}
+{"f":"min","c":"community-events","s":"accessories","t":"samsung galaxy note","out":[1,true]}
+{"f":"min","c":"community-events","s":"accessories","t":"samsung a","out":[1,true]}
+{"f":"min","c":"community-events","s":"accessories","t":"oppo a5","out":[1,true]}
+{"f":"min","c":"community-events","s":"accessories","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"community-events","s":"laptops-pcs","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"community-events","s":"laptops-pcs","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"community-events","s":"laptops-pcs","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"community-events","s":"laptops-pcs","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"community-events","s":"laptops-pcs","t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":null,"t":"ipadé","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":null,"t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":null,"t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":null,"t":"piKel 7","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"","t":"dien thoai","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"","t":"Pixel 7","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"","t":"ıphone","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"phones-tablets","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"phones-tablets","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"phones-tablets","t":"xiaomı 1","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"accessories","t":"Pixel 7","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"accessories","t":"xiaomi 12","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"accessories","t":"piKel 7","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"laptops-pcs","t":"ipad","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"laptops-pcs","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"tickets-travel","s":"laptops-pcs","t":"oppo x","out":[1,true]}
+{"f":"min","c":"tickets-travel","s":"laptops-pcs","t":"ıphone","out":[1,true]}
+{"f":"min","c":"food-drink","s":null,"t":null,"out":[1,true]}
+{"f":"min","c":"food-drink","s":null,"t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"food-drink","s":null,"t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"food-drink","s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":"food-drink","s":"","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"food-drink","s":"","t":"ipad","out":[3,true]}
+{"f":"min","c":"food-drink","s":"","t":"dien thoai","out":[3,true]}
+{"f":"min","c":"food-drink","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"food-drink","s":"","t":"ıphone","out":[1,true]}
+{"f":"min","c":"food-drink","s":"phones-tablets","t":"iPads","out":[1,true]}
+{"f":"min","c":"food-drink","s":"phones-tablets","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"food-drink","s":"phones-tablets","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"food-drink","s":"accessories","t":"ĐIỆN THOẠI","out":[1,true]}
+{"f":"min","c":"food-drink","s":"accessories","t":"Galaxy  S23","out":[1,true]}
+{"f":"min","c":"food-drink","s":"accessories","t":"galaxy z٣","out":[1,true]}
+{"f":"min","c":"food-drink","s":"accessories","t":"piKel 7","out":[1,true]}
+{"f":"min","c":"food-drink","s":"laptops-pcs","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"food-drink","s":"laptops-pcs","t":"ſmartphone","out":[1,true]}
+{"f":"min","c":"x","s":null,"t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":"x","s":null,"t":"Redmi","out":[3,true]}
+{"f":"min","c":"x","s":null,"t":"ıphone","out":[3,true]}
+{"f":"min","c":"x","s":"","t":"iPads","out":[3,true]}
+{"f":"min","c":"x","s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"x","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"iPads","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"xiaomı 1","out":[3,true]}
+{"f":"min","c":"x","s":"accessories","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"x","s":"accessories","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"x","s":"accessories","t":"ıphone","out":[3,true]}
+{"f":"min","c":"x","s":"laptops-pcs","t":null,"out":[3,true]}
+{"f":"min","c":"x","s":"laptops-pcs","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"x","s":"laptops-pcs","t":"ipadé","out":[3,true]}
+{"f":"min","c":"x","s":"laptops-pcs","t":"samsung a","out":[3,true]}
+{"f":"min","c":"x","s":"laptops-pcs","t":"ghế","out":[3,true]}
+{"f":"min","c":"constructor","s":null,"t":"","out":[3,true]}
+{"f":"min","c":"constructor","s":null,"t":"ipadé","out":[3,true]}
+{"f":"min","c":"constructor","s":null,"t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"constructor","s":null,"t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":"constructor","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"constructor","s":null,"t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"constructor","s":null,"t":"xiaomı 1","out":[3,true]}
+{"f":"min","c":"constructor","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"constructor","s":"","t":"samsung a","out":[3,true]}
+{"f":"min","c":"constructor","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"constructor","s":"","t":"piKel 7","out":[3,true]}
+{"f":"min","c":"constructor","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"constructor","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"constructor","s":"phones-tablets","t":"İphone","out":[3,true]}
+{"f":"min","c":"constructor","s":"accessories","t":"ĐIỆN THOẠI","out":[3,true]}
+{"f":"min","c":"constructor","s":"accessories","t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":"constructor","s":"accessories","t":"Redmi","out":[3,true]}
+{"f":"min","c":"constructor","s":"accessories","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"constructor","s":"laptops-pcs","t":"","out":[3,true]}
+{"f":"min","c":"constructor","s":"laptops-pcs","t":"iPads","out":[3,true]}
+{"f":"min","c":"constructor","s":"laptops-pcs","t":"dien thoai","out":[3,true]}
+{"f":"min","c":"constructor","s":"laptops-pcs","t":"pixel x","out":[3,true]}
+{"f":"min","c":"constructor","s":"laptops-pcs","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"constructor","s":"laptops-pcs","t":"İphone","out":[3,true]}
+{"f":"min","c":"constructor","s":"laptops-pcs","t":"ſmartphone","out":[3,true]}
+{"f":"min","c":"Jobs","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"Jobs","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"Jobs","s":null,"t":"piKel 7","out":[3,true]}
+{"f":"min","c":"Jobs","s":"","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"Jobs","s":"","t":"điện  thoại","out":[3,true]}
+{"f":"min","c":"Jobs","s":"","t":"samsung a","out":[3,true]}
+{"f":"min","c":"Jobs","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"Jobs","s":"","t":"galaxy z٣","out":[3,true]}
+{"f":"min","c":"Jobs","s":"phones-tablets","t":"iPads","out":[3,true]}
+{"f":"min","c":"Jobs","s":"phones-tablets","t":"ipadé","out":[3,true]}
+{"f":"min","c":"Jobs","s":"phones-tablets","t":"Redmi","out":[3,true]}
+{"f":"min","c":"Jobs","s":"phones-tablets","t":"oppo reno","out":[3,true]}
+{"f":"min","c":"Jobs","s":"phones-tablets","t":"İphone","out":[3,true]}
+{"f":"min","c":"Jobs","s":"accessories","t":"","out":[3,true]}
+{"f":"min","c":"Jobs","s":"accessories","t":"iPads","out":[3,true]}
+{"f":"min","c":"Jobs","s":"accessories","t":"Galaxy  S23","out":[3,true]}
+{"f":"min","c":"Jobs","s":"accessories","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"Jobs","s":"accessories","t":"xiaomı 1","out":[3,true]}
+{"f":"min","c":"Jobs","s":"laptops-pcs","t":"IPHONE15","out":[3,true]}
+{"f":"min","c":"Jobs","s":"laptops-pcs","t":"samsung galaxy galaxy s2","out":[3,true]}
+{"f":"min","c":"Jobs","s":"laptops-pcs","t":"Redmi","out":[3,true]}
+{"f":"min","c":"Jobs","s":"laptops-pcs","t":"piKel 7","out":[3,true]}
+{"f":"import","id":"fb","out":false}
+{"f":"import","id":" fb:1","out":false}
+{"f":"import","id":null,"out":false}
+{"f":"import","id":"karplus:9","out":true}
+{"f":"import","id":"hagasmartech:1","out":true}
+{"f":"import","id":"fpt:1","out":false}
+{"f":"import","id":"quehuong:2","out":true}
+{"f":"job","c":"job_residence_wording","out":true}
+{"f":"job","c":"job_candidate_fee","out":true}
+{"f":"job","c":"identity_expired","out":false}
+{"f":"job","c":"JOB_ADULT_VENUE","out":false}
+{"f":"identity","s":null,"out":[null,null]}
+{"f":"identity","s":"verified","out":[null,null]}
+{"f":"identity","s":"pending","out":[["identity_pending",null],"identity_pending"]}
+{"f":"identity","s":"revoked","out":[["identity_suspended",null],"identity_suspended"]}
+{"f":"identity","s":"unverified","out":[["identity_unverified",null],"identity_unverified"]}
+{"f":"identity","s":"toString","out":[["identity_unverified",null],"identity_unverified"]}
+{"f":"place","d":null,"lat":null,"lng":0,"out":["location_required",null]}
+{"f":"place","d":null,"lat":null,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":null,"lat":0,"lng":0,"out":["location_required",null]}
+{"f":"place","d":null,"lat":0,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":null,"lat":10.7,"lng":0,"out":null}
+{"f":"place","d":null,"lat":10.7,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":null,"lat":91,"lng":0,"out":["location_required",null]}
+{"f":"place","d":null,"lat":91,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":null,"lat":-90,"lng":0,"out":null}
+{"f":"place","d":null,"lat":-90,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"","lat":null,"lng":0,"out":["location_required",null]}
+{"f":"place","d":"","lat":null,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"","lat":0,"lng":0,"out":["location_required",null]}
+{"f":"place","d":"","lat":0,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"","lat":10.7,"lng":0,"out":null}
+{"f":"place","d":"","lat":10.7,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"","lat":91,"lng":0,"out":["location_required",null]}
+{"f":"place","d":"","lat":91,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"","lat":-90,"lng":0,"out":null}
+{"f":"place","d":"","lat":-90,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":null,"lng":0,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":null,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":0,"lng":0,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":0,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":10.7,"lng":0,"out":null}
+{"f":"place","d":"   ","lat":10.7,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":91,"lng":0,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":91,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"   ","lat":-90,"lng":0,"out":null}
+{"f":"place","d":"   ","lat":-90,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":null,"lng":0,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":null,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":0,"lng":0,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":0,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":10.7,"lng":0,"out":null}
+{"f":"place","d":" ﻿","lat":10.7,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":91,"lng":0,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":91,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":" ﻿","lat":-90,"lng":0,"out":null}
+{"f":"place","d":" ﻿","lat":-90,"lng":180.1,"out":["location_required",null]}
+{"f":"place","d":"","lat":null,"lng":0,"out":null}
+{"f":"place","d":"","lat":null,"lng":180.1,"out":null}
+{"f":"place","d":"","lat":0,"lng":0,"out":null}
+{"f":"place","d":"","lat":0,"lng":180.1,"out":null}
+{"f":"place","d":"","lat":10.7,"lng":0,"out":null}
+{"f":"place","d":"","lat":10.7,"lng":180.1,"out":null}
+{"f":"place","d":"","lat":91,"lng":0,"out":null}
+{"f":"place","d":"","lat":91,"lng":180.1,"out":null}
+{"f":"place","d":"","lat":-90,"lng":0,"out":null}
+{"f":"place","d":"","lat":-90,"lng":180.1,"out":null}
+{"f":"place","d":"Quận 1","lat":null,"lng":0,"out":null}
+{"f":"place","d":"Quận 1","lat":null,"lng":180.1,"out":null}
+{"f":"place","d":"Quận 1","lat":0,"lng":0,"out":null}
+{"f":"place","d":"Quận 1","lat":0,"lng":180.1,"out":null}
+{"f":"place","d":"Quận 1","lat":10.7,"lng":0,"out":null}
+{"f":"place","d":"Quận 1","lat":10.7,"lng":180.1,"out":null}
+{"f":"place","d":"Quận 1","lat":91,"lng":0,"out":null}
+{"f":"place","d":"Quận 1","lat":91,"lng":180.1,"out":null}
+{"f":"place","d":"Quận 1","lat":-90,"lng":0,"out":null}
+{"f":"place","d":"Quận 1","lat":-90,"lng":180.1,"out":null}
+{"f":"angles","images":[],"c":"jobs","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":[],"c":"jobs","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":[],"c":"jobs","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":[],"c":"jobs","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":[],"c":"services","s":"laptops-pcs","t":"x","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"services","s":"accessories","t":"iphone","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"services","s":"laptops-pcs","t":"x","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"services","s":"accessories","t":"iphone","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"electronics","s":"laptops-pcs","t":"x","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"electronics","s":"accessories","t":"iphone","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"electronics","s":"laptops-pcs","t":"x","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"electronics","s":"accessories","t":"iphone","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"vehicles","s":"laptops-pcs","t":"x","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"vehicles","s":"accessories","t":"iphone","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"vehicles","s":"laptops-pcs","t":"x","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":"vehicles","s":"accessories","t":"iphone","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":null,"s":"laptops-pcs","t":"x","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":null,"s":"accessories","t":"iphone","imported":false,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":null,"s":"laptops-pcs","t":"x","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":[],"c":null,"s":"accessories","t":"iphone","imported":true,"out":["photo_required",null]}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"jobs","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"jobs","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"jobs","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"jobs","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"services","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"services","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"services","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"services","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"electronics","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"electronics","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"electronics","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"electronics","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"vehicles","s":"accessories","t":"iphone","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":"vehicles","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":null,"s":"laptops-pcs","t":"x","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":null,"s":"accessories","t":"iphone","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":null,"s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://a.example/1.jpg"],"c":null,"s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"jobs","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a"],"c":"jobs","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a"],"c":"jobs","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"jobs","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"services","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a"],"c":"services","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a"],"c":"services","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"services","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"electronics","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a"],"c":"electronics","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a"],"c":"electronics","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"electronics","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["a","a"],"c":"vehicles","s":"accessories","t":"iphone","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["a","a"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":"vehicles","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":null,"s":"laptops-pcs","t":"x","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["a","a"],"c":null,"s":"accessories","t":"iphone","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["a","a"],"c":null,"s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a"],"c":null,"s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"jobs","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"jobs","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"jobs","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"jobs","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"services","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"services","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"services","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"services","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"electronics","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"electronics","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"electronics","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"electronics","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"vehicles","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":"vehicles","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":null,"s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":null,"s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["a","a","a"],"c":null,"s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["a","a","a"],"c":null,"s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"jobs","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"jobs","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"jobs","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"jobs","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"services","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"services","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"services","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"services","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"electronics","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"electronics","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"electronics","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"electronics","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"vehicles","s":"accessories","t":"iphone","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":"vehicles","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":null,"s":"laptops-pcs","t":"x","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":null,"s":"accessories","t":"iphone","imported":false,"out":["photos_min",null]}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":null,"s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34fce1.webp"],"c":null,"s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"jobs","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"jobs","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"jobs","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"jobs","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"services","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"services","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"services","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"services","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"electronics","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"electronics","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"electronics","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"electronics","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"vehicles","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"vehicles","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":"vehicles","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":null,"s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":null,"s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":null,"s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-hd4735e3a265e16ee.webp","https://img.example/x-h4e07408562bedb8b.webp"],"c":null,"s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"jobs","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"jobs","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"jobs","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"jobs","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"services","s":"laptops-pcs","t":"x","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"services","s":"accessories","t":"iphone","imported":false,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"services","s":"laptops-pcs","t":"x","imported":true,"out":null}
+{"f":"angles","images":["https://img.example/x-h6b86b273ff34fce1.webp","https://img.example/x-h6b86b273ff34ff1e.webp","https://img.example/x-hd4735e3a265e16ee.webp"],"c":"services","s":"accessories","t":"iphone","imported":true,"out":null}
+{"f":"min","c":null,"s":null,"t":"ipadé","out":[3,true]}
+{"f":"min","c":null,"s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"ipad","out":[3,true]}

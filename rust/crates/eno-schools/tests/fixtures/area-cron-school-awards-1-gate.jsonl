@@ -1,0 +1,161 @@
+{"secret":null,"header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer Word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer a longer secret-0123456789","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer a longer secret-012345678","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearerword","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer Word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer a longer secret-0123456789","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer a longer secret-012345678","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearerword","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer Word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer a longer secret-0123456789","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer a longer secret-012345678","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearerword","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer Word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer a longer secret-0123456789","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearer a longer secret-012345678","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"a longer secret-0123456789","header":"Bearerword","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer Word","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"Word","header":"Bearer a longer secret-0123456789","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearer a longer secret-012345678","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"Word","header":"Bearerword","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer nope","query":"?dryRun=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?x=1","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?a=dry","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"??dry=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"??dryRun=false","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"??dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=0&dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=0&dryRun=no","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?x=1&dry","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydryx=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=0","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=true","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=FALSE","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=%20no%20","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=%C2%A00","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=2","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=0","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=true","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=FALSE","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=%20no%20","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=%C2%A00","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?DryRun=2","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=0","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=true","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=FALSE","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=%20no%20","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=%C2%A00","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=2","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=0","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=true","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=FALSE","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=%20no%20","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=%C2%A00","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=2","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=true","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=FALSE","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=%20no%20","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=%C2%A00","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=2","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=true","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=FALSE","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=%20no%20","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=%C2%A00","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?hydry=2","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=0","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=true","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=FALSE","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=%20no%20","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=%C2%A00","status":200,"body":"{\"ok\":true,\"year\":2025,\"skipped\":\"before the first award year\"}"}
+{"secret":"word","header":"Bearer word","query":"?d%72y=2","status":400,"body":"{\"error\":\"bad_request\"}"}

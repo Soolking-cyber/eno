@@ -7,7 +7,7 @@ use eno_ai::translate::localize_listing_titles;
 use eno_base::thin_import::is_import;
 use eno_core::edition_scope::{EditionScope, ListingScope, RequestMemo, ScopeError};
 use eno_db::sqlx::{FromRow, Postgres, QueryBuilder};
-use eno_db::{Db, DbError, DbTime};
+use eno_db::{Db, DbError, DbTime, float15};
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -151,7 +151,7 @@ impl From<Read> for Vehicle {
     fn from(read: Read) -> Self {
         let row = HubRow {
             id: read.id,
-            price: read.price,
+            price: float15(read.price),
             price_unit: read.price_unit,
             attributes: attributes_of(read.attributes.as_deref()),
             title: read.title,
@@ -162,7 +162,7 @@ impl From<Read> for Vehicle {
             None => format!("/sellers/{}", read.seller_id),
         };
         Self {
-            row: row.trusted(read.official_partner),
+            row: row.trusted(read.official_partner, read.attributes.as_deref()),
             imported: is_import(read.external_id.as_deref()),
             linked: read.affiliate_url.is_some_and(|url| !url.is_empty()),
             updated_at: read.updated_at,
@@ -309,6 +309,10 @@ pub fn vehicle_hub_kind_by_slug(slug: &str) -> Option<VehicleHubKind> {
         _ => None,
     }
 }
+
+#[cfg(test)]
+#[path = "vehicle_hub_tests.rs"]
+mod page_tests;
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]

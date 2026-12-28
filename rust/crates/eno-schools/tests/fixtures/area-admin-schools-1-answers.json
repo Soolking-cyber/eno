@@ -1,0 +1,1 @@
+["400 {\"error\":\"bad_request\"}","404 {\"error\":\"not_found\"}","403 {\"error\":\"Forbidden\"}","413 {\"error\":\"payload_too_large\"}","500 {\"error\":\"internal_error\"}","409 {\"error\":\"already_resolved\"}","400 {\"error\":\"school_name_invalid\"}","400 {\"error\":\"website_invalid\"}","400 {\"error\":\"district_invalid\"}","400 {\"error\":\"award_year_invalid\"}"]

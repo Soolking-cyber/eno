@@ -87,3 +87,32 @@ pub fn mask_email_handle(email: Option<&str>) -> Option<String> {
     let local = email?.split('@').next().filter(|local| !local.is_empty())?;
     Some(format!("{}***", utf16_truncate(local, 2)))
 }
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use serde_json::Value;
+
+    use super::*;
+
+    /// `oracle/pure.ts` asked the TypeScript. `SHARED_LIB_64_FULL` is the folder of the full recording.
+    #[test]
+    fn as_typescript() {
+        let full = std::env::var("SHARED_LIB_64_FULL").ok();
+        let full = full.map(|dir| std::fs::read_to_string(format!("{dir}/names.jsonl")).unwrap());
+        let kept = include_str!("../tests/fixtures/shared-lib-64-names.jsonl");
+        let mut compared = 0;
+        for line in full.as_deref().unwrap_or(kept).lines() {
+            let case: Value = serde_json::from_str(line).unwrap();
+            let asked = case["a"].as_str();
+            let got = if case["f"] == "mask" {
+                mask_email_handle(asked)
+            } else {
+                Some(get_initials(asked))
+            };
+            assert_eq!(got.as_deref(), case["out"].as_str(), "{line}");
+            compared += 1;
+        }
+        assert!(compared > 1000, "{compared}");
+    }
+}

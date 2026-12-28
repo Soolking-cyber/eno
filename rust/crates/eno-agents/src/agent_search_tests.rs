@@ -35,7 +35,7 @@ fn hits(q: &str, now: i64) -> Vec<GuideHit> {
 #[test]
 fn as_typescript() {
     let mut seen = std::collections::BTreeMap::new();
-    let kept = include_str!("../tests/fixtures/shared-lib-3-search.jsonl");
+    let kept = include_str!("../tests/fixtures/shared-lib-4-search.jsonl");
     for case in cases("search", kept) {
         let kind = case["f"].as_str().unwrap();
         let q = case["q"].as_str();
@@ -113,7 +113,7 @@ fn as_typescript() {
 /// The searches TypeScript made, in their order, and what each found.
 #[tokio::test]
 async fn fallback_as_typescript() {
-    let kept = include_str!("../tests/fixtures/shared-lib-3-fallback.jsonl");
+    let kept = include_str!("../tests/fixtures/shared-lib-4-fallback.jsonl");
     let mut closes = 0;
     for case in cases("fallback", kept) {
         let calls = RefCell::new(case["calls"].as_array().unwrap().iter());

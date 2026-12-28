@@ -36,4 +36,6 @@ tracing = "0.1.45"
 uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tokio = { version = "1.55.0", features = ["io-util", "net"] }
 tower = { version = "0.5.3", features = ["util"] }

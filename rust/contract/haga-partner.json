@@ -1,0 +1,45 @@
+{
+ "externalPrefix": "hagasmartech:",
+ "haga": {
+  "handle": "hagasmartech",
+  "name": "HAGA Smartech",
+  "site": "https://hagasmartech.com",
+  "district": "Thủ Đức",
+  "location": "An Khánh (Thảo Điền)",
+  "read": {"en":"25 November 2026","vi":"25/11/2026"}
+ },
+ "serviceGroups": [
+  {"key":"iphone-screen","device":"iphone","kinds":["screen"],"title":{"en":"iPhone screen and glass repair – prices by model","vi":"Thay màn hình, mặt kính iPhone – giá theo từng đời máy"},"intro":{"en":"Screen, front glass and touch repairs for iPhone X to iPhone 15, in OEM or Apple parts, at HAGA in An Khánh (Thảo Điền).","vi":"Thay màn hình, mặt kính và cảm ứng iPhone từ iPhone X đến iPhone 15, linh kiện OEM hoặc chính hãng Apple, tại HAGA An Khánh (Thảo Điền)."}},
+  {"key":"iphone-housing","device":"iphone","kinds":["housing"],"title":{"en":"iPhone back housing and back glass replacement – prices by model","vi":"Thay vỏ, kính lưng iPhone – giá theo từng đời máy"},"intro":{"en":"Back housing, casing and rear glass replacement for a bent frame, cracked back or worn body.","vi":"Thay vỏ, khung và kính lưng iPhone khi máy cong khung, vỡ lưng hoặc trầy xước nặng."}},
+  {"key":"iphone-camera","device":"iphone","kinds":["camera"],"title":{"en":"iPhone camera repair – prices by model","vi":"Sửa, thay camera iPhone – giá theo từng đời máy"},"intro":{"en":"Rear, front and main camera replacement and camera glass repair.","vi":"Thay camera sau, camera trước, camera chính và kính camera iPhone."}},
+  {"key":"iphone-board","device":"iphone","kinds":["board"],"title":{"en":"iPhone mainboard, power IC and Face ID repair – prices by model","vi":"Sửa main, IC nguồn, Face ID iPhone – giá theo từng đời máy"},"intro":{"en":"Board-level repairs: power IC, charging and network chips, Wi-Fi, Face ID and mainboard replacement.","vi":"Sửa chữa chuyên sâu trên bo mạch: IC nguồn, chip sạc, chip sóng, Wi-Fi, Face ID và thay mainboard."}},
+  {"key":"iphone-charging","device":"iphone","kinds":["charging"],"title":{"en":"iPhone charging port and cable repair – prices by model","vi":"Thay chân sạc, cáp iPhone – giá theo từng đời máy"},"intro":{"en":"Charging port, charging cable and internal flex cable replacement.","vi":"Thay cổng sạc, cáp sạc và các cáp kết nối bên trong iPhone."}},
+  {"key":"iphone-battery","device":"iphone","kinds":["battery"],"title":{"en":"iPhone battery replacement – prices by model","vi":"Thay pin iPhone – giá theo từng đời máy"},"intro":{"en":"Battery replacement, original Apple or OEM cells.","vi":"Thay pin iPhone, pin chính hãng Apple hoặc OEM."}},
+  {"key":"iphone-parts","device":"iphone","kinds":["parts"],"title":{"en":"iPhone speaker, vibration and sensor repair – prices by model","vi":"Thay loa, rung, cảm biến iPhone – giá theo từng đời máy"},"intro":{"en":"Speaker, earpiece, vibration motor, buttons and sensor repairs.","vi":"Thay loa, loa trong, motor rung, nút bấm và cảm biến iPhone."}},
+  {"key":"iphone-care","device":"iphone","kinds":["care"],"title":{"en":"iPhone water damage cleaning and software installation – prices by service","vi":"Vệ sinh iPhone vào nước, cài đặt phần mềm iPhone – giá theo dịch vụ"},"intro":{"en":"Cleaning and drying an iPhone that got wet, and installing or restoring its software.","vi":"Vệ sinh, sấy iPhone bị vào nước và cài đặt, khôi phục phần mềm."}},
+  {"key":"samsung-screen","device":"samsung","kinds":["screen"],"title":{"en":"Samsung Galaxy screen and glass repair – prices by model","vi":"Thay màn hình, mặt kính Samsung Galaxy – giá theo từng đời máy"},"intro":{"en":"Screen, display assembly and glass repairs for Galaxy S, Note, Z Flip and Z Fold.","vi":"Thay màn hình, cụm màn hình và mặt kính Samsung Galaxy S, Note, Z Flip, Z Fold."}},
+  {"key":"samsung-other","device":"samsung","kinds":["housing","camera","board","charging","battery","parts","care"],"title":{"en":"Samsung Galaxy battery, charging port and other repairs – prices by model","vi":"Thay pin, chân sạc và sửa chữa khác Samsung Galaxy – giá theo từng đời máy"},"intro":{"en":"Battery, charging port, frame cable, camera and other repairs for Galaxy phones.","vi":"Thay pin, cổng sạc, cáp khung, camera và các sửa chữa khác cho điện thoại Samsung Galaxy."}},
+  {"key":"macbook-screen","device":"macbook","kinds":["screen"],"title":{"en":"MacBook screen replacement – prices by model","vi":"Thay màn hình MacBook – giá theo từng đời máy"},"intro":{"en":"MacBook Air and MacBook Pro screen and display cable replacement, in original or OEM panels.","vi":"Thay màn hình và cáp màn hình MacBook Air, MacBook Pro, tấm nền chính hãng hoặc OEM."}},
+  {"key":"macbook-other","device":"macbook","kinds":["housing","camera","board","charging","battery","parts","care"],"title":{"en":"MacBook battery, keyboard and board repair – prices by model","vi":"Thay pin, bàn phím, sửa main MacBook – giá theo từng đời máy"},"intro":{"en":"Battery, keyboard, fan and power IC repairs, and software installation for MacBook Air and MacBook Pro.","vi":"Thay pin, bàn phím, quạt, sửa IC nguồn và cài đặt phần mềm cho MacBook Air, MacBook Pro."}},
+  {"key":"ipad-screen","device":"ipad","kinds":["screen"],"title":{"en":"iPad screen and glass repair – prices by model","vi":"Thay màn hình, mặt kính iPad – giá theo từng đời máy"},"intro":{"en":"iPad screen, front glass and display assembly replacement, in OEM or Apple parts, at HAGA in An Khánh (Thảo Điền).","vi":"Thay màn hình, mặt kính và cụm màn hình iPad, linh kiện OEM hoặc chính hãng Apple, tại HAGA An Khánh (Thảo Điền)."}},
+  {"key":"ipad-other","device":"ipad","kinds":["housing","camera","board","charging","battery","parts","care"],"title":{"en":"iPad battery, charging port and other repairs – prices by model","vi":"Thay pin, chân sạc và sửa chữa khác iPad – giá theo từng đời máy"},"intro":{"en":"Battery, charging port, camera and other repairs for iPad.","vi":"Thay pin, cổng sạc, camera và các sửa chữa khác cho iPad."}},
+  {"key":"watch","device":"watch","kinds":["screen","housing","camera","board","charging","battery","parts","care"],"title":{"en":"Apple Watch glass, screen and battery repair – prices by model","vi":"Thay mặt kính, màn hình, pin Apple Watch – giá theo từng đời máy"},"intro":{"en":"Front glass, screen and battery replacement for Apple Watch, at HAGA in An Khánh (Thảo Điền).","vi":"Thay mặt kính, màn hình và pin Apple Watch tại HAGA An Khánh (Thảo Điền)."}},
+  {"key":"laptop-screen","device":"laptop","kinds":["screen"],"title":{"en":"Laptop screen replacement (Dell, HP, Lenovo, Asus, Acer, MSI) – prices by model","vi":"Thay màn hình laptop Dell, HP, Lenovo, Asus, Acer, MSI – giá theo từng đời máy"},"intro":{"en":"LCD and display assembly replacement for Windows laptops, in original or OEM panels.","vi":"Thay màn hình LCD và cụm màn hình laptop Windows, tấm nền chính hãng hoặc OEM."}},
+  {"key":"laptop-battery","device":"laptop","kinds":["battery"],"title":{"en":"Laptop battery replacement (Dell, HP, Lenovo, Asus, Acer, MSI) – prices by model","vi":"Thay pin laptop Dell, HP, Lenovo, Asus, Acer, MSI – giá theo từng đời máy"},"intro":{"en":"Battery replacement for Windows laptops, original or OEM cells.","vi":"Thay pin laptop Windows, pin chính hãng hoặc OEM."}},
+  {"key":"laptop-other","device":"laptop","kinds":["housing","camera","board","charging","parts","care"],"title":{"en":"Laptop keyboard, fan, casing and board repair – prices by model","vi":"Thay bàn phím, quạt, vỏ, sửa main laptop – giá theo từng đời máy"},"intro":{"en":"Keyboard, fan, casing, charging and power IC repairs for Windows laptops.","vi":"Thay bàn phím, quạt, vỏ, sửa sạc và IC nguồn cho laptop Windows."}}
+ ],
+ "importTables": {
+  "service-iphone-battery": "f690b4bda360709a1d329e59",
+  "service-iphone-board": "f6a3649f5c95172e02674b77",
+  "service-iphone-camera": "f9fc5cccb0773b0996de9fee",
+  "service-iphone-care": "a819eb09575961e1ff1adb02",
+  "service-iphone-charging": "3c44c7b25c589f9ec3c25a13",
+  "service-iphone-housing": "e988103d18f7a3694b8c862f",
+  "service-iphone-parts": "61d1d3076f1a8f9614ec577f",
+  "service-iphone-screen": "524d934dc6e55d0dd0c8fd22",
+  "service-macbook-other": "5b780f17a5bcffda5aa1738a",
+  "service-macbook-screen": "c0f36fd6825c3aecfd1eb088",
+  "service-samsung-other": "809cf91012950ab4465aeea3",
+  "service-samsung-screen": "8416d4af26805329b19ddae0"
+ }
+}

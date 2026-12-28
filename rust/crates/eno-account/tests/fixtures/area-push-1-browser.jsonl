@@ -1,0 +1,288 @@
+{"empty":"DELETE FROM \"PushSubscription\"; DELETE FROM \"NativePushToken\"; DELETE FROM \"Profile\";\nINSERT INTO \"Profile\" (id, \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-00000000abcd', 't1', '2020-01-01'), ('00000000-0000-4000-8000-00000000abce', 't2', '2020-01-01');\nINSERT INTO \"PushSubscription\" (id, \"profileId\", endpoint, p256dh, auth, \"userAgent\", \"createdAt\") VALUES ('old1', '00000000-0000-4000-8000-00000000abcd', 'https://fcm.googleapis.com/fcm/send/mine', 'k1', 'a1', 'Agent', '2020-01-01'), ('old2', '00000000-0000-4000-8000-00000000abce', 'https://fcm.googleapis.com/fcm/send/theirs', 'k2', 'a2', NULL, '2020-01-01'), ('old3', NULL, 'https://fcm.googleapis.com/fcm/send/nobody', 'k3', 'a3', 'Agent', '2020-01-01');\nINSERT INTO \"NativePushToken\" (id, \"profileId\", token, platform, \"createdAt\") VALUES ('old1', '00000000-0000-4000-8000-00000000abcd', 'mine', 'ios', '2020-01-01'), ('old2', '00000000-0000-4000-8000-00000000abce', 'theirs', 'android', '2020-01-01'), ('old3', NULL, 'nobody', 'ios', '2020-01-01')","state":"SELECT jsonb_build_array(CASE WHEN id ~ '^c[a-z0-9]{24}$' THEN 'new' ELSE id END, right(\"profileId\"::text, 4), CASE WHEN length(endpoint) > 300 THEN md5(endpoint) ELSE endpoint END, CASE WHEN length(p256dh) > 300 THEN md5(p256dh) ELSE p256dh END, CASE WHEN length(auth) > 300 THEN md5(auth) ELSE auth END, \"userAgent\", CASE WHEN \"createdAt\" = '2020-01-01' THEN 'old' WHEN abs(extract(epoch FROM \"createdAt\" - (now() AT TIME ZONE 'utc'))) < 60 THEN 'now' ELSE \"createdAt\"::text END)::text AS row FROM \"PushSubscription\" UNION ALL SELECT jsonb_build_array(CASE WHEN id ~ '^c[a-z0-9]{24}$' THEN 'new' ELSE id END, right(\"profileId\"::text, 4), CASE WHEN length(token) > 300 THEN md5(token) ELSE token END, platform, CASE WHEN \"createdAt\" = '2020-01-01' THEN 'old' WHEN abs(extract(epoch FROM \"createdAt\" - (now() AT TIME ZONE 'utc'))) < 60 THEN 'now' ELSE \"createdAt\"::text END)::text FROM \"NativePushToken\" ORDER BY 1","start":["[\"old1\", \"abcd\", \"https://fcm.googleapis.com/fcm/send/mine\", \"k1\", \"a1\", \"Agent\", \"old\"]","[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]","[\"old2\", \"abce\", \"https://fcm.googleapis.com/fcm/send/theirs\", \"k2\", \"a2\", null, \"old\"]","[\"old2\", \"abce\", \"theirs\", \"android\", \"old\"]","[\"old3\", null, \"https://fcm.googleapis.com/fcm/send/nobody\", \"k3\", \"a3\", \"Agent\", \"old\"]","[\"old3\", null, \"nobody\", \"ios\", \"old\"]"]}
+{"route":"unsubscribe","sub":null,"body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"unsubscribe","sub":null,"body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"unsubscribe","sub":null,"body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"unsubscribe","sub":"","body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"unsubscribe","sub":"","body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"unsubscribe","sub":"","body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"unsubscribe","body":"","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":" ","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"nope","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"null","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"unsubscribe","body":" null ","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"unsubscribe","body":"[]","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"[1]","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"\"x\"","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"\"\"","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"5","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"0","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"true","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"false","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"{}","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"{}x","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"[null]","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"ï»¿{}","status":200,"text":"{\"ok\":true}"}
+{"route":"unsubscribe","body":"ï»¿ï»¿{}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":" {}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"a\":ÿ}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"token\":\"\\ud83\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{'token':'a'}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\",}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","sub":null,"body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"subscription","sub":null,"body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"subscription","sub":null,"body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"subscription","sub":"","body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"subscription","sub":"","body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"subscription","sub":"","body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"subscription","body":"","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":" ","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"nope","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"null","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":" null ","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"[]","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"[1]","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"\"x\"","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"\"\"","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"5","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"0","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"true","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"false","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{}x","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"[null]","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"ï»¿{}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"ï»¿ï»¿{}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":" {}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"a\":ÿ}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"token\":\"\\ud83\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{'token':'a'}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"token\":\"mine\",\"platform\":\"ios\",}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"mine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"mine\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"theirs\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"theirs\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"nobody\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"nobody\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"unknown\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"unknown\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\" mine \"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\" mine \"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"\\ufeffmine\\u00a0\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"\\ufeffmine\\u00a0\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"mine\\u0085\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"mine\\u0085\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"\\u200bmine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"\\u200bmine\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"\\u2028mine\\u3000\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"\\u2028mine\\u3000\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"   \"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"   \"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":null}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":null}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":false}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":false}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":true}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":true}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":0}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":0}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":-0}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":-0}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":0.0}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":0.0}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":1}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":1}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":123}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":123}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":-1.50}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":-1.50}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":1e21}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":1e21}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":1e-7}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":1e-7}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":123456789012345680000}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":123456789012345680000}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":9007199254740993}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":9007199254740993}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":0.1}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":0.1}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[[]]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[[]]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[\"mine\"]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[\"mine\"]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[\"a\",\"b\"]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[\"a\",\"b\"]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[1,null,[2,\"a\"]]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[1,null,[2,\"a\"]]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[null]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[null]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[\" mine\"]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[\" mine\"]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{}}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":{}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"a\":1}}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":{\"a\":1}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[{}]}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":[{}]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"Gá»m ð\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"Gá»m ð\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"\\ud83d\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"\\ud83d\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"mine\\udc00x\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"mine\\udc00x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"MINE\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"MINE\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"a\\nb\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"a\\nb\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"\\u0000\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"\\u0000\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"mine\\u0000\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"mine\\u0000\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"\\u0001\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"\\u0001\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"toString\":1}}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":{\"toString\":1}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"toString\":null}}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":{\"toString\":null}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"toString\":\"x\",\"valueOf\":\"y\"}}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":{\"toString\":\"x\",\"valueOf\":\"y\"}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[{\"toString\":1}]}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":[{\"toString\":1}]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[[1,{\"toString\":1}]]}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":[[1,{\"toString\":1}]]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"a\":{\"toString\":1}}}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":{\"a\":{\"toString\":1}}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"valueOf\":1}}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":{\"valueOf\":1}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"__proto__\":{\"toString\":1}}}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":{\"__proto__\":{\"toString\":1}}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"__proto__\":null}}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":{\"__proto__\":null}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":{\"join\":1}}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":{\"join\":1}}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":[\"\\u0000\"]}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":[\"\\u0000\"]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§theirs\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§theirs\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§nobody\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§nobody\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§unknown\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§unknown\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§MINE\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§MINE\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine \"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§mine \"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§ mine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§ mine\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine#x\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§mine#x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§\\tmine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"§\\tmine\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§mine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§mine\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":true}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§theirs\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old2\", \"abce\", \"§theirs\", \"k2\", \"a2\", null, \"old\"]"]}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§theirs\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§nobody\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§nobody\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":true}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§unknown\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§unknown\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§MINE\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§MINE\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§mine \"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§mine \"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§ mine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§ mine\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§mine#x\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§mine#x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":false}"}
+{"route":"unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§\\tmine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"endpoint\":\"§\\tmine\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abce\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","sub":"00000000-0000-4000-8000-00000000ABCD","body":"{\"endpoint\":\"§mine\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000ABCD\",\"mine\":false,\"known\":true}"}
+{"route":"subscription","sub":"user-1","body":"{\"endpoint\":\"§mine\"}","status":200,"text":"{\"me\":\"user-1\",\"mine\":false,\"known\":true}"}
+{"route":"subscription","sub":"Đỗ \"q\" \\ \n 😀","body":"{\"endpoint\":\"§mine\"}","status":200,"text":"{\"me\":\"Đỗ \\\"q\\\" \\\\ \\n 😀\",\"mine\":false,\"known\":true}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://googleapis.com/\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://googleapis.com\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"HTTPS://FCM.GoogleAPIs.com:8443/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://web.push.apple.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://push.apple.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://updates.push.services.mozilla.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://db5p.notify.windows.com/w\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://a.wns.windows.com/w\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://windows.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://apple.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://api.push.apple.com.vn/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"http://fcm.googleapis.com/x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://googleapis.com.evil.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://evilgoogleapis.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://evil-googleapis.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com./x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://web.push.apple.com@evil.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://evil.com@web.push.apple.com/\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://u:p@fcm.googleapis.com/\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://evil.com/fcm.googleapis.com\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://evil.com#.googleapis.com\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://evil.com?.googleapis.com\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://evil.com\\\\.googleapis.com\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https:\\\\\\\\fcm.googleapis.com\\\\x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https:fcm.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https:/fcm.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"//fcm.googleapis.com/x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"fcm.googleapis.com/x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\" https://fcm.googleapis.com/x \"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.goo\\ngleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"ht\\ttps://fcm.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm%2egoogleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://ï½ï½ï½.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapisãcom/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://Ã©.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://a..googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://a_b.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://a b.googleapis.com/x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://*.googleapis.com/\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://-a.googleapis.com/\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://xn--a.googleapis.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com:99999/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com:/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com:0443/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://127.0.0.1/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://[::1]/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://[::1].googleapis.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"wss://fcm.googleapis.com/x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"file://fcm.googleapis.com/x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"blob:https://fcm.googleapis.com/x\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https:///fcm.googleapis.com/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com/ð?á»=1#Â \"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com/\\u0000\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com/\\ud83d\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"\\u0000https://fcm.googleapis.com/x\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"javascript:alert(1)\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://GOOGLEAPIS.COMÂ­/x\"}","status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":false,\"known\":false}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://googleapis.com%00.evil.com/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":\"https://fcm.googleapis.com|x/\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"subscription","body":"{\"endpoint\":[\"§mine\"]}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000abce"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000abce"],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000ABCD"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000ABCD"],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":[""],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":[""],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":[" "],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":[" "],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000abcd","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["00000000-0000-4000-8000-00000000abcd","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["user-2"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["user-2"],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}
+{"route":"unsubscribe","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["é"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"§mine\", \"k1\", \"a1\", \"Agent\", \"old\"]"]}
+{"route":"subscription","body":"{\"endpoint\":\"§mine\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","acting":["é"],"status":200,"text":"{\"me\":\"00000000-0000-4000-8000-00000000abcd\",\"mine\":true,\"known\":true}"}

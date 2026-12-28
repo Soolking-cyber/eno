@@ -34,8 +34,8 @@ fn held(list: &Mutex<Vec<Value>>) -> MutexGuard<'_, Vec<Value>> {
     list.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// `clear_tombstones` (`shared:lib/core#6`) has no body yet, and the push would leave the computer.
-/// ⚠️ Take the first out when it has; the clean-up list is then read from its own table.
+/// The push would leave the computer; `clear_tombstones` notes what it is asked and can fail, as the recording needs. The real one is tested
+/// in `storage_tests.rs`.
 pub(super) mod stand_in {
     use super::*;
 

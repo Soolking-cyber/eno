@@ -478,4 +478,28 @@ mod tests {
         // Every size there is.
         assert_eq!(sizes.len(), 40);
     }
+
+    /// The picture itself where the recording has it, else its SHA-256.
+    #[test]
+    fn more_pictures_of_typescript() {
+        use crate::publish_guard::tests::{cases, hex};
+        let kept = include_str!("../tests/fixtures/shared-lib-43-qr.jsonl");
+        let mut n = 0;
+        for case in cases("qr", kept) {
+            let times = usize::try_from(case["times"].as_u64().unwrap()).unwrap();
+            let text = case["text"].as_str().unwrap().repeat(times);
+            let size = case["size"].as_u64().map(|s| u32::try_from(s).unwrap());
+            let title = case["title"].as_str();
+            let got = qr_svg(&text, size, title, case["decorative"] == true);
+            if let Some(svg) = case["svg"].as_str() {
+                assert_eq!(got.as_deref(), Some(svg));
+                n += 1;
+                continue;
+            }
+            let sha = got.as_deref().map(hex);
+            assert_eq!(sha.as_deref(), case["sha"].as_str(), "{case}");
+            n += 1;
+        }
+        assert!(n > 40, "{n}");
+    }
 }

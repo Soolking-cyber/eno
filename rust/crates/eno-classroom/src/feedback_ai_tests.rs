@@ -96,7 +96,6 @@ fn the_contract_reads() {
 }
 
 #[test]
-#[ignore = "waits for the bodies of shared-lib_classroom-1"]
 fn asks_what_the_typescript_asks() {
     let mut seen = 0;
     for line in RECORDED.lines() {
@@ -124,7 +123,6 @@ fn asks_what_the_typescript_asks() {
 }
 
 #[test]
-#[ignore = "waits for the bodies of shared-lib_classroom-1, shared-lib_classroom-4 and shared-lib-43"]
 fn accepts_what_the_typescript_accepts() {
     let mut seen = 0;
     for line in RECORDED.lines() {

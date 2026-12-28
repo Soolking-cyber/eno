@@ -1,0 +1,429 @@
+["parseTraits",[{"tone":"calm","pace":"slow","topics":["sport","sport","music","DAILY-LIFE","nature","movies","animals","movies","sport"],"background":"cafe"}],{"tone":"calm","pace":"slow","topics":["sport","music","nature","movies","animals"],"background":"cafe"}]
+["parseTraits",[{"tone":"x","pace":"x","background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"tone":"direct","pace":"SLOW","background":"classroom"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":[],"pace":"natural","topics":["travel"]}],{"tone":"warm","pace":"natural","topics":["travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"natural","topics":[]}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":false,"topics":["animals","movies","technology"],"background":"classroom"}],{"tone":"direct","pace":"natural","topics":["animals","movies","technology"],"background":"classroom"}]
+["parseTraits",[{"pace":"SLOW","topics":1.5}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"topics":["food","x","music","school","games"]}],{"tone":"warm","pace":"natural","topics":["food","music","school","games"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"natural","background":"study"}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"cheerful","pace":[],"topics":["animals","animals","food"]}],{"tone":"cheerful","pace":"natural","topics":["animals","food"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","background":{}}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":1.5,"topics":[true,"music","games","x",null],"background":"cafe"}],{"tone":"warm","pace":"natural","topics":["music","games"],"background":"cafe"}]
+["parseTraits",[{"tone":"WARM","background":["a"]}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"SLOW","background":"kids"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{"tone":"calm","pace":"SLOW","topics":["daily-life","food","animals","sport",""]}],{"tone":"calm","pace":"natural","topics":["daily-life","food","animals","sport"],"background":"classroom"}]
+["parseTraits",[{"tone":{"a":1},"pace":1.5,"background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"tone":"WARM","pace":"natural","topics":[{},"animals","movies","daily-life"],"background":"CLASSROOM"}],{"tone":"warm","pace":"natural","topics":["animals","movies","daily-life"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"SLOW","topics":["work"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["work"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"x","topics":[],"background":"x"}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"slow","topics":["games","technology","movies","work","sport","school","games","school"]}],{"tone":"warm","pace":"slow","topics":["games","technology","movies","work","sport"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"x","topics":["games","nature","sport",1.5,"animals","animals"],"background":"classroom"}],{"tone":"direct","pace":"natural","topics":["games","nature","sport","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":null,"pace":"slow","topics":[[],"movies","movies","school"],"background":"cafe"}],{"tone":"warm","pace":"slow","topics":["movies","school"],"background":"cafe"}]
+["parseTraits",[{"pace":{"a":1},"topics":["daily-life","school","animals",false]}],{"tone":"warm","pace":"natural","topics":["daily-life","school","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":1.5,"pace":"natural","background":false}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"SLOW","background":"tutoring"}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"tone":"warm","pace":null,"topics":["movies",{"a":1},"daily-life",true,"nature"],"background":"library"}],{"tone":"warm","pace":"natural","topics":["movies","daily-life","nature"],"background":"library"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":["games",[],"sport","food","games","technology"]}],{"tone":"cheerful","pace":"slow","topics":["games","sport","food","technology"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"natural","topics":["nature","nature","technology","food","sport","animals"],"background":"cafe"}],{"tone":"warm","pace":"natural","topics":["nature","technology","food","sport","animals"],"background":"cafe"}]
+["parseTraits",[{"tone":"calm","pace":"slow","topics":0}],{"tone":"calm","pace":"slow","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[null],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":false,"topics":["school","games"],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["school","games"],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"tone":"warm","pace":"natural","background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",["x"],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"natural","topics":["work",[],"animals","daily-life","animals","school","movies","movies","movies"],"background":"x"}],{"tone":"calm","pace":"natural","topics":["work","animals","daily-life","school","movies"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"natural","topics":["school","daily-life","nature","daily-life",0,"travel","travel","technology","nature"]}],{"tone":"calm","pace":"natural","topics":["school","daily-life","nature","travel","technology"],"background":"classroom"}]
+["parseTraits",[{"tone":"WARM","topics":[["a"],"music"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["music"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","topics":["sport","travel","school",1.5,["a"],"movies","school","nature","school"],"background":["a"]}],{"tone":"direct","pace":"natural","topics":["sport","travel","school","movies","nature"],"background":"classroom"}]
+["parseTraits",[{"tone":"WARM","background":"kids"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"SLOW","topics":[false],"background":null}],{"tone":"direct","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":["games","food","music","work","food","","daily-life",{"a":1},"work"],"background":0}],{"tone":"warm","pace":"natural","topics":["games","food","music","work","daily-life"],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","topics":{"a":1}}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":null,"pace":"slow","topics":[],"background":"kids"}],{"tone":"warm","pace":"slow","topics":[],"background":"kids"}]
+["parseTraits",[{"tone":"x","topics":["music","games","daily-life","animals"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["music","games","daily-life","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"x","topics":false,"background":"plain"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"plain"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":["games","animals","x",[]],"background":"study"}],{"tone":"cheerful","pace":"natural","topics":["games","animals"],"background":"study"}]
+["parseTraits",[{"tone":"direct","pace":"natural","background":"classroom"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"natural","topics":["work","x",false,"music","x"],"background":"cafe"}],{"tone":"calm","pace":"natural","topics":["work","music"],"background":"cafe"}]
+["parseTraits",[{"tone":"direct","pace":"SLOW","topics":["school","x","sport","DAILY-LIFE"]}],{"tone":"direct","pace":"natural","topics":["school","sport"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"slow","background":"study"}],{"tone":"warm","pace":"slow","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":[],"topics":["travel","food","sport"]}],{"tone":"warm","pace":"natural","topics":["travel","food","sport"],"background":"classroom"}]
+["parseTraits",[{"tone":false,"pace":"x","topics":["movies","music","nature","food"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["movies","music","nature","food"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":["nature","school","animals",false,"x","x","music","music","animals",0]}],{"tone":"cheerful","pace":"natural","topics":["nature","school","animals","music"],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","topics":{"a":1},"background":"library"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"library"}]
+["parseTraits",[{"tone":"WARM","pace":"natural","topics":1.5,"background":{}}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":false,"pace":"SLOW","topics":["movies",0,"sport","x","animals","animals","movies"],"background":"cafe"}],{"tone":"warm","pace":"natural","topics":["movies","sport","animals"],"background":"cafe"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":["work","music","food",1.5,[],"food","DAILY-LIFE","games","nature","music"]}],{"tone":"cheerful","pace":"natural","topics":["work","music","food","games","nature"],"background":"classroom"}]
+["parseTraits",[{"tone":["a"],"pace":"x","topics":["animals","travel","school",{"a":1}],"background":"library"}],{"tone":"warm","pace":"natural","topics":["animals","travel","school"],"background":"library"}]
+["parseTraits",[{"topics":[[],"sport","travel","work","work",null,"movies","nature",""],"background":"cafe"}],{"tone":"warm","pace":"natural","topics":["sport","travel","work","movies","nature"],"background":"cafe"}]
+["parseTraits",[true],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"slow","background":"cafe"}],{"tone":"direct","pace":"slow","topics":["daily-life","food","travel"],"background":"cafe"}]
+["parseTraits",[{"tone":"WARM","pace":"slow","topics":"x","background":"x"}],{"tone":"warm","pace":"slow","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":null,"topics":["daily-life","games","food","animals","school","work"]}],{"tone":"warm","pace":"natural","topics":["daily-life","games","food","animals","school"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"slow","background":"study"}],{"tone":"warm","pace":"slow","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"WARM","pace":"natural","topics":[],"background":"library"}],{"tone":"warm","pace":"natural","topics":[],"background":"library"}]
+["parseTraits",[{"topics":0,"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":false,"pace":"slow","topics":[],"background":"x"}],{"tone":"warm","pace":"slow","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"x","topics":["food","work","school",1.5,"work"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["food","work","school"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"natural"}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[null],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":0,"pace":"SLOW","background":"study"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"calm","topics":["nature","food","school","games","games","work",1.5,"food"],"background":"tutoring"}],{"tone":"calm","pace":"natural","topics":["nature","food","school","games","work"],"background":"tutoring"}]
+["parseTraits",[{"tone":"warm","pace":false,"background":"study"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"direct","pace":1.5,"topics":["","work","games","DAILY-LIFE",[],"animals","animals","food","music",false],"background":"x"}],{"tone":"direct","pace":"natural","topics":["work","games","animals","food","music"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":["games","travel","movies","movies","food"]}],{"tone":"cheerful","pace":"slow","topics":["games","travel","movies","food"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":0,"topics":["animals","work","x","daily-life"],"background":"study"}],{"tone":"warm","pace":"natural","topics":["animals","work","daily-life"],"background":"study"}]
+["parseTraits",[{"tone":"warm","pace":{},"topics":[]}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"a":1}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"x","background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"WARM","pace":"natural","topics":["work","sport","",[]]}],{"tone":"warm","pace":"natural","topics":["work","sport"],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","topics":{}}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":{}}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"slow","topics":["technology","DAILY-LIFE","animals",true,"technology","x"],"background":"plain"}],{"tone":"warm","pace":"slow","topics":["technology","animals"],"background":"plain"}]
+["parseTraits",[{"tone":"calm","pace":"SLOW","topics":["animals",false,true,"technology","daily-life",["a"],"sport","nature"]}],{"tone":"calm","pace":"natural","topics":["animals","technology","daily-life","sport","nature"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","topics":["work","DAILY-LIFE","music","animals","food"],"background":"cafe"}],{"tone":"calm","pace":"natural","topics":["work","music","animals","food"],"background":"cafe"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"slow","topics":1.5,"background":"tutoring"}],{"tone":"warm","pace":"slow","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"tone":"calm","pace":"natural","background":"classroom"}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":{"a":1},"topics":["daily-life",{"a":1},"nature","travel","school","games","work","sport","animals","sport"],"background":["a"]}],{"tone":"direct","pace":"natural","topics":["daily-life","nature","travel","school","games"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":["DAILY-LIFE","work"],"background":"CLASSROOM"}],{"tone":"cheerful","pace":"slow","topics":["work"],"background":"classroom"}]
+["parseTraits",[{"tone":[],"pace":"natural","topics":["school"]}],{"tone":"warm","pace":"natural","topics":["school"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":[null,"daily-life","technology",false,"school","animals",["a"],"school"],"background":"library"}],{"tone":"cheerful","pace":"slow","topics":["daily-life","technology","school","animals"],"background":"library"}]
+["parseTraits",[{"pace":"natural","topics":["nature","nature","animals"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["nature","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":true,"topics":[],"background":"library"}],{"tone":"warm","pace":"natural","topics":[],"background":"library"}]
+["parseTraits",[{"tone":"WARM","pace":"natural","topics":[],"background":"x"}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","topics":[],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"topics":["nature","x","work",{}],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["nature","work"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"x","topics":[true,"technology","music","animals","school","food","food","travel","daily-life","daily-life"],"background":"library"}],{"tone":"warm","pace":"natural","topics":["technology","music","animals","school","food"],"background":"library"}]
+["parseTraits",[{"tone":"x","topics":[],"background":"study"}],{"tone":"warm","pace":"natural","topics":[],"background":"study"}]
+["parseTraits",[{"pace":"slow","topics":["music","DAILY-LIFE",true,null,"sport","movies"],"background":"library"}],{"tone":"warm","pace":"slow","topics":["music","sport","movies"],"background":"library"}]
+["parseTraits",[{"tone":"direct","pace":"slow","topics":["travel","animals","sport","food"],"background":"cafe"}],{"tone":"direct","pace":"slow","topics":["travel","animals","sport","food"],"background":"cafe"}]
+["parseTraits",[{"tone":"x","pace":"","topics":[0,"games","games","x"],"background":"kids"}],{"tone":"warm","pace":"natural","topics":["games"],"background":"kids"}]
+["parseTraits",[{"tone":"warm"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"slow","background":"kids"}],{"tone":"warm","pace":"slow","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{"tone":"warm","pace":"slow","topics":["movies","work","DAILY-LIFE","work","music","travel","music",1.5],"background":"classroom"}],{"tone":"warm","pace":"slow","topics":["movies","work","music","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"SLOW","background":"x"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"WARM","pace":"SLOW","background":"x"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":[],"background":"classroom"}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"WARM","background":"plain"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"plain"}]
+["parseTraits",[{"tone":"direct","pace":"","topics":{}}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":["a"],"topics":[]}],{"tone":"cheerful","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"SLOW","background":"x"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":0,"topics":["technology",false,"food","movies","music","x"],"background":"kids"}],{"tone":"calm","pace":"natural","topics":["technology","food","movies","music"],"background":"kids"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":[[],"daily-life"],"background":"tutoring"}],{"tone":"cheerful","pace":"natural","topics":["daily-life"],"background":"tutoring"}]
+["parseTraits",[{"tone":"direct","topics":["sport","animals",{}],"background":"kids"}],{"tone":"direct","pace":"natural","topics":["sport","animals"],"background":"kids"}]
+["parseTraits",[{"tone":"x","topics":["sport","work",["a"],"games","food","technology",[],null,"animals","music"],"background":"library"}],{"tone":"warm","pace":"natural","topics":["sport","work","games","food","technology"],"background":"library"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":["animals","sport","work","animals",{},"","school","games",[],"DAILY-LIFE"],"background":"x"}],{"tone":"cheerful","pace":"slow","topics":["animals","sport","work","school","games"],"background":"classroom"}]
+["parseTraits",[{"tone":[],"pace":"x","background":"kids"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{"tone":"warm","pace":"SLOW","topics":["animals","travel","school",false,"daily-life","sport","x","food","DAILY-LIFE","food","games"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["animals","travel","school","daily-life","sport"],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","topics":["work","daily-life"],"background":null}],{"tone":"warm","pace":"natural","topics":["work","daily-life"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":["x","games",[],"movies","work","animals","travel","school"],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["games","movies","work","animals","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"slow","topics":["music"],"background":"x"}],{"tone":"calm","pace":"slow","topics":["music"],"background":"classroom"}]
+["parseTraits",[{"pace":"x","background":"kids"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{"pace":"slow","topics":["music","daily-life",0,"nature",0,"music","technology",["a"],""],"background":"library"}],{"tone":"warm","pace":"slow","topics":["music","daily-life","nature","technology"],"background":"library"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":[["a"],"travel","movies","animals",false],"background":{"a":1}}],{"tone":"warm","pace":"natural","topics":["travel","movies","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"natural","topics":[true,"animals",0,"DAILY-LIFE","movies",null,"x","school","movies"],"background":"plain"}],{"tone":"direct","pace":"natural","topics":["animals","movies","school"],"background":"plain"}]
+["parseTraits",[{"tone":"warm","pace":"SLOW","topics":"x","background":"library"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"library"}]
+["parseTraits",[{"tone":"warm","pace":{},"topics":["daily-life","technology",{},"nature","x","x","games","food","technology","music",""]}],{"tone":"warm","pace":"natural","topics":["daily-life","technology","nature","games","food"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","topics":["movies","work","travel","animals","x",true],"background":"kids"}],{"tone":"warm","pace":"natural","topics":["movies","work","travel","animals"],"background":"kids"}]
+["parseTraits",[{"pace":"natural","topics":null,"background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"tone":"calm","pace":"slow","background":"classroom"}],{"tone":"calm","pace":"slow","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","background":"plain"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"plain"}]
+["parseTraits",[{"tone":"cheerful","pace":"x","topics":["travel","daily-life","work","nature","games","food",0,"technology","nature"]}],{"tone":"cheerful","pace":"natural","topics":["travel","daily-life","work","nature","games"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"SLOW","topics":["games","nature",false,true,"sport","food"]}],{"tone":"direct","pace":"natural","topics":["games","nature","sport","food"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"natural","background":{}}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","topics":["travel","movies","nature",[],"movies","movies","food","animals",1.5,{"a":1},{"a":1}],"background":"x"}],{"tone":"calm","pace":"natural","topics":["travel","movies","nature","food","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","background":"CLASSROOM"}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":{"a":1},"topics":["technology"],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["technology"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"SLOW","topics":["movies"],"background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["movies"],"background":"tutoring"}]
+["parseTraits",[{"tone":1.5,"pace":"natural","topics":[]}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"pace":"x","topics":["work",["a"],"technology","games","sport","music"],"background":"x"}],{"tone":"warm","pace":"natural","topics":["work","technology","games","sport","music"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"slow","topics":["","x","DAILY-LIFE",{},"technology","sport","animals","daily-life","food"]}],{"tone":"warm","pace":"slow","topics":["technology","sport","animals","daily-life","food"],"background":"classroom"}]
+["parseTraits",[{"pace":"SLOW","topics":[]}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","topics":["nature"],"background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["nature"],"background":"tutoring"}]
+["parseTraits",[{"tone":"WARM","pace":"natural","topics":1.5,"background":"CLASSROOM"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"natural"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":[null,"x"],"background":"x"}],{"tone":"cheerful","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","topics":["travel","nature","games"],"background":"study"}],{"tone":"direct","pace":"natural","topics":["travel","nature","games"],"background":"study"}]
+["parseTraits",[{"tone":"warm","pace":"slow","topics":["work","sport","music","nature","nature","work"],"background":""}],{"tone":"warm","pace":"slow","topics":["work","sport","music","nature"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"slow","topics":[],"background":"study"}],{"tone":"warm","pace":"slow","topics":[],"background":"study"}]
+["parseTraits",[{"tone":"cheerful","topics":["music","movies","travel","music","sport","school","food","sport","work"],"background":"plain"}],{"tone":"cheerful","pace":"natural","topics":["music","movies","travel","sport","school"],"background":"plain"}]
+["parseTraits",[{"tone":"calm","pace":"SLOW","topics":["DAILY-LIFE","animals","sport","technology",true,"daily-life"],"background":"classroom"}],{"tone":"calm","pace":"natural","topics":["animals","sport","technology","daily-life"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","background":"cafe"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"cafe"}]
+["parseTraits",[{"pace":["a"],"topics":["sport","school","music"],"background":"cafe"}],{"tone":"warm","pace":"natural","topics":["sport","school","music"],"background":"cafe"}]
+["parseTraits",[{"tone":"calm","pace":"slow","topics":["work","school","music","food","work",true,"games","school","travel"],"background":"library"}],{"tone":"calm","pace":"slow","topics":["work","school","music","food","games"],"background":"library"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":["school","sport","sport","nature","x",{}],"background":"cafe"}],{"tone":"cheerful","pace":"natural","topics":["school","sport","nature"],"background":"cafe"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":[["a"],"animals","x","technology",["a"],"travel","work",true,"nature",["a"]],"background":["a"]}],{"tone":"cheerful","pace":"slow","topics":["animals","technology","travel","work","nature"],"background":"classroom"}]
+["parseTraits",[{"background":""}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","topics":[{},"technology","movies",null,[],"work","music","animals"],"background":"x"}],{"tone":"calm","pace":"natural","topics":["technology","movies","work","music","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","topics":["DAILY-LIFE","travel","sport","technology","games","animals","school","games"],"background":"study"}],{"tone":"direct","pace":"natural","topics":["travel","sport","technology","games","animals"],"background":"study"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":["DAILY-LIFE","food","technology","food","school","technology","food","","daily-life","nature","technology"],"background":"tutoring"}],{"tone":"cheerful","pace":"slow","topics":["food","technology","school","daily-life","nature"],"background":"tutoring"}]
+["parseTraits",[{"tone":"calm","pace":true,"topics":true,"background":"study"}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"WARM","pace":"SLOW","topics":["nature","technology",[],[],"travel","work"],"background":true}],{"tone":"warm","pace":"natural","topics":["nature","technology","travel","work"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","topics":["sport","nature"]}],{"tone":"warm","pace":"natural","topics":["sport","nature"],"background":"classroom"}]
+["parseTraits",[{}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"slow","topics":["",true,"technology","daily-life","food","food","music",true,"travel"],"background":"classroom"}],{"tone":"direct","pace":"slow","topics":["technology","daily-life","food","music","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"x","background":"x"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"x","topics":["movies","work","x",0,"food","food","food","DAILY-LIFE","DAILY-LIFE","daily-life","sport"],"background":"classroom"}],{"tone":"direct","pace":"natural","topics":["movies","work","food","daily-life","sport"],"background":"classroom"}]
+["parseTraits",[{"tone":false,"topics":{"a":1}}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":null,"pace":true,"topics":[],"background":1.5}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[""],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"natural","background":"classroom"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"natural","topics":["work","daily-life","animals","music","school","games"],"background":"tutoring"}],{"tone":"direct","pace":"natural","topics":["work","daily-life","animals","music","school"],"background":"tutoring"}]
+["parseTraits",[{"tone":"cheerful","pace":1.5,"topics":["food"],"background":"CLASSROOM"}],{"tone":"cheerful","pace":"natural","topics":["food"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","topics":[{"a":1}],"background":"plain"}],{"tone":"direct","pace":"natural","topics":[],"background":"plain"}]
+["parseTraits",[{"tone":"x","pace":true,"topics":["work","daily-life","music","games","technology",{}],"background":"plain"}],{"tone":"warm","pace":"natural","topics":["work","daily-life","music","games","technology"],"background":"plain"}]
+["parseTraits",[{"tone":[],"background":"library"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"library"}]
+["parseTraits",[{"pace":"x","background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"","pace":"natural","topics":[["a"],"music","sport",[],"","school","food","movies","animals","DAILY-LIFE","sport"]}],{"tone":"warm","pace":"natural","topics":["music","sport","school","food","movies"],"background":"classroom"}]
+["parseTraits",[""],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","topics":["sport","nature","",0,"animals","nature",{"a":1},"nature"],"background":true}],{"tone":"calm","pace":"natural","topics":["sport","nature","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":0}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"SLOW","topics":["technology","daily-life","sport","school","DAILY-LIFE",null,"nature"],"background":"cafe"}],{"tone":"warm","pace":"natural","topics":["technology","daily-life","sport","school","nature"],"background":"cafe"}]
+["parseTraits",[{"pace":["a"],"topics":[],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"x","topics":{}}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","topics":["work","music","music","travel","daily-life","daily-life","food","travel",{}],"background":"cafe"}],{"tone":"cheerful","pace":"slow","topics":["work","music","travel","daily-life","food"],"background":"cafe"}]
+["parseTraits",[{"tone":"calm","topics":["work","school",["a"]],"background":"library"}],{"tone":"calm","pace":"natural","topics":["work","school"],"background":"library"}]
+["parseTraits",[{"tone":"warm","pace":{"a":1},"topics":[],"background":"study"}],{"tone":"warm","pace":"natural","topics":[],"background":"study"}]
+["parseTraits",[{"tone":"warm","pace":"slow","topics":["work","animals","movies",[],"nature","movies","x",true,"nature","travel","animals"],"background":"cafe"}],{"tone":"warm","pace":"slow","topics":["work","animals","movies","nature","travel"],"background":"cafe"}]
+["parseTraits",[{"tone":"calm","pace":"SLOW","topics":[],"background":"plain"}],{"tone":"calm","pace":"natural","topics":[],"background":"plain"}]
+["parseTraits",[{"tone":"WARM","pace":"x","topics":["travel","movies","movies","daily-life","animals",{"a":1},"work",null,"food"]}],{"tone":"warm","pace":"natural","topics":["travel","movies","daily-life","animals","work"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"x","topics":["daily-life","school","nature"],"background":"CLASSROOM"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","school","nature"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":{},"topics":"","background":"cafe"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"cafe"}]
+["parseTraits",[{"pace":"natural","topics":[],"background":["a"]}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"slow","topics":[],"background":"library"}],{"tone":"calm","pace":"slow","topics":[],"background":"library"}]
+["parseTraits",[{"tone":"warm","pace":"SLOW","topics":["","nature","nature","sport","food"]}],{"tone":"warm","pace":"natural","topics":["nature","sport","food"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","topics":[[],"sport","DAILY-LIFE","travel",false,"nature","food","DAILY-LIFE","DAILY-LIFE","travel"],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["sport","travel","nature","food"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":1.5,"background":"kids"}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{"tone":"warm","pace":"SLOW","topics":["nature","games"]}],{"tone":"warm","pace":"natural","topics":["nature","games"],"background":"classroom"}]
+["parseTraits",[{"pace":1.5,"topics":["sport","nature","movies","nature","food","music","games","games","animals","games"],"background":"library"}],{"tone":"warm","pace":"natural","topics":["sport","nature","movies","food","music"],"background":"library"}]
+["parseTraits",[{"tone":"warm","background":"plain"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"plain"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":["games",{},0,"school"],"background":"CLASSROOM"}],{"tone":"warm","pace":"natural","topics":["games","school"],"background":"classroom"}]
+["parseTraits",[{"pace":"natural","topics":[],"background":"CLASSROOM"}],{"tone":"warm","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","background":"study"}],{"tone":"cheerful","pace":"slow","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"x","pace":"slow","background":1.5}],{"tone":"warm","pace":"slow","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":0,"background":"kids"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{"tone":"cheerful","pace":null,"topics":["animals","","nature","technology","sport","school","DAILY-LIFE","daily-life","animals"]}],{"tone":"cheerful","pace":"natural","topics":["animals","nature","technology","sport","school"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":false,"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"x","topics":["movies","music",false,"movies","food",{"a":1},{"a":1}],"background":"cafe"}],{"tone":"warm","pace":"natural","topics":["movies","music","food"],"background":"cafe"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":["animals","travel"]}],{"tone":"warm","pace":"natural","topics":["animals","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"x","background":"kids"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"kids"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","background":"classroom"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"slow","topics":["DAILY-LIFE"],"background":"cafe"}],{"tone":"warm","pace":"slow","topics":[],"background":"cafe"}]
+["parseTraits",[{"tone":"cheerful","pace":null,"background":"x"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":["a"],"pace":"slow","topics":"x","background":"tutoring"}],{"tone":"warm","pace":"slow","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"pace":"SLOW","background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"tutoring"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":["sport","food","food","daily-life","travel","animals"],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["sport","food","daily-life","travel","animals"],"background":"classroom"}]
+["parseTraits",[["a"]],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","background":[]}],{"tone":"calm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","topics":"x","background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","topics":["DAILY-LIFE","music","food","daily-life","x","work","travel","music","music"]}],{"tone":"calm","pace":"natural","topics":["music","food","daily-life","work","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","topics":["DAILY-LIFE","travel","animals",false,1.5,"x"],"background":"classroom"}],{"tone":"cheerful","pace":"natural","topics":["travel","animals"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","pace":"natural"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"x","topics":["nature","x","movies","daily-life",1.5,"work",[],false],"background":"tutoring"}],{"tone":"warm","pace":"natural","topics":["nature","movies","daily-life","work"],"background":"tutoring"}]
+["parseTraits",[{"tone":"cheerful","pace":"x","topics":[],"background":"study"}],{"tone":"cheerful","pace":"natural","topics":[],"background":"study"}]
+["parseTraits",[{"tone":"warm","topics":"x"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"slow","background":"study"}],{"tone":"cheerful","pace":"slow","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"calm","pace":"x","topics":[["a"],"work","school",0,"x","food",{},"nature"]}],{"tone":"calm","pace":"natural","topics":["work","school","food","nature"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":["sport","movies","food",{},"food","school","DAILY-LIFE","games","DAILY-LIFE",true]}],{"tone":"warm","pace":"natural","topics":["sport","movies","food","school","games"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","topics":["games","food","work","DAILY-LIFE","school","music","movies"],"background":{"a":1}}],{"tone":"cheerful","pace":"natural","topics":["games","food","work","school","music"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":0,"background":"study"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"study"}]
+["parseTraits",[{"tone":"warm","pace":"SLOW","topics":["DAILY-LIFE","sport","x",["a"],"travel","",1.5],"background":"study"}],{"tone":"warm","pace":"natural","topics":["sport","travel"],"background":"study"}]
+["parseTraits",[{"pace":1.5}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"x","background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"pace":"x","topics":["technology","sport","movies","movies","","music","technology","school","animals","school",true],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["technology","sport","movies","music","school"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","topics":{},"background":"classroom"}],{"tone":"cheerful","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"calm","pace":"natural","topics":["daily-life","travel","technology","nature","travel","sport"],"background":"cafe"}],{"tone":"calm","pace":"natural","topics":["daily-life","travel","technology","nature","sport"],"background":"cafe"}]
+["parseTraits",[{"tone":"cheerful","pace":"x","topics":["school","school","food","music","nature","school",false,"work","games"]}],{"tone":"cheerful","pace":"natural","topics":["school","food","music","nature","work"],"background":"classroom"}]
+["parseTraits",[null],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"natural","topics":["school"]}],{"tone":"cheerful","pace":"natural","topics":["school"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"natural","topics":["technology","games"],"background":""}],{"tone":"direct","pace":"natural","topics":["technology","games"],"background":"classroom"}]
+["parseTraits",[{"tone":"WARM","topics":["animals","daily-life","work",1.5,"travel","travel","DAILY-LIFE","animals",1.5],"background":"study"}],{"tone":"warm","pace":"natural","topics":["animals","daily-life","work","travel"],"background":"study"}]
+["parseTraits",[{"pace":null,"topics":["daily-life","movies","work","music","nature","movies","daily-life",0,"school"]}],{"tone":"warm","pace":"natural","topics":["daily-life","movies","work","music","nature"],"background":"classroom"}]
+["parseTraits",[{"topics":"x","background":"library"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"library"}]
+["parseTraits",[{"tone":"WARM","pace":false,"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":["a"],"topics":["school","animals","daily-life","music","animals","nature","music",{"a":1},"daily-life"],"background":"plain"}],{"tone":"cheerful","pace":"natural","topics":["school","animals","daily-life","music","nature"],"background":"plain"}]
+["parseTraits",[{"tone":"warm","pace":"SLOW","topics":["daily-life","animals","games"],"background":"plain"}],{"tone":"warm","pace":"natural","topics":["daily-life","animals","games"],"background":"plain"}]
+["parseTraits",[{"tone":"direct","topics":true}],{"tone":"direct","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"","topics":["movies"],"background":"library"}],{"tone":"cheerful","pace":"natural","topics":["movies"],"background":"library"}]
+["parseTraits",[{"tone":"direct","topics":["x","games","movies","nature","nature"],"background":"plain"}],{"tone":"direct","pace":"natural","topics":["games","movies","nature"],"background":"plain"}]
+["parseTraits",[{"pace":"slow","topics":["movies","nature",[],"music","travel","animals",null,false,"food"],"background":"study"}],{"tone":"warm","pace":"slow","topics":["movies","nature","music","travel","animals"],"background":"study"}]
+["parseTraits",[{"tone":"cheerful","topics":["movies",1.5],"background":"kids"}],{"tone":"cheerful","pace":"natural","topics":["movies"],"background":"kids"}]
+["parseTraits",[{"tone":"WARM","pace":"x","topics":["school","games"],"background":""}],{"tone":"warm","pace":"natural","topics":["school","games"],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","topics":[],"background":null}],{"tone":"cheerful","pace":"natural","topics":[],"background":"classroom"}]
+["parseTraits",[{"tone":"cheerful","pace":"SLOW","topics":[["a"],"work","travel","x"]}],{"tone":"cheerful","pace":"natural","topics":["work","travel"],"background":"classroom"}]
+["parseTraits",[{"tone":"warm","pace":"natural","topics":["animals",{"a":1}],"background":"classroom"}],{"tone":"warm","pace":"natural","topics":["animals"],"background":"classroom"}]
+["parseTraits",[{"tone":{},"pace":"natural","topics":["travel","food","school",null,"sport","sport"]}],{"tone":"warm","pace":"natural","topics":["travel","food","school","sport"],"background":"classroom"}]
+["parseTraits",[{"tone":"direct","pace":"slow","topics":["music","technology","technology","travel","travel","daily-life","DAILY-LIFE","x","games"],"background":"kids"}],{"tone":"direct","pace":"slow","topics":["music","technology","travel","daily-life","games"],"background":"kids"}]
+["cleanText",["  a \t b\r\n\r\n\r\n\r\nc  ",40],"a b\n\nc"]
+["cleanText",["a \n \n \nb",40],"a \n \n \nb"]
+["cleanText",[5,4],""]
+["cleanText",[null,4],""]
+["cleanText",["ab😀",3],"ab\ud83d"]
+["cleanText",["a b",2],"a "]
+["cleanText",["\r\r\r\rx",9],"x"]
+["cleanText",["a\r\n\n\rb",9],"a\n\nb"]
+["cleanText",["é​!\"İİ, ﻿,\r“?)-　 'z9<z9ß(<  ‘‘\ra<–\r\n7  ) .'–'​aİ?ß",1200],"é​!\"İİ, ﻿,\n“?)-　 'z9<z9ß(<  ‘‘\na<–\n7 ) .'–'​aİ?ß"]
+["cleanText",["\t–﻿-7“)—<😀ß–)77)İz9)‘z977”\")   z9'—7z9a",40],"–﻿-7“)—<😀ß–)77)İz9)‘z977”\") z9'—7z9a"]
+["cleanText",["​​Đà　Đàa–z9 ’ ß。<;😀’\r 7\"Đà7ʼz9”–",40],"​​Đà　Đàa–z9 ’ ß。<;😀’\n 7\"Đà7ʼz9”–"]
+["cleanText",["-ß—😀‘İ) ‘\")  ",1],"-"]
+["cleanText",["“B)ßB﻿  >B7\t-, )é>,…",1200],"“B)ßB﻿ >B7 -, )é>,…"]
+["cleanText",["‘\r​“\t",20],"‘\n​“"]
+["cleanText",["ʼĐàİ“Đà>\r…",1200],"ʼĐàİ“Đà>\n…"]
+["cleanText",["”",5],"”"]
+["cleanText",["“ BĐàʼ ʼz9B\r …᠎‘İa \tB‘:<\r’)　᠎\nB?z9z9",1],"“"]
+["cleanText",["?\",😀\t<''\t　",1200],"?\",😀 <''"]
+["cleanText",["-) ",20],"-)"]
+["cleanText",["᠎‘᠎ßz9!‘",1],"᠎"]
+["cleanText",["\n…é'\r\n  ”ßz9-)。a",0],""]
+["cleanText",["– —B᠎a İ\nʼ<\ta—",1200],"– —B᠎a İ\nʼ< a—"]
+["cleanText",["\"ʼ　;　”!﻿ )​Đà é—??\n’İ\t\";:7　\"。\"(— \r\n\tB<。?Đà​:。7--\t —, ßé\r\n:)",1],"\""]
+["cleanText",["  )﻿\r\n!7\t᠎.–'\r\n—᠎ -é ​       ",5],")﻿\n!7"]
+["cleanText",["᠎!İ Đàİ,😀  …\r\n>B““😀",5],"᠎!İ Đ"]
+["cleanText",["z9\r\"\r\nʼ。-\t?…-İ“’　ß\tßé　\"😀! 7”　",1200],"z9\n\"\nʼ。- ?…-İ“’　ß ßé　\"😀! 7”"]
+["cleanText",["﻿\r?,  ß​  ( ……z9—​(–’\n!''(İ? ß7。)> ",40],"?, ß​ ( ……z9—​(–’\n!''(İ? ß7。)>"]
+["cleanText",["B​᠎!)é\né’!z9İ,\t。;“ …\n᠎  B<😀-ß\n\t!—﻿ !z9,​.”é–-. ʼ< ! ……<Đà​-",5],"B​᠎!)"]
+["cleanText",["。​\n–。\r\n  7ééB(é᠎.“?…\"😀İ—  😀!<-.é?é':\r\n。–“é;<’ \n!　",0],""]
+["cleanText",["Đà —B᠎…﻿–᠎B​ é\nʼ“–ʼĐàB:　 ‘.—>-;é  \r.",1200],"Đà —B᠎…﻿–᠎B​ é\nʼ“–ʼĐàB:　 ‘.—>-;é \n."]
+["cleanText",["\t….“\r?B“‘\na…)?​z9)”ʼ::'-ß”7",0],""]
+["cleanText",["–’,﻿ʼĐà“<z9:7\r\n\t”a’ —。\"　'-…>“;z9  é.",40],"–’,﻿ʼĐà“<z9:7\n ”a’ —。\"　'-…>“;z9 é."]
+["cleanText",["’ß",40],"’ß"]
+["cleanText",["  \"﻿(ʼ-…>'  ”。”) ᠎\t ! ) é(”7 İ :\n)7\n",0],""]
+["cleanText",["﻿İ.<\r\n”a\nß。。……'7’​᠎?–\r”",40],"İ.<\n”a\nß。。……'7’​᠎?–\n”"]
+["cleanText",["\"-): ᠎” !。:–“‘‘7\"\">—?a:a\t-😀z9B\n é!”'?\r\n᠎…Đàß😀<İ7​aé aİ…))",5],"\"-): "]
+["cleanText",["᠎Đàß< \r\nʼ-\r\n.",40],"᠎Đàß< \nʼ-\n."]
+["cleanText",[" ——\r\n;‘(\t>᠎-’<Đà😀:?ʼ",0],""]
+["cleanText",["﻿,–…7 —?!😀 !’ …　😀\r\n(7’,Đà!。’",20],",–…7 —?!😀 !’ …　😀\n("]
+["cleanText",[")>﻿　, …” )-​az9‘7—😀😀B…İ\t7?'\r   \r)\r\n—.',–Đà. )(z9　",20],")>﻿　, …” )-​az9‘7—😀"]
+["cleanText",[":—B\n,’ az9—…  <?ʼ7\"᠎　Đàa>  (‘;Bİaa’?'\"?",5],":—B\n,"]
+["cleanText",[" >.\n　“?　“ Đà \r\n\r’",1200],">.\n　“?　“ Đà \n\n’"]
+["cleanText",["﻿z9\"　“B😀!\"aB​ßß?​’\":…ʼ>;>  ’z9İz9﻿　\t\"᠎\r Đà—\r\tĐà\r\nʼ:。​\nĐà?;\tʼ\t:",0],""]
+["cleanText",["᠎\tß7“​\r\n\na\")Đàß“”\"᠎ ,\" :,B )İ)‘,.<'” -,-: \r\n!,  İ。\"\n 😀Đà—\r\n\r\n",40],"᠎ ß7“​\n\na\")Đàß“”\"᠎ ,\" :,B )İ)‘,.<'” -,-:"]
+["cleanText",[" .“:'\r﻿)\n!7᠎ß　(Đà?' ’‘Đàʼ\r; !\tB;😀… ,—( ‘",40],".“:'\n﻿)\n!7᠎ß　(Đà?' ’‘Đàʼ\n; ! B;😀… ,—("]
+["cleanText",["\" ”—–:?.ʼ?ßa).'é ᠎)  ?\nz9…Đà \nz9….!ß(",5],"\" ”—–"]
+["cleanText",["\"\n ",40],"\""]
+["cleanText",[" :‘<.…Đà<’",20],":‘<.…Đà<’"]
+["cleanText",["'é;'\rß– ‘,‘'–\t﻿\"İ'!İ:. ,!a;:—İ\r　\"—z9\n.—(;Đà7é:éz9​　—",0],""]
+["cleanText",["!—7﻿\n᠎ ?Đà﻿a.)é​;ĐàB　﻿ß ᠎　  ?,﻿  …; aB\n。(‘᠎é  ",1],"!"]
+["cleanText",["?> 7Đà  ",5],"?> 7Đ"]
+["cleanText",["᠎ß) ﻿…᠎.\r\n’‘’。\r? B　\tʼ。。(–)– -",20],"᠎ß) ﻿…᠎.\n’‘’。\n? B　 ʼ"]
+["cleanText",["\"B“\r\n7.>(﻿\n\" \n; ‘‘\tİʼ😀é\r\n!Đà。é”\r\n\t!-é–é﻿-)>\r\n–",40],"\"B“\n7.>(﻿\n\" \n; ‘‘ İʼ😀é\n!Đà。é”\n !-é–é﻿-)"]
+["cleanText",["’᠎”z9:",20],"’᠎”z9:"]
+["cleanText",[")>7\nʼ\"”​.) ;,᠎\n'ß'<　B -  “–<é—);7:”–) İİa‘”-B…😀.\r\n'İ(\"…(((?",1200],")>7\nʼ\"”​.) ;,᠎\n'ß'<　B - “–<é—);7:”–) İİa‘”-B…😀.\n'İ(\"…(((?"]
+["cleanText",["z9Đà‘İ;!　",40],"z9Đà‘İ;!"]
+["cleanText",["—…”–<\t ß \nİ\tİ\r\n’",40],"—…”–<  ß \nİ İ\n’"]
+["cleanText",[" ?”‘　Bz9  。 \na\r\n<Đàz9。​:?.ß’​ —”\r’!\t…Đà>",40],"?”‘　Bz9 。 \na\n<Đàz9。​:?.ß’​ —”\n’! …Đà>"]
+["cleanText",["᠎ \"​​é\r\nʼa ,a)a ʼz9ʼ。 –-.;ß‘: ß”😀<? . ‘é  z9-",1],"᠎"]
+["cleanText",["ĐàʼĐà>7\":é",5],"ĐàʼĐà"]
+["cleanText",["\r\n   ​'! ’  ?;::(a“\r\nĐà\tBİ>‘(!  \"a,Đà'　Đà-a’ 　!;'　 é-é,z9  😀\n",40],"​'! ’ ?;::(a“\nĐà Bİ>‘(! \"a,Đà'　Đà-a’ 　!;"]
+["cleanText",["’",0],""]
+["cleanText",["(”“  7… é? (ʼ",1200],"(”“ 7… é? (ʼ"]
+["cleanText",["()–‘>7‘>,>?‘7　–᠎😀–ß,😀﻿)7Đà é?‘\t\t(:​\r\n \r‘ İé <…﻿‘…;᠎”\t77?",20],"()–‘>7‘>,>?‘7　–᠎😀–ß"]
+["cleanText",["\nĐà.–'(;​。7<'<᠎”: B—é'\r\nB,😀",5],"Đà.–'"]
+["cleanText",["a\r\n\t>é>”…—–…z9​﻿\r:z9B?-\r\t\té  é– )İ–<”İz9' 　é” \r;…ß B”ß,,﻿)ß",5],"a\n >é"]
+["cleanText",["\t ” -​ʼ?",0],""]
+["cleanText",["\t.-‘z9”(a\"'​ 😀\t—　\n　İ  \n'>a😀\r\n(’<<”İ\n–'​\n;\n -,  z9!—–​7“İ",5],".-‘z9"]
+["cleanText",["‘é   ßB–>  ?é:!᠎😀\ra 　z9\r7’B᠎\" >\r\té? ‘　 ʼ.;　\n‘7    -!(\r\n᠎",0],""]
+["cleanText",["’\t。。.​ …ʼ>-é\r\n”)a;!7 . .\"᠎",5],"’ 。。."]
+["cleanText",[";　- .。\r\"”  \ra' <\t-… \r\n:>…ʼ‘ß;7:。,”'‘,“”İ<İ﻿””。(-–<>",20],";　- .。\n\"”  \na' < -… "]
+["cleanText",["“  .😀(;﻿–,>7<…😀\r\n’…‘B'Đà\nİʼ“<”\r\n。 a \ré>İ ",1],"“"]
+["cleanText",["a- 　‘ʼ'< 7  <Đà;…(\">\n᠎éĐà ‘>ß—éz9a﻿ >–”,'ʼ",40],"a- 　‘ʼ'< 7  <Đà;…(\">\n᠎éĐà ‘>ß—éz9a﻿ >–”"]
+["cleanText",[";﻿!'? ’”',İ—\n(\t\n– ",1],";"]
+["cleanText",["aʼ\raé—",1],"a"]
+["cleanText",["",20],""]
+["cleanText",[";﻿,  !>ʼĐàʼ>>\t‘ʼ<B…7 ,İ…'7:<!!<\r\n\r 　”é)z9'İ )…",20],";﻿, !>ʼĐàʼ>> ‘ʼ<B…7"]
+["cleanText",["!<<)\r>﻿B😀\t\nB😀ʼ\n😀..'.'>。'—;…”‘,　),'\"?aa😀“>’(” B: ﻿é​;, ",1],"!"]
+["cleanText",["”ʼa7a\r\n:ʼ?.(　B…\t",1],"”"]
+["cleanText",["– z97’ —!(😀\r\n7\r 。7((”　”)”",40],"– z97’ —!(😀\n7\n 。7((”　”)”"]
+["cleanText",["–\t—?",0],""]
+["cleanText",[" ,':—>\r;‘a?:İ' éİ。..😀 ​\r\n\t”>a 7‘。\t　<。–”z9<\rz9　z9",20],",':—>\n;‘a?:İ' éİ。.."]
+["cleanText",["​z9​İ…!。'Đà\t;?\r‘–z9 : é\r\n“-。\t😀  ᠎-;?—“　\n᠎.\r,‘ʼ< Đàß-B>:Bz9.a …\r\n",5],"​z9​İ"]
+["cleanText",[".Đà😀 ​\" …ĐàʼĐà\n ß ).<7\"ĐàĐà?  a7-　\n.7  ß。;ß  。᠎　\t)。…",1],"."]
+["cleanText",[" > -。:)…İ\n,'　'7é -,”:7’a::﻿<-–,.“ )…​。Đà.",1],">"]
+["cleanText",["\t…:ĐàB\"–—:ß​ >—B。　>“.”ßʼİ…。é–'。-(éBz9>( …​-' ",40],"…:ĐàB\"–—:ß​ >—B。　>“.”ßʼİ…。é–'。-(éBz9>"]
+["cleanText",["—’ß”\t;!–\r😀(;'?) ”a;’!\r\n a(﻿7",0],""]
+["cleanText",[",'! ‘?\t;…z9“İ-'’.\r\n)İ\"ß—İ  。<᠎\r\n  >。…”' '-\"᠎\r”é–)a  B ,,<.…İa>",0],""]
+["cleanText",[" ’\t>)  -)。  ​　– >\r\n",1],"’"]
+["cleanText",["İß,->z9…​᠎<—,>.ß'ʼ﻿–;…😀Đàİé",0],""]
+["cleanText",["Đàa…?\"​\n\r,\r ’ß -　  \r   >>'z9  ﻿>7!,",5],"Đàa…?"]
+["cleanText",["…\"é😀  ",0],""]
+["cleanText",["  éz9!‘᠎‘“;\r  a\r\nß .‘😀-:Bz9",20],"éz9!‘᠎‘“;\n  a\nß .‘😀"]
+["cleanText",["’᠎!)a\r\nʼ-’,’Đà<​>– ᠎‘><!a…:ʼz9\n –﻿ -  ",1200],"’᠎!)a\nʼ-’,’Đà<​>– ᠎‘><!a…:ʼz9\n –﻿ -"]
+["cleanText",["7(-—, > —\n ”;᠎\r\n \r,);\r\n\n　…(–’\r“\r\n :<  　᠎>…’(a B\t'B  ",5],"7(-—,"]
+["cleanText",["。<\"\n”-–‘”' '᠎。　!7\t\"‘;​\r\n😀7—᠎“<,　Đà:Đà\rʼ.ß ʼ",1200],"。<\"\n”-–‘”' '᠎。　!7 \"‘;​\n😀7—᠎“<,　Đà:Đà\nʼ.ß ʼ"]
+["cleanText",["”a \n\"\r　)?)’😀B-'\r“😀😀:><' ;”\r!<İ,—İ ‘  ",1200],"”a \n\"\n　)?)’😀B-'\n“😀😀:><' ;”\n!<İ,—İ ‘"]
+["cleanText",[": \té—",0],""]
+["cleanText",["　““,–᠎\";? ,\r\n’\r\n?﻿’",20],"““,–᠎\";? ,\n’\n?﻿’"]
+["cleanText",["-’?\r\"> ​  “.,\r\n。\t”->‘",5],"-’?\n\""]
+["cleanText",["z9)İ(?\r\n \"​; z97é　 \n;!\r\n,　ß “　",0],""]
+["cleanText",["",5],""]
+["cleanText",["᠎。)'.᠎\r 。>-z9…;\r!a;é“​\n)-…(B? \t \t“",1],"᠎"]
+["cleanText",["'Đàİ\"😀﻿İ’\r\n᠎z9\r᠎  ʼ.)  >? — ) \n“?\"(İʼ-,\n\r\n--",0],""]
+["cleanText",["?''Đà",20],"?''Đà"]
+["cleanText",["ß–‘;ʼ ’\r\n‘‘> ,​…—;)  ᠎。’’ ",20],"ß–‘;ʼ ’\n‘‘> ,​…—;)  "]
+["cleanText",[":。–\"\"’a　”>é ' B​\nʼ\r…–’​<…;)B )",1200],":。–\"\"’a　”>é ' B​\nʼ\n…–’​<…;)B )"]
+["cleanText",[",᠎᠎ é<ʼ-᠎…﻿’ ‘B’ß>​!  \" \n a<!' ”a––-é",0],""]
+["cleanText",["!Đàß  \n\t-‘– ß… 。 ​\n‘>İ,–",5],"!Đàß "]
+["cleanText",["Bz9ʼz9\r\n,😀😀>\r\n\r\n ;😀!…(;,　\t)'é—\n-\n\t\ra",1200],"Bz9ʼz9\n,😀😀>\n\n ;😀!…(;,　 )'é—\n-\n \na"]
+["cleanText",["– ‘!　”\n'᠎ ':(-ß:;😀᠎–B😀;。ʼ ‘)<,\"?::)　  ;)İ​—., .‘'é\"",40],"– ‘!　”\n'᠎ ':(-ß:;😀᠎–B😀;。ʼ ‘)<,\"?::)　 ;"]
+["cleanText",["”!ß“﻿😀é–\n‘z9), –　᠎\t",1200],"”!ß“﻿😀é–\n‘z9), –　᠎"]
+["cleanText",["–,\tßʼB–\n—  a　…\t﻿–a\n7İ ->B\r…(: é’Đà?7?(  ﻿’,)ʼ😀<﻿᠎\r7)。– z9’a",0],""]
+["cleanText",["　﻿”\n,​᠎İʼ﻿7“\r\né <.7!\",…aé(᠎\rß?İ　​😀B>—",20],"”\n,​᠎İʼ﻿7“\né <.7!\","]
+["cleanText",["”’”\n <,z9😀。“:\r\n᠎Đà ’,\n﻿é”…ʼ(。( \tʼ-\"。😀\" ))…<z9‘é:😀",40],"”’”\n <,z9😀。“:\n᠎Đà ’,\n﻿é”…ʼ(。( ʼ-\"。😀\" )"]
+["cleanText",["ß ʼĐà-。ß﻿<ßa ᠎ʼ-,éß:7​’—᠎﻿\"😀İ\t7\t﻿;“ ”",20],"ß ʼĐà-。ß﻿<ßa ᠎ʼ-,éß"]
+["cleanText",["–​<–",5],"–​<–"]
+["cleanText",["'  :—>ʼz9 … — ß\"z9  ?é﻿(.ß!()?…B7᠎",20],"' :—>ʼz9 … — ß\"z9 ?é"]
+["cleanText",["Đà!​,<。\r ﻿İ\t é\t!ʼ>a'?aé<—😀<",1200],"Đà!​,<。\n ﻿İ é !ʼ>a'?aé<—😀<"]
+["cleanText",["“é\t…\"é-—-?<ʼ\"﻿﻿İ—ĐàB–​   <)> > ;()?:。):😀!﻿)’。",5],"“é …\""]
+["cleanText",["!\r ᠎\t  ”’(　 BĐà7:.﻿ ’Đà:“",0],""]
+["cleanText",["' ’ a7Đà　.!é\n😀)z9\n!>,\n‘—“7.!)?–\rĐàB. (\t–; <‘B’'z9–….” -᠎᠎",1],"'"]
+["cleanText",["…é\rBß᠎:﻿'?。)᠎!–İ …”\t; ʼ😀“!İ–,‘ 😀-—​’< \r\n\r\n’é",40],"…é\nBß᠎:﻿'?。)᠎!–İ …” ; ʼ😀“!İ–,‘ 😀-—​’"]
+["cleanText",["😀;-,  ﻿>“”,。\r\n\n“\r,(! ʼ!… -﻿’;\r\nB\t.᠎:?z9​…\t᠎:-\nBé> \"\r\n",40],"😀;-,  ﻿>“”,。\n\n“\n,(! ʼ!… -﻿’;\nB .᠎:?z9​"]
+["cleanText",["Bʼ\n‘z9;.–)a-<　\nB:”,(﻿’7 “　,\"İ  ’‘　\t\"-\r\n\r'\"z9᠎7>(。,　😀?﻿﻿ 😀->",40],"Bʼ\n‘z9;.–)a-<　\nB:”,(﻿’7 “　,\"İ ’‘　 \"-\n\n'\""]
+["cleanText",["é“ʼİĐà('>'z9᠎é“ ​\n”.7>\nß\r\n​7.\n,é\n‘\r\n!”-:﻿,\n　",20],"é“ʼİĐà('>'z9᠎é“ ​\n”."]
+["cleanText",["’‘ —\"”…    ’ʼ…",1],"’"]
+["cleanText",["。….。“é\r\n’)😀 ",5],"。….。“"]
+["cleanText",["。z9İĐà…>。,< ​\t‘>,᠎('\r\n  7é᠎’)\n–\t。;—?‘ >,\r",1],"。"]
+["cleanText",["  , …\tİ  !é​> \r B’Đà-“\r\n?(–;’ʼ.(ß  B”\r   -",0],""]
+["cleanText",[">“ ..​　😀 B>​—\r\n\"​a\n“! ‘.。-' a",40],">“ ..​　😀 B>​—\n\"​a\n“! ‘.。-' a"]
+["cleanText",[":—,z9  \ta –　　‘<Bz9ßİ: <–İ.  \t(>> ​7;“”…  ",1200],":—,z9 a –　　‘<Bz9ßİ: <–İ. (>> ​7;“”…"]
+["cleanText",[" (>-:-?> ß“’İ\"-;​ß\r)\r…z9… —\r​)z9-z9;:。;’.;–​",20],"(>-:-?> ß“’İ\"-;​ß\n)"]
+["cleanText",["ĐàB<<“\r\n:。😀\t\t 😀﻿ ’:​7᠎﻿﻿;”é’”(’BßĐà“!",40],"ĐàB<<“\n:。😀 😀﻿ ’:​7᠎﻿﻿;”é’”(’BßĐà“!"]
+["cleanText",["“Đà   　\" !　",40],"“Đà 　\" !"]
+["cleanText",["—B<–<”'<.-<\rßʼ!,​ ",0],""]
+["cleanText",[".\t\",>é᠎😀.(　 (ß﻿-ß\r\r\n😀 \t​　 　​﻿:<<﻿)ʼ'",40],". \",>é᠎😀.(　 (ß﻿-ß\n\n😀 ​　 　​﻿:<<﻿)ʼ'"]
+["cleanText",[";,,ß.)　﻿'　ʼİ\"'éa:﻿  ﻿ß  …<　“ʼ.  Đà– ?a“᠎…ß ",1200],";,,ß.)　﻿'　ʼİ\"'éa:﻿ ﻿ß …<　“ʼ.  Đà– ?a“᠎…ß"]
+["cleanText",["‘  ﻿\"<　 >  \t >Đà﻿;\rİ‘᠎—ß\n。",40],"‘ ﻿\"<　 >  >Đà﻿;\nİ‘᠎—ß\n。"]
+["cleanText",["ß…—😀”… ﻿-  \r\n .a\n ​İ‘”᠎a ​ʼ,—<;.”<　’᠎?\r\n\t–’  -",5],"ß…—😀"]
+["cleanText",["”a–\r—,?< 😀“‘?(?  İ-’'\rBaİ\" >>z9é​ 7é😀\"😀　—‘  B é ",40],"”a–\n—,?< 😀“‘?(? İ-’'\nBaİ\" >>z9é​ 7é😀"]
+["cleanText",["( ​'\"﻿\r\n​,”﻿B ' ’ʼß>İ",40],"( ​'\"﻿\n​,”﻿B ' ’ʼß>İ"]
+["cleanText",["\r\n”—,z9\r​! z9\r\n“<",0],""]
+["cleanText",["a '﻿  < .。ß–“ʼ‘—\r’.;。>7　;。\r     ᠎İ.)>ß\r　B. \"﻿​<é “–?",0],""]
+["cleanText",["< ﻿Bz9Đà ‘ʼ! .\"’.,Đà᠎。\r\n😀‘　-\r!ß\r",40],"< ﻿Bz9Đà ‘ʼ! .\"’.,Đà᠎。\n😀‘　-\n!ß"]
+["cleanText",["é \t  ​”᠎",1],"é"]
+["cleanText",[">\r\n  ,)\r–‘ 。﻿7B。᠎–İ　　é,İ;z9—\t\t﻿é ",1200],">\n ,)\n–‘ 。﻿7B。᠎–İ　　é,İ;z9— ﻿é"]
+["cleanText",["B\t —–　\r\n᠎<\tĐà …(\t(‘  z9–'\n—\tz9İ\r\n᠎,>﻿",40],"B —–　\n᠎< Đà …( (‘ z9–'\n— z9İ\n᠎,>"]
+["cleanText",["😀   ,  >\ré)’z9z9: .…ß’–İ- ’)?- ’ß‘!﻿\r\n)\t﻿​’!,… ‘  \rB　.‘ʼ–  ;😀​",1],"\ud83d"]
+["cleanText",["\r\n\tİ<ß'!”-- – )​?)‘: 😀:İ—’。?<(　　ßaĐàé  ",1],"İ"]
+["cleanText",["’​ß ​B\rʼ \r  İ7\r\nß ﻿  a7。\t?z9?\r\n\r\n",40],"’​ß ​B\nʼ \n İ7\nß ﻿ a7。 ?z9?"]
+["cleanText",["?7B​ʼz9…-’",40],"?7B​ʼz9…-’"]
+["cleanText",["İ>é“   ﻿ß:( \r\n -!z9,-　z9Đà。\"\t   !z9\nʼʼ'Đà’;　?。　B-ß”  '.>“>’?–​\n ,",20],"İ>é“   ﻿ß:( \n -!z9,-"]
+["cleanText",["7B  ,ßʼ\r,—“;。aß\r\n﻿\"",0],""]
+["cleanText",["–İz9?\r?(B.7İİ–'(7-’​7–)",40],"–İz9?\n?(B.7İİ–'(7-’​7–)"]
+["cleanText",["'–’-,\t?’–ʼ a.(!İ!\r\n-- \"ʼé\"\"\"‘–z9>Bİ‘a''-<z9-é<\tʼ…İ’ –é",1],"'"]
+["cleanText",[".'>İ ””\r\naa7　",1200],".'>İ ””\naa7"]
+["cleanText",["\n—\r\n﻿“ ,,,Bé😀>\n!​-   -\r\n",0],""]
+["cleanText",["'–?:“\"B﻿: '﻿﻿.'",40],"'–?:“\"B﻿: '﻿﻿.'"]
+["cleanText",["ß;​　 Đà(’z9!;”-,;<é-ʼ\n​ >(–​᠎\t<İ﻿“..—  \r–😀　ß“>7<)",1200],"ß;​　 Đà(’z9!;”-,;<é-ʼ\n​ >(–​᠎ <İ﻿“..— \n–😀　ß“>7<)"]
+["cleanText",["!Đà\n(　-z9\n。İ​>(\tBB(—7 \r…“Đà>​ ,\r 　;é᠎,)。(。<İ ᠎\"  \">  ᠎ʼ。;z9“﻿—",40],"!Đà\n(　-z9\n。İ​>( BB(—7 \n…“Đà>​ ,\n 　;é᠎,"]
+["cleanText",["\r\n\n ,BİİaB,,😀…<; \r\n—᠎-<\"z9.B。\rʼʼ﻿–Bé:ßĐà﻿—>)a“ >:Đà﻿",20],",BİİaB,,😀…<; \n—᠎-<\""]
+["cleanText",[".  >……B:–'éß\t\r\n-😀  7 -\r\nB!;<?,\n'。'ʼĐà   —a\r\r\n…᠎İ–。\r\t\t…..a﻿…",1],"."]
+["cleanText",["ß)> ‘<a​\rz9   )7   z9‘' 7　",20],"ß)> ‘<a​\nz9 )7 z9‘'"]
+["cleanText",["​。\r? >-!,:\r\n\t",20],"​。\n? >-!,:"]
+["cleanText",[">​Đà\r\na😀　aa‘﻿ß;, ​\t᠎’  (,\r\n)İ\r\n\r\r\n\tʼĐà\r\n:  ß\": ",20],">​Đà\na😀　aa‘﻿ß;, ​ ᠎"]
+["cleanText",["‘!a:Đà. 7-!?<'\n:.)᠎’…İ",5],"‘!a:Đ"]
+["cleanText",["– ;﻿7😀  !\t;((😀z9B  :“\r:—😀z9᠎7 😀“ß  ?ééİ\r\nz9\t)z9᠎7😀é　—İ(’",40],"– ;﻿7😀 ! ;((😀z9B :“\n:—😀z9᠎7 😀“ß ?éé"]
+["labels",[],[{"warm":{"en":"Warm & patient","vi":"Ấm áp & kiên nhẫn"},"cheerful":{"en":"Cheerful & fun","vi":"Vui vẻ & hài hước"},"calm":{"en":"Calm & clear","vi":"Điềm tĩnh & rõ ràng"},"direct":{"en":"Direct & focused","vi":"Thẳng thắn & tập trung"}},{"slow":{"en":"Slow & simple","vi":"Chậm & đơn giản"},"natural":{"en":"Natural speed","vi":"Tốc độ tự nhiên"}},{"daily-life":{"en":"Daily life","vi":"Cuộc sống hằng ngày"},"school":{"en":"School","vi":"Trường học"},"work":{"en":"Work","vi":"Công việc"},"travel":{"en":"Travel","vi":"Du lịch"},"food":{"en":"Food","vi":"Ẩm thực"},"music":{"en":"Music","vi":"Âm nhạc"},"movies":{"en":"Movies","vi":"Phim ảnh"},"sport":{"en":"Sport","vi":"Thể thao"},"games":{"en":"Games","vi":"Trò chơi"},"animals":{"en":"Animals","vi":"Động vật"},"nature":{"en":"Nature","vi":"Thiên nhiên"},"technology":{"en":"Technology","vi":"Công nghệ"}},{"tone":"warm","pace":"natural","topics":["daily-life","food","travel"],"background":"classroom"},5,40,80,1200]]

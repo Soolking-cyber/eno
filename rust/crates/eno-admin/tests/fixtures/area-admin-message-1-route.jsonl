@@ -1,0 +1,367 @@
+{"seed":["DELETE FROM \"Notification\"","DELETE FROM \"Report\"","DELETE FROM \"Profile\"","INSERT INTO \"Profile\" (id, locale, \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-00000000abcd', 'vi', 't0', '2026-01-01'), ('00000001-0000-4000-8000-00000000abcd', 'en', 't1', '2026-01-01'), ('00000002-0000-4000-8000-00000000abcd', NULL, 't2', '2026-01-01'), ('00000003-0000-4000-8000-00000000abcd', 'VI', 't3', '2026-01-01'), ('00000004-0000-4000-8000-00000000abcd', 'vi-VN', 't4', '2026-01-01'), ('00000005-0000-4000-8000-00000000abcd', 'ko', 't5', '2026-01-01'), ('00000006-0000-4000-8000-00000000abcd', '', 't6', '2026-01-01')","DO $$ BEGIN SET LOCAL session_replication_role = replica; INSERT INTO \"Report\" (id, \"reporterProfileId\", \"listingId\", \"conversationId\", status, reason, \"createdAt\") VALUES ('r1', '00000000-0000-4000-8000-00000000abcd', 'l1', NULL, 'open', 'other', '2026-01-01'), ('r2', '00000000-0000-4000-8000-00000000abcd', NULL, 'c1', 'open', 'other', '2026-01-02'), ('r3', '00000000-0000-4000-8000-00000000abcd', 'l2', 'c2', 'dismissed', 'other', '2026-01-03'), ('r4', '00000000-0000-4000-8000-00000000abcd', 'l2', NULL, 'confirmed', 'other', '2026-01-04'), ('r5', '00000001-0000-4000-8000-00000000abcd', 'l3', 'c3', 'open', 'other', '2026-01-05'), ('r6', '00000001-0000-4000-8000-00000000abcd', 'l1', 'c1', 'open', 'other', '2026-01-06'), ('r7', '00000000-0000-4000-8000-00000000abcd', 'l4', 'c4', 'open', 'other', '2026-01-07'), ('r8', '00000000-0000-4000-8000-00000000abcd', 'l4', 'c8', 'open', 'other', '2026-01-06'), ('r9', NULL, 'l5', 'c5', 'open', 'other', '2026-01-08'), ('r10', '00000000-0000-4000-8000-00000000abcd', '5', 'true', 'open', 'other', '2026-01-09'), ('r11', '00000000-0000-4000-8000-00000000abcd', '', '', 'open', 'other', '2026-01-10'), ('r/ä?#%', '00000000-0000-4000-8000-00000000abcd', 'l6', NULL, 'open', 'other', '2026-01-11'), ('r12', '00000000-0000-4000-8000-00000000abcd', 'l7', NULL, 'Open', 'other', '2026-01-12'), ('[object Object]', '00000000-0000-4000-8000-00000000abcd', '[object Object]', NULL, 'open', 'other', '2026-01-13'), ('r13', '00000000-0000-4000-8000-00000000abcd', 'l1,l2', NULL, 'open', 'other', '2026-01-14'), ('r14', '00000000-0000-4000-8000-00000000abcd', 'x�', NULL, 'open', 'other', '2026-01-15'); END $$"],"texts":["Warning from the eno team: never pay a deposit or send money to anyone before you have checked who they are and what you are paying for. eno does not hold or guarantee payments between users.","Cảnh báo từ đội ngũ eno: tuyệt đối không đặt cọc hay chuyển tiền cho bất kỳ ai trước khi bạn kiểm tra rõ họ là ai và bạn đang trả tiền cho điều gì. eno không giữ hộ và không bảo đảm các khoản thanh toán giữa người dùng.","Thanks for your report. Could you share more detail (a screenshot or the message) so we can review it faster and more accurately?","Cảm ơn bạn đã báo cáo. Bạn có thể gửi thêm chi tiết (ảnh chụp màn hình, nội dung tin nhắn) để chúng tôi xử lý nhanh và chính xác hơn không?","Your listing was removed for breaking eno.vn policy. Please edit it to follow the rules and post again.","Tin đăng của bạn đã bị gỡ vì vi phạm chính sách eno.vn. Vui lòng chỉnh sửa cho đúng quy định rồi đăng lại.","This is a warning from eno.vn about activity on your account. A further violation may restrict your account from posting.","Đây là cảnh báo từ eno.vn về hoạt động trên tài khoản của bạn. Vi phạm tiếp theo có thể khiến tài khoản bị hạn chế đăng tin.","Thanks for your report. We have reviewed and handled it. eno.vn is safer thanks to you!","Cảm ơn bạn đã báo cáo. Chúng tôi đã xem xét và xử lý. eno.vn an toàn hơn nhờ có bạn!"],"fixed":{"type":"system","title":"Message from eno.vn","actorName":"eno.vn moderation","read":false}}
+{"body":"{","admin":false,"status":403,"error":"Forbidden"}
+{"body":"","admin":false,"status":403,"error":"Forbidden"}
+{"body":"null","admin":false,"status":403,"error":"Forbidden"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","admin":false,"status":403,"error":"Forbidden"}
+{"body":"null","differs":"Missing recipient or message","status":500,"error":"internal_error"}
+{"body":"","status":400,"error":"Invalid body"}
+{"body":" ","status":400,"error":"Invalid body"}
+{"body":"{","status":400,"error":"Invalid body"}
+{"body":"x","status":400,"error":"Invalid body"}
+{"body":"{}","status":400,"error":"Missing recipient or message"}
+{"body":"[]","status":400,"error":"Missing recipient or message"}
+{"body":"5","status":400,"error":"Missing recipient or message"}
+{"body":"0","status":400,"error":"Missing recipient or message"}
+{"body":"true","status":400,"error":"Missing recipient or message"}
+{"body":"false","status":400,"error":"Missing recipient or message"}
+{"body":"\"x\"","status":400,"error":"Missing recipient or message"}
+{"body":"\"","status":400,"error":"Invalid body"}
+{"body":"[1]","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}x","status":400,"error":"Invalid body"}
+{"body":"ï»¿{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"ï»¿ï»¿{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":400,"error":"Invalid body"}
+{"body":"Â {\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":400,"error":"Invalid body"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}\n\t ","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"NaN","status":400,"error":"Invalid body"}
+{"body":"{'a':1}","status":400,"error":"Invalid body"}
+{"body":"{\"recipientId\":\"x\",\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"zz\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",1,null,null,null]}
+{"body":"{\"__proto__\":{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\"},\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need\\u005fdetail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"x\":\"ÿ\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detailÿ\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"xÿ\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"x�",null,"/reports/r14"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"x\\ud800\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"x�",null,"/reports/r14"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"n\":1e999}","differs":"Invalid body","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"n\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}","differs":"Invalid body","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":null,\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":null}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":null,\"macroKey\":null}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"\",\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"\",\"macroKey\":\"\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\" \",\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\" \"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\" \",\"macroKey\":\" \"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":0,\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":0}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":0,\"macroKey\":0}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":false,\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":false}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":false,\"macroKey\":false}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":true,\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":true}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":true,\"macroKey\":true}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":5,\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":5}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":5,\"macroKey\":5}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":-1.5,\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":-1.5}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":-1.5,\"macroKey\":-1.5}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":1e+21,\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":1e+21}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":1e+21,\"macroKey\":1e+21}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":1e-7,\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":1e-7}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":1e-7,\"macroKey\":1e-7}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":[],\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":[]}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":[],\"macroKey\":[]}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":{},\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":{}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":{},\"macroKey\":{}}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":[[]],\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":[[]]}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":[[]],\"macroKey\":[[]]}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":[null],\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":[null]}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":[null],\"macroKey\":[null]}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"x\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"x\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"x\",\"macroKey\":\"x\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"ï»¿\",\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"ï»¿\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"ï»¿\",\"macroKey\":\"ï»¿\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"Â\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"Â\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"Â\",\"macroKey\":\"Â\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"ã \",\"macroKey\":\"need_detail\"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"ã \"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"ã \",\"macroKey\":\"ã \"}","status":400,"error":"Missing recipient or message"}
+{"body":"{\"recipientId\":\"l1\\n\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"l1\\n\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"l1\\n\",\"macroKey\":\"l1\\n\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\" 00000000-0000-4000-8000-00000000abcd\\n\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\" 00000000-0000-4000-8000-00000000abcd\\n\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\" 00000000-0000-4000-8000-00000000abcd\\n\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\" 00000000-0000-4000-8000-00000000abcd\\n\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"ï»¿00000000-0000-4000-8000-00000000abcdÂ \",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"ï»¿00000000-0000-4000-8000-00000000abcdÂ \",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"ï»¿00000000-0000-4000-8000-00000000abcdÂ \",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"ï»¿00000000-0000-4000-8000-00000000abcdÂ \",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"Â00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"Â00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"Â00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"Â00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":[[\"00000000-0000-4000-8000-00000000abcd\"]],\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":[[\"00000000-0000-4000-8000-00000000abcd\"]],\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":[[\"00000000-0000-4000-8000-00000000abcd\"]],\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":[[\"00000000-0000-4000-8000-00000000abcd\"]],\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\",\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\",\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\",\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":[\"00000000-0000-4000-8000-00000000abcd\",\"00000000-0000-4000-8000-00000000abcd\"],\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ABCD\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ABCD\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ABCD\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ABCD\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd}\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd}\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd}\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd}\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"0000000000004000800000000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"0000000000004000800000000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"0000000000004000800000000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"0000000000004000800000000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"urn:uuid:00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"urn:uuid:00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"urn:uuid:00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"urn:uuid:00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcdx\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcdx\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcdx\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcdx\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"0000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"0000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"0000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"0000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"{00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-00004000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-00004000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-00004000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"00000000-00004000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"0000-0000-0000-4000-8000-0000-0000-abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"0000-0000-0000-4000-8000-0000-0000-abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"0000-0000-0000-4000-8000-0000-0000-abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"0000-0000-0000-4000-8000-0000-0000-abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"00000-000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000-000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000-000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000-000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"guest-1\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"guest-1\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"guest-1\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"guest-1\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"x' OR 1=1\",\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"x' OR 1=1\",\"macroKey\":\"nope\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"x' OR 1=1\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"x' OR 1=1\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ffff\",\"macroKey\":\"need_detail\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ffff\",\"macroKey\":\"nope\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ffff\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000ffff\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000009-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000009-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000009-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000009-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":404,"error":"recipient_unreachable"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",1,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"removed_policy\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",5,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"account_warning\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",7,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"resolved_thanks\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",9,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"Need_Detail\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\" need_detail \"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":[\"need_detail\"]}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"constructor\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"__proto__\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"toString\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"label\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toJSON\":1}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000001-0000-4000-8000-00000000abcd",0,null,null,null]}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000001-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"removed_policy\"}","status":200,"row":["00000001-0000-4000-8000-00000000abcd",4,null,null,null]}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"account_warning\"}","status":200,"row":["00000001-0000-4000-8000-00000000abcd",6,null,null,null]}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"resolved_thanks\"}","status":200,"row":["00000001-0000-4000-8000-00000000abcd",8,null,null,null]}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"Need_Detail\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\" need_detail \"}","status":200,"row":["00000001-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":[\"need_detail\"]}","status":200,"row":["00000001-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"constructor\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"__proto__\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"toString\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":\"label\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000001-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toJSON\":1}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000002-0000-4000-8000-00000000abcd",0,null,null,null]}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000002-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"removed_policy\"}","status":200,"row":["00000002-0000-4000-8000-00000000abcd",4,null,null,null]}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"account_warning\"}","status":200,"row":["00000002-0000-4000-8000-00000000abcd",6,null,null,null]}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"resolved_thanks\"}","status":200,"row":["00000002-0000-4000-8000-00000000abcd",8,null,null,null]}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"Need_Detail\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\" need_detail \"}","status":200,"row":["00000002-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":[\"need_detail\"]}","status":200,"row":["00000002-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"constructor\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"__proto__\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"toString\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":\"label\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000002-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toJSON\":1}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000003-0000-4000-8000-00000000abcd",0,null,null,null]}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000003-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"removed_policy\"}","status":200,"row":["00000003-0000-4000-8000-00000000abcd",4,null,null,null]}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"account_warning\"}","status":200,"row":["00000003-0000-4000-8000-00000000abcd",6,null,null,null]}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"resolved_thanks\"}","status":200,"row":["00000003-0000-4000-8000-00000000abcd",8,null,null,null]}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"Need_Detail\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\" need_detail \"}","status":200,"row":["00000003-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":[\"need_detail\"]}","status":200,"row":["00000003-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"constructor\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"__proto__\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"toString\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":\"label\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000003-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toJSON\":1}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000004-0000-4000-8000-00000000abcd",0,null,null,null]}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000004-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"removed_policy\"}","status":200,"row":["00000004-0000-4000-8000-00000000abcd",4,null,null,null]}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"account_warning\"}","status":200,"row":["00000004-0000-4000-8000-00000000abcd",6,null,null,null]}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"resolved_thanks\"}","status":200,"row":["00000004-0000-4000-8000-00000000abcd",8,null,null,null]}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"Need_Detail\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\" need_detail \"}","status":200,"row":["00000004-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":[\"need_detail\"]}","status":200,"row":["00000004-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"constructor\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"__proto__\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"toString\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":\"label\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000004-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toJSON\":1}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000005-0000-4000-8000-00000000abcd",0,null,null,null]}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000005-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"removed_policy\"}","status":200,"row":["00000005-0000-4000-8000-00000000abcd",4,null,null,null]}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"account_warning\"}","status":200,"row":["00000005-0000-4000-8000-00000000abcd",6,null,null,null]}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"resolved_thanks\"}","status":200,"row":["00000005-0000-4000-8000-00000000abcd",8,null,null,null]}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"Need_Detail\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\" need_detail \"}","status":200,"row":["00000005-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":[\"need_detail\"]}","status":200,"row":["00000005-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"constructor\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"__proto__\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"toString\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":\"label\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000005-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toJSON\":1}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"off_platform\"}","status":200,"row":["00000006-0000-4000-8000-00000000abcd",0,null,null,null]}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000006-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"removed_policy\"}","status":200,"row":["00000006-0000-4000-8000-00000000abcd",4,null,null,null]}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"account_warning\"}","status":200,"row":["00000006-0000-4000-8000-00000000abcd",6,null,null,null]}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"resolved_thanks\"}","status":200,"row":["00000006-0000-4000-8000-00000000abcd",8,null,null,null]}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"Need_Detail\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\" need_detail \"}","status":200,"row":["00000006-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":[\"need_detail\"]}","status":200,"row":["00000006-0000-4000-8000-00000000abcd",2,null,null,null]}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"constructor\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"__proto__\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"toString\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":\"label\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000006-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toJSON\":1}}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\\u0000\",\"macroKey\":\"need_detail\"}","differs":"recipient_unreachable","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"x\\u0000\",\"macroKey\":\"nope\"}","differs":"recipient_unreachable","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l1\\u0000\"}","differs":"Invalid body","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"l1\\u0000\"}","differs":"Invalid body","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"l1\\u0000\"}","differs":"Invalid body","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\",\"listingId\":\"l1\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\",\"conversationId\":\"l1\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"nope\",\"reportId\":\"l1\\u0000\"}","status":400,"error":"unknown_macro"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r1\",\"conversationId\":\"\\u0000\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r1"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r1\",\"listingId\":\"\\u0000\"}","differs":"Invalid body","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r9\",\"conversationId\":\"\\u0000\"}","differs":"Invalid body","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":{\"toString\":1},\"macroKey\":\"need_detail\"}","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":{\"toString\":1}}","differs":"unknown_macro","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":{\"toString\":1}}","differs":"object","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","before":"ALTER TABLE \"Profile\" RENAME TO \"Profile_x\"","after":"ALTER TABLE \"Profile_x\" RENAME TO \"Profile\"","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","before":"ALTER TABLE \"Report\" RENAME TO \"Report_x\"","after":"ALTER TABLE \"Report_x\" RENAME TO \"Report\"","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","before":"ALTER TABLE \"Notification\" RENAME TO \"Notification_x\"","after":"ALTER TABLE \"Notification_x\" RENAME TO \"Notification\"","status":500,"error":"internal_error"}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","before":"ALTER TABLE \"Report\" RENAME TO \"Report_x\"","after":"ALTER TABLE \"Report_x\" RENAME TO \"Report\"","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":null}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"   \"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":0}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":false}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l1",null,"/reports/r1"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l1",null,"/reports/r1"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l2\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l2",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l3",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l4\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l4",null,"/reports/r7"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l5\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l5",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l6\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l6",null,"/reports/r/ä?#%"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l7\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l7",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\" l1\\n\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l1",null,"/reports/r1"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"L1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"L1",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":5}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"5",null,"/reports/r10"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":true}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"true",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":{}}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"[object Object]",null,"/reports/[object Object]"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":[\"l1\",\"l2\"]}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l1,l2",null,"/reports/r13"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"nope\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"nope",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"l%\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l%",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"ï»¿l1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"l1",null,"/reports/r1"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"listingId\":\"'\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,"'",null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":null}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"   \"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":0}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":false}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c2\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"c2",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"c3",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c4\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r7"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c5\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"c5",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c6\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"c6",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c7\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"c7",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\" c1\\n\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"C1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"C1",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":5}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"5",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":true}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r10"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":{}}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"[object Object]",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":[\"l1\",\"l2\"]}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"l1,l2",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"nope\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"nope",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"c%\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"c%",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"ï»¿c1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"conversationId\":\"'\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,"'",null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":null}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"   \"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r1"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r3\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r3"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\" r4 \"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r4"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r5\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r9\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"nope\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r/Ã¤?#%\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r/ä?#%"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r12\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r12"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":{}}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/[object Object]"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":[\"r2\"]}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,"/reports/r2"]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"R1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}
+{"body":"{\"recipientId\":\"00000000-0000-4000-8000-00000000abcd\",\"macroKey\":\"need_detail\",\"reportId\":\"r1' OR '1'='1\"}","status":200,"row":["00000000-0000-4000-8000-00000000abcd",3,null,null,null]}

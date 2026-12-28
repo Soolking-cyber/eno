@@ -24,7 +24,7 @@ const OWN_HOST: &str = "eno.vn";
 const LONG: &str = "It contains a long number (an account or phone number?). Write amounts grouped, such as 3.500.000 đ.";
 const ACCOUNT: &str = "It looks like a bank account number. Payment is arranged between the people themselves, never by an agent.";
 
-/// One of our own desks: an agent may always write to it.
+/// One of our own desks. An agent negotiates with people, never with eno.
 #[must_use]
 pub fn is_eno_desk(seller_id: &str) -> bool {
     RENTAL_DESK_SELLER_IDS.contains(&seller_id)
@@ -45,7 +45,8 @@ struct Rules {
 static RULES: LazyLock<Option<Rules>> = LazyLock::new(|| {
     let rule = |source: &str| Regex::with_flags(source, "i").ok();
     Some(Rules {
-        email: rule(r"[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}")?,
+        // TypeScript has a `+` before the `@`. One character finds the same texts, without trying a long word from each of its letters.
+        email: rule(r"[^\s@<>()]@[^\s@<>()]+\.[a-z]{2,}")?,
         link: rule(
             r"\b(?:https?:\/\/|www\.)[^\s]+|\b[a-z0-9][a-z0-9-]{0,62}\.(?:com|net|org|vn|io|me|co|info|xyz|top|shop|link|ly|app|site|online|store|biz|gg|to|cc)\b(?:\/[^\s]*)?",
         )?,
@@ -149,8 +150,8 @@ mod tests {
     }
 
     fn cases() -> Vec<Case> {
-        let kept = include_str!("../tests/fixtures/shared-lib-3-agent-text.jsonl");
-        let full = std::env::var("SHARED_LIB_3_FULL").ok();
+        let kept = include_str!("../tests/fixtures/shared-lib-4-agent-text.jsonl");
+        let full = std::env::var("SHARED_LIB_4_FULL").ok();
         let full =
             full.map(|dir| std::fs::read_to_string(format!("{dir}/agent-text.jsonl")).unwrap());
         let text = full.as_deref().unwrap_or(kept);
@@ -161,33 +162,34 @@ mod tests {
             .collect()
     }
 
-    #[test]
-    fn as_typescript_with_its_telephone_numbers() {
+    fn compare(check: impl Fn(&Case) -> Option<&'static str>) {
         let mut kinds = std::collections::HashSet::new();
+        let mut wrong = Vec::new();
         for case in cases() {
-            assert_eq!(
-                problem(&case.text, |_| case.phone),
-                case.out.as_deref(),
-                "{:?}",
-                case.text
-            );
+            let got = check(&case);
+            if got != case.out.as_deref() {
+                wrong.push(format!("{:?}: {got:?}, not {:?}", case.text, case.out));
+            }
             kinds.insert(case.out);
         }
+        assert!(wrong.is_empty(), "{}\n{}", wrong.len(), wrong.join("\n"));
         assert_eq!(kinds.len(), 7);
-        assert!(
-            is_eno_desk("eno-jobs-desk") && is_eno_desk("eno-support-desk") && !is_eno_desk("x")
-        );
+    }
+
+    #[test]
+    fn as_typescript_with_its_telephone_numbers() {
+        compare(|case| problem(&case.text, |_| case.phone));
     }
 
     #[test]
     fn as_typescript() {
-        for case in cases() {
-            assert_eq!(
-                agent_text_problem(&case.text),
-                case.out.as_deref(),
-                "{:?}",
-                case.text
-            );
-        }
+        compare(|case| agent_text_problem(&case.text));
+    }
+
+    #[test]
+    fn desks() {
+        assert!(is_eno_desk("eno-rental-desk") && is_eno_desk("eno-rental-desk-forum"));
+        assert!(is_eno_desk("eno-jobs-desk") && is_eno_desk("eno-support-desk"));
+        assert!(!is_eno_desk("x"));
     }
 }

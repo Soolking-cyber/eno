@@ -1,0 +1,1136 @@
+{"f":"initials","a":"Nguyễn Văn An","out":"NA"}
+{"f":"initials","a":"Đặng Thị Ngọc Hân","out":"ĐH"}
+{"f":"initials","a":"Christopher Alexander Montgomery III","out":"CM"}
+{"f":"initials","a":"王秀英","out":"王"}
+{"f":"initials","a":"  Sam   Lee ","out":"SL"}
+{"f":"initials","a":"🦊 Fox","out":"F"}
+{"f":"initials","a":"👩🏽‍💻 Priya","out":"P"}
+{"f":"initials","a":"ศุภชัย ใจดี","out":"ศุจ"}
+{"f":"initials","a":"Lan V.","out":"LV"}
+{"f":"initials","a":"Studio III","out":"SI"}
+{"f":"initials","a":"John Smith Jr","out":"JS"}
+{"f":"initials","a":"ßeta Müller","out":"SM"}
+{"f":"initials","a":"क्षमा शर्मा","out":"कश"}
+{"f":"initials","a":"សុខា ស្រីពៅ","out":"សុស"}
+{"f":"initials","a":"","out":"?"}
+{"f":"initials","a":"   ","out":"?"}
+{"f":"initials","a":null,"out":"?"}
+{"f":"initials","a":"🦊","out":"?"}
+{"f":"initials","a":"An Binh ſr","out":"AS"}
+{"f":"initials","a":"An Binh ıv","out":"AI"}
+{"f":"initials","a":"ŉa ǆb","out":"ʼǄ"}
+{"f":"initials","a":"İstanbul ı","out":"İI"}
+{"f":"initials","a":"Â b","out":"ÂB"}
+{"f":"initials","a":"ab","out":"A"}
+{"f":"initials","a":"a﻿b","out":"AB"}
+{"f":"initials","a":"a​b","out":"A"}
+{"f":"initials","a":"١٢ ٣","out":"١٣"}
+{"f":"initials","a":"½ x","out":"½X"}
+{"f":"initials","a":"x JR. ","out":"XJ"}
+{"f":"initials","a":"a b JR.","out":"AB"}
+{"f":"initials","a":"a b jr..","out":"AJ"}
+{"f":"initials","a":"ﬁ ﬂ","out":"FF"}
+{"f":"initials","a":"𝐀bc 𝐙","out":"𝐀𝐙"}
+{"f":"initials","a":"1a 2b","out":"12"}
+{"f":"initials","a":"́a","out":"A"}
+{"f":"initials","a":"-x (y)","out":"XY"}
+{"f":"mask","a":"minh@x.vn","out":"mi***"}
+{"f":"mask","a":"a@x","out":"a***"}
+{"f":"mask","a":"@x","out":null}
+{"f":"mask","a":null,"out":null}
+{"f":"mask","a":"","out":null}
+{"f":"mask","a":"noat","out":"no***"}
+{"f":"mask","a":"😀a@x","out":"😀***"}
+{"f":"mask","a":"a😀@x","out":"a�***"}
+{"f":"mask","a":"đ@x","out":"đ***"}
+{"f":"mask","a":"ab@c@d","out":"ab***"}
+{"f":"mask","a":" a@b","out":" a***"}
+{"f":"mask","a":"áb@x","out":"á***"}
+{"f":"initials","a":"ა\t- ","out":"Ა"}
+{"f":"initials","a":"ກ ٣\tևanใจ\t","out":"ກԵ"}
+{"f":"initials","a":"ա ́an ﬃĐ’　","out":"ԱF"}
+{"f":"initials","a":"်v ’ ‍","out":"V"}
+{"f":"initials","a":"v　Sr\t","out":"VS"}
+{"f":"initials","a":"ใจ　և᠎ΐ﻿Ა្᠎","out":"จᲐ"}
+{"f":"initials","a":"III᠎្\t- . ","out":"I"}
+{"f":"initials","a":"v ศุ\t","out":"Vศุ"}
+{"f":"initials","a":"iv. ","out":"I"}
+{"f":"initials","a":"ǅ﻿ŉ﻿ß 🦊 ﬃ ် ","out":"ǄF"}
+{"f":"initials","a":"‍﻿Sr ្","out":"S"}
+{"f":"initials","a":"ǅ v᠎ŉ가 Sr","out":"ǄS"}
+{"f":"initials","a":"် ΐ\tა Đ᠎","out":"Ϊ́Đ"}
+{"f":"initials","a":"ΐ","out":"Ϊ́"}
+{"f":"initials","a":"가 ́\tฺ﻿្","out":"가"}
+{"f":"initials","a":"ศุ　","out":"ศุ"}
+{"f":"initials","a":"an᠎ศุ’　","out":"A"}
+{"f":"initials","a":"Nguyễn ΐ်- ","out":"NΪ́"}
+{"f":"initials","a":"😀 ","out":"?"}
+{"f":"initials","a":"ß﻿‍ ใ﻿III﻿և ","out":"SԵ"}
+{"f":"initials","a":"가ϊ เ ","out":"가"}
+{"f":"initials","a":"क्　ǅ᠎가 iv. iv.เ　","out":"कI"}
+{"f":"initials","a":"ﬃ᠎😀 և ","out":"FԵ"}
+{"f":"initials","a":"ϊ᠎ϊ﻿","out":"Ϊ"}
+{"f":"initials","a":"ա᠎iv.ກ﻿្III﻿်　","out":"ԱI"}
+{"f":"initials","a":"v 가᠎ŉⅧฺ","out":"V가"}
+{"f":"initials","a":"क् เ﻿Nguyễnศุ","out":"कN"}
+{"f":"initials","a":"აß‍ ́ ","out":"Ა"}
+{"f":"initials","a":"-្\t́가ǅ ","out":"가"}
+{"f":"initials","a":"ǅա\t가 ","out":"Ǆ가"}
+{"f":"initials","a":"ϊ ΐ᠎🦊 🦊","out":"ΪΪ́"}
+{"f":"initials","a":"ใจ Ა\t9ΐ🦊\t","out":"จ9"}
+{"f":"initials","a":"ա ","out":"Ա"}
+{"f":"initials","a":"្\tϊ\t🦊 ใ᠎Sr\tກ ","out":"Ϊກ"}
+{"f":"initials","a":"ກſr\t","out":"ກ"}
+{"f":"initials","a":"ǅ ","out":"Ǆ"}
+{"f":"initials","a":"်　ა","out":"Ა"}
+{"f":"initials","a":"Აໃ ‍","out":"Ა"}
+{"f":"initials","a":"ϊ ΐ\tIII᠎ŉ ","out":"ΪI"}
+{"f":"initials","a":"ใจ　","out":"จ"}
+{"f":"initials","a":"² ","out":"²"}
+{"f":"initials","a":"가 III ſr ศุ　ა","out":"가Ა"}
+{"f":"initials","a":"́ﬃ﻿. ្ ²　ŉ","out":"Fʼ"}
+{"f":"initials","a":"ſr﻿ß　ა\t²가ฺ","out":"S²"}
+{"f":"initials","a":". v　’-เ","out":"V"}
+{"f":"initials","a":"Đ\tﬃ","out":"ĐF"}
+{"f":"initials","a":"ϊ ß ǅ᠎iv.　ա9　","out":"ΪԱ"}
+{"f":"initials","a":"v﻿","out":"V"}
+{"f":"initials","a":"가 ́ 가 9 ٣ ","out":"가٣"}
+{"f":"initials","a":"an😀ა 🦊","out":"A"}
+{"f":"initials","a":"ใจ ","out":"จ"}
+{"f":"initials","a":"เ　ΐ 9 ","out":"9"}
+{"f":"initials","a":"III᠎្　","out":"I"}
+{"f":"initials","a":"‍ǅ ","out":"Ǆ"}
+{"f":"initials","a":"Nguyễn﻿","out":"N"}
+{"f":"initials","a":"Srǅ ","out":"S"}
+{"f":"initials","a":"เ 가᠎क्﻿²","out":"²"}
+{"f":"initials","a":"ß ́ſr្᠎Ⅷ","out":"SS"}
+{"f":"initials","a":"ſr","out":"S"}
+{"f":"initials","a":"ϊ v 9","out":"Ϊ9"}
+{"f":"initials","a":"III ‍\t်﻿٣ ","out":"I٣"}
+{"f":"initials","a":"ศุ\tNguyễn.","out":"ศุN"}
+{"f":"initials","a":"်Sr﻿ศุ\tև","out":"SԵ"}
+{"f":"initials","a":"ใ Ⅷ ","out":"Ⅷ"}
+{"f":"initials","a":"ກ﻿Sr ်և","out":"ກԵ"}
+{"f":"initials","a":"’ ် 9\t","out":"9"}
+{"f":"initials","a":"--﻿្ ်","out":"?"}
+{"f":"initials","a":"क्٣\tກ Đ ","out":"कĐ"}
+{"f":"initials","a":"٣ ใจ","out":"٣จ"}
+{"f":"initials","a":"ǅ　ß﻿٣\tan ","out":"ǄA"}
+{"f":"initials","a":"’เ III","out":"I"}
+{"f":"initials","a":"Ⅷ iv.","out":"ⅧI"}
+{"f":"initials","a":"ກ᠎ใ\t‍　Nguyễn　","out":"ກN"}
+{"f":"initials","a":"្\tv ใաա᠎ǅ ","out":"VԱ"}
+{"f":"initials","a":"ßΐ\t가　აﬃ ฺ\t","out":"SᲐ"}
+{"f":"initials","a":"²\tŉ","out":"²ʼ"}
+{"f":"initials","a":"Ⅷक् ","out":"Ⅷ"}
+{"f":"initials","a":"เ　²᠎","out":"²"}
+{"f":"initials","a":"v . 가　ա iv.’","out":"VI"}
+{"f":"initials","a":"ĐᲐ᠎ใNguyễnǅ","out":"Đ"}
+{"f":"initials","a":"Nguyễn﻿ใจ﻿","out":"Nจ"}
+{"f":"initials","a":"Nguyễn﻿်᠎","out":"N"}
+{"f":"initials","a":"ա- ်᠎","out":"Ա"}
+{"f":"initials","a":"ſr Đ﻿v","out":"SV"}
+{"f":"initials","a":"្ Ⅷ- ΐ　III﻿v　","out":"ⅧV"}
+{"f":"initials","a":"Ⅷ᠎","out":"Ⅷ"}
+{"f":"initials","a":"IIIIII 가 ใ　ა가","out":"IᲐ"}
+{"f":"initials","a":"ſr᠎เſr\tⅧ\t","out":"SⅧ"}
+{"f":"initials","a":"և　်᠎9","out":"Ե9"}
+{"f":"initials","a":"an٣ 가 ","out":"A가"}
+{"f":"initials","a":"Đ٣Sr ្क् ² ","out":"Đ²"}
+{"f":"initials","a":"anϊ an ΐ\tศุ　क्᠎","out":"Aक"}
+{"f":"initials","a":"가\t","out":"가"}
+{"f":"initials","a":"ŉ﻿","out":"ʼ"}
+{"f":"initials","a":"- ǅ ","out":"Ǆ"}
+{"f":"initials","a":"Nguyễn\tև ϊ﻿","out":"NΪ"}
+{"f":"initials","a":"Ⅷ ใ ‍ ßᲐ﻿","out":"ⅧS"}
+{"f":"initials","a":"ß ΐ.","out":"SΪ́"}
+{"f":"initials","a":"ŉ iv.﻿","out":"ʼI"}
+{"f":"initials","a":"😀\t်́᠎ſr﻿","out":"S"}
+{"f":"initials","a":"😀เ -\tศุ᠎្ 9 ","out":"9"}
+{"f":"initials","a":"ฺ ² Sr\tเ ","out":"²"}
+{"f":"initials","a":"ϊ ა‍᠎🦊 ","out":"ΪᲐ"}
+{"f":"initials","a":"ϊ ກ և","out":"ΪԵ"}
+{"f":"initials","a":"́﻿’\t","out":"?"}
+{"f":"initials","a":"ß﻿‍　","out":"S"}
+{"f":"initials","a":"ໃ 9 😀 iv. ß ","out":"S"}
+{"f":"initials","a":"ა ","out":"Ა"}
+{"f":"initials","a":"ກ ","out":"ກ"}
+{"f":"initials","a":"Ⅷ ſr﻿ŉ","out":"Ⅷʼ"}
+{"f":"initials","a":"🦊᠎","out":"?"}
+{"f":"initials","a":"ŉ\t","out":"ʼ"}
+{"f":"initials","a":"Ⅷ Nguyễn\tກ　ϊ᠎٣ ΐ\t","out":"ⅧΪ́"}
+{"f":"initials","a":"² iv.　","out":"²I"}
+{"f":"initials","a":"և ĐⅧ ΐSr ","out":"ԵΪ́"}
+{"f":"initials","a":"ศุ﻿և ﬃฺ ա ","out":"ศุԱ"}
+{"f":"initials","a":"́ﬃ . 9","out":"F9"}
+{"f":"initials","a":"်\tv᠎աSr ","out":"V"}
+{"f":"initials","a":"Ა²","out":"Ა"}
+{"f":"initials","a":"ა﻿ﬃ աև　","out":"ᲐԱ"}
+{"f":"initials","a":"Sr-﻿9 เ\tSr","out":"S"}
+{"f":"initials","a":"ΐ ","out":"Ϊ́"}
+{"f":"initials","a":"ﬃ᠎’ա","out":"F"}
+{"f":"initials","a":"ໃ ","out":"?"}
+{"f":"initials","a":"ა\tΐ 😀 ٣﻿ǅ ΐ ","out":"ᲐΪ́"}
+{"f":"initials","a":"‍\tß᠎ກ᠎ฺ","out":"S"}
+{"f":"initials","a":"ΐ﻿ใจ iv.﻿","out":"Ϊ́จ"}
+{"f":"initials","a":"ﬃ","out":"F"}
+{"f":"initials","a":"ກ᠎Ა","out":"ກ"}
+{"f":"initials","a":"Ⅷ Ა\t","out":"ⅧᲐ"}
+{"f":"initials","a":"ß Nguyễn Sr﻿가᠎","out":"S가"}
+{"f":"initials","a":"😀﻿ǅSr an ใจ 😀 ","out":"Ǆจ"}
+{"f":"initials","a":"ŉ -　և ﬃⅧ ϊ ","out":"ʼΪ"}
+{"f":"initials","a":"가ກ ٣- III an","out":"가A"}
+{"f":"initials","a":"-﻿","out":"?"}
+{"f":"initials","a":"្　ใ² เ᠎","out":"²"}
+{"f":"initials","a":"ǅan﻿-﻿ﬃ﻿","out":"ǄF"}
+{"f":"initials","a":"٣ ß ß an ﬃ\t-᠎","out":"٣F"}
+{"f":"initials","a":"III﻿ใจ क् ß﻿ΐ’","out":"IΪ́"}
+{"f":"initials","a":"ǅ ใ ","out":"Ǆ"}
+{"f":"initials","a":"ŉ　","out":"ʼ"}
+{"f":"initials","a":"Sr\tև﻿ศุNguyễn᠎² iv.﻿","out":"Sศุ"}
+{"f":"initials","a":"Ⅷ ϊ﻿","out":"ⅧΪ"}
+{"f":"initials","a":"ฺ﻿Nguyễn\t🦊","out":"N"}
+{"f":"initials","a":"’᠎ໃ.","out":"?"}
+{"f":"initials","a":"เ᠎ſr᠎’ ſr᠎ใจ ","out":"SS"}
+{"f":"initials","a":"ﬃ ໃ᠎an﻿Ა IIIև　","out":"FI"}
+{"f":"initials","a":"vĐ\tv","out":"VV"}
+{"f":"initials","a":"9 Đ가","out":"9Đ"}
+{"f":"initials","a":"가Sr IIIǅ᠎😀","out":"가I"}
+{"f":"initials","a":"😀Srΐ᠎ใจNguyễń","out":"S"}
+{"f":"initials","a":"ա","out":"Ա"}
+{"f":"initials","a":"ກ　v Đ ","out":"ກĐ"}
+{"f":"initials","a":"²\tᲐ เ เ　","out":"²"}
+{"f":"initials","a":"an .\t‍\tฺ　្ ","out":"A"}
+{"f":"initials","a":"ΐա᠎ใจใจ","out":"Ϊ́"}
+{"f":"initials","a":"Ა\t٣ΐ","out":"Ა٣"}
+{"f":"initials","a":"가　ใจ ","out":"가จ"}
+{"f":"initials","a":"ฺ ́აŉǅ\t","out":"Ა"}
+{"f":"initials","a":".’²","out":"²"}
+{"f":"initials","a":"ևNguyễn᠎","out":"Ե"}
+{"f":"initials","a":"- ","out":"?"}
+{"f":"initials","a":"ſr᠎","out":"S"}
+{"f":"initials","a":"Sr v III ﬃ aniv.　","out":"SA"}
+{"f":"initials","a":"ϊ᠎","out":"Ϊ"}
+{"f":"initials","a":"́ an﻿🦊 Đ́　ศุ","out":"Aศุ"}
+{"f":"initials","a":"-\tan ŉ﻿‍ IIIໃ᠎","out":"AI"}
+{"f":"initials","a":"٣　เ ß᠎.क् 🦊","out":"٣S"}
+{"f":"initials","a":"9﻿် 🦊　","out":"9"}
+{"f":"initials","a":"SrᲐ ́﻿v가","out":"SV"}
+{"f":"initials","a":"Nguyễn 🦊́ǅ ใ ","out":"N"}
+{"f":"initials","a":"ա　iv.᠎क् -᠎²\t","out":"Ա²"}
+{"f":"initials","a":"Nguyễnໃ\tⅧSr🦊\t","out":"NⅧ"}
+{"f":"initials","a":"²᠎- ","out":"²"}
+{"f":"initials","a":"ა᠎IIIա ’﻿ß .","out":"ᲐS"}
+{"f":"initials","a":"🦊 ","out":"?"}
+{"f":"initials","a":"ϊ﻿ſr ","out":"ΪS"}
+{"f":"initials","a":"III Nguyễn ","out":"IN"}
+{"f":"initials","a":"և ฺ ","out":"Ե"}
+{"f":"initials","a":"ß　.","out":"S"}
+{"f":"initials","a":"III ßև﻿́　","out":"IS"}
+{"f":"initials","a":"ა　III ","out":"ᲐI"}
+{"f":"initials","a":"‍ 9﻿ß ² ϊ\tΐ　","out":"9Ϊ́"}
+{"f":"initials","a":"² ","out":"²"}
+{"f":"initials","a":"ใจ ſr᠎","out":"จS"}
+{"f":"initials","a":"်　ա﻿ǅ ใ្﻿","out":"Ա"}
+{"f":"initials","a":"‍","out":"?"}
+{"f":"initials","a":"្﻿Ⅷ ŉ ","out":"Ⅷʼ"}
+{"f":"initials","a":"Sr　ΐ　ໃ᠎ſr﻿‍","out":"SS"}
+{"f":"initials","a":"ŉ᠎9﻿เ ’\tIII","out":"ʼI"}
+{"f":"initials","a":"Sr᠎Ა\t😀😀\tა ſr","out":"SS"}
+{"f":"initials","a":"an.᠎Đ აǅ","out":"AᲐ"}
+{"f":"initials","a":"် ใ🦊\t","out":"?"}
+{"f":"initials","a":"‍ Ⅷ᠎ກ","out":"Ⅷ"}
+{"f":"initials","a":"‍ϊſr 🦊เ","out":"Ϊ"}
+{"f":"initials","a":"क्᠎ﬃა ","out":"क"}
+{"f":"initials","a":"가\tใ﻿","out":"가"}
+{"f":"initials","a":"² ‍　","out":"²"}
+{"f":"initials","a":"🦊\tเ🦊 ","out":"?"}
+{"f":"initials","a":"ŉ ǅ’ﬃ ใจ᠎9﻿","out":"ʼจ"}
+{"f":"initials","a":"ß\t","out":"S"}
+{"f":"initials","a":"ᲐᲐſr﻿क्an٣","out":"Აक"}
+{"f":"initials","a":"ฺ﻿ฺ\t٣　ŉ　","out":"٣ʼ"}
+{"f":"initials","a":"աan ΐ9 -","out":"ԱΪ́"}
+{"f":"initials","a":"-٣　","out":"٣"}
+{"f":"initials","a":"Ა 🦊\t","out":"Ა"}
+{"f":"initials","a":"Đ﻿ກ ","out":"Đກ"}
+{"f":"initials","a":"Ა ","out":"Ა"}
+{"f":"initials","a":"ฺⅧ\tϊ᠎ა　ա\t","out":"ⅧԱ"}
+{"f":"initials","a":"Აฺ III᠎́Đ\tև﻿","out":"ᲐԵ"}
+{"f":"initials","a":"an　Sr 🦊 ‍ ŉ","out":"Aʼ"}
+{"f":"initials","a":"Đ ","out":"Đ"}
+{"f":"initials","a":"เ -﻿","out":"?"}
+{"f":"initials","a":"III ա﻿","out":"IԱ"}
+{"f":"initials","a":". ฺ Nguyễn ","out":"N"}
+{"f":"initials","a":"្Sr😀᠎","out":"S"}
+{"f":"initials","a":"9﻿9﻿́ Nguyễn 가 ","out":"9가"}
+{"f":"initials","a":"-﻿Sr- ա ","out":"SԱ"}
+{"f":"initials","a":"Đan","out":"Đ"}
+{"f":"initials","a":"ใจNguyễn\tNguyễn","out":"จN"}
+{"f":"initials","a":". ်᠎ϊ ","out":"Ϊ"}
+{"f":"initials","a":".　ß Nguyễn ใ　","out":"S"}
+{"f":"initials","a":"9 Ⅷเ﻿9 ","out":"99"}
+{"f":"initials","a":"្ ’","out":"?"}
+{"f":"initials","a":"😀᠎ກ ","out":"ກ"}
+{"f":"initials","a":"ſr᠎် ໃ﻿ǅ9\t្ ","out":"SǄ"}
+{"f":"initials","a":"ა Đ ٣﻿‍\tIII﻿́","out":"Ა٣"}
+{"f":"initials","a":"가﻿ใจǅ v - ໃ","out":"가"}
+{"f":"initials","a":"² - ","out":"²"}
+{"f":"initials","a":".Đ᠎","out":"Đ"}
+{"f":"initials","a":"v an ŉ᠎","out":"Vʼ"}
+{"f":"initials","a":"²เใจ　an᠎́　ß ","out":"²S"}
+{"f":"initials","a":"ϊ- ²٣ ٣　","out":"Ϊ٣"}
+{"f":"initials","a":"្v　Nguyễn가\tß ","out":"VS"}
+{"f":"initials","a":"ﬃIII ſr ","out":"FS"}
+{"f":"initials","a":"აա﻿և","out":"ᲐԵ"}
+{"f":"initials","a":"Ⅷ ‍᠎Đ Sr ် ศุ ","out":"Ⅷศุ"}
+{"f":"initials","a":"្iv.᠎Ⅷ가เ","out":"I"}
+{"f":"initials","a":"III᠎- ","out":"I"}
+{"f":"initials","a":"ǅ᠎ǅ ฺ","out":"Ǆ"}
+{"f":"initials","a":"9 ","out":"9"}
+{"f":"initials","a":"ΐan ใ\tა　²᠎","out":"Ϊ́²"}
+{"f":"initials","a":"Ა և﻿🦊᠎ກ ","out":"Აກ"}
+{"f":"initials","a":"ใจ 🦊Nguyễn III ŉ ","out":"จʼ"}
+{"f":"initials","a":"IIIΐ᠎","out":"I"}
+{"f":"initials","a":"́\tᲐ .﻿ŉ\tvϊ","out":"ᲐV"}
+{"f":"initials","a":"’","out":"?"}
+{"f":"initials","a":"ǅ\t😀 ","out":"Ǆ"}
+{"f":"initials","a":"ﬃ　","out":"F"}
+{"f":"initials","a":"an ","out":"A"}
+{"f":"initials","a":"ฺ᠎Ⅷ ศุﬃ﻿Ა","out":"ⅧᲐ"}
+{"f":"initials","a":"ŉ\t- և😀﻿-᠎","out":"ʼԵ"}
+{"f":"initials","a":"9　😀 ²\t","out":"9²"}
+{"f":"initials","a":"և　😀","out":"Ե"}
+{"f":"initials","a":"ſr ²᠎क्","out":"S²"}
+{"f":"initials","a":"🦊\tϊ III﻿","out":"ΪI"}
+{"f":"initials","a":"ϊ iv. ","out":"ΪI"}
+{"f":"initials","a":"ﬃ an\t‍ใ　😀 क्","out":"Fक"}
+{"f":"initials","a":"III և ใจ Đ ","out":"IĐ"}
+{"f":"initials","a":"Ა﻿an เ ² ² ß","out":"ᲐS"}
+{"f":"initials","a":"և ſr ກเ9　ໃ᠎","out":"Ե"}
+{"f":"initials","a":"Đ﻿ΐ﻿ใ᠎.\tใจ ","out":"Đจ"}
+{"f":"initials","a":"Đ\tใจ　ກ្᠎","out":"Đກ"}
+{"f":"initials","a":"9 ǅ ² ß﻿-　","out":"9S"}
+{"f":"initials","a":"🦊v\t가\tა\tNguyễn’","out":"VN"}
+{"f":"initials","a":"Sr ﬃ　‍﻿","out":"SF"}
+{"f":"initials","a":"ໃ᠎. v　","out":"V"}
+{"f":"initials","a":"an　Sr -﻿‍᠎","out":"AS"}
+{"f":"initials","a":"ա　ŉIII ა ","out":"ԱᲐ"}
+{"f":"initials","a":"‍ ","out":"?"}
+{"f":"initials","a":"ฺ ศุ﻿Đ ΐ’\t","out":"ศุΪ́"}
+{"f":"initials","a":"² क्. ŉ\tक्﻿Đ ","out":"²Đ"}
+{"f":"initials","a":"ŉ ","out":"ʼ"}
+{"f":"initials","a":"’　ß ","out":"S"}
+{"f":"initials","a":"²᠎क् ","out":"²"}
+{"f":"initials","a":"เ\t٣\tກ ա　","out":"Ա"}
+{"f":"initials","a":"́²ใϊ ်﻿","out":"²"}
+{"f":"initials","a":"’\tSrßใNguyễnϊ\t","out":"S"}
+{"f":"initials","a":"ใϊ\t²﻿","out":"Ϊ²"}
+{"f":"initials","a":"և﻿‍﻿ใจ ΐ 😀᠎ϊ　","out":"ԵΪ"}
+{"f":"initials","a":"😀　เ\t.🦊 ศุ﻿","out":"ศุ"}
+{"f":"initials","a":"Nguyễnŉა\tNguyễnใจ","out":"NN"}
+{"f":"initials","a":"٣ ﬃ ’ ﬃա\tเ ","out":"٣"}
+{"f":"initials","a":"ﬃ᠎","out":"F"}
+{"f":"initials","a":"ŉ ϊſr᠎٣Nguyễn😀᠎","out":"ʼΪ"}
+{"f":"initials","a":"😀 ","out":"?"}
+{"f":"initials","a":"և\tա﻿ա် ","out":"ԵԱ"}
+{"f":"initials","a":"ſr क्် ","out":"Sक"}
+{"f":"initials","a":"ß 😀 և ្เ᠎","out":"S"}
+{"f":"initials","a":"ſr　Sr เﬃ ","out":"SF"}
+{"f":"initials","a":"ǅ ’᠎","out":"Ǆ"}
+{"f":"initials","a":"क् ","out":"क"}
+{"f":"initials","a":"😀v﻿🦊ศุ ß ្ ","out":"VS"}
+{"f":"initials","a":"ฺա᠎","out":"Ա"}
+{"f":"initials","a":"‍　ﬃ᠎ſr᠎ฺ Ⅷ᠎ŉ","out":"FⅧ"}
+{"f":"initials","a":"ກ9 ŉ ","out":"ກʼ"}
+{"f":"initials","a":"’","out":"?"}
+{"f":"initials","a":"ใ　เศุ\t","out":"ศุ"}
+{"f":"initials","a":"ฺ﻿III Ა v ","out":"IV"}
+{"f":"initials","a":"Sr　်﻿. ","out":"S"}
+{"f":"initials","a":"😀 ß Ⅷ် 🦊\t","out":"SⅧ"}
+{"f":"initials","a":"iv.ა᠎เ\t្ ศุ 가﻿","out":"I가"}
+{"f":"initials","a":"ΐ","out":"Ϊ́"}
+{"f":"initials","a":"ใจ","out":"จ"}
+{"f":"initials","a":"9😀ա　IIIक् - ","out":"9I"}
+{"f":"initials","a":"և ŉກ ﬃ ","out":"ԵF"}
+{"f":"initials","a":"’　","out":"?"}
+{"f":"initials","a":"-","out":"?"}
+{"f":"initials","a":"Ⅷ가᠎","out":"Ⅷ"}
+{"f":"initials","a":"²\tໃ ศุ 😀Ა\t","out":"²Ა"}
+{"f":"initials","a":"ใจ-\t’ ្Nguyễn ","out":"จN"}
+{"f":"initials","a":"٣ ’’ß﻿","out":"٣S"}
+{"f":"initials","a":"iv. Sr\t","out":"IS"}
+{"f":"initials","a":"ກǅ\tĐ ǅ","out":"ກǄ"}
+{"f":"initials","a":"Sr　Sr 가᠎क् ","out":"S가"}
+{"f":"initials","a":"ß﻿","out":"S"}
+{"f":"initials","a":"ϊ v ß᠎","out":"ΪS"}
+{"f":"initials","a":"ßﬃ ﬃ เ v ‍ ","out":"SV"}
+{"f":"initials","a":"🦊\tໃ　","out":"?"}
+{"f":"initials","a":"🦊 😀\t’ an᠎","out":"A"}
+{"f":"initials","a":"և ","out":"Ե"}
+{"f":"initials","a":"Ა ໃ 9﻿ศุ﻿😀 ²","out":"Ა²"}
+{"f":"initials","a":"ใจ\t.﻿ა᠎ſr　Ⅷ Nguyễn ","out":"จN"}
+{"f":"initials","a":"ΐ﻿ໃա ǅ ศุ ","out":"Ϊ́ศุ"}
+{"f":"initials","a":"ฺ Ა᠎- ","out":"Ა"}
+{"f":"initials","a":"ใจan﻿🦊ևϊ 가　","out":"จ가"}
+{"f":"initials","a":"ﬃა﻿iv. - ກ　😀　","out":"Fກ"}
+{"f":"initials","a":"́ ","out":"?"}
+{"f":"initials","a":"anक्\tΐⅧ","out":"AΪ́"}
+{"f":"initials","a":"iv.III ‍\tß ² Nguyễn ","out":"IN"}
+{"f":"initials","a":"Srใ -﻿","out":"S"}
+{"f":"initials","a":"Sr iv.\tใจ ևກ\t","out":"SԵ"}
+{"f":"initials","a":"ǅ\tໃ　‍᠎ໃ","out":"Ǆ"}
+{"f":"initials","a":"្ ǅໃ᠎‍","out":"Ǆ"}
+{"f":"initials","a":"և ","out":"Ե"}
+{"f":"initials","a":"ß﻿ſr﻿ա ","out":"SԱ"}
+{"f":"initials","a":"် ΐ","out":"Ϊ́"}
+{"f":"initials","a":"9᠎́क्　’\t် ","out":"9"}
+{"f":"initials","a":"ա.เ﻿an","out":"ԱA"}
+{"f":"initials","a":"iv.\t-ใ","out":"I"}
+{"f":"initials","a":"ໃ.ศุv﻿’. ","out":"ศุ"}
+{"f":"initials","a":"an.ฺ ฺ🦊","out":"A"}
+{"f":"initials","a":"ฺ ใจ","out":"จ"}
+{"f":"initials","a":"iv. anա ໃ ","out":"I"}
+{"f":"initials","a":"’’.","out":"?"}
+{"f":"initials","a":"ໃაⅧ ²’ ","out":"Ა²"}
+{"f":"initials","a":"III²\t🦊\tⅧ　","out":"IⅧ"}
+{"f":"initials","a":"́ - ΐ ្🦊 ","out":"Ϊ́"}
+{"f":"initials","a":"iv.᠎9　’v᠎😀\t","out":"IV"}
+{"f":"initials","a":"III -","out":"I"}
+{"f":"initials","a":"ใ เໃ ","out":"?"}
+{"f":"initials","a":"ກ Đ և　ΐ　","out":"ກΪ́"}
+{"f":"initials","a":"가᠎iv.᠎","out":"가"}
+{"f":"initials","a":"ﬃ ‍ ٣\t-ա\tक्　","out":"Fक"}
+{"f":"initials","a":"Ⅷ　an　","out":"ⅧA"}
+{"f":"initials","a":"ฺ ٣᠎😀᠎ŉ 🦊 ","out":"٣"}
+{"f":"initials","a":"- .Ⅷ᠎.","out":"Ⅷ"}
+{"f":"initials","a":"Đ Sr᠎ศุ\t","out":"ĐS"}
+{"f":"initials","a":"ſr်᠎្﻿ใจ","out":"Sจ"}
+{"f":"initials","a":"an\tiv. ្᠎Sr᠎क्\tⅧ","out":"AⅧ"}
+{"f":"initials","a":"ŉ🦊\tϊ ́　","out":"ʼΪ"}
+{"f":"initials","a":"်﻿vໃ́","out":"V"}
+{"f":"initials","a":"်᠎- 🦊 ","out":"?"}
+{"f":"initials","a":"́ ฺ ်᠎","out":"?"}
+{"f":"initials","a":"가\tΐ 😀 ","out":"가Ϊ́"}
+{"f":"initials","a":"ǅ ϊ ŉ ǅ　ใจ ","out":"Ǆจ"}
+{"f":"initials","a":"v가﻿क्\t-\tฺ﻿ກ","out":"Vກ"}
+{"f":"initials","a":"ໃ\tⅧ\t","out":"Ⅷ"}
+{"f":"initials","a":"ກ\tiv.᠎² ﬃ ใจ9","out":"ກจ"}
+{"f":"initials","a":"😀 ϊ\t́﻿Đv　","out":"ΪĐ"}
+{"f":"initials","a":"ศุ ა　ŉ　","out":"ศุʼ"}
+{"f":"initials","a":"ﬃ viv.﻿가﻿","out":"F가"}
+{"f":"initials","a":"III 😀เᲐ　- ្ ","out":"IᲐ"}
+{"f":"initials","a":"ฺⅧ　","out":"Ⅷ"}
+{"f":"initials","a":"ใ　Ა ศุ﻿Ⅷ ໃ　- ","out":"?"}
+{"f":"initials","a":"Nguyễn 😀　","out":"N"}
+{"f":"initials","a":"III　","out":"I"}
+{"f":"initials","a":"ǅ\t🦊　","out":"Ǆ"}
+{"f":"initials","a":"an　٣가᠎","out":"A٣"}
+{"f":"initials","a":"ա ","out":"Ա"}
+{"f":"initials","a":"ໃ\t’\t","out":"?"}
+{"f":"initials","a":"ա᠎","out":"Ա"}
+{"f":"initials","a":"ใ　ກ ","out":"ກ"}
+{"f":"initials","a":"́ ","out":"?"}
+{"f":"initials","a":"² ်9Nguyễn ","out":"²9"}
+{"f":"initials","a":"가﻿III Đΐ","out":"가Đ"}
+{"f":"initials","a":"ใจ᠎an᠎","out":"จ"}
+{"f":"initials","a":"anᲐ᠎","out":"A"}
+{"f":"initials","a":"ΐ an ա᠎Ა เ\t","out":"Ϊ́"}
+{"f":"initials","a":"ǅ٣﻿’ ΐ᠎😀 ","out":"ǄΪ́"}
+{"f":"initials","a":"-\tა iv. an ใ","out":"Ა"}
+{"f":"initials","a":"٣﻿เv ²Ⅷ ใจ\t","out":"٣จ"}
+{"f":"initials","a":"क् ກ ա IIIศุ᠎","out":"कI"}
+{"f":"initials","a":"ฺ ","out":"?"}
+{"f":"initials","a":"‍ ϊ\tv᠎և\tǅ　‍ ","out":"ΪǄ"}
+{"f":"initials","a":"Đ","out":"Đ"}
+{"f":"initials","a":"ﬃ ſrა\t🦊 ","out":"FS"}
+{"f":"initials","a":"ΐﬃ Đan\tա","out":"Ϊ́Ա"}
+{"f":"initials","a":"²","out":"²"}
+{"f":"initials","a":"Ⅷ﻿ſr","out":"ⅧS"}
+{"f":"initials","a":"ǅ　🦊　","out":"Ǆ"}
+{"f":"initials","a":"²Ⅷ᠎","out":"²"}
+{"f":"initials","a":"٣ 가 և\t","out":"٣Ե"}
+{"f":"initials","a":"² v﻿ΐ- ² ","out":"²²"}
+{"f":"initials","a":"ա\t٣an\tⅧ　٣﻿","out":"Ա٣"}
+{"f":"initials","a":"́᠎Nguyễn᠎Ა ա ß ","out":"NS"}
+{"f":"initials","a":"Ა\t.Sr","out":"ᲐS"}
+{"f":"initials","a":"9 Sr가᠎ใ﻿Ⅷ　","out":"9Ⅷ"}
+{"f":"initials","a":"և ٣ ","out":"Ե٣"}
+{"f":"initials","a":"Đ\t가 ’ ","out":"Đ가"}
+{"f":"initials","a":"😀","out":"?"}
+{"f":"initials","a":". ໃ III　","out":"I"}
+{"f":"initials","a":"ա 😀 ","out":"Ա"}
+{"f":"initials","a":"an ","out":"A"}
+{"f":"initials","a":"ກ 😀\t","out":"ກ"}
+{"f":"initials","a":"9 ΐ² III","out":"9Ϊ́"}
+{"f":"initials","a":"가 ្᠎ໃ\t","out":"가"}
+{"f":"initials","a":"ǅ　Srŉ﻿😀\tໃᲐ　","out":"ǄᲐ"}
+{"f":"initials","a":"ŉNguyễn가\t٣ ǅ᠎Đ\t","out":"ʼǄ"}
+{"f":"initials","a":"Sr ﬃ　ກเ","out":"Sກ"}
+{"f":"initials","a":"ΐ\tŉ ","out":"Ϊ́ʼ"}
+{"f":"initials","a":"iv.᠎","out":"I"}
+{"f":"initials","a":"ǅև\t","out":"Ǆ"}
+{"f":"initials","a":"́ ","out":"?"}
+{"f":"initials","a":"ΐ\tſrเ ใจ ","out":"Ϊ́จ"}
+{"f":"initials","a":"Ⅷ‍ ใ　်\t가\t","out":"Ⅷ가"}
+{"f":"initials","a":"ſrᲐ ","out":"S"}
+{"f":"initials","a":"ฺ ","out":"?"}
+{"f":"initials","a":"III٣Sr᠎iv.😀 ","out":"I"}
+{"f":"initials","a":"ﬃ Sr ǅ","out":"FǄ"}
+{"f":"initials","a":"v9ﬃ\tan ","out":"VA"}
+{"f":"initials","a":"և ใ","out":"Ե"}
+{"f":"initials","a":"ໃ\tກ ្　်\t🦊.　","out":"ກ"}
+{"f":"initials","a":"ศุ เ ’\t가᠎😀ใ　","out":"ศุ가"}
+{"f":"initials","a":"Ⅷ﻿","out":"Ⅷ"}
+{"f":"initials","a":"ﬃ\tΐ᠎’﻿🦊﻿’\t","out":"FΪ́"}
+{"f":"initials","a":"Đ เ\tเ ","out":"Đ"}
+{"f":"initials","a":"ໃv ‍ ใSr ","out":"VS"}
+{"f":"initials","a":"क् ฺv 9 เ ်","out":"क"}
+{"f":"initials","a":"iv.　🦊क्\tǅ᠎","out":"IǄ"}
+{"f":"initials","a":"ŉ ‍ ա","out":"ʼԱ"}
+{"f":"initials","a":"្ໃ﻿Nguyễn ฺ9가　","out":"9"}
+{"f":"initials","a":"- 🦊 Nguyễn ﬃ9 ","out":"NF"}
+{"f":"initials","a":".เ’ - ","out":"?"}
+{"f":"initials","a":"เ","out":"?"}
+{"f":"initials","a":"ﬃ្ ŉ်﻿","out":"Fʼ"}
+{"f":"initials","a":"iv.\tใ\tſr ໃ ฺ","out":"I"}
+{"f":"initials","a":"9an᠎Đ᠎ศุ\t-เ\t","out":"9"}
+{"f":"initials","a":"Ა 🦊 ໃ ","out":"Ა"}
+{"f":"initials","a":"ա Đ क्","out":"Աक"}
+{"f":"initials","a":"ฺ　9ա\tა ǅǅ ","out":"9Ǆ"}
+{"f":"initials","a":".-\tศุ an　ſr ","out":"ศุS"}
+{"f":"initials","a":"ใจໃ","out":"จ"}
+{"f":"initials","a":"ฺ\tß ŉ ﬃ क् ","out":"Sक"}
+{"f":"initials","a":"٣Ა ","out":"٣"}
+{"f":"initials","a":"Nguyễn᠎ﬃ᠎ศุ ა\t²᠎iv.","out":"N²"}
+{"f":"initials","a":"ກ ſr ","out":"ກS"}
+{"f":"initials","a":"Nguyễn﻿ฺⅧ ΐ᠎ศุ᠎Nguyễn᠎","out":"NΪ́"}
+{"f":"initials","a":"Nguyễn և\t်ſr🦊 ǅ ","out":"NǄ"}
+{"f":"initials","a":". ","out":"?"}
+{"f":"initials","a":"เ ກ ́\tǅ﻿","out":"Ǆ"}
+{"f":"initials","a":"ΐ ฺฺ ","out":"Ϊ́"}
+{"f":"initials","a":"an Ⅷ　ßIII᠎ກ ","out":"AS"}
+{"f":"initials","a":"‍เ﻿្ ","out":"?"}
+{"f":"initials","a":"ǅ᠎an\tǅ　ա ‍ Nguyễn ","out":"ǄN"}
+{"f":"initials","a":"ΐ﻿ໃໃ ใ ใ","out":"Ϊ́"}
+{"f":"initials","a":"-᠎Sr an ǅ﻿","out":"SǄ"}
+{"f":"initials","a":"ฺ ǅ᠎ſr　.　9 ﬃ﻿","out":"ǄF"}
+{"f":"initials","a":"Ⅷ　가 ǅ　","out":"ⅧǄ"}
+{"f":"initials","a":"ϊ᠎և᠎Srϊ ٣","out":"Ϊ٣"}
+{"f":"initials","a":"Ა ΐศุSrກ ","out":"ᲐΪ́"}
+{"f":"initials","a":"ใ²\t😀an","out":"²A"}
+{"f":"initials","a":"ກ　","out":"ກ"}
+{"f":"initials","a":"Აﬃ　́ ศุⅧ क् ","out":"Აक"}
+{"f":"initials","a":"Nguyễn်iv. ϊſr","out":"NΪ"}
+{"f":"initials","a":"ฺĐ","out":"Đ"}
+{"f":"initials","a":"Nguyễn᠎և　ა Ⅷ　Đ﻿́\t","out":"NĐ"}
+{"f":"initials","a":"Ⅷ ် ศุ﻿.　","out":"Ⅷศุ"}
+{"f":"initials","a":"ฺ 가᠎ß ſr क्﻿","out":"가क"}
+{"f":"initials","a":"iv.﻿क् ฺ᠎","out":"Iक"}
+{"f":"initials","a":"Ა ǅ ฺ្","out":"ᲐǄ"}
+{"f":"initials","a":"ฺ﻿²","out":"²"}
+{"f":"initials","a":"‍᠎","out":"?"}
+{"f":"initials","a":"ກ\tक्　v - ກŉ","out":"ກກ"}
+{"f":"initials","a":"เ Ⅷ្ ́﻿","out":"Ⅷ"}
+{"f":"initials","a":"́\t","out":"?"}
+{"f":"initials","a":"😀ໃ ","out":"?"}
+{"f":"initials","a":"ﬃ 가 ศุ iv.᠎","out":"FI"}
+{"f":"initials","a":"9 ศุ ա ","out":"9Ա"}
+{"f":"initials","a":"ա٣ ใจ ́क् Sr","out":"Աक"}
+{"f":"initials","a":". ใจ Აϊ\tเ\t","out":"จ"}
+{"f":"initials","a":"ŉ ŉ\tan 🦊ศุ Ⅷ ","out":"ʼⅧ"}
+{"f":"initials","a":"ﬃ﻿iv.և\tſr᠎ฺ ","out":"FS"}
+{"f":"initials","a":"‍Đ ","out":"Đ"}
+{"f":"initials","a":"an្ ́ใ　","out":"A"}
+{"f":"initials","a":"9 ฺ\tǅ","out":"9Ǆ"}
+{"f":"initials","a":"٣﻿","out":"٣"}
+{"f":"initials","a":"ໃ﻿😀.́\t‍᠎Ⅷ﻿","out":"Ⅷ"}
+{"f":"initials","a":"ŉ iv.᠎","out":"ʼI"}
+{"f":"initials","a":"ϊ᠎क्\t","out":"Ϊ"}
+{"f":"initials","a":"ΐ\tใจ　","out":"Ϊ́จ"}
+{"f":"initials","a":"9ใจ\t","out":"9"}
+{"f":"initials","a":"აŉ　ß 가﻿","out":"Ა가"}
+{"f":"initials","a":"क्᠎Ა ſr\tſr᠎ß﻿","out":"कS"}
+{"f":"initials","a":"क् ្᠎ΐ ა٣ ","out":"कᲐ"}
+{"f":"initials","a":"9　²ა᠎աv　","out":"9²"}
+{"f":"initials","a":"III　🦊́ﬃ　क्﻿ß","out":"IS"}
+{"f":"initials","a":"Ⅷ᠎ใใจ᠎ա क्　Đ ","out":"ⅧĐ"}
+{"f":"initials","a":"🦊\t9 ǅ　","out":"9Ǆ"}
+{"f":"initials","a":"가　ΐ﻿Ა﻿","out":"가Ა"}
+{"f":"initials","a":"Nguyễnກ᠎ศุ﻿Đ﻿","out":"NĐ"}
+{"f":"initials","a":"ϊϊ᠎","out":"Ϊ"}
+{"f":"initials","a":"-가﻿เ　","out":"가"}
+{"f":"initials","a":"🦊ໃ ٣ iv. เ　ǅ","out":"Ǆ"}
+{"f":"initials","a":"क्\t","out":"क"}
+{"f":"initials","a":"😀﻿́　ſr-́᠎ใจ ","out":"S"}
+{"f":"initials","a":"် ใจ᠎٣ . ກ﻿","out":"จກ"}
+{"f":"initials","a":"ß　’﻿v᠎III ","out":"SV"}
+{"f":"initials","a":"և‍ ‍ ΐ ա ใ","out":"Ե"}
+{"f":"initials","a":"vใ iv.ໃ　ﬃ\t́᠎","out":"VF"}
+{"f":"initials","a":"vⅧ﻿III ա᠎","out":"VԱ"}
+{"f":"initials","a":"😀ﬃ ſr်᠎an្\t","out":"FS"}
+{"f":"initials","a":".᠎́ ","out":"?"}
+{"f":"initials","a":"٣﻿ſr ß ́ an﻿ກ\t","out":"٣ກ"}
+{"f":"initials","a":"ſr﻿","out":"S"}
+{"f":"initials","a":"်🦊\tաև😀","out":"Ա"}
+{"f":"initials","a":"ฺ﻿","out":"?"}
+{"f":"initials","a":"ſr﻿Sr","out":"SS"}
+{"f":"initials","a":"iv.\tǅ　9ศุ ","out":"I9"}
+{"f":"initials","a":"‍ ใ ","out":"?"}
+{"f":"initials","a":"III　ß٣","out":"IS"}
+{"f":"initials","a":"ﬃ　ա́ 가\t. ա﻿","out":"FԱ"}
+{"f":"initials","a":"ฺ² ្ ́","out":"²"}
+{"f":"initials","a":"្　","out":"?"}
+{"f":"initials","a":"ກ﻿ກ᠎an᠎가﻿an ","out":"ກA"}
+{"f":"initials","a":"v","out":"V"}
+{"f":"initials","a":"ſrΐ ᲐNguyễn ","out":"SᲐ"}
+{"f":"initials","a":"‍\t🦊٣😀﻿և ","out":"٣Ե"}
+{"f":"initials","a":"an﻿ΐ　Ა\tա ្ ‍","out":"AԱ"}
+{"f":"initials","a":"ΐ😀᠎","out":"Ϊ́"}
+{"f":"initials","a":"v ","out":"V"}
+{"f":"initials","a":"Nguyễn v ϊ　ა .ß","out":"NS"}
+{"f":"initials","a":"가ß᠎Nguyễn　","out":"가"}
+{"f":"initials","a":"ŉ្","out":"ʼ"}
+{"f":"initials","a":"क् . ǅ.\t","out":"कǄ"}
+{"f":"initials","a":"Nguyễn﻿🦊 ","out":"N"}
+{"f":"initials","a":"ກ ſr﻿́᠎ŉ᠎ŉ² ","out":"ກʼ"}
+{"f":"initials","a":"ß ฺ ſr\t²III﻿","out":"S²"}
+{"f":"initials","a":"- Đ क् ်\t","out":"Đक"}
+{"f":"initials","a":"😀 ſr iv.","out":"SI"}
+{"f":"initials","a":"ǅ\t្III III﻿","out":"ǄI"}
+{"f":"initials","a":"เ Đ ກ Nguyễn ศุ","out":"ศุ"}
+{"f":"initials","a":"ϊա﻿ใ　Აϊ﻿","out":"ΪᲐ"}
+{"f":"initials","a":"ฺ\tກ ﬃ ’　‍Đ ","out":"ກĐ"}
+{"f":"initials","a":"가﻿","out":"가"}
+{"f":"initials","a":"ศุ ် ſr","out":"ศุS"}
+{"f":"initials","a":"և　","out":"Ե"}
+{"f":"initials","a":"vǅक् ß .ກ ","out":"Vກ"}
+{"f":"initials","a":"Đ᠎ﬃ﻿٣","out":"Đ٣"}
+{"f":"initials","a":"-　vv 😀　́　","out":"V"}
+{"f":"initials","a":"가 ","out":"가"}
+{"f":"initials","a":"가 an Đ\t","out":"가Đ"}
+{"f":"initials","a":"ᲐIII　","out":"Ა"}
+{"f":"initials","a":"აक् ","out":"Ა"}
+{"f":"initials","a":"ﬃv٣ ΐ　ໃ","out":"F"}
+{"f":"initials","a":"ใจა ","out":"จ"}
+{"f":"initials","a":"Nguyễn　ა᠎ა᠎Sr ใ","out":"N"}
+{"f":"initials","a":"ใจ ́և ်","out":"จԵ"}
+{"f":"initials","a":"ß﻿² ်　ໃ\tა﻿","out":"SᲐ"}
+{"f":"initials","a":"ß iv.　Srაև","out":"SS"}
+{"f":"initials","a":"Ა ","out":"Ა"}
+{"f":"initials","a":"v٣\t","out":"V"}
+{"f":"initials","a":"’ ա ϊใﬃ\tǅ ","out":"ԱǄ"}
+{"f":"initials","a":"ա เ᠎","out":"Ա"}
+{"f":"initials","a":"9﻿9\tßſr\tक्　","out":"9क"}
+{"f":"initials","a":"vศุ᠎","out":"V"}
+{"f":"initials","a":"Sr ກ﻿","out":"Sກ"}
+{"f":"initials","a":"Đ-²ϊ","out":"Đ"}
+{"f":"initials","a":"́an　’﻿v﻿😀 Nguyễn ","out":"AN"}
+{"f":"initials","a":"ศุ Ⅷ ϊ Ⅷ .\t","out":"ศุⅧ"}
+{"f":"initials","a":".ฺ ກ ա٣🦊　","out":"ກԱ"}
+{"f":"initials","a":"ใจใจ ‍\t.٣ ","out":"จ٣"}
+{"f":"initials","a":"ſr क्²　Srเ ","out":"SS"}
+{"f":"initials","a":"ա　","out":"Ա"}
+{"f":"initials","a":"և\tǅ Sr　ศุ v","out":"ԵV"}
+{"f":"initials","a":"Ⅷ ใ .ß IIIĐ﻿","out":"ⅧI"}
+{"f":"initials","a":"և᠎ໃ　🦊　ŉ เໃ ","out":"Ե"}
+{"f":"initials","a":"- ŉ﻿. ฺ ","out":"ʼ"}
+{"f":"initials","a":"III ٣᠎ΐ　٣😀","out":"I٣"}
+{"f":"initials","a":"9 ກ٣","out":"9ກ"}
+{"f":"initials","a":"ﬃ ’᠎","out":"F"}
+{"f":"initials","a":"-　‍ ໃ .᠎Nguyễn","out":"N"}
+{"f":"initials","a":"្﻿‍　աiv. ฺ Nguyễn\t","out":"ԱN"}
+{"f":"initials","a":"ა ² anა ","out":"ᲐA"}
+{"f":"initials","a":"ໃ　เ́ 🦊 ’᠎ศุ ","out":"ศุ"}
+{"f":"initials","a":"😀᠎🦊᠎ΐſrⅧ\tศุ","out":"Ϊ́ศุ"}
+{"f":"initials","a":"́ ฺ III ٣.﻿ა ","out":"IᲐ"}
+{"f":"initials","a":"აϊ　ກ","out":"Აກ"}
+{"f":"initials","a":"ใ\t가﻿iv.\tเ᠎😀 ß﻿","out":"S"}
+{"f":"initials","a":"Đǅ Ⅷ","out":"ĐⅧ"}
+{"f":"initials","a":"ŉใ\t. . .\tև ","out":"ʼԵ"}
+{"f":"initials","a":"́﻿iv.क् ฺ ្ ა ","out":"IᲐ"}
+{"f":"initials","a":"v ","out":"V"}
+{"f":"initials","a":"ใจ﻿ა﻿- Đ　","out":"จĐ"}
+{"f":"initials","a":"် ฺ և가 Ა เ","out":"Ե"}
+{"f":"initials","a":"Đ Đ ’　ա","out":"ĐԱ"}
+{"f":"initials","a":"́ ǅໃ\t","out":"Ǆ"}
+{"f":"initials","a":"vNguyễn","out":"V"}
+{"f":"initials","a":"ฺSr٣ກ\t","out":"S"}
+{"f":"initials","a":"ใจ Đv　","out":"จĐ"}
+{"f":"initials","a":"်ſr -","out":"S"}
+{"f":"initials","a":"Ⅷ","out":"Ⅷ"}
+{"f":"initials","a":"🦊Ⅷ ","out":"Ⅷ"}
+{"f":"initials","a":"ŉ ’ŉ　iv.- ","out":"ʼI"}
+{"f":"initials","a":"ศุ᠎😀﻿’ iv.ກ᠎","out":"ศุI"}
+{"f":"initials","a":"ա ϊ ","out":"ԱΪ"}
+{"f":"initials","a":"an᠎","out":"A"}
+{"f":"initials","a":"an an ် ","out":"AA"}
+{"f":"initials","a":"်Ⅷศุ ໃ ใจ﻿.　","out":"Ⅷจ"}
+{"f":"initials","a":"Sr　ใ ‍﻿III᠎","out":"SI"}
+{"f":"initials","a":"’ ŉ.ǅŉ ","out":"ʼ"}
+{"f":"initials","a":"ſr ်　ใจ\t🦊 ្ ","out":"Sจ"}
+{"f":"initials","a":"ใ क्　Ა　v᠎́ ","out":"V"}
+{"f":"initials","a":"v ǅ 9 ٣","out":"V٣"}
+{"f":"initials","a":"9 Đກ﻿","out":"9Đ"}
+{"f":"initials","a":"်﻿ﬃſr ","out":"F"}
+{"f":"initials","a":"ກ","out":"ກ"}
+{"f":"initials","a":"😀᠎","out":"?"}
+{"f":"initials","a":"և　- ա ϊǅ ","out":"ԵΪ"}
+{"f":"initials","a":"가","out":"가"}
+{"f":"initials","a":"٣ iv.🦊 ","out":"٣I"}
+{"f":"initials","a":"iv.﻿ໃ᠎Ა　9\t가","out":"I가"}
+{"f":"initials","a":"្ ́ iv. ","out":"I"}
+{"f":"initials","a":"ศุ เĐ ်क्\t","out":"ศุक"}
+{"f":"initials","a":"😀﻿III ² ","out":"I²"}
+{"f":"initials","a":"Sr\t","out":"S"}
+{"f":"initials","a":"٣﻿² ß　","out":"٣S"}
+{"f":"initials","a":"เ　ß\tक् ŉŉ ","out":"ʼ"}
+{"f":"initials","a":"ฺ 9᠎. ","out":"9"}
+{"f":"initials","a":"ა　ใจ\tᲐ﻿😀᠎្😀﻿","out":"ᲐᲐ"}
+{"f":"initials","a":"ǅ ກ Đ᠎","out":"ǄĐ"}
+{"f":"initials","a":"क् ა\t","out":"कᲐ"}
+{"f":"initials","a":"9᠎9﻿","out":"9"}
+{"f":"initials","a":"ŉ᠎ΐ ‍ ","out":"ʼ"}
+{"f":"initials","a":"្ ΐ᠎क्　Ა ","out":"Ϊ́Ა"}
+{"f":"initials","a":"٣́","out":"٣"}
+{"f":"initials","a":"ใจ᠎","out":"จ"}
+{"f":"initials","a":".᠎iv.် ß","out":"IS"}
+{"f":"initials","a":"ﬃ ² ກ","out":"Fກ"}
+{"f":"initials","a":"٣﻿ŉ ກ ","out":"٣ກ"}
+{"f":"initials","a":"가‍ ","out":"가"}
+{"f":"initials","a":"² ໃ ა្ 🦊 เ﻿","out":"²"}
+{"f":"initials","a":"क् ٣Đ᠎Sr᠎III　Sr﻿","out":"क٣"}
+{"f":"initials","a":"ա᠎an","out":"Ա"}
+{"f":"initials","a":"ﬃ﻿가v\t가‍","out":"F가"}
+{"f":"initials","a":"ϊ😀᠎an ် ა ","out":"ΪᲐ"}
+{"f":"initials","a":"SrNguyễn ","out":"S"}
+{"f":"initials","a":"Sr᠎เ ","out":"S"}
+{"f":"initials","a":"‍ ใ IIIใจ ŉ᠎ใจ ","out":"ʼ"}
+{"f":"initials","a":"क्　Ა᠎ใ᠎ໃ﻿","out":"कᲐ"}
+{"f":"initials","a":"² ใ ","out":"²"}
+{"f":"initials","a":".Nguyễn 9","out":"N9"}
+{"f":"initials","a":"’ III\tß﻿","out":"IS"}
+{"f":"initials","a":"Nguyễn　ĐⅧ ́ ٣ ใจ﻿","out":"Nจ"}
+{"f":"initials","a":"ใจ‍ ","out":"จ"}
+{"f":"initials","a":"‍ ß Ა . -\t","out":"SᲐ"}
+{"f":"initials","a":"ա﻿ใจ ","out":"Աจ"}
+{"f":"initials","a":"٣　Ა가﻿😀","out":"٣Ა"}
+{"f":"initials","a":"ກ﻿😀﻿ſr　Ⅷ","out":"ກⅧ"}
+{"f":"initials","a":"ա\tv և ្ ်","out":"ԱԵ"}
+{"f":"initials","a":"क्ϊ　ฺ᠎가 ","out":"क가"}
+{"f":"initials","a":"Ა क्","out":"Აक"}
+{"f":"initials","a":"III᠎ա ","out":"I"}
+{"f":"initials","a":"ກ᠎","out":"ກ"}
+{"f":"initials","a":"क्\tǅ ្ ²\tIII᠎្﻿","out":"कI"}
+{"f":"initials","a":"្ Ა\t","out":"Ა"}
+{"f":"initials","a":"가ა\tiv.᠎","out":"가I"}
+{"f":"initials","a":"́\tIII ΐ ","out":"IΪ́"}
+{"f":"initials","a":"́﻿’᠎ກ ","out":"ກ"}
+{"f":"initials","a":"Sŕ ","out":"S"}
+{"f":"initials","a":"Ა﻿","out":"Ა"}
+{"f":"initials","a":"IIIა😀　😀᠎ϊ ","out":"IΪ"}
+{"f":"initials","a":"ใ᠎ໃ﻿","out":"?"}
+{"f":"initials","a":"🦊　an Đ　เ᠎","out":"A"}
+{"f":"initials","a":"ა　ໃ᠎Ა\tΐ Đ🦊᠎","out":"ᲐĐ"}
+{"f":"initials","a":"’ΐ ǅ﻿្","out":"Ϊ́Ǆ"}
+{"f":"initials","a":"ใจ ΐ -ศุ᠎ใ","out":"จศุ"}
+{"f":"initials","a":"😀᠎‍᠎เ ","out":"?"}
+{"f":"initials","a":"្","out":"?"}
+{"f":"initials","a":"ﬃ　ǅ","out":"FǄ"}
+{"f":"initials","a":"9 v᠎ฺ　Đ","out":"9Đ"}
+{"f":"initials","a":"9́ ǅ　","out":"9́Ǆ"}
+{"f":"initials","a":"ﬃ ໃ﻿² ſr 가᠎","out":"F가"}
+{"f":"initials","a":"ΐ क्և　Nguyễn","out":"Ϊ́N"}
+{"f":"initials","a":"́် Sr ใจ ","out":"Sจ"}
+{"f":"initials","a":"-\t","out":"?"}
+{"f":"initials","a":"Sr\tⅧ","out":"SⅧ"}
+{"f":"initials","a":"’ ກ ","out":"ກ"}
+{"f":"initials","a":"Đ’😀 ใ﻿٣","out":"Đ٣"}
+{"f":"initials","a":"가　","out":"가"}
+{"f":"initials","a":"iv.᠎ກ﻿","out":"I"}
+{"f":"initials","a":"် NguyễnĐⅧ և ်\t","out":"NԵ"}
+{"f":"initials","a":"် an","out":"A"}
+{"f":"initials","a":"Აใจ ","out":"Ა"}
+{"f":"initials","a":"Đ an-","out":"ĐA"}
+{"f":"initials","a":"‍ກ\tIII Sr ","out":"ກI"}
+{"f":"initials","a":". an","out":"A"}
+{"f":"initials","a":"ſr﻿և เ ","out":"S"}
+{"f":"initials","a":"’᠎😀᠎","out":"?"}
+{"f":"initials","a":"क्\tა Ა　","out":"कᲐ"}
+{"f":"initials","a":"ŉ ’　ฺ　iv.🦊ա ","out":"ʼI"}
+{"f":"initials","a":"ใจक् ใจ ŉ᠎ใจ","out":"จʼ"}
+{"f":"initials","a":"် ใจ ","out":"จ"}
+{"f":"initials","a":"ใ ﬃ　្᠎","out":"F"}
+{"f":"initials","a":"²᠎ǅ\tiv.ß﻿ໃ","out":"²"}
+{"f":"initials","a":"ա\tΐໃใจ　ກ ‍","out":"Աກ"}
+{"f":"initials","a":"ﬃใจ﻿ß ศุ　","out":"Fศุ"}
+{"f":"initials","a":"9٣² ","out":"9"}
+{"f":"initials","a":"Đ Sr","out":"ĐS"}
+{"f":"initials","a":"เ","out":"?"}
+{"f":"initials","a":"क्","out":"क"}
+{"f":"initials","a":"ŉ ກ　ა ","out":"ʼᲐ"}
+{"f":"initials","a":"क्﻿ศุ ſr v ศุiv. ","out":"कศุ"}
+{"f":"initials","a":"և်﻿Nguyễn ","out":"ԵN"}
+{"f":"initials","a":"เ　เ᠎’ III﻿ฺ","out":"?"}
+{"f":"initials","a":"ΐ﻿٣ǅ’\tv ","out":"Ϊ́V"}
+{"f":"initials","a":"🦊　iv.ใĐใ","out":"I"}
+{"f":"initials","a":"և Nguyễn","out":"ԵN"}
+{"f":"initials","a":"ǅ᠎III ","out":"Ǆ"}
+{"f":"initials","a":"Ⅷ ","out":"Ⅷ"}
+{"f":"initials","a":"ŉ Sr Đ﻿ǅ　ſr﻿²\t","out":"ʼ²"}
+{"f":"initials","a":"ใ﻿an　","out":"A"}
+{"f":"initials","a":"9\tǅໃ III\tᲐ　Nguyễn᠎","out":"9N"}
+{"f":"initials","a":"ฺ　٣’ III\t","out":"٣I"}
+{"f":"initials","a":"‍ ϊ iv. ฺ Nguyễn　","out":"ΪN"}
+{"f":"initials","a":"ſr﻿և Đ ","out":"SĐ"}
+{"f":"initials","a":"’ ","out":"?"}
+{"f":"initials","a":"ß　v.﻿ໃ﻿្﻿Sr ","out":"S"}
+{"f":"initials","a":"ǅ﻿","out":"Ǆ"}
+{"f":"initials","a":"ſr᠎เß an ใ ","out":"S"}
+{"f":"initials","a":"😀Đ .ກ","out":"Đກ"}
+{"f":"initials","a":"- ‍ Sr᠎‍ ","out":"S"}
+{"f":"initials","a":"क्","out":"क"}
+{"f":"initials","a":".\t😀 ́ ","out":"?"}
+{"f":"initials","a":"v ","out":"V"}
+{"f":"initials","a":"III ်　ใจ ſr﻿🦊 ","out":"IS"}
+{"f":"initials","a":"9﻿ǅ　ฺ﻿’","out":"9Ǆ"}
+{"f":"initials","a":"ใ Nguyễn\tև ß ","out":"S"}
+{"f":"initials","a":"ﬃ﻿’٣ ","out":"F٣"}
+{"f":"initials","a":"🦊 Đใจक्٣ 😀　","out":"Đ"}
+{"f":"initials","a":"v ’\t်᠎²᠎²9","out":"V²"}
+{"f":"initials","a":"‍ ","out":"?"}
+{"f":"initials","a":"្٣ ϊ Srǅ᠎iv.﻿","out":"٣S"}
+{"f":"initials","a":"가 ’　IIIກ","out":"가I"}
+{"f":"initials","a":"क् ’ v Ა ","out":"कᲐ"}
+{"f":"initials","a":"́\tSr﻿v ","out":"SV"}
+{"f":"initials","a":"ǅ　’ ϊ가 III ﬃ","out":"ǄF"}
+{"f":"initials","a":"ŉ　ฺ ","out":"ʼ"}
+{"f":"initials","a":"ໃ เ क्ϊ ϊ᠎","out":"Ϊ"}
+{"f":"initials","a":"Ა\t","out":"Ა"}
+{"f":"initials","a":"ﬃ ‍ ² क्　Ⅷ﻿ß　","out":"FS"}
+{"f":"initials","a":"ΐ\t","out":"Ϊ́"}
+{"f":"initials","a":"ა　ใ 9 ໃ ","out":"Ა"}
+{"f":"initials","a":"III\tß 가 ","out":"I가"}
+{"f":"initials","a":"ა ใ Sr","out":"ᲐS"}
+{"f":"initials","a":"- ","out":"?"}
+{"f":"initials","a":"ກ﻿ϊĐ\t","out":"ກΪ"}
+{"f":"initials","a":"ևv . ","out":"Ե"}
+{"f":"initials","a":"ใ﻿ศุ᠎","out":"ศุ"}
+{"f":"initials","a":"9᠎ŉ᠎ϊ᠎ใ 가ſr　","out":"9가"}
+{"f":"initials","a":"ກ\tศุ ß-","out":"ກS"}
+{"f":"initials","a":"ກ\tǅ﻿III﻿","out":"ກǄ"}
+{"f":"initials","a":"ศุ","out":"ศุ"}
+{"f":"initials","a":"်Đฺա ա ","out":"ĐԱ"}
+{"f":"initials","a":"ใเև ","out":"Ե"}
+{"f":"initials","a":"가 Nguyễnß﻿ﬃ\tใจ ","out":"가จ"}
+{"f":"initials","a":"ա ŉ　","out":"Աʼ"}
+{"f":"initials","a":"և क् Đ ‍ -🦊᠎","out":"ԵĐ"}
+{"f":"initials","a":"ใจßກ ","out":"จ"}
+{"f":"initials","a":"क्﻿IIIΐ﻿","out":"कI"}
+{"f":"initials","a":"😀\t","out":"?"}
+{"f":"initials","a":"😀　9\tIII﻿-😀 ໃ﻿","out":"9"}
+{"f":"initials","a":"an﻿‍ ្᠎Ა\t🦊 ","out":"AᲐ"}
+{"f":"initials","a":"-Nguyễn﻿Sr ศุǅ\tﬃ","out":"NF"}
+{"f":"initials","a":"် և","out":"Ե"}
+{"f":"initials","a":"9 ა᠎","out":"9Ა"}
+{"f":"initials","a":"ա ²क्ใ　क्﻿","out":"Աक"}
+{"f":"initials","a":"ա.ა﻿v Ⅷ﻿เ ","out":"Ա"}
+{"f":"initials","a":"ა ա　","out":"ᲐԱ"}
+{"f":"initials","a":"ᲐSr　Đſr᠎","out":"ᲐĐ"}
+{"f":"initials","a":"ใ ກև เ - ϊ᠎","out":"Ϊ"}
+{"f":"initials","a":"ใ　","out":"?"}
+{"f":"initials","a":"III　ſr᠎ΐ᠎́\t် ศุ","out":"Iศุ"}
+{"f":"initials","a":"ฺiv.្ ","out":"I"}
+{"f":"initials","a":"Đ\tĐ ศุ ß ","out":"ĐS"}
+{"f":"initials","a":"ա﻿́ ใจ ","out":"Աจ"}
+{"f":"initials","a":"🦊́ Đ\t","out":"Đ"}
+{"f":"initials","a":"ŉ ß 🦊\t","out":"ʼS"}
+{"f":"initials","a":"ა ŉ\tIII　ა᠎","out":"ᲐᲐ"}
+{"f":"initials","a":"ΐ　́ ฺກ\t","out":"Ϊ́ກ"}
+{"f":"initials","a":"ใจ ΐ ใจ 9\tĐNguyễn　","out":"จĐ"}
+{"f":"initials","a":"²　ໃ́ ກ Đ.","out":"²Đ"}
+{"f":"initials","a":".² क्᠎- ","out":"²क"}
+{"f":"initials","a":"ﬃ﻿Nguyễn 🦊　ա﻿","out":"FԱ"}
+{"f":"initials","a":"v Sr　ศุ ﬃ ","out":"VF"}
+{"f":"initials","a":"ฺ﻿เ　‍᠎가 ໃ　Nguyễn﻿","out":"N"}
+{"f":"initials","a":"an ใ an\tฺ ‍ 😀 ","out":"AA"}
+{"f":"initials","a":"ΐ　","out":"Ϊ́"}
+{"f":"initials","a":"ໃ ϊ iv. ","out":"Ϊ"}
+{"f":"initials","a":"Nguyễn Nguyễnա　ǅ ใ\t","out":"N"}
+{"f":"initials","a":"ա ໃ ա﻿Nguyễn᠎😀 ΐ","out":"ԱΪ́"}
+{"f":"initials","a":"😀﻿Nguyễn\t가 ","out":"N가"}
+{"f":"initials","a":"เ ٣﻿Nguyễnϊ","out":"N"}
+{"f":"initials","a":"‍ ա ٣","out":"Ա٣"}
+{"f":"initials","a":"😀 ใ ် ²\t","out":"²"}
+{"f":"initials","a":"क्Ⅷﬃກ😀　","out":"क"}
+{"f":"initials","a":"ΐ ","out":"Ϊ́"}
+{"f":"initials","a":"‍ III ß😀 ϊ\tSr\t","out":"IΪ"}
+{"f":"initials","a":"ϊ ","out":"Ϊ"}
+{"f":"initials","a":"ϊ iv.an","out":"ΪI"}
+{"f":"initials","a":"٣\tNguyễn","out":"٣N"}
+{"f":"initials","a":"III﻿","out":"I"}
+{"f":"initials","a":"’﻿","out":"?"}
+{"f":"initials","a":"ϊ ‍ ໃ ","out":"Ϊ"}
+{"f":"initials","a":"an क् ກ　ϊ᠎an Ა\t","out":"AᲐ"}
+{"f":"initials","a":"🦊 ’ 9 ’ -﻿","out":"9"}
+{"f":"initials","a":"😀﻿ŉ﻿٣ Đա ","out":"ʼĐ"}
+{"f":"initials","a":"ա ² ","out":"Ա²"}
+{"f":"initials","a":"iv. क् ","out":"Iक"}
+{"f":"initials","a":"9 .\t","out":"9"}
+{"f":"initials","a":"ა","out":"Ა"}
+{"f":"initials","a":"ǅ\tﬃ　Ა ","out":"ǄᲐ"}
+{"f":"initials","a":"́և　","out":"Ե"}
+{"f":"initials","a":"-　","out":"?"}
+{"f":"initials","a":"ใจ ","out":"จ"}
+{"f":"initials","a":"เ ŉ","out":"ʼ"}
+{"f":"initials","a":"ΐ\tſr　","out":"Ϊ́S"}
+{"f":"initials","a":"ßᲐ ٣9﻿្　","out":"S٣"}
+{"f":"initials","a":"ſrﬃⅧǅ ŉ\t","out":"Sʼ"}
+{"f":"initials","a":"ß ກ﻿ໃ ſr﻿ß﻿- ","out":"SS"}
+{"f":"initials","a":"क् ﬃiv.\tNguyễn ²","out":"क²"}
+{"f":"initials","a":"ა　ϊ Nguyễn ","out":"ᲐN"}
+{"f":"initials","a":"’᠎’ ﬃv ‍ა﻿","out":"FᲐ"}
+{"f":"initials","a":"ß﻿🦊 ſr ǅ ſr","out":"SS"}
+{"f":"initials","a":"́ΐ iv.﻿ß\tศุ ß ","out":"Ϊ́S"}
+{"f":"initials","a":"ſr　ա﻿.٣ ﬃ　","out":"SF"}
+{"f":"initials","a":"v᠎և ́² ٣ǅ ","out":"V٣"}
+{"f":"initials","a":"և ្\tໃ᠎iv. v﻿","out":"ԵV"}
+{"f":"initials","a":"-\tIIIſr\t","out":"I"}
+{"f":"initials","a":"ศุ\tϊ﻿ໃ-เ an﻿","out":"ศุA"}
+{"f":"initials","a":"Đ᠎‍iv. Ⅷﬃ\t","out":"ĐⅧ"}
+{"f":"initials","a":"😀\tक्\tเ﻿가 ศุ 가　","out":"क가"}
+{"f":"initials","a":"ศุ᠎‍vĐ ","out":"ศุ"}
+{"f":"initials","a":"ſr ်ใ　ա","out":"SԱ"}
+{"f":"initials","a":"և ","out":"Ե"}
+{"f":"initials","a":"٣﻿ศุiv.v\t","out":"٣ศุ"}
+{"f":"initials","a":"Đ﻿ա\tSr ß᠎́᠎Ა","out":"ĐS"}
+{"f":"initials","a":"😀　်﻿ΐ﻿́\t’ ","out":"Ϊ́"}
+{"f":"initials","a":"្٣ ","out":"٣"}
+{"f":"initials","a":"가ա　²﻿٣﻿ศุ","out":"가ศุ"}
+{"f":"initials","a":"် ́﻿် ΐ ្‍ ","out":"Ϊ́"}
+{"f":"initials","a":"ŉ﻿ກ﻿","out":"ʼກ"}
+{"f":"initials","a":"် Nguyễn ա᠎","out":"NԱ"}
+{"f":"initials","a":"აໃ﻿","out":"Ა"}
+{"f":"initials","a":"v²","out":"V"}
+{"f":"initials","a":"ฺ an\tǅฺǅ","out":"AǄ"}
+{"f":"initials","a":"ა᠎ſr᠎្်　क्\t","out":"Აक"}
+{"f":"initials","a":"ſr　ſr²　","out":"SS"}
+{"f":"initials","a":"v ა٣ ","out":"VᲐ"}
+{"f":"initials","a":"ა ្﻿ฺ ศุա᠎","out":"Აศุ"}
+{"f":"initials","a":"’᠎😀　","out":"?"}
+{"f":"initials","a":"ǅ ","out":"Ǆ"}
+{"f":"initials","a":"क् ŉ ’\tﬃ᠎Ა ́᠎","out":"कF"}
+{"f":"initials","a":"ǅა ² ","out":"Ǆ²"}
+{"f":"initials","a":"ใǅ","out":"Ǆ"}
+{"f":"initials","a":"ใจ　ใจv ","out":"จจ"}
+{"f":"initials","a":"ß ΐ﻿Nguyễn .᠎Ⅷ เ﻿","out":"S"}
+{"f":"initials","a":"ฺև 가 ﬃΐ ្ ","out":"ԵF"}
+{"f":"initials","a":"ß ","out":"S"}
+{"f":"initials","a":"ກΐ\tv ²᠎Ა　III　","out":"ກ²"}
+{"f":"initials","a":"Đ‍ ","out":"Đ"}
+{"f":"initials","a":"ŉ﻿9 և 가 ²　","out":"ʼ²"}
+{"f":"initials","a":"v क् ٣　Nguyễn᠎","out":"VN"}
+{"f":"initials","a":"်เ ","out":"?"}
+{"f":"initials","a":"်្Sr ","out":"S"}
+{"f":"initials","a":"’ ’᠎","out":"?"}
+{"f":"initials","a":"ใ　٣ ſr ǅ\t² ศุ","out":"ศุ"}
+{"f":"initials","a":"်﻿² ́ ใ Đ ա﻿","out":"²Ա"}
+{"f":"initials","a":"ŉ﻿ΐ\tv ใจ ŉ\t","out":"ʼʼ"}
+{"f":"initials","a":"क्ﬃ क्ßກ﻿","out":"कक"}
+{"f":"initials","a":"აա　","out":"Ა"}
+{"f":"initials","a":"ศุ\tກ\tक्᠎Nguyễn ’\t- ","out":"ศุक"}
+{"f":"initials","a":"្ŉเ","out":"ʼ"}
+{"f":"initials","a":"ևΐ ſrฺ﻿² ","out":"Ե²"}
+{"f":"initials","a":"ა᠎ໃ ฺ\t.ﬃ᠎́","out":"ᲐF"}
+{"f":"initials","a":"ᲐIII\tใ᠎","out":"Ა"}
+{"f":"initials","a":"և﻿ﬃ᠎-᠎ใ\tSr် ","out":"ԵS"}
+{"f":"initials","a":"ß\tΐ an","out":"SA"}
+{"f":"initials","a":"v　ກ﻿ﬃ᠎","out":"VF"}
+{"f":"initials","a":"ա﻿’","out":"Ա"}
+{"f":"initials","a":"😀 ²﻿क्᠎","out":"²क"}
+{"f":"initials","a":"ใiv.","out":"I"}
+{"f":"initials","a":"क्\tﬃΐ\tใจ","out":"कจ"}
+{"f":"initials","a":"և","out":"Ե"}
+{"f":"initials","a":"ა\t😀　٣v ","out":"Ა٣"}
+{"f":"initials","a":"-ใจ เ","out":"จ"}
+{"f":"initials","a":"‍ 가᠎iv.เ ß᠎","out":"가S"}
+{"f":"initials","a":"ა 9﻿-\tա ","out":"ᲐԱ"}
+{"f":"initials","a":"ϊ III᠎- anᲐ　٣ ","out":"Ϊ٣"}
+{"f":"initials","a":"iv. ใจև　- ","out":"Iจ"}
+{"f":"initials","a":"Ⅷ᠎क् ٣an ","out":"Ⅷ٣"}
+{"f":"initials","a":"្﻿","out":"?"}
+{"f":"initials","a":"an﻿ĐⅧ\t9　😀 ","out":"A9"}
+{"f":"initials","a":"Nguyễn\t. ใ́","out":"N"}
+{"f":"initials","a":"9ΐ\t😀 ²　","out":"9²"}
+{"f":"initials","a":"ใﬃ ﬃ ใ᠎ǅ﻿","out":"FǄ"}
+{"f":"initials","a":"្ აใจև","out":"Ა"}
+{"f":"initials","a":"် ßⅧ क् ","out":"Sक"}
+{"f":"initials","a":"- ’ΐ　Ⅷ","out":"Ϊ́Ⅷ"}
+{"f":"initials","a":"ﬃ²᠎Ⅷſr\t","out":"F"}
+{"f":"initials","a":"́ ǅSr᠎v ","out":"Ǆ"}
+{"f":"initials","a":"ໃvΐ ศุ ","out":"Vศุ"}
+{"f":"initials","a":"Đ क्ᲐᲐ ","out":"Đक"}
+{"f":"initials","a":"‍\tศุ ٣　ϊ Ⅷ","out":"ศุⅧ"}
+{"f":"initials","a":"🦊្﻿","out":"?"}
+{"f":"initials","a":"ß Ⅷ ","out":"SⅧ"}
+{"f":"initials","a":"Nguyễn᠎ΐ ","out":"N"}
+{"f":"initials","a":"Nguyễn 🦊Sr᠎ใ﻿","out":"NS"}
+{"f":"initials","a":"😀﻿","out":"?"}
+{"f":"initials","a":"Sr Nguyễn﻿́　ა　가　","out":"S가"}
+{"f":"initials","a":"9","out":"9"}
+{"f":"initials","a":".᠎្\tև\t်᠎ΐ᠎","out":"ԵΪ́"}
+{"f":"initials","a":"և\tſr ß　","out":"ԵS"}
+{"f":"initials","a":"ໃ\tv　ſran　","out":"S"}
+{"f":"initials","a":"III\tŉ ²᠎ກ क्᠎٣","out":"Iक"}
+{"f":"initials","a":"ใ\tﬃ 가\tŉ ្\t","out":"ʼ"}
+{"f":"initials","a":"ſr ฺ Đक्\t","out":"SĐ"}
+{"f":"initials","a":"ฺ","out":"?"}
+{"f":"initials","a":"ΐ\tᲐ Nguyễn ","out":"Ϊ́N"}
+{"f":"initials","a":"ฺ .🦊﻿9　가　","out":"9가"}
+{"f":"initials","a":"😀ΐ ใ ß -﻿","out":"Ϊ́S"}
+{"f":"initials","a":"Nguyễn﻿’","out":"N"}
+{"f":"initials","a":"ฺ\t²᠎և 🦊\t.가 ","out":"²가"}
+{"f":"initials","a":"an᠎ΐ᠎្　iv.\t","out":"AI"}
+{"f":"initials","a":"เ ","out":"?"}
+{"f":"initials","a":"ໃ iv..v\t́ ","out":"I"}
+{"f":"initials","a":"III﻿ใจ﻿ﬃ　́　","out":"IF"}
+{"f":"initials","a":"ϊກ’\tⅧ ","out":"ΪⅧ"}
+{"f":"initials","a":". ກ ศุ\tNguyễn　ϊ ","out":"ກΪ"}
+{"f":"initials","a":"ა᠎","out":"Ა"}
+{"f":"initials","a":"်²្　","out":"²"}
+{"f":"initials","a":"9 ","out":"9"}
+{"f":"initials","a":"iv.\t","out":"I"}
+{"f":"initials","a":"် ǅ᠎Ა ","out":"Ǆ"}
+{"f":"initials","a":"́﻿가\tໃ क्　v","out":"가V"}
+{"f":"initials","a":"ใ᠎Nguyễń ","out":"N"}
+{"f":"initials","a":"가် Sr","out":"가S"}
+{"f":"initials","a":"ฺ᠎เ﻿ใ﻿ſr ² ΐ\t","out":"Ϊ́"}
+{"f":"initials","a":"ກϊ　Đ﻿և﻿","out":"ກԵ"}
+{"f":"initials","a":"iv. ĐĐŉ﻿ใև ","out":"IԵ"}
+{"f":"initials","a":"և क्᠎ໃक्﻿","out":"Եक"}
+{"f":"initials","a":"և﻿","out":"Ե"}
+{"f":"initials","a":"ใจ ","out":"จ"}
+{"f":"initials","a":"‍Srևß ","out":"S"}
+{"f":"initials","a":"😀ﬃ","out":"F"}
+{"f":"initials","a":"្III ","out":"I"}
+{"f":"initials","a":"’　́ ","out":"?"}
+{"f":"initials","a":"ϊϊ᠎် ","out":"Ϊ"}
+{"f":"initials","a":"ſr Nguyễn﻿́ ","out":"SN"}
+{"f":"initials","a":"្　်ა　́᠎","out":"Ა"}
+{"f":"initials","a":"😀﻿²\t٣　","out":"²٣"}
+{"f":"initials","a":"an　‍﻿ﬃ 가﻿","out":"A가"}
+{"f":"initials","a":"²Sr Nguyễn᠎ໃ ်\t","out":"²N"}
+{"f":"initials","a":"٣᠎’﻿","out":"٣"}
+{"f":"initials","a":"ศุ\tΐ﻿","out":"ศุΪ́"}
+{"f":"initials","a":"‍﻿ა\t́և ","out":"ᲐԵ"}
+{"f":"initials","a":"ևक् an﻿","out":"ԵA"}
+{"f":"initials","a":"և﻿ໃ ² և\t","out":"ԵԵ"}
+{"f":"initials","a":"iv.᠎เ\t","out":"I"}
+{"f":"initials","a":"Აſr﻿’","out":"Ა"}
+{"f":"initials","a":"가 Ა. ใ᠎ß ","out":"가S"}
+{"f":"initials","a":"် ² ϊ’᠎क्᠎","out":"²Ϊ"}
+{"f":"initials","a":"ա᠎anⅧ","out":"Ա"}
+{"f":"initials","a":"ກ ΐ ","out":"ກΪ́"}
+{"f":"initials","a":"Ა 😀᠎်\tใจ ໃ","out":"Ა"}
+{"f":"initials","a":"-Ა ΐ﻿","out":"ᲐΪ́"}
+{"f":"initials","a":"² 😀 IIIϊ᠎Đ क्᠎","out":"²क"}
+{"f":"initials","a":".﻿ßſr ","out":"S"}
+{"f":"initials","a":"ฺan","out":"A"}
+{"f":"initials","a":".² ß\t😀 Ⅷ ","out":"²Ⅷ"}
+{"f":"initials","a":"9 😀 ","out":"9"}
+{"f":"initials","a":"́\tა ΐໃ᠎ſr᠎","out":"ᲐΪ́"}
+{"f":"initials","a":"😀 ฺ 가","out":"가"}
+{"f":"initials","a":"ใจǅ﻿ŉ᠎क्\tա","out":"จԱ"}
+{"f":"initials","a":"IIIĐ 🦊　. ŉv ","out":"Iʼ"}
+{"f":"initials","a":"ໃ ა","out":"Ა"}
+{"f":"initials","a":"Sr﻿an﻿","out":"SA"}
+{"f":"initials","a":"’\tŉ","out":"ʼ"}
+{"f":"initials","a":"III᠎- Srใ　가 ΐ﻿","out":"IΪ́"}
+{"f":"initials","a":"ໃ . 가 ‍\tIII﻿’","out":"가"}
+{"f":"initials","a":"iv. ́﻿","out":"I"}
+{"f":"initials","a":"ใจ เ","out":"จ"}
+{"f":"initials","a":"ฺ　ใจ 9᠎ΐ","out":"จ9"}
+{"f":"initials","a":"🦊 Srv ﬃ﻿","out":"SF"}
+{"f":"initials","a":"ใΐ﻿Ა ฺ ²ǅ᠎","out":"Ϊ́²"}
+{"f":"initials","a":"เ an\tﬃ ϊ᠎","out":"Ϊ"}
+{"f":"initials","a":"Ⅷໃ﻿","out":"Ⅷ"}
+{"f":"initials","a":"ใ ","out":"?"}
+{"f":"initials","a":"ฺᲐ ‍ ’ ","out":"Ა"}
+{"f":"initials","a":"ß Đ﻿٣ ","out":"S٣"}
+{"f":"initials","a":"III ŉა ","out":"Iʼ"}
+{"f":"initials","a":"anใจ﻿","out":"A"}
+{"f":"initials","a":"ǅ　9\tv\t","out":"ǄV"}
+{"f":"initials","a":"가가 vฺ Sr ်﻿","out":"가V"}
+{"f":"initials","a":"an ‍ ſr　","out":"AS"}
+{"f":"initials","a":"Nguyễn Nguyễn ","out":"NN"}
+{"f":"initials","a":"²III an﻿‍᠎ใจ ໃ ","out":"²"}
+{"f":"initials","a":"ใจ 9 Nguyễn\t","out":"จN"}
+{"f":"initials","a":"ა ","out":"Ა"}
+{"f":"initials","a":"Sr .᠎Đ ໃ᠎ﬃ ກ ","out":"Sກ"}
+{"f":"initials","a":"an ","out":"A"}
+{"f":"initials","a":"ກ เ 😀ศุ😀 ﬃ᠎","out":"ກF"}
+{"f":"initials","a":"Đ　ฺ ","out":"Đ"}
+{"f":"initials","a":"և᠎ϊ","out":"Ե"}
+{"f":"initials","a":"Nguyễn﻿ა ǅ ა ΐ","out":"NΪ́"}
+{"f":"initials","a":"ฺ ศุ᠎🦊. ","out":"ศุ"}
+{"f":"initials","a":"’　ſr\t","out":"S"}
+{"f":"initials","a":"ศุⅧ﻿ΐ　","out":"ศุΪ́"}
+{"f":"initials","a":"Ა","out":"Ა"}
+{"f":"initials","a":"가 🦊﻿Sr\tϊ　²","out":"가²"}
+{"f":"initials","a":"ΐ III﻿-😀 ","out":"Ϊ́I"}
+{"f":"initials","a":"III\t-\t","out":"I"}
+{"f":"initials","a":"ա ’ v เ﻿🦊 ","out":"Ա"}
+{"f":"initials","a":"აϊ","out":"Ა"}
+{"f":"initials","a":"Ა가٣가\t","out":"Ა"}
+{"f":"initials","a":"ŉϊ ſr　’","out":"ʼS"}
+{"f":"initials","a":"² ა 9 ศุա﻿ǅ","out":"²Ǆ"}
+{"f":"initials","a":"🦊﻿Nguyễn﻿","out":"N"}
+{"f":"initials","a":"ใ ﬃ᠎ſrใจ　","out":"F"}
+{"f":"initials","a":"เກใ","out":"ກ"}
+{"f":"initials","a":"Ⅷ가 ","out":"Ⅷ"}
+{"f":"initials","a":"가﻿្ใจΐ　.　","out":"가จ"}
+{"f":"initials","a":"v　IIIໃ᠎v᠎","out":"VI"}
+{"f":"initials","a":"ΐ‍ໃ ","out":"Ϊ́"}
+{"f":"initials","a":"v an\t-เ\t","out":"V"}
+{"f":"initials","a":"٣’ ្ 가﻿iv.\t","out":"٣가"}
+{"f":"initials","a":"Nguyễn ใจ ฺ ²　’﻿","out":"N²"}
+{"f":"initials","a":"្ŉ","out":"ʼ"}
+{"f":"initials","a":"IIISr﻿ΐ Nguyễn ","out":"IN"}
+{"f":"initials","a":"Ა Đ","out":"ᲐĐ"}
+{"f":"initials","a":"Ⅷ v﻿","out":"ⅧV"}
+{"f":"initials","a":"가 ٣\tſr\t́ǅSr","out":"가Ǆ"}
+{"f":"initials","a":"ŉ ်　","out":"ʼ"}
+{"f":"initials","a":"III²\tศุ᠎🦊 ","out":"Iศุ"}
+{"f":"initials","a":"Ⅷ　្ . ΐ﻿","out":"ⅧΪ́"}
+{"f":"initials","a":"្　ﬃ　. ſr﻿","out":"FS"}
+{"f":"initials","a":"ſrĐ ","out":"S"}
+{"f":"initials","a":"ໃ ﬃŉ﻿²III　","out":"²"}
+{"f":"initials","a":"क् - ","out":"क"}
+{"f":"initials","a":"ใ\t","out":"?"}
+{"f":"initials","a":"ฺ\t","out":"?"}
+{"f":"initials","a":"ß² ","out":"S"}
+{"f":"initials","a":"ใ ́\t","out":"?"}
+{"f":"initials","a":"ກᲐ9 ა an ្ ","out":"ກA"}
+{"f":"initials","a":".﻿ฺ ſr","out":"S"}
+{"f":"initials","a":"ฺ ϊ﻿NguyễnSr","out":"ΪN"}
+{"f":"initials","a":"क्﻿III ","out":"कI"}
+{"f":"initials","a":"Ა ßŉ ß ","out":"ᲐS"}
+{"f":"initials","a":"ใฺ","out":"?"}
+{"f":"initials","a":"😀\tv᠎เ Sr ΐ ","out":"VΪ́"}
+{"f":"initials","a":"Sr ใ᠎‍ Აศุ ","out":"SᲐ"}
+{"f":"initials","a":"և﻿្ ა᠎́an᠎","out":"ԵᲐ"}
+{"f":"initials","a":"ΐ\tﬃiv.᠎ŉ 가\t","out":"Ϊ́가"}
+{"f":"initials","a":"և\t","out":"Ե"}
+{"f":"initials","a":"ǅ ǅ᠎Nguyễnǅ　်","out":"ǄǄ"}
+{"f":"initials","a":"ǅ　","out":"Ǆ"}
+{"f":"initials","a":"ศุใจ ‍﻿","out":"ศุ"}
+{"f":"initials","a":".﻿","out":"?"}
+{"f":"initials","a":"²́\t9　IIIan﻿","out":"²I"}
+{"f":"initials","a":"٣\tv ໃ́　","out":"٣"}
+{"f":"initials","a":"🦊 ա Ა","out":"ԱᲐ"}
+{"f":"initials","a":"Ა","out":"Ა"}
+{"f":"initials","a":"III﻿ใจ　Ⅷ Ⅷ﻿٣ क्᠎","out":"Iक"}
+{"f":"initials","a":"ใจ᠎ກ😀 -²","out":"จ²"}
+{"f":"initials","a":"ա\t","out":"Ա"}
+{"f":"initials","a":"🦊﻿9 ٣ iv. - ","out":"9٣"}
+{"f":"initials","a":"ŉNguyễn Nguyễn🦊 가","out":"ʼ가"}
+{"f":"initials","a":"ໃ ","out":"?"}

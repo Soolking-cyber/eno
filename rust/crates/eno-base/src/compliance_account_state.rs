@@ -97,6 +97,10 @@ pub fn assert_transition(from: VerificationStatus, to: VerificationStatus) -> Re
 }
 
 #[cfg(test)]
+#[path = "compliance_account_state_tests.rs"]
+mod state_tests;
+
+#[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;

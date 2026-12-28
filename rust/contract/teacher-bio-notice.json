@@ -1,0 +1,13 @@
+{
+ "version": "2026-10-22",
+ "parts": [
+  {"en":"Improve with AI","vi":"Cải thiện bằng AI"},
+  {"en":"Improve with AI sends your About text and these answers to Anthropic’s Claude AI (Google’s Gemini as a backup), outside Vietnam:","vi":"Cải thiện bằng AI gửi phần giới thiệu và các câu trả lời sau đến AI Claude của Anthropic (dự phòng là AI Gemini của Google), ngoài Việt Nam:"},
+  {"en":"subjects, age groups, experience, teaching jobs, degree, certificates, nationality, English level, other languages, the work you want, headline, and where you live, can teach or would move to.","vi":"môn dạy, lứa tuổi học viên, kinh nghiệm, công việc giảng dạy, bằng cấp, chứng chỉ, quốc tịch, trình độ tiếng Anh, ngôn ngữ khác, loại công việc bạn tìm, tiêu đề, và nơi bạn sống, có thể dạy hoặc sẵn sàng chuyển đến."},
+  {"en":"Your About text goes in your own words — minus sentences where we find a phone number, email, link or messenger ID — so a name you wrote in it goes too.","vi":"Phần giới thiệu được gửi nguyên văn — trừ những câu chúng tôi phát hiện có số điện thoại, email, liên kết hoặc ID ứng dụng nhắn tin — nên tên bạn tự viết trong đó cũng được gửi."},
+  {"en":"Your profile’s name and phone number fields, photo, video and CV are never sent.","vi":"Mục họ tên và số điện thoại trong hồ sơ, ảnh, video và CV của bạn không bao giờ được gửi."},
+  {"en":"Neither uses it to train its AI. Each may keep it for a while to answer and check for misuse: Anthropic up to 30 days (2 years if flagged), Google up to 90 days if flagged.","vi":"Cả hai đều không dùng dữ liệu này để huấn luyện AI. Mỗi bên có thể giữ dữ liệu một thời gian để trả kết quả và kiểm tra lạm dụng: Anthropic tối đa 30 ngày (2 năm nếu bị đánh dấu lạm dụng), Google tối đa 90 ngày nếu bị đánh dấu lạm dụng."},
+  {"en":"We keep a record that you asked, not the text.","vi":"Chúng tôi chỉ lưu bản ghi rằng bạn đã yêu cầu, không lưu nội dung."},
+  {"en":"Check the result before you publish.","vi":"Hãy kiểm tra kết quả trước khi đăng hồ sơ."}
+ ]
+}

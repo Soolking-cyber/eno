@@ -10,7 +10,8 @@ use std::thread::JoinHandle;
 use eno_core::cx::Config;
 use eno_db::{Db, DbConfig};
 use eno_fetch::Fetch;
-use serde_json::json;
+use serde::Deserialize;
+use serde_json::{Value, json};
 
 use super::*;
 
@@ -50,32 +51,16 @@ static ROWS: LazyLock<Vec<Row>> = LazyLock::new(|| {
 pub(super) mod neighbours {
     use super::*;
 
-    fn of_size(w: f64, h: f64) -> &'static Steps {
-        let mut steps = ROWS.iter().filter_map(|row| row.steps.as_ref());
-        steps
-            .find(|steps| (f64::from(steps.size.0), f64::from(steps.size.1)) == (w, h))
-            .unwrap()
-    }
-
-    pub fn card_mark_region(w: f64, h: f64) -> Value {
-        of_size(w, h).cover.clone()
-    }
-
-    pub fn watermark_placement(w: f64, h: f64) -> Value {
-        of_size(w, h).contain.clone()
-    }
-
-    pub fn ink_for_grey_pixels(grey: Option<&Value>) -> String {
-        let dark = grey == Some(&json!([255]));
-        if dark { "dark" } else { "light" }.to_owned()
-    }
-
     pub static REMEMBERED: Mutex<Vec<(String, String)>> = Mutex::new(Vec::new());
 
     pub async fn remember_photo_key(_: &eno_db::Db, key: &str, sha: &str) {
         let pair = (key.to_owned(), sha.to_owned());
         REMEMBERED.lock().unwrap().push(pair);
     }
+}
+
+fn region(value: Value) -> Option<Region> {
+    serde_json::from_value(value).ok()
 }
 
 /// Answers each step as sharp did for one row, and only to the recorded question.

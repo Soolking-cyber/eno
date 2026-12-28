@@ -34,11 +34,13 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `guides-edition.json`, `guides.json`, `teach-guides.json` | the words no guide may have; the registries of the guides, without their bodies. They change with every guide carry | export |
 | `tools-registry.json`, `tools-content.json`, `tools-links.json` | the generated tools, their reviews and the pages they may link. They change with every tool carry | export |
 | `calls-protocol.json` | what phones and server agree on in a call: states, end reasons, limits, the fixed words of a call card | export |
+| `classroom-constants.json` | the classroom's closed lists, limits and what its vendors cost. Rust holds them as constants, tests compare them | export |
 | `classroom-texts.json` | the consent texts of the classroom, whose hashes go into the records; the sentences of a voice recording | export |
 | `email-sender.json` | who every mail names as its sender | export |
 | `small-lists.json`, `retired-imports.json`, `seats-and-shelves.json`, `signup-prompt.json`, `site-identity.json`, `itinerary-data.json` | short lists and texts of one module each: eno's own shops, the emoji a message can be answered with, campaigns that may be imported, the app stores' review logins (as hashes) and the shelves no list offers, the words a sign-up beacon may count, what the site says about itself to machines, the trip planner's tables. Where Rust holds one as constants, a test compares them | export |
 | `feed.json`, `geo-places.json`, `gone-listing-ids.json`, `help-topics.json`, `hcmc-old-wards.json` | the patterns that file a partner's product and the feed's seats; places and their coordinates; listings hidden for good; help topics; the wards before 2025 | export |
 | `marketplace-guides.json`, `page-pictures.json` | the guides with a page of their own at the top of the site; the names on guide cards and charts. They change with a guide carry | export |
+| `watermark.json` | the outline of the eno.vn mark and its measured box. A Rust test compares the box with the constants | export |
 | `phone-guides.json` | the buying guides for phones, each with its twin in the other language. They change with a guide carry | export |
 | `mcp-skills.json` | the skills the MCP server at `/api/mcp` offers: text, digest and size | export |
 | `teacher-names.json` | countries and languages as Intl names them on the live image, in English and Vietnamese; written anew only on Linux | export |
@@ -53,6 +55,7 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `mt-words.json` | the units, currencies, forbidden words and word lists by which that translation judges the newer listing languages | export |
 | `ad-banned.json`, `admin-macros.json` | the word lists and patterns of the advertising screen; the moderation messages a person can be sent | export |
 | `brand-icons.json` | slug and title of every logo of the npm package `simple-icons`, without its drawing; changes only when that package is updated | export |
+| `haga-partner.json` | the repair partner HAGA: its names, the groups its repairs are listed in, and what the first import wrote as its price lines (a frozen record) | export |
 | `partner-shops.json` | the partner shops: whose unread chats eno's team counts, the page with each one's return policy, its own website | export |
 | `price-rules.json` | the shelves that get a price band without a model and what it is keyed on; the version of the price-alert notice. Rust holds them as constants, tests compare them | export |
 | `teacher-photo-check.json`, `listing-photo.json` | what the AI is told before it looks at a teacher's profile photo or a listing's photo, the shape of its answer, and what the seller is told | export |
@@ -64,6 +67,8 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `severe-abuse-words.json` | the words of severe abuse no text on the site may have, by kind, and those that count only with their accents | export |
 | `guide-tickets.json` | the tour or ticket under a travel guide, by guide; constants in Rust, and a test compares them | export |
 | `teacher-import-notice.json` | the words beside "Read my CV", whose hash goes into the consent record | export |
+| `teacher-bio.json` | what the model is told before it rewrites a teacher's About text, and what is added after an answer that was no good | export |
+| `teacher-bio-notice.json` | the words beside "Improve with AI", whose hash goes into the consent record | export |
 | `ui-strings.json` | every English text of the interface, as the nightly translation job reads it. It changes with the site's wording | export |
 | `model-lineage.json`, `school-logos.json` | the lines and spellings of each brand's models; the logo tiles of the schools. Both from generated files | export |
 | `moderation-prompt.json` | what the AI is told before it judges a listing, in the three pieces around the words of the caller and the seller; the server writes the title and the description as JSON text, quotes included | export |

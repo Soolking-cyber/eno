@@ -1,0 +1,257 @@
+{"empty":"DELETE FROM \"PushSubscription\"; DELETE FROM \"NativePushToken\"; DELETE FROM \"Profile\";\nINSERT INTO \"Profile\" (id, \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-00000000abcd', 't1', '2020-01-01'), ('00000000-0000-4000-8000-00000000abce', 't2', '2020-01-01');\nINSERT INTO \"PushSubscription\" (id, \"profileId\", endpoint, p256dh, auth, \"userAgent\", \"createdAt\") VALUES ('old1', '00000000-0000-4000-8000-00000000abcd', 'https://fcm.googleapis.com/fcm/send/mine', 'k1', 'a1', 'Agent', '2020-01-01'), ('old2', '00000000-0000-4000-8000-00000000abce', 'https://fcm.googleapis.com/fcm/send/theirs', 'k2', 'a2', NULL, '2020-01-01'), ('old3', NULL, 'https://fcm.googleapis.com/fcm/send/nobody', 'k3', 'a3', 'Agent', '2020-01-01');\nINSERT INTO \"NativePushToken\" (id, \"profileId\", token, platform, \"createdAt\") VALUES ('old1', '00000000-0000-4000-8000-00000000abcd', 'mine', 'ios', '2020-01-01'), ('old2', '00000000-0000-4000-8000-00000000abce', 'theirs', 'android', '2020-01-01'), ('old3', NULL, 'nobody', 'ios', '2020-01-01')","state":"SELECT jsonb_build_array(CASE WHEN id ~ '^c[a-z0-9]{24}$' THEN 'new' ELSE id END, right(\"profileId\"::text, 4), CASE WHEN length(endpoint) > 300 THEN md5(endpoint) ELSE endpoint END, CASE WHEN length(p256dh) > 300 THEN md5(p256dh) ELSE p256dh END, CASE WHEN length(auth) > 300 THEN md5(auth) ELSE auth END, \"userAgent\", CASE WHEN \"createdAt\" = '2020-01-01' THEN 'old' WHEN abs(extract(epoch FROM \"createdAt\" - (now() AT TIME ZONE 'utc'))) < 60 THEN 'now' ELSE \"createdAt\"::text END)::text AS row FROM \"PushSubscription\" UNION ALL SELECT jsonb_build_array(CASE WHEN id ~ '^c[a-z0-9]{24}$' THEN 'new' ELSE id END, right(\"profileId\"::text, 4), CASE WHEN length(token) > 300 THEN md5(token) ELSE token END, platform, CASE WHEN \"createdAt\" = '2020-01-01' THEN 'old' WHEN abs(extract(epoch FROM \"createdAt\" - (now() AT TIME ZONE 'utc'))) < 60 THEN 'now' ELSE \"createdAt\"::text END)::text FROM \"NativePushToken\" ORDER BY 1","start":["[\"old1\", \"abcd\", \"https://fcm.googleapis.com/fcm/send/mine\", \"k1\", \"a1\", \"Agent\", \"old\"]","[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]","[\"old2\", \"abce\", \"https://fcm.googleapis.com/fcm/send/theirs\", \"k2\", \"a2\", null, \"old\"]","[\"old2\", \"abce\", \"theirs\", \"android\", \"old\"]","[\"old3\", null, \"https://fcm.googleapis.com/fcm/send/nobody\", \"k3\", \"a3\", \"Agent\", \"old\"]","[\"old3\", null, \"nobody\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","sub":null,"body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-subscribe","sub":null,"body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-subscribe","sub":null,"body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-subscribe","sub":"","body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-subscribe","sub":"","body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-subscribe","sub":"","body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-subscribe","body":"","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":" ","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"{","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"nope","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"null","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":" null ","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"[]","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"[1]","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"\"x\"","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"\"\"","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"5","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"0","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"true","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"false","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{}x","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"[null]","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"ï»¿{}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"ï»¿ï»¿{}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":" {}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"{\"a\":ÿ}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"\\ud83\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"{'token':'a'}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\",}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","sub":null,"body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-unsubscribe","sub":null,"body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-unsubscribe","sub":null,"body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-unsubscribe","sub":"","body":"not json","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-unsubscribe","sub":"","body":"{}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-unsubscribe","sub":"","body":"{\"endpoint\":\"§new\",\"keys\":{\"p256dh\":\"p\",\"auth\":\"a\"}}","status":401,"text":"{\"error\":\"auth_required\"}"}
+{"route":"native-unsubscribe","body":"","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":" ","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"{","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"nope","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"null","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":" null ","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"[]","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"[1]","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"\"x\"","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"\"\"","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"5","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"0","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"true","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"false","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{}x","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"[null]","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"ï»¿{}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"ï»¿ï»¿{}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":" {}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"{\"a\":ÿ}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\ud83\"}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"{'token':'a'}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\",}","status":400,"text":"{\"error\":\"Invalid body\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"],"came":["[\"old1\", \"abcd\", \"mine\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old2\", \"abce\", \"theirs\", \"android\", \"old\"]"],"came":["[\"old2\", \"abcd\", \"theirs\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"theirs\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old3\", null, \"nobody\", \"ios\", \"old\"]"],"came":["[\"old3\", \"abcd\", \"nobody\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"nobody\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"unknown\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"unknown\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"unknown\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\" mine \",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"],"came":["[\"old1\", \"abcd\", \"mine\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\" mine \"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"\\ufeffmine\\u00a0\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"],"came":["[\"old1\", \"abcd\", \"mine\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\ufeffmine\\u00a0\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\\u0085\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"mine\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\\u0085\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"\\u200bmine\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"​mine\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\u200bmine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"\\u2028mine\\u3000\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"],"came":["[\"old1\", \"abcd\", \"mine\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\u2028mine\\u3000\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"\",\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"   \",\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"   \"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":null,\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":null}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":false,\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":false}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":true,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"true\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":true}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":0,\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":0}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":-0,\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":-0}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":0.0,\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":0.0}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":1,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"1\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":1}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":123,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"123\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":123}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":-1.50,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"-1.5\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":-1.50}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":1e21,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"1e+21\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":1e21}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":1e-7,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"1e-7\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":1e-7}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":123456789012345680000,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"123456789012345680000\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":123456789012345680000}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":9007199254740993,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"9007199254740992\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":9007199254740993}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":0.1,\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"0.1\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":0.1}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[],\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":[]}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[[]],\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":[[]]}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[\"mine\"],\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"],"came":["[\"old1\", \"abcd\", \"mine\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":[\"mine\"]}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":[\"a\",\"b\"],\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"a,b\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":[\"a\",\"b\"]}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[1,null,[2,\"a\"]],\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"1,,2,a\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":[1,null,[2,\"a\"]]}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[null],\"platform\":\"android\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":[null]}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[\" mine\"],\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"],"came":["[\"old1\", \"abcd\", \"mine\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":[\" mine\"]}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":{},\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":{}}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":{\"a\":1},\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":{\"a\":1}}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[{}],\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":[{}]}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"Gá»m ð\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"Gốm 😀\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"Gá»m ð\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"\\ud83d\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"�\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\ud83d\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\\udc00x\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"mine�x\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\\udc00x\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"MINE\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"MINE\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"MINE\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"a\\nb\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"a\\nb\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"a\\nb\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"\\u0000\",\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\u0000\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\\u0000\",\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\\u0000\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"\\u0001\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"\\u0001\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\u0001\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":{\"toString\":1},\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":{\"toString\":1}}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":{\"toString\":null},\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":{\"toString\":null}}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":{\"toString\":\"x\",\"valueOf\":\"y\"},\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":{\"toString\":\"x\",\"valueOf\":\"y\"}}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":[{\"toString\":1}],\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":[{\"toString\":1}]}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":[[1,{\"toString\":1}]],\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":[[1,{\"toString\":1}]]}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":{\"a\":{\"toString\":1}},\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":{\"a\":{\"toString\":1}}}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":{\"valueOf\":1},\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":{\"valueOf\":1}}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":{\"__proto__\":{\"toString\":1}},\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":{\"__proto__\":{\"toString\":1}}}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":{\"__proto__\":null},\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":{\"__proto__\":null}}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":{\"join\":1},\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"[object Object]\", \"android\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":{\"join\":1}}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":[\"\\u0000\"],\"platform\":\"android\"}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-unsubscribe","body":"{\"token\":[\"\\u0000\"]}","status":500,"text":"{\"error\":\"internal_error\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":\"ios\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"new\", \"ios\", \"now\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\"ios\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old2\", \"abce\", \"theirs\", \"android\", \"old\"]"],"came":["[\"old2\", \"abcd\", \"theirs\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\"ios\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old3\", null, \"nobody\", \"ios\", \"old\"]"],"came":["[\"old3\", \"abcd\", \"nobody\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"new\", \"android\", \"now\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"],"came":["[\"old1\", \"abcd\", \"mine\", \"android\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old2\", \"abce\", \"theirs\", \"android\", \"old\"]"],"came":["[\"old2\", \"abcd\", \"theirs\", \"android\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\"android\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old3\", null, \"nobody\", \"ios\", \"old\"]"],"came":["[\"old3\", \"abcd\", \"nobody\", \"android\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":\"iOS\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"iOS\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\"iOS\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\"iOS\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":\"web\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"web\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\"web\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\"web\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":\"\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\"\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\"\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":\" ios\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\" ios\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\" ios\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\" ios\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":\"ios \"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios \"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":\"ios \"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":\"ios \"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":null}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":null}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":null}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":null}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":1}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":1}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":1}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":1}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":true}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":true}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":true}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":true}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":[\"ios\"]}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":[\"ios\"]}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":[\"ios\"]}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":[\"ios\"]}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\",\"platform\":{\"a\":1}}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":{\"a\":1}}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"theirs\",\"platform\":{\"a\":1}}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"nobody\",\"platform\":{\"a\":1}}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"new\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"platform\":\"ios\"}","status":400,"text":"{\"error\":\"invalid_token\"}"}
+{"route":"native-subscribe","body":"{\"token\":\"a\",\"token\":\"b\",\"platform\":\"x\",\"platform\":\"ios\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"b\", \"ios\", \"now\"]"]}
+{"route":"native-subscribe","body":"{\"platform\":\"ios\",\"\\u0074oken\":\"new\"}","status":200,"text":"{\"ok\":true}","came":["[\"new\", \"abcd\", \"new\", \"ios\", \"now\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"theirs\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"nobody\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"unknown\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"MINE\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine \"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\" mine\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine#x\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"\\tmine\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"mine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"theirs\"}","status":200,"text":"{\"ok\":true}","gone":["[\"old2\", \"abce\", \"theirs\", \"android\", \"old\"]"]}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"nobody\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"unknown\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"MINE\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"mine \"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\" mine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"mine#x\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","sub":"00000000-0000-4000-8000-00000000abce","body":"{\"token\":\"\\tmine\"}","status":200,"text":"{\"ok\":true}"}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000abce"],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000abce"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000ABCD"],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000ABCD"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":[""],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":[""],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":[" "],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":[" "],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000abcd","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["00000000-0000-4000-8000-00000000abcd","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["","00000000-0000-4000-8000-00000000abcd"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["user-2"],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["user-2"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}
+{"route":"native-subscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["é"],"status":200,"text":"{\"ok\":true}"}
+{"route":"native-unsubscribe","body":"{\"token\":\"mine\",\"platform\":\"ios\"}","acting":["é"],"status":200,"text":"{\"ok\":true}","gone":["[\"old1\", \"abcd\", \"mine\", \"ios\", \"old\"]"]}

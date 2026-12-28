@@ -207,7 +207,10 @@ fn groups() -> Vec<HagaServiceGroup> {
         .map(|g| HagaServiceGroup {
             key: s(&g["key"]),
             device: g["device"].clone(),
-            kinds: list(&g["kinds"]).iter().map(|_| Kind {}).collect(),
+            kinds: list(&g["kinds"])
+                .iter()
+                .map(|k| serde_json::from_value::<Kind>(k.clone()).unwrap())
+                .collect(),
             title: g["title"].clone(),
             intro: g["intro"].clone(),
         })

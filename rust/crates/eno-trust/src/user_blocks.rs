@@ -501,3 +501,7 @@ pub async fn hidden_seller_ids_for(ctx: &Cx, me: Uuid) -> Result<Vec<String>, Db
 pub fn is_missing_table(e: &DbError) -> bool {
     e.sqlstate().as_deref() == Some("42P01")
 }
+
+#[cfg(test)]
+#[path = "user_blocks_tests.rs"]
+mod tests;

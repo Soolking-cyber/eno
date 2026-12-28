@@ -787,3 +787,7 @@ fn signature(word: &str) -> Option<Signature> {
         d: word.contains('đ'),
     })
 }
+
+#[cfg(test)]
+#[path = "publish_guard_tests.rs"]
+pub(crate) mod tests;

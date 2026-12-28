@@ -40,4 +40,5 @@ url = "2"
 uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
-tokio = { version = "1.55.0", features = ["test-util"] }
+tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt", "test-util"] }
+tower = { version = "0.5", features = ["util"] }

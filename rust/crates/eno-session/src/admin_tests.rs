@@ -210,7 +210,7 @@ fn bearer(token: &str) -> HeaderMap {
 
 fn cookies(line: &str) -> HeaderMap {
     let mut headers = HeaderMap::new();
-    headers.insert(COOKIE, line.parse().unwrap());
+    headers.insert(COOKIE, HeaderValue::from_bytes(line.as_bytes()).unwrap());
     headers
 }
 
@@ -430,7 +430,7 @@ async fn a_session_the_auth_server_has_ended_is_forgotten() {
     let server = Server::start(&[]).await;
     let name = server.http.cookie_name().to_owned();
     let line = format!(
-        "{}; {name}.0=a; {name}.01=a; {name}-code-verifier=v; x=1",
+        "n=Trần; né=1; {}; {name}.0=a; {name}.01=a; {name}-code-verifier=v; x=1",
         server.cookie(&server.good(), 3600)
     );
     server.answers(403, json!({ "error_code": "session_not_found" }));

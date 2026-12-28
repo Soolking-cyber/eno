@@ -649,7 +649,6 @@ async fn answers_as_the_typescript_does() {
 
 /// The first whole run with the rules of the other files, instead of their recorded answers.
 #[tokio::test(start_paused = true)]
-#[ignore = "needs reply_parts (shared:lib/classroom#4) and may_be_spoken (#1)"]
 async fn answers_as_the_typescript_does_with_the_real_rules() {
     assert!(compare(RULES, FILES).await > 80);
 }

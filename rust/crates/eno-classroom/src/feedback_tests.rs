@@ -179,7 +179,7 @@ async fn fill(admin: &mut PgConnection, clear: &str, case: &Value) {
 /// `CLASSROOM_2_DB="$(fleetdb shared-lib_classroom-2)"`: it is emptied. `CLASSROOM_2_CASES`: another recording, `oracle/full/db.jsonl`.
 /// `CLASSROOM_2_ROLE`: the build logs in as this role, which `oracle/probe/run.sh` gives the rights in `oracle/grants.toml` and no others.
 #[tokio::test]
-#[ignore = "needs a throwaway database, and waits for the bodies of shared-lib_classroom-1, shared-lib_classroom-4 and shared-lib-43"]
+#[ignore = "needs a throwaway database"]
 async fn the_same_rows_are_left() {
     let url = std::env::var("CLASSROOM_2_DB").unwrap();
     assert!(

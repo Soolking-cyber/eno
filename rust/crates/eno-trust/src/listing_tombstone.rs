@@ -14,14 +14,12 @@ use js_compat::{json, text};
 use serde_json::{Map, Value};
 use sqlx::QueryBuilder;
 #[cfg(test)]
-use tests::stand_in::{append_audit, write_tombstones};
+use tests::stand_in::append_audit;
 
 #[cfg(not(test))]
 use crate::compliance_audit::append_audit;
 use crate::compliance_audit::{ActorType, AuditInput, SubjectType};
-#[cfg(not(test))]
-use crate::storage_tombstones::write_tombstones;
-use crate::storage_tombstones::{TombstoneReason, TombstoneRef};
+use crate::storage_tombstones::{TombstoneReason, TombstoneRef, write_tombstones};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum RemovalActor {
