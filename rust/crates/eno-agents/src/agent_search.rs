@@ -155,9 +155,22 @@ const STOP: [&str; 23] = [
     "i", "my", "on", "with", "at", "vn", "vietnam", "viet", "nam",
 ];
 
-/// The guides whose title or description has the words, the best first.
+/// The live guides whose title or description has the words, the best first.
 #[must_use]
 pub fn match_guides(q: &str, entries: &[GuideEntry], now: DbTime, max: usize) -> Vec<GuideHit> {
+    let live = entries
+        .iter()
+        .filter(|e| is_guide_live(e, now.millis(), has_guide_content) && is_guide_listed(e.slug))
+        .map(|e| GuideHit {
+            title: guide_label(e.slug).to_owned(),
+            url: format!("https://eno.vn{}", guide_path(e.slug, e.lang)),
+            blurb: guide_blurb(e.slug).to_owned(),
+            lang: e.lang,
+        });
+    best_guides(q, live, max)
+}
+
+fn best_guides(q: &str, guides: impl Iterator<Item = GuideHit>, max: usize) -> Vec<GuideHit> {
     let q = fold(q);
     let words: Vec<&str> = q
         .split(|c: char| !(c.is_ascii_lowercase() || c.is_ascii_digit()))
@@ -166,26 +179,18 @@ pub fn match_guides(q: &str, entries: &[GuideEntry], now: DbTime, max: usize) ->
     if words.is_empty() {
         return Vec::new();
     }
-    let mut hits: Vec<(usize, &GuideEntry)> = entries
-        .iter()
-        .filter(|e| is_guide_live(e, now.millis(), has_guide_content) && is_guide_listed(e.slug))
-        .map(|e| {
-            let (title, blurb) = (fold(guide_label(e.slug)), fold(guide_blurb(e.slug)));
+    let mut hits: Vec<(usize, GuideHit)> = guides
+        .map(|guide| {
+            let (title, blurb) = (fold(&guide.title), fold(&guide.blurb));
             let points = |word: &&str| {
                 usize::from(title.contains(word)) * 2 + usize::from(blurb.contains(word))
             };
-            (words.iter().map(points).sum(), e)
+            (words.iter().map(points).sum(), guide)
         })
         .filter(|(score, _)| *score >= words.len().min(2))
         .collect();
     hits.sort_by_key(|(score, _)| Reverse(*score));
-    let hit = |(_, e): (usize, &GuideEntry)| GuideHit {
-        title: guide_label(e.slug).to_owned(),
-        url: format!("https://eno.vn{}", guide_path(e.slug, e.lang)),
-        blurb: guide_blurb(e.slug).to_owned(),
-        lang: e.lang,
-    };
-    hits.into_iter().take(max).map(hit).collect()
+    hits.into_iter().take(max).map(|(_, guide)| guide).collect()
 }
 
 /// A field as one line that cannot be taken for a heading.

@@ -9,6 +9,8 @@ use serde_json::json;
 use super::*;
 use crate::agent_search_intent::tests::cases;
 
+const NOW: i64 = 1_798_000_000_000;
+
 /// `formatMoneyFull(n, '₫', 'en')`, until `eno_base::vnd` has its body.
 fn money(n: f64) -> String {
     format!("{} đ", format_number(number::round(n), Locale::En, 0, 0))
@@ -23,13 +25,37 @@ fn plain(value: &impl Serialize) -> Value {
     serde_json::from_str(&text).unwrap()
 }
 
+/// The search over a list of the recording's own, so that a new guide changes the site and not this comparison. All of them were live at
+/// `NOW`, none at the other moment.
 fn hits(q: &str, now: i64) -> Vec<GuideHit> {
-    match_guides(
-        q,
-        guides(),
-        DbTime::from_millis(now).unwrap(),
-        AGENT_GUIDES_MAX,
-    )
+    const LIST: &str = include_str!("../tests/fixtures/shared-lib-4-guides.json");
+    let list: Vec<(String, String, String, String)> = serde_json::from_str(LIST).unwrap();
+    let list = list.into_iter().map(|(title, url, blurb, lang)| GuideHit {
+        title,
+        url,
+        blurb,
+        lang: if lang == "en" { Lang::En } else { Lang::Vi },
+    });
+    best_guides(q, list.filter(|_| now == NOW), AGENT_GUIDES_MAX)
+}
+
+/// What the site itself searches: its live guides, each under its own title.
+#[test]
+fn a_guide_of_the_registry_is_found_by_its_title_once_it_is_live() {
+    let find = |q: &str, now| {
+        let now = DbTime::from_millis(now).unwrap();
+        match_guides(q, guides(), now, usize::MAX)
+    };
+    let shown = eno_base::guides_registry::live_guides(NOW);
+    for guide in shown.iter().step_by(40) {
+        let title = guide_label(guide.slug);
+        let hits = find(title, NOW);
+        let url = format!("https://eno.vn{}", guide_path(guide.slug, guide.lang));
+        let hit = hits.iter().find(|hit| hit.url == url).unwrap();
+        assert_eq!((hit.title.as_str(), hit.lang), (title, guide.lang));
+        assert_eq!(hit.blurb, guide_blurb(guide.slug));
+        assert!(find(title, 1_780_000_000_000).is_empty(), "{title}");
+    }
 }
 
 #[test]
@@ -89,9 +115,7 @@ fn as_typescript() {
                     words: text("words").unwrap_or_default(),
                     raw: text("raw").unwrap_or_default(),
                 };
-                let guides = case["guides"]
-                    .as_str()
-                    .map_or(Vec::new(), |q| hits(q, 1_798_000_000_000));
+                let guides = case["guides"].as_str().map_or(Vec::new(), |q| hits(q, NOW));
                 let total = case["total"].as_f64().unwrap();
                 json!(render(
                     q.unwrap(),
