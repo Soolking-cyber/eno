@@ -21,10 +21,11 @@ use serde_json::{Value, json};
 
 use crate::{
     mcp_modern::LEGACY_VERSIONS,
+    mcp_search_tools::SearchDeps,
     routes::{
         mcp::{
-            AdPixels, Live, McpDeps, PublicFailure, SEARCH_UI_URI, Tools, answered, arguments,
-            error, result, tool_error,
+            AdPixels, Live, McpDeps, PublicFailure, Reads, SEARCH_UI_URI, Tools, answered,
+            arguments, error, result, tool_error,
         },
         mcp_clients_grok::oauth,
     },
@@ -311,6 +312,11 @@ pub(crate) fn routes_with<T: Tools>(tools: T) -> Router<Cx> {
         )
         .done();
     Router::new().route("/api/mcp/search", methods)
+}
+
+/// The address without the ad tools' parts, which it never runs.
+pub fn reads(search: SearchDeps) -> Router<Cx> {
+    routes_with(Reads(search))
 }
 
 pub fn routes<P: AdPixels>(deps: Arc<McpDeps<P>>) -> Router<Cx> {

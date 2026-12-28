@@ -408,7 +408,10 @@ const READS: Record<string, string[]> = {
   'listings-map': ['district-words.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'rever-buildings.json', 'school-logos.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   'brand-models': ['small-lists.json'],
   // Partners and AI agents.
-  'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [],
+  'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [], 'partner-analytics': [],
+  'partner-listings': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-ad-tools.json', 'mcp-apps.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json', 'mcp-skills.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp-search': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-apps.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],

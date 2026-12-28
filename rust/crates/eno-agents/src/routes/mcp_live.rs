@@ -79,7 +79,7 @@ fn search_failure(error: SearchError) -> PublicFailure {
 }
 
 /// A search or a docs tool, by its name.
-fn public_kind(name: &str) -> Option<Public> {
+pub(super) fn public_kind(name: &str) -> Option<Public> {
     if is_search(name) {
         return Some(Public::Search);
     }
@@ -87,7 +87,7 @@ fn public_kind(name: &str) -> Option<Public> {
 }
 
 /// A shop, chat or ad tool, by its name.
-fn find_tool(name: &str) -> Option<ToolInfo> {
+pub(super) fn find_tool(name: &str) -> Option<ToolInfo> {
     let def = mcp_tools::shop_tool(name)
         .cloned()
         .or_else(|| {
@@ -106,6 +106,74 @@ fn find_tool(name: &str) -> Option<ToolInfo> {
         scope: def.scope.as_str(),
         retired: def.retired,
     })
+}
+
+/// The arguments of a search or a docs tool, by its schema.
+pub(super) fn parse_public(name: &str, arguments: &Value) -> Result<Args, String> {
+    match DocsTool::by_name(name) {
+        Some(tool) => tool
+            .parse_args(Some(arguments))
+            .map(|argument| Args::Docs(tool, argument)),
+        None => {
+            parse_search_args(name, arguments).map(|parsed| Args::Search(name.to_owned(), parsed))
+        }
+    }
+}
+
+/// The arguments of any other tool, by its schema.
+pub(super) fn parse(name: &str, arguments: Value) -> Result<Args, String> {
+    if mcp_tools::shop_tool(name).is_some() {
+        return mcp_tools::validate(name, arguments)
+            .map(Args::Shop)
+            .map_err(|issues| {
+                let issues: Vec<String> = issues
+                    .iter()
+                    .map(|issue| format!("{}: {}", issue.path, issue.message))
+                    .collect();
+                issues.join("; ")
+            });
+    }
+    match AdToolName::by_name(name) {
+        Some(tool) => parse_ad_args(tool, &arguments).map(|parsed| Args::Ad(tool, parsed)),
+        None => {
+            parse_messaging_args(name, &arguments).map(|parsed| Args::Chat(name.to_owned(), parsed))
+        }
+    }
+}
+
+/// The answer of a search or a docs tool.
+pub(super) async fn call_public(
+    deps: &SearchDeps,
+    cx: &Cx,
+    issuer: &str,
+    args: Args,
+) -> Result<Value, PublicFailure> {
+    match args {
+        Args::Docs(tool, argument) => {
+            tool.call(cx, &argument, issuer)
+                .await
+                .map_err(|refusal| PublicFailure::Refused {
+                    code: refusal.code,
+                    message: refusal.message.to_owned(),
+                })
+        }
+        Args::Search(name, args) => {
+            let found = match name.as_str() {
+                "search_listings" => {
+                    let found = search_listings(deps, &args, Surface::Organic).await;
+                    serde_json::to_value(found.map_err(search_failure)?)
+                }
+                "get_listing_details" => {
+                    let found = get_listing_details(deps, &args, Surface::Organic).await;
+                    serde_json::to_value(found.map_err(search_failure)?)
+                }
+                "list_categories" => serde_json::to_value(list_categories()),
+                _ => return Err(internal("no such search tool")),
+            };
+            found.map_err(internal)
+        }
+        Args::Shop(_) | Args::Chat(..) | Args::Ad(..) => Err(internal("not a public tool")),
+    }
 }
 
 impl<P: AdPixels> Tools for Live<P> {
@@ -128,43 +196,11 @@ impl<P: AdPixels> Tools for Live<P> {
     }
 
     fn parse_public(&self, name: &str, arguments: &Value) -> Result<Args, String> {
-        match DocsTool::by_name(name) {
-            Some(tool) => tool
-                .parse_args(Some(arguments))
-                .map(|argument| Args::Docs(tool, argument)),
-            None => parse_search_args(name, arguments)
-                .map(|parsed| Args::Search(name.to_owned(), parsed)),
-        }
+        parse_public(name, arguments)
     }
 
     async fn call_public(&self, cx: &Cx, issuer: &str, args: Args) -> Result<Value, PublicFailure> {
-        match args {
-            Args::Docs(tool, argument) => {
-                tool.call(cx, &argument, issuer)
-                    .await
-                    .map_err(|refusal| PublicFailure::Refused {
-                        code: refusal.code,
-                        message: refusal.message.to_owned(),
-                    })
-            }
-            Args::Search(name, args) => {
-                let deps = &self.0.search;
-                let found = match name.as_str() {
-                    "search_listings" => {
-                        let found = search_listings(deps, &args, Surface::Organic).await;
-                        serde_json::to_value(found.map_err(search_failure)?)
-                    }
-                    "get_listing_details" => {
-                        let found = get_listing_details(deps, &args, Surface::Organic).await;
-                        serde_json::to_value(found.map_err(search_failure)?)
-                    }
-                    "list_categories" => serde_json::to_value(list_categories()),
-                    _ => return Err(internal("no such search tool")),
-                };
-                found.map_err(internal)
-            }
-            Args::Shop(_) | Args::Chat(..) | Args::Ad(..) => Err(internal("not a public tool")),
-        }
+        call_public(&self.0.search, cx, issuer, args).await
     }
 
     fn find(&self, name: &str) -> Option<ToolInfo> {
@@ -172,22 +208,7 @@ impl<P: AdPixels> Tools for Live<P> {
     }
 
     fn parse(&self, name: &str, arguments: Value) -> Result<Args, String> {
-        if mcp_tools::shop_tool(name).is_some() {
-            return mcp_tools::validate(name, arguments)
-                .map(Args::Shop)
-                .map_err(|issues| {
-                    let issues: Vec<String> = issues
-                        .iter()
-                        .map(|issue| format!("{}: {}", issue.path, issue.message))
-                        .collect();
-                    issues.join("; ")
-                });
-        }
-        match AdToolName::by_name(name) {
-            Some(tool) => parse_ad_args(tool, &arguments).map(|parsed| Args::Ad(tool, parsed)),
-            None => parse_messaging_args(name, &arguments)
-                .map(|parsed| Args::Chat(name.to_owned(), parsed)),
-        }
+        parse(name, arguments)
     }
 
     async fn call(

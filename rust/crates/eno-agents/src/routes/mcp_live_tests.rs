@@ -28,6 +28,7 @@ use time::OffsetDateTime;
 use tower::ServiceExt;
 
 use super::*;
+use crate::routes::mcp::{PUBLIC_READS, SHOP_READS};
 
 /// No photo of the recording is opened: the test has no way to the internet.
 #[derive(Debug)]
@@ -262,6 +263,18 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
         config: Arc::new(Config::new(settings.map(|(k, v)| (k.to_owned(), v)))),
     };
     let deps = deps_of(&cx);
+    // The same as the service mounts it: no ads, no teachers, and only the tools that read.
+    let reads = {
+        let edition = EditionConfig::from_env(|name| cx.config.get(name).map(str::to_owned));
+        let scope = EditionScope::new(cx.db.clone(), &edition.unwrap());
+        let feeds = Feeds::without_teachers(&cx, scope.clone());
+        let search = SearchDeps::new(&cx, scope, FeedPayloads::without_ads(&cx, feeds));
+        crate::routes::mcp::reads(search.clone())
+            .merge(crate::routes::mcp_search::reads(search))
+            .layer(Extension(ClientIp("1.2.3.4".into())))
+            .with_state(cx.clone())
+    };
+    let mut by_reads = 0;
     let router = Router::new()
         .merge(crate::routes::mcp::routes(deps.clone()))
         .merge(crate::routes::mcp_ads::routes(deps.clone()))
@@ -316,7 +329,20 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
             request = request.header("authorization", format!("Bearer eno_live_{key:Z<32}"));
         }
         let body = Body::from(plain.with_days(text("text")));
-        let answer = router
+        let asked: Value = serde_json::from_str(text("text")).unwrap_or_default();
+        let ours = |call: &Value| {
+            let tool = call["params"]["name"].as_str();
+            let known =
+                tool.is_some_and(|name| PUBLIC_READS.contains(&name) || SHOP_READS.contains(&name));
+            call["method"] != "tools/call" || known
+        };
+        let all_ours = match &asked {
+            Value::Array(calls) => calls.iter().all(ours),
+            one => ours(one),
+        };
+        let here = all_ours && ["/api/mcp", "/api/mcp/search"].contains(&text("path"));
+        by_reads += usize::from(here);
+        let answer = if here { &reads } else { &router }
             .clone()
             .oneshot(request.body(body).unwrap())
             .await
@@ -349,5 +375,5 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
         seen += 1;
     }
     assert!(wrong.is_empty(), "{}:\n{}", wrong.len(), wrong.join("\n"));
-    assert!(seen > 200 && closed, "{seen}");
+    assert!(seen > 200 && closed && by_reads > 40, "{seen} {by_reads}");
 }

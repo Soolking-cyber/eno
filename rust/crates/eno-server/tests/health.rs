@@ -447,11 +447,14 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         }
         let options = ask(app.clone(), "OPTIONS", path).await;
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
-        // Two answer OPTIONS themselves.
+        let mcp = path.starts_with("/api/mcp") && !path.contains("server-card");
+        // Some answer OPTIONS themselves.
         let (name, methods) = if path.ends_with("api-catalog") {
             ("access-control-allow-methods", "GET, HEAD, OPTIONS")
         } else if path.contains("server-card") || path.ends_with("mcp.json") {
             ("access-control-allow-methods", "GET, OPTIONS")
+        } else if mcp {
+            ("access-control-allow-methods", "POST, OPTIONS")
         } else {
             ("allow", "GET, HEAD, OPTIONS")
         };
@@ -459,8 +462,16 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         assert_eq!(options.headers()["vary"], VARY, "{path}");
         let probe = ask(app.clone(), "PROBE", path).await;
         assert_eq!(probe.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
-        assert_eq!(probe.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");
+        let allow = if mcp {
+            "GET, HEAD, OPTIONS, POST"
+        } else {
+            "GET, HEAD, OPTIONS"
+        };
+        assert_eq!(probe.headers()["allow"], allow, "{path}");
         for method in ["POST", "PUT", "PATCH", "DELETE"] {
+            if mcp && method == "POST" {
+                continue;
+            }
             let refused = ask(app.clone(), method, path).await;
             assert_eq!(refused.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
             assert!(!refused.headers().contains_key("allow"), "{method} {path}");

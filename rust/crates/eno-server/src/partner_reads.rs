@@ -6,13 +6,14 @@
 
 use std::sync::Arc;
 
-use axum::{Router, middleware::from_fn};
+use axum::{Router, middleware::from_fn, routing::MethodRouter};
 use eno_bridge::Bridge;
 use eno_core::cx::{Config, Cx};
 use eno_db::Db;
 use eno_fetch::Fetch;
+use eno_guard::exports;
 
-use crate::to_next::all_but_keys;
+use crate::to_next::{all_but_keys, to_next};
 
 const SWITCH: &str = "ENO_RS_PARTNER_KEYS";
 const NEEDED: &str = "NEXT_PUBLIC_APP_URL";
@@ -45,11 +46,19 @@ pub(crate) fn or_none(var: impl Fn(&str) -> Option<String>) -> Option<PartnerRea
     })
 }
 
+/// A GET that Next answers for everybody.
+fn handed() -> MethodRouter<Cx> {
+    exports().get(async || to_next()).done()
+}
+
 impl PartnerReads {
     /// # Errors
     /// The client for outside services cannot be made. None of these routes uses it.
     pub(crate) fn routes(self, db: &Db) -> Result<Router, String> {
-        use eno_partner::routes::{v1_shop, v1_webhooks};
+        use eno_partner::routes::{
+            v1_analytics_listings, v1_analytics_summary, v1_listings, v1_listings_id, v1_shop,
+            v1_webhooks,
+        };
 
         let cx = Cx {
             db: db.clone(),
@@ -62,6 +71,13 @@ impl PartnerReads {
         Ok(Router::new()
             .merge(v1_shop::reads())
             .merge(v1_webhooks::reads())
+            .merge(v1_listings::reads())
+            .merge(v1_listings_id::reads())
+            // Next's own routes beside `{id}`, which only write.
+            .route("/api/v1/listings/bulk", handed())
+            .route("/api/v1/listings/sync", handed())
+            .merge(v1_analytics_summary::routes())
+            .merge(v1_analytics_listings::routes())
             .layer(from_fn(all_but_keys))
             .with_state(cx))
     }

@@ -3,6 +3,7 @@
 mod counters;
 mod documents;
 mod health;
+mod mcp_split;
 mod own_reads;
 mod partner_reads;
 mod public_reads;
@@ -169,7 +170,7 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         ported = ported
             .merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google))
             .merge(eno_ai::routes::translate::routes(db.clone(), pilot.config));
-        if let Some(reads) = pilot.reads.routes(db)? {
+        if let Some(reads) = pilot.reads.routes(db, pilot.partner.is_some())? {
             ported = ported.merge(reads);
         }
         if let Some(own) = pilot.own {

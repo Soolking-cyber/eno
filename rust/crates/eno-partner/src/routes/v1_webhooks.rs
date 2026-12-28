@@ -89,7 +89,8 @@ async fn list(
 /// Newest first. The secret is never read.
 async fn hooks(db: &Db, key: &str) -> Result<Vec<Hook>, DbError> {
     Ok(sqlx::query_as(
-        r#"SELECT id, url, events, enabled, "failureCount", "lastError", "lastDeliveryAt", "createdAt" FROM webhooks_of_key($1)"#,
+        r#"SELECT id, url, events, enabled, "failureCount", "lastError", "lastDeliveryAt", "createdAt" FROM webhooks_of_key($1)
+           ORDER BY "createdAt" DESC, id DESC"#,
     )
     .bind(key)
     .fetch_all(db)

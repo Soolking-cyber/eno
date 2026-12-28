@@ -54,7 +54,7 @@ asks for the flag, then `on = false`. `health` needs no flag: it is Rust's own a
 method nobody uses must have an `Allow` with the methods the route really has (`exports()` in eno-guard writes it); a method that is missing
 there cannot be switched on.
 A group's `probe_has` in `routes.toml` is an expression for `grep -E` that a line of the probe's answer must match (header lines with
-lower-case names, then the body). A route that refuses a guest has `probe_status = 401` beside it: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
+lower-case names, then the body). A route that refuses a guest has `probe_status = 401` beside it, one that only takes a POST `405`: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
 at who answers: a release and its rollback (is the new slot asked first?), `off` and `all-off`. A fault of an outside service or of the
 database stops none of them, and none of them needs python3 or `routes.toml`. A slot whose release is older than the live rules is moved to all
 the same, with a warning.
@@ -83,9 +83,12 @@ rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run 
 - as Next has them, absent there, absent here: `SUPABASE_INTERNAL_FETCH`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`,
   `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`.
 
-What an API key reads (`partner-shop`, `partner-webhooks`) needs the line `ENO_RS_PARTNER_KEYS=on` beside `NEXT_PUBLIC_APP_URL`; without it the
+What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KEYS=on` beside `NEXT_PUBLIC_APP_URL`; without it the
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
+
+`mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
+everybody with a credential on; with it, also what an API key reads of its shop there.
 
 **What Rust hands on.** Some of these addresses are Rust's for some callers and Next's for others: an access token, for example, is checked
 with a key that Rust does not have. Rust then answers with nothing but `X-Accel-Redirect: @eno_rs_to_next`, before it has counted or read

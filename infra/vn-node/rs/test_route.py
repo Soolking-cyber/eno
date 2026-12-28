@@ -1561,6 +1561,7 @@ class Routes(unittest.TestCase):
         asks = 'probe = "/api/demo?probe=1"'
         guest = good.replace(asks, asks + '\nprobe_status = 401\nprobe_has = "auth"')
         self.assertEqual(self.tool("probes", "demo", routes=guest).stdout.splitlines()[0], "GET /api/demo?probe=1 401 auth")
+        self.assertEqual(self.tool("probes", "demo", routes=guest.replace("401", "405")).stdout.splitlines()[0], "GET /api/demo?probe=1 405 auth")
         for wrong in (guest.replace("401", "500"), guest.replace("401", '"401"'), guest.replace('probe_has = "auth"', "")):
             with self.subTest(wrong):
                 self.assertIn("`probe_status` is 401", self.tool("list", routes=wrong).stderr)

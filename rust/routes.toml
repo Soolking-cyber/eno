@@ -11,6 +11,7 @@
 #            same group. Any other spelling of an address (`%2e`, `//`, a trailing slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
+#            405 for one that only takes a POST and says so itself.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #
@@ -498,6 +499,51 @@ paths = ["/api/v1/webhooks"]
 probe = "/api/v1/webhooks"
 probe_status = 401
 probe_has = 'Invalid or revoked API key'
+
+# `bulk` and `sync` only write, so they are Next's: a GET of them is handed on. They stand here because `{id}` would take them.
+[[group]]
+name = "partner-listings"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/listings", "/api/v1/listings/{id}", "/api/v1/listings/bulk", "/api/v1/listings/sync"]
+probe = "/api/v1/listings"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
+[[group]]
+name = "partner-analytics"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/analytics/summary", "/api/v1/analytics/listings"]
+probe = "/api/v1/analytics/summary"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
+# The MCP servers. Their tool lists are registered with OpenAI, Google and others: names, texts, schemas and addresses stay as they are.
+# Rust answers the protocol, the search tools and, with ENO_RS_PARTNER_KEYS, what an API key reads of its shop. It hands on to Next
+# (crates/eno-server/src/mcp_split.rs): access tokens, every tool that saves, the chats, the ads, and `search_docs` and `get_doc`, whose
+# documents change without a release of Rust. A probe with GET is refused by both: there is no stream.
+[[group]]
+name = "mcp"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/mcp"]
+probe = "/api/mcp"
+probe_status = 401
+probe_has = '^www-authenticate: Bearer '
+
+[[group]]
+name = "mcp-search"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/mcp/search"]
+probe = "/api/mcp/search"
+probe_status = 405
+probe_has = '"message":"GET not supported; use POST\."'
 
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no

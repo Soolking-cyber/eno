@@ -33,7 +33,7 @@ use eno_listings::bulk::{
 use eno_listings::listing_analytics::{AnalyticsOpts, InvalidRange, get_listing_analytics};
 use eno_listings::listings::{self, CreateCategory, CreateError, CreateInput, CreateSeller};
 use eno_listings::seller::update_seller_core;
-use eno_listings::serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, serialize_listing};
+use eno_listings::serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, serialize_listing};
 use eno_listings::sync::{SYNC_MAX_ROWS, SyncMode, SyncOutcome, SyncRow, sync_listings_core};
 use eno_oauth::auth::{ApiAuth, listing_owned_by};
 use eno_oauth::protected_resource::Site;
@@ -201,6 +201,13 @@ pub struct Issue {
 pub struct ShopArgs {
     name: &'static str,
     args: Map<String, Value>,
+}
+
+impl ShopArgs {
+    #[must_use]
+    pub fn name(&self) -> &'static str {
+        self.name
+    }
 }
 
 /// What a caller sends can name people.
@@ -906,7 +913,7 @@ fn edition_scope(cx: &Cx) -> Result<EditionScope, ToolFailure> {
     Ok(EditionScope::new(cx.db.clone(), &edition))
 }
 
-async fn read_shop(cx: &Cx, seller: &str) -> Result<Value, ToolFailure> {
+async fn read_shop(cx: &Cx, key: &str) -> Result<Value, ToolFailure> {
     type Row = (
         String,
         Option<Uuid>,
@@ -925,9 +932,9 @@ async fn read_shop(cx: &Cx, seller: &str) -> Result<Value, ToolFailure> {
         r#"SELECT s.id, s."ownerId", s.name, s.bio, s.location, s.phone, s."avatarUrl", s."trustScore", s."trustTier",
              s."responseRate", s."memberSince",
              (SELECT count(*) FROM "Listing" l WHERE l."sellerId" = s.id AND l.verified AND l.status = 'active')
-           FROM "Seller" s WHERE s.id = $1"#,
+           FROM shop_of_key($1) s"#,
     )
-    .bind(seller)
+    .bind(key)
     .fetch_optional(&cx.db)
     .await
     .map_err(database)?;
@@ -1045,7 +1052,7 @@ pub fn listing_summary_out(
 }
 
 async fn full_row(cx: &Cx, id: &str) -> Result<Option<ListingRow>, ToolFailure> {
-    let query = format!("SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE l.id = $1");
+    let query = format!("SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE l.id = $1");
     sqlx::query_as(sqlx::AssertSqlSafe(query))
         .bind(id)
         .fetch_optional(&cx.db)
@@ -1084,7 +1091,7 @@ async fn list_listings(
     // ⛔ The guard against removed rows is AND-ed with the status, never replaced by it. The cursor names a row whose id bounds
     // the page and is itself skipped, as Prisma does; a cursor with no row gives an empty page.
     let query = format!(
-        r#"SELECT {LISTING_COLUMNS} FROM {LISTING_FROM}
+        r#"SELECT {RAIL_COLUMNS} FROM {LISTING_FROM}
            WHERE l."sellerId" = $1 AND l.status <> 'removed' AND ($2::text IS NULL OR l.status = $2)
              AND ($3::text IS NULL OR (l.id <= $3 AND EXISTS (SELECT 1 FROM "Listing" edge WHERE edge.id = $3)))
            ORDER BY l.id DESC LIMIT $4 OFFSET $5"#
@@ -1131,7 +1138,7 @@ async fn update_shop(
         return Err(refused_with(error.clone(), error, None));
     }
     // The change is saved: a read-back that fails answers null.
-    let shop = read_shop(cx, &auth.seller_id).await.ok();
+    let shop = read_shop(cx, &auth.key_id).await.ok();
     Ok(json!({ "shop": shop }))
 }
 
@@ -1577,9 +1584,9 @@ async fn list_webhooks(cx: &Cx, auth: &ApiAuth) -> Result<Value, ToolFailure> {
     );
     let rows: Vec<Row> = sqlx::query_as(
         r#"SELECT id, url, events, enabled, "failureCount", "lastError", "lastDeliveryAt", "createdAt"
-           FROM "WebhookEndpoint" WHERE "sellerId" = $1 ORDER BY "createdAt" DESC, id DESC"#,
+           FROM webhooks_of_key($1) ORDER BY "createdAt" DESC, id DESC"#,
     )
-    .bind(&auth.seller_id)
+    .bind(&auth.key_id)
     .fetch_all(&cx.db)
     .await
     .map_err(database)?;
@@ -1673,7 +1680,7 @@ async fn run<C: Cores>(
     let ShopArgs { name, args } = args;
     let seller = auth.seller_id.as_str();
     match name {
-        "get_shop" => Ok(json!({ "shop": read_shop(cx, seller).await? })),
+        "get_shop" => Ok(json!({ "shop": read_shop(cx, &auth.key_id).await? })),
         "update_shop" => update_shop(cx, auth, &args).await,
         "list_listings" => list_listings(cx, auth, &args).await,
         "get_listing" => {

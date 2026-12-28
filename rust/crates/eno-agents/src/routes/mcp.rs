@@ -39,6 +39,7 @@ use crate::{
         is_removed_in_modern, legacy_meta_mismatch, meta_version, modern_extensions, modernize,
         unsupported_version_error,
     },
+    mcp_search_tools::SearchDeps,
     mcp_skills::{get_skill, list_skills, read_skill, skill_resource_list},
     mcp_tool_types::{ToolAnswer, ToolFailure},
 };
@@ -47,6 +48,10 @@ use crate::{
 mod live;
 pub(crate) use live::Live;
 pub use live::{AdPixels, McpDeps};
+#[path = "mcp_reads.rs"]
+mod reads;
+pub(crate) use reads::Reads;
+pub use reads::{PUBLIC_READS, SHOP_READS};
 
 /// Tool calls per key per minute, counted per call.
 const TOOL_CALLS_PER_MIN: i32 = 120;
@@ -897,6 +902,11 @@ fn methods_with<T: Tools>(at: At, tools: T) -> MethodRouter<Cx> {
 
 pub fn routes<P: AdPixels>(deps: Arc<McpDeps<P>>) -> Router<Cx> {
     Router::new().route("/api/mcp", methods(At::Main, deps))
+}
+
+/// The address where only the tools of [`PUBLIC_READS`] and [`SHOP_READS`] are run. ⛔ Calls of the others must be kept away.
+pub fn reads(search: SearchDeps) -> Router<Cx> {
+    Router::new().route("/api/mcp", methods_with(At::Main, Reads(search)))
 }
 
 /// GET, POST and OPTIONS as they answer at one address.
