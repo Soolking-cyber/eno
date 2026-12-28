@@ -338,6 +338,12 @@ const READS: Record<string, string[]> = {
   'price-guidance': ['taxonomy.json'],
   'shop-feeds': ['product-feed.json', 'taxonomy.json', 'partner-shops.json', 'small-lists.json', 'i18n.json', 'district-words.json', 'listings-districts.json'],
   'well-known-oauth': [], 'well-known-mcp': [], 'well-known-apple': [], 'well-known-files': [],
+  // Public reads that follow the launch waves.
+  'v1-status': [], 'v1-root': [], 'auth-providers': [],
+  'category-rails': ['feed.json', 'i18n.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
+  'home-cards': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
+  'recommendations': ['feed.json', 'i18n.json', 'small-lists.json', 'taxonomy.json'],
+  'search-suggest': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],

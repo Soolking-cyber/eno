@@ -13,6 +13,11 @@ const FEEDS = `${CRATES}/eno-pages/src/routes/feeds`
 const PAGES = 'rust/crates/eno-pages/src/routes'
 const AGENTS = 'rust/crates/eno-agents/src/routes'
 const COUNTERS = 'rust/crates/eno-metrics/src/routes'
+const LISTINGS = 'rust/crates/eno-listings/src/routes'
+/** What decides which listings a public read shows, what their cards say, and in which language. */
+const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
+  'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
+const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -72,6 +77,15 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/feeds/facebook-rentals.csv': { route: 'api/feeds/facebook-rentals', rust: `${FEEDS}_facebook_rentals.rs` },
   '/api/feeds/google-shopping': { route: 'api/feeds/google-shopping', rust: `${FEEDS}_google_shopping.rs` },
   '/feeds/google-shopping.xml': { route: 'api/feeds/google-shopping', rust: `${FEEDS}_google_shopping.rs` },
+  // Public reads that follow the launch waves. `only`: the cards are built by code that also writes, whose imports reach half the site.
+  '/api/v1/status': { route: 'api/v1/status', rust: `${CRATES}/eno-partner/src/routes/v1_status.rs`, only: V1_STATUS },
+  '/api/v1': { route: 'api/v1', rust: `${CRATES}/eno-partner/src/routes/v1.rs`, only: V1_STATUS },
+  '/api/category-rails': { route: 'api/category-rails', rust: `${LISTINGS}/category_rails.rs`, only: [...CARDS, 'src/lib/category-lead.ts', 'src/lib/core/category-rails.ts', 'src/lib/feed-diversity.ts', 'src/lib/home-lanes.ts', 'src/lib/retired-categories.ts'] },
+  '/api/home/cards': { route: 'api/home/cards', rust: `${LISTINGS}/home_cards.rs`, only: [...CARDS, 'src/lib/core/business-rail.ts', 'src/lib/core/rail-listing.ts'] },
+  '/api/recommendations': { route: 'api/recommendations', rust: `${LISTINGS}/recommendations.rs`, only: [...CARDS, 'src/lib/core/rail-listing.ts', 'src/lib/core/trending-rail.ts', 'src/lib/feed-diversity.ts', 'src/lib/fold.ts'] },
+  '/api/search/suggest': { route: 'api/search/suggest', rust: `${LISTINGS}/search_suggest.rs`, only: ['src/app/api/search/suggest/aisle-db.ts', 'src/app/api/search/suggest/suggest-entities.ts', 'src/app/api/listings/feed-query.ts', 'src/app/api/listings/keyword-rank.ts',
+    ...['brand-normalize', 'client-ip', 'district-query', 'district-slug', 'edition-scope', 'feed-diversity', 'fold', 'live-brands', 'price-unit', 'retired-categories', 'search-match', 'search-synonyms', 'spell-correct', 'text-relevance'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/auth/providers': { route: 'api/auth/providers', rust: `${CRATES}/eno-auth/src/routes/providers.rs`, only: ['src/lib/auth/facebook.ts', 'src/lib/facebook-signin.ts'] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

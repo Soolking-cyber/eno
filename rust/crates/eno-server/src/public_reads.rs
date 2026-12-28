@@ -1,4 +1,4 @@
-//! The first launch wave: public addresses that only read. All of them are in one router with one [`Cx`], so that each cache is there once.
+//! Public addresses that only read: the first launch wave, and group 1 of those that follow. All of them are in one router with one [`Cx`], so that each cache is there once.
 //!
 //! Without a database or without the edition of the site none of them is mounted, and then `eno-route.sh on` refuses their groups: an
 //! address here would only fail.
@@ -16,9 +16,8 @@ use eno_db::Db;
 use eno_fetch::Fetch;
 use eno_listings::site_facts::SiteFactsCache;
 
-/// What these routes read through [`Config`], with the values of the Next container: absent there, absent here. The settings of the desks
-/// are not in the list: the routes read them from the environment, because an empty one means something else than none.
-const SETTINGS: [&str; 8] = [
+/// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
+const SETTINGS: [&str; 15] = [
     "NEXT_PUBLIC_APP_URL",
     "NEXT_PUBLIC_SUPABASE_URL",
     "NEXT_PUBLIC_IMAGE_INTERNAL_ORIGIN",
@@ -27,6 +26,16 @@ const SETTINGS: [&str; 8] = [
     "CATALOG_EXCLUDE_MOCK",
     "APPLE_TEAM_ID",
     "APPLE_BUNDLE_ID",
+    // Which listings the site may show. The documents of the first wave read these from the environment.
+    "NEXT_PUBLIC_ENO_EDITION",
+    "HIDDEN_DESK_OWNER_EMAILS",
+    "MARKETPLACE_ALLOWED_OWNER_EMAILS",
+    "TRIP_DESK_OWNER_EMAIL",
+    "VISA_SHOP_OWNER_EMAIL",
+    // The typeahead's count of a product line is the feed's own.
+    "NEXT_PUBLIC_APP_REVIEW_GATES",
+    // Which ways to sign in are on is asked of the auth server.
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
 ];
 
 pub struct Settings {
@@ -64,6 +73,20 @@ impl Settings {
                 return Ok(None);
             }
         };
+        // [`Config`] takes an empty list of desks for none, Next for a reason to refuse every listing.
+        let desks = !edition.hidden_desk_emails.is_empty();
+        if !desks {
+            tracing::error!("HIDDEN_DESK_OWNER_EMAILS is empty: the listing reads are not mounted");
+        }
+        // Without these the answer would be that no provider is on, with a 200.
+        let sign_in = [
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+        ];
+        let sign_in = sign_in.iter().all(|name| self.config.get(name).is_some());
+        if !sign_in {
+            tracing::error!("the auth server is not set: the list of providers is not mounted");
+        }
         let facts = SiteFactsCache::new(db.clone(), EditionScope::new(db.clone(), &edition));
         let cx = Cx {
             db: db.clone(),
@@ -72,7 +95,14 @@ impl Settings {
             storage: None,
             config: self.config,
         };
-        Ok(Some(routes(facts).with_state(cx)))
+        let mut all = routes(facts).merge(status_reads());
+        if desks {
+            all = all.merge(listing_reads());
+        }
+        if sign_in {
+            all = all.merge(eno_auth::routes::providers::routes());
+        }
+        Ok(Some(all.with_state(cx)))
     }
 }
 
@@ -108,6 +138,24 @@ fn routes(facts: SiteFactsCache) -> Router<Cx> {
         .merge(price_guidance::routes())
         .merge(native_widget::routes())
         .merge(well_known())
+}
+
+/// What the partner API says about itself.
+fn status_reads() -> Router<Cx> {
+    use eno_partner::routes::{v1, v1_status};
+
+    Router::new().merge(v1::routes()).merge(v1_status::routes())
+}
+
+/// The rails of the home page and the typeahead. Each leaves out eno's own desks, and refuses when they cannot be found.
+fn listing_reads() -> Router<Cx> {
+    use eno_listings::routes::{category_rails, home_cards, recommendations, search_suggest};
+
+    Router::new()
+        .merge(category_rails::routes())
+        .merge(home_cards::routes())
+        .merge(recommendations::routes())
+        .merge(search_suggest::routes())
 }
 
 /// The guard gives each public spelling its route here. `openai-apps-challenge` is in [`crate::documents`]; `agent-card`, `ai-catalog` and

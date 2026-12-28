@@ -298,6 +298,77 @@ methods = ["GET", "HEAD"]
 paths = ["/.well-known/api-catalog", "/.well-known/http-message-signatures-directory", "/.well-known/poppy.json", "/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627"]
 probe = "/.well-known/api-catalog"
 probe_has = '"linkset":'
+
+# --- Public reads that follow the launch waves ---
+# What the partner API says about itself, by its own address and by its root. Any other method of the root stays with Next.
+[[group]]
+name = "v1-status"
+owner = "group-1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/status"]
+probe = "/api/v1/status"
+probe_has = '"api_version":"v1","status":"ok"'
+
+[[group]]
+name = "v1-root"
+owner = "group-1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1"]
+probe = "/api/v1"
+probe_has = '"api_version":"v1","status":"ok"'
+
+# The home page: its shelves, the cards of a rail by their ids, and "For you". An id nobody has is asked for all the same, so the probe
+# of `home-cards` reads the database and never goes stale; without a right it is a 500.
+[[group]]
+name = "category-rails"
+owner = "group-1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/category-rails"]
+probe = "/api/category-rails?lang=ko"
+probe_has = '"rails":\[\{"slug":"[a-z-]+","listings":\[\{"id":'
+
+[[group]]
+name = "home-cards"
+owner = "group-1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/home/cards"]
+probe = "/api/home/cards?rail=businesses&ids=probe"
+probe_has = '"cards":\['
+
+[[group]]
+name = "recommendations"
+owner = "group-1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/recommendations"]
+probe = "/api/recommendations"
+probe_has = '"listings":\[\{"id":'
+
+# The typeahead of the search bars.
+[[group]]
+name = "search-suggest"
+owner = "group-1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/search/suggest"]
+probe = "/api/search/suggest?q=iphone"
+probe_has = '"listings":\[\{"id":'
+
+# Asks the auth server at its public address, at most every ten minutes. A `false` can also mean that it was not reached, so the probe wants
+# the `true` of today.
+[[group]]
+name = "auth-providers"
+owner = "group-1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/auth/providers"]
+probe = "/api/auth/providers"
+probe_has = '"facebook":true'
+
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no
 # GET. They are in the container only with ENO_RS_COUNT_BEACONS=true and the settings of crates/eno-server/src/counters.rs, so `on` refuses
