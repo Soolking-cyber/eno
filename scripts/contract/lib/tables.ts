@@ -715,7 +715,7 @@ async function conciergeGuards() {
   const { EN_LINES } = await import('../../../src/lib/concierge/i18n')
   const { GUIDE_FACE } = await import('../../../src/lib/concierge/guide-assets')
   const G = (await priv(import('../../../src/lib/concierge/guards'))).__contract as Record<string, RegExp & RegExp[]>
-  const I = (await priv(import('../../../src/lib/concierge/i18n'))).__contract as Record<string, RegExp & RegExp[] & Map<string, string>>
+  const I = (await priv(import('../../../src/lib/concierge/i18n'))).__contract as Record<string, RegExp> & { TRUST_CLAIMS: RegExp[]; T2S: Map<string, string> }
   return {
     face: GUIDE_FACE,
     guards: {
