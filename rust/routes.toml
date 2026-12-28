@@ -241,7 +241,7 @@ probe_has = '^2026-10,'
 [[group]]
 name = "price-guidance"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/price-guidance"]
 probe = "/api/price-guidance?category=electronics&subcategory=phones-tablets&brandSlug=apple&model=iPhone%2013&condition=used"
@@ -282,7 +282,7 @@ probe_has = '"name":'
 [[group]]
 name = "well-known-apple"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/.well-known/apple-app-site-association"]
 probe = "/.well-known/apple-app-site-association"
@@ -305,42 +305,42 @@ probe_has = '"linkset":'
 [[group]]
 name = "csp-report"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/csp-report"]
 
 [[group]]
 name = "signup-prompt"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/signup-prompt"]
 
 [[group]]
 name = "site-stats"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/site-stats"]
 
 [[group]]
 name = "track-view"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/track/view"]
 
 [[group]]
 name = "track-outcome"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/track/outcome"]
 
 [[group]]
 name = "track-rental-journey"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/track/rental-journey"]
 
@@ -349,14 +349,14 @@ paths = ["/api/track/rental-journey"]
 [[group]]
 name = "page-speed"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/page-speed"]
 
 [[group]]
 name = "page-visits"
 owner = "counters"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/page-visits"]
 # --- end of the counters ---
