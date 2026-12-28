@@ -27,7 +27,7 @@ use crate::{
     feed_csv::escape_csv,
     routes::feeds_google_shopping::{
         base_description, base_title, brand_of, condition_of, exclude_mock, failed, first_image,
-        listing, mock, price_of, read, refused, send,
+        listing, mock, place, price_of, read, refused, send,
     },
 };
 
@@ -109,6 +109,7 @@ fn document(
 }
 
 async fn build(st: &FeedState, exclude_mock: bool) -> Result<Response, FeedError> {
+    let _place = place().await;
     let (rows, brands) = read(st, Goods::Meta).await?;
     let eligible = rows.len();
     let host = Arc::clone(&st.host);

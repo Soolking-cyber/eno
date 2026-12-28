@@ -22,7 +22,7 @@ use sqlx::{Postgres, QueryBuilder};
 use crate::{
     chatgpt_feed_body::{Excluded, FeedError, FeedSettings, FeedState, push_scope, tally},
     rentals_feed::{RENTAL_FEED_HEADERS, rental_feed_row},
-    routes::feeds_google_shopping::{failed, refused, send},
+    routes::feeds_google_shopping::{failed, place, refused, send},
 };
 
 pub fn routes() -> Router<Cx> {
@@ -67,6 +67,7 @@ fn document(rows: Vec<RentalFeedRow>, host: &str, storage: &str) -> (String, Exc
 }
 
 async fn build(st: &FeedState, storage: &str) -> Result<Response, FeedError> {
+    let _place = place().await;
     let rows = rows(st).await?;
     let eligible = rows.len();
     let (host, storage) = (Arc::clone(&st.host), storage.to_owned());

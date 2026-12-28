@@ -29,6 +29,7 @@ use js_compat::{
 };
 use serde_json::Value;
 use sqlx::{FromRow, postgres::PgRow};
+use tokio::sync::{Semaphore, SemaphorePermit};
 
 use crate::{
     chatgpt_feed::texts,
@@ -97,6 +98,14 @@ pub(crate) fn failed(feed: &'static str, error: &FeedError) -> Response {
 pub(crate) fn exclude_mock(cx: &Cx, uri: &Uri) -> bool {
     query(uri, "exclude_mock").as_deref() == Some("1")
         || cx.config.get("CATALOG_EXCLUDE_MOCK") == Some("true")
+}
+
+/// How many feeds are made at once. A feed holds its whole catalogue, so it takes its place before it reads.
+static BUILDS: Semaphore = Semaphore::const_new(2);
+
+/// A place to make a feed, given back when it is dropped. None only when the places are closed, which nothing here does.
+pub(crate) async fn place() -> Option<SemaphorePermit<'static>> {
+    BUILDS.acquire().await.ok()
 }
 
 /// The rows and brand names of a goods feed, each row serialized as it is reached.
@@ -301,6 +310,7 @@ fn document(
 }
 
 async fn build(st: &FeedState, exclude_mock: bool) -> Result<Response, FeedError> {
+    let _place = place().await;
     let (rows, brands) = read(st, Goods::Google).await?;
     let eligible = rows.len();
     let host = Arc::clone(&st.host);
@@ -329,3 +339,20 @@ async fn get(
 #[allow(clippy::unwrap_used)]
 #[path = "feeds_db_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod place_tests {
+    use std::time::Duration;
+
+    use super::place;
+
+    #[tokio::test(start_paused = true)]
+    async fn a_third_feed_waits_for_a_place() {
+        let first = place().await;
+        let _second = place().await;
+        let third = tokio::time::timeout(Duration::from_secs(60), place()).await;
+        assert!(third.is_err());
+        drop(first);
+        assert!(place().await.is_some());
+    }
+}
