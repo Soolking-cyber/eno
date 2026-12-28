@@ -34,6 +34,9 @@ export const PATCH = route({ auth: 'profile' }, async ({ req, profile }) => {
   let body: Record<string, unknown>
   try { body = await req.json() } catch { return NextResponse.json({ error: 'Invalid body' }, { status: 400 }) }
 
+  // An older editor resends a blank input on every save when its dashboard
+  // no longer includes the number. Only an explicit null clears it here.
+  if (body?.idNumber === '') delete body.idNumber
   const res = await updateSellerCore(seller.id, profile.id, body)
   if (!res.ok) return NextResponse.json({ error: res.error }, { status: res.code })
   return { ok: true }

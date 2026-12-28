@@ -106,7 +106,8 @@ export async function updateSellerCore(
   if (body.idNumber !== undefined) {
     const digits = String(body.idNumber).replace(/\D/g, '')
     // CMND 9 / ERC 10 / CCCD 12 — accept the range, reject noise.
-    if (digits && (digits.length < 9 || digits.length > 13)) return { ok: false, code: 400, error: 'bad_id_number' }
+    const clearing = body.idNumber === null || body.idNumber === ''
+    if (!clearing && (digits.length < 9 || digits.length > 13)) return { ok: false, code: 400, error: 'bad_id_number' }
     data.idNumber = digits || null
     identityTouched = true
   }
