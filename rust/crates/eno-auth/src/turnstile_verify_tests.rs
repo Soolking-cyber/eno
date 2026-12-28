@@ -199,6 +199,8 @@ async fn every_answer_and_line_is_the_one_typescript_gives() {
 
 #[tokio::test]
 async fn no_answer_in_time_lets_the_visitor_through() {
+    // Its lines are nobody's; but a line first met on a thread without a log would stay silent for the test above.
+    let _guard = tracing::subscriber::set_default(Log::default());
     let cfg = cfg(Some("a-secret"));
     let token = json!("a-token");
     let gone = TcpListener::bind("127.0.0.1:0").unwrap();
