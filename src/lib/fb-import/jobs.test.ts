@@ -168,6 +168,12 @@ describe('sweepImportJobs', () => {
     expect(lost.data.status).toBe('unavailable')
     expect(lost.where.leaseUntil.lt).toEqual(new Date('2026-11-04T12:00:00Z'))
   })
+  it('a queued job that already holds listings is not closed as unread: only one with none is', async () => {
+    await sweepImportJobs(new Date('2026-11-10T00:00:00Z'))
+    const closed = h.jobs.updateMany.mock.calls.map((c) => c[0]).filter((c) => c.where.status === 'queued' && c.data.status === 'unavailable')
+    expect(closed).toHaveLength(1)
+    expect(closed[0].where.items).toEqual({ none: {} })
+  })
   it('closes a queue nobody read after a day, deletes after 7, frees a stuck publish', async () => {
     const now = new Date('2026-11-10T00:00:00Z')
     await sweepImportJobs(now)

@@ -48,6 +48,23 @@ describe('validShelf', () => {
     expect(validShelf({ category: cat.slug, subcategory: sub.slug, listingType: 'nonsense' })).toEqual({ categorySlug: cat.slug, subcategorySlug: sub.slug, listingType: cat.types[0] })
     expect(validShelf({ category: cat.slug, subcategory: 'made-up' })!.subcategorySlug).toBeNull()
   })
+  it('refuses a shelf eno.vn takes no posts on, rather than filing it one level up', async () => {
+    vi.stubEnv('NEXT_PUBLIC_ENO_EDITION', 'marketplace')
+    vi.resetModules()
+    try {
+      const sort = await import('./sort')
+      const { POST_HIDDEN_ON_MARKETPLACE } = await import('@/lib/taxonomy')
+      expect(POST_HIDDEN_ON_MARKETPLACE.size).toBeGreaterThan(0)
+      for (const s of POST_HIDDEN_ON_MARKETPLACE) {
+        const [category, subcategory] = s.split('/')
+        expect(sort.IMPORT_CATEGORIES).toContain(category)
+        expect(sort.validShelf({ category, subcategory })).toBeNull()
+      }
+    } finally {
+      vi.unstubAllEnvs()
+      vi.resetModules()
+    }
+  })
   it('refuses a licence-checked aisle, which needs the provider’s details', () => {
     for (const s of LICENCE_CHECK_SUBCATEGORIES) expect(validShelf({ category: 'services', subcategory: s })).toBeNull()
   })

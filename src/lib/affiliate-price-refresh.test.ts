@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Prisma } from '@/generated/prisma/client'
-import { accessTradeGet, applyPriceChanges, fetchFeedPrices, campaignsFromEnv, diffPrices, feedPrice, merchantNameFor, repairAffLink, type ExistingListing } from './affiliate-price-refresh'
+import { licenceClearedSql } from './licence-stamp'
+import { accessTradeGet, applyPriceChanges, applyStockReconcile, fetchFeedPrices, campaignsFromEnv, diffPrices, feedPrice, merchantNameFor, repairAffLink, type ExistingListing } from './affiliate-price-refresh'
 
 const feed = (rows: [string, number, string | null][]) =>
   new Map(rows.map(([id, price, affiliateUrl]) => [id, { price, affiliateUrl }]))
@@ -140,6 +141,17 @@ describe('applyPriceChanges', () => {
     expect(sqls).toHaveLength(3)
     expect(written).toBe(3)
     for (const q of sqls) expect(q.sql).toContain("l.status IN ('active', 'sold')")
+  })
+})
+
+describe('applyStockReconcile', () => {
+  it('a restore carries the licence check\'s guard, as every status change back to active; a retire needs none', async () => {
+    const sqls: { sql: string; values: unknown[] }[] = []
+    await applyStockReconcile({ $executeRaw: async (q) => { sqls.push(q); return 1 } }, Prisma, { retire: ['r1'], restore: ['b1'] })
+    const [retire, restore] = sqls
+    expect(restore.sql).toContain(`AND ${licenceClearedSql()}`)
+    expect(restore.values).toEqual(['b1'])
+    expect(retire.sql).not.toContain('verificationMethod')
   })
 })
 

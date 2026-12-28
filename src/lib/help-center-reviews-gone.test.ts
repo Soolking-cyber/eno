@@ -21,13 +21,15 @@ vi.mock('@/lib/db', () => ({
   },
 }))
 
+vi.mock('@/lib/edition-scope', () => ({ editionSellerScope: async () => ({ sellerId: { notIn: ['not-shown-here'] } }) }))
+
 import { loadHelpCenter } from './help-center-data'
 import { liveStorefrontWhere } from './storefront-gone'
 
 describe('loadHelpCenter — reviews of gone storefronts', () => {
   it('reads reviews only of a live storefront (owned, holding a public listing, or never had a listing)', async () => {
     await loadHelpCenter()
-    expect(h.reviewWhere).toEqual({ text: { not: '' }, seller: liveStorefrontWhere() })
+    expect(h.reviewWhere).toMatchObject({ text: { not: '' }, seller: liveStorefrontWhere() })
     // Spelled out, so the shared rule cannot drift to drop the desks (or the emptied-shop exclusion) unseen.
     expect(h.reviewWhere).toEqual({
       text: { not: '' },
@@ -38,6 +40,11 @@ describe('loadHelpCenter — reviews of gone storefronts', () => {
           { listings: { none: {} } },
         ],
       },
+      sellerId: { notIn: ['not-shown-here'] },
     })
+  })
+  it('…and only of a storefront this edition shows, as the storefront page itself answers', async () => {
+    await loadHelpCenter()
+    expect(h.reviewWhere).toMatchObject({ sellerId: { notIn: ['not-shown-here'] } })
   })
 })

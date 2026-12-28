@@ -20,6 +20,7 @@ vi.mock('./db', () => {
       conversation: { update: () => ({ op: 'conversation.update', result: {} }) },
       profile: { findUnique: async () => ({ displayName: 'Jane', email: 'jane@example.com' }) },
       notification: { create: async () => ({}) },
+      $executeRaw: () => ({ op: 'offer lock', result: 1 }),
       $transaction: async (ops: Array<{ op: string; result: unknown }>) => { h.batches.push(ops.map((o) => o.op)); return ops.map((o) => o.result) },
     },
   }
@@ -40,7 +41,7 @@ describe('SendOpts.alongside', () => {
   })
   it('an offer keeps its own supersede step, and still returns the offer it created', async () => {
     const m = await insertMessage(convo, 'school-1', '', { kind: 'offer', offerAmount: 300_000, alongside: [grant as never] })
-    expect(h.batches).toEqual([['teacherVideoShare.upsert', 'message.updateMany', 'message.create', 'conversation.update']])
+    expect(h.batches).toEqual([['teacherVideoShare.upsert', 'offer lock', 'message.updateMany', 'message.create', 'conversation.update']])
     expect(m.kind).toBe('offer')
   })
   it('without it, the batch is exactly what it was', async () => {

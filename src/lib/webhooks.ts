@@ -31,14 +31,15 @@ function sign(secret: string, msgId: string, ts: number, payload: string): strin
 async function recordFailure(id: string, error: string): Promise<void> {
   try {
     // Atomic increment (not read-modify-write) so N concurrent failures count as N,
-    // then disable based on the RETURNED post-increment count.
+    // then disable based on the RETURNED post-increment count — re-read by the write itself, as a delivery that
+    // succeeded in between has set it back to 0.
     const row = await db.webhookEndpoint.update({
       where: { id },
       data: { failureCount: { increment: 1 }, lastError: error.slice(0, 300) },
       select: { failureCount: true },
     })
     if (row.failureCount >= MAX_FAILURES) {
-      await db.webhookEndpoint.update({ where: { id }, data: { enabled: false } }).catch((e) => logError(e, { op: 'webhook.disable' }))
+      await db.webhookEndpoint.updateMany({ where: { id, failureCount: { gte: MAX_FAILURES } }, data: { enabled: false } }).catch((e) => logError(e, { op: 'webhook.disable' }))
     }
   } catch {
     /* best-effort bookkeeping */

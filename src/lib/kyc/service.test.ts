@@ -10,6 +10,7 @@ const h = vi.hoisted(() => ({
     created: [] as Record<string, unknown>[],
     recomputed: [] as string[],
     pepper: true,
+    recomputeFails: false,
   },
 }))
 
@@ -27,7 +28,7 @@ vi.mock('@/lib/compliance/subject-hash', () => ({
   subjectHashEquals: (a: string, b: string) => a === b,
 }))
 vi.mock('@/lib/compliance/recompute-verification', () => ({
-  recomputeVerification: async (id: string) => { h.s.recomputed.push(id); return { status: 'pending', sourceId: null, changed: true } },
+  recomputeVerification: async (id: string) => { h.s.recomputed.push(id); if (h.s.recomputeFails) throw new Error('db down'); return { status: 'pending', sourceId: null, changed: true } },
 }))
 vi.mock('@/lib/db', () => ({
   db: {
@@ -65,7 +66,7 @@ const typed = (over: Record<string, unknown> = {}, who = 'p1') =>
 
 beforeEach(() => {
   h.s.challenge = { ok: true, code: 'ACD349' }; h.s.consumed = 0; h.s.pendingRow = null
-  h.s.clashRow = null; h.s.created = []; h.s.recomputed = []; h.s.pepper = true
+  h.s.clashRow = null; h.s.created = []; h.s.recomputed = []; h.s.pepper = true; h.s.recomputeFails = false
 })
 
 describe('submitKycForReview', () => {
@@ -73,6 +74,14 @@ describe('submitKycForReview', () => {
     const r = await submitKycForReview('p1', 'Anna Maria Eriksson', input(), NOW)
     expect(r).toEqual({ ok: true, verificationId: 'iv_new', status: 'pending' })
     expect(h.s.created[0].status).toBe('pending')
+  })
+
+  it('a case that is filed is answered as filed, though the cached status could not be written after it', async () => {
+    h.s.recomputeFails = true
+    const r = await submitKycForReview('p1', 'Anna Maria Eriksson', input(), NOW)
+    expect(r).toEqual({ ok: true, verificationId: 'iv_new', status: 'pending' })
+    expect(h.s.created).toHaveLength(1)
+    expect(h.s.recomputed).toEqual(['p1'])
   })
 
   it('⛔ CONSUMES THE CHALLENGE BEFORE ANY OTHER CHECK', async () => {

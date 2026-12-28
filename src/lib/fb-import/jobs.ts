@@ -111,7 +111,8 @@ export async function endImportJob(jobId: string, leaseId: string, end: JobEnd, 
 
 /** The cron's housekeeping: a queue nobody read says so; old imports leave. A published listing lives on: only the import's own rows go. */
 export async function sweepImportJobs(now = new Date()): Promise<{ timedOut: number; deleted: number; unstuck: number }> {
-  const timedOut = await db.facebookImportJob.updateMany({ where: { status: 'queued', createdAt: { lt: new Date(now.getTime() - FB_IMPORT_QUEUE_HOURS * 3600_000) } }, data: { status: 'unavailable' } })
+  // One that already holds listings (re-queued after a lost lease) is not that: it is read on, or goes to sorting below.
+  const timedOut = await db.facebookImportJob.updateMany({ where: { status: 'queued', createdAt: { lt: new Date(now.getTime() - FB_IMPORT_QUEUE_HOURS * 3600_000) }, items: { none: {} } }, data: { status: 'unavailable' } })
   // A worker that went away leaves its lease unclaimed, and only a claim recovers it: the seller shouldn't read "Reading…" for a week.
   const gone = new Date(now.getTime() - FB_IMPORT_QUEUE_HOURS * 3600_000)
   await db.facebookImportJob.updateMany({ where: { status: { in: ['reading', 'queued'] }, updatedAt: { lt: gone }, items: { some: {} } }, data: { status: 'sorting', leaseId: null, leaseUntil: null } })

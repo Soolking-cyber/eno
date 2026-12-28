@@ -9,7 +9,7 @@ import { logError, logWarn } from '@/lib/log'
 import { containsPhoneNumber } from '@/lib/phone'
 import { containsContactInfo, findBannedWord } from '@/lib/publish-guard'
 import { safeFetch } from '@/lib/ssrf'
-import { isVisaProductSlot, askableFacetsFor, LICENCE_CHECK_SUBCATEGORIES, postableSubcategoriesFor, rangeFacetsFor, resolveListingType, TAXONOMY, typesFor, type FacetDef } from '@/lib/taxonomy'
+import { isPostableSubcategory, isVisaProductSlot, askableFacetsFor, LICENCE_CHECK_SUBCATEGORIES, postableSubcategoriesFor, rangeFacetsFor, resolveListingType, TAXONOMY, typesFor, type FacetDef } from '@/lib/taxonomy'
 import { Prisma } from '@/generated/prisma/client'
 import { areaFromTyped } from './area'
 import { askLuna } from './luna'
@@ -142,6 +142,8 @@ export function validShelf(answer: { category?: unknown; subcategory?: unknown; 
   const categorySlug = String(answer.category ?? '')
   if (!IMPORT_CATEGORIES.includes(categorySlug)) return null
   const sub = String(answer.subcategory ?? '')
+  // A shelf this edition doesn't take posts on (POST_HIDDEN_ON_MARKETPLACE) is no shelf: the seller picks one, as for a licence aisle.
+  if (!isPostableSubcategory(categorySlug, sub)) return null
   const subcategorySlug = postableSubcategoriesFor(categorySlug).some((s) => s.slug === sub) ? sub : null
   // A licence-checked aisle needs the provider's registered name and number: this flow can't carry them.
   if (subcategorySlug && (LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(subcategorySlug)) return null

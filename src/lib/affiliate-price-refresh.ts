@@ -21,6 +21,7 @@
  */
 
 import type { Prisma } from '@/generated/prisma/client'
+import { licenceClearedSql } from '@/lib/licence-stamp'
 type Sql = Prisma.Sql
 
 /** One row of AccessTrade's `datafeeds` response — only the fields this job reads. */
@@ -195,7 +196,7 @@ export function diffPrices(
  */
 export async function applyStockReconcile(
   dbc: { $executeRaw: (q: Sql) => Promise<number> },
-  sql: { sql: typeof Prisma.sql; join: typeof Prisma.join },
+  sql: { sql: typeof Prisma.sql; join: typeof Prisma.join; raw: typeof Prisma.raw },
   ids: { retire: string[]; restore: string[] },
 ) {
   let retired = 0
@@ -218,11 +219,13 @@ export async function applyStockReconcile(
     // ⚖️ OUTSIDE THE SELLER IDENTITY GATE BY DESIGN — only the ownerless affiliate storefronts reach
     // this (no person to verify; see seller-publish-decision.ts). An owned seller here would need it.
     // ⛔ The restore list is the restock screen's (src/lib/restock-screen.ts) — banned rows are not in it.
+    // ⛔ AND the licence check's guard, as every status change back to active (src/lib/licence-stamp.ts).
     // `status = 'sold'` also keeps a tombstone ('removed') from ever being revived by a stale id.
     restored += await dbc.$executeRaw(sql.sql`
       UPDATE "Listing" SET status = 'active', "updatedAt" = now()
        WHERE id IN (${sql.join(chunk.map((id) => sql.sql`${id}`))})
          AND status = 'sold' AND "soldChannel" IS NULL AND "soldAt" IS NULL
+         AND ${sql.raw(licenceClearedSql())}
     `)
   }
   return { retired, restored }

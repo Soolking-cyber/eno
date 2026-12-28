@@ -1086,6 +1086,9 @@ export async function insertMessage(convo: ConvoForSend, senderId: string, text:
     // `alongside` first (SendOpts.alongside): they commit with the message or not at all.
     const ops: Prisma.PrismaPromise<unknown>[] = [...(opts?.alongside ?? [])]
     if (isOffer) {
+      // Offers of one thread go in one at a time: under READ COMMITTED each of two sent at once would supersede only what
+      // it can see, and both would stay pending. The accept's own lock, taken before any message row, as there.
+      ops.push(db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${offerLockKey(convo.id)}))`)
       ops.push(db.message.updateMany({
         where: { conversationId: convo.id, kind: 'offer', offerStatus: 'pending' },
         data: { offerStatus: 'countered' },
@@ -1274,6 +1277,9 @@ export async function setVisaCheckoutStatus(conversationId: string, applicationI
   return true
 }
 
+/** The advisory lock a thread's offers share: sending one (insertMessage) and accepting one (actOnOffer). */
+const offerLockKey = (conversationId: string) => `offer-accept:${conversationId}`
+
 /**
  * Accept or decline a pending offer. The actor must be the RECIPIENT of that offer
  * (not the one who made it). Updates the offer's status, drops a confirmation
@@ -1318,7 +1324,7 @@ export async function actOnOffer(
   // ⚠️ The lock is taken only for `accept`. Decline carries no cross-row invariant —
   // its double-submit is already handled by the pending-guarded claim below — and
   // locking it would serialise unrelated declines against every accept in the thread.
-  const lockKey = `offer-accept:${convo.id}`
+  const lockKey = offerLockKey(convo.id)
   // Confirmation line in the timeline (plain text; the insert trigger broadcasts it to both sides on commit).
   const amt = offer.offerAmount != null ? formatMoneyFull(offer.offerAmount, '₫') : ''
   // Bilingual composite — this line PERSISTS into Message.body (and the bell/push
