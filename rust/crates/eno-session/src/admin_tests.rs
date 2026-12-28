@@ -544,6 +544,44 @@ async fn a_session_next_finds_ended_is_over_at_once() {
     }
 }
 
+/// Whether Next was asked within the request or after the answer; and a token of a later refresh is asked about anew.
+#[tokio::test]
+async fn a_second_request_does_not_pass_on_the_token_of_an_ended_session() {
+    let server = Server::start(&[]).await;
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    let id = unused_id;
+    let token = |id: Uuid, left: i64| {
+        let mut claims = payload(left);
+        claims["session_id"] = json!(id);
+        server.token(&json!({ "alg": "ES256", "kid": "k1" }), &claims)
+    };
+    let by_cookie = |id, left| cookies(&server.cookie(&token(id, left), left));
+    let (soon, later, app) = (id(), id(), id());
+    for (headers, renewed, first) in [
+        (by_cookie(soon, 60), by_cookie(soon, 3600), None),
+        (by_cookie(later, 3000), by_cookie(later, 3600), Some(ME)),
+        (
+            bearer(&token(app, 3000)),
+            bearer(&token(app, 3600)),
+            Some(ME),
+        ),
+    ] {
+        *server.next.lock().unwrap() = (200, json!({ "userId": null }), Vec::new());
+        let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+        assert_eq!(caller.profile_id().await, first);
+        assert_eq!(next_asked(&server).await.len(), 1);
+        for visitor in [visitor, None] {
+            let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+            assert_eq!(caller.profile_id().await, None, "the second request");
+        }
+        assert!(next_asked(&server).await.is_empty());
+        *server.next.lock().unwrap() = (200, json!({ "userId": ME }), Vec::new());
+        let caller = Caller::new(&server.cx, &server.http, &renewed, visitor);
+        assert_eq!(caller.profile_id().await, Some(ME), "a renewed token");
+        assert_eq!(next_asked(&server).await.len(), 1, "a renewed token");
+    }
+}
+
 /// It fails no request, and is told again after a minute, not at once.
 #[tokio::test]
 async fn a_next_that_cannot_say_is_told_again_later() {

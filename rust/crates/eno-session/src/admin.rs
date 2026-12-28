@@ -238,9 +238,44 @@ fn may_tell(session: &str, now: i64) -> bool {
     true
 }
 
-/// Next has looked at the session. One that is over it cannot write down, now or later.
+/// Next has looked at the session.
 fn was_told(session: String) {
     told().insert(session, i64::MAX);
+}
+
+/// The sessions Next called over, and until when the last token it was shown lives. A later token is shown to Next again.
+static OVER: LazyLock<Mutex<HashMap<String, f64>>> = LazyLock::new(Mutex::default);
+
+fn over() -> std::sync::MutexGuard<'static, HashMap<String, f64>> {
+    OVER.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// The session of a token and the second it ends.
+fn life_of(claims: &Value) -> Option<(&str, f64)> {
+    Some((
+        claims.get("session_id")?.as_str()?,
+        claims.get("exp")?.as_f64()?,
+    ))
+}
+
+fn is_over(claims: &Value) -> bool {
+    life_of(claims).is_some_and(|(id, end)| over().get(id).is_some_and(|last| end <= *last))
+}
+
+fn note_over(claims: &Value) {
+    let Some((id, end)) = life_of(claims) else {
+        return;
+    };
+    let mut over = over();
+    if over.len() >= TOLD_MAX {
+        // No token lives longer than it says, so these are not needed any more.
+        let now = DbTime::now().millis() as f64 / 1000.0;
+        over.retain(|_, end| *end > now);
+    }
+    let last = over.entry(id.to_owned()).or_insert(end);
+    *last = last.max(end);
+    drop(over);
+    told().remove(id);
 }
 
 /// One for each request.
@@ -505,10 +540,13 @@ impl Caller {
     }
 
     /// `getCurrentClaims()`: what the token says, checked here and once for the request. It may show or count something; a session ended a
-    /// moment ago still passes, so it opens nothing.
+    /// moment ago still passes, so it opens nothing. One that Next has called over passes no more.
     pub async fn claims(&self) -> Option<&Claims> {
         let claims = self.claims.get_or_init(|| async {
             let claims = Claims::new(self.verified().await?);
+            if is_over(&claims.raw) {
+                return None;
+            }
             match &self.record {
                 Some(record) => record.note_session(&claims.raw, self.visitor),
                 None if self.tell_next(&claims.raw).await => {}
@@ -546,7 +584,10 @@ impl Caller {
                     was_told(session);
                     true
                 }
-                Some((Who::SignedOut, _)) => false,
+                Some((Who::SignedOut, _)) => {
+                    note_over(claims);
+                    false
+                }
                 Some((Who::Unavailable, _)) | None => true,
             };
         } else {
@@ -555,9 +596,12 @@ impl Caller {
             };
             Box::pin(async move { bridge.session(&cookies, visitor).await.who })
         };
+        let shown = claims.clone();
         let work = async move {
-            if tell.await != Who::Unavailable {
-                was_told(session);
+            match tell.await {
+                Who::SignedIn(_) => was_told(session),
+                Who::SignedOut => note_over(&shown),
+                Who::Unavailable => {}
             }
         };
         let db = &self.cx.db;
