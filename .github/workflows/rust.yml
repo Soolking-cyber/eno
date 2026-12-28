@@ -29,6 +29,7 @@ on:
       - 'src/**/*.ts'
       - 'src/**/*.tsx'
       - 'src/data/vn-units.json'
+      - 'src/content/teacher-cost-index/**'
       - 'public/.well-known/**'
       - 'bun.lock'
       - '!src/lib/guides/**'
