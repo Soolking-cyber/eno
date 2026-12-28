@@ -141,6 +141,7 @@ export function testFiles(sources) {
 const seal = (built) => createHash('sha256').update(built.map((f) => f.arg).join('\n')).digest('hex').slice(0, 12)
 
 export const CONSTANT_SQL = {
+  'rust/crates/eno-account/src/routes/profile_account_type.rs': { count: 1, seal: '3b02abd17883', why: 'four literal columns of the list right above' },
   'rust/crates/eno-ai/src/mt_job_words.rs': { count: 3, seal: '3929a792c7ec', why: 'no SQL: patterns of rust/contract kept for the life of the process' },
   'rust/crates/eno-base/src/journaled_hide.rs': { count: 4, seal: '907143548e3d', why: 'four statements, each put together once from constants of that file' },
   'rust/crates/eno-base/src/listing_condition.rs': { count: 2, seal: '5cafbc207943', why: "the column `condition` behind the caller's own alias" },
@@ -158,6 +159,7 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-listings/src/dead_stock.rs': { count: 1, seal: '2cfa80e27b10', why: 'conditions put together once from constants of that file, and the literal statements around them' },
   'rust/crates/eno-listings/src/facet_counts.rs': { count: 15, seal: '9f0bd3456527', why: "column names that are `&'static str`; the rest are pushes on lists" },
   'rust/crates/eno-listings/src/feed_query/listing_db.rs': { count: 1, seal: '6522932fb8fc', why: 'columns and tables: constants of the callers in that file' },
+  'rust/crates/eno-listings/src/routes/cron_listing_photos.rs': { count: 5, seal: '77f77d69da35', why: 'the column is `updatedAt` or `createdAt`, two literals right above; the rest are pushes on lists' },
   'rust/crates/eno-listings/src/id_get_listing.rs': { count: 1, seal: 'd2ac61e88e07', why: 'the SELECT of the two callers in that file, of constants' },
   'rust/crates/eno-listings/src/in_app_listing.rs': { count: 3, seal: 'f3786e2b130b', why: "an alias that is `&'static str`" },
   'rust/crates/eno-listings/src/iphone_18_vietnam_lowest_prices.rs': { count: 1, seal: '9ec8272097e7', why: 'the condition of the shops eno runs, for a fixed alias' },

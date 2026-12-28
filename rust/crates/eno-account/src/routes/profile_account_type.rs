@@ -298,6 +298,7 @@ impl Saving {
 
     async fn write_profile(&self) -> Result<(), DbError> {
         let choice = &self.choice;
+        // updatedAt: pushed below, after the terms.
         let mut write = QueryBuilder::<Postgres>::new(r#"UPDATE "Profile" SET "accountType" = "#);
         write.push_bind(choice.account_type.as_str());
         write.push(r#", "businessName" = "#);

@@ -4,6 +4,7 @@
 
 use axum::{
     Router,
+    body::Body,
     extract::{Path, RawQuery, State},
     http::{StatusCode, header},
     response::{IntoResponse, Response},
@@ -107,13 +108,9 @@ async fn reply(logo: String, query: Option<&str>) -> Response {
         .into_response()
 }
 
+/// No Content-Type: Bun gives none to a text answer that names none, and Next adds none to a route that is not cached.
 fn not_found() -> Response {
-    (
-        StatusCode::NOT_FOUND,
-        [(header::CONTENT_TYPE, "text/plain;charset=UTF-8")],
-        "Not found",
-    )
-        .into_response()
+    (StatusCode::NOT_FOUND, Body::from("Not found")).into_response()
 }
 
 #[cfg(test)]
@@ -121,12 +118,7 @@ fn not_found() -> Response {
 mod tests {
     use std::sync::{Arc, mpsc};
 
-    use axum::{
-        body::{Body, to_bytes},
-        extract::Request,
-        handler::Handler,
-        routing::any_service,
-    };
+    use axum::{body::to_bytes, extract::Request, handler::Handler, routing::any_service};
     use eno_bridge::Bridge;
     use eno_core::cx::Config;
     use eno_db::{DbConfig, RoleCheck};
@@ -156,6 +148,18 @@ mod tests {
     fn cases() -> Value {
         let text = include_str!("../../tests/fixtures/area-brand-logo-1.json");
         serde_json::from_str(text).unwrap()
+    }
+
+    #[tokio::test]
+    async fn a_missing_logo_is_sent_as_next_sends_it() {
+        let router = as_next_sends(Router::new().route("/none", only_get(async || not_found())));
+        let answer = sent(router, "GET", "/none").await;
+        assert_eq!(answer.status(), 404);
+        for name in ["content-type", "content-encoding"] {
+            assert!(!answer.headers().contains_key(name), "{name}");
+        }
+        let vary = answer.headers()["vary"].to_str().unwrap();
+        assert!(vary.ends_with("next-router-segment-prefetch"), "{vary}");
     }
 
     /// Everything after the read of the brand.

@@ -73,7 +73,7 @@ async fn report(db: &Db, me: Uuid, review: &str, sent: Report) -> Result<Value, 
             StatusCode::BAD_REQUEST,
         ));
     }
-    // One open report of a person on a review.
+    // Looked at right before the write.
     let open: bool = sqlx::query_scalar(
         r#"select exists (select 1 from "SchoolReport" where "reviewId" = $1 and "reporterProfileId" = $2 and status = 'open')"#,
     )

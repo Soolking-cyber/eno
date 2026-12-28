@@ -228,7 +228,8 @@ async fn build(
 fn not_found() -> Response {
     (
         StatusCode::NOT_FOUND,
-        [(header::CONTENT_TYPE, "text/plain;charset=UTF-8")],
+        // The type of the blob that Next keeps a cached answer in.
+        [(header::CONTENT_TYPE, "text/plain;charset=utf-8")],
         "Not Found",
     )
         .into_response()

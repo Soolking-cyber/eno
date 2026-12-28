@@ -409,3 +409,37 @@ async fn a_wrong_database_setting_stops_the_start_and_shows_no_password() {
         assert!(!error.contains("hunter2"), "{error}");
     }
 }
+
+/// A catalogue without its password: what Next sends, whether the caller takes gzip or not.
+#[tokio::test]
+async fn the_refusal_of_a_feed_has_the_headers_of_next() {
+    let env = |name: &str| match name {
+        "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+        "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "FEED_USER" | "FEED_PASSWORD" => Some("feed".to_owned()),
+        _ => None,
+    };
+    let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+    for coding in ["identity", "gzip, br"] {
+        let request = Request::get("/api/feeds/google-shopping")
+            .header("host", "eno.vn")
+            .header("x-eno-edge", SECRET)
+            .header("accept-encoding", coding)
+            .body(Body::empty());
+        let answer = app.clone().oneshot(request.unwrap()).await.unwrap();
+        assert_eq!(answer.status(), StatusCode::UNAUTHORIZED);
+        let headers = answer.headers();
+        let vary: Vec<_> = headers.get_all("vary").iter().collect();
+        let vary: Vec<_> = vary.iter().map(|value| value.to_str().unwrap()).collect();
+        assert_eq!(
+            vary.join(", "),
+            "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Authorization"
+        );
+        let asks = r#"Basic realm="eno-feeds", charset="UTF-8""#;
+        assert_eq!(headers["www-authenticate"], asks);
+        assert_eq!(headers["cache-control"], "no-store");
+        for name in ["content-type", "content-encoding"] {
+            assert!(!headers.contains_key(name), "{name}");
+        }
+    }
+}

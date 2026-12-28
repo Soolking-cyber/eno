@@ -57,10 +57,10 @@ async fn every_name_takes_the_branch_of_the_typescript() {
             "{file}"
         );
         let header = |name| answer.headers().get(name).map(|v| v.to_str().unwrap());
-        // Bun, which recorded, leaves the header of a string body unset until it sends; Node, which Next runs on, sets it.
+        // A 404 names no type itself; Next adds the one of the blob it keeps.
         let kind = case["type"]
             .as_str()
-            .or((case["status"] == 404).then_some("text/plain;charset=UTF-8"));
+            .or((case["status"] == 404).then_some("text/plain;charset=utf-8"));
         assert_eq!(header(header::CONTENT_TYPE), kind, "{file}");
         assert_eq!(
             header(header::CACHE_CONTROL),
