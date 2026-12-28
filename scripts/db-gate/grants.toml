@@ -30,14 +30,16 @@ functions = [
   "site_touch(text, bytea, interval)",
   # The footer's count of members (scripts/site-member-count.sql): it reads addresses, which this login may not.
   "site_member_count()",
-  # What a signed-in person reads about themselves (scripts/rust-login-own-rows.sql). Each takes the person or the shop it answers for, so this
-  # login has no right on the columns behind them: texts of messages and notices, phones, addresses, papers, blocks, reports, visas.
-  "own_account(uuid)",
+  # What a signed-in person reads about themselves (scripts/rust-login-own-rows.sql). The login has no right on the columns behind
+  # them: texts of messages and notices, phones, addresses, papers, blocks, reports, visas. Each answers for the person or the shop it is given,
+  # and it is the service that takes this person from the visitor's session. The account's address and number want that session itself.
+  # The support desk is named inside its two functions; that the visitor is an operator is the service's word.
+  "own_account(uuid, uuid)",
   "own_shop(uuid)",
   "own_notices(uuid, text[])",
   "own_unread_notices(uuid, text[])",
-  "own_inbox(uuid, text[], text[], text, text[])",
-  "own_unread_messages(uuid, text[], text[], text[], text, boolean)",
+  "own_inbox(uuid, text[], text[], boolean, text[])",
+  "own_unread_messages(uuid, text[], text[], text[], boolean)",
   "people_blocked_by(uuid)",
   "people_with_address(uuid[], text[])",
   "own_threads_with(uuid, uuid[])",
@@ -48,6 +50,7 @@ functions = [
   "own_standing_action(uuid, text[])",
   "reports_to_answer(uuid)",
   # What the trust score on the dashboard is worked out from.
+  "trust_basis_of(uuid)",
   "trust_ledger_of(uuid)",
   "charged_reports_of(uuid)",
   "accepted_offers_of(text, timestamp without time zone)",

@@ -54,6 +54,7 @@ struct SignIns {
     people: Mutex<HashMap<String, String>>,
     down: AtomicBool,
     shown_to_next: AtomicUsize,
+    asked_who: AtomicUsize,
 }
 
 struct Stand {
@@ -95,7 +96,7 @@ impl Stand {
         static SESSION: AtomicU16 = AtomicU16::new(1);
         let session = SESSION.fetch_add(1, Ordering::Relaxed);
         let ends = now().saturating_add_signed(left);
-        let claims = json!({ "sub": person, "exp": ends, "session_id": format!("00000000-0000-4000-9000-{session:012}"),
+        let claims = json!({ "sub": person, "exp": ends, "session_id": session_id(person, session),
             "email": email(person), "app_metadata": {}, "user_metadata": {}, "aal": "aal1", "amr": [{ "method": "otp", "timestamp": now() }] });
         let part = |value: &Value| encode_url(value.to_string().as_bytes());
         let text = format!(
@@ -118,6 +119,12 @@ impl Stand {
     fn sign_out(&self, token: &str) {
         self.known.people.lock().expect("lock").remove(token);
     }
+}
+
+/// `seed` writes the first 200 of each person into the auth server's table.
+fn session_id(person: &str, number: u16) -> String {
+    let mark = &person[person.len() - 2..];
+    format!("00000000-0000-4000-90{mark}-{number:012}")
 }
 
 fn email(person: &str) -> String {
@@ -159,6 +166,7 @@ async fn stand_in(mut stream: TcpStream, known: Arc<SignIns>, jwks: Value) {
     let (status, body) = if path.ends_with("/jwks.json") {
         (200, jwks)
     } else if path.ends_with("/user") {
+        known.asked_who.fetch_add(1, Ordering::Relaxed);
         if known.down.load(Ordering::Relaxed) {
             (503, json!({}))
         } else if let Some(id) = whose(&got) {
@@ -362,7 +370,6 @@ fn rows_of(id: &str, mark: &str) -> Vec<String> {
         format!(
             r#"INSERT INTO "TeacherDraft" ("profileId", data, step, gen) VALUES ('{id}', '{{"fullName": "{mark}-secret-draft"}}', 'about', gen_random_uuid())"#
         ),
-        format!("INSERT INTO auth.users (id) VALUES ('{id}')"),
         format!(
             "INSERT INTO visa_applications (id, user_id, encrypted_payload) VALUES (gen_random_uuid(), '{id}', '{mark}-secret-visa')"
         ),
@@ -427,6 +434,14 @@ async fn seed() {
         r#"INSERT INTO "Seller" (id, name, "ownerId") VALUES ('own-other', 'Other shop', '{OTHER}'), ('own-desk', 'never shown', '{DESK}')"#
     ));
     rows.push(listing("never-shown", "never shown", "own-desk", "active"));
+    for id in [ALPHA, BETA, OTHER, BLOCKED, STAFF, DESK, NEW] {
+        let mark = &id[id.len() - 2..];
+        rows.push(format!("INSERT INTO auth.users (id) VALUES ('{id}')"));
+        rows.push(format!(
+            "INSERT INTO auth.sessions (id, user_id)
+             SELECT ('00000000-0000-4000-90{mark}-' || lpad(n::text, 12, '0'))::uuid, '{id}' FROM generate_series(1, 200) n"
+        ));
+    }
     rows.extend(rows_of(ALPHA, "alphamark"));
     rows.extend(rows_of(BETA, "betamark"));
     run(rows).await;
@@ -466,7 +481,9 @@ async fn each_person_reads_their_own_and_nobody_elses() {
     refused(&stand, &mut line, &guests).await;
     a_session_ends(&stand, &mut line, &guests).await;
     what_is_answered(&stand, &mut line, &alpha).await;
+    one_question_for_many(&stand, &mut line).await;
     each_right_is_needed(&mut line, &alpha, &beta).await;
+    what_the_login_itself_may_ask().await;
     run(CLEAR.map(str::to_owned)).await;
 }
 
@@ -641,7 +658,16 @@ async fn refused(stand: &Stand, line: &mut Line, guests: &[Answer]) {
     }
 }
 
-/// Signed in, shown to Next, answered; then the session ends. The next request is a guest's, and the other person's session goes on.
+/// The account's own pages ask the auth server each time; the others remember its yes for a while.
+const REMEMBERS: [&str; 4] = [
+    "/api/notifications",
+    "/api/conversations",
+    "/api/conversations/unread",
+    "/api/saved-listings",
+];
+
+/// Signed in, shown to Next, answered; then the session ends. Once this service has heard of it every request is a guest's, and the other
+/// person's session goes on.
 async fn a_session_ends(stand: &Stand, line: &mut Line, guests: &[Answer]) {
     let staying = stand.sign_in(BETA);
     for by_app in [true, false] {
@@ -654,6 +680,10 @@ async fn a_session_ends(stand: &Stand, line: &mut Line, guests: &[Answer]) {
             };
             is_of(path, &line.get(path, by).await, "alphamark", "betamark");
             stand.sign_out(&token);
+            if REMEMBERS.contains(&path) {
+                is_of(path, &line.get(path, by).await, "alphamark", "betamark");
+                assert_eq!(line.get("/api/me", by).await.body, guests[0].body);
+            }
             let answer = line.get(path, by).await;
             assert_eq!(
                 (answer.status, &answer.body),
@@ -760,6 +790,68 @@ async fn what_is_answered(stand: &Stand, line: &mut Line, alpha: &str) {
     assert!(still, "written here");
 }
 
+/// A page asks several of these at once and again and again: the auth server hears of the session once.
+async fn one_question_for_many(stand: &Stand, line: &mut Line) {
+    for by_app in [true, false] {
+        let token = stand.sign_in(ALPHA);
+        let by = if by_app {
+            By::App(token.as_str())
+        } else {
+            By::Browser(token.as_str())
+        };
+        let asked = || stand.known.asked_who.load(Ordering::Relaxed);
+        let before = asked();
+        for _ in 0..5 {
+            for path in REMEMBERS {
+                is_of(path, &line.get(path, by).await, "alphamark", "betamark");
+            }
+        }
+        assert_eq!(asked(), before + 1);
+    }
+}
+
+/// The functions asked past the service, with its own login.
+async fn what_the_login_itself_may_ask() {
+    let db = Db::open(&DbConfig::new(&common::url("eno_rust")).expect("url")).expect("db");
+    let account = async |who: &str, session: Option<String>| -> i64 {
+        sqlx::query_scalar(
+            "SELECT count(*) FROM public.own_account($1::text::uuid, $2::text::uuid)",
+        )
+        .bind(who.to_owned())
+        .bind(session)
+        .fetch_one(&db)
+        .await
+        .expect("account")
+    };
+    assert_eq!(account(ALPHA, Some(session_id(ALPHA, 1))).await, 1);
+    // Another person's session, one that is not there, none.
+    for session in [
+        Some(session_id(BETA, 1)),
+        Some(session_id(ALPHA, 999)),
+        None,
+    ] {
+        assert_eq!(account(ALPHA, session.clone()).await, 0, "{session:?}");
+    }
+    for (closed, why) in [
+        ("SELECT count(*) FROM auth.sessions", "the sessions"),
+        (r#"SELECT count(phone) FROM "Profile""#, "the numbers"),
+        (r#"SELECT count(data) FROM "TeacherDraft""#, "the drafts"),
+        ("SELECT public.draft_veil('1')", "a helper"),
+    ] {
+        let refused = sqlx::query(closed).execute(&db).await.expect_err(why);
+        let code = refused.as_database_error().and_then(|e| e.code());
+        assert_eq!(code.as_deref(), Some("42501"), "{why}");
+    }
+    // Nobody's words come out with a draft.
+    let draft: String =
+        sqlx::query_scalar("SELECT answers FROM public.own_teacher_draft($1::text::uuid)")
+            .bind(ALPHA)
+            .fetch_one(&db)
+            .await
+            .expect("draft");
+    assert_eq!(draft, r#"{"fullName": "xxxxxxxxx-xxxxxx-xxxxx"}"#);
+}
+
 fn json_of(answer: &Answer) -> Value {
     serde_json::from_str(&answer.body).unwrap_or_else(|_| panic!("{answer:?}"))
 }
@@ -774,12 +866,13 @@ async fn each_right_is_needed(line: &mut Line, alpha: &str, beta: &str) {
         "the answers do not hold still"
     );
     let mut rights: Vec<String> = [
-        "own_account(uuid)",
+        "own_account(uuid, uuid)",
+        "trust_basis_of(uuid)",
         "own_shop(uuid)",
         "own_notices(uuid, text[])",
         "own_unread_notices(uuid, text[])",
-        "own_inbox(uuid, text[], text[], text, text[])",
-        "own_unread_messages(uuid, text[], text[], text[], text, boolean)",
+        "own_inbox(uuid, text[], text[], boolean, text[])",
+        "own_unread_messages(uuid, text[], text[], text[], boolean)",
         "people_blocked_by(uuid)",
         "people_with_address(uuid[], text[])",
         "own_threads_with(uuid, uuid[])",
