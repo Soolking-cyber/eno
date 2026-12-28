@@ -5,6 +5,7 @@ import { ChevronLeftIcon } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
 import { iconButtonClass } from '@/components/ui/icon-button'
 import { useLanguage } from '@/context/language-context'
+import { filterLinkRel } from '@/lib/filter-link-rel'
 import { useSafeBack } from '@/lib/safe-back'
 
 /**
@@ -34,7 +35,7 @@ export function PdpBackButton({ fallbackHref }: { fallbackHref: string }) {
   return (
     // Classes on the BUTTON: `asChild` hands them to the link, and only these go through tailwind-merge.
     <Button asChild variant="bare" size="none" className={iconButtonClass({ size: 'md', variant: 'overlay', className: 'icon-own-ink press hidden' })}>
-      <Link href={fallbackHref} prefetch={false} onClick={onBack} data-photo-back="" aria-label={tr('Back', 'Quay lại')}>
+      <Link href={fallbackHref} rel={filterLinkRel(fallbackHref)} prefetch={false} onClick={onBack} data-photo-back="" aria-label={tr('Back', 'Quay lại')}>
         {/* ChevronLeftIcon, not ChevronLeft: the one in the core sprite, as in the header's own Back. `size-5`, not h-5 w-5:
             ui/button resizes any icon that carries no `size-` class to 16px. */}
         <ChevronLeftIcon className="size-5" aria-hidden />

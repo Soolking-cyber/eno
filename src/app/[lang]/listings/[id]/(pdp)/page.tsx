@@ -1,3 +1,4 @@
+import { filterLinkRel } from '@/lib/filter-link-rel'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { VI_PILOT, folderPath, liveFolderOf, localizedHref, viTwinPath } from '@/lib/lang-pinned'
 import { SITE_ROBOTS } from '@/lib/site-robots'
@@ -1878,7 +1879,7 @@ export default async function ListingPage({ params }: Props) {
                 …" on every English furniture listing), and a literal would name eno.vn on eno.forum. */}
             <Link href={localizedHref('/', pageVariant)} prefetch={false} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60">{SITE_NAME}</Link>
             <span className="mx-1.5 text-line-strong">/</span>
-            <Link href={localizedHref(categoryBrowsePath(rawListing.category.slug), pageVariant)} prefetch={false} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60"><Bilingual en={listing.category.name} vi={listing.category.nameVi || listing.category.name} /></Link>
+            <Link href={localizedHref(categoryBrowsePath(rawListing.category.slug), pageVariant)} rel={filterLinkRel(categoryBrowsePath(rawListing.category.slug))} prefetch={false} className="relative tap-44 transition-colors hover:text-accent-foreground active:opacity-60"><Bilingual en={listing.category.name} vi={listing.category.nameVi || listing.category.name} /></Link>
             {/* The subcategory (NAV-10): a car or motorbike hire listing in HCMC goes up to its hub, a home for rent to its city page, anything
                 else to the explorer filtered to category + subcategory — `nofollow` there, like every explorer
                 link on /c (it canonicalises to `/`); the hub is a page to rank, so it is followed. */}

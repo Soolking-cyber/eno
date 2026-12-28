@@ -561,7 +561,7 @@
 ["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/user/identities/authorize?provider=x","POST",null],
 ["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/user/identities/authorize?provider=x","HEAD",null],
 ["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/verify","GET",null],
-["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/verify","POST",null],
+["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/verify","POST","http://supabase-envoy:8000/auth/v1/verify"],
 ["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/verify","get",null],
 ["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/otp","GET",null],
 ["true","https://sb.eno.vn","https://sb.eno.vn/auth/v1/otp","PUT",null],
