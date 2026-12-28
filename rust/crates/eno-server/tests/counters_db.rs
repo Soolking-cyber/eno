@@ -135,6 +135,10 @@ async fn seed(owner: &mut PgConnection) {
         person(ME, "me@example.com"),
         person(STAFF, "staff@example.com"),
         person(DESK, "desk@example.com"),
+        // Eno's own address is no member; somebody without an address is one.
+        person("44444444-4444-4444-8444-444444444444", "support@eno.vn"),
+        person("55555555-5555-4555-8555-555555555555", ""),
+        r#"UPDATE "Profile" SET email = NULL WHERE email = '';"#.to_owned(),
         shop("shop", ME),
         shop("desk", DESK),
         r#"INSERT INTO "Category" (id, name, "nameVi", slug, icon, color) VALUES ('cat', 'c', 'c', 'c', '', ''), ('teach', 't', 't', 'teachers', '', '');"#.to_owned(),
@@ -179,8 +183,8 @@ async fn each_counter_writes_its_rows_with_the_rights_of_the_service() {
     let counted = "SELECT count(*) FROM kv_store WHERE key LIKE 'signup-prompt:%:marketplace:shown:browser.phone.vi' AND value = '1'";
     assert_eq!(number(&mut owner, counted).await, 1);
 
-    // Two members and the desk, and one shop: the desk's own never counts. The second visit of a day adds nothing.
-    let expected = json!({ "visits": 1, "now": 1, "members": 3, "sellers": 1 });
+    // Three people with an address and one without, and one shop: the desk's own never counts. The second visit of a day adds nothing.
+    let expected = json!({ "visits": 1, "now": 1, "members": 4, "sellers": 1 });
     assert_eq!(site_stats(&app, &[]).await, expected);
     assert_eq!(site_stats(&app, &[]).await, expected);
     let staff = [("x-eno-count", "0"), ("cf-connecting-ip", "203.0.113.8")];

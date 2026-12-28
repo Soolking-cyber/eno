@@ -83,8 +83,8 @@ pub fn counters(var: impl Fn(&str) -> Option<String>) -> Result<Option<Counters>
     let mut absent = Vec::new();
     for name in AS_NEXT {
         match var(name) {
-            Some(value) => values.push((name.to_owned(), value)),
-            None => absent.push(name),
+            Some(value) if !value.is_empty() => values.push((name.to_owned(), value)),
+            Some(_) | None => absent.push(name),
         }
     }
     if !absent.is_empty() {
