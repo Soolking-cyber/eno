@@ -260,12 +260,11 @@ async fn shelves(app: &Router) {
         assert_eq!((status, body.contains("l1-")), (200, false), "{body}");
     }
 
-    // The shelves by name, as the lists of the site have them; their ids stand in another order.
-    let (_, shelves) = ask(app, "/api/search/suggest?q=es", false).await;
-    let at = |slug: &str| shelves.find(&format!(r#""slug":"{slug}""#));
-    let order = [at("hobbies"), at("services"), at("vehicles")];
+    // The shelves by name, as the lists of the site have them; their ids stand in the other order.
+    let (_, shelves) = ask(app, "/api/search/suggest?q=ea", false).await;
+    let order = ["beauty", "real-estate"].map(|s| shelves.find(&format!(r#""slug":"{s}""#)));
     assert!(
-        order.is_sorted() && order[0].is_some(),
+        order[0].is_some() && order.is_sorted(),
         "{order:?}: {shelves}"
     );
 

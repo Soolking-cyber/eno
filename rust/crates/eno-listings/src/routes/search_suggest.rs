@@ -310,12 +310,12 @@ const WALKED: [&str; 20] = [
 
 /// How many rows are looked at to learn how common a word is. All a rare word loses, and most unfinished ones are rare.
 const SAMPLE: usize = 150;
+/// They stand behind so many others: the head of the list is often one shop's goods and says little about the rest.
+const BEHIND: usize = 1_000;
 /// With so many matches in the sample, walking until 40 are found is cheaper than collecting all.
-const COMMON: usize = 8;
-/// How far to walk for a common word. The first rows may have it more often than the others.
-const FAR: usize = 2_000;
-/// Past the last live row, for a word that fills an answer within the sample.
-const TO_THE_END: usize = 10_000_000;
+const COMMON: i64 = 8;
+/// How far to walk for a common word: it can be common in the texts and rare in the titles.
+const FAR: usize = 3_000;
 
 fn columns_of(filter: &ListingWhere, out: &mut BTreeSet<&'static str>) {
     match filter {
@@ -345,7 +345,33 @@ pub fn push_walk(
     let mut columns = BTreeSet::from(WALKED);
     columns_of(filter, &mut columns);
     q.push("SELECT ").push(RANK_COLUMNS).push(MORE_COLUMNS);
-    for (at, column) in columns.into_iter().enumerate() {
+    push_rows(q, &columns);
+    push_order(q, "l", &RANK_ORDER);
+    push_limit(q, within);
+    q.push(r#") l JOIN "Category" c ON c.id = l."categoryId" WHERE "#);
+    filter.push_sql(q, "l");
+    push_order(q, "l", &RANK_ORDER);
+    push_limit(q, take);
+}
+
+/// How many of the [`SAMPLE`] rows `filter` holds for.
+pub fn push_sample(q: &mut QueryBuilder<Postgres>, filter: &ListingWhere) {
+    let mut columns = BTreeSet::from(["id"]);
+    columns_of(filter, &mut columns);
+    q.push("SELECT count(*)");
+    push_rows(q, &columns);
+    // Without the id, which would have all of these rows sorted once more: which of two equal ones is counted matters to nobody.
+    q.push(r#" ORDER BY l."rankScore" DESC"#);
+    push_limit(q, SAMPLE);
+    q.push(" OFFSET ");
+    q.push_bind(i64::try_from(BEHIND).unwrap_or(i64::MAX));
+    q.push(") l WHERE ");
+    filter.push_sql(q, "l");
+}
+
+/// ` FROM (`: these columns of the live rows, not yet in an order.
+fn push_rows(q: &mut QueryBuilder<Postgres>, columns: &BTreeSet<&'static str>) {
+    for (at, column) in columns.iter().copied().enumerate() {
         q.push(if at == 0 {
             " FROM (SELECT l.\""
         } else {
@@ -354,12 +380,6 @@ pub fn push_walk(
         q.push(column).push("\"");
     }
     q.push(r#" FROM "Listing" l WHERE l.verified AND l.status = 'active'"#);
-    push_order(q, "l", &RANK_ORDER);
-    push_limit(q, within);
-    q.push(r#") l JOIN "Category" c ON c.id = l."categoryId" WHERE "#);
-    filter.push_sql(q, "l");
-    push_order(q, "l", &RANK_ORDER);
-    push_limit(q, take);
 }
 
 fn push_limit(q: &mut QueryBuilder<Postgres>, rows: usize) {
@@ -386,16 +406,27 @@ impl Candidates {
         self.fetch(q).await
     }
 
-    /// The first `take` matches of all, by a walk where one was advised and it finds them.
+    async fn is_common(&self, filter: &ListingWhere) -> Result<bool, String> {
+        let mut q = QueryBuilder::new("");
+        push_sample(&mut q, filter);
+        let found: i64 = q
+            .build_query_scalar()
+            .fetch_one(&self.0)
+            .await
+            .map_err(|error| DbError::from(error).to_string())?;
+        Ok(found >= COMMON)
+    }
+
+    /// The first `take` matches of all.
     async fn first(
         &self,
         filter: ListingWhere,
         take: usize,
-        within: Option<usize>,
+        common: bool,
     ) -> Result<Vec<SuggestRow>, String> {
-        if let Some(within) = within {
-            let rows = self.walk(&filter, take, within).await?;
-            if rows.len() >= take || within == TO_THE_END {
+        if common {
+            let rows = self.walk(&filter, take, FAR).await?;
+            if rows.len() >= take {
                 return Ok(rows);
             }
         }
@@ -455,28 +486,15 @@ impl RankSource for Candidates {
     ) -> Pools<'a, SuggestRow, String> {
         Box::pin(async move {
             let both = strong.map(|strong| ListingWhere::And(vec![scoped.clone(), strong]));
-            let sample = self.walk(scoped, take_a, SAMPLE).await?;
-            // Every row of pool B has the words of pool A: rare in the titles, they can still be common in the texts.
-            let within = if sample.len() >= take_a {
-                Some(TO_THE_END)
-            } else if sample.len() >= COMMON {
-                Some(FAR)
-            } else {
-                None
-            };
-            let rest_a = async {
-                if within == Some(TO_THE_END) {
-                    return Ok(sample);
-                }
-                self.first(scoped.clone(), take_a, within).await
-            };
-            let rest_b = async {
+            // Every row of pool B has the words of pool A, so one sample does for both.
+            let common = self.is_common(scoped).await?;
+            let pool_b = async {
                 match both {
-                    Some(both) => self.first(both, take_b, within).await,
+                    Some(both) => self.first(both, take_b, common).await,
                     None => Ok(Vec::new()),
                 }
             };
-            let (a, b) = join(rest_a, rest_b).await;
+            let (a, b) = join(self.first(scoped.clone(), take_a, common), pool_b).await;
             Ok((a?, b?))
         })
     }

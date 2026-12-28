@@ -9,7 +9,7 @@ use eno_base::text_relevance::parse_search_query;
 use eno_db::{Db, RoleCheck};
 use eno_listings::feed_query::words_where;
 use eno_listings::keyword_rank::{RANK_ORDER, RankSource, Rankable, strong_sql};
-use eno_listings::routes::search_suggest::{Candidates, SuggestRow, push_walk};
+use eno_listings::routes::search_suggest::{Candidates, SuggestRow, push_sample, push_walk};
 use eno_listings::search_suggest_suggest_entities::live_with;
 use sqlx::{Postgres, QueryBuilder, Row};
 
@@ -141,24 +141,23 @@ async fn the_walk_reads_in_order() {
     let db = common::connect_as("eno_rust", RoleCheck::LeastPrivilege)
         .await
         .expect("service");
-    for (words, within) in [
-        ("ho", 150),
-        ("minh", 2_000),
-        ("minh", 10_000_000),
-        ("zzqx", 150),
-    ] {
+    for words in ["ho", "minh", "zzqx"] {
         let words_alone = asked(words);
         let strong = strong_sql(&parse_search_query(words));
         let in_the_titles = ListingWhere::And(vec![words_alone.clone(), strong]);
-        for filter in [words_alone, in_the_titles] {
-            let mut q = QueryBuilder::new("EXPLAIN ");
-            push_walk(&mut q, &filter, 40, within);
-            let plan = plan(&db, q).await;
+        let mut sample = QueryBuilder::new("EXPLAIN ");
+        push_sample(&mut sample, &words_alone);
+        let mut walk = QueryBuilder::new("EXPLAIN ");
+        push_walk(&mut walk, &words_alone, 40, 3_000);
+        let mut titles = QueryBuilder::new("EXPLAIN ");
+        push_walk(&mut titles, &in_the_titles, 40, 3_000);
+        for (name, statement) in [("sample", sample), ("walk", walk), ("titles", titles)] {
+            let plan = plan(&db, statement).await;
             assert!(
                 plan.contains("Listing_live_rankScore_idx")
                     && !plan.contains("trgm")
                     && !plan.contains("->  Sort "),
-                "{words} within {within}:\n{plan}"
+                "{name} of {words}:\n{plan}"
             );
         }
     }
