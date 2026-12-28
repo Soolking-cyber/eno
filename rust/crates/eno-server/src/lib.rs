@@ -2,6 +2,7 @@
 
 mod documents;
 mod health;
+mod public_reads;
 mod serve;
 
 use std::{any::Any, sync::Arc};
@@ -101,6 +102,7 @@ pub struct Pilot {
     geo: Arc<Geo>,
     google: Option<GoogleKey>,
     config: Arc<Config>,
+    reads: public_reads::Settings,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -117,7 +119,8 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
     Ok(Pilot {
         geo: Geo::new(services)?,
         google: var("GOOGLE_MAPS_API_KEY").and_then(GoogleKey::new),
-        config: Arc::new(config(var)),
+        config: Arc::new(config(&var)),
+        reads: public_reads::Settings::new(&var),
     })
 }
 
@@ -152,6 +155,9 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         ported = ported
             .merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google))
             .merge(eno_ai::routes::translate::routes(db.clone(), pilot.config));
+        if let Some(reads) = pilot.reads.routes(db)? {
+            ported = ported.merge(reads);
+        }
     }
     let routes = guarded(
         as_next_sends(ported)

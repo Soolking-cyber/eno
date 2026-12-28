@@ -194,3 +194,106 @@ methods = ["GET", "HEAD"]
 paths = ["/api/native/promo-slides"]
 probe = "/api/native/promo-slides"
 probe_has = '"slides":\[\{'
+
+# Launch wave L1: public addresses that only read. All of them need ENO_RS_DATABASE_URL, the rights of scripts/db-gate/grants.toml and, with
+# the values Next has, the settings in rust/crates/eno-server/src/public_reads.rs and those of the desks. Without NEXT_PUBLIC_ENO_EDITION
+# none is mounted and `on` refuses.
+#
+# The newest public listings as documents: one read of the public set for each, held 10 minutes in the process.
+[[group]]
+name = "listing-documents"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/feed.xml", "/schema-feed.jsonl"]
+probe = "/schema-feed.jsonl"
+probe_has = '"@type":"(Product|Offer|JobPosting|Apartment|Vehicle|Car|Service)'
+
+[[group]]
+name = "native-widget"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/native/widget"]
+probe = "/api/native/widget"
+probe_has = '"items":\[\{"id"'
+
+# Counts of the site; without them the document says less and is still a 200, so the probe asks for a number.
+[[group]]
+name = "llms"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/llms.txt"]
+probe = "/llms.txt"
+probe_has = '[0-9],[0-9]{3}'
+
+# The editions are part of the release: no database is read. The page beside it stays with Next.
+[[group]]
+name = "teacher-cost-csv"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/hcmc-teacher-cost-pay-index.csv"]
+probe = "/hcmc-teacher-cost-pay-index.csv"
+probe_has = '^2026-10,'
+
+[[group]]
+name = "price-guidance"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/price-guidance"]
+probe = "/api/price-guidance?category=electronics&subcategory=phones-tablets&brandSlug=apple&model=iPhone%2013&condition=used"
+probe_has = '"n":[1-9]'
+
+# What Google, Meta and ChatGPT fetch, by the public name and by the one it is rewritten to. Whole catalogues, built in one go: the probe
+# takes the one that is held for an hour and needs no password.
+[[group]]
+name = "shop-feeds"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/feeds/chatgpt", "/api/feeds/chatgpt.jsonl.gz", "/api/feeds/facebook-catalog", "/feeds/facebook-catalog.csv", "/api/feeds/facebook-rentals", "/feeds/facebook-rentals.csv", "/api/feeds/google-shopping", "/feeds/google-shopping.xml"]
+probe = "/api/feeds/chatgpt"
+probe_has = 'content-type: application/jsonl'
+
+# How a client finds the sign-in. Any longer address under these two (`/:path*` of next.config.ts) stays with Next.
+[[group]]
+name = "well-known-oauth"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/.well-known/oauth-authorization-server", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/api/v1", "/.well-known/oauth-protected-resource/api/mcp", "/.well-known/oauth-protected-resource/api/mcp/chatgpt", "/.well-known/oauth-protected-resource/api/mcp/ads", "/.well-known/oauth-protected-resource/api/mcp/pilot"]
+probe = "/.well-known/oauth-authorization-server"
+probe_has = '"authorization_endpoint":'
+
+# One card, six addresses.
+[[group]]
+name = "well-known-mcp"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/.well-known/mcp.json", "/.well-known/mcp-server-card", "/.well-known/mcp-server-card.json", "/.well-known/mcp/server-card", "/.well-known/mcp/server-card.json", "/api/mcp/server-card"]
+probe = "/.well-known/mcp.json"
+probe_has = '"name":'
+
+# What opens links in the iPhone app. A 404 until the container has APPLE_TEAM_ID, so the probe refuses the switch.
+[[group]]
+name = "well-known-apple"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/.well-known/apple-app-site-association"]
+probe = "/.well-known/apple-app-site-association"
+probe_has = '"applinks":'
+
+# Fixed documents.
+[[group]]
+name = "well-known-files"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/.well-known/api-catalog", "/.well-known/http-message-signatures-directory", "/.well-known/poppy.json", "/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627"]
+probe = "/.well-known/api-catalog"
+probe_has = '"linkset":'

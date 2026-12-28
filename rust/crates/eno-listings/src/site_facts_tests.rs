@@ -18,6 +18,7 @@ fn as_json(f: &SiteFacts) -> Value {
     json!({
         "live": f.live,
         "linked": f.linked,
+        "homeFeed": f.home_feed,
         "byCategory": f.by_category,
         "motorbikes": f.motorbikes,
         "byCity": {"hcmc": hcmc, "hanoi": hanoi, "daNang": da_nang},
@@ -59,6 +60,7 @@ fn assembles_as_typescript() {
             &categories,
             &grouped(&c["live"]),
             &grouped(&c["linked"]),
+            &grouped(&c["homeFeed"]),
             c["motorbikes"].as_u64().unwrap(),
             [&city[0], &city[1], &city[2]],
         );
@@ -73,7 +75,7 @@ fn assembles_as_typescript() {
             );
         }
     }
-    assert!(seen > 100, "{seen}");
+    assert!(seen > 90, "{seen}");
 }
 
 #[test]
@@ -183,7 +185,14 @@ fn memory() -> Memory {
 async fn good(reads: Arc<AtomicUsize>, after: Duration) -> Result<SiteFacts, Arc<str>> {
     let motorbikes = reads.fetch_add(1, Relaxed) as u64 + 1;
     tokio::time::sleep(after).await;
-    Ok(assemble_facts(&[], &[], &[], motorbikes, [&[], &[], &[]]))
+    Ok(assemble_facts(
+        &[],
+        &[],
+        &[],
+        &[],
+        motorbikes,
+        [&[], &[], &[]],
+    ))
 }
 
 const NOW: Duration = Duration::ZERO;

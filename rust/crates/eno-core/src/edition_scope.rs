@@ -245,14 +245,13 @@ impl EditionScope {
             return Ok(Vec::new());
         }
         self.count_query();
-        // One profile has one address and at most one seller, so no id comes twice.
-        sqlx::query_scalar::<_, String>(
-            r#"SELECT s.id FROM "Seller" s JOIN "Profile" p ON p.id = s."ownerId" WHERE p.email = ANY($1) ORDER BY s.id"#,
-        )
-        .bind(emails)
-        .fetch_all(&self.db)
-        .await
-        .map_err(|error| DbError::from(error).into())
+        // One profile has one address and at most one seller, so no id comes twice. Through a function, because the service's login may
+        // not read addresses (scripts/rust-login-reads.sql).
+        sqlx::query_scalar::<_, String>("SELECT public.desk_seller_ids($1)")
+            .bind(emails)
+            .fetch_all(&self.db)
+            .await
+            .map_err(|error| DbError::from(error).into())
     }
 
     /// [`EditionScope::sellers_of`], once per request.

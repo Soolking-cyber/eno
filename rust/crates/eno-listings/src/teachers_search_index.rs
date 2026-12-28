@@ -48,13 +48,10 @@ impl Row {
 /// # Errors
 /// The database's.
 pub async fn searchable_teacher_listing_ids(db: &Db) -> Result<Vec<String>, DbError> {
-    let rows: Vec<Row> = sqlx::query_as(
-        r#"SELECT l.id, l.video, tp."fullName", tp.bio, tp."videoUrl", tp."videoOnRequest", tp."hideFromSearch"
-             FROM "Listing" l LEFT JOIN "TeacherProfile" tp ON tp."listingId" = l.id
-            WHERE l."listingType" = 'teacher' AND l.verified AND l.status = 'active' ORDER BY l.id"#,
-    )
-    .fetch_all(db)
-    .await?;
+    // `scripts/rust-login-reads.sql`: the login has no right on `TeacherProfile`.
+    let rows: Vec<Row> = sqlx::query_as(r#"SELECT id, video, "fullName", bio, "videoUrl", "videoOnRequest", "hideFromSearch" FROM public.live_teacher_search_facts()"#)
+        .fetch_all(db)
+        .await?;
     let ids = rows.into_iter().filter(Row::searchable).map(|row| row.id);
     Ok(ids.collect())
 }

@@ -22,7 +22,8 @@ METHODS = READS | {"POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
 # The guard (rust/crates/eno-guard) answers for these; everything else is a page or a file of Next's.
 ROOTS = ("/api/", "/.well-known/", "/feeds/")
 # And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
-FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing".split())
+FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
+                  "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv".split())
 SEGMENT = r"[A-Za-z0-9_~-][A-Za-z0-9._~-]*"
 KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_has"}
 

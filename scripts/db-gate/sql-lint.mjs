@@ -25,9 +25,6 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 
-/** Tries statements on every table the catalog lists, so its SQL cannot be literal. */
-const EXEMPT = 'rust/db-tests/tests/role.rs'
-
 /** Tokens of a Rust file, enough to tell code from strings and comments. */
 export function tokens(src) {
   const re = /\/\/[^\n]*|\/\*|\b(?:br|cr|r)(#*)"|\b[bc]?"|'(?:\\(?:u\{[^}]*\}|x..|.)|[^\\'\n])'|[A-Za-z_]\w*|\s+|./gsu
@@ -102,9 +99,9 @@ function modFiles(file, name, path) {
   return [join(own, `${name}.rs`), join(own, name, 'mod.rs')]
 }
 
-/** The files built for tests only: named under `#[cfg(test)]`, those they name in turn, and a crate's `tests/`. */
+/** The files built for tests only: named under `#[cfg(test)]`, those they name in turn, and a crate's `tests/`, that of rust/db-tests too. */
 export function testFiles(sources) {
-  const found = new Set(Object.keys(sources).filter((file) => /\/crates\/[^/]+\/tests\//.test(file)))
+  const found = new Set(Object.keys(sources).filter((file) => /\/(?:crates\/[^/]+|db-tests)\/tests\//.test(file)))
   const mods = {}
   for (const [file, src] of Object.entries(sources)) {
     const code = tokens(src).filter((t) => t.type !== 'comment')
@@ -336,7 +333,7 @@ export function updatedAtTables(schema) {
 
 if (import.meta.main) {
   const listed = process.argv.slice(2)
-  const files = listed.length ? listed : execFileSync('git', ['ls-files', '-co', '--exclude-standard', '--', 'rust/*.rs', 'rust/*.sql'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter((f) => f && f !== EXEMPT).map((f) => join(ROOT, f))
+  const files = listed.length ? listed : execFileSync('git', ['ls-files', '-co', '--exclude-standard', '--', 'rust/*.rs', 'rust/*.sql'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).map((f) => join(ROOT, f))
   const tables = updatedAtTables(readFileSync(join(ROOT, 'prisma/schema.prisma'), 'utf8'))
   const sources = Object.fromEntries(files.map((f) => [f, readFileSync(f, 'utf8')]))
   const tests = testFiles(Object.fromEntries(Object.entries(sources).filter(([f]) => f.endsWith('.rs'))))

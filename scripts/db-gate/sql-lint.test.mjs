@@ -52,9 +52,9 @@ test('what is built for tests only may do all of it, and nothing else may', () =
     [src('lib.rs')]: 'mod x;\n#[cfg(test)]\nmod seed;\nmod y_tests;',
     [src('x.rs')]: '#[cfg(test)]\n#[path = "x_tests.rs"]\nmod tests;\n#[cfg(test)]\nmod inner;',
     [src('x_tests.rs')]: '#[path = "x_more.rs"]\nmod more;', [src('x_more.rs')]: '', [src('x/inner.rs')]: '', [src('seed.rs')]: '', [src('y_tests.rs')]: bad,
-    '/r/crates/a/tests/all.rs': '',
+    '/r/crates/a/tests/all.rs': '', '/r/db-tests/tests/all.rs': '', '/r/db-tests/src/lib.rs': '',
   })
-  assert.deepEqual([...files].map((f) => f.replace('/r/crates/a/', '')).sort(), ['src/seed.rs', 'src/x/inner.rs', 'src/x_more.rs', 'src/x_tests.rs', 'tests/all.rs'])
+  assert.deepEqual([...files].map((f) => f.replace('/r/crates/a/', '')).sort(), ['src/seed.rs', 'src/x/inner.rs', 'src/x_more.rs', 'src/x_tests.rs', 'tests/all.rs'].concat('/r/db-tests/tests/all.rs').sort())
 })
 
 test('every exception says why', () => {

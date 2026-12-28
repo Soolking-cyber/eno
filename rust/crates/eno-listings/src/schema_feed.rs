@@ -10,7 +10,6 @@ use std::{collections::HashMap, sync::Arc};
 use eno_base::{
     edition::{Edition, EditionConfig},
     stale::listed_at,
-    teachers_constants::TEACHER_LISTING_TYPE,
 };
 use eno_core::{
     analytics::currency_code,
@@ -130,14 +129,12 @@ fn database_error(error: ScopeError) -> DbError {
 /// checked it row by row (81 s).
 // edition-lint-allow: a refusal-only read of shop ids, never rendered.
 async fn teacher_shops(db: &Db) -> Result<Vec<String>, DbError> {
-    Ok(sqlx::query_scalar::<_, String>(
-        r#"SELECT s.id FROM "Seller" s
-WHERE EXISTS (SELECT 1 FROM "TeacherProfile" t WHERE t."profileId" = s."ownerId")
-   OR EXISTS (SELECT 1 FROM "Listing" l WHERE l."sellerId" = s.id AND l."listingType" = $1)"#,
+    // Through a function: the service's login has no right on the teachers' profiles (scripts/rust-login-reads.sql).
+    Ok(
+        sqlx::query_scalar::<_, String>("SELECT public.teacher_shop_ids()")
+            .fetch_all(db)
+            .await?,
     )
-    .bind(TEACHER_LISTING_TYPE)
-    .fetch_all(db)
-    .await?)
 }
 
 /// `publicFeedListingWhere`.

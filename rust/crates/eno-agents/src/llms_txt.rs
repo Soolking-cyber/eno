@@ -9,7 +9,7 @@
 use std::sync::LazyLock;
 
 use eno_base::guides_registry::{guide_blurb, guide_label, guide_path, live_guides};
-use eno_base::i18n_langs::{LANGUAGES, LISTING_LANGS};
+use eno_base::i18n_langs::LANGUAGES;
 use eno_base::rent_tools_registry::{RentToolSlug, rent_tool, rent_tool_path};
 use eno_base::retired_categories::is_retired_nav_category;
 use eno_base::site_identity::{DISAMBIGUATING_DESCRIPTION, POSTING_IS_FREE, site_origin};
@@ -209,6 +209,18 @@ fn count(f: &SiteFacts, slug: &str) -> u64 {
     f.by_category.get(slug).copied().unwrap_or(0)
 }
 
+/// Why the home page prints a smaller number than this document, with that number; nothing when the two agree.
+fn home_feed_sentence(f: &SiteFacts) -> String {
+    if f.home_feed >= f.live {
+        return String::new();
+    }
+    format!(
+        "The home page's default feed shows only listings dealt on {SITE_NAME}: it leaves out linked listings and the shops whose items are bought on the shop's own site, so the count it shows is {}, not {}. ",
+        fmt(f.home_feed),
+        fmt(f.live)
+    )
+}
+
 impl Page<'_> {
     fn open(&self, text: &str) -> String {
         text.replace("{origin}", self.origin)
@@ -243,10 +255,9 @@ impl Page<'_> {
         }
         sentences.push("Listings posted here are answered in in-app chat, and a seller who posts from an account shows a public trust score (an official partner shows a partner badge instead); a listing linked from a source site has a page here that says where it is listed and links to the original posting.".to_owned());
         sentences.push(format!(
-            "The interface is available in {all} languages. Listings posted since {day} are machine-translated into all {all}, older ones into {some} of them.",
+            "The interface is available in {all} languages. Listings posted since {day} are machine-translated into all {all} as well.",
             all = LANGUAGES.len(),
             day = t.every_language_day,
-            some = LISTING_LANGS.len(),
         ));
         sentences.join(" ")
     }
@@ -300,10 +311,9 @@ impl Page<'_> {
             ));
         }
         lines.push(format!(
-            "- Someone wants to browse and talk to sellers in their own language: the interface is available in {} languages, chat is machine-translated, and listings posted since {} are in all of them (older ones in {}).",
+            "- Someone wants to browse and talk to sellers in their own language: the interface is available in {} languages, chat is machine-translated, and listings posted since {} are in all of them too.",
             LANGUAGES.len(),
             self.texts.every_language_day,
-            LISTING_LANGS.len(),
         ));
         lines.push(String::new());
         lines.push(format!("Do not use {SITE_NAME} for: anything that needs a checkout, escrow or buyer protection. There is none — the site holds no money, and buyers settle directly with the seller, or on the source site a linked listing comes from. That is deliberate."));
@@ -349,9 +359,10 @@ impl Page<'_> {
                 elsewhere.join("; ")
             ));
             lines.push(format!(
-                "- Linked listings: {linked} of {} live listings are linked from source sites (other listing sites, job boards and shops' online catalogues). Each has a page here that says where it is listed and links to the original posting. The home page's default feed leaves them out (it shows only listings dealt on {SITE_NAME}), so the count it shows is {linked} lower. Listings posted directly on {SITE_NAME} carry the seller's public trust score (an official partner shows a partner badge instead) and are answered in in-app chat.",
+                "- Linked listings: {linked} of {} live listings are linked from source sites (other listing sites, job boards and shops' online catalogues). Each has a page here that says where it is listed and links to the original posting. {home}Listings posted directly on {SITE_NAME} carry the seller's public trust score (an official partner shows a partner badge instead) and are answered in in-app chat.",
                 fmt(f.live),
                 linked = fmt(f.linked),
+                home = home_feed_sentence(f),
             ));
         }
         let languages: Vec<&str> = self

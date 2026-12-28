@@ -48,4 +48,5 @@ scripts/visa-capture-payment-fn.mjs
 scripts/visa-commit-document-fn.mjs
 scripts/visa-delete-guard-trigger.mjs
 scripts/whatsapp-inbound-ddl.mjs
+scripts/rust-login-reads.sql
 scripts/rls-guard.sql

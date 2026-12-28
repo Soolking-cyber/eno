@@ -1,0 +1,224 @@
+//! Launch wave L1 on real tables, with the service's own login and exactly the rights of `scripts/db-gate/grants.toml`: every address
+//! answers with the public row, and none with a row that is a draft or belongs to one of eno's desks.
+//!
+//! `test.sh` sets the edition and the desk's address in the environment, where the routes read them.
+
+mod common;
+
+use std::io::Read;
+
+use axum::{
+    Router,
+    body::{Body, to_bytes},
+    http::{Request, header},
+};
+use eno_db::{Db, DbConfig};
+use sqlx::{AssertSqlSafe, Executor};
+use tower::ServiceExt;
+
+/// Rows of this test alone. The marks stand in titles and descriptions.
+const OPEN: &str = "Openrow";
+const HIDDEN: [&str; 2] = ["Deskrow", "Draftrow"];
+const OF_A_TEACHERS_SHOP: &str = "Tutorshoprow";
+const NAME_OF_NOBODY_ELSE: &str = "Privatename";
+
+fn listing(
+    id: &str,
+    mark: &str,
+    seller: &str,
+    shelf: (&str, &str, &str),
+    verified: bool,
+) -> String {
+    let (category, sub, kind) = shelf;
+    let words = "word ".repeat(60);
+    let unit = if kind == "rent" { "VND/month" } else { "VND" };
+    format!(
+        r#"INSERT INTO "Listing" (id, title, description, price, "priceUnit", currency, condition, location, city, district, images, "categoryId",
+             "subcategorySlug", "listingType", "sellerId", verified, status, "brandSlug", "areaM2", "updatedAt", "postedAt")
+           VALUES ('l1-{id}', '{mark} {id}', '{mark} {words}', 5000000, '{unit}', '₫', 'used', 'x', 'Hồ Chí Minh', 'Quận 1',
+             '["https://db.example.test/storage/v1/object/public/listings/l1/{id}.webp"]', (SELECT id FROM "Category" WHERE slug = '{category}'),
+             '{sub}', '{kind}', '{seller}', {verified}, 'active', 'l1-brand', 50, now(), now() + interval '1 day')"#
+    )
+}
+
+async fn seed() {
+    let mut db = common::owner().await;
+    let mut run: Vec<String> = [
+        r#"DELETE FROM "Listing" WHERE id LIKE 'l1-%'"#,
+        r#"DELETE FROM "TeacherProfile" WHERE id LIKE 'l1-%'"#,
+        r#"DELETE FROM "Seller" WHERE id LIKE 'l1-%'"#,
+        r#"DELETE FROM "Profile" WHERE email LIKE '%@l1.example.test'"#,
+        r#"DELETE FROM "Brand" WHERE slug = 'l1-brand'"#,
+        r#"DELETE FROM "PriceStat" WHERE "brandSlug" = 'l1-brand'"#,
+        r#"INSERT INTO "Category" (id, name, "nameVi", slug, icon, color)
+           SELECT 'l1-' || s, s, s, s, 'i', 'c' FROM unnest(ARRAY['electronics', 'rentals', 'teachers', 'vehicles']) s
+            WHERE NOT EXISTS (SELECT 1 FROM "Category" c WHERE c.slug = s)"#,
+        r#"INSERT INTO "Brand" (id, slug, name, normalized) VALUES ('l1-b', 'l1-brand', 'Ellbrand', 'ellbrand')"#,
+        r#"INSERT INTO "Profile" (id, email, "unsubscribeToken", "updatedAt") VALUES
+             ('00000000-0000-4000-8000-0000000000a1', 'desk@l1.example.test', 'l1-1', now()),
+             ('00000000-0000-4000-8000-0000000000a2', 'teacher@l1.example.test', 'l1-2', now()),
+             ('00000000-0000-4000-8000-0000000000a3', 'member@l1.example.test', 'l1-3', now())"#,
+        r#"INSERT INTO "Seller" (id, name, "ownerId") VALUES
+             ('l1-desk', 'Desk', '00000000-0000-4000-8000-0000000000a1'), ('l1-tutor', 'Tutor', '00000000-0000-4000-8000-0000000000a2'),
+             ('l1-member', 'Member', '00000000-0000-4000-8000-0000000000a3')"#,
+        r#"INSERT INTO "TeacherProfile" (id, "profileId", "fullName", headline, nationality, "currentCity", "consentPublicAt", "updatedAt")
+           VALUES ('l1-tp', '00000000-0000-4000-8000-0000000000a2', 'Privatename', 'h', 'GB', 'hcmc', now(), now())"#,
+        r#"INSERT INTO "PriceStat" ("brandSlug", model, segment, n, p25, median, p75) VALUES ('l1-brand', 'Phone', 'electronics/phones-tablets|used', 12, 1000000, 2000000, 3000000)"#,
+    ]
+    .map(str::to_owned)
+    .into();
+    let phone = ("electronics", "phones-tablets", "sell");
+    let flat = ("rentals", "apartment-rental", "rent");
+    run.extend([
+        listing("open", OPEN, "l1-member", phone, true),
+        listing("open-flat", OPEN, "l1-member", flat, true),
+        listing("desk", HIDDEN[0], "l1-desk", phone, true),
+        listing("desk-flat", HIDDEN[0], "l1-desk", flat, true),
+        listing("draft", HIDDEN[1], "l1-member", phone, false),
+        listing("draft-flat", HIDDEN[1], "l1-member", flat, false),
+        listing("tutor", OF_A_TEACHERS_SHOP, "l1-tutor", phone, true),
+    ]);
+    for sql in run {
+        let done = db.execute(AssertSqlSafe(sql.clone())).await;
+        done.unwrap_or_else(|error| panic!("{error}: {sql}"));
+    }
+}
+
+/// The whole server, as main.rs builds it.
+fn server() -> Router {
+    let env = |name: &str| match name {
+        "EDGE_SECRET" => Some("edge".to_owned()),
+        "NEXT_PUBLIC_APP_REVIEW_GATES" => Some(String::new()),
+        "NEXT_PUBLIC_SUPABASE_URL" => Some("https://db.example.test".to_owned()),
+        "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
+        // The catalogues for Google and Meta ask for these.
+        "FEED_USER" => Some("reader".to_owned()),
+        "FEED_PASSWORD" => Some("l1-pass".to_owned()),
+        name => std::env::var(name).ok(),
+    };
+    let guard = eno_guard::Guard::new(eno_server::settings(env).expect("settings")).expect("guard");
+    // Not `Db::connect` with a laxer check: the service refuses to start with more rights than it should have.
+    let db = Db::open(&DbConfig::new(&common::url("eno_rust")).expect("url")).expect("db");
+    eno_server::app(guard, eno_server::pilot(env).expect("pilot"), Some(db)).expect("app")
+}
+
+async fn ask(app: &Router, target: &str, password: bool) -> (u16, String) {
+    let mut request = Request::get(target)
+        .header("host", "eno.vn")
+        .header("x-eno-edge", "edge")
+        .header("cf-connecting-ip", "203.0.113.9");
+    if password {
+        // reader:l1-pass
+        request = request.header(header::AUTHORIZATION, "Basic cmVhZGVyOmwxLXBhc3M=");
+    }
+    let answer = app
+        .clone()
+        .oneshot(request.body(Body::empty()).expect("request"))
+        .await
+        .expect("answer");
+    let status = answer.status().as_u16();
+    let body = to_bytes(answer.into_body(), usize::MAX)
+        .await
+        .expect("body");
+    if !target.ends_with(".gz") || status != 200 {
+        return (status, String::from_utf8(body.to_vec()).expect("text"));
+    }
+    let mut text = String::new();
+    flate2::read::GzDecoder::new(&body[..])
+        .read_to_string(&mut text)
+        .expect("gzip");
+    (status, text)
+}
+
+#[tokio::test]
+async fn every_address_answers_with_the_rights_of_the_file() {
+    seed().await;
+    let app = server();
+    for (target, password) in [
+        ("/feed.xml", false),
+        ("/schema-feed.jsonl", false),
+        ("/api/native/widget", false),
+        ("/api/feeds/chatgpt", false),
+        ("/api/feeds/chatgpt.jsonl.gz", false),
+        ("/feeds/facebook-catalog.csv", true),
+        ("/feeds/facebook-rentals.csv", true),
+        ("/feeds/google-shopping.xml", true),
+    ] {
+        let (status, body) = ask(&app, target, password).await;
+        assert_eq!(status, 200, "{target}: {body}");
+        assert!(
+            body.contains(OPEN),
+            "{target} lacks the public row: {}",
+            &body[..body.len().min(600)]
+        );
+        for mark in HIDDEN {
+            assert!(!body.contains(mark), "{target} shows {mark}");
+        }
+        assert!(
+            !body.contains(NAME_OF_NOBODY_ELSE) && !body.contains("@l1.example.test"),
+            "{target}"
+        );
+        // The documents of all listings leave a teacher's shop out; a catalogue of goods does not ask.
+        let whole = ["/feed.xml", "/schema-feed.jsonl", "/api/native/widget"].contains(&target);
+        assert!(
+            !whole || !body.contains(OF_A_TEACHERS_SHOP),
+            "{target} shows a teacher's shop"
+        );
+        if password {
+            let (status, body) = ask(&app, target, false).await;
+            assert_eq!(status, 401, "{target} without a password: {body}");
+        }
+    }
+
+    let (status, llms) = ask(&app, "/llms.txt", false).await;
+    assert_eq!(status, 200);
+    // Without the counts the document is still a 200, so a missing right would only show here.
+    let read = format!("of {} live listings", eno_db_counts().await);
+    assert!(llms.contains(&read), "/llms.txt has no count {read}");
+
+    for (target, part) in [
+        (
+            "/.well-known/oauth-authorization-server",
+            "authorization_endpoint",
+        ),
+        (
+            "/.well-known/oauth-protected-resource/api/mcp",
+            "/api/mcp\"",
+        ),
+        ("/.well-known/mcp/server-card.json", "\"name\""),
+        ("/.well-known/api-catalog", "linkset"),
+        ("/.well-known/http-message-signatures-directory", "\"keys\""),
+    ] {
+        let (status, body) = ask(&app, target, false).await;
+        assert_eq!(
+            (status, body.contains(part)),
+            (200, true),
+            "{target}: {body}"
+        );
+    }
+
+    let (status, table) = ask(&app, "/hcmc-teacher-cost-pay-index.csv", false).await;
+    assert_eq!((status, table.lines().count() > 10), (200, true));
+
+    let (status, band) = ask(&app, "/api/price-guidance?category=electronics&subcategory=phones-tablets&brand=Ellbrand&model=phone&condition=used", false).await;
+    assert_eq!((status, band.contains(r#""n":12"#)), (200, true), "{band}");
+}
+
+/// How many listings the site has, as the document writes a number.
+async fn eno_db_counts() -> String {
+    let mut owner = common::owner().await;
+    let live: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM "Listing" WHERE verified AND status = 'active' AND "sellerId" <> 'l1-desk'
+        AND "categoryId" NOT IN (SELECT id FROM "Category" WHERE slug = 'teachers')"#)
+        .fetch_one(&mut owner)
+        .await
+        .expect("count");
+    let digits = live.to_string();
+    let mut out = String::new();
+    for (i, digit) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(digit);
+    }
+    out
+}

@@ -468,6 +468,12 @@
   {"slug":"xe-may-dien-cu","lang":"vi","published":"2026-12-27","reviewed":"2026-12-27","reviewedDigest":"083468c6151f0ed8","pair":"used-electric-scooters-vietnam"},
   {"slug":"tu-lanh-cu","lang":"vi","published":"2026-12-27","reviewed":"2026-12-27","reviewedDigest":"a433952d7772e6a0","pair":"used-fridge-prices-vietnam"},
   {"slug":"thanh-ly-ghe-van-phong","lang":"vi","published":"2026-12-27","reviewed":"2026-12-27","reviewedDigest":"5cfffaa59f0a0701","pair":"used-office-chairs-vietnam"},
+  {"slug":"vinfast-electric-scooter-prices-vietnam","lang":"en","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"c18788704927e5fa","pair":"gia-xe-may-dien-vinfast-2026"},
+  {"slug":"used-dell-core-i3-laptop","lang":"en","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"8836e1ccbc5ac040","pair":"laptop-dell-core-i3-cu"},
+  {"slug":"gia-xe-may-dien-vinfast-2026","lang":"vi","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"27784b8b63a4a616","pair":"vinfast-electric-scooter-prices-vietnam"},
+  {"slug":"laptop-dell-core-i3-cu","lang":"vi","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"56c4c55b8e72783b","pair":"used-dell-core-i3-laptop"},
+  {"slug":"jobs-in-vietnam-for-english-speakers","lang":"en","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"5280aee546487c81","pair":"viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai"},
+  {"slug":"viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai","lang":"vi","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"591ffbe13db89a43","pair":"jobs-in-vietnam-for-english-speakers"},
   {"slug":"muaban-net-alternative","lang":"en","published":"2026-11-19","reviewed":"2026-11-19","reviewedDigest":"383e3bebe7841154","pair":"thay-the-muaban-net-dang-tin-mien-phi"},
   {"slug":"thay-the-muaban-net-dang-tin-mien-phi","lang":"vi","published":"2026-11-19","reviewed":"2026-11-19","reviewedDigest":"e85a93e2d27f66c0","pair":"muaban-net-alternative"}
  ],
@@ -1016,6 +1022,10 @@
    "h1": "Giá vé VinWonders tại Việt Nam: từng khu bao nhiêu tiền, mở cửa lúc nào và vé gồm những gì",
    "description": "Giá vé VinWonders tại từng khu ở Việt Nam: người lớn, trẻ em, người cao tuổi, giờ mở cửa, vé gồm những gì và công viên nước nào đóng cửa mùa đông này."
   },
+  "gia-xe-may-dien-vinfast-2026": {
+   "h1": "Giá xe máy điện VinFast tại Việt Nam: mua kèm pin, không kèm pin hay thuê theo tháng",
+   "description": "Giá xe máy điện VinFast theo từng mẫu từ ngày 2 tháng 12 năm 2026, kèm hoặc không kèm pin, tầm chạy, tốc độ tối đa, quy định bằng lái và chi phí thuê tháng."
+  },
   "giao-vien-ban-ngu-tieng-anh-tphcm": {
    "h1": "Giáo viên bản ngữ dạy tiếng Anh ở TP.HCM: là ai, tìm ở đâu và chi phí bao nhiêu",
    "description": "Giáo viên bản ngữ theo cách hiểu của Bộ GD&ĐT, bằng cấp nên hỏi, giấy phép lao động theo Nghị định 393, học phí dạy kèm ở TP.HCM đọc ngày 23/11/2026."
@@ -1260,6 +1270,10 @@
    "h1": "Jobs for foreigners in Ho Chi Minh City: what is open to you, what it pays and who can be hired",
    "description": "Which jobs in Ho Chi Minh City are open to foreigners, what December 2026 ads pay, where to look, and the work permit rules that changed on 5 December 2026."
   },
+  "jobs-in-vietnam-for-english-speakers": {
+   "h1": "Jobs in Vietnam for English speakers: who hires, what they pay and what you need",
+   "description": "Which jobs in Vietnam you can do in English, who is hiring in December 2026, what the adverts pay, and the experience you need for a work permit."
+  },
   "karplus-car-rental-ho-chi-minh-city": {
    "h1": "KarPlus car rental in Ho Chi Minh City: self-drive prices, deposit and documents",
    "description": "KarPlus self-drive car hire in Ho Chi Minh City: the day rate for each of its 21 cars, discounts, deposit, licence, the 400 km limit and how to book it on eno.vn."
@@ -1299,6 +1313,10 @@
   "lap-mang-internet-fpt-cho-nguoi-nuoc-ngoai": {
    "h1": "Internet và truyền hình FPT cho người nước ngoài tại Việt Nam: gói cước, giá và cách đăng ký",
    "description": "Giá internet và truyền hình FPT tại TP. Hồ Chí Minh, Hà Nội và Đà Nẵng, giấy tờ người nước ngoài cần có và những điều cần chốt trước khi ký."
+  },
+  "laptop-dell-core-i3-cu": {
+   "h1": "Laptop Dell Core i3 cũ ở Việt Nam: nên mua máy nào và giá bao nhiêu",
+   "description": "Giá laptop Dell Core i3 cũ theo đời chip, so với Dell i5, Dell i7 và HP i3, chip nào được Windows 11 hỗ trợ và những điều cần kiểm tra trước khi trả tiền."
   },
   "laptop-free-dos-co-nen-mua": {
    "h1": "Laptop bán kèm DOS thay vì Windows: mua để tiết kiệm hay tự rước thêm việc?",
@@ -2184,6 +2202,10 @@
    "h1": "Used Dell 24-inch monitors: the models, what shops charge and what to check before you buy",
    "description": "Used Dell 24-inch monitors in Vietnam: which model is which, shop resale prices from November 2026, and how to check the service tag, ports and pixels."
   },
+  "used-dell-core-i3-laptop": {
+   "h1": "Used Dell Core i3 laptops in Vietnam: which one to buy and what to pay",
+   "description": "Used Dell Core i3 prices by chip generation, set beside Dell i5, Dell i7 and HP i3, plus which chips Windows 11 supports and the checks to make before paying."
+  },
   "used-electric-scooters-vietnam": {
    "h1": "Used electric scooters in Vietnam: prices, battery checks and the papers you need",
    "description": "Asking prices for used VinFast, Yadea and Dat Bike scooters by model and year, what a new battery costs, how to spot a leased one, and the plate and transfer rules."
@@ -2248,6 +2270,10 @@
    "h1": "Việc làm giáo viên tiếng Anh ở TP.HCM: trường và trung tâm đang tuyển, và cách ứng tuyển",
    "description": "Ai đang tuyển giáo viên tiếng Anh ở TP.HCM ngày 22/11/2026: số tin theo loại trường, tin nào đòi người bản ngữ, cách ứng tuyển và cách tránh mất tiền."
   },
+  "viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai": {
+   "h1": "Việc làm tại Việt Nam cho người nói tiếng Anh: ai tuyển, lương bao nhiêu và cần những gì",
+   "description": "Những việc ở Việt Nam làm được bằng tiếng Anh, ai đang tuyển vào tháng 12/2026, mức lương trên tin đăng và kinh nghiệm cần có để xin giấy phép lao động."
+  },
   "vietkite-hoc-luot-van-dieu-mui-ne-phan-rang": {
    "h1": "VietKite không dạy lướt ván diều: công ty bán gì, liên hệ ra sao và học ở đâu",
    "description": "VietKite không có khóa học lướt ván diều. Xem công ty ở TP. Hồ Chí Minh này bán gì, cách liên hệ và học phí của các trường ở Mũi Né, Phan Rang."
@@ -2291,6 +2317,10 @@
   "vinfast-electric-scooter-and-car-rental-ho-chi-minh-city": {
    "h1": "Renting a VinFast in Ho Chi Minh City: real costs, deposits, charging and the licence you need",
    "description": "What VinFast electric scooters and cars cost to rent in Ho Chi Minh City, each company's deposit, who pays for charging, and when you need a licence."
+  },
+  "vinfast-electric-scooter-prices-vietnam": {
+   "h1": "VinFast electric scooter prices in Vietnam: buying with or without the battery, or renting by the month",
+   "description": "VinFast electric scooter prices by model from 2 December 2026, with or without the battery, plus range, top speed, licence rules and the cost of renting monthly."
   },
   "vinpearl-theatre-ocean-city": {
    "h1": "Vinpearl Theatre Ocean City: what the show is, what tickets cost and how to get there",

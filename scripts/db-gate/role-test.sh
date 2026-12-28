@@ -16,15 +16,16 @@ role --apply >/dev/null || fail 'the second run differs'
 role --check
 [ "$(psql_quick postgres -Atc "select left(rolpassword, 14) from pg_authid where rolname = 'eno_rust'")" = 'SCRAM-SHA-256$' ] || fail 'password form'
 
-# What somebody might do by hand → how to undo it.
+# What somebody might do by hand → how to undo it. Tables that are not in the file: a REVOKE of the whole table takes its columns too.
 planted() {
   psql_quick "$DB" -c "$1"
   if out="$(${CHECK:-role} --check 2>&1)"; then fail "not noticed: $1"; fi
   echo "ok  $(sed -n 3p <<< "$out" | xargs -0 printf '%s' | cut -c1-90)   ← $1"
   psql_quick "$DB" -c "$2"
 }
-planted 'grant select on "Profile" to eno_rust' 'revoke select on "Profile" from eno_rust'
-planted 'grant select (email) on "Profile" to public' 'revoke select (email) on "Profile" from public'
+planted 'grant select on "Message" to eno_rust' 'revoke select on "Message" from eno_rust'
+planted 'grant select (body) on "Message" to public' 'revoke select (body) on "Message" from public'
+planted 'grant select (email) on "Profile" to eno_rust' 'revoke select (email) on "Profile" from eno_rust'
 planted 'grant truncate on "Listing" to eno_rust' 'revoke truncate on "Listing" from eno_rust'
 planted 'alter role eno_rust bypassrls' 'alter role eno_rust nobypassrls'
 planted 'alter role eno_rust set statement_timeout = 0' "alter role eno_rust set statement_timeout = '30s'"

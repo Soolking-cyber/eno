@@ -12,10 +12,14 @@ axum = "0.8.9"
 eno-account = { path = "../eno-account" }
 eno-agents = { path = "../eno-agents" }
 eno-ai = { path = "../eno-ai" }
+eno-base = { path = "../eno-base" }
+eno-bridge = { path = "../eno-bridge" }
 eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
+eno-fetch = { path = "../eno-fetch" }
 eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }
+eno-listings = { path = "../eno-listings" }
 eno-pages = { path = "../eno-pages" }
 eno-partner = { path = "../eno-partner" }
 serde = { version = "1.0.230", features = ["derive"] }

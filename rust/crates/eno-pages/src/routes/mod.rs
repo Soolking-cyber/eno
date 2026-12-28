@@ -18,3 +18,4 @@ pub mod sitemap_xml;
 pub mod sitemaps_file;
 pub mod sitemaps_pages_xml;
 pub mod sitemaps_vi_xml;
+pub mod teacher_cost_csv;

@@ -22,6 +22,7 @@ fn facts(v: &Value) -> Option<SiteFacts> {
     (!v.is_null()).then(|| SiteFacts {
         live: v["live"].as_u64().unwrap(),
         linked: v["linked"].as_u64().unwrap(),
+        home_feed: v["homeFeed"].as_u64().unwrap(),
         by_category: counts(&v["byCategory"]),
         motorbikes: v["motorbikes"].as_u64().unwrap(),
         by_city: ["hcmc", "hanoi", "daNang"].map(|c| counts(&v["byCity"][c])),

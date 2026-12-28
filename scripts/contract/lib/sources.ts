@@ -8,6 +8,8 @@ import { ROOT } from './env'
 import { parse, resolveModule } from './source'
 
 const GEO = 'rust/crates/eno-geo/src'
+const CRATES = 'rust/crates'
+const FEEDS = `${CRATES}/eno-pages/src/routes/feeds`
 const PAGES = 'rust/crates/eno-pages/src/routes'
 const AGENTS = 'rust/crates/eno-agents/src/routes'
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
@@ -36,6 +38,39 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/pricing.md': { route: 'md/pricing', rust: `${AGENTS}/md_pricing.rs`, only: [] },
   '/md/pricing': { route: 'md/pricing', rust: `${AGENTS}/md_pricing.rs`, only: [] },
   '/api/native/promo-slides': { route: 'api/native/promo-slides', rust: 'rust/crates/eno-account/src/routes/native_promo_slides.rs', only: [] },
+  // Launch wave L1.
+  '/feed.xml': { route: 'feed.xml', rust: `${CRATES}/eno-pages/src/atom_feed.rs` },
+  '/schema-feed.jsonl': { route: 'schema-feed.jsonl', rust: `${CRATES}/eno-listings/src/schema_feed.rs` },
+  '/llms.txt': { route: 'llms.txt', rust: `${CRATES}/eno-agents/src/llms_txt.rs`, only: ['src/lib/llms-txt.ts', 'src/lib/site-facts.ts', 'src/lib/in-app-listing.ts', 'src/lib/edition-scope.ts'] },
+  '/hcmc-teacher-cost-pay-index.csv': { route: 'hcmc-teacher-cost-pay-index.csv', rust: `${CRATES}/eno-listings/src/teacher_cost_index.rs` },
+  '/.well-known/oauth-authorization-server': { route: 'api/well-known/oauth-authorization-server', rust: `${CRATES}/eno-agents/src/routes/well_known_oauth_authorization_server.rs` },
+  '/.well-known/oauth-protected-resource': { route: 'api/well-known/oauth-protected-resource/origin', rust: `${CRATES}/eno-agents/src/routes/well_known_oauth_protected_resource_origin.rs` },
+  '/.well-known/oauth-protected-resource/api/v1': { route: 'api/well-known/oauth-protected-resource', rust: `${CRATES}/eno-agents/src/routes/well_known_oauth_protected_resource.rs` },
+  '/.well-known/oauth-protected-resource/api/mcp': { route: 'api/well-known/oauth-protected-resource/mcp', rust: `${CRATES}/eno-agents/src/routes/well_known_oauth_protected_resource_mcp.rs` },
+  '/.well-known/oauth-protected-resource/api/mcp/chatgpt': { route: 'api/well-known/oauth-protected-resource/mcp-chatgpt', rust: `${CRATES}/eno-agents/src/routes/well_known_oauth_protected_resource_mcp_chatgpt.rs` },
+  '/.well-known/oauth-protected-resource/api/mcp/ads': { route: 'api/well-known/oauth-protected-resource/mcp-ads', rust: `${CRATES}/eno-agents/src/routes/well_known_oauth_protected_resource_mcp_ads.rs` },
+  '/.well-known/oauth-protected-resource/api/mcp/pilot': { route: 'api/well-known/oauth-protected-resource/mcp-pilot', rust: `${CRATES}/eno-agents/src/routes/well_known_oauth_protected_resource_mcp_pilot.rs` },
+  '/.well-known/mcp.json': { route: 'api/well-known/mcp-server-card', rust: `${CRATES}/eno-agents/src/routes/well_known_mcp_server_card.rs` },
+  '/.well-known/mcp-server-card': { route: 'api/well-known/mcp-server-card', rust: `${CRATES}/eno-agents/src/routes/well_known_mcp_server_card.rs` },
+  '/.well-known/mcp-server-card.json': { route: 'api/well-known/mcp-server-card', rust: `${CRATES}/eno-agents/src/routes/well_known_mcp_server_card.rs` },
+  '/.well-known/mcp/server-card': { route: 'api/well-known/mcp-server-card', rust: `${CRATES}/eno-agents/src/routes/well_known_mcp_server_card.rs` },
+  '/.well-known/mcp/server-card.json': { route: 'api/well-known/mcp-server-card', rust: `${CRATES}/eno-agents/src/routes/well_known_mcp_server_card.rs` },
+  '/api/mcp/server-card': { route: 'api/well-known/mcp-server-card', rust: `${CRATES}/eno-agents/src/routes/well_known_mcp_server_card.rs` },
+  '/.well-known/api-catalog': { route: 'api/well-known/api-catalog', rust: `${CRATES}/eno-agents/src/routes/well_known_api_catalog.rs` },
+  '/.well-known/http-message-signatures-directory': { route: 'api/well-known/http-message-signatures-directory', rust: `${CRATES}/eno-agents/src/routes/well_known_http_message_signatures_directory.rs` },
+  '/.well-known/poppy.json': { route: 'api/well-known/poppy', rust: `${CRATES}/eno-agents/src/routes/well_known_poppy.rs` },
+  '/.well-known/apple-app-site-association': { route: 'api/well-known/aasa', rust: `${CRATES}/eno-agents/src/routes/well_known_aasa.rs` },
+  '/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627': { route: 'api/well-known/muse-challenge', rust: `${CRATES}/eno-agents/src/routes/well_known_muse_challenge.rs` },
+  '/api/native/widget': { route: 'api/native/widget', rust: `${CRATES}/eno-listings/src/native_surfaces.rs` },
+  '/api/price-guidance': { route: 'api/price-guidance', rust: `${CRATES}/eno-listings/src/routes/price_guidance.rs` },
+  '/api/feeds/chatgpt': { route: 'api/feeds/chatgpt', rust: `${FEEDS}_chatgpt.rs` },
+  '/api/feeds/chatgpt.jsonl.gz': { route: 'api/feeds/chatgpt.jsonl.gz', rust: `${FEEDS}_chatgpt_jsonl_gz.rs` },
+  '/api/feeds/facebook-catalog': { route: 'api/feeds/facebook-catalog', rust: `${FEEDS}_facebook_catalog.rs` },
+  '/feeds/facebook-catalog.csv': { route: 'api/feeds/facebook-catalog', rust: `${FEEDS}_facebook_catalog.rs` },
+  '/api/feeds/facebook-rentals': { route: 'api/feeds/facebook-rentals', rust: `${FEEDS}_facebook_rentals.rs` },
+  '/feeds/facebook-rentals.csv': { route: 'api/feeds/facebook-rentals', rust: `${FEEDS}_facebook_rentals.rs` },
+  '/api/feeds/google-shopping': { route: 'api/feeds/google-shopping', rust: `${FEEDS}_google_shopping.rs` },
+  '/feeds/google-shopping.xml': { route: 'api/feeds/google-shopping', rust: `${FEEDS}_google_shopping.rs` },
 }
 /** Rust's own, not Next's. */
 const NEW = new Set(['/api/rs/healthz'])

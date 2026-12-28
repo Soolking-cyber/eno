@@ -238,6 +238,15 @@ function rateLimits() {
   }
 }
 
+async function rum() {
+  const s = await import('../../src/lib/rum/shared')
+  return {
+    version: s.RUM_VERSION, routes: s.RUM_ROUTES, metrics: s.RUM_METRICS, colos: s.RUM_COLOS, edgeStates: s.RUM_EDGE_STATES,
+    appCache: s.RUM_APP_CACHE, lcpKinds: s.RUM_LCP_KINDS, clsWhere: s.RUM_CLS_WHERE, clsWhat: s.RUM_CLS_WHAT, clsWhen: s.RUM_CLS_WHEN,
+    edges: s.RUM_EDGES, max: s.RUM_MAX, maxNavs: s.RUM_MAX_NAVS,
+  }
+}
+
 /** A value under one of these names would be a secret; none of them is part of the environment this runs in. */
 function refuseSecrets(name: string, text: string): void {
   const bad = /-----BEGIN|\bsk-(?:ant|proj|live)|\bAIza[0-9A-Za-z_-]{20}|\bsb_secret_|\beyJ[\w-]{20,}\.|postgres(?:ql)?:\/\/|@(?:gmail|eno)\.\w+/.exec(text)
@@ -280,6 +289,7 @@ const files: Record<string, unknown> = {
   'vi-restore.json': await viRestore(),
   'one-tap.json': await oneTap(),
   'guard-cases.json': await guardCases(proxyMod.proxy, proxyMod.config, nextConfig),
+  'rum.json': await rum(),
   'documents.json': await documents(),
   'geo.json': await geoData(),
   'geo-cases.json': await geoCases(),
@@ -319,6 +329,15 @@ const READS: Record<string, string[]> = {
   'geo': GEO, 'geo-boundaries': GEO, 'geo-boundary': GEO, 'geo-ward-areas': GEO, 'geocode-search': GEO, 'geocode-suggest': GEO, 'reverse-geocode': GEO,
   'ads': ['documents.json'], 'schemamap': ['documents.json'], 'openapi': ['openapi.json', 'documents.json'], 'app-link': ['app-page.json'],
   'auth-md': ['auth-md.json'], 'pricing-md': ['pricing-md.json'], 'promo-slides': ['promo-slides.json'], 'robots': ['robots-txt.json'],
+  // Launch wave L1.
+  'listing-documents': ['product-feed.json', 'taxonomy.json'],
+  'native-widget': ['i18n.json'],
+  'llms': ['llms-txt.json', 'geo.json', 'picker-provinces.json', 'guides.json', 'teach-guides.json', 'taxonomy.json', 'tools-content.json', 'tools-registry.json'],
+  // Its tables are byte copies of src/content/teacher-cost-index, which sources.json watches.
+  'teacher-cost-csv': [],
+  'price-guidance': ['taxonomy.json'],
+  'shop-feeds': ['product-feed.json', 'taxonomy.json', 'partner-shops.json', 'i18n.json', 'district-words.json', 'listings-districts.json'],
+  'well-known-oauth': [], 'well-known-mcp': [], 'well-known-apple': [], 'well-known-files': [],
 }
 const routesFile = process.argv.find((a) => a.startsWith('--routes='))?.slice(9) ?? `${ROOT}/rust/routes.toml`
 const groupsOn = readFileSync(routesFile, 'utf8').split(/^\[\[group\]\]/m).slice(1).filter((g) => !/^on = false\s*(?:#.*)?$/m.test(g)).map((g) => /^name = "([^"]+)"/m.exec(g)?.[1] ?? '(no name)')

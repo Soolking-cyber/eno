@@ -11,7 +11,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use eno_base::province_match::province_city_aliases;
+use eno_base::{eno_run_sellers::ENO_RUN_SELLER_IDS, province_match::province_city_aliases};
 use eno_core::edition_scope::{EditionScope, ListingScope};
 use eno_db::{Db, DbError};
 use indexmap::IndexMap;
@@ -58,6 +58,9 @@ pub struct SiteFacts {
     pub live: u64,
     /// Those of [`SiteFacts::live`] that open on a partner's site.
     pub linked: u64,
+    /// Those of [`SiteFacts::live`] in the home page's default feed, counted by the feed's own rule ([`crate::in_app_listing`]) and not as
+    /// `live` less `linked`: the shops with a "Buy at" button have no link of their own and are not in that feed either.
+    pub home_feed: u64,
     pub by_category: Counts,
     pub motorbikes: u64,
     /// By [`City`].
@@ -97,22 +100,24 @@ fn capped(part: Counts, whole: &Counts) -> Counts {
     part.into_iter().filter_map(cap).collect()
 }
 
-/// `categories` are pairs of id and slug. `linked` and the counts of a city never exceed their whole, also when an import ran between two of
+/// `categories` are pairs of id and slug. `linked`, `home_feed` and the counts of a city never exceed their whole, also when an import ran between two of
 /// the reads: `share_of` would answer "all" for them. `motorbikes` is as read, as in the TypeScript.
 #[must_use]
 pub fn assemble_facts(
     categories: &[(String, String)],
     live: &[Grouped],
     linked: &[Grouped],
+    home_feed: &[Grouped],
     motorbikes: u64,
     by_city: [&[Grouped]; 3],
 ) -> SiteFacts {
     let by_category = by_slug(live, categories);
     let live = by_category.values().sum();
-    let linked: u64 = by_slug(linked, categories).values().sum();
+    let part = |rows| by_slug(rows, categories).values().sum::<u64>().min(live);
     SiteFacts {
         live,
-        linked: linked.min(live),
+        linked: part(linked),
+        home_feed: part(home_feed),
         by_city: by_city.map(|rows| capped(by_slug(rows, categories), &by_category)),
         by_category,
         motorbikes,
@@ -205,8 +210,12 @@ macro_rules! by_category {
 
 const CATEGORIES: &str = r#"SELECT id, slug FROM "Category" ORDER BY id"#;
 const LIVE: &str = by_category!("");
-/// NULL and an empty address are both no link, as in the feed of the home page.
+/// NULL and an empty address are both no link, as the card of a listing reads it.
 const LINKED: &str = by_category!(r#" AND l."affiliateUrl" > ''"#);
+/// `inAppOnly(live)`, as [`crate::in_app_listing::push_in_app_only`] writes it; $4 the shops with a "Buy at" button.
+const HOME_FEED: &str = by_category!(
+    r#" AND (l."affiliateUrl" IS NULL OR l."affiliateUrl" = '') AND l."sellerId" <> ALL($4)"#
+);
 const IN_CITY: &str = by_category!(" AND (l.city LIKE ANY($4) OR l.location LIKE $5)");
 const MOTORBIKES: &str = concat!(
     "SELECT COUNT(*) FROM ",
@@ -214,7 +223,7 @@ const MOTORBIKES: &str = concat!(
     r#" AND l."subcategorySlug" = 'motorbike' AND l."categoryId" IN (SELECT id FROM "Category" WHERE slug = 'vehicles')"#
 );
 
-/// The seven counts, in two waves: a page about the site must not take every connection from the feed.
+/// The eight counts, in two waves: a page about the site must not take every connection from the feed.
 async fn read_counts(
     db: &Db,
     scope: &ListingScope,
@@ -239,15 +248,29 @@ async fn read_counts(
             .map(|(category_id, count)| Grouped { category_id, count });
         Ok::<_, sqlx::Error>(rows.collect::<Vec<_>>())
     };
+    let home_feed = async {
+        let rows = sqlx::query_as::<_, (String, i64)>(HOME_FEED)
+            .bind(sellers)
+            .bind(hidden)
+            .bind(teachers)
+            .bind(ENO_RUN_SELLER_IDS.as_slice())
+            .fetch_all(db)
+            .await?;
+        let rows = rows
+            .into_iter()
+            .map(|(category_id, count)| Grouped { category_id, count });
+        Ok::<_, sqlx::Error>(rows.collect::<Vec<_>>())
+    };
     let motorbikes = sqlx::query_scalar::<_, i64>(MOTORBIKES)
         .bind(sellers)
         .bind(hidden)
         .bind(teachers)
         .fetch_one(db);
-    let (categories, live, linked, motorbikes) = tokio::try_join!(
+    let (categories, live, linked, home_feed, motorbikes) = tokio::try_join!(
         sqlx::query_as::<_, (String, String)>(CATEGORIES).fetch_all(db),
         grouped(LIVE, None),
         grouped(LINKED, None),
+        home_feed,
         motorbikes,
     )?;
     let [hcmc, hanoi, da_nang] = places;
@@ -260,6 +283,7 @@ async fn read_counts(
         &categories,
         &live,
         &linked,
+        &home_feed,
         motorbikes.unsigned_abs(),
         [&hcmc, &hanoi, &da_nang],
     ))

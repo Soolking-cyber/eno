@@ -22,6 +22,10 @@ functions = [
   "kv_set(text, jsonb, integer, boolean)",
   "kv_incrby(text, bigint, integer)",
   "kv_del(text)",
+  # Launch wave L1 (scripts/rust-login-reads.sql): ids of eno's desks and of teachers' shops, and what the live teacher pages show.
+  "desk_seller_ids(text[])",
+  "teacher_shop_ids()",
+  "live_teacher_search_facts()",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -55,3 +59,27 @@ update = ["geojson", "found", "fetchedAt"]
 select = ["id", "hash", "target", "value"]
 insert = ["id", "hash", "target", "value", "createdAt"]
 update = ["id", "value"]
+
+# Launch wave L1, public addresses that only read: /feed.xml, /schema-feed.jsonl, /llms.txt, /api/feeds/*, /api/native/widget,
+# /api/price-guidance. Only columns that a public page shows, or that decide which rows it shows. No
+# column of a phone or an email; `location` is the area a listing names. As for every table here, the routes choose the rows.
+[tables.Listing]
+select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "priceUnit", "currency", "condition", "images", "status", "verified", "listingType", "categoryId", "subcategorySlug", "sellerId", "brandSlug", "model", "attributes", "facetTokens", "areaM2", "year", "mileageKm", "district", "city", "location", "affiliateUrl", "externalId", "postedAt", "createdAt"]
+
+[tables.Category]
+select = ["id", "slug", "name"]
+
+# The shop's name, and whether it has an owner or is an official partner: "seller" of an offer in the feeds.
+[tables.Seller]
+select = ["id", "name", "ownerId", "officialPartner"]
+
+# Whether the shop is a person or a company, by the account of its owner.
+[tables.Profile]
+select = ["id", "accountType"]
+
+[tables.Brand]
+select = ["slug", "name", "normalized"]
+
+# Price bands, worked out by the nightly job.
+[tables.PriceStat]
+select = ["brandSlug", "model", "segment", "n", "p25", "median", "p75"]

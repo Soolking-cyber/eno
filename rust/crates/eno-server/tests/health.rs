@@ -96,6 +96,7 @@ fn everything() -> axum::Router {
     let env = |name: &str| match name {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
+        "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
         _ => None,
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
@@ -139,7 +140,10 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
     let app = everything();
     for path in probes {
         let answer = ask(app.clone(), "GET", path).await;
-        assert_ne!(answer.status(), StatusCode::NOT_FOUND, "{path}");
+        // Apple's document is a 404 of its own without a team; that it is mounted is seen below.
+        if !path.ends_with("apple-app-site-association") {
+            assert_ne!(answer.status(), StatusCode::NOT_FOUND, "{path}");
+        }
     }
     for path in ported() {
         let answer = ask(app.clone(), "PROBE", path).await;
@@ -197,6 +201,28 @@ async fn a_route_that_lacks_what_it_needs_is_not_here() {
     }
 }
 
+/// Half a setting of the first launch wave takes its own addresses away and none of the others.
+#[tokio::test]
+async fn half_a_bridge_stops_only_what_would_use_it() {
+    let env = |name: &str| match name {
+        "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+        "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "ENO_NEXT_URL" => Some("http://127.0.0.1:1".to_owned()),
+        _ => None,
+    };
+    let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+    for (path, status) in [
+        ("/.well-known/api-catalog", StatusCode::NOT_FOUND),
+        ("/robots.txt", StatusCode::OK),
+    ] {
+        assert_eq!(
+            ask(app.clone(), "GET", path).await.status(),
+            status,
+            "{path}"
+        );
+    }
+}
+
 #[test]
 fn the_fake_services_can_only_be_on_this_machine() {
     for base in [
@@ -226,7 +252,15 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         }
         let options = ask(app.clone(), "OPTIONS", path).await;
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
-        assert_eq!(options.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");
+        // Two answer OPTIONS themselves.
+        let (name, methods) = if path.ends_with("api-catalog") {
+            ("access-control-allow-methods", "GET, HEAD, OPTIONS")
+        } else if path.contains("server-card") || path.ends_with("mcp.json") {
+            ("access-control-allow-methods", "GET, OPTIONS")
+        } else {
+            ("allow", "GET, HEAD, OPTIONS")
+        };
+        assert_eq!(options.headers()[name], methods, "{path}");
         assert_eq!(options.headers()["vary"], VARY, "{path}");
         let probe = ask(app.clone(), "PROBE", path).await;
         assert_eq!(probe.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");

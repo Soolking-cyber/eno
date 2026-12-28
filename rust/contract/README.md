@@ -15,6 +15,7 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `content-lists.json` | what grows with new guides and pages: reserved handles, pinned guide languages, guide redirects, the page lists taken out of patterns (`<page list N>`) | export |
 | `errors.json` | error codes; the exact answers of the shared `route()` wrapper | export |
 | `rate-limits.json` | every limiter call: bucket, key expression, limit, window, strict | export |
+| `rum.json` | what a page-speed beacon may name and measure: pages, metrics, places, limits. Rust holds them as constants, tests compare them | export |
 | `geo.json` | provinces, wards, curated districts and the numbers of the geo routes | export |
 | `concierge-lexicon.json` | what the concierge says in fixed words and the word lists that screen it, in its nine languages besides English (`src/lib/concierge/i18n/lexicon.ts`, itself generated) | export |
 | `vi-restore.json` | the tables that put the marks back on Vietnamese typed without them | export |
