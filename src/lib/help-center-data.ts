@@ -4,6 +4,7 @@ import { getCurrentProfileId } from '@/lib/admin'
 import { HELP_TOPIC_SLUGS } from '@/lib/help-center'
 import { forumAuthorSelect, serializeForumPost } from '@/lib/forum/serialize'
 import { liveStorefrontWhere } from '@/lib/storefront-gone'
+import { editionSellerScope } from '@/lib/edition-scope'
 import { storefrontAvatarUrl } from '@/lib/storefront-avatar'
 import { isMissingRelation, reviewBasis, type ReviewBasis } from '@/lib/service-deal'
 
@@ -119,7 +120,8 @@ export async function loadHelpCenter(): Promise<HelpCenterData> {
     // `basis` (scripts/deal-confirmation-ddl.mjs) is read with the storefront's missing-column fallback: a database without
     // the column answers the same read without it, and every badge then reads as before.
     (async () => {
-      const where = { text: { not: '' }, seller: liveStorefrontWhere() }
+      // …nor of a storefront this edition does not show (edition-scope.ts): its page answers 404 here too.
+      const where = { text: { not: '' }, seller: liveStorefrontWhere(), ...(await editionSellerScope()) }
       const base = {
         id: true,
         sellerId: true,

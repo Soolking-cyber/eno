@@ -65,7 +65,7 @@ vi.mock('@/lib/edition', () => ({
 vi.mock('@/lib/admin', () => ({ getCurrentProfile: async () => null, getCurrentProfileId: async () => null }))
 
 /** The sitemap's listing predicate is exercised by src/lib/edition-scope.test.ts, not here. */
-vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (where: unknown) => where }))
+vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (where: unknown) => where, editionSellerScope: async () => ({}) }))
 
 /**
  * The rent snapshot, known and empty. Since SEO wave B (D3) the pages sitemap THROWS without one on the
