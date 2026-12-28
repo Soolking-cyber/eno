@@ -1355,6 +1355,71 @@
    "src/lib/visa-shop.ts": "a456a1e1975a1e7b"
   }
  },
+ "/api/upload": {
+  "rust": "rust/crates/eno-account/src/routes/upload.rs",
+  "files": {
+   "src/app/api/upload/route.ts": "fd86b8083faedc7f",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/ai-guard.ts": "f02359d919b6571d",
+   "src/lib/ai/claude-first.ts": "4c4579b71548ff16",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/core/media.ts": "0807542f2342ac93",
+   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/gemini-model.ts": "90ddd5f8a6b52c63",
+   "src/lib/gemini.ts": "9d30664d87b02ac2",
+   "src/lib/image-owner.ts": "1e01bcc8c662f364",
+   "src/lib/listing-image.ts": "d1522bd5b5faa104",
+   "src/lib/listing-photo-check.ts": "88ee9203ae9f133e",
+   "src/lib/listing-photo-desk.ts": "932771a23d0df412",
+   "src/lib/listing-photo-hooks.ts": "ac2b7a51a8b4c1ab",
+   "src/lib/listing-photo-refusal.ts": "4c7e2ad245b84c2b",
+   "src/lib/listing-photo-verdict.ts": "fbee18b4160d6da1",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
+   "src/lib/sharp-lazy.ts": "93517ce3f8cf4f6c",
+   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/trips/dm-thread.ts": "ec02478dd6de40a6",
+   "src/lib/visa-shop.ts": "a456a1e1975a1e7b"
+  }
+ },
+ "/api/upload/video/sign": {
+  "rust": "rust/crates/eno-account/src/routes/upload_video_sign.rs",
+  "files": {
+   "src/app/api/upload/video/sign/route.ts": "3496aaee40a0498d",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/core/media.ts": "0807542f2342ac93",
+   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
+   "src/lib/enforcement-machine.ts": "12a85b2c7eb2b36b",
+   "src/lib/enforcement.ts": "9bb2f7b11d2effff",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/upload/video/complete": {
+  "rust": "rust/crates/eno-account/src/routes/upload_video_complete.rs",
+  "files": {
+   "src/app/api/upload/video/complete/route.ts": "dd5e2e69b31b6f6f",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/core/media.ts": "0807542f2342ac93",
+   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
  "/api/csp-report": {
   "rust": "rust/crates/eno-metrics/src/routes/csp_report.rs",
   "files": {

@@ -7,6 +7,7 @@ use std::collections::HashSet;
 
 use eno_base::listing_image::listing_object_key;
 use eno_base::publish_guard::{PublishBlockCode, PublishBlocked};
+use eno_base::review_seat_accounts::STORE_REVIEW_SEAT_EMAILS;
 use eno_core::cx::{Config, Cx};
 use eno_db::{Db, sqlx};
 use futures_util::{StreamExt, stream};
@@ -98,7 +99,8 @@ pub async fn confirmed_photo_refusals(
     found.into_iter().flatten().collect()
 }
 
-type Shop = (Option<Uuid>, bool, Option<String>, Option<String>);
+/// Its owner, whether it is a partner, its public name, and whether an account of the app stores owns it.
+type Shop = (Option<Uuid>, bool, Option<String>, bool);
 
 /// Whether the photos of this shop are read at all. A question the database does not answer counts as no reason to leave them out.
 pub async fn photo_check_exempt_for(
@@ -123,20 +125,21 @@ pub async fn photo_check_exempt_for(
         return true;
     }
     let shop = sqlx::query_as::<_, Shop>(
-        r#"SELECT s."ownerId", s."officialPartner", h.handle, p.email FROM "Seller" s
-            LEFT JOIN "Handle" h ON h."sellerId" = s.id LEFT JOIN "Profile" p ON p.id = s."ownerId" WHERE s.id = $1"#,
+        r#"SELECT s."ownerId", s."officialPartner", h.handle,
+                  EXISTS (SELECT 1 FROM public.people_with_address(ARRAY[s."ownerId"], $2))
+             FROM "Seller" s LEFT JOIN "Handle" h ON h."sellerId" = s.id WHERE s.id = $1"#,
     )
     .bind(seller_id)
+    .bind(STORE_REVIEW_SEAT_EMAILS.map(str::to_owned).to_vec())
     .fetch_optional(&ctx.db)
     .await;
-    let Ok(Some((owner, official_partner, handle, email))) = shop else {
+    let Ok(Some((owner, partner, handle, review_seat))) = shop else {
         return false;
     };
     photo_check_exempt(&ExemptInput {
         handle: handle.as_deref(),
         ownerless: owner.is_none(),
-        official_partner,
-        owner_email: email.as_deref(),
+        official_partner: partner && !review_seat,
         ..base
     })
 }

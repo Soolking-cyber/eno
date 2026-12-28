@@ -4,7 +4,12 @@
 //! addresses, and why a photo was left out. With `check=listing` a photo that two models take for a flyer or a contact card is not stored.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use std::{sync::Arc, time::Duration};
+use std::{
+    collections::HashMap,
+    future::ready,
+    sync::{Arc, Mutex, MutexGuard, PoisonError, Weak},
+    time::Duration,
+};
 
 use axum::{
     Extension, Router,
@@ -14,7 +19,9 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::cx::{Cx, Error};
+use eno_db::{BoxFuture, sqlx};
 use eno_guard::{ClientIp, Json, Limit, RateLimiter, error_text, exports, read_bytes};
+use eno_photos::ONE_REQUEST;
 use eno_trust::{
     ai_guard::PhotoCheckLane,
     image_owner::record_image_owner,
@@ -32,7 +39,11 @@ use futures_util::{StreamExt, stream};
 use memchr::{memchr, memmem};
 use serde::Serialize;
 use serde_json::json;
-use tokio::{sync::Semaphore, task::spawn_blocking};
+use tokio::{
+    sync::{AcquireError, OwnedSemaphorePermit, Semaphore},
+    task::spawn_blocking,
+    time::{Instant, timeout_at},
+};
 use uuid::Uuid;
 
 use super::upload_video_sign::{Door, finished, profile_id};
@@ -58,6 +69,10 @@ const MIB: usize = 1024 * 1024;
 /// How many MiB of forms are in work at a time; the next one waits, and nginx holds it. A form is there twice
 /// while it is put together. At least the largest form.
 const ROOM: usize = 128;
+/// Of these, how many requests of one person or one address; its next one waits. The site's own pages send one after the other.
+const OF_ONE: usize = 2;
+/// For the whole request. Later nobody would hear the answer: the proxy in front gives up after 100 s.
+const ANSWER_WITHIN: Duration = Duration::from_secs(95);
 const CHECK_DEADLINE: Duration = Duration::from_secs(8);
 const AT_ONCE: usize = 4;
 
@@ -70,14 +85,17 @@ const fn max_body(files: usize) -> usize {
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     let door = Arc::new(Door::default());
     let pixels = Arc::new(pixels);
-    let room = Arc::new(Semaphore::new(ROOM));
+    let hall = Arc::new(Hall::new());
     let post = async move |State(cx): State<Cx>,
                            Extension(ClientIp(ip)): Extension<ClientIp>,
                            request: Request| {
+        let began = Instant::now();
         let caller = door.caller(&cx, &request);
-        let me = profile_id(caller.as_ref()).await;
-        let answer = take(cx, pixels, room, me, &ip, request).await;
-        let answer = answer.unwrap_or_else(|error| {
+        let answer = async {
+            let me = profile_id(caller.as_ref()).await;
+            take(cx, pixels, &hall, me, &ip, request, began).await
+        };
+        let answer = in_time(began, answer).await.unwrap_or_else(|error| {
             tracing::error!(%error, "[POST /api/upload]");
             error_text(StatusCode::INTERNAL_SERVER_ERROR, "Upload failed")
         });
@@ -86,13 +104,57 @@ pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     Router::new().route(PATH, exports().post(post).done())
 }
 
+async fn in_time<T>(
+    began: Instant,
+    answer: impl Future<Output = Result<T, Error>>,
+) -> Result<T, Error> {
+    let late = |_| Err(Error::Other("no answer in time".to_owned()));
+    let answer = timeout_at(began + ANSWER_WITHIN, answer).await;
+    answer.unwrap_or_else(late)
+}
+
+/// Who is in work, and with how much.
+struct Hall {
+    room: Arc<Semaphore>,
+    turns: Mutex<HashMap<String, Weak<Semaphore>>>,
+}
+
+type Permit = OwnedSemaphorePermit;
+
+impl Hall {
+    fn new() -> Self {
+        Self {
+            room: Arc::new(Semaphore::new(ROOM)),
+            turns: Mutex::default(),
+        }
+    }
+
+    /// Of one person or address first: whoever waits for a turn takes no room from the others.
+    async fn enter(&self, who: &str, mib: u32) -> Result<(Permit, Permit), AcquireError> {
+        let turn = self.turns_of(who).acquire_owned().await?;
+        Ok((turn, self.room.clone().acquire_many_owned(mib).await?))
+    }
+
+    fn turns_of(&self, who: &str) -> Arc<Semaphore> {
+        let mut turns = self.turns.lock().unwrap_or_else(PoisonError::into_inner);
+        if let Some(own) = turns.get(who).and_then(Weak::upgrade) {
+            return own;
+        }
+        turns.retain(|_, own| own.strong_count() > 0);
+        let own = Arc::new(Semaphore::new(OF_ONE));
+        turns.insert(who.to_owned(), Arc::downgrade(&own));
+        own
+    }
+}
+
 async fn take(
     cx: Cx,
     pixels: Arc<impl Pixels + Send + 'static>,
-    room: Arc<Semaphore>,
+    hall: &Hall,
     me: Option<String>,
     ip: &str,
     request: Request,
+    began: Instant,
 ) -> Result<Response, Error> {
     let allowed = match &me {
         Some(me) => cx.db.check(&PER_PERSON, me).await.allowed,
@@ -117,8 +179,9 @@ async fn take(
         Some(_) => FILES_OF_PERSON,
         None => FILES_OF_GUEST,
     };
-    let taken = room
-        .acquire_many_owned(weight(request.headers(), max_body(most)))
+    let who = me.as_deref().unwrap_or(ip);
+    let taken = hall
+        .enter(who, weight(request.headers(), max_body(most)))
         .await
         .map_err(|error| Error::Other(error.to_string()))?;
     let body = read_bytes(request, max_body(most)).await;
@@ -130,13 +193,25 @@ async fn take(
     if form.sent == 0 {
         return Ok(Json(nothing).into_response());
     }
-    // It goes on if the visitor leaves: a stored photo gets its notes.
-    let db = cx.db.clone();
+    // It outlives the visitor, but not for long: it stops before the next photo, and what nobody was told of is noted for deletion.
+    let (db, there) = (cx.db.clone(), Arc::new(()));
+    let visitor = Arc::downgrade(&there);
     let done = db.run_to_end(async move {
         let _taken = taken;
-        Batch { cx, me, form }.store(&*pixels).await
+        let batch = Batch {
+            cx,
+            me,
+            form,
+            visitor,
+            begun: Mutex::default(),
+        };
+        let answer = eno_photos::until(began + ONE_REQUEST, batch.store(&*pixels)).await;
+        batch.clear_up(answer.as_ref().ok()).await;
+        answer
     });
-    Ok(Json(done.await?).into_response())
+    let answer = done.await;
+    drop(there);
+    Ok(Json(answer?).into_response())
 }
 
 /// The MiB of [`ROOM`] a form takes: what it says of its size, else the most it may have.
@@ -169,9 +244,73 @@ struct Batch {
     cx: Cx,
     me: Option<String>,
     form: Form,
+    /// Gone when nobody waits for the answer any more.
+    visitor: Weak<()>,
+    /// The names of all files that may be in the storage by now.
+    begun: Mutex<Vec<String>>,
 }
 
 impl Batch {
+    /// ⚠️ An error after some photos were stored takes them along: see [`Batch::clear_up`].
+    fn still_there(&self) -> Result<(), Error> {
+        let left = || Error::Other("the visitor has left".to_owned());
+        self.visitor.upgrade().map(drop).ok_or_else(left)
+    }
+
+    /// Each name is written down before a byte is stored: a storage that does not answer may hold the file all the same.
+    fn noted(&self) -> PutOptions<'_> {
+        let before = |name| -> BoxFuture<'_, Result<(), Error>> {
+            let there = self.still_there();
+            if there.is_ok() {
+                self.names().push(name);
+            }
+            Box::pin(ready(there))
+        };
+        PutOptions {
+            before_upload: Some(Box::new(before)),
+            ..PutOptions::default()
+        }
+    }
+
+    fn names(&self) -> MutexGuard<'_, Vec<String>> {
+        self.begun.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Puts the files whose address no visitor has on the list of files to delete. The sweep looks after an hour whether anything shows one.
+    async fn clear_up(&self, answer: Option<&Answer>) {
+        let told = answer.filter(|_| self.still_there().is_ok());
+        let told = told.map_or(&[][..], |answer| &answer.urls);
+        let known = |name: &String| {
+            let ends = |url: &String| url.rsplit('/').next() == Some(name);
+            told.iter().any(ends)
+        };
+        let mut names = std::mem::take(&mut *self.names());
+        names.retain(|name| !known(name));
+        if names.is_empty() {
+            return;
+        }
+        let count = names.len();
+        let written = sqlx::query_scalar::<_, i64>("SELECT public.note_untold_photos($1)")
+            .bind(names)
+            .fetch_one(&self.cx.db)
+            .await;
+        match written {
+            Ok(noted) if usize::try_from(noted) == Ok(count) => {}
+            // The function knows the names of this route by their form.
+            Ok(noted) => {
+                tracing::error!(
+                    op = "upload.clearUp",
+                    count,
+                    noted,
+                    "photos nobody was told of stay"
+                );
+            }
+            Err(error) => {
+                tracing::error!(op = "upload.clearUp", count, %error, "photos nobody was told of stay");
+            }
+        }
+    }
+
     async fn store(&self, pixels: &impl Pixels) -> Result<Answer, Error> {
         let form = &self.form;
         // A headshot or a logo is stored without the facts a mark would need.
@@ -219,9 +358,10 @@ impl Batch {
     ) -> Result<Answer, Error> {
         let mut urls = Vec::new();
         for file in &self.form.files {
+            self.still_there()?;
             let stored = match file.photo() {
                 Ok(photo) => {
-                    let how = PutOptions::default();
+                    let how = self.noted();
                     let url = store_listing_image(&self.cx, pixels, photo, watermark, how).await?;
                     url.ok_or("decode")
                 }
@@ -259,6 +399,7 @@ impl Batch {
         let mut results = vec![Outcome::Reason("over_cap"); self.form.sent];
         let mut prepared: Vec<(usize, PreparedListingImage)> = Vec::new();
         for (i, file) in self.form.files.iter().enumerate() {
+            self.still_there()?;
             let photo = match file.photo() {
                 Ok(photo) => prepare_listing_image(pixels, photo, true)
                     .await?
@@ -313,8 +454,9 @@ impl Batch {
     }
 
     async fn put(&self, photo: &PreparedListingImage) -> Result<Outcome, Error> {
+        self.still_there()?;
         let storage = self.cx.storage.as_ref();
-        let Some(stored) = put_listing_image(storage, photo, PutOptions::default()).await? else {
+        let Some(stored) = put_listing_image(storage, photo, self.noted()).await? else {
             return Ok(Outcome::Reason("decode"));
         };
         // What is known of these bytes is found by the new name, too.

@@ -59,6 +59,9 @@ impl Pixels for Fake {
         if memmem::find(photo, b"BROKEN").is_some() {
             return Err(PhotoError::Refused("broken".to_owned()));
         }
+        if memmem::find(photo, b"SLOW").is_some() {
+            tokio::time::sleep(Duration::from_millis(1500)).await;
+        }
         Ok(Normalized {
             png: photo.to_vec(),
             width: 100,
@@ -394,16 +397,50 @@ async fn without_the_photo_process_no_photo_is_called_bad() {
         bytes.splice(at..at + 4, *b"\xff\xd8\xff\xe0");
         Form::read(b"b", &bytes.into(), FILES_OF_GUEST).unwrap()
     };
+    let there = Arc::new(());
     let batch = |kind| Batch {
         cx: cx(NOWHERE, "http://127.0.0.1:1", None),
         me: None,
         form: form(kind),
+        visitor: Arc::downgrade(&there),
+        begun: Mutex::default(),
     };
     let said = "the photo process: no free place";
     let plain = batch("avatar").store(&Fake).await;
     assert_eq!(plain.unwrap_err().to_string(), said);
     let checked = batch("").checked(&Fake, Vec::new(), true).await;
     assert_eq!(checked.unwrap_err().to_string(), said);
+}
+
+#[tokio::test(start_paused = true)]
+async fn an_answer_comes_before_the_proxy_gives_up() {
+    let began = Instant::now();
+    let late = in_time(began, std::future::pending::<Result<(), Error>>()).await;
+    assert_eq!(late.unwrap_err().to_string(), "no answer in time");
+    assert!(began.elapsed() < Duration::from_secs(100));
+    // Time to note the files, once the photos have ended.
+    assert!(ONE_REQUEST + Duration::from_secs(15) < ANSWER_WITHIN);
+}
+
+/// The third request of one address waits, holds no room, and keeps nobody else out.
+#[tokio::test]
+async fn two_uploads_of_one_visitor_at_a_time() {
+    let hall = Hall::new();
+    let first = hall.enter("a", 40).await.unwrap();
+    let second = hall.enter("a", 1).await.unwrap();
+    let soon = Duration::from_millis(50);
+    assert!(
+        tokio::time::timeout(soon, hall.enter("a", 1))
+            .await
+            .is_err()
+    );
+    assert_eq!(hall.room.available_permits(), ROOM - 41);
+    drop(hall.enter("b", 80).await.unwrap());
+    drop(first);
+    drop(hall.enter("a", 1).await.unwrap());
+    drop(second);
+    drop(hall.enter("c", 1).await.unwrap());
+    assert_eq!(hall.turns.lock().unwrap().len(), 1);
 }
 
 /// Made here, so that no file holds text in the shape of a token.
@@ -828,4 +865,52 @@ async fn answers_calls_and_rows_as_typescript() {
         .unwrap();
     assert_eq!(claimed, 2);
     assert!(cx.db.shutdown(Duration::from_secs(20)).await);
+
+    // Photos nobody is told of: the visitor leaves during the second of three, or the second finds no free place. Nothing more is stored, and
+    // the first is noted for deletion. A photo that was told stays off the list.
+    let photo = |what: &str| {
+        let head = "--b\r\ncontent-disposition: form-data; name=\"files\"; filename=\"1.jpg\"\r\ncontent-type: image/jpeg\r\n\r\n";
+        format!("{head}\u{ff}\u{d8}\u{ff}\u{e0}{what}\r\n")
+    };
+    for (what, leaves, status, stored, noted) in [
+        ("SLOW", true, 0, 1, 1),
+        ("SLOW", false, 200, 3, 0),
+        ("GONE", false, 500, 1, 1),
+    ] {
+        bench.empty(&head).await;
+        bench.run(r#"DELETE FROM "StorageTombstone""#).await;
+        let mut step = step(
+            "upload",
+            &format!("{}{}{}--b--\r\n", photo("one"), photo(what), photo("three")),
+        );
+        step.ct = Some("multipart/form-data; boundary=b".to_owned());
+        let cx = self::cx(&bench.url, &bench.base, None);
+        let asked = ask(&cx, step.request());
+        let got = if leaves {
+            tokio::time::timeout(Duration::from_millis(700), asked)
+                .await
+                .map_or(0, |got| got.0)
+        } else {
+            asked.await.0
+        };
+        assert!(cx.db.shutdown(Duration::from_secs(20)).await);
+        let uploads = bench.world.lock().unwrap().asks.len();
+        let rows: Vec<(String, String, String)> =
+            sqlx::query_as(r#"SELECT bucket, path, reason FROM "StorageTombstone""#)
+                .fetch_all(&mut bench.admin)
+                .await
+                .unwrap();
+        assert_eq!(
+            (got, uploads, rows.len()),
+            (status, stored, noted),
+            "{what} {leaves}"
+        );
+        for (bucket, path, reason) in rows {
+            assert_eq!(
+                (&*bucket, &*reason),
+                ("listings", "listing_image_rehost_pending")
+            );
+            assert_eq!(bench.names.plain(&path), "<new-ill-100x50.webp>");
+        }
+    }
 }

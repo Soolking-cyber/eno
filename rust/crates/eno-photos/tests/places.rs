@@ -6,7 +6,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::time::{Duration, Instant};
 use std::{env, fs};
 
-use eno_photos::{PhotoError, Photos};
+use eno_photos::{ONE_REQUEST, PhotoError, Photos, for_one_request};
 use tokio::sync::Mutex;
 
 static ONE_AT_A_TIME: Mutex<()> = Mutex::const_new(());
@@ -52,6 +52,33 @@ async fn out_of_time_and_without_a_place_nothing_is_said_about_the_photo() {
     let of = |why: &str| said.iter().filter(|said| *said == why).count();
     let (late, none) = (of("a photo took too long"), of("no free place for a photo"));
     assert_eq!((late, none), (2, 6), "{said:?}");
+}
+
+/// However many steps a request has, and however long each of them may take.
+#[tokio::test(start_paused = true)]
+async fn all_steps_of_one_request_end_together() {
+    let _turn = ONE_AT_A_TIME.lock().await;
+    let slow = does("steps", "exec sleep 600");
+    let began = tokio::time::Instant::now();
+    let said = for_one_request(async {
+        let mut said = Vec::new();
+        for _ in 0..5 {
+            said.push(unavailable(slow.probe(b"photo").await));
+        }
+        said
+    });
+    let said = said.await;
+    let took = began.elapsed();
+    assert!(
+        took >= ONE_REQUEST && took < ONE_REQUEST + Duration::from_secs(1),
+        "{took:?}"
+    );
+    let (late, none) = ("a photo took too long", "no time left for a photo");
+    assert_eq!(said, [late, late, none, none, none]);
+    // And the next request has a time of its own.
+    let after = tokio::time::Instant::now();
+    unavailable(slow.probe(b"photo").await);
+    assert!(after.elapsed() >= Duration::from_secs(60));
 }
 
 #[tokio::test]

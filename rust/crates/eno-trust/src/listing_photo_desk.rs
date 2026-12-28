@@ -25,12 +25,10 @@ async fn desk_ids(db: &Db, emails: Vec<String>) -> Result<Ids, DbError> {
     {
         return Ok(ids.clone());
     }
-    let ids: Vec<String> = sqlx::query_scalar(
-        r#"SELECT s.id FROM "Seller" s JOIN "Profile" p ON p.id = s."ownerId" WHERE p.email = ANY($1)"#,
-    )
-    .bind(&emails)
-    .fetch_all(db)
-    .await?;
+    let ids: Vec<String> = sqlx::query_scalar("SELECT public.desk_seller_ids($1)")
+        .bind(&emails)
+        .fetch_all(db)
+        .await?;
     let ids = Arc::new(ids.into_iter().collect::<HashSet<_>>());
     *kept = Some((Instant::now(), emails, ids.clone()));
     Ok(ids)

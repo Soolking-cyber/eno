@@ -23,11 +23,11 @@ It needs nothing from the server: no capability, no writable folder, no variable
 | 48 MP progressive JPEG 4:4:4 | up to 480 MB |
 | 48 MP PNG, 16 bits with alpha, interlaced | up to 480 MB |
 
-Two such photos at once are 1 GB, so the container needs 2 GB before a route with photos is switched on. With the 1 GB of today the kernel
+Two such photos at once are 1 GB, so the container needs 2 GB before a route with photos is switched on. With 1 GB the kernel
 ends one of the two processes, never the service, and that step is `Unavailable`.
 
 **No place, out of time, ended.** Two steps run at once, whoever asks. A step waits 30 s for a place, 120 s for a timer, and has 60 s. When it gets
-none, or its process fails or runs into its limits, the answer is `PhotoError::Unavailable`, never `Refused`: callers treat it as TypeScript treats a service that is down.
+none, or its process fails or may have run out of memory (by the most it ever held, not by what a decoder says), the answer is `PhotoError::Unavailable`, never `Refused`: callers treat it as TypeScript treats a service that is down.
 Nothing is called a bad photo, no verdict is kept, no listing is released or held for it. Work that nobody waits for takes
 `Photos::for_timers()`: together they and the logos hold one place at most, so an upload always finds one that none of them has.
 
@@ -46,10 +46,12 @@ Nothing is called a bad photo, no verdict is kept, no listing is released or hel
 | `document_again`, `grey`, `webp` | sharp's own | warning | of a picture made here a moment ago |
 | `logo` | sharp's own | warning | SVG at 384 dpi, framed, PNG |
 
-⚠️ A logo with `<text>` in it is drawn without the text: the process can open no font. sharp draws it with the fonts of its computer.
+A logo with `<text>` in it: neither side has a font. The image of the site installs none, and the process here can open none. Both then draw the same
+empty shapes, byte for byte (29 December 2026, three kinds of text, sharp in the base image of the site). ⚠️ On a computer with fonts sharp draws the text.
 
-⚠️ An upload is several steps, one after the other. A route that is mounted needs one end for the whole request, below the 100 s of the proxy
-in front.
+⚠️ An upload is several steps, one after the other. A route with photos puts its work into `for_one_request`, which ends all steps together after 75 s,
+below the 100 s of the proxy in front; every route here does, and one that is ported later must. It holds for its own task: one that is started
+inside needs the call again.
 
 Every picture is sRGB with 8 bits. Nothing the file said of itself is kept: no EXIF, place, profile or comment. Only the first frame of a film is
 read. ⚠️ The process reads whatever sharp reads, SVG and TIFF too: a route that takes photos from the public asks
