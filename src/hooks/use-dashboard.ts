@@ -36,7 +36,7 @@ export type Dash = {
     bannerUrl?: string | null
     legalName?: string | null
     legalAddress?: string | null
-    idNumber?: string | null
+    hasIdNumber?: boolean
     taxCode?: string | null
   } | null
   stats: { unreadMessages: number; staleCount: number; totalViews: number; totalLeads: number; activeCount?: number; saves?: number }
@@ -107,10 +107,35 @@ function listingsCopy(d: Dash): Dash {
 const fromDevice = <D extends DashSummary>(d: D): D =>
   ({ ...d, isAdmin: false, hasVisa: d.hasVisa ?? false, hasTeacher: d.hasTeacher ?? false, teacherDraft: d.teacherDraft ?? null })
 
+// A cached response or another server during rollout may still carry the old
+// owner-only number. Never put that value in the store or write it back to disk.
+function safeSeller(seller: Dash['seller']): Dash['seller'] {
+  if (!seller || typeof seller !== 'object' || !('idNumber' in seller)) return seller
+  const { idNumber, ...rest } = seller
+  return { ...rest, hasIdNumber: rest.hasIdNumber ?? !!idNumber }
+}
+
+function deviceEntry(): string | null {
+  const raw = localStorage.getItem(CACHE_KEY)
+  // Keep the usual path cheap. Only the old format needs a one-time rewrite of
+  // both lines, including a listings copy carried over by a newer summary.
+  if (!raw?.includes('"idNumber"')) return raw
+  try {
+    const clean = raw.split('\n').map((line) =>
+      JSON.stringify(JSON.parse(line, (key, value) => key === 'seller' ? safeSeller(value) : value)),
+    ).join('\n')
+    localStorage.setItem(CACHE_KEY, clean)
+    return clean
+  } catch {
+    dropDevice()
+    return null
+  }
+}
+
 /** The stored value for `uid`, split: line 1 parsed, line 2 as text. Null when there is none for this account. */
 function stored(uid: string): { raw: string; head: NonNullable<StoredHead>; line1: string; line2: string | null } | null {
   try {
-    const raw = localStorage.getItem(CACHE_KEY)
+    const raw = deviceEntry()
     if (!raw) return null
     const nl = raw.indexOf('\n') // JSON.stringify never writes a raw newline, so the first one is the separator
     const line1 = nl < 0 ? raw : raw.slice(0, nl)
@@ -314,8 +339,9 @@ function revalidate(uid: string, force = false) {
         // The summary's fields are newer, so they win; the listings and stats are this session's last full answer, and
         // the page asks for a new one on mount. The ticket and uid check above make the held answer this account's own.
         const held = view === 'summary' && state.full ? state.dash : null
-        set({ dash: held ? { ...held, ...d.dashboard } : d.dashboard, full: view === 'full' || held !== null, fullFresh: view === 'full' || state.fullFresh, loading: false, error: null, fresh: true })
-        writeDevice(uid, d.dashboard, view)
+        const dashboard = { ...d.dashboard, seller: safeSeller(d.dashboard.seller) }
+        set({ dash: held ? { ...held, ...dashboard } : dashboard, full: view === 'full' || held !== null, fullFresh: view === 'full' || state.fullFresh, loading: false, error: null, fresh: true })
+        writeDevice(uid, dashboard, view)
       } else if (d === UNAUTHORIZED) {
         // ⛔ A 401 = THE SESSION THIS CACHE BELONGS TO IS GONE (the server answers 401 only for "no session" —
         // an auth-server blip is a 503). Never keep painting that account's listings and stats: on a shared

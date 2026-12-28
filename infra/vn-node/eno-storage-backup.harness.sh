@@ -143,13 +143,21 @@ EOF
 chmod +x $H/skiprc/rclone
 mk listings/skipped.webp/vs image/webp 777
 # The verdict line lists EVERY reason of the night, in the order they were found, and tonight's random sample may have picked the
-# skipped file too. So the reason is looked for anywhere in that line. Both cases on purpose: a sample that cannot see the file
-# (none of it), then one that must (all files); and a line without the reason must not count.
+# skipped file too. Exclude just that test file from the first draw, then sample everything in the second run.
+# Keep the real listing, upload check and rclone comparisons in both cases.
+mkdir -p "$H/blind"
+cat > "$H/blind/shuf" <<EOF
+#!/bin/bash
+grep -Fvx 'stub/stub/listings/skipped.webp/vs' | $(command -v shuf) "\$@"
+EOF
+chmod +x "$H/blind/shuf"
 named() { grep -cE 'STORAGE BACKUP FAILED: .*[0-9]+ of tonight.s 1 public uploads are still not in the bucket at their size' "$1"; }
-PATH=$H/skiprc:$PATH bash $S > $H/n17.log 2>&1; ok $? 1 "exit 1"
+PATH=$H/blind:$H/skiprc:$PATH bash $S > $H/n17.log 2>&1; ok $? 1 "exit 1"
 ok "$(named $H/n17.log)" 1 "named"
+ok "$(grep -c 'STORAGE BACKUP FAILED: .*sample check (public)' $H/n17.log)" 0 "first sample missed only the omitted file"
 PATH=$H/skiprc:$PATH ENO_STORAGE_SAMPLE=100000 bash $S > $H/n17b.log 2>&1; ok $? 1 "exit 1 when the sample sees it too"
 ok "$(named $H/n17b.log)" 1 "still named, behind the sample's own reason"
+ok "$(grep -c 'STORAGE BACKUP FAILED: .*sample check (public)' $H/n17b.log)" 1 "second sample also detected the omission"
 echo 'STORAGE BACKUP FAILED: sample check (public): bucket does not match the volume' > $H/other.log
 ok "$(named $H/other.log)" 0 "another reason alone is not this one"
 bash $S > /dev/null 2>&1; ok $? 0 "a real upload next night clears it"
@@ -166,9 +174,25 @@ bash $S > /dev/null 2>&1; ok $? 0 "next real night fixes it"
 ok "$(cmp -s $V/listings/short.webp/vs $R/storage/stub/stub/listings/short.webp/vs && echo same)" same "…with the right bytes"
 
 echo "== the run BUDGET caps a call's own limit"
-t0=$(date +%s); PATH=$H/bin:$PATH ENO_STORAGE_BUDGET_TIMEOUT=185s bash $S > $H/n11.log 2>&1; rc=$?; t1=$(date +%s)
+# Only five seconds of this test's budget remain after kill grace. On a busy
+# runner startup alone can use them up before lsf gets a chance to stall.
+# Give the script a deterministic two seconds of setup. Both timeout commands
+# and the outer elapsed-time check still use the real clock.
+mkdir -p "$H/clock"
+cat > "$H/clock/date" <<EOF
+#!/bin/bash
+if [ "\$*" = '+%s' ]; then
+  if mkdir "$H/clock/started" 2>/dev/null; then echo 1000000; else echo 1000002; fi
+  exit 0
+fi
+exec $(command -v date) "\$@"
+EOF
+chmod +x "$H/clock/date"
+t0=$(date +%s)
+PATH=$H/clock:$H/bin:$PATH ENO_STORAGE_BUDGET_TIMEOUT=185s timeout --kill-after=5s 50s bash "$S" > "$H/n11.log" 2>&1
+rc=$?; t1=$(date +%s)
 ok "$rc" 1 "exit 1"; ok "$([ $((t1 - t0)) -lt 60 ] && echo fast)" fast "LIST is 90m but the 185s budget ended it in $((t1 - t0))s"
-ok "$(grep -c 'rclone lsf: still running after [0-9]s' $H/n11.log)" 1 "named as a stall at the capped limit"
+ok "$(grep -c 'rclone lsf: still running after 3s' $H/n11.log)" 1 "185s minus 180s grace and 2s setup gives the stalled listing 3s"
 ENO_STORAGE_BUDGET_TIMEOUT=5x bash $S > $H/n12.log 2>&1; ok $? 1 "a malformed duration is refused"
 ok "$(grep -c "ENO_STORAGE_BUDGET_TIMEOUT='5x' is not a duration" $H/n12.log)" 1 "…by name"
 

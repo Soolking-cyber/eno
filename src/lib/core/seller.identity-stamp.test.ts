@@ -18,6 +18,19 @@ beforeEach(() => { h.updates = []; h.row = { ...APPROVED, verifiedIdentityHash: 
 const save = async (body: Row) => { expect(await updateSellerCore('s1', 'p1', body)).toEqual({ ok: true }); return h.updates[0] }
 
 describe('the verified-business stamp', () => {
+  it('keeps the number on unrelated saves and clears it only on request', async () => {
+    const prior = await save({ name: APPROVED.name, bio: 'Books' })
+    expect(prior).not.toHaveProperty('idNumber')
+    expect(prior).not.toHaveProperty('verifiedIdentityHash')
+    h.updates = []
+    expect(await save({ idNumber: null })).toMatchObject({ idNumber: null, verifiedIdentityHash: null })
+  })
+
+  it.each(['not a number', '   ', '---', '123'])('rejects an invalid replacement %s before any write', async (idNumber) => {
+    expect(await updateSellerCore('s1', 'p1', { idNumber })).toEqual({ ok: false, code: 400, error: 'bad_id_number' })
+    expect(h.updates).toEqual([])
+  })
+
   it.each(['taxCode', 'legalName', 'legalAddress', 'idNumber'])('⛔ goes when %s is CLEARED', async (field) => {
     expect(await save({ [field]: '' })).toMatchObject({ [field]: null, verifiedIdentityHash: null, verifiedAt: null })
   })

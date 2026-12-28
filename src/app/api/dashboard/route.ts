@@ -95,6 +95,8 @@ async function accountFlags(profileId: string, includeSupportDesk: boolean) {
   }
 }
 
+const dashboardHeaders = { 'Cache-Control': 'private, no-store' }
+
 // The seller CRM dashboard payload (owner-scoped). Answers the three questions a
 // seller opens the dashboard for: new messages? how are my listings doing? what
 // needs action? auth → core → respond (the aggregation is the shared
@@ -113,7 +115,7 @@ export async function GET(request: Request) {
     // and a sign-out (inbox-10). An auth server that could not be asked is a 503 — the page's Retry state —
     // or a blip would sign people out of a session that was fine. Same `{ dashboard: null }` envelope both ways.
     const reason = await missingProfileReason()
-    return NextResponse.json({ dashboard: null }, { status: reason === 'none' ? 401 : 503 })
+    return NextResponse.json({ dashboard: null }, { status: reason === 'none' ? 401 : 503, headers: dashboardHeaders })
   }
   // trustProgress: the REAL v2 tier-gate inputs (src/lib/trust-math.ts tierFor) the
   // client can't derive itself — powers the "Your path to {next tier}" panel.
@@ -130,7 +132,7 @@ export async function GET(request: Request) {
    */
   if (new URL(request.url).searchParams.get('view') === 'summary') {
     const [summary, flags] = await Promise.all([dashboardSummaryCore(profile), accountFlags(profile.id, includeSupportDesk)])
-    return NextResponse.json({ dashboard: { ...summary, ...flags } })
+    return NextResponse.json({ dashboard: { ...summary, ...flags } }, { headers: dashboardHeaders })
   }
   const [dashboard, breakdown] = await Promise.all([
     dashboardStatsCore(profile, { includeSupportDesk }),
@@ -163,5 +165,5 @@ export async function GET(request: Request) {
           }
         : null,
     },
-  })
+  }, { headers: dashboardHeaders })
 }

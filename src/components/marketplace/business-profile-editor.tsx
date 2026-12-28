@@ -13,7 +13,7 @@ import { getInitials } from '@/lib/utils'
 import { compressImageFile, isUnsupportedPhoto, unsupportedPhotoCopy } from '@/lib/normalize-image'
 import { SELLER_INFO_NOTICE_SINCE } from '@/lib/seller-info'
 
-type Seller = { id: string; name: string; bio: string | null; location: string | null; avatarUrl: string | null; bannerUrl?: string | null; phone: string | null; legalName?: string | null; legalAddress?: string | null; idNumber?: string | null; taxCode?: string | null; taxVerdict?: 'verified' | 'mismatch' | 'inactive' | 'not_found' | 'unchecked'; taxRegisteredName?: string | null }
+type Seller = { id: string; name: string; bio: string | null; location: string | null; avatarUrl: string | null; bannerUrl?: string | null; phone: string | null; legalName?: string | null; legalAddress?: string | null; hasIdNumber?: boolean; taxCode?: string | null; taxVerdict?: 'verified' | 'mismatch' | 'inactive' | 'not_found' | 'unchecked'; taxRegisteredName?: string | null }
 
 /** Inline business-profile editor (business tier). Edits the storefront's
  *  name/about/location/logo via the owner-scoped PATCH /api/seller. */
@@ -28,7 +28,10 @@ export function BusinessProfileEditor({ seller, repName, onSaved }: { seller: Se
   // Legal identity (Đ.29 e-commerce law collection duty; owner-only, never public)
   const [legalName, setLegalName] = useState(seller.legalName || '')
   const [legalAddress, setLegalAddress] = useState(seller.legalAddress || '')
-  const [idNumber, setIdNumber] = useState(seller.idNumber || '')
+  // Only a replacement is ever held here. Empty preserves the existing number,
+  // null explicitly requests its removal on the next successful save.
+  const [idNumber, setIdNumber] = useState<string | null>('')
+  const [numberSaved, setNumberSaved] = useState(!!seller.hasIdNumber)
   const [taxCode, setTaxCode] = useState(seller.taxCode || '')
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -93,11 +96,17 @@ export function BusinessProfileEditor({ seller, repName, onSaved }: { seller: Se
   // returns the server-trimmed values) so the form doesn't read perpetually dirty.
   useEffect(() => {
     setName(seller.name); setBio(seller.bio || ''); setLocation(seller.location || ''); setPhone(seller.phone || ''); setAvatarUrl(seller.avatarUrl)
-    setLegalName(seller.legalName || ''); setLegalAddress(seller.legalAddress || ''); setIdNumber(seller.idNumber || ''); setTaxCode(seller.taxCode || '')
-  }, [seller.name, seller.bio, seller.location, seller.phone, seller.avatarUrl, seller.legalName, seller.legalAddress, seller.idNumber, seller.taxCode])
+    setLegalName(seller.legalName || ''); setLegalAddress(seller.legalAddress || ''); setTaxCode(seller.taxCode || '')
+  }, [seller.name, seller.bio, seller.location, seller.phone, seller.avatarUrl, seller.legalName, seller.legalAddress, seller.taxCode])
+  useEffect(() => { setIdNumber('') }, [seller.id])
+  useEffect(() => {
+    setNumberSaved(!!seller.hasIdNumber)
+    // A refresh never drops a number being typed or a removal waiting for Save. With no number left there is nothing to remove.
+    if (!seller.hasIdNumber) setIdNumber((v) => v ?? '')
+  }, [seller.id, seller.hasIdNumber])
   useEffect(() => { setRep(repName || '') }, [repName])
 
-  const dirty = name !== seller.name || rep !== (repName || '') || bio !== (seller.bio || '') || location !== (seller.location || '') || phone !== (seller.phone || '') || avatarUrl !== seller.avatarUrl || legalName !== (seller.legalName || '') || legalAddress !== (seller.legalAddress || '') || idNumber !== (seller.idNumber || '') || taxCode !== (seller.taxCode || '')
+  const dirty = name !== seller.name || rep !== (repName || '') || bio !== (seller.bio || '') || location !== (seller.location || '') || phone !== (seller.phone || '') || avatarUrl !== seller.avatarUrl || legalName !== (seller.legalName || '') || legalAddress !== (seller.legalAddress || '') || idNumber !== '' || taxCode !== (seller.taxCode || '')
 
   const uploadLogo = async (file: File) => {
     setUploading(true); setError('')
@@ -128,7 +137,8 @@ export function BusinessProfileEditor({ seller, repName, onSaved }: { seller: Se
       }
       // Only send avatarUrl when it changed — re-sending an unchanged non-bucket
       // logo URL would 400 (the API only accepts Supabase-hosted images).
-      const payload: Record<string, unknown> = { name: name.trim(), bio, location, phone, legalName, legalAddress, idNumber, taxCode }
+      const payload: Record<string, unknown> = { name: name.trim(), bio, location, phone, legalName, legalAddress, taxCode }
+      if (idNumber !== '') payload.idNumber = idNumber
       if (avatarUrl !== seller.avatarUrl) payload.avatarUrl = avatarUrl
       const res = await fetch('/api/seller', {
         method: 'PATCH',
@@ -157,6 +167,10 @@ export function BusinessProfileEditor({ seller, repName, onSaved }: { seller: Se
           setError(tr('Could not save. Try again.', 'Không lưu được. Thử lại.'))
         }
         return
+      }
+      if (idNumber !== '') {
+        setNumberSaved(idNumber !== null)
+        setIdNumber('')
       }
       setSaved(true); onSaved()
     } catch { setError(tr('Could not save. Try again.', 'Không lưu được. Thử lại.')) } finally { setSaving(false) }
@@ -267,7 +281,21 @@ export function BusinessProfileEditor({ seller, repName, onSaved }: { seller: Se
           </div>
           <Field invalid={!!fieldErr.idNumber}>
             <Label htmlFor="biz-id-number">{tr('CCCD / business registration no.', 'Số CCCD / GCN ĐKDN')}</Label>
-            <FieldControl id="biz-id-number" render={<Input id="biz-id-number" value={idNumber} onChange={(e) => setIdNumber(e.target.value)} inputMode="numeric" maxLength={16} />} />
+            <FieldControl id="biz-id-number" disabled={saving || idNumber === null} render={<Input id="biz-id-number" value={idNumber ?? ''} onChange={(e) => setIdNumber(e.target.value)} autoComplete="off" inputMode="numeric" maxLength={16} />} />
+            {numberSaved && (
+              <>
+                <FieldDescription>
+                  {idNumber === null
+                    ? tr('Saving will remove the number on file.', 'Số đã lưu sẽ bị xóa khi bạn lưu thay đổi.')
+                    : tr('A number is on file. Leave blank to keep it or enter a replacement.', 'Đã có số được lưu. Để trống để giữ nguyên hoặc nhập số mới.')}
+                </FieldDescription>
+                {!idNumber && (
+                  <Button type="button" variant="bare" size="sm" disabled={saving} onClick={() => setIdNumber(idNumber === null ? '' : null)}>
+                    {idNumber === null ? tr('Undo removal', 'Hoàn tác xóa') : tr('Remove saved number', 'Xóa số đã lưu')}
+                  </Button>
+                )}
+              </>
+            )}
             {fieldErr.idNumber && <FieldError>{fieldErr.idNumber}</FieldError>}
           </Field>
           <Field invalid={!!fieldErr.taxCode}>

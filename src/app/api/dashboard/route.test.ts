@@ -43,6 +43,19 @@ beforeEach(() => {
   h.summaryCore = 0; h.trust = 0; h.enforcement = 0; h.reports = []
 })
 
+describe('dashboard cache policy', () => {
+  it.each(['', '?view=summary'])('keeps a signed-in response private and out of HTTP caches %s', async (query) => {
+    h.profile = { id: 'p1' }
+    const response = await GET(query)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+  })
+
+  it('also keeps the logged-out response out of caches', async () => {
+    expect((await GET()).headers.get('cache-control')).toBe('private, no-store')
+  })
+})
+
 describe('no profile', () => {
   it('no session → 401, the page\'s "session expired"', async () => {
     const res = await GET()

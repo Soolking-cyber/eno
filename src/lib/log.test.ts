@@ -41,6 +41,19 @@ async function prodLogger() {
 
 const parsed = () => JSON.parse(lines.at(-1)!.text) as Record<string, any>
 
+describe('a seller\'s identity numbers', () => {
+  it.each(['production', 'development'])('never reach a %s log, in the context or in a thrown object', async (env) => {
+    vi.stubEnv('NODE_ENV', env)
+    vi.resetModules()
+    const { logInfo, logError } = await import('@/lib/log')
+    logInfo('saved', { op: 'seller.edit', seller: { idNumber: '111111111111', taxCode: '2222222222' }, cccd: '333333333333' })
+    expect(lines.at(-1)!.text).toContain('seller.edit')
+    logError({ seller: { id_number: '444444444444', tax_code: '5555555555' } })
+    expect(lines).toHaveLength(2)
+    expect(lines.map((line) => line.text).join(' ')).not.toMatch(/111111|222222|333333|444444|555555/)
+  })
+})
+
 describe('the Cloud Logging / Error Reporting contract', () => {
   it('an error emits the exact field names the platform reads', async () => {
     const { logError } = await prodLogger()
