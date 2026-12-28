@@ -110,7 +110,7 @@ const sendJobDm = vi.fn(async () => ({ sent: true, conversationId: 'c1', message
 const honourStop = vi.fn(async () => true)
 const pauseJobDms = vi.fn(async () => true)
 const resumeJobDms = vi.fn(async () => true)
-const stops = { rows: [] as { conversationId: string; teacher: string; body: string; at?: Date; paused?: boolean }[] }
+const stops = { rows: [] as { conversationId: string; teacher: string; body: string; at?: Date; paused?: boolean; on?: boolean }[] }
 vi.mock('./desk', () => ({
   resolveJobsOperatorProfileId: vi.fn(async () => desk.operator),
   sendJobDm: (...a: unknown[]) => (sendJobDm as (...x: unknown[]) => unknown)(...a),
