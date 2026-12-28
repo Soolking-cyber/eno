@@ -313,6 +313,8 @@ mod tests {
             "not a throwaway database"
         );
         let log = Log::default();
+        // With one listener in the process, a line that another test's thread reaches first stays silent for all of them.
+        let _second = tracing::Dispatch::new(log.clone());
         let _guard = tracing::subscriber::set_default(log.clone());
         let cx = cx(&url);
         let mut admin = PgConnection::connect(&url).await.unwrap();
