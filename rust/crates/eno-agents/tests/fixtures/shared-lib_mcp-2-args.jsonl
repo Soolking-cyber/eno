@@ -1,0 +1,56 @@
+{"name":"search_docs","err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":null,"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":0,"err":"(root): Invalid input: expected object, received number"}
+{"name":"search_docs","args":1.5,"err":"(root): Invalid input: expected object, received number"}
+{"name":"search_docs","args":-1,"err":"(root): Invalid input: expected object, received number"}
+{"name":"search_docs","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"name":"search_docs","args":false,"err":"(root): Invalid input: expected object, received boolean"}
+{"name":"search_docs","args":"s","err":"(root): Invalid input: expected object, received string"}
+{"name":"search_docs","args":"","err":"(root): Invalid input: expected object, received string"}
+{"name":"search_docs","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"name":"search_docs","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"name":"search_docs","args":{},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"query":"q"},"ok":"q"}
+{"name":"search_docs","args":{"id":"i"},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"query":null},"err":"query: Invalid input: expected string, received null"}
+{"name":"search_docs","args":{"query":1},"err":"query: Invalid input: expected string, received number"}
+{"name":"search_docs","args":{"query":true},"err":"query: Invalid input: expected string, received boolean"}
+{"name":"search_docs","args":{"query":[]},"err":"query: Invalid input: expected string, received array"}
+{"name":"search_docs","args":{"query":{}},"err":"query: Invalid input: expected string, received object"}
+{"name":"search_docs","args":{"query":""},"ok":""}
+{"name":"search_docs","args":{"id":null},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"id":2},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"id":false},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"id":["a"]},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"id":{}},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"query":" Q ","id":" I ","extra":1},"ok":" Q "}
+{"name":"search_docs","args":{"Query":"x"},"err":"query: Invalid input: expected string, received undefined"}
+{"name":"search_docs","args":{"query":"a","id":5},"ok":"a"}
+{"name":"get_doc","err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":null,"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":0,"err":"(root): Invalid input: expected object, received number"}
+{"name":"get_doc","args":1.5,"err":"(root): Invalid input: expected object, received number"}
+{"name":"get_doc","args":-1,"err":"(root): Invalid input: expected object, received number"}
+{"name":"get_doc","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"name":"get_doc","args":false,"err":"(root): Invalid input: expected object, received boolean"}
+{"name":"get_doc","args":"s","err":"(root): Invalid input: expected object, received string"}
+{"name":"get_doc","args":"","err":"(root): Invalid input: expected object, received string"}
+{"name":"get_doc","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"name":"get_doc","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"name":"get_doc","args":{},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"query":"q"},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"id":"i"},"ok":"i"}
+{"name":"get_doc","args":{"query":null},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"query":1},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"query":true},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"query":[]},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"query":{}},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"query":""},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"id":null},"err":"id: Invalid input: expected string, received null"}
+{"name":"get_doc","args":{"id":2},"err":"id: Invalid input: expected string, received number"}
+{"name":"get_doc","args":{"id":false},"err":"id: Invalid input: expected string, received boolean"}
+{"name":"get_doc","args":{"id":["a"]},"err":"id: Invalid input: expected string, received array"}
+{"name":"get_doc","args":{"id":{}},"err":"id: Invalid input: expected string, received object"}
+{"name":"get_doc","args":{"query":" Q ","id":" I ","extra":1},"ok":" I "}
+{"name":"get_doc","args":{"Query":"x"},"err":"id: Invalid input: expected string, received undefined"}
+{"name":"get_doc","args":{"query":"a","id":5},"err":"id: Invalid input: expected string, received number"}
