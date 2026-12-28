@@ -17,7 +17,7 @@
    "src/lib/i18n/mt-saved.ts": "a705fa3376e5369e",
    "src/lib/i18n/place-names.ts": "64bccf27ae91ec19",
    "src/lib/i18n/placeholders.ts": "ba7c25921ffa1b57",
-   "src/lib/log.ts": "686bf10904a9e718",
+   "src/lib/log.ts": "505288f84e74c750",
    "src/lib/mt-gate.ts": "086b776a0595664c",
    "src/lib/mt-local.ts": "fc1d8565d5b4f4f5",
    "src/lib/ratelimit.ts": "74d19a9d29ac6347",
