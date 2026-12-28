@@ -1,0 +1,478 @@
+{
+ "setup": [
+  "TRUNCATE \"Listing\", \"Seller\", \"Category\", \"Profile\" CASCADE",
+  "DELETE FROM kv_store",
+  "INSERT INTO \"Profile\" (id, email, \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000000', 'support@eno.forum', 'u0', '2026-01-01'), ('00000000-0000-4000-8000-000000000001', 'a@x.example', 'u1', '2026-01-01'), ('00000000-0000-4000-8000-000000000002', 'B@x.example', 'u2', '2026-01-01'), ('00000000-0000-4000-8000-000000000003', 'b@x.example', 'u3', '2026-01-01'), ('00000000-0000-4000-8000-000000000004', 'h@x.example', 'u4', '2026-01-01'), ('00000000-0000-4000-8000-000000000005', NULL, 'u5', '2026-01-01')",
+  "INSERT INTO \"Category\" (id,slug,name,\"nameVi\",icon,color) VALUES ('c','c','c','c','i','c')",
+  "INSERT INTO \"Seller\" (id,name,\"ownerId\") VALUES ('s0','n','00000000-0000-4000-8000-000000000000'), ('s1','n','00000000-0000-4000-8000-000000000001'), ('s2','n','00000000-0000-4000-8000-000000000002'), ('s3','n','00000000-0000-4000-8000-000000000003'), ('s4','n','00000000-0000-4000-8000-000000000004'), ('s5','n','00000000-0000-4000-8000-000000000005'), ('s9','n',NULL)",
+  "INSERT INTO \"Listing\" (id,title,description,price,location,city,images,\"categoryId\",\"sellerId\",status,\"verificationNotes\",\"updatedAt\") VALUES ('h1','t','d',1,'x','x','[]','c','s1','hidden','photo:held','2026-01-01'), ('h2','t','d',1,'x','x','[]','c','s1','hidden','photo:held','2026-01-01'), ('n1','t','d',1,'x','x','[]','c','s1','hidden',NULL,'2026-01-01'), ('n2','t','d',1,'x','x','[]','c','s1','hidden','Photo:held','2026-01-01'), ('n3','t','d',1,'x','x','[]','c','s1','hidden','photo:held ','2026-01-01'), ('n4','t','d',1,'x','x','[]','c','s1','hidden','licence:held','2026-01-01')"
+ ],
+ "asked": [
+  "s0",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s9",
+  "nobody",
+  ""
+ ],
+ "desk": [
+  {
+   "env": {},
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s0"
+   ],
+   "once": 1,
+   "kept": true
+  },
+  {
+   "env": {
+    "VISA_SHOP_OWNER_EMAIL": " A@x.example , ,b@x.example"
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s0",
+    "s1",
+    "s3"
+   ],
+   "once": 1,
+   "kept": true
+  },
+  {
+   "env": {
+    "TRIP_DESK_OWNER_EMAIL": "a@x.example"
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s0",
+    "s1"
+   ],
+   "once": 1,
+   "kept": true
+  },
+  {
+   "env": {
+    "HIDDEN_DESK_OWNER_EMAILS": "h@x.example"
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s0",
+    "s4"
+   ],
+   "once": 1,
+   "kept": true
+  },
+  {
+   "env": {
+    "HIDDEN_DESK_OWNER_EMAILS": ""
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s0"
+   ],
+   "once": 1,
+   "kept": true
+  },
+  {
+   "env": {
+    "VISA_SHOP_OWNER_EMAIL": "",
+    "TRIP_DESK_OWNER_EMAIL": ""
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s0"
+   ],
+   "once": 1,
+   "kept": true
+  },
+  {
+   "env": {
+    "HIDDEN_DESK_OWNER_EMAILS": "h@x.example,H@X.example",
+    "VISA_SHOP_OWNER_EMAIL": "a@x.example",
+    "TRIP_DESK_OWNER_EMAIL": "b@x.example,a@x.example"
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s1",
+    "s3",
+    "s4"
+   ],
+   "once": 1,
+   "kept": false
+  },
+  {
+   "env": {
+    "VISA_SHOP_OWNER_EMAIL": " , ",
+    "TRIP_DESK_OWNER_EMAIL": ","
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    false,
+    false
+   ],
+   "failedQueries": 0,
+   "yes": [],
+   "once": 0,
+   "kept": false
+  },
+  {
+   "env": {
+    "VISA_SHOP_OWNER_EMAIL": ",",
+    "TRIP_DESK_OWNER_EMAIL": ",",
+    "HIDDEN_DESK_OWNER_EMAILS": "h@x.example"
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [
+    "s4"
+   ],
+   "once": 1,
+   "kept": false
+  },
+  {
+   "env": {
+    "VISA_SHOP_OWNER_EMAIL": "none@x.example",
+    "TRIP_DESK_OWNER_EMAIL": "none@x.example"
+   },
+   "nothing": [
+    false,
+    0
+   ],
+   "failed": [
+    "error",
+    "error"
+   ],
+   "failedQueries": 0,
+   "yes": [],
+   "once": 1,
+   "kept": false
+  }
+ ],
+ "held": [
+  {
+   "ids": [],
+   "held": [],
+   "queries": 0
+  },
+  {
+   "ids": [
+    "h1"
+   ],
+   "held": [
+    "h1"
+   ],
+   "queries": 1
+  },
+  {
+   "ids": [
+    "n1"
+   ],
+   "held": [],
+   "queries": 1
+  },
+  {
+   "ids": [
+    "h1",
+    "h2",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "nobody"
+   ],
+   "held": [
+    "h1",
+    "h2"
+   ],
+   "queries": 1
+  },
+  {
+   "ids": [
+    "h1",
+    "h1",
+    ""
+   ],
+   "held": [
+    "h1"
+   ],
+   "queries": 1
+  },
+  {
+   "ids": [
+    "h1' OR '1'='1"
+   ],
+   "held": [],
+   "queries": 1
+  }
+ ],
+ "queue": [
+  {
+   "what": "add",
+   "ids": [],
+   "queries": 0,
+   "left": []
+  },
+  {
+   "what": "add",
+   "ids": [
+    "b",
+    "a"
+   ],
+   "queries": 1,
+   "left": [
+    [
+     "listing-photo:pending:a",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:b",
+     1,
+     43200
+    ]
+   ]
+  },
+  {
+   "what": "add",
+   "ids": [
+    "a",
+    "a",
+    "é 😀",
+    ""
+   ],
+   "queries": 1,
+   "left": [
+    [
+     "listing-photo:pending:",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:a",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:b",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:é 😀",
+     1,
+     43200
+    ]
+   ]
+  },
+  {
+   "what": "done",
+   "ids": [
+    "b"
+   ],
+   "queries": 1,
+   "left": [
+    [
+     "listing-photo:pending:",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:a",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:é 😀",
+     1,
+     43200
+    ]
+   ]
+  },
+  {
+   "what": "done",
+   "ids": [
+    "nobody"
+   ],
+   "queries": 1,
+   "left": [
+    [
+     "listing-photo:pending:",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:a",
+     1,
+     43200
+    ],
+    [
+     "listing-photo:pending:é 😀",
+     1,
+     43200
+    ]
+   ]
+  }
+ ],
+ "down": {
+  "errors": [
+   "listing-photo.enqueue",
+   "listing-photo.done"
+  ],
+  "left": [
+   [
+    "listing-photo:pending:",
+    1,
+    43200
+   ],
+   [
+    "listing-photo:pending:a",
+    1,
+    43200
+   ],
+   [
+    "listing-photo:pending:é 😀",
+    1,
+    43200
+   ]
+  ]
+ },
+ "soon": [
+  {
+   "live": "1",
+   "ids": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "rules": true,
+   "passed": [
+    "> p1 sweep",
+    "> p2 sweep",
+    "> p3 sweep",
+    "> p4 sweep",
+    "< p1",
+    "< p2",
+    "< p3",
+    "< p4",
+    "> p5 sweep",
+    "> p6 sweep",
+    "< p5",
+    "< p6"
+   ],
+   "queued": [
+    "listing-photo:pending:p1",
+    "listing-photo:pending:p2",
+    "listing-photo:pending:p3",
+    "listing-photo:pending:p4",
+    "listing-photo:pending:p5",
+    "listing-photo:pending:p6"
+   ]
+  },
+  {
+   "live": "true",
+   "ids": [
+    "p1"
+   ],
+   "rules": false,
+   "passed": [],
+   "queued": []
+  },
+  {
+   "live": "",
+   "ids": [
+    "p1"
+   ],
+   "rules": false,
+   "passed": [],
+   "queued": []
+  },
+  {
+   "live": " 1",
+   "ids": [
+    "p1"
+   ],
+   "rules": false,
+   "passed": [],
+   "queued": []
+  },
+  {
+   "live": "1",
+   "ids": [],
+   "rules": true,
+   "passed": [],
+   "queued": []
+  }
+ ]
+}

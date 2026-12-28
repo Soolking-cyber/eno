@@ -1,0 +1,398 @@
+{"f":"body","a":["identity_unverified",null,false],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_unverified\",\"accountState\":null,\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. It takes about two minutes — your CCCD if you are a Vietnamese citizen, or your passport if you are a foreign resident.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Việc này mất khoảng hai phút — dùng thẻ CCCD nếu bạn là công dân Việt Nam, hoặc hộ chiếu nếu bạn là người nước ngoài cư trú tại Việt Nam.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"body","a":["identity_unverified","verified",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_unverified\",\"accountState\":\"VERIFIED_SELLER\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. It takes about two minutes — your CCCD if you are a Vietnamese citizen, or your passport if you are a foreign resident.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Việc này mất khoảng hai phút — dùng thẻ CCCD nếu bạn là công dân Việt Nam, hoặc hộ chiếu nếu bạn là người nước ngoài cư trú tại Việt Nam.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":true}"}
+{"f":"body","a":["identity_pending",null,false],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_pending\",\"accountState\":null,\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your documents are being reviewed by a person on our team, usually within a working day. We will let you know the result in your dashboard and by email.\",\"vi\":\"Hồ sơ của bạn đang được nhân viên của chúng tôi xem xét, thường trong một ngày làm việc. Chúng tôi sẽ thông báo kết quả trong bảng điều khiển và qua email.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"body","a":["identity_pending","verified",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_pending\",\"accountState\":\"VERIFIED_SELLER\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your documents are being reviewed by a person on our team, usually within a working day. We will let you know the result in your dashboard and by email.\",\"vi\":\"Hồ sơ của bạn đang được nhân viên của chúng tôi xem xét, thường trong một ngày làm việc. Chúng tôi sẽ thông báo kết quả trong bảng điều khiển và qua email.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":true}"}
+{"f":"body","a":["identity_expired",null,false],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_expired\",\"accountState\":null,\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your residence document has expired. Upload the renewed one to keep publishing — your account, listings and trust score are unaffected.\",\"vi\":\"Giấy tờ cư trú của bạn đã hết hạn. Vui lòng tải lên giấy tờ đã gia hạn để tiếp tục đăng tin — tài khoản, tin đăng và điểm tin cậy của bạn không bị ảnh hưởng.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"body","a":["identity_expired","verified",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_expired\",\"accountState\":\"VERIFIED_SELLER\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your residence document has expired. Upload the renewed one to keep publishing — your account, listings and trust score are unaffected.\",\"vi\":\"Giấy tờ cư trú của bạn đã hết hạn. Vui lòng tải lên giấy tờ đã gia hạn để tiếp tục đăng tin — tài khoản, tin đăng và điểm tin cậy của bạn không bị ảnh hưởng.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":true}"}
+{"f":"body","a":["identity_suspended",null,false],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_suspended\",\"accountState\":null,\"actionable\":false,\"verifyUrl\":null,\"message\":{\"en\":\"Publishing is suspended on this account. Our team has emailed you the details and how to respond.\",\"vi\":\"Tài khoản này đang bị tạm ngừng quyền đăng tin. Đội ngũ của chúng tôi đã gửi email cho bạn kèm chi tiết và cách phản hồi.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"body","a":["identity_suspended","verified",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_suspended\",\"accountState\":\"VERIFIED_SELLER\",\"actionable\":false,\"verifyUrl\":null,\"message\":{\"en\":\"Publishing is suspended on this account. Our team has emailed you the details and how to respond.\",\"vi\":\"Tài khoản này đang bị tạm ngừng quyền đăng tin. Đội ngũ của chúng tôi đã gửi email cho bạn kèm chi tiết và cách phản hồi.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":true}"}
+{"f":"body","a":["identity_sign_in_required",null,false],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_sign_in_required\",\"accountState\":null,\"actionable\":true,\"verifyUrl\":\"/signin?next=/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. Sign in or create an account, then verify — it takes about two minutes.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Hãy đăng nhập hoặc tạo tài khoản, sau đó xác minh — mất khoảng hai phút.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"body","a":["identity_sign_in_required","verified",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"identity_sign_in_required\",\"accountState\":\"VERIFIED_SELLER\",\"actionable\":true,\"verifyUrl\":\"/signin?next=/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. Sign in or create an account, then verify — it takes about two minutes.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Hãy đăng nhập hoặc tạo tài khoản, sau đó xác minh — mất khoảng hai phút.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":true}"}
+{"f":"body","a":["account_restricted","expired",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"account_restricted\",\"accountState\":\"VERIFICATION_EXPIRED\",\"actionable\":false,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"body","a":["photos_min","revoked",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"photos_min\",\"accountState\":\"ACCOUNT_SUSPENDED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"body","a":["contact_in_text","revoked",false],"out":"{\"error\":\"publish_blocked\",\"code\":\"contact_in_text\",\"accountState\":\"ACCOUNT_SUSPENDED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":false}"}
+{"f":"body","a":["duplicate_listing","verified",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"duplicate_listing\",\"accountState\":\"VERIFIED_SELLER\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"body","a":["category_not_postable","expired",false],"out":"{\"error\":\"publish_blocked\",\"code\":\"category_not_postable\",\"accountState\":\"VERIFICATION_EXPIRED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":false}"}
+{"f":"body","a":["provider_licence_invalid","pending",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"provider_licence_invalid\",\"accountState\":\"VERIFICATION_SUBMITTED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"body","a":["job_discrimination","revoked",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"job_discrimination\",\"accountState\":\"ACCOUNT_SUSPENDED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"body","a":["job_candidate_fee","verified",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"job_candidate_fee\",\"accountState\":\"VERIFIED_SELLER\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"body","a":["photo_not_allowed","pending",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"photo_not_allowed\",\"accountState\":\"VERIFICATION_SUBMITTED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"body","a":["not_a_listing","expired",false],"out":"{\"error\":\"publish_blocked\",\"code\":\"not_a_listing\",\"accountState\":\"VERIFICATION_EXPIRED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":false}"}
+{"f":"body","a":["price_placeholder","revoked",false],"out":"{\"error\":\"publish_blocked\",\"code\":\"price_placeholder\",\"accountState\":\"ACCOUNT_SUSPENDED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":false}"}
+{"f":"body","a":["home_rental_category","expired",false],"out":"{\"error\":\"publish_blocked\",\"code\":\"home_rental_category\",\"accountState\":\"VERIFICATION_EXPIRED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":false}"}
+{"f":"body","a":["apply_by_required","revoked",true],"out":"{\"error\":\"publish_blocked\",\"code\":\"apply_by_required\",\"accountState\":\"ACCOUNT_SUSPENDED\",\"actionable\":true,\"verifyUrl\":null,\"message\":{\"en\":\"This listing cannot be published yet.\",\"vi\":\"Tin đăng này chưa thể được đăng.\"},\"draftPreserved\":true}"}
+{"f":"json","a":"identity_unverified","out":"{\"error\":\"identity_unverified\",\"code\":\"identity_unverified\",\"accountState\":\"PENDING_VERIFICATION\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. It takes about two minutes — your CCCD if you are a Vietnamese citizen, or your passport if you are a foreign resident.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Việc này mất khoảng hai phút — dùng thẻ CCCD nếu bạn là công dân Việt Nam, hoặc hộ chiếu nếu bạn là người nước ngoài cư trú tại Việt Nam.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"v1","a":"identity_unverified","out":"{\"error\":{\"code\":\"identity_unverified\",\"message\":\"Vietnamese law requires sellers to verify their identity before publishing. It takes about two minutes — your CCCD if you are a Vietnamese citizen, or your passport if you are a foreign resident.\"},\"code\":\"identity_unverified\",\"accountState\":\"PENDING_VERIFICATION\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. It takes about two minutes — your CCCD if you are a Vietnamese citizen, or your passport if you are a foreign resident.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Việc này mất khoảng hai phút — dùng thẻ CCCD nếu bạn là công dân Việt Nam, hoặc hộ chiếu nếu bạn là người nước ngoài cư trú tại Việt Nam.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"json","a":"identity_pending","out":"{\"error\":\"identity_pending\",\"code\":\"identity_pending\",\"accountState\":\"VERIFICATION_SUBMITTED\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your documents are being reviewed by a person on our team, usually within a working day. We will let you know the result in your dashboard and by email.\",\"vi\":\"Hồ sơ của bạn đang được nhân viên của chúng tôi xem xét, thường trong một ngày làm việc. Chúng tôi sẽ thông báo kết quả trong bảng điều khiển và qua email.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"v1","a":"identity_pending","out":"{\"error\":{\"code\":\"identity_pending\",\"message\":\"Your documents are being reviewed by a person on our team, usually within a working day. We will let you know the result in your dashboard and by email.\"},\"code\":\"identity_pending\",\"accountState\":\"VERIFICATION_SUBMITTED\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your documents are being reviewed by a person on our team, usually within a working day. We will let you know the result in your dashboard and by email.\",\"vi\":\"Hồ sơ của bạn đang được nhân viên của chúng tôi xem xét, thường trong một ngày làm việc. Chúng tôi sẽ thông báo kết quả trong bảng điều khiển và qua email.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"json","a":"identity_expired","out":"{\"error\":\"identity_expired\",\"code\":\"identity_expired\",\"accountState\":\"VERIFICATION_EXPIRED\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your residence document has expired. Upload the renewed one to keep publishing — your account, listings and trust score are unaffected.\",\"vi\":\"Giấy tờ cư trú của bạn đã hết hạn. Vui lòng tải lên giấy tờ đã gia hạn để tiếp tục đăng tin — tài khoản, tin đăng và điểm tin cậy của bạn không bị ảnh hưởng.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"v1","a":"identity_expired","out":"{\"error\":{\"code\":\"identity_expired\",\"message\":\"Your residence document has expired. Upload the renewed one to keep publishing — your account, listings and trust score are unaffected.\"},\"code\":\"identity_expired\",\"accountState\":\"VERIFICATION_EXPIRED\",\"actionable\":true,\"verifyUrl\":\"/dashboard/account/verify\",\"message\":{\"en\":\"Your residence document has expired. Upload the renewed one to keep publishing — your account, listings and trust score are unaffected.\",\"vi\":\"Giấy tờ cư trú của bạn đã hết hạn. Vui lòng tải lên giấy tờ đã gia hạn để tiếp tục đăng tin — tài khoản, tin đăng và điểm tin cậy của bạn không bị ảnh hưởng.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"json","a":"identity_suspended","out":"{\"error\":\"identity_suspended\",\"code\":\"identity_suspended\",\"accountState\":\"ACCOUNT_SUSPENDED\",\"actionable\":false,\"verifyUrl\":null,\"message\":{\"en\":\"Publishing is suspended on this account. Our team has emailed you the details and how to respond.\",\"vi\":\"Tài khoản này đang bị tạm ngừng quyền đăng tin. Đội ngũ của chúng tôi đã gửi email cho bạn kèm chi tiết và cách phản hồi.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"v1","a":"identity_suspended","out":"{\"error\":{\"code\":\"identity_suspended\",\"message\":\"Publishing is suspended on this account. Our team has emailed you the details and how to respond.\"},\"code\":\"identity_suspended\",\"accountState\":\"ACCOUNT_SUSPENDED\",\"actionable\":false,\"verifyUrl\":null,\"message\":{\"en\":\"Publishing is suspended on this account. Our team has emailed you the details and how to respond.\",\"vi\":\"Tài khoản này đang bị tạm ngừng quyền đăng tin. Đội ngũ của chúng tôi đã gửi email cho bạn kèm chi tiết và cách phản hồi.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"json","a":"identity_sign_in_required","out":"{\"error\":\"identity_sign_in_required\",\"code\":\"identity_sign_in_required\",\"accountState\":null,\"actionable\":true,\"verifyUrl\":\"/signin?next=/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. Sign in or create an account, then verify — it takes about two minutes.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Hãy đăng nhập hoặc tạo tài khoản, sau đó xác minh — mất khoảng hai phút.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"v1","a":"identity_sign_in_required","out":"{\"error\":{\"code\":\"identity_sign_in_required\",\"message\":\"Vietnamese law requires sellers to verify their identity before publishing. Sign in or create an account, then verify — it takes about two minutes.\"},\"code\":\"identity_sign_in_required\",\"accountState\":null,\"actionable\":true,\"verifyUrl\":\"/signin?next=/dashboard/account/verify\",\"message\":{\"en\":\"Vietnamese law requires sellers to verify their identity before publishing. Sign in or create an account, then verify — it takes about two minutes.\",\"vi\":\"Theo quy định của pháp luật Việt Nam, người bán phải xác minh danh tính trước khi đăng tin. Hãy đăng nhập hoặc tạo tài khoản, sau đó xác minh — mất khoảng hai phút.\"},\"legalBasis\":{\"en\":\"Decree No. 248/2026/ND-CP\",\"vi\":\"Nghị định 248/2026/NĐ-CP\"},\"draftPreserved\":false}"}
+{"f":"isIdentity","a":"released_charge_listing_cap","out":false}
+{"f":"isIdentity","a":"location_required","out":false}
+{"f":"isIdentity","a":"job_candidate_fee","out":false}
+{"f":"isIdentity","a":"home_rental_category","out":false}
+{"f":"isIdentity","a":"constructor","out":false}
+{"f":"status","a":null,"out":403}
+{"f":"key","a":"ecommerceLaw","out":[true,{"vi":"Luật Thương mại điện tử số 122/2025/QH15","en":"Law on E-commerce No. 122/2025/QH15","effective":"2026-07-01"}]}
+{"f":"key","a":"identityDecree","out":[true,{"vi":"Nghị định 248/2026/NĐ-CP","en":"Decree No. 248/2026/ND-CP","effective":"2026-07-01"}]}
+{"f":"key","a":"eidDecree","out":[true,{"vi":"Nghị định 320/2026/NĐ-CP","en":"Decree No. 320/2026/ND-CP","effective":"2026-09-28"}]}
+{"f":"key","a":"currencyDecree","out":[true,{"vi":"Nghị định 340/2025/NĐ-CP","en":"Decree No. 340/2025/ND-CP","effective":"2025-01-01"}]}
+{"f":"key","a":"toString","out":[false,null]}
+{"f":"key","a":"__proto__","out":[false,null]}
+{"f":"key","a":"constructor","out":[false,null]}
+{"f":"key","a":"hasOwnProperty","out":[false,null]}
+{"f":"key","a":"","out":[false,null]}
+{"f":"key","a":"ECOMMERCELAW","out":[false,null]}
+{"f":"key","a":"ecommerceLaw ","out":[false,null]}
+{"f":"key","a":"advertisingLaw","out":[false,null]}
+{"f":"key","a":"ADVERTISING_LAW","out":[false,null]}
+{"f":"ads","a":null,"out":{"vi":"Luật Quảng cáo (được sửa đổi, bổ sung bởi Luật số 75/2025/QH15)","en":"Law on Advertising (as amended by Law No. 75/2025/QH15)","effective":"2026-01-01"}}
+{"f":"deadline","a":1790528400000,"out":1790528400000}
+{"f":"deadline","a":1798761599000,"out":1790528400000}
+{"f":"deadline","a":1766768137561,"out":1798736399000}
+{"f":"deadline","a":1749855614090,"out":1798736399000}
+{"f":"deadline","a":1805685031607,"out":1790528400000}
+{"f":"deadline","a":1813069025078,"out":1790528400000}
+{"f":"deadline","a":1768108887833,"out":1798736399000}
+{"f":"deadline","a":1792380627203,"out":1790528400000}
+{"f":"archive","a":["terms","1"],"out":["/terms/v1",{"version":"2","published":"2026-10-01","inForce":"2026-10-01"},{"publishedVi":"01/10/2026","publishedEn":"1 October 2026","inForceVi":"01/10/2026","inForceEn":"1 October 2026"}]}
+{"f":"archive","a":["regulations","1"],"out":["/regulations/v1",{"version":"2","published":"2026-10-01","inForce":"2026-10-01"},{"publishedVi":"01/10/2026","publishedEn":"1 October 2026","inForceVi":"01/10/2026","inForceEn":"1 October 2026"}]}
+{"f":"archive","a":["terms","2"],"out":["/terms/v2",{"version":"3","published":"2026-10-07","inForce":"2026-10-07"},{"publishedVi":"07/10/2026","publishedEn":"7 October 2026","inForceVi":"07/10/2026","inForceEn":"7 October 2026"}]}
+{"f":"archive","a":["regulations","2"],"out":["/regulations/v2",{"version":"3","published":"2026-10-05","inForce":"2026-10-05"},{"publishedVi":"05/10/2026","publishedEn":"5 October 2026","inForceVi":"05/10/2026","inForceEn":"5 October 2026"}]}
+{"f":"archive","a":["terms","3"],"out":["/terms/v3",{"version":"4","published":"2026-11-25","inForce":"2026-11-25"},{"publishedVi":"25/11/2026","publishedEn":"25 November 2026","inForceVi":"25/11/2026","inForceEn":"25 November 2026"}]}
+{"f":"archive","a":["regulations","3"],"out":["/regulations/v3",{"version":"4","published":"2026-10-29","inForce":"2026-10-29"},{"publishedVi":"29/10/2026","publishedEn":"29 October 2026","inForceVi":"29/10/2026","inForceEn":"29 October 2026"}]}
+{"f":"archive","a":["terms","4"],"out":["/terms/v4",{"version":"5","published":"2026-11-29","inForce":"2026-11-29"},{"publishedVi":"29/11/2026","publishedEn":"29 November 2026","inForceVi":"29/11/2026","inForceEn":"29 November 2026"}]}
+{"f":"archive","a":["regulations","4"],"out":["/regulations/v4",{"version":"5","published":"2026-11-03","inForce":"2026-11-03"},{"publishedVi":"03/11/2026","publishedEn":"3 November 2026","inForceVi":"03/11/2026","inForceEn":"3 November 2026"}]}
+{"f":"archive","a":["terms","5"],"out":null}
+{"f":"archive","a":["regulations","5"],"out":["/regulations/v5",{"version":"6","published":"2026-11-25","inForce":"2026-11-25"},{"publishedVi":"25/11/2026","publishedEn":"25 November 2026","inForceVi":"25/11/2026","inForceEn":"25 November 2026"}]}
+{"f":"archive","a":["terms","6"],"out":null}
+{"f":"archive","a":["regulations","6"],"out":["/regulations/v6",{"version":"7","published":"2026-11-29","inForce":"2026-11-29"},{"publishedVi":"29/11/2026","publishedEn":"29 November 2026","inForceVi":"29/11/2026","inForceEn":"29 November 2026"}]}
+{"f":"archive","a":["terms","7"],"out":null}
+{"f":"archive","a":["regulations","7"],"out":["/regulations/v7",{"version":"8","published":"2026-11-30","inForce":"2026-11-30"},{"publishedVi":"30/11/2026","publishedEn":"30 November 2026","inForceVi":"30/11/2026","inForceEn":"30 November 2026"}]}
+{"f":"archive","a":["terms","8"],"out":null}
+{"f":"archive","a":["regulations","8"],"out":["/regulations/v8",{"version":"9","published":"2026-11-30","inForce":"2026-11-30"},{"publishedVi":"30/11/2026","publishedEn":"30 November 2026","inForceVi":"30/11/2026","inForceEn":"30 November 2026"}]}
+{"f":"archive","a":["terms","9"],"out":null}
+{"f":"archive","a":["regulations","9"],"out":["/regulations/v9",{"version":"10","published":"2026-11-30","inForce":"2026-11-30"},{"publishedVi":"30/11/2026","publishedEn":"30 November 2026","inForceVi":"30/11/2026","inForceEn":"30 November 2026"}]}
+{"f":"archive","a":["terms","10"],"out":null}
+{"f":"archive","a":["regulations","10"],"out":["/regulations/v10",{"version":"11","published":"2026-11-30","inForce":"2026-11-30"},{"publishedVi":"30/11/2026","publishedEn":"30 November 2026","inForceVi":"30/11/2026","inForceEn":"30 November 2026"}]}
+{"f":"archive","a":["terms","11"],"out":null}
+{"f":"archive","a":["regulations","11"],"out":["/regulations/v11",{"version":"12","published":"2026-12-02","inForce":"2026-12-02"},{"publishedVi":"02/12/2026","publishedEn":"2 December 2026","inForceVi":"02/12/2026","inForceEn":"2 December 2026"}]}
+{"f":"archive","a":["terms","12"],"out":null}
+{"f":"archive","a":["regulations","12"],"out":["/regulations/v12",{"version":"13","published":"2026-12-03","inForce":"2026-12-03"},{"publishedVi":"03/12/2026","publishedEn":"3 December 2026","inForceVi":"03/12/2026","inForceEn":"3 December 2026"}]}
+{"f":"archive","a":["terms","13"],"out":null}
+{"f":"archive","a":["regulations","13"],"out":["/regulations/v13",{"version":"14","published":"2026-12-09","inForce":"2026-12-09"},{"publishedVi":"09/12/2026","publishedEn":"9 December 2026","inForceVi":"09/12/2026","inForceEn":"9 December 2026"}]}
+{"f":"path","a":["terms",""],"out":"/terms/v"}
+{"f":"path","a":["regulations",""],"out":"/regulations/v"}
+{"f":"path","a":["terms","0"],"out":"/terms/v0"}
+{"f":"path","a":["regulations","0"],"out":"/regulations/v0"}
+{"f":"path","a":["terms","99"],"out":"/terms/v99"}
+{"f":"path","a":["regulations","99"],"out":"/regulations/v99"}
+{"f":"path","a":["terms","x/../y"],"out":"/terms/vx/../y"}
+{"f":"path","a":["regulations","x/../y"],"out":"/regulations/vx/../y"}
+{"f":"path","a":["terms","é"],"out":"/terms/vé"}
+{"f":"path","a":["regulations","é"],"out":"/regulations/vé"}
+{"f":"byStatus","a":"revoked","out":{"ok":false,"code":"identity_suspended"}}
+{"f":"byStatus","a":"__proto__","out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["unverified",null,1798736399001],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["unverified",1790528399999,1790528400000],"out":{"ok":true}}
+{"f":"owned","a":["unverified",1790528400000,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["pending",null,1790528399999],"out":{"ok":false,"code":"identity_pending"}}
+{"f":"owned","a":["pending",0,1798736398999],"out":{"ok":true}}
+{"f":"owned","a":["pending",1790528399999,1798736399001],"out":{"ok":false,"code":"identity_pending"}}
+{"f":"owned","a":["pending",1790528400001,1790528400000],"out":{"ok":false,"code":"identity_pending"}}
+{"f":"owned","a":["verified",null,1798736399000],"out":{"ok":true}}
+{"f":"owned","a":["verified",1790528399999,1790528399999],"out":{"ok":true}}
+{"f":"owned","a":["verified",1790528400000,1798736398999],"out":{"ok":true}}
+{"f":"owned","a":["verified",1790528400001,1798736399001],"out":{"ok":true}}
+{"f":"owned","a":["rejected",0,1790528400000],"out":{"ok":true}}
+{"f":"owned","a":["rejected",1790528399999,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["rejected",1790528400001,1790528399999],"out":{"ok":true}}
+{"f":"owned","a":["expired",null,1798736398999],"out":{"ok":false,"code":"identity_expired"}}
+{"f":"owned","a":["expired",0,1798736399001],"out":{"ok":false,"code":"identity_expired"}}
+{"f":"owned","a":["expired",1790528400000,1790528400000],"out":{"ok":false,"code":"identity_expired"}}
+{"f":"owned","a":["expired",1790528400001,1798736399000],"out":{"ok":false,"code":"identity_expired"}}
+{"f":"owned","a":["revoked",0,1790528399999],"out":{"ok":false,"code":"identity_suspended"}}
+{"f":"owned","a":["revoked",1790528399999,1798736398999],"out":{"ok":false,"code":"identity_suspended"}}
+{"f":"owned","a":["revoked",1790528400000,1798736399001],"out":{"ok":false,"code":"identity_suspended"}}
+{"f":"owned","a":["",null,1790528400000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["",0,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["",1790528400000,1790528399999],"out":{"ok":true}}
+{"f":"owned","a":["",1790528400001,1798736398999],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["something-new",null,1798736399001],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["something-new",1790528399999,1790528400000],"out":{"ok":true}}
+{"f":"owned","a":["something-new",1790528400000,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["Verified",null,1790528399999],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["Verified",0,1798736398999],"out":{"ok":true}}
+{"f":"owned","a":["Verified",1790528399999,1798736399001],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["Verified",1790528400001,1790528400000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["verified ",null,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["verified ",1790528399999,1790528399999],"out":{"ok":true}}
+{"f":"owned","a":["verified ",1790528400000,1798736398999],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["verified ",1790528400001,1798736399001],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["constructor",0,1790528400000],"out":{"ok":true}}
+{"f":"owned","a":["constructor",1790528399999,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["constructor",1790528400001,1790528399999],"out":{"ok":true}}
+{"f":"owned","a":["toString",null,1798736398999],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["toString",0,1798736399001],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["toString",1790528400000,1790528400000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["toString",1790528400001,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["__proto__",0,1790528399999],"out":{"ok":true}}
+{"f":"owned","a":["__proto__",1790528399999,1798736398999],"out":{"ok":true}}
+{"f":"owned","a":["__proto__",1790528400000,1798736399001],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["đã",null,1790528400000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["đã",0,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["đã",1790528400000,1790528399999],"out":{"ok":true}}
+{"f":"owned","a":["đã",1790528400001,1798736398999],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["null",null,1798736399001],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["null",1790528399999,1790528400000],"out":{"ok":true}}
+{"f":"owned","a":["null",1790528400000,1798736399000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["",1821201216393,1768108887833],"out":{"ok":true}}
+{"f":"owned","a":["verified",1790036212914,1798736398999],"out":{"ok":true}}
+{"f":"owned","a":["something-new",1752895443126,1793154019415],"out":{"ok":true}}
+{"f":"owned","a":["verified ",1749855614090,1741945221634],"out":{"ok":true}}
+{"f":"owned","a":["pending",1790503200000,1739184586115],"out":{"ok":true}}
+{"f":"owned","a":["pending",1784018537363,1798761599000],"out":{"ok":false,"code":"identity_pending"}}
+{"f":"owned","a":["null",1757640418798,1775862264345],"out":{"ok":true}}
+{"f":"owned","a":["pending",1798675200000,1798761599000],"out":{"ok":false,"code":"identity_pending"}}
+{"f":"owned","a":["something-new",1820947009238,1783933774368],"out":{"ok":true}}
+{"f":"owned","a":["verified ",1790553600000,1813069025078],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["đã",1803475511151,1809273675735],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["expired",1798736399000,1749855614090],"out":{"ok":false,"code":"identity_expired"}}
+{"f":"owned","a":["đã",1798736399000,1792380627203],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["expired",1813605681219,1790528400000],"out":{"ok":false,"code":"identity_expired"}}
+{"f":"owned","a":["",1756228102497,0],"out":{"ok":true}}
+{"f":"owned","a":["",1790528399999,1750407353608],"out":{"ok":true}}
+{"f":"owned","a":["revoked",1764648728359,1749855614090],"out":{"ok":false,"code":"identity_suspended"}}
+{"f":"owned","a":["constructor",null,1809273675735],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["rejected",1740537496668,1798761599000],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["__proto__",1775862264345,0],"out":{"ok":true}}
+{"f":"owned","a":["toString",1791563174752,1791563174752],"out":{"ok":false,"code":"identity_unverified"}}
+{"f":"owned","a":["đã",1760409263494,1775862264345],"out":{"ok":true}}
+{"f":"before","a":[true,"x",true],"out":null}
+{"f":"before","a":[false,"x",false],"out":{"ok":true}}
+{"f":"hmac","a":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","X1234567","vnm"],"out":[false,{"error":"IDENTITY_HASH_PEPPER is not set — refusing to hash an identity without a key"}]}
+{"f":"hmac","a":["                                ","","vnm"],"out":[true,{"error":"hmacSubject: empty identifier after normalisation"}]}
+{"f":"hmac","a":["😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"," <- ","vnm"],"out":[true,{"error":"hmacSubject: empty identifier after normalisation"}]}
+{"f":"hmac","a":["kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","X1234567","vnm"],"out":[true,"efc67ee33678d4b2aba0f1a8b892a8f2eb18fa840fdaa6bcf1b14708f9509637"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","0",null],"out":[true,"72b7f30cd61a3d43faa4df1d4009d4b6c59b0d79e377de391e9f5629a7d4addb"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","A<<<9","swe"],"out":[true,"363556a9795ae3203bce5448e4e44ff3e0edc9945ab4edee473f1b23d19f60e8"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","‐",null],"out":[true,"4cdc8b40f20c7b05527a35ebfd00d824a03ba15256b11fe1e3e875a3f184e2b7"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","A\t9","swe"],"out":[true,"363556a9795ae3203bce5448e4e44ff3e0edc9945ab4edee473f1b23d19f60e8"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," ",null],"out":[true,{"error":"hmacSubject: empty identifier after normalisation"}]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","A​9","swe"],"out":[true,"c352f9aa40d03eb452d208c1b92499812fdcda8c8465aa8e3404e6fb1ce0e0fb"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","\u001f",null],"out":[true,"b6a2a9dd83c92ab20fb2a0f1aa369957ead0bd83fe15499de0f6ce5d300aa09b"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","Aı9","swe"],"out":[true,"29bf4b36a767191b4a96bc80f4ba840edfeb5a91575931d5162da03891d40324"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ΐ",null],"out":[true,"fbf7f662e06499a5f0657b76a437ca707a9cb487d14ac825f9db38c4ce4c047e"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","AĐ9","swe"],"out":[true,"a132b8d1e8c91b223707a3a67e35c482f6b4826a9a91d8f4174ba143be57d799"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ǆ",null],"out":[true,"4916e27b0c74d7150ca0c0431c19ea23f46c261f3b7a367dbc384be2e9a85ffe"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","A９9","swe"],"out":[true,"8bb61336b6d6d2d10f478a484188e22e166821626ac4171c324490b396158145"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","_",null],"out":[true,"c7009b1d5b76e772c6be826c69153115088a6036dc51f528ad91b1cd042c7560"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","😀éĐ𐐨−","a:b"],"out":[true,"a3ce28e5786db824cb45c1bd8d5d18e8ea9919d85fdc51ecb1b742670ceb5919"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh",":é\u001f> ","D<<"],"out":[true,"f4a708726727226a891741f8f1f943de21898a80bbdd8ed8030333a7a5a467a3"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","\u001f><\tა\u0000","đ"],"out":[true,"c8b5d390dce249c91d85b0bcfe57a57f40ae195c7791d91c0ac3980e4031d408"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," xĐ𐐨0","a:b"],"out":[true,"739a29a602bcd94be1b6da32476a139b77df35043b2adea6ac4473404b50f404"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," <<<ıéx","vnm"],"out":[true,"53864578d9ba176fa8c13a1a4b5a202bb5bb301c4715648bdb04cfad7f5060eb"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","σςǆɤ\u0000","VNM"],"out":[true,"b35ef92998a1ae636b40a272e15de9c116a8ed68cfa814b390a559486036606d"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<X12\t _ɤ","a:b"],"out":[true,"c24919bfdaa34d41a0217a5d9470779bba7b39daff48ab4b5b7c59702cad1dbd"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<<<😀X12éΐ",null],"out":[true,"62d0a768ab62e6ac5ffc013c4685ab682298a41f6c5a263507160fdb1bb05766"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","😀\u0000_﻿᠎","D<<"],"out":[true,"a62242f755067260e4aded3773a2bff5a32ab3709b769e6d5f826d1a86a84616"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","–:σς079😀　","a:b"],"out":[true,"67c4c720a9067c966470d0ca8f7217ef3e392619bf6d599e023792e19aa8019b"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","９<-079᠎","a:b"],"out":[true,"c01a73862dc84d71f3280a95720454930203d78b4f84d688a0523e2724bce550"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," ﻿",null],"out":[true,{"error":"hmacSubject: empty identifier after normalisation"}]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<９<>ა","D<<"],"out":[true,"4e0af90c114bfea9484cce2f5c1648137ea326b33067b13bd52592615507f286"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᾳ\tﬁİ",""],"out":[true,"ac62853ed4f8fbeb8ff6e72d16bc0b1cf773686e3ab7a0a635832f6a7e281c6c"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","đ","a:b"],"out":[true,"46f3a19aaeb92fc170aab3d1b2d6e26013f42628f076aa5529df6f4f0eaab8a6"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","９ ɤ>-ﬁ ","D<<"],"out":[true,"fe52dac69ba4b72bc85f4cc87bff505dd7dd4528e5cf95089fe1256236f15747"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᲊ079-ɤ0İ",null],"out":[true,"78fd17210edc5f38466e7dd0cf04677ff970b3e52bb0371e3d65fc51faf187ac"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","— 😀i",""],"out":[true,"be7a4f34d76d746c60e75893ed8c49e63dd74f9fb759fc104e356e4d026a623a"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ΐ​",""],"out":[true,"1e83793ef7ea6cd7982f5808636db80dc82c2faed639e9cee3e737fea3fb1a86"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","𐐨_","VNM"],"out":[true,"6bc31a86b39690ed9c40ab09396fb40499877b812921da368ac20ff9249f0c9b"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","−X12","VNM"],"out":[true,"061244acdab3b5e7c00a6a94feca9e9fb865d93a29ee699c78d96a6a5ba718c0"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ΐ<<<-９ İ","VNM"],"out":[true,"54a749272f580c49ca795cabe9b3d62289b5ba676af56a204c9fca8901fa679c"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ŉ　",""],"out":[true,"929ce4f080be0d8dc316ce637a97226cc3024d713b015ff2109d2955006acead"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<<<<\nß\u001fŉ","VNM"],"out":[true,"2fe70a50432a76dec15adbb035705e6b4d9593344bc15c51acb98856a1f31386"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","Đ\nı","\u0000"],"out":[true,"2a7d6cab065275e40ad2d41979ff14b5d26656a42a6262f95221c825a37690a7"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","σς","VNM"],"out":[true,"68c533435449127c4d5108482c0aa16568c289e640ade5f857cad7476dd5764e"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","–","vnm"],"out":[true,"5229be3492f64360d765bb5953723a5d2a29762f125ac6b8dc659f599d802f24"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","đ","\u0000"],"out":[true,"4e689167d2993273dd665d516d9b2e15ade3fdc90e9f41e17708912d5eedf7d6"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," ᾳé−𐐨—​","vnm"],"out":[true,"4f5c8b5118c0354e060df9ab6a51d98f2b947813e32b9d9215271ab6a8bc410f"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," _　","đ"],"out":[true,"89da1903686c1bc3d64f1e5f4bfb878d9cf32e9fc03fcde2bad499658c638c08"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","᠎ı\u0000<<<i\t ","VNM"],"out":[true,"2bc543992cb4c1bb6351de438ff0c6cfac9eb297084b6c06ca6291e8b74d65ac"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","\u001fΐ\u001f",""],"out":[true,"e5c9623ae0a98fe5ffae94c1d902acfbc4dff50a23268a74dcf7cf2c93f98396"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ıiı−﻿ "," vnm "],"out":[true,"1adb15506dde5c43c3962b11f8446ba6b4abcb4899070c6a60c70b19bdebbde8"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᾳ","vnm"],"out":[true,"66d7d7bbadb7d3b407491aa952e16a5de4f99fccc8045c04f15821dd2299cb9a"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","é",null],"out":[true,"6d4da6e7ea072a771624e29c5640dcf089c599ea14c9a0998f66c90b2df05efd"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","﻿<<<﻿ŉ𐐨ɤé",null],"out":[true,"7829e7974eae266ad5e5fd53833d4a2cffcf99bd096e036b46bec982601d83ad"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ﬁ",""],"out":[true,"5105b36ea7fb4b52a10e1f26aff49e3dfe1452077823418c18f46c9a6aa1cd26"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","–ᾳ<<<-９",null],"out":[true,"f39b14d7e09bbb28d30b6e7bc50b950fa39245f881ad80cbade880cc33e1bf40"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","079İ‐0","đ"],"out":[true,"70df6d8c1db63df52ea934195c2b030dbb8adcd75aa98f0d5bee2ee54e8618ad"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","079","ß"],"out":[true,"14c350e1a41e04f5ee1b16b7b828b186f5ff954748bca2f0ef8816909bbcd199"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","‐","đ"],"out":[true,"8fc8c204c79df48dd736c148413615c6a7fc7a00305983bb646336aedb9e8f8e"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","　ᲊi","a:b"],"out":[true,"028aa6201400e01cb2f4bb009d95dade649a7b3ea1cec66df72e1fe7a1f97702"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<<<_ﬁ<0‐:","\u0000"],"out":[true,"ae18533089076ac90d6e9c5099f4b6aec9bdf93d3aa9a68236aaab4523426d4a"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","😀　 <<<0","vnm"],"out":[true,"b942b16103d3368538b120a21bc326f1be4dcd2855dfa92d066dd4337e6c5c57"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<<<ﬁ079iiŉ​","đ"],"out":[true,"a3508dab24a9bbd11c4df2f17c968f2fb2a831372a455b6e3d5baf6f1e896b48"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","–",null],"out":[true,"134d473c83e8daa1330703692966f128be3eafe5b651346f26423e9753910b67"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","𐐨—079<","vnm"],"out":[true,"7d1cb4a35e5db623e223e102f72f85c4502837640c643f6bd5d485045ccaaa25"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","é",""],"out":[true,"6d4da6e7ea072a771624e29c5640dcf089c599ea14c9a0998f66c90b2df05efd"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","😀😀−0\t　","ß"],"out":[true,"ba3166e0e2e135b92caf320bebf83fbe1370fa879353b5d71d9b2ccde4c40ea2"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","​﻿ᾳ<<<","D<<"],"out":[true,"f89d4a4f8a4b6d19fdec9171f0cb5e37bc3ed55e2b01544cd519fba771b3b265"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","᠎079X12 İ","vnm"],"out":[true,"04c22b54ea6898847cd1a414db70258b8715cf6812d5ae640db03acb64171125"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","\u0000>",null],"out":[true,"1daf3f27af9416b71a89848f2efb18d45ee14dae24fc5f008b5a0df987bf749a"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","\nაᾳĐ９ "," vnm "],"out":[true,"b1b1db86e62bb09dc4acd1ca456dc1c92bc720614c59e9388b7019b98e36e864"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","‐","đ"],"out":[true,"8fc8c204c79df48dd736c148413615c6a7fc7a00305983bb646336aedb9e8f8e"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","X12"," vnm "],"out":[true,"be50627c97a7c18b7ab9d2de2101ddc39bb69836fa2f1030912396c52e662161"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᲊ>079",null],"out":[true,"251a049cdaedbfa4f0336f2c8841cf3fdf252f5bdf16cb755cf21268ab1b25ce"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","᠎é0ᾳ\n079","\u0000"],"out":[true,"5f6a56ae18f0e98c435fde19fa830e655a7334dd9543e1fa1d42a6e2094a4263"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","　ǆ"," vnm "],"out":[true,"43c179195de9410a876915e74f1cb903072def283a77b582c450b838d59286d7"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","é–Đé079ŉ","đ"],"out":[true,"676af0718de1a742dfef6d3845319a2feeedfac6993e943d42bfa3326886ce41"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","９９>","ß"],"out":[true,"c9325be05cb83a5ffad5efe7fd13e822a5db48c1cb8d384e23b930206c3566c0"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᲊ😀σς","đ"],"out":[true,"cb53d6a5e8245d46bdeb1e2b3226961bf89d4eb0ed3e8485fd90e5d1b4419366"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","  –","\u0000"],"out":[true,"544132c0565b8059565e39b2279a68a3296c22cf9be868e1ac62d224bace636c"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","﻿ ΐé","\u0000"],"out":[true,"996af70c6e01539c1ecc027afd2aeb3ed23be589a4c78011b783b2ce7224793d"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","᠎　ɤ_","vnm"],"out":[true,"bf3ba12b755b32b585a2cd7931a4a9d32ccefeb20e4dbb1a14781ecafcfe809e"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","𐐨<<<　᠎‐ǆ–","ß"],"out":[true,"31172c94d74fa1d672e0e93d31a2bd6794f2d7a8459d22c982ae9fbf00ec60fa"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","‐　"," vnm "],"out":[true,"48b551a8a2ac27aab9ffbab6a9e586f0720d326da33f32eb99b02d6ee2357d07"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","–ᲊŉ","a:b"],"out":[true,"7825482b015b101e9d8e8f2caa2efbd6485959d5cae60e9a583ada3390df3e8c"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","0  ​< ","VNM"],"out":[true,"2f8fee18f5aca78d4f2661aea6658704443037b080b43d3932fc1f8fb5904bc0"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<‐\u0000—σςᲊ ",""],"out":[true,"54b079c80e012e6c284e411a3af9a7f9a21e3d0b7fa8dc32c01b58658c3c1f87"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᲊ >xß"," vnm "],"out":[true,"2139b62cc50b5fb81faa05fce9f26dcda89609bcd33b4c649cfa6ff242f7a536"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","X12>","\u0000"],"out":[true,"2a0cfb08e3d72d7dcde1ea88d40966a0c15f47a1a56d973cf6be5b257a857d35"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","İ i","\u0000"],"out":[true,"b2a161f903351882501964aa8150162751f8ed120767ce2861876662ac92c8ec"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","-\t_ ​　﻿"," vnm "],"out":[true,"41fa76ee407169b46bad93d820cf2eb9e844cdc45b16c592f2d24730c5117ebf"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ǆᾳ　","vnm"],"out":[true,"37f916622ae6929872720b0403eb755a24499063c307b57cf2f6ec2bfb85a42d"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᾳé‐𐐨ﬁɤ_","a:b"],"out":[true,"d43ad2934a3d1b4d18559b8277e339e04b56b3f8d1a77212588dc9ab5c99702d"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","<<<079é","ß"],"out":[true,"541875f1c8067cea322a631d0bc0b94023d213001284de39d3e377ca2163ca0c"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","𐐨ᲊ  ","\u0000"],"out":[true,"4ca2dc21bc5f1218f94539deb06dab345d0a766a2a382015d466df33c2b7c24e"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","−_𐐨",""],"out":[true,"73cbc02e365a6354b9fa74b242255766438b5ecb446ab580abab6fbc32c91e69"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","đ\t–　","D<<"],"out":[true,"48e9cabc089b32611d4072ef0ca2a1b106baaef3443a027bc2931393307f1131"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","\u0000ΐ","VNM"],"out":[true,"d43169e09b18334e90188935df10577987e5d83bb57bd3d5b78c9fc101d54258"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," ﻿điİx","\u0000"],"out":[true,"31e5dffae3e6a8d50cd342ea92f9d9f5af2f10c91e15359759368a3e0db46cee"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","−ᾳᲊ　",""],"out":[true,"02afd4a1057a0d54cacdba9713e01420041d5a3a10af7117dc04b6a4bf015c84"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ŉ-—  ","vnm"],"out":[true,"549dca5b8cda2529ed6b77d2e0012ebac529a8ae9526962deb75b1089d7594ad"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","İ  ","a:b"],"out":[true,"2afdd8b22fb10a96f327d7d59964cb3c5981c5dd6d0cb31f216b3d5920cb7e21"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","x-\u001fx-İé","đ"],"out":[true,"b3c386e54f5d7bb8e2d5cc63012867c674b4751ce6b976632a85f2e106fc66dd"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","éა\n","ß"],"out":[true,"35f5e7c01647aeb45e45c79a1195a528a2f3d3f76967b5b61c76377706edc9ee"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ßéé﻿<—","vnm"],"out":[true,"eebe42eb33acbb73ce7927e38abf8ecda52e1192b133ddb0be96327abf4f4f5b"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","–","VNM"],"out":[true,"5229be3492f64360d765bb5953723a5d2a29762f125ac6b8dc659f599d802f24"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ı᠎ﬁi",""],"out":[true,"7c0ecef8e8f01ba88637a2ed916c903184d354bd9aeac07283355d98dfbd9472"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh"," ‐ﬁ ΐĐ","a:b"],"out":[true,"9fe8e16133f3f75df11b9b3cb1d27ad166e9fd209ec0fce67cae9a3a730e869e"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","​x᠎"," vnm "],"out":[true,"714bfb0138f86b08fe5b9ec5fc5ef4febd4fd3747958e89c904041968dbb7e2c"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","😀᠎ɤაß","\u0000"],"out":[true,"c29d3375bbf3eb3608c651a2768b08a9636b3fa3cdeade62263a8ab15e062b28"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᲊΐX12éΐ﻿　","a:b"],"out":[true,"b35d8f400231d6f98c47f8758c16cf3f8d8a0c2ea09e17be8d9d0c75973dbc1a"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","00ı","vnm"],"out":[true,"99b73da0b538fb2b5b58e123ca8fdf7cc55402159765359bf75b762ce25fad14"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","Đσςi<<<\u0000ı","a:b"],"out":[true,"d4fea115dffa350918002fba42b5dfbbb363f6d624350c81f44baf94338ed3d5"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","\u001f‐−ı","a:b"],"out":[true,"3f2c9cd45328a122648e0082e1690eb8479fffcc50810845dce3db7bce5df78c"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","😀i","đ"],"out":[true,"ff8b2d96d4b9aa23e0828e64c2a33dc3da685940035d49827fde95f94b9a3c14"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ᲊ\tაı X12","VNM"],"out":[true,"731e2f8f6ed836213cbbc4750ed44fa614cea6de273f68c548d7f67911f1c290"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ﬁ​-","D<<"],"out":[true,"a3361e0951d959181f7aaf0b96693cb5b22139805eb4b5d5d4a818cff85ad79b"]}
+{"f":"hmac","a":["only-for-tests-0123456789-abcdefgh","ǆX12 ","vnm"],"out":[true,"f70ca2f8628f48548814ebdccb2d7ec162803b543e5fd04a6dbe3d264e792bc3"]}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","abababababababababababababababababababababababababababababababab"],"out":true}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","z"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","abz1"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"],"out":"throws"}
+{"f":"equals","a":["ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB","ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"],"out":true}
+{"f":"equals","a":["ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB","zz"],"out":false}
+{"f":"equals","a":["ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB","ab1z"],"out":false}
+{"f":"equals","a":["ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB","abababababababababababababababababababababababababababababababaz"],"out":"throws"}
+{"f":"equals","a":["acababababababababababababababababababababababababababababababab","acababababababababababababababababababababababababababababababab"],"out":true}
+{"f":"equals","a":["acababababababababababababababababababababababababababababababab","a"],"out":false}
+{"f":"equals","a":["acababababababababababababababababababababababababababababababab","ab12"],"out":false}
+{"f":"equals","a":["acababababababababababababababababababababababababababababababab","abababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaa","abababababababababababababababababababababababababababababababaa"],"out":true}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaa","b"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaa","zz12"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaa"," b"],"out":false}
+{"f":"equals","a":["bababababababababababababababababababababababababababababababab","bababababababababababababababababababababababababababababababab"],"out":true}
+{"f":"equals","a":["bababababababababababababababababababababababababababababababab","ab"],"out":false}
+{"f":"equals","a":["bababababababababababababababababababababababababababababababab","é"],"out":false}
+{"f":"equals","a":["bababababababababababababababababababababababababababababababab","+b"],"out":false}
+{"f":"equals","a":["ababababababababababababababababababababababababababababababababa","ababababababababababababababababababababababababababababababababa"],"out":true}
+{"f":"equals","a":["ababababababababababababababababababababababababababababababababa","aB"],"out":false}
+{"f":"equals","a":["ababababababababababababababababababababababababababababababababa","éé"],"out":false}
+{"f":"equals","a":["ababababababababababababababababababababababababababababababababa","０１"],"out":false}
+{"f":"equals","a":["",""],"out":true}
+{"f":"equals","a":["","az"],"out":false}
+{"f":"equals","a":["","😀"],"out":false}
+{"f":"equals","a":["z","abababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["z","z"],"out":true}
+{"f":"equals","a":["z","abz1"],"out":false}
+{"f":"equals","a":["z","zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"],"out":false}
+{"f":"equals","a":["zz","ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"],"out":false}
+{"f":"equals","a":["zz","zz"],"out":true}
+{"f":"equals","a":["zz","ab1z"],"out":false}
+{"f":"equals","a":["zz","abababababababababababababababababababababababababababababababaz"],"out":false}
+{"f":"equals","a":["a","acababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["a","a"],"out":true}
+{"f":"equals","a":["a","ab12"],"out":false}
+{"f":"equals","a":["a","abababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["b","abababababababababababababababababababababababababababababababaa"],"out":false}
+{"f":"equals","a":["b","b"],"out":true}
+{"f":"equals","a":["b","zz12"],"out":false}
+{"f":"equals","a":["b"," b"],"out":false}
+{"f":"equals","a":["ab","bababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["ab","ab"],"out":true}
+{"f":"equals","a":["ab","é"],"out":false}
+{"f":"equals","a":["ab","+b"],"out":"throws"}
+{"f":"equals","a":["aB","ababababababababababababababababababababababababababababababababa"],"out":false}
+{"f":"equals","a":["aB","aB"],"out":true}
+{"f":"equals","a":["aB","éé"],"out":"throws"}
+{"f":"equals","a":["aB","０１"],"out":"throws"}
+{"f":"equals","a":["az",""],"out":false}
+{"f":"equals","a":["az","az"],"out":true}
+{"f":"equals","a":["az","😀"],"out":true}
+{"f":"equals","a":["abz1","abababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["abz1","z"],"out":false}
+{"f":"equals","a":["abz1","abz1"],"out":true}
+{"f":"equals","a":["abz1","zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"],"out":false}
+{"f":"equals","a":["ab1z","ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"],"out":false}
+{"f":"equals","a":["ab1z","zz"],"out":false}
+{"f":"equals","a":["ab1z","ab1z"],"out":true}
+{"f":"equals","a":["ab1z","abababababababababababababababababababababababababababababababaz"],"out":false}
+{"f":"equals","a":["ab12","acababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["ab12","a"],"out":false}
+{"f":"equals","a":["ab12","ab12"],"out":true}
+{"f":"equals","a":["ab12","abababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["zz12","abababababababababababababababababababababababababababababababaa"],"out":false}
+{"f":"equals","a":["zz12","b"],"out":false}
+{"f":"equals","a":["zz12","zz12"],"out":true}
+{"f":"equals","a":["zz12"," b"],"out":false}
+{"f":"equals","a":["é","bababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["é","ab"],"out":false}
+{"f":"equals","a":["é","é"],"out":true}
+{"f":"equals","a":["é","+b"],"out":false}
+{"f":"equals","a":["éé","ababababababababababababababababababababababababababababababababa"],"out":false}
+{"f":"equals","a":["éé","aB"],"out":"throws"}
+{"f":"equals","a":["éé","éé"],"out":true}
+{"f":"equals","a":["éé","０１"],"out":true}
+{"f":"equals","a":["😀",""],"out":false}
+{"f":"equals","a":["😀","az"],"out":true}
+{"f":"equals","a":["😀","😀"],"out":true}
+{"f":"equals","a":["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz","abababababababababababababababababababababababababababababababab"],"out":"throws"}
+{"f":"equals","a":["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz","z"],"out":false}
+{"f":"equals","a":["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz","abz1"],"out":false}
+{"f":"equals","a":["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz","zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"],"out":true}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaz","ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"],"out":"throws"}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaz","zz"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaz","ab1z"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababaz","abababababababababababababababababababababababababababababababaz"],"out":true}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","acababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","a"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","ab12"],"out":false}
+{"f":"equals","a":["abababababababababababababababababababababababababababababababab","abababababababababababababababababababababababababababababababab"],"out":true}
+{"f":"equals","a":[" b","abababababababababababababababababababababababababababababababaa"],"out":false}
+{"f":"equals","a":[" b","b"],"out":false}
+{"f":"equals","a":[" b","zz12"],"out":false}
+{"f":"equals","a":[" b"," b"],"out":true}
+{"f":"equals","a":["+b","bababababababababababababababababababababababababababababababab"],"out":false}
+{"f":"equals","a":["+b","ab"],"out":"throws"}
+{"f":"equals","a":["+b","é"],"out":false}
+{"f":"equals","a":["+b","+b"],"out":true}
+{"f":"equals","a":["０１","ababababababababababababababababababababababababababababababababa"],"out":false}
+{"f":"equals","a":["０１","aB"],"out":"throws"}
+{"f":"equals","a":["０１","éé"],"out":true}
+{"f":"equals","a":["０１","０１"],"out":true}
