@@ -21,8 +21,6 @@ use crate::site_stats_shared::{SiteStats, coarse_user_agent};
 
 /// How recently someone must have been seen to count as here now.
 const PRESENCE_WINDOW: &str = "5 minutes";
-/// eno's own identities, left out of the public member count.
-const ENO_STAFF_EMAILS: [&str; 2] = ["support@eno.vn", "support@eno.forum"];
 /// Marketplace only: `services` is the other edition's key.
 const SITE_KEY: &str = "marketplace";
 const COMMUNITY_KEY: &str = "site-stats:community:marketplace";
@@ -216,14 +214,11 @@ async fn community_counts(
 }
 
 async fn member_count(db: &Db) -> Result<i64, ReadFailed> {
-    // A NULL address is a member: `NOT IN` alone would drop it.
-    sqlx::query_scalar::<_, i64>(
-        r#"SELECT count(*) FROM "Profile" WHERE email IS NULL OR email <> ALL($1)"#,
-    )
-    .bind(&ENO_STAFF_EMAILS[..])
-    .fetch_one(db)
-    .await
-    .map_err(|_| ReadFailed)
+    // Through a function, because the service's login may not read an address (scripts/site-member-count.sql).
+    sqlx::query_scalar::<_, i64>("SELECT public.site_member_count()")
+        .fetch_one(db)
+        .await
+        .map_err(|_| ReadFailed)
 }
 
 /// `seller.count` where some listing passes `scopedListingWhere({ verified: true, status: 'active' })`.

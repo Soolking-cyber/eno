@@ -1,5 +1,6 @@
 //! The eno.vn axum service. Routes are added one group at a time; nginx decides which paths reach this process.
 
+mod counters;
 mod documents;
 mod health;
 mod public_reads;
@@ -21,6 +22,7 @@ use eno_guard::{Guard, Secret, Settings, as_next_sends, guard, not_here};
 use tower::Layer;
 use tower_http::catch_panic::CatchPanicLayer;
 
+pub use counters::{Counters, counters};
 pub use health::probe;
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
 
@@ -103,6 +105,7 @@ pub struct Pilot {
     google: Option<GoogleKey>,
     config: Arc<Config>,
     reads: public_reads::Settings,
+    counters: Option<Counters>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -121,6 +124,7 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         google: var("GOOGLE_MAPS_API_KEY").and_then(GoogleKey::new),
         config: Arc::new(config(&var)),
         reads: public_reads::Settings::new(&var),
+        counters: counters::or_none(&var),
     })
 }
 
@@ -157,6 +161,11 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
             .merge(eno_ai::routes::translate::routes(db.clone(), pilot.config));
         if let Some(reads) = pilot.reads.routes(db)? {
             ported = ported.merge(reads);
+        }
+        match pilot.counters.map(|counters| counters.routes(db)) {
+            Some(Ok(counters)) => ported = ported.merge(counters),
+            Some(Err(error)) => tracing::error!(%error, "the counters are not mounted"),
+            None => {}
         }
     }
     let routes = guarded(

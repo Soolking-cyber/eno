@@ -12,7 +12,9 @@ use std::fmt;
 use eno_base::district_canonical;
 use eno_base::edition::Edition;
 use eno_base::expat_guides::{expat_guide_path, marketplace_guides};
-use eno_base::guides_registry::{Lang, guide_base, guide_dates, guide_path, live_guides};
+use eno_base::guides_registry::{
+    GuideEntry, Lang, guide_base, guide_dates, guide_path, live_guides,
+};
 use eno_base::help_center::help_topic_slugs;
 use eno_base::index_floor::MIN_INDEXABLE_LISTINGS;
 use eno_base::lang_pinned::{VI_PILOT, folder_of, folder_path, indexed_folder_twins, live_folders};
@@ -167,6 +169,8 @@ pub(crate) trait Others {
     fn hub_kind(&self, slug: &str) -> Option<VehicleHubKind>;
     /// `PHONE_GUIDE_PATHS` in its order, each with `updated ?? published`.
     fn phone_guides(&self) -> Vec<(String, String)>;
+    /// `liveGuides(now)`: each guide's language, path and `updated ?? published`.
+    fn library(&self, now_ms: i64) -> Vec<(Lang, String, String)>;
     fn urlset(&self, entries: &[String]) -> String;
 }
 
@@ -196,6 +200,19 @@ impl Others for Site<'_> {
             &phone_guides_in(Lang::En, None),
             &phone_guides_in(Lang::Vi, None),
         )
+    }
+
+    fn library(&self, now_ms: i64) -> Vec<(Lang, String, String)> {
+        let row = |guide: &GuideEntry| {
+            let dates = guide_dates(guide);
+            let day = dates.updated.unwrap_or(dates.published);
+            (
+                guide.lang,
+                guide_path(guide.slug, guide.lang),
+                day.to_owned(),
+            )
+        };
+        live_guides(now_ms).into_iter().map(row).collect()
     }
 
     fn urlset(&self, entries: &[String]) -> String {
@@ -586,21 +603,19 @@ pub(crate) fn assemble(
             urls.extend(others.folders(&path, &day));
         }
     }
-    let library = live_guides(data.now_ms);
+    let library = others.library(data.now_ms);
     for lang in [Lang::En, Lang::Vi] {
-        if library.iter().any(|g| g.lang == lang) {
+        if library.iter().any(|g| g.0 == lang) {
             urls.push(entry(&format!("{origin}{}", guide_base(lang)), ""));
             if lang == Lang::En {
                 urls.extend(others.folders(guide_base(Lang::En), ""));
             }
         }
     }
-    for guide in library {
-        let dates = guide_dates(guide);
-        let day = lm(dates.updated.unwrap_or(dates.published));
-        let path = guide_path(guide.slug, guide.lang);
+    for (lang, path, day) in library {
+        let day = lm(&day);
         urls.push(entry(&format!("{origin}{path}"), &day));
-        if guide.lang == Lang::En {
+        if lang == Lang::En {
             urls.extend(others.folders(&path, &day));
         }
     }

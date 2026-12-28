@@ -4,7 +4,7 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, Pilot, app, database, pilot, settings};
+use eno_server::{BUILD_SHA, Pilot, app, counters, database, pilot, settings};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -91,13 +91,29 @@ fn the_server_does_not_start_without_the_edge_secret_or_the_list_of_gates() {
     }
 }
 
+/// What the counters need, with nobody there.
+fn counters_env(name: &str) -> Option<String> {
+    let value = match name {
+        "ENO_RS_COUNT_BEACONS" => "true",
+        "ENO_NEXT_URL" => "http://127.0.0.1:1",
+        "ENO_INTERNAL_SECRET" => "0123456789012345678901234567890123456789",
+        "ADMIN_EMAILS" => "staff@example.com",
+        "NEXT_PUBLIC_APP_URL" => "https://eno.vn",
+        "NEXT_PUBLIC_ENO_EDITION" => "marketplace",
+        "NEXT_PUBLIC_SUPABASE_URL" => "http://127.0.0.1:1",
+        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" => "public",
+        _ => return None,
+    };
+    Some(value.to_owned())
+}
+
 /// Everything set, and nobody there: port 1 answers neither for the database nor for an outside service.
 fn everything() -> axum::Router {
     let env = |name: &str| match name {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
-        _ => None,
+        _ => counters_env(name),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
 }
@@ -152,7 +168,7 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
     }
 }
 
-/// The first write: `OPTIONS` as Next answers it, no GET, and a write of another website refused before the route runs.
+/// The writes: `OPTIONS` as Next answers it, no GET, and a write of another website refused before the route runs.
 #[tokio::test]
 async fn a_ported_write_is_guarded_and_answers_methods_as_next_does() {
     let app = everything();
@@ -171,6 +187,47 @@ async fn a_ported_write_is_guarded_and_answers_methods_as_next_does() {
             .body(Body::empty());
         let answer = app.clone().oneshot(request.unwrap()).await.unwrap();
         assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{path}");
+    }
+}
+
+/// A counter without its settings would answer 204 and count nothing, so with half of them none is here, and the rest of the server is.
+#[tokio::test]
+async fn the_counters_are_here_with_all_their_settings_or_not_at_all() {
+    let with = |missing: &'static str| {
+        move |name: &str| {
+            (name != missing)
+                .then(|| counters_env(name))
+                .flatten()
+                .filter(|value| !value.is_empty())
+        }
+    };
+    assert!(counters(with("")).unwrap().is_some());
+    assert!(counters(with("ENO_RS_COUNT_BEACONS")).unwrap().is_none());
+    for missing in [
+        "ENO_NEXT_URL",
+        "ENO_INTERNAL_SECRET",
+        "ADMIN_EMAILS",
+        "NEXT_PUBLIC_APP_URL",
+        "NEXT_PUBLIC_ENO_EDITION",
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+    ] {
+        let error = counters(with(missing)).err().unwrap();
+        assert!(error.contains(missing), "{missing}: {error}");
+    }
+    let db = |name: &str| {
+        (name == "ENO_RS_DATABASE_URL").then(|| "postgres://eno_rust@127.0.0.1:1/x".to_owned())
+    };
+    // Without a database there is nothing to count in.
+    let no_database = app(guard(), pilot(with("")).unwrap(), None).unwrap();
+    let half = pilot(with("ADMIN_EMAILS")).unwrap();
+    let half = app(guard(), half, database(db).unwrap()).unwrap();
+    let off = app(guard(), ours(), database(db).unwrap()).unwrap();
+    for (app, translate) in [(no_database, false), (half, true), (off, true)] {
+        for path in WRITES {
+            let there = ask(app.clone(), "PROBE", path).await.status() != StatusCode::NOT_FOUND;
+            assert_eq!(there, translate && path == "/api/translate", "{path}");
+        }
     }
 }
 
@@ -238,7 +295,17 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 1] = ["/api/translate"];
+const WRITES: [&str; 9] = [
+    "/api/csp-report",
+    "/api/page-speed",
+    "/api/page-visits",
+    "/api/signup-prompt",
+    "/api/site-stats",
+    "/api/track/view",
+    "/api/track/outcome",
+    "/api/track/rental-journey",
+    "/api/translate",
+];
 
 /// What Next adds to a route handler, as read from the running TypeScript server.
 #[tokio::test]

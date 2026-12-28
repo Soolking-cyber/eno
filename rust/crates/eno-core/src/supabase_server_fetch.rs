@@ -75,7 +75,7 @@ fn internal_path(on: bool, public_url: &str, input: &str, method: &Method) -> Op
     let query = url.query().filter(|query| !query.is_empty());
     let listed = match url.path() {
         "/auth/v1/user" | "/auth/v1/.well-known/jwks.json" => method == Method::GET,
-        "/auth/v1/logout" => method == Method::POST,
+        "/auth/v1/logout" | "/auth/v1/verify" => method == Method::POST,
         "/auth/v1/token" => {
             let query = Query::parse(query.unwrap_or_default());
             let mut grants = query.all("grant_type");

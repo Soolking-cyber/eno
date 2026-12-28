@@ -27,24 +27,17 @@ struct Headers {
     cookie: Option<&'static str>,
 }
 
-impl Headers {
-    fn told<T>(&self, value: T) -> Told<T> {
+impl Who for Headers {
+    async fn person(&self, _: &Cx, headers: &HeaderMap, _: &str) -> Told {
+        let id = headers.get("x-test-me").and_then(|v| v.to_str().ok());
         let cookies = self.cookie.map(HeaderValue::from_static);
         Told {
-            value,
+            person: Person {
+                id: id.and_then(|id| id.parse().ok()),
+                admin: headers.get("x-test-staff").is_some_and(|v| v == "1"),
+            },
             cookies: cookies.into_iter().collect(),
         }
-    }
-}
-
-impl Who for Headers {
-    async fn profile_id(&self, _: &Cx, headers: &HeaderMap) -> Told<Option<Uuid>> {
-        let id = headers.get("x-test-me").and_then(|v| v.to_str().ok());
-        self.told(id.and_then(|id| id.parse().ok()))
-    }
-
-    async fn admin_by_claims(&self, _: &Cx, headers: &HeaderMap) -> Told<bool> {
-        self.told(headers.get("x-test-staff").is_some_and(|v| v == "1"))
     }
 }
 
