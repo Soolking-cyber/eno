@@ -304,7 +304,7 @@ probe_has = '"linkset":'
 [[group]]
 name = "v1-status"
 owner = "group-1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/status"]
 probe = "/api/v1/status"
@@ -313,7 +313,7 @@ probe_has = '"api_version":"v1","status":"ok"'
 [[group]]
 name = "v1-root"
 owner = "group-1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1"]
 probe = "/api/v1"
@@ -324,7 +324,7 @@ probe_has = '"api_version":"v1","status":"ok"'
 [[group]]
 name = "category-rails"
 owner = "group-1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/category-rails"]
 probe = "/api/category-rails?lang=ko"
@@ -333,7 +333,7 @@ probe_has = '"rails":\[\{"slug":"[a-z-]+","listings":\[\{"id":'
 [[group]]
 name = "home-cards"
 owner = "group-1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/home/cards"]
 probe = "/api/home/cards?rail=businesses&ids=probe"
@@ -342,7 +342,7 @@ probe_has = '"cards":\['
 [[group]]
 name = "recommendations"
 owner = "group-1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/recommendations"]
 probe = "/api/recommendations"
@@ -363,7 +363,7 @@ probe_has = '"listings":\[\{"id":'
 [[group]]
 name = "auth-providers"
 owner = "group-1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/auth/providers"]
 probe = "/api/auth/providers"
