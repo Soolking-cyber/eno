@@ -59,6 +59,13 @@ functions = [
   "threads_begun_with(text, timestamp without time zone)",
   "standing_of(uuid[])",
   "identity_decisions_of(uuid[])",
+  # Who calls with an API key, and what that key reads about its shop (scripts/rust-login-partner-keys.sql): the login has no right on the
+  # keys, the shop's number or the webhooks. A key is found by the hash of what the caller showed. `api_key_used` writes the one column that
+  # the shop's owner sees as "last used".
+  "api_key_caller(text)",
+  "api_key_used(text)",
+  "shop_of_key(text)",
+  "webhooks_of_key(text)",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -103,6 +110,10 @@ select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "pr
   "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText",
   # /sitemaps/listings-….xml: when an address was last changed.
   "updatedAt"]
+
+# /api/v1/analytics/listings and the tool of the same name: how often each day a listing was seen and its seller contacted.
+[tables.ListingDailyStat]
+select = ["listingId", "day", "views", "leads"]
 
 [tables.Category]
 select = ["id", "slug", "name", "nameVi", "icon", "color"]
