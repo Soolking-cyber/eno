@@ -71,7 +71,9 @@ update = ["id", "value"]
 select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "priceUnit", "currency", "condition", "images", "status", "verified", "listingType", "categoryId", "subcategorySlug", "sellerId", "brandSlug", "model", "attributes", "facetTokens", "areaM2", "year", "mileageKm", "district", "city", "location", "affiliateUrl", "externalId", "postedAt", "createdAt",
   # /api/category-rails, /api/home/cards, /api/recommendations, /api/search/suggest: what a card shows beside that, its place on the map
   # included, and what the listings are ranked and searched by.
-  "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText"]
+  "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText",
+  # /sitemaps/listings-….xml: when an address was last changed.
+  "updatedAt"]
 
 [tables.Category]
 select = ["id", "slug", "name", "nameVi", "icon", "color"]
@@ -92,6 +94,13 @@ select = ["id", "slug", "name", "normalized", "status"]
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]
 select = ["brandSlug", "model", "segment", "n", "p25", "median", "p75"]
+
+# /api/listings/map: the logo of an employer's school. Without them the map answers without logos.
+[tables.School]
+select = ["id", "slug", "status"]
+
+[tables.SchoolAlias]
+select = ["alias", "schoolId"]
 
 # --- The counters (launch wave L2) ---
 # They read Listing, Seller and Category too: only columns that the entries of wave L1 above have already.

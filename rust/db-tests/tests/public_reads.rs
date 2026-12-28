@@ -51,12 +51,13 @@ async fn seed() {
     let mut run: Vec<String> = [
         r#"DELETE FROM "Listing" WHERE id LIKE 'l1-%'"#,
         r#"DELETE FROM "TeacherProfile" WHERE id LIKE 'l1-%'"#,
+        r#"DELETE FROM "School" WHERE slug = 'abc-english'"#,
         r#"DELETE FROM "Seller" WHERE id LIKE 'l1-%'"#,
         r#"DELETE FROM "Profile" WHERE email LIKE '%@l1.example.test'"#,
         r#"DELETE FROM "Brand" WHERE slug = 'l1-brand'"#,
         r#"DELETE FROM "PriceStat" WHERE "brandSlug" = 'l1-brand'"#,
         r#"INSERT INTO "Category" (id, name, "nameVi", slug, icon, color)
-           SELECT 'l1-' || s, s, s, s, 'i', 'c' FROM unnest(ARRAY['electronics', 'rentals', 'teachers', 'vehicles']) s
+           SELECT 'l1-' || s, s, s, s, 'i', 'c' FROM unnest(ARRAY['electronics', 'jobs', 'rentals', 'teachers', 'vehicles']) s
             WHERE NOT EXISTS (SELECT 1 FROM "Category" c WHERE c.slug = s)"#,
         r#"INSERT INTO "Brand" (id, slug, name, normalized) VALUES ('l1-b', 'l1-brand', 'Ellbrand', 'ellbrand')"#,
         r#"INSERT INTO "Profile" (id, email, "unsubscribeToken", "updatedAt") VALUES
@@ -69,6 +70,10 @@ async fn seed() {
              ('l1-member', 'Member', '00000000-0000-4000-8000-0000000000a3')"#,
         r#"INSERT INTO "TeacherProfile" (id, "profileId", "fullName", headline, nationality, "currentCity", "consentPublicAt", "updatedAt")
            VALUES ('l1-tp', '00000000-0000-4000-8000-0000000000a2', 'Privatename', 'h', 'GB', 'hcmc', now(), now())"#,
+        // The map shows a logo of rust/contract/school-logos.json, found by the school's slug.
+        r#"INSERT INTO "School" (id, slug, name, kind, status, "updatedAt")
+           VALUES ('l1-school', 'abc-english', 'Ellschool', 'language_centre', 'active', now())"#,
+        r#"INSERT INTO "SchoolAlias" (alias, "schoolId") VALUES ('ellschool', 'l1-school')"#,
         r#"INSERT INTO "PriceStat" ("brandSlug", model, segment, n, p25, median, p75) VALUES ('l1-brand', 'Phone', 'electronics/phones-tablets|used', 12, 1000000, 2000000, 3000000)"#,
     ]
     .map(str::to_owned)
@@ -81,11 +86,22 @@ async fn seed() {
         listing("open-3", OPEN, "l1-member", phone, true),
         listing("open-4", OPEN, "l1-member", phone, true),
         listing("open-flat", OPEN, "l1-member", flat, true),
+        listing(
+            "open-job",
+            OPEN,
+            "l1-member",
+            ("jobs", "teaching", "job"),
+            true,
+        ),
         listing("desk", HIDDEN[0], "l1-desk", phone, true),
         listing("desk-flat", HIDDEN[0], "l1-desk", flat, true),
         listing("draft", HIDDEN[1], "l1-member", phone, false),
         listing("draft-flat", HIDDEN[1], "l1-member", flat, false),
         listing("tutor", OF_A_TEACHERS_SHOP, "l1-tutor", phone, true),
+        r#"UPDATE "Listing" SET model = title WHERE id IN ('l1-open', 'l1-desk', 'l1-draft')"#
+            .to_owned(),
+        r#"UPDATE "Listing" SET "affiliateUrl" = 'https://jobs.example.test/1', attributes = '{"employer":"Ellschool"}' WHERE id = 'l1-open-job'"#
+            .to_owned(),
     ]);
     for sql in run {
         let done = db.execute(AssertSqlSafe(sql.clone())).await;
@@ -222,6 +238,7 @@ async fn every_address_answers_with_the_rights_of_the_file() {
 
     shelves(&app).await;
     each_right_is_needed(&app).await;
+    places_and_listing_files(&app).await;
 }
 
 /// The rails of the home page and the typeahead, with every way a listing can be asked for.
@@ -302,6 +319,77 @@ async fn each_right_is_needed(app: &Router) {
             "avatarColor avatarUrl rating reviewCount verifiedSeller affiliateDiscountCode affiliateDiscountPercent trustTier trustScore responseRate responseTime memberSince",
         ),
         ("Brand", "id status"),
+    ] {
+        for column in columns.split(' ') {
+            let right = format!(r#"SELECT ("{column}") ON "{table}""#);
+            let taken = format!("REVOKE {right} FROM eno_rust");
+            owner.execute(AssertSqlSafe(taken)).await.expect("revoke");
+            let without = answers().await;
+            let back = format!("GRANT {right} TO eno_rust");
+            owner.execute(AssertSqlSafe(back)).await.expect("grant");
+            assert_ne!(whole, without, "{table}.{column} is not needed");
+        }
+    }
+    assert_eq!(whole, answers().await, "the rights did not come back");
+}
+
+/// The cards of a place on the browse map, and the models of a brand.
+const PLACES: [&str; 2] = [
+    "/api/listings/map?at=~10.7769,106.7009",
+    "/api/brands/l1-brand/models",
+];
+
+async fn places_and_listing_files(app: &Router) {
+    let (status, map) = ask(app, "/api/listings/map?brand=l1-brand", false).await;
+    assert_eq!(status, 200, "{map}");
+    assert!(map.contains(r#""at":"~10.7769,106.7009""#), "{map}");
+    for target in PLACES {
+        let (status, body) = ask(app, target, false).await;
+        assert_eq!(status, 200, "{target}: {body}");
+        assert!(body.contains(OPEN), "{target}: {body}");
+        for mark in HIDDEN {
+            assert!(!body.contains(mark), "{target} shows {mark}");
+        }
+    }
+    // The files hold the listings by their ids, so the rows of this test can be in any of them.
+    let mut submitted = String::new();
+    for k in 0..200 {
+        let (status, file) = ask(app, &format!("/sitemaps/listings-{k}.xml"), false).await;
+        assert_eq!(status, 200, "listings-{k}.xml: {file}");
+        if !file.contains("<url>") {
+            break;
+        }
+        submitted.push_str(&file);
+    }
+    assert!(submitted.contains("/listings/l1-open<"));
+    for id in ["l1-desk", "l1-desk-flat", "l1-draft"] {
+        assert!(!submitted.contains(&format!("/listings/{id}<")), "{id}");
+    }
+    // Next has the files that name guides and landing pages.
+    for file in ["pages", "vi", "ko", "bing-folders"] {
+        let (status, _) = ask(app, &format!("/sitemaps/{file}.xml"), false).await;
+        assert_eq!(status, 404, "{file}");
+    }
+    let mut owner = common::owner().await;
+    // Both are kept once they are made, so each question goes to a server of its own.
+    let answers = async || {
+        let mut all = Vec::new();
+        for target in [
+            "/api/listings/map?brand=l1-brand&category=jobs",
+            "/sitemaps/listings-0.xml",
+        ] {
+            all.push(ask(&server(), target, false).await);
+        }
+        all
+    };
+    let whole = answers().await;
+    assert!(whole.iter().all(|(status, _)| *status == 200), "{whole:?}");
+    assert!(whole[0].1.contains("abc-english.webp?v="), "{}", whole[0].1);
+    assert_eq!(whole, answers().await, "the answers do not hold still");
+    for (table, columns) in [
+        ("Listing", "updatedAt"),
+        ("School", "id slug status"),
+        ("SchoolAlias", "alias schoolId"),
     ] {
         for column in columns.split(' ') {
             let right = format!(r#"SELECT ("{column}") ON "{table}""#);
