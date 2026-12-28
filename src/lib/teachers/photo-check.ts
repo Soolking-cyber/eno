@@ -3,6 +3,7 @@ import { asSecondReader } from '@/lib/ai/claude-first'
 import { ThinkingLevel, Type, type GoogleGenAI } from '@google/genai'
 import { GEMINI_MODEL } from '@/lib/gemini'
 import { FLASH_LITE_MODEL } from '@/lib/gemini-model'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { getSharp } from '@/lib/sharp-lazy'
 import type { HeadSpan } from '@/lib/teachers/photo-focus'
 
@@ -72,6 +73,7 @@ export function photoVerdict(raw: unknown): PhotoVerdict | null {
  * every byte of metadata (EXIF, GPS, the camera) dropped by the re-encode. Throws on bytes that are not an image.
  */
 export async function photoForCheck(bytes: Buffer): Promise<Buffer> {
+  if (hasTooManyScans(bytes)) throw new Error('jpeg_too_many_scans')
   // Loaded lazily (sharp-lazy.ts): publish.ts imports this module, and a native module that fails at load must never take
   // the save down with it.
   const sharp = await getSharp()

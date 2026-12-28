@@ -11,6 +11,7 @@ import { safeFetch } from '@/lib/ssrf'
 import { rateLimit } from '@/lib/ratelimit'
 import { reportContext } from '@/lib/admin-reports'
 import { logError } from '@/lib/log'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -77,6 +78,7 @@ async function downloadInline(path: string): Promise<string | null> {
 }
 
 async function downscale(buf: Buffer): Promise<string | null> {
+  if (hasTooManyScans(buf)) return null
   try {
     const jpeg = await sharp(buf, { limitInputPixels: 50_000_000 })
       .rotate()

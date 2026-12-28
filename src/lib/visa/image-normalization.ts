@@ -3,6 +3,7 @@
 // export, so the old `Metadata` stopped resolving and the production build failed with
 // "Cannot find namespace 'sharp'" — tsc caught it, vitest did not, because no test imports this.
 import sharp, { type Metadata } from 'sharp'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 
 // ⚠️ BUMPED WITH THE RULES, NOT WITH THE FILE. This string is stamped into every stored
 // `validation_report`, so it is the only way to tell whether a report was produced under the old
@@ -72,6 +73,7 @@ function orientedDimensions(metadata: Metadata) {
 
 export async function normalizeVisaImage(input: Buffer, kind: VisaImageKind) {
   if (!input.length || input.length > MAX_INTAKE_BYTES) throw new Error('image_size_invalid')
+  if (hasTooManyScans(input)) throw new Error('image_decode_failed')
   let metadata: Metadata
   try {
     metadata = await sharp(input, { limitInputPixels: 40_000_000, failOn: 'error' }).metadata()
