@@ -317,7 +317,7 @@ Both cron routes are **server-to-server**, `cron-bearer` auth (`Authorization: B
 - **Response:** `{ purged }`, the entries purged, not the pages found; 400 (one bad entry refuses the whole call and nothing was purged: a fault in the caller, log it, never retry it unchanged), 401, 413
 
 ### `POST /api/internal/session`
-- **Headers:** the visitor's `Cookie` as received; `x-eno-visitor-ip` (required).
+- **Headers:** the visitor's `Cookie` as received, or the native app's `Authorization: Bearer` instead of it (both together: 400); `x-eno-visitor-ip` (required). A token is never refreshed and sets no cookie.
 - **Purpose:** refresh the session if needed, create the profile if missing, keep the sign-in record.
 - **Response:** `{ userId }`, null when signed out; 400, 401, 503 `session_unavailable` (retry). Pass on every `Set-Cookie`, whatever the status. Wait at least 35 seconds: a refresh is retried for up to 30 while the auth server is down.
 
