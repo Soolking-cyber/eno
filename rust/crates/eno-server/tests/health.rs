@@ -4,7 +4,7 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, Pilot, app, counters, database, own_reads, pilot, settings};
+use eno_server::{BUILD_SHA, Pilot, app, counters, database, own_reads, pilot, settings, uploads};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -113,9 +113,19 @@ fn everything() -> axum::Router {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
-        _ => counters_env(name),
+        _ => uploads_env(name),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
+}
+
+/// The same for uploads. The photo process is a file that is there, and no photo comes.
+fn uploads_env(name: &str) -> Option<String> {
+    match name {
+        "ENO_RS_FILES_KEY" => Some("files".to_owned()),
+        "ANTHROPIC_API_KEY" => Some("nobody asks".to_owned()),
+        "ENO_PHOTO_HELPER" => Some(std::env::current_exe().unwrap().display().to_string()),
+        _ => counters_env(name),
+    }
 }
 
 async fn ask(app: axum::Router, method: &str, path: &str) -> axum::response::Response {
@@ -290,6 +300,59 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
     }
 }
 
+const UPLOADS: [&str; 3] = [
+    "/api/upload",
+    "/api/upload/video/sign",
+    "/api/upload/video/complete",
+];
+
+/// Without a setting an upload would fail after the visitor has sent it. Without the photo process only the photos are away.
+#[tokio::test]
+async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
+    let with = |missing: &'static str| {
+        move |name: &str| match name {
+            "ENO_RS_COUNT_BEACONS" => None,
+            _ => (name != missing).then(|| uploads_env(name)).flatten(),
+        }
+    };
+    let there = async |var: &dyn Fn(&str) -> Option<String>| {
+        let db = database(|_| Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()));
+        let app = app(guard(), pilot(var).unwrap(), db.unwrap()).unwrap();
+        let mut there = Vec::new();
+        for path in UPLOADS {
+            there.push(ask(app.clone(), "PROBE", path).await.status() != StatusCode::NOT_FOUND);
+        }
+        there
+    };
+    assert_eq!(there(&with("")).await, [true; 3]);
+    for missing in [
+        "ENO_NEXT_URL",
+        "ENO_INTERNAL_SECRET",
+        "ENO_RS_FILES_KEY",
+        "ADMIN_EMAILS",
+        "NEXT_PUBLIC_APP_URL",
+        "NEXT_PUBLIC_ENO_EDITION",
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+    ] {
+        let error = uploads(with(missing)).err().unwrap();
+        assert!(error.contains(missing), "{missing}: {error}");
+        assert_eq!(there(&with(missing)).await, [false; 3], "{missing}");
+    }
+    for photos in ["ENO_PHOTO_HELPER", "ANTHROPIC_API_KEY"] {
+        assert_eq!(there(&with(photos)).await, [false, true, true], "{photos}");
+    }
+    let service_key = |name: &str| match name {
+        "ENO_RS_FILES_KEY" => Some("sb_secret_x".to_owned()),
+        _ => uploads_env(name),
+    };
+    let error = uploads(service_key).err().unwrap();
+    assert!(
+        error.contains("ENO_RS_FILES_KEY") && !error.contains("sb_secret"),
+        "{error}"
+    );
+}
+
 #[tokio::test]
 async fn a_route_that_lacks_what_it_needs_is_not_here() {
     let bare = || app(guard(), ours(), None).unwrap();
@@ -384,7 +447,7 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 9] = [
+const WRITES: [&str; 12] = [
     "/api/csp-report",
     "/api/page-speed",
     "/api/page-visits",
@@ -394,6 +457,9 @@ const WRITES: [&str; 9] = [
     "/api/track/outcome",
     "/api/track/rental-journey",
     "/api/translate",
+    "/api/upload",
+    "/api/upload/video/sign",
+    "/api/upload/video/complete",
 ];
 
 /// What Next adds to a route handler, as read from the running TypeScript server.

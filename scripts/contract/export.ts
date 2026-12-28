@@ -347,6 +347,8 @@ const READS: Record<string, string[]> = {
   // What a signed-in person reads.
   'notifications': [], 'conversations': [], 'conversations-unread': [], 'me': [], 'saved-listings': [],
   'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
+  // Uploads.
+  'upload': [], 'upload-video': [],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],

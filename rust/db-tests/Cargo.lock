@@ -1231,6 +1231,7 @@ dependencies = [
  "eno-metrics",
  "eno-pages",
  "eno-partner",
+ "eno-photos",
  "eno-session",
  "serde",
  "serde_json",

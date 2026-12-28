@@ -1291,6 +1291,7 @@ dependencies = [
  "eno-metrics",
  "eno-pages",
  "eno-partner",
+ "eno-photos",
  "eno-session",
  "js-compat",
  "serde",

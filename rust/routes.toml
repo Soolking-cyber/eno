@@ -433,6 +433,27 @@ probe = "/api/conversations"
 probe_status = 401
 probe_has = '^\{"error":"auth_required"\}$'
 
+# --- Uploads: they write files, and a visitor waits for each. ---
+# No probe: there is no GET, and `on` asks with a write the guard refuses. In the container only with the settings of
+# crates/eno-server/src/uploads.rs, `upload` also only with the photo process, 2 GB of memory and a model that reads photos. The two groups and Next share all that is
+# kept, so each can move alone and at any time.
+# Not here: `/api/upload/video/transcode`, which stays with Next and its ffmpeg, and the timer `/api/cron/listing-photos`, which calls Next
+# past nginx.
+[[group]]
+name = "upload"
+owner = "group-6"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/upload"]
+
+[[group]]
+name = "upload-video"
+owner = "group-6"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/upload/video/sign", "/api/upload/video/complete"]
+# --- end of the uploads ---
+
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no
 # GET. They are in the container only with ENO_RS_COUNT_BEACONS=true and the settings of crates/eno-server/src/counters.rs, so `on` refuses
